@@ -136,3 +136,77 @@ test("published evidence is complete, passing, and still matches the tree", () =
   assert.equal(ev.purity.gov.same, true);
   assert.equal(ev.purity.obs.same, true);
 });
+
+test("the roster carries the measurements the shipped cabinet tile carries", () => {
+  // Backlog and a court setback are not decoration: production shows both, and a desk that hides them hides
+  // why a department is underperforming.
+  assert.match(L2, /l2Backlog|unresolved cases/, "the roster names the backlog in the shipped unit");
+  assert.match(L2, /court setback/, "the roster names a court setback");
+  assert.match(L2, /staffing \$\{Math\.round\(a\.stf\)\}/, "staffing is the agency's own number");
+  assert.match(L2, /morale \$\{Math\.round\(a\.mor\)\}/, "morale is the agency's own number");
+  // Backlog is written in tenths (exec.js aStp) and the cabinet tile multiplies by 12; the desk must not invent
+  // a second unit for the same field.
+  assert.match(L2, /Math\.round\(a\.bk \* 12\)/, "the backlog uses the shipped unit");
+  assert.match(L2CSS, /\.xp-L2-seatnote\{/, "the measurements have their own quiet row, not a second heading");
+});
+
+test("a bill that came through conference is described as a compromise", () => {
+  assert.match(L2, /ev === "conference vote"/, "the bill's own history decides whether it is a conference report");
+  assert.match(L2, /xp-L2-provenance/, "the compromise is stated on the paper, above the signature row");
+  assert.match(L2, /Conference report/, "the folio names it");
+});
+
+test("the desk is only drawn for the office that holds it", () => {
+  assert.match(L2, /if \(!held\) return X\.LO\(\)/, "out of office L2 hands over instead of drawing a pen nobody holds");
+  const ev = JSON.parse(fs.readFileSync(EVIDENCE, "utf8"));
+  assert.deepEqual(ev.authorization.forbidden, [], "the hand-over offers no executive action");
+  assert.equal(ev.authorization.refusedToDossier, true);
+  assert.equal(ev.authorization.standing, true, "the page says why there is no pen");
+  assert.equal(ev.authorization.bodyExp, "LO", "the page wears the dossier's stylesheet, not the desk's");
+});
+
+test("edge states are produced by the model, not painted for the screenshot", () => {
+  const R = fs.readFileSync(RUNNER, "utf8");
+  assert.match(R, /exDisaster\(G\.home, "Wildfire", 4\)/, "the emergency fixture uses the model's own disaster entry point");
+  assert.match(R, /sub: "disp"/, "the dispute decision is posted in the shape exec.js posts it");
+  assert.match(R, /ev: "conference vote"/, "the conference history is the history conference() writes");
+  const ev = JSON.parse(fs.readFileSync(EVIDENCE, "utf8"));
+  assert.ok(ev.edges.roster.withBacklog >= 1, "a state with a backlog shows it");
+  assert.ok(ev.edges.roster.withSetbacks >= 1, "a state with a court setback shows it");
+  assert.equal(ev.edges.roster.production, true, "the shipped screen shows the same measurement");
+  assert.equal(ev.edges.conference.pass, true, "the conference report is described as one");
+  assert.equal(ev.interactions.disputeSue.pass, true, "a dispute ends in a real case");
+  assert.equal(ev.interactions.emergencyDeclare.pass, true, "a declared emergency appears on the desk");
+  for (const w of ["1440", "1920"]) {
+    assert.ok(ev.shots["pres-edge-L2@" + w], "edge President captured at " + w);
+    assert.ok(ev.shots["gov-edge-L2@" + w], "edge Governor captured at " + w);
+  }
+});
+
+test("a budget negotiation arises from play, and concludes through the desk's own control", () => {
+  const ev = JSON.parse(fs.readFileSync(EVIDENCE, "utf8"));
+  assert.ok(ev.budgetNegotiation.seeds.length >= 3, "several seeds, because one seed is not a cadence");
+  assert.ok(ev.budgetNegotiation.seedsWithTalks >= 1, "at least one seed negotiates naturally after Submit");
+  for (const s of ev.budgetNegotiation.seeds) {
+    if (!s.talks) continue;
+    assert.equal(s.talks.accept, true, "seed " + s.seed + " is in talks and the desk offers Accept");
+    assert.ok(s.accepted >= 1, "seed " + s.seed + " answered a demand through the real control");
+    assert.ok((s.talks.demands || 0) >= 1, "a talks state names what the leaders want");
+  }
+});
+
+test("saves survive the desk, and the desk survives a long run", () => {
+  const ev = JSON.parse(fs.readFileSync(EVIDENCE, "utf8"));
+  assert.ok(Object.keys(ev.saves).length >= 5, "every role and edge state is round-tripped");
+  for (const [k, s] of Object.entries(ev.saves)) {
+    assert.equal(s.version, 11, k + " keeps save version 11 (the desk adds no state)");
+    assert.equal(s.roundTrip, true, k + " reloads byte-identically");
+    assert.equal(s.renderStable, true, k + " renders identically after the load");
+  }
+  assert.deepEqual(ev.longrun.faults, [], "a career through its election produces no agency fault");
+  assert.equal(ev.longrun.roundTrip, true, "the save still round-trips after the career ends");
+  assert.ok(ev.longrun.outOfOffice >= 1, "the run reaches the hand-over, so the dossier is exercised too");
+  assert.equal(ev.deskRun.renders, 24, "the desk itself is drawn for 24 quarters");
+  assert.deepEqual(ev.deskRun.faults, [], "the desk survives a government that keeps moving");
+  assert.equal(ev.deskRun.roundTrip, true);
+});

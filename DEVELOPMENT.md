@@ -1,3 +1,31 @@
+## Dec 9 EXECUTIVE-L2 EDGE COVERAGE: backlog, setbacks, disputes, emergencies, conference reports (`freebuff/u1-u2-152`)
+
+Second pass on L2. L is still byte-identical; the desk gained the two measurements it had dropped and the runner now
+proves the edge states instead of describing them.
+
+- **Restored the shipped cabinet's measurements.** Each seat now carries `budget ±x% · N unresolved cases · court
+  setbacks · staffing · morale`, in the model's own units (`a.bk × 12`, the cabinet tile's own multiplier). Measured:
+  in a state whose agency is understaffed the roster reads `41 unresolved cases · 2 court setbacks · staffing 38`,
+  and the shipped screen shows the same backlog (`production: true` in evidence).
+- **Conference reports are described as compromises.** A bill whose own history contains `conference vote` is headed
+  *Conference report* with a provenance line above the shipped signature row; the bills without that history are not.
+- **The desk refuses to serve someone else.** `L2` renders `LO` when `exLv()` is null: out of office it hands over,
+  wears the dossier's stylesheet and offers 0 executive handlers, instead of drawing a pen nobody holds.
+- **Edge states from the model's own constructors:** `exDisaster()` for a wildfire, `mkOrder("F")` + the dispute
+  decision exec.js posts (clicking *Sue* files a real case), and the history `conference()` writes. Clicked: 3/3
+  (`disputeSue`, `emergencyDeclare`, `conferenceReport`), 18/18 interactions in total.
+- **Natural negotiations, six seeds:** pressing the desk's own Submit in 6 of 6 seeds (40 quarters each) returned a
+  talks state with 3 named demands, and Accept concluded all six budgets. A harness defect was found and fixed here:
+  Submit re-renders the page, so the mounted desk disappears before a probe can read it.
+- **Saves and long runs:** seven states reload byte-identically and render identically, `SAVE_VER` stays 11; 24
+  quarters with the desk drawn every quarter (career end → dossier hand-over; and a re-appointed run for the desk
+  itself) with no agency fault, no unreadable roster line and a stable save.
+- **Checks:** `node tools/qa/art-director/parity.js` exit 0, rejects `[]`, 16 captures; `node --test
+  tests/art-director-parity.test.js` **14/14**; `node --test tests/art-director*.test.js` **79/79**; `material.js`
+  exit 0 (L unchanged).
+- **Finding, not worked around:** the model never grants federal emergency power (`emOn("F")` is always null; only
+  `E.em.S` is ever written), so the federal emergency card is unreachable in production.
+
 ## Dec 9 EXECUTIVE-L-PRODUCTION-PARITY: L kept, its desk completed, three roles (`freebuff/u1-u2-152`)
 
 PR #187 approved a shared artistic identity with institution-specific designs, and the owner loves Candidate L.

@@ -90,6 +90,31 @@ rather than the page.
 The observer's standing paragraph — “You are not in the executive branch” — is asserted by the runner, not
 just written. Its only controls are the legislature and the courts, which is the work that role can do.
 
+## Edge states, saves and long runs (second pass)
+
+`pres-edge` and `gov-edge` are produced by the model's own constructors, not painted:
+
+| State | How it is made | What it proves |
+|---|---|---|
+| State–federal dispute | `mkOrder("F", …)` for an order that applies in the state, plus the decision exec.js posts for it | The memo's "Sue the federal government" click files a real case (`G.ct.cs` +1, claim `fed`, owned) and resolves the item |
+| Emergency powers | `exDisaster(G.home, "Wildfire", 4)` — the model's own disaster entry | "Declare a state of emergency" sets `G.ex.em.S`, spends the reserve, and the emergency card appears on the desk |
+| Conference report | the history `conference()` writes (`conference`, `conference vote` in both chambers) | the signature paper is headed *Conference report* and says both chambers settled a compromise |
+| Backlog and court setback | an agency at staffing 38, backlog 3.4 (≈41 unresolved cases), `ov` 2, the values courts.js and exec.js write | the roster shows `41 unresolved cases · 2 court setbacks · staffing 38`, which the shipped cabinet tile also shows |
+
+Budget negotiations, without any forced request: in **6 of 6 seeds** (11–61, 40 quarters each), pressing the desk's
+Submit brought back a talks state with **3 named demands**; pressing Accept answered them through the real handler
+and every one of the six budgets was enacted. No demand was seeded for these runs.
+
+Saves: seven states (President, Governor, observer, both cleared desks, both edge states) reload **byte-identically**
+(`saveText` before and after a load), still render identically, and keep `SAVE_VER` 11 — the desk adds no state.
+
+Out of office: rendering L2 hands over to the observer dossier, with 0 executive handlers, the standing sentence and
+the dossier's own stylesheet (`data-exp="LO"`).
+
+Long runs: 24 quarters of play with the desk drawn every quarter. A career ends at its election (the desk becomes the
+dossier and the save still round-trips); a second run puts the player back in the office each time, so the desk itself
+is drawn for 24 quarters of a moving government — no unreadable roster line, no missing decision or quiet state.
+
 ## Measured
 
 | Contract | Result |
@@ -124,14 +149,17 @@ just written. Its only controls are the legislature and the courts, which is the
 
 - **Prototype only.** `src/screens.js`, `src/govui.js` and the shipped CSS are untouched. Production
   integration is a separate change with the full suite and a playtest.
-- **One seed** (`sd: 21`, Ohio) and one administration per role. The President fixture is a mid-term takeover,
-  so six departments start acting; that is the state's own behaviour, and it exercises nominations.
-- The chamber demand in the budget fixture is created by the shipped `bSubmit()`; when the tally produced no
-  holdouts the runner seeds one demand with the object shape `bSubmit` itself writes, and says so here. The
-  Accept control, its handler and its effect are real.
-- No emergency-in-force capture and no open court case in these fixtures; the emergency card and docket rows
-  are rendered when the state has them (`emOn`, `G.ct.cs`), which the L material evidence and the shipped
-  screen already cover separately.
+- **One administration per role** (`sd: 21`, Ohio). The President fixture is a mid-term takeover, so six
+  departments start acting; that is the state's own behaviour, and it exercises nominations. The natural
+  budget cadence is measured across six seeds instead.
+- The ordinary budget fixture still seeds one demand when the tally produces no holdout, so the Accept control
+  exists in the screenshot; the six-seed probe needs no seeding and is the evidence that negotiations arise.
+- Federal emergency power is never granted in the current model: only a state emergency is ever written
+  (`E.em.S`), so `emOn("F")` is always null. The desk renders the card for whichever level holds one; the
+  federal card is unreachable because the model never sets it, which is recorded rather than worked around.
+- The conference fixture reproduces the state `conference()` leaves behind (both chamber votes in the history)
+  rather than replaying two chamber passage votes and a conference committee; the signature handlers and the
+  presentation are real, the passage is not re-simulated.
 - Confirmation votes on nominees are the legislature's interaction, not the executive's; they are out of
   scope for this desk.
 - **Independent artistic acceptance is still HOLD.** Freebuff 2 reviews L; this lane does not self-certify

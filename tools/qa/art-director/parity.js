@@ -52,7 +52,7 @@ const REQUIRED = [
 const INLINE_SECTIONS = ["xp-L2-budget", "xp-L2-orders", "xp-L2-program", "xp-L2-cabinet"];
 const OBSERVER_FORBIDDEN = ["inboxAct", "bSet", "bSubmit", "bAccept", "setAct", "xNom", "xFire", "xOrder", "xRevoke"];
 
-const boot = ({ quarters, role, cleared }) => {
+const boot = ({ quarters, role, cleared, edge }) => {
   newGame({ st: "OH", pt: "D", sd: 21, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, app: lkRand(21, 2), bg: "teacher", pri: ["edu", "hlt"], start: "office" });
   G.intro = 0; G.plat = ["edu", "hlt"]; G.inbox = [];
   if (role === "pres") { G.off = 2; syncSeat(); setExec("pres", G.me); }
@@ -95,6 +95,30 @@ const boot = ({ quarters, role, cleared }) => {
     const dec = openI().filter(i => i.k === "exec");
     if (!dec.length) break;
     inboxAct(dec[0].id, dec[0].opts[0].id);
+  }
+  // ---- edge states, made with the model's own constructors and posted the way the model posts them
+  if (edge && role === "pres") {
+    // A federal order the state refuses to carry out. mkOrder writes the real order and its refs; the decision
+    // below is the shape exec.js itself posts for a state-federal dispute (sub "disp", oid = the order).
+    const o = mkOrder("F", { nm: "Federal housing standards for projects built with state money", doc: "fed", key: "hou", only: G.home, P: () => [{ t: "sp", k: "hou", d: -20, len: 8, o: 1 }], dir: .3, g: [["ten", 4], ["rea", -3]], ag: "hou" });
+    o.disp = 0;
+    const pres = chief("F");
+    post("exec", { key: "dp" + o.id, sub: "disp", oid: o.id, t: "Washington’s order: " + o.nm, body: "President " + pres.nm + " (" + pres.p + ") has ordered: “" + o.nm + "”. It applies in " + G.home + " and your agencies must carry it out.", why: "Suing is slow and the other side has more lawyers, but a win sets a precedent for every state.", opts: [{ id: "sue", l: "Sue the federal government" }, { id: "talk", l: "Seek an exemption (1 slot)" }, { id: "comp", l: "Comply" }], dl: 2, pri: 5 });
+    // One bill reached this desk through a conference committee. conference() leaves exactly this history.
+    const cb = G.bills.filter(x => x.st === "exec" && x.lvl === "F")[0];
+    if (cb) {
+      cb.hist.push({ q: dt(), ch: "USH", ev: "conference", t: "Conference committee agreed on a compromise averaging both versions." });
+      cb.hist.push({ q: dt(), ch: "USH", ev: "conference vote", t: "Conference report adopted by the House: Yeas 232, Nays 201 (217 needed)." });
+      cb.hist.push({ q: dt(), ch: "USS", ev: "conference vote", t: "Conference report adopted by the Senate: Yeas 58, Nays 41 (51 needed)." });
+    }
+  }
+  if (edge && role === "gov") {
+    // A wildfire: exDisaster is the model's own entry point and posts the decision the governor receives.
+    exDisaster(G.home, "Wildfire", 4);
+    // Backlog and a court setback, in the units the model writes: backlog in tenths of a case-month (a.bk),
+    // and a strike adds 1.5 to a.ov (courts.js). Both are measurements the roster must show, not new state.
+    const wf = agOf("S", "wel");
+    wf.stf = 38; wf.bk = 3.4; wf.ov = 2;
   }
   // Only a state with an open budget has a tally; the observer fixture has no request at all.
   if (G.ex.bud && G.ex.bud.req) bTally();
@@ -204,11 +228,14 @@ async function act(page, snap, dir, pick, before, after) {
 
   // ---------------------------------------------------------------- fixtures
   const states = {};
-  for (const role of ["pres", "gov", "obs"]) {
-    for (const cleared of [false, true]) {
-      const key = role + (cleared ? "-clear" : "");
+  const FIXTURES = [];
+  for (const role of ["pres", "gov", "obs"]) for (const cleared of [false, true]) FIXTURES.push({ key: role + (cleared ? "-clear" : ""), role, cleared, edge: false });
+  for (const role of ["pres", "gov"]) FIXTURES.push({ key: role + "-edge", role, cleared: false, edge: true });
+  {
+    for (const fx of FIXTURES) {
+      const { key, role, cleared, edge } = fx;
       await page.setViewportSize({ width: WIDTHS[0], height: SIZES[WIDTHS[0]] });
-      await page.evaluate(boot, { quarters: QUARTERS, role, cleared });
+      await page.evaluate(boot, { quarters: QUARTERS, role, cleared, edge });
       await settle();
       const snap = await page.evaluate(() => saveText());
       // The shipped screen, read first: this is the inventory every prototype is measured against.
@@ -251,7 +278,7 @@ async function act(page, snap, dir, pick, before, after) {
       return { same: before === saveText(), people: people === Object.keys(G.pool).length };
     }, st.snap);
     // The immutable baseline, captured beside L2 on the same President state and both resolutions.
-    if (st.role === "pres") {
+    if (key === "pres") {
       for (const w of WIDTHS) {
         await render(st.snap, "L");
         shots[key + "-L@" + w] = await shot(key + "-baseline-L", w);
@@ -323,6 +350,43 @@ async function act(page, snap, dir, pick, before, after) {
   await I("courts", ".xp-L2-links button", "()=>tab", "b=>({pass:tab==='Courts'&&tab!==b,tab})");
   await I("legislature", ".xp-L2-links button:last-of-type", "()=>tab", "b=>({pass:tab==='Legislature'&&tab!==b,tab})");
 
+  // ---------------------------------------------------------------- edge states, clicked
+  // A state-federal dispute has to end in a real case, a declared emergency in a real emergency, and a
+  // conference report has to be described as one. None of these is in the ordinary fixture.
+  const PE = states["pres-edge"].snap, GE = states["gov-edge"].snap;
+  const IE = async (id, snap, pick, before, after) => { interactions[id] = await act(page, snap, "L2", pick, before, after); };
+  await IE("disputeSue", PE, ".xp-L2-memo[data-sub='disp'] .xp-L2-opt",
+    "()=>({cases:G.ct.cs.filter(c=>c.lv==='F').length,open:openI().filter(i=>i.sub==='disp').length})",
+    "b=>{const cs=G.ct.cs.filter(c=>c.lv==='F'),now=cs.length;return{pass:now===b.cases+1&&openI().filter(i=>i.sub==='disp').length===b.open-1,cases:{before:b.cases,after:now},claim:cs[cs.length-1]&&cs[cs.length-1].claim,own:cs[cs.length-1]&&cs[cs.length-1].own}}");
+  await IE("emergencyDeclare", GE, ".xp-L2-memo[data-sub='dis'] .xp-L2-opt",
+    "()=>({em:!!emOn('S'),res:Math.round(G.S[G.home].res)})",
+    "b=>{const em=emOn('S');EXPROTO.render('L2');return{pass:!!em&&!b.em&&!!document.querySelector('.xp-L2-emergency'),kind:em?em.k:null,until:em?em.q1:null,reserve:{before:b.res,after:Math.round(G.S[G.home].res)}}}");
+  // The two measurements the shipped cabinet tile carries and the roster did not: the backlog and a court
+  // setback. The shipped screen is read in the same state so this is a parity claim, not a preference.
+  const roster = await page.evaluate(s => {
+    loadText(s); tab = "Executive"; render();
+    const production = /backlog/i.test(document.querySelector("main.view").textContent);
+    EXPROTO.render("L2");
+    const seats = [...document.querySelectorAll(".xp-L2-seat")];
+    return {
+      seats: seats.length,
+      withBacklog: seats.filter(x => +x.dataset.bk >= 6).length,
+      withSetbacks: seats.filter(x => +x.dataset.ov >= .5).length,
+      notes: [...document.querySelectorAll(".xp-L2-seatnote")].map(x => x.textContent),
+      production,
+    };
+  }, GE);
+  const conference = await page.evaluate(s => {
+    loadText(s); tab = "Executive"; render(); EXPROTO.render("L2");
+    return {
+      sheets: document.querySelectorAll(".xp-L2-sheet").length,
+      conference: document.querySelectorAll('.xp-L2-sheet[data-conf="1"]').length,
+      provenance: (document.querySelector(".xp-L2-provenance") || {}).textContent || "",
+      folios: [...document.querySelectorAll(".xp-L2-sheet .xp-L2-folio span:last-child")].map(x => x.textContent),
+    };
+  }, PE);
+  conference.pass = conference.conference === 1 && /conference/i.test(conference.provenance);
+
   // ---------------------------------------------------------------- role distinctness
   const roleChecks = {
     pres: structureBy.pres, gov: structureBy.gov, obs: structureBy["obs"],
@@ -371,6 +435,113 @@ async function act(page, snap, dir, pick, before, after) {
     });
   }
 
+  // ---------------------------------------------------------------- budget negotiations that happen by themselves
+  // The ordinary fixture forces a request through the leaders' price. This asks the harder question: does a
+  // negotiation ever arise from the simulation, and does the desk carry the Accept control when it does?
+  // Several seeds, because a cadence that only works on one seed is not a cadence.
+  // The player only ever presses the desk's own Submit and Accept controls: no forced request, no seeded
+  // demand. What happens after that is the chamber's answer, which is the negotiation.
+  const seeds = await page.evaluate((seedList) => seedList.map(sd => {
+    newGame({ st: "OH", pt: "D", sd, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, app: lkRand(sd, 2), bg: "teacher", pri: ["edu", "hlt"], start: "office" });
+    G.intro = 0; G.inbox = []; G.off = 2; syncSeat(); setExec("pres", G.me);
+    const outcomes = [];
+    let lastFy = null, submits = 0, talks = null, accepted = 0, inOffice = 0, firstLeft = null;
+    for (let i = 0; i < 40; i++) {
+      tick(1); G.en = null;
+      if (!exLv()) { if (!firstLeft) firstLeft = G.n.q; continue; }
+      inOffice++;
+      tab = "Executive"; render(); EXPROTO.render("L2");
+      const B = G.ex.bud;
+      if (B && B.st !== "done" && B.fy !== lastFy) {
+        lastFy = B.fy;
+        const el = document.querySelector("#xp-L2-budget [onclick^='bSubmit']");
+        if (el) {
+          el.click(); submits++; outcomes.push(G.ex.bud ? G.ex.bud.st : "none");
+          // Submit is a real handler and it re-renders the game page, which replaces the mounted desk. The
+          // desk has to be mounted again before anything can be read from it (this cost one false reject).
+          tab = "Executive"; render(); EXPROTO.render("L2");
+        }
+      }
+      if (G.ex.bud && G.ex.bud.st === "talks") {
+        if (!talks) talks = { quarter: G.n.q, demands: (G.ex.bud.dem || []).length, fy: G.ex.bud.fy, accept: !!document.querySelector("#xp-L2-budget [onclick^='bAccept']") };
+        for (let g = 0; g < 4 && G.ex.bud && G.ex.bud.st === "talks"; g++) {
+          tab = "Executive"; render(); EXPROTO.render("L2");
+          const a = document.querySelector("#xp-L2-budget [onclick^='bAccept']");
+          if (!a) break;
+          a.click(); accepted++;
+        }
+      }
+    }
+    return { seed: sd, submits, outcomes: [...new Set(outcomes)], talks, accepted, inOffice, firstLeft, final: G.ex.bud && G.ex.bud.st };
+  }), [11, 21, 31, 41, 51, 61]);
+
+  // ---------------------------------------------------------------- saves, authorization, a long run
+  // L2 adds no field to the saved game, so a save must reload byte-identically and render identically. If it
+  // did not, the desk would be adding state through the back door.
+  const saves = {};
+  for (const key of Object.keys(states)) {
+    if (states[key].role === "obs" && states[key].cleared) continue;
+    saves[key] = await page.evaluate(({ snap, dir }) => {
+      const loaded = loadText(snap), a = saveText(), again = loadText(a), b = saveText();
+      tab = "Executive"; render(); EXPROTO.render(dir);
+      const first = document.querySelector("main.view").innerHTML;
+      loadText(a); tab = "Executive"; render(); EXPROTO.render(dir);
+      const second = document.querySelector("main.view").innerHTML;
+      return { loaded: !!loaded && !!again, version: SAVE_VER, roundTrip: a === b, renderStable: first === second, bytes: a.length };
+    }, { snap: states[key].snap, dir: DIR[states[key].role] });
+  }
+  // The desk belongs to the office. Out of office L2 must hand over to the observer's dossier rather than draw
+  // a pen nobody holds, and the page must say why there is no pen.
+  const authorization = await page.evaluate(snap => {
+    loadText(snap); tab = "Executive"; render();
+    const mounted = EXPROTO.render("L2");
+    const handlers = [...document.querySelectorAll("main.view [onclick]")].map(e => (e.getAttribute("onclick") || "").trim());
+    const forbidden = ["inboxAct", "bSet", "bSubmit", "bAccept", "setAct", "xNom", "xNomAll", "xFire", "xOrder", "xRevoke"].filter(f => handlers.some(h => h.startsWith(f + "(")));
+    return {
+      mounted, refusedToDossier: document.querySelectorAll(".xp-LO").length === 1,
+      forbidden, standing: /not in the executive branch/i.test(document.querySelector("main.view").textContent),
+      bodyExp: document.body.getAttribute("data-exp"), handlers: handlers.length,
+    };
+  }, states.obs.snap);
+  // Twenty-four quarters of actual play with the desk drawn every quarter: the desk is a screen, not a
+  // one-off, and it must survive the model moving underneath it.
+  const longrun = await page.evaluate(snap => {
+    loadText(snap); tab = "Executive"; render(); EXPROTO.render("L2");
+    const faults = []; let renders = 0, inOffice = 0, outOfOffice = 0, leftAt = null;
+    for (let i = 0; i < 24; i++) {
+      tick(1); G.en = null; tab = "Executive"; render(); EXPROTO.render("L2"); renders++;
+      for (const l of ["F", "S"]) for (const a of ags(l)) {
+        if (!isFinite(a.perf) || a.perf < 0 || a.perf > 100) faults.push(l + "/" + a.id + " perf " + a.perf);
+        if (!isFinite(a.stf) || !isFinite(a.mor)) faults.push(l + "/" + a.id + " stf/mor");
+      }
+      // A career can end: losing the office at an election is the model working, and the desk must then hand
+      // over to the observer's dossier instead of drawing a pen the player no longer holds.
+      const board = !!document.querySelector(".xp-L2-board"), dossier = !!document.querySelector(".xp-LO");
+      if (exLv()) { inOffice++; if (!board) faults.push("no board in quarter " + G.n.q); }
+      else { outOfOffice++; if (!leftAt) leftAt = G.n.q; if (!dossier) faults.push("neither board nor dossier in quarter " + G.n.q); }
+    }
+    const a = saveText(); loadText(a); const b = saveText();
+    return { quarters: 24, renders, inOffice, outOfOffice, leftAt, faults: faults.slice(0, 6), roundTrip: a === b, quarter: G.n.q, orders: G.ex.ord.length, people: Object.keys(G.pool).length };
+  }, states.pres.snap);
+  // The career above ends at the first election, which is the model working. This second run puts the player
+  // back in the office each time an election removes them, only so the desk itself is drawn for a full 24
+  // quarters against a moving government. It says nothing about winning elections.
+  const deskRun = await page.evaluate(snap => {
+    loadText(snap); tab = "Executive"; render();
+    const faults = []; let renders = 0, reappointed = 0;
+    for (let i = 0; i < 24; i++) {
+      tick(1); G.en = null;
+      if (!exLv()) { G.off = 2; G.me.P = 1; syncSeat(); setExec("pres", G.me); reappointed++; }
+      tab = "Executive"; render(); EXPROTO.render("L2"); renders++;
+      if (!document.querySelector(".xp-L2-board")) faults.push("no board in quarter " + G.n.q);
+      const seats = [...document.querySelectorAll(".xp-L2-seatnote")].map(x => x.textContent);
+      if (!seats.length || seats.some(t => /NaN|undefined/.test(t))) faults.push("roster note unreadable in " + G.n.q + ": " + seats.slice(0, 2));
+      if (!document.querySelectorAll(".xp-L2-memo").length && !document.querySelector(".xp-L2-quiet")) faults.push("no decision or quiet state in " + G.n.q);
+    }
+    const a = saveText(); loadText(a); const b = saveText();
+    return { quarters: 24, renders, reappointed, faults: faults.slice(0, 6), roundTrip: a === b, quarter: G.n.q };
+  }, states.pres.snap);
+
   await browser.close();
 
   // ---------------------------------------------------------------- difference from immutable L
@@ -417,6 +588,22 @@ async function act(page, snap, dir, pick, before, after) {
     if (["titlesDiffer", "platesDiffer", "railDiffers", "observerNoExecutiveAction", "observerNoPaper", "observerStatesItsRole"].includes(k) && v !== true) rejects.push("roles are not distinct: " + k + " = " + JSON.stringify(v));
   }
   if (structureBy.obs.papers !== 0) rejects.push("observer renders parchment");
+  if (!conference.pass) rejects.push("a conference report is not described as one: " + JSON.stringify(conference.folios));
+  if (+roster.withBacklog < 1) rejects.push("roster shows no backlog in a state whose agency has one: " + JSON.stringify(roster));
+  if (+roster.withSetbacks < 1) rejects.push("roster shows no court setback in a state whose agency has one");
+  if (!roster.production) rejects.push("the shipped screen no longer shows backlog, so parity cannot be measured");
+  for (const [k, s] of Object.entries(saves)) {
+    if (!s.roundTrip) rejects.push(k + ": saveText is not stable across a load");
+    if (!s.renderStable) rejects.push(k + ": the same saved state rendered differently after a load");
+  }
+  if (authorization.forbidden.length) rejects.push("L2 offered an executive action out of office: " + authorization.forbidden.join(","));
+  if (!authorization.refusedToDossier) rejects.push("L2 did not hand over to the observer dossier out of office");
+  if (!authorization.standing) rejects.push("the page does not state that the player is not in the executive branch");
+  if (longrun.faults.length) rejects.push("long run: " + longrun.faults.join(" | "));
+  if (!longrun.roundTrip) rejects.push("long run: the save no longer round-trips after " + longrun.quarters + " quarters");
+  if (deskRun.faults.length) rejects.push("desk run: " + deskRun.faults.join(" | "));
+  if (!deskRun.roundTrip) rejects.push("desk run: the save no longer round-trips after " + deskRun.quarters + " quarters");
+  for (const s of seeds) if (s.talks && !s.talks.accept) rejects.push("seed " + s.seed + ": the budget is in talks but L2 offers no Accept control");
   if (errors.length) rejects.push("page errors: " + errors.slice(0, 3).join(" | "));
 
   const head = execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim();
@@ -437,6 +624,9 @@ async function act(page, snap, dir, pick, before, after) {
       productionA11y: v.productionA11y,
     }])),
     parity, interactions, purity, structure: structureBy, accessibility, reach, roles: distinct, differencesPercent: differences,
+    edges: { roster, conference },
+    budgetNegotiation: { seeds, seedsWithTalks: seeds.filter(s => s.talks).length },
+    saves, authorization, longrun, deskRun,
     shots: Object.fromEntries(Object.entries(shots).map(([k, f]) => [k, { file: rel(f), sha256: sha(fs.readFileSync(f)), bytes: fs.statSync(f).size }])),
     rejects,
   };
@@ -445,6 +635,7 @@ async function act(page, snap, dir, pick, before, after) {
     shots: Object.keys(shots), interactions: Object.fromEntries(Object.entries(interactions).map(([k, v]) => [k, v.pass])),
     parity: Object.fromEntries(Object.entries(parity).map(([k, v]) => [k, v.filter(x => x && x.id).filter(x => !x.ok).map(x => x.id)])),
     roles: distinct, purity, differencesPercent: differences, reach: Object.fromEntries(Object.entries(reach).map(([k, v]) => [k, v.failures ? v.failures.length : "n/a"])),
+    roster, conference, seeds, saves, authorization, longrun, deskRun,
     a11y: Object.fromEntries(Object.entries(accessibility).map(([k, v]) => [k, { unnamed: v.unnamed, low: v.lowContrastTotal, overflow: v.overflowX }])),
     rejects,
   }, null, 1));

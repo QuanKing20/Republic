@@ -34,6 +34,18 @@ reachable and hit-tested with 0 failures; 0 overflow; 0 WCAG AA text failures in
 5/5, 8/8, 0/0 documents; rendering read-only for all three roles; L→L2 pixel change 16.70% at 1440 and 2.29% at
 1920 (L's first viewport preserved).
 
+## Edge coverage (second pass)
+
+- Roster: `budget ±x% · N unresolved cases · court setbacks · staffing · morale`, from `a.bud/bk/ov/stf/mor`.
+- Conference report: folio + provenance line, decided by the bill's own `hist` (`conference vote`).
+- `L2` renders `LO` when `exLv()` is null (body wears `data-exp="LO"`).
+- Fixtures `pres-edge` (federal order + dispute decision + conference history) and `gov-edge` (exDisaster + an
+  understaffed agency with a setback), captured at both widths.
+- Probes: 6 seeds × 40 quarters of natural Submit→talks→Accept; save round-trip and render stability for 7 states;
+  authorization; 24-quarter career end and 24-quarter re-appointed desk run.
+- Trap: every shipped handler calls `render()`, which replaces the mounted desk. Re-mount `EXPROTO.render(dir)`
+  before reading anything from the page after a click.
+
 ## Open
 
 1. **Independent artistic acceptance: HOLD.** Freebuff 2 judges L. This lane does not self-certify it.

@@ -794,7 +794,7 @@
     if (!ordered.length) return `<p class="xp-L2-quiet">No department has brought a matter that needs a decision this quarter. What is in force below is doing the work.</p>`;
     return `<div class="xp-L2-stack">${ordered.map((row, k) => {
       const it = row.it, first = k === 0 && ordered.length > 1;
-      return `<article class="xp-L2-memo${first ? " is-first" : ""}" id="xp-L2-matter-${it.id}" data-matter="${it.id}">
+      return `<article class="xp-L2-memo${first ? " is-first" : ""}" id="xp-L2-matter-${it.id}" data-matter="${it.id}" data-sub="${esc(it.sub || "")}" data-due="${it.due}">
         <div class="xp-L2-folio"><span>Memorandum for the ${d.l === "F" ? "President" : "Governor"}</span><span>${l2Pad(k + 1)} of ${l2Pad(ordered.length)}</span></div>
         <header class="xp-L2-mhead"><h3>${esc(it.t)}</h3><p class="xp-L2-due">${first ? `<b class="xp-L2-flag">Priority</b>` : ""}${esc(l2Due(it))}</p></header>
         <div class="xp-L2-doc${it.why ? "" : " solo"}">
@@ -809,22 +809,44 @@
 
   // A bill on the desk is a paper with a pen: the shipped signature row (title, what it does, who carried
   // it, the override margin) plus the shipped Sign and Veto handlers.
+  // A bill that went through a conference committee reaches this desk as the compromise, and the desk has to
+  // say so: the version signed is not the version either chamber first passed. The history is the bill's own.
+  const l2Conference = b => !!(b.hist && b.hist.some(e => e.ev === "conference vote"));
   function l2Signature(d) {
     if (!d.mine) return `<p class="xp-L2-quiet">The signature belongs to whoever holds the office.</p>`;
     if (!d.bills.length) return `<p class="xp-L2-quiet">Nothing from the chamber is waiting for a signature.</p>`;
-    return `<div class="xp-L2-sheets">${d.bills.map(b => `<article class="xp-L2-sheet" data-bill="${b.id}">
-      <div class="xp-L2-folio"><span>For signature</span><span>${esc(qlab(G.n.q))}</span></div>${sigRowH(b)}</article>`).join("")}</div>`;
+    return `<div class="xp-L2-sheets">${d.bills.map(b => {
+      const conf = l2Conference(b);
+      return `<article class="xp-L2-sheet" data-bill="${b.id}" data-conf="${conf ? 1 : 0}">
+      <div class="xp-L2-folio"><span>For signature</span><span>${conf ? "Conference report" : esc(qlab(G.n.q))}</span></div>
+      ${conf ? `<p class="xp-L2-provenance">Both chambers passed different versions and settled this one in conference. Signing adopts the compromise; a veto returns it to the chambers.</p>` : ""}
+      ${sigRowH(b)}</article>`;
+    }).join("")}</div>`;
   }
 
   // The cabinet is a working roster, not a portrait wall: each seat names its department, its head, the
   // department's performance, and the two real doors out of it — the person's dossier and dismissal.
+  // The roster carries the measurements the shipped cabinet tile carries, because they are what a head of
+  // department is actually judged on: how far the budget has moved, how much work is stuck (the backlog is
+  // kept in tenths of a case-month, and 12 is the shipped cabinet's own unit), and whether a court has ruled
+  // against the department. Staffing and morale are the head's own instruments. Nothing here is derived from
+  // anything but the agency record, and no figure is shown when it is zero.
+  const l2Backlog = a => Math.round(a.bk * 12);
+  function l2SeatNote(a) {
+    const bits = [`budget ${a.bud >= 1 ? "+" : ""}${Math.round((a.bud - 1) * 100)}%`];
+    if (l2Backlog(a) >= 6) bits.push(`${l2Backlog(a)} unresolved cases`);
+    if (a.ov >= .5) bits.push(Math.round(a.ov) >= 1 ? `${Math.round(a.ov)} court setback${Math.round(a.ov) === 1 ? "" : "s"}` : "a court setback");
+    bits.push(`staffing ${Math.round(a.stf)}`, `morale ${Math.round(a.mor)}`);
+    return bits.join(" · ");
+  }
   function l2Cabinet(d) {
     return `<ul class="xp-L2-seats">${d.A.map(a => {
       const h = headOf(a), job = AGT[d.l][a.id];
-      return `<li class="xp-L2-seat">${h ? `<button type="button" class="xp-L2-face" onclick="openPro(${h.id})" aria-label="Open the profile of ${esc(h.nm)}, ${esc(job)}">${portrait(h, 40)}</button>` : `<span class="xp-L2-vac" aria-hidden="true">${esc(l2Code(a))}</span>`}
+      return `<li class="xp-L2-seat" data-bk="${l2Backlog(a)}" data-ov="${+(a.ov || 0).toFixed(1)}">${h ? `<button type="button" class="xp-L2-face" onclick="openPro(${h.id})" aria-label="Open the profile of ${esc(h.nm)}, ${esc(job)}">${portrait(h, 40)}</button>` : `<span class="xp-L2-vac" aria-hidden="true">${esc(l2Code(a))}</span>`}
         <span class="xp-L2-who"><b>${esc(l2Dept(d.l, a))}</b><small>${h ? esc(h.nm) + " · " + esc(job) : "Acting head only"}</small></span>
         <span class="xp-L2-perf sm ${perfClass(a.perf)}" aria-label="Department performance ${Math.round(a.perf)} out of 100"><b>${Math.round(a.perf)}</b><i aria-hidden="true" style="width:${cl(a.perf, 0, 100)}%"></i></span>
-        ${d.mine && h ? `<button type="button" class="xp-L2-small" onclick="xFire('${d.l}','${a.id}')" aria-label="Dismiss ${esc(h.nm)} as ${esc(job)}">Replace</button>` : ""}</li>`;
+        ${d.mine && h ? `<button type="button" class="xp-L2-small" onclick="xFire('${d.l}','${a.id}')" aria-label="Dismiss ${esc(h.nm)} as ${esc(job)}">Replace</button>` : ""}
+        <span class="xp-L2-seatnote">${esc(l2SeatNote(a))}</span></li>`;
     }).join("")}</ul>`;
   }
 
@@ -849,7 +871,12 @@
   }
 
   X.L2 = function () {
-    const l = (typeof exLv === "function" && exLv()) || "S", d = dataL2(l), gov = l === "S";
+    // The desk belongs to whoever holds the office. Rendering it for somebody else would offer a member of the
+    // legislature a pen that is not theirs (production's `vX` branches on exactly this), so it refuses and shows
+    // the observer's page instead of a disabled copy of the desk.
+    const held = typeof exLv === "function" ? exLv() : "S";
+    if (!held) return X.LO();
+    const l = held, d = dataL2(l), gov = l === "S";
     const band = scenePaintH(gov ? "governor-office" : "president-office", "xp-L2-plate");
     const ordered = d.decisions.map((it, i) => ({ it, i })).sort((a, b) => (a.it.due - b.it.due) || (a.i - b.i));
     const budget = d.mine ? (dark(budH()) || `<p class="xp-L2-note">No budget desk is open this quarter.</p>`)
@@ -973,7 +1000,9 @@
       if (!view || !X[dir]) return false;
       view.innerHTML = X[dir]();
       view.setAttribute("data-xproto", dir);
-      document.body.setAttribute("data-exp", dir);
+      // A direction may hand over to another one (L2 out of office hands over to the observer's dossier); the
+      // page must wear the stylesheet of what it actually drew, not of what was asked for.
+      document.body.setAttribute("data-exp", view.querySelector(".xp-LO") ? "LO" : dir);
       this.dir = dir;
       return true;
     },
