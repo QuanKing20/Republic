@@ -23,7 +23,7 @@ test("the preview is a setting that starts off and is loaded with the game", () 
   assert.match(menu, /Executive desk \(preview\)/, "Settings has no Executive desk row");
   assert.match(menu, /stSet\('ex2',/, "the row does not write the setting through stSet");
   const html = read("index.html");
-  for (const f of ["src/exdesk.css", "src/exdesk.js", "src/exview.js"]) assert.match(html, new RegExp(f.replace(/[.]/g, "\\.")), "index.html does not load " + f);
+  for (const f of ["src/exdesk.css", "src/exdesk.js", "src/exview.js"]) assert.ok(html.includes('"' + f + '"'), "index.html does not load " + f);
   const at = s => html.indexOf("src/" + s);
   assert.ok(at("exdesk.js") < at("exview.js") && at("exview.js") < at("main.js"), "the adapter must load after the desk and before the game starts");
 });
