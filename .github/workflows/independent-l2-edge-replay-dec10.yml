@@ -1,0 +1,52 @@
+name: independent-l2-edge-replay-dec10
+on:
+  push:
+    branches: [chatgpt/l2-edge-replay-dec10]
+    paths: ['.github/workflows/independent-l2-edge-replay-dec10.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8cb41169fa3bb423eb9b19ce9fc25141bdf724cd
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - name: Verify pinned candidate
+        run: |
+          test "$(git rev-parse HEAD)" = 8cb41169fa3bb423eb9b19ce9fc25141bdf724cd
+          mkdir -p independent-l2
+      - name: Focused regression suite
+        run: |
+          set -o pipefail
+          node --test "tests/art-director*.test.js" | tee independent-l2/static-before.txt
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright
+          npx playwright --version
+          npx playwright install --with-deps chromium
+      - name: Replay expanded parity and edge tests
+        run: |
+          set -o pipefail
+          node tools/qa/art-director/parity.js | tee independent-l2/parity.txt
+      - name: Replay opt-in integration tests
+        run: |
+          set -o pipefail
+          node tools/qa/art-director/integration.js | tee independent-l2/integration.txt
+      - name: Validate regenerated evidence
+        run: |
+          set -o pipefail
+          node -e 'const p=require("./QA/screenshots/art-executive-parity/evidence.json");const i=require("./QA/screenshots/art-executive-integration/evidence.json");console.log(JSON.stringify({parity:p.rejects,interactions:p.interactions,integration:i.verdict,gameplay:i.gameplay,save:i.save,rejects:i.rejects},null,2));if(p.rejects.length||Object.keys(p.interactions).length<18||Object.values(p.interactions).some(x=>!x.pass)||i.verdict.status!=="pass"||!i.gameplay.pass||!i.save.same||!i.save.people||!i.save.loaded||i.rejects.length)process.exitCode=1' | tee independent-l2/results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-l2-edge-evidence
+          path: |
+            independent-l2/
+            QA/screenshots/art-executive-parity/
+            QA/screenshots/art-executive-integration/
+          retention-days: 7
