@@ -1,3 +1,40 @@
+## Dec 10 EXECUTIVE L2 OPT-IN: the accepted desk shipped behind a setting (`freebuff/executive-l2-optin`)
+
+The accepted L2 Executive desk is now playable in the shipped game as a preview, on the current integrated-alpha
+revision (`f933a28c`). Nothing is default-on: the shipped Executive screen is what a player sees, and the switch
+returns to it in one frame.
+
+**How to use it.** Settings → Display → *Executive desk (preview)*. It persists in the browser like every other
+setting. Turn it off to go back to the current screen.
+
+**What was reconciled.** The L2 direction was accepted on the `8cb41169` line, whose Executive desk is the newer
+`vX` (masthead plates, cabinet wall, signature rows) — a screen the integrated game does not have. The preview
+therefore ports the direction, not the screen: `src/exdesk.js` draws its own page over the shipped render, and
+`src/govui.js` is untouched. Two L2-lineage helpers do not exist on this base: the signature row (`sigRowH`) is
+carried as `xpSigRow` with the same markup and the real Sign/Veto handlers, and the pen is the base's own
+`setAct`, which records the decision for the quarter to carry out.
+
+**The four critic refinements are in.** The desk index includes 04 · Appointments; the Governor's queue sits beside
+the first sheets from 1200 px; a short signature sheet no longer stretches to the taller one; queue titles wrap in
+full instead of ending in an ellipsis.
+
+**Measured, not asserted** (`node tools/qa/art-director/integration-optin.js`, exit 0, `rejects []`): default screen
+is production; enabling by a real click persists the setting and mounts the desk; President, Governor and the
+observer dossier at 1440×900 and 1920×1080 with 0 px overflow, 0 low-contrast text, 0 undefined handlers and 0
+boxless controls; budget, signature, decision, queue and courts controls all act on the model; focus and the
+column's scroll survive a re-render; tabs and quarters keep the mount; leaving office hands the tab to the dossier
+and taking office brings the desk back; the setting survives a reload and a save round-trips byte-identically
+(1,233,490 characters); the fallback restores the shipped screen and clears the preview's header offset. 13 captures
+in `QA/screenshots/art-executive-optin/` with `evidence.json` and `report.md`.
+
+**Checks:** `node --test tests/executive-optin.test.js` 11/11. The new modules are not added to `tests/harness.js`
+`ORDER`: they draw in a browser and the headless simulation harness has no DOM or `window`, so loading them there
+would test nothing and could throw.
+
+**Open:** preview covers the Executive tab only; one seed/state per role; the observer dossier describes the state
+administration; text over the scene plate is not contrast-sampled; independent acceptance of this integration
+remains Freebuff 2's, and nothing is merged.
+
 # Development log
 
 ## Dec 8 the 232 contrast review samples: SVG text and a collapsed card (`freebuff/svg-contrast-160`, from #160 head `5e23e13f`)

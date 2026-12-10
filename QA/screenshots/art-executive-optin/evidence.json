@@ -1,0 +1,478 @@
+{
+ "schema": "republic.art.executive-optin/1",
+ "at": "2026-12-10T20:15:27.903Z",
+ "screen": "Executive",
+ "candidate": "L2 (accepted at 8cb41169) behind a player setting",
+ "base": {
+  "branch": "chatgpt/integrated-alpha",
+  "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
+ },
+ "head": "f933a28c250175a2d8c5ee59f637806b294396a9",
+ "setting": {
+  "key": "ex2",
+  "storage": "rpsSet",
+  "default": 0,
+  "row": "Executive desk (preview)",
+  "path": "Settings → Display"
+ },
+ "source": {
+  "desk": {
+   "file": "src/exdesk.js",
+   "gitBlob": "e4b0fe162894fec101d0c2f2a45850ee066f2d99"
+  },
+  "styles": {
+   "file": "src/exdesk.css",
+   "gitBlob": "06aa049d2622b51822667c010cfaced7aef7976c"
+  },
+  "adapter": {
+   "file": "src/exview.js",
+   "gitBlob": "b7bf9543ce88b608a90467162716be4a033c4cdc"
+  },
+  "menu": {
+   "file": "src/menu.js",
+   "gitBlob": "c6d3e593468cb9654851b06f057fad6094f01d59"
+  },
+  "entry": {
+   "file": "index.html",
+   "gitBlob": "b10a7196155f1aa174295a8fac3fdc1836906faf"
+  },
+  "accepted": {
+   "file": "tools/qa/art-director/prototypes/executive.js",
+   "gitBlob": "422052582e583ac5d3438fdb16d599fe3c93e85e"
+  },
+  "acceptedStyles": {
+   "file": "tools/qa/art-director/prototypes/executive-l2.css",
+   "gitBlob": "2f2c64b77d876fe83cf6322efb190e71c7db080c"
+  }
+ },
+ "roles": {
+  "pres": {
+   "1440": {
+    "dir": "L2",
+    "board": true,
+    "observer": false,
+    "kicker": "THE PRESIDENT’S MORNING BRIEF",
+    "roleClass": "xp xp-L2 role-pres",
+    "overline": [
+     "01 · On the desk",
+     "02 · The pen",
+     "03 · The administration",
+     "04 · Appointments",
+     "05 · The money",
+     "06 · The pen",
+     "07 · The chamber"
+    ],
+    "deskLinks": [
+     "02",
+     "03",
+     "04",
+     "05",
+     "06"
+    ],
+    "jumpClamped": "none",
+    "railBesideDesk": true,
+    "sheetHeights": [
+     343,
+     173
+    ],
+    "sheetAlign": "start",
+    "overflowX": 0,
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 35,
+    "focusable": 45,
+    "hiddenControls": 0,
+    "blocks": 35,
+    "head": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Budget season: FY2028",
+     "Celeste Patel proposes a rule: Environmental-rev"
+    ],
+    "productionBlocks": 1,
+    "productionText": "The White HousePresident Dana WhitfieldYour orders, appointments, budget and crises.At you"
+   },
+   "1920": {
+    "dir": "L2",
+    "board": true,
+    "observer": false,
+    "kicker": "THE PRESIDENT’S MORNING BRIEF",
+    "roleClass": "xp xp-L2 role-pres",
+    "overline": [
+     "01 · On the desk",
+     "02 · The pen",
+     "03 · The administration",
+     "04 · Appointments",
+     "05 · The money",
+     "06 · The pen",
+     "07 · The chamber"
+    ],
+    "deskLinks": [
+     "02",
+     "03",
+     "04",
+     "05",
+     "06"
+    ],
+    "jumpClamped": "none",
+    "railBesideDesk": true,
+    "sheetHeights": [
+     343,
+     173
+    ],
+    "sheetAlign": "start",
+    "overflowX": 0,
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 35,
+    "focusable": 45,
+    "hiddenControls": 0,
+    "blocks": 35,
+    "head": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Budget season: FY2028",
+     "Celeste Patel proposes a rule: Environmental-rev"
+    ],
+    "productionBlocks": 1,
+    "productionText": "The White HousePresident Dana WhitfieldYour orders, appointments, budget and crises.At you"
+   }
+  },
+  "gov": {
+   "1440": {
+    "dir": "L2",
+    "board": true,
+    "observer": false,
+    "kicker": "THE GOVERNOR’S WORKING PAPERS · Ohio",
+    "roleClass": "xp xp-L2 role-gov",
+    "overline": [
+     "01 · On the desk",
+     "02 · The pen",
+     "03 · The administration",
+     "04 · Appointments",
+     "05 · The money",
+     "06 · The pen",
+     "07 · The chamber"
+    ],
+    "deskLinks": [
+     "02",
+     "03",
+     "04",
+     "05",
+     "06"
+    ],
+    "jumpClamped": "none",
+    "railBesideDesk": true,
+    "sheetHeights": [
+     230,
+     268
+    ],
+    "sheetAlign": "start",
+    "overflowX": 0,
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 48,
+    "focusable": 59,
+    "hiddenControls": 0,
+    "blocks": 38,
+    "head": [
+     "State of Ohio",
+     "Decisions on your desk",
+     "Budget season: FY2028",
+     "Investigation: price-fixing among regional landl"
+    ],
+    "productionBlocks": 1,
+    "productionText": "The Governor’s officeGovernor Dana WhitfieldYour orders, appointments, budget and crises.A"
+   },
+   "1920": {
+    "dir": "L2",
+    "board": true,
+    "observer": false,
+    "kicker": "THE GOVERNOR’S WORKING PAPERS · Ohio",
+    "roleClass": "xp xp-L2 role-gov",
+    "overline": [
+     "01 · On the desk",
+     "02 · The pen",
+     "03 · The administration",
+     "04 · Appointments",
+     "05 · The money",
+     "06 · The pen",
+     "07 · The chamber"
+    ],
+    "deskLinks": [
+     "02",
+     "03",
+     "04",
+     "05",
+     "06"
+    ],
+    "jumpClamped": "none",
+    "railBesideDesk": true,
+    "sheetHeights": [
+     341,
+     338
+    ],
+    "sheetAlign": "start",
+    "overflowX": 0,
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 48,
+    "focusable": 59,
+    "hiddenControls": 0,
+    "blocks": 38,
+    "head": [
+     "State of Ohio",
+     "Decisions on your desk",
+     "Budget season: FY2028",
+     "Investigation: price-fixing among regional landl"
+    ],
+    "productionBlocks": 1,
+    "productionText": "The Governor’s officeGovernor Dana WhitfieldYour orders, appointments, budget and crises.A"
+   }
+  },
+  "obs": {
+   "1440": {
+    "dir": "LO",
+    "board": false,
+    "observer": true,
+    "kicker": "",
+    "roleClass": "xp xp-LO",
+    "overline": [],
+    "deskLinks": [],
+    "jumpClamped": "",
+    "railBesideDesk": false,
+    "sheetHeights": [],
+    "sheetAlign": "",
+    "overflowX": 0,
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 9,
+    "focusable": 9,
+    "hiddenControls": 0,
+    "blocks": 5,
+    "head": [
+     "Governor Gus Carver",
+     "The cabinet",
+     "Orders in force",
+     "What the legislature can do"
+    ],
+    "productionBlocks": 1,
+    "productionText": "Executive branchThe executive branchWho runs the agencies, and how well.State of OhioGover"
+   },
+   "1920": {
+    "dir": "LO",
+    "board": false,
+    "observer": true,
+    "kicker": "",
+    "roleClass": "xp xp-LO",
+    "overline": [],
+    "deskLinks": [],
+    "jumpClamped": "",
+    "railBesideDesk": false,
+    "sheetHeights": [],
+    "sheetAlign": "",
+    "overflowX": 0,
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 9,
+    "focusable": 9,
+    "hiddenControls": 0,
+    "blocks": 5,
+    "head": [
+     "Governor Gus Carver",
+     "The cabinet",
+     "Orders in force",
+     "What the legislature can do"
+    ],
+    "productionBlocks": 1,
+    "productionText": "Executive branchThe executive branchWho runs the agencies, and how well.State of OhioGover"
+   }
+  }
+ },
+ "gates": {
+  "defaultOff": {
+   "production": true,
+   "dir": null,
+   "ex": "F"
+  },
+  "settingRow": {
+   "checked": "false",
+   "role": "switch"
+  },
+  "pointerEnable": {
+   "stored": 1,
+   "mounted": true,
+   "top": "102px"
+  },
+  "focus": {
+   "ok": true,
+   "scroll": 260,
+   "wanted": 260
+  },
+  "navigation": {
+   "away": {
+    "board": false,
+    "dir": null
+   },
+   "back": {
+    "board": true,
+    "dir": "L2"
+   }
+  },
+  "quarter": {
+   "before": "Q1 2028",
+   "after": "Q2 2028",
+   "beforeSlots": 4,
+   "q": 5,
+   "board": true
+  },
+  "transition": {
+   "asPresident": true,
+   "out": {
+    "board": false,
+    "observer": true
+   },
+   "back": {
+    "board": true
+   }
+  },
+  "persistence": {
+   "st": 1,
+   "stored": 1,
+   "recovered": {
+    "ok": true,
+    "board": true,
+    "round": true
+   },
+   "savedBytes": 1233490
+  },
+  "fallback": {
+   "off": {
+    "board": false,
+    "dir": null,
+    "production": true,
+    "top": ""
+   },
+   "back": {
+    "board": true
+   },
+   "state": {
+    "enabled": true,
+    "installed": true,
+    "mounts": 2,
+    "refusals": 0,
+    "errors": 0,
+    "focusRestored": 0,
+    "scrollRestored": 0,
+    "dir": "L2",
+    "mounted": true,
+    "observer": false,
+    "top": "102px"
+   }
+  }
+ },
+ "interactions": {
+  "budgetStep": {
+   "ok": true,
+   "remounted": true
+  },
+  "signature": {
+   "ok": true,
+   "id": 6,
+   "recorded": 1,
+   "state": "exec"
+  },
+  "decision": {
+   "ok": true
+  },
+  "queueJump": {
+   "ok": true,
+   "target": "#xp-L2-matter-7",
+   "board": true
+  },
+  "courtsLink": {
+   "ok": true
+  }
+ },
+ "shots": {
+  "production-pres@1440": {
+   "file": "QA/screenshots/art-executive-optin/production-pres@1440.png",
+   "sha256": "35104370693b54c4fc7387c69a3ae6114ebe2cdfb9e9d40e88afefd1e4ce67c8",
+   "bytes": 564599
+  },
+  "pres@1440": {
+   "file": "QA/screenshots/art-executive-optin/pres@1440.png",
+   "sha256": "0f17698e09054ce06340754e3217533f44b83f6a12d85e1e3d7ce119d06a609f",
+   "bytes": 361138
+  },
+  "production-pres@1920": {
+   "file": "QA/screenshots/art-executive-optin/production-pres@1920.png",
+   "sha256": "bd40798ee7877c1ff26ebd7e68517de13b74d16c5682c0b652904cb0731fcca6",
+   "bytes": 722636
+  },
+  "pres@1920": {
+   "file": "QA/screenshots/art-executive-optin/pres@1920.png",
+   "sha256": "847093b44403dac28babafc31290d7daa5e2bcf25a6577c1c402453f90134685",
+   "bytes": 442103
+  },
+  "production-gov@1440": {
+   "file": "QA/screenshots/art-executive-optin/production-gov@1440.png",
+   "sha256": "77654fc483468dfef6ec840e8202942970b0663b6e0a89b9239e7d30f899f1d9",
+   "bytes": 516774
+  },
+  "gov@1440": {
+   "file": "QA/screenshots/art-executive-optin/gov@1440.png",
+   "sha256": "0c700e1e50564c1fd24402ba33d1fc76b009122a15dffcd8ff4c093aeb917050",
+   "bytes": 339854
+  },
+  "production-gov@1920": {
+   "file": "QA/screenshots/art-executive-optin/production-gov@1920.png",
+   "sha256": "875740f8b7386ec7022e8bdc1054d0a3ed7f111921be28fc0192c3f5b451bdc2",
+   "bytes": 649477
+  },
+  "gov@1920": {
+   "file": "QA/screenshots/art-executive-optin/gov@1920.png",
+   "sha256": "b1d803e301a67447db35629c366a353fc9c2381f205222f67bf78eb3670f26c8",
+   "bytes": 436123
+  },
+  "gov@1920-signature": {
+   "file": "QA/screenshots/art-executive-optin/gov@1920-signature.png",
+   "sha256": "943e533344be38de642bad953e943414bd9a552f96431dc03dcf13eb640e93ed",
+   "bytes": 276807
+  },
+  "production-obs@1440": {
+   "file": "QA/screenshots/art-executive-optin/production-obs@1440.png",
+   "sha256": "f6498247a0b7847493bd5dbacf01f4bdebbe0c2addc324e6334951c24010f004",
+   "bytes": 544442
+  },
+  "obs@1440": {
+   "file": "QA/screenshots/art-executive-optin/obs@1440.png",
+   "sha256": "5ae6dbd1f7899f7fd60886f67ffe22bfd42965a1c1478bfcfab7b320a2d66d35",
+   "bytes": 240695
+  },
+  "production-obs@1920": {
+   "file": "QA/screenshots/art-executive-optin/production-obs@1920.png",
+   "sha256": "be259499ffcfa97561705a23f272958cc55335f7e55f414e327bb712579d3d5a",
+   "bytes": 668882
+  },
+  "obs@1920": {
+   "file": "QA/screenshots/art-executive-optin/obs@1920.png",
+   "sha256": "5f773417fbf1a3c9d5a6a06f44496e4f2f7f52fae289ca7b20d8d6df1125f30d",
+   "bytes": 246304
+  }
+ },
+ "errors": [],
+ "rejects": []
+}

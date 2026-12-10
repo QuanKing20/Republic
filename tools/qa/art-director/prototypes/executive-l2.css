@@ -1,0 +1,280 @@
+/* =====================================================================================
+   L2 — the desk at night, at production parity. L's materials and composition are kept:
+   a dark walnut board, engraved instruments, brass rules, parchment only where the page
+   is a document. What is added is the work the shipped Executive desk can already do, and
+   a different composition for a Governor (two-sheet spread over a register band) so the
+   two roles are not the same screen twice. LO is the read-only dossier a legislator sees
+   when the office is somebody else's: no parchment, no pen, no executive action.
+   Scoped to the prototype's own direction flags.
+   ===================================================================================== */
+body[data-exp="L2"],body[data-exp="LO"]{background:#080706}
+
+/* ---------- shared shell ---------- */
+.xp.xp-L2{padding:0;max-width:1240px;margin:0 auto;color:#ece3d2;font-family:var(--sans)}
+.xp-L2-mat{padding:10px;border:1px solid #322b21;border-radius:3px;background:linear-gradient(155deg,#1c1813,#0a0907 68%);box-shadow:inset 0 1px #ffffff0a,0 18px 44px #0009}
+.xp-L2-board{background:#12100c;border:1px solid #3b3327;box-shadow:inset 0 1px #ffffff0f,0 10px 26px #0006;overflow:visible}
+.xp-L2-board *{box-sizing:border-box}
+.xp-L2-band{position:relative;height:134px;overflow:hidden;border-bottom:2px solid #8a6a1f;background-color:#0b1015;background-image:radial-gradient(120% 140% at 78% 10%,#2a3947,#0c1219 62%)}
+.xp-L2-band img.xp-L2-plate{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 46%;opacity:.55;filter:saturate(.85) contrast(1.05)}
+.xp-L2-band:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,13,.96) 0%,rgba(6,9,13,.78) 30%,rgba(6,9,13,.12) 62%,rgba(6,9,13,.5))}
+.xp-L2-plate-t{position:absolute;left:26px;bottom:16px;z-index:1;color:#f3ead6;text-shadow:0 1px 8px #000a}
+.xp-L2-plate-t small{display:block;font:700 9.5px/1.4 var(--sans);letter-spacing:.24em;color:#e2c07a}
+.xp-L2-plate-t span{display:block;margin-top:4px;font:500 11.5px/1.4 var(--sans);letter-spacing:.05em;color:#d3dce6}
+.xp-L2-slots{position:absolute;right:24px;bottom:14px;z-index:1;text-align:right;color:#f3ead6;padding:5px 10px 4px;border:1px solid #c9a24e66;background:#080b0ecc;box-shadow:inset 0 0 0 1px #ffffff0a}
+.xp-L2-slots b{display:block;font:600 19px/1 var(--serif);font-variant-numeric:tabular-nums;color:#f0d9a4}
+.xp-L2-slots small{display:block;margin-top:2px;font:600 8.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#c4b9a4}
+
+/* masthead */
+.xp-L2-mast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:26px;padding:21px 26px 18px;border-bottom:1px solid #3b3327}
+.xp-L2-titles{min-width:0}
+.xp-L2-kicker{margin:0 0 5px;font:600 10px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#c9a45c}
+.xp-L2-mast h2{margin:0;font:600 clamp(30px,3vw,40px)/1.06 var(--serif);letter-spacing:-.01em;color:#f5ecdb;overflow-wrap:anywhere}
+.xp-L2-byline{margin:8px 0 0;font:500 13.5px/1.5 var(--sans);color:#b7ab97}
+.xp-L2-byline b{font-weight:700;color:#f0e7d6}
+.xp-L2-figures{display:grid;grid-template-columns:repeat(5,auto);margin:0}
+.xp-L2-figures>div{min-width:70px;padding:0 11px;border-left:1px solid #3b3327}
+.xp-L2-figures>div:first-child{border-left:0;padding-left:0}
+.xp-L2-figures>div:last-child{padding-right:0}
+.xp-L2-figures dt{font:600 9px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#a99c86}
+.xp-L2-figures dd{margin:2px 0 0;font:600 24px/1.1 var(--serif);font-variant-numeric:tabular-nums;color:#f3ead9}
+.xp-L2-figures dd span{font-size:13px;color:#a99c86}
+
+/* body: working desk plus sticky register */
+.xp-L2-body{display:grid;grid-template-columns:minmax(0,1fr) 336px;align-items:start}
+.xp-L2-desk{min-width:0;padding:22px 26px 30px}
+/* The register pins below whatever header the running game actually has; 102px is only the fallback. */
+.xp-L2-rail{position:sticky;top:var(--exl2-top,102px);align-self:start;max-height:calc(100vh - var(--exl2-top,102px) - 86px);overflow:auto;overscroll-behavior:contain;min-width:0;padding:18px 20px 20px;border-left:1px solid #3b3327;background-color:#0e0c09;background-image:linear-gradient(180deg,#16130e,#0e0c09 55%)}
+.xp-L2-rail::-webkit-scrollbar{width:6px}
+.xp-L2-rail::-webkit-scrollbar-thumb{background:#3b3327;border-radius:3px}
+.xp-L2-deskhead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid #3b3327}
+.xp-L2-deskhead h3{margin:2px 0 0;font:600 22px/1.2 var(--serif);color:#f2e8d6}
+.xp-L2-deskhead p{margin:0 0 2px;font:600 10px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#a99c86;text-align:right}
+.xp-L2-overline{display:block;font:600 9px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#c9a45c}
+
+/* decisions: the only parchment on the page */
+.xp-L2-stack{display:grid;gap:14px}
+.xp-L2-memo{position:relative;scroll-margin-top:8px;padding:15px 20px 16px;color:#241d13;background-color:#f0e6d2;background-image:linear-gradient(180deg,#f3ead8,#ece1cc);border:1px solid #b7a57f;border-left:3px solid #c9b48a;box-shadow:0 2px 0 #0000004d,0 8px 18px #0007}
+.xp-L2-memo.is-first{border-left-color:#8a3f2c}
+.xp-L2-folio{display:flex;justify-content:space-between;gap:14px;padding-bottom:6px;margin-bottom:9px;border-bottom:1px dotted #c8b997;font:700 8.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#6b5834}
+.xp-L2-mhead{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.xp-L2-mhead h3{margin:0;font:600 20px/1.24 var(--serif);color:#1c160c;overflow-wrap:anywhere;min-width:0}
+.xp-L2-due{flex:none;margin:0;font:600 9px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#7a5f1f;white-space:nowrap}
+.xp-L2-flag{display:inline-block;margin-right:7px;padding:2px 5px;background:#8a3f2c;color:#f8eedd;font:700 8px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.xp-L2-doc{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:20px;align-items:start;margin-top:7px}
+.xp-L2-doc.solo{grid-template-columns:minmax(0,1fr)}
+.xp-L2-briefcol{min-width:0}
+.xp-L2-copy{margin:0;font:400 14px/1.62 var(--serif);color:#2b2418;overflow-wrap:anywhere}
+.xp-L2-why{margin:0;padding:7px 10px 8px;border-left:2px solid #a8843f;background:#e7dcc4;font:400 13px/1.58 var(--serif);color:#3f3626;overflow-wrap:anywhere}
+.xp-L2-why span{display:block;margin-bottom:3px;font:700 8.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6b4d19}
+.xp-L2-choice{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:11px;border-top:1px dotted #c8b997}
+body[data-exp="L2"] .xp-L2 .xp-L2-opt{min-height:40px;padding:9px 13px;border:1px solid #7d6531;border-radius:1px;background:#fbf6e8;color:#2a2114;font:600 13px/1.3 var(--sans);letter-spacing:.02em;text-align:left;box-shadow:none;transition:background .12s,color .12s,border-color .12s}
+body[data-exp="L2"] .xp-L2 .xp-L2-opt:hover{background:#241c10;color:#f6eeda;border-color:#241c10;filter:none}
+body[data-exp="L2"] .xp-L2 .xp-L2-opt:focus-visible{outline:2px solid #6b4f10;outline-offset:2px}
+.xp-L2-quiet{margin:2px 0 0;font:italic 15px/1.6 var(--serif);color:#c4b8a4}
+
+/* the pen: a bill is a document, so it is a paper too, with the shipped signature row */
+.xp-L2-block{margin-top:22px}
+.xp-L2-sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid #3b3327}
+.xp-L2-sechead h3{margin:2px 0 0;font:600 19px/1.2 var(--serif);color:#f2e8d6}
+.xp-L2-count{font:600 22px/1 var(--serif);color:#e2c07a;font-variant-numeric:tabular-nums}
+.xp-L2-sheets{display:grid;gap:12px}
+.xp-L2-sheet{padding:14px 18px 15px;color:#241d13;background-color:#f0e6d2;background-image:linear-gradient(180deg,#f3ead8,#ece1cc);border:1px solid #b7a57f;border-left:3px solid #a08a5c;box-shadow:0 2px 0 #0000004d,0 8px 16px #0006}
+.xp-L2-sheet .sig-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,232px);gap:18px;align-items:start}
+.xp-L2-sheet .sig-actions{margin-top:10px;padding-top:9px;border-top:1px dotted #c8b997}
+/* The shipped signature row is written for the game's dark report surface and sets its own light inks
+   (`view[data-screen=Executive] .sig-title b`). On parchment those inks are invisible, so the paper
+   re-inks the whole row at a specificity that beats the shipped rule, then restores the muted tones. */
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet,
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet *{color:#2b2418}
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet small,
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet .m,
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet .pk{color:#6b5834}
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet .sig-title b{font:600 18px/1.28 var(--serif);color:#1c160c}
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet button{min-height:38px;padding:8px 12px;border:1px solid #7d6531;border-radius:1px;background:#fbf6e8;color:#2a2114;font:600 12.5px/1.3 var(--sans);box-shadow:none}
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet button:hover{background:#241c10;color:#f6eeda;border-color:#241c10}
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet button:focus-visible{outline:2px solid #6b4f10;outline-offset:2px}
+
+/* instruments: dark engraved panels. Shared production desks (budget, program, orders, oversight)
+   were written for the game's own dark surface and keep it here. */
+.xp-L2-instruments{display:grid;gap:16px;margin-top:22px}
+.xp-L2-panel{border:1px solid #332c22;background:#0e0c09;padding:14px 16px 15px;box-shadow:inset 0 1px #ffffff0a}
+.xp-L2-phead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid #3b3327}
+.xp-L2-phead h3{margin:2px 0 0;font:600 18px/1.2 var(--serif);color:#f2e8d6}
+.xp-L2-phead h3 small{font:600 11px/1 var(--sans);color:#a99c86;letter-spacing:.04em}
+.xp-L2-stamp{flex:none;padding:3px 7px;border:1px solid #8a6a1f;border-radius:1px;font:700 9px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#e2c07a;background:#1b150c;transform:rotate(-1.5deg)}
+.xp-L2-meta{flex:none;font:600 9px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#a99c86}
+.xp-L2-note{margin:8px 0 0;font:400 12.5px/1.55 var(--sans);color:#b7ab97}
+/* a compromise that came out of conference is not the version either chamber first passed */
+.xp-L2-provenance{margin:0 0 10px;padding:7px 0 7px 10px;border-left:2px solid #8a6a1f;font:400 12px/1.5 var(--sans);color:#58410f}
+body[data-exp="L2"] .xp-L2 .xp-L2-sheet .xp-L2-provenance{color:#58410f}
+.xp-L2-note:first-child{margin-top:0}
+
+/* the cabinet roster */
+.xp-L2-seats{list-style:none;margin:0;padding:0}
+.xp-L2-seat{display:grid;grid-template-columns:42px minmax(0,1fr) 46px auto;grid-template-rows:auto auto;column-gap:9px;row-gap:2px;align-items:center;padding:7px 0;border-bottom:1px dotted #29241b}
+.xp-L2-seat:last-child{border-bottom:0}
+
+/* the measurements the department is judged on, under the name rather than in a second wall of numbers */
+.xp-L2-seatnote{grid-column:2/-1;grid-row:2;min-width:0;font:400 10.5px/1.4 var(--sans);color:#a2937c;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-exp="L2"] .xp-L2 .xp-L2-face{display:block;width:40px;height:48px;min-height:0;padding:0;border:1px solid #5c4c30;border-radius:0;background:#e7ddc7;overflow:hidden;box-shadow:none;cursor:pointer;line-height:0}
+body[data-exp="L2"] .xp-L2 .xp-L2-face:hover{border-color:#c9a45c;filter:none}
+body[data-exp="L2"] .xp-L2 .xp-L2-face:focus-visible{outline:2px solid #e2c07a;outline-offset:2px}
+.xp-L2-face img,.xp-L2-face svg,.xp-L2-face canvas,.xp-L2-face div{display:block;width:40px!important;height:48px!important;object-fit:cover;border-radius:0!important}
+.xp-L2-vac{display:grid;place-items:center;width:40px;height:48px;border:1px dashed #5c4c30;background:#17130e;color:#c9a45c;font:700 8.5px/1 var(--sans);letter-spacing:.06em}
+.xp-L2-who{min-width:0}
+.xp-L2-who b{display:block;font:600 12.5px/1.3 var(--sans);color:#ece3d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp-L2-who small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px;font:400 10.5px/1.3 var(--sans);color:#a99c86}
+.xp-L2-perf{display:inline-grid;justify-items:end;gap:3px;min-width:34px;text-align:right}
+.xp-L2-perf b{font:600 14px/1.1 var(--serif);font-variant-numeric:tabular-nums;color:#f0e6d3}
+.xp-L2-perf i{display:block;width:30px;height:3px;background:#4f7a55}
+.xp-L2-perf.mid i{background:#c9a45c}
+.xp-L2-perf.bad i{background:#b05b4f}
+.xp-L2-perf.sm b{font:600 16px/1.1 var(--serif)}
+.xp-L2-perf.sm i{width:24px}
+body[data-exp="L2"] .xp-L2 .xp-L2-small{min-height:30px;padding:5px 9px;border:1px solid #5e4d2d;border-radius:1px;background:#17140f;color:#e8d9b6;font:600 11px/1.3 var(--sans);letter-spacing:.02em;box-shadow:none}
+body[data-exp="L2"] .xp-L2 .xp-L2-small:hover{background:#c9a45c;color:#1b160d;border-color:#c9a45c;filter:none}
+body[data-exp="L2"] .xp-L2 .xp-L2-small:focus-visible{outline:2px solid #e2c07a;outline-offset:2px}
+
+/* order desk: authority is the instrument, the one-slot sign control is the action */
+.xp-L2-ordgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.xp-L2-ord{border:1px solid #2e281f;background:#12100b;padding:10px 11px 11px}
+.xp-L2-ord h4{margin:0 0 6px;font:600 13px/1.35 var(--sans);color:#ece3d2}
+.xp-L2-surge{grid-column:1/-1}
+.xp-L2-field{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.xp-L2-field span{font:700 8.5px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#a99c86}
+.xp-L2-field select{flex:1;min-width:0;background:#0d0b08;color:#ece3d2;border:1px solid #4a3f2c;border-radius:1px;padding:4px 6px;font:600 12px/1.3 var(--sans)}
+.xp-L2-auth{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;margin-bottom:4px}
+.xp-L2-auth i{height:4px;background:#4f7a55;display:block}
+.xp-L2-auth.mid i{background:#c9a45c}
+.xp-L2-auth.bad i{background:#b05b4f}
+.xp-L2-auth b{font:600 13px/1 var(--serif);color:#f0e6d3;font-variant-numeric:tabular-nums}
+.xp-L2-auth small{grid-column:1/-1;font:600 8px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#a99c86}
+.xp-L2-ord .xp-L2-note{margin:5px 0 8px;font-size:11.5px;color:#a99c86}
+
+/* production desks inside a panel: same model, no second card frame */
+.xp-L2 .prod-dark{background:#0c0a07;color:#e6dcc9;border:0;padding:0}
+.xp-L2 .prod-dark .c{background:transparent;border:0;box-shadow:none;padding:0;margin:0}
+.xp-L2 .prod-dark .c>h3,.xp-L2 .prod-dark .c>h4{font:600 14px/1.3 var(--serif);color:#f0e6d3;margin:0 0 6px}
+.xp-L2 .prod-dark .m{color:#a99c86}
+.xp-L2 .prod-dark .n{border-top:1px dotted #29241b;padding:7px 0}
+.xp-L2 .prod-dark .stp{margin:4px 0}
+.xp-L2 .prod-dark .stp b{color:#f0e6d3;min-width:44px;text-align:center}
+.xp-L2 .prod-dark .au{background:#241e16;height:5px}
+.xp-L2 .prod-dark .au i{height:5px}
+.xp-L2 .prod-dark .brf{background:#17130e;border:1px solid #332c22;color:#c9bda7;padding:8px 10px;font-size:12px}
+.xp-L2 .prod-dark .vt{gap:8px}
+.xp-L2 .prod-dark .cand{gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dotted #29241b}
+.xp-L2 .prod-dark .cand b{color:#f0e6d3}
+.xp-L2 .prod-dark .pill.good{background:#1e3324;color:#a9d8b3}
+.xp-L2 .prod-dark .pill.bad{background:#3a1f1b;color:#e8b3aa}
+
+/* the register */
+.xp-L2-rubric{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #3b3327;font:700 9.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#c9a45c}
+.xp-L2-rubric small{margin-left:auto;font:600 10px/1.4 var(--sans);letter-spacing:.02em;text-transform:none;color:#a99c86}
+.xp-L2-jumpwrap{margin-bottom:18px}
+.xp-L2-jumps{list-style:none;margin:0;padding:0}
+.xp-L2-jump{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:6px 2px;border-bottom:1px dotted #29241b;text-decoration:none;color:#ece3d2}
+.xp-L2-jump:hover{background:#1b1610}
+.xp-L2-jump:focus-visible{outline:2px solid #e2c07a;outline-offset:1px}
+.xp-L2-jump span{font:600 11px/1 var(--serif);color:#c9a45c}
+/* A queue entry is a decision's name, so it gets two lines before it clamps and the full name in its label;
+   8.5px uppercase was a caption, not a title, and it cut real names ("Washington's order: Federal ho…"). */
+.xp-L2-jump b{min-width:0;font:600 12.5px/1.35 var(--sans);color:#ece3d2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.xp-L2-jump small{font:600 10px/1.35 var(--sans);letter-spacing:.02em;text-transform:none;color:#a99c86;white-space:nowrap}
+.xp-L2-jump:hover b,.xp-L2-jump:focus-visible b{color:#fff6e2}
+.xp-L2-record dl{margin:0}
+.xp-L2-rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dotted #29241b}
+.xp-L2-rec:first-child{border-top:0}
+.xp-L2-rec dt{font:700 8.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#a99c86}
+.xp-L2-rec dd{margin:0;text-align:right;min-width:0}
+.xp-L2-rec dd b{font:600 15px/1.2 var(--serif);font-variant-numeric:tabular-nums;color:#f0e6d3}
+.xp-L2-rec dd small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:188px;margin-top:1px;font:400 10.5px/1.3 var(--sans);color:#a99c86}
+.xp-L2-desknav{margin-bottom:18px}
+.xp-L2.role-gov .xp-L2-desknav{margin-bottom:0}
+.xp-L2-links{margin-top:18px;display:grid;gap:6px}
+.xp-L2-foot{margin:16px 0 0;padding-top:9px;border-top:1px solid #3b3327;display:grid;gap:3px;font:700 8.5px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#a99c86}
+.xp-L2-emergency{border-left:3px solid #8a3f2c}
+
+/* ---------- the Governor: a two-sheet spread over a register band, not the President's column ---------- */
+.xp-L2.role-gov{max-width:1320px}
+.xp-L2.role-gov .xp-L2-body{grid-template-columns:minmax(0,1fr)}
+.xp-L2.role-gov .xp-L2-desk{padding:20px 26px 22px}
+.xp-L2.role-gov .xp-L2-rail{position:static;max-height:none;overflow:visible;border-left:0;border-top:1px solid #3b3327;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:16px 26px 18px;background-color:#0b0906}
+.xp-L2.role-gov .xp-L2-foot{margin:0;border-top:0;padding-top:0;align-self:start}
+.xp-L2.role-gov .xp-L2-jumpwrap{margin-bottom:0}
+@media(min-width:1560px){
+  .xp-L2.role-gov .xp-L2-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xp-L2.role-gov .xp-L2-stack .xp-L2-memo.is-first{grid-row:span 2}
+  .xp-L2.role-gov .xp-L2-sheets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xp-L2.role-gov .xp-L2-sheet .sig-row{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- the observer: a slate dossier, no paper, no pen ---------- */
+.xp.xp-LO{padding:0;max-width:1000px;margin:0 auto;color:#dfe5e8;font-family:var(--sans)}
+.xp-LO-folio{background:#161a1c;border:1px solid #2f383d;box-shadow:inset 0 1px #ffffff0a,0 14px 34px #0008}
+.xp-LO-folio *{box-sizing:border-box}
+.xp-LO-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:24px;align-items:start;padding:22px 26px 18px;border-bottom:1px solid #2f383d;background:linear-gradient(160deg,#1c2225,#121618 70%)}
+.xp-LO-ident{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.xp-LO-portrait{display:block;width:92px;height:110px;overflow:hidden;border:1px solid #6a5a35;background:#0f1214}
+.xp-LO-portrait img,.xp-LO-portrait svg,.xp-LO-portrait canvas,.xp-LO-portrait div{display:block;width:92px!important;height:110px!important;object-fit:cover;border-radius:0!important}
+.xp-LO-kicker{margin:0 0 5px;font:600 9.5px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#c9b06a}
+.xp-LO-head h2{margin:0;font:600 clamp(26px,3vw,34px)/1.08 var(--serif);color:#f1f4f5}
+.xp-LO-head p{margin:7px 0 0;font:500 13px/1.5 var(--sans);color:#b3bdc2}
+.xp-LO-standing{margin:0;padding:10px 12px;border-left:2px solid #6a5a35;background:#11171a;font:400 12.5px/1.55 var(--serif);color:#c9d3d7}
+.xp-LO-figures{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:14px 26px;border-bottom:1px solid #2f383d;background:#121719}
+.xp-LO-figures>div{padding:0 12px;border-left:1px solid #2f383d}
+.xp-LO-figures>div:first-child{border-left:0;padding-left:0}
+.xp-LO-figures dt{font:600 8.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#93a0a6}
+.xp-LO-figures dd{margin:2px 0 0;font:600 23px/1.1 var(--serif);font-variant-numeric:tabular-nums;color:#eef2f3}
+.xp-LO-figures dd span{font-size:12px;color:#93a0a6}
+.xp-LO-block{padding:18px 26px;border-bottom:1px solid #2f383d}
+.xp-LO-block h3{margin:0 0 10px;font:700 9.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#c9b06a}
+.xp-LO-seats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 22px}
+.xp-LO-seat{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:1px 10px;align-items:center;padding:8px 0;border-top:1px dotted #2f383d}
+.xp-LO-seat:nth-child(-n+2){border-top:0}
+.xp-LO-seat .xp-LO-face{grid-row:span 2;width:54px;height:64px;min-height:0;padding:0;border:1px solid #4d5a60;background:#e7ddc7;overflow:hidden;line-height:0;box-shadow:none;cursor:pointer}
+.xp-LO-seat .xp-LO-face:hover{border-color:#c9b06a;filter:none}
+.xp-LO-seat .xp-LO-face:focus-visible{outline:2px solid #c9b06a;outline-offset:2px}
+.xp-LO-face img,.xp-LO-face svg,.xp-LO-face canvas,.xp-LO-face div{display:block;width:54px!important;height:64px!important;object-fit:cover;border-radius:0!important}
+.xp-LO-vac{grid-row:span 2;display:grid;place-items:center;width:54px;height:64px;border:1px dashed #4d5a60;color:#c9b06a;font:700 9px/1 var(--sans);letter-spacing:.06em}
+.xp-LO-seat b{font:600 12.5px/1.3 var(--sans);color:#eef2f3}
+.xp-LO-seat small{grid-column:2;font:400 10.5px/1.3 var(--sans);color:#93a0a6}
+.xp-LO-perf{grid-row:1;grid-column:3;font:600 14px/1 var(--serif);color:#c9b06a;font-variant-numeric:tabular-nums}
+.xp-LO-perf.mid{color:#c9b06a}
+.xp-LO-perf.bad{color:#d08a7e}
+.xp-LO-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.xp-LO-cols .xp-LO-block{border-bottom:0}
+.xp-LO-cols .xp-LO-block+.xp-LO-block{border-left:1px solid #2f383d}
+.xp-LO-list{list-style:none;margin:0;padding:0}
+.xp-LO-list li{padding:7px 0;border-top:1px dotted #2f383d}
+.xp-LO-list li:first-child{border-top:0}
+.xp-LO-list b{display:block;font:600 12.5px/1.35 var(--sans);color:#eef2f3}
+.xp-LO-list small{font:400 10.5px/1.35 var(--sans);color:#93a0a6}
+.xp-LO-none{font:italic 13px/1.5 var(--serif);color:#93a0a6}
+.xp-LO-note{margin:0;font:400 12.5px/1.55 var(--serif);color:#b3bdc2}
+.xp-LO-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+body[data-exp="LO"] .xp-LO .xp-LO-actions button{min-height:36px;padding:7px 12px;border:1px solid #6a5a35;border-radius:1px;background:#1a2225;color:#e9eef0;font:600 12px/1.3 var(--sans);box-shadow:none}
+body[data-exp="LO"] .xp-LO .xp-LO-actions button:hover{background:#c9b06a;color:#151a1c;border-color:#c9b06a;filter:none}
+body[data-exp="LO"] .xp-LO .xp-LO-actions button:focus-visible{outline:2px solid #c9b06a;outline-offset:2px}
+.xp-LO-foot{display:flex;justify-content:space-between;gap:16px;padding:12px 26px;border-top:1px solid #2f383d;background:#11171a;font:700 8.5px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#93a0a6}
+
+/* At 1440 the byline and the five instruments met with only 18px between them. The instruments move under
+   the title as their own ruled row, which keeps the reading order (who, then the state of the desk). */
+@media(max-width:1520px){
+  .xp-L2-mast{grid-template-columns:minmax(0,1fr);gap:14px}
+  .xp-L2-figures{grid-template-columns:repeat(5,minmax(0,1fr));padding-top:12px;border-top:1px solid #3b3327}
+  .xp-L2-figures>div{padding:0 12px}
+  .xp-L2-figures>div:first-child{padding-left:0}
+}
+
+@media(max-width:1180px){
+  .xp-L2-body{grid-template-columns:minmax(0,1fr)}
+  .xp-L2-rail{position:static;max-height:none;overflow:visible;border-left:0;border-top:1px solid #3b3327}
+  .xp-L2-figures{grid-template-columns:repeat(5,minmax(54px,1fr))}
+  .xp-L2-doc{grid-template-columns:minmax(0,1fr)}
+  .xp-L2.role-gov .xp-L2-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xp-L2-ordgrid{grid-template-columns:minmax(0,1fr)}
+  .xp-LO-head,.xp-LO-cols{grid-template-columns:minmax(0,1fr)}
+  .xp-LO-cols .xp-LO-block+.xp-LO-block{border-left:0;border-top:1px solid #2f383d}
+  .xp-LO-figures{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 0}
+}
