@@ -40,7 +40,7 @@ jobs:
       - name: Validate regenerated evidence
         run: |
           set -o pipefail
-          node -e 'const p=require("./QA/screenshots/art-executive-parity/evidence.json");const i=require("./QA/screenshots/art-executive-integration/evidence.json");console.log(JSON.stringify({parity:p.rejects,interactions:p.interactions,conference:p.conference,integration:i.verdict,gameplay:i.gameplay,save:i.save,rejects:i.rejects},null,2));if(p.rejects.length||Object.keys(p.interactions).length!==17||p.conference.pass!==true||Object.values(p.interactions).some(x=>!x.pass)||i.verdict.status!=="pass"||!i.gameplay.pass||!i.save.same||!i.save.people||!i.save.loaded||i.rejects.length)process.exitCode=1' | tee independent-l2/results.json
+          node -e 'const p=require("./QA/screenshots/art-executive-parity/evidence.json");const i=require("./QA/screenshots/art-executive-integration/evidence.json");console.log(JSON.stringify({parity:p.rejects,interactions:p.interactions,conference:p.edges.conference,integration:i.verdict,gameplay:i.gameplay,save:i.save,rejects:i.rejects},null,2));if(p.rejects.length||Object.keys(p.interactions).length!==17||p.edges.conference.pass!==true||Object.values(p.interactions).some(x=>!x.pass)||i.verdict.status!=="pass"||!i.gameplay.pass||!i.save.same||!i.save.people||!i.save.loaded||i.rejects.length)process.exitCode=1' | tee independent-l2/results.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
