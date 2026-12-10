@@ -79,11 +79,30 @@ function nearestMargin(findings) {
   return rows.length ? rows[0] : null;
 }
 
+// A controlled mutation must produce the failure mode it is named for. The News `repeat` variant cloned cards a
+// newspaper does not have, and the Press `clip` variant squeezed a container whose own clipping the detector does not
+// read, so both captures were scored as defect-free screens. Both are defects in the evidence, not false approvals.
+const MUTATIONS = {
+  clip: { shows: "a clipped region", test: e => (e.clipped || []).length > 0 },
+  flat: { shows: "a heading below the 1.6x floor", test: e => !!(e.headingSize && e.bodySize && e.headingSize / e.bodySize < 1.6) },
+  focal: { shows: "three competing focal blocks", test: e => (e.loud || 0) >= 3 },
+  generic: { shows: "a generic-dashboard score at or above 0.70", test: e => (e.genericScore || 0) >= 0.7 },
+  repeat: { shows: "a block repeated three times", test: e => (e.maxRepeat || 1) >= 3 },
+};
+
+function mutationCheck(variant, evidence) {
+  const m = MUTATIONS[String(variant || "")];
+  if (!m) return { applicable: false };
+  const ok = !!(evidence && m.test(evidence));
+  return { applicable: true, ok, variant, reason: ok ? "mutation measured" : "variant claims " + m.shows + " but it was not measured" };
+}
+
 // revision: the exact 40-hex commit the evidence came from.
 // groups: [{id, family, partition, relation, expectVision, views:[{id, viewId?, screen, designId?, variant, width,
 //           imageHash, decision, revision, expect, reference?}]}]
 function reviewGroups(revision, groups, opts = {}) {
   const errors = [], warnings = [];
+  for (const e of opts.evidenceErrors || []) errors.push(typeof e === "string" ? e : e.message || String(e));
   const seenIds = new Set(), seenGroups = new Set(), partitionOfGroup = new Map(), partitionOfImage = new Map();
   const captureGroups = new Map(), imagePartitions = new Map();
   const designPartitions = new Map();
@@ -207,9 +226,10 @@ function parseRelationAnswer(text, opts = {}) {
     if (!RELATIONS.includes(relation)) return { ok: false, error: "relation not declared" };
   }
   const reasons = Array.isArray(o.reasons) ? o.reasons.filter(r => typeof r === "string").slice(0, 4) : [];
+  const decidingFact = typeof o.decidingFact === "string" ? o.decidingFact.slice(0, 200) : null;
   const policy = relation ? relationPolicy(relation) : null;
   const policyViolation = !!(policy && !policy.allowed.includes(winner));
-  return { ok: true, winner, confidence, reasons, relation, policyViolation };
+  return { ok: true, winner, confidence, reasons, decidingFact, relation, policyViolation };
 }
 
 // pairs: [{id, family, relation, expected: "winner:<viewId>"|"tie"|"abstain"|"tie-or-abstain", runs:[{order:[a,b], answer}]}]
@@ -256,7 +276,7 @@ function relationOfRunViolation(answer, relation) {
 }
 
 module.exports = {
-  DECISIONS, EXPECTATIONS, PARTITIONS, RELATIONS, WINNERS,
-  relationOf, relationPolicy, meetsExpectation, marginOf, nearestMargin,
+  DECISIONS, EXPECTATIONS, PARTITIONS, RELATIONS, WINNERS, MUTATIONS,
+  relationOf, relationPolicy, meetsExpectation, marginOf, nearestMargin, mutationCheck,
   reviewGroups, parseRelationAnswer, reviewComparisons,
 };

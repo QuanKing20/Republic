@@ -13,7 +13,7 @@
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto"), { execSync } = require("node:child_process");
 const { fresh, applyVariant, applyRepair, measure } = require("./dom-evidence");
 const { evaluate } = require("./rubric");
-const { reviewGroups, reviewComparisons, parseRelationAnswer } = require("./comparison-group");
+const { reviewGroups, reviewComparisons, parseRelationAnswer, mutationCheck } = require("./comparison-group");
 const { specFor, pairOf, PROMPTS } = require("./heldout-specs");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
@@ -91,7 +91,7 @@ async function ask(model, a, b, prompt) {
 // A prompt that names a side needs the facts of that side in that order.
 function promptFor(name, pair, firstScreen) {
   const requiresRelation = name !== "plain";
-  const text = PROMPTS[name]({ tab: firstScreen, facts: pair.factsA + " || " + pair.factsB, factsA: pair.factsA, factsB: pair.factsB });
+  const text = PROMPTS[name]({ tab: firstScreen, facts: pair.factsA + " || " + pair.factsB, factsA: pair.factsA, factsB: pair.factsB, diff: pair.diff });
   return { text, requiresRelation };
 }
 
@@ -128,7 +128,14 @@ function uncertaintyStats(rows) {
     expectVision: g.expectVision, views: g.views.map(v => ({ id: v.c, screen: SPEC.captures[v.c].screen, variant: SPEC.captures[v.c].variant,
       width: SPEC.captures[v.c].width, imageHash: cases[v.c].imageHash, decision: cases[v.c].decision, expect: v.expect,
       reference: v.reference === true, revision, partition: g.partition })) }));
-  const screened = reviewGroups(revision, groups, { target: 40 });
+  // A mutation that did not produce its own failure mode is not evidence. The group is marked invalid instead of
+  // being reported as a critic error.
+  const evidenceErrors = [];
+  for (const id of Object.keys(SPEC.captures)) {
+    const check = mutationCheck(SPEC.captures[id].variant, cases[id].evidence);
+    if (check.applicable && !check.ok) evidenceErrors.push({ id, message: "mutation not applied: " + id + " - " + check.reason });
+  }
+  const screened = reviewGroups(revision, groups, { target: 40, evidenceErrors });
 
   const qwen = { enabled: QWEN, models: {}, calls: [], promptSha256: {}, errors: [] };
   for (const name of PROMPT_NAMES) qwen.promptSha256[name] = sha256(PROMPTS[name]({ tab: "Economy", facts: "", factsA: "", factsB: "" }));
@@ -141,7 +148,9 @@ function uncertaintyStats(rows) {
     }
     const b64 = id => fs.readFileSync(path.join(jdir, id + ".jpg")).toString("base64");
     const pairs = SPEC.groups.map(g => pairOf(g, cases));
-    const expectedOf = p => (p.expected === "clean" || p.expected === "repaired" ? p.a : p.expected === "tie" || p.expected === "abstain" ? null : null);
+    // Which view a decisive answer should name. Identity and incomparable pairs resolve to tie or abstain, so they
+    // carry no decisive expectation and are excluded from the confidence split.
+    const expectedOf = p => (p.expected === "clean" ? p.a : p.expected === "repaired" ? p.b : null);
 
     for (const model of MODELS) {
       qwen.models[model] = { prompts: {} };

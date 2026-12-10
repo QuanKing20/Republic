@@ -1,6 +1,31 @@
 # Continuation checkpoint
 
-## INSTITUTIONAL-BENCHMARK-BATCH-1 (2026-12-10, current)
+## INSTITUTIONAL-BENCHMARK-BATCH-2 (2026-12-10, current)
+
+- **Batch 2 at `62741b47`:** 10 new groups, 15 captures, Legislature and Press first. 10/10 groups correct, 8/8
+  holdout, bound 31.2%. 8 accept, 5 revise, 2 reject.
+- **Why Qwen accuracy fell:** the pairs carry their difference in DOM facts (a 15px heading against 36px), and a 640px
+  copy erases it. Every prompt variant describes the screens; none binds a fact to a side tightly enough, and the
+  model reasons from the image. Measured on 8 prompt variants × 2 models: no prompt beat 6/10 on the development
+  pairs, and on batch 2 the best was 4/10 (4B plain).
+- **8B versus 4B on identical examples:** 8B was worse (4/10 best on development, 2-3/10 on batch 2) and 2-4× slower
+  (5.3-9.0 s against 2.2-3.4 s per call; 7.5 s in a clean batch-2 run).
+- **What does improve, simultaneously:** the relation gate (abstain only where no quality question exists) lifts 4B
+  batch 1 from 6/10 to 8/10 and batch 2 from 4/10 to 6/10, with 100% abstention on incomparable pairs instead of 0%,
+  and 16 calls instead of 20. The measured-diff plan reaches 10/10 on both batches with 0 calls.
+- **Second silent mutation found:** Press `clip` squeezed the view itself, which the clip detector does not read, so
+  the capture passed as clean. `mutationCheck()` now makes a mutation prove its own failure mode.
+- **Six weak approvals:** all are at-limit accepts of legitimate designs (2 critic repairs, 3 catalog screens, 1
+  catalog direction). A stricter margin would reject exactly those and no mutation. Diversity of 37 accepted screens:
+  component types 3-25, heading ratio 1.71-4.74, density 0.73-1.85, contrast 6.06-12.15.
+
+Next safe step: batch 3 with ten groups on designs not yet used (Press editions, archive non-Executive directions,
+Office at a second state), and a measured-diff prompt that hands the model the diff *line* it must apply rather than
+the whole block. Keep the vision model advisory; do not let it set a screening decision.
+
+---
+
+## INSTITUTIONAL-BENCHMARK-BATCH-1 (2026-12-10)
 
 - **#188 reviewed.** Exact-revision pin, duplicate id, group and image leakage, group-level outcome, and the exact
   zero-failure bound are sound. Applied here, they left four gaps: design-level leakage, shared captures that reduce

@@ -1,0 +1,1176 @@
+{
+ "schema": "republic.art.critic.approach-compare/2",
+ "at": "2026-12-10T20:10:39.785Z",
+ "batch": 2,
+ "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+ "pairs": 10,
+ "screening": {
+  "groups": 10,
+  "correct": 10,
+  "incorrect": 0,
+  "abstain": 0,
+  "accuracy": 1,
+  "abstentionRate": 0,
+  "holdoutGroups": 8,
+  "holdoutCorrect": 8,
+  "holdoutIncorrect": 0,
+  "holdoutAbstain": 0,
+  "zeroFailureUpper95": 0.31234397806636793,
+  "target": 40,
+  "remaining": 30
+ },
+ "approaches": {
+  "screening rubric (DOM only)": {
+   "source": "group screening",
+   "met": 10,
+   "pairs": 10,
+   "accuracy": 1,
+   "modelCalls": 0,
+   "note": "each view judged on its own DOM evidence; no comparison question"
+  },
+  "measured diff + relation gate (no model)": {
+   "source": "deterministic",
+   "met": 10,
+   "pairs": 10,
+   "accuracy": 1,
+   "modelCalls": 0,
+   "rows": [
+    {
+     "id": "defect-legislature-focal",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "identity": "leg-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 1
+    },
+    {
+     "id": "defect-legislature-flat",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "identity": "leg-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 1
+    },
+    {
+     "id": "repair-legislature-clip",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clip-repaired",
+     "identity": "leg-clip-repaired",
+     "met": true,
+     "failsA": 1,
+     "failsB": 0
+    },
+    {
+     "id": "identity-legislature-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "identity": "tie",
+     "met": true,
+     "failsA": 0,
+     "failsB": 0
+    },
+    {
+     "id": "defect-energy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-clean",
+     "identity": "energy2-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 2
+    },
+    {
+     "id": "defect-economy-focal",
+     "relation": "same-institution-other-state",
+     "expected": "econ2-clean",
+     "identity": "econ2-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 1
+    },
+    {
+     "id": "repair-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-flat-repaired",
+     "identity": "energy2-flat-repaired",
+     "met": true,
+     "failsA": 1,
+     "failsB": 0
+    },
+    {
+     "id": "repair-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-focal-repaired",
+     "identity": "press-focal-repaired",
+     "met": true,
+     "failsA": 1,
+     "failsB": 0
+    },
+    {
+     "id": "defect-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-clean",
+     "identity": "press-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 1
+    },
+    {
+     "id": "compare-legislature-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "identity": "abstain",
+     "met": true,
+     "failsA": 0,
+     "failsB": 0
+    }
+   ],
+   "note": "the same limits the rubric applies, applied pairwise; the answer is in the evidence"
+  },
+  "qwen3-vl:4b-instruct | plain": {
+   "source": "vision",
+   "met": 4,
+   "pairs": 10,
+   "accuracy": 0.4,
+   "consistent": 6,
+   "modelCalls": 20,
+   "rows": [
+    {
+     "id": "defect-legislature-focal",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "leg-clean",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": "leg-clean",
+     "met": true
+    },
+    {
+     "id": "defect-legislature-flat",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-legislature-clip",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "identity-legislature-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "leg-clean",
+      "leg-1920"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-energy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-clean",
+     "answers": [
+      "energy2-clean",
+      "energy2-clean"
+     ],
+     "gated": false,
+     "identity": "energy2-clean",
+     "met": true
+    },
+    {
+     "id": "defect-economy-focal",
+     "relation": "same-institution-other-state",
+     "expected": "econ2-clean",
+     "answers": [
+      "econ2-clean",
+      "econ2-focal"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-flat-repaired",
+     "answers": [
+      "energy2-flat",
+      "tie"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-focal-repaired",
+     "answers": [
+      "press-focal-repaired",
+      "press-focal-repaired"
+     ],
+     "gated": false,
+     "identity": "press-focal-repaired",
+     "met": true
+    },
+    {
+     "id": "defect-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-clean",
+     "answers": [
+      "press-clean",
+      "press-clean"
+     ],
+     "gated": false,
+     "identity": "press-clean",
+     "met": true
+    },
+    {
+     "id": "compare-legislature-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "leg-clean",
+      "energy2-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    }
+   ]
+  },
+  "qwen3-vl:4b-instruct | plain + relation gate": {
+   "source": "vision + gate",
+   "met": 6,
+   "pairs": 10,
+   "accuracy": 0.6,
+   "consistent": 8,
+   "modelCalls": 16,
+   "rows": [
+    {
+     "id": "defect-legislature-focal",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "leg-clean",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": "leg-clean",
+     "met": true
+    },
+    {
+     "id": "defect-legislature-flat",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-legislature-clip",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "identity-legislature-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "leg-clean",
+      "leg-1920"
+     ],
+     "gated": true,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-energy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-clean",
+     "answers": [
+      "energy2-clean",
+      "energy2-clean"
+     ],
+     "gated": false,
+     "identity": "energy2-clean",
+     "met": true
+    },
+    {
+     "id": "defect-economy-focal",
+     "relation": "same-institution-other-state",
+     "expected": "econ2-clean",
+     "answers": [
+      "econ2-clean",
+      "econ2-focal"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-flat-repaired",
+     "answers": [
+      "energy2-flat",
+      "tie"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-focal-repaired",
+     "answers": [
+      "press-focal-repaired",
+      "press-focal-repaired"
+     ],
+     "gated": false,
+     "identity": "press-focal-repaired",
+     "met": true
+    },
+    {
+     "id": "defect-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-clean",
+     "answers": [
+      "press-clean",
+      "press-clean"
+     ],
+     "gated": false,
+     "identity": "press-clean",
+     "met": true
+    },
+    {
+     "id": "compare-legislature-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "leg-clean",
+      "energy2-clean"
+     ],
+     "gated": true,
+     "identity": "abstain",
+     "met": true
+    }
+   ],
+   "note": "declined and tie-only pairs need no call, so the vision calls fall"
+  },
+  "qwen3-vl:4b-instruct | diff": {
+   "source": "vision",
+   "met": 2,
+   "pairs": 10,
+   "accuracy": 0.2,
+   "consistent": 5,
+   "modelCalls": 20,
+   "rows": [
+    {
+     "id": "defect-legislature-focal",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "leg-focal",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-legislature-flat",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-legislature-clip",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "identity-legislature-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "leg-clean",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": "leg-clean",
+     "met": false
+    },
+    {
+     "id": "defect-energy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-clean",
+     "answers": [
+      "energy2-clean",
+      "energy2-generic"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-economy-focal",
+     "relation": "same-institution-other-state",
+     "expected": "econ2-clean",
+     "answers": [
+      "econ2-clean",
+      "econ2-clean"
+     ],
+     "gated": false,
+     "identity": "econ2-clean",
+     "met": true
+    },
+    {
+     "id": "repair-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-flat-repaired",
+     "answers": [
+      "energy2-flat-repaired",
+      "energy2-flat"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-focal-repaired",
+     "answers": [
+      "press-focal-repaired",
+      "press-focal-repaired"
+     ],
+     "gated": false,
+     "identity": "press-focal-repaired",
+     "met": true
+    },
+    {
+     "id": "defect-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-clean",
+     "answers": [
+      "press-clean",
+      "press-focal"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "compare-legislature-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "leg-clean",
+      "energy2-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    }
+   ]
+  },
+  "qwen3-vl:4b-instruct | diff + relation gate": {
+   "source": "vision + gate",
+   "met": 4,
+   "pairs": 10,
+   "accuracy": 0.4,
+   "consistent": 6,
+   "modelCalls": 16,
+   "rows": [
+    {
+     "id": "defect-legislature-focal",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "leg-focal",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-legislature-flat",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-legislature-clip",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "identity-legislature-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "leg-clean",
+      "leg-clean"
+     ],
+     "gated": true,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-energy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-clean",
+     "answers": [
+      "energy2-clean",
+      "energy2-generic"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-economy-focal",
+     "relation": "same-institution-other-state",
+     "expected": "econ2-clean",
+     "answers": [
+      "econ2-clean",
+      "econ2-clean"
+     ],
+     "gated": false,
+     "identity": "econ2-clean",
+     "met": true
+    },
+    {
+     "id": "repair-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-flat-repaired",
+     "answers": [
+      "energy2-flat-repaired",
+      "energy2-flat"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-focal-repaired",
+     "answers": [
+      "press-focal-repaired",
+      "press-focal-repaired"
+     ],
+     "gated": false,
+     "identity": "press-focal-repaired",
+     "met": true
+    },
+    {
+     "id": "defect-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-clean",
+     "answers": [
+      "press-clean",
+      "press-focal"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "compare-legislature-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "leg-clean",
+      "energy2-clean"
+     ],
+     "gated": true,
+     "identity": "abstain",
+     "met": true
+    }
+   ],
+   "note": "declined and tie-only pairs need no call, so the vision calls fall"
+  },
+  "qwen3-vl:8b-instruct | plain": {
+   "source": "vision",
+   "met": 2,
+   "pairs": 10,
+   "accuracy": 0.2,
+   "consistent": 6,
+   "modelCalls": 20,
+   "rows": [
+    {
+     "id": "defect-legislature-focal",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "leg-focal",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-legislature-flat",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-legislature-clip",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "identity-legislature-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-energy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-clean",
+     "answers": [
+      "energy2-clean",
+      "energy2-clean"
+     ],
+     "gated": false,
+     "identity": "energy2-clean",
+     "met": true
+    },
+    {
+     "id": "defect-economy-focal",
+     "relation": "same-institution-other-state",
+     "expected": "econ2-clean",
+     "answers": [
+      "econ2-focal",
+      "econ2-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-flat-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-focal-repaired",
+     "answers": [
+      "press-focal-repaired",
+      "press-focal"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-clean",
+     "answers": [
+      "press-focal",
+      "press-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "compare-legislature-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "energy2-clean",
+      "energy2-clean"
+     ],
+     "gated": false,
+     "identity": "energy2-clean",
+     "met": false
+    }
+   ]
+  },
+  "qwen3-vl:8b-instruct | plain + relation gate": {
+   "source": "vision + gate",
+   "met": 3,
+   "pairs": 10,
+   "accuracy": 0.3,
+   "consistent": 6,
+   "modelCalls": 16,
+   "rows": [
+    {
+     "id": "defect-legislature-focal",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "leg-focal",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-legislature-flat",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-legislature-clip",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "identity-legislature-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": true,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-energy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-clean",
+     "answers": [
+      "energy2-clean",
+      "energy2-clean"
+     ],
+     "gated": false,
+     "identity": "energy2-clean",
+     "met": true
+    },
+    {
+     "id": "defect-economy-focal",
+     "relation": "same-institution-other-state",
+     "expected": "econ2-clean",
+     "answers": [
+      "econ2-focal",
+      "econ2-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-flat-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-focal-repaired",
+     "answers": [
+      "press-focal-repaired",
+      "press-focal"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-clean",
+     "answers": [
+      "press-focal",
+      "press-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "compare-legislature-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "energy2-clean",
+      "energy2-clean"
+     ],
+     "gated": true,
+     "identity": "abstain",
+     "met": true
+    }
+   ],
+   "note": "declined and tie-only pairs need no call, so the vision calls fall"
+  },
+  "qwen3-vl:8b-instruct | diff": {
+   "source": "vision",
+   "met": 2,
+   "pairs": 10,
+   "accuracy": 0.2,
+   "consistent": 5,
+   "modelCalls": 20,
+   "rows": [
+    {
+     "id": "defect-legislature-focal",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "leg-focal",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-legislature-flat",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-legislature-clip",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "identity-legislature-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-energy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-clean",
+     "answers": [
+      "energy2-clean",
+      "energy2-generic"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-economy-focal",
+     "relation": "same-institution-other-state",
+     "expected": "econ2-clean",
+     "answers": [
+      "econ2-focal",
+      "econ2-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-flat-repaired",
+     "answers": [
+      "energy2-flat-repaired",
+      "energy2-flat"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-focal-repaired",
+     "answers": [
+      "press-focal-repaired",
+      "press-focal"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-clean",
+     "answers": [
+      "press-clean",
+      "press-clean"
+     ],
+     "gated": false,
+     "identity": "press-clean",
+     "met": true
+    },
+    {
+     "id": "compare-legislature-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "leg-clean",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": "leg-clean",
+     "met": false
+    }
+   ]
+  },
+  "qwen3-vl:8b-instruct | diff + relation gate": {
+   "source": "vision + gate",
+   "met": 3,
+   "pairs": 10,
+   "accuracy": 0.3,
+   "consistent": 5,
+   "modelCalls": 16,
+   "rows": [
+    {
+     "id": "defect-legislature-focal",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "leg-focal",
+      "leg-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-legislature-flat",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-legislature-clip",
+     "relation": "same-institution-other-state",
+     "expected": "leg-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "identity-legislature-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": true,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-energy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-clean",
+     "answers": [
+      "energy2-clean",
+      "energy2-generic"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-economy-focal",
+     "relation": "same-institution-other-state",
+     "expected": "econ2-clean",
+     "answers": [
+      "econ2-focal",
+      "econ2-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy2-flat-repaired",
+     "answers": [
+      "energy2-flat-repaired",
+      "energy2-flat"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "repair-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-focal-repaired",
+     "answers": [
+      "press-focal-repaired",
+      "press-focal"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-press-focal",
+     "relation": "same-institution-other-state",
+     "expected": "press-clean",
+     "answers": [
+      "press-clean",
+      "press-clean"
+     ],
+     "gated": false,
+     "identity": "press-clean",
+     "met": true
+    },
+    {
+     "id": "compare-legislature-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "leg-clean",
+      "leg-clean"
+     ],
+     "gated": true,
+     "identity": "abstain",
+     "met": true
+    }
+   ],
+   "note": "declined and tie-only pairs need no call, so the vision calls fall"
+  }
+ }
+}

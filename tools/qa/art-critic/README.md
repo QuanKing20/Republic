@@ -51,8 +51,11 @@ result is an owner preference. The old `acceptance` object now reports functiona
   rules from PR #188 plus design and shared-view independence), relation answer parsing and threshold margins.
 - `heldout-batch.js` - held-out comparison batches: captures each group, judges every view, compares the same pair in
   both orders with two prompts, and writes the JSON and Markdown receipt.
-- `approach-compare.js` - replays the recorded answers under five evaluation approaches, including a deterministic
-  relation gate; no new model call.
+- `heldout-specs.js` - the batch specifications (captures, groups, expectations) and the prompt texts under test, with
+  the rubric limits the measured diff applies.
+- `approach-compare.js` - replays the recorded answers under several evaluation approaches, including a deterministic
+  relation gate and a measured-diff plan; no new model call.
+- `prompt-lab.js` - ranks the prompt variants per model on the development pairs; read-only.
 - `verdict-audit.js` - orders accepted and rejected screens by their distance to the nearest limit, to find likely
   false approvals and false rejections without moving a threshold.
 - `prototype/` - the exact Candidate J CSS and JS used by that capture, with digests in `evidence/candidate-j.json`.
@@ -79,13 +82,35 @@ NODE_PATH=<playwright node_modules> node tools/qa/art-critic/heldout-office.js
 NODE_PATH=<playwright node_modules> node tools/qa/art-critic/validity-controls.js
 node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js
 NODE_PATH=<playwright node_modules> node tools/qa/art-critic/heldout-batch.js   # add --qwen=0 for screening only
-node tools/qa/art-critic/approach-compare.js
+node tools/qa/art-critic/approach-compare.js --batch=2
+node tools/qa/art-critic/prompt-lab.js
 node tools/qa/art-critic/verdict-audit.js
 node --test tests/art-critic-groups.test.js
 ```
 
 Local models used: `facebook/dinov2-small`, `facebook/dinov3-vits16-pretrain-lvd1689m` (HF cache, CUDA),
 `qwen3-vl:4b-instruct` (Ollama, sequential). No image or prompt leaves the machine.
+
+## Held-out comparison batch 2 (2026-12-10)
+
+Ten new groups, fifteen captures, Legislature and Press first: 3 Legislature defect groups, 1 Legislature repair, 1
+Legislature width identity, 1 Energy generic defect, 1 Energy flat repair, 1 Economy focal defect, 1 Press focal repair,
+1 Press focal defect, 1 cross-institution pair. Screening: **10/10 groups correct**, 8/8 holdout correct, zero-failure
+bound 31.2% (illustrative). Decisions over the captures: 8 accept, 5 revise, 2 reject.
+
+Two silent evidence defects were caught and fixed as rules, not by moving a threshold. A controlled mutation must now
+prove its own failure mode: the News `repeat` variant had cloned cards a newspaper does not have, and the Press `clip`
+variant squeezed a container whose clipping the detector does not read. Both captures were byte-identical in effect to a
+clean screen. `mutationCheck()` marks such a group invalid, and both were replaced.
+
+On the same ten pairs, both models were worse than on batch 1 and neither prompt variant helped: 4B plain 4/10, 4B with
+the measured diff 2/10; 8B plain 2/10, 8B with the measured diff 2/10. No prompt made either model abstain on the
+incomparable pair. With the deterministic relation gate, the same answers score 6/10 (4B plain) and 3/10 (8B plain) and
+use 16 calls instead of 20. The measured-diff plan, which applies the rubric limits pairwise and uses no model, scores
+**10/10 on both batches**.
+
+Eight prompt variants across two models are recorded in `evidence/PROMPT-LAB.md`. The finding is stable: the limit is
+not the wording but the model's binding of measured facts to a side, and a larger model did not fix it.
 
 ## Held-out comparison batch 1 (2026-12-10)
 

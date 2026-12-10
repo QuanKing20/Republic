@@ -68,6 +68,19 @@ test("stale revision, duplicate id and partition leakage are invalid", () => {
   assert.ok(leak.errors.some(e => /both partitions/.test(e)));
 });
 
+test("a mutation must show its own failure mode", () => {
+  assert.equal(g.mutationCheck("clip", { clipped: [] }).ok, false);
+  assert.equal(g.mutationCheck("clip", { clipped: [{}, {}] }).ok, true);
+  assert.equal(g.mutationCheck("flat", { headingSize: 15, bodySize: 13 }).ok, true);
+  assert.equal(g.mutationCheck("flat", { headingSize: 36, bodySize: 12.5 }).ok, false);
+  assert.equal(g.mutationCheck("generic", { genericScore: 0.7 }).ok, true);
+  assert.equal(g.mutationCheck("repeat", { maxRepeat: 1 }).ok, false);
+  assert.equal(g.mutationCheck("clean", {}).applicable, false);
+  const r = g.reviewGroups(REV, [{ id: "g1", family: "defect", partition: "holdout", views: [view("a"), view("b", { imageHash: hash("b") })] }],
+    { evidenceErrors: [{ id: "b", message: "mutation not applied: b" }] });
+  assert.equal(r.status, "invalid");
+});
+
 test("the same image counted in two groups is reported", () => {
   const same = hash("shared");
   const r = g.reviewGroups(REV, [

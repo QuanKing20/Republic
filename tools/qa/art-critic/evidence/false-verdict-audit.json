@@ -1,6 +1,6 @@
 {
- "schema": "republic.art.critic.verdict-audit/1",
- "at": "2026-12-10T18:58:27.252Z",
+ "schema": "republic.art.critic.verdict-audit/2",
+ "at": "2026-12-10T19:30:52.148Z",
  "rule": "thin pass = accepted with a measured criterion within 0.1 of its limit; thin fail = rejected or revised on a subjective criterion within 0.1 past its limit",
  "summary": {
   "calibration": {
@@ -124,6 +124,80 @@
   }
  ],
  "suspectRejections": [],
+ "counterfactual": [
+  {
+   "policy": "margin > 0",
+   "acceptTotal": 37,
+   "flips": 5,
+   "byKind": {
+    "repair": 2,
+    "catalog-screen": 2,
+    "catalog-direction": 1
+   },
+   "ids": [
+    "justice-generic-repaired",
+    "courts-generic-repaired",
+    "news-clean",
+    "news-clean",
+    "executive-D"
+   ]
+  },
+  {
+   "policy": "margin >= 0.10",
+   "acceptTotal": 37,
+   "flips": 6,
+   "byKind": {
+    "repair": 2,
+    "catalog-screen": 2,
+    "catalog-direction": 2
+   },
+   "ids": [
+    "justice-generic-repaired",
+    "courts-generic-repaired",
+    "news-clean",
+    "news-clean",
+    "executive-D",
+    "executive-H"
+   ]
+  }
+ ],
+ "diversity": {
+  "variety": {
+   "n": 37,
+   "min": 3,
+   "median": 9,
+   "max": 25,
+   "distinct": 12
+  },
+  "hierarchy": {
+   "n": 37,
+   "min": 1.71,
+   "median": 2.88,
+   "max": 4.74,
+   "distinct": 16
+  },
+  "density": {
+   "n": 37,
+   "min": 0.73,
+   "median": 1.12,
+   "max": 1.85,
+   "distinct": 22
+  },
+  "generic": {
+   "n": 37,
+   "min": 0,
+   "median": 0,
+   "max": 0.21,
+   "distinct": 2
+  },
+  "contrast": {
+   "n": 37,
+   "min": 6.06,
+   "median": 10.83,
+   "max": 12.15,
+   "distinct": 18
+  }
+ },
  "cases": [
   {
    "source": "calibration",

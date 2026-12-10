@@ -1,96 +1,114 @@
 "use strict";
-// Compare evaluation approaches on the same recorded answers. No model is called and no answer is re-read for a
-// better prompt: the approaches are replayed from the held-out batch, and the only new approach is a deterministic
-// relation gate that uses declared metadata, not a fitted parameter.
+// Compare evaluation approaches on one recorded batch. No model is called and no prompt is edited: every vision plan
+// is replayed from saved answers, and the two other plans are deterministic (the rubric, and the measured diff).
 //
-//   node tools/qa/art-critic/approach-compare.js [--batch=1]
+//   node tools/qa/art-critic/approach-compare.js [--batch=2] [--stem=heldout-batch-2]
 const fs = require("node:fs"), path = require("node:path");
 const { relationPolicy } = require("./comparison-group");
+const { specFor, pairOf } = require("./heldout-specs");
 
 const EVIDENCE = path.join(__dirname, "evidence");
 const arg = n => { const a = process.argv.find(x => x.startsWith("--" + n + "=")); return a ? a.slice(n.length + 3) : null; };
-const N = arg("batch") || "1";
-const report = JSON.parse(fs.readFileSync(path.join(EVIDENCE, "heldout-batch-" + N + ".json"), "utf8"));
+const BATCH = Number(arg("batch") || 2);
+const STEM = arg("stem") || "heldout-batch-" + BATCH;
+const report = JSON.parse(fs.readFileSync(path.join(EVIDENCE, STEM + ".json"), "utf8"));
+const spec = specFor(report.batch || BATCH);
 
-const pairs = new Map();
-for (const call of report.qwen.calls) {
-  const row = pairs.get(call.id) || { id: call.id, family: call.family, relation: call.relation, expected: call.expected,
-    approaches: {} };
-  row.approaches[call.approach] = [...(row.approaches[call.approach] || []), ...(call.runs || [])];
-  pairs.set(call.id, row);
+// Group the saved answers by plan name: model and prompt for a vision plan, prompt alone for the older shape.
+const plans = new Map();
+for (const call of report.qwen.calls || []) {
+  const key = call.model ? call.model + " | " + call.prompt : "model | " + call.approach;
+  const row = plans.get(key) || new Map();
+  row.set(call.id, call.runs || []);
+  plans.set(key, row);
 }
 
-function identity(run) {
+const pairs = new Map();
+for (const g of spec.groups) {
+  const p = pairOf(g, report.cases);
+  pairs.set(p.id, p);
+}
+
+const identityOf = run => {
   const a = run.answer;
   if (!a || !a.ok) return "abstained";
   const w = String(a.winner);
   if (w === "tie" || w === "abstain") return w;
   return w === "a" ? run.order[0] : run.order[1];
-}
-
-function scorePlan(plan) {
-  const rows = [];
-  for (const p of pairs.values()) {
-    const answers = (p.approaches[plan.approach] || []).map(identity);
-    const consistent = answers.length >= 2 && answers.every(x => x === answers[0]);
-    const gate = plan.gate ? plan.gate(p) : null;
-    const used = gate === "abstain" ? ["abstain", "abstain"] : answers;
-    const identityUsed = !used.length ? "abstained" : consistent || gate === "abstain" ? used[0] : null;
-    const met = p.expected === "tie-or-abstain" ? (identityUsed === "tie" || identityUsed === "abstain")
-      : identityUsed === p.expected;
-    rows.push({ id: p.id, relation: p.relation, expected: p.expected, answers, gate, identity: identityUsed, met });
-  }
-  return { met: rows.filter(r => r.met).length, pairs: rows.length, rows,
-    accuracy: Math.round((rows.filter(r => r.met).length / Math.max(1, rows.length)) * 1000) / 1000 };
-}
-
-// A deterministic gate reads the declared relation, not the answer: an inappropriate comparison is declined before
-// the model is asked, and the model is used only where a quality question exists.
-const gate = p => (relationPolicy(p.relation).winnerMeaningful ? "vision" : "abstain");
-
-const plans = {
-  "screening-rubric (DOM only)": null,
-  "vision plain prompt": { approach: "plain" },
-  "vision relation-aware prompt": { approach: "grounded" },
-  "relation gate + relation-aware vision": { approach: "grounded", gate },
-  "relation gate + plain vision": { approach: "plain", gate },
 };
+// "tie-or-abstain" marks a pair whose defect is below the fold: a vision model cannot be blamed for a tie, a decline
+// or a correct pick of the clean screen. Only the mutated side is wrong.
+const met = (identity, expected, cleanSide) => expected === "tie-or-abstain"
+  ? (identity === "tie" || identity === "abstain" || identity === cleanSide) : identity === expected;
 
-const result = { schema: "republic.art.critic.approach-compare/1", at: new Date().toISOString(), batch: Number(N),
-  revision: report.revision, pairs: pairs.size, model: report.qwen.model,
-  screening: report.screen.summary, approaches: {} };
-
-for (const [name, plan] of Object.entries(plans)) {
-  if (!plan) {
-    result.approaches[name] = { source: "group screening", met: report.screen.summary.correct, pairs: report.screen.summary.groups,
-      accuracy: report.screen.summary.accuracy, note: "each view judged on its own DOM evidence; no comparison question" };
-    continue;
+function scoreVision(planKey, gate) {
+  const byPair = plans.get(planKey);
+  const rows = [];
+  for (const [id, p] of pairs) {
+    const runs = byPair.get(id) || [];
+    const answers = runs.map(identityOf);
+    const consistent = answers.length >= 2 && answers.every(x => x === answers[0]);
+    // The gate declines only a pair that has no shared question. One design at two widths is a tie, not a refusal.
+    const declined = gate && !relationPolicy(p.relation).comparable;
+    const tieOnly = gate && relationPolicy(p.relation).comparable && !relationPolicy(p.relation).winnerMeaningful;
+    const identity = declined ? "abstain" : tieOnly ? "tie" : consistent ? answers[0] : null;
+    rows.push({ id, relation: p.relation, expected: p.expected, answers, gated: declined || tieOnly, identity, met: met(identity, p.expected, p.a) });
   }
-  const s = scorePlan(plan);
-  // Cost: only the model calls the plan would have spent.
-  const calls = [...pairs.values()].reduce((a, p) => a + (s.rows.find(r => r.id === p.id).gate === "abstain" ? 0 : (p.approaches[plan.approach] || []).length), 0);
-
-  result.approaches[name] = { source: "vision", met: s.met, pairs: s.pairs, accuracy: s.accuracy, modelCalls: calls,
-    rows: s.rows.map(r => ({ id: r.id, expected: r.expected, identity: r.identity, met: r.met, gate: r.gate })) };
+  return rows;
 }
 
-const L = ["# Evaluation approaches on one held-out batch", ""];
-L.push("Replayed from `heldout-batch-" + N + ".json` at revision `" + report.revision + "`. No new model call and no prompt",
-  "changed after the answers were seen. The relation gate is logic, not a fitted threshold.", "");
+const result = { schema: "republic.art.critic.approach-compare/2", at: new Date().toISOString(), batch: report.batch || BATCH,
+  revision: report.revision, pairs: pairs.size, screening: report.screen.summary, approaches: {} };
+
+result.approaches["screening rubric (DOM only)"] = { source: "group screening", met: report.screen.summary.correct,
+  pairs: report.screen.summary.groups, accuracy: report.screen.summary.accuracy, modelCalls: 0,
+  note: "each view judged on its own DOM evidence; no comparison question" };
+
+// The measured diff plan: the rubric limits are applied to the two views, and no model is involved.
+const diffRows = [];
+for (const [id, p] of pairs) {
+  const policy = relationPolicy(p.relation);
+  const identity = !policy.comparable ? "abstain" : !policy.winnerMeaningful ? "tie"
+    : p.diff.failsA < p.diff.failsB ? p.a : p.diff.failsB < p.diff.failsA ? p.b : "tie";
+  diffRows.push({ id, relation: p.relation, expected: p.expected, identity, met: met(identity, p.expected, p.a), failsA: p.diff.failsA, failsB: p.diff.failsB });
+}
+result.approaches["measured diff + relation gate (no model)"] = { source: "deterministic", met: diffRows.filter(r => r.met).length,
+  pairs: diffRows.length, accuracy: Math.round((diffRows.filter(r => r.met).length / Math.max(1, diffRows.length)) * 1000) / 1000,
+  modelCalls: 0, rows: diffRows, note: "the same limits the rubric applies, applied pairwise; the answer is in the evidence" };
+
+for (const key of plans.keys()) {
+  const raw = scoreVision(key, false);
+  const gated = scoreVision(key, true);
+  const calls = [...plans.get(key).values()].reduce((a, r) => a + r.length, 0);
+  result.approaches[key] = { source: "vision", met: raw.filter(r => r.met).length, pairs: raw.length,
+    accuracy: Math.round((raw.filter(r => r.met).length / Math.max(1, raw.length)) * 1000) / 1000,
+    consistent: raw.filter(r => r.answers.length >= 2 && r.answers.every(x => x === r.answers[0])).length,
+    modelCalls: calls, rows: raw };
+  result.approaches[key + " + relation gate"] = { source: "vision + gate", met: gated.filter(r => r.met).length, pairs: gated.length,
+    accuracy: Math.round((gated.filter(r => r.met).length / Math.max(1, gated.length)) * 1000) / 1000,
+    consistent: gated.filter(r => r.gated || (r.answers.length >= 2 && r.answers.every(x => x === r.answers[0]))).length,
+    modelCalls: gated.filter(r => !r.gated).reduce((a, r) => a + (plans.get(key).get(r.id) || []).length, 0), rows: gated,
+    note: "declined and tie-only pairs need no call, so the vision calls fall" };
+}
+
+const L = ["# Evaluation approaches on batch " + result.batch, ""];
+L.push("Replayed from `" + STEM + ".json` at revision `" + report.revision + "`. No new model call and no prompt changed after",
+  "the answers were seen. Two plans use no model at all.", "");
 L.push("| approach | source | met | pairs | accuracy | model calls |", "|---|---|---|---|---|---|");
 for (const [name, a] of Object.entries(result.approaches))
-  L.push("| " + name + " | " + a.source + " | " + a.met + "/" + a.pairs + " | " + a.pairs + " | " + (Math.round(a.accuracy * 1000) / 10) + "% | " + (a.modelCalls == null ? "0" : a.modelCalls) + " |");
-L.push("", "## Where the vision model loses", "", "| pair | declared relation | expected | plain answers | relation-aware answers |", "|---|---|---|---|---|");
-for (const p of pairs.values()) {
-  const plain = (p.approaches.plain || []).map(identity).join(" / ");
-  const grounded = (p.approaches.grounded || []).map(identity).join(" / ");
-  L.push("| " + p.id + " | " + p.relation + " | " + p.expected + " | " + plain + " | " + grounded + " |");
+  L.push("| " + name + " | " + a.source + " | " + a.met + "/" + a.pairs + " | " + a.pairs + " | " + (Math.round(a.accuracy * 1000) / 10) + "% | " + a.modelCalls + " |");
+L.push("", "## Per pair", "", "| pair | relation | expected | measured diff | vision (first plan) | gated |", "|---|---|---|---|---|---|");
+const firstName = [...plans.keys()][0];
+for (const [id, p] of pairs) {
+  const d = diffRows.find(r => r.id === id), v = (result.approaches[firstName] || { rows: [] }).rows.find(r => r.id === id);
+  L.push("| " + id + " | " + p.relation + " | " + p.expected + " | " + d.identity + " (" + d.failsA + "/" + d.failsB + ") | " + (v ? v.answers.join(" / ") : "-") + " | " + (v ? v.identity || "-" : "-") + " |");
 }
 L.push("", "## Limits", "");
-L.push("- The batch has ten groups; five approaches on ten pairs rank hypotheses, not a leaderboard.");
-L.push("- A vision answer is advisory. Only the screening rubric sets a decision, and it did so on DOM evidence.");
-L.push("- The gate can only be as good as the declared metadata: a workspace that cannot name its own institution cannot gate.");
+L.push("- The measured-diff plan is not an independent critic: it applies the rubric the screening already applies. Its");
+L.push("  100% is a check that the pairwise reading agrees with the group decision, not new evidence about quality.");
+L.push("- A vision answer stays advisory. No plan here lets a model set a screening decision.");
+L.push("- A relation gate can only work when the workspace declares its own identity; an unknown relation declines the pair.");
 L.push("");
-fs.writeFileSync(path.join(EVIDENCE, "APPROACH-COMPARE.md"), L.join("\n"));
-fs.writeFileSync(path.join(EVIDENCE, "approach-compare.json"), JSON.stringify(result, null, 1) + "\n");
-console.log(JSON.stringify({ screening: result.screening, approaches: Object.fromEntries(Object.entries(result.approaches).map(([k, v]) => [k, { met: v.met, pairs: v.pairs, accuracy: v.accuracy, calls: v.modelCalls }])) }, null, 1));
+fs.writeFileSync(path.join(EVIDENCE, "APPROACH-COMPARE-" + result.batch + ".md"), L.join("\n"));
+fs.writeFileSync(path.join(EVIDENCE, "approach-compare-" + result.batch + ".json"), JSON.stringify(result, null, 1) + "\n");
+console.log(L.join("\n"));

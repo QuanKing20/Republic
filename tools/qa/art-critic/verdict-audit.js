@@ -61,7 +61,8 @@ function auditCase(c) {
   const worstFail = fails.map(f => ({ id: f.id, kind: f.kind, value: f.value, threshold: f.threshold, margin: marginOf(f.value, f.threshold) }))
     .filter(f => f.margin != null).sort((a, b) => b.margin - a.margin)[0] || null;
   const hardFail = fails.some(f => f.kind === "hard");
-  return { ...c, findings: undefined, measuredCriteria: measured.length, fails: fails.map(f => f.id),
+  // findings stay on the case so the diversity block can read the measured values; the report strips them.
+  return { ...c, measuredCriteria: measured.length, fails: fails.map(f => f.id),
     tightestPass, worstFail, thinPass: c.decision === "accept" && tightestPass != null && tightestPass.margin < TIGHT_PASS,
     thinFail: c.decision !== "accept" && c.decision !== "abstain" && !hardFail && worstFail != null && worstFail.margin > -TIGHT_FAIL };
 }
@@ -95,9 +96,37 @@ function main() {
     .map(c => ({ id: c.id, source: c.source, decision: c.decision, criterion: c.worstFail.id, value: c.worstFail.value,
       threshold: c.worstFail.threshold, margin: Math.round(c.worstFail.margin * 1000) / 1000 }));
 
-  const report = { schema: "republic.art.critic.verdict-audit/1", at: new Date().toISOString(),
+  // Would a stricter rule change a verdict? A policy that demands a positive margin on every measured criterion turns
+  // each thin accept into a rejection. The question is whether those designs are defects or legitimate variety, so the
+  // flips are split by provenance: a repair or a design already in the catalog is not a defect.
+  const kindOf = c => /repaired/.test(c.variant || "") ? "repair" : c.label === "defect" ? "mutation" : c.source === "archive-executive" ? "catalog-direction" : "catalog-screen";
+  const policies = [
+    { id: "margin > 0", test: a => a.tightestPass.margin <= 0 },
+    { id: "margin >= 0.10", test: a => a.tightestPass.margin < 0.10 },
+  ];
+  const counterfactual = policies.map(p => {
+    const flips = cases.filter(c => c.decision === "accept" && c.tightestPass && p.test(c));
+    const byKind = {};
+    for (const f of flips) byKind[kindOf(f)] = (byKind[kindOf(f)] || 0) + 1;
+    return { policy: p.id, acceptTotal: cases.filter(c => c.decision === "accept").length, flips: flips.length,
+      byKind, ids: flips.map(f => f.id) };
+  });
+
+  // Diversity among accepted screens. A critic that rewards one visual language shows no spread; a critic that lets
+  // several designs pass shows a range. Values come from the measured findings, not from an opinion.
+  const metric = (c, id) => { const f = (c.findings || []).find(x => x.id === id && x.status !== "abstain"); return f ? f.value : null; };
+  const accepted = cases.filter(c => c.decision === "accept");
+  const diversity = {};
+  for (const id of ["variety", "hierarchy", "density", "generic", "contrast"]) {
+    const values = accepted.map(c => metric(c, id)).filter(v => typeof v === "number").sort((a, b) => a - b);
+    if (!values.length) continue;
+    diversity[id] = { n: values.length, min: values[0], median: values[Math.floor(values.length / 2)], max: values[values.length - 1],
+      distinct: new Set(values).size };
+  }
+
+  const report = { schema: "republic.art.critic.verdict-audit/2", at: new Date().toISOString(),
     rule: "thin pass = accepted with a measured criterion within " + TIGHT_PASS + " of its limit; thin fail = rejected or revised on a subjective criterion within " + TIGHT_FAIL + " past its limit",
-    summary, suspectApprovals, suspectRejections,
+    summary, suspectApprovals, suspectRejections, counterfactual, diversity,
     cases: cases.map(({ findings, ...c }) => c) };
   fs.writeFileSync(path.join(EVIDENCE, "false-verdict-audit.json"), JSON.stringify(report, null, 1) + "\n");
   fs.writeFileSync(path.join(EVIDENCE, "FALSE-VERDICT-AUDIT.md"), markdown(report));
@@ -119,6 +148,16 @@ function markdown(r) {
   for (const a of r.suspectRejections.slice(0, 12))
     L.push("| " + a.id + " | " + a.source + " | " + a.decision + " | " + a.criterion + " | " + a.value + " | " + a.threshold + " | " + a.margin + " |");
   if (!r.suspectRejections.length) L.push("| none | - | - | - | - | - | - |");
+  L.push("", "## Counterfactual: would a stricter rule reject them?", "", "| policy | accepted now | would flip | repair | catalog design | mutation |", "|---|---|---|---|---|---|");
+  for (const c of r.counterfactual || [])
+    L.push("| " + c.policy + " | " + c.acceptTotal + " | " + c.flips + " | " + (c.byKind.repair || 0) + " | " + ((c.byKind["catalog-direction"] || 0) + (c.byKind["catalog-screen"] || 0)) + " | " + (c.byKind.mutation || 0) + " |");
+  L.push("", "A policy that demands a positive margin would reject designs that already exist in the catalog. Those are",
+    "false rejections, not repairs: the catalog screens are the reference, and a critic that fails them is too strict.", "");
+  L.push("## Diversity among accepted screens", "", "| criterion | measured | min | median | max | distinct values |", "|---|---|---|---|---|---|");
+  for (const [id, d] of Object.entries(r.diversity || {}))
+    L.push("| " + id + " | " + d.n + " | " + d.min + " | " + d.median + " | " + d.max + " | " + d.distinct + " |");
+  L.push("", "A wide range with many distinct values means accepted designs are not one template. A zero range would mean",
+    "the critic rewards a single visual language.", "");
   L.push("", "## What this measured", "");
   L.push("- A thin pass and a thin fail are both counted; neither is repaired by moving a threshold.");
   L.push("- A screen rejected only by subjective criteria within the band is a candidate false rejection and is listed.");

@@ -30,6 +30,30 @@ decisions first. A thin margin is a reason to look, not a defect.
 |---|---|---|---|---|---|---|
 | none | - | - | - | - | - | - |
 
+## Counterfactual: would a stricter rule reject them?
+
+| policy | accepted now | would flip | repair | catalog design | mutation |
+|---|---|---|---|---|---|
+| margin > 0 | 37 | 5 | 2 | 3 | 0 |
+| margin >= 0.10 | 37 | 6 | 2 | 4 | 0 |
+
+A policy that demands a positive margin would reject designs that already exist in the catalog. Those are
+false rejections, not repairs: the catalog screens are the reference, and a critic that fails them is too strict.
+
+## Diversity among accepted screens
+
+| criterion | measured | min | median | max | distinct values |
+|---|---|---|---|---|---|
+| variety | 37 | 3 | 9 | 25 | 12 |
+| hierarchy | 37 | 1.71 | 2.88 | 4.74 | 16 |
+| density | 37 | 0.73 | 1.12 | 1.85 | 22 |
+| generic | 37 | 0 | 0 | 0.21 | 2 |
+| contrast | 37 | 6.06 | 10.83 | 12.15 | 18 |
+
+A wide range with many distinct values means accepted designs are not one template. A zero range would mean
+the critic rewards a single visual language.
+
+
 ## What this measured
 
 - A thin pass and a thin fail are both counted; neither is repaired by moving a threshold.

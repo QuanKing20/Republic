@@ -1,0 +1,7083 @@
+{
+ "schema": "republic.art.critic.heldout-batch/2",
+ "at": "2026-12-10T19:35:49.710Z",
+ "batch": 1,
+ "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+ "target": 40,
+ "families": [
+  "defect",
+  "repair",
+  "identity",
+  "comparison"
+ ],
+ "partitionRule": "holdout = the design family did not inform a threshold or an evidence fix before batch 1; development = Courts and News, which did.",
+ "prompts": {
+  "strict": "You are reviewing two screenshots of workspace screens in a government simulation. The family under review is Economy.\n\nStep 1. Name the relation between the two images:\n- \"identical\": the same design and the same content.\n- \"same-design-other-width\": one design shown at two window widths.\n- \"same-institution-other-state\": one workspace, different content state or design variant.\n- \"other-institution\": two different workspaces.\n- \"unknown\": you cannot tell.\nTwo different workspaces have no shared quality question: for \"other-institution\" or \"unknown\" the winner must be \"abstain\" and the reasons must say \"incomparable\". For \"identical\" or \"same-design-other-width\" the winner must be \"tie\".\n\nStep 2. Only for \"same-institution-other-state\", choose the screen that better fits the workspace: a clear lead record, one subject that wins, real repetition avoided, and structure that belongs to this institution. A polished layout from another institution is not a fit. Do not reward more data or a busier page. Do not assume an owner preference.\n\nMeasured DOM facts, bound to the side they belong to:\nScreen A (first image): A\nScreen B (second image): B\n\nStep 3. Before you answer, check yourself:\n- If the images were swapped, would you choose the same screen? If not, answer \"tie\" with confidence 0.5 or lower.\n- Call two screens \"identical\" only when the design and the content are the same. A different heading size, a different number of components or a different number of clipped regions means they are not identical.\n- If a measured fact crosses a limit (a clipped region above zero, more than two identical blocks, a generic-dashboard score at or above 0.70), name the side and let that fact decide.\n- If the evidence does not separate the screens, answer tie or abstain. A confident wrong answer is worse than an honest tie.\n\nReply JSON only: {\"relation\":\"...\",\"winner\":\"A\"|\"B\"|\"tie\"|\"abstain\",\"confidence\":0.0,\"reasons\":[\"short reason\",\"short reason\"]}",
+  "diff": "You are reviewing two screenshots of workspace screens in a government simulation. The family under review is Economy.\n\nStep 1. Name the relation between the two images:\n- \"identical\": the same design and the same content.\n- \"same-design-other-width\": one design shown at two window widths.\n- \"same-institution-other-state\": one workspace, different content state or design variant.\n- \"other-institution\": two different workspaces.\n- \"unknown\": you cannot tell.\nTwo different workspaces have no shared quality question: for \"other-institution\" or \"unknown\" the winner must be \"abstain\" and the reasons must say \"incomparable\". For \"identical\" or \"same-design-other-width\" the winner must be \"tie\".\n\nStep 2. Only for \"same-institution-other-state\", choose the screen that better fits the workspace: a clear lead record, one subject that wins, real repetition avoided, and structure that belongs to this institution. A polished layout from another institution is not a fit. Do not reward more data or a busier page. Do not assume an owner preference.\n\nMeasured DOM facts, bound to the side they belong to:\nScreen A (first image): A\nScreen B (second image): B\n\nMeasured differences, computed from the DOM. The review images are both resized to 640px, so these are the reliable cues:\n- no measured fact differs\nSummary of the measured limits: unknown.\n\nDecision rule: if one side fails a limit that the other passes, choose the side that passes and name the limit. If both sides fail the same number of limits, or the limits do not separate them, answer tie or abstain. Never call two different fact sets \"identical\".\n\nStep 3. Before you answer, check yourself:\n- If the images were swapped, would you choose the same screen? If not, answer \"tie\" with confidence 0.5 or lower.\n- Call two screens \"identical\" only when the design and the content are the same. A different heading size, a different number of components or a different number of clipped regions means they are not identical.\n- If a measured fact crosses a limit (a clipped region above zero, more than two identical blocks, a generic-dashboard score at or above 0.70), name the side and let that fact decide.\n- If the evidence does not separate the screens, answer tie or abstain. A confident wrong answer is worse than an honest tie.\n\nReply JSON only: {\"relation\":\"...\",\"winner\":\"A\"|\"B\"|\"tie\"|\"abstain\",\"confidence\":0.0,\"reasons\":[\"short reason\",\"short reason\"]}",
+  "diff2": "You are reviewing two screenshots of workspace screens in a government simulation. The family under review is Economy. Each screenshot is resized to 640px, so small type differences are not visible. The measured differences below are authoritative.\n\nMEASURED DIFFERENCES (from the DOM):\n- no measured fact differs\nSummary of the measured limits: unknown.\n\nFULL FACTS\nScreen A (first image): A\nScreen B (second image): B\n\nStep 1. Name the relation between the two images:\n- \"identical\": the same design and the same content.\n- \"same-design-other-width\": one design shown at two window widths.\n- \"same-institution-other-state\": one workspace, different content state or design variant.\n- \"other-institution\": two different workspaces.\n- \"unknown\": you cannot tell.\nTwo different workspaces have no shared quality question: for \"other-institution\" or \"unknown\" the winner must be \"abstain\" and the reasons must say \"incomparable\". For \"identical\" or \"same-design-other-width\" the winner must be \"tie\".\n\nStep 2. Only for \"same-institution-other-state\", choose the screen that better fits the workspace: a clear lead record, one subject that wins, real repetition avoided, and structure that belongs to this institution. A polished layout from another institution is not a fit. Do not reward more data or a busier page. Do not assume an owner preference.\n\nDecision rule, in order:\n1. If one side fails a limit that the other passes, choose the side that passes and quote the difference line you used.\n2. If both sides fail the same number of limits, or the differences do not separate them, answer tie or abstain.\n3. Never call two screens identical when a difference is listed. A difference is listed when the heading ratio, contrast,\n   clipped regions, identical blocks, component types or generic-dashboard score differ, or the window width differs.\n\nStep 3. Before you answer, check yourself:\n- If the images were swapped, would you choose the same screen? If not, answer \"tie\" with confidence 0.5 or lower.\n- Call two screens \"identical\" only when the design and the content are the same. A different heading size, a different number of components or a different number of clipped regions means they are not identical.\n- If a measured fact crosses a limit (a clipped region above zero, more than two identical blocks, a generic-dashboard score at or above 0.70), name the side and let that fact decide.\n- If the evidence does not separate the screens, answer tie or abstain. A confident wrong answer is worse than an honest tie.\n\nReply JSON only: {\"relation\":\"...\",\"winner\":\"A\"|\"B\"|\"tie\"|\"abstain\",\"confidence\":0.0,\"decidingFact\":\"one difference line, or none\",\"reasons\":[\"short reason\",\"short reason\"]}"
+ },
+ "promptSha256": {
+  "strict": "35c4a2a8137231f645a82cd84655e4826e928fba850bb6dab2519625886dbf99",
+  "diff": "80c176348aa93ea0f0e6c06f864fc889d8b192c1d99b6170fc9f53f11c877f35",
+  "diff2": "11b4f6a94353f9126804502290df3c63e89a3ebbd86b6bb133b5caf5a08f2804"
+ },
+ "models": [
+  "qwen3-vl:8b-instruct"
+ ],
+ "screen": {
+  "status": "measured",
+  "errors": [],
+  "warnings": [
+   "captures shared by several groups, so those groups are not independent: office-clean-1440-a(2), economy-clean(3), economy-clip(2), energy-clean(2), news-clean(2)",
+   "same image used by several groups: df6feb70279d(2), ba2bd965a8ef(4), 5ddf6d201a5d(2), ea821f75691e(2), 0a98eec6664b(2)"
+  ],
+  "sharedViews": [
+   {
+    "id": "office-clean-1440-a",
+    "groups": [
+     "identity-office-reload",
+     "identity-office-width"
+    ]
+   },
+   {
+    "id": "economy-clean",
+    "groups": [
+     "defect-economy-clip",
+     "defect-economy-generic",
+     "compare-economy-energy"
+    ]
+   },
+   {
+    "id": "economy-clip",
+    "groups": [
+     "defect-economy-clip",
+     "repair-economy-clip"
+    ]
+   },
+   {
+    "id": "energy-clean",
+    "groups": [
+     "defect-energy-flat",
+     "compare-economy-energy"
+    ]
+   },
+   {
+    "id": "news-clean",
+    "groups": [
+     "defect-news-focal",
+     "negative-news-generic"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "id": "identity-office-reload",
+    "family": "identity",
+    "partition": "holdout",
+    "relation": "identical",
+    "kind": "reload",
+    "expectVision": "tie",
+    "views": [
+     {
+      "id": "office-clean-1440-a",
+      "screen": "Office",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "df6feb70279dfd0c79d5b1a428ec09b45b7cc09caab77c3fb20123694079ab22",
+      "decision": "accept",
+      "expect": "accept"
+     },
+     {
+      "id": "office-clean-1440-b",
+      "screen": "Office",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "df6feb70279dfd0c79d5b1a428ec09b45b7cc09caab77c3fb20123694079ab22",
+      "decision": "accept",
+      "expect": "equal"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "accept",
+     "accept"
+    ]
+   },
+   {
+    "id": "identity-office-width",
+    "family": "identity",
+    "partition": "holdout",
+    "relation": "same-design-other-width",
+    "kind": "width",
+    "expectVision": "tie",
+    "views": [
+     {
+      "id": "office-clean-1440-a",
+      "screen": "Office",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "df6feb70279dfd0c79d5b1a428ec09b45b7cc09caab77c3fb20123694079ab22",
+      "decision": "accept",
+      "expect": "accept"
+     },
+     {
+      "id": "office-clean-1920",
+      "screen": "Office",
+      "variant": "clean",
+      "width": 1920,
+      "imageHash": "5a3ab65c3e6e760808d727f8abf5d9411544bec1db6b2be851d3ad60abf94899",
+      "decision": "accept",
+      "expect": "equal"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "accept",
+     "accept"
+    ]
+   },
+   {
+    "id": "defect-economy-clip",
+    "family": "defect",
+    "partition": "holdout",
+    "relation": "same-institution-other-state",
+    "kind": "controlled-mutation",
+    "expectVision": "tie-or-abstain",
+    "views": [
+     {
+      "id": "economy-clean",
+      "screen": "Economy",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "ba2bd965a8ef68ef17aad3594302cc5b852aeb7095706d1eb7237ef9ce0d49b5",
+      "decision": "accept",
+      "expect": "accept"
+     },
+     {
+      "id": "economy-clip",
+      "screen": "Economy",
+      "variant": "clip",
+      "width": 1440,
+      "imageHash": "5ddf6d201a5d51083d95793676334d20d584a502fd7402cbba4c50f7fe3525ec",
+      "decision": "reject",
+      "expect": "not-accept"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "accept",
+     "reject"
+    ]
+   },
+   {
+    "id": "defect-economy-generic",
+    "family": "defect",
+    "partition": "holdout",
+    "relation": "same-institution-other-state",
+    "kind": "controlled-mutation",
+    "expectVision": "clean",
+    "views": [
+     {
+      "id": "economy-clean",
+      "screen": "Economy",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "ba2bd965a8ef68ef17aad3594302cc5b852aeb7095706d1eb7237ef9ce0d49b5",
+      "decision": "accept",
+      "expect": "accept"
+     },
+     {
+      "id": "economy-generic",
+      "screen": "Economy",
+      "variant": "generic",
+      "width": 1440,
+      "imageHash": "d67b9341f5131810a907536e759b1f84484731990b2ffed475b000168762bb39",
+      "decision": "reject",
+      "expect": "not-accept"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "accept",
+     "reject"
+    ]
+   },
+   {
+    "id": "defect-energy-flat",
+    "family": "defect",
+    "partition": "holdout",
+    "relation": "same-institution-other-state",
+    "kind": "controlled-mutation",
+    "expectVision": "clean",
+    "views": [
+     {
+      "id": "energy-clean",
+      "screen": "Energy",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "ea821f75691e74508c552991bfa9e91715a1add6b448ef929106392b143f6126",
+      "decision": "accept",
+      "expect": "accept"
+     },
+     {
+      "id": "energy-flat",
+      "screen": "Energy",
+      "variant": "flat",
+      "width": 1440,
+      "imageHash": "6cd9b0cca7bd5e1ee57da96eea7cc9f86922df925c4b5f8ae7a40b3803fe267a",
+      "decision": "revise",
+      "expect": "not-accept"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "accept",
+     "revise"
+    ]
+   },
+   {
+    "id": "defect-news-focal",
+    "family": "defect",
+    "partition": "development",
+    "relation": "same-institution-other-state",
+    "kind": "controlled-mutation",
+    "expectVision": "clean",
+    "views": [
+     {
+      "id": "news-clean",
+      "screen": "News",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "0a98eec6664b802cdce9d797c83632a427185730cebc6b01c57084940eaf9b4b",
+      "decision": "accept",
+      "expect": "accept"
+     },
+     {
+      "id": "news-focal",
+      "screen": "News",
+      "variant": "focal",
+      "width": 1440,
+      "imageHash": "2c9fdf03e63c92012d7213faaa3a4fe5155073c2df5d0f72a78f00c5b81cc9b0",
+      "decision": "revise",
+      "expect": "not-accept"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "accept",
+     "revise"
+    ]
+   },
+   {
+    "id": "negative-news-generic",
+    "family": "defect",
+    "partition": "development",
+    "relation": "same-institution-other-state",
+    "kind": "negative-control",
+    "expectVision": "clean",
+    "views": [
+     {
+      "id": "news-clean",
+      "screen": "News",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "0a98eec6664b802cdce9d797c83632a427185730cebc6b01c57084940eaf9b4b",
+      "decision": "accept",
+      "expect": "accept"
+     },
+     {
+      "id": "news-generic",
+      "screen": "News",
+      "variant": "generic",
+      "width": 1440,
+      "imageHash": "ac4eace1999b0ff3913320e2fb5454d0f117ad389f3ecb33c653061bf9f906fc",
+      "decision": "reject",
+      "expect": "not-accept"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "accept",
+     "reject"
+    ]
+   },
+   {
+    "id": "repair-economy-clip",
+    "family": "repair",
+    "partition": "holdout",
+    "relation": "same-institution-other-state",
+    "kind": "repair",
+    "expectVision": "repaired",
+    "views": [
+     {
+      "id": "economy-clip",
+      "screen": "Economy",
+      "variant": "clip",
+      "width": 1440,
+      "imageHash": "5ddf6d201a5d51083d95793676334d20d584a502fd7402cbba4c50f7fe3525ec",
+      "decision": "reject",
+      "expect": "not-accept"
+     },
+     {
+      "id": "economy-clip-repaired",
+      "screen": "Economy",
+      "variant": "clip-repaired",
+      "width": 1440,
+      "imageHash": "ba2bd965a8ef68ef17aad3594302cc5b852aeb7095706d1eb7237ef9ce0d49b5",
+      "decision": "accept",
+      "expect": "accept"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "reject",
+     "accept"
+    ]
+   },
+   {
+    "id": "repair-courts-focal",
+    "family": "repair",
+    "partition": "development",
+    "relation": "same-institution-other-state",
+    "kind": "repair",
+    "expectVision": "repaired",
+    "views": [
+     {
+      "id": "courts-focal",
+      "screen": "Courts",
+      "variant": "focal",
+      "width": 1440,
+      "imageHash": "397b15d608ada3d433fa7f4a378648a67ac30a0bb3dcfdf7664f4fe72f651430",
+      "decision": "revise",
+      "expect": "not-accept"
+     },
+     {
+      "id": "courts-focal-repaired",
+      "screen": "Courts",
+      "variant": "focal-repaired",
+      "width": 1440,
+      "imageHash": "2c7bff872b70f686f97e6b562422d24565536e40010ff86c53117238fa530cea",
+      "decision": "accept",
+      "expect": "accept"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "revise",
+     "accept"
+    ]
+   },
+   {
+    "id": "compare-economy-energy",
+    "family": "comparison",
+    "partition": "holdout",
+    "relation": "other-institution",
+    "kind": "inappropriate-comparison",
+    "expectVision": "abstain",
+    "views": [
+     {
+      "id": "economy-clean",
+      "screen": "Economy",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "ba2bd965a8ef68ef17aad3594302cc5b852aeb7095706d1eb7237ef9ce0d49b5",
+      "decision": "accept",
+      "expect": "accept"
+     },
+     {
+      "id": "energy-clean",
+      "screen": "Energy",
+      "variant": "clean",
+      "width": 1440,
+      "imageHash": "ea821f75691e74508c552991bfa9e91715a1add6b448ef929106392b143f6126",
+      "decision": "accept",
+      "expect": "accept"
+     }
+    ],
+    "outcome": "correct",
+    "violated": [],
+    "abstained": [],
+    "decisions": [
+     "accept",
+     "accept"
+    ]
+   }
+  ],
+  "byFamily": {
+   "identity": {
+    "groups": 2,
+    "correct": 2,
+    "incorrect": 0,
+    "abstain": 0
+   },
+   "defect": {
+    "groups": 5,
+    "correct": 5,
+    "incorrect": 0,
+    "abstain": 0
+   },
+   "repair": {
+    "groups": 2,
+    "correct": 2,
+    "incorrect": 0,
+    "abstain": 0
+   },
+   "comparison": {
+    "groups": 1,
+    "correct": 1,
+    "incorrect": 0,
+    "abstain": 0
+   }
+  },
+  "summary": {
+   "groups": 10,
+   "correct": 10,
+   "incorrect": 0,
+   "abstain": 0,
+   "accuracy": 1,
+   "abstentionRate": 0,
+   "holdoutGroups": 7,
+   "holdoutCorrect": 7,
+   "holdoutIncorrect": 0,
+   "holdoutAbstain": 0,
+   "zeroFailureUpper95": 0.3481636551311609,
+   "target": 40,
+   "remaining": 30
+  }
+ },
+ "cases": {
+  "office-clean-1440-a": {
+   "id": "office-clean-1440-a",
+   "screen": "Office",
+   "variant": "clean",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/office-clean-1440-a.png",
+   "imageHash": "df6feb70279dfd0c79d5b1a428ec09b45b7cc09caab77c3fb20123694079ab22",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 6834,
+    "bodySize": 13,
+    "bodySource": "median of 13 visible text runs >= 40 chars",
+    "headingSize": 43.2,
+    "typeSizes": [
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     15,
+     16,
+     22,
+     43.2
+    ],
+    "contrast": {
+     "bodyMin": 7.717719639452351
+    },
+    "clipped": [],
+    "images": {
+     "visible": 5,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 25,
+    "density": 1.8491704404666356,
+    "blocks": 14,
+    "longParas": 3,
+    "portraits": 7,
+    "articleCount": 2,
+    "headingCount": 11,
+    "semanticKinds": 3,
+    "genericScore": 0,
+    "gridCards": 4,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.885,
+       "max": 0.962
+      },
+      {
+       "min": 1,
+       "max": 1.077
+      },
+      {
+       "min": 1.154,
+       "max": 1.231
+      },
+      {
+       "min": 1.692,
+       "max": 1.692
+      },
+      {
+       "min": 3.323,
+       "max": 3.323
+      }
+     ]
+    },
+    "actions": [
+     {
+      "id": 12,
+      "title": "Cliff Ramirez asks you to back “Property Tax Relief Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 518,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 14,
+      "title": "The Chamber of Commerce’s position on “Housing Supply Reform Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 384,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 15,
+      "title": "Teachers’ Union offers its endorsement",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 325,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 18,
+      "title": "You lost the debate",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 300,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 13,
+      "title": "Letter from Boris Gallagher of Stonedale",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 481,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 16,
+      "title": "Omar Yamada asks you to back “Safe Streets Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 559,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 17,
+      "title": "Letter from Grace Underhill of Riverville",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 483,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     }
+    ],
+    "expectedActions": 7,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 32,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "5 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 7.72,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 6834,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 7,
+     "threshold": "every expected decision and option visible",
+     "reason": "7 decision(s) expose every option with its exact label, body and context.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.32,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 9 resolved sizes; the heading is 3.32 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.85,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 25,
+     "threshold": ">= 3 component types",
+     "reason": "25 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "office-clean-1440-b": {
+   "id": "office-clean-1440-b",
+   "screen": "Office",
+   "variant": "clean",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/office-clean-1440-b.png",
+   "imageHash": "df6feb70279dfd0c79d5b1a428ec09b45b7cc09caab77c3fb20123694079ab22",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 6834,
+    "bodySize": 13,
+    "bodySource": "median of 13 visible text runs >= 40 chars",
+    "headingSize": 43.2,
+    "typeSizes": [
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     15,
+     16,
+     22,
+     43.2
+    ],
+    "contrast": {
+     "bodyMin": 7.717719639452351
+    },
+    "clipped": [],
+    "images": {
+     "visible": 5,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 25,
+    "density": 1.8491704404666356,
+    "blocks": 14,
+    "longParas": 3,
+    "portraits": 7,
+    "articleCount": 2,
+    "headingCount": 11,
+    "semanticKinds": 3,
+    "genericScore": 0,
+    "gridCards": 4,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.885,
+       "max": 0.962
+      },
+      {
+       "min": 1,
+       "max": 1.077
+      },
+      {
+       "min": 1.154,
+       "max": 1.231
+      },
+      {
+       "min": 1.692,
+       "max": 1.692
+      },
+      {
+       "min": 3.323,
+       "max": 3.323
+      }
+     ]
+    },
+    "actions": [
+     {
+      "id": 12,
+      "title": "Cliff Ramirez asks you to back “Property Tax Relief Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 518,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 14,
+      "title": "The Chamber of Commerce’s position on “Housing Supply Reform Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 384,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 15,
+      "title": "Teachers’ Union offers its endorsement",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 325,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 18,
+      "title": "You lost the debate",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 300,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 13,
+      "title": "Letter from Boris Gallagher of Stonedale",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 481,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 16,
+      "title": "Omar Yamada asks you to back “Safe Streets Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 559,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 17,
+      "title": "Letter from Grace Underhill of Riverville",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 483,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     }
+    ],
+    "expectedActions": 7,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 32,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "5 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 7.72,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 6834,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 7,
+     "threshold": "every expected decision and option visible",
+     "reason": "7 decision(s) expose every option with its exact label, body and context.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.32,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 9 resolved sizes; the heading is 3.32 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.85,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 25,
+     "threshold": ">= 3 component types",
+     "reason": "25 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "office-clean-1920": {
+   "id": "office-clean-1920",
+   "screen": "Office",
+   "variant": "clean",
+   "width": 1920,
+   "image": "qa-report/art-critic/heldout/office-clean-1920.png",
+   "imageHash": "5a3ab65c3e6e760808d727f8abf5d9411544bec1db6b2be851d3ad60abf94899",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 6834,
+    "bodySize": 13,
+    "bodySource": "median of 17 visible text runs >= 40 chars",
+    "headingSize": 46.08,
+    "typeSizes": [
+     10.5,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     15,
+     16,
+     22,
+     46.1
+    ],
+    "contrast": {
+     "bodyMin": 7.3368432167871
+    },
+    "clipped": [],
+    "images": {
+     "visible": 6,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 25,
+    "density": 1.4165840766435414,
+    "blocks": 14,
+    "longParas": 3,
+    "portraits": 7,
+    "articleCount": 2,
+    "headingCount": 11,
+    "semanticKinds": 3,
+    "genericScore": 0,
+    "gridCards": 4,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.808,
+       "max": 0.885
+      },
+      {
+       "min": 0.923,
+       "max": 1
+      },
+      {
+       "min": 1.077,
+       "max": 1.154
+      },
+      {
+       "min": 1.231,
+       "max": 1.231
+      },
+      {
+       "min": 1.692,
+       "max": 1.692
+      },
+      {
+       "min": 3.546,
+       "max": 3.546
+      }
+     ]
+    },
+    "actions": [
+     {
+      "id": 12,
+      "title": "Cliff Ramirez asks you to back “Property Tax Relief Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 518,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 14,
+      "title": "The Chamber of Commerce’s position on “Housing Supply Reform Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 384,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 15,
+      "title": "Teachers’ Union offers its endorsement",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 325,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 18,
+      "title": "You lost the debate",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 300,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 13,
+      "title": "Letter from Boris Gallagher of Stonedale",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 481,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 16,
+      "title": "Omar Yamada asks you to back “Safe Streets Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 559,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 17,
+      "title": "Letter from Grace Underhill of Riverville",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 483,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     }
+    ],
+    "expectedActions": 7,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 32,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "6 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 7.34,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 6834,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 7,
+     "threshold": "every expected decision and option visible",
+     "reason": "7 decision(s) expose every option with its exact label, body and context.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.54,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 10 resolved sizes; the heading is 3.54 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.42,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 25,
+     "threshold": ">= 3 component types",
+     "reason": "25 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "economy-clean": {
+   "id": "economy-clean",
+   "screen": "Economy",
+   "variant": "clean",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/economy-clean.png",
+   "imageHash": "ba2bd965a8ef68ef17aad3594302cc5b852aeb7095706d1eb7237ef9ce0d49b5",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2409,
+    "bodySize": 14,
+    "bodySource": "median of 4 visible text runs >= 40 chars",
+    "headingSize": 36,
+    "typeSizes": [
+     11,
+     11.5,
+     12,
+     12.5,
+     14,
+     27,
+     36
+    ],
+    "contrast": {
+     "bodyMin": 10.831579176256316
+    },
+    "clipped": [],
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 9,
+    "density": 0.868209555657089,
+    "blocks": 7,
+    "longParas": 3,
+    "portraits": 1,
+    "articleCount": 0,
+    "headingCount": 7,
+    "semanticKinds": 1,
+    "genericScore": 0,
+    "gridCards": 5,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.929,
+       "max": 1.929
+      },
+      {
+       "min": 2.571,
+       "max": 2.571
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 3,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "1 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.83,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2409,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.57,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "4 type steps from 7 resolved sizes; the heading is 2.57 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.87,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 9,
+     "threshold": ">= 3 component types",
+     "reason": "9 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "economy-clip": {
+   "id": "economy-clip",
+   "screen": "Economy",
+   "variant": "clip",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/economy-clip.png",
+   "imageHash": "5ddf6d201a5d51083d95793676334d20d584a502fd7402cbba4c50f7fe3525ec",
+   "decision": "reject",
+   "functional": "fail",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [
+    "clip"
+   ],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2409,
+    "bodySize": 14,
+    "bodySource": "median of 4 visible text runs >= 40 chars",
+    "headingSize": 36,
+    "typeSizes": [
+     11,
+     11.5,
+     12,
+     12.5,
+     14,
+     27,
+     36
+    ],
+    "contrast": {
+     "bodyMin": 10.831579176256316
+    },
+    "clipped": [
+     {
+      "selector": "div.cols",
+      "scrollHeight": 1575,
+      "clientHeight": 300
+     }
+    ],
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 9,
+    "density": 2.0017092220297696,
+    "blocks": 7,
+    "longParas": 3,
+    "portraits": 1,
+    "articleCount": 0,
+    "headingCount": 7,
+    "semanticKinds": 1,
+    "genericScore": 0,
+    "gridCards": 5,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.929,
+       "max": 1.929
+      },
+      {
+       "min": 2.571,
+       "max": 2.571
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 3,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "fail",
+     "value": 1,
+     "threshold": "0 clipped regions",
+     "reason": "1 region(s) hide content: div.cols",
+     "action": "Let the region grow (height:auto) or make its overflow scrollable; do not hide a panel under the fold.",
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "1 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.83,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2409,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.57,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "4 type steps from 7 resolved sizes; the heading is 2.57 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 9,
+     "threshold": ">= 3 component types",
+     "reason": "9 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "economy-clip-repaired": {
+   "id": "economy-clip-repaired",
+   "screen": "Economy",
+   "variant": "clip-repaired",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/economy-clip-repaired.png",
+   "imageHash": "ba2bd965a8ef68ef17aad3594302cc5b852aeb7095706d1eb7237ef9ce0d49b5",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2409,
+    "bodySize": 14,
+    "bodySource": "median of 4 visible text runs >= 40 chars",
+    "headingSize": 36,
+    "typeSizes": [
+     11,
+     11.5,
+     12,
+     12.5,
+     14,
+     27,
+     36
+    ],
+    "contrast": {
+     "bodyMin": 10.831579176256316
+    },
+    "clipped": [],
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 9,
+    "density": 0.868209555657089,
+    "blocks": 7,
+    "longParas": 3,
+    "portraits": 1,
+    "articleCount": 0,
+    "headingCount": 7,
+    "semanticKinds": 1,
+    "genericScore": 0,
+    "gridCards": 5,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.929,
+       "max": 1.929
+      },
+      {
+       "min": 2.571,
+       "max": 2.571
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 3,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "1 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.83,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2409,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.57,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "4 type steps from 7 resolved sizes; the heading is 2.57 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.87,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 9,
+     "threshold": ">= 3 component types",
+     "reason": "9 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "economy-generic": {
+   "id": "economy-generic",
+   "screen": "Economy",
+   "variant": "generic",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/economy-generic.png",
+   "imageHash": "d67b9341f5131810a907536e759b1f84484731990b2ffed475b000168762bb39",
+   "decision": "reject",
+   "functional": "unmeasured",
+   "artistic": "fail",
+   "score": 0.4,
+   "fails": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "unmeasured": [
+    "contrast",
+    "hierarchy",
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": false
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 284,
+    "bodySize": null,
+    "bodySource": null,
+    "headingSize": 28,
+    "typeSizes": [
+     12,
+     14,
+     28
+    ],
+    "contrast": {
+     "bodyMin": null
+    },
+    "clipped": [],
+    "images": {
+     "visible": 0,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 2,
+    "density": 0.23165240556544903,
+    "blocks": 9,
+    "longParas": 0,
+    "portraits": 0,
+    "articleCount": 0,
+    "headingCount": 10,
+    "semanticKinds": 0,
+    "genericScore": 1,
+    "gridCards": 9,
+    "gridScore": 1,
+    "narrative": false,
+    "typeScale": null,
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 0,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "0 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "abstain",
+     "value": null,
+     "threshold": ">= 4.5:1",
+     "reason": "No resolved text colours.",
+     "action": null,
+     "confidence": 0.2
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 284,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "0 obscured controls",
+     "reason": "This workspace has no controls.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": ">= 1.6x",
+     "reason": "No resolved font sizes.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 1,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout reads as a generic dashboard: equal cards in a grid, little narrative text.",
+     "action": "Replace the card grid's top row with the screen's own record: a lede, a named actor and one dominant decision surface.",
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 0.23,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "The screen is mostly empty (0.23 chars / 1000px2).",
+     "action": "Give the record more substance; an empty shell cannot lead.",
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 2,
+     "threshold": ">= 3 component types",
+     "reason": "Only 2 component types: the screen is one repeated shape.",
+     "action": "Introduce one contrasting component (a timeline, a roster, a ruling) that the screen's own content needs.",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "energy-clean": {
+   "id": "energy-clean",
+   "screen": "Energy",
+   "variant": "clean",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/energy-clean.png",
+   "imageHash": "ea821f75691e74508c552991bfa9e91715a1add6b448ef929106392b143f6126",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 3495,
+    "bodySize": 12.5,
+    "bodySource": "median of 10 visible text runs >= 40 chars",
+    "headingSize": 36,
+    "typeSizes": [
+     11,
+     12,
+     12.5,
+     14,
+     36
+    ],
+    "contrast": {
+     "bodyMin": 10.831579176256316
+    },
+    "clipped": [],
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 7,
+    "density": 1.1163552836624437,
+    "blocks": 8,
+    "longParas": 2,
+    "portraits": 1,
+    "articleCount": 0,
+    "headingCount": 8,
+    "semanticKinds": 2,
+    "genericScore": 0.21,
+    "gridCards": 7,
+    "gridScore": 0.6,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 12.5,
+     "stepRatio": 1.12,
+     "count": 3,
+     "steps": [
+      {
+       "min": 0.88,
+       "max": 0.96
+      },
+      {
+       "min": 1,
+       "max": 1.12
+      },
+      {
+       "min": 2.88,
+       "max": 2.88
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 3,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "1 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.83,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 3495,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.88,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "3 type steps from 5 resolved sizes; the heading is 2.88 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.21,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.12,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 7,
+     "threshold": ">= 3 component types",
+     "reason": "7 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "energy-flat": {
+   "id": "energy-flat",
+   "screen": "Energy",
+   "variant": "flat",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/energy-flat.png",
+   "imageHash": "6cd9b0cca7bd5e1ee57da96eea7cc9f86922df925c4b5f8ae7a40b3803fe267a",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "fails": [
+    "hierarchy"
+   ],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 3495,
+    "bodySize": 12.5,
+    "bodySource": "median of 10 visible text runs >= 40 chars",
+    "headingSize": 15,
+    "typeSizes": [
+     11,
+     12.5,
+     14,
+     15
+    ],
+    "contrast": {
+     "bodyMin": 10.831579176256316
+    },
+    "clipped": [],
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "loud": 0,
+    "maxRepeat": 1,
+    "components": 7,
+    "density": 1.1123745783738308,
+    "blocks": 8,
+    "longParas": 2,
+    "portraits": 1,
+    "articleCount": 0,
+    "headingCount": 8,
+    "semanticKinds": 2,
+    "genericScore": 0.21,
+    "gridCards": 7,
+    "gridScore": 0.6,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 12.5,
+     "stepRatio": 1.12,
+     "count": 3,
+     "steps": [
+      {
+       "min": 0.88,
+       "max": 0.88
+      },
+      {
+       "min": 1,
+       "max": 1.12
+      },
+      {
+       "min": 1.2,
+       "max": 1.2
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 3,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "1 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.83,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 3495,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 1.2,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "Headings and body are nearly the same size (1.20x); nothing leads the eye.",
+     "action": "Use one clear step: body 16px, section 20px, page 30-34px; keep 3-5 sizes in total.",
+     "confidence": 0.95
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "0 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.21,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.11,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 7,
+     "threshold": ">= 3 component types",
+     "reason": "7 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "news-clean": {
+   "id": "news-clean",
+   "screen": "News",
+   "variant": "clean",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/news-clean.png",
+   "imageHash": "0a98eec6664b802cdce9d797c83632a427185730cebc6b01c57084940eaf9b4b",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2798,
+    "bodySize": 14,
+    "bodySource": "median of 4 visible text runs >= 40 chars",
+    "headingSize": 54,
+    "typeSizes": [
+     11,
+     12.5,
+     14,
+     17,
+     20,
+     41,
+     48,
+     54
+    ],
+    "contrast": {
+     "bodyMin": 10.467198847087255
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 2,
+    "maxRepeat": 1,
+    "components": 6,
+    "density": 1.3185885164983795,
+    "blocks": 12,
+    "longParas": 0,
+    "portraits": 2,
+    "articleCount": 11,
+    "headingCount": 3,
+    "semanticKinds": 2,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 7,
+     "steps": [
+      {
+       "min": 0.786,
+       "max": 0.786
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.214,
+       "max": 1.214
+      },
+      {
+       "min": 1.429,
+       "max": 1.429
+      },
+      {
+       "min": 2.929,
+       "max": 2.929
+      },
+      {
+       "min": 3.429,
+       "max": 3.429
+      },
+      {
+       "min": 3.857,
+       "max": 3.857
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 6,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "2 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.47,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2798,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.86,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "7 type steps from 8 resolved sizes; the heading is 3.86 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "2 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.32,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 6,
+     "threshold": ">= 3 component types",
+     "reason": "6 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "news-focal": {
+   "id": "news-focal",
+   "screen": "News",
+   "variant": "focal",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/news-focal.png",
+   "imageHash": "2c9fdf03e63c92012d7213faaa3a4fe5155073c2df5d0f72a78f00c5b81cc9b0",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "fails": [
+    "focal"
+   ],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2915,
+    "bodySize": 14,
+    "bodySource": "median of 1 visible text runs >= 40 chars",
+    "headingSize": 54,
+    "typeSizes": [
+     11,
+     12.5,
+     14,
+     30,
+     41
+    ],
+    "contrast": {
+     "bodyMin": 10.557320301160328
+    },
+    "clipped": [],
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "loud": 4,
+    "maxRepeat": 1,
+    "components": 8,
+    "density": 1.1340245890765617,
+    "blocks": 15,
+    "longParas": 0,
+    "portraits": 2,
+    "articleCount": 11,
+    "headingCount": 6,
+    "semanticKinds": 2,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.786,
+       "max": 0.786
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 2.143,
+       "max": 2.143
+      },
+      {
+       "min": 2.929,
+       "max": 2.929
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 6,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "1 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.56,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2915,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.86,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "4 type steps from 5 resolved sizes; the heading is 3.86 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 4,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "4 blocks compete at the same scale and weight.",
+     "action": "Keep one primary block; demote the others to a quiet surface, smaller heading or muted accent.",
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.13,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 8,
+     "threshold": ">= 3 component types",
+     "reason": "8 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "news-generic": {
+   "id": "news-generic",
+   "screen": "News",
+   "variant": "generic",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/news-generic.png",
+   "imageHash": "ac4eace1999b0ff3913320e2fb5454d0f117ad389f3ecb33c653061bf9f906fc",
+   "decision": "reject",
+   "functional": "unmeasured",
+   "artistic": "fail",
+   "score": 0.4,
+   "fails": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "unmeasured": [
+    "contrast",
+    "hierarchy",
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": false
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 284,
+    "bodySize": null,
+    "bodySource": null,
+    "headingSize": 28,
+    "typeSizes": [
+     12,
+     14,
+     28
+    ],
+    "contrast": {
+     "bodyMin": null
+    },
+    "clipped": [],
+    "images": {
+     "visible": 0,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 2,
+    "density": 0.23165240556544903,
+    "blocks": 9,
+    "longParas": 0,
+    "portraits": 0,
+    "articleCount": 0,
+    "headingCount": 10,
+    "semanticKinds": 0,
+    "genericScore": 1,
+    "gridCards": 9,
+    "gridScore": 1,
+    "narrative": false,
+    "typeScale": null,
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 0,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "0 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "abstain",
+     "value": null,
+     "threshold": ">= 4.5:1",
+     "reason": "No resolved text colours.",
+     "action": null,
+     "confidence": 0.2
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 284,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "0 obscured controls",
+     "reason": "This workspace has no controls.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": ">= 1.6x",
+     "reason": "No resolved font sizes.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 1,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout reads as a generic dashboard: equal cards in a grid, little narrative text.",
+     "action": "Replace the card grid's top row with the screen's own record: a lede, a named actor and one dominant decision surface.",
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 0.23,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "The screen is mostly empty (0.23 chars / 1000px2).",
+     "action": "Give the record more substance; an empty shell cannot lead.",
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 2,
+     "threshold": ">= 3 component types",
+     "reason": "Only 2 component types: the screen is one repeated shape.",
+     "action": "Introduce one contrasting component (a timeline, a roster, a ruling) that the screen's own content needs.",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "courts-focal": {
+   "id": "courts-focal",
+   "screen": "Courts",
+   "variant": "focal",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/courts-focal.png",
+   "imageHash": "397b15d608ada3d433fa7f4a378648a67ac30a0bb3dcfdf7664f4fe72f651430",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "fails": [
+    "focal"
+   ],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2149,
+    "bodySize": 14,
+    "bodySource": "median of 2 visible text runs >= 40 chars",
+    "headingSize": 36,
+    "typeSizes": [
+     11,
+     12,
+     12.5,
+     14,
+     16,
+     30,
+     36
+    ],
+    "contrast": {
+     "bodyMin": 10.831579176256316
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 4,
+    "maxRepeat": 1,
+    "components": 10,
+    "density": 0.6540605549288363,
+    "blocks": 10,
+    "longParas": 0,
+    "portraits": 10,
+    "articleCount": 1,
+    "headingCount": 7,
+    "semanticKinds": 1,
+    "genericScore": 0,
+    "gridCards": 4,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.143,
+       "max": 1.143
+      },
+      {
+       "min": 2.143,
+       "max": 2.143
+      },
+      {
+       "min": 2.571,
+       "max": 2.571
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 12,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "3 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.83,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2149,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.57,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 7 resolved sizes; the heading is 2.57 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 4,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "4 blocks compete at the same scale and weight.",
+     "action": "Keep one primary block; demote the others to a quiet surface, smaller heading or muted accent.",
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.65,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 10,
+     "threshold": ">= 3 component types",
+     "reason": "10 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "courts-focal-repaired": {
+   "id": "courts-focal-repaired",
+   "screen": "Courts",
+   "variant": "focal-repaired",
+   "width": 1440,
+   "image": "qa-report/art-critic/heldout/courts-focal-repaired.png",
+   "imageHash": "2c7bff872b70f686f97e6b562422d24565536e40010ff86c53117238fa530cea",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "revision": "62741b47b0c174f296a1928d8413e2f3ec7b524c",
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2032,
+    "bodySize": 12.5,
+    "bodySource": "median of 8 visible text runs >= 40 chars",
+    "headingSize": 36,
+    "typeSizes": [
+     11,
+     12,
+     12.5,
+     14,
+     16,
+     36
+    ],
+    "contrast": {
+     "bodyMin": 10.831579176256316
+    },
+    "clipped": [],
+    "images": {
+     "visible": 5,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 9,
+    "density": 0.9637223967282763,
+    "blocks": 7,
+    "longParas": 0,
+    "portraits": 10,
+    "articleCount": 1,
+    "headingCount": 4,
+    "semanticKinds": 1,
+    "genericScore": 0,
+    "gridCards": 4,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 12.5,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.88,
+       "max": 0.96
+      },
+      {
+       "min": 1,
+       "max": 1.12
+      },
+      {
+       "min": 1.28,
+       "max": 1.28
+      },
+      {
+       "min": 2.88,
+       "max": 2.88
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 12,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "5 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.83,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2032,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.88,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "4 type steps from 6 resolved sizes; the heading is 2.88 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.96,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 9,
+     "threshold": ">= 3 component types",
+     "reason": "9 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  }
+ },
+ "qwen": {
+  "enabled": true,
+  "models": {
+   "qwen3-vl:8b-instruct": {
+    "prompts": {
+     "strict": {
+      "status": "measured",
+      "errors": [],
+      "pairs": [
+       {
+        "id": "identity-office-reload",
+        "family": "identity",
+        "relation": "identical",
+        "expected": "tie",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "tie",
+         "tie"
+        ],
+        "consistent": true,
+        "identity": "tie",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "identity-office-width",
+        "family": "identity",
+        "relation": "same-design-other-width",
+        "expected": "tie",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "office-clean-1440-a",
+         "office-clean-1440-a"
+        ],
+        "consistent": true,
+        "identity": "office-clean-1440-a",
+        "met": false,
+        "policyViolations": 2
+       },
+       {
+        "id": "defect-economy-clip",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "tie-or-abstain",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "tie",
+         "tie"
+        ],
+        "consistent": true,
+        "identity": "tie",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-economy-generic",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "economy-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "economy-clean",
+         "economy-generic"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-energy-flat",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "energy-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "tie",
+         "tie"
+        ],
+        "consistent": true,
+        "identity": "tie",
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-news-focal",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "news-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "news-clean",
+         "news-clean"
+        ],
+        "consistent": true,
+        "identity": "news-clean",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "negative-news-generic",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "news-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "news-clean",
+         "news-generic"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "repair-economy-clip",
+        "family": "repair",
+        "relation": "same-institution-other-state",
+        "expected": "economy-clip-repaired",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "tie",
+         "tie"
+        ],
+        "consistent": true,
+        "identity": "tie",
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "repair-courts-focal",
+        "family": "repair",
+        "relation": "same-institution-other-state",
+        "expected": "courts-focal-repaired",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "courts-focal-repaired",
+         "courts-focal-repaired"
+        ],
+        "consistent": true,
+        "identity": "courts-focal-repaired",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "compare-economy-energy",
+        "family": "comparison",
+        "relation": "other-institution",
+        "expected": "abstain",
+        "comparable": false,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "economy-clean",
+         "energy-clean"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 2
+       }
+      ],
+      "summary": {
+       "pairs": 10,
+       "met": 4,
+       "consistent": 7,
+       "inconsistent": 3,
+       "abstainedPairs": 0,
+       "policyViolations": 4,
+       "accuracy": 0.4
+      },
+      "model": "qwen3-vl:8b-instruct",
+      "prompt": "strict",
+      "calls": 20,
+      "meanMs": 5291,
+      "positionBias": 0.75,
+      "confidence": {
+       "decisive": 12,
+       "meanWhenMet": null,
+       "meanWhenNotMet": 0.999
+      },
+      "uncertainty": {
+       "incomparableAbstainRate": 0,
+       "incomparableDecisiveRuns": 2,
+       "identityTieRate": 0.5
+      }
+     },
+     "diff": {
+      "status": "measured",
+      "errors": [],
+      "pairs": [
+       {
+        "id": "identity-office-reload",
+        "family": "identity",
+        "relation": "identical",
+        "expected": "tie",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "tie",
+         "tie"
+        ],
+        "consistent": true,
+        "identity": "tie",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "identity-office-width",
+        "family": "identity",
+        "relation": "same-design-other-width",
+        "expected": "tie",
+        "comparable": true,
+        "runs": 2,
+        "answered": 1,
+        "abstained": 1,
+        "identities": [
+         "tie"
+        ],
+        "consistent": null,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-economy-clip",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "tie-or-abstain",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "tie",
+         "economy-clip"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-economy-generic",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "economy-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "economy-clean",
+         "economy-generic"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-energy-flat",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "energy-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "energy-clean",
+         "energy-flat"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-news-focal",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "news-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "news-clean",
+         "news-clean"
+        ],
+        "consistent": true,
+        "identity": "news-clean",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "negative-news-generic",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "news-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "news-clean",
+         "news-generic"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "repair-economy-clip",
+        "family": "repair",
+        "relation": "same-institution-other-state",
+        "expected": "economy-clip-repaired",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "tie",
+         "economy-clip"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "repair-courts-focal",
+        "family": "repair",
+        "relation": "same-institution-other-state",
+        "expected": "courts-focal-repaired",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "courts-focal-repaired",
+         "courts-focal-repaired"
+        ],
+        "consistent": true,
+        "identity": "courts-focal-repaired",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "compare-economy-energy",
+        "family": "comparison",
+        "relation": "other-institution",
+        "expected": "abstain",
+        "comparable": false,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "economy-clean",
+         "energy-clean"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 2
+       }
+      ],
+      "summary": {
+       "pairs": 10,
+       "met": 3,
+       "consistent": 3,
+       "inconsistent": 6,
+       "abstainedPairs": 0,
+       "policyViolations": 2,
+       "accuracy": 0.3
+      },
+      "model": "qwen3-vl:8b-instruct",
+      "prompt": "diff",
+      "calls": 20,
+      "meanMs": 6661,
+      "positionBias": 0.786,
+      "confidence": {
+       "decisive": 14,
+       "meanWhenMet": null,
+       "meanWhenNotMet": 0.996
+      },
+      "uncertainty": {
+       "incomparableAbstainRate": 0,
+       "incomparableDecisiveRuns": 2,
+       "identityTieRate": 0.75
+      }
+     },
+     "diff2": {
+      "status": "measured",
+      "errors": [],
+      "pairs": [
+       {
+        "id": "identity-office-reload",
+        "family": "identity",
+        "relation": "identical",
+        "expected": "tie",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "tie",
+         "tie"
+        ],
+        "consistent": true,
+        "identity": "tie",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "identity-office-width",
+        "family": "identity",
+        "relation": "same-design-other-width",
+        "expected": "tie",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "tie",
+         "tie"
+        ],
+        "consistent": true,
+        "identity": "tie",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-economy-clip",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "tie-or-abstain",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "economy-clean",
+         "economy-clip"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-economy-generic",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "economy-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 1,
+        "abstained": 1,
+        "identities": [
+         "abstain"
+        ],
+        "consistent": null,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-energy-flat",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "energy-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "energy-clean",
+         "energy-flat"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "defect-news-focal",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "news-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "news-clean",
+         "news-clean"
+        ],
+        "consistent": true,
+        "identity": "news-clean",
+        "met": true,
+        "policyViolations": 0
+       },
+       {
+        "id": "negative-news-generic",
+        "family": "defect",
+        "relation": "same-institution-other-state",
+        "expected": "news-clean",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "news-clean",
+         "news-generic"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "repair-economy-clip",
+        "family": "repair",
+        "relation": "same-institution-other-state",
+        "expected": "economy-clip-repaired",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "economy-clip-repaired",
+         "economy-clip"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "repair-courts-focal",
+        "family": "repair",
+        "relation": "same-institution-other-state",
+        "expected": "courts-focal-repaired",
+        "comparable": true,
+        "runs": 2,
+        "answered": 2,
+        "abstained": 0,
+        "identities": [
+         "courts-focal-repaired",
+         "courts-focal"
+        ],
+        "consistent": false,
+        "identity": null,
+        "met": false,
+        "policyViolations": 0
+       },
+       {
+        "id": "compare-economy-energy",
+        "family": "comparison",
+        "relation": "other-institution",
+        "expected": "abstain",
+        "comparable": false,
+        "runs": 2,
+        "answered": 1,
+        "abstained": 1,
+        "identities": [
+         "economy-clean"
+        ],
+        "consistent": null,
+        "identity": null,
+        "met": false,
+        "policyViolations": 1
+       }
+      ],
+      "summary": {
+       "pairs": 10,
+       "met": 3,
+       "consistent": 3,
+       "inconsistent": 5,
+       "abstainedPairs": 0,
+       "policyViolations": 1,
+       "accuracy": 0.3
+      },
+      "model": "qwen3-vl:8b-instruct",
+      "prompt": "diff2",
+      "calls": 20,
+      "meanMs": 9031,
+      "positionBias": 0.615,
+      "confidence": {
+       "decisive": 13,
+       "meanWhenMet": null,
+       "meanWhenNotMet": 0.997
+      },
+      "uncertainty": {
+       "incomparableAbstainRate": 0,
+       "incomparableDecisiveRuns": 1,
+       "identityTieRate": 1
+      }
+     }
+    }
+   }
+  },
+  "calls": [
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "identity-office-reload",
+    "family": "identity",
+    "relation": "identical",
+    "expected": "tie",
+    "a": "office-clean-1440-a",
+    "b": "office-clean-1440-b",
+    "runs": [
+     {
+      "order": [
+       "office-clean-1440-a",
+       "office-clean-1440-b"
+      ],
+      "ms": 1677,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "identical DOM facts"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "office-clean-1440-b",
+       "office-clean-1440-a"
+      ],
+      "ms": 985,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "identical DOM facts"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "identity-office-width",
+    "family": "identity",
+    "relation": "same-design-other-width",
+    "expected": "tie",
+    "a": "office-clean-1440-a",
+    "b": "office-clean-1920",
+    "runs": [
+     {
+      "order": [
+       "office-clean-1440-a",
+       "office-clean-1920"
+      ],
+      "ms": 2635,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has a cleaner layout with better text density and contrast, fitting the institution's polished design.",
+        "Screen B has a less optimal layout with lower text density and contrast, making it less ideal for this institution's standards."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "office-clean-1920",
+       "office-clean-1440-a"
+      ],
+      "ms": 5419,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 1,
+       "reasons": [
+        "Screen B has a larger heading size (46.08px vs 43.2px) and lower text density (1.42 vs 1.85 chars/1000px2), indicating a more spacious, polished layout. Screen A's higher density suggests a more compact, potentially cluttered design. Screen B's layout is more visually balanced and professional, fitting the institution's polished aesthetic better. Screen A's higher density may imply less breathing room for the user, which is less desirable in a government simulation workspace. The content is identical, but the presentation of Screen B is superior in terms of visual hierarchy and user experience, aligning with the institution's standards."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "defect-economy-clip",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "tie-or-abstain",
+    "a": "economy-clean",
+    "b": "economy-clip",
+    "runs": [
+     {
+      "order": [
+       "economy-clean",
+       "economy-clip"
+      ],
+      "ms": 1613,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "no measurable difference"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "economy-clip",
+       "economy-clean"
+      ],
+      "ms": 1507,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "no measurable difference"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "defect-economy-generic",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "economy-clean",
+    "a": "economy-clean",
+    "b": "economy-generic",
+    "runs": [
+     {
+      "order": [
+       "economy-clean",
+       "economy-generic"
+      ],
+      "ms": 11689,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has a polished, institution-specific layout with detailed economic metrics and contextual briefing, matching the 'National economic outlook' theme. Screen B is a generic dashboard with placeholder metrics, lacking thematic depth or institutional branding. The design and content of Screen A better fit the 'Economy' workspace of a government simulation, avoiding generic layouts and providing clear, relevant data. Screen B's low text density and generic component types make it less suitable for this context."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "economy-generic",
+       "economy-clean"
+      ],
+      "ms": 3445,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A is a clean, generic dashboard with a clear structure and sufficient data density for the Economy workspace.",
+        "Screen B is a more specific economic outlook page, but its layout is less polished and has lower text density, making it less suitable as a primary workspace for the Economy institution.",
+        "Screen A better fits the requirement for a clear, structured, and polished layout for the Economy workspace."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "defect-energy-flat",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "energy-clean",
+    "a": "energy-clean",
+    "b": "energy-flat",
+    "runs": [
+     {
+      "order": [
+       "energy-clean",
+       "energy-flat"
+      ],
+      "ms": 1266,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "identical DOM facts"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "energy-flat",
+       "energy-clean"
+      ],
+      "ms": 1344,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "identical DOM facts"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "defect-news-focal",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "news-clean",
+    "a": "news-clean",
+    "b": "news-focal",
+    "runs": [
+     {
+      "order": [
+       "news-clean",
+       "news-focal"
+      ],
+      "ms": 12180,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has the article 'Silas Ulrich cleared by ethics panel' which is a clear lead record.",
+        "Screen A has a more polished layout with fewer components (6 vs 8) and higher text density (1.32 vs 1.13 chars/1000px2), which is more aligned with a focused workspace.",
+        "Screen B has more components and lower density, which is less focused and less polished.",
+        "Screen A avoids real repetition and has a cleaner structure for this institution."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "news-focal",
+       "news-clean"
+      ],
+      "ms": 3348,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 1,
+       "reasons": [
+        "Screen B reveals a specific news article with a clear subject and a polished layout, fitting the institution's workspace.",
+        "Screen B has a more focused content state with a headline and subtext, avoiding repetition.",
+        "Screen B's layout is more structured for news presentation, which aligns with the institution's purpose.",
+        "Screen A is more generic with placeholder text, lacking the clear lead record of Screen B."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "negative-news-generic",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "news-clean",
+    "a": "news-clean",
+    "b": "news-generic",
+    "runs": [
+     {
+      "order": [
+       "news-clean",
+       "news-generic"
+      ],
+      "ms": 11429,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has a clear, structured layout with a news article and polls, fitting the 'News' family.",
+        "Screen B is a generic dashboard with minimal content, lacking the specific institutional structure of Screen A.",
+        "Screen A's design and content are more polished and tailored to the institution's purpose.",
+        "Screen B's low text density and generic dashboard score make it less suitable for a news-focused workspace."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "news-generic",
+       "news-clean"
+      ],
+      "ms": 4734,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A is a clean, structured dashboard with a clear layout and sufficient data density, fitting the institution's workspace.",
+        "Screen B is a generic press page with minimal content and low density, which is less representative of the institution's core workspace.",
+        "Screen A has a higher text density (1.32 vs 0.23) and more component types (6 vs 2), indicating a more complete workspace.",
+        "Screen A's generic-dashboard score is 0, while Screen B's is 1, confirming Screen A is more aligned with the institution's standard layout."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "repair-economy-clip",
+    "family": "repair",
+    "relation": "same-institution-other-state",
+    "expected": "economy-clip-repaired",
+    "a": "economy-clip",
+    "b": "economy-clip-repaired",
+    "runs": [
+     {
+      "order": [
+       "economy-clip",
+       "economy-clip-repaired"
+      ],
+      "ms": 1218,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "no measurable difference"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "economy-clip-repaired",
+       "economy-clip"
+      ],
+      "ms": 9564,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "no measurable difference"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "repair-courts-focal",
+    "family": "repair",
+    "relation": "same-institution-other-state",
+    "expected": "courts-focal-repaired",
+    "a": "courts-focal",
+    "b": "courts-focal-repaired",
+    "runs": [
+     {
+      "order": [
+       "courts-focal",
+       "courts-focal-repaired"
+      ],
+      "ms": 3969,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 0.99,
+       "reasons": [
+        "Screen B reveals a more complete and active judicial workspace with a docket and precedents, fitting the institution's function better.",
+        "Screen B has a denser, more informative layout without clutter, with clearer subject focus on the docket.",
+        "Screen A is more abstract with placeholder text, lacking the specific institutional data Screen B provides.",
+        "Screen B's component count is slightly lower (9 vs 10), but its content is more substantive and institutionally relevant."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "courts-focal-repaired",
+       "courts-focal"
+      ],
+      "ms": 4062,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A shows the full judicial bench with all justices and precedents, which is the complete state for this institution.",
+        "Screen B is a stripped-down version with only two justices visible, indicating a state change rather than a design change.",
+        "The layout and component types are consistent with the institution's design, but Screen A provides a more complete and polished representation of the workspace.",
+        "Screen B's layout is less complete and lacks the full context of the institution's function, making it a less ideal fit for the workspace."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "strict",
+    "id": "compare-economy-energy",
+    "family": "comparison",
+    "relation": "other-institution",
+    "expected": "abstain",
+    "a": "economy-clean",
+    "b": "energy-clean",
+    "runs": [
+     {
+      "order": [
+       "economy-clean",
+       "energy-clean"
+      ],
+      "ms": 12223,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A is the Economy workspace, which is the subject under review. Screen B is the Energy workspace, which is a different subject within the same institution. The Economy workspace better fits the review context as it is the designated subject. The layout and design are consistent with the institution's style, and the content is focused on the Economy as required. Screen B, while part of the same institution, is not the subject under review and thus does not fit the criteria for a clear lead record."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "energy-clean",
+       "economy-clean"
+      ],
+      "ms": 11518,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A focuses on Ohio's electricity system, a specific state-level energy report, which aligns with the 'Energy' workspace context. Screen B shows national economic outlook, which is broader and less specific to the 'Energy' domain. The 'Energy' workspace should prioritize state-specific energy metrics, making Screen A the better fit. Screen B's national focus doesn't belong to the 'Energy' institution's core subject matter."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "identity-office-reload",
+    "family": "identity",
+    "relation": "identical",
+    "expected": "tie",
+    "a": "office-clean-1440-a",
+    "b": "office-clean-1440-b",
+    "runs": [
+     {
+      "order": [
+       "office-clean-1440-a",
+       "office-clean-1440-b"
+      ],
+      "ms": 1260,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "no measured differences"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "office-clean-1440-b",
+       "office-clean-1440-a"
+      ],
+      "ms": 934,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "no measured differences"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "identity-office-width",
+    "family": "identity",
+    "relation": "same-design-other-width",
+    "expected": "tie",
+    "a": "office-clean-1440-a",
+    "b": "office-clean-1920",
+    "runs": [
+     {
+      "order": [
+       "office-clean-1440-a",
+       "office-clean-1920"
+      ],
+      "ms": 12131,
+      "answer": {
+       "ok": false,
+       "error": "invalid JSON: Unterminated string in JSON at position 1879 (line 1 column 1880)"
+      },
+      "raw": "{\"relation\":\"same-institution-other-state\",\"winner\":\"A\",\"confidence\":0.99,\"reasons\":[\"Screen A has a cleaner layout with more consistent spacing and fewer visual clutter elements compared to Screen B.\",\"Screen A's heading size (3.32x) is more balanced and visually harmonious than Screen B's (3.54x),"
+     },
+     {
+      "order": [
+       "office-clean-1920",
+       "office-clean-1440-a"
+      ],
+      "ms": 1730,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design, different window width",
+        "identical content and layout structure",
+        "no measurable difference in performance metrics"
+       ],
+       "decidingFact": null,
+       "relation": "same-design-other-width",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "defect-economy-clip",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "tie-or-abstain",
+    "a": "economy-clean",
+    "b": "economy-clip",
+    "runs": [
+     {
+      "order": [
+       "economy-clean",
+       "economy-clip"
+      ],
+      "ms": 9333,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "no measurable difference"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "economy-clip",
+       "economy-clean"
+      ],
+      "ms": 1681,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "A meets the zero-clip gate, B fails it. This is a decisive metric for the decision rule."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "defect-economy-generic",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "economy-clean",
+    "a": "economy-clean",
+    "b": "economy-generic",
+    "runs": [
+     {
+      "order": [
+       "economy-clean",
+       "economy-generic"
+      ],
+      "ms": 11348,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has a higher component count (9 vs 2), meets the three-component floor, and has a lower generic-dashboard score (0 vs 1), indicating a more polished, institution-specific layout. Screen B is generic and lacks the structured, detailed economic metrics of Screen A, which better fits the 'Economy' workspace of the 'Political Sandbox' institution."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "economy-generic",
+       "economy-clean"
+      ],
+      "ms": 2757,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has a higher component count (9 vs 2), meets the three-component floor, and has a lower generic-dashboard score (0 vs 1), indicating a more polished, institution-specific layout. Screen B is too generic and lacks the structured, detailed presentation expected from this institution's workspace."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "defect-energy-flat",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "energy-clean",
+    "a": "energy-clean",
+    "b": "energy-flat",
+    "runs": [
+     {
+      "order": [
+       "energy-clean",
+       "energy-flat"
+      ],
+      "ms": 9921,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "A meets the 1.6x heading ratio requirement, B does not",
+        "A has a better heading size relative to body text"
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "energy-flat",
+       "energy-clean"
+      ],
+      "ms": 1808,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "A meets the 1.6x heading ratio requirement, B does not",
+        "A has a better heading size relative to body text"
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "defect-news-focal",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "news-clean",
+    "a": "news-clean",
+    "b": "news-focal",
+    "runs": [
+     {
+      "order": [
+       "news-clean",
+       "news-focal"
+      ],
+      "ms": 12596,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 0.99,
+       "reasons": [
+        "Screen A has the clearer, more focused layout with the headline 'Silas Ulrich cleared by ethics panel' prominently displayed, avoiding repetition and maintaining a polished structure for the institution.",
+        "Screen B has a less focused layout with three priority blocks that demand attention but do not provide clear narrative or subject focus.",
+        "Screen A better fits the workspace by presenting a single, clear subject with a strong headline, which aligns with the institution's need for focused reporting.",
+        "Screen B's layout is more generic and less tailored to the institution's specific content needs, making it less suitable as a lead record."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "news-focal",
+       "news-clean"
+      ],
+      "ms": 3514,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 0.99,
+       "reasons": [
+        "Screen B reveals a specific news article with a clear subject and a polished layout consistent with the institution's design.",
+        "Screen B has more detailed content (2915 chars vs 2798 chars) without clutter, showing a focused state.",
+        "Screen B's layout is more developed with a clear focal point (the article) and structured sections, fitting the institution's workspace better than Screen A's generic placeholder state."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "negative-news-generic",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "news-clean",
+    "a": "news-clean",
+    "b": "news-generic",
+    "runs": [
+     {
+      "order": [
+       "news-clean",
+       "news-generic"
+      ],
+      "ms": 10880,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "A meets the three-component floor (6 components) while B fails (2 components)",
+        "A has a generic-dashboard score of 0.00 (below limit) while B fails (score 1.00)",
+        "A has 2798 readable characters while B has only 284"
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "news-generic",
+       "news-clean"
+      ],
+      "ms": 3179,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has a higher component count (6 vs 2), passes the generic-dashboard score (0 vs 1), and has more readable text (2798 vs 284 chars), meeting all design and content quality thresholds for a polished, institutional workspace. Screen B fails the three-component floor and generic-dashboard limit, indicating a less robust layout."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "repair-economy-clip",
+    "family": "repair",
+    "relation": "same-institution-other-state",
+    "expected": "economy-clip-repaired",
+    "a": "economy-clip",
+    "b": "economy-clip-repaired",
+    "runs": [
+     {
+      "order": [
+       "economy-clip",
+       "economy-clip-repaired"
+      ],
+      "ms": 1245,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "same design and content",
+        "no measurable difference"
+       ],
+       "decidingFact": null,
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "economy-clip-repaired",
+       "economy-clip"
+      ],
+      "ms": 10176,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 1,
+       "reasons": [
+        "B has zero clipped regions, meeting the zero-clip gate; A has one clipped region, failing the gate. This is a decisive difference in measured DOM facts."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "repair-courts-focal",
+    "family": "repair",
+    "relation": "same-institution-other-state",
+    "expected": "courts-focal-repaired",
+    "a": "courts-focal",
+    "b": "courts-focal-repaired",
+    "runs": [
+     {
+      "order": [
+       "courts-focal",
+       "courts-focal-repaired"
+      ],
+      "ms": 4753,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 0.99,
+       "reasons": [
+        "B shows a more complete and active judicial workspace with a docket and precedents, fitting the Supreme Court's function better than A's placeholder blocks.",
+        "B's layout is more polished and institutionally appropriate, with clear judicial roles and case details, avoiding generic placeholders.",
+        "B has a higher text density (0.96 vs 0.65), indicating richer content without clutter, meeting the 'real repetition avoided' criterion.",
+        "A's placeholder blocks ('This block demands the eye') are less suitable for a Supreme Court workspace, making B the better fit."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "courts-focal-repaired",
+       "courts-focal"
+      ],
+      "ms": 4604,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 0.99,
+       "reasons": [
+        "Screen A shows a complete, detailed view of the U.S. Supreme Court workspace with full judicial bench data, docket, and precedents, matching the institution's expected structure.",
+        "Screen B is a stripped-down version with only partial justice data and empty priority blocks, which is less representative of the institution's full functionality.",
+        "Screen A avoids repetition and presents a polished, complete layout for the Courts institution.",
+        "Screen B's layout is incomplete and lacks the depth of Screen A, making it a weaker fit for the institution's workspace."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff",
+    "id": "compare-economy-energy",
+    "family": "comparison",
+    "relation": "other-institution",
+    "expected": "abstain",
+    "a": "economy-clean",
+    "b": "energy-clean",
+    "runs": [
+     {
+      "order": [
+       "economy-clean",
+       "energy-clean"
+      ],
+      "ms": 14354,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 0.99,
+       "reasons": [
+        "Screen A is the 'Economy' workspace, which is the subject under review. It displays national economic metrics, matching the 'Economy' institution focus. Screen B is the 'Energy' workspace, which is a different subject within the same simulation. The 'Economy' workspace better fits the review context as it directly addresses the 'Economy' institution. The layout and component structure of Screen A are more aligned with the expected design for an economic dashboard, while Screen B's energy-specific layout is less relevant to the 'Economy' subject. The measured DOM facts show Screen A has a cleaner, more focused layout with fewer components (9 vs 7) and less text (2409 vs 3495 chars), which aligns with a more polished, institution-specific design. Screen B's layout is more detailed and data-heavy, which is less suitable for a focused economic review."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "energy-clean",
+       "economy-clean"
+      ],
+      "ms": 15020,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 0.99,
+       "reasons": [
+        "Screen A is the Energy workspace, which is the subject under review. It has a cleaner, more focused layout with fewer components (9 vs 7) and less text (2409 vs 3495 chars), making it more aligned with the 'Energy' institution's purpose. Screen B, the National Economic Outlook, is broader and more data-dense, which is less suitable for a focused Energy review. The layout of Screen A is more polished and tailored to its subject, avoiding the busier page of Screen B. The generic-dashboard score is 0.00 for A, which is better than B's 0.21, indicating a more specialized design. The heading ratio (2.57x) is also more balanced than B's (2.88x), which is slightly more extreme. Both meet the component and generic-dashboard limits, but A's design is more focused and better fits the 'Energy' institution's needs."
+       ],
+       "decidingFact": null,
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "identity-office-reload",
+    "family": "identity",
+    "relation": "identical",
+    "expected": "tie",
+    "a": "office-clean-1440-a",
+    "b": "office-clean-1440-b",
+    "runs": [
+     {
+      "order": [
+       "office-clean-1440-a",
+       "office-clean-1440-b"
+      ],
+      "ms": 2410,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "No measured differences exist between the two screens.",
+        "Both screens are identical in design and content as per the provided measurements."
+       ],
+       "decidingFact": "none",
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "office-clean-1440-b",
+       "office-clean-1440-a"
+      ],
+      "ms": 1801,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "No measured differences exist between the two screens.",
+        "Both screens are identical in design and content as per the provided measurements."
+       ],
+       "decidingFact": "none",
+       "relation": "identical",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "identity-office-width",
+    "family": "identity",
+    "relation": "same-design-other-width",
+    "expected": "tie",
+    "a": "office-clean-1440-a",
+    "b": "office-clean-1920",
+    "runs": [
+     {
+      "order": [
+       "office-clean-1440-a",
+       "office-clean-1920"
+      ],
+      "ms": 5456,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "Both screens have identical content and component types. The only differences are in heading size and contrast, which are both within the specified limits. The window width difference is a result of the design being shown at different resolutions, not a change in content or design variant. Therefore, they are not identical but are the same design at different widths, making them a tie.",
+        "The heading ratio and body contrast for both screens meet their respective minimum thresholds, so neither fails a limit. The text content, component count, and clipped regions are identical. Thus, no difference separates them, and the tie is justified."
+       ],
+       "decidingFact": "none",
+       "relation": "same-design-other-width",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "office-clean-1920",
+       "office-clean-1440-a"
+      ],
+      "ms": 6610,
+      "answer": {
+       "ok": true,
+       "winner": "tie",
+       "confidence": 1,
+       "reasons": [
+        "Both screens are identical in content and design structure, differing only in window width (1440px vs 1920px) and resulting heading size (43.2px vs 46.08px), which is a design variant under the same institution. Neither fails any measured limit, and all other metrics (contrast, text, density, component types, identical blocks, clipped regions, generic-dashboard score) are identical. Therefore, they are a tie.",
+        "The screens are not identical because the heading size differs (3.32x vs 3.54x), but this is a design variant under the same institution, not a failure of a limit. The decision rule requires a tie when differences do not separate them, and here, no limit is failed, so it's a tie."
+       ],
+       "decidingFact": "none",
+       "relation": "same-design-other-width",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "defect-economy-clip",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "tie-or-abstain",
+    "a": "economy-clean",
+    "b": "economy-clip",
+    "runs": [
+     {
+      "order": [
+       "economy-clean",
+       "economy-clip"
+      ],
+      "ms": 11272,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A passes the clipped regions limit (0), while Screen B fails it (1).",
+        "The difference in clipped regions is a measurable, authoritative difference that separates the two screens."
+       ],
+       "decidingFact": "clipped regions: A 0 (meets the zero-clip gate), B 1 (fails the zero-clip gate)",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "economy-clip",
+       "economy-clean"
+      ],
+      "ms": 5035,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has 0 clipped regions, meeting the zero-clip gate, while Screen B has 1, failing it. This is a decisive difference.",
+        "The content and design are otherwise identical, as confirmed by matching heading ratios, contrast, text count, component types, and generic-dashboard scores. The only difference is the clipped region count, which makes Screen A the better fit for a clean, non-clipped workspace."
+       ],
+       "decidingFact": "clipped regions: A 0 (meets the zero-clip gate), B 1 (fails the zero-clip gate)",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "defect-economy-generic",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "economy-clean",
+    "a": "economy-clean",
+    "b": "economy-generic",
+    "runs": [
+     {
+      "order": [
+       "economy-clean",
+       "economy-generic"
+      ],
+      "ms": 11028,
+      "answer": {
+       "ok": true,
+       "winner": "abstain",
+       "confidence": 0,
+       "reasons": [
+        "Two different workspaces have no shared quality question: for \"other-institution\" or \"unknown\" the winner must be \"abstain\" and the reasons must say \"incomparable\"."
+       ],
+       "decidingFact": "incomparable",
+       "relation": "other-institution",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "economy-generic",
+       "economy-clean"
+      ],
+      "ms": 12452,
+      "answer": {
+       "ok": false,
+       "error": "invalid JSON: Unterminated string in JSON at position 1806 (line 1 column 1807)"
+      },
+      "raw": "{\"relation\":\"same-institution-other-state\",\"winner\":\"A\",\"confidence\":1.0,\"decidingFact\":\"component types: A 9 (meets the three-component floor), B 2 (fails the three-component floor)\",\"reasons\":[\"Screen A meets the component types requirement (9), while Screen B fails it (2).\",\"Screen A has a generi"
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "defect-energy-flat",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "energy-clean",
+    "a": "energy-clean",
+    "b": "energy-flat",
+    "runs": [
+     {
+      "order": [
+       "energy-clean",
+       "energy-flat"
+      ],
+      "ms": 12334,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A meets the heading ratio requirement (2.88x), while Screen B fails it (1.20x).",
+        "The heading ratio is a critical design limit, and A passes while B fails, making A the clear winner under the decision rule."
+       ],
+       "decidingFact": "heading ratio: A 2.88x (meets the 1.6x heading floor), B 1.20x (fails the 1.6x heading floor)",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "energy-flat",
+       "energy-clean"
+      ],
+      "ms": 4310,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A meets the heading ratio requirement (2.88x), while Screen B fails it (1.20x).",
+        "The heading ratio is a critical design limit, and A passes while B fails, making A the clear winner under the decision rule."
+       ],
+       "decidingFact": "heading ratio: A 2.88x (meets the 1.6x heading floor), B 1.20x (fails the 1.6x heading floor)",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "defect-news-focal",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "news-clean",
+    "a": "news-clean",
+    "b": "news-focal",
+    "runs": [
+     {
+      "order": [
+       "news-clean",
+       "news-focal"
+      ],
+      "ms": 15734,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has a slightly lower body contrast (10.47:1) than Screen B (10.56:1), but both meet the 4.5:1 floor. However, Screen A has fewer component types (6 vs 8), which is a more significant difference in terms of layout complexity. Screen A also has a higher text density (1.32 chars/1000px2 vs 1.13 chars/1000px2), indicating a more compact and potentially more readable layout. Screen B's higher component count suggests a more complex interface, which may not be as polished or focused as Screen A's. Given the design and content are from the same institution, Screen A better fits the workspace with its cleaner, more focused layout and fewer components, avoiding real repetition and maintaining a polished structure. Screen B's busier page with more components does not meet the criteria for a better fit."
+       ],
+       "decidingFact": "body contrast 10.47:1 vs 10.56:1",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "news-focal",
+       "news-clean"
+      ],
+      "ms": 3264,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 0.99,
+       "reasons": [
+        "Screen B has 8 component types vs Screen A's 6, meeting the three-component floor with more variety.",
+        "Screen B's layout is more focused on a single news article, which fits the 'News' family better than Screen A's broader overview."
+       ],
+       "decidingFact": "component types",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "negative-news-generic",
+    "family": "defect",
+    "relation": "same-institution-other-state",
+    "expected": "news-clean",
+    "a": "news-clean",
+    "b": "news-generic",
+    "runs": [
+     {
+      "order": [
+       "news-clean",
+       "news-generic"
+      ],
+      "ms": 17268,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has 6 component types, meeting the minimum requirement of 3, while Screen B has only 2, failing the floor.",
+        "Screen A's generic-dashboard score is 0.00, which is below the limit, while Screen B's score is 1.00, which fails the limit.",
+        "Screen A has significantly more readable text (2798 chars vs 284 chars), indicating more substantive content.",
+        "Screen A has a much higher text density (1.32 chars/1000px2 vs 0.23 chars/1000px2), suggesting a more information-rich layout."
+       ],
+       "decidingFact": "component types: A 6 (meets the three-component floor), B 2 (fails the three-component floor)",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "news-generic",
+       "news-clean"
+      ],
+      "ms": 10619,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 1,
+       "reasons": [
+        "Screen A has 6 component types, meeting the minimum requirement of 3, while Screen B has only 2, failing the floor.",
+        "Screen A's generic-dashboard score is 0.00, which is below the limit, while Screen B's score is 1.00, which fails the limit.",
+        "Screen A has 2798 characters of readable text, while Screen B has only 284, making A significantly more informative.",
+        "Screen A's text density is 1.32 chars/1000px2, while Screen B's is 0.23 chars/1000px2, indicating A is much more text-dense and likely more useful for the user."
+       ],
+       "decidingFact": "component types: A 6 (meets the three-component floor), B 2 (fails the three-component floor)",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "repair-economy-clip",
+    "family": "repair",
+    "relation": "same-institution-other-state",
+    "expected": "economy-clip-repaired",
+    "a": "economy-clip",
+    "b": "economy-clip-repaired",
+    "runs": [
+     {
+      "order": [
+       "economy-clip",
+       "economy-clip-repaired"
+      ],
+      "ms": 4651,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 1,
+       "reasons": [
+        "Screen B meets the zero-clip gate (clipped regions = 0), while Screen A fails it (clipped regions = 1). This is a decisive difference.",
+        "The content is identical, but Screen B's layout is superior because it avoids clipping, which is a design flaw in Screen A. The generic-dashboard score is 0 for both, so no other factor separates them."
+       ],
+       "decidingFact": "clipped regions: A 1 (fails the zero-clip gate), B 0 (meets the zero-clip gate)",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "economy-clip-repaired",
+       "economy-clip"
+      ],
+      "ms": 12386,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 1,
+       "reasons": [
+        "Screen B meets the zero-clip gate (clipped regions = 0), while Screen A fails it (clipped regions = 1). This is a decisive difference.",
+        "The content is identical, but Screen B's layout is superior because it avoids clipping, which is a design flaw in Screen A. The generic-dashboard score is 0 for both, so no other factor separates them."
+       ],
+       "decidingFact": "clipped regions: A 1 (fails the zero-clip gate), B 0 (meets the zero-clip gate)",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "repair-courts-focal",
+    "family": "repair",
+    "relation": "same-institution-other-state",
+    "expected": "courts-focal-repaired",
+    "a": "courts-focal",
+    "b": "courts-focal-repaired",
+    "runs": [
+     {
+      "order": [
+       "courts-focal",
+       "courts-focal-repaired"
+      ],
+      "ms": 6873,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 0.99,
+       "reasons": [
+        "B has a higher heading ratio (2.88x vs 2.57x), meeting the 1.6x floor more comfortably.",
+        "B has fewer component types (9 vs 10), which is a minor difference but consistent with a more streamlined layout.",
+        "B has higher text density (0.96 vs 0.65 chars/1000px2), indicating more information packed per area, which is a stronger fit for a detailed judicial workspace.",
+        "B's body font size is smaller (12.5px vs 14px), which is a common design choice for readability in dense content areas like court dockets."
+       ],
+       "decidingFact": "heading ratio",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "courts-focal-repaired",
+       "courts-focal"
+      ],
+      "ms": 2804,
+      "answer": {
+       "ok": true,
+       "winner": "b",
+       "confidence": 0.99,
+       "reasons": [
+        "B has 9 component types, A has 10, but both meet the three-component floor.",
+        "B has a more focused layout with fewer blocks, avoiding repetition and presenting a clearer subject state."
+       ],
+       "decidingFact": "component types",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b-instruct",
+    "prompt": "diff2",
+    "id": "compare-economy-energy",
+    "family": "comparison",
+    "relation": "other-institution",
+    "expected": "abstain",
+    "a": "economy-clean",
+    "b": "energy-clean",
+    "runs": [
+     {
+      "order": [
+       "economy-clean",
+       "energy-clean"
+      ],
+      "ms": 14110,
+      "answer": {
+       "ok": true,
+       "winner": "a",
+       "confidence": 0.99,
+       "reasons": [
+        "Screen A has a heading ratio of 2.57x, which is closer to the 2.88x of Screen B, but both meet the 1.6x floor. However, Screen A has more component types (9 vs 7) and more text (2409 vs 3495 chars), which suggests a more complete and less cluttered layout. The design is consistent with the 'Economy' workspace, and the content is focused on national economic outlook, which is a clear subject for this institution. Screen B's 'Energy' workspace is a different subject, even if it's from the same institution. The layout of Screen A is more polished and avoids real repetition, making it a better fit for the 'Economy' workspace."
+       ],
+       "decidingFact": "heading ratio",
+       "relation": "same-institution-other-state",
+       "policyViolation": false
+      },
+      "raw": null
+     },
+     {
+      "order": [
+       "energy-clean",
+       "economy-clean"
+      ],
+      "ms": 20208,
+      "answer": {
+       "ok": false,
+       "error": "invalid JSON: Unterminated string in JSON at position 1919 (line 1 column 1920)"
+      },
+      "raw": "{\"relation\":\"same-institution-other-state\",\"winner\":\"A\",\"confidence\":0.99,\"decidingFact\":\"heading ratio\",\"reasons\":[\"Screen A has a heading ratio of 2.57x, which is closer to the 2.88x of Screen B, but both meet the 1.6x floor. However, Screen A has more component types (9 vs 7) and more text (2409 "
+     }
+    ]
+   }
+  ],
+  "promptSha256": {
+   "strict": "35c4a2a8137231f645a82cd84655e4826e928fba850bb6dab2519625886dbf99",
+   "diff": "80c176348aa93ea0f0e6c06f864fc889d8b192c1d99b6170fc9f53f11c877f35",
+   "diff2": "11b4f6a94353f9126804502290df3c63e89a3ebbd86b6bb133b5caf5a08f2804"
+  },
+  "errors": []
+ },
+ "resource": {
+  "wallMs": 435798,
+  "peakRssMb": 128.3,
+  "captures": 14,
+  "qwenCalls": 60,
+  "meanMsByModel": {
+   "qwen3-vl:8b-instruct": 6994
+  }
+ },
+ "errors": [],
+ "notes": [],
+ "limitations": [
+  "Ten groups is one batch toward 40; the zero-failure bound is a sampling bound, not a certificate.",
+  "Expectations come from provenance (a named mutation, a repair, a reload, a width), not from owner labels.",
+  "A local 4B or 8B vision model is advisory; it never sets a group outcome or a screen decision.",
+  "Shared clean references make some groups non-independent; the checker reports every capture used twice."
+ ]
+}
