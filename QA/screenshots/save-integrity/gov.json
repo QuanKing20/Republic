@@ -1,10 +1,10 @@
 {
  "schema": "republic.save.gov-integrity/1",
- "at": "2026-12-10T22:32:08.915Z",
- "head": "a8e442338be179a44deae4807cf91967218401e3",
+ "at": "2026-12-10T22:38:14.398Z",
+ "head": "8548a531adb735e478454d876f34e434e0e77618",
  "base": {
-  "branch": "freebuff/executive-l2-optin",
-  "revision": "a8cf33f5dbaeea789342bb10623b00970fd1d991"
+  "branch": "chatgpt/integrated-alpha",
+  "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
  "source": {
   "src/congress.js": {
@@ -21,7 +21,7 @@
   },
   "tests/harness.js": {
    "file": "tests/harness.js",
-   "gitBlob": "f47f5418a668867a9c0bededf52a04023a50db48"
+   "gitBlob": "1280167d330f82ace18dcb2c374f8f3000e0550d"
   }
  },
  "promotion": [
