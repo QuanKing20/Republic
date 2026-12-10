@@ -81,9 +81,16 @@ test("M12 BUG: constituency follows the office, from state legislature to Congre
   g.run("G.off=2;syncSeat()"); assert.match(g.run("G.me.dst.nm"), /nation/); assert.equal(g.run("G.me.dl"), 0);
   g.run("G.off=0;syncSeat()"); assert.equal(g.run("G.me.dst.nm"), n0); assert.equal(g.run("JSON.stringify(G.me.dst)"), d0, "back in the legislature, the original district returns");
 });
-test("M12 BUG: loading an old save that is already in Congress repairs the constituency", () => {
+test("M12: a stale constituency is repaired by the next quarter, never by loading the save", () => {
+  // This used to be repaired during the load. The repair rewrote me.dl/me.dst and set the district's statewide flag,
+  // and that flag decides whether driftDist() draws a random number for the player each election: the reloaded
+  // career then forked from the same career played without quitting (GOVERNOR-SAVE-INTEGRITY). Loading is a faithful
+  // read now, and distSync() makes the same correction at the start of the next quarter in both games.
   const g = newGame("OH", "D", 3); g.run("G.off=4;syncSeat();G.me.dst={...G.me.dst0};delete G.me.dst0");
-  const t = g.run("saveText()"), h = load(); assert.ok(h.run(`loadText(${JSON.stringify(t)})`)); assert.equal(h.run("G.me.dst.lv"), 4);
+  const t = g.run("saveText()"), h = load(); assert.ok(h.run(`loadText(${JSON.stringify(t)})`));
+  assert.equal(h.run("saveText()"), t, "loading changes no stored field");
+  assert.equal(h.run("G.me.dst.lv"), undefined, "the stored district is not rewritten by the load");
+  h.run("tick(1)"); assert.equal(h.run("G.me.dst.lv"), 4, "the next quarter derives the congressional district");
 });
 test("M12 notification preference: 'any new inbox item' stops multi-quarter advances sooner than 'urgent only'", () => {
   const g = newGame("OH", "D", 3); g.run("G.inbox.push({id:9001,k:'con',q:G.n.q,t:'A letter',st:'open',pri:1,body:'x',opts:[]})");
