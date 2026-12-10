@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.legislature-parity/1",
- "at": "2026-12-10T19:06:03.646Z",
+ "at": "2026-12-10T19:14:36.574Z",
  "screen": "Legislature",
  "baseRevision": "8cb41169fa3bb423eb9b19ce9fc25141bdf724cd",
  "contract": {
@@ -32,7 +32,7 @@
   ]
  },
  "source": {
-  "head": "8cb41169fa3bb423eb9b19ce9fc25141bdf724cd",
+  "head": "1b06e649d99edcab728f5d6a9ffbfb762636c92f",
   "branch": "freebuff/legislature-pilot",
   "directions": {
    "file": "tools/qa/art-director/prototypes/legislature.js",
@@ -2257,9 +2257,9 @@
   }
  },
  "benchmarks": {
-  "production": 7.4,
-  "M1": 11.9,
-  "M2": 12.4
+  "production": 7.5,
+  "M1": 12.5,
+  "M2": 12.1
  },
  "measurements": {
   "rep-M1@1440": {
