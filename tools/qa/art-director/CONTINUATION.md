@@ -46,6 +46,20 @@ reachable and hit-tested with 0 failures; 0 overflow; 0 WCAG AA text failures in
 - Trap: every shipped handler calls `render()`, which replaces the mounted desk. Re-mount `EXPROTO.render(dir)`
   before reading anything from the page after a click.
 
+## Integration preflight (third pass)
+
+- Candidate: `integration-adapter.js` wraps `window.render` once; mounts L2 only while `EXL2.on` and `tab` is
+  Executive; sets `--exl2-top` from the measured header; restores focus by handler/label across remounts
+  (`[onclick], a[href], button, select`).
+- Judged by `tools/qa/institutional-design/contract.js`, **vendored verbatim** from PR #187
+  (`chatgpt/institutional-design-contract`), including `functionalGate`.
+- `node tools/qa/art-director/integration.js` → `QA/screenshots/art-executive-integration/` (production/l2 at both
+  widths, `evidence.json`, `report.md`). `tests/art-director-integration.test.js` 7/7.
+- Evidence traps learnt here: SVG portraits report `naturalWidth 0` (test `decode()`/`complete`); a cropped portrait
+  is not clipped text; the election can end the career mid-transcript (record the hand-over, then re-appoint).
+- After changing `executive.js` or `executive-l2.css`, re-run `material.js` and `parity.js` before the tests: both
+  evidence files pin the source blobs.
+
 ## Open
 
 1. **Independent artistic acceptance: HOLD.** Freebuff 2 judges L. This lane does not self-certify it.

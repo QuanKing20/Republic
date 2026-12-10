@@ -42,7 +42,8 @@ body[data-exp="L2"],body[data-exp="LO"]{background:#080706}
 /* body: working desk plus sticky register */
 .xp-L2-body{display:grid;grid-template-columns:minmax(0,1fr) 336px;align-items:start}
 .xp-L2-desk{min-width:0;padding:22px 26px 30px}
-.xp-L2-rail{position:sticky;top:102px;align-self:start;max-height:calc(100vh - 188px);overflow:auto;overscroll-behavior:contain;min-width:0;padding:18px 20px 20px;border-left:1px solid #3b3327;background-color:#0e0c09;background-image:linear-gradient(180deg,#16130e,#0e0c09 55%)}
+/* The register pins below whatever header the running game actually has; 102px is only the fallback. */
+.xp-L2-rail{position:sticky;top:var(--exl2-top,102px);align-self:start;max-height:calc(100vh - var(--exl2-top,102px) - 86px);overflow:auto;overscroll-behavior:contain;min-width:0;padding:18px 20px 20px;border-left:1px solid #3b3327;background-color:#0e0c09;background-image:linear-gradient(180deg,#16130e,#0e0c09 55%)}
 .xp-L2-rail::-webkit-scrollbar{width:6px}
 .xp-L2-rail::-webkit-scrollbar-thumb{background:#3b3327;border-radius:3px}
 .xp-L2-deskhead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid #3b3327}

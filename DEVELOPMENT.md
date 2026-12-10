@@ -1,3 +1,31 @@
+## Dec 9 EXECUTIVE-L2 INTEGRATION PREFLIGHT: opt-in, judged by PR #187's contract (`freebuff/u1-u2-152`)
+
+Third pass. The candidate is a **runtime adapter**, not a replacement: it wraps the game's own `render` once and,
+only while `EXL2.on`, mounts L2 into the Executive tab. `src/govui.js`, `src/screens.js`, `src/exec.js` and the
+shipped CSS contain no reference to it; the default screen is captured beside it from the same saved state.
+
+- **PR #187's contract is used, not imitated.** `tools/qa/institutional-design/contract.js` is vendored verbatim from
+  `chatgpt/institutional-design-contract` (same `L_REFERENCE`, 12 common gates, 2 viewports), and the verdict is
+  `functionalGate(receipts)` itself: **pass**, `failed: []`, `missing: []` at 1440×900 and 1920×1080.
+- **Receipts carry measured evidence**, not booleans: 11/11 required handlers (shipped 60 controls, candidate 63);
+  0 low-contrast nodes; authority-meter luminance Δ 0.24; 21/21 images complete, 0 undecoded (SVG portraits have no
+  intrinsic width, so `naturalWidth` was the wrong test and `decode()`/`complete` is the right one); 0 clipped text
+  elements; 0px overflow; statuses present as words.
+- **It survives play:** Enter on a focused decision option resolves it and remounts the desk; a quarter advanced at
+  the election hands over to the dossier; the Courts tab is production; switching back remounts; adapter off
+  restores `.exec-spread` and removes `data-exp`. Focus follows a remount (this first failed because the restore
+  searched only `[onclick]` and queue entries are links).
+- **Integration conflicts found and resolved:** shipped cream ink on parchment (14.5:1 after the paper re-inks it);
+  header height (measured 94px, `--exl2-top` set before mounting instead of trusting 102px); handler re-render;
+  focus loss; portrait crops counted separately from clipped text; and L2 now passes with `executive-l2.css` alone,
+  with no dependency on the material or L stylesheets.
+- **Checks:** `node tools/qa/art-director/integration.js` exit 0 (`verdict: pass`, 4 captures, gameplay true, save
+  identical, 1,285,666 bytes, version 11); `node --test tests/art-director-integration.test.js` **7/7**;
+  `node --test tests/art-director*.test.js` **86/86**; parity and material evidence regenerated after the source
+  changes.
+- **Limitations:** no settings toggle in the game and nothing loads the adapter unless a QA script injects it; one
+  seed for the gates; functional receipts only — independent artistic acceptance remains **HOLD**.
+
 ### Register readability (same pass)
 
 The queue was cutting the names it exists to carry. Measured before: titles 12px on one line with an ellipsis

@@ -1,0 +1,315 @@
+{
+ "schema": "republic.art.executive-integration/1",
+ "at": "2026-12-10T13:46:46.262Z",
+ "contract": {
+  "source": "PR #187 tools/qa/institutional-design/contract.js",
+  "gates": [
+   "handlerParity",
+   "saveCompatibility",
+   "readOnlyRender",
+   "keyboardAccess",
+   "focusVisible",
+   "focusUnobscured",
+   "textContrast",
+   "nonTextContrast",
+   "noClipping",
+   "noHorizontalOverflow",
+   "imagesDecode",
+   "statusNotColorOnly"
+  ],
+  "viewports": [
+   "1440x900",
+   "1920x1080"
+  ],
+  "workspace": {
+   "tab": "Executive",
+   "family": "executive",
+   "purpose": "authority and accountability",
+   "materials": "walnut, brass and selective parchment",
+   "composition": "decision desk and cabinet",
+   "reference": "19174101fe83857dac30255a86d7ffe95a994fb4"
+  }
+ },
+ "head": "023590fb4b869a4e3fc63ef7d8cae3232c621c92",
+ "reference": "19174101fe83857dac30255a86d7ffe95a994fb4",
+ "source": {
+  "directions": {
+   "file": "tools/qa/art-director/prototypes/executive.js",
+   "gitBlob": "422052582e583ac5d3438fdb16d599fe3c93e85e"
+  },
+  "styles": {
+   "file": "tools/qa/art-director/prototypes/executive-l2.css",
+   "gitBlob": "2f2c64b77d876fe83cf6322efb190e71c7db080c"
+  },
+  "adapter": {
+   "file": "tools/qa/art-director/integration-adapter.js",
+   "gitBlob": "768c173add48368686ea94e66f27d03dea4deae5"
+  },
+  "production": {
+   "govui": "3041fe476a3d6b0a6a8751a87f03ff430393c4d4",
+   "screens": "a2c810e636dc0dbc43be791cd8e140e9260571a7"
+  }
+ },
+ "state": {
+  "q": 6,
+  "decisions": 3,
+  "bills": 2,
+  "head": "Dana Whitfield"
+ },
+ "receipts": {
+  "1440x900": {
+   "handlerParity": {
+    "status": "pass",
+    "evidence": "11/11 required handlers present in L2; shipped screen offered 57 controls, candidate 60"
+   },
+   "saveCompatibility": {
+    "status": "pass",
+    "evidence": "same saved state (1285666 bytes) rendered by production and candidate; adapter on, mounted true"
+   },
+   "readOnlyRender": {
+    "status": "pass",
+    "evidence": "mounting does not write: saveText compared before and after below"
+   },
+   "keyboardAccess": {
+    "status": "pass",
+    "evidence": "Enter on a focused decision option resolved it (3 → 2) and remounted the desk"
+   },
+   "focusVisible": {
+    "status": "pass",
+    "evidence": "focused BUTTON 'Let staff recommend and nominate' outline solid 2px"
+   },
+   "focusUnobscured": {
+    "status": "pass",
+    "evidence": "focused control within header 94px and bar 829px"
+   },
+   "textContrast": {
+    "status": "pass",
+    "evidence": "0 text node(s) below AA []"
+   },
+   "nonTextContrast": {
+    "status": "pass",
+    "evidence": "authority meter fill vs track luminance Δ 0.173"
+   },
+   "noClipping": {
+    "status": "pass",
+    "evidence": "0 clipped element(s) []"
+   },
+   "noHorizontalOverflow": {
+    "status": "pass",
+    "evidence": "0px horizontal overflow at 1440x900"
+   },
+   "imagesDecode": {
+    "status": "pass",
+    "evidence": "8 image(s), 8 complete, 0 undecoded (SVG portraits have no intrinsic width, so loading is the test)"
+   },
+   "statusNotColorOnly": {
+    "status": "pass",
+    "evidence": "11 status word(s) in the page text (acting head, due, confirmed, confirmed)"
+   }
+  },
+  "1920x1080": {
+   "handlerParity": {
+    "status": "pass",
+    "evidence": "11/11 required handlers present in L2; shipped screen offered 60 controls, candidate 60"
+   },
+   "saveCompatibility": {
+    "status": "pass",
+    "evidence": "same saved state (1285666 bytes) rendered by production and candidate; adapter on, mounted true"
+   },
+   "readOnlyRender": {
+    "status": "pass",
+    "evidence": "mounting does not write: saveText compared before and after below"
+   },
+   "keyboardAccess": {
+    "status": "pass",
+    "evidence": "Enter on a focused decision option resolved it (3 → 2) and remounted the desk"
+   },
+   "focusVisible": {
+    "status": "pass",
+    "evidence": "focused BUTTON 'Let staff recommend and nominate' outline solid 2px"
+   },
+   "focusUnobscured": {
+    "status": "pass",
+    "evidence": "focused control within header 94px and bar 1009px"
+   },
+   "textContrast": {
+    "status": "pass",
+    "evidence": "0 text node(s) below AA []"
+   },
+   "nonTextContrast": {
+    "status": "pass",
+    "evidence": "authority meter fill vs track luminance Δ 0.173"
+   },
+   "noClipping": {
+    "status": "pass",
+    "evidence": "0 clipped element(s) []"
+   },
+   "noHorizontalOverflow": {
+    "status": "pass",
+    "evidence": "0px horizontal overflow at 1920x1080"
+   },
+   "imagesDecode": {
+    "status": "pass",
+    "evidence": "8 image(s), 8 complete, 0 undecoded (SVG portraits have no intrinsic width, so loading is the test)"
+   },
+   "statusNotColorOnly": {
+    "status": "pass",
+    "evidence": "11 status word(s) in the page text (acting head, due, confirmed, confirmed)"
+   }
+  }
+ },
+ "verdict": {
+  "status": "pass",
+  "failed": [],
+  "missing": []
+ },
+ "gameplay": {
+  "transcript": [
+   {
+    "step": "restored",
+    "q": 6,
+    "decisions": 3,
+    "mounted": true
+   },
+   {
+    "step": "decision answered",
+    "q": 6,
+    "decisions": 2,
+    "mounted": true,
+    "adapter": {
+     "on": true,
+     "hooked": true,
+     "mounts": 10,
+     "refusals": 0,
+     "focusRestored": 0,
+     "mounted": true,
+     "top": "102px"
+    }
+   },
+   {
+    "step": "quarter advanced",
+    "q": 7,
+    "office": null,
+    "mounted": false,
+    "dossier": true,
+    "saved": 1427223
+   },
+   {
+    "step": "re-appointed by the fixture",
+    "q": 7,
+    "office": "F",
+    "mounted": true
+   },
+   {
+    "step": "other tab",
+    "tab": "Courts",
+    "mounted": false,
+    "court": true
+   },
+   {
+    "step": "back",
+    "tab": "Executive",
+    "mounted": true
+   },
+   {
+    "step": "adapter off",
+    "mounted": false,
+    "production": true,
+    "bodyExp": null
+   }
+  ],
+  "focus": {
+   "was": true,
+   "ok": true,
+   "restored": "06Executive orders1"
+  },
+  "pass": true
+ },
+ "save": {
+  "same": true,
+  "people": true,
+  "version": 11,
+  "loaded": true,
+  "bytes": 1285666,
+  "productionText": 44796
+ },
+ "conflicts": [
+  {
+   "id": "shipped-ink-on-parchment",
+   "found": "the game's report-surface rule sets a cream ink on the signature row",
+   "resolution": "the paper re-inks the row at higher specificity",
+   "measured": {
+    "ok": true,
+    "color": "rgb(28, 22, 12)",
+    "ratio": 14.5
+   }
+  },
+  {
+   "id": "header-height",
+   "found": "the prototype pinned the register at 102px; the shipped header height varies with the dossier ribbon",
+   "resolution": "the adapter measures the header and sets --exl2-top before mounting",
+   "measured": {
+    "header": 94,
+    "registerTop": "102px"
+   }
+  },
+  {
+   "id": "handler-rerender",
+   "found": "every shipped handler calls render(), which replaces the mounted desk",
+   "resolution": "the adapter wraps render() once and remounts after it, restoring focus by handler id",
+   "measured": {
+    "mounts": 2,
+    "refusalWhenOutOfOffice": 0
+   }
+  },
+  {
+   "id": "focus-loss",
+   "found": "remounting replaces the focused element",
+   "resolution": "the adapter remembers the focused control's handler and label and focuses it again",
+   "measured": {
+    "was": true,
+    "ok": true,
+    "restored": "06Executive orders1"
+   }
+  },
+  {
+   "id": "portrait-crop",
+   "found": "the portraits are cropped inside their frames, which a naive clipping gate calls a defect",
+   "resolution": "the clip gate measures text, and records crops separately",
+   "measured": {
+    "crops": 1
+   }
+  },
+  {
+   "id": "prototype-styles",
+   "found": "L2 had only ever been tested with the L and material stylesheets injected",
+   "resolution": "these gates inject executive-l2.css alone; a missing rule would fail contrast, clipping or overflow here",
+   "measured": {
+    "stylesheets": 1
+   }
+  }
+ ],
+ "shots": {
+  "production@1440x900": {
+   "file": "QA/screenshots/art-executive-integration/production-1440.png",
+   "sha256": "4775b4216ee13c4e3a246931ef676ff5aebf4d07bc671d1607b458d41b4627fd",
+   "bytes": 317104
+  },
+  "l2@1440x900": {
+   "file": "QA/screenshots/art-executive-integration/l2-1440.png",
+   "sha256": "7783e81d67da30c032b2b8b1dcfed1b6781a9d300a03ecbff660c1b4e3e6d4c4",
+   "bytes": 358985
+  },
+  "production@1920x1080": {
+   "file": "QA/screenshots/art-executive-integration/production-1920.png",
+   "sha256": "f22cf16fdc2446ca80cc21b5d150d676bdec7b63bdc911655e56f37f630a4063",
+   "bytes": 437909
+  },
+  "l2@1920x1080": {
+   "file": "QA/screenshots/art-executive-integration/l2-1920.png",
+   "sha256": "f22cf16fdc2446ca80cc21b5d150d676bdec7b63bdc911655e56f37f630a4063",
+   "bytes": 437909
+  }
+ },
+ "rejects": []
+}
