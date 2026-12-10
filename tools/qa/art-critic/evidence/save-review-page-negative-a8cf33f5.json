@@ -1,0 +1,101 @@
+{
+ "schema": "republic.save-review.page/1",
+ "head": "a8cf33f5dbaeea789342bb10623b00970fd1d991",
+ "expect": "fail",
+ "verdict": "fail",
+ "district": {
+  "nm": "Maple Heights"
+ },
+ "reconciled": {
+  "lv": 1,
+  "nm": "all of Ohio",
+  "sw": 1,
+  "match": true
+ },
+ "rows": [
+  {
+   "name": "page/loads",
+   "pass": true,
+   "detail": {
+    "loaded": true
+   }
+  },
+  {
+   "name": "page/bytes",
+   "pass": false,
+   "detail": {
+    "equal": false,
+    "before": 1081303,
+    "after": 1081204
+   }
+  },
+  {
+   "name": "page/district-named",
+   "pass": true,
+   "detail": {
+    "nm": "all of Ohio"
+   }
+  },
+  {
+   "name": "page/office-screen",
+   "pass": true,
+   "detail": {
+    "sample": "REPUBLIC POLITICAL SANDBOX CAREER Office 6 Stories People Elections LEGISLATURE Chamber Drafting Laws GOVERNMENT Executive Courts Justice THE NATION Nation Economy Energy INFORMATION Press History How"
+   }
+  },
+  {
+   "name": "page/stale-not-rewritten",
+   "pass": false,
+   "detail": {
+    "equal": false,
+    "lv": 1,
+    "diff": [
+     "G.leg.0.dl: -0.6729735043154914 -> -8",
+     "G.leg.0.ar: \"inner\" -> \"outer\"",
+     "G.leg.0.dst.ar: \"inner\" -> \"outer\"",
+     "G.leg.0.dst.dl: -0.6729735043154914 -> -8",
+     "G.leg.0.dst.inc: 1.12 -> 1",
+     "G.leg.0.dst.ind: 5 -> 6"
+    ]
+   }
+  },
+  {
+   "name": "page/stale-reconciled",
+   "pass": true,
+   "detail": {
+    "lv": 1,
+    "nm": "all of Ohio",
+    "sw": 1,
+    "match": true
+   }
+  },
+  {
+   "name": "page/no-district-loads",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "district": {
+     "lv": 1,
+     "nm": "all of Ohio",
+     "dl": -8
+    }
+   }
+  },
+  {
+   "name": "page/office-after",
+   "pass": true,
+   "detail": {
+    "sample": "REPUBLIC POLITICAL SANDBOX CAREER Office 6 Stories People Elections LEGISLATURE Chamber Drafting Laws GOVERNMENT Executive Courts Justice THE NATION Nation Economy Energy INFORMATION Press History How to Play Save & Load Settings Main Menu "
+   }
+  },
+  {
+   "name": "page/no-errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  }
+ ],
+ "pageErrors": [],
+ "at": "2026-12-10T23:05:42.892Z"
+}

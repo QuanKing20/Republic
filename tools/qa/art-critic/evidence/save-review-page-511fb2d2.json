@@ -1,0 +1,95 @@
+{
+ "schema": "republic.save-review.page/1",
+ "head": "511fb2d27a28021f26514e36086cfe1897b39957",
+ "expect": "pass",
+ "verdict": "pass",
+ "district": {
+  "lv": 1,
+  "nm": "all of Ohio",
+  "sw": 1
+ },
+ "reconciled": {
+  "lv": 1,
+  "nm": "all of Ohio",
+  "sw": 1,
+  "match": true
+ },
+ "rows": [
+  {
+   "name": "page/loads",
+   "pass": true,
+   "detail": {
+    "loaded": true
+   }
+  },
+  {
+   "name": "page/bytes",
+   "pass": true,
+   "detail": {
+    "equal": true,
+    "before": 1081204,
+    "after": 1081204
+   }
+  },
+  {
+   "name": "page/district-named",
+   "pass": true,
+   "detail": {
+    "nm": "all of Ohio"
+   }
+  },
+  {
+   "name": "page/office-screen",
+   "pass": true,
+   "detail": {
+    "sample": "REPUBLIC POLITICAL SANDBOX CAREER Office 6 Stories People Elections LEGISLATURE Chamber Drafting Laws GOVERNMENT Executive Courts Justice THE NATION Nation Economy Energy INFORMATION Press History How"
+   }
+  },
+  {
+   "name": "page/stale-not-rewritten",
+   "pass": true,
+   "detail": {
+    "equal": true,
+    "diff": []
+   }
+  },
+  {
+   "name": "page/stale-reconciled",
+   "pass": true,
+   "detail": {
+    "lv": 1,
+    "nm": "all of Ohio",
+    "sw": 1,
+    "match": true
+   }
+  },
+  {
+   "name": "page/no-district-loads",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "district": {
+     "lv": 1,
+     "nm": "all of Ohio",
+     "dl": -8
+    }
+   }
+  },
+  {
+   "name": "page/office-after",
+   "pass": true,
+   "detail": {
+    "sample": "REPUBLIC POLITICAL SANDBOX CAREER Office 6 Stories People Elections LEGISLATURE Chamber Drafting Laws GOVERNMENT Executive Courts Justice THE NATION Nation Economy Energy INFORMATION Press History How to Play Save & Load Settings Main Menu "
+   }
+  },
+  {
+   "name": "page/no-errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  }
+ ],
+ "pageErrors": [],
+ "at": "2026-12-10T23:03:42.766Z"
+}

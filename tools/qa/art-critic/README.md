@@ -97,6 +97,45 @@ node --test tests/art-critic-groups.test.js
 Local models used: `facebook/dinov2-small`, `facebook/dinov3-vits16-pretrain-lvd1689m` (HF cache, CUDA),
 `qwen3-vl:4b-instruct` (Ollama, sequential). No image or prompt leaves the machine.
 
+## Save integrity: a saved game keeps its district (PR #191, 2026-12-10)
+
+`511fb2d2` stops a load from re-deriving the player's constituency (BL-047). I tested it with my own scenarios, not the
+author's: `tools/qa/save-review/district-save-review.js` loads the checkout under test through **its own**
+`tests/harness.js`, so the files measured are the revision's, and builds eight fixtures (President, Governor by both
+promotion paths, U.S. House, state Senate, U.S. Senate, state legislator, private citizen) in OH, TX, NE, CA and PA.
+
+| gate | `511fb2d2` (fix) | `a8cf33f5` (before) |
+|---|---|---|
+| record: save → load → save byte identical, district untouched (8 fixtures) | 24/24 | 20/24 |
+| legacy saves: no level, no statewide flag, no district, no `dst0`, stale level, version 10 and 9 | 49/49 | 44/49 |
+| random numbers: no draw at load or at the next-quarter reconcile; same draw sequence and same state 12 quarters later | 8/8 | 2/8 |
+| office transitions: House, Senate, U.S. Senate, governor, president, back, out, each with a save taken before any quarter | 42/42 | 42/42 |
+| district identity: level, name, lean, statewide flag, and a returning legislator's exact district | 3/3 | 3/3 |
+| one reload then a real career (22–34 quarters, 4 states) | 4/4 | 4/4 |
+| real page: governor save → reload the page → load → save | identical, 0 errors | differs (99 chars, «Maple Heights» → «all of Ohio») |
+
+The before/after columns are the negative control: the same runner, the same fixtures, on the revision before the fix.
+It reproduces the defect exactly (district rewritten on load, then every later random draw shifted, so the world forks at
+the first quarter), and the fix closes it.
+
+Legacy saves were edited in **every copy** of the player, because JSON writes the player once per place they appear; a
+save with the district removed from `G.me` only is not a save the game could have written.
+
+**Pre-existing finding, not this PR.** A career reloaded every four quarters can diverge from the one played straight
+through in bookkeeping on an executive nominee (`G.ex.nom…out/now/car`). It appears identically on `a8cf33f5`, never
+touches the district, the draw sequence or the world numbers, and the single-reload career (the realistic case) is
+identical in all four states. It is reported in the receipt under `preExisting`.
+
+**Combined candidate.** `freebuff/integration-exec-save` (PR #192, draft, not merged) merges `a8cf33f5` and `511fb2d2`
+on `f933a28c`; the preview stays off by default (`ST.ex2 = 0`). On that tree: save review 130/130, real page identical,
+the author's governor evidence re-measured (`rejects []`) and their tests 23/23, and the Executive acceptance unchanged
+(16/16 captures, 12/12 interactions, 11/11 resilience, 3/3 roles, 0 contrast failures).
+
+Receipts: `evidence/SAVE-REVIEW-511FB2D2.md`, `SAVE-REVIEW-NEGATIVE-A8CF33F5.md`, `SAVE-REVIEW-D68392F2.md` and their
+JSON.
+Run: `node tools/qa/save-review/district-save-review.js --app=<worktree> [--expect=fail]`, and
+`node tools/qa/save-review/page-check.js --app=<worktree>` with `NODE_PATH` set to Playwright.
+
 ## Executive desk preview (PR #190, 2026-12-10)
 
 Freebuff 1 put the accepted L2 Executive desk behind **Settings → Display → Executive desk (preview)** (`ST.ex2`,

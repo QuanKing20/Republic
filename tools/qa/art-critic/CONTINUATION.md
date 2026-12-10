@@ -1,6 +1,36 @@
 # Continuation checkpoint
 
-## EXECUTIVE-INTEGRATED-REVIEW (2026-12-10, current)
+## SAVE-INTEGRITY-INDEPENDENT-REVIEW (2026-12-10, current)
+
+- **PR #191 at `511fb2d2` accepted by my own gates.** Own fixtures (8) in 5 states, own harness loading each checkout's
+  own `tests/harness.js`; neither the author's runner nor their fixtures are used. No production file modified, nothing
+  merged.
+- **Gates:** record 24/24 (save→load→save byte identical, district untouched), legacy 49/49 (no level, no `sw`, no
+  district, no `dst0`, stale level, v10, v9 — each loads, plays, draws nothing, and reaches the right level on the next
+  quarter; a save with no district is built once and is stable), random numbers 8/8 (no draw at load or at
+  `distSync`; the same draw sequence and the same state 12 quarters later in 3 states), transitions 42/42 (House, Senate,
+  U.S. Senate, governor, president, back, out — including a save taken in the same breath, before any quarter), identity
+  3/3 (returning legislator gets the exact district), single reload 4/4 (22–34 quarters), real page identical.
+- **Negative control on `a8cf33f5`** (same runner): record 20/24, legacy 44/49, random numbers 2/8 — the district is
+  rewritten at load and the draw stream shifts from the first quarter (world forks). The page pass shows the same 99-char
+  rewrite. This proves the gates can fail and that the fix closes exactly that defect.
+- **Pre-existing finding (not this PR):** a career reloaded every four quarters can split bookkeeping on an executive
+  nominee (`G.ex.nom…out/now/car`); same on `a8cf33f5`, no effect on district, draws or world numbers, single reload
+  identical. Recorded under `preExisting` in the receipt; worth a backlog item.
+- **Combined candidate:** `freebuff/integration-exec-save`, head `b52bbe90`, merges `a8cf33f5` (#190) and `511fb2d2`
+  (#191) on `f933a28c`; only manual edit is the DEVELOPMENT.md conflict (both sections). PR #192 is a **draft**: do not
+  merge, preview stays off (`ST.ex2 = 0`). On it: save review 130/130, page identical, author's evidence `rejects []`
+  (re-measured because the harness now loads exdesk/exview), author's tests 23/23, Executive acceptance 16/16 + 12/12 +
+  11/11 + 3/3, 0 contrast failures, 0 page errors.
+- Worktrees used and removed: `Save-Integrity-511fb2d2`, `Exec-a8cf33f5-check`, `Integration-exec-save` (branch kept on
+  the remote).
+
+Next safe step: wait for #191 review, then re-run the same two commands at any newer head (`--app=<worktree>`);
+#192 is for the owner to evaluate, not to merge.
+
+---
+
+## EXECUTIVE-INTEGRATED-REVIEW (2026-12-10)
 
 - **Reviewed two revisions of PR #190** from pristine worktrees: `31eb04d3` (the head ChatGPT replayed) and
   `a8cf33f5` (the fail-safe revision published during this review). Neither production file was modified; nothing
