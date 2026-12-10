@@ -50,9 +50,11 @@ const structural = (e, id) => e && e.structural && e.structural[id] === true;
 const num = v => typeof v === "number" && Number.isFinite(v);
 const idOf = tab => PILOT.includes(tab) ? tab : null;
 
+// A record is structure, not vocabulary. Only an actions list used to count as a cabinet, and any table with four
+// rows as a roll call, so a page could pass by looking tidy. Each family now needs its own rendered object.
 function ownStructure(e, id) {
-  if (id === "Executive") return structural(e, "cabinet") || (num(e.actions && e.actions.length) && e.actions.length > 0);
-  if (id === "Legislature") return structural(e, "rollcall") || (num(e.tableRows) && e.tableRows >= 4);
+  if (id === "Executive") return structural(e, "cabinet") || structural(e, "orders");
+  if (id === "Legislature") return structural(e, "rollcall");
   if (id === "Courts") return structural(e, "docket") || structural(e, "bench");
   // A newspaper owns its structure only when the edition itself is present, or when a real multi-article edition
   // carries narrative. Long prose inside an injected foreign layout is not a newspaper (the L-lookalike false pass).
@@ -60,13 +62,19 @@ function ownStructure(e, id) {
   return false;
 }
 
+const headingFit = (e, id) => e && e.headingFits && Number.isFinite(e.headingFits[id]) ? e.headingFits[id] : null;
+const STRUCT = { Executive: "cabinet", Legislature: "rollcall", Courts: "docket", News: "edition" };
+
+// A foreign layout shows foreign headings and foreign structure. A court opinion that names the governor is body
+// copy, not a cabinet, so foreign body words are not counted here.
 function strongForeign(e, id) {
   if (!hasSignals(e)) return null;
   let max = 0, source = null;
   for (const other of PILOT) {
     if (other === id) continue;
-    const n = signal(e, other);
-    if (n != null && n > max) { max = n; source = other; }
+    const h = headingFit(e, other) || 0;
+    const n = h + (structural(e, STRUCT[other]) ? 2 : 0);
+    if (n > max) { max = n; source = other; }
   }
   return { count: max, source };
 }
@@ -78,35 +86,41 @@ function familyFindings(e, id) {
   const ownStruct = ownStructure(e, id);
   const out = [];
 
+  const ownHead = headingFit(e, id);
   if (own == null || !hasSignals(e)) {
-    out.push(find("institutional-fit", "institutional", "abstain", null, "own-institution signals",
+    out.push(find("institutional-fit", "institutional", "abstain", null, "own-institution record",
       "No family signal inventory was captured; fit cannot be judged.", "Capture the visible headings, labels and structural components for this workspace.", 0.25));
-  } else if (own >= 2 || (own >= 1 && ownStruct)) {
-    out.push(find("institutional-fit", "institutional", "pass", own, ">= 2 own signals or 1 own signal plus own structure",
-      "The workspace carries its own institution's record (" + own + " own signal(s)" + (ownStruct ? " and " + profile.composition : "") + ").", null, 0.85));
-  } else if (foreign && foreign.count >= 1 && own === 0) {
-    out.push(find("institutional-fit", "institutional", "fail", own, "at least one own-institution signal",
-      "No " + profile.institution + " signal is present, while the screen reads as " + foreign.source + " (" + foreign.count + " signal(s)).",
+  } else if (own === 0) {
+    if (foreign && foreign.count >= 1) out.push(find("institutional-fit", "institutional", "fail", own, "at least one own-institution signal",
+      "No " + profile.institution + " signal is present, while the screen shows " + foreign.source + " headings or structure.",
       "Use the " + profile.institution + " record: " + profile.composition + ". Do not copy another institution's desk or paper.", 0.85));
+    else out.push(find("institutional-fit", "institutional", "abstain", own, "own-institution record",
+      "The page carries no " + profile.institution + " vocabulary at all; fit cannot be judged.", null, 0.3));
+  } else if (ownStruct || (own >= 3 && ownHead != null && ownHead >= 1)) {
+    out.push(find("institutional-fit", "institutional", "pass", own, "own structure, or own headings with 3+ signals",
+      "The workspace carries its own institution's record (" + (ownStruct ? profile.composition : ownHead + " own heading(s)") + ").", null, 0.85));
   } else {
-    out.push(find("institutional-fit", "institutional", "abstain", own, ">= 2 own signals or 1 with structure",
-      "Only " + own + " weak own signal(s) were found; the evidence does not separate a restrained design from a foreign layout.",
-      "Add one unmistakable " + profile.institution + " record, then review the composition again.", 0.45));
+    out.push(find("institutional-fit", "institutional", "abstain", own, "own structure, or own headings with 3+ signals",
+      "The words name " + profile.institution + " (" + own + " mention(s)) but no rendered record or own heading supports them; this cannot be separated from a keyword match.",
+      "Render the " + profile.institution + " record: " + profile.composition + ".", 0.45));
   }
 
-  if (foreign && foreign.count > 0 && own <= 1 && !ownStruct) {
-    out.push(find("inappropriate-reuse", "institutional", "fail", foreign.count, "foreign signature not dominant",
-      "The screen carries " + foreign.count + " " + foreign.source + " signal(s) but no working " + profile.institution + " structure; this reads as an institutional layout used in the wrong place.",
+  if (!hasSignals(e) || own == null) {
+    out.push(find("inappropriate-reuse", "institutional", "abstain", null, "foreign signature",
+      "No family signature inventory was captured.", null, 0.25));
+  } else if (!ownStruct && own === 0 && foreign && foreign.count >= 1) {
+    out.push(find("inappropriate-reuse", "institutional", "fail", foreign.count, "no foreign layout in this workspace",
+      "The screen has " + foreign.source + " headings or structure but no " + profile.institution + " record; this is another institution's layout.",
       "Build the " + profile.institution + " record from its own materials. Shared shell chrome is allowed; another institution's desk is not.", 0.9));
-  } else if (foreign && foreign.count >= 3 && own >= 1 && foreign.count > own) {
+  } else if (!ownStruct && foreign && foreign.count >= 3 && foreign.count > own) {
     out.push(find("inappropriate-reuse", "institutional", "fail", foreign.count, "foreign signature not dominant",
-      foreign.source + " signals (" + foreign.count + ") outnumber the " + profile.institution + " signals (" + own + ").",
+      foreign.source + " headings or structure (" + foreign.count + ") outnumber the " + profile.institution + " record (" + own + " mention(s), no structure).",
       "Reduce the imported " + foreign.source + " vocabulary and make the " + profile.institution + " record lead.", 0.8));
-  } else if (hasSignals(e) && own != null) {
+  } else if (ownStruct || (foreign ? foreign.count : 0) === 0) {
     out.push(find("inappropriate-reuse", "institutional", "pass", foreign ? foreign.count : 0, "no dominant foreign signature",
-      ownStruct || own >= 2 ? "The " + profile.institution + " structure leads; shared shell chrome is not counted as reuse." : "No dominant foreign signature was measured.", null, 0.65));
-  } else out.push(find("inappropriate-reuse", "institutional", "abstain", null, "foreign signature",
-    "No family signature inventory was captured.", null, 0.25));
+      ownStruct ? "The " + profile.institution + " structure leads; shared shell chrome and cross-references are not reuse." : "No foreign heading or structure was measured.", null, 0.7));
+  } else out.push(find("inappropriate-reuse", "institutional", "abstain", foreign.count, "foreign signature not dominant",
+    "Some foreign headings are present but no own structure exists to compare them with.", null, 0.35));
 
   if (num(e.genericScore)) {
     const ok = e.genericScore < 0.7;
@@ -125,28 +139,31 @@ function familyFindings(e, id) {
   if (!hasSignals(e) || own == null) {
     out.push(find("institutional-composition", "composition", "abstain", null, profile.composition,
       "No structural inventory was captured, so the composition cannot be judged.", null, 0.25));
-  } else if (!ownStruct && own === 0) {
+  } else if (ownStruct) {
+    out.push(find("institutional-composition", "composition", "pass", 1, profile.composition,
+      "The page renders " + profile.composition + ".", null, 0.75));
+  } else if (own === 0) {
     out.push(find("institutional-composition", "composition", "fail", null, profile.composition,
       "The page has no " + profile.composition + " that belongs to " + profile.institution + ".",
       "Make the " + profile.institution + " record the first readable object; do not use a shared dashboard card row.", 0.8));
-  } else {
-    out.push(find("institutional-composition", "composition", "pass", ownStruct ? 1 : 0, profile.composition,
-      "The page carries " + profile.composition + ".", null, 0.75));
-  }
+  } else out.push(find("institutional-composition", "composition", "abstain", 0, profile.composition,
+    "The words describe " + profile.institution + " but no rendered structure carries its composition.", null, 0.35));
 
+  // Coherence needs all three channels. One measured channel is not continuity: it used to pass on any one of them.
+  const surfaceKnown = !!e.surface, balanceKnown = num(e.columnGap), subjectKnown = Array.isArray(e.duplicateArt);
   const craftFails = [];
-  if (e.surface && e.surface.lumGap > 0.45 && e.surface.share > 0.35 && !e.surface.framed) craftFails.push("surface");
-  if (num(e.columnGap) && e.columnGap > 0.3) craftFails.push("balance");
-  if (Array.isArray(e.duplicateArt) && e.duplicateArt.length) craftFails.push("duplicate-art");
+  if (surfaceKnown && e.surface.lumGap > 0.45 && e.surface.share > 0.35 && !e.surface.framed) craftFails.push("surface");
+  if (balanceKnown && e.columnGap > 0.3) craftFails.push("balance");
+  if (subjectKnown && e.duplicateArt.length) craftFails.push("duplicate-art");
   if (craftFails.length) {
     out.push(find("institutional-coherence", "composition", "fail", craftFails.length, "surface, balance and subject continuity",
       "The page mixes materials, leaves a dead column or repeats a subject: " + craftFails.join(", ") + ".",
       "Bring the materials and columns into one record; show each subject once.", 0.75));
-  } else if (e.surface || num(e.columnGap) || Array.isArray(e.duplicateArt)) {
+  } else if (surfaceKnown && balanceKnown && subjectKnown) {
     out.push(find("institutional-coherence", "composition", "pass", 0, "surface, balance and subject continuity",
       "Measured material, column and subject evidence is continuous.", null, 0.7));
   } else out.push(find("institutional-coherence", "composition", "abstain", null, "surface, balance and subject continuity",
-    "No surface, balance or duplicate-subject evidence.", null, 0.25));
+    "Coherence needs all three channels; measured: " + [surfaceKnown && "surface", balanceKnown && "balance", subjectKnown && "subject"].filter(Boolean).join(", ") + ".", null, 0.25));
 
   return out;
 }
@@ -164,13 +181,17 @@ function evaluateInstitution(e) {
   const functional = universal.functionalEligibility;
   // Confirmed family defects reject even when a universal channel is missing (the frozen rubric does the same for
   // confirmed artistic defects). Missing evidence alone abstains; it is never turned into a failure.
+  const fitted = findings.find(f => f.id === "institutional-fit");
   const decision = functional.status === "rejected" ? "reject"
     : fails.length >= 2 ? "reject"
     : functional.status !== "eligible" ? "abstain"
-    : fails.length === 1 ? "revise" : measured.length < 3 ? "abstain" : "accept";
+    : fails.length === 1 ? "revise"
+    : !fitted || fitted.status !== "pass" ? "abstain"
+    : measured.length < 3 ? "abstain" : "accept";
   const reason = functional.status === "rejected" ? "Universal functional gate failed: " + functional.reason
     : fails.length >= 2 ? fails.length + " institutional criterion(a) failed: " + fails.map(f => f.id).join(", ") + "."
     : functional.status !== "eligible" ? "Universal functional evidence is incomplete, so the screen is not judged: " + functional.reason
+    : fitted && fitted.status !== "pass" ? "Institutional fit was not established, so the screen cannot be accepted: " + fitted.reason
     : fails.length ? fails.length + " institutional criterion(a) failed: " + fails.map(f => f.id).join(", ") + "."
     : measured.length < 3 ? "Fewer than three institutional criteria were measurable."
     : "Universal functional gates pass; the measured institutional criteria are inside their limits.";

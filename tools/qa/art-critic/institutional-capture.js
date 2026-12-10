@@ -31,10 +31,22 @@ async function familyEvidence(page) {
     const classes = [...view.querySelectorAll("[class]")].map(e => String(e.className || "")).join(" ").toLowerCase();
     const count = re => (text.match(re) || []).length;
     const heads = [...view.querySelectorAll("h1,h2,h3,h4")].map(e => (e.innerText || e.textContent || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 24);
+    const headText = heads.join(" ");
+    const headCount = re => (headText.match(re) || []).length;
+    const rowsWith = re => [...view.querySelectorAll("tr")].filter(tr => re.test(tr.innerText || "")).length;
+    const itemsWith = re => [...view.querySelectorAll("li,p,tr,article")].filter(el => re.test(el.innerText || "")).length;
+    // Structural evidence must come from the DOM, not from a word in the copy. A page that only says
+    // "docket" or "cabinet" has no record; a page that renders a roster, a vote table or an edition has one.
     return {
       tab: view.dataset.screen || null,
       text: text.slice(0, 5000),
       headings: heads,
+      headingFits: {
+        Executive: headCount(/cabinet|executive|administration|orders? in force/gi),
+        Legislature: headCount(/roll call|chamber|assembly|caucus|leadership|state house|legislature/gi),
+        Courts: headCount(/docket|precedent|court|judicial|justices|bench|ruling/gi),
+        News: headCount(/edition|masthead|headline|press|dispatch|poll|lede|front page/gi),
+      },
       signals: {
         Executive: count(/cabinet|executive branch|state administration|orders in force/gi),
         Legislature: count(/roll call|assembly floor|caucus|leadership|state house/gi),
@@ -42,11 +54,15 @@ async function familyEvidence(page) {
         News: count(/edition|masthead|headline|press|poll watch|lede/gi),
       },
       structural: {
-        cabinet: /the cabinet|state administration/.test(low),
-        rollcall: /rollcall|roll-call|assembly floor/.test(classes + " " + low),
-        docket: /docket/.test(classes + " " + low),
-        bench: /judicial-bench|the justices|chief justice/.test(classes + " " + low),
-        edition: /press-edition|masthead|editorial-hero/.test(classes + " " + low),
+        cabinet: /cabinet|admin-roster|secretar/.test(classes) ||
+          (view.querySelectorAll("table tr").length >= 3 && /secretary|department|agency/i.test(low)),
+        orders: /orders?[-_ ]?(in-force|grid|list|wrap)|order-row/.test(classes) ||
+          (view.querySelectorAll("li,article").length >= 2 && /orders? in force/i.test(low)),
+        rollcall: /roll-?call|vote-?record|floor/.test(classes) || rowsWith(/\b(yea|nay|present)\b/i) >= 2,
+        docket: /docket/.test(classes) || (itemsWith(/\bv\.?\s/) >= 4 && /case no|docket/i.test(low)),
+        bench: /judicial-bench|bench/.test(classes) || itemsWith(/justice/i) >= 3,
+        edition: /press-edition|masthead|editorial-hero|press-front/.test(classes) ||
+          (view.querySelectorAll("article").length >= 3 && /edition|masthead/i.test(low)),
       },
       counts: {
         articles: view.querySelectorAll("article").length,
@@ -102,6 +118,7 @@ async function capture(page, tab, id, variant, prepared = false) {
   return { id, tab, variant, width: base.viewport && base.viewport.width, height: base.viewport && base.viewport.height,
     image: evidence.image, viewImage: evidence.viewImage, decision: review.decision, reason: review.reason,
     universal: review.universal, institutional: review.institutional, signals: fam.signals, structural: fam.structural,
+    headingFits: fam.headingFits, headings: fam.headings,
     counts: fam.counts, genericScore: base.genericScore, maxRepeat: base.maxRepeat, components: base.components,
     findings: review.findings, evidence };
 }
@@ -155,7 +172,8 @@ async function main() {
   };
   const report = { schema: "republic.art.critic.institutional-capture/1", at: new Date().toISOString(), head: process.env.GITHUB_SHA || null,
     reference, errors, summary, cases: cases.map(({ evidence, ...c }) => ({ ...c, evidence: { genericScore: evidence.genericScore, maxRepeat: evidence.maxRepeat, components: evidence.components,
-      articleCount: evidence.articleCount, narrative: evidence.narrative, controls: evidence.controls, actions: evidence.actions && evidence.actions.length } })) };
+      articleCount: evidence.articleCount, narrative: evidence.narrative, controls: evidence.controls, actions: evidence.actions && evidence.actions.length,
+      headingFits: evidence.headingFits, headings: evidence.headings } })) };
   fs.writeFileSync(path.join(OUT, "institutional-capture.json"), JSON.stringify(report, null, 1) + "\n");
   const lines = ["# Institutional critic pilot: real captures", "",
     "Universal functional gates are reported separately from institution-specific findings. L is the Executive reference only.", "",

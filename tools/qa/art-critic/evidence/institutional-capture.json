@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.critic.institutional-capture/1",
- "at": "2026-12-10T13:34:54.024Z",
+ "at": "2026-12-10T13:50:23.395Z",
  "head": null,
  "reference": {
   "head": "19174101fe83857dac30255a86d7ffe95a994fb4",
@@ -300,8 +300,8 @@
       "criterion": "institutional",
       "status": "pass",
       "value": 8,
-      "threshold": ">= 2 own signals or 1 own signal plus own structure",
-      "reason": "The workspace carries its own institution's record (8 own signal(s) and a named executive and their cabinet or orders).",
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (4 own heading(s)).",
       "action": null,
       "confidence": 0.85
      },
@@ -311,9 +311,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "The the executive branch structure leads; shared shell chrome is not counted as reuse.",
+      "reason": "No foreign heading or structure was measured.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -338,12 +338,12 @@
      {
       "id": "institutional-composition",
       "criterion": "composition",
-      "status": "pass",
-      "value": 1,
+      "status": "abstain",
+      "value": 0,
       "threshold": "a named executive and their cabinet or orders",
-      "reason": "The page carries a named executive and their cabinet or orders.",
+      "reason": "The words describe the executive branch but no rendered structure carries its composition.",
       "action": null,
-      "confidence": 0.75
+      "confidence": 0.35
      },
      {
       "id": "institutional-coherence",
@@ -351,12 +351,12 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
     ],
-    "measured": 5,
+    "measured": 4,
     "failed": []
    },
    "signals": {
@@ -366,12 +366,27 @@
     "News": 0
    },
    "structural": {
-    "cabinet": true,
+    "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 4,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "The executive branch",
+    "Governor Gus Carver",
+    "THE STATE ADMINISTRATION",
+    "THE CABINET",
+    "ORDERS IN FORCE AND RECENT",
+    "GOVERNMENT AT A GLANCE"
+   ],
    "counts": {
     "articles": 0,
     "tables": 0,
@@ -390,8 +405,8 @@
      "criterion": "institutional",
      "status": "pass",
      "value": 8,
-     "threshold": ">= 2 own signals or 1 own signal plus own structure",
-     "reason": "The workspace carries its own institution's record (8 own signal(s) and a named executive and their cabinet or orders).",
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (4 own heading(s)).",
      "action": null,
      "confidence": 0.85
     },
@@ -401,9 +416,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "The the executive branch structure leads; shared shell chrome is not counted as reuse.",
+     "reason": "No foreign heading or structure was measured.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -428,12 +443,12 @@
     {
      "id": "institutional-composition",
      "criterion": "composition",
-     "status": "pass",
-     "value": 1,
+     "status": "abstain",
+     "value": 0,
      "threshold": "a named executive and their cabinet or orders",
-     "reason": "The page carries a named executive and their cabinet or orders.",
+     "reason": "The words describe the executive branch but no rendered structure carries its composition.",
      "action": null,
-     "confidence": 0.75
+     "confidence": 0.35
     },
     {
      "id": "institutional-coherence",
@@ -441,7 +456,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -453,7 +468,21 @@
     "articleCount": 0,
     "narrative": true,
     "controls": 7,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 4,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "The executive branch",
+     "Governor Gus Carver",
+     "THE STATE ADMINISTRATION",
+     "THE CABINET",
+     "ORDERS IN FORCE AND RECENT",
+     "GOVERNMENT AT A GLANCE"
+    ]
    }
   },
   {
@@ -604,8 +633,8 @@
       "criterion": "institutional",
       "status": "pass",
       "value": 8,
-      "threshold": ">= 2 own signals or 1 own signal plus own structure",
-      "reason": "The workspace carries its own institution's record (8 own signal(s) and a named executive and their cabinet or orders).",
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (4 own heading(s)).",
       "action": null,
       "confidence": 0.85
      },
@@ -615,9 +644,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "The the executive branch structure leads; shared shell chrome is not counted as reuse.",
+      "reason": "No foreign heading or structure was measured.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -642,12 +671,12 @@
      {
       "id": "institutional-composition",
       "criterion": "composition",
-      "status": "pass",
-      "value": 1,
+      "status": "abstain",
+      "value": 0,
       "threshold": "a named executive and their cabinet or orders",
-      "reason": "The page carries a named executive and their cabinet or orders.",
+      "reason": "The words describe the executive branch but no rendered structure carries its composition.",
       "action": null,
-      "confidence": 0.75
+      "confidence": 0.35
      },
      {
       "id": "institutional-coherence",
@@ -655,12 +684,12 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
     ],
-    "measured": 5,
+    "measured": 4,
     "failed": []
    },
    "signals": {
@@ -670,12 +699,27 @@
     "News": 0
    },
    "structural": {
-    "cabinet": true,
+    "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 4,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "The executive branch",
+    "Governor Gus Carver",
+    "THE STATE ADMINISTRATION",
+    "THE CABINET",
+    "ORDERS IN FORCE AND RECENT",
+    "GOVERNMENT AT A GLANCE"
+   ],
    "counts": {
     "articles": 0,
     "tables": 0,
@@ -694,8 +738,8 @@
      "criterion": "institutional",
      "status": "pass",
      "value": 8,
-     "threshold": ">= 2 own signals or 1 own signal plus own structure",
-     "reason": "The workspace carries its own institution's record (8 own signal(s) and a named executive and their cabinet or orders).",
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (4 own heading(s)).",
      "action": null,
      "confidence": 0.85
     },
@@ -705,9 +749,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "The the executive branch structure leads; shared shell chrome is not counted as reuse.",
+     "reason": "No foreign heading or structure was measured.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -732,12 +776,12 @@
     {
      "id": "institutional-composition",
      "criterion": "composition",
-     "status": "pass",
-     "value": 1,
+     "status": "abstain",
+     "value": 0,
      "threshold": "a named executive and their cabinet or orders",
-     "reason": "The page carries a named executive and their cabinet or orders.",
+     "reason": "The words describe the executive branch but no rendered structure carries its composition.",
      "action": null,
-     "confidence": 0.75
+     "confidence": 0.35
     },
     {
      "id": "institutional-coherence",
@@ -745,7 +789,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -757,7 +801,21 @@
     "articleCount": 0,
     "narrative": true,
     "controls": 7,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 4,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "The executive branch",
+     "Governor Gus Carver",
+     "THE STATE ADMINISTRATION",
+     "THE CABINET",
+     "ORDERS IN FORCE AND RECENT",
+     "GOVERNMENT AT A GLANCE"
+    ]
    }
   },
   {
@@ -915,10 +973,10 @@
       "criterion": "institutional",
       "status": "abstain",
       "value": 0,
-      "threshold": ">= 2 own signals or 1 with structure",
-      "reason": "Only 0 weak own signal(s) were found; the evidence does not separate a restrained design from a foreign layout.",
-      "action": "Add one unmistakable the executive branch record, then review the composition again.",
-      "confidence": 0.45
+      "threshold": "own-institution record",
+      "reason": "The page carries no the executive branch vocabulary at all; fit cannot be judged.",
+      "action": null,
+      "confidence": 0.3
      },
      {
       "id": "inappropriate-reuse",
@@ -926,9 +984,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "No dominant foreign signature was measured.",
+      "reason": "No foreign heading or structure was measured.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -966,7 +1024,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -985,11 +1043,30 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "Dashboard",
+    "METRIC 1",
+    "METRIC 2",
+    "METRIC 3",
+    "METRIC 4",
+    "METRIC 5",
+    "METRIC 6",
+    "METRIC 7",
+    "METRIC 8",
+    "METRIC 9"
+   ],
    "counts": {
     "articles": 0,
     "tables": 0,
@@ -1008,10 +1085,10 @@
      "criterion": "institutional",
      "status": "abstain",
      "value": 0,
-     "threshold": ">= 2 own signals or 1 with structure",
-     "reason": "Only 0 weak own signal(s) were found; the evidence does not separate a restrained design from a foreign layout.",
-     "action": "Add one unmistakable the executive branch record, then review the composition again.",
-     "confidence": 0.45
+     "threshold": "own-institution record",
+     "reason": "The page carries no the executive branch vocabulary at all; fit cannot be judged.",
+     "action": null,
+     "confidence": 0.3
     },
     {
      "id": "inappropriate-reuse",
@@ -1019,9 +1096,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "No dominant foreign signature was measured.",
+     "reason": "No foreign heading or structure was measured.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -1059,7 +1136,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -1071,7 +1148,25 @@
     "articleCount": 0,
     "narrative": false,
     "controls": 0,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "Dashboard",
+     "METRIC 1",
+     "METRIC 2",
+     "METRIC 3",
+     "METRIC 4",
+     "METRIC 5",
+     "METRIC 6",
+     "METRIC 7",
+     "METRIC 8",
+     "METRIC 9"
+    ]
    }
   },
   {
@@ -1222,8 +1317,8 @@
       "criterion": "institutional",
       "status": "pass",
       "value": 10,
-      "threshold": ">= 2 own signals or 1 own signal plus own structure",
-      "reason": "The workspace carries its own institution's record (10 own signal(s) and a chamber, a vote record or a bill agenda).",
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a chamber, a vote record or a bill agenda).",
       "action": null,
       "confidence": 0.85
      },
@@ -1233,9 +1328,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "The the legislature structure leads; shared shell chrome is not counted as reuse.",
+      "reason": "The the legislature structure leads; shared shell chrome and cross-references are not reuse.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -1263,7 +1358,7 @@
       "status": "pass",
       "value": 1,
       "threshold": "a chamber, a vote record or a bill agenda",
-      "reason": "The page carries a chamber, a vote record or a bill agenda.",
+      "reason": "The page renders a chamber, a vote record or a bill agenda.",
       "action": null,
       "confidence": 0.75
      },
@@ -1273,7 +1368,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -1289,11 +1384,29 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": true,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 5,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State House",
+    "Make your record in the chamber",
+    "STATE HOUSE Party and wing Trust in you Likely vote: Health Access Act Likely vote: Taxpayer Relief Act Likely vote: Schools Investment Act Likely vote: Safe Streets Act Likely vote: Property Tax Relief Act Likely vote: Infrastructure Jobs Act Likely vote: Wage Uniformity Act",
+    "LEADERSHIP",
+    "Housing Supply Reform Act",
+    "CAUCUSES ?",
+    "YOUR BILLS HERE",
+    "COMMITTEES",
+    "RECENTLY RESOLVED"
+   ],
    "counts": {
     "articles": 0,
     "tables": 1,
@@ -1312,8 +1425,8 @@
      "criterion": "institutional",
      "status": "pass",
      "value": 10,
-     "threshold": ">= 2 own signals or 1 own signal plus own structure",
-     "reason": "The workspace carries its own institution's record (10 own signal(s) and a chamber, a vote record or a bill agenda).",
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a chamber, a vote record or a bill agenda).",
      "action": null,
      "confidence": 0.85
     },
@@ -1323,9 +1436,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "The the legislature structure leads; shared shell chrome is not counted as reuse.",
+     "reason": "The the legislature structure leads; shared shell chrome and cross-references are not reuse.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -1353,7 +1466,7 @@
      "status": "pass",
      "value": 1,
      "threshold": "a chamber, a vote record or a bill agenda",
-     "reason": "The page carries a chamber, a vote record or a bill agenda.",
+     "reason": "The page renders a chamber, a vote record or a bill agenda.",
      "action": null,
      "confidence": 0.75
     },
@@ -1363,7 +1476,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -1375,7 +1488,24 @@
     "articleCount": 0,
     "narrative": true,
     "controls": 117,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 5,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State House",
+     "Make your record in the chamber",
+     "STATE HOUSE Party and wing Trust in you Likely vote: Health Access Act Likely vote: Taxpayer Relief Act Likely vote: Schools Investment Act Likely vote: Safe Streets Act Likely vote: Property Tax Relief Act Likely vote: Infrastructure Jobs Act Likely vote: Wage Uniformity Act",
+     "LEADERSHIP",
+     "Housing Supply Reform Act",
+     "CAUCUSES ?",
+     "YOUR BILLS HERE",
+     "COMMITTEES",
+     "RECENTLY RESOLVED"
+    ]
    }
   },
   {
@@ -1526,8 +1656,8 @@
       "criterion": "institutional",
       "status": "pass",
       "value": 10,
-      "threshold": ">= 2 own signals or 1 own signal plus own structure",
-      "reason": "The workspace carries its own institution's record (10 own signal(s) and a chamber, a vote record or a bill agenda).",
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a chamber, a vote record or a bill agenda).",
       "action": null,
       "confidence": 0.85
      },
@@ -1537,9 +1667,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "The the legislature structure leads; shared shell chrome is not counted as reuse.",
+      "reason": "The the legislature structure leads; shared shell chrome and cross-references are not reuse.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -1567,7 +1697,7 @@
       "status": "pass",
       "value": 1,
       "threshold": "a chamber, a vote record or a bill agenda",
-      "reason": "The page carries a chamber, a vote record or a bill agenda.",
+      "reason": "The page renders a chamber, a vote record or a bill agenda.",
       "action": null,
       "confidence": 0.75
      },
@@ -1577,7 +1707,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -1593,11 +1723,29 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": true,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 5,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State House",
+    "Make your record in the chamber",
+    "STATE HOUSE Party and wing Trust in you Likely vote: Health Access Act Likely vote: Taxpayer Relief Act Likely vote: Schools Investment Act Likely vote: Safe Streets Act Likely vote: Property Tax Relief Act Likely vote: Infrastructure Jobs Act Likely vote: Wage Uniformity Act",
+    "LEADERSHIP",
+    "Housing Supply Reform Act",
+    "CAUCUSES ?",
+    "YOUR BILLS HERE",
+    "COMMITTEES",
+    "RECENTLY RESOLVED"
+   ],
    "counts": {
     "articles": 0,
     "tables": 1,
@@ -1616,8 +1764,8 @@
      "criterion": "institutional",
      "status": "pass",
      "value": 10,
-     "threshold": ">= 2 own signals or 1 own signal plus own structure",
-     "reason": "The workspace carries its own institution's record (10 own signal(s) and a chamber, a vote record or a bill agenda).",
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a chamber, a vote record or a bill agenda).",
      "action": null,
      "confidence": 0.85
     },
@@ -1627,9 +1775,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "The the legislature structure leads; shared shell chrome is not counted as reuse.",
+     "reason": "The the legislature structure leads; shared shell chrome and cross-references are not reuse.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -1657,7 +1805,7 @@
      "status": "pass",
      "value": 1,
      "threshold": "a chamber, a vote record or a bill agenda",
-     "reason": "The page carries a chamber, a vote record or a bill agenda.",
+     "reason": "The page renders a chamber, a vote record or a bill agenda.",
      "action": null,
      "confidence": 0.75
     },
@@ -1667,7 +1815,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -1679,7 +1827,24 @@
     "articleCount": 0,
     "narrative": true,
     "controls": 117,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 5,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State House",
+     "Make your record in the chamber",
+     "STATE HOUSE Party and wing Trust in you Likely vote: Health Access Act Likely vote: Taxpayer Relief Act Likely vote: Schools Investment Act Likely vote: Safe Streets Act Likely vote: Property Tax Relief Act Likely vote: Infrastructure Jobs Act Likely vote: Wage Uniformity Act",
+     "LEADERSHIP",
+     "Housing Supply Reform Act",
+     "CAUCUSES ?",
+     "YOUR BILLS HERE",
+     "COMMITTEES",
+     "RECENTLY RESOLVED"
+    ]
    }
   },
   {
@@ -1837,10 +2002,10 @@
       "criterion": "institutional",
       "status": "abstain",
       "value": 0,
-      "threshold": ">= 2 own signals or 1 with structure",
-      "reason": "Only 0 weak own signal(s) were found; the evidence does not separate a restrained design from a foreign layout.",
-      "action": "Add one unmistakable the legislature record, then review the composition again.",
-      "confidence": 0.45
+      "threshold": "own-institution record",
+      "reason": "The page carries no the legislature vocabulary at all; fit cannot be judged.",
+      "action": null,
+      "confidence": 0.3
      },
      {
       "id": "inappropriate-reuse",
@@ -1848,9 +2013,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "No dominant foreign signature was measured.",
+      "reason": "No foreign heading or structure was measured.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -1888,7 +2053,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -1907,11 +2072,30 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "Dashboard",
+    "METRIC 1",
+    "METRIC 2",
+    "METRIC 3",
+    "METRIC 4",
+    "METRIC 5",
+    "METRIC 6",
+    "METRIC 7",
+    "METRIC 8",
+    "METRIC 9"
+   ],
    "counts": {
     "articles": 0,
     "tables": 0,
@@ -1930,10 +2114,10 @@
      "criterion": "institutional",
      "status": "abstain",
      "value": 0,
-     "threshold": ">= 2 own signals or 1 with structure",
-     "reason": "Only 0 weak own signal(s) were found; the evidence does not separate a restrained design from a foreign layout.",
-     "action": "Add one unmistakable the legislature record, then review the composition again.",
-     "confidence": 0.45
+     "threshold": "own-institution record",
+     "reason": "The page carries no the legislature vocabulary at all; fit cannot be judged.",
+     "action": null,
+     "confidence": 0.3
     },
     {
      "id": "inappropriate-reuse",
@@ -1941,9 +2125,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "No dominant foreign signature was measured.",
+     "reason": "No foreign heading or structure was measured.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -1981,7 +2165,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -1993,7 +2177,25 @@
     "articleCount": 0,
     "narrative": false,
     "controls": 0,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "Dashboard",
+     "METRIC 1",
+     "METRIC 2",
+     "METRIC 3",
+     "METRIC 4",
+     "METRIC 5",
+     "METRIC 6",
+     "METRIC 7",
+     "METRIC 8",
+     "METRIC 9"
+    ]
    }
   },
   {
@@ -2144,8 +2346,8 @@
       "criterion": "institutional",
       "status": "pass",
       "value": 11,
-      "threshold": ">= 2 own signals or 1 own signal plus own structure",
-      "reason": "The workspace carries its own institution's record (11 own signal(s) and a bench, a docket or a written ruling).",
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a bench, a docket or a written ruling).",
       "action": null,
       "confidence": 0.85
      },
@@ -2155,9 +2357,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "The the courts structure leads; shared shell chrome is not counted as reuse.",
+      "reason": "The the courts structure leads; shared shell chrome and cross-references are not reuse.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -2185,7 +2387,7 @@
       "status": "pass",
       "value": 1,
       "threshold": "a bench, a docket or a written ruling",
-      "reason": "The page carries a bench, a docket or a written ruling.",
+      "reason": "The page renders a bench, a docket or a written ruling.",
       "action": null,
       "confidence": 0.75
      },
@@ -2195,7 +2397,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -2211,11 +2413,33 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": false,
-    "docket": true,
+    "docket": false,
     "bench": true,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 4,
+    "News": 0
+   },
+   "headings": [
+    "U.S. Supreme Court",
+    "THE JUSTICES",
+    "Chief Justice Quinn Dunn",
+    "Justice Morgan Jensen",
+    "Justice Felix Wozniak",
+    "Justice Morgan Shaw",
+    "Justice Dwight Brooks",
+    "Justice Andre Nguyen",
+    "Justice Chris Patel",
+    "Justice Celeste Hayes",
+    "Justice Carmen Sandoval",
+    "DOCKET",
+    "PRECEDENTS"
+   ],
    "counts": {
     "articles": 1,
     "tables": 0,
@@ -2234,8 +2458,8 @@
      "criterion": "institutional",
      "status": "pass",
      "value": 11,
-     "threshold": ">= 2 own signals or 1 own signal plus own structure",
-     "reason": "The workspace carries its own institution's record (11 own signal(s) and a bench, a docket or a written ruling).",
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a bench, a docket or a written ruling).",
      "action": null,
      "confidence": 0.85
     },
@@ -2245,9 +2469,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "The the courts structure leads; shared shell chrome is not counted as reuse.",
+     "reason": "The the courts structure leads; shared shell chrome and cross-references are not reuse.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -2275,7 +2499,7 @@
      "status": "pass",
      "value": 1,
      "threshold": "a bench, a docket or a written ruling",
-     "reason": "The page carries a bench, a docket or a written ruling.",
+     "reason": "The page renders a bench, a docket or a written ruling.",
      "action": null,
      "confidence": 0.75
     },
@@ -2285,7 +2509,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -2297,7 +2521,28 @@
     "articleCount": 1,
     "narrative": false,
     "controls": 12,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 4,
+     "News": 0
+    },
+    "headings": [
+     "U.S. Supreme Court",
+     "THE JUSTICES",
+     "Chief Justice Quinn Dunn",
+     "Justice Morgan Jensen",
+     "Justice Felix Wozniak",
+     "Justice Morgan Shaw",
+     "Justice Dwight Brooks",
+     "Justice Andre Nguyen",
+     "Justice Chris Patel",
+     "Justice Celeste Hayes",
+     "Justice Carmen Sandoval",
+     "DOCKET",
+     "PRECEDENTS"
+    ]
    }
   },
   {
@@ -2448,8 +2693,8 @@
       "criterion": "institutional",
       "status": "pass",
       "value": 11,
-      "threshold": ">= 2 own signals or 1 own signal plus own structure",
-      "reason": "The workspace carries its own institution's record (11 own signal(s) and a bench, a docket or a written ruling).",
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a bench, a docket or a written ruling).",
       "action": null,
       "confidence": 0.85
      },
@@ -2459,9 +2704,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "The the courts structure leads; shared shell chrome is not counted as reuse.",
+      "reason": "The the courts structure leads; shared shell chrome and cross-references are not reuse.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -2489,7 +2734,7 @@
       "status": "pass",
       "value": 1,
       "threshold": "a bench, a docket or a written ruling",
-      "reason": "The page carries a bench, a docket or a written ruling.",
+      "reason": "The page renders a bench, a docket or a written ruling.",
       "action": null,
       "confidence": 0.75
      },
@@ -2499,7 +2744,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -2515,11 +2760,33 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": false,
-    "docket": true,
+    "docket": false,
     "bench": true,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 4,
+    "News": 0
+   },
+   "headings": [
+    "U.S. Supreme Court",
+    "THE JUSTICES",
+    "Chief Justice Quinn Dunn",
+    "Justice Morgan Jensen",
+    "Justice Felix Wozniak",
+    "Justice Morgan Shaw",
+    "Justice Dwight Brooks",
+    "Justice Andre Nguyen",
+    "Justice Chris Patel",
+    "Justice Celeste Hayes",
+    "Justice Carmen Sandoval",
+    "DOCKET",
+    "PRECEDENTS"
+   ],
    "counts": {
     "articles": 1,
     "tables": 0,
@@ -2538,8 +2805,8 @@
      "criterion": "institutional",
      "status": "pass",
      "value": 11,
-     "threshold": ">= 2 own signals or 1 own signal plus own structure",
-     "reason": "The workspace carries its own institution's record (11 own signal(s) and a bench, a docket or a written ruling).",
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a bench, a docket or a written ruling).",
      "action": null,
      "confidence": 0.85
     },
@@ -2549,9 +2816,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "The the courts structure leads; shared shell chrome is not counted as reuse.",
+     "reason": "The the courts structure leads; shared shell chrome and cross-references are not reuse.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -2579,7 +2846,7 @@
      "status": "pass",
      "value": 1,
      "threshold": "a bench, a docket or a written ruling",
-     "reason": "The page carries a bench, a docket or a written ruling.",
+     "reason": "The page renders a bench, a docket or a written ruling.",
      "action": null,
      "confidence": 0.75
     },
@@ -2589,7 +2856,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -2601,7 +2868,28 @@
     "articleCount": 1,
     "narrative": false,
     "controls": 12,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 4,
+     "News": 0
+    },
+    "headings": [
+     "U.S. Supreme Court",
+     "THE JUSTICES",
+     "Chief Justice Quinn Dunn",
+     "Justice Morgan Jensen",
+     "Justice Felix Wozniak",
+     "Justice Morgan Shaw",
+     "Justice Dwight Brooks",
+     "Justice Andre Nguyen",
+     "Justice Chris Patel",
+     "Justice Celeste Hayes",
+     "Justice Carmen Sandoval",
+     "DOCKET",
+     "PRECEDENTS"
+    ]
    }
   },
   {
@@ -2759,10 +3047,10 @@
       "criterion": "institutional",
       "status": "abstain",
       "value": 0,
-      "threshold": ">= 2 own signals or 1 with structure",
-      "reason": "Only 0 weak own signal(s) were found; the evidence does not separate a restrained design from a foreign layout.",
-      "action": "Add one unmistakable the courts record, then review the composition again.",
-      "confidence": 0.45
+      "threshold": "own-institution record",
+      "reason": "The page carries no the courts vocabulary at all; fit cannot be judged.",
+      "action": null,
+      "confidence": 0.3
      },
      {
       "id": "inappropriate-reuse",
@@ -2770,9 +3058,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "No dominant foreign signature was measured.",
+      "reason": "No foreign heading or structure was measured.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -2810,7 +3098,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -2829,11 +3117,30 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "Dashboard",
+    "METRIC 1",
+    "METRIC 2",
+    "METRIC 3",
+    "METRIC 4",
+    "METRIC 5",
+    "METRIC 6",
+    "METRIC 7",
+    "METRIC 8",
+    "METRIC 9"
+   ],
    "counts": {
     "articles": 0,
     "tables": 0,
@@ -2852,10 +3159,10 @@
      "criterion": "institutional",
      "status": "abstain",
      "value": 0,
-     "threshold": ">= 2 own signals or 1 with structure",
-     "reason": "Only 0 weak own signal(s) were found; the evidence does not separate a restrained design from a foreign layout.",
-     "action": "Add one unmistakable the courts record, then review the composition again.",
-     "confidence": 0.45
+     "threshold": "own-institution record",
+     "reason": "The page carries no the courts vocabulary at all; fit cannot be judged.",
+     "action": null,
+     "confidence": 0.3
     },
     {
      "id": "inappropriate-reuse",
@@ -2863,9 +3170,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "No dominant foreign signature was measured.",
+     "reason": "No foreign heading or structure was measured.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -2903,7 +3210,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -2915,7 +3222,25 @@
     "articleCount": 0,
     "narrative": false,
     "controls": 0,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "Dashboard",
+     "METRIC 1",
+     "METRIC 2",
+     "METRIC 3",
+     "METRIC 4",
+     "METRIC 5",
+     "METRIC 6",
+     "METRIC 7",
+     "METRIC 8",
+     "METRIC 9"
+    ]
    }
   },
   {
@@ -3066,8 +3391,8 @@
       "criterion": "institutional",
       "status": "pass",
       "value": 7,
-      "threshold": ">= 2 own signals or 1 own signal plus own structure",
-      "reason": "The workspace carries its own institution's record (7 own signal(s) and a lead story, article columns or a poll report).",
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a lead story, article columns or a poll report).",
       "action": null,
       "confidence": 0.85
      },
@@ -3075,11 +3400,11 @@
       "id": "inappropriate-reuse",
       "criterion": "institutional",
       "status": "pass",
-      "value": 5,
+      "value": 2,
       "threshold": "no dominant foreign signature",
-      "reason": "The the press structure leads; shared shell chrome is not counted as reuse.",
+      "reason": "The the press structure leads; shared shell chrome and cross-references are not reuse.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -3107,7 +3432,7 @@
       "status": "pass",
       "value": 1,
       "threshold": "a lead story, article columns or a poll report",
-      "reason": "The page carries a lead story, article columns or a poll report.",
+      "reason": "The page renders a lead story, article columns or a poll report.",
       "action": null,
       "confidence": 0.75
      },
@@ -3117,7 +3442,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -3133,11 +3458,31 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": true
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 2,
+    "Courts": 0,
+    "News": 2
+   },
+   "headings": [
+    "Newspapers and polls",
+    "The Capitol Ledger",
+    "Silas Ulrich cleared by ethics panel",
+    "MORE FROM THIS EDITION",
+    "Housing costs squeeze Tennessee families",
+    "West Virginia: Employer Flexibility Act",
+    "South Carolina: Regulatory Relief Act",
+    "Construction starts on Lakeshore Gas Plant",
+    "Governor Gus Carver unveils a budget for FY2029",
+    "Infrastructure Caucus formed in the State House",
+    "Hurricane hits Utah"
+   ],
    "counts": {
     "articles": 11,
     "tables": 0,
@@ -3156,8 +3501,8 @@
      "criterion": "institutional",
      "status": "pass",
      "value": 7,
-     "threshold": ">= 2 own signals or 1 own signal plus own structure",
-     "reason": "The workspace carries its own institution's record (7 own signal(s) and a lead story, article columns or a poll report).",
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a lead story, article columns or a poll report).",
      "action": null,
      "confidence": 0.85
     },
@@ -3165,11 +3510,11 @@
      "id": "inappropriate-reuse",
      "criterion": "institutional",
      "status": "pass",
-     "value": 5,
+     "value": 2,
      "threshold": "no dominant foreign signature",
-     "reason": "The the press structure leads; shared shell chrome is not counted as reuse.",
+     "reason": "The the press structure leads; shared shell chrome and cross-references are not reuse.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -3197,7 +3542,7 @@
      "status": "pass",
      "value": 1,
      "threshold": "a lead story, article columns or a poll report",
-     "reason": "The page carries a lead story, article columns or a poll report.",
+     "reason": "The page renders a lead story, article columns or a poll report.",
      "action": null,
      "confidence": 0.75
     },
@@ -3207,7 +3552,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -3219,7 +3564,26 @@
     "articleCount": 11,
     "narrative": true,
     "controls": 6,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 2,
+     "Courts": 0,
+     "News": 2
+    },
+    "headings": [
+     "Newspapers and polls",
+     "The Capitol Ledger",
+     "Silas Ulrich cleared by ethics panel",
+     "MORE FROM THIS EDITION",
+     "Housing costs squeeze Tennessee families",
+     "West Virginia: Employer Flexibility Act",
+     "South Carolina: Regulatory Relief Act",
+     "Construction starts on Lakeshore Gas Plant",
+     "Governor Gus Carver unveils a budget for FY2029",
+     "Infrastructure Caucus formed in the State House",
+     "Hurricane hits Utah"
+    ]
    }
   },
   {
@@ -3370,8 +3734,8 @@
       "criterion": "institutional",
       "status": "pass",
       "value": 7,
-      "threshold": ">= 2 own signals or 1 own signal plus own structure",
-      "reason": "The workspace carries its own institution's record (7 own signal(s) and a lead story, article columns or a poll report).",
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a lead story, article columns or a poll report).",
       "action": null,
       "confidence": 0.85
      },
@@ -3379,11 +3743,11 @@
       "id": "inappropriate-reuse",
       "criterion": "institutional",
       "status": "pass",
-      "value": 5,
+      "value": 2,
       "threshold": "no dominant foreign signature",
-      "reason": "The the press structure leads; shared shell chrome is not counted as reuse.",
+      "reason": "The the press structure leads; shared shell chrome and cross-references are not reuse.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -3411,7 +3775,7 @@
       "status": "pass",
       "value": 1,
       "threshold": "a lead story, article columns or a poll report",
-      "reason": "The page carries a lead story, article columns or a poll report.",
+      "reason": "The page renders a lead story, article columns or a poll report.",
       "action": null,
       "confidence": 0.75
      },
@@ -3421,7 +3785,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -3437,11 +3801,31 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": true
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 2,
+    "Courts": 0,
+    "News": 2
+   },
+   "headings": [
+    "Newspapers and polls",
+    "The Capitol Ledger",
+    "Silas Ulrich cleared by ethics panel",
+    "MORE FROM THIS EDITION",
+    "Housing costs squeeze Tennessee families",
+    "West Virginia: Employer Flexibility Act",
+    "South Carolina: Regulatory Relief Act",
+    "Construction starts on Lakeshore Gas Plant",
+    "Governor Gus Carver unveils a budget for FY2029",
+    "Infrastructure Caucus formed in the State House",
+    "Hurricane hits Utah"
+   ],
    "counts": {
     "articles": 11,
     "tables": 0,
@@ -3460,8 +3844,8 @@
      "criterion": "institutional",
      "status": "pass",
      "value": 7,
-     "threshold": ">= 2 own signals or 1 own signal plus own structure",
-     "reason": "The workspace carries its own institution's record (7 own signal(s) and a lead story, article columns or a poll report).",
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a lead story, article columns or a poll report).",
      "action": null,
      "confidence": 0.85
     },
@@ -3469,11 +3853,11 @@
      "id": "inappropriate-reuse",
      "criterion": "institutional",
      "status": "pass",
-     "value": 5,
+     "value": 2,
      "threshold": "no dominant foreign signature",
-     "reason": "The the press structure leads; shared shell chrome is not counted as reuse.",
+     "reason": "The the press structure leads; shared shell chrome and cross-references are not reuse.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -3501,7 +3885,7 @@
      "status": "pass",
      "value": 1,
      "threshold": "a lead story, article columns or a poll report",
-     "reason": "The page carries a lead story, article columns or a poll report.",
+     "reason": "The page renders a lead story, article columns or a poll report.",
      "action": null,
      "confidence": 0.75
     },
@@ -3511,7 +3895,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -3523,7 +3907,26 @@
     "articleCount": 11,
     "narrative": true,
     "controls": 6,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 2,
+     "Courts": 0,
+     "News": 2
+    },
+    "headings": [
+     "Newspapers and polls",
+     "The Capitol Ledger",
+     "Silas Ulrich cleared by ethics panel",
+     "MORE FROM THIS EDITION",
+     "Housing costs squeeze Tennessee families",
+     "West Virginia: Employer Flexibility Act",
+     "South Carolina: Regulatory Relief Act",
+     "Construction starts on Lakeshore Gas Plant",
+     "Governor Gus Carver unveils a budget for FY2029",
+     "Infrastructure Caucus formed in the State House",
+     "Hurricane hits Utah"
+    ]
    }
   },
   {
@@ -3681,10 +4084,10 @@
       "criterion": "institutional",
       "status": "abstain",
       "value": 0,
-      "threshold": ">= 2 own signals or 1 with structure",
-      "reason": "Only 0 weak own signal(s) were found; the evidence does not separate a restrained design from a foreign layout.",
-      "action": "Add one unmistakable the press record, then review the composition again.",
-      "confidence": 0.45
+      "threshold": "own-institution record",
+      "reason": "The page carries no the press vocabulary at all; fit cannot be judged.",
+      "action": null,
+      "confidence": 0.3
      },
      {
       "id": "inappropriate-reuse",
@@ -3692,9 +4095,9 @@
       "status": "pass",
       "value": 0,
       "threshold": "no dominant foreign signature",
-      "reason": "No dominant foreign signature was measured.",
+      "reason": "No foreign heading or structure was measured.",
       "action": null,
-      "confidence": 0.65
+      "confidence": 0.7
      },
      {
       "id": "generic-dashboard",
@@ -3732,7 +4135,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -3751,11 +4154,30 @@
    },
    "structural": {
     "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "Dashboard",
+    "METRIC 1",
+    "METRIC 2",
+    "METRIC 3",
+    "METRIC 4",
+    "METRIC 5",
+    "METRIC 6",
+    "METRIC 7",
+    "METRIC 8",
+    "METRIC 9"
+   ],
    "counts": {
     "articles": 0,
     "tables": 0,
@@ -3774,10 +4196,10 @@
      "criterion": "institutional",
      "status": "abstain",
      "value": 0,
-     "threshold": ">= 2 own signals or 1 with structure",
-     "reason": "Only 0 weak own signal(s) were found; the evidence does not separate a restrained design from a foreign layout.",
-     "action": "Add one unmistakable the press record, then review the composition again.",
-     "confidence": 0.45
+     "threshold": "own-institution record",
+     "reason": "The page carries no the press vocabulary at all; fit cannot be judged.",
+     "action": null,
+     "confidence": 0.3
     },
     {
      "id": "inappropriate-reuse",
@@ -3785,9 +4207,9 @@
      "status": "pass",
      "value": 0,
      "threshold": "no dominant foreign signature",
-     "reason": "No dominant foreign signature was measured.",
+     "reason": "No foreign heading or structure was measured.",
      "action": null,
-     "confidence": 0.65
+     "confidence": 0.7
     },
     {
      "id": "generic-dashboard",
@@ -3825,7 +4247,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -3837,7 +4259,25 @@
     "articleCount": 0,
     "narrative": false,
     "controls": 0,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "Dashboard",
+     "METRIC 1",
+     "METRIC 2",
+     "METRIC 3",
+     "METRIC 4",
+     "METRIC 5",
+     "METRIC 6",
+     "METRIC 7",
+     "METRIC 8",
+     "METRIC 9"
+    ]
    }
   },
   {
@@ -3989,7 +4429,7 @@
       "status": "fail",
       "value": 0,
       "threshold": "at least one own-institution signal",
-      "reason": "No the legislature signal is present, while the screen reads as Executive (1 signal(s)).",
+      "reason": "No the legislature signal is present, while the screen shows Executive headings or structure.",
       "action": "Use the the legislature record: a chamber, a vote record or a bill agenda. Do not copy another institution's desk or paper.",
       "confidence": 0.85
      },
@@ -3997,9 +4437,9 @@
       "id": "inappropriate-reuse",
       "criterion": "institutional",
       "status": "fail",
-      "value": 1,
-      "threshold": "foreign signature not dominant",
-      "reason": "The screen carries 1 Executive signal(s) but no working the legislature structure; this reads as an institutional layout used in the wrong place.",
+      "value": 2,
+      "threshold": "no foreign layout in this workspace",
+      "reason": "The screen has Executive headings or structure but no the legislature record; this is another institution's layout.",
       "action": "Build the the legislature record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
       "confidence": 0.9
      },
@@ -4039,7 +4479,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -4058,12 +4498,26 @@
     "News": 0
    },
    "structural": {
-    "cabinet": true,
+    "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 2,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State of the administration",
+    "Decisions on your desk",
+    "Name your Secretary of Education",
+    "THE QUEUE 3",
+    "THE CABINET"
+   ],
    "counts": {
     "articles": 2,
     "tables": 0,
@@ -4083,7 +4537,7 @@
      "status": "fail",
      "value": 0,
      "threshold": "at least one own-institution signal",
-     "reason": "No the legislature signal is present, while the screen reads as Executive (1 signal(s)).",
+     "reason": "No the legislature signal is present, while the screen shows Executive headings or structure.",
      "action": "Use the the legislature record: a chamber, a vote record or a bill agenda. Do not copy another institution's desk or paper.",
      "confidence": 0.85
     },
@@ -4091,9 +4545,9 @@
      "id": "inappropriate-reuse",
      "criterion": "institutional",
      "status": "fail",
-     "value": 1,
-     "threshold": "foreign signature not dominant",
-     "reason": "The screen carries 1 Executive signal(s) but no working the legislature structure; this reads as an institutional layout used in the wrong place.",
+     "value": 2,
+     "threshold": "no foreign layout in this workspace",
+     "reason": "The screen has Executive headings or structure but no the legislature record; this is another institution's layout.",
      "action": "Build the the legislature record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
      "confidence": 0.9
     },
@@ -4133,7 +4587,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -4145,7 +4599,20 @@
     "articleCount": 2,
     "narrative": true,
     "controls": 2,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 2,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Name your Secretary of Education",
+     "THE QUEUE 3",
+     "THE CABINET"
+    ]
    }
   },
   {
@@ -4297,7 +4764,7 @@
       "status": "fail",
       "value": 0,
       "threshold": "at least one own-institution signal",
-      "reason": "No the courts signal is present, while the screen reads as Executive (1 signal(s)).",
+      "reason": "No the courts signal is present, while the screen shows Executive headings or structure.",
       "action": "Use the the courts record: a bench, a docket or a written ruling. Do not copy another institution's desk or paper.",
       "confidence": 0.85
      },
@@ -4305,9 +4772,9 @@
       "id": "inappropriate-reuse",
       "criterion": "institutional",
       "status": "fail",
-      "value": 1,
-      "threshold": "foreign signature not dominant",
-      "reason": "The screen carries 1 Executive signal(s) but no working the courts structure; this reads as an institutional layout used in the wrong place.",
+      "value": 2,
+      "threshold": "no foreign layout in this workspace",
+      "reason": "The screen has Executive headings or structure but no the courts record; this is another institution's layout.",
       "action": "Build the the courts record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
       "confidence": 0.9
      },
@@ -4347,7 +4814,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -4366,12 +4833,26 @@
     "News": 0
    },
    "structural": {
-    "cabinet": true,
+    "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 2,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State of the administration",
+    "Decisions on your desk",
+    "Name your Secretary of Education",
+    "THE QUEUE 3",
+    "THE CABINET"
+   ],
    "counts": {
     "articles": 2,
     "tables": 0,
@@ -4391,7 +4872,7 @@
      "status": "fail",
      "value": 0,
      "threshold": "at least one own-institution signal",
-     "reason": "No the courts signal is present, while the screen reads as Executive (1 signal(s)).",
+     "reason": "No the courts signal is present, while the screen shows Executive headings or structure.",
      "action": "Use the the courts record: a bench, a docket or a written ruling. Do not copy another institution's desk or paper.",
      "confidence": 0.85
     },
@@ -4399,9 +4880,9 @@
      "id": "inappropriate-reuse",
      "criterion": "institutional",
      "status": "fail",
-     "value": 1,
-     "threshold": "foreign signature not dominant",
-     "reason": "The screen carries 1 Executive signal(s) but no working the courts structure; this reads as an institutional layout used in the wrong place.",
+     "value": 2,
+     "threshold": "no foreign layout in this workspace",
+     "reason": "The screen has Executive headings or structure but no the courts record; this is another institution's layout.",
      "action": "Build the the courts record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
      "confidence": 0.9
     },
@@ -4441,7 +4922,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -4453,7 +4934,20 @@
     "articleCount": 2,
     "narrative": true,
     "controls": 2,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 2,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Name your Secretary of Education",
+     "THE QUEUE 3",
+     "THE CABINET"
+    ]
    }
   },
   {
@@ -4605,7 +5099,7 @@
       "status": "fail",
       "value": 0,
       "threshold": "at least one own-institution signal",
-      "reason": "No the press signal is present, while the screen reads as Executive (1 signal(s)).",
+      "reason": "No the press signal is present, while the screen shows Executive headings or structure.",
       "action": "Use the the press record: a lead story, article columns or a poll report. Do not copy another institution's desk or paper.",
       "confidence": 0.85
      },
@@ -4613,9 +5107,9 @@
       "id": "inappropriate-reuse",
       "criterion": "institutional",
       "status": "fail",
-      "value": 1,
-      "threshold": "foreign signature not dominant",
-      "reason": "The screen carries 1 Executive signal(s) but no working the press structure; this reads as an institutional layout used in the wrong place.",
+      "value": 2,
+      "threshold": "no foreign layout in this workspace",
+      "reason": "The screen has Executive headings or structure but no the press record; this is another institution's layout.",
       "action": "Build the the press record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
       "confidence": 0.9
      },
@@ -4655,7 +5149,7 @@
       "status": "abstain",
       "value": null,
       "threshold": "surface, balance and subject continuity",
-      "reason": "No surface, balance or duplicate-subject evidence.",
+      "reason": "Coherence needs all three channels; measured: .",
       "action": null,
       "confidence": 0.25
      }
@@ -4674,12 +5168,26 @@
     "News": 0
    },
    "structural": {
-    "cabinet": true,
+    "cabinet": false,
+    "orders": false,
     "rollcall": false,
     "docket": false,
     "bench": false,
     "edition": false
    },
+   "headingFits": {
+    "Executive": 2,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State of the administration",
+    "Decisions on your desk",
+    "Name your Secretary of Education",
+    "THE QUEUE 3",
+    "THE CABINET"
+   ],
    "counts": {
     "articles": 2,
     "tables": 0,
@@ -4699,7 +5207,7 @@
      "status": "fail",
      "value": 0,
      "threshold": "at least one own-institution signal",
-     "reason": "No the press signal is present, while the screen reads as Executive (1 signal(s)).",
+     "reason": "No the press signal is present, while the screen shows Executive headings or structure.",
      "action": "Use the the press record: a lead story, article columns or a poll report. Do not copy another institution's desk or paper.",
      "confidence": 0.85
     },
@@ -4707,9 +5215,9 @@
      "id": "inappropriate-reuse",
      "criterion": "institutional",
      "status": "fail",
-     "value": 1,
-     "threshold": "foreign signature not dominant",
-     "reason": "The screen carries 1 Executive signal(s) but no working the press structure; this reads as an institutional layout used in the wrong place.",
+     "value": 2,
+     "threshold": "no foreign layout in this workspace",
+     "reason": "The screen has Executive headings or structure but no the press record; this is another institution's layout.",
      "action": "Build the the press record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
      "confidence": 0.9
     },
@@ -4749,7 +5257,7 @@
      "status": "abstain",
      "value": null,
      "threshold": "surface, balance and subject continuity",
-     "reason": "No surface, balance or duplicate-subject evidence.",
+     "reason": "Coherence needs all three channels; measured: .",
      "action": null,
      "confidence": 0.25
     }
@@ -4761,7 +5269,20 @@
     "articleCount": 2,
     "narrative": true,
     "controls": 2,
-    "actions": 0
+    "actions": 0,
+    "headingFits": {
+     "Executive": 2,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Name your Secretary of Education",
+     "THE QUEUE 3",
+     "THE CABINET"
+    ]
    }
   }
  ]
