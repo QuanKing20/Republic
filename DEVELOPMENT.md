@@ -57,6 +57,79 @@ stored the defective district.
 Limitations: PR #190 is untouched (its runner's governor fixture promotes without `syncSeat`; it produced a consistent
 save before and after this change, and its paired-control line will report `true` when that evidence is next
 regenerated). No merge, no default activation, no spending.
+## Dec 10 EXECUTIVE OPT-IN RESILIENCE: failure recovery, a seed/state/role matrix and real law (`freebuff/u1-u2-152`)
+
+The opt-in Executive desk is now proven against the ways it can fail, not just against the fixture it was built on.
+Nothing is default-on and nothing is merged.
+
+**Recovery.** `src/exview.js` now snapshots the shipped markup that was just rendered, builds the preview off the page,
+swaps it in, and checks that a preview root actually arrived. If the build throws, produces nothing, produces
+markup without its root, or anything after the swap fails, the snapshot goes back verbatim and `data-exp` and
+`--exl2-top` are cleared: a player gets the shipped Executive screen, never half a desk. Counters (`mounts`,
+`refusals`, `restores`, `errors`, `lastFailure`) are visible in `EXVIEW.state()`, and no-op hooks
+(`EXVIEW.hooks.before/after`) let the runner inject failures without a test-only backdoor in the game.
+
+**Measured, not asserted** (`node tools/qa/art-director/optin-resilience.js`, exit 0, `rejects []`):
+
+- Five injected failures (throw before the build, empty markup, markup with no root, a throw during the swap, a
+  throw after a successful swap) all end on the shipped screen with both preview flags cleared, its controls present
+  and 0 undefined handlers; the desk comes back once the injection is removed.
+- 27 combinations — seeds 21/7/55 × Ohio/Texas/Nebraska × President/Governor/out of office — all mount the right
+  page with 0 px overflow, 0 boxless controls and 0 undefined handlers.
+- Signing and vetoing are exercised by pressing the desk's own papers, then advancing a quarter: the signed bill is
+  `law` in the law book, the vetoed bill is `dead` with a `veto` entry in its history (President and Governor).
+- Contrast is measured from pixels, not stylesheets: the ink is made transparent, each box is scrolled to the middle
+  of the screen and photographed, and the median plate behind it is compared with the CSS ink. 42–44 boxes per frame
+  at 1440 and 1920 for both offices; worst 4.96:1, 0 nodes below AA.
+- Keyboard: Tab walks into the desk (6 controls, all with a visible focus ring), Enter changes a budget step and
+  follows a queue entry to its target anchor; the Settings switch turns the preview off and back on; the setting and
+  the career survive a reload; a save made after a law is enacted reloads and re-saves identically.
+
+7 captures and `resilience.json` in `QA/screenshots/art-executive-optin/`; `tests/executive-optin-resilience.test.js`
+re-reads that evidence against the exact blobs it names. Runner and test together:
+`node tools/qa/art-director/optin-resilience.js && node --test tests/executive-optin-resilience.test.js`.
+
+**Open:** the Governor fixture's save reshapes district data on load on this base *with the preview on or off* (both
+reported `false`; not caused by the preview, tracked separately); a veto overridden by the chamber is asserted by the
+runner's branch but no fixture produced one; the observer dossier still describes the state administration; the
+preview still covers the Executive tab only. Independent acceptance of the integration remains Freebuff 2's.
+
+## Dec 10 EXECUTIVE L2 OPT-IN: the accepted desk shipped behind a setting (`freebuff/executive-l2-optin`)
+
+The accepted L2 Executive desk is now playable in the shipped game as a preview, on the current integrated-alpha
+revision (`f933a28c`). Nothing is default-on: the shipped Executive screen is what a player sees, and the switch
+returns to it in one frame.
+
+**How to use it.** Settings → Display → *Executive desk (preview)*. It persists in the browser like every other
+setting. Turn it off to go back to the current screen.
+
+**What was reconciled.** The L2 direction was accepted on the `8cb41169` line, whose Executive desk is the newer
+`vX` (masthead plates, cabinet wall, signature rows) — a screen the integrated game does not have. The preview
+therefore ports the direction, not the screen: `src/exdesk.js` draws its own page over the shipped render, and
+`src/govui.js` is untouched. Two L2-lineage helpers do not exist on this base: the signature row (`sigRowH`) is
+carried as `xpSigRow` with the same markup and the real Sign/Veto handlers, and the pen is the base's own
+`setAct`, which records the decision for the quarter to carry out.
+
+**The four critic refinements are in.** The desk index includes 04 · Appointments; the Governor's queue sits beside
+the first sheets from 1200 px; a short signature sheet no longer stretches to the taller one; queue titles wrap in
+full instead of ending in an ellipsis.
+
+**Measured, not asserted** (`node tools/qa/art-director/integration-optin.js`, exit 0, `rejects []`): default screen
+is production; enabling by a real click persists the setting and mounts the desk; President, Governor and the
+observer dossier at 1440×900 and 1920×1080 with 0 px overflow, 0 low-contrast text, 0 undefined handlers and 0
+boxless controls; budget, signature, decision, queue and courts controls all act on the model; focus and the
+column's scroll survive a re-render; tabs and quarters keep the mount; leaving office hands the tab to the dossier
+and taking office brings the desk back; the setting survives a reload and a save round-trips byte-identically
+(1,233,490 characters); the fallback restores the shipped screen and clears the preview's header offset. 13 captures
+in `QA/screenshots/art-executive-optin/` with `evidence.json` and `report.md`.
+
+**Checks:** `node --test tests/executive-optin.test.js` 11/11. `src/exdesk.js` and `src/exview.js` are listed in
+`tests/harness.js` `ORDER` like every other module, so the static module check passes; both return early when there is
+no `window`, so the headless simulation harness loads them without a DOM.
+
+**Open:** preview covers the Executive tab only; one seed/state per role; the observer dossier describes the state
+administration; text over the scene plate is not contrast-sampled; independent acceptance of this integration
+remains Freebuff 2's, and nothing is merged.
 
 # Development log
 
