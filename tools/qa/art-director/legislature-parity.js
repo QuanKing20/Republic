@@ -38,6 +38,13 @@ const stage = m => process.stderr.write("[legislature " + new Date().toISOString
 // The shipped screen's own handlers that a candidate replaces with an equivalent in-place control. The evidence
 // names the replacement; it never pretends the original string is present.
 const RELOCATED = ["CHV", "HM", "G.foc"];
+
+// Everything this branch must leave exactly as the base revision had it. Hashes, not a diff: CI checks out a
+// single commit, so `git diff <base>` cannot answer there, while both trees can be listed by path and compared.
+const PROTECTED = ["src", "assets", "index.html", "tools/qa/art-director/prototypes/executive.js", "tools/qa/art-director/prototypes/executive-l2.css"];
+const treeAt = rev => Object.fromEntries(execSync("git ls-tree -r " + rev + " -- " + PROTECTED.join(" "), { cwd: ROOT }).toString()
+  .split("\n").filter(Boolean).map(l => { const [meta, p] = l.split("\t"); return [p, meta.split(/\s+/)[2]]; })
+  .sort((a, b) => (a[0] < b[0] ? -1 : 1)));
 const FAMILY_NOTE = {
   CHV: "chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
   HM: "the plan filter is an in-place pick (LGPROTO.pick('lgMode'))",
@@ -516,6 +523,8 @@ function reach() {
         m2: { file: "tools/qa/art-director/prototypes/legislature-paper.css", gitBlob: blob(path.join(ROOT, "tools/qa/art-director/prototypes/legislature-paper.css")) },
       },
       entry: { file: "index.html", gitBlob: blob(path.join(ROOT, "index.html")) },
+      runner: { file: "tools/qa/art-director/legislature-parity.js", gitBlob: blob(path.join(ROOT, "tools/qa/art-director/legislature-parity.js")) },
+      protected: treeAt(BASE),
       productionUntouched: diff,
     },
     fixtures: Object.fromEntries(Object.entries(states).map(([k, v]) => [k, { what: v.what, role: v.role, model: v.model, productionControls: v.production.count, productionHandlers: v.production.handlers, productionA11y: v.productionA11y, productionSignature: v.productionSignature }])),

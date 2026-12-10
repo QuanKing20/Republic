@@ -133,7 +133,10 @@ test("production, saves and the approved Executive candidates are untouched", ()
   const e = ev();
   assert.equal(e.baseRevision, BASE);
   assert.deepEqual(e.source.productionUntouched, [], "no production file changed on this branch");
-  assert.equal(protectedDiff(), "", "the working tree changes nothing in the shipped game");
+  // The shipped game and the approved Executive candidates are compared as committed trees, not by diffing the base
+  // commit: CI clones are shallow, and a hash comparison answers the same question from HEAD alone.
+  assert.ok(Object.keys(e.source.protected).length > 50, "the evidence names every protected file's blob");
+  assert.deepEqual(treeAt("HEAD"), e.source.protected, "the shipped game and the Executive candidates match the base revision");
   for (const k of Object.keys(e.measurements)) {
     assert.equal(e.measurements[k].save.roundTrip, true, k + " save round-trips");
     assert.equal(e.measurements[k].save.version, 11, k + " save version is unchanged");
@@ -142,26 +145,11 @@ test("production, saves and the approved Executive candidates are untouched", ()
   }
 });
 
-// The branch is measured from a fixed base, but CI clones are shallow: the base commit is not in the object
-// database there. Fetch just that commit from the same remote, and fail (never skip) if it still cannot be read.
-function haveCommit(sha) {
-  try {
-    // `rev-parse --verify` rather than `cat-file -e <sha>^{commit}`: the caret is an escape in cmd.exe.
-    execSync("git rev-parse --verify --quiet " + sha, { cwd: ROOT, stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
-  }
-}
+const PROTECTED = ["src", "assets", "index.html", "tools/qa/art-director/prototypes/executive.js", "tools/qa/art-director/prototypes/executive-l2.css"];
 
-function protectedDiff() {
-  if (!haveCommit(BASE)) {
-    try {
-      execSync("git fetch --quiet --depth=1 origin " + BASE, { cwd: ROOT, stdio: "ignore", timeout: 120000 });
-    } catch {}
-  }
-  assert.ok(haveCommit(BASE), "the base revision is readable, so the protected diff can be measured");
-  return execSync("git diff --name-only " + BASE + " -- src index.html assets", { cwd: ROOT }).toString().trim();
+function treeAt(rev) {
+  const out = execSync("git ls-tree -r " + rev + " -- " + PROTECTED.join(" "), { cwd: ROOT }).toString();
+  return Object.fromEntries(out.split("\n").filter(Boolean).map(l => { const [meta, p] = l.split("\t"); return [p, meta.split(/\s+/)[2]]; }));
 }
 
 test("the committed captures are the ones this evidence describes", () => {
