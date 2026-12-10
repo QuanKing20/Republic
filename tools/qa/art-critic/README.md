@@ -222,6 +222,32 @@ The reviewed #185 companion at `95dcb042` is installed in the local toolkit. The
 tests pass at the pinned commit, and a lane 2 checkpoint saved in this worktree resumed from another directory with
 the same root, branch and HEAD. The tool stores metadata only and has no lifecycle hook.
 
+## Institutional pilot (INSTITUTIONAL-CRITIC-PILOT, 2026-12-10)
+
+A family-aware review for Executive, Legislature, Courts and Press. Universal functional gates stay frozen and
+blocking; institutional fit is a separate review of the workspace's own record. L `19174101` is the Executive
+reference only; no other family has a reference, and no similarity score can set or change a decision.
+
+- `institutional-rubric.js`: four declared profiles (`institution`, `brief`, `composition`, `avoid`). Fit needs two
+own signals or one own signal plus own structure; a leading foreign signature is `inappropriate-reuse`. Generic
+dashboard, repetition, composition and coherence are separate findings. Missing evidence abstains; a confirmed
+family failure still rejects when a universal channel is missing.
+- `institutional-capture.js`: real screens at 1440/1920, a generic dashboard per family, and L's published CSS and
+markup injected into the other three families. Writes `qa-report/art-critic/institutional/`; `--publish` copies the
+JSON, Markdown and captures to `evidence/`.
+- `dino_institutional.py`: DINOv2 similarity on view crops. Evidence only; similarity does not separate institutions
+  (within-family 0.806 against cross-family 0.8151), so it is never a verdict. DINOv3 did not load locally.
+- `qwen_institutional.js` + `institutional-compare.js`: both orders, strict JSON, preserved abstention, an
+  identical-image tie control and one output file per model (`--out=`).
+
+Result: 8 real captures accept, 4 generic dashboards reject, 3 L lookalikes reject, 0 page errors. Qwen 4B keeps one
+real reversal failure; 8B is 8/8 consistent. Full numbers, the eleven pending workspaces and the #187 review:
+`evidence/institutional-benchmark.md` and `evidence/INSTITUTIONAL-REVIEW-DEC10.md`.
+
+Run: `NODE_PATH=<playwright> node tools/qa/art-critic/institutional-capture.js --reference=<L worktree> --publish`,
+then `node tools/qa/art-critic/qwen_institutional.js --out=qwen-institutional-8b.json` with `ART_CRITIC_QWEN`.
+Tests: `node --test tests/institutional-rubric.test.js tests/institutional-compare.test.js` (14).
+
 ## Honest limits
 
 - The "strong" label means an existing catalog screen, not an owner approval. There is no owner preference in this
@@ -240,3 +266,5 @@ the same root, branch and HEAD. The tool stores metadata only and has no lifecyc
   or production-parity checks.
 - The repair is a controlled mutation for calibration. It is not a proposed design and has no owner approval.
 - Nothing here merges or changes the staging Art Director. Reconciliation is a separate decision.
+- The institutional pilot covers 4 of 15 workspaces. Its generic and lookalike cases are constructed controls, and
+  the L lookalike is static markup because the full L renderer fails on non-Executive state.

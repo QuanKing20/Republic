@@ -1,3 +1,29 @@
+# Continuation checkpoint
+
+## INSTITUTIONAL-CRITIC-PILOT (2026-12-10, current)
+
+Interrupted on 2026-12-09 by the user (the client reported `cancelled`); the interrupted Qwen 8B command wrote no
+file. Nothing was reset: the five uncommitted institutional files were recovered and finished.
+
+- **Stage 1 — recovery.** Verified branch `freebuff/art-critic-pilot` at `04fd06b9`, five untracked institutional
+  files, `qwen-institutional.json` byte-identical to the saved 4B run. Continuity checkpoint saved before any edit.
+- **Stage 2 — false pass and missing-evidence bugs, found by tests.** Press `ownStructure` accepted any narrative
+  page, so the L lookalike only reached *revise*; it now needs the edition or 6+ articles with narrative. A blocked
+  universal gate used to produce `reject`; missing evidence now abstains while a confirmed family failure still
+  rejects. Both are pinned by `tests/institutional-rubric.test.js` (9 tests).
+- **Stage 3 — evidence.** Capture re-run after each rule change; final: 8 actual accept, 4 generic reject, 3 L
+  lookalikes reject, 0 page errors. Qwen 4B kept as saved (6/8 consistent, 1 reversal failure, 1 invalid JSON);
+  Qwen 8B 8/8 consistent, tie control correct. DINOv2: within-family 0.806, cross-family 0.8151, so similarity is
+  evidence only; DINOv3 processor error recorded.
+- **Stage 4 — publication.** Benchmark JSON/Markdown, `evidence/INSTITUTIONAL-REVIEW-DEC10.md` (including the #187
+  architectural review), README section, this file. Commit, push, exact-head CI, #65 receipt.
+
+Next safe step: add family profiles for the remaining eleven workspaces (Office, Stories, People, Elections, Draft,
+Laws, Justice, Nation, Economy, Energy, History), one at a time, each with its own capture and negative control.
+Do not merge #184, do not modify #187, and do not treat L as a universal target.
+
+---
+
 # ART-MATERIAL-REVIEW-DEC9 — continuation checkpoint
 
 Compact state for the next session. Read this before opening a new branch.
