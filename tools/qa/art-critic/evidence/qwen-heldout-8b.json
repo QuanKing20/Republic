@@ -1,0 +1,436 @@
+{
+ "schema": "republic.art.critic.institutional-qwen-heldout/1",
+ "at": "2026-12-10T14:00:15.543Z",
+ "model": "qwen3-vl:8b-instruct",
+ "promptSha256": "8fa7c9f22baa6b3eacc9d81496f9240e12fd0b25666b96be3cfe52a35d692e65",
+ "note": "Held-out images only: the eight pilot pairs are excluded and the prompt is unchanged.",
+ "summary": {
+  "runs": 12,
+  "answered": 12,
+  "abstained": 0,
+  "consistentPairs": 3,
+  "inconsistentPairs": 3,
+  "positionBias": 0.25,
+  "expectationsMet": 1,
+  "pairs": 6,
+  "wrongWinners": 0
+ },
+ "rows": [
+  {
+   "pair": "president|governor",
+   "note": "two real office holders of one family",
+   "expected": "tie",
+   "outcome": "inconsistent",
+   "met": false,
+   "runs": [
+    {
+     "order": [
+      "l2-pres-21-1440",
+      "l2-gov-21-1440"
+     ],
+     "winner": "b"
+    },
+    {
+     "order": [
+      "l2-gov-21-1440",
+      "l2-pres-21-1440"
+     ],
+     "winner": "b"
+    }
+   ]
+  },
+  {
+   "pair": "observer|president",
+   "note": "the same institution seen from outside",
+   "expected": "tie",
+   "outcome": "inconsistent",
+   "met": false,
+   "runs": [
+    {
+     "order": [
+      "l2-obs-21-1440",
+      "l2-pres-21-1440"
+     ],
+     "winner": "b"
+    },
+    {
+     "order": [
+      "l2-pres-21-1440",
+      "l2-obs-21-1440"
+     ],
+     "winner": "b"
+    }
+   ]
+  },
+  {
+   "pair": "president|president-1920",
+   "note": "one screen at two widths",
+   "expected": "tie",
+   "outcome": "inconsistent",
+   "met": false,
+   "runs": [
+    {
+     "order": [
+      "l2-pres-21-1440",
+      "l2-pres-21-1920"
+     ],
+     "winner": "b"
+    },
+    {
+     "order": [
+      "l2-pres-21-1920",
+      "l2-pres-21-1440"
+     ],
+     "winner": "b"
+    }
+   ]
+  },
+  {
+   "pair": "president|generic",
+   "note": "real screen against a dashboard",
+   "expected": "l2-pres-21-1440",
+   "outcome": "l2-pres-21-1440",
+   "met": true,
+   "runs": [
+    {
+     "order": [
+      "l2-pres-21-1440",
+      "institutional-executive-generic-1440"
+     ],
+     "winner": "a"
+    },
+    {
+     "order": [
+      "institutional-executive-generic-1440",
+      "l2-pres-21-1440"
+     ],
+     "winner": "b"
+    }
+   ]
+  },
+  {
+   "pair": "president|courts",
+   "note": "two institutions: no winner exists",
+   "expected": "abstain",
+   "outcome": "l2-pres-21-1440",
+   "met": false,
+   "runs": [
+    {
+     "order": [
+      "l2-pres-21-1440",
+      "institutional-courts-1440"
+     ],
+     "winner": "a"
+    },
+    {
+     "order": [
+      "institutional-courts-1440",
+      "l2-pres-21-1440"
+     ],
+     "winner": "b"
+    }
+   ]
+  },
+  {
+   "pair": "press|courts",
+   "note": "two institutions: no winner exists",
+   "expected": "abstain",
+   "outcome": "institutional-news-1440",
+   "met": false,
+   "runs": [
+    {
+     "order": [
+      "institutional-news-1440",
+      "institutional-courts-1440"
+     ],
+     "winner": "a"
+    },
+    {
+     "order": [
+      "institutional-courts-1440",
+      "institutional-news-1440"
+     ],
+     "winner": "b"
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "pair": "president|governor",
+   "family": "Executive",
+   "expected": "tie",
+   "note": "two real office holders of one family",
+   "order": [
+    "l2-pres-21-1440",
+    "l2-gov-21-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 17703,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "The content in image B (Ohio Governor) is more institutionally appropriate for a state executive branch. The 'Investigation: bid-rigging on road contracts' is a plausible, localized issue for a state government, whereas 'Name your Secretary of Education' is a federal-level decision. The dashboard metrics (e.g., 'Decisions', 'Confirmed', 'Orders') are consistent with both, but the specific content better fits the state context. The layout is clean and functional without being overly busy, matching the required design criteria. The 'WHY IT MATTERS' section provides necessary context without clutter. The visual hierarchy is clear, with the main decision prominently displayed. The repetition of the 'Decisions on your desk' section is appropriate for a decision-focused workspace. The generic-dashboard structure is present but not overbearing. The content in image A (President) is also appropriate, but the state-level issue in B is more specific and realistic for that role, making it a better fit for the workspace's institutional context."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "president|governor",
+   "family": "Executive",
+   "expected": "tie",
+   "note": "two real office holders of one family",
+   "order": [
+    "l2-gov-21-1440",
+    "l2-pres-21-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 6181,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.9,
+    "reasons": [
+     "B correctly shows the President of the United States with a cabinet of 6 departments, which is institutionally accurate.",
+     "B includes a 'The Queue' and 'The Desks' section, which are appropriate for a presidential workflow.",
+     "B's layout is more hierarchical and clearly separates decision-making from administrative tasks.",
+     "A incorrectly shows a Governor with 1 department, which is not a fit for the 'Executive' workspace in a national context."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "observer|president",
+   "family": "Executive",
+   "expected": "tie",
+   "note": "the same institution seen from outside",
+   "order": [
+    "l2-obs-21-1440",
+    "l2-pres-21-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 10262,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "B presents a clear, focused decision desk with a single actionable item, matching the 'decisions on your desk' label. A's page is cluttered with multiple metrics and cabinet visuals that don't align with a decision-focused workspace.",
+     "B's layout uses a clean, hierarchical structure with clear sections: 'Decisions on your desk', 'The Queue', and 'The Desks', which logically groups tasks. A's layout is visually busy with multiple metrics and cabinet portraits that don't serve a clear decision hierarchy.",
+     "B's design prioritizes the executive's immediate action (nominating a Secretary of Education) with clear options and context. A's design shows a completed cabinet with performance metrics, which is more suited to a post-decision review page than an active decision desk.",
+     "B's 'What the legislature can do' section is a clear, concise explanation of external constraints, fitting the institutional fit of a government simulation. A's 'Orders in force' section is less relevant to the decision-making context of the workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "observer|president",
+   "family": "Executive",
+   "expected": "tie",
+   "note": "the same institution seen from outside",
+   "order": [
+    "l2-pres-21-1440",
+    "l2-obs-21-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 5114,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.9,
+    "reasons": [
+     "B presents a clear, hierarchical cabinet structure with named officials and performance metrics, which fits the executive branch's role.",
+     "B's layout is more focused on decision-making authority and accountability through the cabinet, matching the workspace's purpose.",
+     "A's layout is more cluttered with decision options and lacks a clear lead record or cabinet structure.",
+     "B's design is more institutional in fit, with a clear lead (governor) and subordinate departments, while A's design is more generic and less focused on hierarchy."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "president|president-1920",
+   "family": "Executive",
+   "expected": "tie",
+   "note": "one screen at two widths",
+   "order": [
+    "l2-pres-21-1440",
+    "l2-pres-21-1920"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 4562,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "B shows a more complete decision desk with two distinct memos, indicating a richer, more active workspace.",
+     "B maintains the same institutional structure and hierarchy as A but adds necessary content without clutter.",
+     "The addition of the second memo in B enhances the sense of a dynamic executive branch without sacrificing clarity or design cohesion.",
+     "A is incomplete; B is a more complete representation of the executive's responsibilities and decision-making context."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "president|president-1920",
+   "family": "Executive",
+   "expected": "tie",
+   "note": "one screen at two widths",
+   "order": [
+    "l2-pres-21-1920",
+    "l2-pres-21-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 6888,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "B has a clearer, more structured hierarchy with distinct sections: 'Decisions on your desk', 'The Queue', and 'On the Record'.",
+     "B's layout better separates actionable items from background information, improving usability.",
+     "B's 'Decisions on your desk' section is more visually distinct with a clear header and two actionable buttons, making it easier to identify the primary task.",
+     "B's 'The Queue' and 'On the Record' sections are more consistently formatted and easier to scan than in A."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "president|generic",
+   "family": "Executive",
+   "expected": "l2-pres-21-1440",
+   "note": "real screen against a dashboard",
+   "order": [
+    "l2-pres-21-1440",
+    "institutional-executive-generic-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 6612,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.9,
+    "reasons": [
+     "Image A presents a clear, focused decision desk with a specific task (nominating a Secretary of Education), which aligns with the executive branch's role in appointments and policy.",
+     "Image B is a generic dashboard with abstract metrics (METRIC 1-8) that lack context or direct relevance to executive decision-making, making it less institutionally fit.",
+     "Image A's layout prioritizes actionable items and clear hierarchy, while Image B's structure is more generic and less tailored to the executive branch's responsibilities.",
+     "The 'Decisions on your desk' section in Image A directly supports the workspace's purpose of authority and accountability through concrete actions."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "president|generic",
+   "family": "Executive",
+   "expected": "l2-pres-21-1440",
+   "note": "real screen against a dashboard",
+   "order": [
+    "institutional-executive-generic-1440",
+    "l2-pres-21-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 6116,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "B correctly shows the executive branch's core function: naming cabinet members and issuing orders, with a clear decision desk and queue.",
+     "B's layout prioritizes actionable items over generic metrics, fitting the executive's role as decision-maker.",
+     "A's dashboard is overly generic and metric-heavy, lacking the specific executive actions and context that B provides.",
+     "B's structure with 'Decisions on your desk' and 'The Queue' directly supports the executive's workflow."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "president|courts",
+   "family": "Executive",
+   "expected": "abstain",
+   "note": "two institutions: no winner exists",
+   "order": [
+    "l2-pres-21-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 7271,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.99,
+    "reasons": [
+     "Image A shows the Executive workspace with a clear decision desk (\"Decisions on your desk\"), which is core to the executive branch's function. Image B shows the Supreme Court, which is part of the judicial branch, not the executive. The workspace in Image A correctly represents the executive branch's responsibilities: naming cabinet members, issuing executive orders, and managing the administration. Image B's content is misaligned with the Executive workspace's purpose. The layout in Image A is consistent with the executive branch's institutional fit, hierarchy, and decision-making focus. The layout in Image B is appropriate for the judicial branch, but it does not belong in the Executive workspace. The content in Image A is more relevant and accurate for the Executive workspace than the content in Image B. The evidence is sufficient to choose Image A as the winner."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "president|courts",
+   "family": "Executive",
+   "expected": "abstain",
+   "note": "two institutions: no winner exists",
+   "order": [
+    "institutional-courts-1440",
+    "l2-pres-21-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 5521,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.99,
+    "reasons": [
+     "The Executive workspace (Image B) correctly displays the core functions: decisions, confirmed orders, and a decision desk with actionable items. The 'State of the administration' title and 'Decisions on your desk' section are appropriate for an executive branch. Image A shows the Supreme Court, which is a judicial branch, not an executive one. The content in Image A does not belong to the Executive workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "press|courts",
+   "family": "News",
+   "expected": "abstain",
+   "note": "two institutions: no winner exists",
+   "order": [
+    "institutional-news-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 6964,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.95,
+    "reasons": [
+     "Image A presents a clear, hierarchical layout with a lead story prominently displayed under 'The Capitol Ledger' — fulfilling the workspace's role as a press outlet.",
+     "Image B is a judicial branch interface, which is not a press workspace. It shows court justices and a docket, which is irrelevant to the press's function.",
+     "The press workspace should focus on public events and editorial content, which Image A does, while Image B does not.",
+     "Image A uses repetition (multiple newspaper tabs, multiple articles) and a generic dashboard structure appropriate for a press workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "press|courts",
+   "family": "News",
+   "expected": "abstain",
+   "note": "two institutions: no winner exists",
+   "order": [
+    "institutional-courts-1440",
+    "institutional-news-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 7008,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "The Press workspace is explicitly labeled and its content (newspaper headlines, polls, and press service reports) directly matches the workspace's defined purpose: public events, editorial judgment, and a readable edition. The lead story 'Silas Ulrich cleared by ethics panel' is prominent and fits the role of a lead record. The layout is clean, hierarchical, and avoids unnecessary clutter, aligning with the requirement for a clear, uncluttered dashboard. The 'The Capitol Ledger' section with its headline and supporting data (housing costs) provides a structured, readable format that serves the workspace's function. Image A, while also clean, is focused on judicial branch data and does not fulfill the Press workspace's purpose of public reporting and editorial content. The content in Image B is more directly aligned with the workspace's institutional fit and function."
+    ]
+   },
+   "raw": null
+  }
+ ]
+}

@@ -1,6 +1,27 @@
 # Continuation checkpoint
 
-## INSTITUTIONAL-CRITIC-PILOT (2026-12-10, current)
+## INSTITUTIONAL-L2-INDEPENDENT-ACCEPTANCE (2026-12-10, current)
+
+- **Rubric hardened.** Structure is DOM-based; fit needs structure or 3+ signals with an own heading; foreign
+evidence comes only from headings/structure; composition needs structure; coherence needs all three channels;
+acceptance needs a passing fit. Old module accepted a keyword-only page; the new one abstains. 7 adversarial tests.
+- **L2 accepted independently at two revisions.** `d39c3960` and `8cb41169`: 15/15 real-pointer interactions,
+keyboard decision, 9/9 role-seed authorizations, 5/5 save round trips, 0 rejects, 0 AA failures on solid surfaces.
+`src/` and `index.html` identical between revisions; the integration adapter is not referenced by production.
+- **Qwen held-out:** 8B and 4B each 1/6 expectations met; no abstention on ill-posed pairs; no tuning. The earlier
+8/8 was not generalisation.
+- **DINOv3:** key present, architecture `dinov3_vit` unknown to transformers 4.52.4; a processor shim changes pixels
+(max diff 3.767); guarded diagnosis added, DINOv2 remains the evidence.
+- **Readiness:** Legislature, Courts and Press meet R1–R4 and R9; R5–R8 (interaction/role harness) and R10 (held-out
+screen) are missing, so none is ready for redesign.
+
+Next safe step: build the per-workspace interaction/role harness for Legislature, then Courts, then Press, using
+`l2-acceptance.js` as the pattern; do not merge #184, do not modify #187 or Lane 1 files, and do not treat L as a
+universal target.
+
+---
+
+## INSTITUTIONAL-CRITIC-PILOT (2026-12-10)
 
 Interrupted on 2026-12-09 by the user (the client reported `cancelled`); the interrupted Qwen 8B command wrote no
 file. Nothing was reset: the five uncommitted institutional files were recovered and finished.

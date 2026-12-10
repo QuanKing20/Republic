@@ -248,6 +248,29 @@ Run: `NODE_PATH=<playwright> node tools/qa/art-critic/institutional-capture.js -
 then `node tools/qa/art-critic/qwen_institutional.js --out=qwen-institutional-8b.json` with `ART_CRITIC_QWEN`.
 Tests: `node --test tests/institutional-rubric.test.js tests/institutional-compare.test.js` (14).
 
+## Independent L2 acceptance and rubric hardening (INSTITUTIONAL-L2-INDEPENDENT-ACCEPTANCE, 2026-12-10)
+
+- `l2-acceptance.js` measures the Executive L2 prototype read-only from `--game=<worktree>`: real pointer events at
+the control centre, a decision resolved by Tab+Enter, three roles from three seeds, role authorization by model
+delta at the correct government level, a save round trip after a quarter, and its own contrast/reach/overflow/
+document-surface measures. `--label=` keeps one evidence set per revision.
+- Both `d39c3960` and the latest receipt `8cb41169` pass: 15/15 handler families, 9/9 role-seed authorizations,
+5/5 save round trips, 0 unreachable controls, 0 AA failures on solid surfaces (696 gradient/image samples skipped
+and counted), 0 rejects. `src/` and `index.html` are identical between the two revisions.
+- The rubric now reads structure from the DOM (cabinet/orders, roll call, docket/bench, edition), passes fit only on
+structure or on 3+ signals with an own heading, counts foreign evidence only from headings and structure, requires
+structure for composition, and needs all three channels for coherence. Acceptance requires a passing fit.
+- Adversarial fixtures: a keyword-only page and a heading-only page no longer accept (the old module accepted the
+keyword page); a legitimate sparse page abstains instead of failing; a court opinion that names the governor passes.
+- Qwen on six genuinely held-out pairs: 8B and 4B each meet **1 of 6** expectations and never abstain on an
+ill-posed pair. The earlier 8/8 did not generalise; no prompt tuning was done to hide it.
+- DINOv3: the processor key is present; the installed `transformers 4.52.4` has no `dinov3_vit` architecture. A
+processor shim changes the pixels (max difference 3.767), so the loader is guarded and DINOv2 stays the evidence.
+
+Evidence: `evidence/L2-INDEPENDENT-ACCEPTANCE.md`, `INSTITUTIONAL-HARDENING.md`, `QWEN-HELDOUT.md`,
+`DINOV3-DIAGNOSIS.md`, `READINESS-CRITERIA.md`, `l2/`, `qwen-heldout-*.json`.
+Tests: `node --test tests/l2-acceptance-evidence.test.js tests/institutional-heldout.test.js`.
+
 ## Honest limits
 
 - The "strong" label means an existing catalog screen, not an owner approval. There is no owner preference in this

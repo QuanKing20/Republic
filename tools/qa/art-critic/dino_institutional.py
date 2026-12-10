@@ -38,6 +38,59 @@ def load_model(model_id, device):
     return proc, model
 
 
+def dinov3_diagnosis(path, sample_image):
+    """Why a cached DINOv3 checkpoint does not load, and what can be done with the installed stack.
+
+    The error message says the processor has no `image_processor_type` key, but the key is present. The class it
+    names (DINOv3ViTImageProcessorFast) and the model type (dinov3_vit) are newer than the installed transformers.
+    A safe correction must not install anything, so this measures whether the preprocessing is compatible and
+    states the blocking requirement instead of guessing.
+    """
+    import transformers
+    out = {"path": str(path), "transformers": transformers.__version__, "model_type": None, "processor_type": None,
+           "configSupported": False, "modelSupported": False, "preprocessCompatible": None, "processorError": None,
+           "correction": None, "requirement": "transformers>=4.56 for the dinov3_vit architecture"}
+    try:
+        cfg = json.loads((Path(path) / "config.json").read_text(encoding="utf-8"))
+        out["model_type"] = cfg.get("model_type")
+        out["architectures"] = cfg.get("architectures")
+    except Exception as e:
+        out["processorError"] = "config: " + str(e)[:160]
+    try:
+        pc = json.loads((Path(path) / "preprocessor_config.json").read_text(encoding="utf-8"))
+        out["processor_type"] = pc.get("image_processor_type")
+    except Exception as e:
+        out["processorError"] = "preprocessor_config: " + str(e)[:160]
+    try:
+        from transformers import AutoConfig, AutoModel
+        AutoConfig.from_pretrained(path, local_files_only=True)
+        out["configSupported"] = True
+        AutoModel.from_pretrained(path, local_files_only=True)
+        out["modelSupported"] = True
+    except Exception as e:
+        out["error"] = str(e)[:240]
+    try:
+        # This transformers has no Dinov2ImageProcessor class; DINOv2 itself is loaded with ViTImageProcessor.
+        from transformers import ViTImageProcessor as Dinov2ImageProcessor
+        proc = Dinov2ImageProcessor(size=pc.get("size") or {"height": 224, "width": 224},
+                                    image_mean=pc.get("image_mean"), image_std=pc.get("image_std"),
+                                    resample=pc.get("resample", 2), do_resize=True,
+                                    do_center_crop=bool(pc.get("do_center_crop")))
+        img = Image.open(sample_image).convert("RGB")
+        a = proc(images=img, return_tensors="pt")["pixel_values"]
+        d2path = local_snapshot("facebook/dinov2-small")
+        b = AutoImageProcessor.from_pretrained(d2path, local_files_only=True)(images=img, return_tensors="pt")["pixel_values"]
+        out["preprocessCompatible"] = bool(a.shape == b.shape and torch.allclose(a, b))
+        out["preprocessDetail"] = {"dinov3ConfigShape": list(a.shape), "dinov2Shape": list(b.shape),
+                                  "maxAbsDiff": round(float((a - b).abs().max()), 6) if a.shape == b.shape else None}
+    except Exception as e:
+        out["processorError"] = str(e)[:240]
+    if not out["modelSupported"]:
+        out["correction"] = ("Guard the loader: record the unsupported architecture and keep DINOv2 as the "
+                             "measured evidence. Do not install or upgrade packages without owner approval.")
+    return out
+
+
 def embed(proc, model, paths, device):
     vecs = []
     with torch.no_grad():
@@ -93,6 +146,8 @@ def main():
             X = embed(proc, model, paths, device)
         except Exception as e:
             result["errors"][name] = str(e)[:400]
+            if name == "dinov3":
+                result["diagnosis"] = {"dinov3": dinov3_diagnosis(local_snapshot(model_id), paths[0])}
             continue
         sim = X @ X.T
         pairs = {}
