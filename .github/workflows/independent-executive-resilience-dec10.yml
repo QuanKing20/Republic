@@ -1,0 +1,53 @@
+name: independent-executive-resilience-dec10
+on:
+  push:
+    branches: [chatgpt/executive-resilience-replay-dec10]
+    paths: ['.github/workflows/independent-executive-resilience-dec10.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a8cf33f5dbaeea789342bb10623b00970fd1d991
+          fetch-depth: 32
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - name: Pin tested candidate and baseline
+        run: |
+          test "$(git rev-parse HEAD)" = a8cf33f5dbaeea789342bb10623b00970fd1d991
+          git merge-base --is-ancestor f933a28c250175a2d8c5ee59f637806b294396a9 HEAD
+          git update-ref refs/remotes/origin/chatgpt/integrated-alpha f933a28c250175a2d8c5ee59f637806b294396a9
+          mkdir -p independent-resilience
+      - name: Targeted committed regressions
+        run: |
+          set -o pipefail
+          node --test tests/executive-optin.test.js tests/executive-optin-resilience.test.js | tee independent-resilience/regression.txt
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Replay integrated preview
+        run: |
+          set -o pipefail
+          node tools/qa/art-director/integration-optin.js | tee independent-resilience/optin.txt
+      - name: Replay failure injection and role matrix
+        run: |
+          set -o pipefail
+          node tools/qa/art-director/optin-resilience.js | tee independent-resilience/resilience.txt
+      - name: Validate fresh exact-revision evidence
+        run: |
+          set -o pipefail
+          node -e 'const p=require("./QA/screenshots/art-executive-optin/evidence.json"),e=require("./QA/screenshots/art-executive-optin/resilience.json");const m=e.matrixSummary;console.log(JSON.stringify({head:e.head,restoration:e.restoration,matrix:m,legislation:e.legislation,painted:Object.fromEntries(Object.entries(e.painted).map(([k,v])=>[k,{samples:v.samples,skipped:v.skipped,min:v.min,below:v.below.length}])),persistence:e.persistence,rejects:e.rejects,errors:e.errors},null,2));if([p,e].some(x=>x.head!=="a8cf33f5dbaeea789342bb10623b00970fd1d991"||x.base.revision!=="f933a28c250175a2d8c5ee59f637806b294396a9"||x.rejects.length||x.errors.length)||Object.keys(e.restoration).length!==5||Object.values(e.restoration).some(x=>x!==true)||m.rows!==27||m.mounted!==27||m.overflow||m.deadHandlers||m.boxless||Object.keys(e.painted).length!==4||Object.values(e.painted).some(x=>x.samples<40||x.below.length)||!e.persistence.afterReload.round||!e.persistence.lawAfterReload.round||e.persistence.governorRound.preview!==e.persistence.governorRound.shipped||["pres","gov"].some(k=>!e.legislation[k].ok||!e.legislation[k].signedInLaws||e.legislation[k].vetoInLaws))process.exitCode=1' | tee independent-resilience/results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-executive-resilience
+          path: |
+            independent-resilience/
+            QA/screenshots/art-executive-optin/
+          retention-days: 7
