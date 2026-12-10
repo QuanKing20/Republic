@@ -3,7 +3,7 @@
 Measured by `tools/qa/art-director/legislature-polish.js` from two runs of `legislature-parity.js`:
 
 - **before** `1ebde8320d69b0f9a232e5fb174948ad8271f074` — the accepted candidates (PR #189), `LEG_BASELINE=1`
-- **after** `1ebde8320d69b0f9a232e5fb174948ad8271f074` — this branch
+- **after** `ca086119d87f5f9cc7c57d71f4bdb1fc851ed9e5` — this branch
 - candidate source blobs: `93cd98bb0627` → `1f9bd5731281`
 
 | candidate | width | measurement | before | after | goal |
@@ -65,7 +65,7 @@ Share of each capture that differs between the accepted design and this one (sam
 
 ## Cost
 
-Median render + mount, same state: production 7.1 ms → 8.2 ms; M1 12.1 → 16.9 ms; M2 16.6 → 14.1 ms. The compositions now draw a chamber-business table with the whip's projection, so they cost more than the accepted versions; they remain a QA prototype, not the shipped renderer.
+Median render + mount, same state: production 7.1 ms → 7.6 ms; M1 12.1 → 14.9 ms; M2 16.6 → 13.9 ms. The compositions now draw a chamber-business table with the whip's projection, so they cost more than the accepted versions; they remain a QA prototype, not the shipped renderer.
 
 ## Result
 

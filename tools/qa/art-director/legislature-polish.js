@@ -113,7 +113,7 @@ const evidence = {
   changedPercent: changes, changedMeaningfully: changed,
   cost,
   captures: {
-    before: Object.fromEntries(Object.entries(before.shots).filter(([k]) => /^before-/.test(k)).map(([k, v]) => [k, { file: v.file, sha256: v.sha256 }])),
+    before: Object.fromEntries(Object.entries(before.shots).map(([k, v]) => ["before-" + k, { file: v.file, sha256: v.sha256 }])),
     after: Object.fromEntries(Object.entries(after.shots).map(([k, v]) => [k, { file: v.file, sha256: v.sha256 }])),
   },
 };

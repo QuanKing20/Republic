@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.legislature-parity/1",
- "at": "2026-12-10T23:50:47.742Z",
+ "at": "2026-12-10T23:58:52.369Z",
  "screen": "Legislature",
  "role": "polish",
  "baseRevision": "8cb41169fa3bb423eb9b19ce9fc25141bdf724cd",
@@ -33,7 +33,7 @@
   ]
  },
  "source": {
-  "head": "1ebde8320d69b0f9a232e5fb174948ad8271f074",
+  "head": "ca086119d87f5f9cc7c57d71f4bdb1fc851ed9e5",
   "branch": "freebuff/legislature-polish",
   "directions": {
    "file": "tools/qa/art-director/prototypes/legislature.js",
@@ -2866,9 +2866,9 @@
   }
  },
  "benchmarks": {
-  "production": 8.2,
-  "M1": 16.9,
-  "M2": 14.1
+  "production": 7.6,
+  "M1": 14.9,
+  "M2": 13.9
  },
  "measurements": {
   "rep-M1@1440": {
