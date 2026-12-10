@@ -2,7 +2,7 @@
 // LEGISLATURE-INSTITUTIONAL-PILOT. Two compositions of the shipped Legislature workspace must preserve every
 // gameplay interaction, act on the real model, and pass PR #187's common gates at both desktop resolutions —
 // judged by the contract itself. The prototype is QA: production source must be untouched.
-const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path"), crypto = require("crypto"), { execSync } = require("child_process");
+const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto"), { execSync, spawnSync } = require("child_process");
 const ROOT = path.resolve(__dirname, "..");
 const { COMMON_GATES, DESKTOP, L_REFERENCE, workspaceSpec, functionalGate } = require("../tools/qa/institutional-design/contract.js");
 const SRC = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/prototypes/legislature.js"), "utf8");
@@ -167,6 +167,71 @@ test("the committed captures are the ones this evidence describes", () => {
     for (const dir of ["M1", "M2"]) assert.ok(e.shots["rep-" + dir + "@" + w], "the state representative is captured in " + dir + " at " + w);
     assert.ok(e.shots["production-rep@" + w], "the shipped screen is captured at " + w);
   }
+});
+
+// ---- the polish pass: measured against the accepted candidates, not asserted
+const ACCEPTED = "1ebde8320d69b0f9a232e5fb174948ad8271f074";
+const BEFORE_EV = path.join(OUT, "evidence-before.json");
+const POLISH = path.join(OUT, "polish.json");
+const beforeEv = () => JSON.parse(fs.readFileSync(BEFORE_EV, "utf8"));
+const polishEv = () => JSON.parse(fs.readFileSync(POLISH, "utf8"));
+const first = (e, k) => e.measurements[k].firstScreen;
+
+test("the polish pass is measured against the accepted candidates, not asserted", () => {
+  const b = beforeEv(), a = ev(), p = polishEv();
+  assert.equal(b.role, "baseline", "the before run is the baseline instrument");
+  assert.equal(a.role, "polish", "the after run is the polish instrument");
+  assert.equal(b.source.head, ACCEPTED, "the baseline is the accepted PR #189 revision");
+  assert.deepEqual(b.rejects, [], "the accepted candidates passed their own gates");
+  assert.notEqual(b.source.directions.gitBlob, a.source.directions.gitBlob, "the candidates themselves changed");
+  assert.equal(p.sameInstrument, true, "both runs used one measurement path");
+  assert.deepEqual(p.failed, [], "every stated polish goal is met: " + p.failed.join(", "));
+  // The comparison is recomputed from the two evidence files, not copied from the producer's prose.
+  const row = id => p.rows.find(r => r.id === id);
+  assert.equal(row("agenda-M1@1440").before, first(b, "rep-M1@1440").sections.docket.top);
+  assert.equal(row("agenda-M1@1440").after, first(a, "rep-M1@1440").sections.docket.top);
+  assert.equal(row("type-M2@1440").before, first(b, "rep-M2@1440").minType);
+  assert.equal(row("type-M2@1440").after, first(a, "rep-M2@1440").minType);
+  // The improvements are large enough to be the point of the pass, not a nudge.
+  assert.ok(first(a, "rep-M1@1440").sections.docket.top < first(b, "rep-M1@1440").sections.docket.top - 400, "M1's agenda moved up the page by more than 400px");
+  assert.ok(first(a, "rep-M1@1920").sections.docket.top < first(b, "rep-M1@1920").sections.docket.top - 700, "and by more than 700px at 1920");
+  assert.ok(first(b, "rep-M2@1440").minType < 9.5 && first(a, "rep-M2@1440").minType >= 9.5, "M2's furniture was raised to the 9.5px floor");
+  assert.ok(first(b, "rep-M2@1440").columns.orders.share < .6 && first(a, "rep-M2@1440").columns.orders.share >= .7, "M2's orders column is finished");
+  assert.equal(first(b, "obs-M1@1440").gallery, false, "the gallery was the member page minus controls");
+  assert.equal(first(a, "obs-M1@1440").gallery, true, "the gallery is its own composition now");
+  assert.equal(first(b, "meeting-M1@1440").meetingCaption, "", "a meeting was uncaptioned");
+  assert.ok(first(a, "meeting-M1@1440").meetingCaption.length > 8, "a meeting is captioned now");
+  // The picture changed substantially at both widths: a recolour would not pass this.
+  for (const k of ["rep-M1@1440", "rep-M2@1440", "rep-M1@1920", "rep-M2@1920"]) {
+    assert.ok(p.changedPercent[k] >= 10, k + " changed " + p.changedPercent[k] + "%");
+  }
+  // Every capture the comparison names is on disk and hashes as recorded.
+  for (const [k, s] of Object.entries({ ...p.captures.before, ...p.captures.after })) {
+    const f = path.join(ROOT, s.file);
+    assert.ok(fs.existsSync(f), k + " capture exists");
+    assert.equal(sha(fs.readFileSync(f)), s.sha256, k + " hash matches the comparison");
+  }
+  assert.ok(Object.keys(p.captures.before).length >= 20, "the accepted candidates were captured at both widths");
+  assert.match(RUNNER, /LEG_BASELINE/, "the runner can produce the baseline");
+  assert.match(RUNNER, /below the " \+ f\.fold/, "the agenda gate is a real comparison against the fold");
+  assert.match(RUNNER, /9\.5px is the floor/, "the type gate names its floor");
+});
+
+test("the comparison gate fails when the candidate gets worse", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "leg-polish-"));
+  const worse = ev();
+  worse.measurements["rep-M2@1440"].firstScreen.minType = 8.5;
+  worse.measurements["rep-M1@1440"].firstScreen.sections.docket.top = 1014;
+  const file = path.join(tmp, "after.json");
+  fs.writeFileSync(file, JSON.stringify(worse));
+  const r = spawnSync(process.execPath, [path.join(ROOT, "tools/qa/art-director/legislature-polish.js")], {
+    env: { ...process.env, LEG_EV_AFTER: file, LEG_POLISH_OUT: tmp }, encoding: "utf8",
+  });
+  assert.equal(r.status, 1, "a worse candidate must fail the comparison: " + r.stdout + r.stderr);
+  const p = JSON.parse(fs.readFileSync(path.join(tmp, "polish.json"), "utf8"));
+  assert.ok(p.failed.includes("type-M2@1440"), "the type regression is named");
+  assert.ok(p.failed.includes("agenda-M1@1440"), "the agenda regression is named");
+  fs.rmSync(tmp, { recursive: true, force: true });
 });
 
 test("the runner judges with the contract and cannot pass on a stale image", () => {

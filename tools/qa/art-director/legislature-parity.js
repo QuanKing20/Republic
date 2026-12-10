@@ -29,6 +29,11 @@ const { COMMON_GATES, DESKTOP, workspaceSpec, functionalGate } = require("../ins
 const ROOT = path.join(__dirname, "..", "..", "..");
 const OUT = path.resolve(ROOT, "QA/screenshots/art-legislature");
 const WIDTHS = [1440, 1920], SIZES = { 1440: 900, 1920: 1080 };
+// The polish pass needs a measured before and after of the same design. `LEG_BASELINE=1` writes the captures and the
+// evidence of the unmodified candidates (PRE-* names) and does not judge them against the polish gates; a normal run
+// judges the current candidates. Both runs use this one measurement path, so the comparison is like-for-like.
+const BASELINE = !!process.env.LEG_BASELINE;
+const TAG = BASELINE ? "before-" : "";
 const BASE = "8cb41169fa3bb423eb9b19ce9fc25141bdf724cd"; // the committed Executive L/L2 head this branch starts from
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const blob = f => { const b = Buffer.from(fs.readFileSync(f).toString("utf8").replace(/\r\n/g, "\n")); return crypto.createHash("sha1").update("blob " + b.length + "\0").update(b).digest("hex"); };
@@ -165,6 +170,66 @@ async function measure() {
   };
 }
 
+/**
+ * The first screen, measured where the player sees it. A composition is not improved because it is prettier in a
+ * full-page capture: the member has to reach the agenda, the room has to fit, the type has to be readable, and a live
+ * meeting has to outrank the masthead. Every figure below is read from the mounted page, not from the stylesheet.
+ */
+function firstScreen() {
+  const view = document.querySelector("main.view");
+  const main = document.querySelector(".shell > .main") || view;
+  const vtop = view.getBoundingClientRect().top;
+  const box = sel => {
+    const el = view.querySelector(sel); if (!el) return null;
+    const r = el.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0)) return null;
+    return { top: Math.round(r.top - vtop), bottom: Math.round(r.bottom - vtop), h: Math.round(r.height), w: Math.round(r.width) };
+  };
+  const sections = {
+    mast: box(".lg1-mast, .lg2-mast"),
+    meeting: box(".meeting-room"),
+    division: box(".lg-div"),
+    plan: box(".lg1-plan, .lg2-figure"),
+    seating: box(".chamber-plan"),
+    docket: box(".lg1-business, .lg2-orders"),
+    notices: box(".lg1-low, .lg2-notices"),
+    foot: box(".lg1-routine, .lg2-foot"),
+  };
+  // The smallest type actually painted, and the words that carry it: furniture below 9.5px is unreadable at 1x.
+  const visible = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; };
+  let minType = 99, minText = "";
+  for (const e of view.querySelectorAll("p,small,b,span,li,td,dt,dd,h2,h3,h4,button,select,summary,figcaption,label")) {
+    if (!visible(e) || !(e.textContent || "").trim() || (e.children.length && e.tagName !== "BUTTON")) continue;
+    const f = parseFloat(getComputedStyle(e).fontSize) || 0;
+    if (f && f < minType) { minType = f; minText = (e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 30); }
+  }
+  // A native white dropdown on cream stock reads as a broken input. Record what the browser would draw.
+  const selects = [...view.querySelectorAll("select")].map(s => {
+    const c = getComputedStyle(s), sel = s.selectedOptions && s.selectedOptions[0];
+    return { appearance: c.appearance, bg: c.backgroundColor, border: c.borderTopColor, font: +parseFloat(c.fontSize).toFixed(1),
+      label: (s.getAttribute("aria-label") || "").slice(0, 34), chosen: (sel ? sel.textContent : "").trim().slice(0, 34), options: s.options.length };
+  });
+  // How much of each column the page actually fills: a half-empty orders column beside a long notices column reads
+  // as an unfinished document, not as a deliberate margin.
+  const fill = sel => {
+    const col = view.querySelector(sel); if (!col) return null;
+    const kids = [...col.children].filter(k => k.getBoundingClientRect().height > 0);
+    if (!kids.length) return null;
+    const h = col.getBoundingClientRect().height, last = kids[kids.length - 1].getBoundingClientRect();
+    return { h: Math.round(h), content: Math.round(last.bottom - col.getBoundingClientRect().top), share: +(Math.min(1, (last.bottom - col.getBoundingClientRect().top) / h)).toFixed(2) };
+  };
+  const fold = main.clientHeight;
+  return {
+    fold, page: view.scrollHeight, sections, minType: +minType.toFixed(1), minText, selects,
+    columns: { orders: fill(".lg2-orders"), notices: fill(".lg2-notices"), margin: fill(".lg2-margin"), business: fill(".lg1-business") },
+    firstHeading: (view.querySelector("h2, .meeting-room h2") || {}).textContent ? (view.querySelector("h2, .meeting-room h2").textContent || "").trim().slice(0, 40) : "",
+    agendaAboveFold: !!(view.querySelector(".lg1-business, .lg2-orders") && view.querySelector(".lg1-business, .lg2-orders").getBoundingClientRect().top - vtop < fold),
+    seatingAboveFold: !!(view.querySelector(".chamber-plan") && view.querySelector(".chamber-plan").getBoundingClientRect().bottom - vtop <= fold + 2),
+    gallery: !!view.querySelector("[data-lg=\"gallery\"]"),
+    meetingCaption: ((view.querySelector(".lg-meeting-cap") || {}).textContent || "").trim().slice(0, 60),
+  };
+}
+
 /** Scroll every control into the middle of the window and prove it can be hit. */
 function reach() {
   const view = document.querySelector("main.view");
@@ -215,7 +280,7 @@ function reach() {
     await page.setViewportSize({ width, height: SIZES[width] });
     await page.evaluate(() => { const m = document.querySelector(".shell > .main"); if (m) m.scrollTop = 0; });
     await settle();
-    const file = path.join(OUT, name + "-" + width + ".png");
+    const file = path.join(OUT, TAG + name + "-" + width + ".png");
     await page.screenshot({ path: file, animations: "disabled", caret: "hide" });
     return file;
   };
@@ -253,6 +318,7 @@ function reach() {
         await restore(st.snap, dir);
         shots[fx.key + "-" + dir + "@" + w] = await shot(fx.key + "-" + dir, w);
         const m = await page.evaluate(measure);
+        m.firstScreen = await page.evaluate(firstScreen);
         m.signature = await page.evaluate(signature);
         m.a11y = await page.evaluate(a11y);
         m.reach = await page.evaluate(reach);
@@ -276,7 +342,9 @@ function reach() {
         });
         m.handlers = await page.evaluate(() => [...document.querySelectorAll("main.view [onclick]")].map(e => (e.getAttribute("onclick") || "").trim()));
         measured[fx.key + "-" + dir + "@" + w] = m;
-        stage("measured " + fx.key + "-" + dir + "@" + w + ": " + m.controls + " controls, " + m.a11y.lowContrastTotal + " low-contrast, overflow " + m.overflowX);
+        stage("measured " + fx.key + "-" + dir + "@" + w + ": " + m.controls + " controls, " + m.a11y.lowContrastTotal + " low-contrast, overflow " + m.overflowX
+          + "; agenda at " + (m.firstScreen.sections.docket ? m.firstScreen.sections.docket.top : "?") + " of " + m.firstScreen.fold
+          + ", plan bottom " + (m.firstScreen.sections.plan ? m.firstScreen.sections.plan.bottom : "?") + ", min type " + m.firstScreen.minType + "px");
       }
     }
   }
@@ -506,6 +574,35 @@ function reach() {
     else if (f.tiles[0].n !== rec.y || f.tiles[1].n !== rec.n) rejects.push(dir + ": division tiles do not match the recorded division " + JSON.stringify({ tiles: f.tiles, record: rec }));
     if (!f.figures.length) rejects.push(dir + ": the numbers panel is empty");
   }
+  // The polish gates: the member's business on the first screen, the room inside it, readable furniture, a gallery of
+  // its own, a meeting that outranks the masthead, and an order paper whose columns are finished. The baseline run is
+  // measured, not judged — it is the "before" of the comparison.
+  if (!BASELINE) {
+    for (const dir of ["M1", "M2"]) for (const w of WIDTHS) {
+      const f = measured["rep-" + dir + "@" + w].firstScreen, tag = dir + "@" + w;
+      if (!f.sections.docket) rejects.push(tag + ": the member's order of business is not on the page");
+      else if (!f.agendaAboveFold) rejects.push(tag + ": the order of business starts at " + f.sections.docket.top + "px, below the " + f.fold + "px first screen");
+      if (!f.sections.seating) rejects.push(tag + ": no seating plan is drawn");
+      else if (!f.seatingAboveFold) rejects.push(tag + ": the seating plan ends at " + f.sections.seating.bottom + "px, below the " + f.fold + "px first screen");
+      if (f.minType < 9.5) rejects.push(tag + ": furniture is set at " + f.minType + "px (\"" + f.minText + "\"); 9.5px is the floor");
+      const picks = f.selects.filter(s => /seat preference/i.test(s.label));
+      if (picks.length !== (dir === "M1" || dir === "M2" ? 2 : 0)) rejects.push(tag + ": " + picks.length + " labelled seat preferences, expected 2");
+      for (const p of picks) {
+        if (!/\S{4}/.test(p.chosen) || /^—$/.test(p.chosen)) rejects.push(tag + ": the seat preference reads \"" + p.chosen + "\" — a member cannot tell what the control is for");
+        if (p.font < 11) rejects.push(tag + ": the seat preference is set at " + p.font + "px");
+      }
+    }
+    for (const w of WIDTHS) if (!measured["obs-M1@" + w].firstScreen.gallery) rejects.push("M1@" + w + ": the public gallery is still the member page minus controls");
+    for (const dir of ["M1", "M2"]) {
+      const live = measured["meeting-" + dir + "@1440"].firstScreen, rest = measured["rep-" + dir + "@1440"].firstScreen;
+      if (!live.meetingCaption) rejects.push(dir + ": a live meeting is not captioned as a record");
+      if (!(live.sections.mast && rest.sections.mast && live.sections.mast.h <= rest.sections.mast.h * .8)) rejects.push(dir + ": the masthead does not step back for a live meeting (" + (live.sections.mast || {}).h + "px against " + (rest.sections.mast || {}).h + "px)");
+    }
+    for (const w of WIDTHS) {
+      const o = measured["rep-M2@" + w].firstScreen.columns.orders;
+      if (!o || o.share < .7) rejects.push("M2@" + w + ": the orders column is " + Math.round((o ? o.share : 0) * 100) + "% filled beside a full notices column");
+    }
+  }
   if (!distinct.headingsDiffer) rejects.push("the two candidates read the same headings");
   if (!(differences["rep@1440"] >= 25)) rejects.push("the two candidates are not distinct enough at 1440 (" + differences["rep@1440"] + "%)");
   if (diff.length) rejects.push("this branch changed production files: " + diff.join(", "));
@@ -513,7 +610,7 @@ function reach() {
 
   const evidence = {
     schema: "republic.art.legislature-parity/1", at: new Date().toISOString(), screen: "Legislature",
-    baseRevision: BASE,
+    role: BASELINE ? "baseline" : "polish", baseRevision: BASE,
     contract: { workspace: workspaceSpec("Legislature"), gates: [...COMMON_GATES], viewports: [...DESKTOP] },
     source: {
       head, branch: execSync("git rev-parse --abbrev-ref HEAD", { cwd: ROOT }).toString().trim(),
@@ -530,11 +627,11 @@ function reach() {
     fixtures: Object.fromEntries(Object.entries(states).map(([k, v]) => [k, { what: v.what, role: v.role, model: v.model, productionControls: v.production.count, productionHandlers: v.production.handlers, productionA11y: v.productionA11y, productionSignature: v.productionSignature }])),
     parity, interactions, fidelity, authorization, distinctness: distinct, differencesPercent: differences,
     receipts, verdicts, benchmarks,
-    measurements: Object.fromEntries(Object.entries(measured).map(([k, m]) => [k, { controls: m.controls, overflowX: m.overflowX, height: m.height, headings: m.headings, border: m.border, reach: m.reach, focus: m.focus, a11y: m.a11y, save: m.save, pure: m.pure, images: m.images.length, nodes: m.nodes, blocks: m.blocks }])),
+    measurements: Object.fromEntries(Object.entries(measured).map(([k, m]) => [k, { controls: m.controls, overflowX: m.overflowX, height: m.height, headings: m.headings, border: m.border, reach: m.reach, focus: m.focus, a11y: m.a11y, save: m.save, pure: m.pure, images: m.images.length, nodes: m.nodes, blocks: m.blocks, firstScreen: m.firstScreen }])),
     shots: Object.fromEntries(Object.entries(shots).map(([k, f]) => [k, { file: rel(f), sha256: sha(fs.readFileSync(f)), bytes: fs.statSync(f).size }])),
     rejects,
   };
-  fs.writeFileSync(path.join(OUT, "evidence.json"), JSON.stringify(evidence, null, 1) + "\n");
+  fs.writeFileSync(path.join(OUT, BASELINE ? "evidence-before.json" : "evidence.json"), JSON.stringify(evidence, null, 1) + "\n");
 
   console.log(JSON.stringify({
     shots: Object.keys(shots).length,

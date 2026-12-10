@@ -1,0 +1,541 @@
+{
+ "schema": "republic.art.legislature-polish/1",
+ "at": "2026-12-10T23:54:03.673Z",
+ "screen": "Legislature",
+ "before": {
+  "head": "1ebde8320d69b0f9a232e5fb174948ad8271f074",
+  "role": "baseline",
+  "directions": "93cd98bb0627ecbd30aaa2311adcfdc7d8f2256c",
+  "styles": {
+   "m1": {
+    "file": "tools/qa/art-director/prototypes/legislature-floor.css",
+    "gitBlob": "1844d342b055a6ee18d0e1a1a7d48698d18ced9f"
+   },
+   "m2": {
+    "file": "tools/qa/art-director/prototypes/legislature-paper.css",
+    "gitBlob": "77e0175eca701f51f9c98d710c5673077dd0a287"
+   }
+  },
+  "at": "2026-12-10T23:41:48.361Z"
+ },
+ "after": {
+  "head": "1ebde8320d69b0f9a232e5fb174948ad8271f074",
+  "role": "polish",
+  "directions": "1f9bd5731281df306b0dd70c7726e4d9d302a2eb",
+  "styles": {
+   "m1": {
+    "file": "tools/qa/art-director/prototypes/legislature-floor.css",
+    "gitBlob": "89c72cab3b8f9ef197a07b56bd5444186df4cc2d"
+   },
+   "m2": {
+    "file": "tools/qa/art-director/prototypes/legislature-paper.css",
+    "gitBlob": "f1d4d22d368a46af4c0e07a1f43f3a1c94c74f5f"
+   }
+  },
+  "at": "2026-12-10T23:50:47.742Z"
+ },
+ "sameInstrument": true,
+ "rows": [
+  {
+   "id": "agenda-M1@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Order of business starts at",
+   "before": 920,
+   "after": 377,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the member's own business is on the first screen (829px)"
+  },
+  {
+   "id": "seating-M1@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Seating plan ends at",
+   "before": 831,
+   "after": 752,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the whole room fits the first screen"
+  },
+  {
+   "id": "type-M1@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Smallest type",
+   "before": 9.5,
+   "after": 9.5,
+   "unit": "px",
+   "better": "higher",
+   "pass": true,
+   "why": "furniture is at least 9.5px"
+  },
+  {
+   "id": "contrast-M1@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Text nodes below AA",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no text below AA"
+  },
+  {
+   "id": "agenda-M1@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Order of business starts at",
+   "before": 1169,
+   "after": 381,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the member's own business is on the first screen (1009px)"
+  },
+  {
+   "id": "seating-M1@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Seating plan ends at",
+   "before": 1080,
+   "after": 886,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the whole room fits the first screen"
+  },
+  {
+   "id": "type-M1@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Smallest type",
+   "before": 9.5,
+   "after": 9.5,
+   "unit": "px",
+   "better": "higher",
+   "pass": true,
+   "why": "furniture is at least 9.5px"
+  },
+  {
+   "id": "contrast-M1@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Text nodes below AA",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no text below AA"
+  },
+  {
+   "id": "agenda-M2@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Order of business starts at",
+   "before": 244,
+   "after": 260,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the member's own business is on the first screen (829px)"
+  },
+  {
+   "id": "seating-M2@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Seating plan ends at",
+   "before": 856,
+   "after": 440,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the whole room fits the first screen"
+  },
+  {
+   "id": "type-M2@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Smallest type",
+   "before": 8.5,
+   "after": 9.5,
+   "unit": "px",
+   "better": "higher",
+   "pass": true,
+   "why": "furniture is at least 9.5px"
+  },
+  {
+   "id": "contrast-M2@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Text nodes below AA",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no text below AA"
+  },
+  {
+   "id": "agenda-M2@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Order of business starts at",
+   "before": 248,
+   "after": 264,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the member's own business is on the first screen (1009px)"
+  },
+  {
+   "id": "seating-M2@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Seating plan ends at",
+   "before": 871,
+   "after": 455,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the whole room fits the first screen"
+  },
+  {
+   "id": "type-M2@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Smallest type",
+   "before": 8.5,
+   "after": 9.5,
+   "unit": "px",
+   "better": "higher",
+   "pass": true,
+   "why": "furniture is at least 9.5px"
+  },
+  {
+   "id": "contrast-M2@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Text nodes below AA",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no text below AA"
+  },
+  {
+   "id": "orders-fill@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Orders column filled",
+   "before": 50.5,
+   "after": 75.7,
+   "unit": "%",
+   "better": "higher",
+   "pass": true,
+   "why": "the orders column is not half a sheet beside a full notices column"
+  },
+  {
+   "id": "orders-fill@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Orders column filled",
+   "before": 49.7,
+   "after": 81.4,
+   "unit": "%",
+   "better": "higher",
+   "pass": true,
+   "why": "the orders column is not half a sheet beside a full notices column"
+  },
+  {
+   "id": "gallery@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Public gallery is its own composition",
+   "before": false,
+   "after": true,
+   "unit": "",
+   "better": "true",
+   "pass": true,
+   "why": "the visitors' gallery is not the member page minus controls"
+  },
+  {
+   "id": "gallery@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Public gallery is its own composition",
+   "before": false,
+   "after": true,
+   "unit": "",
+   "better": "true",
+   "pass": true,
+   "why": "the visitors' gallery is not the member page minus controls"
+  },
+  {
+   "id": "meeting-caption-M1",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Live meeting is captioned",
+   "before": "(none)",
+   "after": "Live meeting in the chamber",
+   "unit": "",
+   "better": "true",
+   "pass": true,
+   "why": "a meeting is labelled as a record, not dropped onto the page"
+  },
+  {
+   "id": "meeting-mast-M1",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Masthead height in a meeting",
+   "before": 100,
+   "after": 40,
+   "unit": "% of resting",
+   "better": "lower",
+   "pass": true,
+   "why": "the meeting title outranks the chamber masthead"
+  },
+  {
+   "id": "meeting-caption-M2",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Live meeting is captioned",
+   "before": "(none)",
+   "after": "Record of meeting",
+   "unit": "",
+   "better": "true",
+   "pass": true,
+   "why": "a meeting is labelled as a record, not dropped onto the page"
+  },
+  {
+   "id": "meeting-mast-M2",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Masthead height in a meeting",
+   "before": 100,
+   "after": 59.3,
+   "unit": "% of resting",
+   "better": "lower",
+   "pass": true,
+   "why": "the meeting title outranks the chamber masthead"
+  },
+  {
+   "id": "gates-M1",
+   "candidate": "M1",
+   "width": 0,
+   "label": "PR #187 common gates passed",
+   "before": 24,
+   "after": 24,
+   "unit": "/24",
+   "better": "higher",
+   "pass": true,
+   "why": "every gate passes at both desktop widths"
+  },
+  {
+   "id": "gates-M2",
+   "candidate": "M2",
+   "width": 0,
+   "label": "PR #187 common gates passed",
+   "before": 24,
+   "after": 24,
+   "unit": "/24",
+   "better": "higher",
+   "pass": true,
+   "why": "every gate passes at both desktop widths"
+  },
+  {
+   "id": "interactions",
+   "candidate": "both",
+   "width": 0,
+   "label": "Clicked controls that act on the model",
+   "before": 18,
+   "after": 18,
+   "unit": "/18",
+   "better": "higher",
+   "pass": true,
+   "why": "every control still acts on the real model"
+  }
+ ],
+ "failed": [],
+ "improved": [
+  "agenda-M1@1440",
+  "seating-M1@1440",
+  "agenda-M1@1920",
+  "seating-M1@1920",
+  "seating-M2@1440",
+  "type-M2@1440",
+  "seating-M2@1920",
+  "type-M2@1920",
+  "orders-fill@1440",
+  "orders-fill@1920",
+  "gallery@1440",
+  "gallery@1920",
+  "meeting-mast-M1",
+  "meeting-mast-M2"
+ ],
+ "changedPercent": {
+  "rep-M1@1440": 37.94,
+  "rep-M2@1440": 18.25,
+  "rep-M1@1920": 41.65,
+  "rep-M2@1920": 17.55,
+  "uss-M1@1440": 36.21,
+  "uss-M2@1440": 18.33,
+  "uss-M1@1920": 41.85,
+  "uss-M2@1920": 17.26,
+  "obs-M1@1440": 41.04,
+  "obs-M2@1440": 17.75,
+  "obs-M1@1920": 39.87,
+  "obs-M2@1920": 17.03,
+  "meeting-M1@1440": 46.06,
+  "meeting-M2@1440": 22.95,
+  "chair-M1@1440": 37.2,
+  "chair-M2@1440": 18.24,
+  "sen-M1@1440": 36.35,
+  "sen-M2@1440": 18.16,
+  "ush-M1@1440": 37.16,
+  "ush-M2@1440": 18.38
+ },
+ "changedMeaningfully": true,
+ "cost": {
+  "before": {
+   "production": 7.1,
+   "M1": 12.1,
+   "M2": 16.6
+  },
+  "after": {
+   "production": 8.2,
+   "M1": 16.9,
+   "M2": 14.1
+  }
+ },
+ "captures": {
+  "before": {},
+  "after": {
+   "production-rep@1440": {
+    "file": "QA/screenshots/art-legislature/production-rep-1440.png",
+    "sha256": "4a7ce8061c1ff4cc24bacc5cbf82e9fc3022e7e78c9e0419992b466dcb4fccdd"
+   },
+   "production-rep@1920": {
+    "file": "QA/screenshots/art-legislature/production-rep-1920.png",
+    "sha256": "3807cd28d86fcec4c33a6f4b4db50dd910f59ad170fda6cc78deca72baadc541"
+   },
+   "production-chair@1440": {
+    "file": "QA/screenshots/art-legislature/production-chair-1440.png",
+    "sha256": "cb5614be036c880e8615f5fa1f9328e2736cae9a5c4c69977a23a5db922ff77f"
+   },
+   "production-sen@1440": {
+    "file": "QA/screenshots/art-legislature/production-sen-1440.png",
+    "sha256": "076d8cce906a1d00e59ebc9785f116264ac1d1cce0a2ba2450dbb867dc568e7c"
+   },
+   "production-ush@1440": {
+    "file": "QA/screenshots/art-legislature/production-ush-1440.png",
+    "sha256": "eadc486a74acdcc698e399018fe751c08cca87aa746a1ac98c1419f37dd68df0"
+   },
+   "production-uss@1440": {
+    "file": "QA/screenshots/art-legislature/production-uss-1440.png",
+    "sha256": "5babfd74c9af61bb9851b67bbcf0831236528f9e416d2f039f2547ca01e78edb"
+   },
+   "production-uss@1920": {
+    "file": "QA/screenshots/art-legislature/production-uss-1920.png",
+    "sha256": "fdfc0f218d14bfd3500f156f5bf7aac36eda959c3c03e2f9902a0c826e4470b3"
+   },
+   "production-obs@1440": {
+    "file": "QA/screenshots/art-legislature/production-obs-1440.png",
+    "sha256": "a7aa5590db832fb854d2d64d4de85a9cb57912f9b625dd242218f7ef9d3a2e39"
+   },
+   "production-obs@1920": {
+    "file": "QA/screenshots/art-legislature/production-obs-1920.png",
+    "sha256": "33c79fc9994a3ab92f29e029abbd426d18be794c2f2223f8e785f37aa67d3e70"
+   },
+   "production-meeting@1440": {
+    "file": "QA/screenshots/art-legislature/production-meeting-1440.png",
+    "sha256": "f39eb63e733c0fff9383cdb05930547ed9d846beff2f42472a9a0f53e4a740e9"
+   },
+   "rep-M1@1440": {
+    "file": "QA/screenshots/art-legislature/rep-M1-1440.png",
+    "sha256": "d138d9a6051a19a6e56c2377d0f2d185ddcb763c614ffa3b8b2762461384a9c9"
+   },
+   "rep-M1@1920": {
+    "file": "QA/screenshots/art-legislature/rep-M1-1920.png",
+    "sha256": "a8882eeeed84f1fae63532ae0f7c1becc90896a1ecd2021cd2c310f8f4a596d7"
+   },
+   "rep-M2@1440": {
+    "file": "QA/screenshots/art-legislature/rep-M2-1440.png",
+    "sha256": "cd57693b727cd4fc3ffab5fc479fee204eff0e5bf2dd084823a405b72aeb55be"
+   },
+   "rep-M2@1920": {
+    "file": "QA/screenshots/art-legislature/rep-M2-1920.png",
+    "sha256": "15d6e23fff1af6b1a07d14ada3cccbff9aa458d6bc16e0ac37d4c975bc44f08a"
+   },
+   "chair-M1@1440": {
+    "file": "QA/screenshots/art-legislature/chair-M1-1440.png",
+    "sha256": "31a0537f4610d878b8c40f5cd66716dbfb90aac05043959e2bd80e3f44e8eb85"
+   },
+   "chair-M2@1440": {
+    "file": "QA/screenshots/art-legislature/chair-M2-1440.png",
+    "sha256": "6eea0183c7706319ab902ecae9e372c03ee1cda8155a15cf10cb89b64108a63d"
+   },
+   "sen-M1@1440": {
+    "file": "QA/screenshots/art-legislature/sen-M1-1440.png",
+    "sha256": "d4cde465002f47dedd8783e5d4700b1d87b27e71a46deb9b765a1660d749da24"
+   },
+   "sen-M2@1440": {
+    "file": "QA/screenshots/art-legislature/sen-M2-1440.png",
+    "sha256": "1af80b55145798dbe9415cf3bf9aa8e465e5fadf283bc82c4008924bf169d8a8"
+   },
+   "ush-M1@1440": {
+    "file": "QA/screenshots/art-legislature/ush-M1-1440.png",
+    "sha256": "68740a18c10463a7cea384313a481f8043448c0a5e9d98617dd183a57cc6aa0d"
+   },
+   "ush-M2@1440": {
+    "file": "QA/screenshots/art-legislature/ush-M2-1440.png",
+    "sha256": "c44b0017f3bf160f16f5e6b024900df16787d79213de9be17cad5840074e92d7"
+   },
+   "uss-M1@1440": {
+    "file": "QA/screenshots/art-legislature/uss-M1-1440.png",
+    "sha256": "72fd0a7d595ff255516cac7fc231d8bb3dfe9be48b2d05f83b369d2a1df2e912"
+   },
+   "uss-M1@1920": {
+    "file": "QA/screenshots/art-legislature/uss-M1-1920.png",
+    "sha256": "f0a1a6b81a853701c2b78133c0b9415ed2f9715b3f47502b48cf19386427117d"
+   },
+   "uss-M2@1440": {
+    "file": "QA/screenshots/art-legislature/uss-M2-1440.png",
+    "sha256": "47d668d36599c22a8c617a224f5a91dead5ebc4aece6dfcf6286c278ee9cd86e"
+   },
+   "uss-M2@1920": {
+    "file": "QA/screenshots/art-legislature/uss-M2-1920.png",
+    "sha256": "bdc1569d9d7b2dcd58ab38c0ee5a533a9f64dfa6cf83aae357fa69fbe0080441"
+   },
+   "obs-M1@1440": {
+    "file": "QA/screenshots/art-legislature/obs-M1-1440.png",
+    "sha256": "0e3a20377ce0ef51635d8cd230c148f062651081e16e84d505b5d448df4940c6"
+   },
+   "obs-M1@1920": {
+    "file": "QA/screenshots/art-legislature/obs-M1-1920.png",
+    "sha256": "fa57fbd77c3e567d6cb06097f62f094ac436ef10e2669586a1a8edf306caf24f"
+   },
+   "obs-M2@1440": {
+    "file": "QA/screenshots/art-legislature/obs-M2-1440.png",
+    "sha256": "3c0d0cfaa120b5ab0bc975777b38f4df776f67765a264fc77411e1adce49540b"
+   },
+   "obs-M2@1920": {
+    "file": "QA/screenshots/art-legislature/obs-M2-1920.png",
+    "sha256": "751f18e5277673a0ce57963d92a32a97a608c7fb5650bae96cedb8715f654edd"
+   },
+   "meeting-M1@1440": {
+    "file": "QA/screenshots/art-legislature/meeting-M1-1440.png",
+    "sha256": "a4890490fcea36b05c79b609b11d3f48eaa81b31dc55a0bc694c09805ac20d07"
+   },
+   "meeting-M2@1440": {
+    "file": "QA/screenshots/art-legislature/meeting-M2-1440.png",
+    "sha256": "d7986ae1252f4b360118e61e6577d3adff32805ddb83799739888af433390c89"
+   }
+  }
+ }
+}

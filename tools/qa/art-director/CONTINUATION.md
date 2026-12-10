@@ -1,7 +1,9 @@
 # Art Director continuation checkpoint
 
-**Latest assignment:** LEGISLATURE-INSTITUTIONAL-PILOT · **Branch:** `freebuff/legislature-pilot` (from `8cb41169`)
+**Latest assignment:** LEGISLATURE-M1-M2-POLISH · **Branch:** `freebuff/legislature-polish` (from `1ebde832`, the
+accepted PR #189 candidates)
 **Evidence:** `QA/screenshots/art-legislature/` · **Gate:** `node tools/qa/art-director/legislature-parity.js`
+**Before/after:** `node tools/qa/art-director/legislature-polish.js` (reads `evidence-before.json` + `evidence.json`)
 
 ## Legislature pilot (this branch)
 
@@ -49,9 +51,37 @@ rows; 18/18 clicked interactions act on the model; 0 low-contrast text in 20 mea
 - Fixtures need schedule slots: `G.cap` is reset by the quarter tick, so it is set after the ticks or `cauJoin`
   silently refuses and the interaction looks broken.
 
+## Polish pass (Dec 10, `freebuff/legislature-polish`)
+
+Owner feedback: "decent … def needs more work". The independent review's five M1 and five M2 recommendations were
+turned into measured goals, not opinions. `legislature-parity.js` now records the first screen (section offsets, the
+fold, the smallest painted type, seat-preference fields, column fill, gallery composition, meeting caption) and gates
+the polish run on it; `LEG_BASELINE=1` writes the accepted candidates' numbers as `evidence-before.json`.
+
+- M1's agenda moved from 920px to 377px at 1440 (1169 → 381 at 1920) by standing the docket beside the room; the
+  plan ends at 752px/886px, inside the first screen. The numbers panel moved beside the division; the gallery became
+  its own page; "Campaign" moved beside "Open".
+- M2's furniture floor rose 8.5 → 9.5px; seat preferences are labelled fields with a drawn chevron; the orders column
+  is finished with chamber business (50.5% → 75.7% filled); a meeting is captioned and the masthead steps back.
+- `legislature-polish.js` recomputes 27 rows from both evidence files and exits 1 when a goal did not move; a test
+  feeds it a deliberately worse candidate and requires the failure.
+
+**Traps learnt here**
+
+- Two stylesheets coexist, so an unscoped `.lg-verdict` or `.lg-meeting-cap` in one sheet recolours the other's
+  element (dark red caption on the dark floor measured 2.2:1). Scope every shared component to `.lgs-M1` / `.lgs-M2`.
+- `.lgs-M1 .lg-div` and `.lg1-recordrow .lg-div` have equal specificity; the later rule wins. Use three classes when
+  resetting a component inside a new wrapper.
+- The fold is `main.clientHeight`, not the window: measure section offsets against `main.view`'s top.
+- A table cell's `small` inherits `display:block` from the shared table rule, which breaks "29 / 50" onto two lines;
+  override it to `inline` in the projection cell.
+- The chamber-business projection calls `whip()` per bill and is the main render cost; compute it once per quarter in
+  any production integration.
+
 **Next**
 
-1. Independent visual acceptance of M1/M2 (Freebuff 2's lane); this lane does not self-certify.
+1. Independent visual acceptance of M1/M2 at `freebuff/legislature-polish` (Freebuff 2's lane); this lane does not
+   self-certify, and the owner's "needs more work" is not an approval.
 2. Then, and only then, an opt-in integration candidate for the Legislature tab (adapter pattern from Executive L2)
    with the full suite and a Playwright playtest.
 3. Repeat the inventory + contract pattern for Courts and News; each gets its own composition, never L recoloured.

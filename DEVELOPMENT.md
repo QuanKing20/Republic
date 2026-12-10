@@ -1,3 +1,43 @@
+## Dec 10 LEGISLATURE M1/M2 POLISH: the agenda on the first screen, a finished paper (`freebuff/legislature-polish`)
+
+Branch from `1ebde832` (the accepted PR #189 candidates). Both compositions keep their institutional identity; `src/`,
+`index.html`, `assets/` and the Executive L/L2 files are byte-untouched (the runner diffs them, the test asserts the
+diff is empty). Nothing is wired into the shipped renderer.
+
+**What the independent review measured, and what changed.**
+- **M1's agenda was below the fold** — 920px at 1440 and 1169px at 1920 in an 829/1009px first screen. The member's
+  order of business now stands beside the room instead of under it: 377px at 1440 and 381px at 1920, with the whole
+  seating plan ending at 752px/886px. The plan no longer runs past the first screen.
+- **M1's public gallery is its own page** — a visitors' gallery masthead, the room, the recorded division and the
+  chamber's business — instead of the member page with the controls removed.
+- **M1's record and arithmetic** — the division carries a carried/not-carried verdict, and the chamber's numbers
+  (seats, majority, cloture, projection, slots) stand beside it instead of below the plan. "Campaign" sits beside
+  "Open" in each order row, not under the stage rail as a fifth stage; the section header groups its count with its
+  title.
+- **M2's seat preferences** are labelled fields with a drawn chevron and readable placeholders ("Choose a committee",
+  "No second choice") rather than two white native dropdowns showing "—".
+- **M2's furniture floor** rose from 8.5px to 9.5px, and the orders column is finished with "Chamber business" —
+  other members' bills with the whip's projection — 50.5% → 75.7% filled at 1440 (49.7% → 81.4% at 1920).
+- **A live meeting outranks the masthead** in both: it is captioned ("Record of meeting" / "Live meeting in the
+  chamber") and the masthead steps back to 40% (M1) and 59% (M2) of its resting height.
+- **Depth and state** — layered shadows and a vignette on M1's surfaces, a double-ruled sheet with a deckle edge on
+  M2, and session lines read from the model (bills before the chamber, divisions recorded, slots left).
+
+**Measured before/after, not asserted.** `tools/qa/art-director/legislature-polish.js` reads the baseline evidence
+(`LEG_BASELINE=1` on `1ebde832`) and the polish evidence, recomputes 27 rows and exits 1 when a goal did not move.
+All 27 met, 14 moved in the intended direction. The captures differ 37.9% (M1) and 18.3% (M2) at 1440, 41.7%/17.6% at
+1920 — the paper keeps its layout and changes its furniture, the floor changes its composition. 18/18 clicked
+controls still act on the model, 24/24 contract gates pass for each candidate, 0 low-contrast text nodes, saves
+round-trip byte-identically. Median render + mount: M1 12.1 → 16.9 ms, M2 16.6 → 14.1 ms (the chamber-business table
+adds whip projections; the number varies run to run and is reported, not hidden).
+
+**Checks:** `node tools/qa/art-director/legislature-parity.js` exit 0, `rejects []`; `node
+tools/qa/art-director/legislature-polish.js` exit 0; `node --test tests/art-director-legislature.test.js` 13/13
+(including a negative control that feeds the comparison a worse candidate and requires it to fail).
+
+**Open:** independent visual acceptance is still Freebuff 2's; the fixtures remain one state and one seed per role;
+the meeting fixture is staged; production integration is not attempted.
+
 ## Dec 10 LEGISLATURE INSTITUTIONAL PILOT: two chamber compositions, both contract-passing (`freebuff/legislature-pilot`)
 
 First institutional workspace after Executive. Built on `8cb41169` on a separate branch; the approved Executive L and

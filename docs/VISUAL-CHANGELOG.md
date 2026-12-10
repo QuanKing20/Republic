@@ -4,6 +4,19 @@ Owner-review record of interface changes. Every entry pairs captures of the **sa
 
 Base: `05aa01d` (staging visual pass). This batch: the SVG label, focus and workspace-coverage pass.
 
+## Dec 10 — Legislature M1/M2 polish (QA candidates, not shipped)
+
+**Measured before:** M1's order of business began at 920px (1440) and 1169px (1920) in an 829/1009px first screen, and its seating plan ran to 831/1080px — the room and the agenda could not both be seen. M2 set committee furniture at 8.5px, its orders column was half a sheet beside a full notices column, and its seat preferences were two native dropdowns reading "—". Neither design captioned a live meeting, and M1's public gallery was the member page with the controls removed.
+
+**After:** the member's business stands beside the room (377px / 381px), the plan ends at 752px / 886px, M2's furniture floor is 9.5px and its orders column is 75.7% / 81.4% filled with chamber business and the whip's projection, seat preferences are labelled fields with a drawn chevron, a live meeting is captioned and the masthead steps back to 40% (M1) / 59% (M2), and the gallery is its own page. 27 measured goals, all met; 18/18 clicked controls still act on the model; 0 text nodes below AA. Full table: [polish.md](../QA/screenshots/art-legislature/polish.md).
+
+| Surface | 1440 before | 1440 after | 1920 before | 1920 after |
+|---|---|---|---|---|
+| M1, state representative | [before](../QA/screenshots/art-legislature/before-rep-M1-1440.png) | [after](../QA/screenshots/art-legislature/rep-M1-1440.png) | [before](../QA/screenshots/art-legislature/before-rep-M1-1920.png) | [after](../QA/screenshots/art-legislature/rep-M1-1920.png) |
+| M2, state representative | [before](../QA/screenshots/art-legislature/before-rep-M2-1440.png) | [after](../QA/screenshots/art-legislature/rep-M2-1440.png) | [before](../QA/screenshots/art-legislature/before-rep-M2-1920.png) | [after](../QA/screenshots/art-legislature/rep-M2-1920.png) |
+| M1, public gallery | [before](../QA/screenshots/art-legislature/before-obs-M1-1440.png) | [after](../QA/screenshots/art-legislature/obs-M1-1440.png) | [before](../QA/screenshots/art-legislature/before-obs-M1-1920.png) | [after](../QA/screenshots/art-legislature/obs-M1-1920.png) |
+| M2, live meeting | [before](../QA/screenshots/art-legislature/before-meeting-M2-1440.png) | [after](../QA/screenshots/art-legislature/meeting-M2-1440.png) | — | — |
+
 ## Dec 7 — SVG label ink and small-card map typography
 
 **Measured before:** four state abbreviations on the Electoral College card read 1.88–2.2:1 (white ink on the pale Republican fill); the same card painted its 12.5-unit labels at 5.4 px because its 975-unit viewBox is drawn 410 px wide.
