@@ -68,6 +68,30 @@ test("stale revision, duplicate id and partition leakage are invalid", () => {
   assert.ok(leak.errors.some(e => /both partitions/.test(e)));
 });
 
+test("the same image counted in two groups is reported", () => {
+  const same = hash("shared");
+  const r = g.reviewGroups(REV, [
+    { id: "g1", family: "defect", partition: "holdout", views: [view("a", { imageHash: same }), view("b")] },
+    { id: "g2", family: "comparison", partition: "holdout", views: [view("c", { imageHash: same }), view("d", { imageHash: hash("d") })] },
+  ]);
+  assert.ok(r.warnings.some(w => /same image used by several groups/.test(w)));
+});
+
+test("every batch spec is internally consistent", () => {
+  const { BATCHES } = require("../tools/qa/art-critic/heldout-specs");
+  for (const [n, spec] of Object.entries(BATCHES)) {
+    const ids = new Set();
+    for (const g of spec.groups) {
+      assert.ok(!ids.has(g.id), "duplicate group id in batch " + n + ": " + g.id);
+      ids.add(g.id);
+      assert.equal(g.views.length, 2, "two views per group: " + g.id);
+      for (const v of g.views) assert.ok(spec.captures[v.c], "missing capture " + v.c + " in batch " + n);
+    }
+    for (const c of Object.keys(spec.captures))
+      assert.ok(spec.groups.some(g => g.views.some(v => v.c === c)), "unused capture " + c + " in batch " + n);
+  }
+});
+
 test("a design in two partitions is reported, not hidden", () => {
   const r = g.reviewGroups(REV, [
     { id: "g1", family: "defect", partition: "holdout", views: [view("a"), view("b", { imageHash: hash("x") })] },

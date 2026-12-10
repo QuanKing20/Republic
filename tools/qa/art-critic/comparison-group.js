@@ -85,7 +85,7 @@ function nearestMargin(findings) {
 function reviewGroups(revision, groups, opts = {}) {
   const errors = [], warnings = [];
   const seenIds = new Set(), seenGroups = new Set(), partitionOfGroup = new Map(), partitionOfImage = new Map();
-  const captureGroups = new Map();
+  const captureGroups = new Map(), imagePartitions = new Map();
   const designPartitions = new Map();
   if (!HEX40.test(revision || "")) errors.push("exact 40-hex revision required");
   const list = Array.isArray(groups) ? groups : [];
@@ -122,6 +122,8 @@ function reviewGroups(revision, groups, opts = {}) {
       if (partitionOfImage.has(v.imageHash) && partitionOfImage.get(v.imageHash) !== g.partition)
         errors.push("image appears in both partitions: " + v.id);
       partitionOfImage.set(v.imageHash, g.partition);
+      if (!imagePartitions.has(v.imageHash)) imagePartitions.set(v.imageHash, new Set());
+      imagePartitions.get(v.imageHash).add(gid);
       const d = designOf(v);
       if (d) {
         if (!designPartitions.has(d)) designPartitions.set(d, new Set());
@@ -156,6 +158,10 @@ function reviewGroups(revision, groups, opts = {}) {
   const shared = [...captureGroups].filter(([, gs]) => gs.size > 1).map(([id, gs]) => ({ id, groups: [...gs] }));
   if (shared.length) warnings.push("captures shared by several groups, so those groups are not independent: "
     + shared.map(s => s.id + "(" + s.groups.length + ")").join(", "));
+  // The same bytes in two groups is the case an exact-hash leakage test should catch and #188 did not: one measurement
+  // counted twice. Two captures of the same page state have different ids and the same hash, so this is reported.
+  const reused = [...imagePartitions].filter(([, gs]) => gs.size > 1).map(([h, gs]) => ({ hash: h.slice(0, 12), groups: [...gs] }));
+  if (reused.length) warnings.push("same image used by several groups: " + reused.map(r => r.hash + "(" + r.groups.length + ")").join(", "));
 
   const byFamily = {};
   for (const row of out) {
