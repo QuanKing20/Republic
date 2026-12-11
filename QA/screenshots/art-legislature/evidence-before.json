@@ -1,0 +1,6072 @@
+{
+ "schema": "republic.art.legislature-parity/1",
+ "at": "2026-12-10T23:41:48.361Z",
+ "screen": "Legislature",
+ "role": "baseline",
+ "baseRevision": "8cb41169fa3bb423eb9b19ce9fc25141bdf724cd",
+ "contract": {
+  "workspace": {
+   "tab": "Legislature",
+   "family": "parliamentary",
+   "purpose": "deliberation and negotiation",
+   "materials": "chamber and procedural papers",
+   "composition": "agenda, coalitions and roll calls",
+   "reference": null
+  },
+  "gates": [
+   "handlerParity",
+   "saveCompatibility",
+   "readOnlyRender",
+   "keyboardAccess",
+   "focusVisible",
+   "focusUnobscured",
+   "textContrast",
+   "nonTextContrast",
+   "noClipping",
+   "noHorizontalOverflow",
+   "imagesDecode",
+   "statusNotColorOnly"
+  ],
+  "viewports": [
+   "1440x900",
+   "1920x1080"
+  ]
+ },
+ "source": {
+  "head": "1ebde8320d69b0f9a232e5fb174948ad8271f074",
+  "branch": "HEAD",
+  "directions": {
+   "file": "tools/qa/art-director/prototypes/legislature.js",
+   "gitBlob": "93cd98bb0627ecbd30aaa2311adcfdc7d8f2256c"
+  },
+  "styles": {
+   "m1": {
+    "file": "tools/qa/art-director/prototypes/legislature-floor.css",
+    "gitBlob": "1844d342b055a6ee18d0e1a1a7d48698d18ced9f"
+   },
+   "m2": {
+    "file": "tools/qa/art-director/prototypes/legislature-paper.css",
+    "gitBlob": "77e0175eca701f51f9c98d710c5673077dd0a287"
+   }
+  },
+  "entry": {
+   "file": "index.html",
+   "gitBlob": "49cfb0cab8a819d58d976678a2057614da10e646"
+  },
+  "runner": {
+   "file": "tools/qa/art-director/legislature-parity.js",
+   "gitBlob": "c57364e46c48b69b63b1211044cf91dd2ecc2882"
+  },
+  "protected": {
+   "assets/portraits/cast025a.webp": "f7e9bc74fc90813f818be9236586eff5fe72bf69",
+   "assets/portraits/cast025b.webp": "91f4eb1a10a7080c4194201c8898bac532e5d4ee",
+   "assets/portraits/cast025c.webp": "229dc5a4cc2d6935de3a7157e94813d9644352da",
+   "assets/portraits/cast025d.webp": "8ea97d9d70790b67032f772a8f45e002df6dc48c",
+   "assets/portraits/cast025e.webp": "45fe961d1e0af9f03158ef59d7ee1ee329f399d0",
+   "assets/portraits/cast028a.webp": "6debbfd141c78b4a39272373fb215192f753bcf7",
+   "assets/portraits/cast028b.webp": "401c9b38593433ac3960620bd8ca4c5d31c2d297",
+   "assets/portraits/cast028c.webp": "bddfd618d471e72fd207ee6a531a8cf0eff9578f",
+   "assets/portraits/cast028d.webp": "cc81e18684fe7346505284ee9ba7f56cb38f0467",
+   "assets/portraits/cast028e.webp": "164e42650836492151892797ffedf4cfdc000ff0",
+   "assets/portraits/cast031a.webp": "eb79d3b73521e9e65d0f12eeb44b4504567f2401",
+   "assets/portraits/cast031b.webp": "041af1b100d663474ede61928a591a82da16448d",
+   "assets/portraits/cast031c.webp": "e6a262f857f39f0e1afdd72d60e316bca44b5782",
+   "assets/portraits/cast031d.webp": "e3873cefc3faf25a6fa4a77b612717d12f90e901",
+   "assets/portraits/cast031e.webp": "55183a7804384e959b89e87c4bb740ddb1b5e87e",
+   "assets/portraits/cast032a.webp": "7e2e59b2decbe56f9298c58c3cc2560cb1b356f9",
+   "assets/portraits/cast032b.webp": "af4f8d88e28390d1c70005d4ad4cb3c7449b6144",
+   "assets/portraits/cast032c.webp": "86ecedb4c11d8ca00b1f65a8431bb9770dcc4f76",
+   "assets/portraits/cast032d.webp": "4145173dc187f8dced6330aaa6b6bfa8f8f69f3c",
+   "assets/portraits/cast032e.webp": "5c29fb5873f48560c29907e5f587bc5687215a6d",
+   "assets/portraits/cast041a.webp": "451f61bc487bf6d336b359b6d05e0f9be7fc1f5b",
+   "assets/portraits/cast041b.webp": "2310ad79e33c9778303f9cdb3c2a872f6916a325",
+   "assets/portraits/cast041c.webp": "6d9866f04a08b2bc86d3c4c84a85a96f47a6dd6f",
+   "assets/portraits/cast041d.webp": "527fa4efc986297f1552a1b794888b3552795869",
+   "assets/portraits/cast041e.webp": "8dbc3953b084c4265e5f0b09f4576fd18aae1ebf",
+   "assets/portraits/cast046a.webp": "00ec7b25151285a1029646fa27091950bf10b5c0",
+   "assets/portraits/cast046b.webp": "e18dde81c1eea55a34aa7686ea81f275639f330c",
+   "assets/portraits/cast046c.webp": "8640ca6685ca947729f1852c0d0ffb8b56d9e99f",
+   "assets/portraits/cast046d.webp": "c2b66ad98cfd0743f5460428eb176f793fd6fbda",
+   "assets/portraits/cast046e.webp": "8e6cfe8c46fee734eae04d59405012e88109f85d",
+   "assets/portraits/cast047a.webp": "0419bfd5df528fc97c6fea5a52f811a44a7bbf62",
+   "assets/portraits/cast047b.webp": "6823458f35bdb26ba4385ead599d37ac4fd82bfe",
+   "assets/portraits/cast047c.webp": "06ba08198a98e0553078e4be055634544cef8afc",
+   "assets/portraits/cast047d.webp": "3219585491e73d3745efc2b74dae6faae876cdef",
+   "assets/portraits/cast047e.webp": "2657aa924bf87a0ba6a522d401a3d41d0d47f36c",
+   "assets/portraits/cast049a.webp": "1854a02ce31e0749e94a5b936f0dc10e4ba98d4e",
+   "assets/portraits/cast049b.webp": "8affe359631281414829c380a61ee8ae69ea0278",
+   "assets/portraits/cast049c.webp": "88e8ac98cf746bb4a867b0ff2048f4f8d41c8938",
+   "assets/portraits/cast049d.webp": "458c046014d798df438e63462f58a9a9279160b7",
+   "assets/portraits/cast049e.webp": "a08a608994e0913090c5ea094c827e13a3f90160",
+   "assets/portraits/cast054a.webp": "b41b4db46589295e2ccf40007866c4f5a02148d6",
+   "assets/portraits/cast054b.webp": "f5e964f87b97080a595f315386cd84a79e4335fd",
+   "assets/portraits/cast054c.webp": "6ba065ed42d1ef1cbbba7134c6408003e6385394",
+   "assets/portraits/cast054d.webp": "44931fadda92bb2a8dbb7a9057a26e824332e99b",
+   "assets/portraits/cast054e.webp": "4b52331b58e9c252206cf481e3b2a732d1a0a1e6",
+   "assets/portraits/cast055a.webp": "caca4bb51d216d758ceb75cd03648d46bcd429bd",
+   "assets/portraits/cast055b.webp": "a0ea9486fa7219222a4574b7d755f23ee5f48ac9",
+   "assets/portraits/cast055c.webp": "af0daeef20895d2b4f97330d8c062e4a72d11504",
+   "assets/portraits/cast055d.webp": "52f9932cfbc75caa664ebb90d6f38a655ff5f2f6",
+   "assets/portraits/cast055e.webp": "28cb50f43b093b912066deb35393f692c8b2e803",
+   "assets/portraits/cast057a.webp": "11be02130447f139a2d318d105fbc4d34a0ae2f2",
+   "assets/portraits/cast057b.webp": "3d1c11a329030205aa970759fdeb1851a767f389",
+   "assets/portraits/cast057c.webp": "719f46f4be8868c08fc50b69618424669795f7f6",
+   "assets/portraits/cast057d.webp": "6055a803924eb7f230f54f09c36b8f34976a10ec",
+   "assets/portraits/cast057e.webp": "63c263f71d245c505e5a8a41a686d26f9ef5837f",
+   "assets/portraits/cast063a.webp": "8da538e2e73ba97d174c9e4a87cc805fa1319128",
+   "assets/portraits/cast063b.webp": "d6d61af9ad2e2cb8f0ccff4053a38ab66d0d5c66",
+   "assets/portraits/cast063c.webp": "f7a3c10cae708750cbd74f80ec458515f0158335",
+   "assets/portraits/cast063d.webp": "0ecfea85edcc384d4d735c957e8202dbb8678168",
+   "assets/portraits/cast063e.webp": "cfd34fcacc317e2e463c25eabaa135a2b3294d97",
+   "assets/portraits/cast065a.webp": "8f32ce582b16b8bf06ab2755279266b73fafbe6b",
+   "assets/portraits/cast065b.webp": "056ab4cf8e169239fae07043446b9179e747a4a2",
+   "assets/portraits/cast065c.webp": "bd174acf35f199508e76e90c5b84e6d639c6fa88",
+   "assets/portraits/cast065d.webp": "20af4df976c4c7c142782269d76c840fff68106a",
+   "assets/portraits/cast065e.webp": "d065a56499c90e4deb8c8ad12ece82922992ce0c",
+   "assets/portraits/cast066a.webp": "0e33d62be9c71c0f6918e1fa9f62707f1d1d5118",
+   "assets/portraits/cast066b.webp": "80def3d50c13d0ae1b3e6a354f20cd08fe63ba5a",
+   "assets/portraits/cast066c.webp": "0c95cd958da0365b56c46e5905ae0fe946cd9228",
+   "assets/portraits/cast066d.webp": "3b8882233ba360ae79280a0e63306d1c5adc6d6f",
+   "assets/portraits/cast066e.webp": "6ee793aa3f6ba768096966846bb4397bc3ade8a4",
+   "assets/portraits/cast068a.webp": "0e38d38070864ec00d15f01e5a48d72a4f3105a0",
+   "assets/portraits/cast068b.webp": "c99dd459bcc4ebff31495919b0f4227f6a43e9b1",
+   "assets/portraits/cast068c.webp": "8f4a02afcf0a84b661249da2d84d587f334ecf30",
+   "assets/portraits/cast068d.webp": "6ea80dc20875b48725368045fc0c414c57568400",
+   "assets/portraits/cast068e.webp": "efe0680e46e0bd236536d8f4a5c4422cbff08825",
+   "assets/portraits/cast071a.webp": "bcaf85f842aa373d301b15ca49ffdcb20dcaf63a",
+   "assets/portraits/cast071b.webp": "6501f858f8c375ade6b8dc92577f7ef85b355130",
+   "assets/portraits/cast071c.webp": "de809d615b5989d1e2fa3cb61377e09ad403e857",
+   "assets/portraits/cast071d.webp": "de41dc027a1cebce22e9261a9597bc9c5a8a8f19",
+   "assets/portraits/cast071e.webp": "cadd175de172807151b1d33f981fbb4de159a754",
+   "assets/portraits/cast075a.webp": "e2cf028e2292022058666eebf29553e4f2952d77",
+   "assets/portraits/cast075b.webp": "90f7a070c5750b10677f8ec05bfe8aed40c36d90",
+   "assets/portraits/cast075c.webp": "f2c3eb8c17f48ed44aefb30bce4ac07f628c9f0e",
+   "assets/portraits/cast075d.webp": "33f03bc4e3fa4eb65fd90d5a1e37886d8e65a981",
+   "assets/portraits/cast075e.webp": "7e7224269ee4259237fab25b424defb86f2dd1a2",
+   "assets/portraits/cast076a.webp": "7a105ddd89891807fbfd301d4091f3407e22923d",
+   "assets/portraits/cast076b.webp": "587f6f96e1883c791ca28e54511eb79f821531e2",
+   "assets/portraits/cast076c.webp": "2e83555a3e1f26e93b4ef9276f1a9b2dfe997043",
+   "assets/portraits/cast076d.webp": "48e15ed866191a1610775bac3ed9edf41022cebc",
+   "assets/portraits/cast076e.webp": "614139ccd76fac8e86f92a3df972236c858a55f6",
+   "assets/portraits/cast080a.webp": "cb232ed209549b9a2504a03bf326eac888dabf76",
+   "assets/portraits/cast080b.webp": "012e7b2481b1e8000e944420275e05a741172c1f",
+   "assets/portraits/cast080c.webp": "0939f7a653efd155efdc24ea2bc31d490fe94ef6",
+   "assets/portraits/cast080d.webp": "bc9748c4415178c934b328a01191e747ab2b29f2",
+   "assets/portraits/cast080e.webp": "23bd9fea170110f5a1dd42f17a78a27d14228835",
+   "assets/portraits/cast089a.webp": "54c439aa7abf40575c04c39a961d05f8a4eb482d",
+   "assets/portraits/cast089b.webp": "e765dd3e01299fe83f9490bbb9bc52c1f9d5a3de",
+   "assets/portraits/cast089c.webp": "2c992fa432fd5e3a62414ac99f73a5a479a56e1b",
+   "assets/portraits/cast089d.webp": "a05389c7016ed5e2b5ace6c569d4b12e6e88acad",
+   "assets/portraits/cast089e.webp": "aef52a260bdda9f9357276cecdb46a33daa4112d",
+   "assets/portraits/cast090a.webp": "5a2846640a2e8420b11fa4e999b95e1692140833",
+   "assets/portraits/cast090b.webp": "abff756e8ca9d88dce866a582dbe1e19d7a84cb5",
+   "assets/portraits/cast090c.webp": "d49e03254bfe1fdc7cfe7722f11a5c4ccd57537e",
+   "assets/portraits/cast090d.webp": "ac4b5c145a0a0fbc3660d4f9940ae2a149dd759d",
+   "assets/portraits/cast090e.webp": "3ff0b2fe1fdc8dc529427ddf57af46fb9349e9c2",
+   "assets/portraits/cast093a.webp": "60b554a41657d62c4007cb899973cdeb8b6282b9",
+   "assets/portraits/cast093b.webp": "4c35bcaf640e0eb4a71ff1db94c47addc082b8b1",
+   "assets/portraits/cast093c.webp": "ecd4b33bc7da56eec35c7cca9f052cd40da8fb5c",
+   "assets/portraits/cast093d.webp": "d6c73c6407110fab916eaf79b969fca0f2df1831",
+   "assets/portraits/cast093e.webp": "4885146a2397a8aca61a90c6bf6e90a4b273f856",
+   "assets/portraits/cast095a.webp": "ff75724973d92e9f9135dcc23c9c9d3b1ed7d6c4",
+   "assets/portraits/cast095b.webp": "c40a71f5bccb68c4c5ab3ddb089ca4e319771520",
+   "assets/portraits/cast095c.webp": "7ee6a7be6c73309e44aeb5be393958e83522e413",
+   "assets/portraits/cast095d.webp": "ed46e087ed8c78709beb11f064df21dd4dc911db",
+   "assets/portraits/cast095e.webp": "d41b357bef2799b1776db66e1bc474c3df476564",
+   "assets/portraits/cast099a.webp": "f1b52e20225224f27b747d44e2986cb65b1fda3b",
+   "assets/portraits/cast099b.webp": "6ceb4accbb49f26641c72951c6744e62cc928676",
+   "assets/portraits/cast099c.webp": "000d5a8fd13cf27a281c6834946abf6178597096",
+   "assets/portraits/cast099d.webp": "64bd4830b47a6a403a16cb4ae64d1e950a5fba99",
+   "assets/portraits/cast099e.webp": "d6e50f1ea02d4362f84cab3f12ac61e8be31d174",
+   "assets/portraits/cast101a.webp": "77409617dd5145fe9d9cac200f88e12503e4dd9b",
+   "assets/portraits/cast101b.webp": "47baa2f30fc1b8afb7a32ce8506249a40d799309",
+   "assets/portraits/cast101c.webp": "db742316e17ab20f763870e0661a8f54d535e76a",
+   "assets/portraits/cast101d.webp": "3aeab01ad63ccf28b278ced2a0bd1644f69860af",
+   "assets/portraits/cast101e.webp": "4c343f57190e0aa0c5c12efabbed212a4bfdb690",
+   "assets/portraits/cast103a.webp": "a7f6e4980cd13bbe6505d2ac1a6c6669616bde24",
+   "assets/portraits/cast103b.webp": "44e88217ce8597d7da9a82781537cc23b7bd2c35",
+   "assets/portraits/cast103c.webp": "1b7fac08d06add0cb7d9fd50c41af6292c18ae13",
+   "assets/portraits/cast103d.webp": "54176272b294ed77a90861058e6f7dbfc7b227d8",
+   "assets/portraits/cast103e.webp": "0abfa758d40a09d4783b2b08eb5cc23a979cbce5",
+   "assets/portraits/cast105a.webp": "56a2c1f3749b8a0718dd01263102bed43162428d",
+   "assets/portraits/cast105b.webp": "57deb4a45a20cd68dd08e62690fb45d75a72aa27",
+   "assets/portraits/cast105c.webp": "c86487d2db3909c28022ac58be4a2aa417d83dc1",
+   "assets/portraits/cast105d.webp": "1a4a36aec103c46a76487b9caa4b27bee43d33e4",
+   "assets/portraits/cast105e.webp": "d6447ae6cc24790b4d499ddf6e4c1f9f3293d8ae",
+   "assets/portraits/cast106a.webp": "f2bc7ff3b6239f34f94e34d43327aba0e8ceb79c",
+   "assets/portraits/cast106b.webp": "d89f515aab33dbac0bbe6ab7e42854283ba4567c",
+   "assets/portraits/cast106c.webp": "af5741f1d63e9306f0e9a1c5ebd5ddd8e3b8072a",
+   "assets/portraits/cast106d.webp": "6dff364b84dcd1b5975b37d155a4344103b3535a",
+   "assets/portraits/cast106e.webp": "f657e48596490acf8c084de8292e1c161a851e85",
+   "assets/portraits/cast110a.webp": "c8975029ddcb904a3455c815c65cfbef64e0a6b6",
+   "assets/portraits/cast110b.webp": "23de5761832f2a9292a47a83c96df48456e5ed33",
+   "assets/portraits/cast110c.webp": "74d48550e6ca48e21620bbcd56c1579f75252f57",
+   "assets/portraits/cast110d.webp": "dc539c110c28a5003cb88040aebb206e6ef3c2e2",
+   "assets/portraits/cast110e.webp": "c49dc9131d593aacf67055a06706869100b87b3b",
+   "assets/portraits/cast112a.webp": "5829cb37a406d1216c5814a62ae23f9c710dafa2",
+   "assets/portraits/cast112b.webp": "703f9506cfc8a817abef56545bbcc99f4de83afe",
+   "assets/portraits/cast112c.webp": "4cc212c271231cd7ef763d67327b7e6f5f2f36cc",
+   "assets/portraits/cast112d.webp": "a0aeeeb7f05a739ce120266199447854522035a7",
+   "assets/portraits/cast112e.webp": "0a305369e9e0d7834edf59a12d48de103113d813",
+   "assets/portraits/cast114a.webp": "be3d9d3721ca82824c7e62a0ed8b8d71545c0fd3",
+   "assets/portraits/cast114b.webp": "ad16df8e646db959bcd9e9b55005d3ad4d66f040",
+   "assets/portraits/cast114c.webp": "6c31a16a99861fb2c4bd5c5490cf03d7bb034bfe",
+   "assets/portraits/cast114d.webp": "2b56203f3c5d31483e53234709ea37017649ef8f",
+   "assets/portraits/cast114e.webp": "632326a1aacf8fd030f444e8e4faf33155278ff1",
+   "assets/portraits/cast115a.webp": "c3f7e60437684dfdbcb6a60eb7d2c28544b32c1b",
+   "assets/portraits/cast115b.webp": "12df40eb5ea1a93c0dea5cab615c738545757119",
+   "assets/portraits/cast115c.webp": "f2e2752086af462c04dced8f15d2d8c9dff2af38",
+   "assets/portraits/cast115d.webp": "aeaa566ac38b61f739d1252d1cbfcffbe1a7a119",
+   "assets/portraits/cast115e.webp": "38b34c07e7c348b12272e194d2e0ddcf82ce9106",
+   "assets/portraits/cast116a.webp": "eaa26a67ff8f4466bfa277c7fab423c18f6f4f38",
+   "assets/portraits/cast116b.webp": "befb7e92bbc81b990661f352a3b2b94cdd81fbf7",
+   "assets/portraits/cast116c.webp": "2a89192e35475074dfcf31ab18262f788e7ab1f3",
+   "assets/portraits/cast116d.webp": "3a59f091605502c9082bcab6d06d776962b022fa",
+   "assets/portraits/cast116e.webp": "0b761512ac9444275b24a34c127c9d9d7b05010f",
+   "assets/portraits/cast118a.webp": "3805b712b0ad742d0be0cd08b92f6ae41e210b11",
+   "assets/portraits/cast118b.webp": "fc6b8115cc4d095348658f83d0711fecda6cbaef",
+   "assets/portraits/cast118c.webp": "3105d6b475ac146c3014ff5dc5722204bc6acd55",
+   "assets/portraits/cast118d.webp": "3845321ee6a5225e554eb692fb7ce286cabe2678",
+   "assets/portraits/cast118e.webp": "8adb544e18649c6b1cf458b201fdb76ed54b2372",
+   "assets/portraits/cast120a.webp": "04d3ef2b3714d3aa063d0e19d2fe06a1863a9ac1",
+   "assets/portraits/cast120b.webp": "f3d62d888227be1d114a6ee44907cb7c6d930057",
+   "assets/portraits/cast120c.webp": "e89a124b4852ce2ab5680476589dacb750306bee",
+   "assets/portraits/cast120d.webp": "3916d913957ae39ea847d4aafb745eada1dbc009",
+   "assets/portraits/cast120e.webp": "8b9548e2bf24052421c6b9bbf1fdd7f44ea7b7bf",
+   "assets/portraits/cast124a.webp": "f2fb0ac8d66d16fc4e3f03c646d4a884cb93591e",
+   "assets/portraits/cast124b.webp": "60fce07d39e163d119593f6b78d54b551fcc6cf0",
+   "assets/portraits/cast124c.webp": "7d5bfa6b54805683f12fd00af6c4fa34101058b3",
+   "assets/portraits/cast124d.webp": "3232a588152e6ad68611fefd3266f7bcc37d7539",
+   "assets/portraits/cast124e.webp": "4d69e029718fb3cb7d62dadde687f9496c262363",
+   "assets/portraits/cast127a.webp": "fb2f5144ed83de5bbf85a520a4d1b42b6cd588e7",
+   "assets/portraits/cast127b.webp": "d80c7753594164b0850aabb8478de8f8050790c4",
+   "assets/portraits/cast127c.webp": "2c7f1a15c9d690dc46a3447b0f6b1284338236e7",
+   "assets/portraits/cast127d.webp": "ffa8784b213233b6bcbd751b5adb065bf08a675f",
+   "assets/portraits/cast127e.webp": "81292e7556dbe89cdea05b9dc051cfd6811e4887",
+   "assets/portraits/cast130a.webp": "c13c906c513d3c99ed985ad5140932a20cc58262",
+   "assets/portraits/cast130b.webp": "aab05f1de77567d69cb8dabae5434330164d126b",
+   "assets/portraits/cast130c.webp": "46680bea81e76ebd0ada44009072950d1fcefde1",
+   "assets/portraits/cast130d.webp": "2454ed23e26bc3d093f6ef3e1b9d1b644531c73d",
+   "assets/portraits/cast130e.webp": "fa3392bcc99fa5856c635c22ad4d5448ae7cea55",
+   "assets/portraits/cast131a.webp": "09797c433e8d1a01c5c1b676256fab5f2aa8b772",
+   "assets/portraits/cast131b.webp": "0e90aa0bad1db8e16d23e525bbec61c834f45e94",
+   "assets/portraits/cast131c.webp": "e3dc7844c3271bfeda63cab4b60e570c99054c99",
+   "assets/portraits/cast131d.webp": "2b8aed807d73a341a340aeafdb132b51a6e0a75a",
+   "assets/portraits/cast131e.webp": "e183c43489bac555c7f5a6a851b3149311316edd",
+   "assets/portraits/cast135a.webp": "f11a37c0d9c178af29a7aa6b575bda084076e4ca",
+   "assets/portraits/cast135b.webp": "3982e64bad1aaf593db1c40a19d52cace1da77f1",
+   "assets/portraits/cast135c.webp": "bc06f28d5aa45f26614393a4d28e6368cc021cf6",
+   "assets/portraits/cast135d.webp": "97323f64636afd6eb3bc20110d82b84bfc226221",
+   "assets/portraits/cast135e.webp": "cec32cbc8b8edfcb656de2316b5ef3b20ec7d4a4",
+   "assets/portraits/cast136a.webp": "ac7aa24855f03fc7ce5906d338e7f29e54a5b7bb",
+   "assets/portraits/cast136b.webp": "8d4143589620d7a3936189464f67ba73f23dbdbc",
+   "assets/portraits/cast136c.webp": "0c429e0c8d8891d43cba3c089029573756529f1c",
+   "assets/portraits/cast136d.webp": "bea3022a3b9b0c2181c4382b8867d40e2621d36b",
+   "assets/portraits/cast136e.webp": "dbfe1b7b4811f1e9f930919764d4c073d4fc329b",
+   "assets/portraits/cast138a.webp": "f7c6e01526199a9daf5ec54f2b40a680066c11d3",
+   "assets/portraits/cast138b.webp": "918accc3dfdebab8aba89e3046004e43b61294e6",
+   "assets/portraits/cast138c.webp": "e2ac47016d582a86ba6489b40c3b6a9dfe0e7380",
+   "assets/portraits/cast138d.webp": "50fe4b65442aef0687b3901186387868807f0512",
+   "assets/portraits/cast138e.webp": "924484870eaf2c733adbe0d8f597fba655b548fa",
+   "assets/portraits/cast151a.webp": "8420e7cc2fbcfc2cae63ddbe13f5b04140f5ae1f",
+   "assets/portraits/cast151b.webp": "5d465dcda597c70b3a47e020e10febdb0db40f95",
+   "assets/portraits/cast151c.webp": "f4b13dbc323ec5a29e54b016afc4c9358d94d660",
+   "assets/portraits/cast151d.webp": "7d1fb7a2464b688942f8fa0ef504dffc0c1e1d81",
+   "assets/portraits/cast151e.webp": "a2869544f49ee32a2f15f3c01737fb6bec16fb94",
+   "assets/portraits/cast156a.webp": "58e8d866ae37113d0716377ba49b07ddee23c49d",
+   "assets/portraits/cast156b.webp": "fd10fd0de86726fd9512b0f58a5903ba71472c12",
+   "assets/portraits/cast156c.webp": "74fae9d67ddd29de3a88ba7c823263c85accb21f",
+   "assets/portraits/cast156d.webp": "f35e708b017debe73f739d70da2130f3991c3be5",
+   "assets/portraits/cast156e.webp": "a0599982365995474d5173cd4940c10d7e70d678",
+   "assets/portraits/cast158a.webp": "c2e9aec9d9d612cf62c91183ebd4988283be3761",
+   "assets/portraits/cast158b.webp": "14a7af85c9ecb8949bd766bfa035977f14139f50",
+   "assets/portraits/cast158c.webp": "b0f046cd5e254a2116ad52c6f86bc242edbaf732",
+   "assets/portraits/cast158d.webp": "796e4cd0f0763553b9463d92108f0efc28f5fbb1",
+   "assets/portraits/cast158e.webp": "bc9913e04133029136e5b693371ede2567e9fa70",
+   "assets/portraits/cast168a.webp": "11537694aa5bf3f6475c780c2e70a9f9d546eb85",
+   "assets/portraits/cast168b.webp": "489ed32742bf64b22bc89072147acad72d8a1d61",
+   "assets/portraits/cast168c.webp": "ca9fb95c43c17af364637710fbd75ab8f4abd524",
+   "assets/portraits/cast168d.webp": "be5d6d11267683a33a97ff4e5b14074e8d58912f",
+   "assets/portraits/cast168e.webp": "b7f1639dd53cebc178e1994205162d421807adc0",
+   "assets/portraits/cast169a.webp": "77f0f657be7929fb09fc05f677773a714e40d4bc",
+   "assets/portraits/cast169b.webp": "d8eb2c2f95cb85734816a63162c20b26616ece94",
+   "assets/portraits/cast169c.webp": "bd3d2776515cdf9765bc79960c1f3a1ff7422758",
+   "assets/portraits/cast169d.webp": "35eeb627a3c84be74acb010ee08ab437f72a5a10",
+   "assets/portraits/cast169e.webp": "ec63241d5512d4cae6a926e55e474609bc5d5434",
+   "assets/portraits/cast173a.webp": "8fa99ed0b1138f877ea78fbbada238a547b351f1",
+   "assets/portraits/cast173b.webp": "78b98f94f572d219cff0682b43b519ec0269bcc0",
+   "assets/portraits/cast173c.webp": "ee50b4ac0168e809c3482b5c85b6cdd3fa297002",
+   "assets/portraits/cast173d.webp": "6ca37c9fcf9eac472e7a27fbf0c2fc2b6ea43b3c",
+   "assets/portraits/cast173e.webp": "86669039862d2cc15101fb81b32a5119afd7b051",
+   "assets/portraits/cast175a.webp": "e42deefc5b7744007c3086fee2d8ff6d53984117",
+   "assets/portraits/cast175b.webp": "b4502bef2ec561f33b6a89c75b89eece69c8fa15",
+   "assets/portraits/cast175c.webp": "bd9b07bd4a5a0f3727bb1435bc38abeae5986c37",
+   "assets/portraits/cast175d.webp": "728b9d1dc60849217e4fd47feb9f08a9363179e8",
+   "assets/portraits/cast175e.webp": "95f112f1218143d255f7b7affdb5831530ee7bc9",
+   "assets/portraits/cast176a.webp": "7dc6016accecd9ef9163bf710eacf2b9ce6a5a22",
+   "assets/portraits/cast176b.webp": "bec9949fa9b58314d80d8925b199452d596131f5",
+   "assets/portraits/cast176c.webp": "5b908b11310dc88c6374cddeed4a8661daa07d88",
+   "assets/portraits/cast176d.webp": "9b4bdba367707cf286eb978f3ccf5df747fdf91c",
+   "assets/portraits/cast176e.webp": "39e174ce1b02d9a8f2ccd5c65e1557f2f5cb1a84",
+   "assets/portraits/cast179a.webp": "db79ff5bede6e12c3ee33a6ffeb03e97f39d1a7c",
+   "assets/portraits/cast179b.webp": "0ce87251499192b6c8d5621da093e18244f7c230",
+   "assets/portraits/cast179c.webp": "85a469408baa54be8957a2aa2136654d789bb3c7",
+   "assets/portraits/cast179d.webp": "15b9f9564e537a09a859dfb94ac29b41f5006a45",
+   "assets/portraits/cast179e.webp": "1d6dafc7c31c10fad30fb1f9aa4034a49064628b",
+   "assets/portraits/cast184a.webp": "cf2facea12eb8f797c18fc974e1dbfaeb9bcc7bc",
+   "assets/portraits/cast184b.webp": "d0870d5dc9f66f80b4f64fcbf46bf0f600baa137",
+   "assets/portraits/cast184c.webp": "d18f92752284fce55dd6c4ccd9531aa946e9cbb1",
+   "assets/portraits/cast184d.webp": "50c1e896f140cacb25336601e81202ddab37b20e",
+   "assets/portraits/cast184e.webp": "064b280bb6621d087db9692643836217b380efd1",
+   "assets/portraits/cast193a.webp": "fd819a8a9d04b31498a6c6dc0342fa6831e989ce",
+   "assets/portraits/cast193b.webp": "aba16ca17dbb7af47968593399735014311d76d2",
+   "assets/portraits/cast193c.webp": "757fcc06ddcd0df18793631a38946116b81393f0",
+   "assets/portraits/cast193d.webp": "ee8c90fd45f48ee7c02a478cc6b36197de1aa13e",
+   "assets/portraits/cast193e.webp": "b37c24d78b39ffdc5925341e7d27edda38a5165c",
+   "assets/portraits/cast194a.webp": "9f639756d616bc8e8403bc1c01bc97673b6ff69c",
+   "assets/portraits/cast194b.webp": "71dd83ca613b1f2b12996622354cd8020b63449b",
+   "assets/portraits/cast194c.webp": "320a392c14d05c46520bfc747b9228599f681a57",
+   "assets/portraits/cast194d.webp": "7ef03d55ae93b27b10cbe3cb168832593031b05b",
+   "assets/portraits/cast194e.webp": "f82917e091b03ed3ed089999c55f1da64fbf6ae2",
+   "assets/portraits/cast195a.webp": "497b17c4531b966096b7a39c2a9e1003e41d894c",
+   "assets/portraits/cast195b.webp": "422e4a1ad73991b763a9c4534e2c4fb972525a21",
+   "assets/portraits/cast195c.webp": "8360f206deb3d1abf4b6799d17417be81f358e8c",
+   "assets/portraits/cast195d.webp": "976cce20fedd4022fd2597ed47609c659c28bc93",
+   "assets/portraits/cast195e.webp": "875a4b4ac8c8542c116ca751f179cb6d081b7e9c",
+   "assets/portraits/cast196a.webp": "6e988f661338837d5c2c5f3927cc944243a0d57d",
+   "assets/portraits/cast196b.webp": "8d0572e1285dab7c3f91351240e67623e058f928",
+   "assets/portraits/cast196c.webp": "7031d0979be3f80878c897cc078f3020b9295f98",
+   "assets/portraits/cast196d.webp": "2d3152170e3e71cd920442271656663cbe875a88",
+   "assets/portraits/cast196e.webp": "6bc903b38aec9124a467e75768403a11a4cf5da0",
+   "assets/portraits/cast198a.webp": "b2a46c1601f6482d92e4c9171f01a2a217bc3259",
+   "assets/portraits/cast198b.webp": "53a870c32f312b24d188724ef93cde27b5cd4619",
+   "assets/portraits/cast198c.webp": "377ef662bab5ea9f489db44e5bc1447b0d08a97e",
+   "assets/portraits/cast198d.webp": "16bec3379cadfc5effd99d1de238454330b49087",
+   "assets/portraits/cast198e.webp": "a7cefd4ea25929f67ae4c7c9e1ab0b73c7bfcc36",
+   "assets/portraits/cast200a.webp": "80b4670146c1d1689718a67b3a281b5189da03c6",
+   "assets/portraits/cast200b.webp": "4e8af2a60949d63ba16c1e6349b4b67188959a3d",
+   "assets/portraits/cast200c.webp": "69d4c39e0e9c654c19992817010c78f3f0712325",
+   "assets/portraits/cast200d.webp": "7ad20a377cd8fca74f846e354d069cdf5c17a48d",
+   "assets/portraits/cast200e.webp": "13eb339248b9d199f42161276605321db4970a72",
+   "assets/portraits/cast206a.webp": "1c9fabc8d58fa746e25e711b94e76ddd1fef8ced",
+   "assets/portraits/cast206b.webp": "bf4bd45c50de6420a3ef61a3e06d5339d4a43217",
+   "assets/portraits/cast206c.webp": "35c89e59efad28caab09de1e815d2c5aa5d964be",
+   "assets/portraits/cast206d.webp": "02b072401f6d5fe7dc902242261faacbc6311f64",
+   "assets/portraits/cast206e.webp": "77cd351a9eac3f7f530ed5a18ddd4c1ddef9efaa",
+   "assets/portraits/cast208a.webp": "19ee93ca0948c613badff896806780d90f3b31d8",
+   "assets/portraits/cast208b.webp": "61ae673b6e9b9d624af3a6a3cd20d735d4df939a",
+   "assets/portraits/cast208c.webp": "af37bb346ce46d0332e5dd0f3f9601697218f184",
+   "assets/portraits/cast208d.webp": "b00ccfe01fcac8954027e17e6ec08aad13894d58",
+   "assets/portraits/cast208e.webp": "2a264ec2a71a276319979b300b42b5d2f6eb4d39",
+   "assets/portraits/cast214a.webp": "f1ecdac424a287cf69a71478ce26a223cc4ab4b6",
+   "assets/portraits/cast214b.webp": "9983b6d60920ce113c3ba00b0c5ac8446938960c",
+   "assets/portraits/cast214c.webp": "b3816c219f270c1fb6012e892293918ca24e4140",
+   "assets/portraits/cast214d.webp": "caa3299f87c859281c41b4456c8a00dcf160fa48",
+   "assets/portraits/cast214e.webp": "e753e61a47207ba3d2a86574de8372c899aeb49a",
+   "assets/portraits/cast215a.webp": "e6790ee864ff59c1850201f2706430058643c0db",
+   "assets/portraits/cast215b.webp": "36373b14ea9a0d7fa7ebb76fea510f3d7c4e631f",
+   "assets/portraits/cast215c.webp": "2182fe6f576d1d8d8628e35025b15c6aa7f95dd2",
+   "assets/portraits/cast215d.webp": "8ea389dc6ae5aebc4ed051f06558c5804385d2f9",
+   "assets/portraits/cast215e.webp": "ff6c5c0234acdf7114ecc07bc461a9b07fd00861",
+   "assets/portraits/cast216a.webp": "39bad3d83d0bcfa44e9c0391e6357e38ec2e9e87",
+   "assets/portraits/cast216b.webp": "c9767cb5d50ac5e08dc792610b27dd1f8c385dad",
+   "assets/portraits/cast216c.webp": "340e9e9a03ec2cf9c8198a2eba4efd22d50229e6",
+   "assets/portraits/cast216d.webp": "c8c2daff64556b9f42d1961997a4e811296c9b1b",
+   "assets/portraits/cast216e.webp": "bd06b457fc5a7a52806fa37ff73415074b3cada2",
+   "assets/portraits/cast220a.webp": "031e499b54aaaa754efe045a0551eef05862918b",
+   "assets/portraits/cast220b.webp": "f7b24273810e2c83648f605316db50ddf0471266",
+   "assets/portraits/cast220c.webp": "2fcd8411cd8efdd070062f012ce24dfafdcc07e9",
+   "assets/portraits/cast220d.webp": "adf655b0baa4d9f68e8bcb71bfac288d3070b12f",
+   "assets/portraits/cast220e.webp": "4876d554265672c13089fabc974bcc94ce16367f",
+   "assets/portraits/cast230a.webp": "a2958e61889f30cb28334d75edc146ed0ed2f46a",
+   "assets/portraits/cast230b.webp": "da435418415517fa00185dc6e72b14d5cd0ade33",
+   "assets/portraits/cast230c.webp": "baafe18167ecdc707454c87ab16a5bc6f0550d57",
+   "assets/portraits/cast230d.webp": "98780fecfec5fe724a2f2a8518d4f4f3f093d2c3",
+   "assets/portraits/cast230e.webp": "b38f0a1aa001d1531535965443bb509455685daa",
+   "assets/portraits/cast234a.webp": "e97defdae0b56625527e5a61792a636e12e4787b",
+   "assets/portraits/cast234b.webp": "7e8018a80fd7249d1496f36817adaa101674eaa3",
+   "assets/portraits/cast234c.webp": "ccc3f3ae120195fdf6e8fc46b08aecb5f46532f5",
+   "assets/portraits/cast234d.webp": "244c4c1f55d76a3aa9497ce4a4c194445f230c3f",
+   "assets/portraits/cast234e.webp": "3219f7ab18598037bedd0dfc88a2d261ac0703fa",
+   "assets/portraits/cast237a.webp": "197f454381b75a048257dac2f2d8af478a62b9e2",
+   "assets/portraits/cast237b.webp": "9ecbcc795a1dc88934d92614ba2d04fd858f8a4e",
+   "assets/portraits/cast237c.webp": "014b961d103442ffad1fb8a2ac0a6b85104a7bdc",
+   "assets/portraits/cast237d.webp": "3ba20fc47bcd333f814c23be9488d779d23d618a",
+   "assets/portraits/cast237e.webp": "ee3fb78caed4bf4ff439a883c3c8464078ae1d3a",
+   "assets/portraits/cast238a.webp": "39af6d1d48b49fc24cff3f26ca36098b68713661",
+   "assets/portraits/cast238b.webp": "32ec2ff8244397a1a0ca55756323bbd8b2db3f68",
+   "assets/portraits/cast238c.webp": "f904848cb4a8f9ec255ee2c8e09e515a3cb3d3eb",
+   "assets/portraits/cast238d.webp": "c2db2cc72d3d58f370eccb022143c4f731149f92",
+   "assets/portraits/cast238e.webp": "db83f9c7db317d02536bf5055ae48990c0c3b477",
+   "assets/portraits/cast241a.webp": "688f93e258fa18dca36c88e547fed723cac5940c",
+   "assets/portraits/cast241b.webp": "95b866d6219ed0beb9b2b06606d2d7231703bdef",
+   "assets/portraits/cast241c.webp": "cae60623a48bc643aca95f432ce9232164ab820f",
+   "assets/portraits/cast241d.webp": "6922eb3e69cba279faaaa1ed2671e37a66018b31",
+   "assets/portraits/cast241e.webp": "30d987bdd5cffc4be592859f8833a39bd7ec7902",
+   "assets/portraits/cast242a.webp": "0cc06172cacbce4931fe55e5ade7b99a9d6ccefc",
+   "assets/portraits/cast242b.webp": "69df71c2756adc2b048f61e47ebb74343038ef01",
+   "assets/portraits/cast242c.webp": "895be3a85f30345da02f5171e7a70cf97e5b6670",
+   "assets/portraits/cast242d.webp": "dfb090c854add935f833c8fa5d745901c94ad60a",
+   "assets/portraits/cast242e.webp": "f0052fa91f6d1f82ec200ac3e00ef0357a0d0f17",
+   "assets/portraits/cast243a.webp": "1e9f442fe2500d237d97e52207bf36a197a2b01d",
+   "assets/portraits/cast243b.webp": "e38661ea99037d4b344a8ad4a9f757340fc18b18",
+   "assets/portraits/cast243c.webp": "122834350c2103a739d036eb1714f21fab6fde4a",
+   "assets/portraits/cast243d.webp": "dd66cc4bdc73a4d3bb4c081dd7579a0483110dc7",
+   "assets/portraits/cast243e.webp": "8b25820919498ec031568ce3b5ff6550b63b1530",
+   "assets/portraits/cast251a.webp": "3a478de2d16d8415cbf33d044bcbc2a3a026ef11",
+   "assets/portraits/cast251b.webp": "50d89b15289f2b2dc2189c97072b8b3dcb216d24",
+   "assets/portraits/cast251c.webp": "7ab83ef14a04694a3fef3b36f4eebe50f72a6479",
+   "assets/portraits/cast251d.webp": "1271006c6ccafddb4cf5034be289c1611b4667e5",
+   "assets/portraits/cast251e.webp": "389718bae546469e1ffa44ac1190018bece238fc",
+   "assets/portraits/cast253a.webp": "f142f619cfa8b8b767949f376b2e35bce83bc5c1",
+   "assets/portraits/cast253b.webp": "e367ae943c43d4985b54a2fe238b08b869664097",
+   "assets/portraits/cast253c.webp": "a642ae16410d3f62ece7b735595b24eb3bbd5c83",
+   "assets/portraits/cast253d.webp": "7d510e927fafee474e4412c1e62c13d188130e85",
+   "assets/portraits/cast253e.webp": "8a460bb617490e20054a518f4a138ec56906f1a1",
+   "assets/portraits/cast255a.webp": "1176855b2209dac7b6dceb0f2532c837e990368f",
+   "assets/portraits/cast255b.webp": "59dd2bcd2598f8e1627f27e00e6a752c9acce082",
+   "assets/portraits/cast255c.webp": "f9e16ec75b83d70eef7f605daf730f0684aa1a31",
+   "assets/portraits/cast255d.webp": "462768ae304735d8616a1318ad26d2f8f7f9edf8",
+   "assets/portraits/cast255e.webp": "cb40e5b42780e5b907cf3de2cf9c97b1c9d2e9cb",
+   "assets/portraits/cast256a.webp": "dfbdcb3f11ec0e42e4f010742298d2613ee84d28",
+   "assets/portraits/cast256b.webp": "df421f3b3e291e2e2af854db614523c8949e1653",
+   "assets/portraits/cast256c.webp": "57c93750ea5ebf877603f23e4815925ed4e6d6e1",
+   "assets/portraits/cast256d.webp": "73d69acf2b947a9c670572d284ff326eaff3d863",
+   "assets/portraits/cast256e.webp": "14e87f30648899f8dcef0355e0b9a0df43bae84f",
+   "assets/portraits/cast257a.webp": "535d099ee30c0e9626d38e9bcb652d8b8b72542f",
+   "assets/portraits/cast257b.webp": "cc831ccefbd0a1795771c5c1380b9a029613f58d",
+   "assets/portraits/cast257c.webp": "aa070dd9139eeec3cf25ecbf0b14c077c362e389",
+   "assets/portraits/cast257d.webp": "1192185d67388cceeb4a5a539ca0952a10751967",
+   "assets/portraits/cast257e.webp": "224c773f07f8247a389839bb5605dcb822fb6aed",
+   "assets/portraits/cast259a.webp": "6790ca71e576bdb475880c11a9c38de3915d6da7",
+   "assets/portraits/cast259b.webp": "6c16ee161debb5a12e180aea9facbc09786ef402",
+   "assets/portraits/cast259c.webp": "53a62e5207a8628ba5ddd9804894bad3819224e9",
+   "assets/portraits/cast259d.webp": "2e9e6ded6c528e617b21caf9a0029de31fe8f86f",
+   "assets/portraits/cast259e.webp": "ff69e2a65bdbb142d4ebcf340dd6bf01e0b26821",
+   "assets/portraits/cast261a.webp": "9feb361745595babfd18e04ca7e1cd9c1ec486ab",
+   "assets/portraits/cast261b.webp": "cc6881e4c0604f4acc37a413e9c6c216756c6cbf",
+   "assets/portraits/cast261c.webp": "ef7b7bdfe745ea5c3cf36935a48078d22f37776a",
+   "assets/portraits/cast261d.webp": "7e4ea37ff147145c9a2241a62036f0991efeb768",
+   "assets/portraits/cast261e.webp": "fdd601c9b2d7183c589dfeb6f525de0e55858a41",
+   "assets/portraits/cast262a.webp": "1a42b8ada628b6c34ffef65b09bb099ee4c51843",
+   "assets/portraits/cast262b.webp": "cfba5fec7c9586563f6a73c475e99169e53ddf45",
+   "assets/portraits/cast262c.webp": "9ae6aa60e974da8abe0f7ec865e0007240672c1e",
+   "assets/portraits/cast262d.webp": "a7d2d2ffa385b2cdffa3e015280450315c6a6aa9",
+   "assets/portraits/cast262e.webp": "76a1015394fff4b2adf8513e0219b5240757c1ec",
+   "assets/portraits/cast263a.webp": "26c0b1b67ffb478ab184fe9faadd275d94a25cc4",
+   "assets/portraits/cast263b.webp": "5a917375b6aed07356746f306134f4961507a38d",
+   "assets/portraits/cast263c.webp": "b5953e01873db4875a5caf8f948ce802b4663e18",
+   "assets/portraits/cast263d.webp": "8a1f6f21358a707fa35f234c5df5844fcdfe296f",
+   "assets/portraits/cast263e.webp": "68ce26f818f01ae47fd9ca5b1884c4f43187833d",
+   "assets/portraits/cast265a.webp": "1c41beffb812b209642accf1c5163e57330322f8",
+   "assets/portraits/cast265b.webp": "da9ee110252561b10fd3f1e8772e3fb0df001119",
+   "assets/portraits/cast265c.webp": "2c2235bc2c06d1c202705ebc643c661668814996",
+   "assets/portraits/cast265d.webp": "93251665a5c34b3ddd4d7643a68d4116dd9f0532",
+   "assets/portraits/cast265e.webp": "0c9f6ca8fccb75e0e09d65a7a4e33449786968d8",
+   "assets/portraits/cast267a.webp": "cec2dfdce8577cbc07a529cb2b92d2e37b78583e",
+   "assets/portraits/cast267b.webp": "3747645f006ce6ed8c5abda0396de6cf9d29d82e",
+   "assets/portraits/cast267c.webp": "017e3edaabb161e7800ada5a2ef237b789404985",
+   "assets/portraits/cast267d.webp": "0368d5fa9b96f8ce02db977a17b3a3754523e2c3",
+   "assets/portraits/cast267e.webp": "5b36f9c39f0a9e72ce46a17afc0f806d102b3b8b",
+   "assets/portraits/cast269a.webp": "b718cc285a5fb2b9dddfe423874ddf64801aaeb5",
+   "assets/portraits/cast269b.webp": "436af142cc3761dbd2db0f413b8048ebce754ee8",
+   "assets/portraits/cast269c.webp": "60bac90beb83a732d1fa1d0414f73a7027ead086",
+   "assets/portraits/cast269d.webp": "e40420a278352b3f3695bfc010249ed8e91025e5",
+   "assets/portraits/cast269e.webp": "ceaccca58be33c5bf916824aa5a02f4094d2f2e1",
+   "assets/portraits/cast272a.webp": "6a72c454beb51cb7e4824fcb30152441d79a944f",
+   "assets/portraits/cast272b.webp": "2e2a7bdc6c2fcac5501f5d5e4bd3dd9408d9ecba",
+   "assets/portraits/cast272c.webp": "632d14c49e3ec1b932b3dd8345d4d7f747b92f36",
+   "assets/portraits/cast272d.webp": "57fe191423c94a85bbadcaf0cbd46ec4f83029de",
+   "assets/portraits/cast272e.webp": "d106e03ed449a854aeaeeafea1fa880f3680f961",
+   "assets/portraits/cast275a.webp": "039356ce21106263c9e5a07489dca4529102581d",
+   "assets/portraits/cast275b.webp": "898f1bb09a8accb8a08d3600c35ac2b956d80921",
+   "assets/portraits/cast275c.webp": "b6cf77e06f4cb9e8f28f5af0dfc0a859a256f3a8",
+   "assets/portraits/cast275d.webp": "1aff62075aa829e879a8b9c8941ddb38415cd479",
+   "assets/portraits/cast275e.webp": "530053bf781708b5c6703e1cc31e7324762cd2bc",
+   "assets/portraits/cast277a.webp": "45600a381212b9bf79339aa82b2954efdf547ad5",
+   "assets/portraits/cast277b.webp": "975f1b8493b7e9cf8f8ca83820ed6badcd325f4f",
+   "assets/portraits/cast277c.webp": "341f1472441a24c859edbd161716aacfdc0570bf",
+   "assets/portraits/cast277d.webp": "143a9b58c389b77aebadb15d0c5987a047a69ca3",
+   "assets/portraits/cast277e.webp": "69691f98dd1ed1dc989c53f61852d864038e4e32",
+   "assets/portraits/cast278a.webp": "ebedda04be4bbc018c25465dd8766968f446fa25",
+   "assets/portraits/cast278b.webp": "7dee4b6e6a6d1351b9c0ed3822b8e47f0da331c6",
+   "assets/portraits/cast278c.webp": "7ab1698fc44a3aba19e0a127e9d97cc357fd1c64",
+   "assets/portraits/cast278d.webp": "24bd07a9792e491a9e8a8f6e618ea92aef147fe8",
+   "assets/portraits/cast278e.webp": "b51eff32543cc94e8b19ff693ebb10763c6b4153",
+   "assets/portraits/cast280a.webp": "a8a478d336aae2e15ac4a12aa11c4293e2433db4",
+   "assets/portraits/cast280b.webp": "74ade43a7866eaa8e5b799621125cc64c0c84f34",
+   "assets/portraits/cast280c.webp": "686e60bb190d5b55f2f8fdfc381a5cc06d67d5b6",
+   "assets/portraits/cast280d.webp": "36e5636238a356175917edcedfd7904b46c2c993",
+   "assets/portraits/cast280e.webp": "624641aa3851598c78481cbd2c879a3709400dee",
+   "assets/portraits/cast282a.webp": "ba013ebd9d6cddb5153f9f06efe5defbba10124a",
+   "assets/portraits/cast282b.webp": "b6493fdabf81d53ff833a385fecc1991da1057d6",
+   "assets/portraits/cast282c.webp": "cef8574d676f48de95da917704f73b40645b9b36",
+   "assets/portraits/cast282d.webp": "5346e19479349a691ac0b66e4f39215a0b8548e5",
+   "assets/portraits/cast282e.webp": "bf68ddd944d1aed64e99d939684405642bacb045",
+   "assets/portraits/cast285a.webp": "8c170bc0c6d14cfcc71ec811711a022fcc0a0424",
+   "assets/portraits/cast285b.webp": "cc55848e2c04b30441e11242efb06750f5774f1b",
+   "assets/portraits/cast285c.webp": "ce9baaed709ee277a8217ab5878e51882dc1859e",
+   "assets/portraits/cast285d.webp": "be66dc354c2429619fcbd59432da90150c96e50e",
+   "assets/portraits/cast285e.webp": "fcbf29e15379fa405d073f57d2a37dfbb43f25ff",
+   "assets/portraits/cast286a.webp": "f64f48baa55471ec226d0ef237d53ccd37a1d58c",
+   "assets/portraits/cast286b.webp": "a63de5a07c254307fd941d12ee38aeb787e35392",
+   "assets/portraits/cast286c.webp": "da6dfdb9f1e43063d7edf19ddb85b55c6e134a51",
+   "assets/portraits/cast286d.webp": "2b59f382c69b18f80f1bdc547c3fe043a0b21714",
+   "assets/portraits/cast286e.webp": "8ff87139181cfab001d1fcb50f7ef074218fc378",
+   "assets/portraits/cast292a.webp": "0afd461df42187491d8d2605698e1cd98cc6af28",
+   "assets/portraits/cast292b.webp": "bb571d0fdb7b0aabaf73c81a1c633889e80a6c4c",
+   "assets/portraits/cast292c.webp": "e719af853a859b89c71c55af689747f1af1e540b",
+   "assets/portraits/cast292d.webp": "839a44d90a9a86e0e981e99fdd0f77901b470b9d",
+   "assets/portraits/cast292e.webp": "5e34448e1c9773ae23adc7be3b5a1d8b3e911aa8",
+   "assets/portraits/cast295a.webp": "d87d0059da555f33d17073938bed04bf0800a424",
+   "assets/portraits/cast295b.webp": "c0401555adce6c394b9bfbecce323dc23af7d8a8",
+   "assets/portraits/cast295c.webp": "9ee06c9a8823d6b528ed1531603d819e09f6b12d",
+   "assets/portraits/cast295d.webp": "cd993a4e4b65b20cde3fd189965c00ddcf7563c9",
+   "assets/portraits/cast295e.webp": "5d3ed09b6ace7255824a4ec8dc9ee633b46b1969",
+   "assets/portraits/cast297a.webp": "87d45b9b566385d570f49cfb2c6bd4d9d33d836b",
+   "assets/portraits/cast297b.webp": "80fe0fd7fffc569dcf0c89c93aa1ac93fb2f70d1",
+   "assets/portraits/cast297c.webp": "5e366319eac6becc1ebcf6dc8ea53c627e3a37ef",
+   "assets/portraits/cast297d.webp": "859cdfb2917fc8ff1704df5a8fd7910e81b46eb8",
+   "assets/portraits/cast297e.webp": "ad1a0e2dff2d656f8835150528daee3d0d13cc0e",
+   "assets/portraits/cast299a.webp": "92ef7f4090f5f8120a4c119464b2a80de66a3540",
+   "assets/portraits/cast299b.webp": "dccad151dfdf5f7903e6035e40246651fa2a4ae3",
+   "assets/portraits/cast299c.webp": "8356f9b5a0da4fc2c06807789010caf357c61c95",
+   "assets/portraits/cast299d.webp": "5ac39da2844b4e8a2fa3dd8cf0a34f0af2e1e4b7",
+   "assets/portraits/cast299e.webp": "8794aed3481988b7b21cc9b89abe254c253603af",
+   "assets/portraits/cast300a.webp": "92bb06037d430270a166d10b21427eb473683f17",
+   "assets/portraits/cast300b.webp": "ef084a638ac9c6b1e12a2177ed1703ae25713018",
+   "assets/portraits/cast300c.webp": "7b6fbbb9b66ff50ff9c46221aacafbef070a0cfb",
+   "assets/portraits/cast300d.webp": "24cfa3cefd0f3e5fbc4c57c43ea9930951dcf433",
+   "assets/portraits/cast300e.webp": "8c407fbbf6b85bfb125b3683c7863ff2c043d89f",
+   "assets/portraits/index.js": "b5e5644bc160a566507ff4a023098c6ec392d836",
+   "assets/portraits/new09a.webp": "664c1880b5da143ad8f639a0c0a1dc13276e6cd9",
+   "assets/portraits/new09b.webp": "ee6bf9c9373879c2a7f3d96093400f42acdbfad6",
+   "assets/portraits/new09c.webp": "72ae026a6cf336e3e1c0a94f66e975a380627577",
+   "assets/portraits/new09d.webp": "a143ac45e56022d3effdd3505a406f8908d4ef61",
+   "assets/portraits/new09e.webp": "ece6c66f1d79607785526fb96734f9397bd99822",
+   "assets/portraits/new22a.webp": "c41174c250a16c92c51af86aa7ad3c87a1bacb4b",
+   "assets/portraits/new22b.webp": "5d583749166cba7679fdd87ef65e33fdf7be3b96",
+   "assets/portraits/new22c.webp": "932d0d900096c2762622c558e424043937b73452",
+   "assets/portraits/new22d.webp": "9a9ec8d11dd4715ca12898c3f23ec1c1caeda543",
+   "assets/portraits/new22e.webp": "10a23865353dfd979f0fe1cd85595f785eaf1da7",
+   "assets/portraits/new23a.webp": "d3caa90621c5d8ac413ac07e47701d433cee32f1",
+   "assets/portraits/new23b.webp": "ab9b3f1f8d0f6d827ed744c3c91483df3286c11a",
+   "assets/portraits/new23c.webp": "9aefe7ab09e45331c4bf6dd634a175258648af12",
+   "assets/portraits/new23d.webp": "956abfc6d93014793b2396eb1c87bf4fa3459b37",
+   "assets/portraits/new23e.webp": "44afc21da1afb677396bf4c77fb7c394f0317faf",
+   "assets/portraits/unique05a.webp": "3e6f4a483393bed831b10ba255db5568eaca9bbf",
+   "assets/portraits/unique05b.webp": "9383884d2dce9585205196f97ed9a53a6ce1d80f",
+   "assets/portraits/unique05c.webp": "1e7535b85b5e27aebe2be1081703c39b3f0aff23",
+   "assets/portraits/unique05d.webp": "b3adf116abb24ea2901aff75cad5ea3e77d7a850",
+   "assets/portraits/unique05e.webp": "6edf3da10dbbba689091e736fe10c782e9db5e95",
+   "assets/portraits_wip/p0000.webp": "d98b80986dcf72252c2148077efe4d82235d82ec",
+   "assets/portraits_wip/p0004.webp": "2f0fc99177e7159669a83e87b89323b8cede9305",
+   "assets/portraits_wip/p0011.webp": "019fc42b07e93d0bbe2b9e7f0be59d11b75e67bc",
+   "assets/portraits_wip/p0015.webp": "119a9ed3954d86053a5f2b218ae7de31d1c9b1f2",
+   "assets/portraits_wip/p0022.webp": "28459e57b189637eef108d1c143965fba2157ee3",
+   "assets/portraits_wip/p0026.webp": "da57fe3953b855bf8ae8f205ec4b5c99adf24e88",
+   "assets/portraits_wip/p0103.webp": "bb0366cb77338a43f5e5614f5989c9a5f1f50272",
+   "assets/portraits_wip/p0110.webp": "7b41efbffbcc3f9cb9aeaf3cfbf23a2965517843",
+   "assets/portraits_wip/p0114.webp": "73dab6cfe5f67a94ec1c274a100884a7900eb68d",
+   "assets/portraits_wip/p0121.webp": "57c5e1888ed022abf4edee67fb290fdea3359f61",
+   "assets/portraits_wip/p0125.webp": "5e382893451a995bf086109feacc0ca53d89edc8",
+   "assets/portraits_wip/p0202.webp": "33ea21197d4060d5924e5e78bce9b5be491fc17d",
+   "assets/portraits_wip/p0206.webp": "329651f853084ea98beab07b393da0eb12251d15",
+   "assets/portraits_wip/p0213.webp": "64dc5419a607865235ae042b85ab50660bc40a44",
+   "assets/portraits_wip/p0220.webp": "05e771ef685912f7f044ffea04fa8eda897906a4",
+   "assets/portraits_wip/p0224.webp": "f9a86cd5adaaa1db38eb32b78dd0cd526abdafa6",
+   "assets/portraits_wip/p0301.webp": "e63b22d64f4ecfacc36770e86b02177ab71cb112",
+   "assets/portraits_wip/p0305.webp": "b99164e9628ba701d65a00c42755c2075cfcf30b",
+   "assets/scenes/archives.webp": "746c89f433764f64da7700f3940421d89e10ecd5",
+   "assets/scenes/campaign-hq.webp": "683ff118514ff70cb254cd8f2063eda9cb771658",
+   "assets/scenes/candidate-provenance.json": "bde89a72124613afb9cc780088aef23dfe4499fe",
+   "assets/scenes/citizen-office.webp": "456547349bc436ca5bf6949f44cd1fdad3f27b1a",
+   "assets/scenes/drafting-room.webp": "c7618bb156940fcd19a8efa5149c2978ea5abf7d",
+   "assets/scenes/economic-office.webp": "b0c59e3b78f42c708c5f097a6b85c2073b284cf2",
+   "assets/scenes/governor-office.webp": "1ca75cd12a2809a47d92961a6c04280fc791904d",
+   "assets/scenes/index.js": "ac38d4b2ea5c4617c887b9226fc26f62f285f1af",
+   "assets/scenes/judicial-chamber.webp": "99d389111995211b6bfddcf73abf290de63fc741",
+   "assets/scenes/law-library.webp": "140f9178668fa8062c92dd62dda2d47cce289682",
+   "assets/scenes/legislative-chamber.webp": "2e3d23496cb73a91fa13420d8c11dfa72e5038e9",
+   "assets/scenes/legislative-office.webp": "f8c020605c3bbb5947031ed4956ee17a13647ad8",
+   "assets/scenes/national-atlas.webp": "508b2cc4ab95d3c0d1071648b2f179c8b6f517cd",
+   "assets/scenes/news-room.webp": "7cc048efd7b75dccbea8a40475286af5253fd79a",
+   "assets/scenes/power-grid.webp": "4de5e8ced36990190c4a844948c3f3eaabc20f83",
+   "assets/scenes/president-office.webp": "4cf6164455a7da4573096ba5ee841d8e2637981f",
+   "index.html": "49cfb0cab8a819d58d976678a2057614da10e646",
+   "src/alliance.js": "3c4adc4971b9654a463567d7990bdb42db58fd3e",
+   "src/almanac.js": "763fabd19f12e6ee7dafc32482d390f90494a96a",
+   "src/art.js": "b1a74a410ea00e73ad41ac9c23bafe37a5c7d72c",
+   "src/beliefs.js": "b3d3dc7213a7058d5fd11ac3ceec0e29a69ab691",
+   "src/calendar.js": "416bb9465cfe4e0ec451990dcf9869af04791e33",
+   "src/campaign.js": "1914759cf07b44ea0c91c3c36d03d40914e8b063",
+   "src/candidacy.js": "f9d57c49fb83e24650485469da8ae3f79288db04",
+   "src/career.js": "96c172b349e0102a7d99f8ae6784b07e3ef51f69",
+   "src/congress.js": "3c2c2c179b0a682f717f3c3e1fb072add7f4f6c5",
+   "src/contest.js": "459d6202dff8f4788f63405c1572161ff01e1d3b",
+   "src/courts.js": "2e19f68d305b2b7b4b7db8538081790a621913ae",
+   "src/crew.js": "eca9d4f46735f83c919de9d8cc9dfe82f9cff3c6",
+   "src/data.js": "db4c28b56981e7a92fb4ab91a41254f5410c72d1",
+   "src/drafting.js": "756bd28058de3fcc5f7ba7bdfdd7f8ac2575afe1",
+   "src/econ.js": "ec018b7df3e23173031a5bea6a4ecbf4914004ca",
+   "src/economy.js": "c4e044daad9fca9b8dff3d4251689163f02bc2cc",
+   "src/econui.js": "5b103f39185d508f8125b4e4f31e172adbef8fbf",
+   "src/encyc.js": "acc41202c9b0e1d660dfd528127f49caa0597af6",
+   "src/energy.js": "df0fc93d735df36458be575603b78c54843ab811",
+   "src/energyui.js": "2fa4942a6e4ef045dda61585cf26028a448b880d",
+   "src/exec.js": "0d06b8d6b97967abf8fb49b56b2c97ab5a7362d0",
+   "src/fiscal.js": "890a3d4506dbf695de9e83035cbcfcad138e1f35",
+   "src/foreign.js": "897d21c6583ce3abd409ecea245a46b7f37bdc65",
+   "src/govui.js": "3041fe476a3d6b0a6a8751a87f03ff430393c4d4",
+   "src/grassroots.js": "a7a7e9088b7f7f7789f46e9a9db5ce947bff1b2f",
+   "src/help.js": "204029a58721917b58ca4b4e4f3fc949434f4296",
+   "src/helpers.js": "97f92f8facc2e8d165f87e686f20e1eaf5f5d63f",
+   "src/hq.js": "9e1f748c57ad9c1a0d51495bc49b6bf6bdbfdc1b",
+   "src/institution.js": "2d458b32f0b452f48455e44fef08157de19dc549",
+   "src/interface.css": "f65ef715d855261446737f3fadee0da9b3acc3f4",
+   "src/justice.js": "9ca8a5be00f5148b11f0f88d2c105bdc6ff69db2",
+   "src/justui.js": "b3ed7444a8f666281de96fef126fbc6b7b129bfd",
+   "src/look.js": "bc5842bff9f895a316e81a799e75aae7770cd9d6",
+   "src/macro.js": "fa3b5778045018457eaab954005507e88a449be2",
+   "src/main.js": "9ea78c0bfae1a6a6c13239b32dc66b7b5ad6542d",
+   "src/mapdata.js": "b08900100b0cc5f09927e82935dc55605bf498a3",
+   "src/menu.js": "33217d602cd7161da0d04faa6fa4add5243cea81",
+   "src/mind.js": "79761deb2b2552e01ce8fa836bf937cd48b687eb",
+   "src/office.js": "172b6a6db26fa141eacd51d6a974acd56af08e76",
+   "src/pack.js": "9cee72f09c96c56036d06ebb91fa142cffd1cfde",
+   "src/paint.js": "51dcd4b9e908a251837d4e925ab2c212b2e0c8d3",
+   "src/parser.js": "7960b9f8c33d983ff23dd5c785fce6e88ca8b105",
+   "src/pface.js": "dc4101913f2903814d87f24d86245e7ffb42960d",
+   "src/policy.js": "50f7373367b24b591fb9949abc99554dd07872bc",
+   "src/politics.js": "7c727d55cfcd82d6661b06726e875edc5fc9a55c",
+   "src/polling.js": "2a14fdffcc67e0a3c1b9ab0b1c1fcfee78d13abb",
+   "src/pollwatch.js": "48955e8c69ac39af28e69c9805ef05276bc2bd3d",
+   "src/projects.js": "f51d5a0a742a8dd54f431eba366e6abaf733468c",
+   "src/save-browser.js": "5fe6643e4d9e4c18c823b8da0b060b42fb7467df",
+   "src/save-store.js": "ff3e23bb491b5fa65e717984e349c8a7f3b848cd",
+   "src/save-worker.js": "4e6845d64f09a79d2a66cd4cefa84ad7dea89b05",
+   "src/scenes.js": "cb7c49d2f12ac40089ff60602a1c6719f13a6d73",
+   "src/screens.js": "a2c810e636dc0dbc43be791cd8e140e9260571a7",
+   "src/sim.js": "9ec2128a1eef99717db2dde4555a76b91dbf98f9",
+   "src/stories.js": "e676974d37116e0f6dc8cd2a363e21a91817550d",
+   "src/story.js": "7cfd49fd75e3e80ea49a60e029ef890b3401a1e3",
+   "src/storyui.js": "9475285227cca26b94abeb35c17e08bbee0c5bfb",
+   "src/style.css": "161bbbda9d2e5977e0f8d1c6f9c1263c0f70f9bc",
+   "src/ui.js": "7c11b6a1cd12953b0366415e2a691ce23d357b58",
+   "src/ui2.css": "19d022e17d7e298019888a018f30776929c1de1c",
+   "src/ui3.css": "f54cef555395daca049c7f8ecf6376b1e2793490",
+   "src/ui4.css": "14f176d22eacd79e747a935a0da7e84533b35147",
+   "src/util.js": "1ab571ee5289b6b0925e89fa163ad366e49f2442",
+   "src/world.js": "2f581316a41dfb4b164e5aa4db8713ce707da408",
+   "tools/qa/art-director/prototypes/executive-l2.css": "2f2c64b77d876fe83cf6322efb190e71c7db080c",
+   "tools/qa/art-director/prototypes/executive.js": "422052582e583ac5d3438fdb16d599fe3c93e85e"
+  },
+  "productionUntouched": []
+ },
+ "fixtures": {
+  "rep": {
+   "what": "state representative with two bills in motion",
+   "role": "rep",
+   "model": {
+    "chamber": "SH",
+    "bills": 37,
+    "caucus": 1,
+    "division": true,
+    "meeting": false,
+    "office": 0
+   },
+   "productionControls": 41,
+   "productionHandlers": [
+    "CHV='SH';HM='party';render()",
+    "CHV='SS';HM='party';render()",
+    "CHV='USH';HM='party';render()",
+    "CHV='USS';HM='party';render()",
+    "G.foc=63;render()",
+    "G.foc=62;render()",
+    "tab='Draft';render()",
+    "openPro(42)",
+    "openPro(88)",
+    "openPro(3)",
+    "openPro(94)",
+    "openPro(69)",
+    "openPro(6)",
+    "openPro(84)",
+    "openPro(87)",
+    "openPro(25)",
+    "openPro(36)",
+    "openPro(30)",
+    "openPro(1)",
+    "openPro(68)",
+    "openPro(45)",
+    "openPro(18)",
+    "openPro(81)",
+    "openPro(39)",
+    "openPro(60)",
+    "openPro(29)",
+    "openPro(70)",
+    "openPro(0)",
+    "openPro(17)",
+    "openPro(4)",
+    "openPro(71)",
+    "openPro(2)",
+    "openPro(21)",
+    "openPro(43)",
+    "openPro(75)",
+    "openPro(80)",
+    "openPro(78)",
+    "openPro(57)",
+    "openPro(96)",
+    "openPro(47)",
+    "openPro(49)",
+    "openPro(11)",
+    "openPro(26)",
+    "openPro(61)",
+    "openPro(34)",
+    "openPro(9)",
+    "openPro(76)",
+    "openPro(46)",
+    "openPro(23)",
+    "openPro(14)",
+    "openPro(12)",
+    "openPro(53)",
+    "openPro(16)",
+    "openPro(58)",
+    "openPro(74)",
+    "openPro(89)",
+    "openPro(92)",
+    "openPro(27)",
+    "openPro(65)",
+    "openPro(37)",
+    "openPro(72)",
+    "openPro(50)",
+    "openPro(97)",
+    "openPro(86)",
+    "openPro(13)",
+    "openPro(5)",
+    "openPro(82)",
+    "openPro(55)",
+    "openPro(64)",
+    "openPro(20)",
+    "openPro(66)",
+    "openPro(63)",
+    "openPro(90)",
+    "openPro(93)",
+    "openPro(40)",
+    "openPro(59)",
+    "openPro(22)",
+    "openPro(38)",
+    "openPro(41)",
+    "openPro(33)",
+    "openPro(24)",
+    "openPro(35)",
+    "openPro(28)",
+    "openPro(77)",
+    "openPro(10)",
+    "openPro(7)",
+    "openPro(8)",
+    "openPro(79)",
+    "openPro(56)",
+    "openPro(51)",
+    "openPro(95)",
+    "openPro(91)",
+    "openPro(32)",
+    "openPro(83)",
+    "openPro(62)",
+    "openPro(73)",
+    "openPro(19)",
+    "openPro(52)",
+    "openPro(67)",
+    "openPro(98)",
+    "openPro(44)",
+    "openPro(15)",
+    "openPro(31)",
+    "openPro(85)",
+    "openPro(48)",
+    "openPro(54)",
+    "openPro(1568)",
+    "cauJoin(2)",
+    "focusBill(62)",
+    "discharge(63)",
+    "focusBill(63)",
+    "setAct('v1',1)",
+    "setAct('v1',0)",
+    "setAct('v17',1)",
+    "setAct('v17',0)",
+    "setAct('v24',1)",
+    "setAct('v24',0)",
+    "discharge(40)",
+    "setAct('v40',1)",
+    "setAct('v40',0)",
+    "setAct('v47',1)",
+    "setAct('v47',0)",
+    "setAct('v56',1)",
+    "setAct('v56',0)",
+    "discharge(64)",
+    "setAct('v64',1)",
+    "setAct('v64',0)",
+    "setAct('v65',1)",
+    "setAct('v65',0)"
+   ],
+   "productionA11y": {
+    "controls": 38,
+    "focusable": 141,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 15,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "productionSignature": {
+    "nodes": 1234,
+    "blocks": 4,
+    "columns": 1,
+    "heads": [
+     "State House",
+     "Make your record in the chamber",
+     "State House Party and wingTrust in youLikely vot",
+     "Leadership",
+     "Water Systems Bond Act",
+     "Caucuses ?",
+     "Your bills here",
+     "Committees",
+     "Recently resolved"
+    ],
+    "firstHeading": "State House",
+    "preview": "THE LEGISLATURE State House Click any seat to read that member’s dossier. State House ★ State Senate U.S. House U.S. Senate LEGISLATIVE AGENDA · Q3 2028 Make your record in the chamber Work the legislation you have introduced, or draft a ne",
+    "height": 3102,
+    "width": 1232
+   }
+  },
+  "chair": {
+   "what": "committee chair with a hearing to schedule",
+   "role": "chair",
+   "model": {
+    "chamber": "SH",
+    "bills": 37,
+    "caucus": 1,
+    "division": true,
+    "meeting": false,
+    "office": 0
+   },
+   "productionControls": 47,
+   "productionHandlers": [
+    "CHV='SH';HM='party';render()",
+    "CHV='SS';HM='party';render()",
+    "CHV='USH';HM='party';render()",
+    "CHV='USS';HM='party';render()",
+    "G.foc=52;render()",
+    "G.foc=51;render()",
+    "tab='Draft';render()",
+    "openPro(63)",
+    "openPro(97)",
+    "openPro(62)",
+    "openPro(87)",
+    "openPro(31)",
+    "openPro(81)",
+    "openPro(58)",
+    "openPro(95)",
+    "openPro(83)",
+    "openPro(5)",
+    "openPro(16)",
+    "openPro(85)",
+    "openPro(11)",
+    "openPro(88)",
+    "openPro(61)",
+    "openPro(37)",
+    "openPro(25)",
+    "openPro(71)",
+    "openPro(79)",
+    "openPro(0)",
+    "openPro(89)",
+    "openPro(22)",
+    "openPro(44)",
+    "openPro(52)",
+    "openPro(20)",
+    "openPro(34)",
+    "openPro(92)",
+    "openPro(27)",
+    "openPro(73)",
+    "openPro(68)",
+    "openPro(90)",
+    "openPro(78)",
+    "openPro(35)",
+    "openPro(53)",
+    "openPro(91)",
+    "openPro(26)",
+    "openPro(21)",
+    "openPro(40)",
+    "openPro(69)",
+    "openPro(51)",
+    "openPro(49)",
+    "openPro(17)",
+    "openPro(56)",
+    "openPro(36)",
+    "openPro(64)",
+    "openPro(67)",
+    "openPro(94)",
+    "openPro(66)",
+    "openPro(29)",
+    "openPro(23)",
+    "openPro(86)",
+    "openPro(50)",
+    "openPro(13)",
+    "openPro(28)",
+    "openPro(65)",
+    "openPro(47)",
+    "openPro(82)",
+    "openPro(55)",
+    "openPro(32)",
+    "openPro(42)",
+    "openPro(54)",
+    "openPro(19)",
+    "openPro(1)",
+    "openPro(18)",
+    "openPro(45)",
+    "openPro(38)",
+    "openPro(8)",
+    "openPro(14)",
+    "openPro(6)",
+    "openPro(46)",
+    "openPro(98)",
+    "openPro(10)",
+    "openPro(59)",
+    "openPro(70)",
+    "openPro(60)",
+    "openPro(93)",
+    "openPro(39)",
+    "openPro(57)",
+    "openPro(72)",
+    "openPro(41)",
+    "openPro(7)",
+    "openPro(4)",
+    "openPro(74)",
+    "openPro(80)",
+    "openPro(33)",
+    "openPro(48)",
+    "openPro(77)",
+    "openPro(2)",
+    "openPro(9)",
+    "openPro(30)",
+    "openPro(96)",
+    "openPro(15)",
+    "openPro(75)",
+    "openPro(76)",
+    "openPro(84)",
+    "openPro(24)",
+    "openPro(43)",
+    "openPro(12)",
+    "openPro(3)",
+    "openPro(1568)",
+    "cauJoin(2)",
+    "setAct('h51',1)",
+    "setAct('h51',0)",
+    "focusBill(51)",
+    "discharge(52)",
+    "focusBill(52)",
+    "setAct('h1',1)",
+    "setAct('h1',0)",
+    "setAct('v1',1)",
+    "setAct('v1',0)",
+    "setAct('v7',1)",
+    "setAct('v7',0)",
+    "setAct('v12',1)",
+    "setAct('v12',0)",
+    "setAct('v22',1)",
+    "setAct('v22',0)",
+    "discharge(35)",
+    "setAct('v35',1)",
+    "setAct('v35',0)",
+    "setAct('v40',1)",
+    "setAct('v40',0)",
+    "setAct('v46',1)",
+    "setAct('v46',0)",
+    "discharge(53)",
+    "setAct('v53',1)",
+    "setAct('v53',0)",
+    "setAct('v54',1)",
+    "setAct('v54',0)"
+   ],
+   "productionA11y": {
+    "controls": 44,
+    "focusable": 147,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 15,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "productionSignature": {
+    "nodes": 1170,
+    "blocks": 4,
+    "columns": 1,
+    "heads": [
+     "State House",
+     "Make your record in the chamber",
+     "State House Party and wingTrust in youLikely vot",
+     "Leadership",
+     "Water Systems Bond Act",
+     "Caucuses ?",
+     "Your bills here",
+     "Committees",
+     "Recently resolved"
+    ],
+    "firstHeading": "State House",
+    "preview": "THE LEGISLATURE State House Click any seat to read that member’s dossier. State House ★ State Senate U.S. House U.S. Senate LEGISLATIVE AGENDA · Q3 2028 Make your record in the chamber Work the legislation you have introduced, or draft a ne",
+    "height": 3099,
+    "width": 1232
+   }
+  },
+  "sen": {
+   "what": "state senator in the upper chamber",
+   "role": "sen",
+   "model": {
+    "chamber": "SS",
+    "bills": 38,
+    "caucus": 1,
+    "division": true,
+    "meeting": false,
+    "office": 3
+   },
+   "productionControls": 48,
+   "productionHandlers": [
+    "CHV='SH';HM='party';render()",
+    "CHV='SS';HM='party';render()",
+    "CHV='USH';HM='party';render()",
+    "CHV='USS';HM='party';render()",
+    "G.foc=59;render()",
+    "G.foc=58;render()",
+    "tab='Draft';render()",
+    "openPro(1565)",
+    "openPro(1545)",
+    "openPro(1549)",
+    "openPro(1553)",
+    "openPro(1563)",
+    "openPro(1557)",
+    "openPro(1564)",
+    "openPro(0)",
+    "openPro(1561)",
+    "openPro(1539)",
+    "openPro(1555)",
+    "openPro(1556)",
+    "openPro(1546)",
+    "openPro(1562)",
+    "openPro(1560)",
+    "openPro(1554)",
+    "openPro(1567)",
+    "openPro(1540)",
+    "openPro(1542)",
+    "openPro(1541)",
+    "openPro(1537)",
+    "openPro(1548)",
+    "openPro(1558)",
+    "openPro(1566)",
+    "openPro(1544)",
+    "openPro(1536)",
+    "openPro(1535)",
+    "openPro(1551)",
+    "openPro(1552)",
+    "openPro(1550)",
+    "openPro(1547)",
+    "openPro(1543)",
+    "openPro(1538)",
+    "openPro(1568)",
+    "cauJoin(2)",
+    "focusBill(58)",
+    "discharge(59)",
+    "focusBill(59)",
+    "setAct('v2',1)",
+    "setAct('v2',0)",
+    "setAct('v8',1)",
+    "setAct('v8',0)",
+    "discharge(12)",
+    "setAct('v12',1)",
+    "setAct('v12',0)",
+    "setAct('v13',1)",
+    "setAct('v13',0)",
+    "setAct('v19',1)",
+    "setAct('v19',0)",
+    "setAct('v20',1)",
+    "setAct('v20',0)",
+    "discharge(31)",
+    "setAct('v31',1)",
+    "setAct('v31',0)",
+    "setAct('v39',1)",
+    "setAct('v39',0)",
+    "setAct('v50',1)",
+    "setAct('v50',0)",
+    "discharge(60)",
+    "setAct('v60',1)",
+    "setAct('v60',0)",
+    "setAct('v61',1)",
+    "setAct('v61',0)"
+   ],
+   "productionA11y": {
+    "controls": 45,
+    "focusable": 82,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 18,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "productionSignature": {
+    "nodes": 935,
+    "blocks": 4,
+    "columns": 1,
+    "heads": [
+     "State Senate",
+     "Make your record in the chamber",
+     "State Senate Party and wingTrust in youLikely vo",
+     "Leadership",
+     "Water Systems Bond Act",
+     "Caucuses ?",
+     "Your bills here",
+     "Committees",
+     "Recently resolved"
+    ],
+    "firstHeading": "State Senate",
+    "preview": "CONGRESS State Senate Click any seat to read that member’s dossier. State House State Senate ★ U.S. House U.S. Senate LEGISLATIVE AGENDA · Q3 2028 Make your record in the chamber Work the legislation you have introduced, or draft a new prop",
+    "height": 3102,
+    "width": 1232
+   }
+  },
+  "ush": {
+   "what": "member of the U.S. House",
+   "role": "ush",
+   "model": {
+    "chamber": "USH",
+    "bills": 37,
+    "caucus": 1,
+    "division": true,
+    "meeting": false,
+    "office": 4
+   },
+   "productionControls": 50,
+   "productionHandlers": [
+    "CHV='SH';HM='party';render()",
+    "CHV='SS';HM='party';render()",
+    "CHV='USH';HM='party';render()",
+    "CHV='USS';HM='party';render()",
+    "G.foc=62;render()",
+    "G.foc=61;render()",
+    "tab='Draft';render()",
+    "openPro(1061)",
+    "openPro(1086)",
+    "openPro(1129)",
+    "openPro(1164)",
+    "openPro(1226)",
+    "openPro(1230)",
+    "openPro(1238)",
+    "openPro(1338)",
+    "openPro(1502)",
+    "openPro(1526)",
+    "openPro(1259)",
+    "openPro(1046)",
+    "openPro(1234)",
+    "openPro(1404)",
+    "openPro(1224)",
+    "openPro(1309)",
+    "openPro(1020)",
+    "openPro(1222)",
+    "openPro(1342)",
+    "openPro(1047)",
+    "openPro(1305)",
+    "openPro(1085)",
+    "openPro(1040)",
+    "openPro(1328)",
+    "openPro(1225)",
+    "openPro(1211)",
+    "openPro(1169)",
+    "openPro(1161)",
+    "openPro(1009)",
+    "openPro(1059)",
+    "openPro(1134)",
+    "openPro(1303)",
+    "openPro(1493)",
+    "openPro(1060)",
+    "openPro(1497)",
+    "openPro(1058)",
+    "openPro(1051)",
+    "openPro(1237)",
+    "openPro(1067)",
+    "openPro(1055)",
+    "openPro(1335)",
+    "openPro(1042)",
+    "openPro(1232)",
+    "openPro(1038)",
+    "openPro(1174)",
+    "openPro(1291)",
+    "openPro(1113)",
+    "openPro(1433)",
+    "openPro(1054)",
+    "openPro(1136)",
+    "openPro(1356)",
+    "openPro(1427)",
+    "openPro(1471)",
+    "openPro(1167)",
+    "openPro(1048)",
+    "openPro(1485)",
+    "openPro(1330)",
+    "openPro(1514)",
+    "openPro(1340)",
+    "openPro(1499)",
+    "openPro(1260)",
+    "openPro(1183)",
+    "openPro(1142)",
+    "openPro(1016)",
+    "openPro(1477)",
+    "openPro(1527)",
+    "openPro(1453)",
+    "openPro(1168)",
+    "openPro(1498)",
+    "openPro(1173)",
+    "openPro(1245)",
+    "openPro(1375)",
+    "openPro(1033)",
+    "openPro(1031)",
+    "openPro(1509)",
+    "openPro(1172)",
+    "openPro(1308)",
+    "openPro(1359)",
+    "openPro(1331)",
+    "openPro(1233)",
+    "openPro(1070)",
+    "openPro(1300)",
+    "openPro(1018)",
+    "openPro(1327)",
+    "openPro(1454)",
+    "openPro(1421)",
+    "openPro(1507)",
+    "openPro(1108)",
+    "openPro(1350)",
+    "openPro(1034)",
+    "openPro(1044)",
+    "openPro(1065)",
+    "openPro(1532)",
+    "openPro(1088)",
+    "openPro(1235)",
+    "openPro(1077)",
+    "openPro(1041)",
+    "openPro(1354)",
+    "openPro(1151)",
+    "openPro(1227)",
+    "openPro(1194)",
+    "openPro(1064)",
+    "openPro(1083)",
+    "openPro(1017)",
+    "openPro(1057)",
+    "openPro(1053)",
+    "openPro(1395)",
+    "openPro(1257)",
+    "openPro(1370)",
+    "openPro(1463)",
+    "openPro(1100)",
+    "openPro(1141)",
+    "openPro(1479)",
+    "openPro(1500)",
+    "openPro(1050)",
+    "openPro(1032)",
+    "openPro(1117)",
+    "openPro(1282)",
+    "openPro(1400)",
+    "openPro(1506)",
+    "openPro(1512)",
+    "openPro(1196)",
+    "openPro(1411)",
+    "openPro(1069)",
+    "openPro(1135)",
+    "openPro(1302)",
+    "openPro(1262)",
+    "openPro(1332)",
+    "openPro(1138)",
+    "openPro(1272)",
+    "openPro(1109)",
+    "openPro(1333)",
+    "openPro(1066)",
+    "openPro(1301)",
+    "openPro(1408)",
+    "openPro(1409)",
+    "openPro(1315)",
+    "openPro(1110)",
+    "openPro(1068)",
+    "openPro(1122)",
+    "openPro(1450)",
+    "openPro(1378)",
+    "openPro(1073)",
+    "openPro(1372)",
+    "openPro(1293)",
+    "openPro(1078)",
+    "openPro(1170)",
+    "openPro(1165)",
+    "openPro(1062)",
+    "openPro(1080)",
+    "openPro(1188)",
+    "openPro(1119)",
+    "openPro(0)",
+    "openPro(1337)",
+    "openPro(1035)",
+    "openPro(1311)",
+    "openPro(1243)",
+    "openPro(1220)",
+    "openPro(1075)",
+    "openPro(1126)",
+    "openPro(1391)",
+    "openPro(1460)",
+    "openPro(1329)",
+    "openPro(1045)",
+    "openPro(1104)",
+    "openPro(1430)",
+    "openPro(1461)",
+    "openPro(1112)",
+    "openPro(1529)",
+    "openPro(1244)",
+    "openPro(1200)",
+    "openPro(1221)",
+    "openPro(1076)",
+    "openPro(1252)",
+    "openPro(1056)",
+    "openPro(1246)",
+    "openPro(1468)",
+    "openPro(1437)",
+    "openPro(1094)",
+    "openPro(1440)",
+    "openPro(1128)",
+    "openPro(1326)",
+    "openPro(1248)",
+    "openPro(1074)",
+    "openPro(1258)",
+    "openPro(1223)",
+    "openPro(1071)",
+    "openPro(1406)",
+    "openPro(1464)",
+    "openPro(1125)",
+    "openPro(1465)",
+    "openPro(1039)",
+    "openPro(1325)",
+    "openPro(1441)",
+    "openPro(1510)",
+    "openPro(1392)",
+    "openPro(1448)",
+    "openPro(1154)",
+    "openPro(1511)",
+    "openPro(1490)",
+    "openPro(1079)",
+    "openPro(1486)",
+    "openPro(1160)",
+    "openPro(1324)",
+    "openPro(1466)",
+    "openPro(1043)",
+    "openPro(1217)",
+    "openPro(1236)",
+    "openPro(1383)",
+    "openPro(1306)",
+    "openPro(1373)",
+    "openPro(1525)",
+    "openPro(1344)",
+    "openPro(1212)",
+    "openPro(1124)",
+    "openPro(1447)",
+    "openPro(1412)",
+    "openPro(1515)",
+    "openPro(1001)",
+    "openPro(1456)",
+    "openPro(1089)",
+    "openPro(1424)",
+    "openPro(1267)",
+    "openPro(1503)",
+    "openPro(1343)",
+    "openPro(1121)",
+    "openPro(1413)",
+    "openPro(1459)",
+    "openPro(1508)",
+    "openPro(1144)",
+    "openPro(1181)",
+    "openPro(1072)",
+    "openPro(1247)",
+    "openPro(1256)",
+    "openPro(1182)",
+    "openPro(1426)",
+    "openPro(1292)",
+    "openPro(1145)",
+    "openPro(1455)",
+    "openPro(1377)",
+    "openPro(1103)",
+    "openPro(1118)",
+    "openPro(1334)",
+    "openPro(1197)",
+    "openPro(1467)",
+    "openPro(1407)",
+    "openPro(1402)",
+    "openPro(1418)",
+    "openPro(1063)",
+    "openPro(1030)",
+    "openPro(1249)",
+    "openPro(1090)",
+    "openPro(1177)",
+    "openPro(1353)",
+    "openPro(1513)",
+    "openPro(1410)",
+    "openPro(1380)",
+    "openPro(1216)",
+    "openPro(1286)",
+    "openPro(1355)",
+    "openPro(1096)",
+    "openPro(1052)",
+    "openPro(1205)",
+    "openPro(1106)",
+    "openPro(1002)",
+    "openPro(1349)",
+    "openPro(1241)",
+    "openPro(1285)",
+    "openPro(1369)",
+    "openPro(1451)",
+    "openPro(1457)",
+    "openPro(1004)",
+    "openPro(1095)",
+    "openPro(1523)",
+    "openPro(1481)",
+    "openPro(1202)",
+    "openPro(1390)",
+    "openPro(1273)",
+    "openPro(1417)",
+    "openPro(1494)",
+    "openPro(1374)",
+    "openPro(1310)",
+    "openPro(1163)",
+    "openPro(1321)",
+    "openPro(1037)",
+    "openPro(1185)",
+    "openPro(1322)",
+    "openPro(1339)",
+    "openPro(1449)",
+    "openPro(1156)",
+    "openPro(1368)",
+    "openPro(1297)",
+    "openPro(1480)",
+    "openPro(1296)",
+    "openPro(1439)",
+    "openPro(1524)",
+    "openPro(1320)",
+    "openPro(1274)",
+    "openPro(1150)",
+    "openPro(1179)",
+    "openPro(1013)",
+    "openPro(1394)",
+    "openPro(1155)",
+    "openPro(1405)",
+    "openPro(1360)",
+    "openPro(1436)",
+    "openPro(1162)",
+    "openPro(1484)",
+    "openPro(1414)",
+    "openPro(1348)",
+    "openPro(1015)",
+    "openPro(1434)",
+    "openPro(1208)",
+    "openPro(1379)",
+    "openPro(1376)",
+    "openPro(1105)",
+    "openPro(1403)",
+    "openPro(1195)",
+    "openPro(1115)",
+    "openPro(1268)",
+    "openPro(1307)",
+    "openPro(1184)",
+    "openPro(1316)",
+    "openPro(1131)",
+    "openPro(1336)",
+    "openPro(1475)",
+    "openPro(1399)",
+    "openPro(1036)",
+    "openPro(1487)",
+    "openPro(1495)",
+    "openPro(1143)",
+    "openPro(1250)",
+    "openPro(1278)",
+    "openPro(1006)",
+    "openPro(1387)",
+    "openPro(1159)",
+    "openPro(1347)",
+    "openPro(1319)",
+    "openPro(1518)",
+    "openPro(1469)",
+    "openPro(1014)",
+    "openPro(1352)",
+    "openPro(1253)",
+    "openPro(1097)",
+    "openPro(1024)",
+    "openPro(1116)",
+    "openPro(1027)",
+    "openPro(1166)",
+    "openPro(1178)",
+    "openPro(1522)",
+    "openPro(1127)",
+    "openPro(1462)",
+    "openPro(1473)",
+    "openPro(1323)",
+    "openPro(1385)",
+    "openPro(1180)",
+    "openPro(1111)",
+    "openPro(1401)",
+    "openPro(1261)",
+    "openPro(1371)",
+    "openPro(1478)",
+    "openPro(1093)",
+    "openPro(1472)",
+    "openPro(1084)",
+    "openPro(1171)",
+    "openPro(1146)",
+    "openPro(1087)",
+    "openPro(1266)",
+    "openPro(1277)",
+    "openPro(1276)",
+    "openPro(1393)",
+    "openPro(1341)",
+    "openPro(1190)",
+    "openPro(1528)",
+    "openPro(1435)",
+    "openPro(1438)",
+    "openPro(1476)",
+    "openPro(1275)",
+    "openPro(1203)",
+    "openPro(1114)",
+    "openPro(1314)",
+    "openPro(1242)",
+    "openPro(1446)",
+    "openPro(1363)",
+    "openPro(1209)",
+    "openPro(1139)",
+    "openPro(1422)",
+    "openPro(1130)",
+    "openPro(1470)",
+    "openPro(1519)",
+    "openPro(1290)",
+    "openPro(1120)",
+    "openPro(1452)",
+    "openPro(1287)",
+    "openPro(1137)",
+    "openPro(1005)",
+    "openPro(1265)",
+    "openPro(1231)",
+    "openPro(1012)",
+    "openPro(1398)",
+    "openPro(1351)",
+    "openPro(1021)",
+    "openPro(1271)",
+    "openPro(1358)",
+    "openPro(1210)",
+    "openPro(1386)",
+    "openPro(1425)",
+    "openPro(1384)",
+    "openPro(1003)",
+    "openPro(1367)",
+    "openPro(1201)",
+    "openPro(1281)",
+    "openPro(1445)",
+    "openPro(1191)",
+    "openPro(1304)",
+    "openPro(1444)",
+    "openPro(1204)",
+    "openPro(1025)",
+    "openPro(1251)",
+    "openPro(1107)",
+    "openPro(1496)",
+    "openPro(1147)",
+    "openPro(1140)",
+    "openPro(1049)",
+    "openPro(1213)",
+    "openPro(1501)",
+    "openPro(1019)",
+    "openPro(1026)",
+    "openPro(1357)",
+    "openPro(1123)",
+    "openPro(1000)",
+    "openPro(1189)",
+    "openPro(1423)",
+    "openPro(1458)",
+    "openPro(1474)",
+    "openPro(1569)",
+    "cauJoin(2)",
+    "focusBill(61)",
+    "discharge(62)",
+    "focusBill(62)",
+    "setAct('v3',1)",
+    "setAct('v3',0)",
+    "setAct('v4',1)",
+    "setAct('v4',0)",
+    "setAct('v11',1)",
+    "setAct('v11',0)",
+    "setAct('v23',1)",
+    "setAct('v23',0)",
+    "discharge(40)",
+    "setAct('v40',1)",
+    "setAct('v40',0)",
+    "discharge(45)",
+    "setAct('v45',1)",
+    "setAct('v45',0)",
+    "setAct('v50',1)",
+    "setAct('v50',0)",
+    "setAct('v53',1)",
+    "setAct('v53',0)",
+    "setAct('v57',1)",
+    "setAct('v57',0)",
+    "setAct('v59',1)",
+    "setAct('v59',0)",
+    "discharge(63)",
+    "setAct('v63',1)",
+    "setAct('v63',0)",
+    "setAct('v64',1)",
+    "setAct('v64',0)"
+   ],
+   "productionA11y": {
+    "controls": 47,
+    "focusable": 486,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 18,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "productionSignature": {
+    "nodes": 3303,
+    "blocks": 4,
+    "columns": 1,
+    "heads": [
+     "U.S. House",
+     "Make your record in the chamber",
+     "U.S. House Party and wingTrust in youLikely vote",
+     "Leadership",
+     "Water Systems Bond Act",
+     "Caucuses ?",
+     "Your bills here",
+     "Committees",
+     "Recently resolved"
+    ],
+    "firstHeading": "U.S. House",
+    "preview": "CONGRESS U.S. House Click any seat to read that member’s dossier. State House State Senate U.S. House ★ U.S. Senate LEGISLATIVE AGENDA · Q3 2028 Make your record in the chamber Work the legislation you have introduced, or draft a new propos",
+    "height": 3044,
+    "width": 1232
+   }
+  },
+  "uss": {
+   "what": "member of the U.S. Senate (cloture arithmetic)",
+   "role": "uss",
+   "model": {
+    "chamber": "USS",
+    "bills": 38,
+    "caucus": 1,
+    "division": true,
+    "meeting": false,
+    "office": 5
+   },
+   "productionControls": 52,
+   "productionHandlers": [
+    "CHV='SH';HM='party';render()",
+    "CHV='SS';HM='party';render()",
+    "CHV='USH';HM='party';render()",
+    "CHV='USS';HM='party';render()",
+    "G.foc=57;render()",
+    "G.foc=56;render()",
+    "tab='Draft';render()",
+    "openPro(1152)",
+    "openPro(1295)",
+    "openPro(1416)",
+    "openPro(1175)",
+    "openPro(1092)",
+    "openPro(1229)",
+    "openPro(1264)",
+    "openPro(1361)",
+    "openPro(1516)",
+    "openPro(1102)",
+    "openPro(1176)",
+    "openPro(1239)",
+    "openPro(1420)",
+    "openPro(1082)",
+    "openPro(1505)",
+    "openPro(1240)",
+    "openPro(1313)",
+    "openPro(1098)",
+    "openPro(1099)",
+    "openPro(1312)",
+    "openPro(1101)",
+    "openPro(1517)",
+    "openPro(1133)",
+    "openPro(1228)",
+    "openPro(1254)",
+    "openPro(1318)",
+    "openPro(0)",
+    "openPro(1091)",
+    "openPro(1081)",
+    "openPro(1491)",
+    "openPro(1345)",
+    "openPro(1294)",
+    "openPro(1317)",
+    "openPro(1419)",
+    "openPro(1346)",
+    "openPro(1132)",
+    "openPro(1397)",
+    "openPro(1396)",
+    "openPro(1492)",
+    "openPro(1219)",
+    "openPro(1504)",
+    "openPro(1298)",
+    "openPro(1157)",
+    "openPro(1199)",
+    "openPro(1022)",
+    "openPro(1153)",
+    "openPro(1255)",
+    "openPro(1288)",
+    "openPro(1365)",
+    "openPro(1428)",
+    "openPro(1270)",
+    "openPro(1207)",
+    "openPro(1193)",
+    "openPro(1362)",
+    "openPro(1214)",
+    "openPro(1218)",
+    "openPro(1206)",
+    "openPro(1531)",
+    "openPro(1192)",
+    "openPro(1381)",
+    "openPro(1280)",
+    "openPro(1007)",
+    "openPro(1534)",
+    "openPro(1489)",
+    "openPro(1010)",
+    "openPro(1415)",
+    "openPro(1158)",
+    "openPro(1028)",
+    "openPro(1432)",
+    "openPro(1482)",
+    "openPro(1388)",
+    "openPro(1389)",
+    "openPro(1148)",
+    "openPro(1443)",
+    "openPro(1186)",
+    "openPro(1187)",
+    "openPro(1198)",
+    "openPro(1488)",
+    "openPro(1533)",
+    "openPro(1283)",
+    "openPro(1429)",
+    "openPro(1299)",
+    "openPro(1269)",
+    "openPro(1008)",
+    "openPro(1521)",
+    "openPro(1023)",
+    "openPro(1011)",
+    "openPro(1029)",
+    "openPro(1279)",
+    "openPro(1289)",
+    "openPro(1215)",
+    "openPro(1520)",
+    "openPro(1483)",
+    "openPro(1530)",
+    "openPro(1284)",
+    "openPro(1364)",
+    "openPro(1442)",
+    "openPro(1431)",
+    "openPro(1263)",
+    "openPro(1149)",
+    "openPro(1569)",
+    "cauJoin(1)",
+    "focusBill(56)",
+    "discharge(57)",
+    "focusBill(57)",
+    "setAct('v5',1)",
+    "setAct('v5',0)",
+    "discharge(11)",
+    "setAct('v11',1)",
+    "setAct('v11',0)",
+    "setAct('v13',1)",
+    "setAct('v13',0)",
+    "setAct('v20',1)",
+    "setAct('v20',0)",
+    "discharge(21)",
+    "setAct('v21',1)",
+    "setAct('v21',0)",
+    "setAct('v29',1)",
+    "setAct('v29',0)",
+    "discharge(30)",
+    "setAct('v30',1)",
+    "setAct('v30',0)",
+    "discharge(42)",
+    "setAct('v42',1)",
+    "setAct('v42',0)",
+    "setAct('v50',1)",
+    "setAct('v50',0)",
+    "setAct('v55',1)",
+    "setAct('v55',0)",
+    "discharge(58)",
+    "setAct('v58',1)",
+    "setAct('v58',0)",
+    "setAct('v59',1)",
+    "setAct('v59',0)"
+   ],
+   "productionA11y": {
+    "controls": 49,
+    "focusable": 153,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 18,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "productionSignature": {
+    "nodes": 1607,
+    "blocks": 4,
+    "columns": 1,
+    "heads": [
+     "U.S. Senate",
+     "Make your record in the chamber",
+     "U.S. Senate Party and wingTrust in youLikely vot",
+     "Leadership",
+     "Water Systems Bond Act",
+     "Caucuses ?",
+     "Your bills here",
+     "Committees",
+     "Recently resolved"
+    ],
+    "firstHeading": "U.S. Senate",
+    "preview": "CONGRESS U.S. Senate Click any seat to read that member’s dossier. State House State Senate U.S. House U.S. Senate ★ LEGISLATIVE AGENDA · Q3 2028 Make your record in the chamber Work the legislation you have introduced, or draft a new propo",
+    "height": 3129,
+    "width": 1232
+   }
+  },
+  "obs": {
+   "what": "out of office: the public gallery",
+   "role": "obs",
+   "model": {
+    "chamber": null,
+    "bills": 28,
+    "caucus": 0,
+    "division": true,
+    "meeting": false,
+    "office": -1
+   },
+   "productionControls": 14,
+   "productionHandlers": [
+    "CHV='SH';HM='party';render()",
+    "CHV='SS';HM='party';render()",
+    "CHV='USH';HM='party';render()",
+    "CHV='USS';HM='party';render()",
+    "openPro(1600)",
+    "openPro(72)",
+    "openPro(32)",
+    "openPro(43)",
+    "openPro(61)",
+    "openPro(64)",
+    "openPro(82)",
+    "openPro(38)",
+    "openPro(23)",
+    "openPro(51)",
+    "openPro(39)",
+    "openPro(71)",
+    "openPro(69)",
+    "openPro(52)",
+    "openPro(73)",
+    "openPro(70)",
+    "openPro(42)",
+    "openPro(28)",
+    "openPro(58)",
+    "openPro(55)",
+    "openPro(31)",
+    "openPro(91)",
+    "openPro(76)",
+    "openPro(66)",
+    "openPro(25)",
+    "openPro(34)",
+    "openPro(57)",
+    "openPro(63)",
+    "openPro(86)",
+    "openPro(9)",
+    "openPro(17)",
+    "openPro(62)",
+    "openPro(53)",
+    "openPro(33)",
+    "openPro(45)",
+    "openPro(22)",
+    "openPro(18)",
+    "openPro(83)",
+    "openPro(54)",
+    "openPro(92)",
+    "openPro(90)",
+    "openPro(47)",
+    "openPro(94)",
+    "openPro(48)",
+    "openPro(6)",
+    "openPro(80)",
+    "openPro(24)",
+    "openPro(11)",
+    "openPro(35)",
+    "openPro(13)",
+    "openPro(50)",
+    "openPro(65)",
+    "openPro(60)",
+    "openPro(88)",
+    "openPro(96)",
+    "openPro(8)",
+    "openPro(7)",
+    "openPro(74)",
+    "openPro(95)",
+    "openPro(37)",
+    "openPro(27)",
+    "openPro(98)",
+    "openPro(75)",
+    "openPro(16)",
+    "openPro(87)",
+    "openPro(1)",
+    "openPro(40)",
+    "openPro(21)",
+    "openPro(2)",
+    "openPro(29)",
+    "openPro(12)",
+    "openPro(93)",
+    "openPro(77)",
+    "openPro(26)",
+    "openPro(20)",
+    "openPro(84)",
+    "openPro(89)",
+    "openPro(67)",
+    "openPro(3)",
+    "openPro(68)",
+    "openPro(79)",
+    "openPro(49)",
+    "openPro(97)",
+    "openPro(78)",
+    "openPro(30)",
+    "openPro(59)",
+    "openPro(5)",
+    "openPro(19)",
+    "openPro(14)",
+    "openPro(15)",
+    "openPro(4)",
+    "openPro(44)",
+    "openPro(81)",
+    "openPro(85)",
+    "openPro(46)",
+    "openPro(56)",
+    "openPro(10)",
+    "openPro(36)",
+    "openPro(41)",
+    "openPro(1568)"
+   ],
+   "productionA11y": {
+    "controls": 13,
+    "focusable": 113,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 11,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "productionSignature": {
+    "nodes": 1205,
+    "blocks": 3,
+    "columns": 1,
+    "heads": [
+     "State House",
+     "State House Party and wingTrust in youLikely vot",
+     "Leadership",
+     "Safe Streets Act",
+     "Your bills here",
+     "Committees",
+     "Recently resolved"
+    ],
+    "firstHeading": "State House",
+    "preview": "THE LEGISLATURE State House Click any seat to read that member’s dossier. State House State Senate U.S. House U.S. Senate STATE HOUSE Party and wing Trust in you Likely vote: Health Access Act Likely vote: Jobs Competitiveness Act Likely vo",
+    "height": 2120,
+    "width": 1232
+   }
+  },
+  "meeting": {
+   "what": "a live negotiation in the chamber",
+   "role": "rep",
+   "model": {
+    "chamber": "SH",
+    "bills": 38,
+    "caucus": 1,
+    "division": true,
+    "meeting": true,
+    "office": 0
+   },
+   "productionControls": 42,
+   "productionHandlers": [
+    "CHV='SH';HM='party';render()",
+    "CHV='SS';HM='party';render()",
+    "CHV='USH';HM='party';render()",
+    "CHV='USS';HM='party';render()",
+    "cvAct('leave')",
+    "cvAct('counter')",
+    "cvAct('trade')",
+    "G.foc=53;render()",
+    "G.foc=52;render()",
+    "tab='Draft';render()",
+    "openPro(78)",
+    "openPro(25)",
+    "openPro(62)",
+    "openPro(26)",
+    "openPro(65)",
+    "openPro(2)",
+    "openPro(19)",
+    "openPro(64)",
+    "openPro(95)",
+    "openPro(90)",
+    "openPro(88)",
+    "openPro(74)",
+    "openPro(56)",
+    "openPro(22)",
+    "openPro(58)",
+    "openPro(45)",
+    "openPro(54)",
+    "openPro(66)",
+    "openPro(81)",
+    "openPro(17)",
+    "openPro(0)",
+    "openPro(49)",
+    "openPro(10)",
+    "openPro(76)",
+    "openPro(27)",
+    "openPro(89)",
+    "openPro(35)",
+    "openPro(53)",
+    "openPro(85)",
+    "openPro(7)",
+    "openPro(51)",
+    "openPro(30)",
+    "openPro(5)",
+    "openPro(63)",
+    "openPro(46)",
+    "openPro(29)",
+    "openPro(97)",
+    "openPro(13)",
+    "openPro(38)",
+    "openPro(59)",
+    "openPro(21)",
+    "openPro(28)",
+    "openPro(91)",
+    "openPro(77)",
+    "openPro(44)",
+    "openPro(40)",
+    "openPro(61)",
+    "openPro(34)",
+    "openPro(84)",
+    "openPro(69)",
+    "openPro(33)",
+    "openPro(50)",
+    "openPro(39)",
+    "openPro(6)",
+    "openPro(67)",
+    "openPro(71)",
+    "openPro(75)",
+    "openPro(31)",
+    "openPro(3)",
+    "openPro(1)",
+    "openPro(96)",
+    "openPro(94)",
+    "openPro(68)",
+    "openPro(47)",
+    "openPro(55)",
+    "openPro(14)",
+    "openPro(11)",
+    "openPro(79)",
+    "openPro(43)",
+    "openPro(8)",
+    "openPro(73)",
+    "openPro(36)",
+    "openPro(4)",
+    "openPro(32)",
+    "openPro(70)",
+    "openPro(92)",
+    "openPro(23)",
+    "openPro(83)",
+    "openPro(15)",
+    "openPro(48)",
+    "openPro(9)",
+    "openPro(93)",
+    "openPro(18)",
+    "openPro(86)",
+    "openPro(42)",
+    "openPro(60)",
+    "openPro(16)",
+    "openPro(37)",
+    "openPro(41)",
+    "openPro(80)",
+    "openPro(82)",
+    "openPro(98)",
+    "openPro(12)",
+    "openPro(24)",
+    "openPro(87)",
+    "openPro(57)",
+    "openPro(72)",
+    "openPro(52)",
+    "openPro(20)",
+    "openPro(1568)",
+    "cauJoin(2)",
+    "focusBill(52)",
+    "discharge(53)",
+    "focusBill(53)",
+    "setAct('v1',1)",
+    "setAct('v1',0)",
+    "setAct('v11',1)",
+    "setAct('v11',0)",
+    "setAct('v28',1)",
+    "setAct('v28',0)",
+    "setAct('v36',1)",
+    "setAct('v36',0)",
+    "setAct('v44',1)",
+    "setAct('v44',0)",
+    "discharge(54)",
+    "setAct('v54',1)",
+    "setAct('v54',0)",
+    "setAct('v55',1)",
+    "setAct('v55',0)"
+   ],
+   "productionA11y": {
+    "controls": 39,
+    "focusable": 142,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 15,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "productionSignature": {
+    "nodes": 1158,
+    "blocks": 7,
+    "columns": 1,
+    "heads": [
+     "State House",
+     "Rural Broadband Act",
+     "Wendy Okafor",
+     "Your response",
+     "Make your record in the chamber",
+     "State House Party and wingTrust in youLikely vot",
+     "Leadership",
+     "Water Systems Bond Act",
+     "Caucuses ?",
+     "Your bills here",
+     "Committees",
+     "Recently resolved"
+    ],
+    "firstHeading": "State House",
+    "preview": "THE LEGISLATURE State House Click any seat to read that member’s dossier. State House ★ State Senate U.S. House U.S. Senate PRIVATE LEGISLATIVE MEETING · Q3 2028 Rural Broadband Act End meeting Wendy Okafor R radio host · Mainstream Republi",
+    "height": 3927,
+    "width": 1232
+   }
+  }
+ },
+ "parity": {
+  "rep-M1": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  },
+  "rep-M2": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  },
+  "chair-M1": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "setAct",
+    "focusBill",
+    "discharge"
+   ]
+  },
+  "chair-M2": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "setAct",
+    "focusBill",
+    "discharge"
+   ]
+  },
+  "sen-M1": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  },
+  "sen-M2": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  },
+  "ush-M1": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  },
+  "ush-M2": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  },
+  "uss-M1": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  },
+  "uss-M2": {
+   "productionFamilies": 8,
+   "candidateFamilies": 12,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  },
+  "obs-M1": {
+   "productionFamilies": 2,
+   "candidateFamilies": 6,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))"
+   ],
+   "missing": [],
+   "present": [
+    "openPro"
+   ]
+  },
+  "obs-M2": {
+   "productionFamilies": 2,
+   "candidateFamilies": 6,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))"
+   ],
+   "missing": [],
+   "present": [
+    "openPro"
+   ]
+  },
+  "meeting-M1": {
+   "productionFamilies": 9,
+   "candidateFamilies": 13,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "cvAct",
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  },
+  "meeting-M2": {
+   "productionFamilies": 9,
+   "candidateFamilies": 13,
+   "relocated": [
+    "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))",
+    "G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+   ],
+   "missing": [],
+   "present": [
+    "cvAct",
+    "tab",
+    "openPro",
+    "cauJoin",
+    "focusBill",
+    "discharge",
+    "setAct"
+   ]
+  }
+ },
+ "interactions": {
+  "M1:chamber": {
+   "pass": true,
+   "before": "SH",
+   "now": "SS",
+   "drawn": "SS"
+  },
+  "M1:filter": {
+   "pass": true,
+   "mode": "trust",
+   "legend": "trusts you neutral distrusts you"
+  },
+  "M1:openBill": {
+   "pass": true,
+   "id": 63,
+   "focus": 63,
+   "slip": true
+  },
+  "M1:vote": {
+   "pass": true,
+   "bill": 1,
+   "vote": 1
+  },
+  "M1:profile": {
+   "pass": true,
+   "open": 63
+  },
+  "M1:committee": {
+   "pass": true,
+   "chose": "fin",
+   "pcm": [
+    "fin"
+   ]
+  },
+  "M1:caucus": {
+   "pass": true,
+   "id": 2,
+   "members": 10,
+   "cap": 4,
+   "joined": true
+  },
+  "M1:hearing": {
+   "pass": true,
+   "bill": 1,
+   "act": 1
+  },
+  "M1:meeting": {
+   "pass": true,
+   "ended": true
+  },
+  "M2:chamber": {
+   "pass": true,
+   "before": "SH",
+   "now": "SS",
+   "drawn": "SS"
+  },
+  "M2:filter": {
+   "pass": true,
+   "mode": "trust",
+   "legend": "trusts you neutral distrusts you"
+  },
+  "M2:openBill": {
+   "pass": true,
+   "id": 63,
+   "focus": 63,
+   "slip": true
+  },
+  "M2:vote": {
+   "pass": true,
+   "bill": 1,
+   "vote": 1
+  },
+  "M2:profile": {
+   "pass": true,
+   "open": 63
+  },
+  "M2:committee": {
+   "pass": true,
+   "chose": "fin",
+   "pcm": [
+    "fin"
+   ]
+  },
+  "M2:caucus": {
+   "pass": true,
+   "id": 2,
+   "members": 10,
+   "cap": 4,
+   "joined": true
+  },
+  "M2:hearing": {
+   "pass": true,
+   "bill": 1,
+   "act": 1
+  },
+  "M2:meeting": {
+   "pass": true,
+   "ended": true
+  }
+ },
+ "fidelity": {
+  "chamber": "SH",
+  "members": 99,
+  "democrats": 36,
+  "out": {
+   "M1": {
+    "seatsText": true,
+    "majority": 50,
+    "figures": [
+     "99",
+     "50",
+     "59",
+     "4"
+    ],
+    "tiles": [
+     {
+      "label": "Yea",
+      "n": 54
+     },
+     {
+      "label": "Nay",
+      "n": 41
+     },
+     {
+      "label": "Present",
+      "n": 1
+     },
+     {
+      "label": "Not voting",
+      "n": 3
+     }
+    ],
+    "record": {
+     "y": 54,
+     "n": 41,
+     "p": 1,
+     "nv": 3,
+     "bill": "Water Systems Bond Act"
+    },
+    "heads": [
+     "Dana Whitfield",
+     "State House",
+     "The numbers",
+     "Leadership",
+     "Order of business",
+     "Committees",
+     "Caucuses ?",
+     "Recorded divisions"
+    ]
+   },
+   "M2": {
+    "seatsText": true,
+    "majority": 50,
+    "figures": [
+     "99",
+     "50",
+     "59",
+     "4"
+    ],
+    "tiles": [
+     {
+      "label": "Yea",
+      "n": 54
+     },
+     {
+      "label": "Nay",
+      "n": 41
+     },
+     {
+      "label": "Present",
+      "n": 1
+     },
+     {
+      "label": "Not voting",
+      "n": 3
+     }
+    ],
+    "record": {
+     "y": 54,
+     "n": 41,
+     "p": 1,
+     "nv": 3,
+     "bill": "Water Systems Bond Act"
+    },
+    "heads": [
+     "Dana Whitfield",
+     "Order Paper",
+     "1Orders of the day",
+     "2Committee notices",
+     "3Members’ notices?",
+     "4Leadership",
+     "The numbers",
+     "Recorded divisions"
+    ]
+   }
+  }
+ },
+ "authorization": {
+  "M1": {
+   "forbidden": [],
+   "gallery": true,
+   "handlers": 114
+  },
+  "M2": {
+   "forbidden": [],
+   "gallery": true,
+   "handlers": 114
+  }
+ },
+ "distinctness": {
+  "m1M2Share": 64.04,
+  "headingsDiffer": true,
+  "m1Head": [
+   "State House",
+   "The numbers",
+   "Leadership",
+   "Order of business"
+  ],
+  "m2Head": [
+   "Order Paper",
+   "1Orders of the day",
+   "2Committee notices",
+   "3Members’ notices?"
+  ],
+  "m1Surface": "floor",
+  "m2Surface": "paper",
+  "productionBlocks": 4,
+  "m1Blocks": 14,
+  "m2Blocks": 12
+ },
+ "differencesPercent": {
+  "rep@1440": 64.04,
+  "rep@1920": 69.18,
+  "uss@1440": 64.03,
+  "uss@1920": 69.18,
+  "obs@1440": 64.12,
+  "obs@1920": 69.26,
+  "production-M1@1440": 59.72,
+  "production-M1@1920": 61.42
+ },
+ "receipts": {
+  "M1": {
+   "1440x900": {
+    "handlerParity": {
+     "status": "pass",
+     "evidence": "every gameplay handler family on the shipped screen is present (8 families); relocated: CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh')); G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+    },
+    "saveCompatibility": {
+     "status": "pass",
+     "evidence": "saveText round-trips byte-for-byte; SAVE_VER 11; 1274876 bytes"
+    },
+    "readOnlyRender": {
+     "status": "pass",
+     "evidence": "rendering leaves saveText identical and creates or removes no person"
+    },
+    "keyboardAccess": {
+     "status": "pass",
+     "evidence": "40 controls, 0 with negative tabindex; Tab moved focus to BUTTON"
+    },
+    "focusVisible": {
+     "status": "pass",
+     "evidence": "keyboard focus is drawn: solid 2px (:focus-visible true)"
+    },
+    "focusUnobscured": {
+     "status": "pass",
+     "evidence": "9 controls scrolled to centre and hit-tested; 0 failures"
+    },
+    "textContrast": {
+     "status": "pass",
+     "evidence": "0 text nodes below AA across 40 controls"
+    },
+    "nonTextContrast": {
+     "status": "pass",
+     "evidence": "control border 3.62:1 against its surface"
+    },
+    "noClipping": {
+     "status": "pass",
+     "evidence": "no clipped or truncated text node"
+    },
+    "noHorizontalOverflow": {
+     "status": "pass",
+     "evidence": "sideways overflow 0px"
+    },
+    "imagesDecode": {
+     "status": "pass",
+     "evidence": "4 painted images decoded (4/4); 9 lazy portrait(s) wait inside collapsed business and are not painted, as on the shipped screen; 0 broken"
+    },
+    "statusNotColorOnly": {
+     "status": "pass",
+     "evidence": "99 seats carry a spoken label; 4 division tiles carry a text label and a count"
+    }
+   },
+   "1920x1080": {
+    "handlerParity": {
+     "status": "pass",
+     "evidence": "every gameplay handler family on the shipped screen is present (8 families); relocated: CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh')); G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+    },
+    "saveCompatibility": {
+     "status": "pass",
+     "evidence": "saveText round-trips byte-for-byte; SAVE_VER 11; 1274876 bytes"
+    },
+    "readOnlyRender": {
+     "status": "pass",
+     "evidence": "rendering leaves saveText identical and creates or removes no person"
+    },
+    "keyboardAccess": {
+     "status": "pass",
+     "evidence": "40 controls, 0 with negative tabindex; Tab moved focus to BUTTON"
+    },
+    "focusVisible": {
+     "status": "pass",
+     "evidence": "keyboard focus is drawn: solid 2px (:focus-visible true)"
+    },
+    "focusUnobscured": {
+     "status": "pass",
+     "evidence": "9 controls scrolled to centre and hit-tested; 0 failures"
+    },
+    "textContrast": {
+     "status": "pass",
+     "evidence": "0 text nodes below AA across 40 controls"
+    },
+    "nonTextContrast": {
+     "status": "pass",
+     "evidence": "control border 3.62:1 against its surface"
+    },
+    "noClipping": {
+     "status": "pass",
+     "evidence": "no clipped or truncated text node"
+    },
+    "noHorizontalOverflow": {
+     "status": "pass",
+     "evidence": "sideways overflow 0px"
+    },
+    "imagesDecode": {
+     "status": "pass",
+     "evidence": "4 painted images decoded (4/4); 9 lazy portrait(s) wait inside collapsed business and are not painted, as on the shipped screen; 0 broken"
+    },
+    "statusNotColorOnly": {
+     "status": "pass",
+     "evidence": "99 seats carry a spoken label; 4 division tiles carry a text label and a count"
+    }
+   }
+  },
+  "M2": {
+   "1440x900": {
+    "handlerParity": {
+     "status": "pass",
+     "evidence": "every gameplay handler family on the shipped screen is present (8 families); relocated: CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh')); G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+    },
+    "saveCompatibility": {
+     "status": "pass",
+     "evidence": "saveText round-trips byte-for-byte; SAVE_VER 11; 1274876 bytes"
+    },
+    "readOnlyRender": {
+     "status": "pass",
+     "evidence": "rendering leaves saveText identical and creates or removes no person"
+    },
+    "keyboardAccess": {
+     "status": "pass",
+     "evidence": "40 controls, 0 with negative tabindex; Tab moved focus to BUTTON"
+    },
+    "focusVisible": {
+     "status": "pass",
+     "evidence": "keyboard focus is drawn: solid 2px (:focus-visible true)"
+    },
+    "focusUnobscured": {
+     "status": "pass",
+     "evidence": "9 controls scrolled to centre and hit-tested; 0 failures"
+    },
+    "textContrast": {
+     "status": "pass",
+     "evidence": "0 text nodes below AA across 40 controls"
+    },
+    "nonTextContrast": {
+     "status": "pass",
+     "evidence": "control border 3.86:1 against its surface"
+    },
+    "noClipping": {
+     "status": "pass",
+     "evidence": "no clipped or truncated text node"
+    },
+    "noHorizontalOverflow": {
+     "status": "pass",
+     "evidence": "sideways overflow 0px"
+    },
+    "imagesDecode": {
+     "status": "pass",
+     "evidence": "3 painted images decoded (3/3); 9 lazy portrait(s) wait inside collapsed business and are not painted, as on the shipped screen; 0 broken"
+    },
+    "statusNotColorOnly": {
+     "status": "pass",
+     "evidence": "99 seats carry a spoken label; 4 division tiles carry a text label and a count"
+    }
+   },
+   "1920x1080": {
+    "handlerParity": {
+     "status": "pass",
+     "evidence": "every gameplay handler family on the shipped screen is present (8 families); relocated: CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh')); G.foc — the bill row opens in place (LGPROTO.pick('lgFocus'))"
+    },
+    "saveCompatibility": {
+     "status": "pass",
+     "evidence": "saveText round-trips byte-for-byte; SAVE_VER 11; 1274876 bytes"
+    },
+    "readOnlyRender": {
+     "status": "pass",
+     "evidence": "rendering leaves saveText identical and creates or removes no person"
+    },
+    "keyboardAccess": {
+     "status": "pass",
+     "evidence": "40 controls, 0 with negative tabindex; Tab moved focus to BUTTON"
+    },
+    "focusVisible": {
+     "status": "pass",
+     "evidence": "keyboard focus is drawn: solid 2px (:focus-visible true)"
+    },
+    "focusUnobscured": {
+     "status": "pass",
+     "evidence": "9 controls scrolled to centre and hit-tested; 0 failures"
+    },
+    "textContrast": {
+     "status": "pass",
+     "evidence": "0 text nodes below AA across 40 controls"
+    },
+    "nonTextContrast": {
+     "status": "pass",
+     "evidence": "control border 3.86:1 against its surface"
+    },
+    "noClipping": {
+     "status": "pass",
+     "evidence": "no clipped or truncated text node"
+    },
+    "noHorizontalOverflow": {
+     "status": "pass",
+     "evidence": "sideways overflow 0px"
+    },
+    "imagesDecode": {
+     "status": "pass",
+     "evidence": "3 painted images decoded (3/3); 9 lazy portrait(s) wait inside collapsed business and are not painted, as on the shipped screen; 0 broken"
+    },
+    "statusNotColorOnly": {
+     "status": "pass",
+     "evidence": "99 seats carry a spoken label; 4 division tiles carry a text label and a count"
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "M1": {
+   "status": "pass",
+   "failed": [],
+   "missing": []
+  },
+  "M2": {
+   "status": "pass",
+   "failed": [],
+   "missing": []
+  }
+ },
+ "benchmarks": {
+  "production": 7.1,
+  "M1": 12.1,
+  "M2": 16.6
+ },
+ "measurements": {
+  "rep-M1@1440": {
+   "controls": 40,
+   "overflowX": 0,
+   "height": 1764,
+   "headings": [
+    "State House",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 37,
+    "focusable": 140,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 13,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1274876
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 13,
+   "nodes": 1254,
+   "blocks": 14,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1764,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 191,
+      "h": 168,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 191,
+      "bottom": 371,
+      "h": 180,
+      "w": 1182
+     },
+     "plan": {
+      "top": 389,
+      "bottom": 914,
+      "h": 526,
+      "w": 752
+     },
+     "seating": {
+      "top": 406,
+      "bottom": 831,
+      "h": 426,
+      "w": 742
+     },
+     "docket": {
+      "top": 920,
+      "bottom": 1273,
+      "h": 352,
+      "w": 1182
+     },
+     "notices": {
+      "top": 1273,
+      "bottom": 1577,
+      "h": 304,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1587,
+      "bottom": 1625,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Speaker",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 352,
+      "content": 336,
+      "share": 0.95
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "rep-M1@1920": {
+   "controls": 40,
+   "overflowX": 0,
+   "height": 2013,
+   "headings": [
+    "State House",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 37,
+    "focusable": 140,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 13,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1274876
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 13,
+   "nodes": 1254,
+   "blocks": 14,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 2013,
+    "sections": {
+     "mast": {
+      "top": 27,
+      "bottom": 195,
+      "h": 168,
+      "w": 1630
+     },
+     "meeting": null,
+     "division": {
+      "top": 195,
+      "bottom": 375,
+      "h": 180,
+      "w": 1630
+     },
+     "plan": {
+      "top": 393,
+      "bottom": 1163,
+      "h": 771,
+      "w": 1200
+     },
+     "seating": {
+      "top": 410,
+      "bottom": 1080,
+      "h": 671,
+      "w": 1190
+     },
+     "docket": {
+      "top": 1169,
+      "bottom": 1522,
+      "h": 352,
+      "w": 1630
+     },
+     "notices": {
+      "top": 1522,
+      "bottom": 1826,
+      "h": 304,
+      "w": 1630
+     },
+     "foot": {
+      "top": 1836,
+      "bottom": 1874,
+      "h": 38,
+      "w": 1570
+     }
+    },
+    "minType": 9.5,
+    "minText": "Speaker",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 352,
+      "content": 336,
+      "share": 0.95
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "rep-M2@1440": {
+   "controls": 40,
+   "overflowX": 0,
+   "height": 1224,
+   "headings": [
+    "Order Paper",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 37,
+    "focusable": 140,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 12,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1274876
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 12,
+   "nodes": 1256,
+   "blocks": 12,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1224,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 228,
+      "h": 161,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 472,
+      "bottom": 665,
+      "h": 193,
+      "w": 260
+     },
+     "plan": {
+      "top": 683,
+      "bottom": 941,
+      "h": 258,
+      "w": 260
+     },
+     "seating": {
+      "top": 696,
+      "bottom": 856,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 244,
+      "bottom": 941,
+      "h": 697,
+      "w": 451
+     },
+     "notices": {
+      "top": 244,
+      "bottom": 941,
+      "h": 697,
+      "w": 347
+     },
+     "foot": {
+      "top": 959,
+      "bottom": 1057,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 697,
+      "content": 352,
+      "share": 0.5
+     },
+     "notices": {
+      "h": 697,
+      "content": 687,
+      "share": 0.99
+     },
+     "margin": {
+      "h": 697,
+      "content": 697,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "rep-M2@1920": {
+   "controls": 40,
+   "overflowX": 0,
+   "height": 1239,
+   "headings": [
+    "Order Paper",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 37,
+    "focusable": 140,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 12,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1274876
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 12,
+   "nodes": 1256,
+   "blocks": 12,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1239,
+    "sections": {
+     "mast": {
+      "top": 71,
+      "bottom": 232,
+      "h": 161,
+      "w": 1526
+     },
+     "meeting": null,
+     "division": {
+      "top": 476,
+      "bottom": 669,
+      "h": 193,
+      "w": 280
+     },
+     "plan": {
+      "top": 687,
+      "bottom": 956,
+      "h": 269,
+      "w": 280
+     },
+     "seating": {
+      "top": 700,
+      "bottom": 871,
+      "h": 171,
+      "w": 280
+     },
+     "docket": {
+      "top": 248,
+      "bottom": 956,
+      "h": 708,
+      "w": 715
+     },
+     "notices": {
+      "top": 248,
+      "bottom": 956,
+      "h": 708,
+      "w": 511
+     },
+     "foot": {
+      "top": 974,
+      "bottom": 1072,
+      "h": 98,
+      "w": 1526
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 708,
+      "content": 352,
+      "share": 0.5
+     },
+     "notices": {
+      "h": 708,
+      "content": 588,
+      "share": 0.83
+     },
+     "margin": {
+      "h": 708,
+      "content": 708,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "chair-M1@1440": {
+   "controls": 44,
+   "overflowX": 0,
+   "height": 1764,
+   "headings": [
+    "State House",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 41,
+    "focusable": 144,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 13,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1251933
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 13,
+   "nodes": 1185,
+   "blocks": 14,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1764,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 191,
+      "h": 168,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 191,
+      "bottom": 371,
+      "h": 180,
+      "w": 1182
+     },
+     "plan": {
+      "top": 389,
+      "bottom": 914,
+      "h": 526,
+      "w": 752
+     },
+     "seating": {
+      "top": 406,
+      "bottom": 831,
+      "h": 426,
+      "w": 742
+     },
+     "docket": {
+      "top": 920,
+      "bottom": 1273,
+      "h": 352,
+      "w": 1182
+     },
+     "notices": {
+      "top": 1273,
+      "bottom": 1577,
+      "h": 304,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1587,
+      "bottom": 1625,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Speaker",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 352,
+      "content": 336,
+      "share": 0.95
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "chair-M2@1440": {
+   "controls": 44,
+   "overflowX": 0,
+   "height": 1238,
+   "headings": [
+    "Order Paper",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 41,
+    "focusable": 144,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 12,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1251933
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 12,
+   "nodes": 1187,
+   "blocks": 12,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1238,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 228,
+      "h": 161,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 485,
+      "bottom": 678,
+      "h": 193,
+      "w": 260
+     },
+     "plan": {
+      "top": 696,
+      "bottom": 955,
+      "h": 258,
+      "w": 260
+     },
+     "seating": {
+      "top": 709,
+      "bottom": 869,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 244,
+      "bottom": 955,
+      "h": 711,
+      "w": 451
+     },
+     "notices": {
+      "top": 244,
+      "bottom": 955,
+      "h": 711,
+      "w": 347
+     },
+     "foot": {
+      "top": 973,
+      "bottom": 1071,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 711,
+      "content": 352,
+      "share": 0.49
+     },
+     "notices": {
+      "h": 711,
+      "content": 687,
+      "share": 0.97
+     },
+     "margin": {
+      "h": 711,
+      "content": 711,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "sen-M1@1440": {
+   "controls": 47,
+   "overflowX": 0,
+   "height": 1764,
+   "headings": [
+    "State Senate",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 44,
+    "focusable": 81,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 16,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1260801
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 16,
+   "nodes": 969,
+   "blocks": 14,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1764,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 191,
+      "h": 168,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 191,
+      "bottom": 371,
+      "h": 180,
+      "w": 1182
+     },
+     "plan": {
+      "top": 389,
+      "bottom": 914,
+      "h": 526,
+      "w": 752
+     },
+     "seating": {
+      "top": 406,
+      "bottom": 831,
+      "h": 426,
+      "w": 742
+     },
+     "docket": {
+      "top": 920,
+      "bottom": 1273,
+      "h": 352,
+      "w": 1182
+     },
+     "notices": {
+      "top": 1273,
+      "bottom": 1577,
+      "h": 304,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1587,
+      "bottom": 1625,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Majority Leader",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 352,
+      "content": 336,
+      "share": 0.95
+     }
+    },
+    "firstHeading": "State Senate",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "sen-M2@1440": {
+   "controls": 47,
+   "overflowX": 0,
+   "height": 1238,
+   "headings": [
+    "Order Paper",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 44,
+    "focusable": 81,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 15,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1260801
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 15,
+   "nodes": 971,
+   "blocks": 12,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1238,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 228,
+      "h": 161,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 485,
+      "bottom": 678,
+      "h": 193,
+      "w": 260
+     },
+     "plan": {
+      "top": 696,
+      "bottom": 955,
+      "h": 258,
+      "w": 260
+     },
+     "seating": {
+      "top": 709,
+      "bottom": 869,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 244,
+      "bottom": 955,
+      "h": 711,
+      "w": 451
+     },
+     "notices": {
+      "top": 244,
+      "bottom": 955,
+      "h": 711,
+      "w": 347
+     },
+     "foot": {
+      "top": 973,
+      "bottom": 1071,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 711,
+      "content": 352,
+      "share": 0.49
+     },
+     "notices": {
+      "h": 711,
+      "content": 670,
+      "share": 0.94
+     },
+     "margin": {
+      "h": 711,
+      "content": 711,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "ush-M1@1440": {
+   "controls": 49,
+   "overflowX": 0,
+   "height": 1764,
+   "headings": [
+    "U.S. House",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 46,
+    "focusable": 485,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 16,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1267380
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 16,
+   "nodes": 3335,
+   "blocks": 14,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1764,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 191,
+      "h": 168,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 191,
+      "bottom": 371,
+      "h": 180,
+      "w": 1182
+     },
+     "plan": {
+      "top": 389,
+      "bottom": 914,
+      "h": 526,
+      "w": 752
+     },
+     "seating": {
+      "top": 406,
+      "bottom": 831,
+      "h": 426,
+      "w": 742
+     },
+     "docket": {
+      "top": 920,
+      "bottom": 1273,
+      "h": 352,
+      "w": 1182
+     },
+     "notices": {
+      "top": 1273,
+      "bottom": 1577,
+      "h": 304,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1587,
+      "bottom": 1625,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Speaker",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 352,
+      "content": 336,
+      "share": 0.95
+     }
+    },
+    "firstHeading": "U.S. House",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "ush-M2@1440": {
+   "controls": 49,
+   "overflowX": 0,
+   "height": 1224,
+   "headings": [
+    "Order Paper",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 46,
+    "focusable": 485,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 15,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1267380
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 15,
+   "nodes": 3337,
+   "blocks": 12,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1224,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 228,
+      "h": 161,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 472,
+      "bottom": 665,
+      "h": 193,
+      "w": 260
+     },
+     "plan": {
+      "top": 683,
+      "bottom": 941,
+      "h": 258,
+      "w": 260
+     },
+     "seating": {
+      "top": 696,
+      "bottom": 856,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 244,
+      "bottom": 941,
+      "h": 697,
+      "w": 451
+     },
+     "notices": {
+      "top": 244,
+      "bottom": 941,
+      "h": 697,
+      "w": 347
+     },
+     "foot": {
+      "top": 959,
+      "bottom": 1057,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 697,
+      "content": 352,
+      "share": 0.5
+     },
+     "notices": {
+      "h": 697,
+      "content": 670,
+      "share": 0.96
+     },
+     "margin": {
+      "h": 697,
+      "content": 697,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "uss-M1@1440": {
+   "controls": 51,
+   "overflowX": 0,
+   "height": 1815,
+   "headings": [
+    "U.S. Senate",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 48,
+    "focusable": 152,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 16,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1328285
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 16,
+   "nodes": 1593,
+   "blocks": 14,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1815,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 191,
+      "h": 168,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 191,
+      "bottom": 371,
+      "h": 180,
+      "w": 1182
+     },
+     "plan": {
+      "top": 389,
+      "bottom": 965,
+      "h": 577,
+      "w": 752
+     },
+     "seating": {
+      "top": 406,
+      "bottom": 831,
+      "h": 426,
+      "w": 742
+     },
+     "docket": {
+      "top": 971,
+      "bottom": 1324,
+      "h": 352,
+      "w": 1182
+     },
+     "notices": {
+      "top": 1324,
+      "bottom": 1628,
+      "h": 304,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1638,
+      "bottom": 1676,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Majority Leader",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 352,
+      "content": 336,
+      "share": 0.95
+     }
+    },
+    "firstHeading": "U.S. Senate",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "uss-M1@1920": {
+   "controls": 51,
+   "overflowX": 0,
+   "height": 2013,
+   "headings": [
+    "U.S. Senate",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 48,
+    "focusable": 152,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 16,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1328285
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 16,
+   "nodes": 1593,
+   "blocks": 14,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 2013,
+    "sections": {
+     "mast": {
+      "top": 27,
+      "bottom": 195,
+      "h": 168,
+      "w": 1630
+     },
+     "meeting": null,
+     "division": {
+      "top": 195,
+      "bottom": 375,
+      "h": 180,
+      "w": 1630
+     },
+     "plan": {
+      "top": 393,
+      "bottom": 1163,
+      "h": 771,
+      "w": 1200
+     },
+     "seating": {
+      "top": 410,
+      "bottom": 1080,
+      "h": 671,
+      "w": 1190
+     },
+     "docket": {
+      "top": 1169,
+      "bottom": 1522,
+      "h": 352,
+      "w": 1630
+     },
+     "notices": {
+      "top": 1522,
+      "bottom": 1826,
+      "h": 304,
+      "w": 1630
+     },
+     "foot": {
+      "top": 1836,
+      "bottom": 1874,
+      "h": 38,
+      "w": 1570
+     }
+    },
+    "minType": 9.5,
+    "minText": "Majority Leader",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 352,
+      "content": 336,
+      "share": 0.95
+     }
+    },
+    "firstHeading": "U.S. Senate",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "uss-M2@1440": {
+   "controls": 51,
+   "overflowX": 0,
+   "height": 1275,
+   "headings": [
+    "Order Paper",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 48,
+    "focusable": 152,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 15,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1328285
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 15,
+   "nodes": 1595,
+   "blocks": 12,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1275,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 228,
+      "h": 161,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 522,
+      "bottom": 715,
+      "h": 193,
+      "w": 260
+     },
+     "plan": {
+      "top": 733,
+      "bottom": 992,
+      "h": 258,
+      "w": 260
+     },
+     "seating": {
+      "top": 746,
+      "bottom": 906,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 244,
+      "bottom": 992,
+      "h": 748,
+      "w": 451
+     },
+     "notices": {
+      "top": 244,
+      "bottom": 992,
+      "h": 748,
+      "w": 347
+     },
+     "foot": {
+      "top": 1010,
+      "bottom": 1108,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 748,
+      "content": 352,
+      "share": 0.47
+     },
+     "notices": {
+      "h": 748,
+      "content": 688,
+      "share": 0.92
+     },
+     "margin": {
+      "h": 748,
+      "content": 748,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "uss-M2@1920": {
+   "controls": 51,
+   "overflowX": 0,
+   "height": 1290,
+   "headings": [
+    "Order Paper",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 48,
+    "focusable": 152,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 15,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1328285
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 15,
+   "nodes": 1595,
+   "blocks": 12,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1290,
+    "sections": {
+     "mast": {
+      "top": 71,
+      "bottom": 232,
+      "h": 161,
+      "w": 1526
+     },
+     "meeting": null,
+     "division": {
+      "top": 526,
+      "bottom": 719,
+      "h": 193,
+      "w": 280
+     },
+     "plan": {
+      "top": 737,
+      "bottom": 1007,
+      "h": 269,
+      "w": 280
+     },
+     "seating": {
+      "top": 750,
+      "bottom": 921,
+      "h": 171,
+      "w": 280
+     },
+     "docket": {
+      "top": 248,
+      "bottom": 1007,
+      "h": 759,
+      "w": 715
+     },
+     "notices": {
+      "top": 248,
+      "bottom": 1007,
+      "h": 759,
+      "w": 511
+     },
+     "foot": {
+      "top": 1025,
+      "bottom": 1123,
+      "h": 98,
+      "w": 1526
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 759,
+      "content": 352,
+      "share": 0.46
+     },
+     "notices": {
+      "h": 759,
+      "content": 605,
+      "share": 0.8
+     },
+     "margin": {
+      "h": 759,
+      "content": 759,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "obs-M1@1440": {
+   "controls": 16,
+   "overflowX": 0,
+   "height": 1586,
+   "headings": [
+    "State House",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 3,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 15,
+    "focusable": 116,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 11,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1329259
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 11,
+   "nodes": 1109,
+   "blocks": 12,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1586,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 191,
+      "h": 168,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 228,
+      "bottom": 408,
+      "h": 180,
+      "w": 1182
+     },
+     "plan": {
+      "top": 426,
+      "bottom": 951,
+      "h": 526,
+      "w": 752
+     },
+     "seating": {
+      "top": 443,
+      "bottom": 868,
+      "h": 426,
+      "w": 742
+     },
+     "docket": {
+      "top": 957,
+      "bottom": 1132,
+      "h": 175,
+      "w": 1182
+     },
+     "notices": {
+      "top": 1132,
+      "bottom": 1399,
+      "h": 267,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1409,
+      "bottom": 1447,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Speaker",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 9
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 175,
+      "content": 169,
+      "share": 0.97
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "obs-M1@1920": {
+   "controls": 16,
+   "overflowX": 0,
+   "height": 1835,
+   "headings": [
+    "State House",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 3,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 15,
+    "focusable": 116,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 11,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1329259
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 11,
+   "nodes": 1109,
+   "blocks": 12,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1835,
+    "sections": {
+     "mast": {
+      "top": 27,
+      "bottom": 195,
+      "h": 168,
+      "w": 1630
+     },
+     "meeting": null,
+     "division": {
+      "top": 232,
+      "bottom": 412,
+      "h": 180,
+      "w": 1630
+     },
+     "plan": {
+      "top": 430,
+      "bottom": 1200,
+      "h": 771,
+      "w": 1200
+     },
+     "seating": {
+      "top": 447,
+      "bottom": 1117,
+      "h": 671,
+      "w": 1190
+     },
+     "docket": {
+      "top": 1206,
+      "bottom": 1381,
+      "h": 175,
+      "w": 1630
+     },
+     "notices": {
+      "top": 1381,
+      "bottom": 1648,
+      "h": 267,
+      "w": 1630
+     },
+     "foot": {
+      "top": 1658,
+      "bottom": 1696,
+      "h": 38,
+      "w": 1570
+     }
+    },
+    "minType": 9.5,
+    "minText": "Speaker",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 9
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 175,
+      "content": 169,
+      "share": 0.97
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "obs-M2@1440": {
+   "controls": 16,
+   "overflowX": 0,
+   "height": 1272,
+   "headings": [
+    "Order Paper",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 3,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 15,
+    "focusable": 116,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 10,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1329259
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 10,
+   "nodes": 1111,
+   "blocks": 10,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1272,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 228,
+      "h": 161,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 520,
+      "bottom": 713,
+      "h": 193,
+      "w": 260
+     },
+     "plan": {
+      "top": 731,
+      "bottom": 989,
+      "h": 258,
+      "w": 260
+     },
+     "seating": {
+      "top": 744,
+      "bottom": 904,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 292,
+      "bottom": 989,
+      "h": 697,
+      "w": 451
+     },
+     "notices": {
+      "top": 292,
+      "bottom": 989,
+      "h": 697,
+      "w": 347
+     },
+     "foot": {
+      "top": 1007,
+      "bottom": 1105,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 9
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 697,
+      "content": 190,
+      "share": 0.27
+     },
+     "notices": {
+      "h": 697,
+      "content": 569,
+      "share": 0.82
+     },
+     "margin": {
+      "h": 697,
+      "content": 697,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "obs-M2@1920": {
+   "controls": 16,
+   "overflowX": 0,
+   "height": 1287,
+   "headings": [
+    "Order Paper",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 3,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 15,
+    "focusable": 116,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 10,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1329259
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 10,
+   "nodes": 1111,
+   "blocks": 10,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1287,
+    "sections": {
+     "mast": {
+      "top": 71,
+      "bottom": 232,
+      "h": 161,
+      "w": 1526
+     },
+     "meeting": null,
+     "division": {
+      "top": 524,
+      "bottom": 717,
+      "h": 193,
+      "w": 280
+     },
+     "plan": {
+      "top": 735,
+      "bottom": 1004,
+      "h": 269,
+      "w": 280
+     },
+     "seating": {
+      "top": 748,
+      "bottom": 919,
+      "h": 171,
+      "w": 280
+     },
+     "docket": {
+      "top": 296,
+      "bottom": 1004,
+      "h": 708,
+      "w": 715
+     },
+     "notices": {
+      "top": 296,
+      "bottom": 1004,
+      "h": 708,
+      "w": 511
+     },
+     "foot": {
+      "top": 1022,
+      "bottom": 1120,
+      "h": 98,
+      "w": 1526
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 9
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 708,
+      "content": 190,
+      "share": 0.27
+     },
+     "notices": {
+      "h": 708,
+      "content": 518,
+      "share": 0.73
+     },
+     "margin": {
+      "h": 708,
+      "content": 708,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "meeting-M1@1440": {
+   "controls": 41,
+   "overflowX": 0,
+   "height": 2521,
+   "headings": [
+    "State House",
+    "Rural Broadband Act",
+    "Wendy Okafor",
+    "Your response",
+    "The numbers",
+    "Leadership",
+    "Order of business",
+    "Committees",
+    "Caucuses ?",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(109, 127, 147)",
+    "bg": "rgb(30, 40, 53)",
+    "ratio": 3.62
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 38,
+    "focusable": 141,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 13,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1285265
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 13,
+   "nodes": 1099,
+   "blocks": 17,
+   "firstScreen": {
+    "fold": 829,
+    "page": 2521,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 191,
+      "h": 168,
+      "w": 1182
+     },
+     "meeting": {
+      "top": 191,
+      "bottom": 933,
+      "h": 742,
+      "w": 1182
+     },
+     "division": {
+      "top": 949,
+      "bottom": 1128,
+      "h": 180,
+      "w": 1182
+     },
+     "plan": {
+      "top": 1146,
+      "bottom": 1672,
+      "h": 526,
+      "w": 752
+     },
+     "seating": {
+      "top": 1163,
+      "bottom": 1589,
+      "h": 426,
+      "w": 742
+     },
+     "docket": {
+      "top": 1678,
+      "bottom": 2030,
+      "h": 352,
+      "w": 1182
+     },
+     "notices": {
+      "top": 2030,
+      "bottom": 2334,
+      "h": 304,
+      "w": 1182
+     },
+     "foot": {
+      "top": 2344,
+      "bottom": 2382,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Speaker",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 11
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 352,
+      "content": 336,
+      "share": 0.95
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  },
+  "meeting-M2@1440": {
+   "controls": 41,
+   "overflowX": 0,
+   "height": 1967,
+   "headings": [
+    "Order Paper",
+    "Rural Broadband Act",
+    "Wendy Okafor",
+    "Your response",
+    "1Orders of the day",
+    "2Committee notices",
+    "3Members’ notices?",
+    "4Leadership",
+    "The numbers",
+    "Recorded divisions"
+   ],
+   "border": {
+    "color": "rgb(138, 122, 88)",
+    "bg": "rgb(251, 245, 230)",
+    "ratio": 3.86
+   },
+   "reach": {
+    "tested": 9,
+    "failures": []
+   },
+   "focus": [
+    {
+     "tag": "BUTTON",
+     "matches": true,
+     "visible": true,
+     "outline": "solid 2px"
+    }
+   ],
+   "a11y": {
+    "controls": 38,
+    "focusable": 141,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 12,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   },
+   "save": {
+    "loaded": true,
+    "version": 11,
+    "roundTrip": true,
+    "bytes": 1285265
+   },
+   "pure": {
+    "same": true,
+    "people": true
+   },
+   "images": 12,
+   "nodes": 1101,
+   "blocks": 15,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1967,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 228,
+      "h": 161,
+      "w": 1078
+     },
+     "meeting": {
+      "top": 244,
+      "bottom": 971,
+      "h": 727,
+      "w": 1078
+     },
+     "division": {
+      "top": 1215,
+      "bottom": 1408,
+      "h": 193,
+      "w": 260
+     },
+     "plan": {
+      "top": 1426,
+      "bottom": 1684,
+      "h": 258,
+      "w": 260
+     },
+     "seating": {
+      "top": 1439,
+      "bottom": 1599,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 987,
+      "bottom": 1684,
+      "h": 697,
+      "w": 451
+     },
+     "notices": {
+      "top": 987,
+      "bottom": 1684,
+      "h": 697,
+      "w": 347
+     },
+     "foot": {
+      "top": 1702,
+      "bottom": 1800,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 8.5,
+    "minText": "Yea",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 1",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Committee seat preference 2",
+      "chosen": "—",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 11
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 697,
+      "content": 352,
+      "share": 0.5
+     },
+     "notices": {
+      "h": 697,
+      "content": 636,
+      "share": 0.91
+     },
+     "margin": {
+      "h": 697,
+      "content": 697,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": ""
+   }
+  }
+ },
+ "shots": {
+  "production-rep@1440": {
+   "file": "QA/screenshots/art-legislature/before-production-rep-1440.png",
+   "sha256": "4a7ce8061c1ff4cc24bacc5cbf82e9fc3022e7e78c9e0419992b466dcb4fccdd",
+   "bytes": 343698
+  },
+  "production-rep@1920": {
+   "file": "QA/screenshots/art-legislature/before-production-rep-1920.png",
+   "sha256": "3807cd28d86fcec4c33a6f4b4db50dd910f59ad170fda6cc78deca72baadc541",
+   "bytes": 459351
+  },
+  "production-chair@1440": {
+   "file": "QA/screenshots/art-legislature/before-production-chair-1440.png",
+   "sha256": "cb5614be036c880e8615f5fa1f9328e2736cae9a5c4c69977a23a5db922ff77f",
+   "bytes": 344219
+  },
+  "production-sen@1440": {
+   "file": "QA/screenshots/art-legislature/before-production-sen-1440.png",
+   "sha256": "076d8cce906a1d00e59ebc9785f116264ac1d1cce0a2ba2450dbb867dc568e7c",
+   "bytes": 331883
+  },
+  "production-ush@1440": {
+   "file": "QA/screenshots/art-legislature/before-production-ush-1440.png",
+   "sha256": "eadc486a74acdcc698e399018fe751c08cca87aa746a1ac98c1419f37dd68df0",
+   "bytes": 343753
+  },
+  "production-uss@1440": {
+   "file": "QA/screenshots/art-legislature/before-production-uss-1440.png",
+   "sha256": "5babfd74c9af61bb9851b67bbcf0831236528f9e416d2f039f2547ca01e78edb",
+   "bytes": 346179
+  },
+  "production-uss@1920": {
+   "file": "QA/screenshots/art-legislature/before-production-uss-1920.png",
+   "sha256": "fdfc0f218d14bfd3500f156f5bf7aac36eda959c3c03e2f9902a0c826e4470b3",
+   "bytes": 465825
+  },
+  "production-obs@1440": {
+   "file": "QA/screenshots/art-legislature/before-production-obs-1440.png",
+   "sha256": "a7aa5590db832fb854d2d64d4de85a9cb57912f9b625dd242218f7ef9d3a2e39",
+   "bytes": 380052
+  },
+  "production-obs@1920": {
+   "file": "QA/screenshots/art-legislature/before-production-obs-1920.png",
+   "sha256": "33c79fc9994a3ab92f29e029abbd426d18be794c2f2223f8e785f37aa67d3e70",
+   "bytes": 478870
+  },
+  "production-meeting@1440": {
+   "file": "QA/screenshots/art-legislature/before-production-meeting-1440.png",
+   "sha256": "f39eb63e733c0fff9383cdb05930547ed9d846beff2f42472a9a0f53e4a740e9",
+   "bytes": 496520
+  },
+  "rep-M1@1440": {
+   "file": "QA/screenshots/art-legislature/before-rep-M1-1440.png",
+   "sha256": "8bce077e387e66b3e749c119af4b0e6a09cd5a1aadc28d90d995558d6826e480",
+   "bytes": 512502
+  },
+  "rep-M1@1920": {
+   "file": "QA/screenshots/art-legislature/before-rep-M1-1920.png",
+   "sha256": "70fba00f22c2f6d846d0ef5782160054f3d12fe9576ed54d118a66c9979b6d46",
+   "bytes": 759929
+  },
+  "rep-M2@1440": {
+   "file": "QA/screenshots/art-legislature/before-rep-M2-1440.png",
+   "sha256": "fcb9a5e3496bb910ff69ae564fd426b95f047549a8e7150746e004c34b87a1f4",
+   "bytes": 441167
+  },
+  "rep-M2@1920": {
+   "file": "QA/screenshots/art-legislature/before-rep-M2-1920.png",
+   "sha256": "fb2a30b5219d8be06be677b271e9a69495447fd903caf3ff15a9a8ab28c603c8",
+   "bytes": 609180
+  },
+  "chair-M1@1440": {
+   "file": "QA/screenshots/art-legislature/before-chair-M1-1440.png",
+   "sha256": "d200e517c5492ea04f4131e001f7d8a8f893596c55d49bda2458416197cc696d",
+   "bytes": 512702
+  },
+  "chair-M2@1440": {
+   "file": "QA/screenshots/art-legislature/before-chair-M2-1440.png",
+   "sha256": "4ae499e2a31a72f73f8fffd66ee64dbd64c141e60e28779c7e2e1fb31c3088a0",
+   "bytes": 442018
+  },
+  "sen-M1@1440": {
+   "file": "QA/screenshots/art-legislature/before-sen-M1-1440.png",
+   "sha256": "963dc879e558640e5192b393d350c09cdf77fc99bf38f52954f5e26ffd1cc3ac",
+   "bytes": 482087
+  },
+  "sen-M2@1440": {
+   "file": "QA/screenshots/art-legislature/before-sen-M2-1440.png",
+   "sha256": "3021cbac1a6f0626718fb0c9594718d48902b6a434d9adbf0f86826440727a8f",
+   "bytes": 440813
+  },
+  "ush-M1@1440": {
+   "file": "QA/screenshots/art-legislature/before-ush-M1-1440.png",
+   "sha256": "908afa1d9ee505347dd833fbe190eef514e5c04471606cddb2569c74810cee27",
+   "bytes": 517276
+  },
+  "ush-M2@1440": {
+   "file": "QA/screenshots/art-legislature/before-ush-M2-1440.png",
+   "sha256": "8216061ee42f255e076012518e73b6c329c12f909d4f189b2a545c96802bf1b2",
+   "bytes": 443945
+  },
+  "uss-M1@1440": {
+   "file": "QA/screenshots/art-legislature/before-uss-M1-1440.png",
+   "sha256": "72846e2ee9036b97b7b7ddad4d3c9b363fbb2d1e03d4674d1a58f86cd5b73fe0",
+   "bytes": 505641
+  },
+  "uss-M1@1920": {
+   "file": "QA/screenshots/art-legislature/before-uss-M1-1920.png",
+   "sha256": "b12fe085e8ba909dec11db1742f20f1cf416ef0847a801604d870b1cea3dcf30",
+   "bytes": 760141
+  },
+  "uss-M2@1440": {
+   "file": "QA/screenshots/art-legislature/before-uss-M2-1440.png",
+   "sha256": "e2d3f524109b1e502310f3aff4349c373453dd8e27b7112e99cb5a22235f8c6d",
+   "bytes": 448333
+  },
+  "uss-M2@1920": {
+   "file": "QA/screenshots/art-legislature/before-uss-M2-1920.png",
+   "sha256": "65c3b8c6d370742c7fe2769eb7c70873f38fef4fa2e9a996ceed40590798cc8f",
+   "bytes": 626387
+  },
+  "obs-M1@1440": {
+   "file": "QA/screenshots/art-legislature/before-obs-M1-1440.png",
+   "sha256": "acd268ba3fad2224a532f3f6e75c38a27f1e4970eb13fdb368400e6be948aa96",
+   "bytes": 486520
+  },
+  "obs-M1@1920": {
+   "file": "QA/screenshots/art-legislature/before-obs-M1-1920.png",
+   "sha256": "99386068fbe148e041e9fd87155074211c697376a16c3a6b1d883d7ca975e801",
+   "bytes": 728983
+  },
+  "obs-M2@1440": {
+   "file": "QA/screenshots/art-legislature/before-obs-M2-1440.png",
+   "sha256": "441a6518f4099734e5efdea7876853d82bad70bfc5f44a39258198499a7404b2",
+   "bytes": 419467
+  },
+  "obs-M2@1920": {
+   "file": "QA/screenshots/art-legislature/before-obs-M2-1920.png",
+   "sha256": "f8514754358fcd46ea03c2bb0efc955de858d4f2a4703e116cf00f2f3229bc67",
+   "bytes": 575496
+  },
+  "meeting-M1@1440": {
+   "file": "QA/screenshots/art-legislature/before-meeting-M1-1440.png",
+   "sha256": "347dcd63936336ac02cad887bff6558f30754f05a95b7183c36c95cf3a3ffb2f",
+   "bytes": 517968
+  },
+  "meeting-M2@1440": {
+   "file": "QA/screenshots/art-legislature/before-meeting-M2-1440.png",
+   "sha256": "704f521d4cedb5564db3003d2ac43bc00dfc46d10789e0b91d95f13bb073716f",
+   "bytes": 424558
+  }
+ },
+ "rejects": []
+}

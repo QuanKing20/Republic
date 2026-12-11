@@ -93,3 +93,26 @@ simulation's rules; this note covers presentation and information architecture o
   (handler inventory, clicked interactions, read-only rendering, saves, a11y, reach, both desktop widths).
 - Screenshots: `QA/screenshots/art-legislature/`. Evidence: `evidence.json` in the same directory.
 - Nothing in this note is marked "to verify" that was not read from the sources above.
+
+## Polish pass (Dec 10): what the sources imply about the first screen
+
+The independent review of the pilot measured two things the sources above predict and the first build got wrong.
+
+- **A member opens the paper for the agenda, not for the room.** The UK Order Paper leads with the orders of the day;
+  the division list is a separate record. The first build put the hemicycle above the docket, so at 1440×900 the
+  member's own business began at 920px in an 829px pane. The corrected composition stands the order of business beside
+  the room (377px at 1440) and keeps the division as the record above both.
+- **A paper's furniture has a legible floor.** The first paper set committee tables, stamps and division captions at
+  8.5–9px, below the 9.5px the rest of the interface uses. The review called it out; the corrected sheet holds 9.5px.
+- **A meeting is a record of a sitting, not a panel dropped on the page.** The review found the chamber masthead
+  competing with the meeting title on both designs. Both now caption the meeting ("Record of meeting" / "Live
+  meeting in the chamber") and reduce the masthead to 40–59% of its resting height while it is live.
+- **A gallery is a place, not a permission state.** The public gallery is now its own composition: the room, the
+  record and the chamber's business, with no member's pen.
+
+These are presentation rules derived from the sources and the measured review, not new institutional claims. The
+simplifications listed above still apply: no new data structure, no invented procedure, no by-party table recomputed
+in a second place.
+
+Measured before/after: `QA/screenshots/art-legislature/polish.md` (27 rows, recomputed by
+`tools/qa/art-director/legislature-polish.js`).

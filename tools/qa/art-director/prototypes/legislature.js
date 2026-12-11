@@ -1,10 +1,10 @@
 "use strict";
 // LEGISLATURE-INSTITUTIONAL-PILOT — two independent compositions over the shipped chamber model.
 //
-//   M1 "The Division Floor"  a dark chamber: the seating plan as the room, the division board as the record,
-//                            the order of business and the committees below it.
-//   M2 "The Order Paper"     a legislative paper: numbered orders of the day, committee notices, a whip's margin
-//                            with the arithmetic and an engraved plan.
+//   M1 "The Division Floor"  a dark chamber: the member's order of business beside the room, the division as a
+//                            public record above both, committees and caucuses below.
+//   M2 "The Order Paper"     a legislative paper: numbered orders of the day, chamber business, committee notices,
+//                            a whip's margin with the arithmetic and an engraved plan.
 //
 // Neither is Executive L's reading column. Both read the same model, call the game's own `hemi()`, `bCard()`,
 // `convoH()` and `stages()`, and add no state: no saved field, no `rnd()`, no person created by rendering.
@@ -47,6 +47,7 @@
   const stageName = b => (typeof STG !== "undefined" && STG[b.st]) || b.st;
   const need = ch => { const M = members(ch); return Math.floor(M.length / 2) + 1; };
   const slots = () => (typeof G.cap === "number" ? G.cap : 0);
+  const place = () => (typeof sn === "function" ? sn(G.home) : G.home);
 
   function ruleOf(ch) {
     if (ch === "USS") return "Cloture needs 60 of 100; fiscal bills may use budget reconciliation (51 votes) once a year; the Vice President’s party breaks ties.";
@@ -69,6 +70,7 @@
       .sort((a, b) => qn((b.rc || []).slice(-1)[0] && (b.rc || []).slice(-1)[0].q) - qn((a.rc || []).slice(-1)[0] && (a.rc || []).slice(-1)[0].q))
       .slice(0, 4);
   }
+  const divisionCount = ch => allBills(ch).filter(b => b.rcl && b.rcl.ch === ch).length;
 
   // ---------------------------------------------------------------- shared blocks
   function chamberTabs(ch, cls) {
@@ -97,17 +99,18 @@
     return `<ul class="lg-leaders">${row(typeof who === "function" ? who(ld.lead) : null, (typeof LEADN !== "undefined" && LEADN[ch]) || "Leader")}${row(typeof who === "function" ? who(ld.min) : null, "Minority leader")}${row(exec, fed(ch) ? "President" : "Governor")}</ul>`;
   }
 
-  function figures(st) {
+  /** The arithmetic of the chamber, from the model. `mine` adds the member's own schedule. */
+  function figures(st, mine) {
     const M = st.M, n = need(st.ch);
     const live = billsIn(st.ch).find(b => b.st === "calendar") || billsIn(st.ch).find(b => b.st === "committee") || null;
     let proj = null; try { if (live) proj = whip(live, st.ch); } catch (e) { proj = null; }
     const d = (label, big, note) => `<div><dt>${E(label)}</dt><dd><b>${E(big)}</b><small>${E(note)}</small></dd></div>`;
-    return `<dl class="lg-figures">
+    return `<dl class="lg-figures${mine === false ? " no-me" : ""}">
       ${d("Seats", M.length, st.d + " D · " + (M.length - st.d) + " R")}
-      ${d("Majority", n, "of " + M.length + " needed to pass")}
+      ${d("Majority", n, "of " + M.length + " to pass")}
       ${st.ch === "USS" ? d("Cloture", 60, "Yeas to end debate") : ""}
-      ${d("Projected yea", proj ? proj.yy : "—", proj ? "projection on " + live.t.slice(0, 40) : "no bill on the calendar or in committee")}
-      ${d("Your schedule", slots(), "slot" + (slots() === 1 ? "" : "s") + " left this quarter")}
+      ${d("Projected yea", proj ? proj.yy : "—", proj ? "on " + live.t.slice(0, 26) : "no bill ready to vote")}
+      ${mine === false ? "" : d("Your schedule", slots(), "slot" + (slots() === 1 ? "" : "s") + " left this quarter")}
     </dl>`;
   }
 
@@ -117,10 +120,12 @@
     if (!b) return `<section class="lg-div${compact ? " compact" : ""}"><h3>Division</h3>
       <p class="lg-note">No division has been recorded in this chamber. The seating plan shows alignment, not a vote.</p></section>`;
     const r = b.rcl, p = r.p || [], nv = r.nv || [], total = r.y.length + r.n.length + p.length + nv.length;
+    const ok = r.y.length > r.n.length;
     const tile = (k, v, l) => `<div class="lg-tile vote-${k}" data-count="${v}"><small>${l}</small><b>${v}</b></div>`;
     const groups = [["y", "Yea", r.y], ["n", "Nay", r.n], ["p", "Present", p], ["nv", "Not voting", nv]];
     return `<section class="lg-div${compact ? " compact" : ""}" aria-label="Recorded division">
-      <header><small>Recorded division · ${E(r.kind)}</small><b>${E(b.t)}</b></header>
+      <header><small>Recorded division · ${E(r.kind)}</small><b>${E(b.t)}</b>
+        <span class="lg-verdict${ok ? " carried" : ""}">${ok ? "Carried" : "Not carried"} ${r.y.length}–${r.n.length}</span></header>
       <div class="lg-tiles">${tile("y", r.y.length, "Yea")}${tile("n", r.n.length, "Nay")}${tile("p", p.length, "Present")}${tile("nv", nv.length, "Not voting")}</div>
       <p class="lg-note">${total} members recorded · ${E((b.rc || []).slice(-1)[0] && (b.rc || []).slice(-1)[0].q)} · grouped by the vote, not by party.</p>
       <details class="lg-breakdown"><summary>Names by division</summary>${groups.map(([k, l, ids]) => `<div class="lg-names vote-${k}"><small>${l} · ${ids.length}</small>${ids.map(id => { const m = typeof who === "function" ? who(id) : null; return `<span>${E(m ? m.nm : "Member " + id)}</span>`; }).join("")}</div>`).join("")}</details>
@@ -136,13 +141,21 @@
   }
   const p_ = r => ((r.p || []).length + (r.nv || []).length) ? (r.p || []).length + (r.nv || []).length + " other" : "";
 
+  /** Two named seat preferences the chair can act on. A bare «—» is not a control a member can read. */
+  function seatRequest(st, surface) {
+    if (!st.mine) return "";
+    const pc = G.pcm || [];
+    const field = i => `<label class="lg-pick ${surface}"><span>${i === 0 ? "First choice" : "Second choice"}</span>
+      <select aria-label="Committee seat preference ${i + 1}" onchange="setPcm(${i},this.value)">
+        <option value=""${pc[i] ? "" : " selected"}>${i === 0 ? "Choose a committee" : "No second choice"}</option>
+        ${COMS.map(c => `<option value="${c[0]}"${pc[i] === c[0] ? " selected" : ""}>${E(c[1])}</option>`).join("")}</select></label>`;
+    return `<div class="lg-requests"><small>Request seats</small>${field(0)}${field(1)}</div>`;
+  }
+
   function committees(st) {
     const rows = (G.cm[st.ch] || []).map(c => { const chair = typeof who === "function" ? who(c.chair) : null;
       return `<tr><td><b>${E(c.nm)}</b></td><td>${c.mem.length}</td><td>${chair ? `<button class="lg-lnk" onclick="openPro(${chair.id})">${E(chair.nm)}</button> <small>(${E(chair.p)})</small>` : "—"}</td></tr>`; }).join("");
-    const pc = G.pcm || [];
-    const ask = st.mine ? `<div class="lg-requests"><small>Request seats</small>${[0, 1].map(i => `<select aria-label="Committee seat preference ${i + 1}" onchange="setPcm(${i},this.value)">
-      <option value="">—</option>${COMS.map(c => `<option value="${c[0]}"${pc[i] === c[0] ? " selected" : ""}>${E(c[1])}</option>`).join("")}</select>`).join("")}</div>` : "";
-    return `<table class="lg-table"><thead><tr><th>Committee</th><th>Members</th><th>Chair</th></tr></thead><tbody>${rows}</tbody></table>${ask}`;
+    return `<table class="lg-table"><thead><tr><th>Committee</th><th>Members</th><th>Chair</th></tr></thead><tbody>${rows}</tbody></table>${seatRequest(st, "dark")}`;
   }
 
   function caucuses(st) {
@@ -163,14 +176,16 @@
 
   function docket(st, slipClass) {
     const list = own(st.ch), f = focus(st.ch);
-    if (!list.length) return `<div class="lg-empty"><p>No bill of yours is waiting in the ${E(CHN[st.ch])}. Drafting is where a record starts: write the text, check what it costs, then file it.</p>
-      <button class="lg-btn" onclick="tab='Draft';render()">Draft a bill</button></div>`;
+    if (!list.length) return st.mine
+      ? `<div class="lg-empty"><p>No bill of yours is waiting in the ${E(CHN[st.ch])}. Drafting is where a record starts: write the text, check what it costs, then file it.</p>
+      <button class="lg-btn" onclick="tab='Draft';render()">Draft a bill</button></div>`
+      : `<div class="lg-empty"><p>No bill of yours stands before this chamber: you hold no seat on it. Members' orders are printed below.</p></div>`;
     return list.map((b, i) => `<article class="lg-order${f === b.id ? " open" : ""}">
       <div class="lg-order-head"><span class="lg-no">${String(i + 1).padStart(2, "0")}</span>
         <div class="lg-order-t"><b>${E(b.t)}</b><small>${E(stageName(b))} · ${E(sponsor(b))}${b.cm ? " · " + E(typeof cmName === "function" ? cmName(b.cm) : b.cm) : ""}</small></div>
-        <button class="lg-btn${f === b.id ? " quiet" : ""}" aria-expanded="${f === b.id}" onclick="LGPROTO.pick('lgFocus',${f === b.id ? "null" : b.id})">${f === b.id ? "Close" : "Open"}</button></div>
+        <div class="lg-order-actions">${b.st === "committee" || b.st === "calendar" ? `<button class="lg-btn quiet campaign" title="Run the campaign for this bill" onclick="focusBill(${b.id})">Campaign</button>` : ""}
+          <button class="lg-btn${f === b.id ? " quiet" : ""}" aria-expanded="${f === b.id}" onclick="LGPROTO.pick('lgFocus',${f === b.id ? "null" : b.id})">${f === b.id ? "Close" : "Open"}</button></div></div>
       ${steps(b)}
-      <div class="lg-order-act">${b.st === "committee" || b.st === "calendar" ? `<button class="lg-btn quiet" onclick="focusBill(${b.id})">Run the campaign</button>` : ""}</div>
       ${f === b.id ? `<div class="lg-slip ${slipClass}">${bCard(b)}</div>` : ""}</article>`).join("");
   }
 
@@ -180,40 +195,109 @@
     return list.map(b => `<div class="lg-routine-row"><span class="lg-stamp">${E(stageName(b))}</span><div><b>${E(b.t)}</b><small>${E(sponsor(b))}${b.cm ? " · " + E(typeof cmName === "function" ? cmName(b.cm) : b.cm) : ""}</small></div>${bCard(b)}</div>`).join("");
   }
 
+  /** Bills other members have before the chamber, with the projection the whip's office would keep. Read-only. */
+  function chamberBusiness(ch, surface) {
+    const list = routine(ch).filter(b => ["committee", "calendar", "conference"].includes(b.st)).slice(0, 5);
+    if (!list.length) return `<p class="lg-note">No other bill is before this chamber.</p>`;
+    const n = need(ch);
+    return `<table class="lg-table lg-biz ${surface || ""}"><thead><tr><th>Bill</th><th>Stage</th><th>Projected</th></tr></thead><tbody>${
+      list.map(b => {
+        let p = null; try { p = whip(b, ch); } catch (e) { p = null; }
+        const ok = p && p.yy >= n;
+        return `<tr><td><b>${E(b.t.slice(0, 46))}</b><small>${E(sponsor(b))}</small></td><td class="lg-biz-stage">${E(stageName(b))}</td>
+          <td class="lg-biz-proj${ok ? " lg-yes" : ""}">${p ? p.yy : "—"}<small> / ${n}</small></td></tr>`;
+      }).join("")}</tbody></table>`;
+  }
+
   const meeting = () => (typeof convoH === "function" ? convoH() : "");
+  /** A meeting takes precedence over the room: it is labelled as a record, never dropped onto the page unannounced. */
+  function meetingBlock(surface) {
+    const html = meeting();
+    if (!html) return "";
+    return `<div class="lg-meeting-wrap ${surface}"><p class="lg-meeting-cap">${surface === "paper" ? "Record of meeting" : "Live meeting in the chamber"}</p>${html}</div>`;
+  }
   const gallery = () => G.off < 0
     ? `<p class="lg-gallery">Public gallery. You hold no office: read the docket, the seating and the recorded divisions. Business is handled by the members.</p>` : "";
 
   // ---------------------------------------------------------------- M1 — the Division Floor
-  X.M1 = function () {
-    const st = state(), ch = st.ch, m = mode();
-    const b = m[0] === "b" ? billsIn(ch).find(x => "b" + x.id === m) || null : null;
+  function floorMast(st, ch, maj) {
+    const live = !!G.cv;
     const plate = typeof scenePaintH === "function" ? scenePaintH("legislative-chamber", "lg1-plate") : "";
-    const maj = st.ld.maj === "D" ? "Democratic" : "Republican";
-    return `<div class="lgs lgs-M1" data-lg="floor" data-ch="${ch}">
-      <header class="lg1-mast${plate ? " has-plate" : ""}">${plate}
-        <div class="lg1-mast-in"><small class="lg1-kick">The floor · ${E(typeof sn === "function" ? sn(G.home) : G.home)}</small>
-          <h2>${E(CHN[ch])}</h2>
-          <p>${st.M.length} seats · ${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)} · ${E(dt())}</p></div>
+    return `<header class="lg1-mast${plate ? " has-plate" : ""}">${plate}
+      <div class="lg1-mast-in"><small class="lg1-kick">The floor · ${E(place())}</small>
+        <h2>${E(CHN[ch])}</h2>
+        <p class="lg1-sub">${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)} · ${billsIn(ch).length} bill${billsIn(ch).length === 1 ? "" : "s"} before the chamber · ${divisionCount(ch)} division${divisionCount(ch) === 1 ? "" : "s"} recorded</p>
+        ${live ? "" : `<p class="lg1-live"><i aria-hidden="true"></i>In session · ${E(dt())} · ${slots()} of your slots left this quarter</p>`}</div>
+      <nav class="lg1-chambers" aria-label="Chambers">${chamberTabs(ch, "lg1-ch")}</nav>
+    </header>`;
+  }
+
+  /** The visitors' gallery: the room and the record, with no member's pen. Its own composition, not the member page. */
+  function floorGallery(st, m, b) {
+    const ch = st.ch, maj = st.ld.maj === "D" ? "Democratic" : "Republican";
+    return `<div class="lgs lgs-M1 lg1-public" data-lg="gallery" data-ch="${ch}">
+      <header class="lg1-galhead">
+        <small class="lg1-kick">Visitors’ gallery · ${E(place())}</small>
+        <h2>The public gallery</h2>
+        <p>You hold no office. The chamber is open to you as a member of the public: its seating, its papers and its recorded divisions.</p>
+        <p class="lg1-sub">${E(CHN[ch])} · ${st.M.length} seats · ${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)} · ${billsIn(ch).length} bills before the chamber</p>
         <nav class="lg1-chambers" aria-label="Chambers">${chamberTabs(ch, "lg1-ch")}</nav>
       </header>
-      ${gallery()}${meeting()}
-      ${division(ch)}
-      <div class="lg1-stage">
-        <section class="lg1-plan" aria-label="${E(CHN[ch])} seating">${hemi(ch, { mode: m === "trust" ? "trust" : "party", bill: b })}
-          <div class="lg1-planbar">${filterBar(ch)}<p class="lg1-legend">${legend(m, b)}</p></div></section>
-        <aside class="lg1-side">
-          <section class="lg1-panel"><h3>The numbers</h3>${figures(st)}</section>
-          <section class="lg1-panel"><h3>Leadership</h3>${leaders(ch, st.ld)}<p class="lg1-rule">${E(ruleOf(ch))}</p></section>
+      ${meetingBlock("floor")}
+      <div class="lg1-galbody">
+        <section class="lg1-galroom" aria-label="${E(CHN[ch])} seating">
+          <div class="lg1-planhead"><h3>The seating</h3><p class="lg1-legend">${legend(m, b)}</p></div>
+          ${hemi(ch, { mode: m === "trust" ? "trust" : "party", bill: b })}
+          <div class="lg1-planbar">${filterBar(ch)}<p class="lg1-note">Each mark is one member. Click a seat to read who holds it.</p></div>
+        </section>
+        <aside class="lg1-galside">
+          ${division(ch, true)}
+          <section class="lg1-panel"><h3>The chamber</h3>${figures(st, false)}<p class="lg1-rule">${E(ruleOf(ch))}</p></section>
         </aside>
       </div>
-      <section class="lg1-business" aria-label="Order of business">
-        <header class="lg1-sec"><h3>Order of business</h3><small>${own(ch).length} bill${own(ch).length === 1 ? "" : "s"} of yours in the chamber</small><button class="lg-btn" onclick="tab='Draft';render()">Draft a bill</button></header>
-        ${docket(st, "on-dark")}
+      <section class="lg1-business" aria-label="Business before the chamber">
+        <header class="lg1-sec"><div class="lg1-sec-t"><h3>Business before the chamber</h3><small>${routine(ch).length} bill${routine(ch).length === 1 ? "" : "s"} the members are handling</small></div></header>
+        ${routine(ch).length ? chamberBusiness(ch, "dark") : `<p class="lg-note">The chamber has no other business on its calendar.</p>`}
       </section>
+      <div class="lg1-low">
+        <section class="lg1-cell"><h3>Recorded divisions</h3>${record(ch)}</section>
+        <section class="lg1-cell"><h3>Leadership</h3>${leaders(ch, st.ld)}<p class="lg1-rule">${E(ruleOf(ch))}</p></section>
+      </div>
+    </div>`;
+  }
+
+  X.M1 = function () {
+    const st = state(), ch = st.ch, m = mode(), live = !!G.cv;
+    const b = m[0] === "b" ? billsIn(ch).find(x => "b" + x.id === m) || null : null;
+    const maj = st.ld.maj === "D" ? "Democratic" : "Republican";
+    if (G.off < 0) return floorGallery(st, m, b);
+    return `<div class="lgs lgs-M1${live ? " is-meeting" : ""}" data-lg="floor" data-ch="${ch}">
+      ${floorMast(st, ch, maj)}
+      ${meetingBlock("floor")}
+      <div class="lg1-recordrow">
+        ${division(ch)}
+        <section class="lg1-figures-panel" aria-label="The chamber's arithmetic"><h3>The numbers</h3>${figures(st)}</section>
+      </div>
+      <div class="lg1-desk">
+        <section class="lg1-business" aria-label="Order of business">
+          <header class="lg1-sec"><div class="lg1-sec-t"><h3>Order of business</h3><small>${own(ch).length} bill${own(ch).length === 1 ? "" : "s"} of yours in the chamber${own(ch).filter(x => x.st === "calendar").length ? " · 1 waiting for the floor" : ""}</small></div>
+            <button class="lg-btn" onclick="tab='Draft';render()">Draft a bill</button></header>
+          ${docket(st, "on-dark")}
+          <header class="lg1-sec lg1-bizsec"><div class="lg1-sec-t"><h3>Chamber business</h3><small>${routine(ch).length} bill${routine(ch).length === 1 ? "" : "s"} other members are handling</small></div></header>
+          ${chamberBusiness(ch, "dark")}
+        </section>
+        <div class="lg1-room">
+          <section class="lg1-plan" aria-label="${E(CHN[ch])} seating">
+            <div class="lg1-planhead"><h3>The chamber</h3><p class="lg1-legend">${legend(m, b)}</p></div>
+            ${hemi(ch, { mode: m === "trust" ? "trust" : "party", bill: b })}
+            <div class="lg1-planbar">${filterBar(ch)}<p class="lg1-note">${st.M.length} seats · ${maj} majority</p></div>
+          </section>
+        </div>
+      </div>
       <div class="lg1-low">
         <section class="lg1-cell"><h3>Committees</h3>${committees(st)}</section>
         <section class="lg1-cell"><h3>Caucuses ${typeof hp === "function" ? hp("cau") : ""}</h3>${caucuses(st)}</section>
+        <section class="lg1-cell"><h3>Leadership</h3>${leaders(ch, st.ld)}<p class="lg1-rule">${E(ruleOf(ch))}</p></section>
         <section class="lg1-cell"><h3>Recorded divisions</h3>${record(ch)}</section>
       </div>
       <details class="lg1-routine"><summary>Routine business <small>${routine(ch).length} bill${routine(ch).length === 1 ? "" : "s"} the chamber is handling</small></summary>${routineList(ch)}</details>
@@ -222,40 +306,47 @@
 
   // ---------------------------------------------------------------- M2 — the Order Paper
   X.M2 = function () {
-    const st = state(), ch = st.ch, m = mode();
+    const st = state(), ch = st.ch, m = mode(), live = !!G.cv;
     const b = m[0] === "b" ? billsIn(ch).find(x => "b" + x.id === m) || null : null;
     const maj = st.ld.maj === "D" ? "Democratic" : "Republican";
     const no = (G.n && G.n.q != null ? G.n.q : 0) + 1;
-    return `<div class="lgs lgs-M2" data-lg="paper" data-ch="${ch}">
+    return `<div class="lgs lgs-M2${live ? " is-meeting" : ""}" data-lg="paper" data-ch="${ch}">
       <article class="lg2-sheet">
         <header class="lg2-mast">
           <div class="lg2-rule-top"><span>Republic · legislative record</span><span>No. ${no} · ${E(dt())}</span></div>
           <h2>Order Paper</h2>
-          <div class="lg2-under"><span>${E(CHN[ch])} · ${E(typeof sn === "function" ? sn(G.home) : G.home)}</span><span>${st.M.length} seats · ${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)}</span></div>
+          <div class="lg2-under"><span>${E(CHN[ch])} · ${E(place())}</span><span>${st.M.length} seats · ${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)}</span></div>
+          <p class="lg2-session">Sitting · ${billsIn(ch).length} bill${billsIn(ch).length === 1 ? "" : "s"} on the paper · ${divisionCount(ch)} division${divisionCount(ch) === 1 ? "" : "s"} recorded · printed for the use of members</p>
           <nav class="lg2-editions" aria-label="Editions">${chamberTabs(ch, "lg2-ed")}</nav>
         </header>
-        ${gallery()}${meeting()}
+        ${gallery()}${meetingBlock("paper")}
         <div class="lg2-grid">
           <section class="lg2-orders">
             <h3><span class="lg2-num">1</span>Orders of the day</h3>
-            <p class="lg2-lede">Your own legislation, in the order the chamber will take it.</p>
-            <p class="lg2-draft"><button class="lg-btn" onclick="tab='Draft';render()">Draft a bill</button></p>
+            ${G.off < 0
+              ? `<p class="lg2-lede">You hold no seat on this chamber, so no order stands in your name. The paper is printed for the members; the public may read it.</p>`
+              : `<p class="lg2-lede">Your own legislation, in the order the chamber will take it.</p>
+            <p class="lg2-draft"><button class="lg-btn" onclick="tab='Draft';render()">Draft a bill</button></p>`}
             ${docket(st, "on-paper")}
+            <h3 class="lg2-bizhead"><span class="lg2-num">2</span>Chamber business</h3>
+            <p class="lg2-lede">Bills other members have before this chamber. The chair controls the floor.</p>
+            ${chamberBusiness(ch, "paper")}
           </section>
           <section class="lg2-notices">
-            <h3><span class="lg2-num">2</span>Committee notices</h3>
+            <h3><span class="lg2-num">3</span>Committee notices</h3>
             ${committees(st)}
-            <h3><span class="lg2-num">3</span>Members’ notices${typeof hp === "function" ? hp("cau") : ""}</h3>
+            <h3><span class="lg2-num">4</span>Members’ notices${typeof hp === "function" ? hp("cau") : ""}</h3>
             ${caucuses(st)}
-            <h3><span class="lg2-num">4</span>Leadership</h3>
+            <h3><span class="lg2-num">5</span>Leadership</h3>
             ${leaders(ch, st.ld)}
             <p class="lg2-small">${E(ruleOf(ch))}</p>
           </section>
           <aside class="lg2-margin" aria-label="The whip's margin">
-            <h3>The numbers</h3>${figures(st)}
-            ${division(ch, true)}
+            <h3>The chamber</h3>
             <figure class="lg2-figure">${hemi(ch, { mode: m === "trust" ? "trust" : "party", bill: b })}
               <figcaption>${filterBar(ch)}<span class="lg2-cap">${legend(m, b)}</span></figcaption></figure>
+            <h3>The numbers</h3>${figures(st)}
+            ${division(ch, true)}
           </aside>
         </div>
         <footer class="lg2-foot">

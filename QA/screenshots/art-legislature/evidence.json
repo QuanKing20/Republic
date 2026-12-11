@@ -1,7 +1,8 @@
 {
  "schema": "republic.art.legislature-parity/1",
- "at": "2026-12-10T19:36:09.819Z",
+ "at": "2026-12-10T23:58:52.369Z",
  "screen": "Legislature",
+ "role": "polish",
  "baseRevision": "8cb41169fa3bb423eb9b19ce9fc25141bdf724cd",
  "contract": {
   "workspace": {
@@ -32,20 +33,20 @@
   ]
  },
  "source": {
-  "head": "91bb929a035a48653b1e0d37028d47440f3d60ea",
-  "branch": "freebuff/legislature-pilot",
+  "head": "ca086119d87f5f9cc7c57d71f4bdb1fc851ed9e5",
+  "branch": "freebuff/legislature-polish",
   "directions": {
    "file": "tools/qa/art-director/prototypes/legislature.js",
-   "gitBlob": "93cd98bb0627ecbd30aaa2311adcfdc7d8f2256c"
+   "gitBlob": "1f9bd5731281df306b0dd70c7726e4d9d302a2eb"
   },
   "styles": {
    "m1": {
     "file": "tools/qa/art-director/prototypes/legislature-floor.css",
-    "gitBlob": "1844d342b055a6ee18d0e1a1a7d48698d18ced9f"
+    "gitBlob": "89c72cab3b8f9ef197a07b56bd5444186df4cc2d"
    },
    "m2": {
     "file": "tools/qa/art-director/prototypes/legislature-paper.css",
-    "gitBlob": "77e0175eca701f51f9c98d710c5673077dd0a287"
+    "gitBlob": "f1d4d22d368a46af4c0e07a1f43f3a1c94c74f5f"
    }
   },
   "entry": {
@@ -54,7 +55,7 @@
   },
   "runner": {
    "file": "tools/qa/art-director/legislature-parity.js",
-   "gitBlob": "23d5364cfef83abe0f93df917d2c9a5e95b082b6"
+   "gitBlob": "c57364e46c48b69b63b1211044cf91dd2ecc2882"
   },
   "protected": {
    "assets/portraits/cast025a.webp": "f7e9bc74fc90813f818be9236586eff5fe72bf69",
@@ -2349,7 +2350,7 @@
   },
   "obs-M1": {
    "productionFamilies": 2,
-   "candidateFamilies": 6,
+   "candidateFamilies": 5,
    "relocated": [
     "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))"
    ],
@@ -2360,7 +2361,7 @@
   },
   "obs-M2": {
    "productionFamilies": 2,
-   "candidateFamilies": 6,
+   "candidateFamilies": 5,
    "relocated": [
     "CHV — chamber tabs are in-place picks (LGPROTO.pick('lgCh'))"
    ],
@@ -2549,11 +2550,11 @@
      "Dana Whitfield",
      "State House",
      "The numbers",
-     "Leadership",
      "Order of business",
+     "Chamber business",
+     "The chamber",
      "Committees",
-     "Caucuses ?",
-     "Recorded divisions"
+     "Caucuses ?"
     ]
    },
    "M2": {
@@ -2594,11 +2595,11 @@
      "Dana Whitfield",
      "Order Paper",
      "1Orders of the day",
-     "2Committee notices",
-     "3Members’ notices?",
-     "4Leadership",
-     "The numbers",
-     "Recorded divisions"
+     "2Chamber business",
+     "3Committee notices",
+     "4Members’ notices?",
+     "5Leadership",
+     "The chamber"
     ]
    }
   }
@@ -2607,44 +2608,44 @@
   "M1": {
    "forbidden": [],
    "gallery": true,
-   "handlers": 114
+   "handlers": 106
   },
   "M2": {
    "forbidden": [],
    "gallery": true,
-   "handlers": 114
+   "handlers": 112
   }
  },
  "distinctness": {
-  "m1M2Share": 64.04,
+  "m1M2Share": 63.26,
   "headingsDiffer": true,
   "m1Head": [
    "State House",
    "The numbers",
-   "Leadership",
-   "Order of business"
+   "Order of business",
+   "Chamber business"
   ],
   "m2Head": [
    "Order Paper",
    "1Orders of the day",
-   "2Committee notices",
-   "3Members’ notices?"
+   "2Chamber business",
+   "3Committee notices"
   ],
   "m1Surface": "floor",
   "m2Surface": "paper",
   "productionBlocks": 4,
-  "m1Blocks": 14,
-  "m2Blocks": 12
+  "m1Blocks": 15,
+  "m2Blocks": 13
  },
  "differencesPercent": {
-  "rep@1440": 64.04,
-  "rep@1920": 69.18,
-  "uss@1440": 64.03,
-  "uss@1920": 69.18,
-  "obs@1440": 64.12,
-  "obs@1920": 69.26,
-  "production-M1@1440": 59.72,
-  "production-M1@1920": 61.42
+  "rep@1440": 63.26,
+  "rep@1920": 68.44,
+  "uss@1440": 63.26,
+  "uss@1920": 68.41,
+  "obs@1440": 63.31,
+  "obs@1920": 68.46,
+  "production-M1@1440": 56.9,
+  "production-M1@1920": 56.14
  },
  "receipts": {
   "M1": {
@@ -2866,21 +2867,23 @@
  },
  "benchmarks": {
   "production": 7.6,
-  "M1": 13.2,
-  "M2": 12.4
+  "M1": 14.9,
+  "M2": 13.9
  },
  "measurements": {
   "rep-M1@1440": {
    "controls": 40,
    "overflowX": 0,
-   "height": 1764,
+   "height": 1741,
    "headings": [
     "State House",
     "The numbers",
-    "Leadership",
     "Order of business",
+    "Chamber business",
+    "The chamber",
     "Committees",
     "Caucuses ?",
+    "Leadership",
     "Recorded divisions"
    ],
    "border": {
@@ -2923,20 +2926,117 @@
     "people": true
    },
    "images": 13,
-   "nodes": 1254,
-   "blocks": 14
+   "nodes": 1312,
+   "blocks": 15,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1741,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 193,
+      "h": 170,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 205,
+      "bottom": 343,
+      "h": 138,
+      "w": 776
+     },
+     "plan": {
+      "top": 377,
+      "bottom": 817,
+      "h": 441,
+      "w": 585
+     },
+     "seating": {
+      "top": 422,
+      "bottom": 752,
+      "h": 330,
+      "w": 567
+     },
+     "docket": {
+      "top": 377,
+      "bottom": 886,
+      "h": 509,
+      "w": 519
+     },
+     "notices": {
+      "top": 894,
+      "bottom": 1552,
+      "h": 658,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1562,
+      "bottom": 1600,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Seats",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 509,
+      "content": 509,
+      "share": 1
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "rep-M1@1920": {
    "controls": 40,
    "overflowX": 0,
-   "height": 2013,
+   "height": 1806,
    "headings": [
     "State House",
     "The numbers",
-    "Leadership",
     "Order of business",
+    "Chamber business",
+    "The chamber",
     "Committees",
     "Caucuses ?",
+    "Leadership",
     "Recorded divisions"
    ],
    "border": {
@@ -2979,19 +3079,116 @@
     "people": true
    },
    "images": 13,
-   "nodes": 1254,
-   "blocks": 14
+   "nodes": 1312,
+   "blocks": 15,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1806,
+    "sections": {
+     "mast": {
+      "top": 27,
+      "bottom": 197,
+      "h": 170,
+      "w": 1630
+     },
+     "meeting": null,
+     "division": {
+      "top": 209,
+      "bottom": 347,
+      "h": 138,
+      "w": 1092
+     },
+     "plan": {
+      "top": 381,
+      "bottom": 951,
+      "h": 571,
+      "w": 823
+     },
+     "seating": {
+      "top": 426,
+      "bottom": 886,
+      "h": 460,
+      "w": 805
+     },
+     "docket": {
+      "top": 381,
+      "bottom": 890,
+      "h": 509,
+      "w": 729
+     },
+     "notices": {
+      "top": 959,
+      "bottom": 1617,
+      "h": 658,
+      "w": 1630
+     },
+     "foot": {
+      "top": 1627,
+      "bottom": 1665,
+      "h": 38,
+      "w": 1570
+     }
+    },
+    "minType": 9.5,
+    "minText": "Seats",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 509,
+      "content": 509,
+      "share": 1
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "rep-M2@1440": {
    "controls": 40,
    "overflowX": 0,
-   "height": 1224,
+   "height": 1318,
    "headings": [
     "Order Paper",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber",
     "The numbers",
     "Recorded divisions"
    ],
@@ -3035,19 +3232,124 @@
     "people": true
    },
    "images": 12,
-   "nodes": 1256,
-   "blocks": 12
+   "nodes": 1308,
+   "blocks": 13,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1318,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 244,
+      "h": 177,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 752,
+      "bottom": 970,
+      "h": 218,
+      "w": 260
+     },
+     "plan": {
+      "top": 280,
+      "bottom": 525,
+      "h": 245,
+      "w": 260
+     },
+     "seating": {
+      "top": 280,
+      "bottom": 440,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 260,
+      "bottom": 1035,
+      "h": 775,
+      "w": 451
+     },
+     "notices": {
+      "top": 260,
+      "bottom": 1035,
+      "h": 775,
+      "w": 347
+     },
+     "foot": {
+      "top": 1053,
+      "bottom": 1151,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 9.5,
+    "minText": "Republic · legislative record",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 775,
+      "content": 587,
+      "share": 0.76
+     },
+     "notices": {
+      "h": 775,
+      "content": 769,
+      "share": 0.99
+     },
+     "margin": {
+      "h": 775,
+      "content": 710,
+      "share": 0.92
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "rep-M2@1920": {
    "controls": 40,
    "overflowX": 0,
-   "height": 1239,
+   "height": 1268,
    "headings": [
     "Order Paper",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber",
     "The numbers",
     "Recorded divisions"
    ],
@@ -3091,20 +3393,125 @@
     "people": true
    },
    "images": 12,
-   "nodes": 1256,
-   "blocks": 12
+   "nodes": 1308,
+   "blocks": 13,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1268,
+    "sections": {
+     "mast": {
+      "top": 71,
+      "bottom": 248,
+      "h": 177,
+      "w": 1526
+     },
+     "meeting": null,
+     "division": {
+      "top": 767,
+      "bottom": 985,
+      "h": 218,
+      "w": 280
+     },
+     "plan": {
+      "top": 284,
+      "bottom": 540,
+      "h": 256,
+      "w": 280
+     },
+     "seating": {
+      "top": 284,
+      "bottom": 455,
+      "h": 171,
+      "w": 280
+     },
+     "docket": {
+      "top": 264,
+      "bottom": 985,
+      "h": 721,
+      "w": 704
+     },
+     "notices": {
+      "top": 264,
+      "bottom": 985,
+      "h": 721,
+      "w": 522
+     },
+     "foot": {
+      "top": 1003,
+      "bottom": 1101,
+      "h": 98,
+      "w": 1526
+     }
+    },
+    "minType": 9.5,
+    "minText": "Republic · legislative record",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 721,
+      "content": 587,
+      "share": 0.81
+     },
+     "notices": {
+      "h": 721,
+      "content": 701,
+      "share": 0.97
+     },
+     "margin": {
+      "h": 721,
+      "content": 721,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "chair-M1@1440": {
    "controls": 44,
    "overflowX": 0,
-   "height": 1764,
+   "height": 1755,
    "headings": [
     "State House",
     "The numbers",
-    "Leadership",
     "Order of business",
+    "Chamber business",
+    "The chamber",
     "Committees",
     "Caucuses ?",
+    "Leadership",
     "Recorded divisions"
    ],
    "border": {
@@ -3147,19 +3554,116 @@
     "people": true
    },
    "images": 13,
-   "nodes": 1185,
-   "blocks": 14
+   "nodes": 1243,
+   "blocks": 15,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1755,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 193,
+      "h": 170,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 205,
+      "bottom": 343,
+      "h": 138,
+      "w": 776
+     },
+     "plan": {
+      "top": 391,
+      "bottom": 832,
+      "h": 441,
+      "w": 585
+     },
+     "seating": {
+      "top": 437,
+      "bottom": 767,
+      "h": 330,
+      "w": 567
+     },
+     "docket": {
+      "top": 391,
+      "bottom": 900,
+      "h": 509,
+      "w": 519
+     },
+     "notices": {
+      "top": 908,
+      "bottom": 1566,
+      "h": 658,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1576,
+      "bottom": 1614,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Seats",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 509,
+      "content": 509,
+      "share": 1
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "chair-M2@1440": {
    "controls": 44,
    "overflowX": 0,
-   "height": 1238,
+   "height": 1318,
    "headings": [
     "Order Paper",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber",
     "The numbers",
     "Recorded divisions"
    ],
@@ -3203,20 +3707,125 @@
     "people": true
    },
    "images": 12,
-   "nodes": 1187,
-   "blocks": 12
+   "nodes": 1239,
+   "blocks": 13,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1318,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 244,
+      "h": 177,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 752,
+      "bottom": 970,
+      "h": 218,
+      "w": 260
+     },
+     "plan": {
+      "top": 280,
+      "bottom": 525,
+      "h": 245,
+      "w": 260
+     },
+     "seating": {
+      "top": 280,
+      "bottom": 440,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 260,
+      "bottom": 1035,
+      "h": 775,
+      "w": 451
+     },
+     "notices": {
+      "top": 260,
+      "bottom": 1035,
+      "h": 775,
+      "w": 347
+     },
+     "foot": {
+      "top": 1053,
+      "bottom": 1151,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 9.5,
+    "minText": "Republic · legislative record",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 775,
+      "content": 587,
+      "share": 0.76
+     },
+     "notices": {
+      "h": 775,
+      "content": 769,
+      "share": 0.99
+     },
+     "margin": {
+      "h": 775,
+      "content": 710,
+      "share": 0.92
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "sen-M1@1440": {
    "controls": 47,
    "overflowX": 0,
-   "height": 1764,
+   "height": 1755,
    "headings": [
     "State Senate",
     "The numbers",
-    "Leadership",
     "Order of business",
+    "Chamber business",
+    "The chamber",
     "Committees",
     "Caucuses ?",
+    "Leadership",
     "Recorded divisions"
    ],
    "border": {
@@ -3259,19 +3868,116 @@
     "people": true
    },
    "images": 16,
-   "nodes": 969,
-   "blocks": 14
+   "nodes": 1027,
+   "blocks": 15,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1755,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 193,
+      "h": 170,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 205,
+      "bottom": 343,
+      "h": 138,
+      "w": 776
+     },
+     "plan": {
+      "top": 391,
+      "bottom": 832,
+      "h": 441,
+      "w": 585
+     },
+     "seating": {
+      "top": 437,
+      "bottom": 767,
+      "h": 330,
+      "w": 567
+     },
+     "docket": {
+      "top": 391,
+      "bottom": 900,
+      "h": 509,
+      "w": 519
+     },
+     "notices": {
+      "top": 908,
+      "bottom": 1566,
+      "h": 658,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1576,
+      "bottom": 1614,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Seats",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 509,
+      "content": 509,
+      "share": 1
+     }
+    },
+    "firstHeading": "State Senate",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "sen-M2@1440": {
    "controls": 47,
    "overflowX": 0,
-   "height": 1238,
+   "height": 1301,
    "headings": [
     "Order Paper",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber",
     "The numbers",
     "Recorded divisions"
    ],
@@ -3315,20 +4021,125 @@
     "people": true
    },
    "images": 15,
-   "nodes": 971,
-   "blocks": 12
+   "nodes": 1023,
+   "blocks": 13,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1301,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 244,
+      "h": 177,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 752,
+      "bottom": 970,
+      "h": 218,
+      "w": 260
+     },
+     "plan": {
+      "top": 280,
+      "bottom": 525,
+      "h": 245,
+      "w": 260
+     },
+     "seating": {
+      "top": 280,
+      "bottom": 440,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 260,
+      "bottom": 1018,
+      "h": 758,
+      "w": 451
+     },
+     "notices": {
+      "top": 260,
+      "bottom": 1018,
+      "h": 758,
+      "w": 347
+     },
+     "foot": {
+      "top": 1036,
+      "bottom": 1134,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 9.5,
+    "minText": "Republic · legislative record",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 758,
+      "content": 587,
+      "share": 0.77
+     },
+     "notices": {
+      "h": 758,
+      "content": 752,
+      "share": 0.99
+     },
+     "margin": {
+      "h": 758,
+      "content": 710,
+      "share": 0.94
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "ush-M1@1440": {
    "controls": 49,
    "overflowX": 0,
-   "height": 1764,
+   "height": 1741,
    "headings": [
     "U.S. House",
     "The numbers",
-    "Leadership",
     "Order of business",
+    "Chamber business",
+    "The chamber",
     "Committees",
     "Caucuses ?",
+    "Leadership",
     "Recorded divisions"
    ],
    "border": {
@@ -3371,19 +4182,116 @@
     "people": true
    },
    "images": 16,
-   "nodes": 3335,
-   "blocks": 14
+   "nodes": 3393,
+   "blocks": 15,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1741,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 193,
+      "h": 170,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 205,
+      "bottom": 343,
+      "h": 138,
+      "w": 776
+     },
+     "plan": {
+      "top": 377,
+      "bottom": 817,
+      "h": 441,
+      "w": 585
+     },
+     "seating": {
+      "top": 422,
+      "bottom": 752,
+      "h": 330,
+      "w": 567
+     },
+     "docket": {
+      "top": 377,
+      "bottom": 886,
+      "h": 509,
+      "w": 519
+     },
+     "notices": {
+      "top": 894,
+      "bottom": 1552,
+      "h": 658,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1562,
+      "bottom": 1600,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Seats",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 509,
+      "content": 509,
+      "share": 1
+     }
+    },
+    "firstHeading": "U.S. House",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "ush-M2@1440": {
    "controls": 49,
    "overflowX": 0,
-   "height": 1224,
+   "height": 1301,
    "headings": [
     "Order Paper",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber",
     "The numbers",
     "Recorded divisions"
    ],
@@ -3427,20 +4335,125 @@
     "people": true
    },
    "images": 15,
-   "nodes": 3337,
-   "blocks": 12
+   "nodes": 3389,
+   "blocks": 13,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1301,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 244,
+      "h": 177,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 752,
+      "bottom": 970,
+      "h": 218,
+      "w": 260
+     },
+     "plan": {
+      "top": 280,
+      "bottom": 525,
+      "h": 245,
+      "w": 260
+     },
+     "seating": {
+      "top": 280,
+      "bottom": 440,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 260,
+      "bottom": 1018,
+      "h": 758,
+      "w": 451
+     },
+     "notices": {
+      "top": 260,
+      "bottom": 1018,
+      "h": 758,
+      "w": 347
+     },
+     "foot": {
+      "top": 1036,
+      "bottom": 1134,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 9.5,
+    "minText": "Republic · legislative record",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 758,
+      "content": 587,
+      "share": 0.77
+     },
+     "notices": {
+      "h": 758,
+      "content": 752,
+      "share": 0.99
+     },
+     "margin": {
+      "h": 758,
+      "content": 710,
+      "share": 0.94
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "uss-M1@1440": {
    "controls": 51,
    "overflowX": 0,
-   "height": 1815,
+   "height": 1801,
    "headings": [
     "U.S. Senate",
     "The numbers",
-    "Leadership",
     "Order of business",
+    "Chamber business",
+    "The chamber",
     "Committees",
     "Caucuses ?",
+    "Leadership",
     "Recorded divisions"
    ],
    "border": {
@@ -3483,20 +4496,117 @@
     "people": true
    },
    "images": 16,
-   "nodes": 1593,
-   "blocks": 14
+   "nodes": 1651,
+   "blocks": 15,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1801,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 193,
+      "h": 170,
+      "w": 1182
+     },
+     "meeting": null,
+     "division": {
+      "top": 205,
+      "bottom": 343,
+      "h": 138,
+      "w": 776
+     },
+     "plan": {
+      "top": 419,
+      "bottom": 860,
+      "h": 441,
+      "w": 585
+     },
+     "seating": {
+      "top": 465,
+      "bottom": 795,
+      "h": 330,
+      "w": 567
+     },
+     "docket": {
+      "top": 419,
+      "bottom": 928,
+      "h": 509,
+      "w": 519
+     },
+     "notices": {
+      "top": 936,
+      "bottom": 1612,
+      "h": 676,
+      "w": 1182
+     },
+     "foot": {
+      "top": 1622,
+      "bottom": 1660,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Seats",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 509,
+      "content": 509,
+      "share": 1
+     }
+    },
+    "firstHeading": "U.S. Senate",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "uss-M1@1920": {
    "controls": 51,
    "overflowX": 0,
-   "height": 2013,
+   "height": 1806,
    "headings": [
     "U.S. Senate",
     "The numbers",
-    "Leadership",
     "Order of business",
+    "Chamber business",
+    "The chamber",
     "Committees",
     "Caucuses ?",
+    "Leadership",
     "Recorded divisions"
    ],
    "border": {
@@ -3539,19 +4649,116 @@
     "people": true
    },
    "images": 16,
-   "nodes": 1593,
-   "blocks": 14
+   "nodes": 1651,
+   "blocks": 15,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1806,
+    "sections": {
+     "mast": {
+      "top": 27,
+      "bottom": 197,
+      "h": 170,
+      "w": 1630
+     },
+     "meeting": null,
+     "division": {
+      "top": 209,
+      "bottom": 347,
+      "h": 138,
+      "w": 1092
+     },
+     "plan": {
+      "top": 381,
+      "bottom": 951,
+      "h": 571,
+      "w": 823
+     },
+     "seating": {
+      "top": 426,
+      "bottom": 886,
+      "h": 460,
+      "w": 805
+     },
+     "docket": {
+      "top": 381,
+      "bottom": 890,
+      "h": 509,
+      "w": 729
+     },
+     "notices": {
+      "top": 959,
+      "bottom": 1617,
+      "h": 658,
+      "w": 1630
+     },
+     "foot": {
+      "top": 1627,
+      "bottom": 1665,
+      "h": 38,
+      "w": 1570
+     }
+    },
+    "minType": 9.5,
+    "minText": "Seats",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 509,
+      "content": 509,
+      "share": 1
+     }
+    },
+    "firstHeading": "U.S. Senate",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "uss-M2@1440": {
    "controls": 51,
    "overflowX": 0,
-   "height": 1275,
+   "height": 1319,
    "headings": [
     "Order Paper",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber",
     "The numbers",
     "Recorded divisions"
    ],
@@ -3595,19 +4802,124 @@
     "people": true
    },
    "images": 15,
-   "nodes": 1595,
-   "blocks": 12
+   "nodes": 1647,
+   "blocks": 13,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1319,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 244,
+      "h": 177,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 802,
+      "bottom": 1020,
+      "h": 218,
+      "w": 260
+     },
+     "plan": {
+      "top": 280,
+      "bottom": 525,
+      "h": 245,
+      "w": 260
+     },
+     "seating": {
+      "top": 280,
+      "bottom": 440,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 260,
+      "bottom": 1036,
+      "h": 776,
+      "w": 451
+     },
+     "notices": {
+      "top": 260,
+      "bottom": 1036,
+      "h": 776,
+      "w": 347
+     },
+     "foot": {
+      "top": 1054,
+      "bottom": 1152,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 9.5,
+    "minText": "Republic · legislative record",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 776,
+      "content": 587,
+      "share": 0.76
+     },
+     "notices": {
+      "h": 776,
+      "content": 770,
+      "share": 0.99
+     },
+     "margin": {
+      "h": 776,
+      "content": 761,
+      "share": 0.98
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "uss-M2@1920": {
    "controls": 51,
    "overflowX": 0,
-   "height": 1290,
+   "height": 1319,
    "headings": [
     "Order Paper",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber",
     "The numbers",
     "Recorded divisions"
    ],
@@ -3651,45 +4963,147 @@
     "people": true
    },
    "images": 15,
-   "nodes": 1595,
-   "blocks": 12
+   "nodes": 1647,
+   "blocks": 13,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1319,
+    "sections": {
+     "mast": {
+      "top": 71,
+      "bottom": 248,
+      "h": 177,
+      "w": 1526
+     },
+     "meeting": null,
+     "division": {
+      "top": 817,
+      "bottom": 1035,
+      "h": 218,
+      "w": 280
+     },
+     "plan": {
+      "top": 284,
+      "bottom": 540,
+      "h": 256,
+      "w": 280
+     },
+     "seating": {
+      "top": 284,
+      "bottom": 455,
+      "h": 171,
+      "w": 280
+     },
+     "docket": {
+      "top": 264,
+      "bottom": 1035,
+      "h": 772,
+      "w": 704
+     },
+     "notices": {
+      "top": 264,
+      "bottom": 1035,
+      "h": 772,
+      "w": 522
+     },
+     "foot": {
+      "top": 1053,
+      "bottom": 1152,
+      "h": 98,
+      "w": 1526
+     }
+    },
+    "minType": 9.5,
+    "minText": "Republic · legislative record",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 12
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 772,
+      "content": 587,
+      "share": 0.76
+     },
+     "notices": {
+      "h": 772,
+      "content": 718,
+      "share": 0.93
+     },
+     "margin": {
+      "h": 772,
+      "content": 772,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "obs-M1@1440": {
-   "controls": 16,
+   "controls": 8,
    "overflowX": 0,
-   "height": 1586,
+   "height": 1462,
    "headings": [
-    "State House",
-    "The numbers",
-    "Leadership",
-    "Order of business",
-    "Committees",
-    "Caucuses ?",
-    "Recorded divisions"
+    "The public gallery",
+    "The seating",
+    "The chamber",
+    "Business before the chamber",
+    "Recorded divisions",
+    "Leadership"
    ],
    "border": {
     "color": "rgb(109, 127, 147)",
-    "bg": "rgb(30, 40, 53)",
-    "ratio": 3.62
+    "bg": "rgb(27, 37, 48)",
+    "ratio": 3.77
    },
    "reach": {
-    "tested": 3,
+    "tested": 1,
     "failures": []
    },
    "focus": [
     {
-     "tag": "BUTTON",
+     "tag": "A",
      "matches": true,
      "visible": true,
      "outline": "solid 2px"
     }
    ],
    "a11y": {
-    "controls": 15,
-    "focusable": 116,
+    "controls": 7,
+    "focusable": 107,
     "unnamed": 0,
     "unnamedSample": [],
-    "images": 11,
+    "images": 3,
     "noAlt": 0,
     "missingHandlers": [],
     "lowContrast": [],
@@ -3706,46 +5120,107 @@
     "same": true,
     "people": true
    },
-   "images": 11,
-   "nodes": 1109,
-   "blocks": 12
+   "images": 3,
+   "nodes": 779,
+   "blocks": 10,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1462,
+    "sections": {
+     "mast": null,
+     "meeting": null,
+     "division": {
+      "top": 240,
+      "bottom": 493,
+      "h": 253,
+      "w": 350
+     },
+     "plan": null,
+     "seating": {
+      "top": 293,
+      "bottom": 724,
+      "h": 431,
+      "w": 752
+     },
+     "docket": {
+      "top": 809,
+      "bottom": 1073,
+      "h": 263,
+      "w": 1182
+     },
+     "notices": {
+      "top": 1073,
+      "bottom": 1321,
+      "h": 248,
+      "w": 1182
+     },
+     "foot": null
+    },
+    "minType": 9.5,
+    "minText": "Colour the chamber by",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 9
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 263,
+      "content": 263,
+      "share": 1
+     }
+    },
+    "firstHeading": "The public gallery",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": true,
+    "meetingCaption": ""
+   }
   },
   "obs-M1@1920": {
-   "controls": 16,
+   "controls": 8,
    "overflowX": 0,
-   "height": 1835,
+   "height": 1711,
    "headings": [
-    "State House",
-    "The numbers",
-    "Leadership",
-    "Order of business",
-    "Committees",
-    "Caucuses ?",
-    "Recorded divisions"
+    "The public gallery",
+    "The seating",
+    "The chamber",
+    "Business before the chamber",
+    "Recorded divisions",
+    "Leadership"
    ],
    "border": {
     "color": "rgb(109, 127, 147)",
-    "bg": "rgb(30, 40, 53)",
-    "ratio": 3.62
+    "bg": "rgb(27, 37, 48)",
+    "ratio": 3.77
    },
    "reach": {
-    "tested": 3,
+    "tested": 1,
     "failures": []
    },
    "focus": [
     {
-     "tag": "BUTTON",
+     "tag": "A",
      "matches": true,
      "visible": true,
      "outline": "solid 2px"
     }
    ],
    "a11y": {
-    "controls": 15,
-    "focusable": 116,
+    "controls": 7,
+    "focusable": 107,
     "unnamed": 0,
     "unnamedSample": [],
-    "images": 11,
+    "images": 3,
     "noAlt": 0,
     "missingHandlers": [],
     "lowContrast": [],
@@ -3762,20 +5237,84 @@
     "same": true,
     "people": true
    },
-   "images": 11,
-   "nodes": 1109,
-   "blocks": 12
+   "images": 3,
+   "nodes": 779,
+   "blocks": 10,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1711,
+    "sections": {
+     "mast": null,
+     "meeting": null,
+     "division": {
+      "top": 244,
+      "bottom": 497,
+      "h": 253,
+      "w": 350
+     },
+     "plan": null,
+     "seating": {
+      "top": 297,
+      "bottom": 973,
+      "h": 676,
+      "w": 1200
+     },
+     "docket": {
+      "top": 1058,
+      "bottom": 1322,
+      "h": 263,
+      "w": 1630
+     },
+     "notices": {
+      "top": 1322,
+      "bottom": 1570,
+      "h": 248,
+      "w": 1630
+     },
+     "foot": null
+    },
+    "minType": 9.5,
+    "minText": "Colour the chamber by",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 9
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 263,
+      "content": 263,
+      "share": 1
+     }
+    },
+    "firstHeading": "The public gallery",
+    "agendaAboveFold": false,
+    "seatingAboveFold": true,
+    "gallery": true,
+    "meetingCaption": ""
+   }
   },
   "obs-M2@1440": {
-   "controls": 16,
+   "controls": 14,
    "overflowX": 0,
-   "height": 1272,
+   "height": 1301,
    "headings": [
     "Order Paper",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber",
     "The numbers",
     "Recorded divisions"
    ],
@@ -3785,20 +5324,20 @@
     "ratio": 3.86
    },
    "reach": {
-    "tested": 3,
+    "tested": 1,
     "failures": []
    },
    "focus": [
     {
-     "tag": "BUTTON",
+     "tag": "A",
      "matches": true,
      "visible": true,
      "outline": "solid 2px"
     }
    ],
    "a11y": {
-    "controls": 15,
-    "focusable": 116,
+    "controls": 13,
+    "focusable": 114,
     "unnamed": 0,
     "unnamedSample": [],
     "images": 10,
@@ -3819,19 +5358,106 @@
     "people": true
    },
    "images": 10,
-   "nodes": 1111,
-   "blocks": 10
+   "nodes": 1156,
+   "blocks": 11,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1301,
+    "sections": {
+     "mast": {
+      "top": 67,
+      "bottom": 244,
+      "h": 177,
+      "w": 1078
+     },
+     "meeting": null,
+     "division": {
+      "top": 800,
+      "bottom": 1018,
+      "h": 218,
+      "w": 260
+     },
+     "plan": {
+      "top": 328,
+      "bottom": 573,
+      "h": 245,
+      "w": 260
+     },
+     "seating": {
+      "top": 328,
+      "bottom": 488,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 308,
+      "bottom": 1018,
+      "h": 710,
+      "w": 451
+     },
+     "notices": {
+      "top": 308,
+      "bottom": 1018,
+      "h": 710,
+      "w": 347
+     },
+     "foot": {
+      "top": 1036,
+      "bottom": 1134,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 9.5,
+    "minText": "Republic · legislative record",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 9
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 710,
+      "content": 460,
+      "share": 0.65
+     },
+     "notices": {
+      "h": 710,
+      "content": 575,
+      "share": 0.81
+     },
+     "margin": {
+      "h": 710,
+      "content": 710,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "obs-M2@1920": {
-   "controls": 16,
+   "controls": 14,
    "overflowX": 0,
-   "height": 1287,
+   "height": 1316,
    "headings": [
     "Order Paper",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber",
     "The numbers",
     "Recorded divisions"
    ],
@@ -3841,20 +5467,20 @@
     "ratio": 3.86
    },
    "reach": {
-    "tested": 3,
+    "tested": 1,
     "failures": []
    },
    "focus": [
     {
-     "tag": "BUTTON",
+     "tag": "A",
      "matches": true,
      "visible": true,
      "outline": "solid 2px"
     }
    ],
    "a11y": {
-    "controls": 15,
-    "focusable": 116,
+    "controls": 13,
+    "focusable": 114,
     "unnamed": 0,
     "unnamedSample": [],
     "images": 10,
@@ -3875,24 +5501,109 @@
     "people": true
    },
    "images": 10,
-   "nodes": 1111,
-   "blocks": 10
+   "nodes": 1156,
+   "blocks": 11,
+   "firstScreen": {
+    "fold": 1009,
+    "page": 1316,
+    "sections": {
+     "mast": {
+      "top": 71,
+      "bottom": 248,
+      "h": 177,
+      "w": 1526
+     },
+     "meeting": null,
+     "division": {
+      "top": 815,
+      "bottom": 1033,
+      "h": 218,
+      "w": 280
+     },
+     "plan": {
+      "top": 332,
+      "bottom": 588,
+      "h": 256,
+      "w": 280
+     },
+     "seating": {
+      "top": 332,
+      "bottom": 503,
+      "h": 171,
+      "w": 280
+     },
+     "docket": {
+      "top": 312,
+      "bottom": 1033,
+      "h": 721,
+      "w": 704
+     },
+     "notices": {
+      "top": 312,
+      "bottom": 1033,
+      "h": 721,
+      "w": 522
+     },
+     "foot": {
+      "top": 1051,
+      "bottom": 1149,
+      "h": 98,
+      "w": 1526
+     }
+    },
+    "minType": 9.5,
+    "minText": "Republic · legislative record",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 9
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 721,
+      "content": 440,
+      "share": 0.61
+     },
+     "notices": {
+      "h": 721,
+      "content": 524,
+      "share": 0.73
+     },
+     "margin": {
+      "h": 721,
+      "content": 721,
+      "share": 1
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": true,
+    "seatingAboveFold": true,
+    "gallery": false,
+    "meetingCaption": ""
+   }
   },
   "meeting-M1@1440": {
    "controls": 41,
    "overflowX": 0,
-   "height": 2521,
+   "height": 2433,
    "headings": [
     "State House",
     "Rural Broadband Act",
     "Wendy Okafor",
     "Your response",
     "The numbers",
-    "Leadership",
     "Order of business",
+    "Chamber business",
+    "The chamber",
     "Committees",
-    "Caucuses ?",
-    "Recorded divisions"
+    "Caucuses ?"
    ],
    "border": {
     "color": "rgb(109, 127, 147)",
@@ -3934,24 +5645,124 @@
     "people": true
    },
    "images": 13,
-   "nodes": 1099,
-   "blocks": 17
+   "nodes": 1157,
+   "blocks": 18,
+   "firstScreen": {
+    "fold": 829,
+    "page": 2433,
+    "sections": {
+     "mast": {
+      "top": 23,
+      "bottom": 91,
+      "h": 68,
+      "w": 1182
+     },
+     "meeting": {
+      "top": 136,
+      "bottom": 878,
+      "h": 742,
+      "w": 1104
+     },
+     "division": {
+      "top": 897,
+      "bottom": 1035,
+      "h": 138,
+      "w": 776
+     },
+     "plan": {
+      "top": 1068,
+      "bottom": 1509,
+      "h": 441,
+      "w": 585
+     },
+     "seating": {
+      "top": 1114,
+      "bottom": 1444,
+      "h": 330,
+      "w": 567
+     },
+     "docket": {
+      "top": 1068,
+      "bottom": 1578,
+      "h": 509,
+      "w": 519
+     },
+     "notices": {
+      "top": 1586,
+      "bottom": 2244,
+      "h": 658,
+      "w": 1182
+     },
+     "foot": {
+      "top": 2254,
+      "bottom": 2292,
+      "h": 38,
+      "w": 1122
+     }
+    },
+    "minType": 9.5,
+    "minText": "Seats",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 12,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 11
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(27, 37, 48)",
+      "border": "rgb(109, 127, 147)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     }
+    ],
+    "columns": {
+     "orders": null,
+     "notices": null,
+     "margin": null,
+     "business": {
+      "h": 509,
+      "content": 509,
+      "share": 1
+     }
+    },
+    "firstHeading": "State House",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": "Live meeting in the chamber"
+   }
   },
   "meeting-M2@1440": {
    "controls": 41,
    "overflowX": 0,
-   "height": 1967,
+   "height": 1999,
    "headings": [
     "Order Paper",
     "Rural Broadband Act",
     "Wendy Okafor",
     "Your response",
     "1Orders of the day",
-    "2Committee notices",
-    "3Members’ notices?",
-    "4Leadership",
-    "The numbers",
-    "Recorded divisions"
+    "2Chamber business",
+    "3Committee notices",
+    "4Members’ notices?",
+    "5Leadership",
+    "The chamber"
    ],
    "border": {
     "color": "rgb(138, 122, 88)",
@@ -3993,8 +5804,116 @@
     "people": true
    },
    "images": 12,
-   "nodes": 1101,
-   "blocks": 15
+   "nodes": 1155,
+   "blocks": 16,
+   "firstScreen": {
+    "fold": 829,
+    "page": 1999,
+    "sections": {
+     "mast": {
+      "top": 75,
+      "bottom": 180,
+      "h": 105,
+      "w": 1078
+     },
+     "meeting": {
+      "top": 229,
+      "bottom": 955,
+      "h": 726,
+      "w": 1058
+     },
+     "division": {
+      "top": 1483,
+      "bottom": 1701,
+      "h": 218,
+      "w": 260
+     },
+     "plan": {
+      "top": 1011,
+      "bottom": 1257,
+      "h": 245,
+      "w": 260
+     },
+     "seating": {
+      "top": 1011,
+      "bottom": 1171,
+      "h": 160,
+      "w": 260
+     },
+     "docket": {
+      "top": 991,
+      "bottom": 1716,
+      "h": 724,
+      "w": 451
+     },
+     "notices": {
+      "top": 991,
+      "bottom": 1716,
+      "h": 724,
+      "w": 347
+     },
+     "foot": {
+      "top": 1734,
+      "bottom": 1832,
+      "h": 98,
+      "w": 1078
+     }
+    },
+    "minType": 9.5,
+    "minText": "Record of meeting",
+    "selects": [
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 1",
+      "chosen": "Choose a committee",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(255, 251, 240)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11.5,
+      "label": "Committee seat preference 2",
+      "chosen": "No second choice",
+      "options": 7
+     },
+     {
+      "appearance": "none",
+      "bg": "rgb(251, 245, 230)",
+      "border": "rgb(138, 122, 88)",
+      "font": 11,
+      "label": "Colour the chamber by",
+      "chosen": "Party and wing",
+      "options": 11
+     }
+    ],
+    "columns": {
+     "orders": {
+      "h": 724,
+      "content": 587,
+      "share": 0.81
+     },
+     "notices": {
+      "h": 724,
+      "content": 718,
+      "share": 0.99
+     },
+     "margin": {
+      "h": 724,
+      "content": 710,
+      "share": 0.98
+     },
+     "business": null
+    },
+    "firstHeading": "Order Paper",
+    "agendaAboveFold": false,
+    "seatingAboveFold": false,
+    "gallery": false,
+    "meetingCaption": "Record of meeting"
+   }
   }
  },
  "shots": {
@@ -4050,103 +5969,103 @@
   },
   "rep-M1@1440": {
    "file": "QA/screenshots/art-legislature/rep-M1-1440.png",
-   "sha256": "8bce077e387e66b3e749c119af4b0e6a09cd5a1aadc28d90d995558d6826e480",
-   "bytes": 512502
+   "sha256": "d138d9a6051a19a6e56c2377d0f2d185ddcb763c614ffa3b8b2762461384a9c9",
+   "bytes": 569045
   },
   "rep-M1@1920": {
    "file": "QA/screenshots/art-legislature/rep-M1-1920.png",
-   "sha256": "70fba00f22c2f6d846d0ef5782160054f3d12fe9576ed54d118a66c9979b6d46",
-   "bytes": 759929
+   "sha256": "a8882eeeed84f1fae63532ae0f7c1becc90896a1ecd2021cd2c310f8f4a596d7",
+   "bytes": 798808
   },
   "rep-M2@1440": {
    "file": "QA/screenshots/art-legislature/rep-M2-1440.png",
-   "sha256": "fcb9a5e3496bb910ff69ae564fd426b95f047549a8e7150746e004c34b87a1f4",
-   "bytes": 441167
+   "sha256": "cd57693b727cd4fc3ffab5fc479fee204eff0e5bf2dd084823a405b72aeb55be",
+   "bytes": 523169
   },
   "rep-M2@1920": {
    "file": "QA/screenshots/art-legislature/rep-M2-1920.png",
-   "sha256": "fb2a30b5219d8be06be677b271e9a69495447fd903caf3ff15a9a8ab28c603c8",
-   "bytes": 609180
+   "sha256": "15d6e23fff1af6b1a07d14ada3cccbff9aa458d6bc16e0ac37d4c975bc44f08a",
+   "bytes": 670779
   },
   "chair-M1@1440": {
    "file": "QA/screenshots/art-legislature/chair-M1-1440.png",
-   "sha256": "d200e517c5492ea04f4131e001f7d8a8f893596c55d49bda2458416197cc696d",
-   "bytes": 512702
+   "sha256": "31a0537f4610d878b8c40f5cd66716dbfb90aac05043959e2bd80e3f44e8eb85",
+   "bytes": 558084
   },
   "chair-M2@1440": {
    "file": "QA/screenshots/art-legislature/chair-M2-1440.png",
-   "sha256": "4ae499e2a31a72f73f8fffd66ee64dbd64c141e60e28779c7e2e1fb31c3088a0",
-   "bytes": 442018
+   "sha256": "6eea0183c7706319ab902ecae9e372c03ee1cda8155a15cf10cb89b64108a63d",
+   "bytes": 523339
   },
   "sen-M1@1440": {
    "file": "QA/screenshots/art-legislature/sen-M1-1440.png",
-   "sha256": "963dc879e558640e5192b393d350c09cdf77fc99bf38f52954f5e26ffd1cc3ac",
-   "bytes": 482087
+   "sha256": "d4cde465002f47dedd8783e5d4700b1d87b27e71a46deb9b765a1660d749da24",
+   "bytes": 532513
   },
   "sen-M2@1440": {
    "file": "QA/screenshots/art-legislature/sen-M2-1440.png",
-   "sha256": "3021cbac1a6f0626718fb0c9594718d48902b6a434d9adbf0f86826440727a8f",
-   "bytes": 440813
+   "sha256": "1af80b55145798dbe9415cf3bf9aa8e465e5fadf283bc82c4008924bf169d8a8",
+   "bytes": 509294
   },
   "ush-M1@1440": {
    "file": "QA/screenshots/art-legislature/ush-M1-1440.png",
-   "sha256": "908afa1d9ee505347dd833fbe190eef514e5c04471606cddb2569c74810cee27",
-   "bytes": 517276
+   "sha256": "68740a18c10463a7cea384313a481f8043448c0a5e9d98617dd183a57cc6aa0d",
+   "bytes": 573372
   },
   "ush-M2@1440": {
    "file": "QA/screenshots/art-legislature/ush-M2-1440.png",
-   "sha256": "8216061ee42f255e076012518e73b6c329c12f909d4f189b2a545c96802bf1b2",
-   "bytes": 443945
+   "sha256": "c44b0017f3bf160f16f5e6b024900df16787d79213de9be17cad5840074e92d7",
+   "bytes": 525410
   },
   "uss-M1@1440": {
    "file": "QA/screenshots/art-legislature/uss-M1-1440.png",
-   "sha256": "72846e2ee9036b97b7b7ddad4d3c9b363fbb2d1e03d4674d1a58f86cd5b73fe0",
-   "bytes": 505641
+   "sha256": "72fd0a7d595ff255516cac7fc231d8bb3dfe9be48b2d05f83b369d2a1df2e912",
+   "bytes": 541483
   },
   "uss-M1@1920": {
    "file": "QA/screenshots/art-legislature/uss-M1-1920.png",
-   "sha256": "b12fe085e8ba909dec11db1742f20f1cf416ef0847a801604d870b1cea3dcf30",
-   "bytes": 760141
+   "sha256": "f0a1a6b81a853701c2b78133c0b9415ed2f9715b3f47502b48cf19386427117d",
+   "bytes": 800950
   },
   "uss-M2@1440": {
    "file": "QA/screenshots/art-legislature/uss-M2-1440.png",
-   "sha256": "e2d3f524109b1e502310f3aff4349c373453dd8e27b7112e99cb5a22235f8c6d",
-   "bytes": 448333
+   "sha256": "47d668d36599c22a8c617a224f5a91dead5ebc4aece6dfcf6286c278ee9cd86e",
+   "bytes": 523426
   },
   "uss-M2@1920": {
    "file": "QA/screenshots/art-legislature/uss-M2-1920.png",
-   "sha256": "65c3b8c6d370742c7fe2769eb7c70873f38fef4fa2e9a996ceed40590798cc8f",
-   "bytes": 626387
+   "sha256": "bdc1569d9d7b2dcd58ab38c0ee5a533a9f64dfa6cf83aae357fa69fbe0080441",
+   "bytes": 681902
   },
   "obs-M1@1440": {
    "file": "QA/screenshots/art-legislature/obs-M1-1440.png",
-   "sha256": "acd268ba3fad2224a532f3f6e75c38a27f1e4970eb13fdb368400e6be948aa96",
-   "bytes": 486520
+   "sha256": "0e3a20377ce0ef51635d8cd230c148f062651081e16e84d505b5d448df4940c6",
+   "bytes": 309939
   },
   "obs-M1@1920": {
    "file": "QA/screenshots/art-legislature/obs-M1-1920.png",
-   "sha256": "99386068fbe148e041e9fd87155074211c697376a16c3a6b1d883d7ca975e801",
-   "bytes": 728983
+   "sha256": "fa57fbd77c3e567d6cb06097f62f094ac436ef10e2669586a1a8edf306caf24f",
+   "bytes": 422302
   },
   "obs-M2@1440": {
    "file": "QA/screenshots/art-legislature/obs-M2-1440.png",
-   "sha256": "441a6518f4099734e5efdea7876853d82bad70bfc5f44a39258198499a7404b2",
-   "bytes": 419467
+   "sha256": "3c0d0cfaa120b5ab0bc975777b38f4df776f67765a264fc77411e1adce49540b",
+   "bytes": 507500
   },
   "obs-M2@1920": {
    "file": "QA/screenshots/art-legislature/obs-M2-1920.png",
-   "sha256": "f8514754358fcd46ea03c2bb0efc955de858d4f2a4703e116cf00f2f3229bc67",
-   "bytes": 575496
+   "sha256": "751f18e5277673a0ce57963d92a32a97a608c7fb5650bae96cedb8715f654edd",
+   "bytes": 660811
   },
   "meeting-M1@1440": {
    "file": "QA/screenshots/art-legislature/meeting-M1-1440.png",
-   "sha256": "347dcd63936336ac02cad887bff6558f30754f05a95b7183c36c95cf3a3ffb2f",
-   "bytes": 517968
+   "sha256": "a4890490fcea36b05c79b609b11d3f48eaa81b31dc55a0bc694c09805ac20d07",
+   "bytes": 428352
   },
   "meeting-M2@1440": {
    "file": "QA/screenshots/art-legislature/meeting-M2-1440.png",
-   "sha256": "704f521d4cedb5564db3003d2ac43bc00dfc46d10789e0b91d95f13bb073716f",
-   "bytes": 424558
+   "sha256": "d7986ae1252f4b360118e61e6577d3adff32805ddb83799739888af433390c89",
+   "bytes": 429681
   }
  },
  "rejects": []
