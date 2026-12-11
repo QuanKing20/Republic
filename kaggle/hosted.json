@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-11T02:01:53.597657+00:00",
+  "observedAt": "2026-12-11T15:34:07.375170+00:00",
   "source": "hosted",
   "jobs": {
     "office-art-v1": {
@@ -209,9 +209,9 @@
     "missing": []
   },
   "provenance": {
-    "runId": 48694753719,
+    "runId": 48814810613,
     "runAttempt": 1,
     "commitSha": "0755c88d1628d30273dbebb5a431048f2c8f567a",
-    "event": "schedule"
+    "event": "workflow_dispatch"
   }
 }
