@@ -499,3 +499,39 @@ Tests: `node --test tests/art-critic-archive.test.js`.
 - Nothing here merges or changes the staging Art Director. Reconciliation is a separate decision.
 - The institutional pilot covers 4 of 15 workspaces. Its generic and lookalike cases are constructed controls, and
   the L lookalike is static markup because the full L renderer fails on non-Executive state.
+
+## Legislature polish (PR #193, 2026-12-11)
+
+`b8009971` polishes the two accepted Legislature candidates. `legislature-polish-review.js` reviews it independently
+of the author's `legislature-polish.js`: own fixtures in Pennsylvania (state House 203 seats, state Senate 50, U.S.
+House 435, U.S. Senate 100, committee chair, public gallery, live meeting), own captures at 1440×900 and 1920×1080,
+own pixel diff, and wrappers around `whip`, `rnd` and `saveText`.
+
+| | before `1ebde832` | after `b8009971` |
+| --- | --- | --- |
+| 27 goals, recomputed | — | **26/27 met** |
+| M1 order of business starts at (1440) | 1014px | 471px |
+| M1 seating drawing ends at (1440) | 922px | 843px (14px below the 829px fold) |
+| M2 orders column filled | 51% | 81% |
+| M2 smallest type | 8.5px | 9.5px |
+| clicked controls that act on the model | 14/18 | 18/18 |
+| median render + mount, M1 / M2 | 37.2 / 40.3 ms | 38.0 / 34.8 ms (varies ±5 ms per run) |
+| `whip()` calls per render | 1 | 6 (8–13 ms) |
+| twelve quarters drawn = not drawn | yes | yes |
+| M1↔M2 distinctness at 1440 | 63.2% | 62.9% |
+
+The one goal that is not met is the M1 room at 1440 in a large chamber: the author's 752px comes from a 99-seat Ohio
+fixture, and a 203- or 435-seat chamber ends 14px below the fold. Two rows are counted as met although they moved the
+wrong way (M2's docket starts 16px lower). A President is offered «Draft a bill» on both designs while the page says
+there is no seat.
+
+**Save integrity of the base.** `b8009971` predates PR #191: my district save review on it reproduces the defect
+(record 20/24, legacy 44/49, random numbers 2/8). Stack the polish on `511fb2d2` before any integration.
+
+**Windows line endings.** On a checkout with `core.autocrlf=true`, `art-director-parity`, `-material` and `-refine`
+fail four tests on unchanged files, because `directions.js` finds a block with `"\n  };\n"`. Fixed on
+`freebuff/crlf-tooling` (`e3eea6bf`, PR #194, draft): read the prototype as LF. 28/28 pass in the same Windows
+worktree; no production file is touched.
+
+Receipts: `evidence/LEGISLATURE-POLISH-READINESS-B8009971.md`, `LEGISLATURE-POLISH-REVIEW-B8009971.md` and their JSON.
+Run: `NODE_PATH=<playwright> node tools/qa/art-critic/legislature-polish-review.js --before=<base> --after=<head>`.

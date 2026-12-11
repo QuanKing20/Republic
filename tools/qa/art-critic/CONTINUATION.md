@@ -295,3 +295,18 @@ preference from this review and do not merge the prototype.
 
 L has now been captured and reviewed. Present K and L for a blind owner comparison; do not merge #184 or the L
 prototype. Do not change the remaining artistic thresholds without a separate, independent validation set.
+
+## Legislature polish review (2026-12-11)
+
+PR #193 at `b8009971` was reviewed against `1ebde832` with `legislature-polish-review.js` (own Pennsylvania fixtures,
+own captures, own pixel diff, `whip`/`rnd`/`saveText` wrappers). 26/27 goals met; the M1 seating drawing ends 14px
+below the 829px fold at 1440 in a 203- or 435-seat chamber, which the author's 99-seat Ohio fixture does not show.
+Both identities are kept (M1↔M2 62.9% at 1440). Rendering is read-only, the save round-trips, and twelve quarters
+drawn each quarter equal twelve quarters not drawn. Cost: six `whip()` calls per render, 8–9 ms of ~40 ms.
+
+Two blockers before integration: the branch predates the district save fix (save review on it: record 20/24, legacy
+44/49, rng 2/8), and the M1 plan height. The Windows CRLF trap is now fixed on `freebuff/crlf-tooling` (`e3eea6bf`,
+PR #194, draft); 28/28 Executive contract tests pass on a `core.autocrlf=true` checkout.
+
+Next safe step: rebase the polish on `511fb2d2`, cap the M1 plan height, compute the chamber-business projection once
+per quarter, and keep the preview off by default. No merge.

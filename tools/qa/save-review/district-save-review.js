@@ -25,6 +25,8 @@ const arg = (k, d) => { const i = process.argv.findIndex(x => x.startsWith("--" 
 const APP = path.resolve(arg("app", path.join(__dirname, "..", "..", "..")));
 const REV = (arg("rev", "") || "").slice(0, 12) || "worktree";
 const EXPECT = arg("expect", "pass");
+// A checkout that is neither the fix nor its negative control can name itself, so a receipt cannot be misread.
+const LABEL = arg("label", "") || (EXPECT === "fail" ? "negative control" : "fix");
 const OUT = path.join(__dirname, "..", "art-critic", "evidence");
 const { load } = require(path.join(APP, "tests", "harness.js"));
 
@@ -292,7 +294,7 @@ const report = { schema: "republic.save-review/1", head: revHash, expect: EXPECT
 const tag = (EXPECT === "fail" ? "negative-" : "") + revHash.slice(0, 8);
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "save-review-" + tag + ".json"), json(report, null, 1));
-const md = ["# Save-integrity review — " + revHash.slice(0, 12) + " (" + (EXPECT === "fail" ? "negative control" : "fix") + ")", "",
+const md = ["# Save-integrity review — " + revHash.slice(0, 12) + " (" + LABEL + ")", "",
   "Independently built scenarios, loaded through this checkout's own harness, measured on " + new Date().toISOString() + ".", "",
   "| gate | checks | pass | failed |", "|---|---|---|---|",
   ...Object.entries(gates).map(([k, v]) => "| " + k + " | " + v.total + " | " + v.pass + " | " + (v.failed.join(", ") || "—") + " |"), "",
