@@ -77,6 +77,9 @@ the polish run on it; `LEG_BASELINE=1` writes the accepted candidates' numbers a
   override it to `inline` in the projection cell.
 - The chamber-business projection calls `whip()` per bill and is the main render cost; compute it once per quarter in
   any production integration.
+- On a Windows checkout with `core.autocrlf=true`, the pre-existing Executive contracts (`art-director-parity`,
+  `-material`, `-refine`) fail: `directions.js` finds a block by searching for `\n  };` and CRLF never matches. The
+  same four fail on `1ebde832`; hosted Linux shards pass. Read the failure before attributing it to a change.
 
 **Next**
 
