@@ -8,7 +8,9 @@
 // generic action, so a predicate that passes L must fail J.
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path"), crypto = require("crypto");
 const ROOT = path.resolve(__dirname, "..");
-const JS = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/prototypes/executive.js"), "utf8");
+// Normalised to LF: a Windows checkout with `core.autocrlf=true` stores CRLF, and the block marker below is a
+// line-oriented contract, not a claim about a working copy's endings.
+const JS = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/prototypes/executive.js"), "utf8").replace(/\r\n/g, "\n");
 const CSS = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/prototypes/executive.css"), "utf8");
 const LCSS = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/prototypes/executive-l.css"), "utf8");
 const RUNNER = path.join(ROOT, "tools/qa/art-director/material.js");

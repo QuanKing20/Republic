@@ -3,7 +3,10 @@
 // The block is the function body of `X.<letter>`, from its `X.L = function () {` line to the closing `};`.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const SRC = path.join(__dirname, "prototypes", "executive.js");
-const read = () => fs.readFileSync(SRC, "utf8");
+// The contracts pin text, not a checkout's line endings. A Windows checkout with `core.autocrlf=true` gives this file
+// CRLF endings, so the block markers below would miss and every hash would differ from the committed blob. Reading as
+// LF makes the same contract hold on Linux, on CI and on a Windows working copy.
+const read = () => fs.readFileSync(SRC, "utf8").replace(/\r\n/g, "\n");
 function block(letter, src) {
   const text = src || read();
   const start = text.indexOf("  X." + letter + " = function () {");
