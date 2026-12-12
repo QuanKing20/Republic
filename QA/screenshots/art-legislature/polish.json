@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.legislature-polish/1",
- "at": "2026-12-12T08:14:24.465Z",
+ "at": "2026-12-12T08:19:37.305Z",
  "screen": "Legislature",
  "before": {
   "head": "1ebde8320d69b0f9a232e5fb174948ad8271f074",
@@ -19,20 +19,20 @@
   "at": "2026-12-10T23:41:48.361Z"
  },
  "after": {
-  "head": "373b2bce8737c3b815f90190cb8faf11b34ebca3",
+  "head": "1926d740ec4ae7658d9b17dcde77bf20ac3af7b5",
   "role": "polish",
   "directions": "3aaef57286ba7a23857ce7b7a4d435af018cc74b",
   "styles": {
    "m1": {
     "file": "tools/qa/art-director/prototypes/legislature-floor.css",
-    "gitBlob": "d8bc58350f8d4be266b0c2617959201782a9c13b"
+    "gitBlob": "eda001c83b40de1c4fda28fccf7b4fc3a1a296e6"
    },
    "m2": {
     "file": "tools/qa/art-director/prototypes/legislature-paper.css",
     "gitBlob": "f1d4d22d368a46af4c0e07a1f43f3a1c94c74f5f"
    }
   },
-  "at": "2026-12-12T08:14:23.287Z"
+  "at": "2026-12-12T08:19:36.154Z"
  },
  "sameInstrument": true,
  "rows": [
@@ -42,7 +42,7 @@
    "width": 1440,
    "label": "Order of business starts at",
    "before": 920,
-   "after": 369,
+   "after": 363,
    "unit": "px",
    "better": "lower",
    "pass": true,
@@ -54,7 +54,7 @@
    "width": 1440,
    "label": "Seating plan ends at",
    "before": 831,
-   "after": 715,
+   "after": 685,
    "unit": "px",
    "better": "lower",
    "pass": true,
@@ -379,11 +379,11 @@
   "meeting-mast-M2"
  ],
  "changedPercent": {
-  "rep-M1@1440": 38.53,
+  "rep-M1@1440": 39.58,
   "rep-M2@1440": 18.25,
   "rep-M1@1920": 41.65,
   "rep-M2@1920": 17.55,
-  "uss-M1@1440": 37.04,
+  "uss-M1@1440": 37.48,
   "uss-M2@1440": 18.33,
   "uss-M1@1920": 41.85,
   "uss-M2@1920": 17.26,
@@ -393,11 +393,11 @@
   "obs-M2@1920": 17.4,
   "meeting-M1@1440": 46.06,
   "meeting-M2@1440": 22.95,
-  "chair-M1@1440": 37.62,
+  "chair-M1@1440": 38.49,
   "chair-M2@1440": 18.24,
-  "sen-M1@1440": 36.63,
+  "sen-M1@1440": 37.5,
   "sen-M2@1440": 18.16,
-  "ush-M1@1440": 37.86,
+  "ush-M1@1440": 38.89,
   "ush-M2@1440": 18.38
  },
  "changedMeaningfully": true,
@@ -408,9 +408,9 @@
    "M2": 16.6
   },
   "after": {
-   "production": 7.8,
-   "M1": 14.3,
-   "M2": 14.4
+   "production": 10.1,
+   "M1": 17.6,
+   "M2": 15.5
   }
  },
  "captures": {
@@ -579,7 +579,7 @@
    },
    "rep-M1@1440": {
     "file": "QA/screenshots/art-legislature/rep-M1-1440.png",
-    "sha256": "7aeeccc38c4a1e36d518007145b58957410d3e6c33b85a144bc81eb7d264e0e3"
+    "sha256": "d02f9687dda9e88995dc45c7ba99145c33b9bfc8e5f5f9a03f2bb3e64b61479d"
    },
    "rep-M1@1920": {
     "file": "QA/screenshots/art-legislature/rep-M1-1920.png",
@@ -595,7 +595,7 @@
    },
    "chair-M1@1440": {
     "file": "QA/screenshots/art-legislature/chair-M1-1440.png",
-    "sha256": "5717fdaf69a444a0ea205334c2652318d67a995086b332aee1d6ed8b6beba368"
+    "sha256": "e24524ca5321c8a7fe7b29def08119e0f7b67f277109d985766e61602d24f9c9"
    },
    "chair-M2@1440": {
     "file": "QA/screenshots/art-legislature/chair-M2-1440.png",
@@ -603,7 +603,7 @@
    },
    "sen-M1@1440": {
     "file": "QA/screenshots/art-legislature/sen-M1-1440.png",
-    "sha256": "852b7bf9d911376c8507bbae9b5ee081496b57e85a8e27deb6631d9d069cf979"
+    "sha256": "f8296e822aadb195720cebcafb83958e86671f130ddc99ec80ee5059a9e6e71b"
    },
    "sen-M2@1440": {
     "file": "QA/screenshots/art-legislature/sen-M2-1440.png",
@@ -611,7 +611,7 @@
    },
    "ush-M1@1440": {
     "file": "QA/screenshots/art-legislature/ush-M1-1440.png",
-    "sha256": "1673570c4994cc7721784d8a7d7f0e19a997bf804a0ee08497fadb16975b0972"
+    "sha256": "127c60b2f0482e8440cdeefd271427ae5fce29507c059c4ccf3467af00f0ebd4"
    },
    "ush-M2@1440": {
     "file": "QA/screenshots/art-legislature/ush-M2-1440.png",
@@ -619,7 +619,7 @@
    },
    "uss-M1@1440": {
     "file": "QA/screenshots/art-legislature/uss-M1-1440.png",
-    "sha256": "8c2ad28aca2eefdb98162657c4bef0488be901d621dd43c18613502f5335645f"
+    "sha256": "047a69435c5c710574fd040a58cf49d4f45915b19ab9e3bd51c70fca787239b1"
    },
    "uss-M1@1920": {
     "file": "QA/screenshots/art-legislature/uss-M1-1920.png",
@@ -651,7 +651,7 @@
    },
    "meeting-M1@1440": {
     "file": "QA/screenshots/art-legislature/meeting-M1-1440.png",
-    "sha256": "d29beb85362d2226ea5cf3ab2d8fd3326c066e23414a4b8d8c53c35af5dad9d4"
+    "sha256": "6cfc5e6c1b2686d786fbf7f2c343d5f294f4c96dacd9497ac0d8d6bb89bb1edc"
    },
    "meeting-M2@1440": {
     "file": "QA/screenshots/art-legislature/meeting-M2-1440.png",
