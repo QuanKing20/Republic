@@ -112,3 +112,6 @@ node --test tests/save-cross-browser.test.js     # guards both records, then run
 - Timing was not measured.
 - Storage with a real site origin (`https://`) and browser quota prompts was not exercised; the origin is
   `http://127.0.0.1`.
+
+- Timing is measured by `tools/qa/save/long-career.js`; see `consolidated-candidate-acceptance.md` for the frozen
+  consolidated candidate (#204).

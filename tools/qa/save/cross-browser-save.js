@@ -21,6 +21,7 @@
 //   --cycles=<n>       save/load cycles per engine (default 5)
 //   --quarters=<n>     career length for the storage-limit check (default 160)
 //   --json=<path>      write the evidence to this file instead of QA/screenshots/save-integrity/
+//   --mode=local|idb|both  storage paths to test (default local; both runs the localStorage suite and the adapter suite)
 const fs = require("fs"), path = require("path"), http = require("http"), os = require("os"), crypto = require("crypto");
 const { execFileSync } = require("child_process");
 
@@ -32,6 +33,8 @@ const CYCLES = Math.max(1, Number(arg("cycles", 5)) || 5);
 const QUARTERS = Math.max(40, Number(arg("quarters", 160)) || 160);
 const WANT = arg("browser", "all");
 const BROWSERS = WANT === "all" ? ["chromium", "firefox", "webkit"] : WANT.split(",").map(s => s.trim()).filter(Boolean);
+const MODE = arg("mode", "local");
+const MODES = MODE === "both" ? ["local", "idb"] : MODE.split(",").map(s => s.trim()).filter(Boolean);
 const OUT = path.resolve(arg("json", path.join(ROOT, "QA/screenshots/save-integrity", "cross-browser-save-" + LABEL + ".json")));
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".mp3": "audio/mpeg", ".ogg": "audio/ogg" };
@@ -78,12 +81,14 @@ async function runBrowser(pw, name, url) {
   const checks = [], errors = [], consoleErrors = [];
   const opts = { headless: true, viewport: { width: 1440, height: 900 } };
   if (name === "chromium") opts.args = ["--no-sandbox", "--hide-scrollbars"];
-  const rec = (name, ok, detail, known) => { checks.push({ name, ok: !!ok, ...(known ? { known: true } : {}), detail }); console.log("CHECK", name, check(ok, known), JSON.stringify(detail).slice(0, 500)); };
+  const rec = (name, ok, detail, known, mode) => { checks.push({ name, ok: !!ok, ...(known ? { known: true } : {}), ...(mode ? { mode } : {}), detail }); console.log("CHECK", name, check(ok, known), JSON.stringify(detail).slice(0, 500)); };
   const check = (ok, known) => (ok ? "ok" : known ? "known-gap" : "FAIL");
-  const step = async (label, fn, { known = false } = {}) => {
-    try { const r = await fn(); rec(label, r === true || (r && r.ok !== false), r === true ? undefined : r, known); return r; }
-    catch (e) { rec(label, false, { error: String((e && e.message) || e).split("\n")[0] }, known); return null; }
+  const stepLocal = async (label, fn, { known = false, mode = "local" } = {}) => {
+    if (!MODES.includes(mode)) { console.log("SKIP", label, "(" + mode + " path not requested)"); return null; }
+    try { const r = await fn(); rec(label, r === true || (r && r.ok !== false), r === true ? undefined : r, known, mode); return r; }
+    catch (e) { rec(label, false, { error: String((e && e.message) || e).split("\n")[0] }, known, mode); return null; }
   };
+  const step = stepLocal;
   let ctx = await engine.launchPersistentContext(dir, opts);
   const watch = p => { p.on("pageerror", e => errors.push(name + ": " + String((e && e.message) || e).split("\n")[0])); p.on("console", m => { if (m.type() === "error") consoleErrors.push(m.text().slice(0, 200)); }); };
   const ready = (p, idb) => p.waitForFunction(idb => typeof newGame === "function" && typeof sv === "function" && typeof saveText === "function" &&
@@ -93,6 +98,7 @@ async function runBrowser(pw, name, url) {
     const { server, url: base } = await serve(ROOT);
     let page = ctx.pages()[0] || await ctx.newPage(); watch(page);
     await page.goto(base); await ready(page, false);
+    if (!MODES.includes("local")) await page.evaluate("(()=>{" + BOOT + "return true})()");
     report.version = await (async () => { try { const b = await engine.launch({ headless: true }); const v = b.version(); await b.close(); return v; } catch (e) { return null; } })(); report.userAgent = await page.evaluate(() => navigator.userAgent);
 
     // ---- localStorage (default path) ----
@@ -252,6 +258,14 @@ async function runBrowser(pw, name, url) {
       return { ok: got.ok && got.text === before, slot: got.slot, quarter: got.quarter, sameText: got.text === before };
     });
 
+    // District identity (#191 / BL-047): a load returns the stored district exactly, and a second save is identical.
+    await step("a saved district survives a load", async () => page.evaluate(() => {
+      const before = JSON.stringify(G.me.dst), text = saveText();
+      const saved = sv("1", 1); ld("1");
+      const after = JSON.stringify(G.me.dst);
+      return { ok: saved === true && after === before && saveText() === text, sameDistrict: after === before, sameText: saveText() === text, district: String(before).slice(0, 100) };
+    }));
+
     // ---- nominee identity (PR #198): after a load a confirmed nominee is the pool record ----
     // A fresh page, so the seeded random draws are the same on every engine and this probe is comparable.
     const np = await ctx.newPage(); watch(np); await np.goto(base); await ready(np, false);
@@ -290,8 +304,15 @@ async function runBrowser(pw, name, url) {
     // ---- opt-in IndexedDB path ----
     await np.close();
 
+    if (MODES.includes("idb")) {
+    // The same integrity themes, driven through the adapter. Every check in this block is tagged mode "idb".
+    const step = (label, fn, opts = {}) => stepLocal(label, fn, { ...opts, mode: "idb" });
+
     const idb = await ctx.newPage(); watch(idb);
     await idb.goto(base + "?storage=idb"); await ready(idb, true);
+    const settle = () => idb.waitForFunction(() => SB.ready && !SB.busy, null, { timeout: 120000 });
+    const iSave = async k => { const r = await idb.evaluate(k => sv(k, 1), k); await settle(); return r; };
+    const iLoad = async k => { const r = await idb.evaluate(k => { MN.on = 1; return mnLoad(k, 1); }, k); await settle(); return r; };
     await step("IndexedDB is available and the adapter is ready", async () => idb.evaluate(() => ({ ok: !!SB.store && SB.ready === true, enabled: SB.enabled })));
 
     await step("the adapter reads a localStorage save as legacy", async () => idb.evaluate(async () => {
@@ -340,6 +361,85 @@ async function runBrowser(pw, name, url) {
       return { ok: got.text === before && got.loaded === true && got.exactAfterLoad === true, sameText: got.text === before, loadAccepted: got.loaded, exactAfterLoad: got.exactAfterLoad, quarter: got.quarter };
     });
 
+    // A confirmed nominee is one record after a load on the adapter path (PR #198).
+    await step("a confirmed nominee survives a load as one record", async () => idb.evaluate(async ({ boot, dup }) => {
+      render = function () { };
+      eval(boot);
+      let setup;
+      try {
+        vacate("S", agOf("S", "edu"), "resigned");
+        const en = appoint(G.ex.nom.find(n => n.st == "pick" && !n.jud).id, null);
+        ctNom("S", { lv: "S", i: 0 });
+        const jn = G.ex.nom.find(n => n.jud), jury = appoint(jn.id, 0);
+        setup = { executive: /confirmed/.test(String(en)), judicial: jn.st == "done" && !!G.pool[jn.cands[jn.pick].id] };
+      } catch (e) { return { ok: false, error: "the nomination path failed: " + String(e && e.message || e).slice(0, 120) }; }
+      if (!setup.executive || !setup.judicial) return { ok: false, error: "setup did not confirm both kinds", setup };
+      const first = saveText(), cycles = [];
+      for (let i = 1; i <= 3; i++) {
+        const wrote = await sv("2", 1);
+        const rec = await SB.store.read("2");
+        MN.on = 1; await mnLoad("2");
+        const ex = G.ex.nom.find(x => x.st == "done" && !x.jud), ju = G.ex.nom.find(x => x.jud && x.st == "done");
+        cycles.push({ cycle: i, wrote: wrote === true, exact: !!rec && rec.text === first, sameText: saveText() === first,
+          executive: !!(ex && ex.cands[ex.pick] === G.pool[ex.cands[ex.pick].id]), judicial: !!(ju && ju.cands[ju.pick] === G.pool[ju.cands[ju.pick].id]) });
+      }
+      const duplicates = eval("(" + dup + ")");
+      return { ok: cycles.every(c => c.wrote && c.exact && c.sameText && c.executive && c.judicial) && duplicates.length === 0, cycles, duplicates };
+    }, { boot: BOOT, dup: DUP }));
+
+    // District identity through the adapter (#191 / BL-047).
+    await step("a saved district survives a load", async () => {
+      const before = await idb.evaluate(() => ({ district: JSON.stringify(G.me.dst), text: saveText() }));
+      const wrote = await iSave("1");
+      const rec = await idb.evaluate(async () => { const r = await SB.store.read("1"); return r ? { text: r.text, revision: r.revision, source: r.source } : null; });
+      await iLoad("1");
+      const after = await idb.evaluate(() => ({ district: JSON.stringify(G.me.dst), text: saveText() }));
+      return { ok: wrote === true && !!rec && rec.text === before.text && after.district === before.district && after.text === before.text, sameDistrict: after.district === before.district, exact: !!rec && rec.text === before.text, revision: rec ? rec.revision : null };
+    });
+
+    // A long career on the adapter: the stored record is the exact save and it loads back.
+    await step("a long career is stored exactly on IndexedDB", async () => {
+      const grew = await idb.evaluate(({ q, grow }) => {
+        render = function () { };
+        while (G.n.q < q) eval(grow);
+        return { quarter: G.n.q, plainBytes: saveText().length };
+      }, { q: QUARTERS, grow: GROW(12) });
+      const wrote = await iSave("1");
+      const rec = await idb.evaluate(async () => { const r = await SB.store.read("1"); return r ? { text: r.text, revision: r.revision } : null; });
+      const exact = await idb.evaluate(t => saveText() === t, rec ? rec.text : null);
+      await iLoad("1");
+      const loaded = await idb.evaluate(t => saveText() === t, rec ? rec.text : null);
+      return { ok: wrote === true && exact === true && loaded === true, quarters: grew.quarter, plainBytes: grew.plainBytes, storedBytes: rec ? rec.text.length : 0, revision: rec ? rec.revision : null, exact, loadExact: loaded };
+    });
+
+    // A full quota on the adapter. IndexedDB quota cannot be filled in a test run (it is a share of the disk), so the
+    // engine's own QuotaExceededError is raised at the put. The case is marked simulated in its detail.
+    await step("a full quota refuses the save and keeps the committed save", async () => {
+      const prior = await idb.evaluate(async () => { const r = await SB.store.read("1"); return r ? r.text : null; });
+      const out = await idb.evaluate(async () => {
+        const put = IDBObjectStore.prototype.put;
+        IDBObjectStore.prototype.put = function () { const e = Error("The quota has been exceeded."); e.name = "QuotaExceededError"; throw e; };
+        let saved; try { saved = await sv("1", 1); } finally { IDBObjectStore.prototype.put = put; }
+        return { saved, error: String(SB.errors["1"] || "").slice(0, 120) };
+      });
+      await settle();
+      const after = await idb.evaluate(async () => { const r = await SB.store.read("1"); return r ? r.text : null; });
+      return { ok: out.saved === false && after === prior && /preserved|failed/i.test(out.error), simulated: true, saved: out.saved, preserved: after === prior, error: out.error };
+    });
+
+    // A record that is not a save: the adapter may read it, the game must refuse it and keep the live career.
+    await step("a damaged IndexedDB record is refused and the career stays", async () => {
+      const live = await idb.evaluate(() => saveText());
+      await idb.evaluate(async () => {
+        const db = await new Promise((ok, no) => { const r = indexedDB.open("republic-careers-v1", 1); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(Error("blocked")); });
+        await new Promise((ok, no) => { const tx = db.transaction("slots", "readwrite"); tx.objectStore("slots").put({ format: 1, text: "{\"app\":\"republic\",\"truncated\":true", revision: 99 }, "2"); tx.oncomplete = () => ok(); tx.onabort = () => no(tx.error || Error("aborted")); });
+        db.close();
+      });
+      await iLoad("2");
+      const after = await idb.evaluate(() => ({ text: saveText(), error: String(SB.errors["2"] || "") }));
+      return { ok: after.text === live && /could not be read/i.test(after.error), careerKept: after.text === live, error: after.error.slice(0, 120) };
+    });
+
     // A database open that never answers: the adapter must time out and the game must stay usable.
     const stuck = await ctx.newPage(); watch(stuck);
     await stuck.addInitScript(() => {
@@ -372,6 +472,8 @@ async function runBrowser(pw, name, url) {
       return { ok: r.ok && fallback, adapterRefused: r.saved === false, defaultPathSaved: fallback };
     });
 
+    }
+
     report.errors = errors;
     report.consoleErrors = consoleErrors.slice(0, 8);
     report.ok = checks.every(c => c.ok || c.known) && errors.length === 0;
@@ -397,7 +499,7 @@ async function runBrowser(pw, name, url) {
     tool: "tools/qa/save/cross-browser-save.js",
     target: { root: ROOT, ...gitInfo(ROOT), files: { "index.html": digest("index.html"), "src/sim.js": digest("src/sim.js"), "src/save-store.js": digest("src/save-store.js"), "src/save-browser.js": digest("src/save-browser.js"), "src/pack.js": digest("src/pack.js") } },
     runner: { root: RUNNER_ROOT, ...gitInfo(RUNNER_ROOT) },
-    playwright: require("playwright/package.json").version,
+    playwright: require("playwright/package.json").version, modes: MODES,
     origin: "http://127.0.0.1", cycles: CYCLES, quarters: QUARTERS,
     engines: [], ok: false,
   };
