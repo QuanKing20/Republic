@@ -223,11 +223,13 @@
    arithmetic takes one row, so a 435-seat plan is not pushed below the fold by labels that repeat it. */
 @media (max-width: 1500px) {
   .lgs-M1 .lg1-plan .chamber-plan-title { display: none; }
-  .lgs-M1 .lg1-plan .lg1-planhead { padding: 4px 12px 0; }
-  .lgs-M1 .lg1-plan .chamber-plan { margin-top: 2px; }
-  .lgs-M1 .lg1-plan .chamber-plan svg { display: block; max-width: 552px; margin: 0 auto; }
-  .lgs-M1 .lg1-recordrow { padding-top: 10px; padding-bottom: 8px; }
-  .lgs-M1 .lg1-desk { padding-top: 12px; }
+  .lgs-M1 .lg1-plan .lg1-planhead { padding: 2px 12px 0; }
+  .lgs-M1 .lg1-plan .chamber-plan { margin-top: 0; }
+  /* A 100-seat Senate carries one more figure than a House, so the room sits 21px lower; the drawing gives that back
+     as width, and it stays centred in its card. 512px keeps every mark clickable and the whole room above the fold. */
+  .lgs-M1 .lg1-plan .chamber-plan svg { display: block; max-width: 512px; margin: 0 auto; }
+  .lgs-M1 .lg1-recordrow { padding-top: 8px; padding-bottom: 6px; }
+  .lgs-M1 .lg1-desk { padding-top: 10px; }
 }
 
 @media (max-width: 1320px) {
