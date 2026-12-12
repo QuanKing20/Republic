@@ -4,7 +4,7 @@ Runner: `node tools/qa/art-director/executive-parity.js` (baseline with `EX_TREE
 Comparison: `node tools/qa/art-director/executive-polish.js`
 
 - Baseline revision: `b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0` (role `baseline`)
-- Polished revision: `b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0` (role `polished`)
+- Polished revision: `7094d0a94d30dbf5568a75614ddb0e71406c98bd` (role `polished`)
 - Desk blob: `af4f13d782e6` → `e9f50cdb7f4b`
 - Styles blob: `06aa049d2622` → `f4fd11bd4e08`
 
