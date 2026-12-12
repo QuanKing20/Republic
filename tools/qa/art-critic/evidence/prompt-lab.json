@@ -1,0 +1,240 @@
+{
+ "at": "2026-12-10T20:10:39.927Z",
+ "developmentSet": "batch 1 pairs",
+ "rows": [
+  {
+   "file": "dev-prompts.json",
+   "batch": 1,
+   "model": "qwen3-vl:4b-instruct",
+   "prompt": "strict",
+   "met": 6,
+   "pairs": 10,
+   "consistent": 9,
+   "inconsistent": 1,
+   "violations": 3,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0.5,
+   "identityTieRate": 0.5,
+   "meanMs": 2824,
+   "bias": 0.545,
+   "confidence": {
+    "decisive": 11,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.958
+   }
+  },
+  {
+   "file": "dev-prompts.json",
+   "batch": 1,
+   "model": "qwen3-vl:4b-instruct",
+   "prompt": "positional",
+   "met": 6,
+   "pairs": 10,
+   "consistent": 8,
+   "inconsistent": 2,
+   "violations": 2,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0.5,
+   "identityTieRate": 0.75,
+   "meanMs": 2238,
+   "bias": 0.5,
+   "confidence": {
+    "decisive": 10,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.968
+   }
+  },
+  {
+   "file": "dev-prompts.json",
+   "batch": 1,
+   "model": "qwen3-vl:4b-instruct",
+   "prompt": "grounded",
+   "met": 6,
+   "pairs": 10,
+   "consistent": 8,
+   "inconsistent": 2,
+   "violations": 3,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0,
+   "identityTieRate": 0.75,
+   "meanMs": 2289,
+   "bias": 0.545,
+   "confidence": {
+    "decisive": 11,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.98
+   }
+  },
+  {
+   "file": "dev-prompts.json",
+   "batch": 1,
+   "model": "qwen3-vl:4b-instruct",
+   "prompt": "plain",
+   "met": 6,
+   "pairs": 10,
+   "consistent": 7,
+   "inconsistent": 3,
+   "violations": 4,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0,
+   "identityTieRate": 0.5,
+   "meanMs": 2328,
+   "bias": 0.692,
+   "confidence": {
+    "decisive": 13,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.938
+   }
+  },
+  {
+   "file": "dev-diff2.json",
+   "batch": 1,
+   "model": "qwen3-vl:4b-instruct",
+   "prompt": "diff2",
+   "met": 5,
+   "pairs": 10,
+   "consistent": 5,
+   "inconsistent": 5,
+   "violations": 2,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0,
+   "identityTieRate": 1,
+   "meanMs": 2665,
+   "bias": 0.571,
+   "confidence": {
+    "decisive": 14,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.971
+   }
+  },
+  {
+   "file": "dev-diff.json",
+   "batch": 1,
+   "model": "qwen3-vl:4b-instruct",
+   "prompt": "diff",
+   "met": 4,
+   "pairs": 10,
+   "consistent": 6,
+   "inconsistent": 4,
+   "violations": 2,
+   "abstainedPairs": 1,
+   "incomparableAbstainRate": 1,
+   "identityTieRate": 0.5,
+   "meanMs": 3385,
+   "bias": 0.818,
+   "confidence": {
+    "decisive": 11,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.961
+   }
+  },
+  {
+   "file": "dev-8b.json",
+   "batch": 1,
+   "model": "qwen3-vl:8b-instruct",
+   "prompt": "strict",
+   "met": 4,
+   "pairs": 10,
+   "consistent": 7,
+   "inconsistent": 3,
+   "violations": 4,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0,
+   "identityTieRate": 0.5,
+   "meanMs": 5291,
+   "bias": 0.75,
+   "confidence": {
+    "decisive": 12,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.999
+   }
+  },
+  {
+   "file": "dev-8b.json",
+   "batch": 1,
+   "model": "qwen3-vl:8b-instruct",
+   "prompt": "diff2",
+   "met": 3,
+   "pairs": 10,
+   "consistent": 3,
+   "inconsistent": 5,
+   "violations": 1,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0,
+   "identityTieRate": 1,
+   "meanMs": 9031,
+   "bias": 0.615,
+   "confidence": {
+    "decisive": 13,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.997
+   }
+  },
+  {
+   "file": "dev-8b.json",
+   "batch": 1,
+   "model": "qwen3-vl:8b-instruct",
+   "prompt": "diff",
+   "met": 3,
+   "pairs": 10,
+   "consistent": 3,
+   "inconsistent": 6,
+   "violations": 2,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0,
+   "identityTieRate": 0.75,
+   "meanMs": 6661,
+   "bias": 0.786,
+   "confidence": {
+    "decisive": 14,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.996
+   }
+  }
+ ],
+ "selected": {
+  "qwen3-vl:4b-instruct": {
+   "file": "dev-prompts.json",
+   "batch": 1,
+   "model": "qwen3-vl:4b-instruct",
+   "prompt": "strict",
+   "met": 6,
+   "pairs": 10,
+   "consistent": 9,
+   "inconsistent": 1,
+   "violations": 3,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0.5,
+   "identityTieRate": 0.5,
+   "meanMs": 2824,
+   "bias": 0.545,
+   "confidence": {
+    "decisive": 11,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.958
+   }
+  },
+  "qwen3-vl:8b-instruct": {
+   "file": "dev-8b.json",
+   "batch": 1,
+   "model": "qwen3-vl:8b-instruct",
+   "prompt": "strict",
+   "met": 4,
+   "pairs": 10,
+   "consistent": 7,
+   "inconsistent": 3,
+   "violations": 4,
+   "abstainedPairs": 0,
+   "incomparableAbstainRate": 0,
+   "identityTieRate": 0.5,
+   "meanMs": 5291,
+   "bias": 0.75,
+   "confidence": {
+    "decisive": 12,
+    "meanWhenMet": null,
+    "meanWhenNotMet": 0.999
+   }
+  }
+ },
+ "rule": "accuracy, consistency, violations, time"
+}

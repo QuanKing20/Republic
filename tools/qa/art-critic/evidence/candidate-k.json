@@ -1,0 +1,502 @@
+{
+ "schema": "republic.art.critic.candidate-k/1",
+ "at": "2026-12-09T22:07:14.745Z",
+ "candidate": {
+  "assignment": "ART-REFINE-DEC9",
+  "head": "baf7caddb41b6659f4141e194957b7fb43497d9d",
+  "game": "u1",
+  "prototype": {
+   "css": "787230cd4e601cd3a62e797aac6925eadde69dffb1b8a1ada944241cbcf3c329",
+   "js": "d833da180221b6cefcf62531bc2a0a12150730832f4979f74ad8e93f9405f451"
+  }
+ },
+ "note": "Independent critic capture of direction K. No owner verdict. The producer's report is not used as evidence.",
+ "cases": [
+  {
+   "id": "candidate-k-1440",
+   "width": 1440,
+   "height": 900,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "acceptance": {
+    "status": "eligible",
+    "reason": "Every applicable functional gate is measured and passes.",
+    "missing": [],
+    "invalid": [],
+    "notApplicable": [],
+    "confirmedDefects": []
+   },
+   "screening": {
+    "verdict": "clear",
+    "hard": "pass",
+    "artistic": "pass"
+   },
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2795,
+    "bodySize": 14,
+    "bodySource": "median of 8 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9,
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     13,
+     13.5,
+     14,
+     19,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 7.0475431951532705
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 15,
+    "density": 1.203468011594198,
+    "blocks": 8,
+    "longParas": 4,
+    "portraits": 2,
+    "articleCount": 4,
+    "headingCount": 9,
+    "semanticKinds": 5,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.643,
+       "max": 0.714
+      },
+      {
+       "min": 0.75,
+       "max": 0.821
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.357,
+       "max": 1.357
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeChars": 430,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeChars": 416,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeChars": 594,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     }
+    ],
+    "expectedActions": 3,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 17,
+    "obscuredControls": 0,
+    "reachBlocked": [],
+    "surface": {
+     "share": 0.849,
+     "lumGap": 0.87,
+     "framed": true,
+     "paper": "rgb(246, 240, 226)",
+     "shell": "rgb(11, 16, 21)",
+     "edgeWidth": 4
+    },
+    "columnGap": 0,
+    "columns": {
+     "desk": 1449,
+     "rail": 1449
+    },
+    "duplicateArt": [],
+    "minBodySize": 14
+   }
+  },
+  {
+   "id": "candidate-k-1920",
+   "width": 1920,
+   "height": 1080,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "acceptance": {
+    "status": "eligible",
+    "reason": "Every applicable functional gate is measured and passes.",
+    "missing": [],
+    "invalid": [],
+    "notApplicable": [],
+    "confirmedDefects": []
+   },
+   "screening": {
+    "verdict": "clear",
+    "hard": "pass",
+    "artistic": "pass"
+   },
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 2795,
+    "bodySize": 14,
+    "bodySource": "median of 12 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9,
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     13,
+     13.5,
+     14,
+     19,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 7.0475431951532705
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 15,
+    "density": 0.8823110156194897,
+    "blocks": 8,
+    "longParas": 4,
+    "portraits": 2,
+    "articleCount": 4,
+    "headingCount": 9,
+    "semanticKinds": 5,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.643,
+       "max": 0.714
+      },
+      {
+       "min": 0.75,
+       "max": 0.821
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.357,
+       "max": 1.357
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeChars": 430,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeChars": 416,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeChars": 594,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     }
+    ],
+    "expectedActions": 3,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 17,
+    "obscuredControls": 0,
+    "reachBlocked": [],
+    "surface": {
+     "share": 0.645,
+     "lumGap": 0.87,
+     "framed": true,
+     "paper": "rgb(246, 240, 226)",
+     "shell": "rgb(11, 16, 21)",
+     "edgeWidth": 4
+    },
+    "columnGap": 0,
+    "columns": {
+     "desk": 1428,
+     "rail": 1428
+    },
+    "duplicateArt": [],
+    "minBodySize": 14
+   }
+  },
+  {
+   "id": "state-b-1440",
+   "width": 1440,
+   "height": 900,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "acceptance": {
+    "status": "eligible",
+    "reason": "Every applicable functional gate is measured and passes.",
+    "missing": [],
+    "invalid": [],
+    "notApplicable": [],
+    "confirmedDefects": []
+   },
+   "screening": {
+    "verdict": "clear",
+    "hard": "pass",
+    "artistic": "pass"
+   },
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 1577,
+    "bodySize": 14,
+    "bodySource": "median of 13 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12.5,
+     13,
+     13.5,
+     14,
+     15,
+     16.4,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 7.0475431951532705
+    },
+    "clipped": [],
+    "images": {
+     "visible": 8,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 13,
+    "density": 1.0756716595816374,
+    "blocks": 5,
+    "longParas": 0,
+    "portraits": 7,
+    "articleCount": 1,
+    "headingCount": 6,
+    "semanticKinds": 5,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.679,
+       "max": 0.75
+      },
+      {
+       "min": 0.786,
+       "max": 0.821
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.071,
+       "max": 1.171
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 16,
+    "obscuredControls": 0,
+    "reachBlocked": [],
+    "surface": {
+     "share": 0.8,
+     "lumGap": 0.87,
+     "framed": true,
+     "paper": "rgb(246, 240, 226)",
+     "shell": "rgb(11, 16, 21)",
+     "edgeWidth": 4
+    },
+    "columnGap": 0,
+    "columns": {
+     "desk": 754,
+     "rail": 754
+    },
+    "duplicateArt": [],
+    "minBodySize": 14
+   }
+  }
+ ],
+ "findings": {
+  "candidate-k-1440": [],
+  "candidate-k-1920": [],
+  "state-b-1440": []
+ },
+ "errors": []
+}

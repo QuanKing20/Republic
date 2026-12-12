@@ -1,0 +1,67 @@
+{
+ "schema": "republic.art.critic.institutional-benchmark/1",
+ "at": "2026-12-10T13:50:00Z",
+ "pilot": ["Executive", "Legislature", "Courts", "News"],
+ "workspaces": 15,
+ "policy": {
+  "universalFunctionalGate": "blocking and unchanged (tools/qa/art-critic/rubric.js)",
+  "institutionFit": "separate review, judged from the workspace's own record",
+  "reference": "L 19174101 is the Executive reference only; no other family has a reference",
+  "similarity": "DINO and Qwen are evidence only; neither can set or change a family decision",
+  "missingEvidence": "abstains; a confirmed family failure still rejects when a universal channel is missing"
+ },
+ "coverage": [
+  { "tab": "Office", "label": "Office", "status": "pending", "needs": "career desk record; already has a held-out critic capture, no family profile" },
+  { "tab": "Stories", "label": "Stories", "status": "pending", "needs": "decision briefing record, distinct from the Office queue" },
+  { "tab": "People", "label": "People", "status": "pending", "needs": "relationship dossier record" },
+  { "tab": "Elections", "label": "Elections", "status": "pending", "needs": "race and result record" },
+  { "tab": "Legislature", "label": "Chamber", "status": "piloted", "needs": "chamber, roll call or bill agenda" },
+  { "tab": "Draft", "label": "Drafting", "status": "pending", "needs": "drafting desk record" },
+  { "tab": "Laws", "label": "Laws", "status": "pending", "needs": "statute book record" },
+  { "tab": "Executive", "label": "Executive", "status": "piloted", "needs": "named executive and cabinet or orders; L reference only here" },
+  { "tab": "Courts", "label": "Courts", "status": "piloted", "needs": "bench, docket or written ruling" },
+  { "tab": "Justice", "label": "Justice", "status": "pending", "needs": "criminal justice record, separate from the courts" },
+  { "tab": "State", "label": "Nation", "status": "pending", "needs": "national atlas or federal record" },
+  { "tab": "Economy", "label": "Economy", "status": "pending", "needs": "ledger or macro record" },
+  { "tab": "Energy", "label": "Energy", "status": "pending", "needs": "grid record" },
+  { "tab": "News", "label": "Press", "status": "piloted", "needs": "edition, lead story, article columns or poll report" },
+  { "tab": "History", "label": "History", "status": "pending", "needs": "chronicle record" }
+ ],
+ "results": {
+  "actual": { "cases": 8, "accept": 8, "reject": 0, "abstain": 0, "note": "Executive, Legislature, Courts, Press at 1440x900 and 1920x1080" },
+  "generic": { "cases": 4, "reject": 4, "failed": ["generic-dashboard", "institutional-composition"], "note": "the same workspace replaced with an equal-card dashboard" },
+  "lLookalike": { "cases": 3, "reject": 3, "failed": ["institutional-fit", "inappropriate-reuse", "institutional-composition"], "note": "published L CSS and markup injected into Legislature, Courts and Press" },
+  "errors": 0
+ },
+ "models": {
+  "dinov2": {
+   "id": "facebook/dinov2-small",
+   "images": 16,
+   "withinFamilyMean": 0.806,
+   "crossFamilyMean": 0.8151,
+   "nearDuplicates": 6,
+   "lSimilarityRange": [0.3969, 0.5243],
+   "finding": "Similarity does not separate institutions: two workspaces of different families are as close as two widths of one workspace. L-lookalikes (0.520-0.522) score the same as real Courts and Press (0.504-0.524). Similarity is recorded and never used as a verdict."
+  },
+  "dinov3": { "status": "error", "error": "local image processor has no image_processor_type key" },
+  "qwen4b": {
+   "id": "qwen3-vl:4b-instruct", "runs": 16, "answered": 15, "abstained": 1,
+   "consistentPairs": 6, "inconsistentPairs": 1, "actualCorrectPairs": 6, "badWinnerPairs": 1,
+   "positionBias": 0.467,
+   "finding": "One real reversal failure: Legislature actual vs its L-lookalike picked the lookalike in one order and the actual in the other. One invalid JSON (unterminated string)."
+  },
+  "qwen8b": {
+   "id": "qwen3-vl:8b-instruct", "runs": 16, "answered": 16, "abstained": 0,
+   "consistentPairs": 8, "inconsistentPairs": 0, "actualCorrectPairs": 8, "badWinnerPairs": 0,
+   "positionBias": 0.438,
+   "finding": "All eight pairs survive reversal, the identical-image control ties in both orders, and no lookalike wins. The model is still advisory."
+  }
+ },
+ "limits": [
+  "Four of fifteen workspaces are piloted; the other eleven have no family profile yet.",
+  "The generic and L-lookalike cases are controlled constructions, not real rejected submissions.",
+  "The Executive reference L is one direction, not a universal target; no other family has a reference.",
+  "One seed and two widths; no mobile, no owner preference, no acceptance of production L.",
+  "Qwen output is advisory and is never stored as an owner label; it is not part of the decision."
+ ]
+}

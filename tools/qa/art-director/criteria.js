@@ -35,6 +35,25 @@ const TAB_LEXICON = {
 const round = (v, d = 4) => Math.round(v * 10 ** d) / 10 ** d;
 const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
 const norm = t => String(t == null ? "" : t).toLowerCase().replace(/\s+/g, " ");
+const median = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+
+// The reading scale is relative to the measured body copy, not to document.body. The game shell keeps a 16px
+// default while a dense pack may set 13.5px body copy; dividing by the shell default describes the shell, not the
+// pack, and makes a coherent pack look flatter or more fragmented than it is. Adjacent sizes within 12% are one
+// visual step (micro-labels and emphasis resolve to several pixel values that read as one).
+const STEP_RATIO = 1.12;
+function stepsOf(sizes, bodySize, stepRatio = STEP_RATIO) {
+  if (!bodySize || !Array.isArray(sizes)) return null;
+  const rel = [...new Set(sizes.filter(s => typeof s === "number" && isFinite(s) && s > 0).map(s => s / bodySize))].sort((a, b) => a - b);
+  if (!rel.length) return null;
+  const groups = [];
+  for (const r of rel) {
+    const last = groups[groups.length - 1];
+    if (!last || r / last.base > stepRatio) groups.push({ base: r, min: r, max: r });
+    else last.max = r;
+  }
+  return { count: groups.length, stepRatio, steps: groups.map(g => ({ min: round(g.min, 3), max: round(g.max, 3) })) };
+}
 
 /**
  * Typography from a DOM specimen: {samples:[{size, weight, family, lineHeight, colour, bg, chars}]}.
@@ -49,17 +68,26 @@ function typographyReport(specimen) {
   // scale ratios between adjacent steps, which is what makes a screen look typeset rather than assembled
   const ratios = []; for (let i = 1; i < sizes.length; i++) ratios.push(round(sizes[i] / sizes[i - 1], 3));
   const body = samples.filter(s => s.chars >= 40);
+  const bodySize = specimen.bodySize || (body.length ? median(body.map(s => s.size)) : null);
+  const headings = samples.filter(s => /^h[1-4]$/i.test(String(s.tag || "")));
+  const headingSize = headings.length ? Math.max(...headings.map(s => s.size)) : (sizes.length ? sizes[sizes.length - 1] : null);
+  const hierarchy = bodySize && headingSize ? round(headingSize / bodySize, 3) : null;
+  const scale = bodySize ? stepsOf(sizes, bodySize) : null;
   const contrast = body.map(s => s.contrast).filter(v => typeof v === "number" && isFinite(v));
   const minContrast = contrast.length ? round(Math.min(...contrast), 2) : null;
   const reasons = [];
-  if (sizes.length > 9) reasons.push(sizes.length + " distinct type sizes: the scale is not limited enough to read as one system");
+  const steps = scale ? scale.count : sizes.length;
+  if (steps > 9) reasons.push(steps + " type steps from " + sizes.length + " resolved sizes: the scale is not limited enough to read as one system");
+  if (hierarchy != null && hierarchy < 1.6) reasons.push("heading is only " + hierarchy + "x the measured body");
   if (families.length > 3) reasons.push(families.length + " families in one screen");
   if (specimen.measure && specimen.measure.maxChars > 110) reasons.push("longest line runs to " + specimen.measure.maxChars + " characters");
   if (minContrast != null && minContrast < 4.5) reasons.push("body contrast reaches " + minContrast + ":1");
   return {
     measured: true,
     basis: [
-      { key: "typeSteps", value: sizes.length, sizes },
+      { key: "bodySize", value: bodySize },
+      { key: "typeSteps", value: steps, rawSizes: sizes, scale },
+      { key: "hierarchy", value: hierarchy },
       { key: "scaleRatios", value: ratios },
       { key: "families", value: families.length, names: families },
       { key: "weights", value: weights.length, list: weights },
@@ -134,7 +162,6 @@ function expandReport(f, extras = {}) {
 async function collectTypography(page, backdrop) {
   return page.evaluate(bg => {
     const rows = [];
-    const bodySize = parseFloat(getComputedStyle(document.body).fontSize) || 16;
     for (const el of document.querySelectorAll("body *")) {
       if (el.children.length > 0) continue;
       const t = (el.textContent || "").trim();
@@ -149,17 +176,23 @@ async function collectTypography(page, backdrop) {
         tag: el.tagName.toLowerCase(), size: px, weight: +cs.fontWeight || 400, family: cs.fontFamily,
         lineHeight: parseFloat(cs.lineHeight) || px * 1.2, chars: t.length,
         text: t.slice(0, 80), colour: cs.color, bg: bgc,
-        relative: +(px / bodySize).toFixed(3),
       });
     }
+    // Measure the body from the copy that is actually read, then express every size against it. If the screen has
+    // no long text run, fall back to document.body and say so.
+    const bodyRows = rows.filter(r => r.chars >= 40);
+    const sorted = bodyRows.map(r => r.size).sort((a, b) => a - b);
+    const bodySize = sorted.length ? sorted[Math.floor(sorted.length / 2)] : (parseFloat(getComputedStyle(document.body).fontSize) || 16);
+    const bodySource = sorted.length ? "median of " + sorted.length + " text runs >= 40 chars" : "document.body";
+    for (const r of rows) r.relative = +(r.size / bodySize).toFixed(3);
     const lum = c => { const m = (c.match(/[\d.]+/g) || [0, 0, 0]).map(Number); const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]); };
     for (const r of rows) {
       const a = lum(r.colour), b = lum(r.bg);
       r.contrast = +(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(2));
     }
     const widest = rows.reduce((m, r) => Math.max(m, r.chars), 0);
-    return { samples: rows, measure: { maxChars: widest }, backdrop: bg || null, collectedAt: new Date().toISOString() };
+    return { samples: rows, measure: { maxChars: widest }, bodySize, bodySource, backdrop: bg || null, collectedAt: new Date().toISOString() };
   }, backdrop || null);
 }
 
-module.exports = { TAB_LEXICON, typographyReport, relevanceReport, identityReport, expandReport, collectTypography };
+module.exports = { TAB_LEXICON, typographyReport, relevanceReport, identityReport, expandReport, collectTypography, stepsOf };

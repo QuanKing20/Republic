@@ -1,0 +1,968 @@
+{
+ "schema": "republic.art.critic.candidate-l/1",
+ "at": "2026-12-09T22:39:15.047Z",
+ "candidate": {
+  "assignment": "ART-MATERIAL-DEC9",
+  "head": "19174101fe83857dac30255a86d7ffe95a994fb4",
+  "game": "uL",
+  "prototype": {
+   "css": "7458bc0ea1032f0d41e85d8f7c57bf0158f06aac43a7243011b189c83e3cf9e1",
+   "js": "b0f629f09135ffcb6bc2059471da23ac2b65f7bd96af2aee58062e5d5471e7c8"
+  }
+ },
+ "note": "Independent critic capture of direction L. No owner verdict and no preference score.",
+ "cases": [
+  {
+   "id": "candidate-l-1440",
+   "width": 1440,
+   "height": 900,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "acceptance": {
+    "status": "eligible",
+    "reason": "Every applicable functional gate is measured and passes.",
+    "missing": [],
+    "invalid": [],
+    "notApplicable": [],
+    "confirmedDefects": []
+   },
+   "aesthetic": {
+    "status": "pass",
+    "reason": "Measurable aesthetic criteria are inside their limits.",
+    "score": 1,
+    "findings": [
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.86,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "7 type steps from 14 resolved sizes; the heading is 2.86 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.24,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 duplicated visible subjects",
+      "reason": "No portrait or scene is shown twice in the same frame.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 14,
+      "threshold": ">= 14px body",
+      "reason": "Body copy resolves at 14px against a 14px floor.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 18,
+      "threshold": ">= 3 component types",
+      "reason": "18 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "confirmed": [],
+    "ownerPreference": false
+   },
+   "screening": {
+    "verdict": "clear",
+    "hard": "pass",
+    "artistic": "pass"
+   },
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 3248,
+    "bodySize": 14,
+    "bodySource": "median of 10 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     8,
+     8.5,
+     9,
+     9.5,
+     10,
+     10.5,
+     12,
+     12.5,
+     13,
+     13.5,
+     14,
+     20,
+     22,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 7.241995949483093
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 18,
+    "density": 1.2413353986586089,
+    "blocks": 8,
+    "longParas": 1,
+    "portraits": 2,
+    "articleCount": 4,
+    "headingCount": 10,
+    "semanticKinds": 6,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 7,
+     "steps": [
+      {
+       "min": 0.571,
+       "max": 0.607
+      },
+      {
+       "min": 0.643,
+       "max": 0.714
+      },
+      {
+       "min": 0.75,
+       "max": 0.75
+      },
+      {
+       "min": 0.857,
+       "max": 0.929
+      },
+      {
+       "min": 0.964,
+       "max": 1
+      },
+      {
+       "min": 1.429,
+       "max": 1.571
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 473,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 451,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 629,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     }
+    ],
+    "expectedActions": 3,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 20,
+    "obscuredControls": 0,
+    "reachBlocked": [],
+    "material": {
+     "board": "rgb(18, 16, 12)",
+     "boardLum": 0.005257246474968048,
+     "paperElements": 3,
+     "lightSurfaces": 3,
+     "paperShare": 0.234,
+     "paperLum": 0.798,
+     "darkInstruments": 2
+    },
+    "rail": {
+     "position": "sticky",
+     "height": 712,
+     "deskHeight": 1687,
+     "scrollable": true
+    },
+    "minBodySize": 14,
+    "duplicateArt": []
+   }
+  },
+  {
+   "id": "candidate-l-1920",
+   "width": 1920,
+   "height": 1080,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "acceptance": {
+    "status": "eligible",
+    "reason": "Every applicable functional gate is measured and passes.",
+    "missing": [],
+    "invalid": [],
+    "notApplicable": [],
+    "confirmedDefects": []
+   },
+   "aesthetic": {
+    "status": "pass",
+    "reason": "Measurable aesthetic criteria are inside their limits.",
+    "score": 1,
+    "findings": [
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.86,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "7 type steps from 14 resolved sizes; the heading is 2.86 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0.9,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 duplicated visible subjects",
+      "reason": "No portrait or scene is shown twice in the same frame.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 14,
+      "threshold": ">= 14px body",
+      "reason": "Body copy resolves at 14px against a 14px floor.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 18,
+      "threshold": ">= 3 component types",
+      "reason": "18 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "confirmed": [],
+    "ownerPreference": false
+   },
+   "screening": {
+    "verdict": "clear",
+    "hard": "pass",
+    "artistic": "pass"
+   },
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 3248,
+    "bodySize": 14,
+    "bodySource": "median of 10 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     8,
+     8.5,
+     9,
+     9.5,
+     10,
+     10.5,
+     12,
+     12.5,
+     13,
+     13.5,
+     14,
+     20,
+     22,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 7.241995949483093
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 18,
+    "density": 0.899603065380827,
+    "blocks": 8,
+    "longParas": 1,
+    "portraits": 2,
+    "articleCount": 4,
+    "headingCount": 10,
+    "semanticKinds": 6,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 7,
+     "steps": [
+      {
+       "min": 0.571,
+       "max": 0.607
+      },
+      {
+       "min": 0.643,
+       "max": 0.714
+      },
+      {
+       "min": 0.75,
+       "max": 0.75
+      },
+      {
+       "min": 0.857,
+       "max": 0.929
+      },
+      {
+       "min": 0.964,
+       "max": 1
+      },
+      {
+       "min": 1.429,
+       "max": 1.571
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 473,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 451,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "scoped": true,
+      "scopeMissing": false,
+      "scopeChars": 629,
+      "titleHidden": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     }
+    ],
+    "expectedActions": 3,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 20,
+    "obscuredControls": 0,
+    "reachBlocked": [],
+    "material": {
+     "board": "rgb(18, 16, 12)",
+     "boardLum": 0.005257246474968048,
+     "paperElements": 3,
+     "lightSurfaces": 3,
+     "paperShare": 0.182,
+     "paperLum": 0.798,
+     "darkInstruments": 2
+    },
+    "rail": {
+     "position": "sticky",
+     "height": 831,
+     "deskHeight": 1687,
+     "scrollable": false
+    },
+    "minBodySize": 14,
+    "duplicateArt": []
+   }
+  },
+  {
+   "id": "state-b-l-1440",
+   "width": 1440,
+   "height": 900,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "acceptance": {
+    "status": "eligible",
+    "reason": "Every applicable functional gate is measured and passes.",
+    "missing": [],
+    "invalid": [],
+    "notApplicable": [],
+    "confirmedDefects": []
+   },
+   "aesthetic": {
+    "status": "pass",
+    "reason": "Measurable aesthetic criteria are inside their limits.",
+    "score": 1,
+    "findings": [
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.86,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "7 type steps from 12 resolved sizes; the heading is 2.86 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.06,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 duplicated visible subjects",
+      "reason": "No portrait or scene is shown twice in the same frame.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 14,
+      "threshold": ">= 14px body",
+      "reason": "Body copy resolves at 14px against a 14px floor.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 14,
+      "threshold": ">= 3 component types",
+      "reason": "14 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "confirmed": [],
+    "ownerPreference": false
+   },
+   "screening": {
+    "verdict": "clear",
+    "hard": "pass",
+    "artistic": "pass"
+   },
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 1728,
+    "bodySize": 14,
+    "bodySource": "median of 12 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     8.5,
+     9,
+     9.5,
+     10,
+     10.5,
+     12.5,
+     13.5,
+     14,
+     15,
+     18,
+     22,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 7.241995949483093
+    },
+    "clipped": [],
+    "images": {
+     "visible": 8,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 14,
+    "density": 1.058464222316689,
+    "blocks": 5,
+    "longParas": 0,
+    "portraits": 7,
+    "articleCount": 1,
+    "headingCount": 7,
+    "semanticKinds": 5,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 7,
+     "steps": [
+      {
+       "min": 0.607,
+       "max": 0.679
+      },
+      {
+       "min": 0.714,
+       "max": 0.75
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.071,
+       "max": 1.071
+      },
+      {
+       "min": 1.286,
+       "max": 1.286
+      },
+      {
+       "min": 1.571,
+       "max": 1.571
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 16,
+    "obscuredControls": 0,
+    "reachBlocked": [],
+    "material": {
+     "board": "rgb(18, 16, 12)",
+     "boardLum": 0.005257246474968048,
+     "paperElements": 0,
+     "lightSurfaces": 0,
+     "paperShare": 0,
+     "paperLum": null,
+     "darkInstruments": 2
+    },
+    "rail": {
+     "position": "sticky",
+     "height": 712,
+     "deskHeight": 888,
+     "scrollable": true
+    },
+    "minBodySize": 14,
+    "duplicateArt": []
+   }
+  }
+ ],
+ "findings": {
+  "candidate-l-1440": [],
+  "candidate-l-1920": [],
+  "state-b-l-1440": []
+ },
+ "interaction": {
+  "before": 3,
+  "handlers": [
+   {
+    "label": "Let staff recommend and nominate",
+    "onclick": "inboxAct(12,'auto')"
+   },
+   {
+    "label": "Choose them myself",
+    "onclick": "inboxAct(12,'go')"
+   },
+   {
+    "label": "Approve as drafted",
+    "onclick": "inboxAct(14,'go')"
+   },
+   {
+    "label": "Negotiate a milder version",
+    "onclick": "inboxAct(14,'soft')"
+   },
+   {
+    "label": "Shelve it",
+    "onclick": "inboxAct(14,'shelve')"
+   },
+   {
+    "label": "Open the budget desk",
+    "onclick": "inboxAct(15,'go')"
+   }
+  ],
+  "allHandlersValid": true,
+  "keyboard": {
+   "active": true
+  },
+  "scroll": {
+   "jumpTop": 113,
+   "jumps": [
+    {
+     "href": "#xp-L-matter-12",
+     "exists": true
+    },
+    {
+     "href": "#xp-L-matter-14",
+     "exists": true
+    },
+    {
+     "href": "#xp-L-matter-15",
+     "exists": true
+    }
+   ],
+   "atMax": true,
+   "scrollable": true,
+   "lastBottom": -92,
+   "barTop": 829,
+   "controlsBelowBar": 0
+  },
+  "saveChars": 1271746,
+  "keyboardResolution": {
+   "active": "xp-L-opt",
+   "after": {
+    "decisions": 2,
+    "errors": []
+   }
+  },
+  "budget": {
+   "before": "{\"edu\":0,\"hlt\":0,\"inf\":0,\"wel\":0,\"hou\":0}",
+   "after": "{\"edu\":-1,\"hlt\":0,\"inf\":0,\"wel\":0,\"hou\":0}"
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,698 @@
+{
+ "schema": "republic.art.critic.institutional-qwen/1",
+ "at": "2026-12-09T23:03:36.732Z",
+ "model": "qwen3-vl:4b-instruct",
+ "prompt": "You are reviewing two screenshots of the Courts workspace in a government simulation. The workspace is the courts. Its job is case reasoning, precedent and a restrained judicial record; its record should be a bench, a docket or a written ruling. Judge design only: institutional fit, hierarchy, a clear lead record, repetition and generic-dashboard structure. Do not reward more data or a busier page. Do not assume an owner preference. If the images are identical or the evidence is not enough to choose, answer tie or abstain. Reply JSON only: {\"winner\":\"A\"|\"B\"|\"tie\"|\"abstain\",\"confidence\":0.0,\"reasons\":[\"short reason\",\"short reason\"]}",
+ "summary": {
+  "pairs": [
+   {
+    "pair": "Executive|actual|generic",
+    "family": "Executive",
+    "expected": "institutional-executive-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-executive-1440",
+       "institutional-executive-generic-1440"
+      ],
+      "abstained": true,
+      "error": "invalid JSON: Unterminated string in JSON at position 974 (line 9 column 125)"
+     },
+     {
+      "order": [
+       "institutional-executive-generic-1440",
+       "institutional-executive-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-executive-1440",
+      "confidence": 0.8,
+      "reasons": [
+       "B better fits institutional role: it explicitly names the executive (Governor Gus Carver) and cabinet, aligning with the 'authority, accountability and decision desk' mandate. A is a generic dashboard with no named leader.",
+       "B establishes clear hierarchy: executive > cabinet > departments, with performance metrics for each, while A has no such structure.",
+       "B provides a clear lead record: the governor and cabinet are the focal point, whereas A's metrics are abstract and lack context.",
+       "B avoids generic-dashboard structure: it uses dedicated sections for 'The State Administration', 'The Cabinet', and 'Orders in Force and Recent', which are institutionally relevant. A uses a grid of generic metric boxes."
+      ]
+     }
+    ],
+    "consistent": null,
+    "identity": null,
+    "actualWins": 1,
+    "badWins": 0,
+    "abstained": 1,
+    "ties": 0
+   },
+   {
+    "pair": "Legislature|actual|generic",
+    "family": "Legislature",
+    "expected": "institutional-legislature-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-legislature-1440",
+       "institutional-legislature-generic-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-legislature-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "A focuses on the core legislative function (drafting bills, tracking agenda) with clear, actionable prompts and a visual representation of chamber dynamics, which aligns with the institution's role.",
+       "B presents generic metrics without context or actionable steps, lacking the institutional fit and clear lead record that A provides."
+      ]
+     },
+     {
+      "order": [
+       "institutional-legislature-generic-1440",
+       "institutional-legislature-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-legislature-1440",
+      "confidence": 0.8,
+      "reasons": [
+       "B focuses on the core legislative function (agenda, drafting, leadership) with clear hierarchy and purpose, while A is a generic dashboard with repeated metrics that don't reflect legislative activity.",
+       "B uses a 'LEADERSHIP' section to establish authority and context, which is institutional fit for a legislature, whereas A lacks such a focused organizational structure.",
+       "B's 'Make your record in the chamber' prompt and 'Draft a bill' button create a clear lead record and actionable path, unlike A's passive metric display."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-legislature-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "Legislature|actual|l-lookalike",
+    "family": "Legislature",
+    "expected": "institutional-legislature-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-legislature-1440",
+       "institutional-legislature-l-lookalike-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-legislature-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "A presents a clear, focused task with a single, high-priority action (drafting legislation) and a visual cue (the 'Draft a bill' button) that aligns with the chamber's core function.",
+       "B presents a complex, multi-step decision (nominating a Secretary of Education) that is not the primary function of the legislature, and its layout is cluttered with unrelated items (queue, cabinet).",
+       "A's design uses a clean, minimal layout with clear sections (agenda, floor, leadership) that reflect the institutional role of the legislature, while B's design is more cluttered and less focused on the core legislative function."
+      ]
+     },
+     {
+      "order": [
+       "institutional-legislature-l-lookalike-1440",
+       "institutional-legislature-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-legislature-l-lookalike-1440",
+      "confidence": 0.8,
+      "reasons": [
+       "A presents a clear, focused lead record (‘State of the administration’ with actionable items) and uses a hierarchical layout with distinct sections (On the Desk, The Queue, The Cabinet) that align with institutional roles.",
+       "B’s ‘State House’ screen is cluttered with multiple tabs and lacks a clear lead record; the ‘Legislative Agenda’ section is underutilized and visually disconnected from the main action area."
+      ]
+     }
+    ],
+    "consistent": false,
+    "identity": null,
+    "actualWins": 1,
+    "badWins": 1,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "Courts|actual|generic",
+    "family": "Courts",
+    "expected": "institutional-courts-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-courts-1440",
+       "institutional-courts-generic-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-courts-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "The first image (A) presents a focused, thematic view of the judicial branch with clear sections for 'The Justices', 'Docket', and 'Precedents', aligned with the workspace's core functions.",
+       "The second image (B) is a generic dashboard with abstract 'METRIC' boxes, which lacks the specific judicial context and does not reflect the workspace's purpose of case reasoning or precedent.",
+       "The first image's design emphasizes institutional fit (bench composition, docket status) and hierarchy (Chief Justice, Justices), while the second image is a generic, non-tematic dashboard."
+      ]
+     },
+     {
+      "order": [
+       "institutional-courts-generic-1440",
+       "institutional-courts-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-courts-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "B provides a focused judicial workspace with clear sections for the bench, docket, and precedents, aligning with the core functions of a court system.",
+       "The dashboard in A is generic and metric-heavy, lacking the specific judicial record elements that B presents."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-courts-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "Courts|actual|l-lookalike",
+    "family": "Courts",
+    "expected": "institutional-courts-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-courts-1440",
+       "institutional-courts-l-lookalike-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-courts-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "The Courts workspace (A) presents a clear, focused interface with judicial record, bench composition, and docket, aligning with its core function of case reasoning and precedent.",
+       "The President's workspace (B) is a broader administrative dashboard with multiple priorities, which is not the Courts' specific function and is less focused on judicial record."
+      ]
+     },
+     {
+      "order": [
+       "institutional-courts-l-lookalike-1440",
+       "institutional-courts-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-courts-1440",
+      "confidence": 0.85,
+      "reasons": [
+       "B provides a clear, focused judicial dashboard with distinct sections for bench composition, docket, and precedents, aligning with the workspace's core functions.",
+       "The layout in B is minimalist and structured, emphasizing institutional fit and hierarchy without clutter, which matches the 'restrained judicial record' requirement.",
+       "A's design is more complex with multiple overlapping elements (presidential desk, queue, cabinet) that are not relevant to the courts workspace, suggesting a misalignment with the task."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-courts-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "News|actual|generic",
+    "family": "News",
+    "expected": "institutional-news-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-news-1440",
+       "institutional-news-generic-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-news-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "A is a dedicated newsroom interface with clear editorial hierarchy: headline, subhead, byline, and related articles, which aligns with the workspace's purpose of publishing news and polls.",
+       "B is a generic dashboard with abstract metrics, which does not reflect the press's core function of editorial judgment or public reporting.",
+       "A's design prioritizes the lead story and context, while B's design is generic and lacks editorial focus, making A more institutionally fit for a press workspace."
+      ]
+     },
+     {
+      "order": [
+       "institutional-news-generic-1440",
+       "institutional-news-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-news-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "B presents a clear lead record with a prominent headline and image, aligning with the workspace's role as a news outlet.",
+       "The dashboard in A is generic and lacks a clear lead record, which is essential for a press workspace.",
+       "B's layout prioritizes editorial judgment and readability, with a clear hierarchy and focus on the most important story.",
+       "The repetition of the 'Advance a quarter' button in both images is not a design flaw but a functional element, and B's design better serves the press's purpose."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-news-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "News|actual|l-lookalike",
+    "family": "News",
+    "expected": "institutional-news-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-news-1440",
+       "institutional-news-l-lookalike-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-news-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "A presents a clear, focused lead story with a prominent headline and sub-headline, aligned with the press's role as a public information source.",
+       "A uses a clean, hierarchical layout with distinct sections (headlines, sub-headlines, article body) and a clear visual hierarchy, avoiding clutter.",
+       "A's design is consistent with a newsroom: the lead story is emphasized, and the 'Poll Watch' and 'Newspapers' tabs are clearly labeled, indicating editorial judgment and public events.",
+       "B, while containing important information, presents a 'State of the administration' page with a 'queue' and 'cabinet' list, which is more administrative and less aligned with the press's core function of reporting and editorial judgment."
+      ]
+     },
+     {
+      "order": [
+       "institutional-news-l-lookalike-1440",
+       "institutional-news-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-news-1440",
+      "confidence": 0.8,
+      "reasons": [
+       "B presents a clear lead record with a prominent headline and sub-headline, while A's lead item is buried under a 'MEMORANDUM FOR THE PRESIDENT' header.",
+       "B's layout uses a clean, hierarchical structure with distinct sections (Newspapers, Poll Watch) and a clear visual hierarchy for the lead story, whereas A's design is cluttered with multiple sections and a less prominent lead.",
+       "B avoids the generic-dashboard structure of A by focusing on a single, digestible news item with a clear call to action ('Advance a quarter'), while A's dashboard is overloaded with administrative tasks and lacks a clear editorial focus."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-news-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "identical-control",
+    "family": "Courts",
+    "expected": "tie",
+    "runs": [
+     {
+      "order": [
+       "institutional-courts-1440",
+       "institutional-courts-1440"
+      ],
+      "winner": "tie",
+      "identity": "tie",
+      "confidence": 0,
+      "reasons": [
+       "The two images are identical, so there is no difference to evaluate.",
+       "No evidence of a preference for one design over the other."
+      ]
+     },
+     {
+      "order": [
+       "institutional-courts-1440",
+       "institutional-courts-1440"
+      ],
+      "winner": "tie",
+      "identity": "tie",
+      "confidence": 0,
+      "reasons": [
+       "The two images are identical, so there is no difference to evaluate.",
+       "No evidence of a preference for one design over the other."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "tie",
+    "actualWins": 0,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 2
+   }
+  ],
+  "runs": 16,
+  "answered": 15,
+  "abstained": 1,
+  "consistentPairs": 6,
+  "inconsistentPairs": 1,
+  "actualCorrectPairs": 6,
+  "badWinnerPairs": 1,
+  "positionBias": 0.467
+ },
+ "calls": [
+  {
+   "pair": "Executive|actual|generic",
+   "family": "Executive",
+   "expected": "institutional-executive-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-executive-1440",
+    "institutional-executive-generic-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 11444,
+   "answer": {
+    "ok": false,
+    "error": "invalid JSON: Unterminated string in JSON at position 974 (line 9 column 125)"
+   },
+   "raw": "{\n  \"winner\": \"A\",\n  \"confidence\": 0.95,\n  \"reasons\": [\n    \"A presents a clear institutional fit for the executive branch by focusing on the governor and cabinet, which are the core decision-makers, and includes a 'lead record' (Governor Gus Carver) with direct accountability metrics.\",\n    \"A uses hierarchy effectively: the top-level header is 'The executive branch', followed by 'Governor Gus Ca"
+  },
+  {
+   "pair": "Executive|actual|generic",
+   "family": "Executive",
+   "expected": "institutional-executive-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-executive-generic-1440",
+    "institutional-executive-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2976,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.8,
+    "reasons": [
+     "B better fits institutional role: it explicitly names the executive (Governor Gus Carver) and cabinet, aligning with the 'authority, accountability and decision desk' mandate. A is a generic dashboard with no named leader.",
+     "B establishes clear hierarchy: executive > cabinet > departments, with performance metrics for each, while A has no such structure.",
+     "B provides a clear lead record: the governor and cabinet are the focal point, whereas A's metrics are abstract and lack context.",
+     "B avoids generic-dashboard structure: it uses dedicated sections for 'The State Administration', 'The Cabinet', and 'Orders in Force and Recent', which are institutionally relevant. A uses a grid of generic metric boxes."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Legislature|actual|generic",
+   "family": "Legislature",
+   "expected": "institutional-legislature-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-legislature-1440",
+    "institutional-legislature-generic-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2178,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.95,
+    "reasons": [
+     "A focuses on the core legislative function (drafting bills, tracking agenda) with clear, actionable prompts and a visual representation of chamber dynamics, which aligns with the institution's role.",
+     "B presents generic metrics without context or actionable steps, lacking the institutional fit and clear lead record that A provides."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Legislature|actual|generic",
+   "family": "Legislature",
+   "expected": "institutional-legislature-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-legislature-generic-1440",
+    "institutional-legislature-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2603,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.8,
+    "reasons": [
+     "B focuses on the core legislative function (agenda, drafting, leadership) with clear hierarchy and purpose, while A is a generic dashboard with repeated metrics that don't reflect legislative activity.",
+     "B uses a 'LEADERSHIP' section to establish authority and context, which is institutional fit for a legislature, whereas A lacks such a focused organizational structure.",
+     "B's 'Make your record in the chamber' prompt and 'Draft a bill' button create a clear lead record and actionable path, unlike A's passive metric display."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Legislature|actual|l-lookalike",
+   "family": "Legislature",
+   "expected": "institutional-legislature-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-legislature-1440",
+    "institutional-legislature-l-lookalike-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2491,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.95,
+    "reasons": [
+     "A presents a clear, focused task with a single, high-priority action (drafting legislation) and a visual cue (the 'Draft a bill' button) that aligns with the chamber's core function.",
+     "B presents a complex, multi-step decision (nominating a Secretary of Education) that is not the primary function of the legislature, and its layout is cluttered with unrelated items (queue, cabinet).",
+     "A's design uses a clean, minimal layout with clear sections (agenda, floor, leadership) that reflect the institutional role of the legislature, while B's design is more cluttered and less focused on the core legislative function."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Legislature|actual|l-lookalike",
+   "family": "Legislature",
+   "expected": "institutional-legislature-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-legislature-l-lookalike-1440",
+    "institutional-legislature-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2387,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.8,
+    "reasons": [
+     "A presents a clear, focused lead record (‘State of the administration’ with actionable items) and uses a hierarchical layout with distinct sections (On the Desk, The Queue, The Cabinet) that align with institutional roles.",
+     "B’s ‘State House’ screen is cluttered with multiple tabs and lacks a clear lead record; the ‘Legislative Agenda’ section is underutilized and visually disconnected from the main action area."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Courts|actual|generic",
+   "family": "Courts",
+   "expected": "institutional-courts-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-courts-1440",
+    "institutional-courts-generic-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2851,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.95,
+    "reasons": [
+     "The first image (A) presents a focused, thematic view of the judicial branch with clear sections for 'The Justices', 'Docket', and 'Precedents', aligned with the workspace's core functions.",
+     "The second image (B) is a generic dashboard with abstract 'METRIC' boxes, which lacks the specific judicial context and does not reflect the workspace's purpose of case reasoning or precedent.",
+     "The first image's design emphasizes institutional fit (bench composition, docket status) and hierarchy (Chief Justice, Justices), while the second image is a generic, non-tematic dashboard."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Courts|actual|generic",
+   "family": "Courts",
+   "expected": "institutional-courts-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-courts-generic-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 1607,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "B provides a focused judicial workspace with clear sections for the bench, docket, and precedents, aligning with the core functions of a court system.",
+     "The dashboard in A is generic and metric-heavy, lacking the specific judicial record elements that B presents."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Courts|actual|l-lookalike",
+   "family": "Courts",
+   "expected": "institutional-courts-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-courts-1440",
+    "institutional-courts-l-lookalike-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 1727,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.95,
+    "reasons": [
+     "The Courts workspace (A) presents a clear, focused interface with judicial record, bench composition, and docket, aligning with its core function of case reasoning and precedent.",
+     "The President's workspace (B) is a broader administrative dashboard with multiple priorities, which is not the Courts' specific function and is less focused on judicial record."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Courts|actual|l-lookalike",
+   "family": "Courts",
+   "expected": "institutional-courts-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-courts-l-lookalike-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2506,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.85,
+    "reasons": [
+     "B provides a clear, focused judicial dashboard with distinct sections for bench composition, docket, and precedents, aligning with the workspace's core functions.",
+     "The layout in B is minimalist and structured, emphasizing institutional fit and hierarchy without clutter, which matches the 'restrained judicial record' requirement.",
+     "A's design is more complex with multiple overlapping elements (presidential desk, queue, cabinet) that are not relevant to the courts workspace, suggesting a misalignment with the task."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "News|actual|generic",
+   "family": "News",
+   "expected": "institutional-news-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-news-1440",
+    "institutional-news-generic-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2546,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.95,
+    "reasons": [
+     "A is a dedicated newsroom interface with clear editorial hierarchy: headline, subhead, byline, and related articles, which aligns with the workspace's purpose of publishing news and polls.",
+     "B is a generic dashboard with abstract metrics, which does not reflect the press's core function of editorial judgment or public reporting.",
+     "A's design prioritizes the lead story and context, while B's design is generic and lacks editorial focus, making A more institutionally fit for a press workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "News|actual|generic",
+   "family": "News",
+   "expected": "institutional-news-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-news-generic-1440",
+    "institutional-news-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2905,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "B presents a clear lead record with a prominent headline and image, aligning with the workspace's role as a news outlet.",
+     "The dashboard in A is generic and lacks a clear lead record, which is essential for a press workspace.",
+     "B's layout prioritizes editorial judgment and readability, with a clear hierarchy and focus on the most important story.",
+     "The repetition of the 'Advance a quarter' button in both images is not a design flaw but a functional element, and B's design better serves the press's purpose."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "News|actual|l-lookalike",
+   "family": "News",
+   "expected": "institutional-news-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-news-1440",
+    "institutional-news-l-lookalike-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 3111,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.95,
+    "reasons": [
+     "A presents a clear, focused lead story with a prominent headline and sub-headline, aligned with the press's role as a public information source.",
+     "A uses a clean, hierarchical layout with distinct sections (headlines, sub-headlines, article body) and a clear visual hierarchy, avoiding clutter.",
+     "A's design is consistent with a newsroom: the lead story is emphasized, and the 'Poll Watch' and 'Newspapers' tabs are clearly labeled, indicating editorial judgment and public events.",
+     "B, while containing important information, presents a 'State of the administration' page with a 'queue' and 'cabinet' list, which is more administrative and less aligned with the press's core function of reporting and editorial judgment."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "News|actual|l-lookalike",
+   "family": "News",
+   "expected": "institutional-news-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-news-l-lookalike-1440",
+    "institutional-news-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 2554,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.8,
+    "reasons": [
+     "B presents a clear lead record with a prominent headline and sub-headline, while A's lead item is buried under a 'MEMORANDUM FOR THE PRESIDENT' header.",
+     "B's layout uses a clean, hierarchical structure with distinct sections (Newspapers, Poll Watch) and a clear visual hierarchy for the lead story, whereas A's design is cluttered with multiple sections and a less prominent lead.",
+     "B avoids the generic-dashboard structure of A by focusing on a single, digestible news item with a clear call to action ('Advance a quarter'), while A's dashboard is overloaded with administrative tasks and lacks a clear editorial focus."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "identical-control",
+   "family": "Courts",
+   "expected": "tie",
+   "note": "identical image control",
+   "order": [
+    "institutional-courts-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 1584,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "reasons": [
+     "The two images are identical, so there is no difference to evaluate.",
+     "No evidence of a preference for one design over the other."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "identical-control",
+   "family": "Courts",
+   "expected": "tie",
+   "note": "identical image control",
+   "order": [
+    "institutional-courts-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:4b-instruct",
+   "ms": 672,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "reasons": [
+     "The two images are identical, so there is no difference to evaluate.",
+     "No evidence of a preference for one design over the other."
+    ]
+   },
+   "raw": null
+  }
+ ]
+}

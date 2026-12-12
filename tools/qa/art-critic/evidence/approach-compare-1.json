@@ -1,0 +1,654 @@
+{
+ "schema": "republic.art.critic.approach-compare/2",
+ "at": "2026-12-10T20:10:39.855Z",
+ "batch": 1,
+ "revision": "6416e5377d484c7004c107e5ffe548ed245706b7",
+ "pairs": 10,
+ "screening": {
+  "groups": 10,
+  "correct": 10,
+  "incorrect": 0,
+  "abstain": 0,
+  "accuracy": 1,
+  "abstentionRate": 0,
+  "holdoutGroups": 7,
+  "holdoutCorrect": 7,
+  "holdoutIncorrect": 0,
+  "holdoutAbstain": 0,
+  "zeroFailureUpper95": 0.3481636551311609,
+  "target": 40,
+  "remaining": 30
+ },
+ "approaches": {
+  "screening rubric (DOM only)": {
+   "source": "group screening",
+   "met": 10,
+   "pairs": 10,
+   "accuracy": 1,
+   "modelCalls": 0,
+   "note": "each view judged on its own DOM evidence; no comparison question"
+  },
+  "measured diff + relation gate (no model)": {
+   "source": "deterministic",
+   "met": 10,
+   "pairs": 10,
+   "accuracy": 1,
+   "modelCalls": 0,
+   "rows": [
+    {
+     "id": "identity-office-reload",
+     "relation": "identical",
+     "expected": "tie",
+     "identity": "tie",
+     "met": true,
+     "failsA": 0,
+     "failsB": 0
+    },
+    {
+     "id": "identity-office-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "identity": "tie",
+     "met": true,
+     "failsA": 0,
+     "failsB": 0
+    },
+    {
+     "id": "defect-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "tie-or-abstain",
+     "identity": "economy-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 1
+    },
+    {
+     "id": "defect-economy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clean",
+     "identity": "economy-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 2
+    },
+    {
+     "id": "defect-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy-clean",
+     "identity": "energy-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 1
+    },
+    {
+     "id": "defect-news-focal",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 1
+    },
+    {
+     "id": "negative-news-generic",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "failsA": 0,
+     "failsB": 2
+    },
+    {
+     "id": "repair-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clip-repaired",
+     "identity": "economy-clip-repaired",
+     "met": true,
+     "failsA": 1,
+     "failsB": 0
+    },
+    {
+     "id": "repair-courts-focal",
+     "relation": "same-institution-other-state",
+     "expected": "courts-focal-repaired",
+     "identity": "courts-focal-repaired",
+     "met": true,
+     "failsA": 1,
+     "failsB": 0
+    },
+    {
+     "id": "compare-economy-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "identity": "abstain",
+     "met": true,
+     "failsA": 0,
+     "failsB": 0
+    }
+   ],
+   "note": "the same limits the rubric applies, applied pairwise; the answer is in the evidence"
+  },
+  "model | plain": {
+   "source": "vision",
+   "met": 6,
+   "pairs": 10,
+   "accuracy": 0.6,
+   "consistent": 8,
+   "modelCalls": 20,
+   "rows": [
+    {
+     "id": "identity-office-reload",
+     "relation": "identical",
+     "expected": "tie",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "identity-office-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "office-clean-1440-a",
+      "office-clean-1920"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "tie-or-abstain",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-economy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clean",
+     "answers": [
+      "economy-clean",
+      "economy-clean"
+     ],
+     "gated": false,
+     "identity": "economy-clean",
+     "met": true
+    },
+    {
+     "id": "defect-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy-clean",
+     "answers": [
+      "tie",
+      "energy-flat"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-news-focal",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "answers": [
+      "news-clean",
+      "news-clean"
+     ],
+     "gated": false,
+     "identity": "news-clean",
+     "met": true
+    },
+    {
+     "id": "negative-news-generic",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "answers": [
+      "news-clean",
+      "news-clean"
+     ],
+     "gated": false,
+     "identity": "news-clean",
+     "met": true
+    },
+    {
+     "id": "repair-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-courts-focal",
+     "relation": "same-institution-other-state",
+     "expected": "courts-focal-repaired",
+     "answers": [
+      "courts-focal-repaired",
+      "courts-focal-repaired"
+     ],
+     "gated": false,
+     "identity": "courts-focal-repaired",
+     "met": true
+    },
+    {
+     "id": "compare-economy-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "economy-clean",
+      "economy-clean"
+     ],
+     "gated": false,
+     "identity": "economy-clean",
+     "met": false
+    }
+   ]
+  },
+  "model | plain + relation gate": {
+   "source": "vision + gate",
+   "met": 8,
+   "pairs": 10,
+   "accuracy": 0.8,
+   "consistent": 9,
+   "modelCalls": 14,
+   "rows": [
+    {
+     "id": "identity-office-reload",
+     "relation": "identical",
+     "expected": "tie",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": true,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "identity-office-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "office-clean-1440-a",
+      "office-clean-1920"
+     ],
+     "gated": true,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "tie-or-abstain",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-economy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clean",
+     "answers": [
+      "economy-clean",
+      "economy-clean"
+     ],
+     "gated": false,
+     "identity": "economy-clean",
+     "met": true
+    },
+    {
+     "id": "defect-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy-clean",
+     "answers": [
+      "tie",
+      "energy-flat"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-news-focal",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "answers": [
+      "news-clean",
+      "news-clean"
+     ],
+     "gated": false,
+     "identity": "news-clean",
+     "met": true
+    },
+    {
+     "id": "negative-news-generic",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "answers": [
+      "news-clean",
+      "news-clean"
+     ],
+     "gated": false,
+     "identity": "news-clean",
+     "met": true
+    },
+    {
+     "id": "repair-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-courts-focal",
+     "relation": "same-institution-other-state",
+     "expected": "courts-focal-repaired",
+     "answers": [
+      "courts-focal-repaired",
+      "courts-focal-repaired"
+     ],
+     "gated": false,
+     "identity": "courts-focal-repaired",
+     "met": true
+    },
+    {
+     "id": "compare-economy-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "economy-clean",
+      "economy-clean"
+     ],
+     "gated": true,
+     "identity": "abstain",
+     "met": true
+    }
+   ],
+   "note": "declined and tie-only pairs need no call, so the vision calls fall"
+  },
+  "model | grounded": {
+   "source": "vision",
+   "met": 5,
+   "pairs": 10,
+   "accuracy": 0.5,
+   "consistent": 7,
+   "modelCalls": 20,
+   "rows": [
+    {
+     "id": "identity-office-reload",
+     "relation": "identical",
+     "expected": "tie",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "identity-office-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "office-clean-1920",
+      "tie"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "tie-or-abstain",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-economy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clean",
+     "answers": [
+      "abstain",
+      "economy-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "defect-news-focal",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "answers": [
+      "news-clean",
+      "news-clean"
+     ],
+     "gated": false,
+     "identity": "news-clean",
+     "met": true
+    },
+    {
+     "id": "negative-news-generic",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "answers": [
+      "news-clean",
+      "news-clean"
+     ],
+     "gated": false,
+     "identity": "news-clean",
+     "met": true
+    },
+    {
+     "id": "repair-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-courts-focal",
+     "relation": "same-institution-other-state",
+     "expected": "courts-focal-repaired",
+     "answers": [
+      "courts-focal-repaired",
+      "courts-focal-repaired"
+     ],
+     "gated": false,
+     "identity": "courts-focal-repaired",
+     "met": true
+    },
+    {
+     "id": "compare-economy-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "economy-clean",
+      "abstain"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    }
+   ]
+  },
+  "model | grounded + relation gate": {
+   "source": "vision + gate",
+   "met": 7,
+   "pairs": 10,
+   "accuracy": 0.7,
+   "consistent": 9,
+   "modelCalls": 14,
+   "rows": [
+    {
+     "id": "identity-office-reload",
+     "relation": "identical",
+     "expected": "tie",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": true,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "identity-office-width",
+     "relation": "same-design-other-width",
+     "expected": "tie",
+     "answers": [
+      "office-clean-1920",
+      "tie"
+     ],
+     "gated": true,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "tie-or-abstain",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": true
+    },
+    {
+     "id": "defect-economy-generic",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clean",
+     "answers": [
+      "abstain",
+      "economy-clean"
+     ],
+     "gated": false,
+     "identity": null,
+     "met": false
+    },
+    {
+     "id": "defect-energy-flat",
+     "relation": "same-institution-other-state",
+     "expected": "energy-clean",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "defect-news-focal",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "answers": [
+      "news-clean",
+      "news-clean"
+     ],
+     "gated": false,
+     "identity": "news-clean",
+     "met": true
+    },
+    {
+     "id": "negative-news-generic",
+     "relation": "same-institution-other-state",
+     "expected": "news-clean",
+     "answers": [
+      "news-clean",
+      "news-clean"
+     ],
+     "gated": false,
+     "identity": "news-clean",
+     "met": true
+    },
+    {
+     "id": "repair-economy-clip",
+     "relation": "same-institution-other-state",
+     "expected": "economy-clip-repaired",
+     "answers": [
+      "tie",
+      "tie"
+     ],
+     "gated": false,
+     "identity": "tie",
+     "met": false
+    },
+    {
+     "id": "repair-courts-focal",
+     "relation": "same-institution-other-state",
+     "expected": "courts-focal-repaired",
+     "answers": [
+      "courts-focal-repaired",
+      "courts-focal-repaired"
+     ],
+     "gated": false,
+     "identity": "courts-focal-repaired",
+     "met": true
+    },
+    {
+     "id": "compare-economy-energy",
+     "relation": "other-institution",
+     "expected": "abstain",
+     "answers": [
+      "economy-clean",
+      "abstain"
+     ],
+     "gated": true,
+     "identity": "abstain",
+     "met": true
+    }
+   ],
+   "note": "declined and tie-only pairs need no call, so the vision calls fall"
+  }
+ }
+}

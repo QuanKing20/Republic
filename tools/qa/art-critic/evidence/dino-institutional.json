@@ -1,0 +1,246 @@
+{
+ "schema": "republic.art.critic.institutional-dino/1",
+ "device": "cuda",
+ "models": {
+  "dinov2": {
+   "id": "facebook/dinov2-small",
+   "dim": 384,
+   "seconds": 2.5
+  }
+ },
+ "errors": {
+  "dinov3": "Unrecognized image processor in C:\\Users\\dquan\\.cache\\huggingface\\hub\\models--facebook--dinov3-vits16-pretrain-lvd1689m\\snapshots\\114c1379950215c8b35dfcd4e90a5c251dde0d32. Should have a `image_processor_type` key in its preprocessor_config.json of config.json, or one of the following `model_type` keys in its config.json: align, aria, beit, bit, blip, blip-2, bridgetower, chameleon, chinese_clip, c"
+ },
+ "images": [
+  "institutional-executive-1440",
+  "institutional-executive-1920",
+  "institutional-executive-generic-1440",
+  "institutional-legislature-1440",
+  "institutional-legislature-1920",
+  "institutional-legislature-generic-1440",
+  "institutional-courts-1440",
+  "institutional-courts-1920",
+  "institutional-courts-generic-1440",
+  "institutional-news-1440",
+  "institutional-news-1920",
+  "institutional-news-generic-1440",
+  "institutional-legislature-l-lookalike-1440",
+  "institutional-courts-l-lookalike-1440",
+  "institutional-news-l-lookalike-1440",
+  "executive-l-reference"
+ ],
+ "cosine": {
+  "dinov2": {
+   "institutional-executive-1440|institutional-executive-1920": 0.9792,
+   "institutional-executive-1440|institutional-executive-generic-1440": 0.8763,
+   "institutional-executive-1440|institutional-legislature-1440": 0.8667,
+   "institutional-executive-1440|institutional-legislature-1920": 0.8617,
+   "institutional-executive-1440|institutional-legislature-generic-1440": 0.8622,
+   "institutional-executive-1440|institutional-courts-1440": 0.9288,
+   "institutional-executive-1440|institutional-courts-1920": 0.9289,
+   "institutional-executive-1440|institutional-courts-generic-1440": 0.8763,
+   "institutional-executive-1440|institutional-news-1440": 0.9,
+   "institutional-executive-1440|institutional-news-1920": 0.9024,
+   "institutional-executive-1440|institutional-news-generic-1440": 0.8682,
+   "institutional-executive-1440|institutional-legislature-l-lookalike-1440": 0.8891,
+   "institutional-executive-1440|institutional-courts-l-lookalike-1440": 0.891,
+   "institutional-executive-1440|institutional-news-l-lookalike-1440": 0.891,
+   "institutional-executive-1440|executive-l-reference": 0.4724,
+   "institutional-executive-1920|institutional-executive-generic-1440": 0.8895,
+   "institutional-executive-1920|institutional-legislature-1440": 0.8427,
+   "institutional-executive-1920|institutional-legislature-1920": 0.8562,
+   "institutional-executive-1920|institutional-legislature-generic-1440": 0.8787,
+   "institutional-executive-1920|institutional-courts-1440": 0.9158,
+   "institutional-executive-1920|institutional-courts-1920": 0.9268,
+   "institutional-executive-1920|institutional-courts-generic-1440": 0.8895,
+   "institutional-executive-1920|institutional-news-1440": 0.859,
+   "institutional-executive-1920|institutional-news-1920": 0.8599,
+   "institutional-executive-1920|institutional-news-generic-1440": 0.8823,
+   "institutional-executive-1920|institutional-legislature-l-lookalike-1440": 0.8837,
+   "institutional-executive-1920|institutional-courts-l-lookalike-1440": 0.8872,
+   "institutional-executive-1920|institutional-news-l-lookalike-1440": 0.8872,
+   "institutional-executive-1920|executive-l-reference": 0.4633,
+   "institutional-executive-generic-1440|institutional-legislature-1440": 0.8017,
+   "institutional-executive-generic-1440|institutional-legislature-1920": 0.8001,
+   "institutional-executive-generic-1440|institutional-legislature-generic-1440": 0.9913,
+   "institutional-executive-generic-1440|institutional-courts-1440": 0.8515,
+   "institutional-executive-generic-1440|institutional-courts-1920": 0.8451,
+   "institutional-executive-generic-1440|institutional-courts-generic-1440": 1.0,
+   "institutional-executive-generic-1440|institutional-news-1440": 0.7862,
+   "institutional-executive-generic-1440|institutional-news-1920": 0.7537,
+   "institutional-executive-generic-1440|institutional-news-generic-1440": 0.9978,
+   "institutional-executive-generic-1440|institutional-legislature-l-lookalike-1440": 0.8296,
+   "institutional-executive-generic-1440|institutional-courts-l-lookalike-1440": 0.834,
+   "institutional-executive-generic-1440|institutional-news-l-lookalike-1440": 0.834,
+   "institutional-executive-generic-1440|executive-l-reference": 0.409,
+   "institutional-legislature-1440|institutional-legislature-1920": 0.9447,
+   "institutional-legislature-1440|institutional-legislature-generic-1440": 0.7951,
+   "institutional-legislature-1440|institutional-courts-1440": 0.8819,
+   "institutional-legislature-1440|institutional-courts-1920": 0.8443,
+   "institutional-legislature-1440|institutional-courts-generic-1440": 0.8017,
+   "institutional-legislature-1440|institutional-news-1440": 0.8565,
+   "institutional-legislature-1440|institutional-news-1920": 0.8278,
+   "institutional-legislature-1440|institutional-news-generic-1440": 0.7935,
+   "institutional-legislature-1440|institutional-legislature-l-lookalike-1440": 0.8043,
+   "institutional-legislature-1440|institutional-courts-l-lookalike-1440": 0.8044,
+   "institutional-legislature-1440|institutional-news-l-lookalike-1440": 0.8044,
+   "institutional-legislature-1440|executive-l-reference": 0.3975,
+   "institutional-legislature-1920|institutional-legislature-generic-1440": 0.7907,
+   "institutional-legislature-1920|institutional-courts-1440": 0.8625,
+   "institutional-legislature-1920|institutional-courts-1920": 0.8334,
+   "institutional-legislature-1920|institutional-courts-generic-1440": 0.8001,
+   "institutional-legislature-1920|institutional-news-1440": 0.8094,
+   "institutional-legislature-1920|institutional-news-1920": 0.7893,
+   "institutional-legislature-1920|institutional-news-generic-1440": 0.7919,
+   "institutional-legislature-1920|institutional-legislature-l-lookalike-1440": 0.7924,
+   "institutional-legislature-1920|institutional-courts-l-lookalike-1440": 0.7921,
+   "institutional-legislature-1920|institutional-news-l-lookalike-1440": 0.7921,
+   "institutional-legislature-1920|executive-l-reference": 0.4143,
+   "institutional-legislature-generic-1440|institutional-courts-1440": 0.8421,
+   "institutional-legislature-generic-1440|institutional-courts-1920": 0.8343,
+   "institutional-legislature-generic-1440|institutional-courts-generic-1440": 0.9913,
+   "institutional-legislature-generic-1440|institutional-news-1440": 0.7861,
+   "institutional-legislature-generic-1440|institutional-news-1920": 0.7574,
+   "institutional-legislature-generic-1440|institutional-news-generic-1440": 0.9933,
+   "institutional-legislature-generic-1440|institutional-legislature-l-lookalike-1440": 0.8235,
+   "institutional-legislature-generic-1440|institutional-courts-l-lookalike-1440": 0.8273,
+   "institutional-legislature-generic-1440|institutional-news-l-lookalike-1440": 0.8273,
+   "institutional-legislature-generic-1440|executive-l-reference": 0.4084,
+   "institutional-courts-1440|institutional-courts-1920": 0.9739,
+   "institutional-courts-1440|institutional-courts-generic-1440": 0.8515,
+   "institutional-courts-1440|institutional-news-1440": 0.9114,
+   "institutional-courts-1440|institutional-news-1920": 0.8846,
+   "institutional-courts-1440|institutional-news-generic-1440": 0.8379,
+   "institutional-courts-1440|institutional-legislature-l-lookalike-1440": 0.8824,
+   "institutional-courts-1440|institutional-courts-l-lookalike-1440": 0.8846,
+   "institutional-courts-1440|institutional-news-l-lookalike-1440": 0.8846,
+   "institutional-courts-1440|executive-l-reference": 0.5038,
+   "institutional-courts-1920|institutional-courts-generic-1440": 0.8451,
+   "institutional-courts-1920|institutional-news-1440": 0.9155,
+   "institutional-courts-1920|institutional-news-1920": 0.8922,
+   "institutional-courts-1920|institutional-news-generic-1440": 0.831,
+   "institutional-courts-1920|institutional-legislature-l-lookalike-1440": 0.8966,
+   "institutional-courts-1920|institutional-courts-l-lookalike-1440": 0.8989,
+   "institutional-courts-1920|institutional-news-l-lookalike-1440": 0.8989,
+   "institutional-courts-1920|executive-l-reference": 0.5229,
+   "institutional-courts-generic-1440|institutional-news-1440": 0.7862,
+   "institutional-courts-generic-1440|institutional-news-1920": 0.7537,
+   "institutional-courts-generic-1440|institutional-news-generic-1440": 0.9978,
+   "institutional-courts-generic-1440|institutional-legislature-l-lookalike-1440": 0.8296,
+   "institutional-courts-generic-1440|institutional-courts-l-lookalike-1440": 0.834,
+   "institutional-courts-generic-1440|institutional-news-l-lookalike-1440": 0.834,
+   "institutional-courts-generic-1440|executive-l-reference": 0.409,
+   "institutional-news-1440|institutional-news-1920": 0.9632,
+   "institutional-news-1440|institutional-news-generic-1440": 0.7755,
+   "institutional-news-1440|institutional-legislature-l-lookalike-1440": 0.8584,
+   "institutional-news-1440|institutional-courts-l-lookalike-1440": 0.859,
+   "institutional-news-1440|institutional-news-l-lookalike-1440": 0.859,
+   "institutional-news-1440|executive-l-reference": 0.5243,
+   "institutional-news-1920|institutional-news-generic-1440": 0.7437,
+   "institutional-news-1920|institutional-legislature-l-lookalike-1440": 0.8548,
+   "institutional-news-1920|institutional-courts-l-lookalike-1440": 0.8538,
+   "institutional-news-1920|institutional-news-l-lookalike-1440": 0.8538,
+   "institutional-news-1920|executive-l-reference": 0.5095,
+   "institutional-news-generic-1440|institutional-legislature-l-lookalike-1440": 0.8169,
+   "institutional-news-generic-1440|institutional-courts-l-lookalike-1440": 0.8206,
+   "institutional-news-generic-1440|institutional-news-l-lookalike-1440": 0.8206,
+   "institutional-news-generic-1440|executive-l-reference": 0.3969,
+   "institutional-legislature-l-lookalike-1440|institutional-courts-l-lookalike-1440": 0.9991,
+   "institutional-legislature-l-lookalike-1440|institutional-news-l-lookalike-1440": 0.9991,
+   "institutional-legislature-l-lookalike-1440|executive-l-reference": 0.5203,
+   "institutional-courts-l-lookalike-1440|institutional-news-l-lookalike-1440": 1.0,
+   "institutional-courts-l-lookalike-1440|executive-l-reference": 0.5221,
+   "institutional-news-l-lookalike-1440|executive-l-reference": 0.5221
+  }
+ },
+ "crossFamily": {
+  "dinov2": {
+   "withinMean": 0.806,
+   "crossMean": 0.8151,
+   "withinCount": 24,
+   "crossCount": 96
+  }
+ },
+ "duplicates": [
+  {
+   "model": "dinov2",
+   "pair": "institutional-executive-generic-1440|institutional-courts-generic-1440",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "institutional-executive-generic-1440|institutional-news-generic-1440",
+   "cosine": 0.9978
+  },
+  {
+   "model": "dinov2",
+   "pair": "institutional-courts-generic-1440|institutional-news-generic-1440",
+   "cosine": 0.9978
+  },
+  {
+   "model": "dinov2",
+   "pair": "institutional-legislature-l-lookalike-1440|institutional-courts-l-lookalike-1440",
+   "cosine": 0.9991
+  },
+  {
+   "model": "dinov2",
+   "pair": "institutional-legislature-l-lookalike-1440|institutional-news-l-lookalike-1440",
+   "cosine": 0.9991
+  },
+  {
+   "model": "dinov2",
+   "pair": "institutional-courts-l-lookalike-1440|institutional-news-l-lookalike-1440",
+   "cosine": 1.0
+  }
+ ],
+ "lSimilarity": {
+  "dinov2": {
+   "institutional-legislature-1440": 0.3975,
+   "institutional-legislature-1920": 0.4143,
+   "institutional-legislature-generic-1440": 0.4084,
+   "institutional-courts-1440": 0.5038,
+   "institutional-courts-1920": 0.5229,
+   "institutional-courts-generic-1440": 0.409,
+   "institutional-news-1440": 0.5243,
+   "institutional-news-1920": 0.5095,
+   "institutional-news-generic-1440": 0.3969,
+   "institutional-legislature-l-lookalike-1440": 0.5203,
+   "institutional-courts-l-lookalike-1440": 0.5221,
+   "institutional-news-l-lookalike-1440": 0.5221
+  }
+ },
+ "note": "Similarity only. The family rubric alone decides fit, generic structure and reuse.",
+ "diagnosis": {
+  "dinov3": {
+   "path": "C:\\Users\\dquan\\.cache\\huggingface\\hub\\models--facebook--dinov3-vits16-pretrain-lvd1689m\\snapshots\\114c1379950215c8b35dfcd4e90a5c251dde0d32",
+   "transformers": "4.52.4",
+   "model_type": "dinov3_vit",
+   "processor_type": "DINOv3ViTImageProcessorFast",
+   "configSupported": false,
+   "modelSupported": false,
+   "preprocessCompatible": false,
+   "processorError": null,
+   "correction": "Guard the loader: record the unsupported architecture and keep DINOv2 as the measured evidence. Do not install or upgrade packages without owner approval.",
+   "requirement": "transformers>=4.56 for the dinov3_vit architecture",
+   "architectures": [
+    "DINOv3ViTModel"
+   ],
+   "error": "The checkpoint you are trying to load has model type `dinov3_vit` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.\n\nYou can",
+   "preprocessDetail": {
+    "dinov3ConfigShape": [
+     1,
+     3,
+     224,
+     224
+    ],
+    "dinov2Shape": [
+     1,
+     3,
+     224,
+     224
+    ],
+    "maxAbsDiff": 3.767446
+   }
+  }
+ }
+}

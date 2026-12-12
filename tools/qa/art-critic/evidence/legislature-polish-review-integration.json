@@ -1,0 +1,4151 @@
+{
+ "schema": "republic.art.critic.legislature-polish-review/1",
+ "at": "2026-12-12T08:21:11.291Z",
+ "before": {
+  "revision": "b8009971be4504b0b65f541a7a1515ab74b67c5a",
+  "app": "D:\\Documents\\Republic\\worktrees\\Leg-Prior",
+  "sources": {
+   "tools/qa/art-director/prototypes/legislature.js": {
+    "sha256": "2533b228ea031a77ba640da1c1cba0636dc49e9720026004be130632b3b537a0",
+    "bytes": 26827
+   },
+   "tools/qa/art-director/prototypes/legislature-floor.css": {
+    "sha256": "03f515d352791566ec6152d38262ba3658251fe88a7266d4e2a068fbe6caffbc",
+    "bytes": 21333
+   },
+   "tools/qa/art-director/prototypes/legislature-paper.css": {
+    "sha256": "04e4704a2060099032d72bdd6d44d495f53a402583ae4b77a3052382d0ddd3b6",
+    "bytes": 18876
+   }
+  }
+ },
+ "after": {
+  "revision": "1926d740ec4ae7658d9b17dcde77bf20ac3af7b5",
+  "app": "D:\\Documents\\Republic\\worktrees\\Leg-Fix",
+  "sources": {
+   "tools/qa/art-director/prototypes/legislature.js": {
+    "sha256": "6c3c90ccefef6e9f625562f1de7909bd2ea2693f342b43cdc77c0439d66a90b0",
+    "bytes": 27509
+   },
+   "tools/qa/art-director/prototypes/legislature-floor.css": {
+    "sha256": "884223f6548b9588450c6001b11d14a1685b0f70aca57941038544d21a861c61",
+    "bytes": 22290
+   },
+   "tools/qa/art-director/prototypes/legislature-paper.css": {
+    "sha256": "04e4704a2060099032d72bdd6d44d495f53a402583ae4b77a3052382d0ddd3b6",
+    "bytes": 18876
+   }
+  }
+ },
+ "fixtures": [
+  {
+   "key": "rep-71",
+   "role": "rep",
+   "seed": 71,
+   "quarters": 7,
+   "meeting": false,
+   "valid": true,
+   "problems": [],
+   "seen": {
+    "ch": "SH",
+    "own": 2,
+    "other": 2,
+    "division": 71,
+    "committee": null,
+    "meeting": false,
+    "seats": 203
+   }
+  },
+  {
+   "key": "sen-92",
+   "role": "sen",
+   "seed": 92,
+   "quarters": 5,
+   "meeting": false,
+   "valid": true,
+   "problems": [],
+   "seen": {
+    "ch": "SS",
+    "own": 2,
+    "other": 2,
+    "division": 57,
+    "committee": null,
+    "meeting": false,
+    "seats": 50
+   }
+  },
+  {
+   "key": "chair-118",
+   "role": "chair",
+   "seed": 118,
+   "quarters": 8,
+   "meeting": false,
+   "valid": true,
+   "problems": [],
+   "seen": {
+    "ch": "SH",
+    "own": 2,
+    "other": 2,
+    "division": 75,
+    "committee": "edu",
+    "meeting": false,
+    "seats": 203
+   }
+  },
+  {
+   "key": "ush-143",
+   "role": "ush",
+   "seed": 143,
+   "quarters": 6,
+   "meeting": false,
+   "valid": true,
+   "problems": [],
+   "seen": {
+    "ch": "USH",
+    "own": 2,
+    "other": 2,
+    "division": 59,
+    "committee": null,
+    "meeting": false,
+    "seats": 435
+   }
+  },
+  {
+   "key": "uss-166",
+   "role": "uss",
+   "seed": 166,
+   "quarters": 7,
+   "meeting": false,
+   "valid": true,
+   "problems": [],
+   "seen": {
+    "ch": "USS",
+    "own": 2,
+    "other": 2,
+    "division": 57,
+    "committee": null,
+    "meeting": false,
+    "seats": 100
+   }
+  },
+  {
+   "key": "obs-188",
+   "role": "obs",
+   "seed": 188,
+   "quarters": 6,
+   "meeting": false,
+   "valid": true,
+   "problems": [],
+   "seen": {
+    "ch": null,
+    "own": 0,
+    "other": 0,
+    "division": null,
+    "committee": null,
+    "meeting": false,
+    "seats": 0
+   }
+  },
+  {
+   "key": "meet-154",
+   "role": "rep",
+   "seed": 154,
+   "quarters": 6,
+   "meeting": true,
+   "valid": true,
+   "problems": [],
+   "seen": {
+    "ch": "SH",
+    "own": 2,
+    "other": 2,
+    "division": 62,
+    "committee": null,
+    "meeting": true,
+    "seats": 203
+   }
+  }
+ ],
+ "rows": [
+  {
+   "id": "agenda-M1@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Order of business starts at",
+   "before": 471,
+   "after": 457,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "starts above the 829px fold"
+  },
+  {
+   "id": "seating-M1@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Seating plan ends at",
+   "before": 843,
+   "after": 776,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the whole room fits the first screen"
+  },
+  {
+   "id": "type-M1@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Smallest type",
+   "before": 9.5,
+   "after": 9.5,
+   "unit": "px",
+   "better": "higher",
+   "pass": true,
+   "why": "furniture is at least 9.5px"
+  },
+  {
+   "id": "contrast-M1@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Text runs below AA",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no visible run below its own AA limit"
+  },
+  {
+   "id": "agenda-M1@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Order of business starts at",
+   "before": 475,
+   "after": 475,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "starts above the 1009px fold"
+  },
+  {
+   "id": "seating-M1@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Seating plan ends at",
+   "before": 977,
+   "after": 977,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the whole room fits the first screen"
+  },
+  {
+   "id": "type-M1@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Smallest type",
+   "before": 9.5,
+   "after": 9.5,
+   "unit": "px",
+   "better": "higher",
+   "pass": true,
+   "why": "furniture is at least 9.5px"
+  },
+  {
+   "id": "contrast-M1@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Text runs below AA",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no visible run below its own AA limit"
+  },
+  {
+   "id": "agenda-M2@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Order of business starts at",
+   "before": 354,
+   "after": 354,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "starts above the 829px fold"
+  },
+  {
+   "id": "seating-M2@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Seating plan ends at",
+   "before": 531,
+   "after": 531,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the whole room fits the first screen"
+  },
+  {
+   "id": "type-M2@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Smallest type",
+   "before": 9.5,
+   "after": 9.5,
+   "unit": "px",
+   "better": "higher",
+   "pass": true,
+   "why": "furniture is at least 9.5px"
+  },
+  {
+   "id": "contrast-M2@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Text runs below AA",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no visible run below its own AA limit"
+  },
+  {
+   "id": "agenda-M2@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Order of business starts at",
+   "before": 358,
+   "after": 358,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "starts above the 1009px fold"
+  },
+  {
+   "id": "seating-M2@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Seating plan ends at",
+   "before": 546,
+   "after": 546,
+   "unit": "px",
+   "better": "lower",
+   "pass": true,
+   "why": "the whole room fits the first screen"
+  },
+  {
+   "id": "type-M2@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Smallest type",
+   "before": 9.5,
+   "after": 9.5,
+   "unit": "px",
+   "better": "higher",
+   "pass": true,
+   "why": "furniture is at least 9.5px"
+  },
+  {
+   "id": "contrast-M2@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Text runs below AA",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no visible run below its own AA limit"
+  },
+  {
+   "id": "orders-fill@1440",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Orders column filled",
+   "before": 81,
+   "after": 81,
+   "unit": "%",
+   "better": "higher",
+   "pass": true,
+   "why": "the column is at least 70% filled by its own content"
+  },
+  {
+   "id": "orders-fill@1920",
+   "candidate": "M2",
+   "width": 1920,
+   "label": "Orders column filled",
+   "before": 81,
+   "after": 81,
+   "unit": "%",
+   "better": "higher",
+   "pass": true,
+   "why": "the column is at least 70% filled by its own content"
+  },
+  {
+   "id": "gallery@1440",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Public gallery is its own composition",
+   "before": true,
+   "after": true,
+   "unit": "",
+   "better": "true",
+   "pass": true,
+   "why": "gallery root and its own heading, not the member page minus controls"
+  },
+  {
+   "id": "gallery@1920",
+   "candidate": "M1",
+   "width": 1920,
+   "label": "Public gallery is its own composition",
+   "before": true,
+   "after": true,
+   "unit": "",
+   "better": "true",
+   "pass": true,
+   "why": "gallery root and its own heading, not the member page minus controls"
+  },
+  {
+   "id": "meeting-caption-M1",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Live meeting is captioned",
+   "before": "LIVE MEETING IN THE CHAMBER",
+   "after": "LIVE MEETING IN THE CHAMBER",
+   "unit": "",
+   "better": "true",
+   "pass": true,
+   "why": "the meeting is labelled as a record"
+  },
+  {
+   "id": "meeting-mast-M1",
+   "candidate": "M1",
+   "width": 1440,
+   "label": "Masthead height in a meeting",
+   "before": 40,
+   "after": 40,
+   "unit": "% of resting",
+   "better": "lower",
+   "pass": true,
+   "why": "the meeting title outranks the masthead"
+  },
+  {
+   "id": "meeting-caption-M2",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Live meeting is captioned",
+   "before": "RECORD OF MEETING",
+   "after": "RECORD OF MEETING",
+   "unit": "",
+   "better": "true",
+   "pass": true,
+   "why": "the meeting is labelled as a record"
+  },
+  {
+   "id": "meeting-mast-M2",
+   "candidate": "M2",
+   "width": 1440,
+   "label": "Masthead height in a meeting",
+   "before": 59.32,
+   "after": 59.32,
+   "unit": "% of resting",
+   "better": "lower",
+   "pass": true,
+   "why": "the meeting title outranks the masthead"
+  },
+  {
+   "id": "preserved-M1",
+   "candidate": "M1",
+   "width": 0,
+   "label": "Captures with a clipped block or AA failure",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no clipped text and no AA failure in my captures"
+  },
+  {
+   "id": "preserved-M2",
+   "candidate": "M2",
+   "width": 0,
+   "label": "Captures with a clipped block or AA failure",
+   "before": 0,
+   "after": 0,
+   "unit": "",
+   "better": "lower",
+   "pass": true,
+   "why": "no clipped text and no AA failure in my captures"
+  },
+  {
+   "id": "interactions",
+   "candidate": "both",
+   "width": 0,
+   "label": "Clicked controls that act on the model",
+   "before": 18,
+   "after": 18,
+   "unit": "/18",
+   "better": "higher",
+   "pass": true,
+   "why": "every control I drove acted on the real model"
+  }
+ ],
+ "failed": [],
+ "worse": [],
+ "changesPercent": {
+  "rep-71-M1@1440": 13.98,
+  "rep-71-M1@1920": 0,
+  "rep-71-M2@1440": 0,
+  "rep-71-M2@1920": 0,
+  "sen-92-M1@1440": 13.29,
+  "sen-92-M2@1440": 0,
+  "chair-118-M1@1440": 14.01,
+  "chair-118-M2@1440": 0,
+  "ush-143-M1@1440": 13.58,
+  "ush-143-M2@1440": 0,
+  "uss-166-M1@1440": 12.92,
+  "uss-166-M1@1920": 0,
+  "uss-166-M2@1440": 0,
+  "uss-166-M2@1920": 0,
+  "obs-188-M1@1440": 0,
+  "obs-188-M1@1920": 0,
+  "obs-188-M2@1440": 0,
+  "obs-188-M2@1920": 1.03,
+  "meet-154-M1@1440": 0,
+  "meet-154-M2@1440": 0
+ },
+ "distinctPercent": {
+  "b8009971-M1vM2@1440": 62.93,
+  "b8009971-M1vM2@1920": 68.14,
+  "1926d740-M1vM2@1440": 62.93,
+  "1926d740-M1vM2@1920": 68.14
+ },
+ "pages": {
+  "before": {
+   "rep-71|M1|1440": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1851,
+    "docket": {
+     "top": 471,
+     "bottom": 980,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 471,
+     "bottom": 911,
+     "h": 441,
+     "w": 585
+    },
+    "drawing": {
+     "top": 536,
+     "bottom": 843,
+     "h": 307,
+     "w": 561
+    },
+    "seatingEnd": 843,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 299,
+     "bottom": 437,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 160,
+    "clipped": [],
+    "controls": 261,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 12,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/rep-71-M1-1440.png"
+   },
+   "rep-71|M1|1920": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 1009,
+    "content": 1916,
+    "docket": {
+     "top": 475,
+     "bottom": 984,
+     "h": 509,
+     "w": 729
+    },
+    "plan": {
+     "top": 475,
+     "bottom": 1045,
+     "h": 571,
+     "w": 823
+    },
+    "drawing": {
+     "top": 540,
+     "bottom": 977,
+     "h": 437,
+     "w": 799
+    },
+    "seatingEnd": 977,
+    "mast": {
+     "top": 121,
+     "bottom": 291,
+     "h": 170,
+     "w": 1630
+    },
+    "division": {
+     "top": 303,
+     "bottom": 441,
+     "h": 138,
+     "w": 1092
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 160,
+    "clipped": [],
+    "controls": 261,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 12,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/rep-71-M1-1920.png"
+   },
+   "rep-71|M2|1440": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1377,
+    "docket": {
+     "top": 354,
+     "bottom": 1078,
+     "h": 724,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 846,
+     "bottom": 1064,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 724,
+     "content": 587,
+     "fill": 0.81
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 146,
+    "clipped": [],
+    "controls": 261,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 12,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/rep-71-M2-1440.png"
+   },
+   "rep-71|M2|1920": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 1009,
+    "content": 1378,
+    "docket": {
+     "top": 358,
+     "bottom": 1079,
+     "h": 721,
+     "w": 704
+    },
+    "plan": {
+     "top": 378,
+     "bottom": 634,
+     "h": 256,
+     "w": 280
+    },
+    "drawing": {
+     "top": 396,
+     "bottom": 546,
+     "h": 150,
+     "w": 274
+    },
+    "seatingEnd": 546,
+    "mast": {
+     "top": 165,
+     "bottom": 342,
+     "h": 177,
+     "w": 1526
+    },
+    "division": {
+     "top": 861,
+     "bottom": 1079,
+     "h": 218,
+     "w": 280
+    },
+    "column": {
+     "h": 721,
+     "content": 587,
+     "fill": 0.81
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 146,
+    "clipped": [],
+    "controls": 261,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 12,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/rep-71-M2-1920.png"
+   },
+   "sen-92|M1|1440": {
+    "dir": "M1",
+    "ch": "SS",
+    "fold": 829,
+    "content": 1865,
+    "docket": {
+     "top": 485,
+     "bottom": 994,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 485,
+     "bottom": 925,
+     "h": 441,
+     "w": 585
+    },
+    "drawing": {
+     "top": 551,
+     "bottom": 857,
+     "h": 307,
+     "w": 561
+    },
+    "seatingEnd": 857,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 299,
+     "bottom": 437,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 158,
+    "clipped": [],
+    "controls": 101,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 50,
+     "pageSeats": 50,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 10,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/sen-92-M1-1440.png"
+   },
+   "sen-92|M2|1440": {
+    "dir": "M2",
+    "ch": "SS",
+    "fold": 829,
+    "content": 1397,
+    "docket": {
+     "top": 354,
+     "bottom": 1098,
+     "h": 744,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 846,
+     "bottom": 1064,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 744,
+     "content": 587,
+     "fill": 0.79
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 141,
+    "clipped": [],
+    "controls": 101,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 50,
+     "pageSeats": 50,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 10,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/sen-92-M2-1440.png"
+   },
+   "chair-118|M1|1440": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1851,
+    "docket": {
+     "top": 471,
+     "bottom": 980,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 471,
+     "bottom": 911,
+     "h": 441,
+     "w": 585
+    },
+    "drawing": {
+     "top": 536,
+     "bottom": 843,
+     "h": 307,
+     "w": 561
+    },
+    "seatingEnd": 843,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 299,
+     "bottom": 437,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 170,
+    "clipped": [],
+    "controls": 265,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 13,
+     "divisions": 3
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/chair-118-M1-1440.png"
+   },
+   "chair-118|M2|1440": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1455,
+    "docket": {
+     "top": 354,
+     "bottom": 1112,
+     "h": 758,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 846,
+     "bottom": 1064,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 758,
+     "content": 587,
+     "fill": 0.77
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 158,
+    "clipped": [],
+    "controls": 265,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 13,
+     "divisions": 3
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/chair-118-M2-1440.png"
+   },
+   "ush-143|M1|1440": {
+    "dir": "M1",
+    "ch": "USH",
+    "fold": 829,
+    "content": 1851,
+    "docket": {
+     "top": 471,
+     "bottom": 980,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 471,
+     "bottom": 911,
+     "h": 441,
+     "w": 585
+    },
+    "drawing": {
+     "top": 536,
+     "bottom": 843,
+     "h": 307,
+     "w": 561
+    },
+    "seatingEnd": 843,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 299,
+     "bottom": 437,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 166,
+    "clipped": [],
+    "controls": 499,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 435,
+     "pageSeats": 435,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 16,
+     "divisions": 2
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/ush-143-M1-1440.png"
+   },
+   "ush-143|M2|1440": {
+    "dir": "M2",
+    "ch": "USH",
+    "fold": 829,
+    "content": 1394,
+    "docket": {
+     "top": 354,
+     "bottom": 1095,
+     "h": 741,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 846,
+     "bottom": 1064,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 741,
+     "content": 587,
+     "fill": 0.79
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 155,
+    "clipped": [],
+    "controls": 499,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 435,
+     "pageSeats": 435,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 16,
+     "divisions": 2
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/ush-143-M2-1440.png"
+   },
+   "uss-166|M1|1440": {
+    "dir": "M1",
+    "ch": "USS",
+    "fold": 829,
+    "content": 1911,
+    "docket": {
+     "top": 513,
+     "bottom": 1022,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 513,
+     "bottom": 953,
+     "h": 441,
+     "w": 585
+    },
+    "drawing": {
+     "top": 579,
+     "bottom": 885,
+     "h": 307,
+     "w": 561
+    },
+    "seatingEnd": 885,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 299,
+     "bottom": 437,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 164,
+    "clipped": [],
+    "controls": 163,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 100,
+     "pageSeats": 100,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 17,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/uss-166-M1-1440.png"
+   },
+   "uss-166|M1|1920": {
+    "dir": "M1",
+    "ch": "USS",
+    "fold": 1009,
+    "content": 1916,
+    "docket": {
+     "top": 475,
+     "bottom": 984,
+     "h": 509,
+     "w": 729
+    },
+    "plan": {
+     "top": 475,
+     "bottom": 1045,
+     "h": 571,
+     "w": 823
+    },
+    "drawing": {
+     "top": 540,
+     "bottom": 977,
+     "h": 437,
+     "w": 799
+    },
+    "seatingEnd": 977,
+    "mast": {
+     "top": 121,
+     "bottom": 291,
+     "h": 170,
+     "w": 1630
+    },
+    "division": {
+     "top": 303,
+     "bottom": 441,
+     "h": 138,
+     "w": 1092
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 164,
+    "clipped": [],
+    "controls": 163,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 100,
+     "pageSeats": 100,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 17,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/uss-166-M1-1920.png"
+   },
+   "uss-166|M2|1440": {
+    "dir": "M2",
+    "ch": "USS",
+    "fold": 829,
+    "content": 1445,
+    "docket": {
+     "top": 354,
+     "bottom": 1146,
+     "h": 793,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 896,
+     "bottom": 1114,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 793,
+     "content": 587,
+     "fill": 0.74
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 154,
+    "clipped": [],
+    "controls": 163,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 100,
+     "pageSeats": 100,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 17,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/uss-166-M2-1440.png"
+   },
+   "uss-166|M2|1920": {
+    "dir": "M2",
+    "ch": "USS",
+    "fold": 1009,
+    "content": 1429,
+    "docket": {
+     "top": 358,
+     "bottom": 1129,
+     "h": 772,
+     "w": 704
+    },
+    "plan": {
+     "top": 378,
+     "bottom": 634,
+     "h": 256,
+     "w": 280
+    },
+    "drawing": {
+     "top": 396,
+     "bottom": 546,
+     "h": 150,
+     "w": 274
+    },
+    "seatingEnd": 546,
+    "mast": {
+     "top": 165,
+     "bottom": 342,
+     "h": 177,
+     "w": 1526
+    },
+    "division": {
+     "top": 911,
+     "bottom": 1129,
+     "h": 218,
+     "w": 280
+    },
+    "column": {
+     "h": 772,
+     "content": 587,
+     "fill": 0.76
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 154,
+    "clipped": [],
+    "controls": 163,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 100,
+     "pageSeats": 100,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 17,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/uss-166-M2-1920.png"
+   },
+   "obs-188|M1|1440": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1571,
+    "docket": {
+     "top": 903,
+     "bottom": 1167,
+     "h": 263,
+     "w": 1182
+    },
+    "plan": null,
+    "drawing": null,
+    "seatingEnd": null,
+    "mast": null,
+    "division": {
+     "top": 333,
+     "bottom": 586,
+     "h": 253,
+     "w": 350
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 104,
+    "clipped": [],
+    "controls": 212,
+    "caption": null,
+    "gallery": true,
+    "galleryHead": true,
+    "memberControls": {
+     "setPcm": false,
+     "cauJoin": false,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": null,
+    "image": "qa-report/art-critic/legislature-polish/b8009971/obs-188-M1-1440.png"
+   },
+   "obs-188|M1|1920": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 1009,
+    "content": 1820,
+    "docket": {
+     "top": 1152,
+     "bottom": 1416,
+     "h": 263,
+     "w": 1630
+    },
+    "plan": null,
+    "drawing": null,
+    "seatingEnd": null,
+    "mast": null,
+    "division": {
+     "top": 337,
+     "bottom": 590,
+     "h": 253,
+     "w": 350
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 104,
+    "clipped": [],
+    "controls": 212,
+    "caption": null,
+    "gallery": true,
+    "galleryHead": true,
+    "memberControls": {
+     "setPcm": false,
+     "cauJoin": false,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": null,
+    "image": "qa-report/art-critic/legislature-polish/b8009971/obs-188-M1-1920.png"
+   },
+   "obs-188|M2|1440": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1455,
+    "docket": {
+     "top": 402,
+     "bottom": 1112,
+     "h": 710,
+     "w": 451
+    },
+    "plan": {
+     "top": 422,
+     "bottom": 667,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 440,
+     "bottom": 579,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 579,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 894,
+     "bottom": 1112,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 710,
+     "content": 460,
+     "fill": 0.65
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 131,
+    "clipped": [],
+    "controls": 228,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": false,
+     "cauJoin": false,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": null,
+    "image": "qa-report/art-critic/legislature-polish/b8009971/obs-188-M2-1440.png"
+   },
+   "obs-188|M2|1920": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 1009,
+    "content": 1470,
+    "docket": {
+     "top": 406,
+     "bottom": 1127,
+     "h": 721,
+     "w": 704
+    },
+    "plan": {
+     "top": 426,
+     "bottom": 682,
+     "h": 256,
+     "w": 280
+    },
+    "drawing": {
+     "top": 444,
+     "bottom": 594,
+     "h": 150,
+     "w": 274
+    },
+    "seatingEnd": 594,
+    "mast": {
+     "top": 165,
+     "bottom": 342,
+     "h": 177,
+     "w": 1526
+    },
+    "division": {
+     "top": 909,
+     "bottom": 1127,
+     "h": 218,
+     "w": 280
+    },
+    "column": {
+     "h": 721,
+     "content": 440,
+     "fill": 0.61
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 131,
+    "clipped": [],
+    "controls": 228,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": false,
+     "cauJoin": false,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": null,
+    "image": "qa-report/art-critic/legislature-polish/b8009971/obs-188-M2-1920.png"
+   },
+   "meet-154|M1|1440": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 829,
+    "content": 2542,
+    "docket": {
+     "top": 1162,
+     "bottom": 1672,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 1162,
+     "bottom": 1603,
+     "h": 441,
+     "w": 585
+    },
+    "drawing": {
+     "top": 1228,
+     "bottom": 1535,
+     "h": 307,
+     "w": 561
+    },
+    "seatingEnd": 1535,
+    "mast": {
+     "top": 117,
+     "bottom": 185,
+     "h": 68,
+     "w": 1182
+    },
+    "division": {
+     "top": 991,
+     "bottom": 1129,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 165,
+    "clipped": [],
+    "controls": 259,
+    "caption": "LIVE MEETING IN THE CHAMBER",
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 3,
+     "pageSlots": 3,
+     "bills": 10,
+     "divisions": 2
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/meet-154-M1-1440.png"
+   },
+   "meet-154|M2|1440": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 829,
+    "content": 2126,
+    "docket": {
+     "top": 1085,
+     "bottom": 1826,
+     "h": 741,
+     "w": 451
+    },
+    "plan": {
+     "top": 1105,
+     "bottom": 1351,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 1123,
+     "bottom": 1262,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 1262,
+    "mast": {
+     "top": 169,
+     "bottom": 274,
+     "h": 105,
+     "w": 1078
+    },
+    "division": {
+     "top": 1577,
+     "bottom": 1795,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 741,
+     "content": 587,
+     "fill": 0.79
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 146,
+    "clipped": [],
+    "controls": 259,
+    "caption": "RECORD OF MEETING",
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 3,
+     "pageSlots": 3,
+     "bills": 10,
+     "divisions": 2
+    },
+    "image": "qa-report/art-critic/legislature-polish/b8009971/meet-154-M2-1440.png"
+   }
+  },
+  "after": {
+   "rep-71|M1|1440": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1837,
+    "docket": {
+     "top": 457,
+     "bottom": 966,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 457,
+     "bottom": 844,
+     "h": 388,
+     "w": 585
+    },
+    "drawing": {
+     "top": 496,
+     "bottom": 776,
+     "h": 280,
+     "w": 512
+    },
+    "seatingEnd": 776,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 295,
+     "bottom": 433,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 158,
+    "clipped": [],
+    "controls": 261,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 12,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/rep-71-M1-1440.png"
+   },
+   "rep-71|M1|1920": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 1009,
+    "content": 1916,
+    "docket": {
+     "top": 475,
+     "bottom": 984,
+     "h": 509,
+     "w": 729
+    },
+    "plan": {
+     "top": 475,
+     "bottom": 1045,
+     "h": 571,
+     "w": 823
+    },
+    "drawing": {
+     "top": 540,
+     "bottom": 977,
+     "h": 437,
+     "w": 799
+    },
+    "seatingEnd": 977,
+    "mast": {
+     "top": 121,
+     "bottom": 291,
+     "h": 170,
+     "w": 1630
+    },
+    "division": {
+     "top": 303,
+     "bottom": 441,
+     "h": 138,
+     "w": 1092
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 160,
+    "clipped": [],
+    "controls": 261,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 12,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/rep-71-M1-1920.png"
+   },
+   "rep-71|M2|1440": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1377,
+    "docket": {
+     "top": 354,
+     "bottom": 1078,
+     "h": 724,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 846,
+     "bottom": 1064,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 724,
+     "content": 587,
+     "fill": 0.81
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 146,
+    "clipped": [],
+    "controls": 261,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 12,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/rep-71-M2-1440.png"
+   },
+   "rep-71|M2|1920": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 1009,
+    "content": 1378,
+    "docket": {
+     "top": 358,
+     "bottom": 1079,
+     "h": 721,
+     "w": 704
+    },
+    "plan": {
+     "top": 378,
+     "bottom": 634,
+     "h": 256,
+     "w": 280
+    },
+    "drawing": {
+     "top": 396,
+     "bottom": 546,
+     "h": 150,
+     "w": 274
+    },
+    "seatingEnd": 546,
+    "mast": {
+     "top": 165,
+     "bottom": 342,
+     "h": 177,
+     "w": 1526
+    },
+    "division": {
+     "top": 861,
+     "bottom": 1079,
+     "h": 218,
+     "w": 280
+    },
+    "column": {
+     "h": 721,
+     "content": 587,
+     "fill": 0.81
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 146,
+    "clipped": [],
+    "controls": 261,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 12,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/rep-71-M2-1920.png"
+   },
+   "sen-92|M1|1440": {
+    "dir": "M1",
+    "ch": "SS",
+    "fold": 829,
+    "content": 1851,
+    "docket": {
+     "top": 471,
+     "bottom": 980,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 471,
+     "bottom": 859,
+     "h": 388,
+     "w": 585
+    },
+    "drawing": {
+     "top": 511,
+     "bottom": 791,
+     "h": 280,
+     "w": 512
+    },
+    "seatingEnd": 791,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 295,
+     "bottom": 433,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 156,
+    "clipped": [],
+    "controls": 101,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 50,
+     "pageSeats": 50,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 10,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/sen-92-M1-1440.png"
+   },
+   "sen-92|M2|1440": {
+    "dir": "M2",
+    "ch": "SS",
+    "fold": 829,
+    "content": 1397,
+    "docket": {
+     "top": 354,
+     "bottom": 1098,
+     "h": 744,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 846,
+     "bottom": 1064,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 744,
+     "content": 587,
+     "fill": 0.79
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 141,
+    "clipped": [],
+    "controls": 101,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 50,
+     "pageSeats": 50,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 10,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/sen-92-M2-1440.png"
+   },
+   "chair-118|M1|1440": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1837,
+    "docket": {
+     "top": 457,
+     "bottom": 966,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 457,
+     "bottom": 844,
+     "h": 388,
+     "w": 585
+    },
+    "drawing": {
+     "top": 496,
+     "bottom": 776,
+     "h": 280,
+     "w": 512
+    },
+    "seatingEnd": 776,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 295,
+     "bottom": 433,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 168,
+    "clipped": [],
+    "controls": 265,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 13,
+     "divisions": 3
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/chair-118-M1-1440.png"
+   },
+   "chair-118|M2|1440": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1455,
+    "docket": {
+     "top": 354,
+     "bottom": 1112,
+     "h": 758,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 846,
+     "bottom": 1064,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 758,
+     "content": 587,
+     "fill": 0.77
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 158,
+    "clipped": [],
+    "controls": 265,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 13,
+     "divisions": 3
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/chair-118-M2-1440.png"
+   },
+   "ush-143|M1|1440": {
+    "dir": "M1",
+    "ch": "USH",
+    "fold": 829,
+    "content": 1837,
+    "docket": {
+     "top": 457,
+     "bottom": 966,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 457,
+     "bottom": 844,
+     "h": 388,
+     "w": 585
+    },
+    "drawing": {
+     "top": 496,
+     "bottom": 776,
+     "h": 280,
+     "w": 512
+    },
+    "seatingEnd": 776,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 295,
+     "bottom": 433,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 164,
+    "clipped": [],
+    "controls": 499,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 435,
+     "pageSeats": 435,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 16,
+     "divisions": 2
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/ush-143-M1-1440.png"
+   },
+   "ush-143|M2|1440": {
+    "dir": "M2",
+    "ch": "USH",
+    "fold": 829,
+    "content": 1394,
+    "docket": {
+     "top": 354,
+     "bottom": 1095,
+     "h": 741,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 846,
+     "bottom": 1064,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 741,
+     "content": 587,
+     "fill": 0.79
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 155,
+    "clipped": [],
+    "controls": 499,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 435,
+     "pageSeats": 435,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 16,
+     "divisions": 2
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/ush-143-M2-1440.png"
+   },
+   "uss-166|M1|1440": {
+    "dir": "M1",
+    "ch": "USS",
+    "fold": 829,
+    "content": 1897,
+    "docket": {
+     "top": 499,
+     "bottom": 1008,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 499,
+     "bottom": 887,
+     "h": 388,
+     "w": 585
+    },
+    "drawing": {
+     "top": 539,
+     "bottom": 819,
+     "h": 280,
+     "w": 512
+    },
+    "seatingEnd": 819,
+    "mast": {
+     "top": 117,
+     "bottom": 287,
+     "h": 170,
+     "w": 1182
+    },
+    "division": {
+     "top": 295,
+     "bottom": 433,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 162,
+    "clipped": [],
+    "controls": 163,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 100,
+     "pageSeats": 100,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 17,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/uss-166-M1-1440.png"
+   },
+   "uss-166|M1|1920": {
+    "dir": "M1",
+    "ch": "USS",
+    "fold": 1009,
+    "content": 1916,
+    "docket": {
+     "top": 475,
+     "bottom": 984,
+     "h": 509,
+     "w": 729
+    },
+    "plan": {
+     "top": 475,
+     "bottom": 1045,
+     "h": 571,
+     "w": 823
+    },
+    "drawing": {
+     "top": 540,
+     "bottom": 977,
+     "h": 437,
+     "w": 799
+    },
+    "seatingEnd": 977,
+    "mast": {
+     "top": 121,
+     "bottom": 291,
+     "h": 170,
+     "w": 1630
+    },
+    "division": {
+     "top": 303,
+     "bottom": 441,
+     "h": 138,
+     "w": 1092
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 164,
+    "clipped": [],
+    "controls": 163,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 100,
+     "pageSeats": 100,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 17,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/uss-166-M1-1920.png"
+   },
+   "uss-166|M2|1440": {
+    "dir": "M2",
+    "ch": "USS",
+    "fold": 829,
+    "content": 1445,
+    "docket": {
+     "top": 354,
+     "bottom": 1146,
+     "h": 793,
+     "w": 451
+    },
+    "plan": {
+     "top": 374,
+     "bottom": 619,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 392,
+     "bottom": 531,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 531,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 896,
+     "bottom": 1114,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 793,
+     "content": 587,
+     "fill": 0.74
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 154,
+    "clipped": [],
+    "controls": 163,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 100,
+     "pageSeats": 100,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 17,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/uss-166-M2-1440.png"
+   },
+   "uss-166|M2|1920": {
+    "dir": "M2",
+    "ch": "USS",
+    "fold": 1009,
+    "content": 1429,
+    "docket": {
+     "top": 358,
+     "bottom": 1129,
+     "h": 772,
+     "w": 704
+    },
+    "plan": {
+     "top": 378,
+     "bottom": 634,
+     "h": 256,
+     "w": 280
+    },
+    "drawing": {
+     "top": 396,
+     "bottom": 546,
+     "h": 150,
+     "w": 274
+    },
+    "seatingEnd": 546,
+    "mast": {
+     "top": 165,
+     "bottom": 342,
+     "h": 177,
+     "w": 1526
+    },
+    "division": {
+     "top": 911,
+     "bottom": 1129,
+     "h": 218,
+     "w": 280
+    },
+    "column": {
+     "h": 772,
+     "content": 587,
+     "fill": 0.76
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 154,
+    "clipped": [],
+    "controls": 163,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 100,
+     "pageSeats": 100,
+     "slots": 4,
+     "pageSlots": 4,
+     "bills": 17,
+     "divisions": 1
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/uss-166-M2-1920.png"
+   },
+   "obs-188|M1|1440": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1571,
+    "docket": {
+     "top": 903,
+     "bottom": 1167,
+     "h": 263,
+     "w": 1182
+    },
+    "plan": null,
+    "drawing": null,
+    "seatingEnd": null,
+    "mast": null,
+    "division": {
+     "top": 333,
+     "bottom": 586,
+     "h": 253,
+     "w": 350
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 104,
+    "clipped": [],
+    "controls": 212,
+    "caption": null,
+    "gallery": true,
+    "galleryHead": true,
+    "memberControls": {
+     "setPcm": false,
+     "cauJoin": false,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": null,
+    "image": "qa-report/art-critic/legislature-polish/1926d740/obs-188-M1-1440.png"
+   },
+   "obs-188|M1|1920": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 1009,
+    "content": 1820,
+    "docket": {
+     "top": 1152,
+     "bottom": 1416,
+     "h": 263,
+     "w": 1630
+    },
+    "plan": null,
+    "drawing": null,
+    "seatingEnd": null,
+    "mast": null,
+    "division": {
+     "top": 337,
+     "bottom": 590,
+     "h": 253,
+     "w": 350
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 104,
+    "clipped": [],
+    "controls": 212,
+    "caption": null,
+    "gallery": true,
+    "galleryHead": true,
+    "memberControls": {
+     "setPcm": false,
+     "cauJoin": false,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": null,
+    "image": "qa-report/art-critic/legislature-polish/1926d740/obs-188-M1-1920.png"
+   },
+   "obs-188|M2|1440": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 829,
+    "content": 1404,
+    "docket": {
+     "top": 402,
+     "bottom": 1061,
+     "h": 659,
+     "w": 451
+    },
+    "plan": {
+     "top": 422,
+     "bottom": 667,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 440,
+     "bottom": 579,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 579,
+    "mast": {
+     "top": 161,
+     "bottom": 338,
+     "h": 177,
+     "w": 1078
+    },
+    "division": {
+     "top": 843,
+     "bottom": 1061,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 659,
+     "content": 460,
+     "fill": 0.7
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 128,
+    "clipped": [],
+    "controls": 228,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": false,
+     "cauJoin": false,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": null,
+    "image": "qa-report/art-critic/legislature-polish/1926d740/obs-188-M2-1440.png"
+   },
+   "obs-188|M2|1920": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 1009,
+    "content": 1419,
+    "docket": {
+     "top": 406,
+     "bottom": 1076,
+     "h": 670,
+     "w": 704
+    },
+    "plan": {
+     "top": 426,
+     "bottom": 682,
+     "h": 256,
+     "w": 280
+    },
+    "drawing": {
+     "top": 444,
+     "bottom": 594,
+     "h": 150,
+     "w": 274
+    },
+    "seatingEnd": 594,
+    "mast": {
+     "top": 165,
+     "bottom": 342,
+     "h": 177,
+     "w": 1526
+    },
+    "division": {
+     "top": 858,
+     "bottom": 1076,
+     "h": 218,
+     "w": 280
+    },
+    "column": {
+     "h": 670,
+     "content": 440,
+     "fill": 0.66
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 128,
+    "clipped": [],
+    "controls": 228,
+    "caption": null,
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": false,
+     "cauJoin": false,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": null,
+    "image": "qa-report/art-critic/legislature-polish/1926d740/obs-188-M2-1920.png"
+   },
+   "meet-154|M1|1440": {
+    "dir": "M1",
+    "ch": "SH",
+    "fold": 829,
+    "content": 2528,
+    "docket": {
+     "top": 1148,
+     "bottom": 1658,
+     "h": 509,
+     "w": 519
+    },
+    "plan": {
+     "top": 1148,
+     "bottom": 1536,
+     "h": 388,
+     "w": 585
+    },
+    "drawing": {
+     "top": 1188,
+     "bottom": 1468,
+     "h": 280,
+     "w": 512
+    },
+    "seatingEnd": 1468,
+    "mast": {
+     "top": 117,
+     "bottom": 185,
+     "h": 68,
+     "w": 1182
+    },
+    "division": {
+     "top": 987,
+     "bottom": 1125,
+     "h": 138,
+     "w": 776
+    },
+    "column": null,
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 163,
+    "clipped": [],
+    "controls": 259,
+    "caption": "LIVE MEETING IN THE CHAMBER",
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": true,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 3,
+     "pageSlots": 3,
+     "bills": 10,
+     "divisions": 2
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/meet-154-M1-1440.png"
+   },
+   "meet-154|M2|1440": {
+    "dir": "M2",
+    "ch": "SH",
+    "fold": 829,
+    "content": 2126,
+    "docket": {
+     "top": 1085,
+     "bottom": 1826,
+     "h": 741,
+     "w": 451
+    },
+    "plan": {
+     "top": 1105,
+     "bottom": 1351,
+     "h": 245,
+     "w": 260
+    },
+    "drawing": {
+     "top": 1123,
+     "bottom": 1262,
+     "h": 139,
+     "w": 254
+    },
+    "seatingEnd": 1262,
+    "mast": {
+     "top": 169,
+     "bottom": 274,
+     "h": 105,
+     "w": 1078
+    },
+    "division": {
+     "top": 1577,
+     "bottom": 1795,
+     "h": 218,
+     "w": 260
+    },
+    "column": {
+     "h": 741,
+     "content": 587,
+     "fill": 0.79
+    },
+    "minType": 9.5,
+    "belowAA": [],
+    "belowCount": 0,
+    "approximateContrast": 146,
+    "clipped": [],
+    "controls": 259,
+    "caption": "RECORD OF MEETING",
+    "gallery": false,
+    "galleryHead": false,
+    "memberControls": {
+     "setPcm": true,
+     "cauJoin": true,
+     "cauLeave": false
+    },
+    "headerGrouped": false,
+    "model": {
+     "seats": 203,
+     "pageSeats": 203,
+     "slots": 3,
+     "pageSlots": 3,
+     "bills": 10,
+     "divisions": 2
+    },
+    "image": "qa-report/art-critic/legislature-polish/1926d740/meet-154-M2-1440.png"
+   }
+  }
+ },
+ "shots": {
+  "before": {
+   "rep-71|M1|1440": "d548f73473ca32737a2378136b4393e7e19e6432011dd00048f7df71ed2930a7",
+   "rep-71|M1|1920": "14a45e5e0e21474fc66952992c080d47c3632b9f39c7c04e7054e4c391cbc4d0",
+   "rep-71|M2|1440": "33fcbdedc83f3412ffdec68b9b0f9b1d0ee0b124e94be0472fb36305ef281814",
+   "rep-71|M2|1920": "6a4090e79b8f1571820b7e891ab7f07d17f3c3410fe42514687c3da321c634b2",
+   "sen-92|M1|1440": "66e163593d8d110939780515a5719095f7739f4a54393a6554ab58141742496f",
+   "sen-92|M2|1440": "f3b2fbe83dd957035e24fb791c70e8919d120abc10f3b23a05c5127b28f62b56",
+   "chair-118|M1|1440": "4dcb1de7525cf6e66352ba586eb59a43e542b33bd1b8e9228c6c9e5d08670bcf",
+   "chair-118|M2|1440": "7ca0740d81dd8761b3471bd977d7201c263c30a78d78311309e43736638eeb04",
+   "ush-143|M1|1440": "3d00f9f02a892789949ec44125d119573af4ea7ad5af430d95dbd47c79df33cc",
+   "ush-143|M2|1440": "932c34ca708567b1dea84b355278836aa569ee029d6f29e21d6331bc5a184ebf",
+   "uss-166|M1|1440": "d9b73c37398fe88cf4d90d88245bb2cc96b3c1cb8188842008ab542c2d11e2bb",
+   "uss-166|M1|1920": "de22c6bb73e43293775c7d6079aee3254d49d7ccb1c92995dc0bd72411fbe906",
+   "uss-166|M2|1440": "19cb969a5f8d6f177c39c1a531a1cf9107c54db5c25c649a67de90457474eedb",
+   "uss-166|M2|1920": "900ebb9ce71746a2b630dea5b45bb99562238f741a9f96608eb3d20f0631b684",
+   "obs-188|M1|1440": "a19f785ca72ff59602f50689e8da05166d703ba5130334a3935741a00bb383e8",
+   "obs-188|M1|1920": "e8e496b70d38a9b49ad040003d3304713fa9cc6598cf0342a5ec5df9dc4870fb",
+   "obs-188|M2|1440": "9ad820af9c2272d2ac912a1cf68c933a7fc3de0fceedc1f78fe90887c58eedeb",
+   "obs-188|M2|1920": "15df53183d288239917d935951e5ba2275b8c4afe6268765d9d78f1a86ceb113",
+   "meet-154|M1|1440": "84a7b5406c066040359df02e5cd20f68dcc133b2789c271e7846f8d858b3cdbd",
+   "meet-154|M2|1440": "a01540de89d6ceb786d1c9cb58997e9a5766b1f9110163869d0192bb5a3d0fdb",
+   "rep-71|production|1440": "96730b15ad0eb5387f2c3242e6fcae2e39b88697f4ac367cb531d36a4abde175"
+  },
+  "after": {
+   "rep-71|M1|1440": "ef5359ea3cc136221faf3f139ce3a210e98c990d3f8d09a15312dfb43e9c80db",
+   "rep-71|M1|1920": "14a45e5e0e21474fc66952992c080d47c3632b9f39c7c04e7054e4c391cbc4d0",
+   "rep-71|M2|1440": "33fcbdedc83f3412ffdec68b9b0f9b1d0ee0b124e94be0472fb36305ef281814",
+   "rep-71|M2|1920": "6a4090e79b8f1571820b7e891ab7f07d17f3c3410fe42514687c3da321c634b2",
+   "sen-92|M1|1440": "4dff4440660a6392d7dcceb427c9a40568025d00eae9829ff2da36853ac3dd57",
+   "sen-92|M2|1440": "f3b2fbe83dd957035e24fb791c70e8919d120abc10f3b23a05c5127b28f62b56",
+   "chair-118|M1|1440": "8fbb092a775c7b34573c7c5908eecdf4aa86b861f0906c0b4e80f19a9139bb8d",
+   "chair-118|M2|1440": "7ca0740d81dd8761b3471bd977d7201c263c30a78d78311309e43736638eeb04",
+   "ush-143|M1|1440": "fc51200c0cc31c29d26ae3cd3e8df773898ff04bb2b2d8c00b8c17b958ebc045",
+   "ush-143|M2|1440": "932c34ca708567b1dea84b355278836aa569ee029d6f29e21d6331bc5a184ebf",
+   "uss-166|M1|1440": "40a0798dcfbb31f74b7fca75851155a8a1b9b2296b7d0a7d7eaa665c1c5529a2",
+   "uss-166|M1|1920": "de22c6bb73e43293775c7d6079aee3254d49d7ccb1c92995dc0bd72411fbe906",
+   "uss-166|M2|1440": "19cb969a5f8d6f177c39c1a531a1cf9107c54db5c25c649a67de90457474eedb",
+   "uss-166|M2|1920": "900ebb9ce71746a2b630dea5b45bb99562238f741a9f96608eb3d20f0631b684",
+   "obs-188|M1|1440": "a19f785ca72ff59602f50689e8da05166d703ba5130334a3935741a00bb383e8",
+   "obs-188|M1|1920": "e8e496b70d38a9b49ad040003d3304713fa9cc6598cf0342a5ec5df9dc4870fb",
+   "obs-188|M2|1440": "0beede17c6565edbd0f690c96dc78806fd0a966aa0044624387607a01eefd90d",
+   "obs-188|M2|1920": "a0bd8434eeda9393c9efd2c53de9fd52427dbdd7d89cbdd5a6bf7541b626f8d6",
+   "meet-154|M1|1440": "b377376e274883df7f17934c8b32fc92d4178c2cdc3a0fbd006f0dc6b9cd4e6f",
+   "meet-154|M2|1440": "a01540de89d6ceb786d1c9cb58997e9a5766b1f9110163869d0192bb5a3d0fdb",
+   "rep-71|production|1440": "96730b15ad0eb5387f2c3242e6fcae2e39b88697f4ac367cb531d36a4abde175"
+  }
+ },
+ "images": {
+  "before": {
+   "qa-report/art-critic/legislature-polish/b8009971/rep-71-M1-1440.png": "d548f73473ca32737a2378136b4393e7e19e6432011dd00048f7df71ed2930a7",
+   "qa-report/art-critic/legislature-polish/b8009971/rep-71-M1-1920.png": "14a45e5e0e21474fc66952992c080d47c3632b9f39c7c04e7054e4c391cbc4d0",
+   "qa-report/art-critic/legislature-polish/b8009971/rep-71-M2-1440.png": "33fcbdedc83f3412ffdec68b9b0f9b1d0ee0b124e94be0472fb36305ef281814",
+   "qa-report/art-critic/legislature-polish/b8009971/rep-71-M2-1920.png": "6a4090e79b8f1571820b7e891ab7f07d17f3c3410fe42514687c3da321c634b2",
+   "qa-report/art-critic/legislature-polish/b8009971/sen-92-M1-1440.png": "66e163593d8d110939780515a5719095f7739f4a54393a6554ab58141742496f",
+   "qa-report/art-critic/legislature-polish/b8009971/sen-92-M2-1440.png": "f3b2fbe83dd957035e24fb791c70e8919d120abc10f3b23a05c5127b28f62b56",
+   "qa-report/art-critic/legislature-polish/b8009971/chair-118-M1-1440.png": "4dcb1de7525cf6e66352ba586eb59a43e542b33bd1b8e9228c6c9e5d08670bcf",
+   "qa-report/art-critic/legislature-polish/b8009971/chair-118-M2-1440.png": "7ca0740d81dd8761b3471bd977d7201c263c30a78d78311309e43736638eeb04",
+   "qa-report/art-critic/legislature-polish/b8009971/ush-143-M1-1440.png": "3d00f9f02a892789949ec44125d119573af4ea7ad5af430d95dbd47c79df33cc",
+   "qa-report/art-critic/legislature-polish/b8009971/ush-143-M2-1440.png": "932c34ca708567b1dea84b355278836aa569ee029d6f29e21d6331bc5a184ebf",
+   "qa-report/art-critic/legislature-polish/b8009971/uss-166-M1-1440.png": "d9b73c37398fe88cf4d90d88245bb2cc96b3c1cb8188842008ab542c2d11e2bb",
+   "qa-report/art-critic/legislature-polish/b8009971/uss-166-M1-1920.png": "de22c6bb73e43293775c7d6079aee3254d49d7ccb1c92995dc0bd72411fbe906",
+   "qa-report/art-critic/legislature-polish/b8009971/uss-166-M2-1440.png": "19cb969a5f8d6f177c39c1a531a1cf9107c54db5c25c649a67de90457474eedb",
+   "qa-report/art-critic/legislature-polish/b8009971/uss-166-M2-1920.png": "900ebb9ce71746a2b630dea5b45bb99562238f741a9f96608eb3d20f0631b684",
+   "qa-report/art-critic/legislature-polish/b8009971/obs-188-M1-1440.png": "a19f785ca72ff59602f50689e8da05166d703ba5130334a3935741a00bb383e8",
+   "qa-report/art-critic/legislature-polish/b8009971/obs-188-M1-1920.png": "e8e496b70d38a9b49ad040003d3304713fa9cc6598cf0342a5ec5df9dc4870fb",
+   "qa-report/art-critic/legislature-polish/b8009971/obs-188-M2-1440.png": "9ad820af9c2272d2ac912a1cf68c933a7fc3de0fceedc1f78fe90887c58eedeb",
+   "qa-report/art-critic/legislature-polish/b8009971/obs-188-M2-1920.png": "15df53183d288239917d935951e5ba2275b8c4afe6268765d9d78f1a86ceb113",
+   "qa-report/art-critic/legislature-polish/b8009971/meet-154-M1-1440.png": "84a7b5406c066040359df02e5cd20f68dcc133b2789c271e7846f8d858b3cdbd",
+   "qa-report/art-critic/legislature-polish/b8009971/meet-154-M2-1440.png": "a01540de89d6ceb786d1c9cb58997e9a5766b1f9110163869d0192bb5a3d0fdb"
+  },
+  "after": {
+   "qa-report/art-critic/legislature-polish/1926d740/rep-71-M1-1440.png": "ef5359ea3cc136221faf3f139ce3a210e98c990d3f8d09a15312dfb43e9c80db",
+   "qa-report/art-critic/legislature-polish/1926d740/rep-71-M1-1920.png": "14a45e5e0e21474fc66952992c080d47c3632b9f39c7c04e7054e4c391cbc4d0",
+   "qa-report/art-critic/legislature-polish/1926d740/rep-71-M2-1440.png": "33fcbdedc83f3412ffdec68b9b0f9b1d0ee0b124e94be0472fb36305ef281814",
+   "qa-report/art-critic/legislature-polish/1926d740/rep-71-M2-1920.png": "6a4090e79b8f1571820b7e891ab7f07d17f3c3410fe42514687c3da321c634b2",
+   "qa-report/art-critic/legislature-polish/1926d740/sen-92-M1-1440.png": "4dff4440660a6392d7dcceb427c9a40568025d00eae9829ff2da36853ac3dd57",
+   "qa-report/art-critic/legislature-polish/1926d740/sen-92-M2-1440.png": "f3b2fbe83dd957035e24fb791c70e8919d120abc10f3b23a05c5127b28f62b56",
+   "qa-report/art-critic/legislature-polish/1926d740/chair-118-M1-1440.png": "8fbb092a775c7b34573c7c5908eecdf4aa86b861f0906c0b4e80f19a9139bb8d",
+   "qa-report/art-critic/legislature-polish/1926d740/chair-118-M2-1440.png": "7ca0740d81dd8761b3471bd977d7201c263c30a78d78311309e43736638eeb04",
+   "qa-report/art-critic/legislature-polish/1926d740/ush-143-M1-1440.png": "fc51200c0cc31c29d26ae3cd3e8df773898ff04bb2b2d8c00b8c17b958ebc045",
+   "qa-report/art-critic/legislature-polish/1926d740/ush-143-M2-1440.png": "932c34ca708567b1dea84b355278836aa569ee029d6f29e21d6331bc5a184ebf",
+   "qa-report/art-critic/legislature-polish/1926d740/uss-166-M1-1440.png": "40a0798dcfbb31f74b7fca75851155a8a1b9b2296b7d0a7d7eaa665c1c5529a2",
+   "qa-report/art-critic/legislature-polish/1926d740/uss-166-M1-1920.png": "de22c6bb73e43293775c7d6079aee3254d49d7ccb1c92995dc0bd72411fbe906",
+   "qa-report/art-critic/legislature-polish/1926d740/uss-166-M2-1440.png": "19cb969a5f8d6f177c39c1a531a1cf9107c54db5c25c649a67de90457474eedb",
+   "qa-report/art-critic/legislature-polish/1926d740/uss-166-M2-1920.png": "900ebb9ce71746a2b630dea5b45bb99562238f741a9f96608eb3d20f0631b684",
+   "qa-report/art-critic/legislature-polish/1926d740/obs-188-M1-1440.png": "a19f785ca72ff59602f50689e8da05166d703ba5130334a3935741a00bb383e8",
+   "qa-report/art-critic/legislature-polish/1926d740/obs-188-M1-1920.png": "e8e496b70d38a9b49ad040003d3304713fa9cc6598cf0342a5ec5df9dc4870fb",
+   "qa-report/art-critic/legislature-polish/1926d740/obs-188-M2-1440.png": "0beede17c6565edbd0f690c96dc78806fd0a966aa0044624387607a01eefd90d",
+   "qa-report/art-critic/legislature-polish/1926d740/obs-188-M2-1920.png": "a0bd8434eeda9393c9efd2c53de9fd52427dbdd7d89cbdd5a6bf7541b626f8d6",
+   "qa-report/art-critic/legislature-polish/1926d740/meet-154-M1-1440.png": "b377376e274883df7f17934c8b32fc92d4178c2cdc3a0fbd006f0dc6b9cd4e6f",
+   "qa-report/art-critic/legislature-polish/1926d740/meet-154-M2-1440.png": "a01540de89d6ceb786d1c9cb58997e9a5766b1f9110163869d0192bb5a3d0fdb"
+  }
+ },
+ "interactions": {
+  "before": {
+   "M1:chamber": {
+    "pass": true,
+    "before": "SH",
+    "after": "SS",
+    "label": ".lg1-ch:nth-of-type(2)",
+    "hit": "BUTTON"
+   },
+   "M1:open": {
+    "pass": true,
+    "before": false,
+    "after": true,
+    "label": "[aria-expanded]",
+    "hit": "BUTTON"
+   },
+   "M1:campaign": {
+    "pass": true,
+    "before": 0,
+    "after": 70,
+    "label": ".lg-order-actions .campaign",
+    "hit": "BUTTON"
+   },
+   "M1:draft": {
+    "pass": true,
+    "before": "Legislature",
+    "after": "Draft",
+    "label": ".lg1-business .lg-btn, .lg2-draft .lg-btn",
+    "hit": "BUTTON"
+   },
+   "M1:filter-keyboard": {
+    "pass": true,
+    "mode": "trust",
+    "legend": "trusts you neutral distrusts you"
+   },
+   "M1:committee-keyboard": {
+    "pass": true,
+    "pcm": [
+     "fin"
+    ],
+    "value": null
+   },
+   "M1:caucus": {
+    "pass": true,
+    "caucus": 2
+   },
+   "M1:meeting": {
+    "pass": true,
+    "live": true,
+    "caption": "Live meeting in the chamber"
+   },
+   "M1:gallery": {
+    "pass": true,
+    "office": -1,
+    "controls": 8,
+    "text": "VISITORS’ GALLERY · PENNSYLVANIA\nThe public gallery\n\nYou hold no office. The chamber is open to you as a member of the p"
+   },
+   "M2:chamber": {
+    "pass": true,
+    "before": "SH",
+    "after": "SS",
+    "label": ".lg2-ed:nth-of-type(2)",
+    "hit": "BUTTON"
+   },
+   "M2:open": {
+    "pass": true,
+    "before": false,
+    "after": true,
+    "label": "[aria-expanded]",
+    "hit": "BUTTON"
+   },
+   "M2:campaign": {
+    "pass": true,
+    "before": 0,
+    "after": 70,
+    "label": ".lg-order-actions .campaign",
+    "hit": "BUTTON"
+   },
+   "M2:draft": {
+    "pass": true,
+    "before": "Legislature",
+    "after": "Draft",
+    "label": ".lg1-business .lg-btn, .lg2-draft .lg-btn",
+    "hit": "BUTTON"
+   },
+   "M2:filter-keyboard": {
+    "pass": true,
+    "mode": "trust",
+    "legend": "trusts you neutral distrusts you"
+   },
+   "M2:committee-keyboard": {
+    "pass": true,
+    "pcm": [
+     "fin"
+    ],
+    "value": null
+   },
+   "M2:caucus": {
+    "pass": true,
+    "caucus": 2
+   },
+   "M2:meeting": {
+    "pass": true,
+    "live": true,
+    "caption": "Record of meeting"
+   },
+   "M2:gallery": {
+    "pass": true,
+    "office": -1,
+    "controls": 14,
+    "text": "REPUBLIC · LEGISLATIVE RECORD\nNO. 7 · Q3 2028\nORDER PAPER\nState House · Pennsylvania\n203 seats · Democratic majority 109"
+   }
+  },
+  "after": {
+   "M1:chamber": {
+    "pass": true,
+    "before": "SH",
+    "after": "SS",
+    "label": ".lg1-ch:nth-of-type(2)",
+    "hit": "BUTTON"
+   },
+   "M1:open": {
+    "pass": true,
+    "before": false,
+    "after": true,
+    "label": "[aria-expanded]",
+    "hit": "BUTTON"
+   },
+   "M1:campaign": {
+    "pass": true,
+    "before": 0,
+    "after": 70,
+    "label": ".lg-order-actions .campaign",
+    "hit": "BUTTON"
+   },
+   "M1:draft": {
+    "pass": true,
+    "before": "Legislature",
+    "after": "Draft",
+    "label": ".lg1-business .lg-btn, .lg2-draft .lg-btn",
+    "hit": "BUTTON"
+   },
+   "M1:filter-keyboard": {
+    "pass": true,
+    "mode": "trust",
+    "legend": "trusts you neutral distrusts you"
+   },
+   "M1:committee-keyboard": {
+    "pass": true,
+    "pcm": [
+     "fin"
+    ],
+    "value": null
+   },
+   "M1:caucus": {
+    "pass": true,
+    "caucus": 2
+   },
+   "M1:meeting": {
+    "pass": true,
+    "live": true,
+    "caption": "Live meeting in the chamber"
+   },
+   "M1:gallery": {
+    "pass": true,
+    "office": -1,
+    "controls": 8,
+    "text": "VISITORS’ GALLERY · PENNSYLVANIA\nThe public gallery\n\nYou hold no office. The chamber is open to you as a member of the p"
+   },
+   "M2:chamber": {
+    "pass": true,
+    "before": "SH",
+    "after": "SS",
+    "label": ".lg2-ed:nth-of-type(2)",
+    "hit": "BUTTON"
+   },
+   "M2:open": {
+    "pass": true,
+    "before": false,
+    "after": true,
+    "label": "[aria-expanded]",
+    "hit": "BUTTON"
+   },
+   "M2:campaign": {
+    "pass": true,
+    "before": 0,
+    "after": 70,
+    "label": ".lg-order-actions .campaign",
+    "hit": "BUTTON"
+   },
+   "M2:draft": {
+    "pass": true,
+    "before": "Legislature",
+    "after": "Draft",
+    "label": ".lg1-business .lg-btn, .lg2-draft .lg-btn",
+    "hit": "BUTTON"
+   },
+   "M2:filter-keyboard": {
+    "pass": true,
+    "mode": "trust",
+    "legend": "trusts you neutral distrusts you"
+   },
+   "M2:committee-keyboard": {
+    "pass": true,
+    "pcm": [
+     "fin"
+    ],
+    "value": null
+   },
+   "M2:caucus": {
+    "pass": true,
+    "caucus": 2
+   },
+   "M2:meeting": {
+    "pass": true,
+    "live": true,
+    "caption": "Record of meeting"
+   },
+   "M2:gallery": {
+    "pass": true,
+    "office": -1,
+    "controls": 14,
+    "text": "REPUBLIC · LEGISLATIVE RECORD\nNO. 7 · Q3 2028\nORDER PAPER\nState House · Pennsylvania\n203 seats · Democratic majority 109"
+   }
+  }
+ },
+ "positiveControl": {
+  "setPcm": true,
+  "cauJoin": true,
+  "draft": true
+ },
+ "cost": {
+  "before": {
+   "production": {
+    "medianMs": 16.8,
+    "samples": [
+     13.8,
+     16.3,
+     16.3,
+     16.8,
+     17.1,
+     19.4,
+     19.6
+    ],
+    "whipCallsPerRender": 0,
+    "whipMs": 0,
+    "draws": 0,
+    "dir": null
+   },
+   "M1": {
+    "medianMs": 28.4,
+    "samples": [
+     27.6,
+     28.1,
+     28.1,
+     28.4,
+     28.9,
+     28.9,
+     31.2
+    ],
+    "whipCallsPerRender": 6,
+    "whipMs": 6.3,
+    "draws": 0,
+    "dir": "M1"
+   },
+   "M2": {
+    "medianMs": 30.4,
+    "samples": [
+     24.8,
+     25.7,
+     28.9,
+     30.4,
+     32.8,
+     33.6,
+     37.2
+    ],
+    "whipCallsPerRender": 6,
+    "whipMs": 7.4,
+    "draws": 0,
+    "dir": "M2"
+   }
+  },
+  "after": {
+   "production": {
+    "medianMs": 17.6,
+    "samples": [
+     13.9,
+     16,
+     17.3,
+     17.6,
+     18.4,
+     20.1,
+     21.3
+    ],
+    "whipCallsPerRender": 0,
+    "whipMs": 0,
+    "draws": 0,
+    "dir": null
+   },
+   "M1": {
+    "medianMs": 27.4,
+    "samples": [
+     24,
+     25.5,
+     25.9,
+     27.4,
+     27.6,
+     27.7,
+     30.7
+    ],
+    "whipCallsPerRender": 5,
+    "whipMs": 5.7,
+    "draws": 0,
+    "dir": "M1"
+   },
+   "M2": {
+    "medianMs": 32.1,
+    "samples": [
+     24.4,
+     29.9,
+     31,
+     32.1,
+     33.9,
+     34.2,
+     34.9
+    ],
+    "whipCallsPerRender": 5,
+    "whipMs": 6.2,
+    "draws": 0,
+    "dir": "M2"
+   }
+  }
+ },
+ "state": {
+  "before": {
+   "purity": {
+    "M1": {
+     "same": true,
+     "peopleSame": true,
+     "billsSame": true,
+     "quarterSame": true,
+     "loaded": true,
+     "roundTrip": true,
+     "firstDiff": null,
+     "version": 11,
+     "bytes": 1458755,
+     "pass": true
+    },
+    "M2": {
+     "same": true,
+     "peopleSame": true,
+     "billsSame": true,
+     "quarterSame": true,
+     "loaded": true,
+     "roundTrip": true,
+     "firstDiff": null,
+     "version": 11,
+     "bytes": 1458755,
+     "pass": true
+    }
+   },
+   "run": {
+    "M1": {
+     "identical": true,
+     "plainStable": true,
+     "drawnBytes": 2299440
+    },
+    "M2": {
+     "identical": true,
+     "plainStable": true,
+     "drawnBytes": 2881813
+    }
+   }
+  },
+  "after": {
+   "purity": {
+    "M1": {
+     "same": true,
+     "peopleSame": true,
+     "billsSame": true,
+     "quarterSame": true,
+     "loaded": true,
+     "roundTrip": true,
+     "firstDiff": null,
+     "version": 11,
+     "bytes": 1458755,
+     "pass": true
+    },
+    "M2": {
+     "same": true,
+     "peopleSame": true,
+     "billsSame": true,
+     "quarterSame": true,
+     "loaded": true,
+     "roundTrip": true,
+     "firstDiff": null,
+     "version": 11,
+     "bytes": 1458755,
+     "pass": true
+    }
+   },
+   "run": {
+    "M1": {
+     "identical": true,
+     "plainStable": true,
+     "drawnBytes": 2299440
+    },
+    "M2": {
+     "identical": true,
+     "plainStable": true,
+     "drawnBytes": 2881813
+    }
+   }
+  }
+ },
+ "roles": {
+  "before": {
+   "president:M1": {
+    "office": 2,
+    "chamber": null,
+    "setPcm": false,
+    "cauJoin": false,
+    "draft": true,
+    "voteControl": false,
+    "gallery": false,
+    "noSeat": true
+   },
+   "president:M2": {
+    "office": 2,
+    "chamber": null,
+    "setPcm": false,
+    "cauJoin": false,
+    "draft": true,
+    "voteControl": false,
+    "gallery": false,
+    "noSeat": true
+   },
+   "governor:M1": {
+    "office": 1,
+    "chamber": null,
+    "setPcm": false,
+    "cauJoin": false,
+    "draft": true,
+    "voteControl": false,
+    "gallery": false,
+    "noSeat": true
+   },
+   "governor:M2": {
+    "office": 1,
+    "chamber": null,
+    "setPcm": false,
+    "cauJoin": false,
+    "draft": true,
+    "voteControl": false,
+    "gallery": false,
+    "noSeat": true
+   },
+   "state-senator-reading-house:M1": {
+    "office": 3,
+    "chamber": "SS",
+    "setPcm": true,
+    "cauJoin": true,
+    "draft": true,
+    "voteControl": true,
+    "gallery": false,
+    "noSeat": false
+   },
+   "state-senator-reading-house:M2": {
+    "office": 3,
+    "chamber": "SS",
+    "setPcm": true,
+    "cauJoin": true,
+    "draft": true,
+    "voteControl": true,
+    "gallery": false,
+    "noSeat": false
+   }
+  },
+  "after": {
+   "president:M1": {
+    "office": 2,
+    "chamber": null,
+    "setPcm": false,
+    "cauJoin": false,
+    "draft": false,
+    "voteControl": false,
+    "gallery": false,
+    "noSeat": true
+   },
+   "president:M2": {
+    "office": 2,
+    "chamber": null,
+    "setPcm": false,
+    "cauJoin": false,
+    "draft": false,
+    "voteControl": false,
+    "gallery": false,
+    "noSeat": true
+   },
+   "governor:M1": {
+    "office": 1,
+    "chamber": null,
+    "setPcm": false,
+    "cauJoin": false,
+    "draft": false,
+    "voteControl": false,
+    "gallery": false,
+    "noSeat": true
+   },
+   "governor:M2": {
+    "office": 1,
+    "chamber": null,
+    "setPcm": false,
+    "cauJoin": false,
+    "draft": false,
+    "voteControl": false,
+    "gallery": false,
+    "noSeat": true
+   },
+   "state-senator-reading-house:M1": {
+    "office": 3,
+    "chamber": "SS",
+    "setPcm": true,
+    "cauJoin": true,
+    "draft": true,
+    "voteControl": true,
+    "gallery": false,
+    "noSeat": false
+   },
+   "state-senator-reading-house:M2": {
+    "office": 3,
+    "chamber": "SS",
+    "setPcm": true,
+    "cauJoin": true,
+    "draft": true,
+    "voteControl": true,
+    "gallery": false,
+    "noSeat": false
+   }
+  }
+ },
+ "modelNumbers": [
+  {
+   "revision": "before",
+   "capture": "rep-71|M1|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "rep-71|M1|1920",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "rep-71|M2|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "rep-71|M2|1920",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "sen-92|M1|1440",
+   "seats": 50,
+   "pageSeats": 50,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "sen-92|M2|1440",
+   "seats": 50,
+   "pageSeats": 50,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "chair-118|M1|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "chair-118|M2|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "ush-143|M1|1440",
+   "seats": 435,
+   "pageSeats": 435,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "ush-143|M2|1440",
+   "seats": 435,
+   "pageSeats": 435,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "uss-166|M1|1440",
+   "seats": 100,
+   "pageSeats": 100,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "uss-166|M1|1920",
+   "seats": 100,
+   "pageSeats": 100,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "uss-166|M2|1440",
+   "seats": 100,
+   "pageSeats": 100,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "uss-166|M2|1920",
+   "seats": 100,
+   "pageSeats": 100,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "meet-154|M1|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 3,
+   "pageSlots": 3,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "before",
+   "capture": "meet-154|M2|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 3,
+   "pageSlots": 3,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "rep-71|M1|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "rep-71|M1|1920",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "rep-71|M2|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "rep-71|M2|1920",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "sen-92|M1|1440",
+   "seats": 50,
+   "pageSeats": 50,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "sen-92|M2|1440",
+   "seats": 50,
+   "pageSeats": 50,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "chair-118|M1|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "chair-118|M2|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "ush-143|M1|1440",
+   "seats": 435,
+   "pageSeats": 435,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "ush-143|M2|1440",
+   "seats": 435,
+   "pageSeats": 435,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "uss-166|M1|1440",
+   "seats": 100,
+   "pageSeats": 100,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "uss-166|M1|1920",
+   "seats": 100,
+   "pageSeats": 100,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "uss-166|M2|1440",
+   "seats": 100,
+   "pageSeats": 100,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "uss-166|M2|1920",
+   "seats": 100,
+   "pageSeats": 100,
+   "slots": 4,
+   "pageSlots": 4,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "meet-154|M1|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 3,
+   "pageSlots": 3,
+   "seatsMatch": true,
+   "slotsMatch": true
+  },
+  {
+   "revision": "after",
+   "capture": "meet-154|M2|1440",
+   "seats": 203,
+   "pageSeats": 203,
+   "slots": 3,
+   "pageSlots": 3,
+   "seatsMatch": true,
+   "slotsMatch": true
+  }
+ ],
+ "summary": {
+  "before": "b8009971be4504b0b65f541a7a1515ab74b67c5a",
+  "after": "1926d740ec4ae7658d9b17dcde77bf20ac3af7b5",
+  "goals": 27,
+  "met": 27,
+  "failed": [],
+  "worseWhileMet": [],
+  "captures": {
+   "before": 21,
+   "after": 21
+  },
+  "interactions": {
+   "before": "18/18",
+   "after": "18/18"
+  },
+  "changeShare": {
+   "min": 0,
+   "median": 0,
+   "max": 14.01
+  },
+  "cost": {
+   "before": {
+    "production": {
+     "medianMs": 16.8,
+     "samples": [
+      13.8,
+      16.3,
+      16.3,
+      16.8,
+      17.1,
+      19.4,
+      19.6
+     ],
+     "whipCallsPerRender": 0,
+     "whipMs": 0,
+     "draws": 0,
+     "dir": null
+    },
+    "M1": {
+     "medianMs": 28.4,
+     "samples": [
+      27.6,
+      28.1,
+      28.1,
+      28.4,
+      28.9,
+      28.9,
+      31.2
+     ],
+     "whipCallsPerRender": 6,
+     "whipMs": 6.3,
+     "draws": 0,
+     "dir": "M1"
+    },
+    "M2": {
+     "medianMs": 30.4,
+     "samples": [
+      24.8,
+      25.7,
+      28.9,
+      30.4,
+      32.8,
+      33.6,
+      37.2
+     ],
+     "whipCallsPerRender": 6,
+     "whipMs": 7.4,
+     "draws": 0,
+     "dir": "M2"
+    }
+   },
+   "after": {
+    "production": {
+     "medianMs": 17.6,
+     "samples": [
+      13.9,
+      16,
+      17.3,
+      17.6,
+      18.4,
+      20.1,
+      21.3
+     ],
+     "whipCallsPerRender": 0,
+     "whipMs": 0,
+     "draws": 0,
+     "dir": null
+    },
+    "M1": {
+     "medianMs": 27.4,
+     "samples": [
+      24,
+      25.5,
+      25.9,
+      27.4,
+      27.6,
+      27.7,
+      30.7
+     ],
+     "whipCallsPerRender": 5,
+     "whipMs": 5.7,
+     "draws": 0,
+     "dir": "M1"
+    },
+    "M2": {
+     "medianMs": 32.1,
+     "samples": [
+      24.4,
+      29.9,
+      31,
+      32.1,
+      33.9,
+      34.2,
+      34.9
+     ],
+     "whipCallsPerRender": 5,
+     "whipMs": 6.2,
+     "draws": 0,
+     "dir": "M2"
+    }
+   }
+  },
+  "state": {
+   "before": {
+    "purity": {
+     "M1": {
+      "same": true,
+      "peopleSame": true,
+      "billsSame": true,
+      "quarterSame": true,
+      "loaded": true,
+      "roundTrip": true,
+      "firstDiff": null,
+      "version": 11,
+      "bytes": 1458755,
+      "pass": true
+     },
+     "M2": {
+      "same": true,
+      "peopleSame": true,
+      "billsSame": true,
+      "quarterSame": true,
+      "loaded": true,
+      "roundTrip": true,
+      "firstDiff": null,
+      "version": 11,
+      "bytes": 1458755,
+      "pass": true
+     }
+    },
+    "run": {
+     "M1": {
+      "identical": true,
+      "plainStable": true,
+      "drawnBytes": 2299440
+     },
+     "M2": {
+      "identical": true,
+      "plainStable": true,
+      "drawnBytes": 2881813
+     }
+    }
+   },
+   "after": {
+    "purity": {
+     "M1": {
+      "same": true,
+      "peopleSame": true,
+      "billsSame": true,
+      "quarterSame": true,
+      "loaded": true,
+      "roundTrip": true,
+      "firstDiff": null,
+      "version": 11,
+      "bytes": 1458755,
+      "pass": true
+     },
+     "M2": {
+      "same": true,
+      "peopleSame": true,
+      "billsSame": true,
+      "quarterSame": true,
+      "loaded": true,
+      "roundTrip": true,
+      "firstDiff": null,
+      "version": 11,
+      "bytes": 1458755,
+      "pass": true
+     }
+    },
+    "run": {
+     "M1": {
+      "identical": true,
+      "plainStable": true,
+      "drawnBytes": 2299440
+     },
+     "M2": {
+      "identical": true,
+      "plainStable": true,
+      "drawnBytes": 2881813
+     }
+    }
+   }
+  },
+  "pageErrors": {
+   "before": 0,
+   "after": 0
+  },
+  "modelNumbers": []
+ },
+ "pageErrors": {
+  "before": [],
+  "after": []
+ },
+ "limitations": [
+  "One state (Pennsylvania) and one seed per role; different margins, parties and mid-career transitions are unmeasured.",
+  "The meeting fixture calls the game's own talk() but chooses the member and bill.",
+  "The 27 goals are recomputed from my captures with the author's pass conditions; they are not the author's evidence.",
+  "Rendering cost is measured on this Windows machine with a median of seven; it varies run to run."
+ ]
+}

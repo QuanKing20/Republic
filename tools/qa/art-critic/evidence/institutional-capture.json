@@ -1,0 +1,5289 @@
+{
+ "schema": "republic.art.critic.institutional-capture/1",
+ "at": "2026-12-10T13:50:23.395Z",
+ "head": null,
+ "reference": {
+  "head": "19174101fe83857dac30255a86d7ffe95a994fb4",
+  "path": "C:\\Users\\dquan\\AppData\\Local\\Temp\\uL",
+  "files": {
+   "executiveCss": "787230cd4e601cd3a62e797aac6925eadde69dffb1b8a1ada944241cbcf3c329",
+   "executiveLcss": "7458bc0ea1032f0d41e85d8f7c57bf0158f06aac43a7243011b189c83e3cf9e1",
+   "executiveJs": "b0f629f09135ffcb6bc2059471da23ac2b65f7bd96af2aee58062e5d5471e7c8"
+  },
+  "rendered": true,
+  "reason": null
+ },
+ "errors": [],
+ "summary": {
+  "actual": [
+   {
+    "id": "institutional-executive-1440",
+    "tab": "Executive",
+    "decision": "accept",
+    "family": "pass",
+    "failed": []
+   },
+   {
+    "id": "institutional-executive-1920",
+    "tab": "Executive",
+    "decision": "accept",
+    "family": "pass",
+    "failed": []
+   },
+   {
+    "id": "institutional-legislature-1440",
+    "tab": "Legislature",
+    "decision": "accept",
+    "family": "pass",
+    "failed": []
+   },
+   {
+    "id": "institutional-legislature-1920",
+    "tab": "Legislature",
+    "decision": "accept",
+    "family": "pass",
+    "failed": []
+   },
+   {
+    "id": "institutional-courts-1440",
+    "tab": "Courts",
+    "decision": "accept",
+    "family": "pass",
+    "failed": []
+   },
+   {
+    "id": "institutional-courts-1920",
+    "tab": "Courts",
+    "decision": "accept",
+    "family": "pass",
+    "failed": []
+   },
+   {
+    "id": "institutional-news-1440",
+    "tab": "News",
+    "decision": "accept",
+    "family": "pass",
+    "failed": []
+   },
+   {
+    "id": "institutional-news-1920",
+    "tab": "News",
+    "decision": "accept",
+    "family": "pass",
+    "failed": []
+   }
+  ],
+  "generic": [
+   {
+    "id": "institutional-executive-generic-1440",
+    "tab": "Executive",
+    "decision": "reject",
+    "family": "fail",
+    "failed": [
+     "generic-dashboard",
+     "institutional-composition"
+    ]
+   },
+   {
+    "id": "institutional-legislature-generic-1440",
+    "tab": "Legislature",
+    "decision": "reject",
+    "family": "fail",
+    "failed": [
+     "generic-dashboard",
+     "institutional-composition"
+    ]
+   },
+   {
+    "id": "institutional-courts-generic-1440",
+    "tab": "Courts",
+    "decision": "reject",
+    "family": "fail",
+    "failed": [
+     "generic-dashboard",
+     "institutional-composition"
+    ]
+   },
+   {
+    "id": "institutional-news-generic-1440",
+    "tab": "News",
+    "decision": "reject",
+    "family": "fail",
+    "failed": [
+     "generic-dashboard",
+     "institutional-composition"
+    ]
+   }
+  ],
+  "lookalike": [
+   {
+    "id": "institutional-legislature-l-lookalike-1440",
+    "tab": "Legislature",
+    "decision": "reject",
+    "family": "fail",
+    "failed": [
+     "institutional-fit",
+     "inappropriate-reuse",
+     "institutional-composition"
+    ]
+   },
+   {
+    "id": "institutional-courts-l-lookalike-1440",
+    "tab": "Courts",
+    "decision": "reject",
+    "family": "fail",
+    "failed": [
+     "institutional-fit",
+     "inappropriate-reuse",
+     "institutional-composition"
+    ]
+   },
+   {
+    "id": "institutional-news-l-lookalike-1440",
+    "tab": "News",
+    "decision": "reject",
+    "family": "fail",
+    "failed": [
+     "institutional-fit",
+     "inappropriate-reuse",
+     "institutional-composition"
+    ]
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "institutional-executive-1440",
+   "tab": "Executive",
+   "variant": "actual",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-executive-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-executive-1440-view.png",
+   "decision": "accept",
+   "reason": "Universal functional gates pass; the measured institutional criteria are inside their limits.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.88,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "5 type steps from 7 resolved sizes; the heading is 2.88 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.17,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 4,
+       "threshold": ">= 3 component types",
+       "reason": "4 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "pass",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 8,
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (4 own heading(s)).",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "No foreign heading or structure was measured.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": 0,
+      "threshold": "a named executive and their cabinet or orders",
+      "reason": "The words describe the executive branch but no rendered structure carries its composition.",
+      "action": null,
+      "confidence": 0.35
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 4,
+    "failed": []
+   },
+   "signals": {
+    "Executive": 8,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 4,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "The executive branch",
+    "Governor Gus Carver",
+    "THE STATE ADMINISTRATION",
+    "THE CABINET",
+    "ORDERS IN FORCE AND RECENT",
+    "GOVERNMENT AT A GLANCE"
+   ],
+   "counts": {
+    "articles": 0,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 7
+   },
+   "genericScore": 0,
+   "maxRepeat": 1,
+   "components": 4,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 8,
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (4 own heading(s)).",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "No foreign heading or structure was measured.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": 0,
+     "threshold": "a named executive and their cabinet or orders",
+     "reason": "The words describe the executive branch but no rendered structure carries its composition.",
+     "action": null,
+     "confidence": 0.35
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0,
+    "maxRepeat": 1,
+    "components": 4,
+    "articleCount": 0,
+    "narrative": true,
+    "controls": 7,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 4,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "The executive branch",
+     "Governor Gus Carver",
+     "THE STATE ADMINISTRATION",
+     "THE CABINET",
+     "ORDERS IN FORCE AND RECENT",
+     "GOVERNMENT AT A GLANCE"
+    ]
+   }
+  },
+  {
+   "id": "institutional-executive-1920",
+   "tab": "Executive",
+   "variant": "actual",
+   "width": 1920,
+   "height": 1080,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-executive-1920.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-executive-1920-view.png",
+   "decision": "accept",
+   "reason": "Universal functional gates pass; the measured institutional criteria are inside their limits.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.88,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "5 type steps from 7 resolved sizes; the heading is 2.88 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.86,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 4,
+       "threshold": ">= 3 component types",
+       "reason": "4 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "pass",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 8,
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (4 own heading(s)).",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "No foreign heading or structure was measured.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": 0,
+      "threshold": "a named executive and their cabinet or orders",
+      "reason": "The words describe the executive branch but no rendered structure carries its composition.",
+      "action": null,
+      "confidence": 0.35
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 4,
+    "failed": []
+   },
+   "signals": {
+    "Executive": 8,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 4,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "The executive branch",
+    "Governor Gus Carver",
+    "THE STATE ADMINISTRATION",
+    "THE CABINET",
+    "ORDERS IN FORCE AND RECENT",
+    "GOVERNMENT AT A GLANCE"
+   ],
+   "counts": {
+    "articles": 0,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 7
+   },
+   "genericScore": 0,
+   "maxRepeat": 1,
+   "components": 4,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 8,
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (4 own heading(s)).",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "No foreign heading or structure was measured.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": 0,
+     "threshold": "a named executive and their cabinet or orders",
+     "reason": "The words describe the executive branch but no rendered structure carries its composition.",
+     "action": null,
+     "confidence": 0.35
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0,
+    "maxRepeat": 1,
+    "components": 4,
+    "articleCount": 0,
+    "narrative": true,
+    "controls": 7,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 4,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "The executive branch",
+     "Governor Gus Carver",
+     "THE STATE ADMINISTRATION",
+     "THE CABINET",
+     "ORDERS IN FORCE AND RECENT",
+     "GOVERNMENT AT A GLANCE"
+    ]
+   }
+  },
+  {
+   "id": "institutional-executive-generic-1440",
+   "tab": "Executive",
+   "variant": "generic",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-executive-generic-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-executive-generic-1440-view.png",
+   "decision": "reject",
+   "reason": "2 institutional criterion(a) failed: generic-dashboard, institutional-composition.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "blocked",
+     "reason": "Missing mandatory functional evidence: contrast.",
+     "missing": [
+      "contrast"
+     ],
+     "invalid": [],
+     "notApplicable": [
+      "actions",
+      "reach"
+     ]
+    },
+    "craft": {
+     "status": "fail",
+     "reason": "Aesthetic criteria failed: generic, density, variety.",
+     "score": 0.4,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": ">= 1.6x",
+       "reason": "No resolved font sizes.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 1,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout reads as a generic dashboard: equal cards in a grid, little narrative text.",
+       "action": "Replace the card grid's top row with the screen's own record: a lede, a named actor and one dominant decision surface.",
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 0.23,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "The screen is mostly empty (0.23 chars / 1000px2).",
+       "action": "Give the record more substance; an empty shell cannot lead.",
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 2,
+       "threshold": ">= 3 component types",
+       "reason": "Only 2 component types: the screen is one repeated shape.",
+       "action": "Introduce one contrasting component (a timeline, a roster, a ruling) that the screen's own content needs.",
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [
+      "generic",
+      "density",
+      "variety"
+     ],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "fail",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "abstain",
+      "value": 0,
+      "threshold": "own-institution record",
+      "reason": "The page carries no the executive branch vocabulary at all; fit cannot be judged.",
+      "action": null,
+      "confidence": 0.3
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "No foreign heading or structure was measured.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "fail",
+      "value": 1,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen reads as a generic dashboard: equal cards, little narrative and no the executive branch record.",
+      "action": "Replace the equal card row with the a named executive and their cabinet or orders. Keep one lead record, not nine interchangeable tiles.",
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "fail",
+      "value": null,
+      "threshold": "a named executive and their cabinet or orders",
+      "reason": "The page has no a named executive and their cabinet or orders that belongs to the executive branch.",
+      "action": "Make the the executive branch record the first readable object; do not use a shared dashboard card row.",
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 4,
+    "failed": [
+     "generic-dashboard",
+     "institutional-composition"
+    ]
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "Dashboard",
+    "METRIC 1",
+    "METRIC 2",
+    "METRIC 3",
+    "METRIC 4",
+    "METRIC 5",
+    "METRIC 6",
+    "METRIC 7",
+    "METRIC 8",
+    "METRIC 9"
+   ],
+   "counts": {
+    "articles": 0,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 0
+   },
+   "genericScore": 1,
+   "maxRepeat": 1,
+   "components": 2,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "abstain",
+     "value": 0,
+     "threshold": "own-institution record",
+     "reason": "The page carries no the executive branch vocabulary at all; fit cannot be judged.",
+     "action": null,
+     "confidence": 0.3
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "No foreign heading or structure was measured.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "fail",
+     "value": 1,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen reads as a generic dashboard: equal cards, little narrative and no the executive branch record.",
+     "action": "Replace the equal card row with the a named executive and their cabinet or orders. Keep one lead record, not nine interchangeable tiles.",
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "fail",
+     "value": null,
+     "threshold": "a named executive and their cabinet or orders",
+     "reason": "The page has no a named executive and their cabinet or orders that belongs to the executive branch.",
+     "action": "Make the the executive branch record the first readable object; do not use a shared dashboard card row.",
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 1,
+    "maxRepeat": 1,
+    "components": 2,
+    "articleCount": 0,
+    "narrative": false,
+    "controls": 0,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "Dashboard",
+     "METRIC 1",
+     "METRIC 2",
+     "METRIC 3",
+     "METRIC 4",
+     "METRIC 5",
+     "METRIC 6",
+     "METRIC 7",
+     "METRIC 8",
+     "METRIC 9"
+    ]
+   }
+  },
+  {
+   "id": "institutional-legislature-1440",
+   "tab": "Legislature",
+   "variant": "actual",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-legislature-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-legislature-1440-view.png",
+   "decision": "accept",
+   "reason": "Universal functional gates pass; the measured institutional criteria are inside their limits.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.57,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "5 type steps from 8 resolved sizes; the heading is 2.57 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.21,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.8,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 11,
+       "threshold": ">= 3 component types",
+       "reason": "11 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "pass",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 10,
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a chamber, a vote record or a bill agenda).",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "The the legislature structure leads; shared shell chrome and cross-references are not reuse.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0.21,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "a chamber, a vote record or a bill agenda",
+      "reason": "The page renders a chamber, a vote record or a bill agenda.",
+      "action": null,
+      "confidence": 0.75
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 5,
+    "failed": []
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 10,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": true,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 5,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State House",
+    "Make your record in the chamber",
+    "STATE HOUSE Party and wing Trust in you Likely vote: Health Access Act Likely vote: Taxpayer Relief Act Likely vote: Schools Investment Act Likely vote: Safe Streets Act Likely vote: Property Tax Relief Act Likely vote: Infrastructure Jobs Act Likely vote: Wage Uniformity Act",
+    "LEADERSHIP",
+    "Housing Supply Reform Act",
+    "CAUCUSES ?",
+    "YOUR BILLS HERE",
+    "COMMITTEES",
+    "RECENTLY RESOLVED"
+   ],
+   "counts": {
+    "articles": 0,
+    "tables": 1,
+    "tableRows": 6,
+    "details": 10,
+    "lists": 0,
+    "images": 0,
+    "buttons": 28
+   },
+   "genericScore": 0.21,
+   "maxRepeat": 1,
+   "components": 11,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 10,
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a chamber, a vote record or a bill agenda).",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "The the legislature structure leads; shared shell chrome and cross-references are not reuse.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0.21,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "a chamber, a vote record or a bill agenda",
+     "reason": "The page renders a chamber, a vote record or a bill agenda.",
+     "action": null,
+     "confidence": 0.75
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0.21,
+    "maxRepeat": 1,
+    "components": 11,
+    "articleCount": 0,
+    "narrative": true,
+    "controls": 117,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 5,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State House",
+     "Make your record in the chamber",
+     "STATE HOUSE Party and wing Trust in you Likely vote: Health Access Act Likely vote: Taxpayer Relief Act Likely vote: Schools Investment Act Likely vote: Safe Streets Act Likely vote: Property Tax Relief Act Likely vote: Infrastructure Jobs Act Likely vote: Wage Uniformity Act",
+     "LEADERSHIP",
+     "Housing Supply Reform Act",
+     "CAUCUSES ?",
+     "YOUR BILLS HERE",
+     "COMMITTEES",
+     "RECENTLY RESOLVED"
+    ]
+   }
+  },
+  {
+   "id": "institutional-legislature-1920",
+   "tab": "Legislature",
+   "variant": "actual",
+   "width": 1920,
+   "height": 1080,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-legislature-1920.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-legislature-1920-view.png",
+   "decision": "accept",
+   "reason": "Universal functional gates pass; the measured institutional criteria are inside their limits.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.57,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "5 type steps from 8 resolved sizes; the heading is 2.57 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.21,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.54,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 11,
+       "threshold": ">= 3 component types",
+       "reason": "11 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "pass",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 10,
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a chamber, a vote record or a bill agenda).",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "The the legislature structure leads; shared shell chrome and cross-references are not reuse.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0.21,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "a chamber, a vote record or a bill agenda",
+      "reason": "The page renders a chamber, a vote record or a bill agenda.",
+      "action": null,
+      "confidence": 0.75
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 5,
+    "failed": []
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 10,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": true,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 5,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State House",
+    "Make your record in the chamber",
+    "STATE HOUSE Party and wing Trust in you Likely vote: Health Access Act Likely vote: Taxpayer Relief Act Likely vote: Schools Investment Act Likely vote: Safe Streets Act Likely vote: Property Tax Relief Act Likely vote: Infrastructure Jobs Act Likely vote: Wage Uniformity Act",
+    "LEADERSHIP",
+    "Housing Supply Reform Act",
+    "CAUCUSES ?",
+    "YOUR BILLS HERE",
+    "COMMITTEES",
+    "RECENTLY RESOLVED"
+   ],
+   "counts": {
+    "articles": 0,
+    "tables": 1,
+    "tableRows": 6,
+    "details": 10,
+    "lists": 0,
+    "images": 0,
+    "buttons": 28
+   },
+   "genericScore": 0.21,
+   "maxRepeat": 1,
+   "components": 11,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 10,
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a chamber, a vote record or a bill agenda).",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "The the legislature structure leads; shared shell chrome and cross-references are not reuse.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0.21,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "a chamber, a vote record or a bill agenda",
+     "reason": "The page renders a chamber, a vote record or a bill agenda.",
+     "action": null,
+     "confidence": 0.75
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0.21,
+    "maxRepeat": 1,
+    "components": 11,
+    "articleCount": 0,
+    "narrative": true,
+    "controls": 117,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 5,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State House",
+     "Make your record in the chamber",
+     "STATE HOUSE Party and wing Trust in you Likely vote: Health Access Act Likely vote: Taxpayer Relief Act Likely vote: Schools Investment Act Likely vote: Safe Streets Act Likely vote: Property Tax Relief Act Likely vote: Infrastructure Jobs Act Likely vote: Wage Uniformity Act",
+     "LEADERSHIP",
+     "Housing Supply Reform Act",
+     "CAUCUSES ?",
+     "YOUR BILLS HERE",
+     "COMMITTEES",
+     "RECENTLY RESOLVED"
+    ]
+   }
+  },
+  {
+   "id": "institutional-legislature-generic-1440",
+   "tab": "Legislature",
+   "variant": "generic",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-legislature-generic-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-legislature-generic-1440-view.png",
+   "decision": "reject",
+   "reason": "2 institutional criterion(a) failed: generic-dashboard, institutional-composition.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "blocked",
+     "reason": "Missing mandatory functional evidence: contrast.",
+     "missing": [
+      "contrast"
+     ],
+     "invalid": [],
+     "notApplicable": [
+      "actions",
+      "reach"
+     ]
+    },
+    "craft": {
+     "status": "fail",
+     "reason": "Aesthetic criteria failed: generic, density, variety.",
+     "score": 0.4,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": ">= 1.6x",
+       "reason": "No resolved font sizes.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 1,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout reads as a generic dashboard: equal cards in a grid, little narrative text.",
+       "action": "Replace the card grid's top row with the screen's own record: a lede, a named actor and one dominant decision surface.",
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 0.23,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "The screen is mostly empty (0.23 chars / 1000px2).",
+       "action": "Give the record more substance; an empty shell cannot lead.",
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 2,
+       "threshold": ">= 3 component types",
+       "reason": "Only 2 component types: the screen is one repeated shape.",
+       "action": "Introduce one contrasting component (a timeline, a roster, a ruling) that the screen's own content needs.",
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [
+      "generic",
+      "density",
+      "variety"
+     ],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "fail",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "abstain",
+      "value": 0,
+      "threshold": "own-institution record",
+      "reason": "The page carries no the legislature vocabulary at all; fit cannot be judged.",
+      "action": null,
+      "confidence": 0.3
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "No foreign heading or structure was measured.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "fail",
+      "value": 1,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen reads as a generic dashboard: equal cards, little narrative and no the legislature record.",
+      "action": "Replace the equal card row with the a chamber, a vote record or a bill agenda. Keep one lead record, not nine interchangeable tiles.",
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "fail",
+      "value": null,
+      "threshold": "a chamber, a vote record or a bill agenda",
+      "reason": "The page has no a chamber, a vote record or a bill agenda that belongs to the legislature.",
+      "action": "Make the the legislature record the first readable object; do not use a shared dashboard card row.",
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 4,
+    "failed": [
+     "generic-dashboard",
+     "institutional-composition"
+    ]
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "Dashboard",
+    "METRIC 1",
+    "METRIC 2",
+    "METRIC 3",
+    "METRIC 4",
+    "METRIC 5",
+    "METRIC 6",
+    "METRIC 7",
+    "METRIC 8",
+    "METRIC 9"
+   ],
+   "counts": {
+    "articles": 0,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 0
+   },
+   "genericScore": 1,
+   "maxRepeat": 1,
+   "components": 2,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "abstain",
+     "value": 0,
+     "threshold": "own-institution record",
+     "reason": "The page carries no the legislature vocabulary at all; fit cannot be judged.",
+     "action": null,
+     "confidence": 0.3
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "No foreign heading or structure was measured.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "fail",
+     "value": 1,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen reads as a generic dashboard: equal cards, little narrative and no the legislature record.",
+     "action": "Replace the equal card row with the a chamber, a vote record or a bill agenda. Keep one lead record, not nine interchangeable tiles.",
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "fail",
+     "value": null,
+     "threshold": "a chamber, a vote record or a bill agenda",
+     "reason": "The page has no a chamber, a vote record or a bill agenda that belongs to the legislature.",
+     "action": "Make the the legislature record the first readable object; do not use a shared dashboard card row.",
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 1,
+    "maxRepeat": 1,
+    "components": 2,
+    "articleCount": 0,
+    "narrative": false,
+    "controls": 0,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "Dashboard",
+     "METRIC 1",
+     "METRIC 2",
+     "METRIC 3",
+     "METRIC 4",
+     "METRIC 5",
+     "METRIC 6",
+     "METRIC 7",
+     "METRIC 8",
+     "METRIC 9"
+    ]
+   }
+  },
+  {
+   "id": "institutional-courts-1440",
+   "tab": "Courts",
+   "variant": "actual",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-courts-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-courts-1440-view.png",
+   "decision": "accept",
+   "reason": "Universal functional gates pass; the measured institutional criteria are inside their limits.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.88,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "4 type steps from 6 resolved sizes; the heading is 2.88 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.98,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 7,
+       "threshold": ">= 3 component types",
+       "reason": "7 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "pass",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 11,
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a bench, a docket or a written ruling).",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "The the courts structure leads; shared shell chrome and cross-references are not reuse.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "a bench, a docket or a written ruling",
+      "reason": "The page renders a bench, a docket or a written ruling.",
+      "action": null,
+      "confidence": 0.75
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 5,
+    "failed": []
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 11,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": true,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 4,
+    "News": 0
+   },
+   "headings": [
+    "U.S. Supreme Court",
+    "THE JUSTICES",
+    "Chief Justice Quinn Dunn",
+    "Justice Morgan Jensen",
+    "Justice Felix Wozniak",
+    "Justice Morgan Shaw",
+    "Justice Dwight Brooks",
+    "Justice Andre Nguyen",
+    "Justice Chris Patel",
+    "Justice Celeste Hayes",
+    "Justice Carmen Sandoval",
+    "DOCKET",
+    "PRECEDENTS"
+   ],
+   "counts": {
+    "articles": 1,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 12
+   },
+   "genericScore": 0,
+   "maxRepeat": 1,
+   "components": 7,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 11,
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a bench, a docket or a written ruling).",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "The the courts structure leads; shared shell chrome and cross-references are not reuse.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "a bench, a docket or a written ruling",
+     "reason": "The page renders a bench, a docket or a written ruling.",
+     "action": null,
+     "confidence": 0.75
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0,
+    "maxRepeat": 1,
+    "components": 7,
+    "articleCount": 1,
+    "narrative": false,
+    "controls": 12,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 4,
+     "News": 0
+    },
+    "headings": [
+     "U.S. Supreme Court",
+     "THE JUSTICES",
+     "Chief Justice Quinn Dunn",
+     "Justice Morgan Jensen",
+     "Justice Felix Wozniak",
+     "Justice Morgan Shaw",
+     "Justice Dwight Brooks",
+     "Justice Andre Nguyen",
+     "Justice Chris Patel",
+     "Justice Celeste Hayes",
+     "Justice Carmen Sandoval",
+     "DOCKET",
+     "PRECEDENTS"
+    ]
+   }
+  },
+  {
+   "id": "institutional-courts-1920",
+   "tab": "Courts",
+   "variant": "actual",
+   "width": 1920,
+   "height": 1080,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-courts-1920.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-courts-1920-view.png",
+   "decision": "accept",
+   "reason": "Universal functional gates pass; the measured institutional criteria are inside their limits.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.88,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "4 type steps from 6 resolved sizes; the heading is 2.88 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.92,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 7,
+       "threshold": ">= 3 component types",
+       "reason": "7 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "pass",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 11,
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a bench, a docket or a written ruling).",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "The the courts structure leads; shared shell chrome and cross-references are not reuse.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "a bench, a docket or a written ruling",
+      "reason": "The page renders a bench, a docket or a written ruling.",
+      "action": null,
+      "confidence": 0.75
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 5,
+    "failed": []
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 11,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": true,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 4,
+    "News": 0
+   },
+   "headings": [
+    "U.S. Supreme Court",
+    "THE JUSTICES",
+    "Chief Justice Quinn Dunn",
+    "Justice Morgan Jensen",
+    "Justice Felix Wozniak",
+    "Justice Morgan Shaw",
+    "Justice Dwight Brooks",
+    "Justice Andre Nguyen",
+    "Justice Chris Patel",
+    "Justice Celeste Hayes",
+    "Justice Carmen Sandoval",
+    "DOCKET",
+    "PRECEDENTS"
+   ],
+   "counts": {
+    "articles": 1,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 12
+   },
+   "genericScore": 0,
+   "maxRepeat": 1,
+   "components": 7,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 11,
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a bench, a docket or a written ruling).",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "The the courts structure leads; shared shell chrome and cross-references are not reuse.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "a bench, a docket or a written ruling",
+     "reason": "The page renders a bench, a docket or a written ruling.",
+     "action": null,
+     "confidence": 0.75
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0,
+    "maxRepeat": 1,
+    "components": 7,
+    "articleCount": 1,
+    "narrative": false,
+    "controls": 12,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 4,
+     "News": 0
+    },
+    "headings": [
+     "U.S. Supreme Court",
+     "THE JUSTICES",
+     "Chief Justice Quinn Dunn",
+     "Justice Morgan Jensen",
+     "Justice Felix Wozniak",
+     "Justice Morgan Shaw",
+     "Justice Dwight Brooks",
+     "Justice Andre Nguyen",
+     "Justice Chris Patel",
+     "Justice Celeste Hayes",
+     "Justice Carmen Sandoval",
+     "DOCKET",
+     "PRECEDENTS"
+    ]
+   }
+  },
+  {
+   "id": "institutional-courts-generic-1440",
+   "tab": "Courts",
+   "variant": "generic",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-courts-generic-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-courts-generic-1440-view.png",
+   "decision": "reject",
+   "reason": "2 institutional criterion(a) failed: generic-dashboard, institutional-composition.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "blocked",
+     "reason": "Missing mandatory functional evidence: contrast.",
+     "missing": [
+      "contrast"
+     ],
+     "invalid": [],
+     "notApplicable": [
+      "actions",
+      "reach"
+     ]
+    },
+    "craft": {
+     "status": "fail",
+     "reason": "Aesthetic criteria failed: generic, density, variety.",
+     "score": 0.4,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": ">= 1.6x",
+       "reason": "No resolved font sizes.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 1,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout reads as a generic dashboard: equal cards in a grid, little narrative text.",
+       "action": "Replace the card grid's top row with the screen's own record: a lede, a named actor and one dominant decision surface.",
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 0.23,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "The screen is mostly empty (0.23 chars / 1000px2).",
+       "action": "Give the record more substance; an empty shell cannot lead.",
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 2,
+       "threshold": ">= 3 component types",
+       "reason": "Only 2 component types: the screen is one repeated shape.",
+       "action": "Introduce one contrasting component (a timeline, a roster, a ruling) that the screen's own content needs.",
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [
+      "generic",
+      "density",
+      "variety"
+     ],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "fail",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "abstain",
+      "value": 0,
+      "threshold": "own-institution record",
+      "reason": "The page carries no the courts vocabulary at all; fit cannot be judged.",
+      "action": null,
+      "confidence": 0.3
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "No foreign heading or structure was measured.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "fail",
+      "value": 1,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen reads as a generic dashboard: equal cards, little narrative and no the courts record.",
+      "action": "Replace the equal card row with the a bench, a docket or a written ruling. Keep one lead record, not nine interchangeable tiles.",
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "fail",
+      "value": null,
+      "threshold": "a bench, a docket or a written ruling",
+      "reason": "The page has no a bench, a docket or a written ruling that belongs to the courts.",
+      "action": "Make the the courts record the first readable object; do not use a shared dashboard card row.",
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 4,
+    "failed": [
+     "generic-dashboard",
+     "institutional-composition"
+    ]
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "Dashboard",
+    "METRIC 1",
+    "METRIC 2",
+    "METRIC 3",
+    "METRIC 4",
+    "METRIC 5",
+    "METRIC 6",
+    "METRIC 7",
+    "METRIC 8",
+    "METRIC 9"
+   ],
+   "counts": {
+    "articles": 0,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 0
+   },
+   "genericScore": 1,
+   "maxRepeat": 1,
+   "components": 2,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "abstain",
+     "value": 0,
+     "threshold": "own-institution record",
+     "reason": "The page carries no the courts vocabulary at all; fit cannot be judged.",
+     "action": null,
+     "confidence": 0.3
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "No foreign heading or structure was measured.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "fail",
+     "value": 1,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen reads as a generic dashboard: equal cards, little narrative and no the courts record.",
+     "action": "Replace the equal card row with the a bench, a docket or a written ruling. Keep one lead record, not nine interchangeable tiles.",
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "fail",
+     "value": null,
+     "threshold": "a bench, a docket or a written ruling",
+     "reason": "The page has no a bench, a docket or a written ruling that belongs to the courts.",
+     "action": "Make the the courts record the first readable object; do not use a shared dashboard card row.",
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 1,
+    "maxRepeat": 1,
+    "components": 2,
+    "articleCount": 0,
+    "narrative": false,
+    "controls": 0,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "Dashboard",
+     "METRIC 1",
+     "METRIC 2",
+     "METRIC 3",
+     "METRIC 4",
+     "METRIC 5",
+     "METRIC 6",
+     "METRIC 7",
+     "METRIC 8",
+     "METRIC 9"
+    ]
+   }
+  },
+  {
+   "id": "institutional-news-1440",
+   "tab": "News",
+   "variant": "actual",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-news-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-news-1440-view.png",
+   "decision": "accept",
+   "reason": "Universal functional gates pass; the measured institutional criteria are inside their limits.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 3.86,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "7 type steps from 8 resolved sizes; the heading is 3.86 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "2 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.32,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 4,
+       "threshold": ">= 3 component types",
+       "reason": "4 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "pass",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 7,
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a lead story, article columns or a poll report).",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 2,
+      "threshold": "no dominant foreign signature",
+      "reason": "The the press structure leads; shared shell chrome and cross-references are not reuse.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "a lead story, article columns or a poll report",
+      "reason": "The page renders a lead story, article columns or a poll report.",
+      "action": null,
+      "confidence": 0.75
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 5,
+    "failed": []
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 5,
+    "Courts": 0,
+    "News": 7
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": true
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 2,
+    "Courts": 0,
+    "News": 2
+   },
+   "headings": [
+    "Newspapers and polls",
+    "The Capitol Ledger",
+    "Silas Ulrich cleared by ethics panel",
+    "MORE FROM THIS EDITION",
+    "Housing costs squeeze Tennessee families",
+    "West Virginia: Employer Flexibility Act",
+    "South Carolina: Regulatory Relief Act",
+    "Construction starts on Lakeshore Gas Plant",
+    "Governor Gus Carver unveils a budget for FY2029",
+    "Infrastructure Caucus formed in the State House",
+    "Hurricane hits Utah"
+   ],
+   "counts": {
+    "articles": 11,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 6
+   },
+   "genericScore": 0,
+   "maxRepeat": 1,
+   "components": 4,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 7,
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a lead story, article columns or a poll report).",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 2,
+     "threshold": "no dominant foreign signature",
+     "reason": "The the press structure leads; shared shell chrome and cross-references are not reuse.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "a lead story, article columns or a poll report",
+     "reason": "The page renders a lead story, article columns or a poll report.",
+     "action": null,
+     "confidence": 0.75
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0,
+    "maxRepeat": 1,
+    "components": 4,
+    "articleCount": 11,
+    "narrative": true,
+    "controls": 6,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 2,
+     "Courts": 0,
+     "News": 2
+    },
+    "headings": [
+     "Newspapers and polls",
+     "The Capitol Ledger",
+     "Silas Ulrich cleared by ethics panel",
+     "MORE FROM THIS EDITION",
+     "Housing costs squeeze Tennessee families",
+     "West Virginia: Employer Flexibility Act",
+     "South Carolina: Regulatory Relief Act",
+     "Construction starts on Lakeshore Gas Plant",
+     "Governor Gus Carver unveils a budget for FY2029",
+     "Infrastructure Caucus formed in the State House",
+     "Hurricane hits Utah"
+    ]
+   }
+  },
+  {
+   "id": "institutional-news-1920",
+   "tab": "News",
+   "variant": "actual",
+   "width": 1920,
+   "height": 1080,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-news-1920.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-news-1920-view.png",
+   "decision": "accept",
+   "reason": "Universal functional gates pass; the measured institutional criteria are inside their limits.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 3.86,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "7 type steps from 9 resolved sizes; the heading is 3.86 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "2 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.02,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 4,
+       "threshold": ">= 3 component types",
+       "reason": "4 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "pass",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 7,
+      "threshold": "own structure, or own headings with 3+ signals",
+      "reason": "The workspace carries its own institution's record (a lead story, article columns or a poll report).",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 2,
+      "threshold": "no dominant foreign signature",
+      "reason": "The the press structure leads; shared shell chrome and cross-references are not reuse.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "a lead story, article columns or a poll report",
+      "reason": "The page renders a lead story, article columns or a poll report.",
+      "action": null,
+      "confidence": 0.75
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 5,
+    "failed": []
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 5,
+    "Courts": 0,
+    "News": 7
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": true
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 2,
+    "Courts": 0,
+    "News": 2
+   },
+   "headings": [
+    "Newspapers and polls",
+    "The Capitol Ledger",
+    "Silas Ulrich cleared by ethics panel",
+    "MORE FROM THIS EDITION",
+    "Housing costs squeeze Tennessee families",
+    "West Virginia: Employer Flexibility Act",
+    "South Carolina: Regulatory Relief Act",
+    "Construction starts on Lakeshore Gas Plant",
+    "Governor Gus Carver unveils a budget for FY2029",
+    "Infrastructure Caucus formed in the State House",
+    "Hurricane hits Utah"
+   ],
+   "counts": {
+    "articles": 11,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 6
+   },
+   "genericScore": 0,
+   "maxRepeat": 1,
+   "components": 4,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 7,
+     "threshold": "own structure, or own headings with 3+ signals",
+     "reason": "The workspace carries its own institution's record (a lead story, article columns or a poll report).",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 2,
+     "threshold": "no dominant foreign signature",
+     "reason": "The the press structure leads; shared shell chrome and cross-references are not reuse.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "a lead story, article columns or a poll report",
+     "reason": "The page renders a lead story, article columns or a poll report.",
+     "action": null,
+     "confidence": 0.75
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0,
+    "maxRepeat": 1,
+    "components": 4,
+    "articleCount": 11,
+    "narrative": true,
+    "controls": 6,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 2,
+     "Courts": 0,
+     "News": 2
+    },
+    "headings": [
+     "Newspapers and polls",
+     "The Capitol Ledger",
+     "Silas Ulrich cleared by ethics panel",
+     "MORE FROM THIS EDITION",
+     "Housing costs squeeze Tennessee families",
+     "West Virginia: Employer Flexibility Act",
+     "South Carolina: Regulatory Relief Act",
+     "Construction starts on Lakeshore Gas Plant",
+     "Governor Gus Carver unveils a budget for FY2029",
+     "Infrastructure Caucus formed in the State House",
+     "Hurricane hits Utah"
+    ]
+   }
+  },
+  {
+   "id": "institutional-news-generic-1440",
+   "tab": "News",
+   "variant": "generic",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-news-generic-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-news-generic-1440-view.png",
+   "decision": "reject",
+   "reason": "2 institutional criterion(a) failed: generic-dashboard, institutional-composition.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "blocked",
+     "reason": "Missing mandatory functional evidence: contrast.",
+     "missing": [
+      "contrast"
+     ],
+     "invalid": [],
+     "notApplicable": [
+      "actions",
+      "reach"
+     ]
+    },
+    "craft": {
+     "status": "fail",
+     "reason": "Aesthetic criteria failed: generic, density, variety.",
+     "score": 0.4,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": ">= 1.6x",
+       "reason": "No resolved font sizes.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 1,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout reads as a generic dashboard: equal cards in a grid, little narrative text.",
+       "action": "Replace the card grid's top row with the screen's own record: a lede, a named actor and one dominant decision surface.",
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 0.23,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "The screen is mostly empty (0.23 chars / 1000px2).",
+       "action": "Give the record more substance; an empty shell cannot lead.",
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 2,
+       "threshold": ">= 3 component types",
+       "reason": "Only 2 component types: the screen is one repeated shape.",
+       "action": "Introduce one contrasting component (a timeline, a roster, a ruling) that the screen's own content needs.",
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [
+      "generic",
+      "density",
+      "variety"
+     ],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "fail",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "abstain",
+      "value": 0,
+      "threshold": "own-institution record",
+      "reason": "The page carries no the press vocabulary at all; fit cannot be judged.",
+      "action": null,
+      "confidence": 0.3
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "pass",
+      "value": 0,
+      "threshold": "no dominant foreign signature",
+      "reason": "No foreign heading or structure was measured.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "fail",
+      "value": 1,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen reads as a generic dashboard: equal cards, little narrative and no the press record.",
+      "action": "Replace the equal card row with the a lead story, article columns or a poll report. Keep one lead record, not nine interchangeable tiles.",
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "fail",
+      "value": null,
+      "threshold": "a lead story, article columns or a poll report",
+      "reason": "The page has no a lead story, article columns or a poll report that belongs to the press.",
+      "action": "Make the the press record the first readable object; do not use a shared dashboard card row.",
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 4,
+    "failed": [
+     "generic-dashboard",
+     "institutional-composition"
+    ]
+   },
+   "signals": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 0,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "Dashboard",
+    "METRIC 1",
+    "METRIC 2",
+    "METRIC 3",
+    "METRIC 4",
+    "METRIC 5",
+    "METRIC 6",
+    "METRIC 7",
+    "METRIC 8",
+    "METRIC 9"
+   ],
+   "counts": {
+    "articles": 0,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 0,
+    "images": 0,
+    "buttons": 0
+   },
+   "genericScore": 1,
+   "maxRepeat": 1,
+   "components": 2,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "abstain",
+     "value": 0,
+     "threshold": "own-institution record",
+     "reason": "The page carries no the press vocabulary at all; fit cannot be judged.",
+     "action": null,
+     "confidence": 0.3
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "pass",
+     "value": 0,
+     "threshold": "no dominant foreign signature",
+     "reason": "No foreign heading or structure was measured.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "fail",
+     "value": 1,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen reads as a generic dashboard: equal cards, little narrative and no the press record.",
+     "action": "Replace the equal card row with the a lead story, article columns or a poll report. Keep one lead record, not nine interchangeable tiles.",
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "fail",
+     "value": null,
+     "threshold": "a lead story, article columns or a poll report",
+     "reason": "The page has no a lead story, article columns or a poll report that belongs to the press.",
+     "action": "Make the the press record the first readable object; do not use a shared dashboard card row.",
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 1,
+    "maxRepeat": 1,
+    "components": 2,
+    "articleCount": 0,
+    "narrative": false,
+    "controls": 0,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 0,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "Dashboard",
+     "METRIC 1",
+     "METRIC 2",
+     "METRIC 3",
+     "METRIC 4",
+     "METRIC 5",
+     "METRIC 6",
+     "METRIC 7",
+     "METRIC 8",
+     "METRIC 9"
+    ]
+   }
+  },
+  {
+   "id": "institutional-legislature-l-lookalike-1440",
+   "tab": "Legislature",
+   "variant": "l-lookalike",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-legislature-l-lookalike-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-legislature-l-lookalike-1440-view.png",
+   "decision": "reject",
+   "reason": "3 institutional criterion(a) failed: institutional-fit, inappropriate-reuse, institutional-composition.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.07,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "6 type steps from 11 resolved sizes; the heading is 2.07 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.89,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 10,
+       "threshold": ">= 3 component types",
+       "reason": "10 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "fail",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "fail",
+      "value": 0,
+      "threshold": "at least one own-institution signal",
+      "reason": "No the legislature signal is present, while the screen shows Executive headings or structure.",
+      "action": "Use the the legislature record: a chamber, a vote record or a bill agenda. Do not copy another institution's desk or paper.",
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "fail",
+      "value": 2,
+      "threshold": "no foreign layout in this workspace",
+      "reason": "The screen has Executive headings or structure but no the legislature record; this is another institution's layout.",
+      "action": "Build the the legislature record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
+      "confidence": 0.9
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "fail",
+      "value": null,
+      "threshold": "a chamber, a vote record or a bill agenda",
+      "reason": "The page has no a chamber, a vote record or a bill agenda that belongs to the legislature.",
+      "action": "Make the the legislature record the first readable object; do not use a shared dashboard card row.",
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 5,
+    "failed": [
+     "institutional-fit",
+     "inappropriate-reuse",
+     "institutional-composition"
+    ]
+   },
+   "signals": {
+    "Executive": 1,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 2,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State of the administration",
+    "Decisions on your desk",
+    "Name your Secretary of Education",
+    "THE QUEUE 3",
+    "THE CABINET"
+   ],
+   "counts": {
+    "articles": 2,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 1,
+    "images": 0,
+    "buttons": 2
+   },
+   "genericScore": 0,
+   "maxRepeat": 1,
+   "components": 10,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "fail",
+     "value": 0,
+     "threshold": "at least one own-institution signal",
+     "reason": "No the legislature signal is present, while the screen shows Executive headings or structure.",
+     "action": "Use the the legislature record: a chamber, a vote record or a bill agenda. Do not copy another institution's desk or paper.",
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "fail",
+     "value": 2,
+     "threshold": "no foreign layout in this workspace",
+     "reason": "The screen has Executive headings or structure but no the legislature record; this is another institution's layout.",
+     "action": "Build the the legislature record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
+     "confidence": 0.9
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "fail",
+     "value": null,
+     "threshold": "a chamber, a vote record or a bill agenda",
+     "reason": "The page has no a chamber, a vote record or a bill agenda that belongs to the legislature.",
+     "action": "Make the the legislature record the first readable object; do not use a shared dashboard card row.",
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0,
+    "maxRepeat": 1,
+    "components": 10,
+    "articleCount": 2,
+    "narrative": true,
+    "controls": 2,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 2,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Name your Secretary of Education",
+     "THE QUEUE 3",
+     "THE CABINET"
+    ]
+   }
+  },
+  {
+   "id": "institutional-courts-l-lookalike-1440",
+   "tab": "Courts",
+   "variant": "l-lookalike",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-courts-l-lookalike-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-courts-l-lookalike-1440-view.png",
+   "decision": "reject",
+   "reason": "3 institutional criterion(a) failed: institutional-fit, inappropriate-reuse, institutional-composition.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.07,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "6 type steps from 11 resolved sizes; the heading is 2.07 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.89,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 10,
+       "threshold": ">= 3 component types",
+       "reason": "10 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "fail",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "fail",
+      "value": 0,
+      "threshold": "at least one own-institution signal",
+      "reason": "No the courts signal is present, while the screen shows Executive headings or structure.",
+      "action": "Use the the courts record: a bench, a docket or a written ruling. Do not copy another institution's desk or paper.",
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "fail",
+      "value": 2,
+      "threshold": "no foreign layout in this workspace",
+      "reason": "The screen has Executive headings or structure but no the courts record; this is another institution's layout.",
+      "action": "Build the the courts record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
+      "confidence": 0.9
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "fail",
+      "value": null,
+      "threshold": "a bench, a docket or a written ruling",
+      "reason": "The page has no a bench, a docket or a written ruling that belongs to the courts.",
+      "action": "Make the the courts record the first readable object; do not use a shared dashboard card row.",
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 5,
+    "failed": [
+     "institutional-fit",
+     "inappropriate-reuse",
+     "institutional-composition"
+    ]
+   },
+   "signals": {
+    "Executive": 1,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 2,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State of the administration",
+    "Decisions on your desk",
+    "Name your Secretary of Education",
+    "THE QUEUE 3",
+    "THE CABINET"
+   ],
+   "counts": {
+    "articles": 2,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 1,
+    "images": 0,
+    "buttons": 2
+   },
+   "genericScore": 0,
+   "maxRepeat": 1,
+   "components": 10,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "fail",
+     "value": 0,
+     "threshold": "at least one own-institution signal",
+     "reason": "No the courts signal is present, while the screen shows Executive headings or structure.",
+     "action": "Use the the courts record: a bench, a docket or a written ruling. Do not copy another institution's desk or paper.",
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "fail",
+     "value": 2,
+     "threshold": "no foreign layout in this workspace",
+     "reason": "The screen has Executive headings or structure but no the courts record; this is another institution's layout.",
+     "action": "Build the the courts record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
+     "confidence": 0.9
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "fail",
+     "value": null,
+     "threshold": "a bench, a docket or a written ruling",
+     "reason": "The page has no a bench, a docket or a written ruling that belongs to the courts.",
+     "action": "Make the the courts record the first readable object; do not use a shared dashboard card row.",
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0,
+    "maxRepeat": 1,
+    "components": 10,
+    "articleCount": 2,
+    "narrative": true,
+    "controls": 2,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 2,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Name your Secretary of Education",
+     "THE QUEUE 3",
+     "THE CABINET"
+    ]
+   }
+  },
+  {
+   "id": "institutional-news-l-lookalike-1440",
+   "tab": "News",
+   "variant": "l-lookalike",
+   "width": 1440,
+   "height": 900,
+   "image": "qa-report/art-critic/institutional/institutional-institutional-news-l-lookalike-1440.png",
+   "viewImage": "qa-report/art-critic/institutional/institutional-institutional-news-l-lookalike-1440-view.png",
+   "decision": "reject",
+   "reason": "3 institutional criterion(a) failed: institutional-fit, inappropriate-reuse, institutional-composition.",
+   "universal": {
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "craft": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.07,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "6 type steps from 11 resolved sizes; the heading is 2.07 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.89,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 10,
+       "threshold": ">= 3 component types",
+       "reason": "10 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    }
+   },
+   "institutional": {
+    "status": "fail",
+    "findings": [
+     {
+      "id": "institutional-fit",
+      "criterion": "institutional",
+      "status": "fail",
+      "value": 0,
+      "threshold": "at least one own-institution signal",
+      "reason": "No the press signal is present, while the screen shows Executive headings or structure.",
+      "action": "Use the the press record: a lead story, article columns or a poll report. Do not copy another institution's desk or paper.",
+      "confidence": 0.85
+     },
+     {
+      "id": "inappropriate-reuse",
+      "criterion": "institutional",
+      "status": "fail",
+      "value": 2,
+      "threshold": "no foreign layout in this workspace",
+      "reason": "The screen has Executive headings or structure but no the press record; this is another institution's layout.",
+      "action": "Build the the press record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
+      "confidence": 0.9
+     },
+     {
+      "id": "generic-dashboard",
+      "criterion": "identity",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "repetition",
+      "criterion": "composition",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 3 identical blocks",
+      "reason": "No block repeats more than three times.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-composition",
+      "criterion": "composition",
+      "status": "fail",
+      "value": null,
+      "threshold": "a lead story, article columns or a poll report",
+      "reason": "The page has no a lead story, article columns or a poll report that belongs to the press.",
+      "action": "Make the the press record the first readable object; do not use a shared dashboard card row.",
+      "confidence": 0.8
+     },
+     {
+      "id": "institutional-coherence",
+      "criterion": "composition",
+      "status": "abstain",
+      "value": null,
+      "threshold": "surface, balance and subject continuity",
+      "reason": "Coherence needs all three channels; measured: .",
+      "action": null,
+      "confidence": 0.25
+     }
+    ],
+    "measured": 5,
+    "failed": [
+     "institutional-fit",
+     "inappropriate-reuse",
+     "institutional-composition"
+    ]
+   },
+   "signals": {
+    "Executive": 1,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "structural": {
+    "cabinet": false,
+    "orders": false,
+    "rollcall": false,
+    "docket": false,
+    "bench": false,
+    "edition": false
+   },
+   "headingFits": {
+    "Executive": 2,
+    "Legislature": 0,
+    "Courts": 0,
+    "News": 0
+   },
+   "headings": [
+    "State of the administration",
+    "Decisions on your desk",
+    "Name your Secretary of Education",
+    "THE QUEUE 3",
+    "THE CABINET"
+   ],
+   "counts": {
+    "articles": 2,
+    "tables": 0,
+    "tableRows": 0,
+    "details": 0,
+    "lists": 1,
+    "images": 0,
+    "buttons": 2
+   },
+   "genericScore": 0,
+   "maxRepeat": 1,
+   "components": 10,
+   "findings": [
+    {
+     "id": "institutional-fit",
+     "criterion": "institutional",
+     "status": "fail",
+     "value": 0,
+     "threshold": "at least one own-institution signal",
+     "reason": "No the press signal is present, while the screen shows Executive headings or structure.",
+     "action": "Use the the press record: a lead story, article columns or a poll report. Do not copy another institution's desk or paper.",
+     "confidence": 0.85
+    },
+    {
+     "id": "inappropriate-reuse",
+     "criterion": "institutional",
+     "status": "fail",
+     "value": 2,
+     "threshold": "no foreign layout in this workspace",
+     "reason": "The screen has Executive headings or structure but no the press record; this is another institution's layout.",
+     "action": "Build the the press record from its own materials. Shared shell chrome is allowed; another institution's desk is not.",
+     "confidence": 0.9
+    },
+    {
+     "id": "generic-dashboard",
+     "criterion": "identity",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The screen has an institutional structure, not an equal-card dashboard.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "repetition",
+     "criterion": "composition",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 3 identical blocks",
+     "reason": "No block repeats more than three times.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-composition",
+     "criterion": "composition",
+     "status": "fail",
+     "value": null,
+     "threshold": "a lead story, article columns or a poll report",
+     "reason": "The page has no a lead story, article columns or a poll report that belongs to the press.",
+     "action": "Make the the press record the first readable object; do not use a shared dashboard card row.",
+     "confidence": 0.8
+    },
+    {
+     "id": "institutional-coherence",
+     "criterion": "composition",
+     "status": "abstain",
+     "value": null,
+     "threshold": "surface, balance and subject continuity",
+     "reason": "Coherence needs all three channels; measured: .",
+     "action": null,
+     "confidence": 0.25
+    }
+   ],
+   "evidence": {
+    "genericScore": 0,
+    "maxRepeat": 1,
+    "components": 10,
+    "articleCount": 2,
+    "narrative": true,
+    "controls": 2,
+    "actions": 0,
+    "headingFits": {
+     "Executive": 2,
+     "Legislature": 0,
+     "Courts": 0,
+     "News": 0
+    },
+    "headings": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Name your Secretary of Education",
+     "THE QUEUE 3",
+     "THE CABINET"
+    ]
+   }
+  }
+ ]
+}

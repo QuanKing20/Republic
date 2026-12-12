@@ -20,11 +20,15 @@ test("typography abstains without a specimen and reads a scale when it has one",
   assert.deepStrictEqual(good.concerns, []);
   // and it can fail: too many steps, too many families, a long measure and thin body contrast
   const bad = C.typographyReport({
-    samples: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 44].map((size, i) => sample({ size, family: "Family" + (i % 5) + ", serif", contrast: 3.1 })),
+    samples: [8, 10, 12, 15, 18, 22, 27, 33, 40, 49, 60].map((size, i) => sample({ size, family: "Family" + (i % 5) + ", serif", contrast: 3.1 })),
     measure: { maxChars: 160 },
   });
   assert.strictEqual(bad.verdict, "needs work");
-  assert.ok(bad.concerns.some(c => /distinct type sizes/.test(c)));
+  assert.strictEqual(bad.basis.find(b => b.key === "typeSteps").value, 11);
+  assert.ok(bad.concerns.some(c => /type steps from/.test(c)));
+  const near = C.typographyReport({ samples: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 44].map(size => sample({ size })) });
+  assert.ok(near.basis.find(b => b.key === "typeSteps").value < 10, "nearby resolved sizes are grouped into visual steps");
+  assert.ok(!near.concerns.some(c => /type steps from/.test(c)), "raw size count must not trigger a scale failure");
   assert.ok(bad.concerns.some(c => /families/.test(c)));
   assert.ok(bad.concerns.some(c => /characters/.test(c)));
   assert.ok(bad.concerns.some(c => /contrast/.test(c)));
