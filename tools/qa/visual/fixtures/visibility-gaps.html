@@ -41,6 +41,19 @@
       <button id="side-btn" style="position:absolute;right:20px;top:320px">Under a side sheet</button>
       <div id="sheet"></div>
 
+      <!-- 7. R-1: an overflow ancestor whose box contains the control is not a clip -->
+      <div id="cozy" style="overflow:hidden;width:220px"><button id="cozy-btn">Inside a containing clip</button></div>
+
+      <!-- 8. R-1 on SVG: a glyph contained by its own svg root is not clipped by it -->
+      <svg id="chart" width="140" height="60" tabindex="0" style="display:block">
+        <text id="glyph" x="70" y="34" text-anchor="middle" font-size="12" tabindex="0">OH</text>
+      </svg>
+
+      <!-- 9. R-2: a non-rectangular clip-path paints out its corners -->
+      <div id="circ" style="clip-path:circle(50% at 50% 50%);width:240px;height:140px;background:#eef">
+        <button id="circ-btn" style="background:#fff">Corner outside the circle</button>
+      </div>
+
       <!-- 6. an inner scroller whose position trapped() must restore -->
       <div class="pane" id="pane">
         <button id="pane-a">Pane, at rest</button>

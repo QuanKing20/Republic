@@ -215,7 +215,7 @@ async function verifyBarProbe(browser) {
           glyphs: judged.filter(r => r.kind === "svg").length,
           byStatus: VIS.byStatus(vm),
           cut: cut.filter(r => r.kind !== "svg").map(r => ({ name: r.name, status: r.status, share: r.share })).slice(0, 10),
-          glyphsCut: cut.filter(r => r.kind === "svg").length,
+          glyphsCut: judged.filter(r => r.kind === "svg" && r.status === "clipped").length,
           trapped: trapped.map(r => ({ name: r.name, status: r.status, kind: r.kind })),
         };
         // The defect gate is on real controls; SVG seat glyphs are published above as their own class, not hidden.

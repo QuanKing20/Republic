@@ -9,7 +9,7 @@
 //   - hit    : elementFromPoint() at the top, middle and bottom edge returns the control
 //   - focus  : after keyboard focus the control is still fully visible
 //   - clear  : after scrolling to the end of the page the control is fully visible
-// Usage: node tools/qa/decision-fold.js [--revision=<sha>] [--json]
+// Usage: node tools/qa/decision-fold.js [--revision=<sha>] [--json=<path>]
 const { chromium } = require("playwright");
 const path = require("path");
 const fs = require("node:fs");
@@ -18,6 +18,7 @@ const url = "file://" + path.join(ROOT, "index.html").replace(/\\/g, "/");
 const HEAD = (() => { try { return require("child_process").execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim(); } catch (e) { return null; } })();
 const EXPECT = (process.argv.find(a => a.startsWith("--revision=")) || "").split("=")[1] || "";
 const OUT = process.argv.find(a => a.startsWith("--out="))?.slice("--out=".length);
+const JSONOUT = process.argv.find(a => a.startsWith("--json="))?.slice("--json=".length);
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 if (EXPECT && HEAD !== EXPECT) { console.error("revision mismatch: expected " + EXPECT + ", checkout is " + HEAD); process.exit(2); }
 const WIDTHS = [[1280, 720], [1440, 900], [1920, 1080], [2560, 1440], [3840, 2160]];
@@ -72,7 +73,8 @@ const MEASURE = () => {
       label: (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44),
       top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height),
       full: r.top >= ribBottom - 1 && r.bottom <= barTop - 1,
-      hidden: Math.max(0, Math.round(r.bottom - (barTop - 1))) + Math.max(0, Math.round(ribBottom - (r.top + 1))),
+      // Bounded by the control's own height: 732 - (649 - 1) alone printed 84 px for a 75 px box.
+      hidden: Math.min(Math.round(r.height), Math.max(0, Math.round(r.bottom - (barTop - 1))) + Math.max(0, Math.round(ribBottom - (r.top + 1)))),
       hitTop: at(r.top + 3), hitMid: at((r.top + r.bottom) / 2), hitBottom: at(r.bottom - 3),
     });
   }
@@ -206,6 +208,15 @@ async function officeComeback(page, width, height) {
   }
   console.log("\nrevision " + HEAD + "  page errors: " + (errors.length ? errors.join(" | ") : "none") + "  covered controls: " + defects.length);
   if (defects.length) console.log(JSON.stringify(defects, null, 1));
+  if (JSONOUT) fs.writeFileSync(JSONOUT, JSON.stringify({
+    revision: HEAD, generated: new Date().toISOString(),
+    views: rows.map(r => ({
+      width: r.width, scroller: r.initial.scroller, scrollTop: r.initial.scrollTop,
+      barTop: r.initial.barTop, ribbonBottom: r.initial.ribbonBottom, scrollRoom: r.initial.scrollRoom,
+      options: r.initial.buttons.map(x => ({ label: x.label, top: x.top, bottom: x.bottom, height: x.h, hidden: x.hidden, full: x.full })),
+      focused: r.focused, endCovered: r.initial.endCovered,
+    })),
+  }, null, 1));
   await b.close();
   if (defects.length || errors.length) process.exitCode = 1;
 })();

@@ -85,6 +85,31 @@ test("clip-path cuts painting and hit testing; an ancestor hit is not the contro
   } finally { await b.close(); }
 });
 
+test("R-1: an overflow ancestor that contains the control is not a clip", { skip }, async () => {
+  const b = await pw.chromium.launch({ args: ["--allow-file-access-from-files", "--hide-scrollbars"] });
+  try {
+    const page = await open(b);
+    const m = await measure(page);
+    assert.equal(statusOf(m, "#cozy-btn"), "fully-visible", "an overflow ancestor that changes nothing was called a clip");
+    const it = m.items.find(i => i.sel === "#glyph");
+    assert.ok(it, "the SVG glyph is measured");
+    assert.equal(VIS.classify(it, m).status, "fully-visible", "a glyph inside its svg viewport is not clipped by svg{overflow:hidden}");
+    assert.equal(it.clip.by, null, "the svg root is named as a clip only when it cuts the glyph");
+  } finally { await b.close(); }
+});
+
+test("R-2: a non-rectangular clip-path makes an ancestor hit a cover", { skip }, async () => {
+  const b = await pw.chromium.launch({ args: ["--allow-file-access-from-files", "--hide-scrollbars"] });
+  try {
+    const page = await open(b);
+    const m = await measure(page);
+    const it = m.items.find(i => i.sel === "#circ-btn");
+    assert.ok(it, "the control inside circle() is measured");
+    assert.equal(it.clip.confine, true, "a non-inset clip-path sets confine");
+    assert.equal(VIS.classify(it, m).status, "obscured", "the clipped-out corner was called " + VIS.classify(it, m).status);
+  } finally { await b.close(); }
+});
+
 test("trapped() restores every scroller it moves, not only the column", { skip }, async () => {
   const b = await pw.chromium.launch({ args: ["--allow-file-access-from-files", "--hide-scrollbars"] });
   try {

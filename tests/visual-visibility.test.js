@@ -89,6 +89,31 @@ test("synthetic fixture: fully visible, covered, clipped, hidden and scrollable 
   } finally { await b.close(); }
 });
 
+test("R-3: hidden pixels can never exceed the control's own height", () => {
+  const lower = { top: 657, bottom: 732, height: 75 };
+  assert.equal(VIS.hiddenPx(lower, 649, 60), 75, "a 75 px box cannot lose 84 px");
+  const upper = { top: 601, bottom: 650, height: 49 };
+  assert.equal(VIS.hiddenPx(upper, 649, 60), 2, "2 px of a 49 px box");
+  assert.equal(VIS.hiddenPx({ top: 700, bottom: 800, height: 100 }, 649, 60), 100, "wholly under the dock: at most its height");
+});
+
+test("the committed review record agrees with its own statuses", () => {
+  const rec = require("../QA/screenshots/visibility-review-2026-12-12.json");
+  for (const c of [...rec.screens.captures, ...rec.office.captures]) {
+    const sum = Object.values(c.byStatus).reduce((a, n) => a + n, 0);
+    assert.equal(c.measured, c.controls + c.glyphs, `${c.screen} ${c.width}: measured is not controls + glyphs`);
+    assert.equal(sum, c.measured, `${c.screen} ${c.width}: byStatus sums to ${sum}`);
+    assert.ok(c.glyphsCut <= c.glyphs, `${c.screen} ${c.width}: more glyphs cut than measured`);
+  }
+  for (const c of rec.screens.captures.filter(c => c.screen === "Legislature")) {
+    assert.equal(c.glyphsCut, 0, `Legislature ${c.width}: a seat glyph is cut by the fold, not by an ancestor`);
+    assert.ok((c.byStatus["partially-visible"] || 0) >= 4, `Legislature ${c.width}: the fold-cut glyphs are not published`);
+  }
+  for (const v of rec.decisions.views) for (const o of v.options) {
+    assert.ok(o.hidden <= o.height, `${v.width} ${o.label}: hidden ${o.hidden} px of a ${o.height} px box`);
+  }
+});
+
 test("real Office screen: a control scrolled under the ribbon is not fully visible, and the fold is the ribbon-to-dock region", { skip }, async () => {
   const b = await pw.chromium.launch({ args: ["--allow-file-access-from-files", "--hide-scrollbars"] });
   const page = await b.newPage({ viewport: { width: 1440, height: 900 } });

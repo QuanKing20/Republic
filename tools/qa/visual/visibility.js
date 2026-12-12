@@ -15,9 +15,10 @@
 //
 // Paint versus pointer: `elementFromPoint` ignores a cover with `pointer-events:none`, so an opaque banner over a
 // button was called visible. During the measurement pass the module forces `pointer-events:auto` on every element
-// (one style element, removed in `finally`) and reads `elementsFromPoint`; the first *painted* element above the
+// (one style element, removed in `finally`) and reads `elementFromPoint`; the first *painted* element above the
 // target is the covering element. `clip-path: inset()` is intersected like an overflow clip; any other clip-path
-// makes the box "confined", so a point that lands on an ancestor counts as covered.
+// makes the box "confined", so a point that lands on an ancestor counts as covered. A clip that does not narrow the
+// box is not a clip.
 const DEFAULT = { scroller: ".shell > .main", dock: "#bar", selectors: "button,a[href],input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=link],[tabindex]:not([tabindex='-1'])", clearShare: 0.98, barMinWidth: 0.9, cols: 7, rows: 5 };
 
 function measure(opts) {
@@ -92,10 +93,12 @@ function measure(opts) {
   try {
     // The topmost painted element above the target at (x, y), or null when the target itself is the painted top.
     // With pointer-events forced on, elementFromPoint returns the painted top: the target, or the painted cover above it.
-    const coverAt = el => (x, y) => {
+    const coverAt = (el, confining) => (x, y) => {
       const t = document.elementFromPoint(Math.min(W - 1, Math.max(0, x)), Math.min(H - 1, Math.max(0, y)));
-      // A rounded corner samples the control's own ancestor: that is the control's background, not a cover.
-      if (!t || t === el || el.contains(t) || t.contains(el)) return null;
+      if (!t || t === el || el.contains(t)) return null;
+      // A rounded corner samples the control's own ancestor: that is the control's background, not a cover. Inside a
+      // non-rectangular clip-path the ancestor's corner is not painted, so an ancestor hit there is a cover.
+      if (t.contains(el)) return confining ? t : null;
       return painted(t) ? t : null;
     };
     const items = [];
@@ -106,34 +109,44 @@ function measure(opts) {
       const inside = barOf(el);
       let clip = inside.length ? { left: 0, top: 0, right: W, bottom: H } : { left: content.left, top: content.top, right: content.right, bottom: content.bottom };
       let by = null, scroll = false, confine = false;
+      // What the target itself would lose: an ancestor box that contains it narrows the region but not the target.
+      const visArea = c => Math.max(0, Math.min(c.right, r.right) - Math.max(c.left, r.left)) * Math.max(0, Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top));
       if (!inside.length) for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
         const ps = getComputedStyle(p);
-        let cut = false;
+        // A clip is only a clip when it narrows the box. An SVG root's overflow:hidden contains its whole glyph, and
+        // the fold edge is the scroller region, not an ancestor clip. Counting a clip that changes nothing classified
+        // fold-cut seat glyphs as clipped by the SVG and invented an app defect that did not exist.
+        let narrow = false;
         if (/(hidden|clip|auto|scroll)/.test(ps.overflowX + ps.overflowY)) {
           const pr = p.getBoundingClientRect();
-          clip = { left: Math.max(clip.left, pr.left), top: Math.max(clip.top, pr.top), right: Math.min(clip.right, pr.right), bottom: Math.min(clip.bottom, pr.bottom) };
+          const nb = { left: Math.max(clip.left, pr.left), top: Math.max(clip.top, pr.top), right: Math.min(clip.right, pr.right), bottom: Math.min(clip.bottom, pr.bottom) };
+          if (visArea(nb) < visArea(clip) - 0.5) { clip = nb; narrow = true; }
           if (/(auto|scroll)/.test(ps.overflowY + ps.overflowX)) scroll = true;
-          cut = true;
         }
         const ins = insetOf(ps);
-        if (ins === "other") { confine = true; cut = true; }
-        else if (ins) {
+        if (ins === "other") {
+          // A non-rectangular clip cannot be intersected as a box. It confines the target: a point that lands on an
+          // ancestor may be outside the painted shape, so `coverAt` treats that hit as a cover.
+          confine = true;
           const pr = p.getBoundingClientRect();
-          clip = {
+          if (r.left < pr.left - 0.5 || r.top < pr.top - 0.5 || r.right > pr.right + 0.5 || r.bottom > pr.bottom + 0.5) narrow = true;
+        } else if (ins) {
+          const pr = p.getBoundingClientRect();
+          const nb = {
             left: Math.max(clip.left, pr.left + ins.px(ins.l, pr.width)),
             top: Math.max(clip.top, pr.top + ins.px(ins.t, pr.height)),
             right: Math.min(clip.right, pr.right - ins.px(ins.r, pr.width)),
             bottom: Math.min(clip.bottom, pr.bottom - ins.px(ins.b, pr.height)),
           };
-          cut = true;
+          if (visArea(nb) < visArea(clip) - 0.5) { clip = nb; narrow = true; }
         }
-        if (cut && !by && p !== app && !p.contains(app)) by = path(p);
+        if (narrow && !by && p !== app && !p.contains(app)) by = path(p);
       }
       const vis = { left: Math.max(r.left, clip.left), top: Math.max(r.top, clip.top), right: Math.min(r.right, clip.right), bottom: Math.min(r.bottom, clip.bottom) };
       vis.width = Math.max(0, vis.right - vis.left); vis.height = Math.max(0, vis.bottom - vis.top);
       const share = r.width * r.height ? (vis.width * vis.height) / (r.width * r.height) : 0;
       const hits = { n: 0, self: 0, other: 0, by: [] };
-      const at = coverAt(el);
+      const at = coverAt(el, confine);
       if (vis.width > 2 && vis.height > 2) {
         // Small controls get a 5 x 4 grid; larger ones the full 7 x 5. The result is a share, not a point count.
         const c = vis.width * vis.height < 2500 ? 5 : cols, rw = vis.width * vis.height < 2500 ? 4 : rows;
@@ -265,4 +278,14 @@ async function trapped(page, m, opts) {
   return out;
 }
 
-module.exports = { measure, fold, inFold, classify, classifyAll, problems, byStatus, trapped, DEFAULT };
+/**
+ * Pixels of a control that the dock and the ribbon hide. A control cannot lose more pixels than its own height:
+ * `bottom - (barTop - 1)` alone printed 84 px for a 75 px box, a number that cannot exist.
+ */
+function hiddenPx(rect, barTop, ribBottom) {
+  const below = Math.max(0, Math.round(rect.bottom - (barTop - 1)));
+  const above = Math.max(0, Math.round(ribBottom - (rect.top + 1)));
+  return Math.min(Math.round(rect.height), below + above);
+}
+
+module.exports = { measure, fold, inFold, classify, classifyAll, problems, byStatus, trapped, hiddenPx, DEFAULT };
