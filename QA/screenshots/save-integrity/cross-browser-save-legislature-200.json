@@ -1,0 +1,914 @@
+{
+ "schema": "republic.save.cross-browser/1",
+ "label": "legislature-200",
+ "at": "2026-12-12T19:46:09.755Z",
+ "tool": "tools/qa/save/cross-browser-save.js",
+ "target": {
+  "root": "D:\\Documents\\Republic\\worktrees\\Legislature-XB",
+  "revision": "df36477be0d03e956f6dda7a55325c5cbac37021",
+  "dirty": false,
+  "files": {
+   "index.html": "b3445d744090c1cb",
+   "src/sim.js": "3131506a49393997",
+   "src/save-store.js": "07ecfb1742ac9491",
+   "src/save-browser.js": "3613cacf93260363",
+   "src/pack.js": "b0e36afc3b1c411a"
+  }
+ },
+ "runner": {
+  "root": "D:\\Documents\\Republic\\worktrees\\Save-XB",
+  "revision": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
+  "dirty": true
+ },
+ "playwright": "1.65.2",
+ "origin": "http://127.0.0.1",
+ "cycles": 5,
+ "quarters": 160,
+ "engines": [
+  {
+   "browser": "chromium",
+   "version": "159.0.8154.6",
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "checks": [
+    {
+     "name": "localStorage is available",
+     "ok": true,
+     "detail": {
+      "ok": true
+     }
+    },
+    {
+     "name": "career starts and saves",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "quarter": 4,
+      "bytes": 1173882
+     }
+    },
+    {
+     "name": "Save & load panel writes and reads a slot",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "sameText": true,
+      "viewRendered": true,
+      "quarter": 4
+     }
+    },
+    {
+     "name": "save and load cycles keep the exact save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "cycles": 5,
+      "duplicates": 5,
+      "firstBad": null
+     }
+    },
+    {
+     "name": "the slots are released for the next cases",
+     "ok": true,
+     "detail": {
+      "ok": true
+     }
+    },
+    {
+     "name": "format-10 legacy save loads and migrates",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "version": 11,
+      "quarter": 24,
+      "hadCau": true
+     }
+    },
+    {
+     "name": "format-9 legacy save loads and migrates",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "version": 11,
+      "quarter": 24
+     }
+    },
+    {
+     "name": "packed legacy save loads",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "packedBytes": 459376,
+      "plainBytes": 2467100
+     }
+    },
+    {
+     "name": "a damaged slot is refused and the career stays",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "message": "That save could not be read; your current game is untouched."
+     }
+    },
+    {
+     "name": "an interrupted write keeps the previous save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "saved": false,
+      "warned": 1,
+      "preserved": true,
+      "loadStillWorks": true,
+      "message": "Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your"
+     }
+    },
+    {
+     "name": "a full quota refuses the save and keeps the slots",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "fillError": "QuotaExceededError",
+      "chunks": 79,
+      "refused": false,
+      "message": "Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your",
+      "autosaveNotice": "Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your",
+      "cleanedSaveWorks": true
+     }
+    },
+    {
+     "name": "a long career fits only packed and loads exactly",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "quarters": 168,
+      "plainBytes": 5272278,
+      "storedBytes": 917888,
+      "packed": true,
+      "exact": true,
+      "plainWouldFit": false,
+      "loadOk": true
+     }
+    },
+    {
+     "name": "a reload keeps the packed save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "slot": "3",
+      "quarter": 168,
+      "sameText": true
+     }
+    },
+    {
+     "name": "a confirmed nominee survives a load as one record",
+     "ok": false,
+     "known": true,
+     "detail": {
+      "ok": false,
+      "ids": {
+       "executive": 1608,
+       "judicial": 1611
+      },
+      "cycles": [
+       {
+        "cycle": 1,
+        "sameText": true,
+        "executive": false,
+        "judicial": false,
+        "quarter": 0
+       },
+       {
+        "cycle": 2,
+        "sameText": true,
+        "executive": false,
+        "judicial": false,
+        "quarter": 0
+       },
+       {
+        "cycle": 3,
+        "sameText": true,
+        "executive": false,
+        "judicial": false,
+        "quarter": 0
+       }
+      ],
+      "duplicates": [
+       "1608: G.pool.1608 | G.ex.nom.0.cands.0",
+       "1611: G.pool.1611 | G.ex.nom.1.cands.0"
+      ],
+      "relink": false
+     }
+    },
+    {
+     "name": "IndexedDB is available and the adapter is ready",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "enabled": true
+     }
+    },
+    {
+     "name": "the adapter reads a localStorage save as legacy",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "source": "legacy",
+      "packed": false,
+      "storedBytes": 40
+     }
+    },
+    {
+     "name": "a career starts on the IndexedDB path",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "quarter": 4
+     }
+    },
+    {
+     "name": "IndexedDB save and load cycles keep the exact save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "cycles": [
+       {
+        "cycle": 1,
+        "wrote": true,
+        "exact": true,
+        "sameText": true,
+        "quarter": 4
+       },
+       {
+        "cycle": 2,
+        "wrote": true,
+        "exact": true,
+        "sameText": true,
+        "quarter": 4
+       },
+       {
+        "cycle": 3,
+        "wrote": true,
+        "exact": true,
+        "sameText": true,
+        "quarter": 4
+       }
+      ]
+     }
+    },
+    {
+     "name": "an interrupted IndexedDB write keeps the committed save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "saved": false,
+      "preserved": true,
+      "error": "Save failed. The previous committed save is preserved. Export the current career or retry."
+     }
+    },
+    {
+     "name": "IndexedDB keeps the save across a reload",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "sameText": true,
+      "loadAccepted": true,
+      "exactAfterLoad": true,
+      "quarter": 4
+     }
+    },
+    {
+     "name": "a database that never opens fails the save, not the game",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "adapter": {
+       "ok": true,
+       "badSlots": 4,
+       "saved": false,
+       "error": "Storage could not be read. Your previous data has not been overwritten."
+      },
+      "defaultPathStillSaves": true
+     }
+    },
+    {
+     "name": "without IndexedDB the default save path still works",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "adapterRefused": true,
+      "defaultPathSaved": true
+     }
+    }
+   ],
+   "errors": [],
+   "consoleErrors": [],
+   "ok": true,
+   "longCareer": {
+    "ok": true,
+    "quarters": 168,
+    "plainBytes": 5272278,
+    "storedBytes": 917888,
+    "packed": true,
+    "exact": true,
+    "plainWouldFit": false,
+    "loadOk": true
+   },
+   "gaps": [
+    "a confirmed nominee survives a load as one record"
+   ],
+   "passed": 21,
+   "failed": 0,
+   "knownGaps": 1
+  },
+  {
+   "browser": "firefox",
+   "version": "159.0",
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+   "checks": [
+    {
+     "name": "localStorage is available",
+     "ok": true,
+     "detail": {
+      "ok": true
+     }
+    },
+    {
+     "name": "career starts and saves",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "quarter": 4,
+      "bytes": 1173861
+     }
+    },
+    {
+     "name": "Save & load panel writes and reads a slot",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "sameText": true,
+      "viewRendered": true,
+      "quarter": 4
+     }
+    },
+    {
+     "name": "save and load cycles keep the exact save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "cycles": 5,
+      "duplicates": 5,
+      "firstBad": null
+     }
+    },
+    {
+     "name": "the slots are released for the next cases",
+     "ok": true,
+     "detail": {
+      "ok": true
+     }
+    },
+    {
+     "name": "format-10 legacy save loads and migrates",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "version": 11,
+      "quarter": 24,
+      "hadCau": true
+     }
+    },
+    {
+     "name": "format-9 legacy save loads and migrates",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "version": 11,
+      "quarter": 24
+     }
+    },
+    {
+     "name": "packed legacy save loads",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "packedBytes": 459466,
+      "plainBytes": 2474051
+     }
+    },
+    {
+     "name": "a damaged slot is refused and the career stays",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "message": "That save could not be read; your current game is untouched."
+     }
+    },
+    {
+     "name": "an interrupted write keeps the previous save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "saved": false,
+      "warned": 1,
+      "preserved": true,
+      "loadStillWorks": true,
+      "message": "Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your"
+     }
+    },
+    {
+     "name": "a full quota refuses the save and keeps the slots",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "fillError": "QuotaExceededError",
+      "chunks": 79,
+      "refused": false,
+      "message": "Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your",
+      "autosaveNotice": "Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your",
+      "cleanedSaveWorks": true
+     }
+    },
+    {
+     "name": "a long career fits only packed and loads exactly",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "quarters": 168,
+      "plainBytes": 5600592,
+      "storedBytes": 941557,
+      "packed": true,
+      "exact": true,
+      "plainWouldFit": false,
+      "loadOk": true
+     }
+    },
+    {
+     "name": "a reload keeps the packed save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "slot": "3",
+      "quarter": 168,
+      "sameText": true
+     }
+    },
+    {
+     "name": "a confirmed nominee survives a load as one record",
+     "ok": false,
+     "known": true,
+     "detail": {
+      "ok": false,
+      "ids": {
+       "executive": 1608,
+       "judicial": 1611
+      },
+      "cycles": [
+       {
+        "cycle": 1,
+        "sameText": true,
+        "executive": false,
+        "judicial": false,
+        "quarter": 0
+       },
+       {
+        "cycle": 2,
+        "sameText": true,
+        "executive": false,
+        "judicial": false,
+        "quarter": 0
+       },
+       {
+        "cycle": 3,
+        "sameText": true,
+        "executive": false,
+        "judicial": false,
+        "quarter": 0
+       }
+      ],
+      "duplicates": [
+       "1608: G.pool.1608 | G.ex.nom.0.cands.0",
+       "1611: G.pool.1611 | G.ex.nom.1.cands.0"
+      ],
+      "relink": false
+     }
+    },
+    {
+     "name": "IndexedDB is available and the adapter is ready",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "enabled": true
+     }
+    },
+    {
+     "name": "the adapter reads a localStorage save as legacy",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "source": "legacy",
+      "packed": false,
+      "storedBytes": 40
+     }
+    },
+    {
+     "name": "a career starts on the IndexedDB path",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "quarter": 4
+     }
+    },
+    {
+     "name": "IndexedDB save and load cycles keep the exact save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "cycles": [
+       {
+        "cycle": 1,
+        "wrote": true,
+        "exact": true,
+        "sameText": true,
+        "quarter": 4
+       },
+       {
+        "cycle": 2,
+        "wrote": true,
+        "exact": true,
+        "sameText": true,
+        "quarter": 4
+       },
+       {
+        "cycle": 3,
+        "wrote": true,
+        "exact": true,
+        "sameText": true,
+        "quarter": 4
+       }
+      ]
+     }
+    },
+    {
+     "name": "an interrupted IndexedDB write keeps the committed save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "saved": false,
+      "preserved": true,
+      "error": "Save failed. The previous committed save is preserved. Export the current career or retry."
+     }
+    },
+    {
+     "name": "IndexedDB keeps the save across a reload",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "sameText": true,
+      "loadAccepted": true,
+      "exactAfterLoad": true,
+      "quarter": 4
+     }
+    },
+    {
+     "name": "a database that never opens fails the save, not the game",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "adapter": {
+       "ok": true,
+       "badSlots": 4,
+       "saved": false,
+       "error": "Storage could not be read. Your previous data has not been overwritten."
+      },
+      "defaultPathStillSaves": true
+     }
+    },
+    {
+     "name": "without IndexedDB the default save path still works",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "adapterRefused": true,
+      "defaultPathSaved": true
+     }
+    }
+   ],
+   "errors": [],
+   "consoleErrors": [],
+   "ok": true,
+   "longCareer": {
+    "ok": true,
+    "quarters": 168,
+    "plainBytes": 5600592,
+    "storedBytes": 941557,
+    "packed": true,
+    "exact": true,
+    "plainWouldFit": false,
+    "loadOk": true
+   },
+   "gaps": [
+    "a confirmed nominee survives a load as one record"
+   ],
+   "passed": 21,
+   "failed": 0,
+   "knownGaps": 1
+  },
+  {
+   "browser": "webkit",
+   "version": "27.2",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+   "checks": [
+    {
+     "name": "localStorage is available",
+     "ok": true,
+     "detail": {
+      "ok": true
+     }
+    },
+    {
+     "name": "career starts and saves",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "quarter": 4,
+      "bytes": 1173888
+     }
+    },
+    {
+     "name": "Save & load panel writes and reads a slot",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "sameText": true,
+      "viewRendered": true,
+      "quarter": 4
+     }
+    },
+    {
+     "name": "save and load cycles keep the exact save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "cycles": 5,
+      "duplicates": 5,
+      "firstBad": null
+     }
+    },
+    {
+     "name": "the slots are released for the next cases",
+     "ok": true,
+     "detail": {
+      "ok": true
+     }
+    },
+    {
+     "name": "format-10 legacy save loads and migrates",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "version": 11,
+      "quarter": 24,
+      "hadCau": true
+     }
+    },
+    {
+     "name": "format-9 legacy save loads and migrates",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "version": 11,
+      "quarter": 24
+     }
+    },
+    {
+     "name": "packed legacy save loads",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "packedBytes": 458304,
+      "plainBytes": 2466396
+     }
+    },
+    {
+     "name": "a damaged slot is refused and the career stays",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "message": "That save could not be read; your current game is untouched."
+     }
+    },
+    {
+     "name": "an interrupted write keeps the previous save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "saved": false,
+      "warned": 1,
+      "preserved": true,
+      "loadStillWorks": true,
+      "message": "Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your"
+     }
+    },
+    {
+     "name": "a full quota refuses the save and keeps the slots",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "fillError": "QuotaExceededError",
+      "chunks": 79,
+      "refused": false,
+      "message": "Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your",
+      "autosaveNotice": "Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your",
+      "cleanedSaveWorks": true
+     }
+    },
+    {
+     "name": "a long career fits only packed and loads exactly",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "quarters": 168,
+      "plainBytes": 5439787,
+      "storedBytes": 927940,
+      "packed": true,
+      "exact": true,
+      "plainWouldFit": false,
+      "loadOk": true
+     }
+    },
+    {
+     "name": "a reload keeps the packed save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "slot": "3",
+      "quarter": 168,
+      "sameText": true
+     }
+    },
+    {
+     "name": "a confirmed nominee survives a load as one record",
+     "ok": false,
+     "known": true,
+     "detail": {
+      "ok": false,
+      "ids": {
+       "executive": 1608,
+       "judicial": 1611
+      },
+      "cycles": [
+       {
+        "cycle": 1,
+        "sameText": true,
+        "executive": false,
+        "judicial": false,
+        "quarter": 0
+       },
+       {
+        "cycle": 2,
+        "sameText": true,
+        "executive": false,
+        "judicial": false,
+        "quarter": 0
+       },
+       {
+        "cycle": 3,
+        "sameText": true,
+        "executive": false,
+        "judicial": false,
+        "quarter": 0
+       }
+      ],
+      "duplicates": [
+       "1608: G.pool.1608 | G.ex.nom.0.cands.0",
+       "1611: G.pool.1611 | G.ex.nom.1.cands.0"
+      ],
+      "relink": false
+     }
+    },
+    {
+     "name": "IndexedDB is available and the adapter is ready",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "enabled": true
+     }
+    },
+    {
+     "name": "the adapter reads a localStorage save as legacy",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "source": "legacy",
+      "packed": false,
+      "storedBytes": 40
+     }
+    },
+    {
+     "name": "a career starts on the IndexedDB path",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "quarter": 4
+     }
+    },
+    {
+     "name": "IndexedDB save and load cycles keep the exact save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "cycles": [
+       {
+        "cycle": 1,
+        "wrote": true,
+        "exact": true,
+        "sameText": true,
+        "quarter": 4
+       },
+       {
+        "cycle": 2,
+        "wrote": true,
+        "exact": true,
+        "sameText": true,
+        "quarter": 4
+       },
+       {
+        "cycle": 3,
+        "wrote": true,
+        "exact": true,
+        "sameText": true,
+        "quarter": 4
+       }
+      ]
+     }
+    },
+    {
+     "name": "an interrupted IndexedDB write keeps the committed save",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "saved": false,
+      "preserved": true,
+      "error": "Save failed. The previous committed save is preserved. Export the current career or retry."
+     }
+    },
+    {
+     "name": "IndexedDB keeps the save across a reload",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "sameText": true,
+      "loadAccepted": true,
+      "exactAfterLoad": true,
+      "quarter": 4
+     }
+    },
+    {
+     "name": "a database that never opens fails the save, not the game",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "adapter": {
+       "ok": true,
+       "badSlots": 4,
+       "saved": false,
+       "error": "Storage could not be read. Your previous data has not been overwritten."
+      },
+      "defaultPathStillSaves": true
+     }
+    },
+    {
+     "name": "without IndexedDB the default save path still works",
+     "ok": true,
+     "detail": {
+      "ok": true,
+      "adapterRefused": true,
+      "defaultPathSaved": true
+     }
+    }
+   ],
+   "errors": [],
+   "consoleErrors": [],
+   "ok": true,
+   "longCareer": {
+    "ok": true,
+    "quarters": 168,
+    "plainBytes": 5439787,
+    "storedBytes": 927940,
+    "packed": true,
+    "exact": true,
+    "plainWouldFit": false,
+    "loadOk": true
+   },
+   "gaps": [
+    "a confirmed nominee survives a load as one record"
+   ],
+   "passed": 21,
+   "failed": 0,
+   "knownGaps": 1
+  }
+ ],
+ "ok": true,
+ "finishedAt": "2026-12-12T19:47:43.405Z",
+ "durationMs": 93650
+}
