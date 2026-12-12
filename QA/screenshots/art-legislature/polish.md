@@ -3,13 +3,13 @@
 Measured by `tools/qa/art-director/legislature-polish.js` from two runs of `legislature-parity.js`:
 
 - **before** `1ebde8320d69b0f9a232e5fb174948ad8271f074` — the accepted candidates (PR #189), `LEG_BASELINE=1`
-- **after** `ca086119d87f5f9cc7c57d71f4bdb1fc851ed9e5` — this branch
-- candidate source blobs: `93cd98bb0627` → `1f9bd5731281`
+- **after** `373b2bce8737c3b815f90190cb8faf11b34ebca3` — this branch
+- candidate source blobs: `93cd98bb0627` → `3aaef57286ba`
 
 | candidate | width | measurement | before | after | goal |
 |---|---|---|---|---|---|
-| M1 | 1440 | Order of business starts at | 920px | 377px | met |
-| M1 | 1440 | Seating plan ends at | 831px | 752px | met |
+| M1 | 1440 | Order of business starts at | 920px | 369px | met |
+| M1 | 1440 | Seating plan ends at | 831px | 715px | met |
 | M1 | 1440 | Smallest type | 9.5px | 9.5px | met |
 | M1 | 1440 | Text nodes below AA | 0 | 0 | met |
 | M1 | 1920 | Order of business starts at | 1169px | 381px | met |
@@ -42,30 +42,30 @@ Share of each capture that differs between the accepted design and this one (sam
 
 | capture | changed |
 |---|---|
-| rep-M1@1440 | 37.94% |
+| rep-M1@1440 | 38.53% |
 | rep-M2@1440 | 18.25% |
 | rep-M1@1920 | 41.65% |
 | rep-M2@1920 | 17.55% |
-| uss-M1@1440 | 36.21% |
+| uss-M1@1440 | 37.04% |
 | uss-M2@1440 | 18.33% |
 | uss-M1@1920 | 41.85% |
 | uss-M2@1920 | 17.26% |
 | obs-M1@1440 | 41.04% |
-| obs-M2@1440 | 17.75% |
+| obs-M2@1440 | 17.87% |
 | obs-M1@1920 | 39.87% |
-| obs-M2@1920 | 17.03% |
+| obs-M2@1920 | 17.4% |
 | meeting-M1@1440 | 46.06% |
 | meeting-M2@1440 | 22.95% |
-| chair-M1@1440 | 37.2% |
+| chair-M1@1440 | 37.62% |
 | chair-M2@1440 | 18.24% |
-| sen-M1@1440 | 36.35% |
+| sen-M1@1440 | 36.63% |
 | sen-M2@1440 | 18.16% |
-| ush-M1@1440 | 37.16% |
+| ush-M1@1440 | 37.86% |
 | ush-M2@1440 | 18.38% |
 
 ## Cost
 
-Median render + mount, same state: production 7.1 ms → 7.6 ms; M1 12.1 → 14.9 ms; M2 16.6 → 13.9 ms. The compositions now draw a chamber-business table with the whip's projection, so they cost more than the accepted versions; they remain a QA prototype, not the shipped renderer.
+Median render + mount, same state: production 7.1 ms → 7.8 ms; M1 12.1 → 14.3 ms; M2 16.6 → 14.4 ms. The compositions now draw a chamber-business table with the whip's projection, so they cost more than the accepted versions; they remain a QA prototype, not the shipped renderer.
 
 ## Result
 
