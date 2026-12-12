@@ -94,7 +94,8 @@ function measure(opts) {
     // With pointer-events forced on, elementFromPoint returns the painted top: the target, or the painted cover above it.
     const coverAt = el => (x, y) => {
       const t = document.elementFromPoint(Math.min(W - 1, Math.max(0, x)), Math.min(H - 1, Math.max(0, y)));
-      if (!t || t === el || el.contains(t)) return null;
+      // A rounded corner samples the control's own ancestor: that is the control's background, not a cover.
+      if (!t || t === el || el.contains(t) || t.contains(el)) return null;
       return painted(t) ? t : null;
     };
     const items = [];
@@ -254,7 +255,7 @@ async function trapped(page, m, opts) {
         const px = [[.5, .5], [.15, .5], [.85, .5], [.5, .2], [.5, .8]].map(([a, b]) => [q.left + q.width * a, q.top + q.height * b]);
         const bad = px.filter(([x, y]) => {
           const t = document.elementFromPoint(Math.min(innerWidth - 1, x), Math.min(innerHeight - 1, y));
-          return !!t && t !== el && !el.contains(t) && painted(t);
+          return !!t && t !== el && !el.contains(t) && !t.contains(el) && painted(t);
         });
         return bad.length < 3;
       } finally { restore(); style.remove(); }

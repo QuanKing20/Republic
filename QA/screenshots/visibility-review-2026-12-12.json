@@ -1,0 +1,370 @@
+{
+ "revision": "tree of this commit",
+ "tag": "vis-review",
+ "generated": "2026-12-12",
+ "machine": "Windows, Chromium (repo Playwright)",
+ "commands": [
+  "node tools/qa/screen-shots.js --tag=vis-review --only=Office,Legislature,Courts,Justice",
+  "node tools/qa/office-shots.js --tag=vis-review --only=legislator --desktop-only",
+  "node tools/qa/decision-fold.js"
+ ],
+ "screens": {
+  "defects": 0,
+  "pageErrors": 0,
+  "captures": [
+   {
+    "screen": "Office",
+    "width": 1440,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 52,
+    "controls": 52,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 20,
+     "fully-visible": 32
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Office",
+    "width": 1920,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 52,
+    "controls": 52,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 17,
+     "fully-visible": 35
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Office",
+    "width": 2560,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 52,
+    "controls": 52,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 17,
+     "fully-visible": 34,
+     "partially-visible": 1
+    },
+    "cut": [
+     {
+      "name": "Read briefing",
+      "status": "partially-visible",
+      "share": 0.234
+     }
+    ],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Legislature",
+    "width": 1440,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 171,
+    "controls": 72,
+    "glyphs": 99,
+    "byStatus": {
+     "off-screen": 94,
+     "fully-visible": 73,
+     "clipped": 4
+    },
+    "cut": [],
+    "glyphsCut": 4,
+    "trapped": []
+   },
+   {
+    "screen": "Legislature",
+    "width": 1920,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 171,
+    "controls": 72,
+    "glyphs": 99,
+    "byStatus": {
+     "off-screen": 66,
+     "fully-visible": 91,
+     "clipped": 14
+    },
+    "cut": [],
+    "glyphsCut": 14,
+    "trapped": []
+   },
+   {
+    "screen": "Legislature",
+    "width": 2560,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 171,
+    "controls": 72,
+    "glyphs": 99,
+    "byStatus": {
+     "off-screen": 66,
+     "fully-visible": 91,
+     "clipped": 14
+    },
+    "cut": [],
+    "glyphsCut": 14,
+    "trapped": []
+   },
+   {
+    "screen": "Justice",
+    "width": 1440,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 39,
+    "controls": 39,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 12,
+     "fully-visible": 27
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Justice",
+    "width": 1920,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 39,
+    "controls": 39,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 12,
+     "fully-visible": 27
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Justice",
+    "width": 2560,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 39,
+    "controls": 39,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 12,
+     "fully-visible": 27
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Courts",
+    "width": 1440,
+    "role": "president",
+    "scrollTop": 0,
+    "measured": 40,
+    "controls": 40,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 8,
+     "fully-visible": 32
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Courts",
+    "width": 1920,
+    "role": "president",
+    "scrollTop": 0,
+    "measured": 40,
+    "controls": 40,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 7,
+     "fully-visible": 33
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Courts",
+    "width": 2560,
+    "role": "president",
+    "scrollTop": 0,
+    "measured": 40,
+    "controls": 40,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 7,
+     "fully-visible": 33
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   }
+  ]
+ },
+ "office": {
+  "defects": 0,
+  "captures": [
+   {
+    "view": "desktop",
+    "screen": "desktop",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 7,
+     "partially-visible": 2,
+     "off-screen": 34
+    },
+    "cut": [
+     {
+      "name": "Draft a bill",
+      "status": "partially-visible",
+      "share": 0.429
+     },
+     {
+      "name": "Noted",
+      "status": "partially-visible",
+      "share": 0.429
+     }
+    ],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "wide-1920",
+    "screen": "wide-1920",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 14,
+     "off-screen": 29
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "wide-2560",
+    "screen": "wide-2560",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 11,
+     "partially-visible": 3,
+     "off-screen": 29
+    },
+    "cut": [
+     {
+      "name": "Pledge to act on housing",
+      "status": "partially-visible",
+      "share": 0.85
+     },
+     {
+      "name": "Have your office take their case",
+      "status": "partially-visible",
+      "share": 0.85
+     },
+     {
+      "name": "Don\u2019t reply",
+      "status": "partially-visible",
+      "share": 0.85
+     }
+    ],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "small-320",
+    "screen": "small-320",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 1,
+     "off-screen": 42
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "text140",
+    "screen": "text140",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 5,
+     "off-screen": 37,
+     "partially-visible": 1
+    },
+    "cut": [
+     {
+      "name": "Everyone",
+      "status": "partially-visible",
+      "share": 0.306
+     }
+    ],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "text200",
+    "screen": "text200",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 1,
+     "off-screen": 42
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   }
+  ]
+ },
+ "note": "Full capture reports and PNGs are local, untracked artifacts; this file is the committed record.",
+ "measuredFrom": "working tree measured immediately before this file was committed; helper and runners unchanged since"
+}
