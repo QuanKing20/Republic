@@ -48,6 +48,18 @@
   const need = ch => { const M = members(ch); return Math.floor(M.length / 2) + 1; };
   const slots = () => (typeof G.cap === "number" ? G.cap : 0);
   const place = () => (typeof sn === "function" ? sn(G.home) : G.home);
+  /** A lawmaking seat is the only state in which this page offers a member's pen: no office, or an executive office, gets none. */
+  const member = () => !!mineCh();
+
+  // One projection per bill for one render. The figures panel and the chamber-business table read the same bill, so the
+  // arithmetic is asked once; the map lives for the render only and writes nothing to the game.
+  let PROJ = null;
+  function projected(b, ch) {
+    if (!PROJ) PROJ = new Map();
+    const k = b.id + "|" + ch;
+    if (!PROJ.has(k)) { let p = null; try { p = whip(b, ch); } catch (e) { p = null; } PROJ.set(k, p); }
+    return PROJ.get(k);
+  }
 
   function ruleOf(ch) {
     if (ch === "USS") return "Cloture needs 60 of 100; fiscal bills may use budget reconciliation (51 votes) once a year; the Vice President’s party breaks ties.";
@@ -103,7 +115,7 @@
   function figures(st, mine) {
     const M = st.M, n = need(st.ch);
     const live = billsIn(st.ch).find(b => b.st === "calendar") || billsIn(st.ch).find(b => b.st === "committee") || null;
-    let proj = null; try { if (live) proj = whip(live, st.ch); } catch (e) { proj = null; }
+    const proj = live ? projected(live, st.ch) : null;
     const d = (label, big, note) => `<div><dt>${E(label)}</dt><dd><b>${E(big)}</b><small>${E(note)}</small></dd></div>`;
     return `<dl class="lg-figures${mine === false ? " no-me" : ""}">
       ${d("Seats", M.length, st.d + " D · " + (M.length - st.d) + " R")}
@@ -202,7 +214,7 @@
     const n = need(ch);
     return `<table class="lg-table lg-biz ${surface || ""}"><thead><tr><th>Bill</th><th>Stage</th><th>Projected</th></tr></thead><tbody>${
       list.map(b => {
-        let p = null; try { p = whip(b, ch); } catch (e) { p = null; }
+        const p = projected(b, ch);
         const ok = p && p.yy >= n;
         return `<tr><td><b>${E(b.t.slice(0, 46))}</b><small>${E(sponsor(b))}</small></td><td class="lg-biz-stage">${E(stageName(b))}</td>
           <td class="lg-biz-proj${ok ? " lg-yes" : ""}">${p ? p.yy : "—"}<small> / ${n}</small></td></tr>`;
@@ -227,7 +239,7 @@
       <div class="lg1-mast-in"><small class="lg1-kick">The floor · ${E(place())}</small>
         <h2>${E(CHN[ch])}</h2>
         <p class="lg1-sub">${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)} · ${billsIn(ch).length} bill${billsIn(ch).length === 1 ? "" : "s"} before the chamber · ${divisionCount(ch)} division${divisionCount(ch) === 1 ? "" : "s"} recorded</p>
-        ${live ? "" : `<p class="lg1-live"><i aria-hidden="true"></i>In session · ${E(dt())} · ${slots()} of your slots left this quarter</p>`}</div>
+        ${live ? "" : `<p class="lg1-live"><i aria-hidden="true"></i>In session · ${E(dt())}${member() ? ` · ${slots()} of your slots left this quarter` : ""}</p>`}</div>
       <nav class="lg1-chambers" aria-label="Chambers">${chamberTabs(ch, "lg1-ch")}</nav>
     </header>`;
   }
@@ -267,6 +279,7 @@
   }
 
   X.M1 = function () {
+    PROJ = null;
     const st = state(), ch = st.ch, m = mode(), live = !!G.cv;
     const b = m[0] === "b" ? billsIn(ch).find(x => "b" + x.id === m) || null : null;
     const maj = st.ld.maj === "D" ? "Democratic" : "Republican";
@@ -276,12 +289,12 @@
       ${meetingBlock("floor")}
       <div class="lg1-recordrow">
         ${division(ch)}
-        <section class="lg1-figures-panel" aria-label="The chamber's arithmetic"><h3>The numbers</h3>${figures(st)}</section>
+        <section class="lg1-figures-panel" aria-label="The chamber's arithmetic"><h3>The numbers</h3>${figures(st, member())}</section>
       </div>
       <div class="lg1-desk">
         <section class="lg1-business" aria-label="Order of business">
           <header class="lg1-sec"><div class="lg1-sec-t"><h3>Order of business</h3><small>${own(ch).length} bill${own(ch).length === 1 ? "" : "s"} of yours in the chamber${own(ch).filter(x => x.st === "calendar").length ? " · 1 waiting for the floor" : ""}</small></div>
-            <button class="lg-btn" onclick="tab='Draft';render()">Draft a bill</button></header>
+            ${member() ? `<button class="lg-btn" onclick="tab='Draft';render()">Draft a bill</button>` : ""}</header>
           ${docket(st, "on-dark")}
           <header class="lg1-sec lg1-bizsec"><div class="lg1-sec-t"><h3>Chamber business</h3><small>${routine(ch).length} bill${routine(ch).length === 1 ? "" : "s"} other members are handling</small></div></header>
           ${chamberBusiness(ch, "dark")}
@@ -306,6 +319,7 @@
 
   // ---------------------------------------------------------------- M2 — the Order Paper
   X.M2 = function () {
+    PROJ = null;
     const st = state(), ch = st.ch, m = mode(), live = !!G.cv;
     const b = m[0] === "b" ? billsIn(ch).find(x => "b" + x.id === m) || null : null;
     const maj = st.ld.maj === "D" ? "Democratic" : "Republican";
@@ -323,7 +337,7 @@
         <div class="lg2-grid">
           <section class="lg2-orders">
             <h3><span class="lg2-num">1</span>Orders of the day</h3>
-            ${G.off < 0
+            ${!member() || !st.mine
               ? `<p class="lg2-lede">You hold no seat on this chamber, so no order stands in your name. The paper is printed for the members; the public may read it.</p>`
               : `<p class="lg2-lede">Your own legislation, in the order the chamber will take it.</p>
             <p class="lg2-draft"><button class="lg-btn" onclick="tab='Draft';render()">Draft a bill</button></p>`}
@@ -345,7 +359,7 @@
             <h3>The chamber</h3>
             <figure class="lg2-figure">${hemi(ch, { mode: m === "trust" ? "trust" : "party", bill: b })}
               <figcaption>${filterBar(ch)}<span class="lg2-cap">${legend(m, b)}</span></figcaption></figure>
-            <h3>The numbers</h3>${figures(st)}
+            <h3>The numbers</h3>${figures(st, member())}
             ${division(ch, true)}
           </aside>
         </div>

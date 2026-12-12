@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.legislature-parity/1",
- "at": "2026-12-10T23:58:52.369Z",
+ "at": "2026-12-12T08:19:36.154Z",
  "screen": "Legislature",
  "role": "polish",
  "baseRevision": "8cb41169fa3bb423eb9b19ce9fc25141bdf724cd",
@@ -33,16 +33,16 @@
   ]
  },
  "source": {
-  "head": "ca086119d87f5f9cc7c57d71f4bdb1fc851ed9e5",
-  "branch": "freebuff/legislature-polish",
+  "head": "1926d740ec4ae7658d9b17dcde77bf20ac3af7b5",
+  "branch": "freebuff/legislature-integration",
   "directions": {
    "file": "tools/qa/art-director/prototypes/legislature.js",
-   "gitBlob": "1f9bd5731281df306b0dd70c7726e4d9d302a2eb"
+   "gitBlob": "3aaef57286ba7a23857ce7b7a4d435af018cc74b"
   },
   "styles": {
    "m1": {
     "file": "tools/qa/art-director/prototypes/legislature-floor.css",
-    "gitBlob": "89c72cab3b8f9ef197a07b56bd5444186df4cc2d"
+    "gitBlob": "eda001c83b40de1c4fda28fccf7b4fc3a1a296e6"
    },
    "m2": {
     "file": "tools/qa/art-director/prototypes/legislature-paper.css",
@@ -2617,7 +2617,7 @@
   }
  },
  "distinctness": {
-  "m1M2Share": 63.26,
+  "m1M2Share": 63.25,
   "headingsDiffer": true,
   "m1Head": [
    "State House",
@@ -2638,13 +2638,13 @@
   "m2Blocks": 13
  },
  "differencesPercent": {
-  "rep@1440": 63.26,
+  "rep@1440": 63.25,
   "rep@1920": 68.44,
-  "uss@1440": 63.26,
+  "uss@1440": 63.25,
   "uss@1920": 68.41,
   "obs@1440": 63.31,
-  "obs@1920": 68.46,
-  "production-M1@1440": 56.9,
+  "obs@1920": 68.44,
+  "production-M1@1440": 56.69,
   "production-M1@1920": 56.14
  },
  "receipts": {
@@ -2866,15 +2866,15 @@
   }
  },
  "benchmarks": {
-  "production": 7.6,
-  "M1": 14.9,
-  "M2": 13.9
+  "production": 10.1,
+  "M1": 17.6,
+  "M2": 15.5
  },
  "measurements": {
   "rep-M1@1440": {
    "controls": 40,
    "overflowX": 0,
-   "height": 1741,
+   "height": 1727,
    "headings": [
     "State House",
     "The numbers",
@@ -2930,7 +2930,7 @@
    "blocks": 15,
    "firstScreen": {
     "fold": 829,
-    "page": 1741,
+    "page": 1727,
     "sections": {
      "mast": {
       "top": 23,
@@ -2940,38 +2940,38 @@
      },
      "meeting": null,
      "division": {
-      "top": 205,
-      "bottom": 343,
+      "top": 201,
+      "bottom": 339,
       "h": 138,
       "w": 776
      },
      "plan": {
-      "top": 377,
-      "bottom": 817,
-      "h": 441,
+      "top": 363,
+      "bottom": 750,
+      "h": 388,
       "w": 585
      },
      "seating": {
-      "top": 422,
-      "bottom": 752,
-      "h": 330,
+      "top": 399,
+      "bottom": 685,
+      "h": 286,
       "w": 567
      },
      "docket": {
-      "top": 377,
-      "bottom": 886,
+      "top": 363,
+      "bottom": 872,
       "h": 509,
       "w": 519
      },
      "notices": {
-      "top": 894,
-      "bottom": 1552,
+      "top": 880,
+      "bottom": 1538,
       "h": 658,
       "w": 1182
      },
      "foot": {
-      "top": 1562,
-      "bottom": 1600,
+      "top": 1548,
+      "bottom": 1586,
       "h": 38,
       "w": 1122
      }
@@ -3502,7 +3502,7 @@
   "chair-M1@1440": {
    "controls": 44,
    "overflowX": 0,
-   "height": 1755,
+   "height": 1741,
    "headings": [
     "State House",
     "The numbers",
@@ -3558,7 +3558,7 @@
    "blocks": 15,
    "firstScreen": {
     "fold": 829,
-    "page": 1755,
+    "page": 1741,
     "sections": {
      "mast": {
       "top": 23,
@@ -3568,38 +3568,38 @@
      },
      "meeting": null,
      "division": {
-      "top": 205,
-      "bottom": 343,
+      "top": 201,
+      "bottom": 339,
       "h": 138,
       "w": 776
      },
      "plan": {
-      "top": 391,
-      "bottom": 832,
-      "h": 441,
+      "top": 377,
+      "bottom": 765,
+      "h": 388,
       "w": 585
      },
      "seating": {
-      "top": 437,
-      "bottom": 767,
-      "h": 330,
+      "top": 414,
+      "bottom": 700,
+      "h": 286,
       "w": 567
      },
      "docket": {
-      "top": 391,
-      "bottom": 900,
+      "top": 377,
+      "bottom": 886,
       "h": 509,
       "w": 519
      },
      "notices": {
-      "top": 908,
-      "bottom": 1566,
+      "top": 894,
+      "bottom": 1552,
       "h": 658,
       "w": 1182
      },
      "foot": {
-      "top": 1576,
-      "bottom": 1614,
+      "top": 1562,
+      "bottom": 1600,
       "h": 38,
       "w": 1122
      }
@@ -3816,7 +3816,7 @@
   "sen-M1@1440": {
    "controls": 47,
    "overflowX": 0,
-   "height": 1755,
+   "height": 1741,
    "headings": [
     "State Senate",
     "The numbers",
@@ -3872,7 +3872,7 @@
    "blocks": 15,
    "firstScreen": {
     "fold": 829,
-    "page": 1755,
+    "page": 1741,
     "sections": {
      "mast": {
       "top": 23,
@@ -3882,38 +3882,38 @@
      },
      "meeting": null,
      "division": {
-      "top": 205,
-      "bottom": 343,
+      "top": 201,
+      "bottom": 339,
       "h": 138,
       "w": 776
      },
      "plan": {
-      "top": 391,
-      "bottom": 832,
-      "h": 441,
+      "top": 377,
+      "bottom": 765,
+      "h": 388,
       "w": 585
      },
      "seating": {
-      "top": 437,
-      "bottom": 767,
-      "h": 330,
+      "top": 414,
+      "bottom": 700,
+      "h": 286,
       "w": 567
      },
      "docket": {
-      "top": 391,
-      "bottom": 900,
+      "top": 377,
+      "bottom": 886,
       "h": 509,
       "w": 519
      },
      "notices": {
-      "top": 908,
-      "bottom": 1566,
+      "top": 894,
+      "bottom": 1552,
       "h": 658,
       "w": 1182
      },
      "foot": {
-      "top": 1576,
-      "bottom": 1614,
+      "top": 1562,
+      "bottom": 1600,
       "h": 38,
       "w": 1122
      }
@@ -4130,7 +4130,7 @@
   "ush-M1@1440": {
    "controls": 49,
    "overflowX": 0,
-   "height": 1741,
+   "height": 1727,
    "headings": [
     "U.S. House",
     "The numbers",
@@ -4186,7 +4186,7 @@
    "blocks": 15,
    "firstScreen": {
     "fold": 829,
-    "page": 1741,
+    "page": 1727,
     "sections": {
      "mast": {
       "top": 23,
@@ -4196,38 +4196,38 @@
      },
      "meeting": null,
      "division": {
-      "top": 205,
-      "bottom": 343,
+      "top": 201,
+      "bottom": 339,
       "h": 138,
       "w": 776
      },
      "plan": {
-      "top": 377,
-      "bottom": 817,
-      "h": 441,
+      "top": 363,
+      "bottom": 750,
+      "h": 388,
       "w": 585
      },
      "seating": {
-      "top": 422,
-      "bottom": 752,
-      "h": 330,
+      "top": 399,
+      "bottom": 685,
+      "h": 286,
       "w": 567
      },
      "docket": {
-      "top": 377,
-      "bottom": 886,
+      "top": 363,
+      "bottom": 872,
       "h": 509,
       "w": 519
      },
      "notices": {
-      "top": 894,
-      "bottom": 1552,
+      "top": 880,
+      "bottom": 1538,
       "h": 658,
       "w": 1182
      },
      "foot": {
-      "top": 1562,
-      "bottom": 1600,
+      "top": 1548,
+      "bottom": 1586,
       "h": 38,
       "w": 1122
      }
@@ -4444,7 +4444,7 @@
   "uss-M1@1440": {
    "controls": 51,
    "overflowX": 0,
-   "height": 1801,
+   "height": 1787,
    "headings": [
     "U.S. Senate",
     "The numbers",
@@ -4500,7 +4500,7 @@
    "blocks": 15,
    "firstScreen": {
     "fold": 829,
-    "page": 1801,
+    "page": 1787,
     "sections": {
      "mast": {
       "top": 23,
@@ -4510,38 +4510,38 @@
      },
      "meeting": null,
      "division": {
-      "top": 205,
-      "bottom": 343,
+      "top": 201,
+      "bottom": 339,
       "h": 138,
       "w": 776
      },
      "plan": {
-      "top": 419,
-      "bottom": 860,
-      "h": 441,
+      "top": 405,
+      "bottom": 793,
+      "h": 388,
       "w": 585
      },
      "seating": {
-      "top": 465,
-      "bottom": 795,
-      "h": 330,
+      "top": 442,
+      "bottom": 728,
+      "h": 286,
       "w": 567
      },
      "docket": {
-      "top": 419,
-      "bottom": 928,
+      "top": 405,
+      "bottom": 914,
       "h": 509,
       "w": 519
      },
      "notices": {
-      "top": 936,
-      "bottom": 1612,
+      "top": 922,
+      "bottom": 1598,
       "h": 676,
       "w": 1182
      },
      "foot": {
-      "top": 1622,
-      "bottom": 1660,
+      "top": 1608,
+      "bottom": 1646,
       "h": 38,
       "w": 1122
      }
@@ -5306,7 +5306,7 @@
   "obs-M2@1440": {
    "controls": 14,
    "overflowX": 0,
-   "height": 1301,
+   "height": 1250,
    "headings": [
     "Order Paper",
     "1Orders of the day",
@@ -5358,11 +5358,11 @@
     "people": true
    },
    "images": 10,
-   "nodes": 1156,
+   "nodes": 1151,
    "blocks": 11,
    "firstScreen": {
     "fold": 829,
-    "page": 1301,
+    "page": 1250,
     "sections": {
      "mast": {
       "top": 67,
@@ -5372,8 +5372,8 @@
      },
      "meeting": null,
      "division": {
-      "top": 800,
-      "bottom": 1018,
+      "top": 749,
+      "bottom": 967,
       "h": 218,
       "w": 260
      },
@@ -5391,19 +5391,19 @@
      },
      "docket": {
       "top": 308,
-      "bottom": 1018,
-      "h": 710,
+      "bottom": 967,
+      "h": 659,
       "w": 451
      },
      "notices": {
       "top": 308,
-      "bottom": 1018,
-      "h": 710,
+      "bottom": 967,
+      "h": 659,
       "w": 347
      },
      "foot": {
-      "top": 1036,
-      "bottom": 1134,
+      "top": 985,
+      "bottom": 1083,
       "h": 98,
       "w": 1078
      }
@@ -5423,18 +5423,18 @@
     ],
     "columns": {
      "orders": {
-      "h": 710,
+      "h": 659,
       "content": 460,
-      "share": 0.65
+      "share": 0.7
      },
      "notices": {
-      "h": 710,
+      "h": 659,
       "content": 575,
-      "share": 0.81
+      "share": 0.87
      },
      "margin": {
-      "h": 710,
-      "content": 710,
+      "h": 659,
+      "content": 659,
       "share": 1
      },
      "business": null
@@ -5449,7 +5449,7 @@
   "obs-M2@1920": {
    "controls": 14,
    "overflowX": 0,
-   "height": 1316,
+   "height": 1265,
    "headings": [
     "Order Paper",
     "1Orders of the day",
@@ -5501,11 +5501,11 @@
     "people": true
    },
    "images": 10,
-   "nodes": 1156,
+   "nodes": 1151,
    "blocks": 11,
    "firstScreen": {
     "fold": 1009,
-    "page": 1316,
+    "page": 1265,
     "sections": {
      "mast": {
       "top": 71,
@@ -5515,8 +5515,8 @@
      },
      "meeting": null,
      "division": {
-      "top": 815,
-      "bottom": 1033,
+      "top": 764,
+      "bottom": 982,
       "h": 218,
       "w": 280
      },
@@ -5534,19 +5534,19 @@
      },
      "docket": {
       "top": 312,
-      "bottom": 1033,
-      "h": 721,
+      "bottom": 982,
+      "h": 670,
       "w": 704
      },
      "notices": {
       "top": 312,
-      "bottom": 1033,
-      "h": 721,
+      "bottom": 982,
+      "h": 670,
       "w": 522
      },
      "foot": {
-      "top": 1051,
-      "bottom": 1149,
+      "top": 1000,
+      "bottom": 1098,
       "h": 98,
       "w": 1526
      }
@@ -5566,18 +5566,18 @@
     ],
     "columns": {
      "orders": {
-      "h": 721,
+      "h": 670,
       "content": 440,
-      "share": 0.61
+      "share": 0.66
      },
      "notices": {
-      "h": 721,
+      "h": 670,
       "content": 524,
-      "share": 0.73
+      "share": 0.78
      },
      "margin": {
-      "h": 721,
-      "content": 721,
+      "h": 670,
+      "content": 670,
       "share": 1
      },
      "business": null
@@ -5592,7 +5592,7 @@
   "meeting-M1@1440": {
    "controls": 41,
    "overflowX": 0,
-   "height": 2433,
+   "height": 2419,
    "headings": [
     "State House",
     "Rural Broadband Act",
@@ -5649,7 +5649,7 @@
    "blocks": 18,
    "firstScreen": {
     "fold": 829,
-    "page": 2433,
+    "page": 2419,
     "sections": {
      "mast": {
       "top": 23,
@@ -5664,38 +5664,38 @@
       "w": 1104
      },
      "division": {
-      "top": 897,
-      "bottom": 1035,
+      "top": 893,
+      "bottom": 1031,
       "h": 138,
       "w": 776
      },
      "plan": {
-      "top": 1068,
-      "bottom": 1509,
-      "h": 441,
+      "top": 1054,
+      "bottom": 1442,
+      "h": 388,
       "w": 585
      },
      "seating": {
-      "top": 1114,
-      "bottom": 1444,
-      "h": 330,
+      "top": 1091,
+      "bottom": 1377,
+      "h": 286,
       "w": 567
      },
      "docket": {
-      "top": 1068,
-      "bottom": 1578,
+      "top": 1054,
+      "bottom": 1564,
       "h": 509,
       "w": 519
      },
      "notices": {
-      "top": 1586,
-      "bottom": 2244,
+      "top": 1572,
+      "bottom": 2230,
       "h": 658,
       "w": 1182
      },
      "foot": {
-      "top": 2254,
-      "bottom": 2292,
+      "top": 2240,
+      "bottom": 2278,
       "h": 38,
       "w": 1122
      }
@@ -5969,8 +5969,8 @@
   },
   "rep-M1@1440": {
    "file": "QA/screenshots/art-legislature/rep-M1-1440.png",
-   "sha256": "d138d9a6051a19a6e56c2377d0f2d185ddcb763c614ffa3b8b2762461384a9c9",
-   "bytes": 569045
+   "sha256": "d02f9687dda9e88995dc45c7ba99145c33b9bfc8e5f5f9a03f2bb3e64b61479d",
+   "bytes": 562795
   },
   "rep-M1@1920": {
    "file": "QA/screenshots/art-legislature/rep-M1-1920.png",
@@ -5989,8 +5989,8 @@
   },
   "chair-M1@1440": {
    "file": "QA/screenshots/art-legislature/chair-M1-1440.png",
-   "sha256": "31a0537f4610d878b8c40f5cd66716dbfb90aac05043959e2bd80e3f44e8eb85",
-   "bytes": 558084
+   "sha256": "e24524ca5321c8a7fe7b29def08119e0f7b67f277109d985766e61602d24f9c9",
+   "bytes": 557493
   },
   "chair-M2@1440": {
    "file": "QA/screenshots/art-legislature/chair-M2-1440.png",
@@ -5999,8 +5999,8 @@
   },
   "sen-M1@1440": {
    "file": "QA/screenshots/art-legislature/sen-M1-1440.png",
-   "sha256": "d4cde465002f47dedd8783e5d4700b1d87b27e71a46deb9b765a1660d749da24",
-   "bytes": 532513
+   "sha256": "f8296e822aadb195720cebcafb83958e86671f130ddc99ec80ee5059a9e6e71b",
+   "bytes": 534650
   },
   "sen-M2@1440": {
    "file": "QA/screenshots/art-legislature/sen-M2-1440.png",
@@ -6009,8 +6009,8 @@
   },
   "ush-M1@1440": {
    "file": "QA/screenshots/art-legislature/ush-M1-1440.png",
-   "sha256": "68740a18c10463a7cea384313a481f8043448c0a5e9d98617dd183a57cc6aa0d",
-   "bytes": 573372
+   "sha256": "127c60b2f0482e8440cdeefd271427ae5fce29507c059c4ccf3467af00f0ebd4",
+   "bytes": 565839
   },
   "ush-M2@1440": {
    "file": "QA/screenshots/art-legislature/ush-M2-1440.png",
@@ -6019,8 +6019,8 @@
   },
   "uss-M1@1440": {
    "file": "QA/screenshots/art-legislature/uss-M1-1440.png",
-   "sha256": "72fd0a7d595ff255516cac7fc231d8bb3dfe9be48b2d05f83b369d2a1df2e912",
-   "bytes": 541483
+   "sha256": "047a69435c5c710574fd040a58cf49d4f45915b19ab9e3bd51c70fca787239b1",
+   "bytes": 548823
   },
   "uss-M1@1920": {
    "file": "QA/screenshots/art-legislature/uss-M1-1920.png",
@@ -6049,18 +6049,18 @@
   },
   "obs-M2@1440": {
    "file": "QA/screenshots/art-legislature/obs-M2-1440.png",
-   "sha256": "3c0d0cfaa120b5ab0bc975777b38f4df776f67765a264fc77411e1adce49540b",
-   "bytes": 507500
+   "sha256": "36fec94e2450629f06592881079a6a34b97ca94e109bc3302edfdf73361fd3b9",
+   "bytes": 506149
   },
   "obs-M2@1920": {
    "file": "QA/screenshots/art-legislature/obs-M2-1920.png",
-   "sha256": "751f18e5277673a0ce57963d92a32a97a608c7fb5650bae96cedb8715f654edd",
-   "bytes": 660811
+   "sha256": "3edff825c08810071c8df3ebc797e3eeb28fa164d8842ba00ccbf606eed18bcf",
+   "bytes": 648761
   },
   "meeting-M1@1440": {
    "file": "QA/screenshots/art-legislature/meeting-M1-1440.png",
-   "sha256": "a4890490fcea36b05c79b609b11d3f48eaa81b31dc55a0bc694c09805ac20d07",
-   "bytes": 428352
+   "sha256": "6cfc5e6c1b2686d786fbf7f2c343d5f294f4c96dacd9497ac0d8d6bb89bb1edc",
+   "bytes": 428432
   },
   "meeting-M2@1440": {
    "file": "QA/screenshots/art-legislature/meeting-M2-1440.png",
