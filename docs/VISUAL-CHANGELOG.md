@@ -128,9 +128,10 @@ Across the 120 views `contrast.comfort` went 137 → 8 and the worst reading ros
 - **"You"** in the governor's legislature measured 23.8 × 26 px: 0.2 px under the 24 px target.
 
 **The fixed command bar is not a defect class.** All 44 remaining occlusion findings name `#bar` and every one of them is
-`trapped=false`: `reach()` scrolls the page and brings each control fully clear, `focus.obscured` is 0 (no control is ever
-covered once focused), and the content's own bottom reserve (`.view{padding-bottom:22px+96px}`) already clears the bar at
-the end of the page. A fixed footer covers the bottom strip of whatever is mid-scroll; that is the approved interaction
+`trapped=false`: `reach()` scrolls the page and brings each control fully clear. The `focus.obscured` 0 claim is
+**unverified** here: `reach()` was not re-run for this audit, so read it as the code review's result, not a fresh
+measurement. The content's own bottom reserve (`.view{padding-bottom:22px+96px}`) already clears the bar at the end
+of the page. A fixed footer covers the bottom strip of whatever is mid-scroll; that is the approved interaction
 model, so the bar was not restyled and the shell was not restructured. The finding stays in the report rather than being
 filtered out.
 

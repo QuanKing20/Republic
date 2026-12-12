@@ -1,0 +1,591 @@
+{
+ "revision": "tree of this commit",
+ "tag": "vis-review",
+ "generated": "2026-12-12",
+ "machine": "Windows, Chromium (repo Playwright)",
+ "commands": [
+  "node tools/qa/screen-shots.js --tag=vis-review --only=Office,Legislature,Courts,Justice",
+  "node tools/qa/office-shots.js --tag=vis-review --only=legislator --desktop-only",
+  "node tools/qa/decision-fold.js --json=QA/screenshots/decisions-vis-review.json"
+ ],
+ "scope": {
+  "screens": "whole-document control selector; legislator q=9, president q=13; 1440/1920/2560 wide",
+  "office": "selectors scoped to main.view; legislator q=5; six views including 320 wide and text zoom 140/200 %",
+  "decisions": "legislator comeback, five viewports"
+ },
+ "screens": {
+  "defects": 0,
+  "pageErrors": 0,
+  "captures": [
+   {
+    "screen": "Office",
+    "width": 1440,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 52,
+    "controls": 52,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 20,
+     "fully-visible": 32
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Office",
+    "width": 1920,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 52,
+    "controls": 52,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 17,
+     "fully-visible": 35
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Office",
+    "width": 2560,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 52,
+    "controls": 52,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 17,
+     "fully-visible": 34,
+     "partially-visible": 1
+    },
+    "cut": [
+     {
+      "name": "Read briefing",
+      "status": "partially-visible",
+      "share": 0.234
+     }
+    ],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Legislature",
+    "width": 1440,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 171,
+    "controls": 72,
+    "glyphs": 99,
+    "byStatus": {
+     "off-screen": 94,
+     "fully-visible": 73,
+     "partially-visible": 4
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Legislature",
+    "width": 1920,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 171,
+    "controls": 72,
+    "glyphs": 99,
+    "byStatus": {
+     "off-screen": 66,
+     "fully-visible": 91,
+     "partially-visible": 14
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Legislature",
+    "width": 2560,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 171,
+    "controls": 72,
+    "glyphs": 99,
+    "byStatus": {
+     "off-screen": 66,
+     "fully-visible": 91,
+     "partially-visible": 14
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Justice",
+    "width": 1440,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 39,
+    "controls": 39,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 12,
+     "fully-visible": 27
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Justice",
+    "width": 1920,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 39,
+    "controls": 39,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 12,
+     "fully-visible": 27
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Justice",
+    "width": 2560,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 39,
+    "controls": 39,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 12,
+     "fully-visible": 27
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Courts",
+    "width": 1440,
+    "role": "president",
+    "scrollTop": 0,
+    "measured": 40,
+    "controls": 40,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 8,
+     "fully-visible": 32
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Courts",
+    "width": 1920,
+    "role": "president",
+    "scrollTop": 0,
+    "measured": 40,
+    "controls": 40,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 7,
+     "fully-visible": 33
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   },
+   {
+    "screen": "Courts",
+    "width": 2560,
+    "role": "president",
+    "scrollTop": 0,
+    "measured": 40,
+    "controls": 40,
+    "glyphs": 0,
+    "byStatus": {
+     "off-screen": 7,
+     "fully-visible": 33
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": []
+   }
+  ]
+ },
+ "office": {
+  "defects": 0,
+  "captures": [
+   {
+    "view": "desktop",
+    "screen": "desktop",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 7,
+     "partially-visible": 2,
+     "off-screen": 34
+    },
+    "cut": [
+     {
+      "name": "Draft a bill",
+      "status": "partially-visible",
+      "share": 0.429
+     },
+     {
+      "name": "Noted",
+      "status": "partially-visible",
+      "share": 0.429
+     }
+    ],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "wide-1920",
+    "screen": "wide-1920",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 14,
+     "off-screen": 29
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "wide-2560",
+    "screen": "wide-2560",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 11,
+     "partially-visible": 3,
+     "off-screen": 29
+    },
+    "cut": [
+     {
+      "name": "Pledge to act on housing",
+      "status": "partially-visible",
+      "share": 0.85
+     },
+     {
+      "name": "Have your office take their case",
+      "status": "partially-visible",
+      "share": 0.85
+     },
+     {
+      "name": "Don’t reply",
+      "status": "partially-visible",
+      "share": 0.85
+     }
+    ],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "small-320",
+    "screen": "small-320",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 1,
+     "off-screen": 42
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "text140",
+    "screen": "text140",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 5,
+     "off-screen": 37,
+     "partially-visible": 1
+    },
+    "cut": [
+     {
+      "name": "Everyone",
+      "status": "partially-visible",
+      "share": 0.306
+     }
+    ],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   },
+   {
+    "view": "text200",
+    "screen": "text200",
+    "width": null,
+    "role": "legislator",
+    "scrollTop": 0,
+    "measured": 43,
+    "controls": 43,
+    "glyphs": 0,
+    "byStatus": {
+     "fully-visible": 1,
+     "off-screen": 42
+    },
+    "cut": [],
+    "glyphsCut": 0,
+    "trapped": [],
+    "underBar": 0
+   }
+  ]
+ },
+ "decisions": {
+  "revision": "646fed8106f44ec2a6397f59d339e27c56b9bdb4",
+  "note": "1280: two options straddle the dock by 3 px (runner exits 1 by design); 658-733 is wholly under it. At 3840 the row moves 1-2 px between runs; every option is full.",
+  "views": [
+   {
+    "width": "1280x720",
+    "barTop": 649,
+    "ribbonBottom": 91,
+    "scrollRoom": 869,
+    "scrollTop": 0,
+    "options": [
+     {
+      "label": "Release the highway funds1 slot",
+      "top": 602,
+      "bottom": 651,
+      "height": 49,
+      "hidden": 3,
+      "full": false
+     },
+     {
+      "label": "Ask the county to bond the work1 slot",
+      "top": 602,
+      "bottom": 651,
+      "height": 49,
+      "hidden": 3,
+      "full": false
+     },
+     {
+      "label": "Refer it to the congressional delegationthe ",
+      "top": 658,
+      "bottom": 733,
+      "height": 75,
+      "hidden": 75,
+      "full": false
+     },
+     {
+      "label": "Decline to act",
+      "top": 658,
+      "bottom": 733,
+      "height": 75,
+      "hidden": 75,
+      "full": false
+     }
+    ],
+    "endCovered": []
+   },
+   {
+    "width": "1440x900",
+    "barTop": 829,
+    "ribbonBottom": 94,
+    "scrollRoom": 674,
+    "scrollTop": 0,
+    "options": [
+     {
+      "label": "Release the highway funds1 slot",
+      "top": 681,
+      "bottom": 730,
+      "height": 49,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Ask the county to bond the work1 slot",
+      "top": 681,
+      "bottom": 730,
+      "height": 49,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Refer it to the congressional delegationthe ",
+      "top": 737,
+      "bottom": 793,
+      "height": 56,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Decline to act",
+      "top": 737,
+      "bottom": 793,
+      "height": 56,
+      "hidden": 0,
+      "full": true
+     }
+    ],
+    "endCovered": []
+   },
+   {
+    "width": "1920x1080",
+    "barTop": 1009,
+    "ribbonBottom": 94,
+    "scrollRoom": 334,
+    "scrollTop": 0,
+    "options": [
+     {
+      "label": "Release the highway funds1 slot",
+      "top": 685,
+      "bottom": 760,
+      "height": 75,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Ask the county to bond the work1 slot",
+      "top": 685,
+      "bottom": 760,
+      "height": 75,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Refer it to the congressional delegationthe ",
+      "top": 685,
+      "bottom": 760,
+      "height": 75,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Decline to act",
+      "top": 685,
+      "bottom": 760,
+      "height": 75,
+      "hidden": 0,
+      "full": true
+     }
+    ],
+    "endCovered": []
+   },
+   {
+    "width": "2560x1440",
+    "barTop": 1346,
+    "ribbonBottom": 125,
+    "scrollRoom": 391,
+    "scrollTop": 0,
+    "options": [
+     {
+      "label": "Release the highway funds1 slot",
+      "top": 939,
+      "bottom": 1046,
+      "height": 106,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Ask the county to bond the work1 slot",
+      "top": 939,
+      "bottom": 1046,
+      "height": 106,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Refer it to the congressional delegationthe ",
+      "top": 939,
+      "bottom": 1046,
+      "height": 106,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Decline to act",
+      "top": 939,
+      "bottom": 1046,
+      "height": 106,
+      "hidden": 0,
+      "full": true
+     }
+    ],
+    "endCovered": []
+   },
+   {
+    "width": "3840x2160",
+    "barTop": 2061,
+    "ribbonBottom": 131,
+    "scrollRoom": 0,
+    "scrollTop": 0,
+    "options": [
+     {
+      "label": "Release the highway funds1 slot",
+      "top": 984,
+      "bottom": 1095,
+      "height": 112,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Ask the county to bond the work1 slot",
+      "top": 984,
+      "bottom": 1095,
+      "height": 112,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Refer it to the congressional delegationthe ",
+      "top": 984,
+      "bottom": 1095,
+      "height": 112,
+      "hidden": 0,
+      "full": true
+     },
+     {
+      "label": "Decline to act",
+      "top": 984,
+      "bottom": 1095,
+      "height": 112,
+      "hidden": 0,
+      "full": true
+     }
+    ],
+    "endCovered": []
+   }
+  ]
+ },
+ "note": "Full capture reports and PNGs are local, untracked artifacts; this file is the committed record.",
+ "measuredFrom": "working tree with the helper and runners of this commit, measured immediately before this file was committed"
+}

@@ -9,7 +9,7 @@
 //   - hit    : elementFromPoint() at the top, middle and bottom edge returns the control
 //   - focus  : after keyboard focus the control is still fully visible
 //   - clear  : after scrolling to the end of the page the control is fully visible
-// Usage: node tools/qa/decision-fold.js [--revision=<sha>] [--json]
+// Usage: node tools/qa/decision-fold.js [--revision=<sha>] [--json=<path>]
 const { chromium } = require("playwright");
 const path = require("path");
 const fs = require("node:fs");
@@ -18,6 +18,7 @@ const url = "file://" + path.join(ROOT, "index.html").replace(/\\/g, "/");
 const HEAD = (() => { try { return require("child_process").execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim(); } catch (e) { return null; } })();
 const EXPECT = (process.argv.find(a => a.startsWith("--revision=")) || "").split("=")[1] || "";
 const OUT = process.argv.find(a => a.startsWith("--out="))?.slice("--out=".length);
+const JSONOUT = process.argv.find(a => a.startsWith("--json="))?.slice("--json=".length);
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 if (EXPECT && HEAD !== EXPECT) { console.error("revision mismatch: expected " + EXPECT + ", checkout is " + HEAD); process.exit(2); }
 const WIDTHS = [[1280, 720], [1440, 900], [1920, 1080], [2560, 1440], [3840, 2160]];
@@ -53,25 +54,31 @@ const FIXTURE = () => {
 const MEASURE = () => {
   const cmd = document.querySelector(".cmd") || document.getElementById("bar");
   const barTop = cmd ? cmd.getBoundingClientRect().top : innerHeight;
-  const de = document.documentElement;
-  const room = Math.max(0, de.scrollHeight - innerHeight);
+  // The dossier ribbon is sticky: it covers the top of the scroller, so the readable region starts at its bottom.
+  const rib = document.querySelector(".top");
+  const ribBottom = rib && /sticky|fixed/.test(getComputedStyle(rib).position) ? rib.getBoundingClientRect().bottom : 0;
+  // The app scrolls inside .shell > .main, not the document. Reading the document made every room 0 and the
+  // end-of-page check a no-op.
+  const col = document.querySelector(".shell > .main");
+  const room = col ? Math.max(0, col.scrollHeight - col.clientHeight) : Math.max(0, document.documentElement.scrollHeight - innerHeight);
   const seen = [];
   for (const b of document.querySelectorAll("main.view .case .dec button")) {
     const r = b.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) continue;
     const at = y => {
-      const el = document.elementFromPoint(r.left + Math.min(60, r.width / 2), Math.min(innerHeight - 1, Math.max(0, y)));
+      const el = document.elementFromPoint(r.left + Math.min(60, r.width / 2), Math.min(barTop - 1, Math.max(ribBottom, y)));
       return !!el && (el === b || b.contains(el));
     };
     seen.push({
       label: (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44),
       top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height),
-      full: r.top >= -1 && r.bottom <= barTop - 1,
-      hidden: Math.max(0, Math.round(r.bottom - (barTop - 1))),
+      full: r.top >= ribBottom - 1 && r.bottom <= barTop - 1,
+      // Bounded by the control's own height: 732 - (649 - 1) alone printed 84 px for a 75 px box.
+      hidden: Math.min(Math.round(r.height), Math.max(0, Math.round(r.bottom - (barTop - 1))) + Math.max(0, Math.round(ribBottom - (r.top + 1)))),
       hitTop: at(r.top + 3), hitMid: at((r.top + r.bottom) / 2), hitBottom: at(r.bottom - 3),
     });
   }
-  return { width: innerWidth, height: innerHeight, barTop: Math.round(barTop), scrollRoom: Math.round(room), buttons: seen };
+  return { width: innerWidth, height: innerHeight, barTop: Math.round(barTop), ribbonBottom: Math.round(ribBottom), scrollRoom: Math.round(room), scroller: col ? ".shell > .main" : "document", scrollTop: col ? Math.round(col.scrollTop) : Math.round(scrollY), buttons: seen };
 };
 
 // --rects: how tall is every block above the decision? Used to cut redundant space
@@ -101,6 +108,7 @@ async function officeComeback(page, width, height) {
     for (let attempt = 0; attempt < 20 && !G.inbox.some(item => item.k === "run"); attempt++) genOut();
     tab = "Office";
     render();
+    const col = document.querySelector(".shell > .main"); if (col) col.scrollTop = 0;
     window.scrollTo(0, 0);
   });
   await page.evaluate(() => document.fonts.ready.then(() => true));
@@ -137,7 +145,7 @@ async function officeComeback(page, width, height) {
     });
     await p.evaluate(FIXTURE);
     await p.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
-    await p.evaluate(() => scrollTo(0, 0));
+    await p.evaluate(() => { const c = document.querySelector(".shell > .main"); if (c) c.scrollTop = 0; scrollTo(0, 0); });
     const initial = await p.evaluate(MEASURE);
     if (process.argv.includes("--rects")) {
       console.log(`\n### rects ${w}x${h}  bar top ${initial.barTop}`);
@@ -153,10 +161,15 @@ async function officeComeback(page, width, height) {
       const cmd = document.querySelector(".cmd") || document.getElementById("bar");
       const barTop = cmd ? cmd.getBoundingClientRect().top : innerHeight;
       const r = b.getBoundingClientRect();
-      return { label: (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44), top: Math.round(r.top), bottom: Math.round(r.bottom), barTop: Math.round(barTop), full: r.bottom <= barTop - 1, scrollY: Math.round(scrollY) };
+      const rib = document.querySelector(".top"), ribBottom = rib && /sticky|fixed/.test(getComputedStyle(rib).position) ? rib.getBoundingClientRect().bottom : 0;
+      const col = document.querySelector(".shell > .main"); return { label: (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44), top: Math.round(r.top), bottom: Math.round(r.bottom), barTop: Math.round(barTop), full: r.top >= ribBottom - 1 && r.bottom <= barTop - 1, scrollY: col ? Math.round(col.scrollTop) : Math.round(scrollY) };
     });
     // Scrolled to the end: the last control must still clear the bar.
-    await p.evaluate(async () => { scrollTo(0, document.documentElement.scrollHeight); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+    await p.evaluate(async () => {
+      const c = document.querySelector(".shell > .main");
+      if (c) c.scrollTop = c.scrollHeight; else scrollTo(0, document.documentElement.scrollHeight);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    });
     const endState = await p.evaluate(MEASURE);
     const comeback = w === 1440 || w === 1920 ? await officeComeback(p, w, h) : null;
     await p.close();
@@ -195,6 +208,15 @@ async function officeComeback(page, width, height) {
   }
   console.log("\nrevision " + HEAD + "  page errors: " + (errors.length ? errors.join(" | ") : "none") + "  covered controls: " + defects.length);
   if (defects.length) console.log(JSON.stringify(defects, null, 1));
+  if (JSONOUT) fs.writeFileSync(JSONOUT, JSON.stringify({
+    revision: HEAD, generated: new Date().toISOString(),
+    views: rows.map(r => ({
+      width: r.width, scroller: r.initial.scroller, scrollTop: r.initial.scrollTop,
+      barTop: r.initial.barTop, ribbonBottom: r.initial.ribbonBottom, scrollRoom: r.initial.scrollRoom,
+      options: r.initial.buttons.map(x => ({ label: x.label, top: x.top, bottom: x.bottom, height: x.h, hidden: x.hidden, full: x.full })),
+      focused: r.focused, endCovered: r.initial.endCovered,
+    })),
+  }, null, 1));
   await b.close();
   if (defects.length || errors.length) process.exitCode = 1;
 })();
