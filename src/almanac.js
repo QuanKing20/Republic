@@ -229,7 +229,7 @@ function ctxLines(m,b,bb){const out=[],q=G.n.q;let best=null,bw=0;
 // ---- Your record: votes, bills, laws and what they did, promises, relationships and the milestones of your career (the other half of the History tab)
 let HSUB="me";
 function hSet(v){HSUB=v;render()}
-function vHist(){return`<div class="seg" style="margin-bottom:10px"><label class="${HSUB=="me"?"on":""}" onclick="hSet('me')">Your career</label><label class="${HSUB!="me"?"on":""}" onclick="hSet('world')">The world</label></div>${HSUB=="me"?vRec():vHist0()}`}
+function vHist(){return`<div class="seg" style="margin-bottom:10px"><label class="${HSUB=="me"?"on":""}" tabindex="0" role="button" onkeydown="if(event.key=='Enter'||event.key==' ')this.click()" onclick="hSet('me')">Your career</label><label class="${HSUB!="me"?"on":""}" tabindex="0" role="button" onkeydown="if(event.key=='Enter'||event.key==' ')this.click()" onclick="hSet('world')">The world</label></div>${HSUB=="me"?vRec():vHist0()}`}
 let VQ="",VT="all",VL=25;const VTS=[["all","All votes"],["1","Yea"],["0","Nay"],["2","Present"],["3","Not Voting"],["split","Against your party"],["own","On your own bills"],["law","Became law"]];
 function vrList(){const rec=recOf(G.me),q=VQ.trim().toLowerCase(),f=rec.filter(r=>(!q||String(r.t).toLowerCase().includes(q))&&(VT=="all"||(VT=="split"?r.u===0:VT=="own"?!!r.own:VT=="law"?r.st=="law":String(r.y)==VT))),sh=f.slice(0,VL);
  if(!rec.length)return"<p class='m'>No roll calls yet. Your votes will be recorded here for as long as you serve.</p>";if(!f.length)return"<p class='m'>No roll call matches. Clear the search or choose another filter.</p>";

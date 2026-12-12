@@ -22,7 +22,21 @@ const samples=[
  ["cast138",12,2,[5,6,7],0,0,0],
  ["cast142",12,2,[0,1],1,0,0]
 ];
-if(!/const PLIB=\[\];/.test(fs.readFileSync(index,"utf8")))throw Error("Refusing to overwrite a nonempty shipping library");
+const vm=require("node:vm"),ctx=vm.createContext({});
+vm.runInContext(fs.readFileSync(index,"utf8"),ctx,{timeout:1000});
+const existing=vm.runInContext("PLIB",ctx);
+if(!Array.isArray(existing))throw Error("Invalid portrait catalog");
+if(existing.length){
+ const ids=new Set();
+ for(const e of existing){
+  if(typeof e.i!=="string"||!/^[-_a-zA-Z0-9]+$/.test(e.i)||ids.has(e.i)||!Array.isArray(e.b)||!e.b.length)throw Error("Invalid or duplicate portrait identity");
+  ids.add(e.i);
+  for(const b of e.b)if(!Number.isInteger(b)||b<0||b>4||!fs.statSync(path.join(target,e.i+"abcde"[b]+".webp")).size)throw Error("Missing or invalid catalog stage: "+e.i);
+ }
+ console.log(JSON.stringify({previewOnly:true,existingLibrary:true,identities:existing.length}));
+ process.exit(0);
+}
+// Empty library: prepare the isolated sample only; never overwrite an existing catalog.
 const copies=[],lib=[];
 for(const [id,batch,g,sk,hc,fh,gl] of samples){
  const dir=path.join(source,"review-v6","batch-"+batch),m=JSON.parse(fs.readFileSync(path.join(dir,"manifest.json"),"utf8"));

@@ -1,0 +1,78 @@
+name: portrait-catalog-integration
+on:
+  push:
+    branches: [chatgpt/portrait-catalog-integration]
+    paths:
+      - 'tools/portraits_ai/audit_factory_catalog.py'
+      - 'tools/portraits_ai/preview-browser.js'
+      - '.github/workflows/portrait-catalog-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portrait-catalog-integration
+  cancel-in-progress: true
+jobs:
+  audit-and-preview:
+    if: github.ref == 'refs/heads/chatgpt/portrait-catalog-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 506250809e2621d86b3d016944f4547ba455bf4b
+          path: .portrait-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m pip install Pillow
+      - run: python tools/portraits_ai/audit_factory_catalog.py .portrait-source --build-preview
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - name: Real browser verification
+        run: |
+          export REPUBLIC_PORTRAIT_COUNT=$(python -c 'import json;print(json.load(open("qa-report/portrait-catalog.json"))["preview_identities"])')
+          node tools/portraits_ai/preview-browser.js qa-report/portrait-catalog-preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-audit-and-browser-evidence
+          path: |
+            qa-report/portrait-catalog.json
+            qa-report/portrait-catalog-preview/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audited-preview-assets
+          path: assets/portraits/
+          retention-days: 14
+  publish-preview:
+    if: github.ref == 'refs/heads/chatgpt/portrait-catalog-integration'
+    needs: audit-and-preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chatgpt/portrait-catalog-integration
+          fetch-depth: 1
+      - name: Check branch has not moved
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/download-artifact@v4
+        with:
+          name: audited-preview-assets
+          path: assets/portraits/
+      - name: Commit only audited portrait assets to the isolated review branch
+        run: |
+          git add -- assets/portraits/
+          git diff --cached --quiet && exit 0
+          git -c user.name="Republic portrait review" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Populate provisional audited painted portrait preview"
+          git push origin HEAD:refs/heads/chatgpt/portrait-catalog-integration
