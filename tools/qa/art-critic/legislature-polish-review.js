@@ -340,13 +340,21 @@ async function reviewRevision(app, want) {
   // chamber that is not theirs.
   const roles = {};
   for (const [key, opts] of [
-    ["president", { role: "rep", seed: 71, quarters: 7, off: 1 }],
-    ["governor", { role: "rep", seed: 71, quarters: 7, off: 2 }],
+    // A serving office, not just G.off: a President who is not in G.prs is out of office by the next quarter, and the
+    // first review labelled this probe Governor as President. Each office is now seated the way the game seats it.
+    ["president", { role: "rep", seed: 71, quarters: 7, seat: "pres" }],
+    ["governor", { role: "rep", seed: 71, quarters: 7, seat: "gov" }],
     ["state-senator-reading-house", { role: "sen", seed: 92, quarters: 5 }],
   ]) {
     for (const dir of DIRS) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.evaluate(boot, opts);
+      if (opts.seat) await page.evaluate((k) => {
+        G.off = k === "pres" ? 2 : 1; G.me.P = 1;
+        if (k === "pres") G.prs = G.me; else G.gov = G.me;
+        syncSeat(); if (typeof setExec === "function") setExec(k, G.me);
+        G.cap = 4;
+      }, opts.seat);
       await page.evaluate(() => { window.XPSEL = {}; tab = "Legislature"; render(); });
       await mount(page, dir); await settle(page);
       roles[key + ":" + dir] = await page.evaluate(() => {
@@ -545,8 +553,9 @@ function goals(before, after) {
       "Rendering cost is measured on this Windows machine with a median of seven; it varies run to run.",
     ] };
   fs.mkdirSync(EVIDENCE, { recursive: true });
-  fs.writeFileSync(path.join(EVIDENCE, "legislature-polish-review-b8009971.json"), JSON.stringify(report, null, 1) + "\n");
-  fs.writeFileSync(path.join(EVIDENCE, "LEGISLATURE-POLISH-REVIEW-B8009971.md"), markdown(report));
+  const label = arg("label") || "b8009971";
+  fs.writeFileSync(path.join(EVIDENCE, "legislature-polish-review-" + label + ".json"), JSON.stringify(report, null, 1) + "\n");
+  fs.writeFileSync(path.join(EVIDENCE, "LEGISLATURE-POLISH-REVIEW-" + label.toUpperCase() + ".md"), markdown(report));
   console.log(JSON.stringify({ summary, fixtures: after.fixtures.map(f => ({ key: f.key, valid: f.valid, problems: f.problems })), resource: { wallMs: Date.now() - started } }, null, 1));
   if (failed.length) process.exitCode = 1;
 })().catch(e => { console.error(e.stack || e.message); process.exitCode = 1; });

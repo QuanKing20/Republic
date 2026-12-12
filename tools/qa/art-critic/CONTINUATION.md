@@ -310,3 +310,14 @@ PR #194, draft); 28/28 Executive contract tests pass on a `core.autocrlf=true` c
 
 Next safe step: rebase the polish on `511fb2d2`, cap the M1 plan height, compute the chamber-business projection once
 per quarter, and keep the preview off by default. No merge.
+## The three blockers, closed at `1926d740`
+
+The M1 plan now ends above the pane at 50, 100, 203 and 435 seats (843-885px to 776-819px in a 829px pane), the pen
+follows the seat rather than the office (President and Governor lost the drafting shortcut and the schedule row), and a
+render projects each distinct bill once (6 whip() calls to 5, the numbers unchanged). The CRLF correction from
+`e3eea6bf` is on the branch; the four contracts pass on this checkout. `LEGISLATURE-INTEGRATION-READINESS-1926D740.md`
+holds the numbers and the screenshot pairs.
+
+The corrected save system applies to the pilot without a conflict: on `999787d7` the save review is 24/24, 49/49, 8/8,
+42/42, 3/3, 4/4 (cycling 1/3 pre-existing), against 20/24, 44/49, 2/8 on the pilot alone. One pilot contract compares
+the production blobs to its evidence base and must be re-stamped on the combined tree; that call is the owner's.
