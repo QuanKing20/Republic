@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-12",
+  "base": "7bcdea6c06f2eafc04cd1d395e71b2c377547e8b",
+  "source": "284ddfff2af35bb57d69c0b3e061187fc7664302",
+  "candidate": "82aab164c07a024e449bc9411fe2687df0cf29af",
+  "tree": "2e67af7a6bf993136692a81435cc22f9fad6b427",
+  "priorCodeQL": {
+    "revision": "2f71b33745da02d9f18f7ed8704ce6a5c6285c6c",
+    "job": 146439022700,
+    "rules": [
+      "CODEQL RULE js/bad-code-sanitization level=? sev= n=42 ::  :: tests/m10.test.js:29 tests/m10.test.js:29 tests/lawreact.test.js:107 tests/m14.test.js:105 tests/m14.test.js:144 tests/m14b.test.js:20 tests/m14b.test.js:41 tests/m14b.test.js:57 tests/m17.test.js:5 tests/m17.test.js:5 tests/m17.test.js:5 tests/m8.test.js:91 tests/m8.test.js:91 tests/m8.test.js:91 tests/m7.test.js:190 tests/m9.test.js:5 tests/m9.test.js:5 tests/m9.test.js:5 tests/m9.test.js:6 tests/m9.test.js:6 tests/m9.test.js:6 tests/packhard.test.js:78 tests/perf-cache.test.js:7 tests/polish20.test.js:48 tests/policy.test.js:5 tests/policy.test.js:5 tests/policy.test.js:5 tests/qa-advisor.test.js:71 tests/qa-advisor.test.js:71 tests/qa-advisor.test.js:71 tests/regress3.test.js:5 tests/qa-diag.test.js:275 tools/qa/gui/profile.js:36 tools/qa/gui/profile.js:47 tools/qa/lab/funnel.js:20 tools/qa/lab/planner.js:19 tools/qa/lab/props.js:102 tools/qa/play/strategies.js:87 tools/qa/play/strategies.js:87 tools/qa/play/strategies.js:87 tools/qa/play/strategies.js:124 tools/qa/play/strategies.js:124",
+      "CODEQL RULE js/incomplete-multi-character-sanitization level=? sev= n=7 ::  :: tests/ui18.test.js:84 tools/qa/diag/checks-coverage.js:69 tools/qa/diag/checks-systems.js:174 tools/qa/diag/checks-systems.js:174 tools/soak.js:11 tools/soak.js:11 tools/soak.js:24",
+      "CODEQL RULE js/weak-cryptographic-algorithm level=? sev= n=1 ::  :: tools/qa/lab/provenance.js:32",
+      "CODEQL RULE js/bad-tag-filter level=? sev= n=1 ::  :: tests/office.test.js:156",
+      "CODEQL RULE js/double-escaping level=? sev= n=1 ::  :: tools/soak.js:11"
+    ]
+  },
+  "candidateCareer": {
+    "revision": "382cb569e4f207809a6516b50d6db327ae8baf27",
+    "browser": "160.0.8195.19",
+    "accepted": true,
+    "cases": [
+      {
+        "state": "CA",
+        "seed": 12,
+        "mode": 0,
+        "status": "legislative-slice-reached",
+        "ms": 54762,
+        "agreements": 4
+      },
+      {
+        "state": "CA",
+        "seed": 12,
+        "mode": 1,
+        "status": "legislative-slice-reached",
+        "ms": 55482,
+        "agreements": 4
+      },
+      {
+        "state": "CA",
+        "seed": 12,
+        "mode": 2,
+        "status": "legislative-slice-reached",
+        "ms": 55821,
+        "agreements": 4
+      },
+      {
+        "state": "OH",
+        "seed": 8,
+        "mode": 0,
+        "status": "legislative-slice-reached",
+        "ms": 53834,
+        "agreements": 1
+      },
+      {
+        "state": "OH",
+        "seed": 8,
+        "mode": 1,
+        "status": "legislative-slice-reached",
+        "ms": 57003,
+        "agreements": 1
+      },
+      {
+        "state": "OH",
+        "seed": 8,
+        "mode": 2,
+        "status": "legislative-slice-reached",
+        "ms": 56155,
+        "agreements": 1
+      }
+    ]
+  }
+}

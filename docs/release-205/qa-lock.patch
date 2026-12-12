@@ -1,0 +1,405 @@
+diff --git a/.github/workflows/alpha-endurance.yml b/.github/workflows/alpha-endurance.yml
+index 95262d1..f8e9c35 100644
+--- a/.github/workflows/alpha-endurance.yml
++++ b/.github/workflows/alpha-endurance.yml
+@@ -26,7 +26,7 @@ jobs:
+           ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: {node-version: 22}
+-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Measure browser simulation, storage and rendering endurance
+         run: node tools/qa/qa.js profile --q=${{ matrix.quarters }} --st=${{ matrix.state }} --pt=${{ matrix.party }} --sd=${{ matrix.seed }} --out=qa-report/endurance/profile.json
+       - if: always()
+diff --git a/.github/workflows/art-coherence-preview.yml b/.github/workflows/art-coherence-preview.yml
+index 866157f..6b9b968 100644
+--- a/.github/workflows/art-coherence-preview.yml
++++ b/.github/workflows/art-coherence-preview.yml
+@@ -24,7 +24,7 @@ jobs:
+           retention-days: 7
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: {node-version: 22}
+-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+         with: {python-version: '3.12'}
+       - run: python -m pip install Pillow==12.3.0 CairoSVG==2.8.2
+@@ -85,7 +85,7 @@ jobs:
+         with: {persist-credentials: false}
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with: {node-version: '22.23.5'}
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node --test tests/office-command.test.js tests/autosave.test.js tests/perf-cache.test.js tests/a11y.test.js tests/m5.test.js tests/m9.test.js tests/m10.test.js
+       - run: node tools/qa/office-audit.js --tag=integrated-preview
+       - run: node tools/qa/office-shots.js --tag=integrated-preview
+diff --git a/.github/workflows/career-interface.yml b/.github/workflows/career-interface.yml
+index 70dd800..d949957 100644
+--- a/.github/workflows/career-interface.yml
++++ b/.github/workflows/career-interface.yml
+@@ -25,7 +25,7 @@ jobs:
+         with: {persist-credentials: false}
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: {node-version: 22}
+-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node tools/qa/gui/career-interface.js
+       - run: node --test tests/nominee-browser.test.js
+       - if: always()
+@@ -42,7 +42,7 @@ jobs:
+         with: {persist-credentials: false}
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: {node-version: 22}
+-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node tools/qa/visual-audit.js --calibrate --out=qa-report/gameplay-art/calibration
+       - run: node tools/qa/gui/gameplay-art-preview.js
+         env:
+diff --git a/.github/workflows/deep-graphics.yml b/.github/workflows/deep-graphics.yml
+index 38e8287..798134b 100644
+--- a/.github/workflows/deep-graphics.yml
++++ b/.github/workflows/deep-graphics.yml
+@@ -20,7 +20,7 @@ jobs:
+           ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: {node-version: 22}
+-      - run: npm install --no-save --no-audit --no-fund playwright axe-core pngjs pixelmatch && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node tools/qa/deep-graphics.js --self-test
+       - name: Capture 60 screen-resolution combinations and nested atlas
+         run: node tools/qa/deep-graphics.js
+@@ -41,7 +41,7 @@ jobs:
+           ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: {node-version: 22}
+-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Explore controls, drawers and nested game paths
+         run: node tools/qa/qa.js gui --out=qa-report/deep-interactions
+       - if: always()
+diff --git a/.github/workflows/graphical-playtest-smoke.yml b/.github/workflows/graphical-playtest-smoke.yml
+index b6118b2..b5a99c9 100644
+--- a/.github/workflows/graphical-playtest-smoke.yml
++++ b/.github/workflows/graphical-playtest-smoke.yml
+@@ -21,7 +21,7 @@ jobs:
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with:
+           node-version: 22
+-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node tools/playtest.js
+         env:
+           REPUBLIC_PLAYTEST_OUT: qa-report/graphical-playtest
+diff --git a/.github/workflows/integration-gate.yml b/.github/workflows/integration-gate.yml
+index 6eeb67e..388edc5 100644
+--- a/.github/workflows/integration-gate.yml
++++ b/.github/workflows/integration-gate.yml
+@@ -91,7 +91,7 @@ jobs:
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with:
+           node-version: ${{ needs.plan.outputs.node_version }}
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Run the original full browser sweep
+         run: |
+           mkdir -p qa-report
+@@ -228,7 +228,7 @@ jobs:
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with:
+           node-version: ${{ needs.plan.outputs.node_version }}
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Profile the current base and combined candidate on one runner
+         env:
+           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+diff --git a/.github/workflows/natural-career-verification.yml b/.github/workflows/natural-career-verification.yml
+index ab947c7..7cd3832 100644
+--- a/.github/workflows/natural-career-verification.yml
++++ b/.github/workflows/natural-career-verification.yml
+@@ -21,7 +21,7 @@ jobs:
+         with: {persist-credentials: false}
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with: {node-version: '22.23.5'}
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Natural 200-quarter career
+         env:
+           ST: ${{ matrix.st }}
+diff --git a/.github/workflows/next-acceptance-validation.yml b/.github/workflows/next-acceptance-validation.yml
+index e89d415..8b78287 100644
+--- a/.github/workflows/next-acceptance-validation.yml
++++ b/.github/workflows/next-acceptance-validation.yml
+@@ -26,7 +26,7 @@ jobs:
+         with: {persist-credentials: false}
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with: {node-version: '22.23.5'}
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps ${{ matrix.browser }}
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps ${{ matrix.browser }}
+       - run: node tools/qa/lab/native-storage-benchmark.js --browser=${{ matrix.browser }}
+   desktop-office:
+     runs-on: ubuntu-latest
+@@ -36,7 +36,7 @@ jobs:
+         with: {persist-credentials: false}
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with: {node-version: '22.23.5'}
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node tools/qa/office-shots.js --tag=next-desktop --desktop-only --expect-revision="$GITHUB_SHA"
+       - run: node tools/qa/office-audit.js --tag=next-desktop
+       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+@@ -55,7 +55,7 @@ jobs:
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with: {node-version: '22.23.5'}
+       - run: npm test
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node tools/package.js && node tools/qa/build-check.js
+       - name: Identify packaged revision
+         run: |
+@@ -81,7 +81,7 @@ jobs:
+         with: {persist-credentials: false}
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with: {node-version: '22.23.5'}
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node tools/qa/qa.js full --jobs=3 --gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/acceptance
+       - name: Require full combined evidence
+         run: |
+@@ -108,7 +108,7 @@ jobs:
+         with: {persist-credentials: false}
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with: {node-version: '22.23.5'}
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Reproduce exact desktop comparison
+         env:
+           TARGET: ${{ matrix.target }}
+@@ -157,7 +157,7 @@ jobs:
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with: {node-version: '22.23.5'}
+       - run: node --test tests/office-relationships.test.js tests/desktop-design.test.js tests/chart-onepoint.test.js
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node tools/qa/targeted-desktop-acceptance.js
+       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         if: always()
+diff --git a/.github/workflows/portrait-catalog-integration.yml b/.github/workflows/portrait-catalog-integration.yml
+index 85ce906..cbedbbb 100644
+--- a/.github/workflows/portrait-catalog-integration.yml
++++ b/.github/workflows/portrait-catalog-integration.yml
+@@ -34,7 +34,7 @@ jobs:
+           node-version: 22
+       - run: python -m pip install Pillow
+       - run: python tools/portraits_ai/audit_factory_catalog.py .portrait-source --build-preview
+-      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Real browser verification
+         run: |
+           export REPUBLIC_PORTRAIT_COUNT=$(python -c 'import json;print(json.load(open("qa-report/portrait-catalog.json"))["preview_identities"])')
+diff --git a/.github/workflows/portrait-preview.yml b/.github/workflows/portrait-preview.yml
+index 55872da..b0d2d53 100644
+--- a/.github/workflows/portrait-preview.yml
++++ b/.github/workflows/portrait-preview.yml
+@@ -38,7 +38,7 @@ jobs:
+         with:
+           node-version: 22
+       - name: Install browser
+-        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++        run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Prepare real candidate portraits in isolated checkout
+         run: node tools/portraits_ai/prepare-preview.js art-preview-source
+       - name: Execute in-game portrait review
+diff --git a/.github/workflows/qa-parallel-experiment.yml b/.github/workflows/qa-parallel-experiment.yml
+index d66d461..fb5889b 100644
+--- a/.github/workflows/qa-parallel-experiment.yml
++++ b/.github/workflows/qa-parallel-experiment.yml
+@@ -49,7 +49,7 @@ jobs:
+           path: qa-report/parallel/jobs
+           merge-multiple: true
+       - name: Install browser
+-        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++        run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Assemble complete report and execute remaining full QA stages
+         run: node tools/qa/qa.js full --resume --require-resume --jobs=3 --gui --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/parallel
+       - name: Add summary
+diff --git a/.github/workflows/qa.yml b/.github/workflows/qa.yml
+index 18e491d..c2663dc 100644
+--- a/.github/workflows/qa.yml
++++ b/.github/workflows/qa.yml
+@@ -71,7 +71,7 @@ jobs:
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: { node-version: 22 }
+       - name: Install browser for graphical checks
+-        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++        run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Inspection
+         env:
+           QA_MODE: ${{ inputs.mode || 'full' }}
+@@ -179,7 +179,7 @@ jobs:
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with: { node-version: 22 }
+       - name: Install browser
+-        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++        run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - name: Independent browser inspection
+         shell: bash
+         run: |
+diff --git a/.github/workflows/storage-ui-integration.yml b/.github/workflows/storage-ui-integration.yml
+index 1098f2d..1b7f05c 100644
+--- a/.github/workflows/storage-ui-integration.yml
++++ b/.github/workflows/storage-ui-integration.yml
+@@ -27,7 +27,7 @@ jobs:
+           node tools/qa/procedural-art.js --self-test
+           node --check src/save-worker.js
+           node --check src/save-browser.js
+-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps chromium
+       - run: node tools/qa/local-vision-playtest.js --self-test
+       - run: node tools/qa/local-vision-report.js --self-test
+       - run: node --test tests/packhard.test.js
+@@ -50,6 +50,6 @@ jobs:
+         with: {persist-credentials: false}
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+         with: {node-version: '22.23.5'}
+-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps ${{ matrix.browser }}
++      - run: npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install --with-deps ${{ matrix.browser }}
+       - run: node --check src/save-store.js && node --check src/save-browser.js
+       - run: node tools/qa/lab/save-store-conflict.js --browser=${{ matrix.browser }}
+diff --git a/package-lock.json b/package-lock.json
+new file mode 100644
+index 0000000..576b0a0
+--- /dev/null
++++ b/package-lock.json
+@@ -0,0 +1,80 @@
++{
++  "name": "republic-political-sandbox",
++  "version": "0.1.0",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "republic-political-sandbox",
++      "version": "0.1.0",
++      "devDependencies": {
++        "axe-core": "4.14.1",
++        "pixelmatch": "8.0.0",
++        "playwright": "1.65.2",
++        "pngjs": "7.0.0"
++      }
++    },
++    "node_modules/axe-core": {
++      "version": "4.14.1",
++      "resolved": "https://registry.npmjs.org/axe-core/-/axe-core-4.14.1.tgz",
++      "integrity": "sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==",
++      "dev": true,
++      "license": "MPL-2.0",
++      "engines": {
++        "node": ">=4"
++      }
++    },
++    "node_modules/pixelmatch": {
++      "version": "8.0.0",
++      "resolved": "https://registry.npmjs.org/pixelmatch/-/pixelmatch-8.0.0.tgz",
++      "integrity": "sha512-cIqOLfh5k52us715qf3B3+kTOxZv+WDv77HN7xokLScYQGYQHi4m/ynoDIPpvF2LvCyUJGyvzY64i0QCXtzu1g==",
++      "dev": true,
++      "license": "ISC",
++      "dependencies": {
++        "pngjs": "^7.0.0"
++      },
++      "bin": {
++        "pixelmatch": "bin/pixelmatch"
++      }
++    },
++    "node_modules/playwright": {
++      "version": "1.65.2",
++      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.65.2.tgz",
++      "integrity": "sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==",
++      "dev": true,
++      "license": "Apache-2.0",
++      "dependencies": {
++        "playwright-core": "1.65.2"
++      },
++      "bin": {
++        "playwright": "cli.js"
++      },
++      "engines": {
++        "node": ">=20"
++      }
++    },
++    "node_modules/playwright-core": {
++      "version": "1.65.2",
++      "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz",
++      "integrity": "sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==",
++      "dev": true,
++      "license": "Apache-2.0",
++      "bin": {
++        "playwright-core": "cli.js"
++      },
++      "engines": {
++        "node": ">=20"
++      }
++    },
++    "node_modules/pngjs": {
++      "version": "7.0.0",
++      "resolved": "https://registry.npmjs.org/pngjs/-/pngjs-7.0.0.tgz",
++      "integrity": "sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": ">=14.19.0"
++      }
++    }
++  }
++}
+diff --git a/package.json b/package.json
+index dea46e5..2d2e26e 100644
+--- a/package.json
++++ b/package.json
+@@ -22,5 +22,11 @@
+     "dev:gpu": "node tools/dev/gpu.js status",
+     "dev:report": "node tools/dev/report.js",
+     "dev:triage": "node tools/dev/triage.js"
++  },
++  "devDependencies": {
++    "axe-core": "4.14.1",
++    "pixelmatch": "8.0.0",
++    "playwright": "1.65.2",
++    "pngjs": "7.0.0"
+   }
+ }
+diff --git a/tests/qa-tool-lock.test.js b/tests/qa-tool-lock.test.js
+new file mode 100644
+index 0000000..19c46ab
+--- /dev/null
++++ b/tests/qa-tool-lock.test.js
+@@ -0,0 +1,30 @@
++"use strict";
++const test=require("node:test"), assert=require("node:assert/strict");
++const fs=require("node:fs"), path=require("node:path");
++const lock=require("../package-lock.json"), manifest=require("../package.json");
++
++test("browser tools are exact development pins with registry integrity",()=>{
++  for(const name of ["playwright","axe-core","pixelmatch","pngjs"]){
++    const version=manifest.devDependencies[name];
++    assert.match(version,/^\d+\.\d+\.\d+$/);
++    assert.equal(lock.packages["node_modules/"+name].version,version);
++  }
++  for(const [name,item] of Object.entries(lock.packages)){
++    if(!name)continue;
++    assert.equal(item.dev,true,name);
++    assert.equal(new URL(item.resolved).origin,"https://registry.npmjs.org");
++    assert.match(item.integrity,/^sha512-/);
++  }
++});
++test("CI browser provisioning uses the lock and local binary",()=>{
++  const dir=path.resolve(__dirname,"../.github/workflows");
++  const drift=/\bnpm\s+(?:i|install)\b[^\n]*\bplaywright\b/;
++  assert.ok(drift.test("npm install --no-save playwright"));
++  let jobs=0;
++  for(const f of fs.readdirSync(dir).filter(x=>/\.ya?ml$/.test(x))){
++    const workflow=fs.readFileSync(path.join(dir,f),"utf8");
++    assert.doesNotMatch(workflow,drift,f);
++    jobs+=(workflow.match(/npm ci --ignore-scripts --no-audit --no-fund && npx --no-install playwright install/g)||[]).length;
++  }
++  assert.ok(jobs>=24);
++});

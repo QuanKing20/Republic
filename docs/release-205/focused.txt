@@ -1,0 +1,87 @@
+✔ a failed preview puts the shipped screen back and leaves none of its flags (1.299086ms)
+✔ the runner injects real failures and measures real pixels (0.379598ms)
+✔ the evidence was measured on this revision and names the files it measured (3.249147ms)
+✔ all five injected failures end on the shipped screen with its flags cleared (0.554791ms)
+✔ the desk draws on three seeds, three states and three roles (0.544605ms)
+✔ signing and vetoing change the law book and the bill after the quarter advances (0.444997ms)
+✔ text over painted plates and gradients is readable, measured from pixels (0.369703ms)
+✔ the keyboard reaches the desk and its controls act when pressed (0.324126ms)
+✔ the switch, the save and the law survive a reload without the preview's help (0.274121ms)
+✔ the committed captures are the ones this evidence describes (3.605711ms)
+✔ the shipped game is untouched by the resilience work (1.25497ms)
+✔ the preview is a setting that starts off and is loaded with the game (1.563221ms)
+✔ the adapter only draws while the setting is on and the Executive tab is open (0.371957ms)
+✔ the shipped desk is a derived copy that names its source and carries the reconciling helper (0.581371ms)
+✔ the four critic refinements are in the shipped copy (0.811375ms)
+✔ the evidence was measured on this revision and names the files it measured (4.260202ms)
+✔ the default screen is the shipped one and the switch is a real switch (0.34091ms)
+✔ President, Governor and observer each get the right page, at both widths (1.701088ms)
+✔ the desk acts, the quarters move it, and the player can leave office and come back (0.398657ms)
+✔ the setting persists, a save round-trips, and the fallback is immediate (0.289724ms)
+✔ the committed captures are the ones this evidence describes (9.694122ms)
+✔ nothing in the shipped game was replaced and the accepted L2 files are untouched (2.387566ms)
+✔ failed import closes stale confirmation, retains career and exposes error (159.074662ms)
+✔ failed import from empty menu permits retry (6.980848ms)
+✔ import failure survives a subsequent menu render and clears when navigating (60.93314ms)
+✔ long Unicode text round-trips exactly, including astral pairs, combining marks, RTL and lone surrogates (1575.822395ms)
+✔ seeded randomized round trips (Unicode JSON of many shapes) (3638.2876ms)
+✔ a valid save with data appended is refused, not silently accepted (83.51529ms)
+✔ malformed headers are refused without throwing (171.578568ms)
+✔ truncation at every boundary is refused and never returns partial data (74.933905ms)
+✔ a header claiming a huge size cannot make the decoder allocate it (58.132651ms)
+✔ every packed save is canonical: no accepted stream carries unused bytes (67.627008ms)
+✔ a save written by the first packed build still loads (66.83401ms)
+✔ compression match dictionary stays bounded across long and short saves (2413.231933ms)
+✔ drawer import waits for consent and cancellation retains the active career (260.542946ms)
+✔ oversize files never reach FileReader and errors permit a retry (7.015059ms)
+✔ stale reads cannot supersede a later selection; imported labels remain text (154.017236ms)
+✔ late validation failure retains the unfinished draft and menu (74.193997ms)
+✔ rebuilding leaves sibling outputs alone and rejects unrelated runtime inputs (165.090379ms)
+✔ desktop gate distinguishes bundled resources from network attempts (0.366229ms)
+✔ the runner exercises the defect, can fail, and measures the real page (1.445205ms)
+✔ the evidence was measured on this revision and rejected nothing (2.640335ms)
+✔ installing the player in an executive office stores that office's constituency and round-trips it (0.366209ms)
+✔ a stale district record is preserved by the load and reconciled by the next quarter (0.350455ms)
+✔ five save/load cycles in every office level keep the same stored game (0.341782ms)
+✔ a governorship saved mid-career replays identically from the save (0.30737ms)
+✔ an older save with no district still loads, gets one, and invents nobody (0.375233ms)
+✔ the real page loads the governor save unchanged and names the state as the constituency (0.269474ms)
+✔ in process: loading a governor's save changes no stored field, and the quarter reconciles it (337.488428ms)
+✔ the load path keeps a stored district; the derivation lives in the office change and the quarter (82.59428ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8285.254769
+✔ QA values are data, not code; binding is cleaned on success and failure (65.049083ms)
+✔ tags become separators and text is kept; script and style vanish with their content (1.125026ms)
+✔ nested or split tags are scanned once, character by character: every tag the scanner sees is removed whole (0.189294ms)
+✔ entities are decoded once: &amp;quot; is the text &quot;, never a quote mark (0.154371ms)
+✔ elements named in gone are replaced by a gap; squash collapses white space (0.231046ms)
+✔ keepTags leaves other markup exactly as written while still dropping script (0.148122ms)
+✔ unterminated tags and empty input do not hang or throw (0.138638ms)
+✔ every rule finds its token shape and reports file, line and rule but not the value (2.605514ms)
+✔ ordinary text, short strings, hashes and placeholder URLs are not findings (1.094239ms)
+✔ the tree scan reads tracked files only, skips binary extensions and flags a tracked .env (19.789567ms)
+✔ the history scan finds a token that was added and later removed, on any branch, and fails loudly when git cannot run (37.828088ms)
+✔ the repository itself has no tracked secret-shaped text (86.87767ms)
+✔ long generated lines are scanned, and allowlisted text cannot conceal another token (0.311697ms)
+✔ a history exception excuses exactly one commit, file and rule, and nothing near it (37.146767ms)
+✔ a fingerprinted exception leaves a second credential URL in the same commit and file visible (108.625658ms)
+✔ a malformed history exception is an error, never a silent pass: short hash, unknown rule, missing file or reason (26.846279ms)
+✔ the repository's real exceptions excuse nothing in any other history: the same file path and rule in a different commit is still a finding (37.285429ms)
+✔ the repository's own exceptions are valid and each one still matches a real finding or is harmlessly stale (7529.647943ms)
+✔ every qa.js command is handled by exactly one branch (1.80267ms)
+✔ the duplicate-command check can fail (0.355783ms)
+✔ no source file replaces a literal phrase with itself (11.205308ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8048.96204

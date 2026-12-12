@@ -1,0 +1,398 @@
+{
+ "growth": {
+  "c": {
+   "st": "OH",
+   "pt": "D",
+   "sd": 8
+  },
+  "strategy": "strategist-citizen",
+  "q": 160,
+  "rows": [
+   {
+    "q": 20,
+    "office": "State Representative",
+    "kb": 2321,
+    "packed": 428,
+    "saveMs": 18,
+    "loadMs": 49,
+    "loaded": true,
+    "quarterMs": 230,
+    "heapMB": 44.8,
+    "top": [
+     [
+      "S",
+      993757
+     ],
+     [
+      "USH",
+      347807
+     ],
+     [
+      "done",
+      258465
+     ],
+     [
+      "pool",
+      204123
+     ],
+     [
+      "bills",
+      118179
+     ],
+     [
+      "al",
+      90747
+     ]
+    ],
+    "alive": 667,
+    "pool": 330,
+    "al": 0,
+    "hist": 0,
+    "bills": 33,
+    "done": 51,
+    "sx": 29,
+    "inbox": 27,
+    "dig": 40
+   },
+   {
+    "q": 40,
+    "office": "State Representative",
+    "kb": 3007,
+    "packed": 580,
+    "saveMs": 26,
+    "loadMs": 62,
+    "loaded": true,
+    "quarterMs": 380,
+    "heapMB": 64.3,
+    "top": [
+     [
+      "S",
+      1323770
+     ],
+     [
+      "pool",
+      435881
+     ],
+     [
+      "USH",
+      368479
+     ],
+     [
+      "done",
+      241933
+     ],
+     [
+      "al",
+      154987
+     ],
+     [
+      "leg",
+      97963
+     ]
+    ],
+    "alive": 667,
+    "pool": 596,
+    "al": 0,
+    "hist": 0,
+    "bills": 25,
+    "done": 60,
+    "sx": 18,
+    "inbox": 41,
+    "dig": 40
+   },
+   {
+    "q": 60,
+    "office": "State Representative",
+    "kb": 3916,
+    "packed": 740,
+    "saveMs": 31,
+    "loadMs": 107,
+    "loaded": true,
+    "quarterMs": 476,
+    "heapMB": 65.1,
+    "top": [
+     [
+      "S",
+      1717981
+     ],
+     [
+      "pool",
+      667769
+     ],
+     [
+      "USH",
+      431778
+     ],
+     [
+      "done",
+      284750
+     ],
+     [
+      "al",
+      210615
+     ],
+     [
+      "leg",
+      115640
+     ]
+    ],
+    "alive": 667,
+    "pool": 811,
+    "al": 0,
+    "hist": 0,
+    "bills": 22,
+    "done": 60,
+    "sx": 17,
+    "inbox": 28,
+    "dig": 40
+   },
+   {
+    "q": 80,
+    "office": "State Representative",
+    "kb": 4374,
+    "packed": 801,
+    "saveMs": 37,
+    "loadMs": 107,
+    "loaded": true,
+    "quarterMs": 552,
+    "heapMB": 71.6,
+    "top": [
+     [
+      "S",
+      1771409
+     ],
+     [
+      "pool",
+      1028421
+     ],
+     [
+      "USH",
+      396202
+     ],
+     [
+      "done",
+      293033
+     ],
+     [
+      "al",
+      266439
+     ],
+     [
+      "leg",
+      101837
+     ]
+    ],
+    "alive": 667,
+    "pool": 1142,
+    "al": 0,
+    "hist": 0,
+    "bills": 19,
+    "done": 60,
+    "sx": 12,
+    "inbox": 38,
+    "dig": 40
+   },
+   {
+    "q": 100,
+    "office": "State Representative",
+    "kb": 4734,
+    "packed": 844,
+    "saveMs": 39,
+    "loadMs": 120,
+    "loaded": true,
+    "quarterMs": 592,
+    "heapMB": 77.1,
+    "top": [
+     [
+      "S",
+      1826507
+     ],
+     [
+      "pool",
+      1265374
+     ],
+     [
+      "USH",
+      381456
+     ],
+     [
+      "al",
+      297067
+     ],
+     [
+      "done",
+      280261
+     ],
+     [
+      "leg",
+      116479
+     ]
+    ],
+    "alive": 667,
+    "pool": 1367,
+    "al": 0,
+    "hist": 0,
+    "bills": 11,
+    "done": 60,
+    "sx": 18,
+    "inbox": 47,
+    "dig": 40
+   },
+   {
+    "q": 120,
+    "office": "State Representative",
+    "kb": 5066,
+    "packed": 884,
+    "saveMs": 65,
+    "loadMs": 125,
+    "loaded": true,
+    "quarterMs": 619,
+    "heapMB": 82,
+    "top": [
+     [
+      "S",
+      1844253
+     ],
+     [
+      "pool",
+      1605009
+     ],
+     [
+      "USH",
+      333182
+     ],
+     [
+      "al",
+      319768
+     ],
+     [
+      "done",
+      245713
+     ],
+     [
+      "arch",
+      132000
+     ]
+    ],
+    "alive": 667,
+    "pool": 1678,
+    "al": 0,
+    "hist": 0,
+    "bills": 10,
+    "done": 60,
+    "sx": 17,
+    "inbox": 52,
+    "dig": 40
+   },
+   {
+    "q": 140,
+    "office": "State Representative",
+    "kb": 5321,
+    "packed": 916,
+    "saveMs": 42,
+    "loadMs": 131,
+    "loaded": true,
+    "quarterMs": 637,
+    "heapMB": 85.1,
+    "top": [
+     [
+      "S",
+      1873254
+     ],
+     [
+      "pool",
+      1796150
+     ],
+     [
+      "al",
+      345357
+     ],
+     [
+      "USH",
+      318174
+     ],
+     [
+      "done",
+      226521
+     ],
+     [
+      "arch",
+      145629
+     ]
+    ],
+    "alive": 667,
+    "pool": 1881,
+    "al": 0,
+    "hist": 0,
+    "bills": 8,
+    "done": 60,
+    "sx": 16,
+    "inbox": 56,
+    "dig": 40
+   },
+   {
+    "q": 160,
+    "office": "State Representative",
+    "kb": 5693,
+    "packed": 965,
+    "saveMs": 50,
+    "loadMs": 147,
+    "loaded": true,
+    "quarterMs": 689,
+    "heapMB": 90.2,
+    "top": [
+     [
+      "pool",
+      2168126
+     ],
+     [
+      "S",
+      1873461
+     ],
+     [
+      "al",
+      355780
+     ],
+     [
+      "USH",
+      292368
+     ],
+     [
+      "done",
+      221370
+     ],
+     [
+      "arch",
+      158483
+     ]
+    ],
+    "alive": 667,
+    "pool": 2270,
+    "al": 0,
+    "hist": 0,
+    "bills": 8,
+    "done": 60,
+    "sx": 17,
+    "inbox": 50,
+    "dig": 40
+   }
+  ],
+  "kbPerQuarterLate": 24.1,
+  "packedPerQuarterLate": 3.8,
+  "quotaQuarter": null,
+  "loadFailures": 0,
+  "errors": 0
+ },
+ "reload": {
+  "loaded": true,
+  "fields": 0,
+  "visible": null,
+  "lines": [
+   "Reload equivalence from quarter 160, 8 quarters ahead (nothing but \"advance\" in both futures):",
+   "  at the moment of loading: 0 stored fields differ from the save just written",
+   "  stored state stays identical (apart from the load-time differences above)",
+   "  nothing a player can see differs over this horizon"
+  ]
+ },
+ "commit": "382cb56"
+}
