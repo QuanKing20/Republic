@@ -1,0 +1,533 @@
+{
+  "schema": 1,
+  "scope": "California seed 12 office start, M2. Scripted Playwright controls after fictional setup. Source runner adapted from career-interface.js.",
+  "actions": [
+    "navigate Office",
+    "navigate Drafting",
+    "analyze custom legislation",
+    "review custom legislation",
+    "file custom legislation",
+    "navigate Chamber",
+    "open order",
+    "open legislative campaign",
+    "negotiate",
+    "negotiation response",
+    "end meeting",
+    "advance quarter",
+    "navigate Chamber",
+    "negotiate",
+    "negotiation response",
+    "end meeting",
+    "advance quarter",
+    "navigate Chamber",
+    "negotiate",
+    "negotiation response",
+    "end meeting",
+    "advance quarter",
+    "navigate Chamber",
+    "negotiate",
+    "negotiation response",
+    "end meeting",
+    "advance quarter",
+    "navigate Chamber",
+    "negotiate",
+    "negotiation response",
+    "end meeting",
+    "advance quarter",
+    "navigate Chamber",
+    "advance quarter",
+    "navigate Chamber",
+    "advance quarter",
+    "election result",
+    "continue election",
+    "navigate Chamber",
+    "advance quarter",
+    "navigate Chamber",
+    "advance quarter",
+    "navigate Chamber",
+    "advance quarter",
+    "navigate Chamber",
+    "advance quarter",
+    "navigate Chamber",
+    "advance quarter",
+    "navigate Chamber",
+    "advance quarter",
+    "navigate Chamber",
+    "advance quarter",
+    "navigate Chamber",
+    "advance quarter",
+    "election result",
+    "continue election",
+    "career milestone",
+    "navigate Economy",
+    "navigate Elections",
+    "explore higher office",
+    "inspect US House pathway"
+  ],
+  "quarters": [
+    {
+      "q": 1,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "committee",
+          "ch": "SH"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 2,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "committee",
+          "ch": "SH"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 3,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SH"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 4,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SH"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 5,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": false,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "gen",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "committee",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 6,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": false,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "gen",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 7,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 8,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 9,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 10,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 11,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 12,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 13,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": false,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "gen",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "calendar",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 14,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": false,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "gen",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "exec",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    },
+    {
+      "q": 15,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": true,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": "prim",
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "law",
+          "ch": "SS"
+        }
+      ],
+      "deals": 1
+    }
+  ],
+  "screens": [
+    "CA-M2.png"
+  ],
+  "errors": [],
+  "milestones": {
+    "office": {
+      "q": 0,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 4,
+      "cash": 0,
+      "run": "seat",
+      "campaign": false,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": null,
+      "storyActions": 0,
+      "bills": [],
+      "deals": 0
+    },
+    "bill": {
+      "id": 6,
+      "title": "Learning Fund Act",
+      "status": "committee",
+      "ch": "SH"
+    },
+    "negotiation": {
+      "q": 0,
+      "office": 0,
+      "officeName": "State Representative",
+      "slots": 3,
+      "cash": 0,
+      "run": "seat",
+      "campaign": false,
+      "file": true,
+      "available": true,
+      "legal": true,
+      "pet": 0,
+      "needed": 100,
+      "phase": null,
+      "storyActions": 0,
+      "bills": [
+        {
+          "id": 6,
+          "title": "Learning Fund Act",
+          "status": "committee",
+          "ch": "SH"
+        }
+      ],
+      "deals": 0
+    },
+    "billOutcome": {
+      "id": 6,
+      "title": "Learning Fund Act",
+      "status": "law",
+      "ch": "SS"
+    },
+    "higherOfficeExplored": true
+  },
+  "status": "legislative-slice-reached",
+  "reason": "Became law.",
+  "final": {
+    "q": 15,
+    "office": 0,
+    "officeName": "State Representative",
+    "slots": 4,
+    "cash": 0,
+    "run": "seat",
+    "campaign": true,
+    "file": true,
+    "available": true,
+    "legal": true,
+    "pet": 0,
+    "needed": 100,
+    "phase": "prim",
+    "storyActions": 0,
+    "bills": [
+      {
+        "id": 6,
+        "title": "Learning Fund Act",
+        "status": "law",
+        "ch": "SS"
+      }
+    ],
+    "deals": 1
+  }
+}
