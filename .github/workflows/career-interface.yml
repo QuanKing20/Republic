@@ -4,6 +4,8 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'tools/qa/gui/career-interface.js'
+      - 'tools/qa/gui/career-gate.js'
+      - 'tests/career-gate.test.js'
       - 'tools/qa/gui/gameplay-art-preview.js'
       - 'tools/qa/visual-audit.js'
       - 'tools/qa/visual/**'

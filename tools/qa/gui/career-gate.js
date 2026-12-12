@@ -112,7 +112,10 @@ function judge(r) {
     )
       return gap;
   }
-  // Both scenarios deliberately exercise coalition building and negotiated policy changes.
+  // Both scenarios exercise coalition building and a recorded amendment event. In the Ohio case the negotiated
+  // chair amendment is later struck by the Governor's condition, so that run shows one vote commitment and a
+  // two-step amendment chain, not a surviving policy concession. A vote deal is checked through committee
+  // membership and the deal record (b.cmt, mkDeal): b.rc carries chamber totals only, not an individual Yea.
   if (
     !o.cosponsors?.length ||
     at("cosp", "SH") < 0 ||
