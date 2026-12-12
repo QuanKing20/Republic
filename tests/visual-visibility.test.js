@@ -9,8 +9,10 @@ let pw = null; try { pw = require("playwright"); } catch (e) { }
 const requirePw = !!process.env.REQUIRE_PLAYWRIGHT;
 const skip = pw ? false : (requirePw ? false : "playwright is not installed");
 
-test("playwright is present where visibility is gated", { skip: pw ? "present" : false }, () => {
-  assert.ok(pw, "playwright is required: the browser half of this suite would skip silently");
+// Runs only where the browser is promised (REQUIRE_PLAYWRIGHT=1, the career-interface job). A bare shard has no
+// Playwright and must still pass: it skips both this guard and the browser tests, and the hosted job is the proof.
+test("playwright is present where visibility is gated", { skip: pw ? "present" : (requirePw ? false : "not gated here") }, () => {
+  assert.ok(pw, "REQUIRE_PLAYWRIGHT=1 but playwright is not installed: the browser half of this suite would skip silently");
 });
 
 // ---- pure judgement, no browser
