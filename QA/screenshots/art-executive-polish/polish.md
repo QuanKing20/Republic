@@ -4,28 +4,28 @@ Runner: `node tools/qa/art-director/executive-parity.js` (baseline with `EX_TREE
 Comparison: `node tools/qa/art-director/executive-polish.js`
 
 - Baseline revision: `b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0` (role `baseline`)
-- Polished revision: `ddc9e013b2881abca98b6ede6f606334fd4d3167` (role `polished`)
+- Polished revision: `9fac5e8bf0d297d942f70629df52217d9ccf8219` (role `polished`)
 - Desk blob: `af4f13d782e6` → `34a9aac421c0`
 - Fold = dock top − ribbon, in the same coordinates as every rectangle below. Viewports: [[1280,720],[1440,900],[1920,1080],[2560,1440]].
 
 | role @ width | fold | first option y | first option fully visible | option rows fully visible | titles above the dock | column height | measure |
 |---|---|---|---|---|---|---|---|
-| pres @1280 | 558 | 664 → 414 (-37.7%) | no → yes | 0 → 1 | 1 → 2 | 5674 → 4687 (-17.4%) | 53 |
-| pres @1440 | 735 | 644 → 472 (-26.7%) | yes → yes | 1 → 1 | 1 → 2 | 5461 → 4399 (-19.4%) | 72 |
-| pres @1920 | 915 | 557 → 413 (-25.9%) | yes → yes | 2 → 2 | 2 → 3 | 5308 → 4083 (-23.1%) | 74 |
-| pres @2560 | 1221 | 746 → 553 (-25.9%) | yes → yes | 2 → 2 | 2 → 3 | 5368 → 4172 (-22.3%) | 74 |
-| gov @1280 | 558 | 662 → 444 (-32.9%) | no → yes | 0 → 1 | 1 → 2 | 5854 → 4805 (-17.9%) | 52 |
-| gov @1440 | 735 | 642 → 478 (-25.5%) | yes → yes | 1 → 1 | 1 → 2 | 5512 → 4427 (-19.7%) | 72 |
-| gov @1920 | 915 | 685 → 419 (-38.8%) | yes → yes | 4 → 2 | 2 → 3 | 5569 → 4095 (-26.5%) | 74 |
-| gov @2560 | 1221 | 917 → 561 (-38.8%) | yes → yes | 4 → 2 | 2 → 3 | 5634 → 4186 (-25.7%) | 74 |
-| obs @1280 | 558 | — | no → no | 0 → 0 | 0 → 0 | 893 → 1000 (12%) | 0 |
-| obs @1440 | 735 | — | no → no | 0 → 0 | 0 → 0 | 895 → 1002 (12%) | 0 |
+| pres @1280 | 545 | 664 → 413 (-37.8%) | no → yes | 0 → 1 | 1 → 2 | 5674 → 4656 (-17.9%) | 53 |
+| pres @1440 | 735 | 644 → 472 (-26.7%) | yes → yes | 1 → 1 | 1 → 2 | 5461 → 4377 (-19.8%) | 72 |
+| pres @1920 | 915 | 557 → 391 (-29.8%) | yes → yes | 2 → 3 | 2 → 3 | 5308 → 4109 (-22.6%) | 74 |
+| pres @2560 | 1221 | 746 → 524 (-29.8%) | yes → yes | 2 → 3 | 2 → 3 | 5368 → 4156 (-22.6%) | 74 |
+| gov @1280 | 545 | 662 → 422 (-36.3%) | no → yes | 0 → 1 | 1 → 2 | 5854 → 4833 (-17.4%) | 52 |
+| gov @1440 | 735 | 642 → 478 (-25.5%) | yes → yes | 1 → 1 | 1 → 2 | 5512 → 4421 (-19.8%) | 72 |
+| gov @1920 | 915 | 685 → 397 (-42%) | yes → yes | 4 → 3 | 2 → 3 | 5569 → 4136 (-25.7%) | 74 |
+| gov @2560 | 1221 | 917 → 532 (-42%) | yes → yes | 4 → 3 | 2 → 3 | 5634 → 4186 (-25.7%) | 74 |
+| obs @1280 | 545 | — | no → no | 0 → 0 | 0 → 0 | 893 → 993 (11.2%) | 0 |
+| obs @1440 | 735 | — | no → no | 0 → 0 | 0 → 0 | 895 → 983 (9.8%) | 0 |
 | obs @1920 | 915 | — | no → no | 0 → 0 | 0 → 0 | 1009 → 1009 (0%) | 0 |
 | obs @2560 | 1221 | — | no → no | 0 → 0 | 0 → 0 | 1010 → 1010 (0%) | 0 |
-| em @1280 | 558 | 664 → 457 (-31.2%) | no → yes | 0 → 1 | 1 → 1 | 5820 → 4674 (-19.7%) | 53 |
-| em @1440 | 735 | 644 → 524 (-18.6%) | yes → yes | 1 → 1 | 1 → 2 | 5570 → 4415 (-20.7%) | 72 |
-| em @1920 | 915 | 557 → 465 (-16.5%) | yes → yes | 2 → 2 | 2 → 3 | 5417 → 4099 (-24.3%) | 74 |
-| em @2560 | 1221 | 746 → 622 (-16.6%) | yes → yes | 2 → 2 | 2 → 3 | 5477 → 4188 (-23.5%) | 74 |
+| em @1280 | 545 | 664 → 456 (-31.3%) | no → yes | 0 → 1 | 1 → 1 | 5820 → 4644 (-20.2%) | 53 |
+| em @1440 | 735 | 644 → 524 (-18.6%) | yes → yes | 1 → 1 | 1 → 2 | 5570 → 4393 (-21.1%) | 72 |
+| em @1920 | 915 | 557 → 442 (-20.6%) | yes → yes | 2 → 2 | 2 → 3 | 5417 → 4125 (-23.9%) | 74 |
+| em @2560 | 1221 | 746 → 593 (-20.5%) | yes → yes | 2 → 2 | 2 → 3 | 5477 → 4171 (-23.8%) | 74 |
 
 ## Goals
 
@@ -377,21 +377,21 @@ Comparison: `node tools/qa/art-director/executive-polish.js`
 
 | view | before | after | bytes |
 |---|---|---|---|
-| pres@1280 | `QA/screenshots/art-executive-polish/before-pres@1280.png` | `QA/screenshots/art-executive-polish/pres@1280.png` | 284125 → 291546 |
-| pres@1440 | `QA/screenshots/art-executive-polish/before-pres@1440.png` | `QA/screenshots/art-executive-polish/pres@1440.png` | 361667 → 393116 |
-| pres@1920 | `QA/screenshots/art-executive-polish/before-pres@1920.png` | `QA/screenshots/art-executive-polish/pres@1920.png` | 442103 → 472664 |
-| pres@2560 | `QA/screenshots/art-executive-polish/before-pres@2560.png` | `QA/screenshots/art-executive-polish/pres@2560.png` | 675384 → 696378 |
-| gov@1280 | `QA/screenshots/art-executive-polish/before-gov@1280.png` | `QA/screenshots/art-executive-polish/gov@1280.png` | 269833 → 281268 |
-| gov@1440 | `QA/screenshots/art-executive-polish/before-gov@1440.png` | `QA/screenshots/art-executive-polish/gov@1440.png` | 340208 → 377676 |
-| gov@1920 | `QA/screenshots/art-executive-polish/before-gov@1920.png` | `QA/screenshots/art-executive-polish/gov@1920.png` | 436123 → 465966 |
-| gov@2560 | `QA/screenshots/art-executive-polish/before-gov@2560.png` | `QA/screenshots/art-executive-polish/gov@2560.png` | 665670 → 686841 |
-| obs@1280 | `QA/screenshots/art-executive-polish/before-obs@1280.png` | `QA/screenshots/art-executive-polish/obs@1280.png` | 226461 → 292564 |
-| obs@1440 | `QA/screenshots/art-executive-polish/before-obs@1440.png` | `QA/screenshots/art-executive-polish/obs@1440.png` | 240695 → 320757 |
-| obs@1920 | `QA/screenshots/art-executive-polish/before-obs@1920.png` | `QA/screenshots/art-executive-polish/obs@1920.png` | 246304 → 333035 |
-| obs@2560 | `QA/screenshots/art-executive-polish/before-obs@2560.png` | `QA/screenshots/art-executive-polish/obs@2560.png` | 368248 → 496063 |
-| em@1280 | `QA/screenshots/art-executive-polish/before-em@1280.png` | `QA/screenshots/art-executive-polish/em@1280.png` | 286334 → 302550 |
-| em@1440 | `QA/screenshots/art-executive-polish/before-em@1440.png` | `QA/screenshots/art-executive-polish/em@1440.png` | 363759 → 409902 |
-| em@1920 | `QA/screenshots/art-executive-polish/before-em@1920.png` | `QA/screenshots/art-executive-polish/em@1920.png` | 443891 → 486477 |
-| em@2560 | `QA/screenshots/art-executive-polish/before-em@2560.png` | `QA/screenshots/art-executive-polish/em@2560.png` | 675704 → 722591 |
+| pres@1280 | `QA/screenshots/art-executive-polish/before-pres@1280.png` | `QA/screenshots/art-executive-polish/pres@1280.png` | 284125 → 405420 |
+| pres@1440 | `QA/screenshots/art-executive-polish/before-pres@1440.png` | `QA/screenshots/art-executive-polish/pres@1440.png` | 361667 → 553773 |
+| pres@1920 | `QA/screenshots/art-executive-polish/before-pres@1920.png` | `QA/screenshots/art-executive-polish/pres@1920.png` | 442103 → 672902 |
+| pres@2560 | `QA/screenshots/art-executive-polish/before-pres@2560.png` | `QA/screenshots/art-executive-polish/pres@2560.png` | 675384 → 1030493 |
+| gov@1280 | `QA/screenshots/art-executive-polish/before-gov@1280.png` | `QA/screenshots/art-executive-polish/gov@1280.png` | 269833 → 396654 |
+| gov@1440 | `QA/screenshots/art-executive-polish/before-gov@1440.png` | `QA/screenshots/art-executive-polish/gov@1440.png` | 340208 → 534819 |
+| gov@1920 | `QA/screenshots/art-executive-polish/before-gov@1920.png` | `QA/screenshots/art-executive-polish/gov@1920.png` | 436123 → 664628 |
+| gov@2560 | `QA/screenshots/art-executive-polish/before-gov@2560.png` | `QA/screenshots/art-executive-polish/gov@2560.png` | 665670 → 1017202 |
+| obs@1280 | `QA/screenshots/art-executive-polish/before-obs@1280.png` | `QA/screenshots/art-executive-polish/obs@1280.png` | 226461 → 412728 |
+| obs@1440 | `QA/screenshots/art-executive-polish/before-obs@1440.png` | `QA/screenshots/art-executive-polish/obs@1440.png` | 240695 → 462120 |
+| obs@1920 | `QA/screenshots/art-executive-polish/before-obs@1920.png` | `QA/screenshots/art-executive-polish/obs@1920.png` | 246304 → 490349 |
+| obs@2560 | `QA/screenshots/art-executive-polish/before-obs@2560.png` | `QA/screenshots/art-executive-polish/obs@2560.png` | 368248 → 753770 |
+| em@1280 | `QA/screenshots/art-executive-polish/before-em@1280.png` | `QA/screenshots/art-executive-polish/em@1280.png` | 286334 → 428570 |
+| em@1440 | `QA/screenshots/art-executive-polish/before-em@1440.png` | `QA/screenshots/art-executive-polish/em@1440.png` | 363759 → 585851 |
+| em@1920 | `QA/screenshots/art-executive-polish/before-em@1920.png` | `QA/screenshots/art-executive-polish/em@1920.png` | 443891 → 711755 |
+| em@2560 | `QA/screenshots/art-executive-polish/before-em@2560.png` | `QA/screenshots/art-executive-polish/em@2560.png` | 675704 → 1095018 |
 
-Every view capture differs, and the total capture volume moved 11.1%.
+Every view capture differs, and the total capture volume moved 61.5%.

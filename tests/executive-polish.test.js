@@ -73,7 +73,11 @@ test("the first decision's own controls clear the dock in both offices, at every
   }
   // F-3: the Governor at 1280x720 is the case the review measured half-under the dock. It must be fully clear.
   const g = e.roles.gov[1280], gb = b.roles.gov[1280];
-  assert.equal(g.fold, 558);
+  // The fold is the dock's edge minus the ribbon above the view, so it moves with the shell (it was 558 with a 91px
+  // ribbon on #196 alone, 545 with the 104px ribbon of the combined candidate). It is not a constant of the desk:
+  // the invariant is that the room is real and the first controls clear it, asserted below.
+  assert.equal(g.fold, g.dockTop - g.mainTop - g.ribbon);
+  assert.ok(g.fold >= 500, "the Governor's visible column at 1280x720 is only " + g.fold + "px");
   assert.equal(gb.firstOptionInFold, false, "the candidate cleared the dock at 1280x720, so the fix proves nothing");
   assert.equal(g.firstOptionInFold, true, "the Governor's first controls are still under the dock at 1280x720");
   assert.ok(g.firstOptionY + 24 < g.fold, "the Governor's first option is inside the dock but not clear of it");
