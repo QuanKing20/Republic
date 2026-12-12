@@ -52,7 +52,9 @@ test("the shipped desk is a derived copy that names its source and carries the r
 
 test("the four critic refinements are in the shipped copy", () => {
   const desk = read("src/exdesk.js"), css = read("src/exdesk.css");
-  assert.match(desk, /href="#xp-L2-appointments"[^>]*><span>04<\/span>/, "the desk index still skips 04 · Appointments");
+  // The index is generated from the same list as the sections (so it cannot skip one); 04 is still in it.
+  assert.match(desk, /\{ no: "04", t: "Vacancies and nominees",[^\n]*id: "xp-L2-appointments"/, "the desk index still skips 04 · Appointments");
+  assert.match(desk, /secs\.map\(s => `<li><a href="#\$\{s\.id\}"/, "the desk index is not built from the section list");
   const jump = css.match(/\.xp-L2-jump b\{([^}]*)\}/)[1];
   assert.doesNotMatch(jump, /-webkit-line-clamp/, "queue titles are still clamped to an ellipsis");
   assert.match(css, /\.xp-L2-sheets\{[^}]*align-items:start/, "a short signature sheet still stretches to the taller one");
@@ -103,11 +105,10 @@ test("President, Governor and observer each get the right page, at both widths",
         assert.equal(m.dir, "L2");
         assert.match(m.roleClass, new RegExp("role-" + (role === "pres" ? "pres" : "gov")));
         assert.equal(m.railBesideDesk, true, role + "@" + w + ": the queue is not beside the desk");
-        assert.deepEqual(m.overline, [
-          "01 · On the desk", "02 · The pen", "03 · The administration", "04 · Appointments",
-          "05 · The money", "06 · The pen", "07 · The chamber",
-        ], role + "@" + w + ": the desk sections are not numbered in order");
-        assert.deepEqual(m.deskLinks, ["02", "03", "04", "05", "06"], role + "@" + w + ": the desk index skips a section");
+        // The number on the rule, not a kicker above the title: the polish removed the second title line and the
+        // repeated "The pen" label, and the index now reaches the programme.
+        assert.deepEqual(m.overline, ["01", "02", "03", "04", "05", "06", "07"], role + "@" + w + ": the desk sections are not numbered in order");
+        assert.deepEqual(m.deskLinks, ["02", "03", "04", "05", "06", "07"], role + "@" + w + ": the desk index skips a section");
         assert.ok(m.jumpClamped === "none" || m.jumpClamped === "", role + "@" + w + ": the queue still clamps a title");
       }
     }
