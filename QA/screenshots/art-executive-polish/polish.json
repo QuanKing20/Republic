@@ -1,0 +1,976 @@
+{
+ "schema": "republic.art.executive-polish/1",
+ "at": "2026-12-12T16:36:38.688Z",
+ "before": {
+  "file": "QA/screenshots/art-executive-polish/evidence-before.json",
+  "revision": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
+  "desk": "af4f13d782e66c2c111898baeeebd50e6339e909",
+  "styles": "06aa049d2622b51822667c010cfaced7aef7976c"
+ },
+ "after": {
+  "file": "QA/screenshots/art-executive-polish/evidence.json",
+  "revision": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
+  "desk": "e9f50cdb7f4b23a265516900988389d0955501f0",
+  "styles": "f4fd11bd4e08559d57b1adfc8b009302240ce633"
+ },
+ "goals": {
+  "firstOption": 0.75,
+  "scrollHeight": 0.88,
+  "visibleTitles": 2,
+  "measureMin": 55,
+  "measureMax": 85,
+  "captureChange": 0.05
+ },
+ "rows": [
+  {
+   "role": "pres",
+   "width": 1440,
+   "firstOptionY": [
+    644,
+    472,
+    -26.7
+   ],
+   "firstOptionInFold": [
+    true,
+    true
+   ],
+   "visibleMemoTitles": [
+    2,
+    2
+   ],
+   "scrollHeight": [
+    5461,
+    4421,
+    -19
+   ],
+   "measureChars": [
+    74,
+    72
+   ],
+   "boardWidth": [
+    1162,
+    1164
+   ],
+   "bandHeight": [
+    134,
+    96
+   ],
+   "sectionHeads": [
+    5,
+    7
+   ],
+   "duplicateSections": [],
+   "duplicateLabels": [],
+   "duplicateKickerWords": [
+    "the pen"
+   ],
+   "labelChars": [
+    75,
+    0
+   ],
+   "optionsInFold": [
+    1,
+    2
+   ],
+   "lowContrast": 0,
+   "overflowX": 0,
+   "unnamed": 0,
+   "missingHandlers": [],
+   "options": [
+    9,
+    9,
+    9
+   ]
+  },
+  {
+   "role": "pres",
+   "width": 1920,
+   "firstOptionY": [
+    557,
+    413,
+    -25.9
+   ],
+   "firstOptionInFold": [
+    true,
+    true
+   ],
+   "visibleMemoTitles": [
+    2,
+    3
+   ],
+   "scrollHeight": [
+    5308,
+    4105,
+    -22.7
+   ],
+   "measureChars": [
+    83,
+    74
+   ],
+   "boardWidth": [
+    1218,
+    1220
+   ],
+   "bandHeight": [
+    134,
+    96
+   ],
+   "sectionHeads": [
+    5,
+    7
+   ],
+   "duplicateSections": [],
+   "duplicateLabels": [],
+   "duplicateKickerWords": [
+    "the pen"
+   ],
+   "labelChars": [
+    75,
+    0
+   ],
+   "optionsInFold": [
+    2,
+    2
+   ],
+   "lowContrast": 0,
+   "overflowX": 0,
+   "unnamed": 0,
+   "missingHandlers": [],
+   "options": [
+    9,
+    9,
+    9
+   ]
+  },
+  {
+   "role": "gov",
+   "width": 1440,
+   "firstOptionY": [
+    642,
+    478,
+    -25.5
+   ],
+   "firstOptionInFold": [
+    true,
+    true
+   ],
+   "visibleMemoTitles": [
+    2,
+    3
+   ],
+   "scrollHeight": [
+    5512,
+    4449,
+    -19.3
+   ],
+   "measureChars": [
+    74,
+    72
+   ],
+   "boardWidth": [
+    1162,
+    1164
+   ],
+   "bandHeight": [
+    134,
+    96
+   ],
+   "sectionHeads": [
+    5,
+    7
+   ],
+   "duplicateSections": [],
+   "duplicateLabels": [],
+   "duplicateKickerWords": [
+    "the pen"
+   ],
+   "labelChars": [
+    75,
+    0
+   ],
+   "optionsInFold": [
+    1,
+    2
+   ],
+   "lowContrast": 0,
+   "overflowX": 0,
+   "unnamed": 0,
+   "missingHandlers": [],
+   "options": [
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "role": "gov",
+   "width": 1920,
+   "firstOptionY": [
+    685,
+    419,
+    -38.8
+   ],
+   "firstOptionInFold": [
+    true,
+    true
+   ],
+   "visibleMemoTitles": [
+    3,
+    4
+   ],
+   "scrollHeight": [
+    5569,
+    4117,
+    -26.1
+   ],
+   "measureChars": [
+    23,
+    74
+   ],
+   "boardWidth": [
+    1298,
+    1220
+   ],
+   "bandHeight": [
+    134,
+    96
+   ],
+   "sectionHeads": [
+    5,
+    7
+   ],
+   "duplicateSections": [],
+   "duplicateLabels": [],
+   "duplicateKickerWords": [
+    "the pen"
+   ],
+   "labelChars": [
+    75,
+    0
+   ],
+   "optionsInFold": [
+    2,
+    3
+   ],
+   "lowContrast": 0,
+   "overflowX": 0,
+   "unnamed": 0,
+   "missingHandlers": [],
+   "options": [
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "role": "obs",
+   "width": 1440,
+   "firstOptionY": [
+    null,
+    null,
+    null
+   ],
+   "firstOptionInFold": [
+    false,
+    false
+   ],
+   "visibleMemoTitles": [
+    0,
+    0
+   ],
+   "scrollHeight": [
+    895,
+    1002,
+    12
+   ],
+   "measureChars": [
+    0,
+    0
+   ],
+   "boardWidth": [
+    0,
+    0
+   ],
+   "bandHeight": [
+    0,
+    84
+   ],
+   "sectionHeads": [
+    3,
+    4
+   ],
+   "duplicateSections": [],
+   "duplicateLabels": [],
+   "duplicateKickerWords": [],
+   "labelChars": [
+    0,
+    0
+   ],
+   "optionsInFold": [
+    0,
+    0
+   ],
+   "lowContrast": 0,
+   "overflowX": 0,
+   "unnamed": 0,
+   "missingHandlers": [],
+   "options": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "role": "obs",
+   "width": 1920,
+   "firstOptionY": [
+    null,
+    null,
+    null
+   ],
+   "firstOptionInFold": [
+    false,
+    false
+   ],
+   "visibleMemoTitles": [
+    0,
+    0
+   ],
+   "scrollHeight": [
+    1009,
+    1009,
+    0
+   ],
+   "measureChars": [
+    0,
+    0
+   ],
+   "boardWidth": [
+    0,
+    0
+   ],
+   "bandHeight": [
+    0,
+    84
+   ],
+   "sectionHeads": [
+    3,
+    4
+   ],
+   "duplicateSections": [],
+   "duplicateLabels": [],
+   "duplicateKickerWords": [],
+   "labelChars": [
+    0,
+    0
+   ],
+   "optionsInFold": [
+    0,
+    0
+   ],
+   "lowContrast": 0,
+   "overflowX": 0,
+   "unnamed": 0,
+   "missingHandlers": [],
+   "options": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "id": "evidence.before.role",
+   "ok": true,
+   "detail": "the baseline evidence is not marked as the baseline"
+  },
+  {
+   "id": "evidence.after.role",
+   "ok": true,
+   "detail": "the polished evidence is not marked as the polished run"
+  },
+  {
+   "id": "evidence.base",
+   "ok": true,
+   "detail": "an evidence file has no revision"
+  },
+  {
+   "id": "design.changed",
+   "ok": true,
+   "detail": "the desk source is byte-identical on both sides, so nothing was polished"
+  },
+  {
+   "id": "desk.pres@1440.drawn",
+   "ok": true,
+   "detail": "the desk did not draw"
+  },
+  {
+   "id": "desk.pres@1440.optionInFold",
+   "ok": true,
+   "detail": "the first decision's options are below the fold (472 of 829)"
+  },
+  {
+   "id": "desk.pres@1440.firstOption",
+   "ok": true,
+   "detail": "the first option is not 25% closer to the top (644 → 472)"
+  },
+  {
+   "id": "desk.pres@1440.titles",
+   "ok": true,
+   "detail": "fewer than 2 matters are named above the fold (2)"
+  },
+  {
+   "id": "desk.pres@1440.optionsInFold",
+   "ok": true,
+   "detail": "options above the fold: 1 → 2 (two are required, and never fewer than the candidate)"
+  },
+  {
+   "id": "desk.pres@1440.optionsInFoldGain",
+   "ok": true,
+   "detail": "the narrow screen shows 2 option rows above the fold against the candidate's 1"
+  },
+  {
+   "id": "desk.pres@1440.height",
+   "ok": true,
+   "detail": "the column is not 12% shorter (5461 → 4421)"
+  },
+  {
+   "id": "desk.pres@1440.measure",
+   "ok": true,
+   "detail": "the document is set to 72 estimated characters per line"
+  },
+  {
+   "id": "desk.pres@1440.decisions",
+   "ok": true,
+   "detail": "the page reports a different number of decisions than the baseline (4 → 4)"
+  },
+  {
+   "id": "desk.pres@1440.options",
+   "ok": true,
+   "detail": "the desk offers 9 options for 9 in the model"
+  },
+  {
+   "id": "desk.pres@1440.memos",
+   "ok": true,
+   "detail": "the desk renders a different number of matters (4 → 4)"
+  },
+  {
+   "id": "headings.pres@1440.repeat",
+   "ok": true,
+   "detail": "two sections carry the same name: "
+  },
+  {
+   "id": "labels.pres@1440.repeat",
+   "ok": true,
+   "detail": "two section labels repeat: "
+  },
+  {
+   "id": "labels.pres@1440.repeatWords",
+   "ok": true,
+   "detail": "two sections are labelled with the same word: "
+  },
+  {
+   "id": "labels.pres@1440.count",
+   "ok": true,
+   "detail": "a section has a label but no name, or the reverse"
+  },
+  {
+   "id": "a11y.pres@1440.contrast",
+   "ok": true,
+   "detail": "0 text nodes are below AA []"
+  },
+  {
+   "id": "a11y.pres@1440.overflow",
+   "ok": true,
+   "detail": "the page scrolls sideways by 0px"
+  },
+  {
+   "id": "a11y.pres@1440.names",
+   "ok": true,
+   "detail": "0 controls have no accessible name"
+  },
+  {
+   "id": "a11y.pres@1440.handlers",
+   "ok": true,
+   "detail": "handlers named on the page do not exist: "
+  },
+  {
+   "id": "desk.pres@1920.drawn",
+   "ok": true,
+   "detail": "the desk did not draw"
+  },
+  {
+   "id": "desk.pres@1920.optionInFold",
+   "ok": true,
+   "detail": "the first decision's options are below the fold (413 of 1009)"
+  },
+  {
+   "id": "desk.pres@1920.firstOption",
+   "ok": true,
+   "detail": "the first option is not 25% closer to the top (557 → 413)"
+  },
+  {
+   "id": "desk.pres@1920.titles",
+   "ok": true,
+   "detail": "fewer than 2 matters are named above the fold (3)"
+  },
+  {
+   "id": "desk.pres@1920.optionsInFold",
+   "ok": true,
+   "detail": "options above the fold: 2 → 2 (two are required, and never fewer than the candidate)"
+  },
+  {
+   "id": "desk.pres@1920.height",
+   "ok": true,
+   "detail": "the column is not 12% shorter (5308 → 4105)"
+  },
+  {
+   "id": "desk.pres@1920.measure",
+   "ok": true,
+   "detail": "the document is set to 74 estimated characters per line"
+  },
+  {
+   "id": "desk.pres@1920.decisions",
+   "ok": true,
+   "detail": "the page reports a different number of decisions than the baseline (4 → 4)"
+  },
+  {
+   "id": "desk.pres@1920.options",
+   "ok": true,
+   "detail": "the desk offers 9 options for 9 in the model"
+  },
+  {
+   "id": "desk.pres@1920.memos",
+   "ok": true,
+   "detail": "the desk renders a different number of matters (4 → 4)"
+  },
+  {
+   "id": "headings.pres@1920.repeat",
+   "ok": true,
+   "detail": "two sections carry the same name: "
+  },
+  {
+   "id": "labels.pres@1920.repeat",
+   "ok": true,
+   "detail": "two section labels repeat: "
+  },
+  {
+   "id": "labels.pres@1920.repeatWords",
+   "ok": true,
+   "detail": "two sections are labelled with the same word: "
+  },
+  {
+   "id": "labels.pres@1920.count",
+   "ok": true,
+   "detail": "a section has a label but no name, or the reverse"
+  },
+  {
+   "id": "a11y.pres@1920.contrast",
+   "ok": true,
+   "detail": "0 text nodes are below AA []"
+  },
+  {
+   "id": "a11y.pres@1920.overflow",
+   "ok": true,
+   "detail": "the page scrolls sideways by 0px"
+  },
+  {
+   "id": "a11y.pres@1920.names",
+   "ok": true,
+   "detail": "0 controls have no accessible name"
+  },
+  {
+   "id": "a11y.pres@1920.handlers",
+   "ok": true,
+   "detail": "handlers named on the page do not exist: "
+  },
+  {
+   "id": "desk.gov@1440.drawn",
+   "ok": true,
+   "detail": "the desk did not draw"
+  },
+  {
+   "id": "desk.gov@1440.optionInFold",
+   "ok": true,
+   "detail": "the first decision's options are below the fold (478 of 829)"
+  },
+  {
+   "id": "desk.gov@1440.firstOption",
+   "ok": true,
+   "detail": "the first option is not 25% closer to the top (642 → 478)"
+  },
+  {
+   "id": "desk.gov@1440.titles",
+   "ok": true,
+   "detail": "fewer than 2 matters are named above the fold (3)"
+  },
+  {
+   "id": "desk.gov@1440.optionsInFold",
+   "ok": true,
+   "detail": "options above the fold: 1 → 2 (two are required, and never fewer than the candidate)"
+  },
+  {
+   "id": "desk.gov@1440.optionsInFoldGain",
+   "ok": true,
+   "detail": "the narrow screen shows 2 option rows above the fold against the candidate's 1"
+  },
+  {
+   "id": "desk.gov@1440.height",
+   "ok": true,
+   "detail": "the column is not 12% shorter (5512 → 4449)"
+  },
+  {
+   "id": "desk.gov@1440.measure",
+   "ok": true,
+   "detail": "the document is set to 72 estimated characters per line"
+  },
+  {
+   "id": "desk.gov@1440.decisions",
+   "ok": true,
+   "detail": "the page reports a different number of decisions than the baseline (5 → 5)"
+  },
+  {
+   "id": "desk.gov@1440.options",
+   "ok": true,
+   "detail": "the desk offers 12 options for 12 in the model"
+  },
+  {
+   "id": "desk.gov@1440.memos",
+   "ok": true,
+   "detail": "the desk renders a different number of matters (5 → 5)"
+  },
+  {
+   "id": "headings.gov@1440.repeat",
+   "ok": true,
+   "detail": "two sections carry the same name: "
+  },
+  {
+   "id": "labels.gov@1440.repeat",
+   "ok": true,
+   "detail": "two section labels repeat: "
+  },
+  {
+   "id": "labels.gov@1440.repeatWords",
+   "ok": true,
+   "detail": "two sections are labelled with the same word: "
+  },
+  {
+   "id": "labels.gov@1440.count",
+   "ok": true,
+   "detail": "a section has a label but no name, or the reverse"
+  },
+  {
+   "id": "a11y.gov@1440.contrast",
+   "ok": true,
+   "detail": "0 text nodes are below AA []"
+  },
+  {
+   "id": "a11y.gov@1440.overflow",
+   "ok": true,
+   "detail": "the page scrolls sideways by 0px"
+  },
+  {
+   "id": "a11y.gov@1440.names",
+   "ok": true,
+   "detail": "0 controls have no accessible name"
+  },
+  {
+   "id": "a11y.gov@1440.handlers",
+   "ok": true,
+   "detail": "handlers named on the page do not exist: "
+  },
+  {
+   "id": "desk.gov@1920.drawn",
+   "ok": true,
+   "detail": "the desk did not draw"
+  },
+  {
+   "id": "desk.gov@1920.optionInFold",
+   "ok": true,
+   "detail": "the first decision's options are below the fold (419 of 1009)"
+  },
+  {
+   "id": "desk.gov@1920.firstOption",
+   "ok": true,
+   "detail": "the first option is not 25% closer to the top (685 → 419)"
+  },
+  {
+   "id": "desk.gov@1920.titles",
+   "ok": true,
+   "detail": "fewer than 2 matters are named above the fold (4)"
+  },
+  {
+   "id": "desk.gov@1920.optionsInFold",
+   "ok": true,
+   "detail": "options above the fold: 2 → 3 (two are required, and never fewer than the candidate)"
+  },
+  {
+   "id": "desk.gov@1920.height",
+   "ok": true,
+   "detail": "the column is not 12% shorter (5569 → 4117)"
+  },
+  {
+   "id": "desk.gov@1920.measure",
+   "ok": true,
+   "detail": "the document is set to 74 estimated characters per line"
+  },
+  {
+   "id": "desk.gov@1920.decisions",
+   "ok": true,
+   "detail": "the page reports a different number of decisions than the baseline (5 → 5)"
+  },
+  {
+   "id": "desk.gov@1920.options",
+   "ok": true,
+   "detail": "the desk offers 12 options for 12 in the model"
+  },
+  {
+   "id": "desk.gov@1920.memos",
+   "ok": true,
+   "detail": "the desk renders a different number of matters (5 → 5)"
+  },
+  {
+   "id": "headings.gov@1920.repeat",
+   "ok": true,
+   "detail": "two sections carry the same name: "
+  },
+  {
+   "id": "labels.gov@1920.repeat",
+   "ok": true,
+   "detail": "two section labels repeat: "
+  },
+  {
+   "id": "labels.gov@1920.repeatWords",
+   "ok": true,
+   "detail": "two sections are labelled with the same word: "
+  },
+  {
+   "id": "labels.gov@1920.count",
+   "ok": true,
+   "detail": "a section has a label but no name, or the reverse"
+  },
+  {
+   "id": "a11y.gov@1920.contrast",
+   "ok": true,
+   "detail": "0 text nodes are below AA []"
+  },
+  {
+   "id": "a11y.gov@1920.overflow",
+   "ok": true,
+   "detail": "the page scrolls sideways by 0px"
+  },
+  {
+   "id": "a11y.gov@1920.names",
+   "ok": true,
+   "detail": "0 controls have no accessible name"
+  },
+  {
+   "id": "a11y.gov@1920.handlers",
+   "ok": true,
+   "detail": "handlers named on the page do not exist: "
+  },
+  {
+   "id": "obs.1440.isObserver",
+   "ok": true,
+   "detail": "someone out of office was not given the read-only dossier"
+  },
+  {
+   "id": "obs.1440.atmosphere",
+   "ok": true,
+   "detail": "the dossier has no painted room behind its masthead"
+  },
+  {
+   "id": "obs.1440.height",
+   "ok": true,
+   "detail": "the dossier grew by more than its new band (895 → 1002, band 84)"
+  },
+  {
+   "id": "headings.obs@1440.repeat",
+   "ok": true,
+   "detail": "two sections carry the same name: "
+  },
+  {
+   "id": "labels.obs@1440.repeat",
+   "ok": true,
+   "detail": "two section labels repeat: "
+  },
+  {
+   "id": "labels.obs@1440.repeatWords",
+   "ok": true,
+   "detail": "two sections are labelled with the same word: "
+  },
+  {
+   "id": "a11y.obs@1440.contrast",
+   "ok": true,
+   "detail": "0 text nodes are below AA []"
+  },
+  {
+   "id": "a11y.obs@1440.overflow",
+   "ok": true,
+   "detail": "the page scrolls sideways by 0px"
+  },
+  {
+   "id": "a11y.obs@1440.names",
+   "ok": true,
+   "detail": "0 controls have no accessible name"
+  },
+  {
+   "id": "a11y.obs@1440.handlers",
+   "ok": true,
+   "detail": "handlers named on the page do not exist: "
+  },
+  {
+   "id": "obs.1920.isObserver",
+   "ok": true,
+   "detail": "someone out of office was not given the read-only dossier"
+  },
+  {
+   "id": "obs.1920.atmosphere",
+   "ok": true,
+   "detail": "the dossier has no painted room behind its masthead"
+  },
+  {
+   "id": "obs.1920.height",
+   "ok": true,
+   "detail": "the dossier grew by more than its new band (1009 → 1009, band 84)"
+  },
+  {
+   "id": "headings.obs@1920.repeat",
+   "ok": true,
+   "detail": "two sections carry the same name: "
+  },
+  {
+   "id": "labels.obs@1920.repeat",
+   "ok": true,
+   "detail": "two section labels repeat: "
+  },
+  {
+   "id": "labels.obs@1920.repeatWords",
+   "ok": true,
+   "detail": "two sections are labelled with the same word: "
+  },
+  {
+   "id": "a11y.obs@1920.contrast",
+   "ok": true,
+   "detail": "0 text nodes are below AA []"
+  },
+  {
+   "id": "a11y.obs@1920.overflow",
+   "ok": true,
+   "detail": "the page scrolls sideways by 0px"
+  },
+  {
+   "id": "a11y.obs@1920.names",
+   "ok": true,
+   "detail": "0 controls have no accessible name"
+  },
+  {
+   "id": "a11y.obs@1920.handlers",
+   "ok": true,
+   "detail": "handlers named on the page do not exist: "
+  },
+  {
+   "id": "width.pres-gov@1440",
+   "ok": true,
+   "detail": "the President's document is 1164px and the Governor's 1164px"
+  },
+  {
+   "id": "width.pres-gov@1920",
+   "ok": true,
+   "detail": "the President's document is 1220px and the Governor's 1220px"
+  },
+  {
+   "id": "capture.pres@1440.changed",
+   "ok": true,
+   "detail": "the before and after captures are the same image"
+  },
+  {
+   "id": "capture.pres@1920.changed",
+   "ok": true,
+   "detail": "the before and after captures are the same image"
+  },
+  {
+   "id": "capture.gov@1440.changed",
+   "ok": true,
+   "detail": "the before and after captures are the same image"
+  },
+  {
+   "id": "capture.gov@1920.changed",
+   "ok": true,
+   "detail": "the before and after captures are the same image"
+  },
+  {
+   "id": "capture.obs@1440.changed",
+   "ok": true,
+   "detail": "the before and after captures are the same image"
+  },
+  {
+   "id": "capture.obs@1920.changed",
+   "ok": true,
+   "detail": "the before and after captures are the same image"
+  },
+  {
+   "id": "capture.volume",
+   "ok": true,
+   "detail": "the captures moved by only 14.3% of their bytes"
+  },
+  {
+   "id": "capture.all",
+   "ok": true,
+   "detail": "6 of 6 view captures changed"
+  }
+ ],
+ "capture": {
+  "beforeBytes": 2067076,
+  "afterBytes": 2363701,
+  "movedBytes": 14.3,
+  "changed": 6
+ },
+ "captures": [
+  {
+   "key": "pres@1440",
+   "before": "QA/screenshots/art-executive-polish/before-pres@1440.png",
+   "after": "QA/screenshots/art-executive-polish/pres@1440.png",
+   "beforeBytes": 361667,
+   "afterBytes": 393127
+  },
+  {
+   "key": "pres@1920",
+   "before": "QA/screenshots/art-executive-polish/before-pres@1920.png",
+   "after": "QA/screenshots/art-executive-polish/pres@1920.png",
+   "beforeBytes": 442103,
+   "afterBytes": 473187
+  },
+  {
+   "key": "gov@1440",
+   "before": "QA/screenshots/art-executive-polish/before-gov@1440.png",
+   "after": "QA/screenshots/art-executive-polish/gov@1440.png",
+   "beforeBytes": 340184,
+   "afterBytes": 377667
+  },
+  {
+   "key": "gov@1920",
+   "before": "QA/screenshots/art-executive-polish/before-gov@1920.png",
+   "after": "QA/screenshots/art-executive-polish/gov@1920.png",
+   "beforeBytes": 436123,
+   "afterBytes": 465928
+  },
+  {
+   "key": "obs@1440",
+   "before": "QA/screenshots/art-executive-polish/before-obs@1440.png",
+   "after": "QA/screenshots/art-executive-polish/obs@1440.png",
+   "beforeBytes": 240695,
+   "afterBytes": 320757
+  },
+  {
+   "key": "obs@1920",
+   "before": "QA/screenshots/art-executive-polish/before-obs@1920.png",
+   "after": "QA/screenshots/art-executive-polish/obs@1920.png",
+   "beforeBytes": 246304,
+   "afterBytes": 333035
+  }
+ ],
+ "passes": 108,
+ "fails": []
+}

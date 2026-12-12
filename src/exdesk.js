@@ -841,11 +841,15 @@
   // against the department. Staffing and morale are the head's own instruments. Nothing here is derived from
   // anything but the agency record, and no figure is shown when it is zero.
   const l2Backlog = a => Math.round(a.bk * 12);
+  // "budget +0% · staffing 60 · morale 56" on every row of a seven-row cabinet is a value repeated seven times,
+  // not seven facts. The unchanged budget is dropped, and what is genuinely unusual about a seat (stuck work, a
+  // court setback) is what the second line spends its width on.
   function l2SeatNote(a) {
-    const bits = [`budget ${a.bud >= 1 ? "+" : ""}${Math.round((a.bud - 1) * 100)}%`];
+    const bits = [`staffing ${Math.round(a.stf)}`, `morale ${Math.round(a.mor)}`];
+    const money = Math.round((a.bud - 1) * 100);
+    if (money) bits.push(`budget ${money > 0 ? "+" : ""}${money}%`);
     if (l2Backlog(a) >= 6) bits.push(`${l2Backlog(a)} unresolved cases`);
     if (a.ov >= .5) bits.push(Math.round(a.ov) >= 1 ? `${Math.round(a.ov)} court setback${Math.round(a.ov) === 1 ? "" : "s"}` : "a court setback");
-    bits.push(`staffing ${Math.round(a.stf)}`, `morale ${Math.round(a.mor)}`);
     return bits.join(" · ");
   }
   function l2Cabinet(d) {
@@ -879,6 +883,11 @@
     </div>${dark(ordsH())}`;
   }
 
+  // A section head is the number on the rule, then the section's own name. The page used to print a second
+  // label above every title ("02 · The pen" over "Bills awaiting your signature"), which cost a line per section
+  // and, twice, printed the same label for two different instruments.
+  const l2SecHead = (no, title, meta) => `<header class="xp-L2-shead"><span class="xp-L2-overline xp-L2-no">${no}</span><h3>${esc(title)}</h3>${meta ? `<span class="xp-L2-meta">${esc(meta)}</span>` : ""}</header>`;
+
   X.L2 = function () {
     // The desk belongs to whoever holds the office. Rendering it for somebody else would offer a member of the
     // legislature a pen that is not theirs (production's `vX` branches on exactly this), so it refuses and shows
@@ -899,51 +908,53 @@
       rec("Nominations waiting", d.noms.length, d.noms.length ? AGT[l][d.noms[0].ag] : "No vacancy awaiting a name") +
       rec("Before the court", d.docket.length, d.docket.length ? d.docket[0].nm : "No case pending");
     const em = d.em ? `<div class="xp-L2-panel xp-L2-emergency"><header class="xp-L2-phead"><div><small class="xp-L2-overline">Emergency powers</small><h3>${esc(d.em.k)}</h3></div><span class="xp-L2-stamp">In force</span></header><p class="xp-L2-note">Emergency powers run until ${esc(qlab(d.em.q1))}. Orders issued under them end with the emergency unless the legislature extends it.</p></div>` : "";
+    // The rail's section list and the sections themselves are one array, so a section can never be in the document
+    // and missing from its index.
+    const secs = [
+      { no: "02", t: "Bills awaiting your signature", c: d.bills.length ? d.bills.length + " bill" + (d.bills.length === 1 ? "" : "s") : "none", id: "xp-L2-signature", body: l2Signature(d) },
+      { no: "03", t: "The cabinet", c: (d.A.length - d.acting) + " of " + d.A.length, id: "xp-L2-cabinet", body: l2Cabinet(d) },
+      { no: "04", t: "Vacancies and nominees", c: d.acting ? d.acting + " acting" : "none acting", id: "xp-L2-appointments", body: noms },
+      { no: "05", t: "Appropriations", c: d.B ? "FY" + d.B.fy : "no request", id: "xp-L2-budget", body: budget },
+      { no: "06", t: "Executive orders", c: d.orders.length + " in force", id: "xp-L2-orders", body: l2Orders(d) },
+      { no: "07", t: "Your legislative program", c: "requests", id: "xp-L2-program", body: dark(progH(l)) },
+    ];
+    if (d.probes.length) secs.push({ no: "08", t: "Under investigation", c: d.probes.length + " open", id: "xp-L2-oversight", body: dark(probesH()) });
     return `<div class="xp xp-L2 role-${gov ? "gov" : "pres"}">
       <div class="xp-L2-mat">
         <article class="xp-L2-board" aria-label="The ${gov ? "governor's working papers" : "president's morning brief"}">
-          <div class="xp-L2-band${band ? " has-photo" : ""}">${band}
-            <div class="xp-L2-plate-t"><small>${gov ? `THE GOVERNOR’S WORKING PAPERS · ${esc(sn(G.home))}` : "THE PRESIDENT’S MORNING BRIEF"}</small><span>${esc(dt())}</span></div>
-            <div class="xp-L2-slots"><b>${G.cap}</b><small>of ${slotMax()} slots</small></div>
-          </div>
-          <header class="xp-L2-mast">
-            <div class="xp-L2-titles"><p class="xp-L2-kicker">${gov ? `Office of the Governor · ${esc(qlab(G.n.q))}` : `Office of the President · ${esc(qlab(G.n.q))}`}</p>
-              <h2>${gov ? `State of ${esc(sn(G.home))}` : "State of the administration"}</h2>
-              <p class="xp-L2-byline"><b>${esc(d.me ? d.me.nm : "This administration")}</b> · ${gov ? "Governor" : "President of the United States"}${d.acting ? " · " + d.acting + " department" + (d.acting === 1 ? "" : "s") + " run by an acting head" : ""}</p></div>
-            <dl class="xp-L2-figures">
-              <div><dt>Decisions</dt><dd>${d.decisions.length}</dd></div>
-              <div><dt>Confirmed</dt><dd>${d.A.length - d.acting}<span>/${d.A.length}</span></dd></div>
-              <div><dt>Orders</dt><dd>${d.orders.length}</dd></div>
-              <div><dt>For signature</dt><dd>${d.bills.length}</dd></div>
-              <div><dt>In court</dt><dd>${d.docket.length}</dd></div>
-            </dl>
+          <header class="xp-L2-head">
+            <div class="xp-L2-band${band ? " has-photo" : ""}">${band}
+              <div class="xp-L2-plate-t"><small>${gov ? `THE GOVERNOR’S WORKING PAPERS · ${esc(sn(G.home))}` : "THE PRESIDENT’S MORNING BRIEF"}</small>
+                <h2>${gov ? `State of ${esc(sn(G.home))}` : "State of the administration"}</h2>
+                <span>${esc(d.me ? d.me.nm : "This administration")} · ${gov ? "Governor" : "President of the United States"} · ${esc(dt())}</span></div>
+              <div class="xp-L2-slots"><b>${G.cap}</b><small>of ${slotMax()} slots</small></div>
+            </div>
+            <div class="xp-L2-mast">
+              <div class="xp-L2-titles"><p class="xp-L2-kicker">${gov ? "Office of the Governor" : "Office of the President"} · ${esc(qlab(G.n.q))}</p>
+                <p class="xp-L2-byline">${d.acting ? d.acting + " department" + (d.acting === 1 ? "" : "s") + " run by an acting head" : "Every department has a confirmed head"} · ${d.bills.length} bill${d.bills.length === 1 ? "" : "s"} awaiting signature</p></div>
+              <dl class="xp-L2-figures">
+                <div><dt>Decisions</dt><dd>${d.decisions.length}</dd></div>
+                <div><dt>Confirmed</dt><dd>${d.A.length - d.acting}<span>/${d.A.length}</span></dd></div>
+                <div><dt>Orders</dt><dd>${d.orders.length}</dd></div>
+                <div><dt>For signature</dt><dd>${d.bills.length}</dd></div>
+                <div><dt>In court</dt><dd>${d.docket.length}</dd></div>
+              </dl>
+            </div>
           </header>
           <div class="xp-L2-body">
             <main class="xp-L2-desk">
-              <header class="xp-L2-deskhead"><div><small class="xp-L2-overline">01 · On the desk</small><h3>Decisions on your desk</h3></div>
-                <p>${ordered.length ? ordered.length + " matter" + (ordered.length === 1 ? "" : "s") + " · first due " + esc(l2DueShort(ordered[0].it)) : "desk clear"}</p></header>
-              ${l2Memos(d)}
-              <section class="xp-L2-block" id="xp-L2-signature"><header class="xp-L2-sechead"><div><small class="xp-L2-overline">02 · The pen</small><h3>Bills awaiting your signature</h3></div><span class="xp-L2-count">${d.bills.length}</span></header>${l2Signature(d)}</section>
-              <div class="xp-L2-instruments">
-                <section class="xp-L2-panel" id="xp-L2-cabinet"><header class="xp-L2-phead"><div><small class="xp-L2-overline">03 · The administration</small><h3>The cabinet <small>${d.A.length - d.acting} of ${d.A.length} confirmed</small></h3></div><span class="xp-L2-meta">staffing · morale · money</span></header>
-                  ${l2Cabinet(d)}</section>
-                <section class="xp-L2-panel" id="xp-L2-appointments"><header class="xp-L2-phead"><div><small class="xp-L2-overline">04 · Appointments</small><h3>Vacancies and nominees</h3></div><span class="xp-L2-meta">${d.acting ? d.acting + " acting" : "none acting"}</span></header>${noms}</section>
-                <section class="xp-L2-panel" id="xp-L2-budget"><header class="xp-L2-phead"><div><small class="xp-L2-overline">05 · The money</small><h3>Appropriations <small>${d.B ? "FY" + d.B.fy : "no request"}</small></h3></div><span class="xp-L2-meta">federal and state consequences</span></header>${budget}</section>
-                <section class="xp-L2-panel" id="xp-L2-orders"><header class="xp-L2-phead"><div><small class="xp-L2-overline">06 · The pen</small><h3>Executive orders</h3></div><span class="xp-L2-meta">${d.orders.length} in force</span></header>${l2Orders(d)}</section>
-                <section class="xp-L2-panel" id="xp-L2-program"><header class="xp-L2-phead"><div><small class="xp-L2-overline">07 · The chamber</small><h3>Your legislative program</h3></div><span class="xp-L2-meta">requests and signatures</span></header>${dark(progH(l))}</section>
-                ${d.probes.length ? `<section class="xp-L2-panel" id="xp-L2-oversight"><header class="xp-L2-phead"><div><small class="xp-L2-overline">08 · Oversight</small><h3>Under investigation</h3></div></header>${dark(probesH())}</section>` : ""}
-                ${em}
-              </div>
+              <section class="xp-L2-block xp-L2-open">
+                ${l2SecHead("01", "Decisions on your desk", ordered.length ? ordered.length + " matter" + (ordered.length === 1 ? "" : "s") + " · first due " + l2DueShort(ordered[0].it) : "desk clear")}
+                ${l2Memos(d)}
+              </section>
+              ${secs.map(s => `<section class="xp-L2-block" id="${s.id}">${l2SecHead(s.no, s.t, s.c)}${s.body}</section>`).join("")}
+              <div class="xp-L2-instruments">${em}</div>
             </main>
             <aside class="xp-L2-rail" aria-label="Standing context">
               <nav class="xp-L2-jumpwrap" aria-label="Decisions on the desk"><h3 class="xp-L2-rubric">The queue <small>${ordered.length}</small></h3>${jumps}</nav>
-              <nav class="xp-L2-desknav" aria-label="Desks on this page"><h3 class="xp-L2-rubric">The desks</h3>
+              <nav class="xp-L2-desknav" aria-label="Sections of this page"><h3 class="xp-L2-rubric">Sections</h3>
                 <ol class="xp-L2-jumps xp-L2-desklinks">
-                  <li><a href="#xp-L2-signature" class="xp-L2-jump"><span>02</span><b>Bills for signature</b><small>${d.bills.length}</small></a></li>
-                  <li><a href="#xp-L2-cabinet" class="xp-L2-jump"><span>03</span><b>The cabinet</b><small>${d.A.length - d.acting}/${d.A.length}</small></a></li>
-                  <li><a href="#xp-L2-appointments" class="xp-L2-jump"><span>04</span><b>Appointments</b><small>${d.acting ? d.acting + " acting" : "none acting"}</small></a></li>
-                  <li><a href="#xp-L2-budget" class="xp-L2-jump"><span>05</span><b>Appropriations</b><small>${d.mine && d.B ? (d.B.st === "done" ? "settled" : "open") : "—"}</small></a></li>
-                  <li><a href="#xp-L2-orders" class="xp-L2-jump"><span>06</span><b>Executive orders</b><small>${d.orders.length}</small></a></li>
+                  ${secs.map(s => `<li><a href="#${s.id}" class="xp-L2-jump"><span>${s.no}</span><b>${esc(s.t)}</b><small>${esc(s.c)}</small></a></li>`).join("")}
                 </ol></nav>
               <section class="xp-L2-record"><h3 class="xp-L2-rubric">On the record</h3><dl>${facts}</dl></section>
               <section class="xp-L2-links"><h3 class="xp-L2-rubric">Elsewhere</h3>
@@ -962,6 +973,8 @@
   // Out of office the Executive tab is a read-only briefing on somebody else's administration. It must not
   // look like the player's desk (no memoranda, no parchment, no pen), and it must contain no executive action:
   // what it offers is the work a legislator can actually do about that administration.
+  // The dossier keeps its slate, not the desk's walnut, but it gets the same painted room behind its masthead:
+  // a page about an institution should show the institution.
   // =====================================================================================
   X.LO = function () {
     const l = "S", A = ags(l), c = chief(l), acting = A.filter(a => !headOf(a)).length;
@@ -969,6 +982,7 @@
     const cases = G.ct.cs.filter(x => x.lv === l && x.st !== "closed");
     const perf = A.reduce((s, a) => s + a.perf, 0) / Math.max(A.length, 1);
     const noms = G.ex.nom.filter(n => n.l === l && n.st === "pick");
+    const band = scenePaintH("governor-office", "xp-LO-plate");
     const seats = A.map(a => {
       const h = headOf(a), job = AGT[l][a.id];
       return `<li class="xp-LO-seat">${h ? `<button type="button" class="xp-LO-face" onclick="openPro(${h.id})" aria-label="Open the profile of ${esc(h.nm)}, ${esc(job)}">${portrait(h, 54)}</button>` : `<span class="xp-LO-vac" aria-hidden="true">${esc(l2Code(a))}</span>`}
@@ -976,12 +990,18 @@
     }).join("");
     const orderRows = orders.length ? orders.map(o => `<li><b>${esc(o.nm)}</b><small>${esc(qlab(o.q))} · authority ${Math.round(o.au * 100)}%</small></li>`).join("")
       : `<li class="xp-LO-none">No order of this administration is in force.</li>`;
+    const caseRows = cases.length ? cases.map(x => `<li><b>${esc(x.nm)}</b><small>${esc(CLAIM[x.claim] ? CLAIM[x.claim][0] : "Case")} · filed ${esc(qlab(x.q))}</small></li>`).join("")
+      : `<li class="xp-LO-none">No case against this administration is before the court.</li>`;
     return `<div class="xp xp-LO">
       <article class="xp-LO-folio" aria-label="The state administration, observed">
+        <div class="xp-LO-band${band ? " has-photo" : ""}">${band}
+          <div class="xp-LO-band-t"><small>THE EXECUTIVE BRANCH · ${esc(sn(G.home))} · ${esc(qlab(G.n.q))}</small><span>Observed from the legislature</span></div>
+          <span class="xp-LO-stamp">Observed</span>
+        </div>
         <header class="xp-LO-head">
           <div class="xp-LO-ident">${c && c.id ? `<span class="xp-LO-portrait">${portrait(c, 92)}</span>` : ""}
-            <div><small class="xp-LO-kicker">THE EXECUTIVE BRANCH · ${esc(sn(G.home))} · ${esc(qlab(G.n.q))}</small>
-              <h2>${esc(chN(l))} ${esc(c ? c.nm : "the state")}</h2>
+            <div><small class="xp-LO-kicker">THE ${esc(chN(l).toUpperCase())}</small>
+              <h2>${esc(c ? c.nm : "The state administration")}</h2>
               <p>${esc(c && c.p ? (c.p === "D" ? "Democratic" : "Republican") : "")} administration · ${A.length - acting} of ${A.length} departments confirmed</p></div></div>
           <p class="xp-LO-standing">You are not in the executive branch. This page reports what the administration is doing; the decisions on it belong to the ${esc(chN(l).toLowerCase())}.</p>
         </header>
@@ -995,10 +1015,11 @@
         <section class="xp-LO-block"><h3>The cabinet</h3><ul class="xp-LO-seats">${seats}</ul></section>
         <div class="xp-LO-cols">
           <section class="xp-LO-block"><h3>Orders in force</h3><ul class="xp-LO-list">${orderRows}</ul></section>
-          <section class="xp-LO-block"><h3>What the legislature can do</h3>
-            <p class="xp-LO-note">Confirm or reject the nominees, pass or refuse the budget, and investigate the departments. A governor can veto a bill; two thirds of each chamber can override.</p>
-            <div class="xp-LO-actions"><button type="button" onclick="tab='Legislature';render()">The legislature</button><button type="button" class="s" onclick="tab='Courts';render()">The courts</button></div></section>
+          <section class="xp-LO-block"><h3>Before the court</h3><ul class="xp-LO-list">${caseRows}</ul></section>
         </div>
+        <section class="xp-LO-block xp-LO-tools"><h3>What the legislature can do</h3>
+          <p class="xp-LO-note">Confirm or reject the nominees, pass or refuse the budget, and investigate the departments. A governor can veto a bill; two thirds of each chamber can override.</p>
+          <div class="xp-LO-actions"><button type="button" onclick="tab='Legislature';render()">The legislature</button><button type="button" class="s" onclick="tab='Courts';render()">The courts</button></div></section>
         <footer class="xp-LO-foot"><span>Prepared for a member of the ${esc(CHN[pch()] || "legislature")}</span><span>${esc(dt())}</span></footer>
       </article>
     </div>`;

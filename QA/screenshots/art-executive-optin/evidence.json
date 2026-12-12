@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin/1",
- "at": "2026-12-10T21:53:32.749Z",
+ "at": "2026-12-12T08:10:04.393Z",
  "screen": "Executive",
  "candidate": "L2 (accepted at 8cb41169) behind a player setting",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "285472daf3085403c1d170ac08c3b6eed215978b",
+ "head": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
  "setting": {
   "key": "ex2",
   "storage": "rpsSet",
@@ -18,11 +18,11 @@
  "source": {
   "desk": {
    "file": "src/exdesk.js",
-   "gitBlob": "af4f13d782e66c2c111898baeeebd50e6339e909"
+   "gitBlob": "e9f50cdb7f4b23a265516900988389d0955501f0"
   },
   "styles": {
    "file": "src/exdesk.css",
-   "gitBlob": "06aa049d2622b51822667c010cfaced7aef7976c"
+   "gitBlob": "f4fd11bd4e08559d57b1adfc8b009302240ce633"
   },
   "adapter": {
    "file": "src/exview.js",
@@ -54,26 +54,27 @@
     "kicker": "THE PRESIDENT’S MORNING BRIEF",
     "roleClass": "xp xp-L2 role-pres",
     "overline": [
-     "01 · On the desk",
-     "02 · The pen",
-     "03 · The administration",
-     "04 · Appointments",
-     "05 · The money",
-     "06 · The pen",
-     "07 · The chamber"
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
     ],
     "deskLinks": [
      "02",
      "03",
      "04",
      "05",
-     "06"
+     "06",
+     "07"
     ],
     "jumpClamped": "none",
     "railBesideDesk": true,
     "sheetHeights": [
-     343,
-     173
+     337,
+     167
     ],
     "sheetAlign": "start",
     "overflowX": 0,
@@ -82,9 +83,9 @@
     "unnamed": 0,
     "missingHandlers": [],
     "controls": 35,
-    "focusable": 45,
+    "focusable": 46,
     "hiddenControls": 0,
-    "blocks": 35,
+    "blocks": 36,
     "head": [
      "State of the administration",
      "Decisions on your desk",
@@ -101,26 +102,27 @@
     "kicker": "THE PRESIDENT’S MORNING BRIEF",
     "roleClass": "xp xp-L2 role-pres",
     "overline": [
-     "01 · On the desk",
-     "02 · The pen",
-     "03 · The administration",
-     "04 · Appointments",
-     "05 · The money",
-     "06 · The pen",
-     "07 · The chamber"
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
     ],
     "deskLinks": [
      "02",
      "03",
      "04",
      "05",
-     "06"
+     "06",
+     "07"
     ],
     "jumpClamped": "none",
     "railBesideDesk": true,
     "sheetHeights": [
-     343,
-     173
+     369,
+     275
     ],
     "sheetAlign": "start",
     "overflowX": 0,
@@ -129,9 +131,9 @@
     "unnamed": 0,
     "missingHandlers": [],
     "controls": 35,
-    "focusable": 45,
+    "focusable": 46,
     "hiddenControls": 0,
-    "blocks": 35,
+    "blocks": 36,
     "head": [
      "State of the administration",
      "Decisions on your desk",
@@ -150,26 +152,27 @@
     "kicker": "THE GOVERNOR’S WORKING PAPERS · Ohio",
     "roleClass": "xp xp-L2 role-gov",
     "overline": [
-     "01 · On the desk",
-     "02 · The pen",
-     "03 · The administration",
-     "04 · Appointments",
-     "05 · The money",
-     "06 · The pen",
-     "07 · The chamber"
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
     ],
     "deskLinks": [
      "02",
      "03",
      "04",
      "05",
-     "06"
+     "06",
+     "07"
     ],
     "jumpClamped": "none",
     "railBesideDesk": true,
     "sheetHeights": [
-     230,
-     268
+     224,
+     262
     ],
     "sheetAlign": "start",
     "overflowX": 0,
@@ -178,9 +181,9 @@
     "unnamed": 0,
     "missingHandlers": [],
     "controls": 48,
-    "focusable": 59,
+    "focusable": 60,
     "hiddenControls": 0,
-    "blocks": 38,
+    "blocks": 39,
     "head": [
      "State of Ohio",
      "Decisions on your desk",
@@ -197,26 +200,27 @@
     "kicker": "THE GOVERNOR’S WORKING PAPERS · Ohio",
     "roleClass": "xp xp-L2 role-gov",
     "overline": [
-     "01 · On the desk",
-     "02 · The pen",
-     "03 · The administration",
-     "04 · Appointments",
-     "05 · The money",
-     "06 · The pen",
-     "07 · The chamber"
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
     ],
     "deskLinks": [
      "02",
      "03",
      "04",
      "05",
-     "06"
+     "06",
+     "07"
     ],
     "jumpClamped": "none",
     "railBesideDesk": true,
     "sheetHeights": [
-     341,
-     338
+     335,
+     332
     ],
     "sheetAlign": "start",
     "overflowX": 0,
@@ -225,9 +229,9 @@
     "unnamed": 0,
     "missingHandlers": [],
     "controls": 48,
-    "focusable": 59,
+    "focusable": 60,
     "hiddenControls": 0,
-    "blocks": 38,
+    "blocks": 39,
     "head": [
      "State of Ohio",
      "Decisions on your desk",
@@ -259,12 +263,12 @@
     "controls": 9,
     "focusable": 9,
     "hiddenControls": 0,
-    "blocks": 5,
+    "blocks": 6,
     "head": [
-     "Governor Gus Carver",
+     "Gus Carver",
      "The cabinet",
      "Orders in force",
-     "What the legislature can do"
+     "Before the court"
     ],
     "productionBlocks": 1,
     "productionText": "Executive branchThe executive branchWho runs the agencies, and how well.State of OhioGover"
@@ -289,12 +293,12 @@
     "controls": 9,
     "focusable": 9,
     "hiddenControls": 0,
-    "blocks": 5,
+    "blocks": 6,
     "head": [
-     "Governor Gus Carver",
+     "Gus Carver",
      "The cabinet",
      "Orders in force",
-     "What the legislature can do"
+     "Before the court"
     ],
     "productionBlocks": 1,
     "productionText": "Executive branchThe executive branchWho runs the agencies, and how well.State of OhioGover"
@@ -332,8 +336,8 @@
    }
   },
   "quarter": {
-   "before": "Q1 2028",
-   "after": "Q2 2028",
+   "before": "Dana Whitfield · President of the United States · Q1 2028",
+   "after": "Dana Whitfield · President of the United States · Q2 2028",
    "beforeSlots": 4,
    "q": 5,
    "board": true
@@ -416,8 +420,8 @@
   },
   "pres@1440": {
    "file": "QA/screenshots/art-executive-optin/pres@1440.png",
-   "sha256": "0f17698e09054ce06340754e3217533f44b83f6a12d85e1e3d7ce119d06a609f",
-   "bytes": 361138
+   "sha256": "7c3f27c1b4d9cbbbbc797c0038555dfddddf0d25bb3192a342b131fcb7ea070f",
+   "bytes": 392629
   },
   "production-pres@1920": {
    "file": "QA/screenshots/art-executive-optin/production-pres@1920.png",
@@ -426,8 +430,8 @@
   },
   "pres@1920": {
    "file": "QA/screenshots/art-executive-optin/pres@1920.png",
-   "sha256": "847093b44403dac28babafc31290d7daa5e2bcf25a6577c1c402453f90134685",
-   "bytes": 442103
+   "sha256": "c26eb6c4bc13481648f431c5e6f961d628ca0639f2d3a435e2c52639465e5dfe",
+   "bytes": 473187
   },
   "production-gov@1440": {
    "file": "QA/screenshots/art-executive-optin/production-gov@1440.png",
@@ -436,8 +440,8 @@
   },
   "gov@1440": {
    "file": "QA/screenshots/art-executive-optin/gov@1440.png",
-   "sha256": "0c700e1e50564c1fd24402ba33d1fc76b009122a15dffcd8ff4c093aeb917050",
-   "bytes": 339854
+   "sha256": "2e69b424138b2dedc144e19a278d5a690ca92cf0d188460cfd17a0cc6d88f595",
+   "bytes": 377487
   },
   "production-gov@1920": {
    "file": "QA/screenshots/art-executive-optin/production-gov@1920.png",
@@ -446,13 +450,13 @@
   },
   "gov@1920": {
    "file": "QA/screenshots/art-executive-optin/gov@1920.png",
-   "sha256": "b1d803e301a67447db35629c366a353fc9c2381f205222f67bf78eb3670f26c8",
-   "bytes": 436123
+   "sha256": "6bf88d90cbde5dffe112200ae06a0850c3585ed4c1416c66f05c7bc8ce7529cc",
+   "bytes": 465928
   },
   "gov@1920-signature": {
    "file": "QA/screenshots/art-executive-optin/gov@1920-signature.png",
-   "sha256": "943e533344be38de642bad953e943414bd9a552f96431dc03dcf13eb640e93ed",
-   "bytes": 276807
+   "sha256": "81b4c8200d79ec49562ea1de93d1c6815a45c1f765b6b93197f7598f2987e6d2",
+   "bytes": 311942
   },
   "production-obs@1440": {
    "file": "QA/screenshots/art-executive-optin/production-obs@1440.png",
@@ -461,8 +465,8 @@
   },
   "obs@1440": {
    "file": "QA/screenshots/art-executive-optin/obs@1440.png",
-   "sha256": "5ae6dbd1f7899f7fd60886f67ffe22bfd42965a1c1478bfcfab7b320a2d66d35",
-   "bytes": 240695
+   "sha256": "5a37c450c912a264662bfbffb103830422bb4d45ded798ae2765dab70e650baf",
+   "bytes": 320757
   },
   "production-obs@1920": {
    "file": "QA/screenshots/art-executive-optin/production-obs@1920.png",
@@ -471,8 +475,8 @@
   },
   "obs@1920": {
    "file": "QA/screenshots/art-executive-optin/obs@1920.png",
-   "sha256": "5f773417fbf1a3c9d5a6a06f44496e4f2f7f52fae289ca7b20d8d6df1125f30d",
-   "bytes": 246304
+   "sha256": "276020b134f5044fab7d17fe645b984cd2de422eb91144b37824f917fd306780",
+   "bytes": 333035
   }
  },
  "errors": [],

@@ -83,3 +83,29 @@ same slot order everywhere. It proves that a single component vocabulary can cov
   the consolidated preview is `qa-report/visual-preview/index.html` (0 page errors, 0 external requests, no overflow).
 - Open: the owner's verdict on the synthesised room; Courts and Justice are Freebuff 2's screens and are not covered
   by this note.
+
+## Polish pass (December 2026): the desk reaches its first decision
+
+The accepted L2 desk on the combined candidate was measured before it was changed, and the numbers were the ordinary
+failure of a dashboard: the first decision's options sat 644px down the column (557 at 1920), one section printed a
+kicker above its own title, "The pen" labelled two different instruments, a Governor's memo body was 151px wide at
+1920 because the two-column stack kept its 232px margin column, and two signature documents were stacked full width
+with a pool of blank paper under them.
+
+What the comparison with the reference games had already established is what the polish enforces:
+
+- **Football Manager's rhythm.** The first screen answers "what needs me now": the masthead is one plate (name, holder,
+  office, date, slots) and one ruled instrument strip, and the decisions' own options follow immediately. The page is
+  19–26% shorter, and two option rows are above the fold at 1440 in both offices.
+- **Suzerain's documents.** A memo is a document with a measure, not a panel: 34em, 72–74 estimated characters in both
+  offices, and the Governor's paper is the President's width — a state letterhead, not a wider or narrower page.
+- **Victoria 3's layout discipline.** A section head is a number on the rule, the section's own name, and its count.
+  The kicker above the title was a second heading and was removed; the index is generated from the same list as the
+  sections, so it cannot skip one.
+- **CK3's provenance.** Nothing new was added: buttons equal the model's options (measured), and the added surfaces
+  (paper grain, lamp glow, brass rules, the observer's room) carry no new claims.
+
+Verification: 108/108 comparison goals, the preview's own integration and resilience gates re-run on the polished
+files (rejects `[]`), 33/33 tests, and a negative control that must fail. Record:
+`QA/screenshots/art-executive-polish/report.md`.
+

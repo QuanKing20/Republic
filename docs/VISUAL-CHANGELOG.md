@@ -4,6 +4,25 @@ Owner-review record of interface changes. Every entry pairs captures of the **sa
 
 Base: `05aa01d` (staging visual pass). This batch: the SVG label, focus and workspace-coverage pass.
 
+## Dec 12 — the Executive preview desk, before and after, at both desktop widths
+
+The opt-in L2 desk on the combined candidate (`b52bbe90`) was measured with one harness and then rebuilt. Same
+fixture, same seed, same viewports; captures and the exact file blobs are in `QA/screenshots/art-executive-polish/`
+(`before-*.png` on the candidate, `*.png` on this revision). Full record: `report.md`, `polish.md`.
+
+| | President 1440 | Governor 1440 | President 1920 | Governor 1920 |
+|---|---|---|---|---|
+| First option, candidate → polished | 644 → **472** | 642 → **478** | 557 → **413** | 685 → **419** |
+| Option rows above the fold | 1 → **2** | 1 → **2** | 2 → 2 | 2 → **3** |
+| Column height | 5461 → **4421** | 5512 → **4449** | 5308 → **4105** | 5569 → **4117** |
+| Memo measure (est. chars) | 72 | 72 | 74 | 74 |
+
+What the pictures show: the banner and the second title block are one masthead over the painted room; sections are a
+number on the rule and their own name, so "The pen" no longer labels two instruments; the Governor's paper is the
+President's width with a state letterhead instead of a squeezed two-up memo column (151px → a document measure); the
+pen is a spread at 1920; the cabinet is two-up with its measurements under each name; and the observer's dossier
+opens on the state's room.
+
 ## Dec 8 — the 232 contrast review samples, measured instead of excused
 
 On the alpha candidate (#160, head `5e23e13f`) the strict desktop audit had **0 findings and 232 review samples** over 66/66 views. They were one hole and one nesting bug, not 232 pictures to inspect:

@@ -233,8 +233,10 @@ function read() {
     }
     const c1440 = roles[role][1440], c1920 = roles[role][1920];
     if (role !== "obs") {
-      check(c1440.overline.join("|") === "01 · On the desk|02 · The pen|03 · The administration|04 · Appointments|05 · The money|06 · The pen|07 · The chamber", role + ": the desk sections are not numbered in order (" + c1440.overline.join("|") + ")");
-      check(c1440.deskLinks.join(",") === "02,03,04,05,06", role + ": the desk index skips a section (" + c1440.deskLinks.join(",") + ")");
+      // The polish replaced the kicker above every title with the section's number on the rule, and the index now
+      // reaches the programme (07); the test's meaning is unchanged: every section is numbered, in order, once.
+      check(c1440.overline.join("|") === "01|02|03|04|05|06|07", role + ": the desk sections are not numbered in order (" + c1440.overline.join("|") + ")");
+      check(c1440.deskLinks.join(",") === "02,03,04,05,06,07", role + ": the desk index skips a section (" + c1440.deskLinks.join(",") + ")");
       check(c1440.jumpClamped === "none" || c1440.jumpClamped === "", role + ": a queue title is still clamped to lines");
       check(c1440.railBesideDesk, role + "@1440: the queue is not beside the desk");
       // The refinement is that a short sheet keeps its own height instead of being stretched to the taller one.

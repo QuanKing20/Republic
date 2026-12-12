@@ -1,0 +1,501 @@
+{
+ "schema": "republic.art.executive-polish/1",
+ "at": "2026-12-12T08:09:23.321Z",
+ "screen": "Executive (preview desk)",
+ "role": "polished",
+ "base": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
+ "tree": "this checkout",
+ "fixtures": {
+  "pres": {
+   "role": "pres",
+   "q": 4,
+   "decisions": 4,
+   "bills": 2
+  },
+  "gov": {
+   "role": "gov",
+   "q": 4,
+   "decisions": 5,
+   "bills": 2
+  },
+  "obs": {
+   "role": "obs",
+   "q": 4,
+   "decisions": 0,
+   "bills": 0
+  }
+ },
+ "source": {
+  "desk": {
+   "file": "src/exdesk.js",
+   "gitBlob": "e9f50cdb7f4b23a265516900988389d0955501f0"
+  },
+  "styles": {
+   "file": "src/exdesk.css",
+   "gitBlob": "f4fd11bd4e08559d57b1adfc8b009302240ce633"
+  },
+  "adapter": {
+   "file": "src/exview.js",
+   "gitBlob": "e491e605ce394f0505127045d70ff58a1cef2561"
+  },
+  "accepted": {
+   "file": "tools/qa/art-director/prototypes/executive.js",
+   "gitBlob": "422052582e583ac5d3438fdb16d599fe3c93e85e"
+  },
+  "acceptedStyles": {
+   "file": "tools/qa/art-director/prototypes/executive-l2.css",
+   "gitBlob": "2f2c64b77d876fe83cf6322efb190e71c7db080c"
+  }
+ },
+ "roles": {
+  "pres": {
+   "1440": {
+    "board": true,
+    "observer": false,
+    "boardWidth": 1164,
+    "bandHeight": 96,
+    "bandImage": true,
+    "pagePaint": true,
+    "fold": 829,
+    "scrollHeight": 4421,
+    "contentHeight": 4311,
+    "memoCount": 4,
+    "optionCount": 9,
+    "modelDecisions": 4,
+    "modelOptions": 9,
+    "firstOptionY": 472,
+    "firstOptionInFold": true,
+    "firstMemoBottom": 522,
+    "firstMemoInFold": true,
+    "firstTitleInFold": true,
+    "visibleMemoTitles": 2,
+    "optionsInFold": 2,
+    "sectionHeads": [
+     "Decisions on your desk",
+     "Bills awaiting your signature",
+     "The cabinet",
+     "Vacancies and nominees",
+     "Appropriations",
+     "Executive orders",
+     "Your legislative program"
+    ],
+    "sectionLabels": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
+    ],
+    "duplicateSectionNames": [],
+    "duplicateLabels": [],
+    "duplicateKickerWords": [],
+    "labelChars": 0,
+    "headingCount": 19,
+    "measureChars": 72,
+    "measurePx": 478,
+    "measureFont": 14.5,
+    "queueEntries": 4,
+    "sectionLinks": [
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
+    ],
+    "sheetHeights": [
+     337,
+     167
+    ],
+    "sheetAlign": "start",
+    "railBesideDesk": true,
+    "kicker": "THE PRESIDENT’S MORNING BRIEF",
+    "role": "xp xp-L2 role-pres",
+    "text": " THE PRESIDENT’S MORNING BRIEF State of the administration Dana Whitfield · President of the United States · Q1 2028 4of 4 slots Office of the President · Q1 2028 6 departments run by an acting head ·",
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 35,
+    "overflowX": 0
+   },
+   "1920": {
+    "board": true,
+    "observer": false,
+    "boardWidth": 1220,
+    "bandHeight": 96,
+    "bandImage": true,
+    "pagePaint": true,
+    "fold": 1009,
+    "scrollHeight": 4105,
+    "contentHeight": 3995,
+    "memoCount": 4,
+    "optionCount": 9,
+    "modelDecisions": 4,
+    "modelOptions": 9,
+    "firstOptionY": 413,
+    "firstOptionInFold": true,
+    "firstMemoBottom": 463,
+    "firstMemoInFold": true,
+    "firstTitleInFold": true,
+    "visibleMemoTitles": 3,
+    "optionsInFold": 2,
+    "sectionHeads": [
+     "Decisions on your desk",
+     "Bills awaiting your signature",
+     "The cabinet",
+     "Vacancies and nominees",
+     "Appropriations",
+     "Executive orders",
+     "Your legislative program"
+    ],
+    "sectionLabels": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
+    ],
+    "duplicateSectionNames": [],
+    "duplicateLabels": [],
+    "duplicateKickerWords": [],
+    "labelChars": 0,
+    "headingCount": 19,
+    "measureChars": 74,
+    "measurePx": 493,
+    "measureFont": 14.5,
+    "queueEntries": 4,
+    "sectionLinks": [
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
+    ],
+    "sheetHeights": [
+     369,
+     275
+    ],
+    "sheetAlign": "start",
+    "railBesideDesk": true,
+    "kicker": "THE PRESIDENT’S MORNING BRIEF",
+    "role": "xp xp-L2 role-pres",
+    "text": " THE PRESIDENT’S MORNING BRIEF State of the administration Dana Whitfield · President of the United States · Q1 2028 4of 4 slots Office of the President · Q1 2028 6 departments run by an acting head ·",
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 35,
+    "overflowX": 0
+   }
+  },
+  "gov": {
+   "1440": {
+    "board": true,
+    "observer": false,
+    "boardWidth": 1164,
+    "bandHeight": 96,
+    "bandImage": true,
+    "pagePaint": true,
+    "fold": 829,
+    "scrollHeight": 4449,
+    "contentHeight": 4339,
+    "memoCount": 5,
+    "optionCount": 12,
+    "modelDecisions": 5,
+    "modelOptions": 12,
+    "firstOptionY": 478,
+    "firstOptionInFold": true,
+    "firstMemoBottom": 528,
+    "firstMemoInFold": true,
+    "firstTitleInFold": true,
+    "visibleMemoTitles": 3,
+    "optionsInFold": 2,
+    "sectionHeads": [
+     "Decisions on your desk",
+     "Bills awaiting your signature",
+     "The cabinet",
+     "Vacancies and nominees",
+     "Appropriations",
+     "Executive orders",
+     "Your legislative program"
+    ],
+    "sectionLabels": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
+    ],
+    "duplicateSectionNames": [],
+    "duplicateLabels": [],
+    "duplicateKickerWords": [],
+    "labelChars": 0,
+    "headingCount": 20,
+    "measureChars": 72,
+    "measurePx": 478,
+    "measureFont": 14.5,
+    "queueEntries": 5,
+    "sectionLinks": [
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
+    ],
+    "sheetHeights": [
+     224,
+     262
+    ],
+    "sheetAlign": "start",
+    "railBesideDesk": true,
+    "kicker": "THE GOVERNOR’S WORKING PAPERS · Ohio",
+    "role": "xp xp-L2 role-gov",
+    "text": " THE GOVERNOR’S WORKING PAPERS · Ohio State of Ohio Dana Whitfield · Governor · Q1 2028 4of 4 slots Office of the Governor · Q1 2028 Every department has a confirmed head · 2 bills awaiting signature ",
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 48,
+    "overflowX": 0
+   },
+   "1920": {
+    "board": true,
+    "observer": false,
+    "boardWidth": 1220,
+    "bandHeight": 96,
+    "bandImage": true,
+    "pagePaint": true,
+    "fold": 1009,
+    "scrollHeight": 4117,
+    "contentHeight": 4007,
+    "memoCount": 5,
+    "optionCount": 12,
+    "modelDecisions": 5,
+    "modelOptions": 12,
+    "firstOptionY": 419,
+    "firstOptionInFold": true,
+    "firstMemoBottom": 469,
+    "firstMemoInFold": true,
+    "firstTitleInFold": true,
+    "visibleMemoTitles": 4,
+    "optionsInFold": 3,
+    "sectionHeads": [
+     "Decisions on your desk",
+     "Bills awaiting your signature",
+     "The cabinet",
+     "Vacancies and nominees",
+     "Appropriations",
+     "Executive orders",
+     "Your legislative program"
+    ],
+    "sectionLabels": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
+    ],
+    "duplicateSectionNames": [],
+    "duplicateLabels": [],
+    "duplicateKickerWords": [],
+    "labelChars": 0,
+    "headingCount": 20,
+    "measureChars": 74,
+    "measurePx": 493,
+    "measureFont": 14.5,
+    "queueEntries": 5,
+    "sectionLinks": [
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
+    ],
+    "sheetHeights": [
+     335,
+     332
+    ],
+    "sheetAlign": "start",
+    "railBesideDesk": true,
+    "kicker": "THE GOVERNOR’S WORKING PAPERS · Ohio",
+    "role": "xp xp-L2 role-gov",
+    "text": " THE GOVERNOR’S WORKING PAPERS · Ohio State of Ohio Dana Whitfield · Governor · Q1 2028 4of 4 slots Office of the Governor · Q1 2028 Every department has a confirmed head · 2 bills awaiting signature ",
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 48,
+    "overflowX": 0
+   }
+  },
+  "obs": {
+   "1440": {
+    "board": false,
+    "observer": true,
+    "boardWidth": 0,
+    "bandHeight": 84,
+    "bandImage": true,
+    "pagePaint": true,
+    "fold": 829,
+    "scrollHeight": 1002,
+    "contentHeight": 892,
+    "memoCount": 0,
+    "optionCount": 0,
+    "modelDecisions": 0,
+    "modelOptions": 0,
+    "firstOptionY": null,
+    "firstOptionInFold": false,
+    "firstMemoBottom": null,
+    "firstMemoInFold": false,
+    "firstTitleInFold": false,
+    "visibleMemoTitles": 0,
+    "optionsInFold": 0,
+    "sectionHeads": [
+     "The cabinet",
+     "Orders in force",
+     "Before the court",
+     "What the legislature can do"
+    ],
+    "sectionLabels": [],
+    "duplicateSectionNames": [],
+    "duplicateLabels": [],
+    "duplicateKickerWords": [],
+    "labelChars": 0,
+    "headingCount": 5,
+    "measureChars": 0,
+    "measurePx": 0,
+    "measureFont": 0,
+    "queueEntries": 0,
+    "sectionLinks": [],
+    "sheetHeights": [],
+    "sheetAlign": "",
+    "railBesideDesk": false,
+    "kicker": "",
+    "role": "xp xp-LO",
+    "text": " THE EXECUTIVE BRANCH · Ohio · Q1 2028Observed from the legislature Observed THE GOVERNOR Gus Carver Democratic administration · 7 of 7 departments confirmed You are not in the executive branch. This ",
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 9,
+    "overflowX": 0
+   },
+   "1920": {
+    "board": false,
+    "observer": true,
+    "boardWidth": 0,
+    "bandHeight": 84,
+    "bandImage": true,
+    "pagePaint": true,
+    "fold": 1009,
+    "scrollHeight": 1009,
+    "contentHeight": 896,
+    "memoCount": 0,
+    "optionCount": 0,
+    "modelDecisions": 0,
+    "modelOptions": 0,
+    "firstOptionY": null,
+    "firstOptionInFold": false,
+    "firstMemoBottom": null,
+    "firstMemoInFold": false,
+    "firstTitleInFold": false,
+    "visibleMemoTitles": 0,
+    "optionsInFold": 0,
+    "sectionHeads": [
+     "The cabinet",
+     "Orders in force",
+     "Before the court",
+     "What the legislature can do"
+    ],
+    "sectionLabels": [],
+    "duplicateSectionNames": [],
+    "duplicateLabels": [],
+    "duplicateKickerWords": [],
+    "labelChars": 0,
+    "headingCount": 5,
+    "measureChars": 0,
+    "measurePx": 0,
+    "measureFont": 0,
+    "queueEntries": 0,
+    "sectionLinks": [],
+    "sheetHeights": [],
+    "sheetAlign": "",
+    "railBesideDesk": false,
+    "kicker": "",
+    "role": "xp xp-LO",
+    "text": " THE EXECUTIVE BRANCH · Ohio · Q1 2028Observed from the legislature Observed THE GOVERNOR Gus Carver Democratic administration · 7 of 7 departments confirmed You are not in the executive branch. This ",
+    "lowContrast": 0,
+    "lowSample": [],
+    "unnamed": 0,
+    "missingHandlers": [],
+    "controls": 9,
+    "overflowX": 0
+   }
+  }
+ },
+ "shots": {
+  "pres@1440": {
+   "file": "QA/screenshots/art-executive-polish/pres@1440.png",
+   "sha256": "50c0e96ce49723b82f175af0bea5389bb7a87c57fb64162540dbe550c4392e40",
+   "bytes": 393127
+  },
+  "pres@1440-tall": {
+   "file": "QA/screenshots/art-executive-polish/pres@1440-tall.png",
+   "sha256": "4e99a38f0cbc5ad99f5df56d4228bc3134085175d105665be39bf86ff598e457",
+   "bytes": 752760
+  },
+  "pres@1920": {
+   "file": "QA/screenshots/art-executive-polish/pres@1920.png",
+   "sha256": "c26eb6c4bc13481648f431c5e6f961d628ca0639f2d3a435e2c52639465e5dfe",
+   "bytes": 473187
+  },
+  "pres@1920-signature": {
+   "file": "QA/screenshots/art-executive-polish/pres@1920-signature.png",
+   "sha256": "7393367dda65a719fb378b72d0d60b923a832fe65b80b72836791f0646db4a80",
+   "bytes": 280430
+  },
+  "gov@1440": {
+   "file": "QA/screenshots/art-executive-polish/gov@1440.png",
+   "sha256": "6fd9737b12122b682a45cd0ddb077973d62a840ecbe0d51b81508be25449f399",
+   "bytes": 377667
+  },
+  "gov@1440-tall": {
+   "file": "QA/screenshots/art-executive-polish/gov@1440-tall.png",
+   "sha256": "9c2b190339ee83e8c6700fe8c088800a36a6adf167b6ae7efa42b10744b229a4",
+   "bytes": 789329
+  },
+  "gov@1920": {
+   "file": "QA/screenshots/art-executive-polish/gov@1920.png",
+   "sha256": "6bf88d90cbde5dffe112200ae06a0850c3585ed4c1416c66f05c7bc8ce7529cc",
+   "bytes": 465928
+  },
+  "gov@1920-signature": {
+   "file": "QA/screenshots/art-executive-polish/gov@1920-signature.png",
+   "sha256": "81b4c8200d79ec49562ea1de93d1c6815a45c1f765b6b93197f7598f2987e6d2",
+   "bytes": 311942
+  },
+  "obs@1440": {
+   "file": "QA/screenshots/art-executive-polish/obs@1440.png",
+   "sha256": "5a37c450c912a264662bfbffb103830422bb4d45ded798ae2765dab70e650baf",
+   "bytes": 320757
+  },
+  "obs@1920": {
+   "file": "QA/screenshots/art-executive-polish/obs@1920.png",
+   "sha256": "276020b134f5044fab7d17fe645b984cd2de422eb91144b37824f917fd306780",
+   "bytes": 333035
+  }
+ },
+ "errors": []
+}

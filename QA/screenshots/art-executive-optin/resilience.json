@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin-resilience/1",
- "at": "2026-12-10T21:53:58.155Z",
+ "at": "2026-12-12T08:10:35.110Z",
  "screen": "Executive",
  "candidate": "L2 behind ST.ex2",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "285472daf3085403c1d170ac08c3b6eed215978b",
+ "head": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
  "source": {
   "adapter": {
    "file": "src/exview.js",
@@ -15,11 +15,11 @@
   },
   "desk": {
    "file": "src/exdesk.js",
-   "gitBlob": "af4f13d782e66c2c111898baeeebd50e6339e909"
+   "gitBlob": "e9f50cdb7f4b23a265516900988389d0955501f0"
   },
   "styles": {
    "file": "src/exdesk.css",
-   "gitBlob": "06aa049d2622b51822667c010cfaced7aef7976c"
+   "gitBlob": "f4fd11bd4e08559d57b1adfc8b009302240ce633"
   },
   "menu": {
    "file": "src/menu.js",
@@ -114,137 +114,17 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 38,
+   "controls": 39,
    "boxless": 0,
    "missing": 0,
    "heading": "State of the administration",
-   "kicker": " THE PRESIDENT’S MORNING BRIEFQ4 2027 4o"
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
   },
   {
    "seed": 21,
    "state": "OH",
    "role": "gov",
    "ex": "S",
-   "board": true,
-   "observer": false,
-   "dir": "L2",
-   "overflowX": 0,
-   "controls": 52,
-   "boxless": 0,
-   "missing": 0,
-   "heading": "State of Ohio",
-   "kicker": " THE GOVERNOR’S WORKING PAPERS · OhioQ4 "
-  },
-  {
-   "seed": 21,
-   "state": "OH",
-   "role": "obs",
-   "ex": null,
-   "board": false,
-   "observer": true,
-   "dir": "LO",
-   "overflowX": 0,
-   "controls": 9,
-   "boxless": 0,
-   "missing": 0,
-   "heading": "Governor Gus Carver",
-   "kicker": " THE EXECUTIVE BRANCH · Ohio · Q4 2027 G"
-  },
-  {
-   "seed": 21,
-   "state": "TX",
-   "role": "pres",
-   "ex": "F",
-   "board": true,
-   "observer": false,
-   "dir": "L2",
-   "overflowX": 0,
-   "controls": 42,
-   "boxless": 0,
-   "missing": 0,
-   "heading": "State of the administration",
-   "kicker": " THE PRESIDENT’S MORNING BRIEFQ4 2027 4o"
-  },
-  {
-   "seed": 21,
-   "state": "TX",
-   "role": "gov",
-   "ex": "S",
-   "board": true,
-   "observer": false,
-   "dir": "L2",
-   "overflowX": 0,
-   "controls": 52,
-   "boxless": 0,
-   "missing": 0,
-   "heading": "State of Texas",
-   "kicker": " THE GOVERNOR’S WORKING PAPERS · TexasQ4"
-  },
-  {
-   "seed": 21,
-   "state": "TX",
-   "role": "obs",
-   "ex": null,
-   "board": false,
-   "observer": true,
-   "dir": "LO",
-   "overflowX": 0,
-   "controls": 9,
-   "boxless": 0,
-   "missing": 0,
-   "heading": "Governor Maya Brooks",
-   "kicker": " THE EXECUTIVE BRANCH · Texas · Q4 2027 "
-  },
-  {
-   "seed": 21,
-   "state": "NE",
-   "role": "pres",
-   "ex": "F",
-   "board": true,
-   "observer": false,
-   "dir": "L2",
-   "overflowX": 0,
-   "controls": 46,
-   "boxless": 0,
-   "missing": 0,
-   "heading": "State of the administration",
-   "kicker": " THE PRESIDENT’S MORNING BRIEFQ4 2027 4o"
-  },
-  {
-   "seed": 21,
-   "state": "NE",
-   "role": "gov",
-   "ex": "S",
-   "board": true,
-   "observer": false,
-   "dir": "L2",
-   "overflowX": 0,
-   "controls": 52,
-   "boxless": 0,
-   "missing": 0,
-   "heading": "State of Nebraska",
-   "kicker": " THE GOVERNOR’S WORKING PAPERS · Nebrask"
-  },
-  {
-   "seed": 21,
-   "state": "NE",
-   "role": "obs",
-   "ex": null,
-   "board": false,
-   "observer": true,
-   "dir": "LO",
-   "overflowX": 0,
-   "controls": 9,
-   "boxless": 0,
-   "missing": 0,
-   "heading": "Governor Ingrid Vance",
-   "kicker": " THE EXECUTIVE BRANCH · Nebraska · Q4 20"
-  },
-  {
-   "seed": 7,
-   "state": "OH",
-   "role": "pres",
-   "ex": "F",
    "board": true,
    "observer": false,
    "dir": "L2",
@@ -252,26 +132,11 @@
    "controls": 53,
    "boxless": 0,
    "missing": 0,
-   "heading": "State of the administration",
-   "kicker": " THE PRESIDENT’S MORNING BRIEFQ4 2027 4o"
-  },
-  {
-   "seed": 7,
-   "state": "OH",
-   "role": "gov",
-   "ex": "S",
-   "board": true,
-   "observer": false,
-   "dir": "L2",
-   "overflowX": 0,
-   "controls": 50,
-   "boxless": 0,
-   "missing": 0,
    "heading": "State of Ohio",
-   "kicker": " THE GOVERNOR’S WORKING PAPERS · OhioQ4 "
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Ohio St"
   },
   {
-   "seed": 7,
+   "seed": 21,
    "state": "OH",
    "role": "obs",
    "ex": null,
@@ -282,11 +147,11 @@
    "controls": 9,
    "boxless": 0,
    "missing": 0,
-   "heading": "Governor Thea Cole",
-   "kicker": " THE EXECUTIVE BRANCH · Ohio · Q4 2027 G"
+   "heading": "Gus Carver",
+   "kicker": " THE EXECUTIVE BRANCH · Ohio · Q4 2027Ob"
   },
   {
-   "seed": 7,
+   "seed": 21,
    "state": "TX",
    "role": "pres",
    "ex": "F",
@@ -294,14 +159,14 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 55,
+   "controls": 43,
    "boxless": 0,
    "missing": 0,
    "heading": "State of the administration",
-   "kicker": " THE PRESIDENT’S MORNING BRIEFQ4 2027 4o"
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
   },
   {
-   "seed": 7,
+   "seed": 21,
    "state": "TX",
    "role": "gov",
    "ex": "S",
@@ -309,11 +174,146 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 52,
+   "controls": 53,
    "boxless": 0,
    "missing": 0,
    "heading": "State of Texas",
-   "kicker": " THE GOVERNOR’S WORKING PAPERS · TexasQ4"
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Texas S"
+  },
+  {
+   "seed": 21,
+   "state": "TX",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Maya Brooks",
+   "kicker": " THE EXECUTIVE BRANCH · Texas · Q4 2027O"
+  },
+  {
+   "seed": 21,
+   "state": "NE",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 47,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 21,
+   "state": "NE",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 53,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Nebraska",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Nebrask"
+  },
+  {
+   "seed": 21,
+   "state": "NE",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Ingrid Vance",
+   "kicker": " THE EXECUTIVE BRANCH · Nebraska · Q4 20"
+  },
+  {
+   "seed": 7,
+   "state": "OH",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 54,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 7,
+   "state": "OH",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 51,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Ohio",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Ohio St"
+  },
+  {
+   "seed": 7,
+   "state": "OH",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Thea Cole",
+   "kicker": " THE EXECUTIVE BRANCH · Ohio · Q4 2027Ob"
+  },
+  {
+   "seed": 7,
+   "state": "TX",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 56,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 7,
+   "state": "TX",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 53,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Texas",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Texas S"
   },
   {
    "seed": 7,
@@ -327,8 +327,8 @@
    "controls": 9,
    "boxless": 0,
    "missing": 0,
-   "heading": "Governor Tomas Patel",
-   "kicker": " THE EXECUTIVE BRANCH · Texas · Q4 2027 "
+   "heading": "Tomas Patel",
+   "kicker": " THE EXECUTIVE BRANCH · Texas · Q4 2027O"
   },
   {
    "seed": 7,
@@ -339,11 +339,11 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 50,
+   "controls": 51,
    "boxless": 0,
    "missing": 0,
    "heading": "State of the administration",
-   "kicker": " THE PRESIDENT’S MORNING BRIEFQ4 2027 4o"
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
   },
   {
    "seed": 7,
@@ -354,7 +354,7 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 30,
+   "controls": 31,
    "boxless": 0,
    "missing": 0,
    "heading": "State of Nebraska",
@@ -372,7 +372,7 @@
    "controls": 9,
    "boxless": 0,
    "missing": 0,
-   "heading": "Governor Harold Hughes",
+   "heading": "Harold Hughes",
    "kicker": " THE EXECUTIVE BRANCH · Nebraska · Q4 20"
   },
   {
@@ -384,11 +384,11 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 44,
+   "controls": 45,
    "boxless": 0,
    "missing": 0,
    "heading": "State of the administration",
-   "kicker": " THE PRESIDENT’S MORNING BRIEFQ4 2027 4o"
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
   },
   {
    "seed": 55,
@@ -399,11 +399,11 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 40,
+   "controls": 41,
    "boxless": 0,
    "missing": 0,
    "heading": "State of Ohio",
-   "kicker": " THE GOVERNOR’S WORKING PAPERS · OhioQ4 "
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Ohio St"
   },
   {
    "seed": 55,
@@ -417,8 +417,8 @@
    "controls": 9,
    "boxless": 0,
    "missing": 0,
-   "heading": "Governor Robin Gomez",
-   "kicker": " THE EXECUTIVE BRANCH · Ohio · Q4 2027 G"
+   "heading": "Robin Gomez",
+   "kicker": " THE EXECUTIVE BRANCH · Ohio · Q4 2027Ob"
   },
   {
    "seed": 55,
@@ -429,11 +429,11 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 44,
+   "controls": 45,
    "boxless": 0,
    "missing": 0,
    "heading": "State of the administration",
-   "kicker": " THE PRESIDENT’S MORNING BRIEFQ4 2027 4o"
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
   },
   {
    "seed": 55,
@@ -444,11 +444,11 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 52,
+   "controls": 53,
    "boxless": 0,
    "missing": 0,
    "heading": "State of Texas",
-   "kicker": " THE GOVERNOR’S WORKING PAPERS · TexasQ4"
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Texas S"
   },
   {
    "seed": 55,
@@ -462,8 +462,8 @@
    "controls": 9,
    "boxless": 0,
    "missing": 0,
-   "heading": "Governor Gus Schmidt",
-   "kicker": " THE EXECUTIVE BRANCH · Texas · Q4 2027 "
+   "heading": "Gus Schmidt",
+   "kicker": " THE EXECUTIVE BRANCH · Texas · Q4 2027O"
   },
   {
    "seed": 55,
@@ -474,11 +474,11 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 50,
+   "controls": 51,
    "boxless": 0,
    "missing": 0,
    "heading": "State of the administration",
-   "kicker": " THE PRESIDENT’S MORNING BRIEFQ4 2027 4o"
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
   },
   {
    "seed": 55,
@@ -489,7 +489,7 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 30,
+   "controls": 31,
    "boxless": 0,
    "missing": 0,
    "heading": "State of Nebraska",
@@ -507,7 +507,7 @@
    "controls": 9,
    "boxless": 0,
    "missing": 0,
-   "heading": "Governor Dana Moreno",
+   "heading": "Dana Moreno",
    "kicker": " THE EXECUTIVE BRANCH · Nebraska · Q4 20"
   }
  ],
@@ -566,54 +566,35 @@
  },
  "painted": {
   "pres@1440": {
-   "candidates": 217,
-   "samples": 42,
-   "skipped": 2,
-   "why": [
-    {
-     "text": "01",
-     "at": {
-      "y": 28,
-      "h": 11,
-      "tag": "DIV.chip dossier-metric dossier-staff",
-      "scroller": true
-     }
-    },
-    {
-     "text": "in 2 quarters",
-     "at": {
-      "y": 58,
-      "h": 14,
-      "tag": "HEADER.top dossier-ribbon",
-      "scroller": true
-     }
-    }
-   ],
-   "min": 4.96,
+   "candidates": 219,
+   "samples": 44,
+   "skipped": 0,
+   "why": [],
+   "min": 5.27,
    "below": []
   },
   "pres@1920": {
-   "candidates": 217,
+   "candidates": 219,
    "samples": 44,
    "skipped": 0,
    "why": [],
-   "min": 4.96,
+   "min": 5.27,
    "below": []
   },
   "gov@1440": {
-   "candidates": 219,
-   "samples": 44,
+   "candidates": 221,
+   "samples": 45,
    "skipped": 0,
    "why": [],
-   "min": 5.58,
+   "min": 5.71,
    "below": []
   },
   "gov@1920": {
-   "candidates": 219,
-   "samples": 44,
+   "candidates": 221,
+   "samples": 45,
    "skipped": 0,
    "why": [],
-   "min": 5.42,
+   "min": 5.52,
    "below": []
   }
  },
@@ -657,46 +638,46 @@
    "around": null
   },
   "governorRound": {
-   "shipped": false,
-   "preview": false
+   "shipped": true,
+   "preview": true
   },
   "saveBytes": 1095942
  },
  "shots": {
   "restored-after-failure": {
    "file": "QA/screenshots/art-executive-optin/restored-after-failure.png",
-   "sha256": "145ff80b13b5fa51c5a4b96036994f6474e1590cc19d964e12e1ab148e9d1a6a",
-   "bytes": 360752
+   "sha256": "dd2c0c9412bcb7fb990699d1207f70c42d250dd6577e1a50a7010bbe69284d34",
+   "bytes": 390580
   },
   "matrix-pres-TX": {
    "file": "QA/screenshots/art-executive-optin/matrix-pres-TX.png",
-   "sha256": "22ce753a48db667dbfca3e47e789dc362ffe244c82f33edffeb46ab55411f78e",
-   "bytes": 282114
+   "sha256": "208f99b6da9f33fedf02bee0c466b56d0af2fadbeb273b1d31e89af4aa1ecf36",
+   "bytes": 387730
   },
   "matrix-gov-NE": {
    "file": "QA/screenshots/art-executive-optin/matrix-gov-NE.png",
-   "sha256": "1c4fc27e4ea918f348d58a7d63d98c58797fe77b41eb1d54da1a359afb721d4a",
-   "bytes": 261732
+   "sha256": "af7e9a2719cda8ea5643dabe417063ea3aabc0d6f3140bba42a19dcf554ecb89",
+   "bytes": 358825
   },
   "painted-pres-1440": {
    "file": "QA/screenshots/art-executive-optin/painted-pres-1440.png",
-   "sha256": "10808e6393d629ff3a64c713954562e5e2ca176f4ad4ab183a52c4038d3d4243",
-   "bytes": 160071
+   "sha256": "1da6620bf941b84b0303ee88903e1760919d539afaea7b023bc33068dadb0b7e",
+   "bytes": 192829
   },
   "painted-pres-1920": {
    "file": "QA/screenshots/art-executive-optin/painted-pres-1920.png",
-   "sha256": "89a89d9c0d718bcc95edbdbaecb046fac36ea2a5cb680787e091dc2abfbd6e3d",
-   "bytes": 191736
+   "sha256": "0a8298571684e5df443e947b2c995f1add0e958bca0b305c40a69140d279958d",
+   "bytes": 216081
   },
   "painted-gov-1440": {
    "file": "QA/screenshots/art-executive-optin/painted-gov-1440.png",
-   "sha256": "a00a8f31b7597edc5037cbd3e98135801e312add406e0945a4966c0c5cdd7f2a",
-   "bytes": 183390
+   "sha256": "f14b4e50532fc98cabbbb46e6402d6df44359ba1f3cb4a90e7c79e8cd2dda69a",
+   "bytes": 181274
   },
   "painted-gov-1920": {
    "file": "QA/screenshots/art-executive-optin/painted-gov-1920.png",
-   "sha256": "9589a4f4cee075de5a5f9e1d5e45362c894f805f27cdabb1cbe20b430802815c",
-   "bytes": 193990
+   "sha256": "829f032dc4f0e0c16b165a371f261d330c9f3873f73d84952c7e3549261b8dcd",
+   "bytes": 220108
   }
  },
  "errors": [],
