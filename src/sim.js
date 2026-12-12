@@ -80,8 +80,8 @@ function relinkNominees(){const P=G.pool||{};for(const n of (G.ex&&G.ex.nom)||[]
  if(n.nm&&Array.isArray(n.cands)&&n.pick!=null&&n.cands[n.pick]&&n.cands[n.pick].id===n.nm.id)n.cands[n.pick]=n.nm}}
 function loadText(t){const oG=G,oR=R,oIX=IX,oDR=DR,back=m=>{G=oG;R=oR;IX=oIX;DR=oDR;msg=m;return false};DR=null;
  try{const x=parseSave(t);if(!x||typeof x!="object")throw 0;const m=migrate(x);if(m.err)return back(m.err);if(!saveCore(m.G))return back("That save is damaged; your current game is untouched.");
-  G=m.G;R=m.R;IX=null;MN.on=0;dfReset();if(!G.inst)initInst();if(!G.of)initOffice();campInit();exInit();ctInit();if(!G.sx)sxInit();
-  if(!saveOk(G)||!Number.isFinite(R))throw 0;relinkMe();relinkSeatCareer();relinkNominees();refreshDist(1);vOf();dt();appr();openI();SVWARN=0;SVFAIL="";return true}catch(e){return back("That save could not be read; your current game is untouched.")}}
+  G=m.G;R=m.R;IX=null;if(!G.inst)initInst();if(!G.of)initOffice();campInit();exInit();ctInit();if(!G.sx)sxInit();
+  if(!saveOk(G)||!Number.isFinite(R))throw 0;relinkMe();relinkSeatCareer();relinkNominees();refreshDist(1);vOf();dt();appr();openI();MN.on=0;dfReset();SVWARN=0;SVFAIL="";return true}catch(e){return back("That save could not be read; your current game is untouched.")}}
 // Long careers outgrow the browser's ~5 MB localStorage quota (a 35-year save is about 6 MB of JSON), so slots are stored
 // packed (src/pack.js) and read back transparently. Reads accept plain JSON too, so saves written before packing still load.
 const SAVE_PACK_AT=1500000; // below this a plain save is small enough that packing would only cost time
@@ -92,7 +92,31 @@ function slotText(k){const raw=slotRaw(k);return raw==null?null:unpackText(raw)}
 function sv(k,q){if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserWrite(k,q);try{localStorage.setItem("rps"+k,saveStored());if(k==="A"){SVWARN=0;SVFAIL=""}try{localStorage.setItem("rpm"+k,JSON.stringify(metaOf()))}catch(e){}if(!q){msg="Saved to slot "+k+".";render()}return true}catch(e){const full=e&&/quota|storage/i.test((e.name||"")+(e.message||""));const reason=full?"Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your game.":"Saving is unavailable in this view.";if(k==="A")SVFAIL=reason;if(!q||!SVWARN){SVWARN=1;msg=reason;render()}return false}}
 function ld(k){if(typeof SB!=="undefined"&&SB.enabled){MN.on=1;return mnLoad(k)}const raw=slotRaw(k);if(raw==null)msg="That slot is empty.";else{const t=unpackText(raw);if(t==null)msg="That save could not be read; your current game is untouched.";else if(loadText(t))msg="Loaded slot "+k+"."}render()}
 function exportSave(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([saveText()],{type:"application/json"}));a.download=`republic-${G.home}-${dt().replace(" ","-")}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
-function importSave(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{if(loadText(r.result))msg="Imported "+f.name+".";render()};r.readAsText(f);inp.value=""}
+// Both file pickers use the same replacement decision. Ignore reads after navigation or a newer selection.
+let importGeneration=0;
+function importSave(inp){
+ const f=inp.files[0];if(!f)return;
+ inp.value="";
+ const generation=++importGeneration, career=G;
+ const current=()=>generation===importGeneration&&career===G&&inp.isConnected!==false;
+ const fail=reason=>{
+  if(!current())return;
+  MN.txt=MN.ask=MN.fname=null;MN.on=1;MNU=0;MN.v="load";MN.importError=reason;render();
+ };
+ // The file limit is in bytes, checked before allocating a string.
+ if(f.size>96*1024*1024)return fail("Save files must be 96 MiB or smaller. Your current game is untouched.");
+ const failed=()=>fail("That save could not be read. Your current game is untouched.");
+ try{
+  const r=new FileReader();
+  r.onerror=r.onabort=failed;
+  r.onload=()=>{
+   if(!current())return;
+   MNU=0;MN.on=1;MN.importError="";MN.txt=r.result;MN.fname=f.name;
+   if(G){MN.v="ask";MN.ask="imp";render()}else impDo();
+  };
+  r.readAsText(f);
+ }catch(e){failed()}
+}
 // events that need the player stop a multi-quarter advance: a decision with a deadline, a vote or hearing on your business, an emergency, a campaign or court moment
 function nqStop(){const all=typeof ST!="undefined"&&ST.nt=="all",it=openI().find(i=>i.q==G.n.q&&(all||(i.pri||0)>=4||i.k=="vote"||i.k=="floor"||i.k=="hear")&&i.k!="sx");return it?{t:it.t||it.sub||"something needs your decision"}:null}
 function nq(k){G.intro=0;const n0=openI().length,d0=(G.dig||[]).length,en0=G.en;let stop=null;/* one autosave after the last quarter, not one per quarter: serializing the whole world is the single most expensive step of a tick */try{for(let i=0;i<k;i++){tick(1);if(i<k-1){if(G.en&&G.en!==en0&&!G.en.seen&&!G.en.none){stop={t:"election night: your result is in"};break}if(G.sx&&G.sx.halt){stop=G.sx.halt;break}const ev=nqStop();if(ev){stop=ev;break}}}}finally{sv("A",1)}if(stop)k=Math.max(1,k);const nd=Math.min(5,(G.dig||[]).length-d0+(G.dig.length>=40?5:0)),ev=(G.dig||[]).slice(0,k>1?4:Math.max(0,nd));msg=stop?`${dt()}: advance stopped — ${stop.t}`:`${dt()}${k>1?" (after "+k+" quarters)":""}: ${ev.length?ev.map(x=>x.t).join(" ")+" ":""}${openI().length?`${openI().length} item${openI().length>1?"s":""} in your inbox.`:"Your inbox is clear."}`;render()}
