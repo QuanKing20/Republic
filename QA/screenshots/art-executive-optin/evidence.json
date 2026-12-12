@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin/1",
- "at": "2026-12-10T21:53:32.749Z",
+ "at": "2026-12-12T16:43:12.671Z",
  "screen": "Executive",
  "candidate": "L2 (accepted at 8cb41169) behind a player setting",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "285472daf3085403c1d170ac08c3b6eed215978b",
+ "head": "13409c0e0caf2416cf02982e7068f6cfdc5e8f6d",
  "setting": {
   "key": "ex2",
   "storage": "rpsSet",
@@ -30,11 +30,11 @@
   },
   "menu": {
    "file": "src/menu.js",
-   "gitBlob": "c6d3e593468cb9654851b06f057fad6094f01d59"
+   "gitBlob": "dad4685eb11bfc52c0ea125dd0b1f314e42e05e3"
   },
   "entry": {
    "file": "index.html",
-   "gitBlob": "b10a7196155f1aa174295a8fac3fdc1836906faf"
+   "gitBlob": "c0800264b9199abf23cf48f900d8cb5afd57118a"
   },
   "accepted": {
    "file": "tools/qa/art-director/prototypes/executive.js",
@@ -168,7 +168,7 @@
     "jumpClamped": "none",
     "railBesideDesk": true,
     "sheetHeights": [
-     230,
+     249,
      268
     ],
     "sheetAlign": "start",
@@ -356,7 +356,7 @@
     "board": true,
     "round": true
    },
-   "savedBytes": 1233490
+   "savedBytes": 1233495
   },
   "fallback": {
    "off": {
@@ -411,68 +411,68 @@
  "shots": {
   "production-pres@1440": {
    "file": "QA/screenshots/art-executive-optin/production-pres@1440.png",
-   "sha256": "35104370693b54c4fc7387c69a3ae6114ebe2cdfb9e9d40e88afefd1e4ce67c8",
-   "bytes": 564599
+   "sha256": "5cec44c177e7fbe082648263e1bec8b53e79b604f6838ef0a81914dac036e434",
+   "bytes": 590921
   },
   "pres@1440": {
    "file": "QA/screenshots/art-executive-optin/pres@1440.png",
-   "sha256": "0f17698e09054ce06340754e3217533f44b83f6a12d85e1e3d7ce119d06a609f",
-   "bytes": 361138
+   "sha256": "e23ce4c2d857e2c86adf03d879b533914e74fe2351c5d9f649c843d36b3461d9",
+   "bytes": 385586
   },
   "production-pres@1920": {
    "file": "QA/screenshots/art-executive-optin/production-pres@1920.png",
-   "sha256": "a8a7e1ddac8cd1e717c0cb08de41cb23f2d40d9b6eefbc41150eeca933f21a28",
-   "bytes": 720887
+   "sha256": "4865f85cb894dbb3069372d3d0a86d9716e4ae4d87bcca906b12b980b2d2aab0",
+   "bytes": 774498
   },
   "pres@1920": {
    "file": "QA/screenshots/art-executive-optin/pres@1920.png",
-   "sha256": "847093b44403dac28babafc31290d7daa5e2bcf25a6577c1c402453f90134685",
-   "bytes": 442103
+   "sha256": "eb0ffbffc5a177939b75eb1a5b9e2a6b94a5b843f0df2549c17e1899572ed463",
+   "bytes": 476728
   },
   "production-gov@1440": {
    "file": "QA/screenshots/art-executive-optin/production-gov@1440.png",
-   "sha256": "77654fc483468dfef6ec840e8202942970b0663b6e0a89b9239e7d30f899f1d9",
-   "bytes": 516774
+   "sha256": "86fca07fab50f139ce5cb333e65d41c4035dbe3e9a5c52cb58f0cd2f5fde44e5",
+   "bytes": 541123
   },
   "gov@1440": {
    "file": "QA/screenshots/art-executive-optin/gov@1440.png",
-   "sha256": "0c700e1e50564c1fd24402ba33d1fc76b009122a15dffcd8ff4c093aeb917050",
-   "bytes": 339854
+   "sha256": "3276a4db519ceee109fd040cb88eb7ee8c14abe993cb031a81ef65f7eb5f962d",
+   "bytes": 362140
   },
   "production-gov@1920": {
    "file": "QA/screenshots/art-executive-optin/production-gov@1920.png",
-   "sha256": "875740f8b7386ec7022e8bdc1054d0a3ed7f111921be28fc0192c3f5b451bdc2",
-   "bytes": 649477
+   "sha256": "6e0e8a15efcbe47321dd85ee133aefcf0759bff34600bf2617250c2901a73622",
+   "bytes": 692021
   },
   "gov@1920": {
    "file": "QA/screenshots/art-executive-optin/gov@1920.png",
-   "sha256": "b1d803e301a67447db35629c366a353fc9c2381f205222f67bf78eb3670f26c8",
-   "bytes": 436123
+   "sha256": "57b79d03be5d9e328dc2bf70c3a17ab76308c5f921021e7d595ad3136da8cfbf",
+   "bytes": 465657
   },
   "gov@1920-signature": {
    "file": "QA/screenshots/art-executive-optin/gov@1920-signature.png",
-   "sha256": "943e533344be38de642bad953e943414bd9a552f96431dc03dcf13eb640e93ed",
-   "bytes": 276807
+   "sha256": "d7d006c501e494e3f95449ec1715e42e979fd4a6fcdea948a3da08ea6396838b",
+   "bytes": 324408
   },
   "production-obs@1440": {
    "file": "QA/screenshots/art-executive-optin/production-obs@1440.png",
-   "sha256": "f6498247a0b7847493bd5dbacf01f4bdebbe0c2addc324e6334951c24010f004",
-   "bytes": 544442
+   "sha256": "d7edbe08819d78d58cf1dc9674d0a913337b574aef7669b80d9797dd92d5b251",
+   "bytes": 585949
   },
   "obs@1440": {
    "file": "QA/screenshots/art-executive-optin/obs@1440.png",
-   "sha256": "5ae6dbd1f7899f7fd60886f67ffe22bfd42965a1c1478bfcfab7b320a2d66d35",
-   "bytes": 240695
+   "sha256": "e435cb3416c476c9e527098f05f15e4cbfa67e9b4c6a969355fa7046d6f47d79",
+   "bytes": 262683
   },
   "production-obs@1920": {
    "file": "QA/screenshots/art-executive-optin/production-obs@1920.png",
-   "sha256": "be259499ffcfa97561705a23f272958cc55335f7e55f414e327bb712579d3d5a",
-   "bytes": 668882
+   "sha256": "9bd758396702948742490fc69cf9e89ed56f32095a31129e45a215f7e1e1a0e0",
+   "bytes": 720898
   },
   "obs@1920": {
    "file": "QA/screenshots/art-executive-optin/obs@1920.png",
-   "sha256": "5f773417fbf1a3c9d5a6a06f44496e4f2f7f52fae289ca7b20d8d6df1125f30d",
-   "bytes": 246304
+   "sha256": "dab2c990b50b5255873e37a8c76a10d79afcab1e3b979ddafe5a351191c5f002",
+   "bytes": 268297
   }
  },
  "errors": [],
