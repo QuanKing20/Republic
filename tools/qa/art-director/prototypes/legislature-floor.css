@@ -218,6 +218,18 @@
 .lgs-M1 .bc button:not(.lg-btn):hover { border-color: var(--lg-brass); }
 .lgs-M1 .bc details summary { color: var(--lg-brass); cursor: pointer; }
 
+/* ---- 1440 with a large chamber: the room itself must stand in the first screen.
+   The card drops the inner caption (the planbar and the arc already state the count and the chamber) and the
+   arithmetic takes one row, so a 435-seat plan is not pushed below the fold by labels that repeat it. */
+@media (max-width: 1500px) {
+  .lgs-M1 .lg1-plan .chamber-plan-title { display: none; }
+  .lgs-M1 .lg1-plan .lg1-planhead { padding: 4px 12px 0; }
+  .lgs-M1 .lg1-plan .chamber-plan { margin-top: 2px; }
+  .lgs-M1 .lg1-plan .chamber-plan svg { display: block; max-width: 552px; margin: 0 auto; }
+  .lgs-M1 .lg1-recordrow { padding-top: 10px; padding-bottom: 8px; }
+  .lgs-M1 .lg1-desk { padding-top: 12px; }
+}
+
 @media (max-width: 1320px) {
   .lg1-desk { grid-template-columns: 1fr; }
   .lg1-low { grid-template-columns: 1fr; }
