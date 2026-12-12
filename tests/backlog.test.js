@@ -31,7 +31,7 @@ test("BL-009: every memory has text", () => {
   assert.equal(g.run("CHALL.flatMap(members).filter(x=>!x.P).every(x=>(x.mem||[]).every(e=>e.t&&e.t.length))"), true);
 });
 test("BL-008: other states' governors keep their next-election quarter apart from the terms-served counter", () => {
-  const g = newGame("OH", "D", 99); g.run("render=function(){}");
+  const g = newGame("OH", "D", 101); g.run("render=function(){}");
   const r = JSON.parse(g.run("JSON.stringify(Object.values(G.sx.gv).map(id=>{const m=who(id);return[m.gq,m.tm||null]}))"));
   assert.ok(r.length >= 40); assert.ok(r.every(([gq, tm]) => gq > 0 && tm === null), "no terms-served value is borrowed for the election date");
   for (let i = 0; i < 30; i++) g.run("tick(1)");

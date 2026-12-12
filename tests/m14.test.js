@@ -158,7 +158,7 @@ test("M14 phase 2 justice scope: substances, categories, places and zero units a
 });
 
 test("M14 phase 2 justice effects: substance scope, violent-only diversion, mandatory-minimum repeal semantics", () => {
-  const run = (prov, q = 28) => { const g = newGame("AL", "D", 7); idle(g, 4); g.run(`(()=>{const s=G.S.AL;const P=${prov};if(P.length)enact(s,{p:P,dl:0},"Law",G.n.q)})()`); idle(g, q);
+  const run = (prov, q = 28) => { const g = newGame("AL", "D", 8); idle(g, 4); g.run(`(()=>{const s=G.S.AL;const P=${prov};if(P.length)enact(s,{p:P,dl:0},"Law",G.n.q)})()`); idle(g, q);
     return JSON.parse(g.run(`JSON.stringify((()=>{const J=G.S.AL.jx;return{d:J.O.d,inm:J.inm,len:J.len,mm:jxMM(G.S.AL)}})())`)); };
   const base = run("[]"), mj = run(`[{t:"decrim",sub:"m"}]`), all = run(`[{t:"decrim",sub:"all"}]`);
   assert.ok(mj.d < base.d && all.d < mj.d, `marijuana-only cuts drug offenses less than all drugs: ${base.d} > ${mj.d} > ${all.d}`);

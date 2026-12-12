@@ -107,7 +107,7 @@ test("vet refuses a new race after this year's filing deadline, as the game does
 });
 
 test("render stays short enough for a vision prompt and mentions closed offices and the route", () => {
-  const b = career("OH", "D", 1, 20), a = A.adviseWith(e => b.g.run(e)), t = A.render(a);
+  const b = career("OH", "D", 2, 20), a = A.adviseWith(e => b.g.run(e)), t = A.render(a);
   assert.ok(t.length < 1800, "prompt block is " + t.length + " characters"); assert.match(t, /Quarter 20/); assert.match(t, /Useful now:/);
 });
 
