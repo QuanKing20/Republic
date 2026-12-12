@@ -899,15 +899,28 @@
     const ordered = d.decisions.map((it, i) => ({ it, i })).sort((a, b) => (a.it.due - b.it.due) || (a.i - b.i));
     const budget = d.mine ? (dark(budH()) || `<p class="xp-L2-note">No budget desk is open this quarter.</p>`)
       : `<p class="xp-L2-note">The budget belongs to the ${gov ? "Governor" : "President"} and the legislature.</p>`;
+    // Defined before the record row and the strip use it: a const read before its declaration is a dead desk.
+    const emKind = d.em ? String(d.em.k || "Emergency") : "";
     const noms = d.noms.length ? dark(nomH(l)) : `<p class="xp-L2-note">${d.acting ? "A vacancy is waiting for a name; the desk shows nominees once one is put forward." : "Every department has a confirmed head."}</p>`;
     const jumps = ordered.length
       ? `<ol class="xp-L2-jumps">${ordered.map((row, k) => `<li><a href="#xp-L2-matter-${row.it.id}" class="xp-L2-jump" title="${esc(row.it.t)}" aria-label="Decision ${k + 1} of ${ordered.length}: ${esc(row.it.t)} — due ${esc(l2DueShort(row.it))}"><span>${l2Pad(k + 1)}</span><b>${esc(row.it.t)}</b><small>${esc(l2DueShort(row.it))}</small></a></li>`).join("")}</ol>`
       : `<p class="xp-L2-note">The desk is clear.</p>`;
     const rec = (label, n, what) => `<div class="xp-L2-rec"><dt>${esc(label)}</dt><dd><b>${n}</b><small>${esc(what)}</small></dd></div>`;
-    const facts = rec("Bills for signature", d.bills.length, d.bills.length ? d.bills[0].t : "Nothing from the chamber") +
+    const facts = (d.em ? rec("Emergency powers", esc(emKind), "in force until " + qlab(d.em.q1)) : "") +
+      rec("Bills for signature", d.bills.length, d.bills.length ? d.bills[0].t : "Nothing from the chamber") +
       rec("Nominations waiting", d.noms.length, d.noms.length ? AGT[l][d.noms[0].ag] : "No vacancy awaiting a name") +
       rec("Before the court", d.docket.length, d.docket.length ? d.docket[0].nm : "No case pending");
-    const em = d.em ? `<div class="xp-L2-panel xp-L2-emergency"><header class="xp-L2-phead"><div><small class="xp-L2-overline">Emergency powers</small><h3>${esc(d.em.k)}</h3></div><span class="xp-L2-stamp">In force</span></header><p class="xp-L2-note">Emergency powers run until ${esc(qlab(d.em.q1))}. Orders issued under them end with the emergency unless the legislature extends it.</p></div>` : "";
+    // Emergency powers change which orders the desk may issue and expire with the declaration, so they are stated
+    // where the reader arrives, not after section 08: a strip under the masthead, the declaration itself as the
+    // first block of the desk, and a row in the record. (Independent review F-1: it was at y≈2,700 of a 2,825px
+    // board and named nowhere at the top.)
+    // One block, not a banner and a panel saying the same sentence: the strip names the powers, the emergency, the
+    // quarter it runs to and what that changes about the pen, and it is the anchor the record and the review point
+    // at. It sits above the desk, so an emergency is the first thing read and costs no separate section.
+    const emBanner = d.em ? `<div class="xp-L2-emerg" id="xp-L2-emergency" role="status" aria-label="Emergency powers in force">
+              <span class="xp-L2-emerg-tag">Emergency powers</span>
+              <div class="xp-L2-emerg-t"><b>${esc(emKind)} emergency</b><span>In force until ${esc(qlab(d.em.q1))} · orders issued under it end with the emergency unless the legislature extends it</span></div>
+              <a href="#xp-L2-orders">The orders it governs</a></div>` : "";
     // The rail's section list and the sections themselves are one array, so a section can never be in the document
     // and missing from its index.
     const secs = [
@@ -941,6 +954,7 @@
               </dl>
             </div>
           </header>
+          ${emBanner}
           <div class="xp-L2-body">
             <main class="xp-L2-desk">
               <section class="xp-L2-block xp-L2-open">
@@ -948,7 +962,6 @@
                 ${l2Memos(d)}
               </section>
               ${secs.map(s => `<section class="xp-L2-block" id="${s.id}">${l2SecHead(s.no, s.t, s.c)}${s.body}</section>`).join("")}
-              <div class="xp-L2-instruments">${em}</div>
             </main>
             <aside class="xp-L2-rail" aria-label="Standing context">
               <nav class="xp-L2-jumpwrap" aria-label="Decisions on the desk"><h3 class="xp-L2-rubric">The queue <small>${ordered.length}</small></h3>${jumps}</nav>

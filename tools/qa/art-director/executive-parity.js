@@ -1,17 +1,17 @@
 "use strict";
-// EXECUTIVE-COMBINED-POLISH — measurement runner.
+// EXECUTIVE-INDEPENDENT-REVIEW-CORRECTIONS — measurement runner.
 //
-//   node tools/qa/art-director/executive-parity.js                 # the revision being polished
-//   EX_BASELINE=1 node tools/qa/art-director/executive-parity.js   # the candidate it is polished from
+//   node tools/qa/art-director/executive-parity.js                 # the revision being reviewed
+//   EX_TREE=<worktree> EX_BASELINE=1 node tools/qa/art-director/executive-parity.js
 //
-// One instrument for both sides of the comparison. It boots the same three careers the accepted preview evidence
-// uses (President, Governor, out of office), turns the preview on through its real setting, and measures the page
-// as a reader meets it: where the first decision's options sit relative to the fold, how many matters are visible
-// without scrolling, how tall the column is, whether any heading repeats another, what measure the document is
-// set to, and whether the painted surfaces leave any text under AA. It does not judge the design — that is
-// `executive-polish.js` — and it does not assert anything.
+// One instrument for both sides of the comparison, corrected after independent review: the usable height of the
+// column is measured against the dock (`.cmd`) and the sticky ribbon (`.top`), not from the scroller's own top.
+// The earlier version compared rectangles anchored 94px below the scroller top against `main.clientHeight`, so it
+// counted the ribbon as room and overstated every "in the fold" figure by 94px. Every visibility figure here — the
+// first option, an option row, a matter's title, the emergency banner — is now measured inside the area a player can
+// actually see, at 1280x720, 1440x900, 1920x1080 and 2560x1440.
 //
-// The run is written to QA/screenshots/art-executive-polish/: `evidence.json` for the polished revision,
+// The run is written to QA/screenshots/art-executive-polish/: `evidence.json` for this revision,
 // `evidence-before.json` for the baseline, and the captures beside them (prefixed `before-` for the baseline).
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execSync } = require("child_process");
 const { chromium } = require("playwright");
@@ -19,7 +19,7 @@ const { a11y } = require("./probe");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
 // The baseline is measured in a worktree at the candidate revision while its evidence and captures are written
-// beside the polished run, so the comparison never has to copy files between trees.
+// beside this run, so the comparison never has to copy files between trees.
 const TREE = process.env.EX_TREE ? path.resolve(process.env.EX_TREE) : ROOT;
 const OUT = path.resolve(ROOT, "QA/screenshots/art-executive-polish");
 const BASELINE = process.env.EX_BASELINE === "1";
@@ -42,9 +42,14 @@ const SOURCE = {
   acceptedStyles: "tools/qa/art-director/prototypes/executive-l2.css",
 };
 
+const VIEWPORTS = [[1280, 720], [1440, 900], [1920, 1080], [2560, 1440]];
+const WIDTHS = VIEWPORTS.map(v => v[0]);
+const ROLES = ["pres", "gov", "obs", "em"];
+
 // The fixture is the accepted integration runner's, re-read here: one career per role, on one seed, with the pen
-// exercised so the signature documents are a real spread rather than an empty state.
-const BOOT = ({ role, quarters }) => {
+// exercised so the signature documents are a real spread. `em` is the same President with emergency powers in
+// force, which is a real model state (G.ex.em) and changes what orders may be issued.
+const BOOT = ({ role, quarters, emergency }) => {
   newGame({ st: "OH", pt: "D", sd: 21, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, app: lkRand(21, 2), bg: "teacher", pri: ["edu", "hlt"], start: "office" });
   G.intro = 0; G.plat = ["edu", "hlt"]; G.inbox = []; G.en = null;
   if (role === "pres") { G.off = 2; syncSeat(); setExec("pres", G.me); }
@@ -60,61 +65,81 @@ const BOOT = ({ role, quarters }) => {
     if (!G.bills.some(b => b.st === "exec") && G.bills[0]) { G.bills[0].st = "exec"; G.bills[0].lvl = lvl; G.bills[0].fin = G.bills[0].p; G.bills[0].wait = 1; }
     if (typeof bOpen === "function" && !(G.ex.bud && G.ex.bud.st !== "done")) { try { bOpen(); bTally(); } catch (e) {} }
   }
+  if (emergency) G.ex.em[role === "pres" ? "F" : "S"] = { q0: G.n.q, q1: G.n.q + 4, k: "Flood" };
   G.cap = 4;
   tab = "Executive";
   EXVIEW.set(1);
   render();
-  // Every measurement is taken from the top of the column: a career booted after a scrolled capture must not
-  // inherit that scroll, or "how far down the page" would measure the previous role's position.
+  // The preview restores the column's scroll after its mount; a fresh career in this runner must start at the top.
   const col = document.querySelector(".shell > .main");
   if (col) col.scrollTop = 0;
-  return { role, q: G.n.q, decisions: openI().filter(i => i.k === "exec").length, bills: G.bills.filter(b => b.st === "exec").length };
+  return { role, emergency: !!emergency, q: G.n.q, decisions: openI().filter(i => i.k === "exec").length, bills: G.bills.filter(b => b.st === "exec").length, em: !!(typeof emOn === "function" && emOn(role === "gov" ? "S" : "F")) };
 };
 
-/** The page as a reader meets it, in one reading. Every number here is a rectangle or a model count. */
+/** The page as a player meets it, in one reading. "Visible" means above the dock, inside the ribbon. */
 function read() {
   const view = document.querySelector("main.view");
   const main = document.querySelector(".shell > .main");
   if (!view) return { noView: true, board: false, observer: false };
-  const y = main ? main.scrollTop : 0, vy = view.getBoundingClientRect().top;
-  const abs = el => Math.round(el.getBoundingClientRect().top - vy + y);
-  const fold = main ? main.clientHeight : 0;
+  const y = main ? main.scrollTop : 0;
+  const mainRect = main.getBoundingClientRect(), viewRect = view.getBoundingClientRect();
+  const dock = document.querySelector(".cmd");
+  const dockTop = dock ? dock.getBoundingClientRect().top : mainRect.bottom;
+  const ribbon = Math.round(viewRect.top - mainRect.top);
+  // Usable height in the same coordinates as `abs`: the scroller, minus the ribbon above and the dock below. The
+  // shell caps its own height on very large windows, so the scroller — not the window — is the ceiling here.
+  const mainHeight = Math.round(main.clientHeight);
+  // The dock's own edge is the honest ceiling: the shell scales itself on very large windows, and clientHeight is
+  // reported in unscaled CSS pixels while every rectangle here is in the page's own (scaled) pixels. Mixing them
+  // understated the fold by 336px at 2560x1440. clientHeight is only the fallback when no dock is drawn.
+  const fold = Math.round((dock ? dockTop - mainRect.top : mainHeight) - ribbon);
+  const abs = el => Math.round(el.getBoundingClientRect().top - viewRect.top + y);
   const board = view.querySelector(".xp-L2-board");
   const memos = [...view.querySelectorAll(".xp-L2-memo")];
   const opts = [...view.querySelectorAll(".xp-L2-opt")];
+  const optionRects = opts.map(o => ({ top: abs(o), h: Math.round(o.getBoundingClientRect().height) }));
+  const visibleOptions = optionRects.filter(r => r.top >= 0 && r.top + r.h <= fold);
+  const rows = new Set(visibleOptions.map(r => r.top));
   const copies = [...view.querySelectorAll(".xp-L2-copy")];
   const copy = copies[0], cs = copy ? getComputedStyle(copy) : null;
-  // Section names exist in both revisions under different wrappers; the name is what the reader sees.
   const heads = [...view.querySelectorAll(".xp-L2-shead h3, .xp-L2-phead h3, .xp-LO-block h3")].map(h => h.textContent.trim().replace(/\s+/g, " "));
   const labels = [...view.querySelectorAll(".xp-L2-overline")].map(e => e.textContent.trim());
-  // The accepted page printed a kicker above every section, and "The pen" above two different instruments. The
-  // label's own words are what repeated, so that is what is compared — a number is not a repeated heading.
   const labelWords = labels.map(l => l.replace(/^\d+\s*·\s*/, "").trim().toLowerCase()).filter(w => w && !/^\d+$/.test(w));
-  const choiceBottoms = [...view.querySelectorAll(".xp-L2-choice")].map(c => abs(c) + Math.round(c.getBoundingClientRect().height));
   const band = view.querySelector(".xp-L2-band, .xp-LO-band");
   const model = typeof openI === "function" ? openI().filter(i => i.k === "exec") : [];
   const firstTitle = memos[0] ? memos[0].querySelector(".xp-L2-mhead h3") : null;
+  const emBanner = view.querySelector(".xp-L2-emerg");
+  const emPanel = view.querySelector("#xp-L2-emergency");
+  const lastSection = [...view.querySelectorAll(".xp-L2-block[id]")].pop();
   return {
     board: !!board, observer: !!view.querySelector(".xp-LO"),
+    viewport: { w: window.innerWidth, h: window.innerHeight },
+    dockTop: Math.round(dockTop), ribbon, fold, mainHeight, mainTop: Math.round(mainRect.top),
     boardWidth: board ? Math.round(board.getBoundingClientRect().width) : 0,
     bandHeight: band ? Math.round(band.getBoundingClientRect().height) : 0,
     bandImage: !!(band && band.querySelector("img")),
     pagePaint: getComputedStyle(document.body).backgroundImage !== "none",
-    fold,
     scrollHeight: main ? main.scrollHeight : 0,
     contentHeight: view.scrollHeight,
     memoCount: memos.length,
     optionCount: opts.length,
     modelDecisions: model.length,
     modelOptions: model.reduce((s, i) => s + (i.opts || []).length, 0),
-    firstOptionY: opts[0] ? abs(opts[0]) : null,
-    firstOptionInFold: opts[0] ? abs(opts[0]) + Math.round(opts[0].getBoundingClientRect().height) <= fold : false,
+    firstOptionY: optionRects[0] ? optionRects[0].top : null,
+    firstOptionInFold: optionRects[0] ? optionRects[0].top + optionRects[0].h <= fold : false,
+    optionButtonsVisible: visibleOptions.length,
+    containedOptions: (() => {
+      const desk = view.querySelector(".xp-L2-desk");
+      if (!desk) return 0;
+      const d = desk.getBoundingClientRect();
+      return opts.filter(o => { const r = o.getBoundingClientRect(); return r.left >= d.left - 1 && r.right <= d.right + 1; }).length;
+    })(),
+    optionRowsVisible: rows.size,
+    partlyUnderDock: optionRects.filter(r => r.top < fold && r.top + r.h > fold).length,
     firstMemoBottom: memos[0] ? abs(memos[0]) + Math.round(memos[0].getBoundingClientRect().height) : null,
     firstMemoInFold: memos[0] ? abs(memos[0]) + Math.round(memos[0].getBoundingClientRect().height) <= fold : false,
-    firstTitleInFold: !!firstTitle && abs(firstTitle) < fold,
-    visibleMemoTitles: memos.filter(m => { const t = m.querySelector(".xp-L2-mhead h3"); return t && abs(t) < fold; }).length,
-    // The question the owner asked: are the decisions' options immediately accessible, or is the page a preamble?
-    optionsInFold: choiceBottoms.filter(b => b <= fold).length,
+    firstTitleInFold: !!firstTitle && abs(firstTitle) + Math.round(firstTitle.getBoundingClientRect().height) <= fold,
+    visibleMemoTitles: memos.filter(m => { const t = m.querySelector(".xp-L2-mhead h3"); return t && abs(t) + Math.round(t.getBoundingClientRect().height) <= fold; }).length,
     sectionHeads: heads,
     sectionLabels: labels,
     duplicateSectionNames: heads.filter((h, i) => heads.indexOf(h) !== i),
@@ -122,8 +147,10 @@ function read() {
     duplicateKickerWords: labelWords.filter((w, i) => labelWords.indexOf(w) !== i),
     labelChars: labelWords.join("").length,
     headingCount: view.querySelectorAll("h2,h3").length,
-    measureChars: copy ? Math.round(copy.getBoundingClientRect().width / (parseFloat(cs.fontSize) * 0.46)) : 0,
-    measurePx: copy ? Math.round(copy.getBoundingClientRect().width) : 0,
+    // Layout pixels, not screen pixels: the shell scales itself on very large windows, so a scaled rectangle against
+    // an unscaled font size would report a 45em document as 99 characters wide.
+    measureChars: copy ? Math.round(copy.offsetWidth / (parseFloat(cs.fontSize) * 0.46)) : 0,
+    measurePx: copy ? Math.round(copy.offsetWidth) : 0,
     measureFont: copy ? parseFloat(cs.fontSize) : 0,
     queueEntries: view.querySelectorAll(".xp-L2-jumpwrap .xp-L2-jump").length,
     sectionLinks: [...view.querySelectorAll(".xp-L2-desklinks span")].map(s => s.textContent.trim()),
@@ -133,6 +160,15 @@ function read() {
       const rail = view.querySelector(".xp-L2-rail"), desk = view.querySelector(".xp-L2-desk");
       return !!(rail && desk) && rail.getBoundingClientRect().left > desk.getBoundingClientRect().left + 40;
     })(),
+    // An emergency changes the orders a head of government may issue: it has to be readable at the top.
+    emBannerTop: emBanner ? abs(emBanner) : null,
+    emBannerInFold: emBanner ? abs(emBanner) + Math.round(emBanner.getBoundingClientRect().height) <= fold : false,
+    emBannerText: emBanner ? emBanner.textContent.replace(/\s+/g, " ").trim().slice(0, 180) : "",
+    emPanelTop: emPanel ? abs(emPanel) : null,
+    emPanelInFold: emPanel ? abs(emPanel) <= fold : false,
+    emPanelBeforeDecisions: !!(emPanel && document.querySelector(".xp-L2-open") && emPanel.getBoundingClientRect().top < document.querySelector(".xp-L2-open").getBoundingClientRect().top),
+    emPanelAfterLastSection: !!(emPanel && lastSection && emPanel.getBoundingClientRect().top > lastSection.getBoundingClientRect().top),
+    recordText: ((view.querySelector(".xp-L2-record") || {}).textContent || "").replace(/\s+/g, " ").trim().slice(0, 200),
     kicker: (view.querySelector(".xp-L2-plate-t small") || {}).textContent || "",
     role: ((view.querySelector(".xp") || {}).className || ""),
     text: (view.textContent || "").replace(/\s+/g, " ").slice(0, 200),
@@ -160,26 +196,24 @@ function read() {
     await page.screenshot({ path: f });
     return { file: rel(f), sha256: sha(fs.readFileSync(f)), bytes: fs.statSync(f).size };
   };
+  const top = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => {
+    const c = document.querySelector(".shell > .main"); if (c) c.scrollTop = 0; r();
+  }))));
 
   const roles = {}, shots = {}, fixtures = {};
-  for (const role of ["pres", "gov", "obs"]) {
+  for (const role of ROLES) {
     roles[role] = {};
-    for (const w of [1440, 1920]) {
-      stage(role + " @" + w);
-      await page.setViewportSize({ width: w, height: w === 1440 ? 900 : 1080 });
-      fixtures[role] = await page.evaluate(BOOT, { role, quarters: 4 });
+    for (const [w, h] of VIEWPORTS) {
+      stage(role + " @" + w + "x" + h);
+      await page.setViewportSize({ width: w, height: h });
+      const boot = role === "em" ? { role: "pres", quarters: 4, emergency: true } : { role, quarters: 4 };
+      fixtures[role] = await page.evaluate(BOOT, boot);
       await settle();
-      // The preview restores the column's scroll after its mount (a real behaviour: a click on a control must not
-      // throw the reader to the top). A fresh career in this runner must start at the top, so the reset happens
-      // after that frame has run, not before it.
-      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => {
-        const c = document.querySelector(".shell > .main"); if (c) c.scrollTop = 0; r();
-      }))));
+      await top();
       const m = await page.evaluate(read), a = await page.evaluate(a11y);
       shots[role + "@" + w] = await shot(role + "@" + w);
       roles[role][w] = { ...m, lowContrast: a.lowContrastTotal, lowSample: a.lowContrast.slice(0, 3), unnamed: a.unnamed, missingHandlers: a.missingHandlers, controls: a.controls, overflowX: a.overflowX };
       if (role !== "obs" && w === 1440) {
-        // One tall capture of the same column: the whole document as it is composed, not three screens of it.
         const tall = await page.evaluate(() => { const m = document.querySelector(".shell > .main"); m.scrollTop = 0; return Math.min(3400, Math.ceil(m.scrollHeight + document.querySelector(".top").getBoundingClientRect().height + 90)); });
         await page.setViewportSize({ width: 1440, height: tall });
         await settle();
@@ -199,12 +233,13 @@ function read() {
   for (const [name, f] of Object.entries(SOURCE)) if (!fs.existsSync(path.join(TREE, f))) throw new Error("source missing: " + f);
   const source = Object.fromEntries(Object.entries(SOURCE).map(([k, f]) => [k, { file: f, gitBlob: blob(path.join(TREE, f)) }]));
   const evidence = {
-    schema: "republic.art.executive-polish/1",
+    schema: "republic.art.executive-polish/2",
     at: new Date().toISOString(),
     screen: "Executive (preview desk)",
     role: BASELINE ? "baseline" : "polished",
     base,
     tree: TREE === ROOT ? "this checkout" : rel(TREE),
+    viewports: VIEWPORTS,
     fixtures,
     source,
     roles,
@@ -212,14 +247,10 @@ function read() {
     errors: errors.slice(0, 10),
   };
   fs.writeFileSync(EVIDENCE, JSON.stringify(evidence, null, 1) + "\n");
+  const pick = m => ({ fold: m.fold, dock: m.dockTop, ribbon: m.ribbon, firstOptionY: m.firstOptionY, inFold: m.firstOptionInFold, rows: m.optionRowsVisible, buttons: m.optionButtonsVisible, partly: m.partlyUnderDock, titles: m.visibleMemoTitles, height: m.scrollHeight, emBanner: m.emBannerTop, emPanel: m.emPanelTop, emInFold: m.emPanelInFold, chars: m.measureChars, overflow: m.overflowX, low: m.lowContrast });
   console.log(JSON.stringify({
-    role: evidence.role, base,
-    rows: Object.fromEntries(Object.entries(roles).map(([r, v]) => [r, Object.fromEntries(Object.entries(v).map(([w, m]) => [w, {
-      fold: m.fold, firstOptionY: m.firstOptionY, inFold: m.firstOptionInFold, titlesVisible: m.visibleMemoTitles,
-      height: m.scrollHeight, heads: m.sectionHeads.length, dupHead: m.duplicateSectionNames.length,
-      dupLabel: m.duplicateLabels.length, chars: m.measureChars, board: m.boardWidth, band: m.bandHeight,
-      overflow: m.overflowX, low: m.lowContrast, unnamed: m.unnamed, badHandlers: m.missingHandlers,
-    }]))])),
+    role: evidence.role, base, viewports: VIEWPORTS,
+    rows: Object.fromEntries(Object.entries(roles).map(([r, v]) => [r, Object.fromEntries(Object.entries(v).map(([w, m]) => [w, pick(m)]))])),
     shots: Object.keys(shots).length,
     errors: errors.slice(0, 5),
   }, null, 1));

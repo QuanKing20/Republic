@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin/1",
- "at": "2026-12-12T08:10:04.393Z",
+ "at": "2026-12-12T17:00:13.868Z",
  "screen": "Executive",
  "candidate": "L2 (accepted at 8cb41169) behind a player setting",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
+ "head": "ddc9e013b2881abca98b6ede6f606334fd4d3167",
  "setting": {
   "key": "ex2",
   "storage": "rpsSet",
@@ -18,11 +18,11 @@
  "source": {
   "desk": {
    "file": "src/exdesk.js",
-   "gitBlob": "e9f50cdb7f4b23a265516900988389d0955501f0"
+   "gitBlob": "34a9aac421c00a0912b8416484ead78800a81a49"
   },
   "styles": {
    "file": "src/exdesk.css",
-   "gitBlob": "f4fd11bd4e08559d57b1adfc8b009302240ce633"
+   "gitBlob": "ca0c41e28f0edf351953eb2ff7eeb5a7b6f0b818"
   },
   "adapter": {
    "file": "src/exview.js",
@@ -420,8 +420,8 @@
   },
   "pres@1440": {
    "file": "QA/screenshots/art-executive-optin/pres@1440.png",
-   "sha256": "7c3f27c1b4d9cbbbbc797c0038555dfddddf0d25bb3192a342b131fcb7ea070f",
-   "bytes": 392629
+   "sha256": "8e522b3241a0a21e8a6ae2ae28aeb42b0fded452d5413577caf382fc5625bc14",
+   "bytes": 392624
   },
   "production-pres@1920": {
    "file": "QA/screenshots/art-executive-optin/production-pres@1920.png",
@@ -430,8 +430,8 @@
   },
   "pres@1920": {
    "file": "QA/screenshots/art-executive-optin/pres@1920.png",
-   "sha256": "c26eb6c4bc13481648f431c5e6f961d628ca0639f2d3a435e2c52639465e5dfe",
-   "bytes": 473187
+   "sha256": "1054a83600b013daefd5f3e01c03b89b96adbf94294de861bec44d7e64922013",
+   "bytes": 472664
   },
   "production-gov@1440": {
    "file": "QA/screenshots/art-executive-optin/production-gov@1440.png",
@@ -440,8 +440,8 @@
   },
   "gov@1440": {
    "file": "QA/screenshots/art-executive-optin/gov@1440.png",
-   "sha256": "2e69b424138b2dedc144e19a278d5a690ca92cf0d188460cfd17a0cc6d88f595",
-   "bytes": 377487
+   "sha256": "9d2788a8c7f5dfe15429778cd097cb250a25aeb1432a8e2e516226e83ab53e1c",
+   "bytes": 377489
   },
   "production-gov@1920": {
    "file": "QA/screenshots/art-executive-optin/production-gov@1920.png",
@@ -450,13 +450,13 @@
   },
   "gov@1920": {
    "file": "QA/screenshots/art-executive-optin/gov@1920.png",
-   "sha256": "6bf88d90cbde5dffe112200ae06a0850c3585ed4c1416c66f05c7bc8ce7529cc",
-   "bytes": 465928
+   "sha256": "1fa435f04785370173c3ea2a4a75094f12b72dfa89f5e4860237b933211dd646",
+   "bytes": 465966
   },
   "gov@1920-signature": {
    "file": "QA/screenshots/art-executive-optin/gov@1920-signature.png",
-   "sha256": "81b4c8200d79ec49562ea1de93d1c6815a45c1f765b6b93197f7598f2987e6d2",
-   "bytes": 311942
+   "sha256": "e087b2c221c717a6696bc90c734a97adcdad1b7fd629925ffaf55c9aa6433914",
+   "bytes": 312098
   },
   "production-obs@1440": {
    "file": "QA/screenshots/art-executive-optin/production-obs@1440.png",

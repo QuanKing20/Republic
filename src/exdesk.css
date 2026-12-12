@@ -233,7 +233,19 @@ body[data-exp="L2"] .xp-L2 .xp-L2-small:focus-visible{outline:2px solid #e2c07a;
 .xp-L2-links{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .xp-L2-links .xp-L2-rubric{grid-column:1/-1}
 .xp-L2-foot{margin:16px 0 0;padding-top:9px;border-top:1px solid #3b3327;display:grid;gap:3px;font:700 8.5px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#a99c86}
-.xp-L2-emergency{border-left:3px solid #8a3f2c}
+.xp-L2-emergency{border-left:3px solid #8a3f2c;margin-bottom:18px;scroll-margin-top:8px}
+.xp-L2-emerg{scroll-margin-top:8px}
+/* Emergency powers are a state of the office, so they are stated where the reader arrives rather than after the
+   last section: a strip under the masthead, the declaration itself as the first block of the desk, and a row in
+   the record. The strip names the kind, the quarter it runs to and what it changes about the pen. */
+.xp-L2-emerg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:8px 26px;border-bottom:1px solid #5e2f24;background:linear-gradient(90deg,#2b1612,#1a0f0c 62%,#14100b);box-shadow:inset 0 1px #ffffff08}
+.xp-L2-emerg-tag{flex:none;padding:3px 7px;border:1px solid #c9a24e66;background:#8a3f2c;color:#f9ecdf;font:700 8.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.xp-L2-emerg-t{min-width:0}
+.xp-L2-emerg-t b{display:block;font:600 13.5px/1.3 var(--serif);color:#f6dcc9}
+.xp-L2-emerg-t span{display:block;margin-top:1px;font:400 11.5px/1.4 var(--sans);color:#d7b3a8;overflow-wrap:anywhere}
+body[data-exp="L2"] .xp-L2 .xp-L2-emerg a{font:600 11px/1.3 var(--sans);color:#e2c07a;text-decoration:none;border-bottom:1px solid #c9a24e66;padding-bottom:1px;white-space:nowrap}
+body[data-exp="L2"] .xp-L2 .xp-L2-emerg a:hover{color:#f7e3b4;border-bottom-color:#e2c07a}
+body[data-exp="L2"] .xp-L2 .xp-L2-emerg a:focus-visible{outline:2px solid #e2c07a;outline-offset:2px}
 .xp-L2.role-gov .xp-L2-instruments{gap:16px}
 
 /* ---------- the Governor: state letterhead and a two-column cabinet ---------- */
@@ -332,6 +344,30 @@ body[data-exp="LO"] .xp-LO .xp-LO-actions button:focus-visible{outline:2px solid
   .xp-L2-figures>div{padding:0 12px}
   .xp-L2-figures>div:first-child{padding-left:0}
   .xp-L2-plate-t{right:190px}
+}
+
+/* A 720px-tall window is a desktop the game supports, not a smaller desktop with room to spare: the plate, the
+   strip and the memorandum tighten so the first decision's own controls clear the dock. */
+@media(max-height:800px){
+  .xp-L2-band{height:72px}
+  .xp-L2-plate-t{bottom:11px}
+  .xp-L2-plate-t h2{font-size:23px;margin-top:4px}
+  .xp-L2-plate-t small{font-size:8.5px}
+  .xp-L2-plate-t span{font-size:10.5px;margin-top:2px}
+  .xp-L2-slots{bottom:11px;padding:4px 8px 3px}
+  .xp-L2-mast{padding:6px 22px 6px;gap:8px}
+  .xp-L2-figures dd{font-size:18px}
+  .xp-L2-desk{padding:9px 22px 20px}
+  .xp-L2-shead{padding-bottom:4px;margin-bottom:6px}
+  .xp-L2-memo{padding:9px 17px 11px}
+  .xp-L2-mhead h3{font-size:17.5px}
+  .xp-L2-copy{font-size:13.5px;line-height:1.48}
+  .xp-L2-why{font-size:11.5px;line-height:1.44}
+  .xp-L2-choice{margin-top:7px;padding-top:7px}
+  body[data-exp="L2"] .xp-L2 .xp-L2-opt{min-height:32px;padding:6px 11px}
+  .xp-L2-emerg{padding:5px 22px}
+  .xp-L2-emerg-t b{font-size:12.5px}
+  .xp-L2-emerg-t span{font-size:10.5px;line-height:1.35}
 }
 
 @media(max-width:1180px){

@@ -4,6 +4,25 @@ Owner-review record of interface changes. Every entry pairs captures of the **sa
 
 Base: `05aa01d` (staging visual pass). This batch: the SVG label, focus and workspace-coverage pass.
 
+## Dec 12 (correction) — the fold measured inside the dock, an emergency brought to the top, 1280×720 cleared
+
+Independent review of the first polish pass found the instrument 94px too generous and two visibility defects.
+Corrected and re-measured on the same fixture at 1280×720, 1440×900, 1920×1080 and 2560×1440; captures and exact
+blobs in `QA/screenshots/art-executive-polish/` (`before-*.png` on the candidate, `*.png` here).
+
+| | President 1280 | Governor 1280 | President 1440 | Governor 1440 | Governor 1920 |
+|---|---|---|---|---|---|
+| First option, candidate → corrected | 664 → **414** (below dock → **above it**) | 662 → **444** (below → **above**) | 644 → **472** | 642 → **478** | 685 → **419** |
+| Option rows fully above the dock | 0 → 1 | 0 → 1 | 1 → 1 | 1 → 1 | 4 → 2 |
+| Matters named above the dock | 1 → 2 | 1 → 2 | 1 → 2 | 1 → 2 | 2 → 3 |
+
+The first pass had reported "2 option rows in the fold at 1440"; against the dock it was one. What is real: the first
+option moved ~170–220px up, a second matter's title is readable, the column is 17–27% shorter, the Governor's first
+controls clear the dock at 1280×720, and an emergency in force is now a strip under the masthead instead of a panel
+after section 08. At 1920 the candidate's four visible Governor rows came from 151px-wide memo bodies; the corrected
+page shows two readable matters.
+
+---
 ## Dec 12 — the Executive preview desk, before and after, at both desktop widths
 
 The opt-in L2 desk on the combined candidate (`b52bbe90`) was measured with one harness and then rebuilt. Same

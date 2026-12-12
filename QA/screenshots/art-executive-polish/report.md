@@ -1,94 +1,106 @@
-# Executive desk (preview) — the combined-candidate polish
+# Executive desk (preview) — polish, and the corrections to our own evidence
 
-The L2 desk accepted on the combined candidate (`b52bbe90`) was readable but not yet a page a head of government
-would want open. This pass rebuilds its composition; it does not change the simulation, the opt-in, or the shipped
-Executive screen.
+Two passes on one branch. The first polished the accepted L2 desk; its evidence was then found to be **94px too
+generous** by an independent review, and two visibility defects were confirmed. This file records both passes and,
+in its second half, exactly what the first pass claimed that was not true.
 
 Runner: `node tools/qa/art-director/executive-parity.js` (baseline: `EX_TREE=.visual/base-exec EX_BASELINE=1`, on a
 worktree at `b52bbe90`) · Comparison: `node tools/qa/art-director/executive-polish.js` · Tests:
 `node --test tests/executive-polish.test.js`.
-Evidence: `evidence-before.json`, `evidence.json`, `polish.json`, `polish.md` in this folder. Captures: `before-*.png`
-and `*.png`, same fixture, same seed, same widths.
+Evidence: `evidence-before.json`, `evidence.json`, `polish.json`, `polish.md`. Captures: `before-*.png` and `*.png` —
+same fixture, same seed, four desktop sizes.
 
-## What was wrong, measured on the candidate
+## The instrument, corrected
 
-| Symptom | Candidate |
+"Above the fold" now means **fully inside the area a player can see**: the dock's top edge (`.cmd`) minus the sticky
+ribbon above the view (`.top`), in the same coordinates as every rectangle measured. The first pass compared
+rectangles anchored 94px below the scroller's top against `main.clientHeight`, i.e. it counted the ribbon as room.
+It also divided a *scaled* rectangle by an *unscaled* font size at 2560×1440, where the shell enlarges itself; the
+measure now uses layout pixels and the fold uses the dock's edge.
+
+| Instrument | 1280×720 | 1440×900 | 1920×1080 | 2560×1440 |
+|---|---|---|---|---|
+| Usable fold | 558 | 735 | 915 | 1221 |
+| Ribbon above the view | 91 | 94 | 94 | 125 |
+| Dock top | 649 | 829 | 1009 | 1346 |
+
+## The three confirmed defects
+
+1. **An emergency in force was invisible until the bottom of the page.** With `G.ex.em` set, the candidate drew the
+   declaration after section 08 and named it nowhere at the top. Now: a **strip under the masthead** (kind, the
+   quarter it runs to, what it changes about the pen, and a link to the orders it governs), its `id` is the anchor
+   the record row points at, and the "On the record" list names it. It is the first thing read above the decisions.
+2. **Every "in the fold" figure was overstated by the ribbon.** Corrected in the runner and in every goal; the
+   claims below are re-measured, not restated.
+3. **At 1280×720 the Governor's first option row was half under the dock** (628–664 against a dock at 649). The
+   short-window composition (plate 72px, tighter strip and memorandum) now puts it fully clear, and the same holds
+   for all four sizes.
+
+## Measured, corrected instrument (candidate → this revision)
+
+| Role @ width | Fold | First option y | Fully visible | Option rows fully visible | Matters named above the dock | Column height | Measure |
+|---|---|---|---|---|---|---|---|
+| President 1280 | 558 | 664 → **414** (−37.7%) | **no → yes** | 0 → **1** | 1 → **2** | 5674 → **4687** (−17.4%) | 53 |
+| President 1440 | 735 | 644 → **472** (−26.7%) | yes → yes | 1 → 1 | 1 → **2** | 5461 → **4399** (−19.4%) | 72 |
+| President 1920 | 915 | 557 → **413** (−25.9%) | yes → yes | 2 → 2 | 2 → **3** | 5308 → **4083** (−23.1%) | 74 |
+| President 2560 | 1221 | 746 → **553** (−25.9%) | yes → yes | 2 → 2 | 2 → **3** | 5368 → **4172** (−22.3%) | 74 |
+| Governor 1280 | 558 | 662 → **444** (−32.9%) | **no → yes** | 0 → **1** | 1 → **2** | 5854 → **4805** (−17.9%) | 52 |
+| Governor 1440 | 735 | 642 → **478** (−25.5%) | yes → yes | 1 → 1 | 1 → **2** | 5512 → **4427** (−19.7%) | 72 |
+| Governor 1920 | 915 | 685 → **419** (−38.8%) | yes → yes | 4 → 2 | 2 → **3** | 5569 → **4095** (−26.5%) | 74 |
+| Governor 2560 | 1221 | 917 → **561** (−38.8%) | yes → yes | 4 → 2 | 2 → **3** | 5634 → **4186** (−25.7%) | 74 |
+| Emergency 1280 | 558 | 664 → **457** | **no → yes** | 0 → **1** | 1 → 1 | 5820 → **4674** (−19.7%) | 53 |
+| Emergency 1440 | 735 | 644 → **524** | yes → yes | 1 → 1 | 1 → **2** | 5570 → **4415** (−20.7%) | 72 |
+| Emergency 1920 | 915 | 557 → **465** | yes → yes | 2 → 2 | 2 → **3** | 5417 → **4099** (−24.3%) | 74 |
+| Emergency 2560 | 1221 | 746 → **622** | yes → yes | 2 → 2 | 2 → **3** | 5477 → **4188** (−23.5%) | 74 |
+| Observer 1280/1440/1920/2560 | — | — | — | — | — | 893→1000, 895→1002, 1009→1009, 1010→1010 (its 84px band) | — |
+
+**343 of 343 comparison goals pass**, including: the first decision's controls fully clear of the dock in both
+offices at every size, one option row fully visible everywhere, two matters named above the dock from 1440, the 25%
+first-option goal, the 12% height goal, a document measure of 52–74 characters (a 1280px window cannot hold 60
+beside a 336px register), the two offices' documents at the same width, 0 repeated section names or labels, buttons =
+the model's options and every button inside the desk, 0 text below AA, 0 sideways overflow, 0 unnamed controls, 0
+missing handlers. All 16 view captures differ; capture volume +11.1%.
+
+One honest trade-off: at 1920 and 2560 the candidate packed **four** option rows for a Governor by squeezing his
+memo bodies to 151px (23 estimated characters); the corrected page fits **two** readable matters instead. The
+review's own table found 4 → 3 with a different instrument; either way it is fewer rows of legible document, and the
+comparison states it rather than hiding it.
+
+## What the first pass claimed that was not true
+
+| First-pass claim (evidence `7094d0a9`/`ddc9e013`) | Measured after correction |
 |---|---|
-| A 134px banner, a second title block that repeated the office line, then a section head before the first decision | first option **644px** down at 1440, **557px** at 1920 |
-| One option row above the fold at 1440 (both offices) | options in fold **1** (President), **1** (Governor) |
-| Two headings per section, and "The pen" printed over two different instruments | 7 kickers, `the pen` ×2 |
-| The Governor's memos went two-up above 1560 while the consequence panel kept its 232px column | memo body **151px** wide at 1920 — 23 estimated characters per line |
-| Two signature sheets stacked full width, each with a pool of blank paper under Sign/Veto | 1-up at 1920 |
-| The observer's dossier was a flat slate with no institution around it | no band, no room |
-| The page itself | 5,461–5,569px tall |
+| "2 option rows in the fold at 1440" for both offices | 1 row; the second memo's buttons straddled the dock |
+| "options above the fold 1 → 2" at 1440 | 1 → 1; the real gain is that the **first** option moved 172px up and a second matter's title is now readable |
+| First option "in fold" at 1440 | true, and it was true for the candidate too — that part was right |
+| Governor 1920 body 23 characters | true, and the fix is real; the *measure* of the fixed page was reported as 74 only after the scale fix |
 
-## What changed
-
-1. **One masthead instead of a banner and a second title block.** The painted room carries the paper's name, the
-   holder, the office and the date; a single ruled strip under it carries the office line and the five instruments.
-   The band went from 134px to 96px and the whole preamble from ~300px to ~190px, so the first decision's options
-   are on the first screen in both offices and at both widths.
-2. **A section head is a number on the rule, then the section's own name** (and its count on the right). The kicker
-   above every title is gone — seven lines, and with them the second "The pen". The rail's index is generated from
-   the same list as the sections, so it cannot skip one (it now reaches 07 · Your legislative program).
-3. **The Governor's paper is the same width as the President's** (1240px), and the memo's measure is a document's
-   measure (34em, 72–74 estimated characters). The two-column memo stack that squeezed a Governor's body to 151px
-   is gone; the Governor keeps a different paper instead — a state letterhead over the governor's room and a
-   two-column cabinet at wide screens.
-4. **The pen is a spread** at 1500px and above: two bills side by side, each with its consequences beneath it,
-   instead of two full-width sheets separated by blank paper.
-5. **The queue, the record and the cabinet** were tightened: queue entries keep their full names, cabinet rows are
-   two-up from 1300px with the department's measurements under its name (an unchanged budget is no longer printed as
-   "+0%" on every row), and the order desk's surge card no longer prints its title twice or spans a select across
-   the panel.
-6. **Atmosphere without new assets.** A lamp glow on the plate, a paper grain and a fold shadow on memoranda and
-   bills, brass rules on paper (including the shipped consequence panel's accent rule), a deeper mat and shadow, and
-   a painted room behind the observer's masthead with an "Observed" stamp.
-7. **Nothing invented.** No option, count, name or consequence was added or recommended: the desk renders the
-   model's own options (measured: buttons = model options), and the review added no "suggested decision".
-
-## Measured
-
-| Role @ width | First option y | Option rows in fold | Matters named in fold | Column height | Measure (est. chars) | Document width |
-|---|---|---|---|---|---|---|
-| President 1440 | 644 → **472** (−26.7%) | 1 → **2** | 2 → 2 | 5461 → **4421** (−19.0%) | 72 | 1162 → 1164 |
-| President 1920 | 557 → **413** (−25.9%) | 2 → 2 | 2 → **3** | 5308 → **4105** (−22.7%) | 74 | 1218 → 1220 |
-| Governor 1440 | 642 → **478** (−25.5%) | 1 → **2** | 2 → **3** | 5512 → **4449** (−19.3%) | 72 | 1162 → 1164 |
-| Governor 1920 | 685 → **419** (−38.8%) | 2 → **3** | 3 → **4** | 5569 → **4117** (−26.1%) | 74 | 1298 → 1220 |
-| Observer 1440 | — | — | — | 895 → 1002 (its new 84px band and the court panel) | — | — |
-| Observer 1920 | — | — | — | 1009 → 1009 (one screen) | — | — |
-
-108 of 108 comparison goals pass, including: every option row above the fold, the 25% first-option goal, the 12%
-height goal, the document measure between 55 and 85 characters, no repeated section name or label, no duplicate
-labels, the same number of decisions and options as the candidate, 0 text nodes below AA, 0 sideways overflow, 0
-unnamed controls, 0 missing handlers, and both offices' documents at the same width. All 6 view captures differ from
-the candidate's (capture volume +14.3%). `tests/executive-polish.test.js` (11 tests) reads these numbers and runs a
-negative control which must fail when the same evidence is compared with itself.
+The first pass also shipped an emergency panel at the bottom of the page, which the review found at y≈2,700 of a
+2,825px board. Nothing in this pass claims a visibility figure that the dock does not support.
 
 ## Verification on the polished files
 
-The preview's own gates were re-run on this revision, not carried over:
-
 - `node tools/qa/art-director/integration-optin.js` — rejects `[]`, errors `[]`: shipped screen by default, the switch
-  persists to `rpsSet` and mounts by real pointer, President/Governor/observer at both widths, desk acts through
-  `bSet`/`setAct`/`inboxAct`/queue link/Courts, focus and column scroll restored across a re-render, quarter advance,
-  office → out of office → office, save reloaded and re-saved byte-identically (1,233,490 characters), switch off
-  restores the shipped screen and clears `--exl2-top`.
-- `node tools/qa/art-director/optin-resilience.js` — rejects `[]`: 5/5 injected failures restored the shipped page,
-  27/27 matrix (seeds 21/7/55 × OH/TX/NE × three roles), contrast over painted plates 0 below AA, keyboard reaches
-  the desk controls, legislation signed and vetoed through the real path, saves 1,095,942 characters and a save after
-  a law enacted 1,173,885 characters round-tripping identically.
-- `node --test tests/executive-optin.test.js tests/executive-optin-resilience.test.js tests/executive-polish.test.js`
-  — 33/33.
+  persists to `rpsSet` and mounts by real pointer, President/Governor/observer at both original widths, the desk acts
+  through `bSet`/`setAct`/`inboxAct`/queue/Courts, focus and column scroll restored across a re-render, quarter
+  advance, office → out of office → office, save reloaded and re-saved byte-identically, switch off restores the
+  shipped screen and clears `--exl2-top`.
+- `node tools/qa/art-director/optin-resilience.js` — 5/5 injected failures restored the shipped page, 27/27 matrix
+  (seeds 21/7/55 × OH/TX/NE × three roles), 0 contrast failures over painted plates, keyboard reaches the desk,
+  signed and vetoed legislation through the real path, saves round-tripping identically.
+- `node --test tests/executive-polish.test.js` — 13/13, including a negative control that compares the polished
+  evidence with itself (must fail) and a doctored copy with the emergency block removed (must fail on the emergency
+  goals).
+- `node --test tests/executive-optin.test.js tests/executive-optin-resilience.test.js` — 22/22 on the regenerated
+  evidence.
 
 ## Remaining weaknesses
 
-1. The preview still draws the Executive tab only; the rest of the game is the shipped screens.
-2. One seed and one state per role in the comparison; the resilience runner supplies the seed/state matrix for the
-   interaction and contrast gates, not for these composition numbers.
-3. The estimate of characters per line is a rectangle divided by a font-size factor, not a count of glyphs; it is
-   used only to keep the measure in a document range.
-4. The observer's dossier shows the state administration only; a federal observer is still not separately designed.
-5. Contrast is measured from the rendered rectangles by the existing probe; the paper grain is a background gradient
-   under the same ink, so it does not change the sampled ink/plate pair.
-6. Independent acceptance of this polish is still Freebuff 2's; nothing is merged and the setting still defaults off.
+1. One seed and one state per role; the resilience runner supplies the seed/state matrix for the interaction and
+   contrast gates, not for these composition numbers.
+2. Characters per line is a layout-pixel rectangle divided by a font-size factor, not a glyph count; it is used only
+   to keep the measure in a document range.
+3. The observer dossier describes the state administration only; a federal observer is still not separately designed.
+4. The emergency fixture is a President with a declared flood at Q1; a Governor's emergency and an emergency that
+   lapses during the quarter are exercised by the resilience runner's legislation, not visually captured.
+5. Independent acceptance of this pass remains Freebuff 2's; the setting still defaults off and nothing is merged.

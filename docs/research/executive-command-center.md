@@ -96,7 +96,8 @@ What the comparison with the reference games had already established is what the
 
 - **Football Manager's rhythm.** The first screen answers "what needs me now": the masthead is one plate (name, holder,
   office, date, slots) and one ruled instrument strip, and the decisions' own options follow immediately. The page is
-  19–26% shorter, and two option rows are above the fold at 1440 in both offices.
+  19–26% shorter, the first option moves about 170px up, and a second matter is named above the dock at 1440 in both
+  offices (one option row fully clears it there; our first measurement said two and counted the ribbon as room).
 - **Suzerain's documents.** A memo is a document with a measure, not a panel: 34em, 72–74 estimated characters in both
   offices, and the Governor's paper is the President's width — a state letterhead, not a wider or narrower page.
 - **Victoria 3's layout discipline.** A section head is a number on the rule, the section's own name, and its count.
@@ -105,7 +106,27 @@ What the comparison with the reference games had already established is what the
 - **CK3's provenance.** Nothing new was added: buttons equal the model's options (measured), and the added surfaces
   (paper grain, lamp glow, brass rules, the observer's room) carry no new claims.
 
-Verification: 108/108 comparison goals, the preview's own integration and resilience gates re-run on the polished
-files (rejects `[]`), 33/33 tests, and a negative control that must fail. Record:
-`QA/screenshots/art-executive-polish/report.md`.
+Verification: 343/343 comparison goals on the corrected instrument described below, the preview's own integration
+and resilience gates re-run on the polished files (rejects `[]`), 35/35 executive tests, and two negative controls
+that must fail. Record: `QA/screenshots/art-executive-polish/report.md`.
 
+## Evidence instrument (corrected after independent review, Dec 12)
+
+- **What “above the fold” means here.** The top of the dock (`.cmd`) minus the sticky ribbon above the view
+  (`.top`), measured in the same coordinate system as every rectangle. The first pass anchored rectangles at the top
+  of `main.view` — 94px below the scroller’s top — but took the fold as `main.clientHeight` from the scroller’s
+  top, so it counted the ribbon as usable room. At 1440 that is 94 of 829px: enough to turn one fully visible option
+  row into two and a straddling row into a visible one. The comparison now re-derives the fold from the dock and the
+  ribbon and fails if the numbers disagree.
+- **Scale.** At 2560×1440 the shell enlarges its own layout; rectangles come back in scaled pixels while
+  `clientHeight` and computed `font-size` do not. The measure is therefore taken in layout pixels (`offsetWidth`), and
+  the column height from the dock’s edge, not from `clientHeight`. The first pass reported a 34em document as 99
+  characters wide at that size.
+- **What the instrument does not measure.** Characters per line is a rectangle divided by a font-size factor, not a
+  glyph count; “fully visible” is the element’s top and height against the dock, not every descendant. Both are
+  used only to hold a document-like measure and a readable first screen, and both are stated in the report.
+- **Authority visibility.** An emergency in force is a status strip under the masthead naming the kind, the quarter
+  it runs to and what changes about the pen, anchored at `#xp-L2-emergency`, with a row in the record. The
+  declaration’s expiry is the game’s own rule (orders under it end with the emergency unless a statute extends it),
+  a documented simplification of the National Emergencies Act’s title-by-title reporting; the strip repeats the model,
+  it does not add a procedure.

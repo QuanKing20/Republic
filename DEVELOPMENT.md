@@ -1,3 +1,36 @@
+## Dec 12 EXECUTIVE REVIEW CORRECTIONS: the fold is measured inside the dock (`freebuff/executive-combined-polish`)
+
+Claude's independent review of #196 (`ddc9e013`) confirmed three defects, and one of them was in our own evidence.
+
+**F-2, the instrument.** `executive-parity.js` anchored every rectangle at the top of `main.view` (94px below the
+scroller's top, where the sticky ribbon ends) but took the fold as `main.clientHeight` from the scroller's top. Every
+"in the fold" figure was therefore overstated by the ribbon: at 1440 the desk really had one option row above the
+dock, not two, and the second memo's buttons straddled it. The fold is now the dock's own edge minus the ribbon, in
+the same coordinates as the rectangles; the measure uses layout pixels (the shell scales itself at 2560×1440, which
+had reported a 34em document as 99 characters). A comparison invariant re-derives the fold from the dock and ribbon
+at every view, and `tests/executive-polish.test.js` fails if they disagree.
+
+**F-1, authority visibility.** An emergency in force (`G.ex.em`) was drawn after section 08 — y≈2,700 of a 2,825px
+board — and named nowhere at the top. It is now a strip directly under the masthead: the kind, the quarter it runs
+to, what it changes about the pen, a link to the orders it governs, its `id` as the anchor, and a row in "On the
+record". The separate declaration panel duplicated the same sentence and cost 100px, so it was merged into the strip.
+
+**F-3, 1280×720.** The Governor's first option row sat half under the dock (628–664 against a dock at 649). A
+`@media(max-height:800px)` composition (72px plate, tighter strip and memorandum) clears it at 1280 as well as at
+1440, 1920 and 2560.
+
+Re-measured with the corrected instrument at four desktop sizes, for President, Governor, observer and a President
+with an emergency in force: **343/343 goals**. First option 664→414 (President 1280) 644→472 (1440) 557→413 (1920)
+746→553 (2560); Governor 662→444, 642→478, 685→419, 917→561. First option fully above the dock in all eight office
+views, and the candidate's own 1280 views did not clear it. Matters named above the dock 1→2 at 1280/1440 and 2→3 at
+1920/2560. Column 17–27% shorter. Emergency strip above the dock at every size, the declaration before section 01.
+All 16 view captures changed. One trade-off is stated rather than hidden: the candidate packed four Governor option
+rows at 1920 by squeezing memo bodies to 151px; the corrected page fits two readable ones.
+
+Evidence, the corrected table and the list of what the first pass overstated: `QA/screenshots/art-executive-polish/report.md`.
+Preview gates re-run on these files (`integration-optin.js` rejects `[]`, `optin-resilience.js` rejects `[]`), 35/35
+executive tests. Not merged; the setting still defaults off.
+
 ## Dec 12 EXECUTIVE COMBINED POLISH: the desk reaches its first decision (`freebuff/executive-combined-polish`)
 
 The accepted L2 preview (`b52bbe90`, PR #192) was measured before it was changed, and the measurement is the brief:
