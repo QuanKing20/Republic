@@ -6,6 +6,7 @@
 const { chromium } = require("playwright");
 const path = require("path"), fs = require("fs");
 const { auditImages } = require("./gui/gui");
+const VIS = require("./visual/visibility");
 const ROOT = path.join(__dirname, "..", "..");
 const TAG = (process.argv.find(a => a.startsWith("--tag=")) || "--tag=before").split("=")[1];
 const ONLY = (process.argv.find(a => a.startsWith("--only=")) || "").split("=")[1] || "";
@@ -96,15 +97,18 @@ async function measure(p) {
       const r = e.getBoundingClientRect(), s = getComputedStyle(e);
       return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
     });
-    // Content below the fold is legitimate; only the initially focused control must not be obscured.
+    // The old signal looked only at the focused control; the loop below re-measures every control with the shared
+    // helper, so a button half under the dock is counted even when it is not focused.
     const active=document.activeElement, ar=active?.getBoundingClientRect();
-    const underBar=barTop!==null&&focusables.includes(active)&&ar.top<innerHeight&&ar.bottom>barTop+1?1:0;
+    const underBarActive=barTop!==null&&focusables.includes(active)&&ar.top<innerHeight&&ar.bottom>barTop+1?1:0;
     const overflowNodes=[...document.querySelectorAll("main.view *, .dossier-ribbon *")].map(e=>({e,r:e.getBoundingClientRect()})).filter(({r})=>r.width>1&&r.right>innerWidth+1).sort((a,b)=>b.r.right-a.r.right).slice(0,12).map(({e,r})=>({tag:e.tagName,cls:typeof e.className==="string"?e.className:"svg",right:Math.round(r.right),width:Math.round(r.width)}));
     return {
       viewport: innerWidth + "x" + innerHeight,
       scrollWidth: document.documentElement.scrollWidth,
-      overflowX: document.documentElement.scrollWidth > innerWidth + 1,
-      images: imgs.length, broken, underBar, paint, overflowNodes, portraitPixels,
+      // The app scrolls inside .shell > .main; the document width cannot see content cut off in that column.
+      appScrollWidth: (() => { const a = document.querySelector(".shell > .main"); return a ? a.scrollWidth : null; })(),
+      overflowX: (() => { const a = document.querySelector(".shell > .main"); return a ? a.scrollWidth > a.clientWidth + 1 : document.documentElement.scrollWidth > innerWidth + 1; })(),
+      images: imgs.length, broken, underBarActive, paint, overflowNodes, portraitPixels,
       firstActionBottom:document.querySelector(".office-career-action")?.getBoundingClientRect().bottom??null, barTop,
     };
   });
@@ -136,6 +140,12 @@ async function measure(p) {
       const imageFindings = await auditImages(p);
       await settle(p);
       const m = await measure(p);
+      // Every control, measured against the readable region (sticky ribbon bottom to dock top) and its clipping ancestors.
+      const vm = await p.evaluate(VIS.measure, { selectors: "main.view button,main.view a[href],main.view input:not([type=hidden]),main.view select,main.view textarea,main.view summary" });
+      const judged = VIS.classifyAll(vm);
+      const cut = judged.filter(r => r.status === "partially-visible" || r.status === "clipped" || r.status === "obscured");
+      m.underBar = (await VIS.trapped(p, vm, { only: cut })).length;
+      m.visibility = { controls: judged.length, fullyVisible: judged.filter(r => r.status === "fully-visible").length, cut: cut.slice(0, 12).map(r => ({ name: r.name, status: r.status, share: r.share })) };
       m.broken.push(...imageFindings.map(({ msg }) => ({ error: msg })));
       m.portraitDefect=!m.portraitPixels||!!m.portraitPixels.error||m.portraitPixels.sd<8||m.portraitPixels.opaque<95||!m.paint.visible||!m.paint.scene||!m.paint.source?.startsWith("assets/portraits/")||(ts===100&&m.paint.width<(vp.width>=1100?150:78)-1);
       m.actionDefect=m.barTop===null||(ts===100&&vp.width===390&&["citizen","organizer"].includes(role.id)&&m.firstActionBottom!==null&&m.firstActionBottom>m.barTop+1);

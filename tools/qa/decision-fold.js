@@ -53,6 +53,9 @@ const FIXTURE = () => {
 const MEASURE = () => {
   const cmd = document.querySelector(".cmd") || document.getElementById("bar");
   const barTop = cmd ? cmd.getBoundingClientRect().top : innerHeight;
+  // The dossier ribbon is sticky: it covers the top of the scroller, so the readable region starts at its bottom.
+  const rib = document.querySelector(".top");
+  const ribBottom = rib && /sticky|fixed/.test(getComputedStyle(rib).position) ? rib.getBoundingClientRect().bottom : 0;
   const de = document.documentElement;
   const room = Math.max(0, de.scrollHeight - innerHeight);
   const seen = [];
@@ -60,18 +63,18 @@ const MEASURE = () => {
     const r = b.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) continue;
     const at = y => {
-      const el = document.elementFromPoint(r.left + Math.min(60, r.width / 2), Math.min(innerHeight - 1, Math.max(0, y)));
+      const el = document.elementFromPoint(r.left + Math.min(60, r.width / 2), Math.min(barTop - 1, Math.max(ribBottom, y)));
       return !!el && (el === b || b.contains(el));
     };
     seen.push({
       label: (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44),
       top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height),
-      full: r.top >= -1 && r.bottom <= barTop - 1,
-      hidden: Math.max(0, Math.round(r.bottom - (barTop - 1))),
+      full: r.top >= ribBottom - 1 && r.bottom <= barTop - 1,
+      hidden: Math.max(0, Math.round(r.bottom - (barTop - 1))) + Math.max(0, Math.round(ribBottom - (r.top + 1))),
       hitTop: at(r.top + 3), hitMid: at((r.top + r.bottom) / 2), hitBottom: at(r.bottom - 3),
     });
   }
-  return { width: innerWidth, height: innerHeight, barTop: Math.round(barTop), scrollRoom: Math.round(room), buttons: seen };
+  return { width: innerWidth, height: innerHeight, barTop: Math.round(barTop), ribbonBottom: Math.round(ribBottom), scrollRoom: Math.round(room), buttons: seen };
 };
 
 // --rects: how tall is every block above the decision? Used to cut redundant space
@@ -153,7 +156,8 @@ async function officeComeback(page, width, height) {
       const cmd = document.querySelector(".cmd") || document.getElementById("bar");
       const barTop = cmd ? cmd.getBoundingClientRect().top : innerHeight;
       const r = b.getBoundingClientRect();
-      return { label: (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44), top: Math.round(r.top), bottom: Math.round(r.bottom), barTop: Math.round(barTop), full: r.bottom <= barTop - 1, scrollY: Math.round(scrollY) };
+      const rib = document.querySelector(".top"), ribBottom = rib && /sticky|fixed/.test(getComputedStyle(rib).position) ? rib.getBoundingClientRect().bottom : 0;
+      return { label: (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44), top: Math.round(r.top), bottom: Math.round(r.bottom), barTop: Math.round(barTop), full: r.top >= ribBottom - 1 && r.bottom <= barTop - 1, scrollY: Math.round(scrollY) };
     });
     // Scrolled to the end: the last control must still clear the bar.
     await p.evaluate(async () => { scrollTo(0, document.documentElement.scrollHeight); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });

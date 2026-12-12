@@ -8,6 +8,7 @@
 const { chromium } = require("playwright");
 const path = require("path"), fs = require("fs"), crypto = require("crypto");
 const { auditImages } = require("./gui/gui");
+const VIS = require("./visual/visibility");
 const ROOT = path.join(__dirname, "..", "..");
 const arg = (n, d = "") => (process.argv.find(a => a.startsWith("--" + n + "=")) || "--" + n + "=" + d).split("=").slice(1).join("=");
 const TAG = arg("tag", "before");
@@ -130,7 +131,9 @@ const MEASURE = (p, light) => p.evaluate(light => {
     contrastMeasured: !light,
     viewport: innerWidth + "x" + innerHeight,
     scrollWidth: document.documentElement.scrollWidth,
-    overflowX: document.documentElement.scrollWidth > innerWidth + 1,
+    // The app scrolls inside .shell > .main, so the document width says nothing about content cut off sideways.
+    appScrollWidth: (() => { const a = document.querySelector(".shell > .main"); return a ? a.scrollWidth : null; })(),
+    overflowX: (() => { const a = document.querySelector(".shell > .main"); return a ? a.scrollWidth > a.clientWidth + 1 : document.documentElement.scrollWidth > innerWidth + 1; })(),
     pageHeight: document.documentElement.scrollHeight,
     textChars: view.innerText.replace(/\s+/g, " ").trim().length,
     cards, controls: view.querySelectorAll("button").length,
@@ -142,48 +145,15 @@ const MEASURE = (p, light) => p.evaluate(light => {
   };
 });
 
-/** A bar-edge control is trapped only if user-accessible scrolling cannot bring it clear. */
-function barObstructions() {
-  const view = document.querySelector("main.view"), bar = document.getElementById("bar");
-  if (!view || !bar) return [];
-  const root = document.scrollingElement, barTop = bar.getBoundingClientRect().top;
-  const visible = el => {
-    const r = el.getBoundingClientRect(), s = getComputedStyle(el);
-    return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
-  };
-  const clear = el => {
-    const r = el.getBoundingClientRect(), edge = bar.getBoundingClientRect().top;
-    if (r.top < 0 || r.bottom > Math.min(edge + 1, innerHeight) || r.left < 0 || r.right > innerWidth) return false;
-    return [0.15, 0.5, 0.85].every(y => {
-      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height * y);
-      return hit === el || el.contains(hit);
-    });
-  };
-  const userCanScroll = (el, axis) => {
-    const overflow = axis === "x" ? "overflowX" : "overflowY";
-    if (el === root) return [document.documentElement, document.body].every(n => !/^(hidden|clip)$/.test(getComputedStyle(n)[overflow]));
-    return /^(auto|scroll)$/.test(getComputedStyle(el)[overflow]);
-  };
-  function reachable(el) {
-    const positions = [];
-    for (let n = el.parentElement; n; n = n.parentElement) positions.push([n,n.scrollTop,n.scrollLeft]);
-    try {
-      for (const block of ["nearest", "center"]) {
-        el.scrollIntoView({ block, inline: "nearest", behavior: "instant" });
-        const allowed = positions.every(([n,y,x]) =>
-          (n.scrollTop === y || userCanScroll(n,"y")) && (n.scrollLeft === x || userCanScroll(n,"x")));
-        if (allowed && clear(el)) return true;
-        for (const [n,y,x] of positions) n.scrollTo({top:y,left:x,behavior:"instant"});
-      }
-      return false;
-    } finally {
-      for (const [n,y,x] of positions) n.scrollTo({top:y,left:x,behavior:"instant"});
-    }
-  }
-  return [...view.querySelectorAll("button,input,select,a")].filter(el => {
-    const r = el.getBoundingClientRect();
-    return visible(el) && r.top < barTop - 1 && r.bottom > barTop + 1 && !reachable(el);
-  }).map(el => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30));
+/** Bar-edge and ribbon-edge controls that no scroll position brings clear, measured by the shared visibility helper.
+ *  The old probe compared r.top with the window top, so a control under the 94 px sticky ribbon passed; the helper
+ *  uses the readable region (ribbon bottom to dock top) and every clipping ancestor, then tries the scroll. */
+async function barObstructions(page, opts) {
+  const m = await page.evaluate(VIS.measure, opts || {});
+  const edge = VIS.classifyAll(m).filter(r => r.status !== "fully-visible" &&
+    ((r.rect.bottom > m.content.bottom - 1 && r.rect.top < m.content.bottom) ||
+     (r.rect.top < m.content.top && r.rect.bottom > m.content.top) || r.status === "obscured"));
+  return (await VIS.trapped(page, m, { ...(opts || {}), only: edge })).map(r => r.name.slice(0, 30));
 }
 
 async function verifyBarProbe(browser) {
@@ -192,11 +162,12 @@ async function verifyBarProbe(browser) {
     const fixture = overflow => `<style>body{margin:0;overflow:hidden}main{height:150px;overflow:${overflow}}
       button{display:block;margin-top:135px;height:32px}footer{position:fixed;inset:150px 0 0;background:#000}</style>
       <main class="view"><button>At the bar</button><div style="height:140px"></div></main><footer id="bar"></footer>`;
+    const fix = { scroller: "main", dock: "#bar", selectors: "main button" };
     await page.setContent(fixture("auto"));
-    if ((await page.evaluate(barObstructions)).length) throw Error("Probe called a scrollable button trapped");
+    if ((await barObstructions(page, fix)).length) throw Error("Probe called a scrollable button trapped");
     if (await page.locator("main").evaluate(el => el.scrollTop) !== 0) throw Error("Probe did not restore scroll");
     await page.setContent(fixture("hidden"));
-    if (!(await page.evaluate(barObstructions)).includes("At the bar")) throw Error("Probe missed a trapped button");
+    if (!(await barObstructions(page, fix)).includes("At the bar")) throw Error("Probe missed a trapped button");
   } finally {
     await page.close();
   }
@@ -234,7 +205,13 @@ async function verifyBarProbe(browser) {
         const imageFindings = await auditImages(p);
         await SETTLE(p);
         const m = await MEASURE(p, w !== WIDTHS[0][0]);
-        m.obscured = await p.evaluate(barObstructions);
+        m.obscured = await barObstructions(p);
+        // Publish the measured distribution too: a control that peeks from under the dock is not a defect, but the
+        // count belongs in the evidence so a later claim of "nothing is cut off" can be checked against numbers.
+        const vm = await p.evaluate(VIS.measure, {});
+        const judged = VIS.classifyAll(vm);
+        const cut = judged.filter(r => r.status === "partially-visible" || r.status === "clipped" || r.status === "obscured");
+        m.visibility = { controls: judged.length, fullyVisible: judged.filter(r => r.status === "fully-visible").length, cut: cut.slice(0, 10).map(r => ({ name: r.name, status: r.status, share: r.share })) };
         m.broken = [...new Set([...m.broken, ...imageFindings.map(f => f.msg)])];
         const file = path.join(OUT, `${t}-${w}.png`);
         await p.screenshot({ path: file });

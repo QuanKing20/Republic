@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Visibility fixture</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 16px system-ui, sans-serif; }
+  .shell { display: flex; height: 100vh; }
+  .rail { width: 100px; background: #eee; }
+  .main { position: relative; width: 700px; height: 100vh; overflow-y: auto; }
+  .ribbon { position: sticky; top: 0; height: 60px; background: #ddd; z-index: 3; }
+  .view { padding: 12px 20px 1400px; }
+  button { display: block; width: 180px; height: 30px; margin: 0 0 8px; }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; height: 50px; background: #222; color: #fff; z-index: 2; }
+  .clip { height: 24px; overflow: hidden; width: 200px; }
+  .pane { height: 90px; overflow: auto; width: 240px; border: 1px solid #999; }
+  .pane button { margin: 6px; }
+  #covered { position: relative; }
+  #overlay { position: absolute; left: 90px; top: 0; width: 90px; height: 30px; background: rgba(0,0,0,.55); }
+</style>
+<div class="shell">
+  <aside class="rail"></aside>
+  <main class="main" id="main">
+    <header class="ribbon" id="ribbon">Dossier ribbon</header>
+    <div class="view" id="view">
+      <button id="clear">Fully visible</button>
+      <div id="covered"><button id="covered-btn">Half covered</button><div id="overlay"></div></div>
+      <div class="clip"><button id="clipped">Clipped by overflow</button></div>
+      <div class="pane" id="pane">
+        <button id="pane-visible">Pane, at rest</button>
+        <div style="height: 140px"></div>
+        <button id="pane-below">Pane, below the scrollport</button>
+      </div>
+      <button id="hidden" style="display:none">Hidden</button>
+      <div style="height: 600px"></div>
+      <button id="part-dock">Part under the dock</button>
+      <button id="under-dock">Fully under the dock</button>
+      <div style="height: 300px"></div>
+      <button id="part-ribbon">Part under the ribbon after scrolling</button>
+      <div style="height: 300px"></div>
+    </div>
+  </main>
+</div>
+<footer class="dock" id="bar">Dock</footer>
