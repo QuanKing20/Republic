@@ -354,11 +354,24 @@ function runOpts(nx){const o=[],c=pch(),me=G.me,add=(k,l)=>{const r=ready(k);o.p
 
 // the player's constituency follows the office (M12 fix): own legislative district, a congressional or senate district, a whole state, or the nation
 function refreshDist(keep){const me=G.me;if(!me||!me.P||G.off<0||!G.S[G.home])return;
+ // A saved game is a record, not a draft. `keep` (the load path) leaves an existing constituency exactly as stored, even
+ // one whose level does not match the office held: re-deriving it here rewrote me.dl/me.ar/me.dst and the district's
+ // statewide flag, and that flag decides whether driftDist() draws a random number for the player each election, so a
+ // reloaded governor's whole world forked from the same career played without quitting. distSync() reconciles a stale
+ // record on the next quarter, in the live game and in the reloaded one alike; only a save with no district at all is
+ // built here.
+ if(keep&&me.dst)return;
  if(!me.dst0&&me.dst&&!me.dst.lv)me.dst0={...me.dst,dl:me.dl!=null?me.dl:me.dst.dl,ar:me.ar};
- if(keep&&me.dst&&(G.off==0?!me.dst.lv:me.dst.lv==G.off))return;/* loading a save keeps the district assigned when the player was seated; it is only derived for saves that have none */
  const o=G.off,h=G.S[G.home],c=pch(),sm=c&&c!="SH"?members(c).find(m=>m.P):null;let d;
  if(o==0){if(me.dst0&&me.dst&&me.dst.lv){me.dst={...me.dst0};me.dl=me.dst0.dl;me.ar=me.dst0.ar}return}
  if(sm&&(o==3||o==4)){const k=DK.find(x=>x.k==sm.ar)||DK[1];d={ar:k.k,dl:sm.dl,inc:k.inc,ind:k.ind[(sm.dist||0)%k.ind.length],nm:k.nm[(sm.dist||0)%k.nm.length],no:sm.dist||1,lv:o}}
  else{const w=dkw((URB[G.home]||70)/100),ai=w.indexOf(Math.max(...w)),k=DK[ai],ei=h.ec&&h.ec.ind?h.ec.ind.map(x=>x.e).indexOf(Math.max(...h.ec.ind.map(x=>x.e))):0;
   d={ar:k.k,dl:o==2?0:h.lean,inc:1,ind:Math.max(0,ei),nm:o==2?"the whole nation":"all of "+sn(G.home),sw:o==2?2:1,lv:o}}
  me.dst=d;me.dl=d.dl;me.ar=d.ar;if(sm){sm.dst=d;sm.ar=d.ar}}
+// The constituency is derived when the office changes (syncSeat, election night, an executive installed in office), never
+// at load. An office that changed in a path which did not rebuild it — an older save, a tool, a story that writes G.off —
+// is reconciled at the start of the next quarter, before anything is simulated and before any random number is drawn, so
+// the live game and a reloaded copy of it make the same correction at the same moment.
+function distSync(){const me=G.me,d=me&&me.dst;if(!me||!me.P||G.off<0||!d||!G.S[G.home])return;
+ if(G.off==0){if(d.lv&&me.dst0)refreshDist()}/* a statewide or congressional record returns to the member's own district when that district was kept (BL-028) */
+ else if(d.lv!==G.off)refreshDist()}

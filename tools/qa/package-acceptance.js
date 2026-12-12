@@ -114,7 +114,9 @@ async function main() {
     const profile = fs.mkdtempSync(path.join(os.tmpdir(), "republic-profile-" + name + "-")), problems = []; // the browser profile stays in a plain ASCII path: Chromium on Linux with no locale cannot persist storage under a non-ASCII profile directory (verified), which says nothing about the game; the GAME folder is the one with the space and the umlaut
     const open = async () => { const ctx = await engine.launchPersistentContext(profile, { viewport: { width: 1440, height: 900 }, offline: true, ...(CHANNEL ? { channel: CHANNEL } : {}) }); const p = ctx.pages()[0] || await ctx.newPage();
       p.on("pageerror", e => problems.push("page error: " + String(e.message).slice(0, 120))); p.on("console", m => { if (m.type() === "error") problems.push("console error: " + m.text().slice(0, 120)); });
-      p.on("requestfailed", r => { if (!r.url().startsWith("file:")) problems.push("blocked request to " + r.url().slice(0, 80)); }); await p.goto(url); await p.waitForFunction(() => typeof newGame === "function" && typeof MN !== "undefined", null, { timeout: 15000 }); return { ctx, p }; };
+      ctx.on("request", r => { if (!localResource(r.url())) problems.push("external request attempted"); });
+      p.on("websocket", () => problems.push("websocket attempted"));
+      p.on("requestfailed", r => problems.push("failed " + r.resourceType() + " request")); await p.goto(url); await p.waitForFunction(() => typeof newGame === "function" && typeof MN !== "undefined", null, { timeout: 15000 }); return { ctx, p }; };
     let saved = null;
     await step(`${name}: opens from file:// offline with no errors and no broken images`, async () => {
       const { ctx, p } = await open(); await p.waitForTimeout(400);
@@ -140,5 +142,6 @@ async function main() {
 }
 function finish(report, outDir) { report.verdict = failed ? "FAIL" : "PASS"; fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 1)); console.log(`\n${report.verdict}: ${steps.filter(s => s.ok).length} of ${steps.length} steps passed -> ${path.join(outDir, "report.json")}`); return failed ? 1 : 0; }
 
-module.exports = { readZip, entryData, structure, crc32, NEVER_SHIP };
+function localResource(url) { return /^(?:file:\/\/\/|data:|blob:)/i.test(url); }
+module.exports = { localResource, readZip, entryData, structure, crc32, NEVER_SHIP };
 if (require.main === module) main().then(c => process.exit(c), e => { console.error("PACKAGE ACCEPTANCE ERROR", e); process.exit(2); });

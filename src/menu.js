@@ -1,7 +1,7 @@
 // Republic — Milestone 12: main menu, character creation, load screen, settings, keyboard shortcuts, scroll/focus-safe rendering.
 // Classic script; shares the global scope. Everything here is offline and procedural.
 // ---- settings (kept in localStorage "rpsSet"; applied to <body> and CSS variables)
-const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,fx:1,au:1,pf:1};
+const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,fx:1,au:1,pf:1,ex2:0,lg:0};
 let ST=(()=>{try{return Object.assign({},STD,JSON.parse(localStorage.getItem("rpsSet")||"{}"))}catch(e){return{...STD}}})();
 function stApply(){const d=typeof document!="undefined"?document:null;if(!d||!d.documentElement||!d.documentElement.style||!d.body)return;
  const r=d.documentElement;r.style.setProperty("--ts",ST.ts/100);const w=typeof window!="undefined"&&window.innerWidth||1920,auto=ST.au?Math.max(1,Math.min(1.4,w/1920)):1;const z=+(ST.sc/100*auto).toFixed(3);d.body.style.zoom=z;r.style.setProperty("--z",z);d.body.classList.toggle("rm",!!ST.rm||!ST.fx)}
@@ -192,7 +192,7 @@ function askH(){if(!G)return mainH();const m=G.me,k=(["1","2","3"].find(x=>!slot
  return`<div class="mn"><div class="pane" style="width:min(640px,94vw)"><h2>Replace your current career?</h2><div class="slotc" style="margin-top:14px">${portrait(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(OFF())} · ${sn(G.home)} · ${dt()}</small></div></div>
  <p style="margin-top:14px">${what} and this career goes away. Autosave slot A is overwritten the next time a quarter passes, so anything since then is lost unless you save it now.</p>
  <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button onclick="askSave()">Save this career to Slot ${k}${over?" (replaces "+esc(over.nm||"an older save")+")":""}, then continue</button><button class="s" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">Cancel: keep my career</button></div></div></div>`}
-function impPick(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{MN.importError="";MN.txt=r.result;MN.fname=f.name;if(G){MN.v="ask";MN.ask="imp";render()}else impDo()};r.readAsText(f);inp.value=""}
+function impPick(inp){importSave(inp)}
 function impDo(){MN.importError="";if(loadText(MN.txt)){MN.on=0;tab="Office";PRO=null;msg="Imported "+MN.fname+"."}else{MN.on=1;MN.v="load";MN.importError=msg||"That save could not be read; your current game is untouched."}MN.txt=null;MN.ask=null;MN.fname=null;render()}
 function wzH(){return`<div class="wz"><aside class="steps"><div class="brand" style="border:0">${sealSvg()}<div><h1>Republic</h1><small>New career</small></div></div>${(pfOn()?["Portrait","Identity","Beliefs","Background","Constituency","Summary"]:WST).map((t,i)=>`<button class="stp-i${i==MN.step?" on":""}${i<MN.step?" ok":""}" onclick="wzSet(${i})"><i>${i<MN.step?"✓":i+1}</i><span>${t}</span></button>`).join("")}</aside>
  <div class="main" id="stp">${stepH()}</div><aside class="pv" id="pv">${pvH()}</aside><div class="nav" id="wnav">${navH()}</div></div>`}
@@ -229,6 +229,8 @@ function setH(){return`<div class="mn"><button class="s back" onclick="mnClose()
  ${PFL.length?setRow("Painted portraits","Use the painted portrait library for people’s faces. Turn off to use the drawn portraits.",swc(ST.pf,"stSet('pf',"+(ST.pf?0:1)+")")):""}
  ${setRow("Reduce motion","Turns off all animation and transitions, whatever the setting above.",swc(ST.rm,"stSet('rm',"+(ST.rm?0:1)+")"))}
  ${setRow("Fullscreen","Fill the whole screen (the F key does the same).",`<button class="s" onclick="fsToggle()">Toggle fullscreen</button>`)}
+ ${setRow("Legislature (preview)","Choose a chamber layout. Original restores the standard view.",`<select id="leg-layout" aria-label="Legislature layout" onchange="stSet('lg',Number(this.value))">${["Original","M1 · Division Floor","M2 · Order Paper"].map((s,i)=>`<option value="${i}" ${ST.lg===i?"selected":""}>${s}</option>`).join("")}</select>`)}
+ ${setRow("Executive desk (preview)","Draw the Executive tab with the new desk design. The current screen stays the default; switch this off to return to it immediately.",swc(ST.ex2,"stSet('ex2',"+(ST.ex2?0:1)+")"))}
  <h3 class="settings-group">Gameplay and notifications</h3>${setRow("Pop-up notices","Show short notices in the corner after actions.",swc(ST.toast,"stSet('toast',"+(ST.toast?0:1)+")"))}
  ${setRow("Stop advancing time for","Multi-quarter advances always stop for votes, hearings and elections. Choose how much else interrupts you.",`<select aria-label="Interruptions" onchange="stSet('nt',this.value)"><option value="urgent"${ST.nt=="urgent"?" selected":""}>Only urgent matters</option><option value="all"${ST.nt=="all"?" selected":""}>Any new inbox item</option></select>`)}
  ${setRow("Audio","Republic has no sound yet, so there is nothing to adjust.",`<small>Not available</small>`)}
