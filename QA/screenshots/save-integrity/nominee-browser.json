@@ -1,0 +1,92 @@
+{
+ "schema": "republic.save.nominee-browser/1",
+ "at": "2026-12-12T17:15:01.404Z",
+ "url": "file://D:/Documents/Republic/worktrees/Nominee-Closure/index.html",
+ "cycles": [
+  {
+   "cycle": 1,
+   "sameText": true,
+   "quarter": 0,
+   "sameQuarter": true,
+   "viewRendered": true,
+   "execShared": false,
+   "judgeShared": false,
+   "duplicates": [
+    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
+    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
+   ],
+   "savedStable": true
+  },
+  {
+   "cycle": 2,
+   "sameText": true,
+   "quarter": 0,
+   "sameQuarter": true,
+   "viewRendered": true,
+   "execShared": false,
+   "judgeShared": false,
+   "duplicates": [
+    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
+    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
+   ],
+   "savedStable": true
+  },
+  {
+   "cycle": 3,
+   "sameText": true,
+   "quarter": 0,
+   "sameQuarter": true,
+   "viewRendered": true,
+   "execShared": false,
+   "judgeShared": false,
+   "duplicates": [
+    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
+    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
+   ],
+   "savedStable": true
+  },
+  {
+   "cycle": 4,
+   "sameText": true,
+   "quarter": 0,
+   "sameQuarter": true,
+   "viewRendered": true,
+   "execShared": false,
+   "judgeShared": false,
+   "duplicates": [
+    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
+    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
+   ],
+   "savedStable": true
+  },
+  {
+   "cycle": 5,
+   "sameText": true,
+   "quarter": 0,
+   "sameQuarter": true,
+   "viewRendered": true,
+   "execShared": false,
+   "judgeShared": false,
+   "duplicates": [
+    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
+    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
+   ],
+   "savedStable": true
+  }
+ ],
+ "errors": [],
+ "ok": false,
+ "setup": {
+  "en": "Morgan Dunn was confirmed 38–2.",
+  "jn": "Hugo Quigley was confirmed 34–6.",
+  "exec": true,
+  "judge": true,
+  "q": 0,
+  "tab": "Office"
+ },
+ "nomineeIds": {
+  "executive": 1608,
+  "judicial": 1611
+ },
+ "people": 83
+}

@@ -1,7 +1,9 @@
 # Executive nominee bookkeeping across save and load
 
-Status: fixed at `f0e7f3d1` (branch `freebuff/nominee-save-determinism`, from PR #192 head `b52bbe90`).
-Scope: `src/sim.js`, `tests/nominee-save.test.js`. No prototype, CSS, art or Executive-preview file is touched.
+Status: fixed at `f0e7f3d1`; the coverage Claude 1 asked for is at `8f76ed48` (branch `freebuff/nominee-save-determinism`,
+from PR #192 head `b52bbe90`).
+Scope: `src/sim.js`, `tests/nominee-save.test.js`, `tests/nominee-browser.test.js`, `tools/qa/save/nominee-browser.js`,
+the `career-interface` workflow. No prototype, CSS, art or Executive-preview file is touched.
 
 ## What was reported
 
@@ -61,24 +63,80 @@ function reads and writes (`headOf`, `who`, `remember`, `chron`), so it is the a
 confirmed is in no pool and keeps its own record: nobody is invented, merged or deleted. A save written after an
 earlier split (a legacy file) is repaired on load from the pool record; this is the only value change a load can make.
 
-## Verification at `f0e7f3d1`
+## Coverage: executive and judicial
 
-`node --test tests/nominee-save.test.js` — 4 / 4 pass. Without the fix, 2 / 4 fail (the confirmed-nominee and the
-legacy-split cases). Tests cover:
+`G.ex.nom` carries both kinds of nominee, and they are not shaped the same way.
 
-1. a confirmed nominee is the pool record after a load, and stays one when the head resigns (both saves equal);
-2. 8 save/load cycles: identical text, same people, same nominee ids, same `R`;
-3. a save written while the copies had split loads with the pool record as the person, invents no person and draws
-   no random number, then round-trips identically;
-4. a pending shortlist is untouched: its candidates stay outside the pool and the save is unchanged.
+- **Executive** (`jud` absent, `src/exec.js`): after confirmation the entry has `nm` and `cands[pick]`, and both are
+  the pool record. Tests 1, 2, 4 and 5 exercise this through a real vacancy, shortlist and confirmation.
+- **Judicial** (`jud:1`, `src/courts.js:87`): the entry has `cands[]` and no `nm`. `ctSeat` puts the confirmed
+  justice in the pool, and `relinkNominees` re-points `cands[pick]` at that record. The new judicial test creates a
+  state Supreme Court vacancy with `ctNom`, confirms the first candidate with `appoint(nid, 0)` (CA, seed 1: the
+  Senate confirms), and checks both the normal load and a split save. It also pins the shape: a judicial nominee has
+  no `nm`.
+- **The invariant test names neither kind.** It walks `G` and fails if any person id is two distinct objects after a
+  load (governor and president, seeds 1–3, 40 quarters each). It is the check that catches the next shared person,
+  whatever field holds them.
 
-Existing gates on the same revision:
+## Verification at `8f76ed48`
+
+`node --test tests/nominee-save.test.js` — **7 / 7 pass**. Without `relinkNominees();` in `loadText`, **4 / 7 fail**:
+
+```
+✖ a confirmed nominee is one record after a load, and stays one when they leave office
+✖ a save written while the copies had already split loads with the pool record as the person
+✖ after a load no person exists as two records        (loaded game, seed 1: a person is stored as two records)
+✖ a confirmed judicial nominee is the pool record after a load, even from a split save
+ℹ pass 2 / fail 4
+```
+
+Tests 2 (eight cycles), 4 (pending shortlist) and 5 (version 10 save) are guards: they pass with or without the fix,
+and they would fail if the relink invented a person or changed a shortlist.
+
+The seven tests are the four originals plus the generic invariant, the judicial confirmation, and the version 10 save.
+
+### Browser interface, five cycles
+
+`node --test tests/nominee-browser.test.js` — 1 / 1 pass (Playwright; skips when it is not installed, and the
+`career-interface` workflow now runs it beside the existing interface pass).
+
+`tools/qa/save/nominee-browser.js` starts a CA/D/seed 1 governor career and confirms one executive nominee and one
+state Supreme Court justice (`appoint` : `Ray Moreno was confirmed 28–5.`-class path; ids 1608 and 1611 in the run).
+It then opens **Save & Load** from the rail, picks slot 2, clicks **Save**, picks slot 2 again (the panel resets its
+picker after a render), clicks **Load**, and closes the panel. Five cycles:
+
+| cycle | same save text | same quarter | Office screen | executive shared | justice shared | duplicate people |
+|---|---|---|---|---|---|---|
+| 1–5 | yes | yes | yes | yes | yes | none |
+
+0 page errors. Evidence: `QA/screenshots/save-integrity/nominee-browser.json` and `nominee-browser.png`. Without
+`relinkNominees();` the same test fails at cycle 1, because the loaded justice and nominee are copies.
+
+### Legacy saves
+
+Two files written by the **previous revision** (`b52bbe90`), loaded at `8f76ed48`:
+
+| file | bytes | sha256 | what it is | result |
+|---|---|---|---|---|
+| split v11 | 650,200 | `1af3cfc3109b4e3b13692574d01b19d086d2ed45f2e6dcb275d45520994c5aff` | confirmed head resigned after one reload; the nominee copy still says "Education Director", the pool says resigned | loads; pool wins (`out resigned`, `now null`, `car 2`); 82 people before and after; `R` 2115995667 both; 0 duplicates; stable from the second load |
+| v10 | 650,200 | `d88568a56638a739965fdc4ff00e62774e5ced431d1f1ba391fc847eff3ce639` | the same save one format version behind (`G.cau` removed) | migration runs; same repair, same counts, stable |
+
+The first load of a split file rewrites that one person pair — that is the repair, and it is the only value change a
+load makes. Both files carry 82 people and the same random stream, so no person is invented and no draw is spent.
+The version 10 case is also a permanent test; the cross-revision files are evidence, not committed (a raw 650 KB save).
+
+### Evidence and gates at `8f76ed48`
 
 | gate | result |
 |---|---|
-| `tests/m7.test.js`, `nomfail`, `leadership-reload`, `alliance`, `globals` | 66 / 66 |
-| `tools/qa/save/gov-integrity.js` (regenerated at `f0e7f3d1`) | 39 cases, 90 cycles, `maxDiff 0`, `rejects []`, page OK, 0 page errors |
-| `tests/save-gov-integrity.test.js` (pinned to the new source blobs) | see the run recorded on the PR |
+| `tools/qa/save/gov-integrity.js` regenerated at `8f76ed48` | 39 cases, 90 cycles, `maxDiff 0`, `rejects []`, page OK (`identical`, stale kept, repaired, round-trip), 0 page errors |
+| `tests/save-gov-integrity.test.js` on the new blobs | 10 / 10 |
+| `tests/nominee-save.test.js` | 7 / 7 |
+| `tests/nominee-browser.test.js` | 1 / 1 |
+| the same ten suites (`nominee-save`, `save-gov-integrity`, `qa-lab`, `qa-longcareer`, `executive-optin`, `executive-optin-resilience`, `m9`, `m12`, `autosave`, `import-confirmation`) at `8f76ed48` | 110 / 110 |
+
+`QA/screenshots/save-integrity/gov.json` names `head: 8f76ed48…` and the git blobs it measured
+(`src/sim.js` `ed9c4692`, `src/congress.js` `aad27446`, `src/campaign.js` `3e717c91`, `tests/harness.js` `f47f5418`).
 
 Natural career, save/load comparison every 4 quarters (24 quarters, governor and president): before the fix the
 president career reported 2 new nominee paths at Q4; after the fix both careers report no stored divergence, no
@@ -86,8 +144,10 @@ nominee divergence and nothing visible.
 
 ## Limits
 
-- The page pass is the existing governor save-integrity browser check (save, reload page, load, save). I did not
-  click through a repeated load cycle in a browser myself.
-- The nominee records are pruned after 8 quarters, so effects beyond that horizon cannot exist through this path.
-- Other shared-object sites (campaign candidates, `G.leg[].try.p[].cats`) are out of scope and were not changed.
-- Measured on Windows, Node 26, one state/party/seed per case plus the governor matrix.
+- The browser pass uses the default local-storage save path (`file://`, no `?storage=idb`). The IndexedDB opt-in
+  path is covered by its own storage work, not here.
+- Chromium only, Windows, Node 26; one state/party/seed per browser case, and the governor matrix in the Node runner.
+- The nominee records are pruned 8 quarters after nomination, so effects beyond that horizon cannot exist through
+  this path.
+- Other shared-object sites (campaign candidates, provisions, case inventories) are out of scope and were not
+  changed; the invariant test now covers any *person* that is split by a load (not value objects).
