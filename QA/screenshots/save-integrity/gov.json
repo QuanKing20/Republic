@@ -1,0 +1,652 @@
+{
+ "schema": "republic.save.gov-integrity/1",
+ "at": "2026-12-12T16:43:41.332Z",
+ "head": "13409c0e0caf2416cf02982e7068f6cfdc5e8f6d",
+ "base": {
+  "branch": "chatgpt/integrated-alpha",
+  "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
+ },
+ "source": {
+  "src/congress.js": {
+   "file": "src/congress.js",
+   "gitBlob": "aad274462467d72907ffdcba08bee292a0b51030"
+  },
+  "src/sim.js": {
+   "file": "src/sim.js",
+   "gitBlob": "abfae2415e20cd68e64dd943b29831173d5ba4d5"
+  },
+  "src/campaign.js": {
+   "file": "src/campaign.js",
+   "gitBlob": "3e717c91fbe1b42b921bcbd95f0d3e0f6f05eaf6"
+  },
+  "tests/harness.js": {
+   "file": "tests/harness.js",
+   "gitBlob": "01e0f15b7d22958431d93c6a5e0bedda81fcaf2f"
+  }
+ },
+ "promotion": [
+  {
+   "state": "OH",
+   "seed": 3,
+   "promote": "setexec",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": -8,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  },
+  {
+   "state": "OH",
+   "seed": 3,
+   "promote": "syncseat",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": -8,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  },
+  {
+   "state": "TX",
+   "seed": 7,
+   "promote": "setexec",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": -5.6,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  },
+  {
+   "state": "TX",
+   "seed": 7,
+   "promote": "syncseat",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": -5.6,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  },
+  {
+   "state": "NE",
+   "seed": 55,
+   "promote": "setexec",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": -19,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  },
+  {
+   "state": "NE",
+   "seed": 55,
+   "promote": "syncseat",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": -19,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  },
+  {
+   "state": "CA",
+   "seed": 21,
+   "promote": "setexec",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": 29,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  },
+  {
+   "state": "CA",
+   "seed": 21,
+   "promote": "syncseat",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": 29,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  },
+  {
+   "state": "PA",
+   "seed": 42,
+   "promote": "setexec",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": 1.2,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  },
+  {
+   "state": "PA",
+   "seed": 42,
+   "promote": "syncseat",
+   "districtLevel": 1,
+   "statewideFlag": 1,
+   "lean": 1.2,
+   "identical": true,
+   "diffs": 0,
+   "first": [],
+   "rng": true
+  }
+ ],
+ "stale": [
+  {
+   "state": "OH",
+   "seed": 3,
+   "identical": true,
+   "loadedDiffs": 0,
+   "firstLoaded": [],
+   "stored": {
+    "lean": 4.5,
+    "name": "Old Ward"
+   },
+   "repaired": {
+    "live": 1,
+    "loaded": 1
+   },
+   "afterOneQuarter": 0,
+   "afterTwelveQuarters": 0,
+   "first": [],
+   "sameNews": true,
+   "sameLaws": true
+  },
+  {
+   "state": "TX",
+   "seed": 7,
+   "identical": true,
+   "loadedDiffs": 0,
+   "firstLoaded": [],
+   "stored": {
+    "lean": 4.5,
+    "name": "Old Ward"
+   },
+   "repaired": {
+    "live": 1,
+    "loaded": 1
+   },
+   "afterOneQuarter": 0,
+   "afterTwelveQuarters": 0,
+   "first": [],
+   "sameNews": true,
+   "sameLaws": true
+  },
+  {
+   "state": "NE",
+   "seed": 55,
+   "identical": true,
+   "loadedDiffs": 0,
+   "firstLoaded": [],
+   "stored": {
+    "lean": 4.5,
+    "name": "Old Ward"
+   },
+   "repaired": {
+    "live": 1,
+    "loaded": 1
+   },
+   "afterOneQuarter": 0,
+   "afterTwelveQuarters": 0,
+   "first": [],
+   "sameNews": true,
+   "sameLaws": true
+  },
+  {
+   "state": "CA",
+   "seed": 21,
+   "identical": true,
+   "loadedDiffs": 0,
+   "firstLoaded": [],
+   "stored": {
+    "lean": 4.5,
+    "name": "Old Ward"
+   },
+   "repaired": {
+    "live": 1,
+    "loaded": 1
+   },
+   "afterOneQuarter": 0,
+   "afterTwelveQuarters": 0,
+   "first": [],
+   "sameNews": true,
+   "sameLaws": true
+  },
+  {
+   "state": "PA",
+   "seed": 42,
+   "identical": true,
+   "loadedDiffs": 0,
+   "firstLoaded": [],
+   "stored": {
+    "lean": 4.5,
+    "name": "Old Ward"
+   },
+   "repaired": {
+    "live": 1,
+    "loaded": 1
+   },
+   "afterOneQuarter": 0,
+   "afterTwelveQuarters": 0,
+   "first": [],
+   "sameNews": true,
+   "sameLaws": true
+  }
+ ],
+ "cycles": [
+  {
+   "state": "OH",
+   "party": "D",
+   "seed": 42,
+   "office": 0,
+   "name": "state house",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "state": "OH",
+   "party": "D",
+   "seed": 42,
+   "office": 1,
+   "name": "governor",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "state": "OH",
+   "party": "D",
+   "seed": 42,
+   "office": 2,
+   "name": "president",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "state": "OH",
+   "party": "D",
+   "seed": 42,
+   "office": 3,
+   "name": "state senate",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "state": "OH",
+   "party": "D",
+   "seed": 42,
+   "office": 4,
+   "name": "U.S. House",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "state": "OH",
+   "party": "D",
+   "seed": 42,
+   "office": 5,
+   "name": "U.S. Senate",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "state": "TX",
+   "party": "R",
+   "seed": 9,
+   "office": 0,
+   "name": "state house",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "state": "TX",
+   "party": "R",
+   "seed": 9,
+   "office": 1,
+   "name": "governor",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "state": "TX",
+   "party": "R",
+   "seed": 9,
+   "office": 2,
+   "name": "president",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "state": "TX",
+   "party": "R",
+   "seed": 9,
+   "office": 3,
+   "name": "state senate",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "state": "TX",
+   "party": "R",
+   "seed": 9,
+   "office": 4,
+   "name": "U.S. House",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "state": "TX",
+   "party": "R",
+   "seed": 9,
+   "office": 5,
+   "name": "U.S. Senate",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "state": "NE",
+   "party": "D",
+   "seed": 71,
+   "office": 0,
+   "name": "state house",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "state": "NE",
+   "party": "D",
+   "seed": 71,
+   "office": 1,
+   "name": "governor",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "state": "NE",
+   "party": "D",
+   "seed": 71,
+   "office": 2,
+   "name": "president",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "state": "NE",
+   "party": "D",
+   "seed": 71,
+   "office": 3,
+   "name": "state senate",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "state": "NE",
+   "party": "D",
+   "seed": 71,
+   "office": 4,
+   "name": "U.S. House",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "state": "NE",
+   "party": "D",
+   "seed": 71,
+   "office": 5,
+   "name": "U.S. Senate",
+   "cycles": 5,
+   "same": true,
+   "stable": true,
+   "levels": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  }
+ ],
+ "career": [
+  {
+   "state": "OH",
+   "seed": 105,
+   "quarter": 9,
+   "identical": true,
+   "rng": true,
+   "loadedDiffs": 0,
+   "afterTwelveQuarters": 0,
+   "first": [],
+   "playerOffice": -1,
+   "sameApproval": true,
+   "sameLaws": true,
+   "sameElections": true,
+   "sameNews": true
+  },
+  {
+   "state": "TX",
+   "seed": 118,
+   "quarter": 25,
+   "identical": true,
+   "rng": true,
+   "loadedDiffs": 0,
+   "afterTwelveQuarters": 0,
+   "first": [],
+   "playerOffice": -1,
+   "sameApproval": true,
+   "sameLaws": true,
+   "sameElections": true,
+   "sameNews": true
+  },
+  {
+   "state": "CA",
+   "seed": 3,
+   "quarter": 33,
+   "identical": true,
+   "rng": true,
+   "loadedDiffs": 0,
+   "afterTwelveQuarters": 0,
+   "first": [],
+   "playerOffice": -1,
+   "sameApproval": true,
+   "sameLaws": true,
+   "sameElections": true,
+   "sameNews": true
+  }
+ ],
+ "legacy": {
+  "OH": {
+   "state": "OH",
+   "seed": 21,
+   "loads": true,
+   "district": 1,
+   "people": 104,
+   "members": 667,
+   "rngSame": true
+  },
+  "TX": {
+   "state": "TX",
+   "seed": 7,
+   "loads": true,
+   "district": 1,
+   "people": 108,
+   "members": 716,
+   "rngSame": true
+  }
+ },
+ "browser": {
+  "ok": true,
+  "identical": true,
+  "okStale": true,
+  "staleKept": true,
+  "keptName": "Old Ward",
+  "repaired": 1,
+  "okRound": true,
+  "roundTrip": true,
+  "constituency": true,
+  "panelHead": "Your constituency: all of Ohio ?You answer to every voter ",
+  "quarter": 2,
+  "errors": []
+ },
+ "summary": {
+  "cases": 39,
+  "promotion": 10,
+  "stale": 5,
+  "cycles": 18,
+  "career": 3,
+  "states": 5,
+  "seeds": 5,
+  "maxDiff": 0,
+  "cyclesRun": 90
+ },
+ "rejects": []
+}
