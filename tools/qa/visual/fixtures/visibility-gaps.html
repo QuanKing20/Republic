@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Visibility gaps fixture (independent review of #199)</title>
+<!-- Cases the shared helper does not cover. Every id is a control or a cover for one. -->
+<style>
+  html, body { margin: 0; height: 100%; font: 16px system-ui, sans-serif; }
+  .shell { display: flex; height: 100vh; }
+  .main { position: relative; width: 900px; height: 100vh; overflow-y: auto; }
+  .ribbon { position: sticky; top: 0; height: 60px; background: #ddd; z-index: 5; }
+  .view { padding: 12px 20px 900px; }
+  button { display: block; width: 200px; height: 30px; margin: 0 0 10px; }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; height: 50px; background: #222; color: #fff; z-index: 6; }
+  #pe-wrap { position: relative; width: 200px; height: 30px; }
+  #pe-cover { position: absolute; inset: 0; background: #000; opacity: .92; pointer-events: none; }
+  #ghost { opacity: 0; }
+  #zero { transform: scale(0); transform-origin: 0 0; height: 30px; }
+  #cp { clip-path: inset(0 0 50% 0); }
+  .pane { height: 110px; overflow: auto; width: 260px; border: 1px solid #999; }
+  .pane button { margin: 6px; }
+  #sheet { position: fixed; right: 0; top: 300px; width: 180px; height: 120px; background: #123; z-index: 4; }
+</style>
+<div class="shell">
+  <main class="main" id="main">
+    <header class="ribbon" id="ribbon">Dossier ribbon</header>
+    <div class="view" id="view">
+      <button id="clear">Fully visible</button>
+
+      <!-- 1. painted cover that does not take the pointer -->
+      <div id="pe-wrap"><button id="pe-btn">Under a painted cover</button><div id="pe-cover"></div></div>
+
+      <!-- 2. invisible through an ancestor's opacity -->
+      <div id="ghost"><button id="ghost-btn">Inside opacity:0</button></div>
+
+      <!-- 3. collapsed by a transform -->
+      <div id="zero"><button id="zero-btn">Inside scale(0)</button></div>
+
+      <!-- 4. visually cut by a clip-path, not by overflow -->
+      <div id="cp"><button id="cp-btn">Half clipped by clip-path</button></div>
+
+      <!-- 5. a fixed side sheet (does not span the column) over a control -->
+      <button id="side-btn" style="position:absolute;right:20px;top:320px">Under a side sheet</button>
+      <div id="sheet"></div>
+
+      <!-- 6. an inner scroller whose position trapped() must restore -->
+      <div class="pane" id="pane">
+        <button id="pane-a">Pane, at rest</button>
+        <div style="height: 160px"></div>
+        <button id="pane-b">Pane, below the scrollport</button>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="dock" id="bar">Dock</footer>

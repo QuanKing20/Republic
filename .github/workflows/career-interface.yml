@@ -7,6 +7,8 @@ on:
       - 'tools/qa/gui/gameplay-art-preview.js'
       - 'tools/qa/visual-audit.js'
       - 'tools/qa/visual/**'
+      - 'tests/visual-visibility.test.js'
+      - 'tests/visual-visibility-gaps.test.js'
       - 'src/**'
       - '.github/workflows/career-interface.yml'
 permissions:
@@ -25,6 +27,12 @@ jobs:
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - run: node tools/qa/gui/career-interface.js
+      # A skipped browser test is not evidence. Playwright is installed above, so this step runs the real thing
+      # with REQUIRE_PLAYWRIGHT=1: a missing browser fails the job instead of skipping silently.
+      - name: Visual visibility in a real browser (REQUIRE_PLAYWRIGHT)
+        run: node --test tests/visual-visibility.test.js tests/visual-visibility-gaps.test.js
+        env:
+          REQUIRE_PLAYWRIGHT: "1"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

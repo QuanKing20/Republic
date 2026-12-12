@@ -145,15 +145,10 @@ const MEASURE = (p, light) => p.evaluate(light => {
   };
 });
 
-/** Bar-edge and ribbon-edge controls that no scroll position brings clear, measured by the shared visibility helper.
- *  The old probe compared r.top with the window top, so a control under the 94 px sticky ribbon passed; the helper
- *  uses the readable region (ribbon bottom to dock top) and every clipping ancestor, then tries the scroll. */
-async function barObstructions(page, opts) {
-  const m = await page.evaluate(VIS.measure, opts || {});
-  const edge = VIS.classifyAll(m).filter(r => r.status !== "fully-visible" &&
-    ((r.rect.bottom > m.content.bottom - 1 && r.rect.top < m.content.bottom) ||
-     (r.rect.top < m.content.top && r.rect.bottom > m.content.top) || r.status === "obscured"));
-  return (await VIS.trapped(page, m, { ...(opts || {}), only: edge })).map(r => r.name.slice(0, 30));
+/** Trapped controls for a measurement already taken: nothing is measured twice, and the banner is not the subject. */
+async function trappedOf(page, m, opts) {
+  const cut = VIS.classifyAll(m).filter(r => r.status === "partially-visible" || r.status === "clipped" || r.status === "obscured");
+  return { cut, trapped: await VIS.trapped(page, m, { only: cut, ...(opts || {}) }) };
 }
 
 async function verifyBarProbe(browser) {
@@ -163,11 +158,14 @@ async function verifyBarProbe(browser) {
       button{display:block;margin-top:135px;height:32px}footer{position:fixed;inset:150px 0 0;background:#000}</style>
       <main class="view"><button>At the bar</button><div style="height:140px"></div></main><footer id="bar"></footer>`;
     const fix = { scroller: "main", dock: "#bar", selectors: "main button" };
-    await page.setContent(fixture("auto"));
-    if ((await barObstructions(page, fix)).length) throw Error("Probe called a scrollable button trapped");
+    const probe = async overflow => {
+      await page.setContent(fixture(overflow));
+      const m = await page.evaluate(VIS.measure, fix);
+      return (await trappedOf(page, m, fix)).trapped.map(r => r.name);
+    };
+    if ((await probe("auto")).length) throw Error("Probe called a scrollable button trapped");
     if (await page.locator("main").evaluate(el => el.scrollTop) !== 0) throw Error("Probe did not restore scroll");
-    await page.setContent(fixture("hidden"));
-    if (!(await barObstructions(page, fix)).includes("At the bar")) throw Error("Probe missed a trapped button");
+    if (!(await probe("hidden")).includes("At the bar")) throw Error("Probe missed a trapped button");
   } finally {
     await page.close();
   }
@@ -201,17 +199,27 @@ async function verifyBarProbe(browser) {
       if (!opened) { errors.push(t + ": no view rendered"); continue; }
       for (const [w, h] of WIDTHS) {
         await p.setViewportSize({ width: w, height: h });
-        await p.evaluate(() => { window.scrollTo(0, 0); });
+        // The app scrolls inside .shell > .main and render() preserves that position: reset the column, not the document,
+        // or the count depends on the previous capture's scroll.
+        await p.evaluate(() => { const a = document.querySelector(".shell > .main"); if (a) a.scrollTop = 0; window.scrollTo(0, 0); render(); });
         const imageFindings = await auditImages(p);
         await SETTLE(p);
         const m = await MEASURE(p, w !== WIDTHS[0][0]);
-        m.obscured = await barObstructions(p);
-        // Publish the measured distribution too: a control that peeks from under the dock is not a defect, but the
-        // count belongs in the evidence so a later claim of "nothing is cut off" can be checked against numbers.
         const vm = await p.evaluate(VIS.measure, {});
         const judged = VIS.classifyAll(vm);
-        const cut = judged.filter(r => r.status === "partially-visible" || r.status === "clipped" || r.status === "obscured");
-        m.visibility = { controls: judged.length, fullyVisible: judged.filter(r => r.status === "fully-visible").length, cut: cut.slice(0, 10).map(r => ({ name: r.name, status: r.status, share: r.share })) };
+        const { cut, trapped } = await trappedOf(p, vm);
+        m.scrollTop = vm.scroller ? vm.scroller.scrollTop : Math.round(scrollY);
+        m.visibility = {
+          measured: judged.length,
+          controls: judged.filter(r => r.kind !== "svg").length,
+          glyphs: judged.filter(r => r.kind === "svg").length,
+          byStatus: VIS.byStatus(vm),
+          cut: cut.filter(r => r.kind !== "svg").map(r => ({ name: r.name, status: r.status, share: r.share })).slice(0, 10),
+          glyphsCut: cut.filter(r => r.kind === "svg").length,
+          trapped: trapped.map(r => ({ name: r.name, status: r.status, kind: r.kind })),
+        };
+        // The defect gate is on real controls; SVG seat glyphs are published above as their own class, not hidden.
+        m.obscured = trapped.filter(r => r.kind !== "svg").map(r => r.name.slice(0, 30));
         m.broken = [...new Set([...m.broken, ...imageFindings.map(f => f.msg)])];
         const file = path.join(OUT, `${t}-${w}.png`);
         await p.screenshot({ path: file });

@@ -56,8 +56,10 @@ const MEASURE = () => {
   // The dossier ribbon is sticky: it covers the top of the scroller, so the readable region starts at its bottom.
   const rib = document.querySelector(".top");
   const ribBottom = rib && /sticky|fixed/.test(getComputedStyle(rib).position) ? rib.getBoundingClientRect().bottom : 0;
-  const de = document.documentElement;
-  const room = Math.max(0, de.scrollHeight - innerHeight);
+  // The app scrolls inside .shell > .main, not the document. Reading the document made every room 0 and the
+  // end-of-page check a no-op.
+  const col = document.querySelector(".shell > .main");
+  const room = col ? Math.max(0, col.scrollHeight - col.clientHeight) : Math.max(0, document.documentElement.scrollHeight - innerHeight);
   const seen = [];
   for (const b of document.querySelectorAll("main.view .case .dec button")) {
     const r = b.getBoundingClientRect();
@@ -74,7 +76,7 @@ const MEASURE = () => {
       hitTop: at(r.top + 3), hitMid: at((r.top + r.bottom) / 2), hitBottom: at(r.bottom - 3),
     });
   }
-  return { width: innerWidth, height: innerHeight, barTop: Math.round(barTop), ribbonBottom: Math.round(ribBottom), scrollRoom: Math.round(room), buttons: seen };
+  return { width: innerWidth, height: innerHeight, barTop: Math.round(barTop), ribbonBottom: Math.round(ribBottom), scrollRoom: Math.round(room), scroller: col ? ".shell > .main" : "document", scrollTop: col ? Math.round(col.scrollTop) : Math.round(scrollY), buttons: seen };
 };
 
 // --rects: how tall is every block above the decision? Used to cut redundant space
@@ -104,6 +106,7 @@ async function officeComeback(page, width, height) {
     for (let attempt = 0; attempt < 20 && !G.inbox.some(item => item.k === "run"); attempt++) genOut();
     tab = "Office";
     render();
+    const col = document.querySelector(".shell > .main"); if (col) col.scrollTop = 0;
     window.scrollTo(0, 0);
   });
   await page.evaluate(() => document.fonts.ready.then(() => true));
@@ -140,7 +143,7 @@ async function officeComeback(page, width, height) {
     });
     await p.evaluate(FIXTURE);
     await p.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
-    await p.evaluate(() => scrollTo(0, 0));
+    await p.evaluate(() => { const c = document.querySelector(".shell > .main"); if (c) c.scrollTop = 0; scrollTo(0, 0); });
     const initial = await p.evaluate(MEASURE);
     if (process.argv.includes("--rects")) {
       console.log(`\n### rects ${w}x${h}  bar top ${initial.barTop}`);
@@ -157,10 +160,14 @@ async function officeComeback(page, width, height) {
       const barTop = cmd ? cmd.getBoundingClientRect().top : innerHeight;
       const r = b.getBoundingClientRect();
       const rib = document.querySelector(".top"), ribBottom = rib && /sticky|fixed/.test(getComputedStyle(rib).position) ? rib.getBoundingClientRect().bottom : 0;
-      return { label: (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44), top: Math.round(r.top), bottom: Math.round(r.bottom), barTop: Math.round(barTop), full: r.top >= ribBottom - 1 && r.bottom <= barTop - 1, scrollY: Math.round(scrollY) };
+      const col = document.querySelector(".shell > .main"); return { label: (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44), top: Math.round(r.top), bottom: Math.round(r.bottom), barTop: Math.round(barTop), full: r.top >= ribBottom - 1 && r.bottom <= barTop - 1, scrollY: col ? Math.round(col.scrollTop) : Math.round(scrollY) };
     });
     // Scrolled to the end: the last control must still clear the bar.
-    await p.evaluate(async () => { scrollTo(0, document.documentElement.scrollHeight); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+    await p.evaluate(async () => {
+      const c = document.querySelector(".shell > .main");
+      if (c) c.scrollTop = c.scrollHeight; else scrollTo(0, document.documentElement.scrollHeight);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    });
     const endState = await p.evaluate(MEASURE);
     const comeback = w === 1440 || w === 1920 ? await officeComeback(p, w, h) : null;
     await p.close();

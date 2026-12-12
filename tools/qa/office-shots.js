@@ -137,6 +137,8 @@ async function measure(p) {
     for (const [name, vp, ts] of VIEWS) {
       await p.setViewportSize(vp);
       await p.evaluate(ts => { stSet("ts", ts, 1); }, ts);
+      // The app scrolls inside .shell > .main; a previous view must not decide this view's count.
+      await p.evaluate(() => { const a = document.querySelector(".shell > .main"); if (a) a.scrollTop = 0; window.scrollTo(0, 0); render(); });
       const imageFindings = await auditImages(p);
       await settle(p);
       const m = await measure(p);
@@ -144,8 +146,19 @@ async function measure(p) {
       const vm = await p.evaluate(VIS.measure, { selectors: "main.view button,main.view a[href],main.view input:not([type=hidden]),main.view select,main.view textarea,main.view summary" });
       const judged = VIS.classifyAll(vm);
       const cut = judged.filter(r => r.status === "partially-visible" || r.status === "clipped" || r.status === "obscured");
-      m.underBar = (await VIS.trapped(p, vm, { only: cut })).length;
-      m.visibility = { controls: judged.length, fullyVisible: judged.filter(r => r.status === "fully-visible").length, cut: cut.slice(0, 12).map(r => ({ name: r.name, status: r.status, share: r.share })) };
+      const trapped = await VIS.trapped(p, vm, { only: cut });
+      m.scrollTop = vm.scroller ? vm.scroller.scrollTop : 0;
+      m.visibility = {
+        measured: judged.length,
+        controls: judged.filter(r => r.kind !== "svg").length,
+        glyphs: judged.filter(r => r.kind === "svg").length,
+        byStatus: VIS.byStatus(vm),
+        cut: cut.filter(r => r.kind !== "svg").map(r => ({ name: r.name, status: r.status, share: r.share })).slice(0, 12),
+        glyphsCut: cut.filter(r => r.kind === "svg").length,
+        trapped: trapped.map(r => ({ name: r.name, status: r.status, kind: r.kind })),
+      };
+      // The defect gate is on real controls; SVG glyphs are published in `visibility`, not hidden.
+      m.underBar = trapped.filter(r => r.kind !== "svg").length;
       m.broken.push(...imageFindings.map(({ msg }) => ({ error: msg })));
       m.portraitDefect=!m.portraitPixels||!!m.portraitPixels.error||m.portraitPixels.sd<8||m.portraitPixels.opaque<95||!m.paint.visible||!m.paint.scene||!m.paint.source?.startsWith("assets/portraits/")||(ts===100&&m.paint.width<(vp.width>=1100?150:78)-1);
       m.actionDefect=m.barTop===null||(ts===100&&vp.width===390&&["citizen","organizer"].includes(role.id)&&m.firstActionBottom!==null&&m.firstActionBottom>m.barTop+1);

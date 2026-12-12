@@ -6,7 +6,12 @@ const test = require("node:test"), assert = require("node:assert/strict");
 const path = require("path"), { pathToFileURL } = require("node:url");
 const VIS = require("../tools/qa/visual/visibility");
 let pw = null; try { pw = require("playwright"); } catch (e) { }
-const skip = pw ? false : "playwright is not installed";
+const requirePw = !!process.env.REQUIRE_PLAYWRIGHT;
+const skip = pw ? false : (requirePw ? false : "playwright is not installed");
+
+test("playwright is present where visibility is gated", { skip: pw ? "present" : false }, () => {
+  assert.ok(pw, "playwright is required: the browser half of this suite would skip silently");
+});
 
 // ---- pure judgement, no browser
 const region = { content: { left: 0, top: 60, right: 800, bottom: 850 } };
