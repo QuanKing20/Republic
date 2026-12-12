@@ -86,6 +86,13 @@ async function run(){
         return G.home==="PA"&&G.me.nm==="Dana Whitfield"&&G.off===0;
       },save));
       assert.equal(await page.locator(".lgs-M"+dir).count(),1);
+      const details=page.locator('[id^="lg-open-"]').first();
+      assert.equal(await details.innerText(),"Details");
+      await details.click();
+      assert.equal(await details.getAttribute("aria-expanded"),"true");
+      await details.click();
+      assert(await evaluate(()=>[...document.querySelectorAll('.lgs button[onclick^="openPro("]')].filter(e=>e.offsetWidth).every(e=>e.offsetHeight>=24&&e.offsetWidth>=24)));
+      assert.equal(await page.getAttribute(".lg-star","aria-hidden"),"true");
       await click(".campaign");
       assert(await evaluate(()=>G.foc && document.querySelector(".lg-slip")!==null));
       await click(".campaign");
@@ -122,8 +129,17 @@ async function run(){
         let ok=true;
         try {
           for(const broken of [()=>{throw Error("QA injected failure")},()=>""]){
-            document.createElement=function(tag,...args){return tag==="template"?broken():original.call(this,tag,...args)};render();
+            let tries=0;
+            document.createElement=function(tag,...args){
+              if(tag==="template"){tries++;return broken()}
+              return original.call(this,tag,...args);
+            };
+            render();render();render();
+            ok=ok&&tries===1&&document.querySelectorAll(".lg-recovery").length===1;
             ok=ok&&!!document.querySelector("main .tabs")&&!document.querySelector(".lgs")&&before===saveText();
+            document.createElement=original;
+            document.querySelector(".lg-recovery button").click();
+            ok=ok&&!!document.querySelector(".lgs");
           }
         } finally {document.createElement=original;render()}
         return ok&&!!document.querySelector(".lgs");
@@ -146,4 +162,5 @@ async function run(){
     assert.deepEqual(errors,[]);
   } finally {await browser.close()}
 }
-run().catch(e=>{console.error(e);process.exitCode=1});
+module.exports={fixture};
+if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1});

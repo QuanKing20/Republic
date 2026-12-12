@@ -90,7 +90,7 @@ const legView = (() => {
   // ---------------------------------------------------------------- shared blocks
   function chamberTabs(ch, cls) {
     return allCh().map(c => `<button class="${cls}${c === ch ? " on" : ""}" aria-pressed="${c === ch}"
-      title="${E(CHN[c])}" id="lg-tab-${c}" onclick="legView.pick('lgCh','${c}')">${E(CHN[c])}${mineCh() === c ? `<span class="lg-star" aria-label="your chamber">★</span>` : ""}</button>`).join("");
+      aria-label="${E(CHN[c])}${mineCh() === c ? ", your chamber" : ""}" title="${E(CHN[c])}" id="lg-tab-${c}" onclick="legView.pick('lgCh','${c}')">${E(CHN[c])}${mineCh() === c ? `<span class="lg-star" aria-hidden="true">★</span>` : ""}</button>`).join("");
   }
 
   function filterBar(ch) {
@@ -192,7 +192,7 @@ const legView = (() => {
       <div class="lg-order-head"><span class="lg-no">${String(i + 1).padStart(2, "0")}</span>
         <div class="lg-order-t"><b>${E(b.t)}</b><small>${E(stageName(b))} · ${E(sponsor(b))}${b.cm ? " · " + E(typeof cmName === "function" ? cmName(b.cm) : b.cm) : ""}</small></div>
         <div class="lg-order-actions">${b.st === "committee" || b.st === "calendar" ? `<button id="lg-campaign-${b.id}" class="lg-btn quiet campaign" title="Run the campaign for this bill" onclick="focusBill(${b.id})">${G.foc === b.id ? "Close campaign" : "Campaign"}</button>` : ""}
-          <button class="lg-btn${f === b.id ? " quiet" : ""}" id="lg-open-${b.id}" aria-expanded="${f === b.id}" onclick="legView.pick('lgFocus',${f === b.id ? "null" : b.id})">${f === b.id ? "Close" : "Open"}</button></div></div>
+          <button class="lg-btn${f === b.id ? " quiet" : ""}" id="lg-open-${b.id}" aria-expanded="${f === b.id}" onclick="legView.pick('lgFocus',${f === b.id ? "null" : b.id})">${f === b.id ? "Hide details" : "Details"}</button></div></div>
       ${stages(b)}
       ${f === b.id ? `<div class="lg-slip ${slipClass}">${bCard(b)}</div>` : ""}</article>`).join("");
   }
@@ -371,9 +371,17 @@ const legView = (() => {
   };
 
   // Build in a detached template. The shell still owns banners, save errors, drawers and focus.
+  // Pause a broken layout for this session. The preference and career stay intact.
+  const paused = new Set();
+  function fallback(dir, ni) {
+    return `<section class="c lg-recovery" role="status">Layout ${dir} is unavailable. Showing the original Legislature.
+      <button onclick="legView.retry()">Retry layout</button>
+      <button onclick="stSet('lg',0)">Keep original</button></section>` + banner(ni) + vL();
+  }
   function view(ni) {
     const dir = ST.lg === 1 ? "M1" : ST.lg === 2 ? "M2" : null;
     if (!dir || typeof document === "undefined") return banner(ni) + vL();
+    if (paused.has(dir)) return fallback(dir, ni);
     try {
       const ch = chvSync(allCh(), pch());
       if (career !== G.me || previousCh !== ch || lastFocus !== G.foc) {
@@ -416,11 +424,13 @@ const legView = (() => {
       return template.innerHTML + history;
     } catch (error) {
       console.warn("Legislature preview unavailable. Restoring original.", error);
-      return banner(ni) + vL();
+      paused.add(dir);
+      return fallback(dir, ni);
     } finally {
       PROJ = null;
     }
   }
+  view.retry = () => { paused.delete("M" + ST.lg); render(); };
   view.profile = () => {
     const picker = document.getElementById("lg-member");
     if (!picker.value) return picker.focus();

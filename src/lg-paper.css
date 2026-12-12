@@ -244,3 +244,6 @@ main.view .lgs.lgs-M2 .bc .path .pk { color:#493b23 !important; }
   .lgs .lg-order-head, .lgs .lg-order-actions { flex-wrap:wrap; max-width:100%; }
   .lgs .lg-order-t { flex:1 1 120px; }
 }
+
+.lgs .lg-lnk, .lgs button[onclick^="openPro("] { min-height: 26px; min-width: 26px; }
+.lgs .lg-star { color: inherit; opacity: 1; }
