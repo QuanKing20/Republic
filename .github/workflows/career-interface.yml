@@ -4,6 +4,8 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'tools/qa/gui/career-interface.js'
+      - 'tools/qa/gui/career-gate.js'
+      - 'tests/career-gate.test.js'
       - 'tools/qa/gui/gameplay-art-preview.js'
       - 'tools/qa/visual-audit.js'
       - 'tools/qa/visual/**'
@@ -25,6 +27,7 @@ jobs:
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - run: node tools/qa/gui/career-interface.js
+      - run: node --test tests/nominee-browser.test.js
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
