@@ -1,3 +1,136 @@
+## Dec 10 GOVERNOR SAVE INTEGRITY: loading never rewrites the constituency (`freebuff/governor-save-integrity`, BL-047)
+
+The Executive resilience run found a governor save whose district name, district lean and archetype all changed when it
+was loaded. It was not the preview: the same rewrite happened with the preview off. It is now fixed and measured.
+
+**Symptom.** `newGame` → `G.off=1;setExec('gov',G.me)` (the QA fixture path, which skips `syncSeat`) → `tick(3)` →
+`saveText()` → `loadText()`: 24–30 stored fields changed. `G.me.dst` went from "Maple Heights" (a State House ward) to
+"all of Ohio"; `G.me.dl` from -0.67 to the state's -8; `G.me.ar` from `inner` to `outer`; the district gained `sw:1` and
+`lv:1`. With the game's own path (`G.off=1;syncSeat();setExec`) the round trip changed nothing, which is why the defect
+only surfaced in the fixture.
+
+**Root cause.** `loadText` calls `refreshDist(1)`, whose `keep` guard only recognised a stored district whose `lv`
+matched the held office (`G.off==0 ? !me.dst.lv : me.dst.lv==G.off`). A governor save whose record had no level — any
+save written where the office changed outside `syncSeat`/`refreshDist`, an older save, a tool — failed the guard and was
+fully re-derived *during the load*. Two consequences, the second much worse than the first:
+
+- the player's political identity was rewritten without an action: `me.dl` and `me.ar` feed `recruitSeat`, `raceSeat`
+  sorting, `buildContest('seat').dl` and which State House seat a returning governor takes (measured: index 26 vs 46 in
+the same save), and the constituency panel changed from a district to the state;
+- the rebuilt record carries `sw` (statewide), and `driftDist()` skips statewide records — so the live game drew one
+  random number for the player each election and the reloaded game did not. Every later draw was shifted: after 20
+  quarters the two games differed in 400+ fields, including state economies, enacted laws (20 vs 17 in TX) and news.
+
+**Correction.** (a) `refreshDist(keep)` keeps whatever district the save holds (`if(keep&&me.dst)return;`) and builds one
+only when the save has none, so loading is a faithful read again. (b) `setExec` refreshes the constituency when it
+installs the player into an office `G.off` already names, so the fixture path and any future caller store a consistent
+record and never read a district panel as governor. (c) a new `distSync()` runs at the top of `tick`, before anything is
+simulated and before any random number is drawn, and reconciles a stored district whose level does not match the held
+office — in the live game and in the reloaded one at the same moment, so a legacy save is repaired without forking.
+
+The one test whose premise was the defect (M12 "loading a stale congressional save repairs the constituency") now
+asserts the stronger contract: the load changes no stored field, and the next quarter derives the district.
+
+**Evidence** (`node tools/qa/save/gov-integrity.js`, exit 0, `rejects []`, `maxDiff 0`; evidence in
+`QA/screenshots/save-integrity/gov.json` and `governor-office.png`):
+
+- promotion matrix, OH/TX/NE/CA/PA × 2 paths: every governor save stores `lv:1`/`sw:1` and loads to 0 differing fields,
+  random-generator state included;
+- the defect's own save (a governor with an "Old Ward" district): loads byte-identically, is reconciled to `lv:1` by the
+  next quarter in both games, and twelve quarters later the live and reloaded careers are identical — same news, same
+  laws;
+- 18 five-cycle matrices (six office levels × OH/D, TX/R, NE/D): 90 save/load cycles, no stored field changes, the
+  constituency of every office level preserved;
+- three governorships saved at quarter 9, 25 and 33 and replayed 12 quarters: identical state, news, laws and approval
+  arithmetic;
+- an older save with no district at all still loads, derives one, invents no people and spends no random numbers;
+- the real page: load round-trips exactly, a stale district is preserved, repaired by the next quarter, the save then
+  round-trips, and the Office screen reads "Your constituency: all of Ohio", with no page errors.
+
+Negative control: the same runner on a8cf33f5 (before the change) reports the rewrite, the missing statewide
+constituency and the forked careers, so the checks can fail. `tests/save-gov-integrity.test.js` (10 tests) re-reads the
+evidence against the exact blobs it names and re-checks the invariant in process. A save written by the pre-fix build
+itself (`node tools/qa/save/old-save.js a8cf33f5`, a throwaway worktree of that revision) also loads here with 0 bytes
+changed and replays twelve quarters identically, both with the game's promotion path and with the setExec-only path that
+stored the defective district.
+
+Limitations: PR #190 is untouched (its runner's governor fixture promotes without `syncSeat`; it produced a consistent
+save before and after this change, and its paired-control line will report `true` when that evidence is next
+regenerated). No merge, no default activation, no spending.
+## Dec 10 EXECUTIVE OPT-IN RESILIENCE: failure recovery, a seed/state/role matrix and real law (`freebuff/u1-u2-152`)
+
+The opt-in Executive desk is now proven against the ways it can fail, not just against the fixture it was built on.
+Nothing is default-on and nothing is merged.
+
+**Recovery.** `src/exview.js` now snapshots the shipped markup that was just rendered, builds the preview off the page,
+swaps it in, and checks that a preview root actually arrived. If the build throws, produces nothing, produces
+markup without its root, or anything after the swap fails, the snapshot goes back verbatim and `data-exp` and
+`--exl2-top` are cleared: a player gets the shipped Executive screen, never half a desk. Counters (`mounts`,
+`refusals`, `restores`, `errors`, `lastFailure`) are visible in `EXVIEW.state()`, and no-op hooks
+(`EXVIEW.hooks.before/after`) let the runner inject failures without a test-only backdoor in the game.
+
+**Measured, not asserted** (`node tools/qa/art-director/optin-resilience.js`, exit 0, `rejects []`):
+
+- Five injected failures (throw before the build, empty markup, markup with no root, a throw during the swap, a
+  throw after a successful swap) all end on the shipped screen with both preview flags cleared, its controls present
+  and 0 undefined handlers; the desk comes back once the injection is removed.
+- 27 combinations — seeds 21/7/55 × Ohio/Texas/Nebraska × President/Governor/out of office — all mount the right
+  page with 0 px overflow, 0 boxless controls and 0 undefined handlers.
+- Signing and vetoing are exercised by pressing the desk's own papers, then advancing a quarter: the signed bill is
+  `law` in the law book, the vetoed bill is `dead` with a `veto` entry in its history (President and Governor).
+- Contrast is measured from pixels, not stylesheets: the ink is made transparent, each box is scrolled to the middle
+  of the screen and photographed, and the median plate behind it is compared with the CSS ink. 42–44 boxes per frame
+  at 1440 and 1920 for both offices; worst 4.96:1, 0 nodes below AA.
+- Keyboard: Tab walks into the desk (6 controls, all with a visible focus ring), Enter changes a budget step and
+  follows a queue entry to its target anchor; the Settings switch turns the preview off and back on; the setting and
+  the career survive a reload; a save made after a law is enacted reloads and re-saves identically.
+
+7 captures and `resilience.json` in `QA/screenshots/art-executive-optin/`; `tests/executive-optin-resilience.test.js`
+re-reads that evidence against the exact blobs it names. Runner and test together:
+`node tools/qa/art-director/optin-resilience.js && node --test tests/executive-optin-resilience.test.js`.
+
+**Open:** the Governor fixture's save reshapes district data on load on this base *with the preview on or off* (both
+reported `false`; not caused by the preview, tracked separately); a veto overridden by the chamber is asserted by the
+runner's branch but no fixture produced one; the observer dossier still describes the state administration; the
+preview still covers the Executive tab only. Independent acceptance of the integration remains Freebuff 2's.
+
+## Dec 10 EXECUTIVE L2 OPT-IN: the accepted desk shipped behind a setting (`freebuff/executive-l2-optin`)
+
+The accepted L2 Executive desk is now playable in the shipped game as a preview, on the current integrated-alpha
+revision (`f933a28c`). Nothing is default-on: the shipped Executive screen is what a player sees, and the switch
+returns to it in one frame.
+
+**How to use it.** Settings → Display → *Executive desk (preview)*. It persists in the browser like every other
+setting. Turn it off to go back to the current screen.
+
+**What was reconciled.** The L2 direction was accepted on the `8cb41169` line, whose Executive desk is the newer
+`vX` (masthead plates, cabinet wall, signature rows) — a screen the integrated game does not have. The preview
+therefore ports the direction, not the screen: `src/exdesk.js` draws its own page over the shipped render, and
+`src/govui.js` is untouched. Two L2-lineage helpers do not exist on this base: the signature row (`sigRowH`) is
+carried as `xpSigRow` with the same markup and the real Sign/Veto handlers, and the pen is the base's own
+`setAct`, which records the decision for the quarter to carry out.
+
+**The four critic refinements are in.** The desk index includes 04 · Appointments; the Governor's queue sits beside
+the first sheets from 1200 px; a short signature sheet no longer stretches to the taller one; queue titles wrap in
+full instead of ending in an ellipsis.
+
+**Measured, not asserted** (`node tools/qa/art-director/integration-optin.js`, exit 0, `rejects []`): default screen
+is production; enabling by a real click persists the setting and mounts the desk; President, Governor and the
+observer dossier at 1440×900 and 1920×1080 with 0 px overflow, 0 low-contrast text, 0 undefined handlers and 0
+boxless controls; budget, signature, decision, queue and courts controls all act on the model; focus and the
+column's scroll survive a re-render; tabs and quarters keep the mount; leaving office hands the tab to the dossier
+and taking office brings the desk back; the setting survives a reload and a save round-trips byte-identically
+(1,233,490 characters); the fallback restores the shipped screen and clears the preview's header offset. 13 captures
+in `QA/screenshots/art-executive-optin/` with `evidence.json` and `report.md`.
+
+**Checks:** `node --test tests/executive-optin.test.js` 11/11. `src/exdesk.js` and `src/exview.js` are listed in
+`tests/harness.js` `ORDER` like every other module, so the static module check passes; both return early when there is
+no `window`, so the headless simulation harness loads them without a DOM.
+
+**Open:** preview covers the Executive tab only; one seed/state per role; the observer dossier describes the state
+administration; text over the scene plate is not contrast-sampled; independent acceptance of this integration
+remains Freebuff 2's, and nothing is merged.
+
 # Development log
 
 ## Dec 8 the 232 contrast review samples: SVG text and a collapsed card (`freebuff/svg-contrast-160`, from #160 head `5e23e13f`)
