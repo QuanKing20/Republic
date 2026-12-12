@@ -1,183 +1,27 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-12T19:39:21.064712+00:00",
+  "observedAt": "2026-12-12T19:59:20.874560+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
       "version": 1,
-      "status": "error",
-      "errorClass": "unclassified"
+      "status": "unavailable"
     }
   },
   "benchmarks": {
     "republic-office-reasoning-v1": {
-      "version": 2,
-      "models": {
-        "gemini-3.8-flash": {
-          "status": "completed",
-          "score": {
-            "correct": 12,
-            "total": 12,
-            "cases": {
-              "01": true,
-              "02": true,
-              "03": true,
-              "04": true,
-              "05": true,
-              "06": true,
-              "07": true,
-              "08": true,
-              "09": true,
-              "10": true,
-              "11": true,
-              "12": true
-            },
-            "formatValid": true,
-            "runId": 9005477
-          }
-        }
-      }
+      "status": "unavailable"
     },
     "republic-office-source-trace-v2": {
-      "version": 1,
-      "models": {
-        "gemini-3.8-flash": {
-          "status": "completed",
-          "score": {
-            "correct": 0,
-            "total": 16,
-            "formatValid": false,
-            "runId": 9005498
-          }
-        },
-        "gpt-6.2-astra": {
-          "status": "completed",
-          "score": {
-            "correct": 16,
-            "total": 16,
-            "cases": {
-              "01": true,
-              "02": true,
-              "03": true,
-              "04": true,
-              "05": true,
-              "06": true,
-              "07": true,
-              "08": true,
-              "09": true,
-              "10": true,
-              "11": true,
-              "12": true,
-              "13": true,
-              "14": true,
-              "15": true,
-              "16": true
-            },
-            "formatValid": true,
-            "runId": 9005499
-          }
-        },
-        "claude-opus-5-5-default": {
-          "status": "completed",
-          "score": {
-            "correct": 16,
-            "total": 16,
-            "cases": {
-              "01": true,
-              "02": true,
-              "03": true,
-              "04": true,
-              "05": true,
-              "06": true,
-              "07": true,
-              "08": true,
-              "09": true,
-              "10": true,
-              "11": true,
-              "12": true,
-              "13": true,
-              "14": true,
-              "15": true,
-              "16": true
-            },
-            "formatValid": true,
-            "runId": 9005500
-          }
-        }
-      }
+      "status": "unavailable"
     }
   },
-  "quota": {
-    "gpu": {
-      "used": 0.0,
-      "remaining": 30.0,
-      "total": 30.0,
-      "refreshAt": "2026-12-19T00:00:00+00:00"
-    },
-    "tpu": {
-      "used": 0.0,
-      "remaining": 20.0,
-      "total": 20.0,
-      "refreshAt": "2026-12-19T00:00:00+00:00"
-    },
-    "daily": {
-      "used": 0.0,
-      "remaining": 10.0,
-      "total": 10.0,
-      "refreshAt": null
-    },
-    "monthly": {
-      "used": 0.13,
-      "remaining": 99.87,
-      "total": 100.0,
-      "refreshAt": "2027-01-05T19:10:42.895000"
-    }
-  },
+  "quota": {},
   "discovery": {
-    "kernels": "available",
-    "tasks": "available"
+    "kernels": "unavailable",
+    "tasks": "unavailable"
   },
-  "discoveredKernels": {
-    "republic-office-art-pilot": {
-      "status": "complete",
-      "report": {
-        "reportSha256": "ea65b8d6a8a4a483e4f1207d73f917ef71435c56f6768bf1b23d59156d602feb",
-        "state": "complete",
-        "schema": 2,
-        "gpuCount": 2,
-        "candidates": 4,
-        "uniqueHashes": 4,
-        "totalWallSeconds": 149.173,
-        "perImageMedianSeconds": 17.869,
-        "width": 1152,
-        "height": 640,
-        "steps": 24,
-        "checkpointSha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
-        "toolSha256": "c7172166e45e22d12633c11b46734bc0077f8e56e9cd9d93804fca3313211c14",
-        "kind": "kaggle-office-art-pilot"
-      }
-    },
-    "republic-sdxl-pilot": {
-      "status": "complete",
-      "report": {
-        "reportSha256": "1654fc5cb7e4ddd15901a7282626aac4bfd8bf945a2059d5ad6a55d724fc0d3e",
-        "state": "complete",
-        "schema": 1,
-        "gpuCount": 2,
-        "baselineImages": 6,
-        "identityImages": 27,
-        "totalWallSeconds": 377.726,
-        "perImageMedianSeconds": 14.412,
-        "aggregatePortraitsPerHour": 468.34,
-        "width": 768,
-        "height": 960,
-        "steps": 20,
-        "checkpointSha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
-        "toolSha256": "4ed4b441c8f1b1557b2b2e7b2b87f8891f3cb5c1b4593957827e98adb6bd5a58",
-        "kind": "kaggle-sdxl-pilot"
-      }
-    }
-  },
+  "discoveredKernels": {},
   "discoveredTasks": {}
 }
