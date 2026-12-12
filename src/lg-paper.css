@@ -237,3 +237,10 @@
 .lgs.lgs-M2 button.lg2-ed:is(.on,:hover) { color:white; background:#663527; }
 .lgs.lgs-M1 button.lg1-ch { background:#172330; color:#e1e8ee; box-shadow:none; border:1px solid #53616e; }
 .lgs.lgs-M1 button.lg1-ch:is(.on,:hover) { background:#e0bd6f; color:#1b1608; }
+/* Keep shared bill summaries legible on paper, including executive signature cards. */
+main.view .lgs.lgs-M2 .bc .m,
+main.view .lgs.lgs-M2 .bc .path .pk { color:#493b23 !important; }
+@media (max-width: 900px) {
+  .lgs .lg-order-head, .lgs .lg-order-actions { flex-wrap:wrap; max-width:100%; }
+  .lgs .lg-order-t { flex:1 1 120px; }
+}

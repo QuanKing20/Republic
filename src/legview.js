@@ -11,7 +11,6 @@
 const legView = (() => {
   const E = esc, X = {};
   let expanded, career, previousCh, lastFocus;
-  const SEL = () => ({lgCh: CHV, lgMode: HM, lgFocus: expanded});
 
   const qn = q => { const m = String(q || "").match(/Q([1-4])\s+(\d{4})/); return m ? +m[2] * 4 + +m[1] : 0; };
   const allCh = () => (typeof CHALL !== "undefined" ? CHALL : ["SH", "SS", "USH", "USS"]).filter(c => members(c).length);
@@ -21,12 +20,12 @@ const legView = (() => {
 
   /** The chamber being read, the members in it, and its organisation. Pure: reads only. */
   function state() {
-    const all = allCh(), want = SEL().lgCh, my = mineCh();
+    const all = allCh(), want = CHV, my = mineCh();
     const ch = all.includes(want) ? want : (all.includes(my) ? my : all[0]);
     const M = members(ch), ld = (G.ld && G.ld[ch]) || { maj: "D", lead: null, min: null };
     return { all, ch, M, ld, d: M.filter(m => m.p === "D").length, mine: my === ch && member() };
   }
-  const mode = () => { const m = SEL().lgMode; return typeof m === "string" && m ? m : "party"; };
+  const mode = () => { const m = HM; return typeof m === "string" && m ? m : "party"; };
   const billsIn = ch => G.bills.filter(b => b.ch === ch);
   const allBills = ch => [...G.bills, ...(G.done || [])].filter(b => b.rcl?.ch === ch);
 
@@ -38,7 +37,7 @@ const legView = (() => {
   }
   const routine = ch => billsIn(ch).filter(b => !(b.sp.id === 0 && !b.req));
   function focus(ch) {
-    const f = SEL().lgFocus;
+    const f = expanded;
     return f != null && billsIn(ch).some(b => b.id === +f) ? +f : null;
   }
   const sponsor = b => b.sp.id === 0 ? "You" : nm(b.sp.id) + " (" + b.sp.p + ")";
@@ -269,7 +268,9 @@ const legView = (() => {
         <header class="lg1-sec"><div class="lg1-sec-t"><h3>Business before the chamber</h3><small>${routine(ch).length} bill${routine(ch).length === 1 ? "" : "s"} the members are handling</small></div></header>
         ${routine(ch).length ? chamberBusiness(ch, "dark") : `<p class="lg-note">The chamber has no other business on its calendar.</p>`}
       </section>
+      <details class="lg1-routine"><summary>Routine business · ${routine(ch).length}</summary>${routineList(ch)}</details>
       <div class="lg1-low">
+        <section class="lg1-cell"><h3>Committees</h3>${committees(st)}</section>
         <section class="lg1-cell"><h3>Recorded divisions</h3>${record(ch)}</section>
         <section class="lg1-cell"><h3>Leadership</h3>${leaders(ch, st.ld)}<p class="lg1-rule">${E(ruleOf(ch))}</p></section>
       </div>
@@ -393,9 +394,17 @@ const legView = (() => {
       picker.setAttribute("aria-label", "Find a member by name");
       picker.add(new Option("Find a member…", ""));
       const names = [];
+      const selected = billsIn(ch).find(b => "b" + b.id === HM);
+      const action = selected && G.act["v" + selected.id];
       for (const seat of seats) {
         seat.setAttribute("tabindex", "-1");
         const id = /^openPro\((\d+)\)$/.exec(seat.getAttribute("onclick"))[1];
+        if (seat.classList.contains("me") && action !== undefined) {
+          const label = G.me.nm + " · Your vote: " + (action === 1 ? "yea" : action === 0 ? "nay" : "present");
+          seat.setAttribute("aria-label", label);
+          seat.querySelector("title").textContent = label;
+          seat.querySelector(".seat-tile").setAttribute("fill", action === 1 ? "#86bba0" : action === 0 ? "#d68b82" : "#8c9aa7");
+        }
         names.push([seat.getAttribute("aria-label"), id]);
       }
       for (const [name,id] of names.sort(([a],[b]) => a.localeCompare(b))) picker.add(new Option(name,id));

@@ -32,6 +32,7 @@ async function run(){
     page.setDefaultTimeout(4000);
     await page.goto(pathToFileURL(path.resolve("index.html")).href);
     const evaluate=f=>page.evaluate(f);
+    assert.equal(await evaluate(()=>ST.lg),0);
     for(const row of [["PA",0,417],["OH",3,42],["TX",4,712],["CA",5,90],["AL",-1,81],["OH",1,98],["TX",2,95]]){
       await page.evaluate(fixture,row);
       for(const dir of [0,1,2]){
@@ -110,6 +111,7 @@ async function run(){
       const yea=await count();
       await click(`[onclick="setAct('v${bill}',0)"]`);
       assert.equal(await count(),yea-1);
+      assert.match(await page.getAttribute(".seat.me","aria-label"),/Your vote: nay/);
       assert.equal(await page.evaluate(id=>G.act["v"+id],bill),0);
       await click(".rail [aria-label='Office']");
       assert.equal(await page.locator(".lgs").count(),0);
@@ -126,10 +128,21 @@ async function run(){
         } finally {document.createElement=original;render()}
         return ok&&!!document.querySelector(".lgs");
       }));
+      await evaluate(()=>{
+        const bill=G.bills.find(b=>b.sp.id===0 && !b.req);
+        talk(members(CHV).find(m=>!m.P).id,bill.id);
+      });
+      assert(await evaluate(()=>!!G.cv));
+      await click(".meeting-room button[onclick*=leave]");
+      assert(await evaluate(()=>!G.cv));
       await click("main button[onclick*='Draft']");
       assert.equal(await evaluate(()=>tab),"Draft");
       console.log("M"+dir+" settings, reload, campaign, committees, keyboard, vote delta, navigation and recovery passed");
     }
+    await evaluate(()=>{tab="Legislature";stSet("lg",0)});
+    assert.equal(await page.locator("main .tabs").count(),1);
+    await page.reload();
+    assert.equal(await evaluate(()=>ST.lg),0);
     assert.deepEqual(errors,[]);
   } finally {await browser.close()}
 }
