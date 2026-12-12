@@ -1,3 +1,71 @@
+## Dec 12 EXECUTIVE REVIEW CORRECTIONS: the fold is measured inside the dock (`freebuff/executive-combined-polish`)
+
+Claude's independent review of #196 (`ddc9e013`) confirmed three defects, and one of them was in our own evidence.
+
+**F-2, the instrument.** `executive-parity.js` anchored every rectangle at the top of `main.view` (94px below the
+scroller's top, where the sticky ribbon ends) but took the fold as `main.clientHeight` from the scroller's top. Every
+"in the fold" figure was therefore overstated by the ribbon: at 1440 the desk really had one option row above the
+dock, not two, and the second memo's buttons straddled it. The fold is now the dock's own edge minus the ribbon, in
+the same coordinates as the rectangles; the measure uses layout pixels (the shell scales itself at 2560×1440, which
+had reported a 34em document as 99 characters). A comparison invariant re-derives the fold from the dock and ribbon
+at every view, and `tests/executive-polish.test.js` fails if they disagree.
+
+**F-1, authority visibility.** An emergency in force (`G.ex.em`) was drawn after section 08 — y≈2,700 of a 2,825px
+board — and named nowhere at the top. It is now a strip directly under the masthead: the kind, the quarter it runs
+to, what it changes about the pen, a link to the orders it governs, its `id` as the anchor, and a row in "On the
+record". The separate declaration panel duplicated the same sentence and cost 100px, so it was merged into the strip.
+
+**F-3, 1280×720.** The Governor's first option row sat half under the dock (628–664 against a dock at 649). A
+`@media(max-height:800px)` composition (72px plate, tighter strip and memorandum) clears it at 1280 as well as at
+1440, 1920 and 2560.
+
+Re-measured with the corrected instrument at four desktop sizes, for President, Governor, observer and a President
+with an emergency in force: **343/343 goals**. First option 664→414 (President 1280) 644→472 (1440) 557→413 (1920)
+746→553 (2560); Governor 662→444, 642→478, 685→419, 917→561. First option fully above the dock in all eight office
+views, and the candidate's own 1280 views did not clear it. Matters named above the dock 1→2 at 1280/1440 and 2→3 at
+1920/2560. Column 17–27% shorter. Emergency strip above the dock at every size, the declaration before section 01.
+All 16 view captures changed. One trade-off is stated rather than hidden: the candidate packed four Governor option
+rows at 1920 by squeezing memo bodies to 151px; the corrected page fits two readable ones.
+
+Evidence, the corrected table and the list of what the first pass overstated: `QA/screenshots/art-executive-polish/report.md`.
+Preview gates re-run on these files (`integration-optin.js` rejects `[]`, `optin-resilience.js` rejects `[]`), 35/35
+executive tests. Not merged; the setting still defaults off.
+
+## Dec 12 EXECUTIVE COMBINED POLISH: the desk reaches its first decision (`freebuff/executive-combined-polish`)
+
+The accepted L2 preview (`b52bbe90`, PR #192) was measured before it was changed, and the measurement is the brief:
+the first decision's options sat **644px** down the column at 1440 (557 at 1920) because a 134px banner was followed by
+a second title block repeating the office line; only **one** option row was above the fold in either office at 1440;
+each section printed a kicker above its title and "The pen" labelled two different instruments; the Governor's memo
+body was **151px** wide at 1920 (23 estimated characters) because the two-column memo stack kept the 232px
+consequence column; two signature sheets sat stacked with a pool of blank paper under them; the observer's dossier was
+a flat slate. The column was 5,461–5,569px tall.
+
+The polish is compositional, not a reskin: one masthead (the painted room carries the paper's name, holder, office and
+date, then a single ruled strip with the office line and five instruments); section heads are a number on the rule and
+the section's own name; the Governor's document is the President's width (1240px) with a document measure (34em,
+72–74 estimated characters) and a state letterhead; the pen is a two-up spread from 1500px; the cabinet is two-up from
+1300px with its measurements under each name; paper grain, lamp glow, brass paper rules and an observer band supply
+the atmosphere without new assets. No option, count or recommendation was invented.
+
+Measured on one harness for both sides (`tools/qa/art-director/executive-parity.js`, baseline in a worktree with
+`EX_TREE` + `EX_BASELINE=1`), judged by `executive-polish.js`: **108/108 goals**. First option 644→472 (−26.7%) and
+557→413 (−25.9%) for the President, 642→478 (−25.5%) and 685→419 (−38.8%) for the Governor; option rows above the
+fold 1→2 at 1440 in both offices; matters named above the fold up by one at three of four views; column 19–26%
+shorter; measure 72–74 characters, both documents 1220px at 1920; 0 repeated section names or labels; 0 low-contrast
+nodes, 0 overflow, 0 unnamed controls, 0 missing handlers; buttons = the model's options. All 6 view captures changed.
+`tests/executive-polish.test.js` (11 tests) includes a negative control that must fail when the evidence is compared
+with itself.
+
+The preview's own gates were re-run on the polished files: `integration-optin.js` rejects `[]` (default off, switch
+persists, all three roles, handlers act, focus/scroll restored, save round-trips byte-identically, fallback immediate)
+and `optin-resilience.js` rejects `[]` (5/5 injected failures restored, 27/27 matrix, 0 contrast failures, keyboard,
+signed and vetoed legislation, saves identical). 33/33 tests across the three executive test files. Evidence, captures
+and the full list of goals: `QA/screenshots/art-executive-polish/report.md`, `polish.md`, `evidence*.json`.
+
+Open: independent acceptance of the polish is Freebuff 2's; the setting still defaults off; the comparison uses one
+seed and state per role (the resilience matrix covers the interaction gates).
+
 ## Dec 10 GOVERNOR SAVE INTEGRITY: loading never rewrites the constituency (`freebuff/governor-save-integrity`, BL-047)
 
 The Executive resilience run found a governor save whose district name, district lean and archetype all changed when it
