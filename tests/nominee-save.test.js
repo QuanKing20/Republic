@@ -71,7 +71,9 @@ const DUPLICATE_PEOPLE = `(()=>{const by=new Map(),seen=new Set();const walk=(o,
   if(!Array.isArray(o)&&typeof o.id=="number"&&o.id>0&&typeof o.nm=="string"&&o.ideo!=null){const a=by.get(o.id)||[];a.push(p);by.set(o.id,a)}
   if(Array.isArray(o))o.forEach((v,i)=>walk(v,p+"."+i,d+1));else for(const k in o)walk(o[k],p+"."+k,d+1)};walk(G,"G",0);
   return [...by.entries()].filter(([id,a])=>a.length>1).map(([id,a])=>id+": "+a.slice(0,3).join(" | "))})()`;
-test("after a load no person exists as two records", () => {
+// The predicate below is pool people: id, name and ideology. It is not "every id-bearing record" (state energy plants
+// and world legislators reuse small ids without ideo), so the invariant is named for what it covers.
+test("after a load no pool person (id+nm+ideo) exists as two records", () => {
   const roles = ["G.off=1;syncSeat();setExec('gov',G.me)", "G.off=2;syncSeat();setExec('pres',G.me)"];
   for (const role of roles) for (const sd of [1, 2, 3]) {
     const g = newGame("OH", "D", sd);

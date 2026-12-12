@@ -8,7 +8,7 @@
 // judicial nominee through the game's own nomination paths, then saves and loads the career five times through the
 // interface and checks after every cycle that the save text, the quarter, both nominee records and the set of people
 // are unchanged. It writes QA/screenshots/save-integrity/nominee-browser.json.
-const fs = require("fs"), path = require("path");
+const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
 const OUT = path.resolve(ROOT, "QA/screenshots/save-integrity");
@@ -20,6 +20,15 @@ const DUP = `(()=>{const by=new Map(),seen=new Set();const walk=(o,p,d)=>{if(!o|
   if(Array.isArray(o))o.forEach((v,i)=>walk(v,p+"."+i,d+1));else for(const k in o)walk(o[k],p+"."+k,d+1)};walk(G,"G",0);
   return [...by.entries()].filter(([id,a])=>a.length>1).map(([id,a])=>id+": "+a.slice(0,3).join(" | "))})()`;
 
+// The evidence must say which tree produced it. A dirty tree is recorded, not hidden.
+function gitInfo() {
+  try {
+    const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
+    const dirty = !!execFileSync("git", ["status", "--porcelain", "--", "src", "tests", "tools"], { cwd: ROOT, encoding: "utf8" }).trim();
+    return { revision, dirty };
+  } catch (e) { return { revision: null, dirty: null }; }
+}
+
 async function run(opts) {
   const o = opts || {};
   const { chromium } = require("playwright");
@@ -27,7 +36,7 @@ async function run(opts) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on("pageerror", e => errors.push(String((e && e.message) || e).split("\n")[0]));
-  const report = { schema: "republic.save.nominee-browser/1", at: new Date().toISOString(), url: GAME, cycles: [], errors, ok: false };
+  const report = { schema: "republic.save.nominee-browser/1", at: new Date().toISOString(), ...gitInfo(), url: GAME, cycles: [], errors, ok: false };
   try {
     await page.goto(GAME);
     await page.waitForFunction(() => typeof newGame === "function" && typeof sv === "function" && typeof loadText === "function", null, { timeout: 30000 });
@@ -88,19 +97,26 @@ async function run(opts) {
     report.people = await page.evaluate(() => Object.keys(G.pool).length);
     report.ok = errors.length === 0 && report.cycles.every(c => c.sameText && c.sameQuarter && c.viewRendered && c.execShared && c.judgeShared && c.duplicates.length === 0);
     fs.mkdirSync(OUT, { recursive: true });
-    await page.screenshot({ path: path.join(OUT, "nominee-browser.png") });
+    // Only a passing run may touch the accepted evidence image.
+    if (report.ok) await page.screenshot({ path: path.join(OUT, "nominee-browser.png") });
     return report;
   } finally {
     await browser.close();
-    fs.mkdirSync(OUT, { recursive: true });
-    fs.writeFileSync(path.join(OUT, "nominee-browser.json"), JSON.stringify(report, null, 1) + "\n");
+    // A failed run must never overwrite accepted evidence: it writes a sibling file whose name ends in .failed.
+    // Tests pass write:false, so a test run cannot change the committed evidence either.
+    if (o.write !== false) {
+      fs.mkdirSync(OUT, { recursive: true });
+      const file = report.ok ? "nominee-browser.json" : "nominee-browser.failed.json";
+      fs.writeFileSync(path.join(OUT, file), JSON.stringify(report, null, 1) + "\n");
+      report.written = file;
+    }
   }
 }
 
 module.exports = { run, DUP };
 if (require.main === module) {
   run().then(r => {
-    console.log(JSON.stringify({ ok: r.ok, cycles: r.cycles.length, nomineeIds: r.nomineeIds, errors: r.errors, first: r.cycles[0] }, null, 1));
+    console.log(JSON.stringify({ ok: r.ok, written: r.written, revision: r.revision, dirty: r.dirty, cycles: r.cycles.length, nomineeIds: r.nomineeIds, errors: r.errors, first: r.cycles[0] }, null, 1));
     if (!r.ok) process.exitCode = 1;
   }).catch(e => { console.error(e); process.exit(1); });
 }

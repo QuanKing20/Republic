@@ -80,18 +80,24 @@ earlier split (a legacy file) is repaired on load from the pool record; this is 
 
 ## Verification at `8f76ed48`
 
-`node --test tests/nominee-save.test.js` — **7 / 7 pass**. Without `relinkNominees();` in `loadText`, **4 / 7 fail**:
+`node --test tests/nominee-save.test.js` — **7 / 7 pass**. With `relinkNominees();` removed from `loadText`,
+**5 / 7 fail** (tests 1, 3, 5, 6, 7):
 
 ```
 ✖ a confirmed nominee is one record after a load, and stays one when they leave office
 ✖ a save written while the copies had already split loads with the pool record as the person
-✖ after a load no person exists as two records        (loaded game, seed 1: a person is stored as two records)
+✖ after a load no pool person (id+nm+ideo) exists as two records
 ✖ a confirmed judicial nominee is the pool record after a load, even from a split save
-ℹ pass 2 / fail 4
+✖ a save one format version behind still loads, repairs and then stays stable
+ℹ pass 2 / fail 5
 ```
 
-Tests 2 (eight cycles), 4 (pending shortlist) and 5 (version 10 save) are guards: they pass with or without the fix,
-and they would fail if the relink invented a person or changed a shortlist.
+Tests 2 (eight cycles) and 4 (pending shortlist) are guards: they pass with or without the fix, and they would fail
+if the relink invented a person or changed a shortlist. The version-10 test is **not** a guard: it asserts
+`shared === true`, so it fails without the relink.
+
+The invariant's predicate is a **pool person**: `id`, `nm` and `ideo`. State energy-plant ids and world legislators
+reuse small ids without an ideology, so a looser id-only test reports namespace collisions rather than shared people.
 
 The seven tests are the four originals plus the generic invariant, the judicial confirmation, and the version 10 save.
 
@@ -109,17 +115,28 @@ picker after a render), clicks **Load**, and closes the panel. Five cycles:
 |---|---|---|---|---|---|---|
 | 1–5 | yes | yes | yes | yes | yes | none |
 
-0 page errors. Evidence: `QA/screenshots/save-integrity/nominee-browser.json` and `nominee-browser.png`. Without
-`relinkNominees();` the same test fails at cycle 1, because the loaded justice and nominee are copies.
+0 page errors. Evidence: `QA/screenshots/save-integrity/nominee-browser.json` and `nominee-browser.png`, regenerated
+with Playwright at the revision the JSON names (`revision`, `dirty: false`, `ok: true`). Without `relinkNominees();`
+the same runner returns `ok:false` with duplicates every cycle and writes **`nominee-browser.failed.json`**, never the
+accepted file; the browser test runs the same code with `write:false`, so a test run cannot replace the evidence.
+
+Two guards keep the evidence honest. `tests/nominee-browser.test.js` now also checks the committed JSON: schema
+`republic.save.nominee-browser/1`, `ok:true`, no page errors, a named clean revision, five cycles, both nominee kinds,
+and `execShared`/`judgeShared` true with no duplicates in every cycle. `nominee-browser.js` records `revision` and
+`dirty` on every run and exits non-zero on failure.
+
+Hosted, `test` and the regression shards **skip** this test without Playwright (`# SKIP playwright is not installed`),
+so a green shard is not a browser pass. The real browser run is the `career-interface` job step
+`node --test tests/nominee-browser.test.js`; in the run reviewed at `757f61a8` it reported `# pass 1`, `# skipped 0`.
 
 ### Legacy saves
 
-Two files written by the **previous revision** (`b52bbe90`), loaded at `8f76ed48`:
+One file written by the **previous revision** (`b52bbe90`) and one synthetic file, both loaded at `8f76ed48`:
 
 | file | bytes | sha256 | what it is | result |
 |---|---|---|---|---|
 | split v11 | 650,200 | `1af3cfc3109b4e3b13692574d01b19d086d2ed45f2e6dcb275d45520994c5aff` | confirmed head resigned after one reload; the nominee copy still says "Education Director", the pool says resigned | loads; pool wins (`out resigned`, `now null`, `car 2`); 82 people before and after; `R` 2115995667 both; 0 duplicates; stable from the second load |
-| v10 | 650,200 | `d88568a56638a739965fdc4ff00e62774e5ced431d1f1ba391fc847eff3ce639` | the same save one format version behind (`G.cau` removed) | migration runs; same repair, same counts, stable |
+| v10 (synthetic) | 650,200 | `d88568a56638a739965fdc4ff00e62774e5ced431d1f1ba391fc847eff3ce639` | **not written by `b52bbe90`**: that revision writes `v:11`. This is the split v11 file rewritten to `v=10` with `G.cau` deleted. Valid because `MIGR[10]` adds only `G.cau` | migration runs; same repair, same counts, stable |
 
 The first load of a split file rewrites that one person pair — that is the repair, and it is the only value change a
 load makes. Both files carry 82 people and the same random stream, so no person is invented and no draw is spent.
@@ -132,7 +149,7 @@ The version 10 case is also a permanent test; the cross-revision files are evide
 | `tools/qa/save/gov-integrity.js` regenerated at `8f76ed48` | 39 cases, 90 cycles, `maxDiff 0`, `rejects []`, page OK (`identical`, stale kept, repaired, round-trip), 0 page errors |
 | `tests/save-gov-integrity.test.js` on the new blobs | 10 / 10 |
 | `tests/nominee-save.test.js` | 7 / 7 |
-| `tests/nominee-browser.test.js` | 1 / 1 |
+| `tests/nominee-browser.test.js` | 2 / 2 (evidence guard + five cycles; the browser half skips without Playwright) |
 | the same ten suites (`nominee-save`, `save-gov-integrity`, `qa-lab`, `qa-longcareer`, `executive-optin`, `executive-optin-resilience`, `m9`, `m12`, `autosave`, `import-confirmation`) at `8f76ed48` | 110 / 110 |
 
 `QA/screenshots/save-integrity/gov.json` names `head: 8f76ed48…` and the git blobs it measured
