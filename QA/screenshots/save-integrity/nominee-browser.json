@@ -1,6 +1,8 @@
 {
  "schema": "republic.save.nominee-browser/1",
- "at": "2026-12-12T17:15:01.404Z",
+ "at": "2026-12-12T18:17:32.487Z",
+ "revision": "b480b5c697181e44404c9168641222526ee6cc81",
+ "dirty": false,
  "url": "file://D:/Documents/Republic/worktrees/Nominee-Closure/index.html",
  "cycles": [
   {
@@ -9,12 +11,9 @@
    "quarter": 0,
    "sameQuarter": true,
    "viewRendered": true,
-   "execShared": false,
-   "judgeShared": false,
-   "duplicates": [
-    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
-    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
-   ],
+   "execShared": true,
+   "judgeShared": true,
+   "duplicates": [],
    "savedStable": true
   },
   {
@@ -23,12 +22,9 @@
    "quarter": 0,
    "sameQuarter": true,
    "viewRendered": true,
-   "execShared": false,
-   "judgeShared": false,
-   "duplicates": [
-    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
-    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
-   ],
+   "execShared": true,
+   "judgeShared": true,
+   "duplicates": [],
    "savedStable": true
   },
   {
@@ -37,12 +33,9 @@
    "quarter": 0,
    "sameQuarter": true,
    "viewRendered": true,
-   "execShared": false,
-   "judgeShared": false,
-   "duplicates": [
-    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
-    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
-   ],
+   "execShared": true,
+   "judgeShared": true,
+   "duplicates": [],
    "savedStable": true
   },
   {
@@ -51,12 +44,9 @@
    "quarter": 0,
    "sameQuarter": true,
    "viewRendered": true,
-   "execShared": false,
-   "judgeShared": false,
-   "duplicates": [
-    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
-    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
-   ],
+   "execShared": true,
+   "judgeShared": true,
+   "duplicates": [],
    "savedStable": true
   },
   {
@@ -65,17 +55,14 @@
    "quarter": 0,
    "sameQuarter": true,
    "viewRendered": true,
-   "execShared": false,
-   "judgeShared": false,
-   "duplicates": [
-    "1608: G.pool.1608 | G.ex.nom.0.cands.0",
-    "1611: G.pool.1611 | G.ex.nom.1.cands.0"
-   ],
+   "execShared": true,
+   "judgeShared": true,
+   "duplicates": [],
    "savedStable": true
   }
  ],
  "errors": [],
- "ok": false,
+ "ok": true,
  "setup": {
   "en": "Morgan Dunn was confirmed 38–2.",
   "jn": "Hugo Quigley was confirmed 34–6.",
