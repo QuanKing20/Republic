@@ -37,3 +37,24 @@ Method: `node tools/qa/political/benchmark.js --seeds=4` (192 careers: 4 bot str
 5. NPC world: state bills about 27% majority-sponsored and 8% minority-sponsored enactment over 120 quarters, inside the vendor range.
 
 Sources: Ballotpedia "Impact of incumbency in state legislative elections" (2022, 2024); GovTrack and BillTrack50 118th Congress totals; FiscalNote and Quorum state enactment summaries. All secondary, to verify against primaries.
+
+## Implementation candidate: minority-party constraints (branch claude/legislative-intelligence)
+Why minority strategists enacted 80-100%: the strategist bot files only bills whose chair, committee and floor counts already say yes (it is an information-complete player), and the old model priced the sponsor's party with one flat -.15 on the chair's vote. Two named mechanisms replace that blind spot (src/congress.js):
+- `creditCost(chair,bill,ch)`: a majority chair prices the credit an opposition sponsor would earn. It scales with the chair's own salience for the bill's strongest policy area (beliefs.js), with how much of the chamber would vote for the bill (popular bills earn more credit), and with how thin the majority is. It falls by a third per co-sponsor from the chair's party (maximum three) and is zero when the chair co-sponsors. Shown in the chair's refusal text.
+- `agendaBar(chair,bill,ch)`: the competing bills the simulation does not model one by one. A bill must clear a bar before a hearing slot is spent on it: higher in Congress than a state house, much lower for the majority's own bills, lower with attention the bill has won and co-sponsors. Does not apply to a Governor/President's own requests or fast-tracked bills.
+
+Measured (same benchmark, same seeds, before to after):
+
+| scenario | before | after |
+|---|---|---|
+| NPC federal majority bills enacted (12 states, 100 quarters) | 28.1% | 14.9% |
+| NPC federal minority | 16.1% | 10.7% |
+| NPC state majority (real vendor band 21-26%) | 23.5% | 24.6% |
+| NPC state minority | 16.3% | 10.4% |
+| Holdout seeds 300-302, legislator bot, competitive seat, minority sponsor | 51.9% | 15.6% |
+| Holdout, legislator, uphill, minority | 9.8% | 0% |
+| Holdout, strategist, competitive, minority | 100% | 95.2% |
+| Holdout, strategist, uphill, minority | 41.4% | 90.9% (different careers; sample 12 careers, noisy) |
+
+Residual: the strategist still enacts about 95% as a minority sponsor because it recruits majority co-sponsors, which is the intended route (shared credit). The price of that route is a schedule slot and a relationship; a stronger negotiation cost (what the co-sponsor asks in return) is the next mechanism and is not yet built. Re-election of the legislator bot in the holdout dropped (94.2 to 84.2% competitive) and in the original seeds changed 89.4 to 87.5%; with 12 to 16 careers per cell this is within noise but is flagged for re-measurement.
+Two fixtures in tests/political-intelligence.test.js changed party (OH D to R) because they asserted that a minority-party player's consensus bill is heard on first filing; assertions are unchanged.

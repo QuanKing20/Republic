@@ -11,7 +11,7 @@ const STR = arg("strategies", "legislator,strategist,cautious,networker").split(
 const cause = w => { w = String(w || ""); return /Stalled in/.test(w) ? "committee: never acted on" : /refused|declined|no momentum/i.test(w) ? "committee: chair" : /voted .* against reporting|failed to report/i.test(w) ? "committee: markup vote" : /Veto/.test(w) ? "veto" : /lost its sponsor/.test(w) ? "sponsor left" : /floor|Yeas|Nays|cloture|failed/i.test(w) ? "floor" : /Became law/.test(w) ? "law" : "other"; };
 const rows = [];
 for (const strat of STR) for (const seat of SEATS) for (const st of STATES) for (let i = 0; i < NS; i++) {
-  const sd = 41 + i, S = STRATEGIES[strat], b = new Bot({ st, pt: sd % 2 ? "D" : "R", sd, start: S.start, se: seat }, { label: "bm", controlled: false });
+  const sd = +arg("seed0", 41) + i, S = STRATEGIES[strat], b = new Bot({ st, pt: sd % 2 ? "D" : "R", sd, start: S.start, se: seat }, { label: "bm", controlled: false });
   if (b.dead) continue;
   for (let q = 0; q < Q && !b.dead; q++) { try { S.quarter(b, q); } catch (e) {} b.tick(); }
   const m = b.m, bills = JSON.parse(b.g.run(`JSON.stringify([...G.bills,...(G.done||[])].filter(b=>b.sp&&b.sp.id==0&&!b.req).map(b=>({st:b.st,why:b.why,maj:G.ld[b.org]?b.sp.p==G.ld[b.org].maj:null,org:b.org})))`));

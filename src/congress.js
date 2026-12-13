@@ -126,7 +126,29 @@ function carryWhip(b,ch){const car=who(b.carry);if(!b.carry||!car||car.P||b.req|
   if(x.debt){x.debt.called=G.n.q;x.debt.bill=b.id;log(b,ch,"whip",`${nm2(car)} called in a favor from ${nm2(m)}, who promised a Yea on the floor.`);if(b.sp.id==0)buzz("whip",`${nm2(car)} collects a favor from ${nm2(m)} for “${b.t}” in the ${CHN[ch]}.`,[car.id,m.id])}
   else{log(b,ch,"whip",`${nm2(car)} worked the floor and won ${nm2(m)}’s commitment for the vote.`);if(b.sp.id==0)buzz("whip",`${nm2(car)} is managing “${b.t}” in the ${CHN[ch]} and has ${nm2(m)}’s vote.`,[car.id,m.id])}}
  return won}
-const chairOK=(c,b,k)=>c&&(c.P?G.act["h"+b.id]!==0&&(G.act["h"+b.id]===1||vote(G.me,bv(b,b.p))>k):vote(c,bv(b,b.ver[b.ch]||b.p))+(c.p==b.sp.p?.25:-.15)+(b.fast?.3:0)>k);
+// Credit denial (minority-party constraint). A majority chair weighs more than the merits: reporting an opposition member's bill hands
+// that member a record to run on. The cost grows with how much the chair cares about the policy area it touches (their own salience for the
+// bill's strongest area, beliefs.js) and with how narrow the majority is, because a thin majority guards its agenda. It shrinks when the
+// majority shares the credit: each co-sponsor from the chair's own party (up to three) removes a third, and a co-sponsoring chair removes it.
+// Nothing here is a random roll or a flat penalty on success: it is a named term that the log, the drafting desk and the chair's
+// refusal text all show.
+function creditCost(c,b,ch){const ld=G.ld[ch];if(!ld||!c||c.P||b.req||!b.sp||c.p!=ld.maj||b.sp.p==c.p)return 0;
+ const cs=(b.cos||[]).map(who).filter(Boolean);if(cs.some(x=>x.id==c.id))return 0;
+ let sal=1;try{const pv=pvOf(b.ver[ch]||b.p),bi=beliefTerm(c,pv)[1];if(bi>=0)sal=salOf(c)[bi]}catch(e){}
+ const M=members(ch),mj=M.filter(m=>m.p==ld.maj).length/Math.max(1,M.length),thin=mj<.56?1.35:mj<.62?1.15:1,shared=Math.min(3,cs.filter(x=>x.p==c.p).length);
+ // the more of the chamber would vote for it, the more credit it earns its sponsor and the more the majority has to lose by reporting it
+ if(CRP.k!=G.n.q){CRP.k=G.n.q;CRP.v={}}let pop=CRP.v[b.id+ch];
+ if(pop==null){const bb=bv(b,b.ver[ch]||b.p);pop=CRP.v[b.id+ch]=M.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,M.length)}
+ return +((.1+.5*pop)*sal*thin*(1-shared/3)).toFixed(3)}
+const CRP={k:-1,v:{}};
+// Competing priorities. A committee hears a small share of what is filed; the chamber's real bill volume (about 10,000 House bills a Congress, a few
+// thousand in a large state) is not simulated one bill at a time, so it shows up as an agenda bar a bill must clear before the chair spends a
+// hearing slot on it. The bar is higher in Congress than in a state house, much lower for the chair's own party (the majority's priorities
+// fill the calendar first), and it falls as the sponsor builds a case: attention the bill has won (press, constituents, pressing it) and
+// co-sponsors from both sides. A member's own request as Governor/President, and fast-tracked bills, are not subject to it.
+function agendaBar(c,b,ch){if(!c||c.P||b.req||b.fast||!b.sp)return 0;const ld=G.ld[ch],mine=ld&&b.sp.p==ld.maj,fed=isFedCh(ch);
+ return +Math.max(0,(fed?.5:.2)*(mine?.25:1.15)-.3*Math.min(1,b.att||0)-.06*Math.min(4,(b.cos||[]).length)).toFixed(3)}
+const chairOK=(c,b,k)=>c&&(c.P?G.act["h"+b.id]!==0&&(G.act["h"+b.id]===1||vote(G.me,bv(b,b.p))>k):vote(c,bv(b,b.ver[b.ch]||b.p))+(c.p==b.sp.p?.25:-.15)-creditCost(c,b,b.ch)-(b.hn?0:agendaBar(c,b,b.ch))+(b.fast?.3:0)>k);
 function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.mem.map(who).filter(Boolean),mine=b.sp.id==0&&!b.req;
  if(b.age>8)return kill(b,ch,`Stalled in the ${C.nm} Committee for two years with no action; the session ended.`);
  if(!b.hn){const waive=b.pass[b.org]&&ch!=b.org;
@@ -150,7 +172,7 @@ function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.m
      if(y>Math.floor(M2.length/2)&&vote(L,bv(b,MP))>-0.1){b.st="calendar";b.cal=0;b.lref=1;b.att=Math.max(b.att||0,.4);
       log(b,ch,"calendar",`Chair ${chair.nm} (${chair.p}) declined a hearing a second time, so ${L.nm} (${LD.maj}) placed the bill directly on the calendar without committee action; ${y} of ${M2.length} members support it.`);
       buzz("leader",`${nm2(L)} bypassed the ${C.nm} Committee to put “${b.t}” on the calendar, where ${y} members back it.`,[L.id]);return}}
-    if(b.hs==1||b.hs%4==0)log(b,ch,"hearing",`Chair ${chair.nm} (${chair.p}) declined to schedule a hearing${b.sp.p!=chair.p?" on an opposing party’s bill":""}; the bill is stalled in the ${C.nm} Committee.${mine?" Meet the chair or build support among committee members to change that.":""}`);return}
+    if(b.hs==1||b.hs%4==0)log(b,ch,"hearing",`Chair ${chair.nm} (${chair.p}) declined to schedule a hearing${b.sp.p!=chair.p?" on an opposing party’s bill":""}${creditCost(chair,b,ch)>.1?`, which would hand the minority a win on an issue the majority wants to own${(b.cos||[]).some(i=>{const x=who(i);return x&&x.p==chair.p})?"":"; a co-sponsor from the majority would share the credit"}`:""}; the bill is stalled in the ${C.nm} Committee.${mine?" Meet the chair or build support among committee members to change that.":""}`);return}
    if(mine&&!waive&&!b.fast&&(b.att||0)<.3&&chair.rel<25&&!pressOK(b)){b.ix=(b.ix||0)+1;if(b.ix==1||b.ix%3==0)log(b,ch,"idle",`No momentum: you have not pressed this bill lately, so Chair ${chair.nm} has other priorities. Talk to the chair or committee members to get it scheduled.`);return}
    if(mine&&!waive&&!b.fast){b.hd=G.n.q+1;log(b,ch,"hearing",`Chair ${chair.nm} set a hearing for next quarter (${qlab(b.hd)}). You can choose the witnesses.`);
     post("hear",{key:"h"+b.id,bill:b.id,t:`Hearing on your ${b.t}`,body:`Chair ${chair.nm} (${chair.p}) will hold the hearing next quarter. You may invite up to three witnesses; the chair adds one of their own.`,why:"Testimony moves members. A witness backed by the state’s own projections can win votes; an overstated claim can backfire.",dl:1,opts:[{id:"go",l:"Choose witnesses"},{id:"staff",l:"Let staff choose"}],pri:2});return}}
