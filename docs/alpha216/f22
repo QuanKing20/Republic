@@ -1,0 +1,66 @@
+TAP version 13
+# (node:24) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: crc32 matches the standard check value
+ok 1 - crc32 matches the standard check value
+  ---
+  duration_ms: 0.81995
+  type: 'test'
+  ...
+# Subtest: a good package reads back byte for byte and passes the structure check (deflate and stored)
+ok 2 - a good package reads back byte for byte and passes the structure check (deflate and stored)
+  ---
+  duration_ms: 3.283338
+  type: 'test'
+  ...
+# Subtest: a flipped byte inside a file is caught by the CRC (and an invalid zip is refused)
+ok 3 - a flipped byte inside a file is caught by the CRC (and an invalid zip is refused)
+  ---
+  duration_ms: 0.639099
+  type: 'test'
+  ...
+# Subtest: the structure check reports each kind of bad package, and each report is specific
+ok 4 - the structure check reports each kind of bad package, and each report is specific
+  ---
+  duration_ms: 0.392329
+  type: 'test'
+  ...
+# Subtest: the command line exits 1 for a package that references a missing file and 0 for a good one (no browser needed)
+ok 5 - the command line exits 1 for a package that references a missing file and 0 for a good one (no browser needed)
+  ---
+  duration_ms: 125.738081
+  type: 'test'
+  ...
+# (node:25) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:72) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:80) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rebuilding leaves sibling outputs alone and rejects unrelated runtime inputs
+ok 6 - rebuilding leaves sibling outputs alone and rejects unrelated runtime inputs
+  ---
+  duration_ms: 132.384691
+  type: 'test'
+  ...
+# Subtest: desktop gate distinguishes bundled resources from network attempts
+ok 7 - desktop gate distinguishes bundled resources from network attempts
+  ---
+  duration_ms: 0.394523
+  type: 'test'
+  ...
+# Subtest: a PATH without archive utilities produces a repeatable real ZIP with UTF-8 file names
+ok 8 - a PATH without archive utilities produces a repeatable real ZIP with UTF-8 file names
+  ---
+  duration_ms: 101.314815
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 310.004014

@@ -1,0 +1,35 @@
+PA 0 417 0 {"ms":34,"same":true,"mounted":false,"ch":"SH","size":203,"seats":203,"draft":true,"prefs":2,"overflow":0}
+PA 0 417 1 {"ms":75,"same":true,"mounted":true,"ch":"SH","size":203,"seats":203,"draft":true,"prefs":2,"overflow":0}
+PA 0 417 2 {"ms":77,"same":true,"mounted":true,"ch":"SH","size":203,"seats":203,"draft":true,"prefs":2,"overflow":0}
+OH 3 42 0 {"ms":20,"same":true,"mounted":false,"ch":"SS","size":33,"seats":33,"draft":true,"prefs":2,"overflow":0}
+OH 3 42 1 {"ms":14,"same":true,"mounted":true,"ch":"SS","size":33,"seats":33,"draft":true,"prefs":2,"overflow":0}
+OH 3 42 2 {"ms":16,"same":true,"mounted":true,"ch":"SS","size":33,"seats":33,"draft":true,"prefs":2,"overflow":0}
+TX 4 712 0 {"ms":69,"same":true,"mounted":false,"ch":"USH","size":435,"seats":435,"draft":true,"prefs":2,"overflow":0}
+TX 4 712 1 {"ms":70,"same":true,"mounted":true,"ch":"USH","size":435,"seats":435,"draft":true,"prefs":2,"overflow":0}
+TX 4 712 2 {"ms":80,"same":true,"mounted":true,"ch":"USH","size":435,"seats":435,"draft":true,"prefs":2,"overflow":0}
+CA 5 90 0 {"ms":38,"same":true,"mounted":false,"ch":"USS","size":100,"seats":100,"draft":true,"prefs":2,"overflow":0}
+CA 5 90 1 {"ms":33,"same":true,"mounted":true,"ch":"USS","size":100,"seats":100,"draft":true,"prefs":2,"overflow":0}
+CA 5 90 2 {"ms":29,"same":true,"mounted":true,"ch":"USS","size":100,"seats":100,"draft":true,"prefs":2,"overflow":0}
+AL -1 81 0 {"ms":24,"same":true,"mounted":false,"ch":"SH","size":105,"seats":105,"draft":false,"prefs":0,"overflow":0}
+AL -1 81 1 {"ms":33,"same":true,"mounted":true,"ch":"SH","size":105,"seats":105,"draft":false,"prefs":0,"overflow":0}
+AL -1 81 2 {"ms":25,"same":true,"mounted":true,"ch":"SH","size":105,"seats":105,"draft":false,"prefs":0,"overflow":0}
+OH 1 98 0 {"ms":38,"same":true,"mounted":false,"ch":"SH","size":99,"seats":99,"draft":false,"prefs":0,"overflow":0}
+OH 1 98 1 {"ms":30,"same":true,"mounted":true,"ch":"SH","size":99,"seats":99,"draft":false,"prefs":0,"overflow":0}
+OH 1 98 2 {"ms":18,"same":true,"mounted":true,"ch":"SH","size":99,"seats":99,"draft":false,"prefs":0,"overflow":0}
+TX 2 95 0 {"ms":66,"same":true,"mounted":false,"ch":"USH","size":435,"seats":435,"draft":false,"prefs":0,"overflow":0}
+TX 2 95 1 {"ms":78,"same":true,"mounted":true,"ch":"USH","size":435,"seats":435,"draft":false,"prefs":0,"overflow":0}
+TX 2 95 2 {"ms":56,"same":true,"mounted":true,"ch":"USH","size":435,"seats":435,"draft":false,"prefs":0,"overflow":0}
+Legislature preview unavailable. Restoring original. Error: QA injected failure
+    at tries (eval at evaluate (:377:30), <anonymous>:5:43)
+    at document.createElement (eval at evaluate (:377:30), <anonymous>
+Legislature preview unavailable. Restoring original. TypeError: Cannot create property 'innerHTML' on string ''
+    at view (file:///tmp/a216/src/legview.js:395:26)
+    at render0 (file:///tmp/a216/src/ui.js:11
+M1 settings, reload, campaign, committees, keyboard, vote delta, navigation and recovery passed
+Legislature preview unavailable. Restoring original. Error: QA injected failure
+    at tries (eval at evaluate (:377:30), <anonymous>:5:43)
+    at document.createElement (eval at evaluate (:377:30), <anonymous>
+Legislature preview unavailable. Restoring original. TypeError: Cannot create property 'innerHTML' on string ''
+    at view (file:///tmp/a216/src/legview.js:395:26)
+    at render0 (file:///tmp/a216/src/ui.js:11
+M2 settings, reload, campaign, committees, keyboard, vote delta, navigation and recovery passed

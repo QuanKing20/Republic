@@ -1,0 +1,413 @@
+{
+  "version": "ind216",
+  "generated": "2026-12-13T15:59:05.484Z",
+  "widths": [
+    1440,
+    1920
+  ],
+  "shots": [
+    {
+      "screen": "Courts",
+      "width": 1440,
+      "shot": "courts/1440.png",
+      "full": "courts/1440-full.png",
+      "heading": "U.S. Supreme Court",
+      "measured": {
+        "controls": 26,
+        "focusable": 26,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 9,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "layout": {
+        "height": 2464,
+        "width": 1232,
+        "overflowX": 0,
+        "left": 208,
+        "right": 1440,
+        "docOverflow": false
+      },
+      "pageErrors": []
+    },
+    {
+      "screen": "Justice",
+      "width": 1440,
+      "shot": "justice/1440.png",
+      "full": "justice/1440-full.png",
+      "heading": "Ohio · justice system",
+      "measured": {
+        "controls": 11,
+        "focusable": 11,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "layout": {
+        "height": 2507,
+        "width": 1232,
+        "overflowX": 0,
+        "left": 208,
+        "right": 1440,
+        "docOverflow": false
+      },
+      "pageErrors": []
+    },
+    {
+      "screen": "Courts",
+      "width": 1920,
+      "shot": "courts/1920.png",
+      "full": "courts/1920-full.png",
+      "heading": "U.S. Supreme Court",
+      "measured": {
+        "controls": 26,
+        "focusable": 26,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 9,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "layout": {
+        "height": 2335,
+        "width": 1700,
+        "overflowX": 0,
+        "left": 214,
+        "right": 1914,
+        "docOverflow": false
+      },
+      "pageErrors": []
+    },
+    {
+      "screen": "Justice",
+      "width": 1920,
+      "shot": "justice/1920.png",
+      "full": "justice/1920-full.png",
+      "heading": "Ohio · justice system",
+      "measured": {
+        "controls": 11,
+        "focusable": 11,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "layout": {
+        "height": 2380,
+        "width": 1700,
+        "overflowX": 0,
+        "left": 214,
+        "right": 1914,
+        "docOverflow": false
+      },
+      "pageErrors": []
+    }
+  ],
+  "interactions": [
+    {
+      "width": 1440,
+      "steps": [
+        {
+          "label": "federal courts switch to the state courts",
+          "before": {
+            "CTV": "F",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "S"
+        },
+        {
+          "label": "a case opens onto its provisions",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "no case"
+        },
+        {
+          "label": "the docket funnel reports the open cases",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": {
+            "stages": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "total": 0,
+            "open": 0
+          }
+        },
+        {
+          "label": "a nomination is made through the game's own handler",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "no nomination"
+        },
+        {
+          "label": "justice compares all fifty states",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "cmp",
+            "tab": "Justice",
+            "msg": ""
+          },
+          "result": {
+            "sub": "cmp",
+            "rows": 50,
+            "states": 50
+          }
+        },
+        {
+          "label": "a justice bill is drafted from the policy lever",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "cmp",
+            "tab": "Justice"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Draft",
+            "msg": ""
+          },
+          "result": {
+            "tab": "Draft",
+            "title": "Hire 2,750 police officers."
+          }
+        },
+        {
+          "label": "the standing panel marks this state once per measure",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Draft"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Justice",
+            "msg": ""
+          },
+          "result": {
+            "rows": 3,
+            "marks": 3
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1920,
+      "steps": [
+        {
+          "label": "federal courts switch to the state courts",
+          "before": {
+            "CTV": "F",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "S"
+        },
+        {
+          "label": "a case opens onto its provisions",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "no case"
+        },
+        {
+          "label": "the docket funnel reports the open cases",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": {
+            "stages": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "total": 0,
+            "open": 0
+          }
+        },
+        {
+          "label": "a nomination is made through the game's own handler",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "no nomination"
+        },
+        {
+          "label": "justice compares all fifty states",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "cmp",
+            "tab": "Justice",
+            "msg": ""
+          },
+          "result": {
+            "sub": "cmp",
+            "rows": 50,
+            "states": 50
+          }
+        },
+        {
+          "label": "a justice bill is drafted from the policy lever",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "cmp",
+            "tab": "Justice"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Draft",
+            "msg": ""
+          },
+          "result": {
+            "tab": "Draft",
+            "title": "Hire 2,750 police officers."
+          }
+        },
+        {
+          "label": "the standing panel marks this state once per measure",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Draft"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Justice",
+            "msg": ""
+          },
+          "result": {
+            "rows": 3,
+            "marks": 3
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "problems": []
+}

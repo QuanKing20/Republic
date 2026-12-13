@@ -1,0 +1,26 @@
+(node:45) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:52) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a player who leaves office with a nomination unanswered does not strand the federal bench
+ok 1 - a player who leaves office with a nomination unanswered does not strand the federal bench
+  ---
+  duration_ms: 14552.884134
+  type: 'test'
+  ...
+# Subtest: negative control: a player who answers every nomination keeps a full bench
+ok 2 - negative control: a player who answers every nomination keeps a full bench
+  ---
+  duration_ms: 14773.919219
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29442.582821

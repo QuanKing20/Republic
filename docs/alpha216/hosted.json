@@ -1,0 +1,428 @@
+{
+  "head": "44290682ccc82a391f35aafb104a05752198f446",
+  "runs": [
+    {
+      "id": 49127589100,
+      "name": "career-interface",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 300,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589100/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589100/logs",
+      "workflow_id": 442727004
+    },
+    {
+      "id": 49127589205,
+      "name": "qa",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 608,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589205/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589205/logs",
+      "workflow_id": 441270028
+    },
+    {
+      "id": 49127589094,
+      "name": "windows-compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 422,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589094/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589094/logs",
+      "workflow_id": 441595865
+    },
+    {
+      "id": 49127589066,
+      "name": "tests",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 777,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589066/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589066/logs",
+      "workflow_id": 438998281
+    },
+    {
+      "id": 49127589219,
+      "name": "alpha-endurance",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 384,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589219/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589219/logs",
+      "workflow_id": 442996624
+    },
+    {
+      "id": 49127589048,
+      "name": "deep-graphics",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 383,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589048/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589048/logs",
+      "workflow_id": 443001140
+    },
+    {
+      "id": 49127589316,
+      "name": "exhaustive-system-audit",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 365,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589316/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589316/logs",
+      "workflow_id": 443055119
+    },
+    {
+      "id": 49127589110,
+      "name": "installed-stack-verification",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 221,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589110/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589110/logs",
+      "workflow_id": 443062074
+    },
+    {
+      "id": 49127589113,
+      "name": "portrait-preview",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 285,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589113/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589113/logs",
+      "workflow_id": 441604821
+    },
+    {
+      "id": 49127589099,
+      "name": "legislative-comparison",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 363,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589099/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589099/logs",
+      "workflow_id": 443039228
+    },
+    {
+      "id": 49127589077,
+      "name": "repository-audit",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 368,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589077/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589077/logs",
+      "workflow_id": 443047992
+    },
+    {
+      "id": 49127589052,
+      "name": "secret-scan",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 189,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589052/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589052/logs",
+      "workflow_id": 443148287
+    },
+    {
+      "id": 49127589335,
+      "name": "executive-design-lock",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 14,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589335/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589335/logs",
+      "workflow_id": 451426004
+    },
+    {
+      "id": 49127589304,
+      "name": "codeql",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 184,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589304/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589304/logs",
+      "workflow_id": 443148288
+    },
+    {
+      "id": 49127589095,
+      "name": "integration-gate",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 75,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589095/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49127589095/logs",
+      "workflow_id": 443146398
+    }
+  ],
+  "jobs": [
+    {
+      "id": 151122888532,
+      "name": "real-interface",
+      "workflow": "career-interface",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888839,
+      "name": "visual-atlas",
+      "workflow": "career-interface",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122889134,
+      "name": "quick",
+      "workflow": "qa",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122890530,
+      "name": "integrated-sequential",
+      "workflow": "qa",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151122890568,
+      "name": "deep",
+      "workflow": "qa",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151122890717,
+      "name": "distributed-benchmark",
+      "workflow": "qa",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151122890923,
+      "name": "integrated-simulation",
+      "workflow": "qa",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151122890997,
+      "name": "integrated-parallel",
+      "workflow": "qa",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151122891163,
+      "name": "integrated-browser",
+      "workflow": "qa",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151122888641,
+      "name": "windows",
+      "workflow": "windows-compatibility",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888575,
+      "name": "Regression shard 1/4",
+      "workflow": "tests",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888861,
+      "name": "Regression shard 4/4",
+      "workflow": "tests",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888872,
+      "name": "Regression shard 3/4",
+      "workflow": "tests",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888918,
+      "name": "Regression shard 2/4",
+      "workflow": "tests",
+      "conclusion": "success"
+    },
+    {
+      "id": 151124702002,
+      "name": "test",
+      "workflow": "tests",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888615,
+      "name": "preview",
+      "workflow": "portrait-preview",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888743,
+      "name": "inventory",
+      "workflow": "repository-audit",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888212,
+      "name": "scan",
+      "workflow": "secret-scan",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122889615,
+      "name": "lock",
+      "workflow": "executive-design-lock",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888779,
+      "name": "analyze (javascript-typescript)",
+      "workflow": "codeql",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122889089,
+      "name": "analyze (python)",
+      "workflow": "codeql",
+      "conclusion": "success"
+    },
+    {
+      "id": 151122888539,
+      "name": "plan",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130084,
+      "name": "endurance",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130110,
+      "name": "careers (3)",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130130,
+      "name": "integration-browser",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130138,
+      "name": "careers (1)",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130143,
+      "name": "careers (5)",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130146,
+      "name": "careers (2)",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130147,
+      "name": "careers (7)",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130151,
+      "name": "careers (4)",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130171,
+      "name": "careers (8)",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123130182,
+      "name": "careers (6)",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151123131599,
+      "name": "player-profile",
+      "workflow": "integration-gate",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151123132027,
+      "name": "post-merge-baseline",
+      "workflow": "integration-gate",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151126428110,
+      "name": "integrated",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 151127271499,
+      "name": "integration-required",
+      "workflow": "integration-gate",
+      "conclusion": "success"
+    }
+  ],
+  "career": {
+    "revision": "5a16b4cae88771eb13f310fde5cfdea5f7cb19ab",
+    "browser": "160.0.8195.19",
+    "accepted": true,
+    "cases": [
+      {
+        "state": "CA",
+        "seed": 12,
+        "mode": 0,
+        "status": "legislative-slice-reached",
+        "ms": 58396,
+        "agreements": 4
+      },
+      {
+        "state": "CA",
+        "seed": 12,
+        "mode": 1,
+        "status": "legislative-slice-reached",
+        "ms": 59446,
+        "agreements": 4
+      },
+      {
+        "state": "CA",
+        "seed": 12,
+        "mode": 2,
+        "status": "legislative-slice-reached",
+        "ms": 57838,
+        "agreements": 4
+      },
+      {
+        "state": "OH",
+        "seed": 8,
+        "mode": 0,
+        "status": "legislative-slice-reached",
+        "ms": 56519,
+        "agreements": 1
+      },
+      {
+        "state": "OH",
+        "seed": 8,
+        "mode": 1,
+        "status": "legislative-slice-reached",
+        "ms": 57228,
+        "agreements": 1
+      },
+      {
+        "state": "OH",
+        "seed": 8,
+        "mode": 2,
+        "status": "legislative-slice-reached",
+        "ms": 56336,
+        "agreements": 1
+      }
+    ]
+  }
+}

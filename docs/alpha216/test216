@@ -1,0 +1,135 @@
+✔ nq(4) autosaves once, and the autosave is the state after the fourth quarter (846.316784ms)
+✔ an interrupted advance still autosaves where it stopped (281.090999ms)
+✔ IndexedDB load does not read an older slot while worker serialization is pending (112.639977ms)
+✔ IndexedDB authorizes the exact record only after successful semantic load (170.861615ms)
+✔ ph() and phBand() agree at every boundary, including exactly ±.2 (2466.944222ms)
+✔ the bench summary states a lean or a tie, and counts only when a seat is empty (1960.471984ms)
+✔ the state bench uses the same classifier on its seven judges (1941.769927ms)
+✔ the state lawsuit decision appears on the state court page only (1571.369357ms)
+✔ negative control: the unfiltered list (the old behaviour) would have shown it on the federal page (1392.252435ms)
+✔ a forty-year career keeps the conviction measure and its series honest (13416.409461ms)
+✔ an older save with nine-field history rows opens, then records the new field (2110.246187ms)
+✔ a state vacancy names the state senate and is filled on the state bench (1792.89614ms)
+✔ a federal confirmation card states the votes it needs (1613.758575ms)
+✔ a staff appointment by a non-player chief leaves no phantom vacancy (1610.413872ms)
+✔ the shared projection drops only the added conviction field (1.684675ms)
+✔ the projection keeps a genuine state difference (0.286921ms)
+✔ the Courts tab keeps the locator the visual atlas clicks (2343.207903ms)
+✔ the bench strip counts the court it describes (2096.585817ms)
+✔ the bench panel counts each justice by the label on that justice's own card (3664.558732ms)
+✔ the docket funnel counts every open case once, in its own stage (1837.998484ms)
+✔ a case opens on its provisions, and a ruling shows the vote it was decided by (1778.483912ms)
+✔ two lawsuits over the same measure are distinguishable on the desk (1176.909165ms)
+✔ each jurisdiction shows only its own decisions, on its own bench (1374.59253ms)
+✔ a vacancy offers every nominee, with the chamber's real outlook (1394.749561ms)
+✔ the Justice measure row reports six numbers, each with its own recorded trend (1600.469484ms)
+✔ every Justice sparkline is its own recorded series, ending at the closing value (3006.56397ms)
+✔ each Justice measure reports its own model series, and the trend ends at the value (1618.799388ms)
+✔ a backlogged court reports the share of cases filed it convicts, not the rate among cases it reaches (4034.651667ms)
+✔ the standing panel ranks the state against the other forty-nine, from their own numbers (1106.553699ms)
+✔ the comparison view lists every state that has a justice system and marks the home row (1217.102892ms)
+✔ drawing either workspace changes nothing and consumes no randomness (1051.214977ms)
+✔ names and captions coming from the player stay escaped on both screens (1315.790444ms)
+✔ the small-label style cannot make a button unclickable (1264.377539ms)
+✔ every control on the two screens names a handler the game defines (1292.912399ms)
+✔ a player who leaves office with a nomination unanswered does not strand the federal bench (16394.107896ms)
+✖ negative control: a player who answers every nomination keeps a full bench (14800.051366ms)
+✔ failed import closes stale confirmation, retains career and exposes error (340.570223ms)
+✔ failed import from empty menu permits retry (13.430862ms)
+✔ import failure survives a subsequent menu render and clears when navigating (127.123311ms)
+✔ Justice: starting crime and incarceration follow real FBI and BJS state baselines (315.615798ms)
+✔ M14b other states' laws are challenged in court: some are struck down, some upheld, each really changes the lawbook (24112.648551ms)
+✔ the committed browser evidence is a passing five-cycle run (10.896012ms)
+✖ five save and load cycles through the Save & load panel keep one record per person (49.19567ms)
+✔ a confirmed nominee is one record after a load, and stays one when they leave office (654.047172ms)
+✔ repeated save and load cycles change nothing: same text, same people, same nominee ids (745.561767ms)
+✔ a save written while the copies had already split loads with the pool record as the person (324.195729ms)
+✔ a pending nominee's shortlist is left alone: its candidates are in no pool and are not invented into one (242.660014ms)
+✔ after a load no pool person (id+nm+ideo) exists as two records (11839.062795ms)
+✔ a confirmed judicial nominee is the pool record after a load, even from a split save (252.148005ms)
+✔ a save one format version behind still loads, repairs and then stays stable (229.330607ms)
+✔ native UTF-8 pack path is byte-identical to the legacy encoder (814.210211ms)
+✔ packed saves round-trip exactly, including names and punctuation (226.447857ms)
+✔ packed text never contains a lone surrogate, so browsers cannot corrupt it (171.71033ms)
+✔ damaged packed data is refused instead of half-loaded (146.633022ms)
+✔ packing a career-sized save shrinks it enough for browser storage (785.908698ms)
+✔ a save larger than the browser quota is still stored and loads back identically (3098.362619ms)
+✔ saves written before packing existed still load (167.016345ms)
+✔ a failed autosave is reported to the player instead of passing silently (113.994687ms)
+✔ packing is lossless for identities, relationships, memories and history (644.634056ms)
+✔ long Unicode text round-trips exactly, including astral pairs, combining marks, RTL and lone surrogates (2821.159812ms)
+✔ seeded randomized round trips (Unicode JSON of many shapes) (6311.754202ms)
+✔ a valid save with data appended is refused, not silently accepted (141.863921ms)
+✔ malformed headers are refused without throwing (104.781884ms)
+✔ truncation at every boundary is refused and never returns partial data (109.225421ms)
+✔ a header claiming a huge size cannot make the decoder allocate it (116.13864ms)
+✔ every packed save is canonical: no accepted stream carries unused bytes (141.005652ms)
+✔ a save written by the first packed build still loads (90.6579ms)
+✔ compression match dictionary stays bounded across long and short saves (3657.712808ms)
+✔ old save versions 10, 9, 8 and 7 each load and keep playing, and none is silently skipped (4049.3719ms)
+✔ crc32 matches the standard check value (1.018547ms)
+✔ a good package reads back byte for byte and passes the structure check (deflate and stored) (7.247205ms)
+✔ a flipped byte inside a file is caught by the CRC (and an invalid zip is refused) (1.335592ms)
+✔ the structure check reports each kind of bad package, and each report is specific (0.651276ms)
+✔ the command line exits 1 for a package that references a missing file and 0 for a good one (no browser needed) (304.959395ms)
+✔ drawer import waits for consent and cancellation retains the active career (517.778207ms)
+✔ oversize files never reach FileReader and errors permit a retry (14.39432ms)
+✔ stale reads cannot supersede a later selection; imported labels remain text (406.854491ms)
+✔ late validation failure retains the unfinished draft and menu (134.234722ms)
+✔ rebuilding leaves sibling outputs alone and rejects unrelated runtime inputs (299.069397ms)
+✔ desktop gate distinguishes bundled resources from network attempts (0.412039ms)
+✔ the runner exercises the defect, can fail, and measures the real page (1.026983ms)
+✔ the evidence was measured on this revision and rejected nothing (2.778335ms)
+✔ installing the player in an executive office stores that office's constituency and round-trips it (0.234172ms)
+✔ a stale district record is preserved by the load and reconciled by the next quarter (0.224367ms)
+✔ five save/load cycles in every office level keep the same stored game (0.301062ms)
+✔ a governorship saved mid-career replays identically from the save (0.19308ms)
+✔ an older save with no district still loads, gets one, and invents nobody (0.359059ms)
+✔ the real page loads the governor save unchanged and names the state as the constituency (0.194422ms)
+✔ in process: loading a governor's save changes no stored field, and the quarter reconciles it (569.136859ms)
+✔ the load path keeps a stored district; the derivation lives in the office change and the quarter (177.958265ms)
+ℹ tests 90
+ℹ suites 0
+ℹ pass 88
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33388.022102
+
+✖ failing tests:
+
+test at tests/courts-orphan-nomination.test.js:21:1
+✖ negative control: a player who answers every nomination keeps a full bench (14800.051366ms)
+  AssertionError [ERR_ASSERTION]: 8 == 9
+      at TestContext.<anonymous> (/tmp/a216/tests/courts-orphan-nomination.test.js:22:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 9,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/nominee-browser.test.js:38:1
+✖ five save and load cycles through the Save & load panel keep one record per person (49.19567ms)
+  browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+  ╔════════════════════════════════════════════════════════════╗
+  ║ Looks like Playwright was just installed or updated.       ║
+  ║ Please run the following command to download new browsers: ║
+  ║                                                            ║
+  ║     npx playwright install                                 ║
+  ║                                                            ║
+  ║ <3 Playwright Team                                         ║
+  ╚════════════════════════════════════════════════════════════╝
+      at run (/tmp/a216/tools/qa/save/nominee-browser.js:35:34)
+      at TestContext.<anonymous> (/tmp/a216/tests/nominee-browser.test.js:41:19) {
+    name: 'Error',
+    log: []
+  }

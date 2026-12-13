@@ -1,0 +1,32 @@
+✔ a player who leaves office with a nomination unanswered does not strand the federal bench (13441.879398ms)
+✖ negative control: a player who answers every nomination keeps a full bench (12327.389846ms)
+✔ the committed browser evidence is a passing five-cycle run (1.738939ms)
+✔ five save and load cycles through the Save & load panel keep one record per person (5074.011108ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31420.785589
+
+✖ failing tests:
+
+test at tests/courts-orphan-nomination.test.js:21:1
+✖ negative control: a player who answers every nomination keeps a full bench (12327.389846ms)
+  AssertionError [ERR_ASSERTION]: 8 == 9
+      at TestContext.<anonymous> (/tmp/a216/tests/courts-orphan-nomination.test.js:22:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 9,
+    operator: '==',
+    diff: 'simple'
+  }

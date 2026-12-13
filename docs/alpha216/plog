@@ -1,0 +1,10 @@
+package acceptance on linux 6.18.64 (node v24.24.0)
+  ok    read the zip  (593 entries, 14.6 MB, sha256 247c43e19607)
+  ok    structure: portable names, one top folder, nothing that must not ship, every referenced file present  (ok)
+  ok    extract with Node, CRC-checking every file, into a path with a space and a non-ASCII letter  (588 files into /tmp/Republic Accept ü t25GYY)
+  ok    extract with the operating system's own tool and compare byte for byte  (588 files identical)
+  ok    load Playwright
+  ok    chromium: opens from file:// offline with no errors and no broken images  (1 images, 149.0.7827.0)
+  ok    chromium: new game, eight quarters, save, close the browser, reopen the same profile, load, identical  (quarter 8, 1449966 characters identical)
+
+PASS: 7 of 7 steps passed -> /tmp/p216/report.json
