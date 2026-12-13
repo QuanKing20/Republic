@@ -95,7 +95,7 @@ const legView = (() => {
 
   function filterBar(ch) {
     const m = mode(), list = billsIn(ch).filter(b => ["committee", "calendar", "conference", "exec"].includes(b.st));
-    return `<label class="lg-filter"><span>Colour the chamber by</span><select aria-label="Colour the chamber by" onchange="legView.pick('lgMode',this.value)">
+    return `<label class="lg-filter"><span>Color the chamber by</span><select aria-label="Color the chamber by" onchange="legView.pick('lgMode',this.value)">
       <option value="party"${m === "party" ? " selected" : ""}>Party and wing</option>
       <option value="trust"${m === "trust" ? " selected" : ""}>Trust in you</option>
       ${list.map(b => `<option value="b${b.id}"${m === "b" + b.id ? " selected" : ""}>Likely vote: ${E(b.t.slice(0, 32))}</option>`).join("")}</select></label>`;
@@ -104,7 +104,7 @@ const legView = (() => {
   function legend(m, b) {
     if (b) return `<i class="lg-sw ok"></i>likely yea <i class="lg-sw un"></i>undecided <i class="lg-sw no"></i>likely nay`;
     if (m === "trust") return `<i class="lg-sw ok"></i>trusts you <i class="lg-sw un"></i>neutral <i class="lg-sw no"></i>distrusts you`;
-    return `<i class="lg-sw D"></i>Democrats <i class="lg-sw R"></i>Republicans · darker is further from the centre`;
+    return `<i class="lg-sw D"></i>Democrats <i class="lg-sw R"></i>Republicans · darker is further from the center`;
   }
 
   function leaders(ch, ld) {

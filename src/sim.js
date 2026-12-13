@@ -52,7 +52,23 @@ function saveShape(g){if(!plainObj(g.S)||!plainObj(g.me)||!plainObj(g.n))return 
 function saveCore(g){return!!(g&&typeof g=="object"&&g.S&&g.home&&g.S[g.home]&&g.me&&typeof g.me=="object"&&g.n&&Number.isFinite(g.n.q)&&Array.isArray(g.leg)&&Number.isFinite(g.cap)&&saveShape(g))}
 // JSON.parse makes "__proto__" an ordinary own key, which every `for (id in map)` loop then treats as a person, a state or a bill. A game never writes one, so a file that has one is hostile or damaged: the key is dropped (values that merely contain the word are kept).
 const parseSave=t=>JSON.parse(t,/__proto__|\\u[0-9a-f]{4}/i.test(t)?(k,v)=>k==="__proto__"?undefined:v:undefined);
-function saveOk(g){const A=Array.isArray;return!!(saveCore(g)&&A(g.sen)&&A(g.USH)&&A(g.USS)&&A(g.bills)&&A(g.done)&&A(g.inbox)&&g.gov&&g.prs&&g.grp&&Number.isFinite(g.cap)&&Number.isFinite(g.off))}
+// Version 11 predates the optional co-sponsorship ledger. Validate before replacing a live career.
+function validObligations(g){
+ const id=x=>Number.isSafeInteger(x)&&x>0;
+ if(g.obId!==undefined&&(!Number.isSafeInteger(g.obId)||g.obId<0||g.obId===Number.MAX_SAFE_INTEGER))return false;
+ if(g.ob===undefined)return true;
+ if(!Array.isArray(g.ob))return false;
+ const ids=new Set(),open=new Set();
+ for(const o of g.ob){
+  if(!plainObj(o)||!id(o.id)||!(o.id<=g.obId)||ids.has(o.id)||!id(o.cr)||!(o.db===0||id(o.db))||o.db===o.cr||!id(o.bill))return false;
+  if(!["open","lapsed","kept","broken"].includes(o.st)||o.kind!=="cosponsor"||!Number.isSafeInteger(o.q)||o.q<0||o.q>g.n.q)return false;
+  for(const q of [o.called,o.end])if(q!==undefined&&(!Number.isSafeInteger(q)||q<o.q||q>g.n.q))return false;
+  ids.add(o.id);
+  if(o.st==="open"){const pair=o.cr+"/"+o.db;if(open.has(pair))return false;open.add(pair)}
+ }
+ return true;
+}
+function saveOk(g){const A=Array.isArray;return!!(saveCore(g)&&validObligations(g)&&A(g.sen)&&A(g.USH)&&A(g.USS)&&A(g.bills)&&A(g.done)&&A(g.inbox)&&g.gov&&g.prs&&g.grp&&Number.isFinite(g.cap)&&Number.isFinite(g.off))}
 // JSON writes the player once per place they appear (chamber seat, candidate list, executive office...). After loading, every copy must be the one live object again,
 // otherwise votes, campaigns and the chamber read a stale player that no longer changes (this was the source of saved games drifting from the same game played straight through).
 function relinkMe(){const me=G.me,seen=new Set(),walk=o=>{if(!o||typeof o!="object"||seen.has(o))return;seen.add(o);for(const k in o){const v=o[k];if(v&&typeof v=="object"){if(v!==me&&v.P&&v.id===0&&v.nm===me.nm&&v.st==null&&v.cls==null&&v.dist==null)o[k]=me;else walk(v)/* a federal or state-senate seat is its own record (it carries st, dist and cls: a state senator has no st but has cls and dist); only plain duplicates of the player are re-linked */}}};walk(G)}

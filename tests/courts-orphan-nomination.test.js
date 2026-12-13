@@ -29,6 +29,17 @@ const run = (answer) => {
 // What must not happen is an older vacancy carried into the final snapshot, an orphaned nomination, or a seat
 // that is still empty after the chamber has had six more quarters to confirm someone.
 function checkAnswered([end, later]) {
+  assert.equal(later.length, 6);
+  for (const [offset,s] of [end,...later].entries()) {
+    assert.equal(s.q, end.q+offset, "consecutive quarters required");
+    assert.equal(s.pick,0,"no transient orphan");
+    assert.equal(s.seats.length,9);
+    const ids=s.seats.filter(id=>id!==null);
+    assert.ok(ids.every(id=>Number.isSafeInteger(id)&&id>0));
+    assert.equal(new Set(ids).size,ids.length,"one justice cannot fill two seats");
+    assert.deepEqual(s.vacancies.map(v=>v.i).sort(),s.seats.flatMap((id,i)=>id===null?[i]:[]));
+    for (const v of s.vacancies) assert.ok(Number.isInteger(v.q)&&v.q<=s.q,"vacancy date");
+  }
   assert.equal(end.pick, 0, "an unanswered pick must not wait on a former president");
   assert.equal(end.seats.length, 9);
   const empty = end.seats.flatMap((id, i) => id ? [] : [i]);
@@ -58,11 +69,15 @@ test("answered nominations fill the bench after any final-quarter departure", ()
 });
 test("a stale, missing, orphaned or unfilled vacancy cannot pass as a departure", () => {
   const full = {q:209, seats:[1,2,3,4,5,6,7,8,9], vacancies:[], pick:0};
-  const rest = [full, full, full, full, full, full];
+  const rest = Array.from({length:6},(_,i)=>({...full,q:209+i}));
   const end = {...full, q:208, seats:[1,2,3,4,5,6,7,8,null], vacancies:[{q:208,i:8}]};
   checkAnswered([end, rest]);
+  for (const bad of [rest.slice(0,1),Array(6).fill(full),rest.map((s,i)=>i===2?{...s,pick:1}:s),
+    rest.map((s,i)=>i===2?{...s,seats:[1,1,3,4,5,6,7,8,9]}:s),
+    rest.map((s,i)=>i===2?{...s,vacancies:[{q:s.q,i:0}]}:s)])
+    assert.throws(()=>checkAnswered([end,bad]),assert.AssertionError);
   for (const bad of [{vacancies:[]}, {vacancies:[{q:207,i:8}]}, {vacancies:[{q:208,i:7}]}, {pick:1}])
     assert.throws(() => checkAnswered([{...end,...bad}, rest]), assert.AssertionError);
   assert.throws(() => checkAnswered([end,[{...end,q:209}, ...rest.slice(1)]]), assert.AssertionError);
-  assert.throws(() => checkAnswered([end,[full,full,full,full,full,{...full,seats:[1,2,3,4,5,6,7,8,null]}]]), assert.AssertionError);
+  assert.throws(() => checkAnswered([end,[...rest.slice(0,5),{...rest[5],vacancies:[{q:214,i:8}],seats:[1,2,3,4,5,6,7,8,null]}]]), assert.AssertionError);
 });
