@@ -2,7 +2,7 @@
 const test = require("node:test"),
   assert = require("node:assert/strict");
 const { newGame } = require("./harness");
-const { judge, scenarios } = require("../tools/qa/gui/career-gate");
+const { judge, scenarios } = require("../tools/qa/gui/career-contract");
 const { measure, needed, aggregate } = require("../tools/qa/political/measure");
 const { matrix, campaign, swings } = require("../tools/qa/political/policy");
 const plan = require("../tools/qa/political/plan.json");

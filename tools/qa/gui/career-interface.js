@@ -35,7 +35,7 @@ const PRI = [
   "hit",
   "pos",
 ];
-const { judge, accept, scenarios } = require("./career-gate");
+const { evaluate, accept, scenarios } = require("./career-gate");
 async function career(browser, scenario, probe = null) {
   const adaptive = probe?.policy;
   const { state, seed, mode } = scenario;
@@ -76,12 +76,10 @@ async function career(browser, scenario, probe = null) {
   page.setDefaultTimeout(5000);
   page.on("pageerror", (e) => report.errors.push(e.message));
   const read = () =>
-    page.evaluate((observe) => ({
-      ...(observe ? {
-        losses: G.me.lost || 0,
-        primaryLoss: G.camp?.out === "primary",
-        race: G.camp?.id ?? null,
-      } : {}),
+    page.evaluate(() => ({
+      losses: G.me.lost || 0,
+      primaryLoss: G.camp?.out === "primary",
+      race: G.camp?.id ?? null,
       q: G.n.q,
       office: G.off,
       officeName: OFFN(),
@@ -100,7 +98,7 @@ async function career(browser, scenario, probe = null) {
         .filter((b) => b.sp.id === 0 && !b.req)
         .map((b) => ({ id: b.id, title: b.t, status: b.st, ch: b.ch })),
       deals: G.dl.length,
-    }), !!probe);
+    }));
   async function click(loc, label, optional = false) {
     const el = loc.first();
     if (
@@ -262,7 +260,7 @@ async function career(browser, scenario, probe = null) {
           "outreach()",
           "prepDebate()",
         ];
-        if (probe) (report.plans ??= []).push({q: (await read()).q, choices});
+        (report.plans ??= []).push({q: (await read()).q, choices});
         for (const h of choices) {
           const before = await read();
           if (
@@ -625,7 +623,8 @@ async function career(browser, scenario, probe = null) {
     await shot("failure").catch(() => {});
   } finally {
     report.ms = Date.now() - start;
-    report.status = judge(report);
+    report.assessment = evaluate(report);
+    report.status = report.assessment.status;
     save();
     if (!probe) await context.tracing.stop(
       report.status === "legislative-slice-reached"

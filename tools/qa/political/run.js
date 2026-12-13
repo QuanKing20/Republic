@@ -14,7 +14,8 @@ async function main() {
   for (const [world,dir] of Object.entries(roots)) {
     if (git(dir,"status","--porcelain","--","src","assets","index.html","tools/qa","tests"))
       throw Error("Dirty inputs: "+dir);
-    git(dir,"diff","--exit-code",plan.worlds[world],"HEAD","--","index.html","src","assets","tools/qa/gui/career-gate.js");
+    git(dir,"diff","--exit-code",plan.worlds[world],"HEAD","--","index.html","src","assets");
+    if(git(dir,"rev-parse",plan.worlds[world]+":tools/qa/gui/career-gate.js")!==git(root,"rev-parse","HEAD:tools/qa/gui/career-contract.js"))throw Error("Changed baseline contract");
     if (world === "reference" && git(dir,"rev-parse","HEAD")!==plan.worlds.reference)
       throw Error("Wrong reference");
   }

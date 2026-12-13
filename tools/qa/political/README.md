@@ -22,3 +22,18 @@ Read the measures separately.
 - Capabilities require evidence from the row. A signature alone cannot certify negotiation. Committee hearing text distinguishes an actual hearing or a waiver from a scheduling notice. The original gate remains stricter about requiring the whole chain in a single run.
 - Outcomes report observed results by state. Compare seeds within states. Three layouts on one seed represent one political world. This is a small diagnostic sample with no calibrated win-rate standard. Loss of coverage in any paired row requires review.
 - The independent arithmetic oracle covers only California and Ohio state chambers. Changes in rules, membership, language or procedural routes require independent review. Recorded events are observations, not protection against a forged report. Reproduce from trusted commits.
+
+## Hardening candidate
+
+The original six-case policy is preserved byte-for-byte in ../gui/career-contract.js. The candidate gate requires that contract plus an independent check of observed game records. The existing test suites still exercise the frozen contract. New tests call the public gate directly. No cohort grants release authority.
+
+From a clean checkout containing the base commit named in holdout.json, with Chromium and Playwright installed, run the following.
+
+~~~sh
+node --test tests/career-gate.test.js tests/political-shadow.test.js tests/political-hardening.test.js
+node tools/qa/political/holdout.js
+~~~
+
+The second command consumes the frozen holdout once and writes raw.json and report.json under qa-report/holdout/<revision>. A successful diagnostic requires all 12 internally consistent records, at least one supported political loss and at least one full signed career. A signing without the full negotiation chain is a coverage gap even where enactment is intact. Unsupported outcomes stay unresolved. A failed deterministic career still blocks release independently.
+
+An interaction failure indicates a browser or control error. An integrity failure indicates contradictory records that require replay to distinguish broken simulation behavior from damaged evidence. A coverage gap cannot certify success. A political defeat requires positive evidence of a loss. The California and Ohio thresholds and English event formats are specific to these scenarios. Extending the gate to other states requires an independent rule check.

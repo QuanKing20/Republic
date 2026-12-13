@@ -1,5 +1,5 @@
 "use strict";
-const { judge, accept } = require("../gui/career-gate");
+const contract = require("../gui/career-contract");
 const plan = require("./plan.json");
 const policy = require("./policy");
 const assert = require("node:assert/strict");
@@ -28,6 +28,8 @@ function examine(r) {
   if (!Array.isArray(r.errors) || !f || !q?.length || !m?.citizen)
     return gap("truncated");
   if (
+    !Object.hasOwn(sizes, s.state) ||
+    !plan.modes.includes(s.mode) ||
     s.mode !== r.layout ||
     r.initial.state !== s.state ||
     r.initial.party !== "D" ||
@@ -190,6 +192,23 @@ function examine(r) {
     )
   )
     return defect("roll call total");
+  if (
+    o.history.some(
+      (e) =>
+        ["passage", "conference vote", "hearing", "markup"].includes(e.ev) &&
+        !["SH", "SS"].includes(e.ch),
+    )
+  )
+    return defect("unknown chamber");
+  if (
+    o.history.filter((e) => ["dead", "law"].includes(e.ev)).length > 1 ||
+    o.history.filter((e) => e.ev === "veto").length > 1
+  )
+    return defect("duplicate terminal event");
+  // A majority calculation must refer to the recorded decision on the same quarter.
+  const matches = (event, v) =>
+    event?.q === v.q &&
+    new RegExp("Yeas " + v.y + ", Nays " + v.n + "(?![0-9])").test(event.t);
   const roll = (ch, kind) =>
     o.votes.filter((v) => v.kind === kind && v.ch === ch);
   for (const ch of ["SH", "SS"]) {
@@ -198,10 +217,20 @@ function examine(r) {
     if (
       passed !== (o.pass?.[ch] === 1) ||
       votes.length > 1 ||
+      o.history.filter((e) => e.ev === "passage" && e.ch === ch).length > 1 ||
       passed !== (votes.length === 1 && votes[0].y >= needed(s.state, ch))
     )
       return defect(ch + " passage");
-    if (passed) {
+    if (
+      votes.length &&
+      !matches(passed ? o.history[at("passage", ch)] : last, votes[0])
+    )
+      return defect(ch + " roll call disagrees with history");
+    if (
+      passed ||
+      votes.length ||
+      (last.ch === ch && /^Failed on the /.test(o.reason))
+    ) {
       const markup = o.history.findIndex(
         (e) => e.ch === ch && e.ev === "markup" && /to report/.test(e.t),
       );
@@ -209,12 +238,14 @@ function examine(r) {
         (e) =>
           e.ch === ch &&
           e.ev === "hearing" &&
-          /^Hearing (before|waived)/.test(e.t),
+          (/^Hearing before the .+ Committee/.test(e.t) ||
+            (ch === "SS" &&
+              e.t === "Hearing waived: the State House already passed it.")),
       );
       if (
         hearing < 0 ||
         markup <= hearing ||
-        markup >= at("passage", ch) ||
+        markup >= (passed ? at("passage", ch) : at("dead", ch)) ||
         !r.sessions.some(
           (x) => x.ch === ch && x.stage === "committee" && x.mode === s.mode,
         )
@@ -223,18 +254,34 @@ function examine(r) {
       if (
         ch === "SS" &&
         (at("transfer", "SS") <= at("passage", "SH") ||
-          hearing <= at("passage", "SH"))
+          hearing <= at("transfer", "SS"))
       )
         return defect("transfer");
       if (
         ch === "SS" &&
-        (!caps.includes("SH") || at("passage", "SH") >= at("passage", "SS"))
+        (!caps.includes("SH") ||
+          (passed && at("passage", "SH") >= at("passage", "SS")))
       )
         return defect("chamber order");
-      caps.push(ch);
+      if (passed) caps.push(ch);
     }
   }
   const both = caps.includes("SS");
+  if (
+    !caps.includes("SH") &&
+    (o.history.some((e) => e.ch === "SS") ||
+      r.sessions.some((x) => x.ch === "SS"))
+  )
+    return defect("Senate without House passage");
+  if (
+    !both &&
+    (at("conference") >= 0 || r.sessions.some((x) => x.stage === "exec"))
+  )
+    return defect("advanced without both chambers");
+  if (at("conference") >= 0 && at("conference") <= at("passage", "SS"))
+    return defect("early conference");
+  if (at("override") >= 0 && at("veto") < 0)
+    return defect("override event without veto");
   if (o.votes.some((v) => v.kind === "override") && at("veto") < 0)
     return defect("override without veto");
   if (
@@ -254,6 +301,7 @@ function examine(r) {
       if (
         v.length !== 1 ||
         v[0].y < needed(s.state, ch) ||
+        !matches(o.history[at("conference vote", ch)], v[0]) ||
         at("conference vote", ch) <= at("conference")
       )
         return defect("conference");
@@ -286,6 +334,14 @@ function examine(r) {
     for (const ch of ["SH", "SS"]) {
       const v = roll(ch, "override");
       if (v.length !== 1) return gap("override vote");
+      const chamber = ch === "SH" ? "State House" : "State Senate";
+      if (
+        last.q !== v[0].q ||
+        !last.t.includes(
+          chamber + ", Yeas " + v[0].y + ", Nays " + v[0].n + ";",
+        )
+      )
+        return defect("override tally disagrees with history");
       if (v[0].y < needed(s.state, ch, true)) failed = true;
     }
     return failed
@@ -376,6 +432,7 @@ function measure(row) {
 module.exports = { measure, needed };
 
 function aggregate(data) {
+  const { accept } = require("../gui/career-gate");
   assert.deepEqual(data.worlds, plan.worlds);
   assert.match(data.revision, /^[0-9a-f]{40}$/);
   const expected = policy.matrix();
@@ -411,7 +468,7 @@ function aggregate(data) {
       if (x.integrity !== "consistent") x.caps = [];
       let original;
       try {
-        original = judge(r);
+        original = contract.judge(r);
       } catch {
         original = "invalid evidence";
       }
