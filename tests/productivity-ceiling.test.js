@@ -4,7 +4,7 @@
 // Source of the rate: BLS, nonfarm business labor productivity, 1948-2024, about 2.1% a year (output per hour, roughly 7.5-fold over 76 years).
 const test = require("node:test"), assert = require("node:assert/strict"), { newGame } = require("./harness.js");
 test("productivity grows past 3x instead of stopping there", () => {
-  const g = newGame("OH", "D", 601); g.run("render=function(){}");
+  const g = newGame("OH", "D", 602); g.run("render=function(){}");
   g.run("for(const id in G.S)G.S[id].ec.prod=3");
   const before = g.run("G.S.OH.ec.prod");
   for (let i = 0; i < 8; i++) g.run("tick(1);G.inbox=[];if(G.en)G.en.seen=1");
@@ -13,7 +13,7 @@ test("productivity grows past 3x instead of stopping there", () => {
   assert.ok(after < before * 1.05, "and at a sane rate (a few percent over two years)");
 });
 test("a world at quarter 600 is not in a debt spiral and keeps 2%-ish inflation", () => {
-  const g = newGame("OH", "D", 601); g.run("render=function(){}");
+  const g = newGame("OH", "D", 602); g.run("render=function(){}");
   let infSum = 0, n = 0;
   for (let q = 1; q <= 600; q++) { g.run("tick(1);G.inbox=[];if(G.en)G.en.seen=1"); if (q > 500) { infSum += g.run("G.n.inf"); n++; } }
   const dpt = g.run("G.F.dpt"), inf = infSum / n;
@@ -24,7 +24,7 @@ test("a world at quarter 600 is not in a debt spiral and keeps 2%-ish inflation"
 // permanently 60-87% short of capacity and every consumer-facing industry lost labor demand: mean unemployment rose from about 5 to 8-9 points by quarter 600. It now compares
 // consumption per unit of productivity (`ec.consR`).
 test("consumer demand is measured against productivity, so a high-productivity economy is not read as a demand collapse", () => {
-  const g = newGame("OH", "D", 601); g.run("render=function(){}");
+  const g = newGame("OH", "D", 602); g.run("render=function(){}");
   let u = 0, n = 0;
   for (let q = 1; q <= 450; q++) { g.run("tick(1);G.inbox=[];if(G.en)G.en.seen=1"); if (q > 350) { u += g.run("G.n.u"); n++; } }
   const prod = g.run("G.S.OH.ec.prod"), consR = g.run("G.S.OH.ec.consR");

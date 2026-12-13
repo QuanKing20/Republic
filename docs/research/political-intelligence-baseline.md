@@ -58,3 +58,24 @@ Measured (same benchmark, same seeds, before to after):
 
 Residual: the strategist still enacts about 95% as a minority sponsor because it recruits majority co-sponsors, which is the intended route (shared credit). The price of that route is a schedule slot and a relationship; a stronger negotiation cost (what the co-sponsor asks in return) is the next mechanism and is not yet built. Re-election of the legislator bot in the holdout dropped (94.2 to 84.2% competitive) and in the original seeds changed 89.4 to 87.5%; with 12 to 16 careers per cell this is within noise but is flagged for re-measurement.
 Two fixtures in tests/political-intelligence.test.js changed party (OH D to R) because they asserted that a minority-party player's consensus bill is heard on first filing; assertions are unchanged.
+
+## Negotiation and coalitions (branch claude/negotiation-coalitions, on top of #221)
+Mechanism (src/world.js `obMake/obTick/obBreak/obKept`, optional saved field `G.ob`, no save-version change):
+- A co-sponsorship is a trade. A member who signs a bill, especially a majority member joining a minority sponsor so the majority shares the credit (`creditCost`), becomes a creditor. After two or more quarters the creditor collects: a vote on a bill they sponsor or strongly support, in the debtor's chamber.
+- NPC sponsors use it too: in each quarter, minority NPC sponsors without a majority co-sponsor recruit one (deterministic `hn` gate, willing members only), creating the same obligation. NPC debtors honor it with a probability that rises with their integrity (`int`) and with how close the bill is to their views, committing a vote and signing on when they like it. A refusal is a broken promise: relationship damage (`mdMark`), `wb` and `int` fall, and the creditor withdraws from the debtor's live bills (coalition fragmentation, which can reopen the credit problem).
+- The player's debts arrive as an inbox request (`ask`/`trade`). A promise becomes a binding roll-call deal; an explicit refusal breaks the obligation; an unanswered request lapses with the existing slight.
+Measured (same benchmark; seeds 400-402 predeclared before running; competitive and uphill seats):
+
+| scenario | #221 | this branch |
+|---|---|---|
+| strategist, competitive seat, minority enactment | 93.5% | 60.9% |
+| strategist, uphill seat, minority (small n, 4-6 bills) | 25% | 77.8% |
+| strategist, all bills enacted | 96.8% / 81.3% | 83.6% / 87.7% |
+| legislator re-election, competitive | 80.7% | 84.0% |
+| legislator re-election, uphill | 60.0% | 59.3% |
+| NPC federal majority bills (12 states x 100 q) | 14.9% | 19.9% |
+| NPC federal minority | 10.7% | 7.6% |
+| NPC state majority (vendor band 21-26%) | 24.6% | 19.2% |
+| NPC state minority | 10.4% | 7.4% |
+Federal majority enactment is not excessively restrictive: 19.9% of resolved NPC federal majority bills becomes law, above the real 1-3% of all introduced bills (that population includes bills never meant to move), and 2.6 times the minority rate. State majority at 19.2% is slightly under the 21-26% vendor range (sample 130 bills; one standard error is about 3.5 points) and is flagged for re-measurement.
+The uphill-seat strategist cell is not evidence of a change: it holds 4-6 resolved bills.

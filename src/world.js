@@ -35,6 +35,42 @@ function favOwed(b,sp,c){G.fav.push({c:c.id,d:sp.id,q:G.n.q,bill:b.id});G.favMad
  buzz("deal",`${nm2(sp)} won ${nm2(c)}’s vote for “${b.t}” and now owes a favor in return.`,[sp.id,c.id])}
 function favPaid(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.fv=(c.fv||0)+1;G.favPaid=(G.favPaid||0)+1;mdMark(sp,c,.35,"kept their word on a favor");mdMark(c,sp,.15,"was treated fairly");
  buzz("favor",`${nm2(c)} repays ${nm2(sp)} and backs “${b.t}”.`,[c.id,sp.id])}
+// ---- Co-sponsorship obligations (G.ob, optional saved field).
+// A member who signs onto a colleague's bill, above all a majority member joining a minority sponsor so the majority shares the credit
+// (creditCost, congress.js), spends their name and expects reciprocity: a vote on a bill they sponsor or strongly support. The ledger is used by
+// NPC sponsors against each other exactly as it is used against the player. An obligation is collected once, after at least two quarters,
+// on a live bill of the creditor in the debtor's chamber. An NPC debtor honors it by committing a vote (and signing on when they like the
+// bill); a debtor who refuses breaks their word: the creditor stops trusting them (mdMark, c.wb), their credibility (c.int) falls, and the
+// creditor withdraws from the debtor's live bills, which can reopen the credit problem the co-sponsorship had solved. The player's debts
+// arrive as an ordinary request in the inbox (sub "trade", it.ob) and are settled by the same roll-call deal machinery as any promise.
+function obMake(cr,db,b,kind){if(!cr||cr.P||!b||cr.id==null)return null;G.ob=G.ob||[];const dbid=db&&db.id!=null?db.id:0;if(G.ob.some(o=>o.cr==cr.id&&o.db==dbid&&o.st=="open"))return null;
+ const o={id:(G.obId=(G.obId||0)+1),cr:cr.id,db:dbid,q:G.n.q,bill:b.id,kind:kind||"cosponsor",st:"open"};G.ob.push(o);if(G.ob.length>80)G.ob=G.ob.filter(x=>x.st=="open").concat(G.ob.filter(x=>x.st!="open").slice(-30));return o}
+function obBreak(o,why){const cr=who(o.cr),db=o.db?who(o.db):G.me;o.st="broken";o.end=G.n.q;if(!cr||!db)return;
+ if(o.db&&!db.P){db.wb=(db.wb||0)+1;db.int=cl((db.int||.5)-.07,.05,.95);mdMark(cr,db,-.65,"broke their word after a co-sponsorship");G.favBroken=(G.favBroken||0)+1;chron(cr,`${db.nm} did not return a co-sponsorship`)}
+ else{remember(cr,"betray",-6,why||"you did not return their co-sponsorship",o.bill)}
+ // durability: the creditor takes their name off the debtor's bills that are still in play
+ let n=0;for(const b of G.bills){if(!b.cos||!["committee","calendar"].includes(b.st)||b.sp.id!=o.db||!b.cos.includes(cr.id))continue;b.cos=b.cos.filter(i=>i!=cr.id);n++;log(b,b.ch,"cosp",`${cr.nm} withdrew as a co-sponsor.`)}
+ if(n)buzz("deal",`${nm2(cr)} withdraws support from ${o.db?nm2(db):"you"} after a co-sponsorship was not returned.`,[cr.id,o.db||0])}
+function obKept(o){const cr=who(o.cr);o.st="kept";o.end=G.n.q;if(!cr)return;const db=o.db?who(o.db):null;if(db&&!db.P){db.kept=(db.kept||0)+1;mdMark(cr,db,.3,"returned a co-sponsorship")}else remember(cr,"help",3,"you returned their co-sponsorship",o.bill)}
+function obTick(){G.ob=G.ob||[];
+ // 1) NPC sponsors in the minority recruit a majority co-sponsor, the same way the player can
+ let made=0;
+ for(const b of G.bills){if(made>=2)break;if(b.sp.id<=0||b.req||b.st!="committee"||b.hn||!G.ld[b.ch])continue;const ld=G.ld[b.ch],sp=who(b.sp.id);if(!sp||sp.P||sp.p==ld.maj)continue;
+  if((b.cos||[]).some(i=>{const x=who(i);return x&&x.p==ld.maj}))continue;if(hn(b.id,G.n.q+41)>.3)continue;
+  const bb=bv(b,b.ver[b.ch]||b.p),pool=members(b.ch).filter(m=>!m.P&&m.p==ld.maj&&m.id!=sp.id&&!G.ob.some(o=>o.cr==m.id&&o.db==sp.id&&o.st=="open")).map(m=>({m,v:V(m,bb)+mdTie(m,sp)[0]*.5})).filter(x=>x.v>.3).sort((a,c)=>c.v-a.v||a.m.id-c.m.id);
+  if(!pool.length)continue;const m=pool[0].m;b.cos=(b.cos||[]).concat([m.id]);obMake(m,sp,b,"cosponsor");made++;log(b,b.ch,"cosp",`${m.nm} (${m.p}) signed on as a co-sponsor, sharing the credit with the majority.`)}
+ // 2) creditors collect
+ let coll=0;
+ for(const o of G.ob){if(o.st!="open")continue;if(G.n.q-o.q>24){o.st="lapsed";continue}if(coll>=2||G.n.q-o.q<2+(o.id%3)||o.called!=null)continue;
+  const cr=who(o.cr);if(!cr||cr.P){o.st="lapsed";continue}const dbm=o.db?who(o.db):G.me;if(!dbm){o.st="lapsed";continue}
+  const b=G.bills.find(x=>!x.req&&x.sp.id!=o.db&&["committee","calendar"].includes(x.st)&&members(x.ch).some(m=>m.id==o.db)&&!(x.cos||[]).includes(o.db)&&!(x.cmt&&x.cmt[o.db])&&(x.sp.id==cr.id||V(cr,bv(x,x.ver[x.ch]||x.p))>.35));
+  if(!b)continue;
+  if(o.db==0){if(G.off<0)continue;const it=post("ask",{key:"ob"+o.id,mid:cr.id,bill:b.id,ch:b.ch,sub:"trade",ob:o.id,t:`${cr.nm} asks you to return the favor on “${b.t}”`,body:`${cr.nm} (${cr.p}, ${FNAME(cr.fac)}) put their name on your bill and now sponsors “${b.t}” (${b.p.map(p=>D(p,h0(),b.lvl=="F")).join("; ")}). Your own instinct: ${V(G.me,bv(b,b.ver[b.ch]||b.p))>.3?"you like it":V(G.me,bv(b,b.ver[b.ch]||b.p))>-.2?"you are undecided":"you would normally oppose it"}.`,why:`Co-sponsorship is a trade. Promise your vote and ${cr.nm} keeps standing by your bills; refuse and they take their name off them and remember it.`,dl:3,opts:[{id:"yes",l:"Promise your vote"},{id:"no",l:"Decline"}],pri:2});if(it){o.called=G.n.q;coll++}continue}
+  const v=V(dbm,bv(b,b.ver[b.ch]||b.p));o.called=G.n.q;coll++;
+  // honest members repay unless the bill is far from their views; a low-integrity member is likelier to walk away
+  if(v>-.8&&hn(o.db,b.id+G.n.q)<.45+(dbm.int||.5)*.5+(v>0?.1:0)){b.cmt=b.cmt||{};b.cmt[o.db]=1;if(v>.1&&b.cos&&b.cos.length<COSMAX&&!b.cos.includes(o.db))b.cos.push(o.db);obKept(o);buzz("favor",`${nm2(dbm)} returns ${nm2(cr)}’s co-sponsorship and backs “${b.t}”.`,[o.db,cr.id])}
+  else obBreak(o)}}
+function obSettle(id,ok){const o=(G.ob||[]).find(x=>x.id==id);if(!o||o.st!="open")return;if(ok)obKept(o);else obBreak(o,"you turned down their request after they co-sponsored your bill")}
 function favBroken(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.wb=(c.wb||0)+1;G.favBroken=(G.favBroken||0)+1;mdMark(sp,c,-.65,"broke a promised vote");c.int=cl((c.int||.5)-.07,.05,.95);
  G.fd=G.fd||[];
  if(c.fd==null&&sp.fd==null){c.fd=sp.id;sp.fd=c.id;G.fd.push({a:c.id,b:sp.id,q:G.n.q});
@@ -51,7 +87,7 @@ function platTick(){if(G.off<0||!G.plat||!G.plat.length||G.n.q%4!=3)return;const
  for(const c of miss)pub("platform",-.6,`You promised to focus on ${CATS[c]} and did nothing this year`);
  const names=miss.map(c=>CATS[c]),one=names.length==1,list=one?names[0]:names.slice(0,-1).join(", ")+" and "+names[names.length-1];
  post("sto",{key:"pl"+miss.join("")+G.n.q,off:G.off,tab:"Draft",t:one?`Your platform on ${list} is slipping`:`Your platform is slipping on ${list}`,body:one?`Voters expected action on ${list} this year. Opponents say your platform was only words.`:`Voters expected action on ${list} this year, and none of those promises produced ${xl?"a proposal":"a bill"}. Opponents say the platform was only words.`,why:`Platform promises are checked each year. ${xl?"Sending the legislature a proposal on":"Filing a bill on"} ${one?"the issue":"any of them"} answers the criticism.`,dl:3,opts:[{id:"go",l:xl?"Send a proposal":"Draft a bill"},{id:"ok",l:"Noted"}],pri:2})}
-function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();mdLeadTick();G.fav=G.fav||[];favPrune();G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
+function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();mdLeadTick();G.fav=G.fav||[];favPrune();obTick();G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
  // 1) NPC bills: sponsors line up undecided colleagues; favors are promised and later repaid
  const act=G.bills.filter(b=>b.sp.id!=0&&!b.req&&(b.st=="committee"||b.st=="calendar")&&members(b.ch).length);let n=0;
  for(const b of act){if(n>=3)break;if(hn(b.id,G.n.q+11)>.38)continue;const sp=who(b.sp.id),M=members(b.ch),P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!sp||sp.P)continue;
