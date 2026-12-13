@@ -70,7 +70,11 @@ function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor"
  if(k=="gov"&&old)gzMark(old);
  if(old&&!old.P){retire(old,w&&why?why:"defeated",`${now==="Governor"?"Governor":"President"} until ${Y0()}`)}
  if(w&&!w.P){w.tm=1;if(k=="pres")w.pt=(w.pt||0)+1;if(k=="gov")w.gn=(w.gn||0)+1;enthrone(w,now);chron(w,`Became ${now.toLowerCase()}`)}
- alExec(k,w,old);if(k=="gov")G.gov=w;else G.prs=w;if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null}
+ alExec(k,w,old);if(k=="gov")G.gov=w;else G.prs=w;if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null;
+ // A player installed in an executive office answers to the state or the nation from that moment, exactly as a win at the
+ // polls does (career.js applyContest). Without this a caller that sets G.off and then installs the player left a
+ // governor reading their old legislative district until an election, and a save taken then did not load the same.
+ if(w&&w===G.me&&(k==="gov"?G.off===1:G.off===2))refreshDist()}
 // eligibility: constitutional age, executive term limits (two terms as governor in a row; two elected presidential terms for life), one executive office at a time
 const MINAGE={seat:21,ss:25,ush:25,uss:30,gov:30,pres:35},plAge=()=>ageOf({...G.me,yrs:G.yrs});
 // Governors' terms (Ballotpedia, "States with gubernatorial term limits", read 2026-12-04): thirteen states set no limit; the others limit consecutive terms, which the game

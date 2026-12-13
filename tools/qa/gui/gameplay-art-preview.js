@@ -370,7 +370,7 @@ const widths=viewProfile==="mobile"?[420]:[1440,420];
     await page.evaluate(()=>{tab="Courts";CTV="F";render()});
     for(const label of ["Federal courts","Ohio courts"]){
      await page.getByRole("button",{name:label,exact:true}).click();
-     const expected=await page.evaluate(()=>{const L=benchOf(CTV).filter(Boolean);return [L.filter(m=>m.ph<-.15).length,L.filter(m=>Math.abs(m.ph)<=.15).length,L.filter(m=>m.ph>.15).length]});
+     const expected=await page.evaluate(()=>{const L=benchOf(CTV).filter(Boolean);return [L.filter(m=>m.ph<-.2).length,L.filter(m=>Math.abs(m.ph)<=.2).length,L.filter(m=>m.ph>.2).length]});
      assert.deepEqual(await page.locator(".judicial-band strong").evaluateAll(es=>es.map(e=>+e.textContent)),expected);
      assert.equal(await page.locator(".judicial-bench .spec").count(),0);
      await check(".judicial-alignment",label==="Federal courts"?"federal-court":"state-court");
