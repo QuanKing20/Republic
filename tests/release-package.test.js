@@ -20,3 +20,25 @@ test("desktop gate distinguishes bundled resources from network attempts",()=>{
   for(const u of ["file:///C:/Republic/index.html","data:image/png,","blob:null/id"]) assert.ok(localResource(u));
   for(const u of ["https://example.invalid/","http://localhost/","file://server/share","wss://example.invalid/"]) assert.equal(localResource(u),false);
 });
+
+test("a PATH without archive utilities produces a repeatable real ZIP with UTF-8 file names", t => {
+  const {readZip, entryData} = require("../tools/qa/package-acceptance");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "zip-test-"));
+  t.after(() => fs.rmSync(root, {recursive:true, force:true}));
+  for (const folder of ["tools", "src"]) fs.mkdirSync(path.join(root, folder));
+  const script = path.join(root, "tools/package.js");
+  fs.copyFileSync(path.join(__dirname,"../tools/package.js"), script);
+  fs.writeFileSync(path.join(root,"index.html"), "offline");
+  fs.writeFileSync(path.join(root,"src/é.js"), "const test = 1;");
+  function build() {
+    const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.toUpperCase() !== "PATH"));
+    cp.execFileSync(process.execPath, [script], {env:{...env, PATH:root}});
+    return fs.readFileSync(path.join(root,"dist/Republic.zip"));
+  }
+  const zip = build();
+  assert.deepEqual(zip, build());
+  assert.equal(zip.readUInt32LE(), 0x04034b50);
+  const entries = readZip(zip);
+  assert.deepEqual(entries.map(e => e.name), ["Republic/HOW_TO_PLAY.txt","Republic/index.html","Republic/src/é.js"]);
+  for (const e of entries) assert.deepEqual(entryData(zip,e), fs.readFileSync(path.join(root,"dist",e.name)));
+});
