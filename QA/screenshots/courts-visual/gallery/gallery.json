@@ -1,11 +1,11 @@
 {
  "schema": "republic.courts.gallery/1",
- "at": "2026-12-13T15:38:51.892Z",
+ "at": "2026-12-13T16:50:18.882Z",
  "record": "QA/screenshots/courts-visual/courts-visual.json",
- "revision": "8df3c6f1fb73b490241e0f3b802080a90eb3dec1",
+ "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
  "studio": {
   "file": "QA/screenshots/courts-visual/gallery/index.html",
-  "comparisons": 12,
+  "comparisons": 16,
   "screens": [
    "courts-federal",
    "courts-state",
@@ -14,9 +14,9 @@
   ],
   "seed": 11
  },
- "studioSha": "2383e89e4aaf93f33e127792a452440db7e9b59f94c090d92b95710e39fb9241",
+ "studioSha": "aa8a9aa126f9d79f80050963c3f49d476099f87f0544ff35e644afc80566e21c",
  "compare": "QA/screenshots/courts-visual/gallery/compare.html",
- "compareSha": "f75e29e5a7af7ce9416437a3f173843cdd2b52c3a99eeffdd3cdee05db36fd69",
+ "compareSha": "fd8d7e68500eb1632b8c1745ed14b0ae781ee990daccf0ebf68523f6d13ef7d3",
  "directions": [
   {
    "variant": "shipped",
@@ -27,6 +27,10 @@
    "intent": "The court as a bound record: paper, ink, a letterhead made of the painted chamber, the docket numbered and first."
   },
   {
+   "variant": "chamber-console",
+   "intent": "The chamber, arranged for work: the painted elevation kept, but shortened, with the docket first, the bench a strip of stone plaques and the counts in a monospaced rail."
+  },
+  {
    "variant": "chamber-marble",
    "intent": "The courthouse as an elevation: a tall painted porch, engraved counts, nine stone plaques, a processional docket spine."
   },
@@ -35,5 +39,259 @@
    "intent": "The clerk's terminal: a one-line masthead, a monospaced measure rail, the docket as a table, the bench as chips."
   }
  ],
+ "scenarios": [
+  "standard",
+  "crowded",
+  "divided",
+  "largebench",
+  "longnames",
+  "vacancies"
+ ],
+ "critique": {
+  "models": [
+   "qwen3-vl:4b-instruct",
+   "qwen3-vl:8b-instruct"
+  ],
+  "calls": 20,
+  "summary": [
+   {
+    "variant": "docket-console",
+    "calls": 4,
+    "answered": 4,
+    "abstained": 0,
+    "medians": {
+     "identity": 3,
+     "hierarchy": 3,
+     "immersion": 2.5,
+     "artwork": 3.5,
+     "usability": 3
+    },
+    "modelSpread": {
+     "identity": 1,
+     "hierarchy": 2,
+     "immersion": 1,
+     "artwork": 1.5,
+     "usability": 2
+    },
+    "mean": 3,
+    "topFaults": [
+     {
+      "fault": "no clear action zones",
+      "n": 1
+     },
+     {
+      "fault": "dense case list",
+      "n": 1
+     },
+     {
+      "fault": "Too much data, no focus",
+      "n": 1
+     },
+     {
+      "fault": "No clear action buttons",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "variant": "bench-ledger",
+    "calls": 4,
+    "answered": 4,
+    "abstained": 0,
+    "medians": {
+     "identity": 2.5,
+     "hierarchy": 2.5,
+     "immersion": 2.5,
+     "artwork": 3,
+     "usability": 3
+    },
+    "modelSpread": {
+     "identity": 2,
+     "hierarchy": 1.5,
+     "immersion": 1.5,
+     "artwork": 2.5,
+     "usability": 2.5
+    },
+    "mean": 2.7,
+    "topFaults": [
+     {
+      "fault": "court design feels generic",
+      "n": 1
+     },
+     {
+      "fault": "no clear action cues",
+      "n": 1
+     },
+     {
+      "fault": "generic dashboard, not court",
+      "n": 1
+     },
+     {
+      "fault": "no clear action buttons",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "variant": "shipped",
+    "calls": 4,
+    "answered": 4,
+    "abstained": 0,
+    "medians": {
+     "identity": 2.5,
+     "hierarchy": 2.5,
+     "immersion": 2.5,
+     "artwork": 2.5,
+     "usability": 2.5
+    },
+    "modelSpread": {
+     "identity": 1.5,
+     "hierarchy": 1,
+     "immersion": 1,
+     "artwork": 1.5,
+     "usability": 1.5
+    },
+    "mean": 2.5,
+    "topFaults": [
+     {
+      "fault": "court layout feels cluttered",
+      "n": 1
+     },
+     {
+      "fault": "no clear action focus",
+      "n": 1
+     },
+     {
+      "fault": "dark mode overwhelms user",
+      "n": 1
+     },
+     {
+      "fault": "no clear action buttons",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "variant": "chamber-console",
+    "calls": 4,
+    "answered": 4,
+    "abstained": 0,
+    "medians": {
+     "identity": 2.5,
+     "hierarchy": 2.5,
+     "immersion": 2,
+     "artwork": 2.5,
+     "usability": 2.5
+    },
+    "modelSpread": {
+     "identity": 2.5,
+     "hierarchy": 2,
+     "immersion": 1.5,
+     "artwork": 2.5,
+     "usability": 2
+    },
+    "mean": 2.4,
+    "topFaults": [
+     {
+      "fault": "court feel missing",
+      "n": 1
+     },
+     {
+      "fault": "action zones unclear",
+      "n": 1
+     },
+     {
+      "fault": "generic dashboard, not court",
+      "n": 1
+     },
+     {
+      "fault": "no clear action zones",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "variant": "chamber-marble",
+    "calls": 4,
+    "answered": 4,
+    "abstained": 0,
+    "medians": {
+     "identity": 2.5,
+     "hierarchy": 2.5,
+     "immersion": 2,
+     "artwork": 2.5,
+     "usability": 2.5
+    },
+    "modelSpread": {
+     "identity": 1.5,
+     "hierarchy": 1,
+     "immersion": 0.5,
+     "artwork": 1.5,
+     "usability": 1
+    },
+    "mean": 2.4,
+    "topFaults": [
+     {
+      "fault": "court imagery feels generic",
+      "n": 1
+     },
+     {
+      "fault": "screen clutter overwhelms focus",
+      "n": 1
+     },
+     {
+      "fault": "dark mode overwhelms user",
+      "n": 1
+     },
+     {
+      "fault": "no clear action buttons",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ "pairwise": {
+  "models": [
+   "qwen3-vl:4b-instruct",
+   "qwen3-vl:8b-instruct"
+  ],
+  "calls": 12,
+  "wins": {
+   "chamber-console": 3
+  },
+  "results": [
+   {
+    "pair": "chamber-console|chamber-marble",
+    "model": "qwen3-vl:4b-instruct",
+    "verdict": "chamber-console"
+   },
+   {
+    "pair": "chamber-console|docket-console",
+    "model": "qwen3-vl:4b-instruct",
+    "verdict": "no verdict"
+   },
+   {
+    "pair": "chamber-console|shipped",
+    "model": "qwen3-vl:4b-instruct",
+    "verdict": "no verdict"
+   },
+   {
+    "pair": "chamber-console|chamber-marble",
+    "model": "qwen3-vl:8b-instruct",
+    "verdict": "chamber-console"
+   },
+   {
+    "pair": "chamber-console|docket-console",
+    "model": "qwen3-vl:8b-instruct",
+    "verdict": "no verdict"
+   },
+   {
+    "pair": "chamber-console|shipped",
+    "model": "qwen3-vl:8b-instruct",
+    "verdict": "chamber-console"
+   }
+  ]
+ },
  "blinded": true
 }

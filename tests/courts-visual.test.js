@@ -36,7 +36,7 @@ test("every screen is measured at every desktop width, in every direction, and e
   const r = record();
   assert.deepEqual(r.screens, ["courts-federal", "courts-state", "justice-state", "justice-compare"]);
   assert.deepEqual(r.widths, [1280, 1440, 1920, 2560]);
-  assert.deepEqual(r.variants, ["shipped", "bench-ledger", "chamber-marble", "docket-console", "chamber-console"]);
+  assert.deepEqual(r.variants, ["shipped", "bench-ledger", "chamber-console", "chamber-marble", "docket-console"]);
   assert.deepEqual(r.scenarios.slice().sort(), ["crowded", "divided", "largebench", "longnames", "standard", "vacancies"]);
   const stress = r.scenarios.filter(s => s !== "standard");
   // the full width matrix belongs to the review fixture; a stress fixture is a layout question, so it is one width
@@ -60,7 +60,7 @@ test("every stress fixture is the state it claims to be", () => {
   assert.ok(crowded.nominations >= 1, "the crowded docket carries a nomination");
   const vac = at("vacancies", "courts-federal");
   assert.ok(vac.vacancies >= 3, "the vacancy fixture leaves " + vac.vacancies + " seats empty");
-  assert.ok(vac.benchF < 9 && vac.benchS < 7, "both benches show a hole");
+  assert.equal(vac.benchF, 6, "three of the nine federal seats are empty");
   assert.equal(at("largebench", "courts-federal").benchF, 13, "the large bench is thirteen seats");
   const long = r.runs.filter(x => x.scenario === "longnames" && x.screen === "courts-federal" && x.variant === "chamber-console");
   assert.ok(long.length, "the long-name fixture was rendered");
@@ -172,6 +172,38 @@ test("the local vision critique is about this record, and every score is a score
     }
   }
   for (const v of r.variants) assert.ok(c.calls.filter(x => x.variant === v).length >= 2, v + " was judged fewer than twice");
+  // the small model cannot read a whole tall page, so the published read is of the first screen; the crop each call
+  // used is recorded, and a crop of another record cannot be shown beside these images
+  assert.equal(c.images, "first screen at 1440 × 900, JPEG");
+  const crops = read(path.join(ROOT, "QA/screenshots/courts-visual/crops/crops.json"));
+  assert.equal(crops.record.sha256, sha(fs.readFileSync(RECORD)), "the crops are of another record");
+  for (const crop of crops.crops) {
+    assert.ok(fs.existsSync(path.join(ROOT, crop.file)), crop.file + " is missing");
+    assert.equal(sha(fs.readFileSync(path.join(ROOT, crop.file))), crop.sha256, crop.file + " changed since it was cropped");
+    assert.ok(fs.existsSync(path.join(ROOT, crop.from)), crop.from + " is not in the record");
+  }
+  for (const call of c.calls) if (call.crop) assert.ok(crops.crops.some(x => x.file === call.crop), "a call used a crop that is not in the manifest");
+});
+
+test("the pairwise read is asked twice and abstains when the orders disagree", () => {
+  const file = path.join(ROOT, "QA/screenshots/courts-visual/pairwise.json");
+  assert.ok(fs.existsSync(file), "the pairwise read is missing: run courts-pairwise.js --crops=1");
+  const p = read(file), r = record();
+  assert.equal(p.schema, "republic.courts.pairwise/1");
+  assert.equal(p.record.sha256, sha(fs.readFileSync(RECORD)), "the pairwise read is of another record");
+  assert.equal(p.images, "first screen at 1440 × 900, JPEG");
+  // every pair, every model, both orders: a verdict needs the same screen to win twice
+  for (const res of p.results) {
+    const calls = p.calls.filter(c => c.model === res.model && c.pair === res.pair);
+    assert.equal(calls.length, 2, "a pair was asked once");
+    assert.notDeepEqual(calls[0].order, calls[1].order, "both orders were the same order");
+    const winners = calls.map(c => (c.answer.ok && c.answer.winner !== "tie" ? (c.answer.winner === "A" ? c.first : c.second) : null));
+    if (res.verdict === "no verdict") assert.ok(!(winners[0] && winners[0] === winners[1]), "a verdict was withheld from a consistent pair");
+    else { assert.ok(r.variants.includes(res.verdict)); assert.deepEqual(winners, [res.verdict, res.verdict]); }
+  }
+  // the three questions this pass is about are all asked
+  for (const pair of ["chamber-console|chamber-marble", "chamber-console|docket-console", "chamber-console|shipped"])
+    assert.ok(p.results.some(x => x.pair === pair), "the pairwise read skips " + pair);
 });
 
 test("an overlay can only reach the two workspaces it names", () => {

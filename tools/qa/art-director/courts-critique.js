@@ -78,13 +78,26 @@ const median = xs => { const s = xs.slice().sort((a, b) => a - b); const m = s.l
 
   const picked = record.runs.filter(r => r.width === 1440 && screens.includes(r.screen) && scenarios.includes(r.scenario));
   if (!picked.length) throw new Error("no captures for those screens and scenarios");
+  // With `--crops=1` the models see the first screen at 1440 × 900 instead of a 2,500–4,200 px page. A whole page is
+  // resized to a strip by the model, which is why the first run answered the same thing about every screen.
+  let crops = null;
+  if (arg("crops")) {
+    const file = path.join(ROOT, "QA/screenshots/courts-visual/crops/crops.json");
+    if (!fs.existsSync(file)) throw new Error("no crops: run courts-crops.js first");
+    const c = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (c.record.sha256 !== sha(fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/courts-visual.json"))))
+      throw new Error("the crops were made from another record");
+    crops = new Map(c.crops.map(x => [x.variant + "@" + x.screen, x]));
+  }
   const calls = [];
   for (const model of models) {
     for (const r of picked) {
-      const file = path.join(ROOT, r.file);
+      const crop = crops ? crops.get(r.variant + "@" + r.screen) : null;
+      const file = crop ? path.join(ROOT, crop.file) : path.join(ROOT, r.file);
       const got = await ask(model, file, timeoutMs);
       const a = got.error ? { ok: false, error: got.error } : parse(got.text);
       calls.push({ model, screen: r.screen, variant: r.variant, scenario: r.scenario, file: r.file, imageSha: r.sha256,
+        crop: crop ? crop.file : null, cropSha: crop ? crop.sha256 : null,
         ms: got.ms, answer: a, raw: a.ok ? undefined : got.text.slice(0, 400) });
       process.stderr.write("[" + model + " · " + r.variant + " · " + r.screen + "] " + (a.ok
         ? CRITERIA.map(k => k[0] + a.scores[k]).join(" ") + " · " + a.faults[0] : "abstained: " + a.error) + "\n");
@@ -124,7 +137,7 @@ const median = xs => { const s = xs.slice().sort((a, b) => a - b); const m = s.l
     schema: "republic.courts.critique/1", at: new Date().toISOString(),
     // The record this critique is about: a critique of a different revision would be a different document.
     record: { file: "QA/screenshots/courts-visual/courts-visual.json", revision: record.target.revision, label: record.label, sha256: sha(fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/courts-visual.json"))) },
-    models, screens, scenarios, prompt: PROMPT,
+    models, screens, scenarios, prompt: PROMPT, images: crops ? "first screen at 1440 × 900, JPEG" : "the whole capture",
     note: "Local vision models, one capture at a time, no preference claim. Scores are descriptive: a general model has no stake in this game, so the medians order the directions for a reader, they do not settle the choice.",
     summary, calls,
   };

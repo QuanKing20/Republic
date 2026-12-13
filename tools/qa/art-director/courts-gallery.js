@@ -36,7 +36,7 @@ const SCENARIO_NOTE = {
   standard: "the review fixture: nine federal seats, one vacancy, five open cases at three stages",
   crowded: "twenty-two open cases, nine decided, six doctrines, three pending nominations",
   longnames: "long case names, long justice names, a long president's name",
-  vacancies: "four empty seats across both benches, three nominations pending",
+  vacancies: "three federal seats empty, three nominations pending",
   largebench: "thirteen federal seats, all filled",
   divided: "a 5–4 court ordered by philosophy, ten cases, two nominations",
 };
@@ -92,6 +92,16 @@ function main() {
     const c = JSON.parse(fs.readFileSync(critiquePath, "utf8"));
     if (c.record && c.record.sha256 === sha(fs.readFileSync(recordPath))) critique = c;
   }
+  // The pairwise read is the stronger instrument of the two, and it is pinned to the record the same way.
+  let pairwise = null;
+  const pairwisePath = path.join(path.dirname(recordPath), "pairwise.json");
+  if (fs.existsSync(pairwisePath)) {
+    const p = JSON.parse(fs.readFileSync(pairwisePath, "utf8"));
+    if (p.record && p.record.sha256 === sha(fs.readFileSync(recordPath))) pairwise = p;
+  }
+  const pairwiseRows = pairwise ? pairwise.results.map(r =>
+    `<tr><td>${esc(r.pair.replace("|", " vs "))}</td><td>${esc(r.model)}</td><td>${esc(r.verdict)}</td><td>${esc(r.winners.map(w => w || "—").join(" / "))}</td></tr>`).join("") : "";
+
   const critiqueRows = critique ? critique.summary.map(s => {
     const cell2 = s.medians.identity == null ? "abstained" : ["identity", "hierarchy", "immersion", "artwork", "usability"].map(k => s.medians[k]).join(" / ");
     return `<tr><td>${esc(s.variant)}</td><td>${cell2}</td><td>${s.answered}/${s.calls}</td><td>${esc(s.topFaults.map(f => f.fault + " ×" + f.n).join("; "))}</td></tr>`;
@@ -136,7 +146,11 @@ a{color:#a9c8e0}
 ${rows.length ? `<table><thead><tr><th>measure</th>${record.variants.map(v => `<th>${esc(v)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.label)}</td>${record.variants.map(v => `<td>${esc(r.get(v))}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
 ${critique ? `<h2 style="font-size:15px;color:var(--brass);letter-spacing:.06em;text-transform:uppercase">Local vision models — median score per criterion (identity / hierarchy / immersion / artwork / usability)</h2>
 <p style="color:var(--dim);font-size:13px;max-width:92ch;margin:0 0 8px">${esc(critique.models.join(" and "))}, one capture at a time, five-point scales, two named faults each. Descriptive, not a preference: the models have no stake in this game. ${esc(critique.summary.map(s => s.variant).length)} directions, ${critique.calls.length} calls, ${critique.calls.filter(c => c.answer.ok).length} answered.</p>
-<table><thead><tr><th>direction</th><th>median score</th><th>answered</th><th>most named faults</th></tr></thead><tbody>${critiqueRows}</tbody></table>` : ""}
+<table><thead><tr><th>direction</th><th>median score</th><th>answered</th><th>most named faults</th></tr></thead><tbody>${critiqueRows}</tbody></table>
+<p style="color:var(--dim);font-size:13px;max-width:92ch;margin:-10px 0 22px">Read this table with its abstentions: the models were asked to score a dense 1440 screen on five scales, and one of them answered 5/5/5/5/5 "no faults" for three different screens. It is a weak instrument at this size, and the numbers below it are the one the models can actually answer.</p>` : ""}
+${pairwise ? `<h2 style="font-size:15px;color:var(--brass);letter-spacing:.06em;text-transform:uppercase">Local vision models — which of two screens is better, asked twice</h2>
+<p style="color:var(--dim);font-size:13px;max-width:92ch;margin:0 0 8px">Each pair is shown in both orders, with the images swapped. A pair has a verdict only when the same screen wins both times; a reversal, a tie or an abstention is recorded as no verdict. ${pairwise.calls.filter(c => c.answer.ok).length} of ${pairwise.calls.length} calls answered.</p>
+<table><thead><tr><th>pair</th><th>model</th><th>verdict</th><th>first order / second order</th></tr></thead><tbody>${pairwiseRows}</tbody></table>` : ""}
 ${screens.map(s2 => `<section class="screen"><h2>${esc(s2)}</h2><div class="grid">${record.variants.map(v => cell(v, s2)).join("")}</div><p style="font-size:13px;color:#8d99a6;margin:8px 0 0">${esc(record.variants.map(v => v + ": " + (INTENT[v] || "")).join("  ·  "))}</p></section>`).join("")}
 ${stress.length ? `<section class="screen"><h2>Stress fixtures — courts-federal at 1440</h2>${stress.map(sc => `<p style="font-size:13px;color:#c9d3dd;margin:16px 0 6px"><b>${esc(sc)}</b> — ${esc(SCENARIO_NOTE[sc] || "")}</p><div class="grid">${record.variants.map(v => { const r = record.runs.find(x => x.variant === v && x.screen === "courts-federal" && x.scenario === sc && x.width === 1440); return r ? shot(v, r) : ""; }).join("")}</div>`).join("")}</section>` : ""}
 </main></body></html>`;
@@ -154,6 +168,7 @@ ${stress.length ? `<section class="screen"><h2>Stress fixtures — courts-federa
     directions: record.variants.map(v => ({ variant: v, intent: INTENT[v] || null })),
     scenarios: record.scenarios || null,
     critique: critique ? { models: critique.models, calls: critique.calls.length, summary: critique.summary } : null,
+    pairwise: pairwise ? { models: pairwise.models, calls: pairwise.calls.length, wins: pairwise.wins, results: pairwise.results.map(r => ({ pair: r.pair, model: r.model, verdict: r.verdict })) } : null,
     blinded: leaked.length === 0,
   };
   fs.writeFileSync(path.join(out, "gallery.json"), JSON.stringify(result, null, 1) + "\n");

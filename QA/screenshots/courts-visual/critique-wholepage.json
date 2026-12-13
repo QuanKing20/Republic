@@ -1,0 +1,672 @@
+{
+ "schema": "republic.courts.critique/1",
+ "at": "2026-12-13T16:32:30.605Z",
+ "record": {
+  "file": "QA/screenshots/courts-visual/courts-visual.json",
+  "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
+  "label": "courts-visual",
+  "sha256": "5c3db7d8e33d1e91be90f8534a55058ea5e02e40439878517560e411672ebb09"
+ },
+ "models": [
+  "qwen3-vl:4b-instruct",
+  "qwen3-vl:8b-instruct"
+ ],
+ "screens": [
+  "courts-federal",
+  "justice-state"
+ ],
+ "scenarios": [
+  "standard"
+ ],
+ "prompt": "You are looking at one screenshot of a political simulation game, on its Courts or Justice screen. Judge the\nvisual design only. Do not judge the simulated numbers, and do not reward a screen for showing more data.\n\nScore five things from 1 to 5 (1 = poor, 5 = excellent):\n- identity: does this read as a court of law, in one look, or as a generic software dashboard?\n- hierarchy: can you tell what the screen most wants you to do first, without hunting?\n- immersion: does the painted artwork and the material feel like the same place, or is the picture a banner stuck on top?\n- artwork: is the artwork placed and sized so it looks right, rather than stretched, cropped or decorative?\n- usability: can you see the cases you must act on, their stadium of process, and the bench, without scrolling far?\n\nThen name the two worst visible faults, in six words or fewer each, and say in one sentence what would most improve the\nscreen without changing the game.\n\nReply with JSON only:\n{\"identity\":0,\"hierarchy\":0,\"immersion\":0,\"artwork\":0,\"usability\":0,\"faults\":[\"short\",\"short\"],\"improve\":\"one sentence\"}",
+ "note": "Local vision models, one capture at a time, no preference claim. Scores are descriptive: a general model has no stake in this game, so the medians order the directions for a reader, they do not settle the choice.",
+ "summary": [
+  {
+   "variant": "bench-ledger",
+   "calls": 4,
+   "answered": 4,
+   "abstained": 0,
+   "medians": {
+    "identity": 3.5,
+    "hierarchy": 3,
+    "immersion": 3.5,
+    "artwork": 3.5,
+    "usability": 3
+   },
+   "modelSpread": {
+    "identity": 1.5,
+    "hierarchy": 2,
+    "immersion": 1.5,
+    "artwork": 1.5,
+    "usability": 2.5
+   },
+   "mean": 3.3,
+   "topFaults": [
+    {
+     "fault": "no faults",
+     "n": 4
+    },
+    {
+     "fault": "Docket section too small",
+     "n": 1
+    },
+    {
+     "fault": "Bench info too dense",
+     "n": 1
+    },
+    {
+     "fault": "no clear action zone",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "variant": "chamber-marble",
+   "calls": 4,
+   "answered": 4,
+   "abstained": 0,
+   "medians": {
+    "identity": 3.5,
+    "hierarchy": 3,
+    "immersion": 3,
+    "artwork": 3,
+    "usability": 3
+   },
+   "modelSpread": {
+    "identity": 2,
+    "hierarchy": 2.5,
+    "immersion": 2.5,
+    "artwork": 2.5,
+    "usability": 2.5
+   },
+   "mean": 3.1,
+   "topFaults": [
+    {
+     "fault": "no faults",
+     "n": 4
+    },
+    {
+     "fault": "judicial bench info too small",
+     "n": 1
+    },
+    {
+     "fault": "case actions obscured by layout",
+     "n": 1
+    },
+    {
+     "fault": "no clear action zone",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "variant": "docket-console",
+   "calls": 4,
+   "answered": 3,
+   "abstained": 1,
+   "medians": {
+    "identity": 3,
+    "hierarchy": 2,
+    "immersion": 2,
+    "artwork": 3,
+    "usability": 2
+   },
+   "modelSpread": {
+    "identity": 1.5,
+    "hierarchy": 2,
+    "immersion": 1,
+    "artwork": 1.5,
+    "usability": 2
+   },
+   "mean": 2.4,
+   "topFaults": [
+    {
+     "fault": "Docket too crowded, hard to read",
+     "n": 1
+    },
+    {
+     "fault": "Bench info too small, unclear",
+     "n": 1
+    },
+    {
+     "fault": "no clear action zone",
+     "n": 1
+    },
+    {
+     "fault": "no visual hierarchy",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "variant": "shipped",
+   "calls": 4,
+   "answered": 3,
+   "abstained": 1,
+   "medians": {
+    "identity": 3,
+    "hierarchy": 2,
+    "immersion": 2,
+    "artwork": 2,
+    "usability": 2
+   },
+   "modelSpread": {
+    "identity": 1.5,
+    "hierarchy": 2,
+    "immersion": 2,
+    "artwork": 2,
+    "usability": 2
+   },
+   "mean": 2.2,
+   "topFaults": [
+    {
+     "fault": "no faults",
+     "n": 2
+    },
+    {
+     "fault": "judicial bench info too small",
+     "n": 1
+    },
+    {
+     "fault": "case list too dense",
+     "n": 1
+    },
+    {
+     "fault": "no clear action zone",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "variant": "chamber-console",
+   "calls": 4,
+   "answered": 3,
+   "abstained": 1,
+   "medians": {
+    "identity": 3,
+    "hierarchy": 2,
+    "immersion": 2,
+    "artwork": 2,
+    "usability": 2
+   },
+   "modelSpread": {
+    "identity": 1.5,
+    "hierarchy": 2,
+    "immersion": 2,
+    "artwork": 2,
+    "usability": 2
+   },
+   "mean": 2.2,
+   "topFaults": [
+    {
+     "fault": "short",
+     "n": 2
+    },
+    {
+     "fault": "no faults",
+     "n": 2
+    },
+    {
+     "fault": "Docket too crowded, hard to read",
+     "n": 1
+    },
+    {
+     "fault": "Bench info buried, hard to find",
+     "n": 1
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "courts-federal",
+   "variant": "shipped",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/shipped/courts-federal@1440.png",
+   "imageSha": "90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9",
+   "ms": 7341,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "judicial bench info too small",
+     "case list too dense"
+    ],
+    "improve": "Add clearer visual hierarchy for key actions"
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "justice-state",
+   "variant": "shipped",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/shipped/justice-state@1440.png",
+   "imageSha": "69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954",
+   "ms": 2118,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 2,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "no clear action zone",
+     "no visual priority cues"
+    ],
+    "improve": "Add prominent call-to-action button"
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "courts-federal",
+   "variant": "bench-ledger",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/bench-ledger/courts-federal@1440.png",
+   "imageSha": "4e582c0753dc26825f39beee670ba516da3cafb836b52d97d0a9c8a56140bb4d",
+   "ms": 2258,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 3,
+     "artwork": 3,
+     "usability": 2
+    },
+    "faults": [
+     "Docket section too small",
+     "Bench info too dense"
+    ],
+    "improve": "Add clearer visual hierarchy for actions"
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "justice-state",
+   "variant": "bench-ledger",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/bench-ledger/justice-state@1440.png",
+   "imageSha": "3690a31cb8fdc0a13b9a6609029320b1ec97d50c887f6c11facd55b7d8d4b0e5",
+   "ms": 2251,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 3,
+     "usability": 2
+    },
+    "faults": [
+     "no clear action zone",
+     "no visual priority cues"
+    ],
+    "improve": "Highlight key actions with icons or color"
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "courts-federal",
+   "variant": "chamber-console",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/chamber-console/courts-federal@1440.png",
+   "imageSha": "4345df1125d961b77b9fd8fb128b92424622e080e7f3d5b6ac33ff3413b4de09",
+   "ms": 2277,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "Docket too crowded, hard to read",
+     "Bench info buried, hard to find"
+    ],
+    "improve": "Add clearer visual hierarchy and spacing"
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "justice-state",
+   "variant": "chamber-console",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/chamber-console/justice-state@1440.png",
+   "imageSha": "d7cb6c6508efaecb40a65ea811cc63b7e9319dba4932283b34f5f280cee33861",
+   "ms": 2144,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 2,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "short",
+     "short"
+    ],
+    "improve": "one sentence"
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "courts-federal",
+   "variant": "chamber-marble",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/chamber-marble/courts-federal@1440.png",
+   "imageSha": "64aa92c0bac2f876e630614db02d256a7adf00b49c952d42d7fcf55da59a0b3c",
+   "ms": 2190,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "judicial bench info too small",
+     "case actions obscured by layout"
+    ],
+    "improve": "Resize panels to fit all critical info"
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "justice-state",
+   "variant": "chamber-marble",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/chamber-marble/justice-state@1440.png",
+   "imageSha": "f0952df5062cb827a99742f1df94a8a9932c07848166defdff7d529597f0e427",
+   "ms": 2199,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 2,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "no clear action zone",
+     "no visual priority cues"
+    ],
+    "improve": "Add prominent call-to-action button"
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "courts-federal",
+   "variant": "docket-console",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/docket-console/courts-federal@1440.png",
+   "imageSha": "515403550552ad5e97ee057cfc713c2c0c90ecba72628180711ccf0be33e9c64",
+   "ms": 2235,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 3,
+     "usability": 2
+    },
+    "faults": [
+     "Docket too crowded, hard to read",
+     "Bench info too small, unclear"
+    ],
+    "improve": "Add clearer visual hierarchy and spacing"
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "screen": "justice-state",
+   "variant": "docket-console",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/docket-console/justice-state@1440.png",
+   "imageSha": "21e5b3854c0c1bfc9c3c82c2abb9bd464e00f470196f781691861332621e9641",
+   "ms": 2091,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 2,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "no clear action zone",
+     "no visual hierarchy"
+    ],
+    "improve": "Add prominent call-to-action button"
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "courts-federal",
+   "variant": "shipped",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/shipped/courts-federal@1440.png",
+   "imageSha": "90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9",
+   "ms": 12274,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "justice-state",
+   "variant": "shipped",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/shipped/justice-state@1440.png",
+   "imageSha": "69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954",
+   "ms": 3309,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 4,
+     "hierarchy": 4,
+     "immersion": 4,
+     "artwork": 4,
+     "usability": 4
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "no improvement needed"
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "courts-federal",
+   "variant": "bench-ledger",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/bench-ledger/courts-federal@1440.png",
+   "imageSha": "4e582c0753dc26825f39beee670ba516da3cafb836b52d97d0a9c8a56140bb4d",
+   "ms": 3371,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 5,
+     "hierarchy": 4,
+     "immersion": 4,
+     "artwork": 5,
+     "usability": 5
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "none needed"
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "justice-state",
+   "variant": "bench-ledger",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/bench-ledger/justice-state@1440.png",
+   "imageSha": "3690a31cb8fdc0a13b9a6609029320b1ec97d50c887f6c11facd55b7d8d4b0e5",
+   "ms": 3411,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 4,
+     "hierarchy": 4,
+     "immersion": 4,
+     "artwork": 4,
+     "usability": 4
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "no improvement needed"
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "courts-federal",
+   "variant": "chamber-console",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/chamber-console/courts-federal@1440.png",
+   "imageSha": "4345df1125d961b77b9fd8fb128b92424622e080e7f3d5b6ac33ff3413b4de09",
+   "ms": 3311,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "justice-state",
+   "variant": "chamber-console",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/chamber-console/justice-state@1440.png",
+   "imageSha": "d7cb6c6508efaecb40a65ea811cc63b7e9319dba4932283b34f5f280cee33861",
+   "ms": 3422,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 4,
+     "hierarchy": 4,
+     "immersion": 4,
+     "artwork": 4,
+     "usability": 4
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "no improvement needed"
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "courts-federal",
+   "variant": "chamber-marble",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/chamber-marble/courts-federal@1440.png",
+   "imageSha": "64aa92c0bac2f876e630614db02d256a7adf00b49c952d42d7fcf55da59a0b3c",
+   "ms": 3322,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 5,
+     "hierarchy": 5,
+     "immersion": 5,
+     "artwork": 5,
+     "usability": 5
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "none needed"
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "justice-state",
+   "variant": "chamber-marble",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/chamber-marble/justice-state@1440.png",
+   "imageSha": "f0952df5062cb827a99742f1df94a8a9932c07848166defdff7d529597f0e427",
+   "ms": 3648,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 4,
+     "hierarchy": 4,
+     "immersion": 4,
+     "artwork": 4,
+     "usability": 4
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "no improvement needed"
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "courts-federal",
+   "variant": "docket-console",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/docket-console/courts-federal@1440.png",
+   "imageSha": "515403550552ad5e97ee057cfc713c2c0c90ecba72628180711ccf0be33e9c64",
+   "ms": 3265,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "screen": "justice-state",
+   "variant": "docket-console",
+   "scenario": "standard",
+   "file": "QA/screenshots/courts-visual/docket-console/justice-state@1440.png",
+   "imageSha": "21e5b3854c0c1bfc9c3c82c2abb9bd464e00f470196f781691861332621e9641",
+   "ms": 3377,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 4,
+     "hierarchy": 4,
+     "immersion": 3,
+     "artwork": 4,
+     "usability": 4
+    },
+    "faults": [
+     "no logo",
+     "no title"
+    ],
+    "improve": "add clear title and logo"
+   }
+  }
+ ]
+}

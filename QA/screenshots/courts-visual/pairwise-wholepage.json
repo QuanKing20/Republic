@@ -1,0 +1,423 @@
+{
+ "schema": "republic.courts.pairwise/1",
+ "at": "2026-12-13T16:37:32.211Z",
+ "record": {
+  "file": "QA/screenshots/courts-visual/courts-visual.json",
+  "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
+  "label": "courts-visual",
+  "sha256": "5c3db7d8e33d1e91be90f8534a55058ea5e02e40439878517560e411672ebb09"
+ },
+ "models": [
+  "qwen3-vl:4b-instruct",
+  "qwen3-vl:8b-instruct"
+ ],
+ "prompt": "Two screenshots of the same screen of a political simulation game, A and B, showing the same career and the\nsame cases. Judge the visual design only, not the numbers.\n\nWhich one is better at these three things?\n1. hierarchy — you can tell at a glance what to do first;\n2. immersion — the painted artwork and the materials feel like one place, not a banner over a dashboard;\n3. usability — the cases to act on, their stage, and the bench are visible without a long scroll.\n\nDo not reward a screen for showing more data. If they are equally good, answer tie.\nReply with JSON only: {\"winner\":\"A\"|\"B\"|\"tie\",\"confidence\":0.0,\"why\":[\"short reason\",\"short reason\"]}",
+ "note": "Each pair is shown in both orders. A pair has a verdict only when the same screen wins both times; a reversal or a tie is recorded as no verdict. No preference claim.",
+ "results": [
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "pair": "chamber-console|chamber-marble",
+   "note": "does the hybrid keep the chamber without losing the docket?",
+   "votes": [
+    "B",
+    "B"
+   ],
+   "winners": [
+    "chamber-marble",
+    "chamber-console"
+   ],
+   "verdict": "no verdict",
+   "reason": "the two orders disagree",
+   "why": [
+    "B has a more logical visual hierarchy with clear sections and labels, making it easier to identify the primary actions (e.g., 'YOUR CASE' and 'Nominate') at a glance.",
+    "B uses a more cohesive and immersive design with consistent dark tones, realistic textures, and a unified layout that feels like a single, polished interface rather than a cluttered dashboard.",
+    "B presents the key information — cases, bench, and nominees — in a more compact and visible layout without requiring a long scroll, improving usability.",
+    "B uses a more consistent visual hierarchy with clear section dividers and prominent action buttons, making the primary task (nominating justices) more obvious.",
+    "B's design integrates the judicial record with a more cohesive, immersive aesthetic — the dark, textured background and consistent UI elements create a unified 'courtroom' feel.",
+    "B presents the key information (cases, bench, nominees) in a more compact, scrollable layout, allowing users to see the critical elements without excessive scrolling."
+   ]
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "pair": "chamber-console|docket-console",
+   "note": "does the hybrid keep the console's order without losing the chamber?",
+   "votes": [
+    "B",
+    "B"
+   ],
+   "winners": [
+    "docket-console",
+    "chamber-console"
+   ],
+   "verdict": "no verdict",
+   "reason": "the two orders disagree",
+   "why": [
+    "B uses a more consistent and cohesive layout with a darker, more unified color scheme and consistent spacing, making the hierarchy clearer at a glance.",
+    "B's design feels more immersive with its consistent visual language, including the background texture and iconography, which creates a more 'in-game' feel.",
+    "B presents the key interactive elements (cases, bench, nominees) in a more compact and visible layout without requiring a long scroll, improving usability.",
+    "B uses a more consistent and cohesive visual language with a unified dark theme, making the hierarchy clearer through structured sections and visual cues like the 'Open' buttons and case stages.",
+    "B's design feels more immersive with richer, painterly background elements and more deliberate use of materials and lighting, creating a more 'in-world' feel than A's more flat, banner-like layout.",
+    "B presents the key interactive elements — cases, bench, and nominees — in a more compact, vertically organized layout, allowing users to act without scrolling, whereas A's layout is more cluttered and less intuitive at a glance."
+   ]
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "pair": "chamber-console|shipped",
+   "note": "is the hybrid better than the screen it replaces?",
+   "votes": [
+    "B",
+    "B"
+   ],
+   "winners": [
+    "shipped",
+    "chamber-console"
+   ],
+   "verdict": "no verdict",
+   "reason": "the two orders disagree",
+   "why": [
+    "B's layout groups the most actionable elements together: the docket with 'YOUR CASE' highlighted, the justices section, and recent decisions, creating a clear hierarchy for immediate action.",
+    "B uses more consistent visual cues like the gold 'Open' buttons and the 'YOUR CASE' labels, which feel more integrated into the game's aesthetic than A's more fragmented layout.",
+    "B presents the key information — cases, bench, and recent decisions — in a vertical stack without requiring a long scroll, making it more usable than A's wider, less focused layout.",
+    "B uses a more consistent and cohesive visual language with a darker, more unified background and consistent iconography, making the hierarchy clearer and more intuitive.",
+    "B's design integrates the judicial elements more seamlessly into the overall aesthetic, creating a stronger sense of immersion through its painted artwork and material design.",
+    "B presents the key information — cases, bench, and actions — in a more compact and visually prioritized layout, reducing the need for scrolling and improving usability."
+   ]
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "pair": "chamber-console|chamber-marble",
+   "note": "does the hybrid keep the chamber without losing the docket?",
+   "votes": [
+    "B",
+    "B"
+   ],
+   "winners": [
+    "chamber-marble",
+    "chamber-console"
+   ],
+   "verdict": "no verdict",
+   "reason": "the two orders disagree",
+   "why": [
+    "B has a more logical layout with the most actionable elements (nominees and docked cases) grouped together and visually prioritized.",
+    "B's visual hierarchy is stronger, with the 'Nominees Awaiting the Chamber' section clearly separated and emphasized.",
+    "B's design feels more cohesive and immersive, with consistent visual elements and a unified aesthetic that better integrates the artwork with the interface.",
+    "B has a more focused layout with the docket and recent decisions prominently placed, making the primary actions clearer.",
+    "B's visual hierarchy better groups related elements, such as the justices and nominees, without clutter.",
+    "B's design feels more cohesive with consistent spacing and visual cues, enhancing immersion."
+   ]
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "pair": "chamber-console|docket-console",
+   "note": "does the hybrid keep the console's order without losing the chamber?",
+   "votes": [
+    "B",
+    "B"
+   ],
+   "winners": [
+    "docket-console",
+    "chamber-console"
+   ],
+   "verdict": "no verdict",
+   "reason": "the two orders disagree",
+   "why": [
+    "B's layout groups related elements (cases, nominees, justices) more cohesively, making the primary action areas clearer.",
+    "B uses consistent visual cues (like the highlighted 'APPEAL' stage) to guide the user's eye to actionable items more effectively.",
+    "B's color scheme and typography create a more unified, immersive feel with the dark, textured background, enhancing the sense of a real courtroom environment.",
+    "B's layout has clearer visual hierarchy with distinct sections and bold headers, making the primary actions more obvious.",
+    "B's artwork and interface feel more cohesive, with consistent color schemes and textures that enhance immersion.",
+    "B's design keeps key information like cases and the bench visible without requiring scrolling, improving usability."
+   ]
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "pair": "chamber-console|shipped",
+   "note": "is the hybrid better than the screen it replaces?",
+   "votes": [
+    "B",
+    "B"
+   ],
+   "winners": [
+    "shipped",
+    "chamber-console"
+   ],
+   "verdict": "no verdict",
+   "reason": "the two orders disagree",
+   "why": [
+    "The layout in B groups related elements (docket, justices, nominees) more cohesively, making the primary action areas clearer.",
+    "The visual hierarchy in B uses consistent spacing and alignment to guide the eye to the most actionable items first.",
+    "The artwork in B feels more integrated with the interface, with consistent color palettes and textures that enhance immersion.",
+    "B's layout groups related elements (docket, justices, nominees) more cohesively, making the primary action areas clearer.",
+    "B uses consistent visual cues (e.g., gold highlights for active cases) that guide the eye more effectively.",
+    "B's color scheme and typography feel more unified and immersive, with a more cohesive visual language."
+   ]
+  }
+ ],
+ "wins": {},
+ "calls": [
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "pair": "chamber-console|chamber-marble",
+   "note": "does the hybrid keep the chamber without losing the docket?",
+   "order": [
+    "chamber-console",
+    "chamber-marble"
+   ],
+   "first": "chamber-console",
+   "second": "chamber-marble",
+   "ms": 9414,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B has a more logical visual hierarchy with clear sections and labels, making it easier to identify the primary actions (e.g., 'YOUR CASE' and 'Nominate') at a glance.",
+     "B uses a more cohesive and immersive design with consistent dark tones, realistic textures, and a unified layout that feels like a single, polished interface rather than a cluttered dashboard.",
+     "B presents the key information — cases, bench, and nominees — in a more compact and visible layout without requiring a long scroll, improving usability."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "pair": "chamber-console|chamber-marble",
+   "note": "does the hybrid keep the chamber without losing the docket?",
+   "order": [
+    "chamber-marble",
+    "chamber-console"
+   ],
+   "first": "chamber-marble",
+   "second": "chamber-console",
+   "ms": 4299,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B uses a more consistent visual hierarchy with clear section dividers and prominent action buttons, making the primary task (nominating justices) more obvious.",
+     "B's design integrates the judicial record with a more cohesive, immersive aesthetic — the dark, textured background and consistent UI elements create a unified 'courtroom' feel.",
+     "B presents the key information (cases, bench, nominees) in a more compact, scrollable layout, allowing users to see the critical elements without excessive scrolling."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "pair": "chamber-console|docket-console",
+   "note": "does the hybrid keep the console's order without losing the chamber?",
+   "order": [
+    "chamber-console",
+    "docket-console"
+   ],
+   "first": "chamber-console",
+   "second": "docket-console",
+   "ms": 3066,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B uses a more consistent and cohesive layout with a darker, more unified color scheme and consistent spacing, making the hierarchy clearer at a glance.",
+     "B's design feels more immersive with its consistent visual language, including the background texture and iconography, which creates a more 'in-game' feel.",
+     "B presents the key interactive elements (cases, bench, nominees) in a more compact and visible layout without requiring a long scroll, improving usability."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "pair": "chamber-console|docket-console",
+   "note": "does the hybrid keep the console's order without losing the chamber?",
+   "order": [
+    "docket-console",
+    "chamber-console"
+   ],
+   "first": "docket-console",
+   "second": "chamber-console",
+   "ms": 4600,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B uses a more consistent and cohesive visual language with a unified dark theme, making the hierarchy clearer through structured sections and visual cues like the 'Open' buttons and case stages.",
+     "B's design feels more immersive with richer, painterly background elements and more deliberate use of materials and lighting, creating a more 'in-world' feel than A's more flat, banner-like layout.",
+     "B presents the key interactive elements — cases, bench, and nominees — in a more compact, vertically organized layout, allowing users to act without scrolling, whereas A's layout is more cluttered and less intuitive at a glance."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "pair": "chamber-console|shipped",
+   "note": "is the hybrid better than the screen it replaces?",
+   "order": [
+    "chamber-console",
+    "shipped"
+   ],
+   "first": "chamber-console",
+   "second": "shipped",
+   "ms": 3418,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B's layout groups the most actionable elements together: the docket with 'YOUR CASE' highlighted, the justices section, and recent decisions, creating a clear hierarchy for immediate action.",
+     "B uses more consistent visual cues like the gold 'Open' buttons and the 'YOUR CASE' labels, which feel more integrated into the game's aesthetic than A's more fragmented layout.",
+     "B presents the key information — cases, bench, and recent decisions — in a vertical stack without requiring a long scroll, making it more usable than A's wider, less focused layout."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:4b-instruct",
+   "pair": "chamber-console|shipped",
+   "note": "is the hybrid better than the screen it replaces?",
+   "order": [
+    "shipped",
+    "chamber-console"
+   ],
+   "first": "shipped",
+   "second": "chamber-console",
+   "ms": 4264,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B uses a more consistent and cohesive visual language with a darker, more unified background and consistent iconography, making the hierarchy clearer and more intuitive.",
+     "B's design integrates the judicial elements more seamlessly into the overall aesthetic, creating a stronger sense of immersion through its painted artwork and material design.",
+     "B presents the key information — cases, bench, and actions — in a more compact and visually prioritized layout, reducing the need for scrolling and improving usability."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "pair": "chamber-console|chamber-marble",
+   "note": "does the hybrid keep the chamber without losing the docket?",
+   "order": [
+    "chamber-console",
+    "chamber-marble"
+   ],
+   "first": "chamber-console",
+   "second": "chamber-marble",
+   "ms": 16041,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B has a more logical layout with the most actionable elements (nominees and docked cases) grouped together and visually prioritized.",
+     "B's visual hierarchy is stronger, with the 'Nominees Awaiting the Chamber' section clearly separated and emphasized.",
+     "B's design feels more cohesive and immersive, with consistent visual elements and a unified aesthetic that better integrates the artwork with the interface."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "pair": "chamber-console|chamber-marble",
+   "note": "does the hybrid keep the chamber without losing the docket?",
+   "order": [
+    "chamber-marble",
+    "chamber-console"
+   ],
+   "first": "chamber-marble",
+   "second": "chamber-console",
+   "ms": 6518,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B has a more focused layout with the docket and recent decisions prominently placed, making the primary actions clearer.",
+     "B's visual hierarchy better groups related elements, such as the justices and nominees, without clutter.",
+     "B's design feels more cohesive with consistent spacing and visual cues, enhancing immersion."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "pair": "chamber-console|docket-console",
+   "note": "does the hybrid keep the console's order without losing the chamber?",
+   "order": [
+    "chamber-console",
+    "docket-console"
+   ],
+   "first": "chamber-console",
+   "second": "docket-console",
+   "ms": 5508,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B's layout groups related elements (cases, nominees, justices) more cohesively, making the primary action areas clearer.",
+     "B uses consistent visual cues (like the highlighted 'APPEAL' stage) to guide the user's eye to actionable items more effectively.",
+     "B's color scheme and typography create a more unified, immersive feel with the dark, textured background, enhancing the sense of a real courtroom environment."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "pair": "chamber-console|docket-console",
+   "note": "does the hybrid keep the console's order without losing the chamber?",
+   "order": [
+    "docket-console",
+    "chamber-console"
+   ],
+   "first": "docket-console",
+   "second": "chamber-console",
+   "ms": 6696,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B's layout has clearer visual hierarchy with distinct sections and bold headers, making the primary actions more obvious.",
+     "B's artwork and interface feel more cohesive, with consistent color schemes and textures that enhance immersion.",
+     "B's design keeps key information like cases and the bench visible without requiring scrolling, improving usability."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "pair": "chamber-console|shipped",
+   "note": "is the hybrid better than the screen it replaces?",
+   "order": [
+    "chamber-console",
+    "shipped"
+   ],
+   "first": "chamber-console",
+   "second": "shipped",
+   "ms": 5281,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "The layout in B groups related elements (docket, justices, nominees) more cohesively, making the primary action areas clearer.",
+     "The visual hierarchy in B uses consistent spacing and alignment to guide the eye to the most actionable items first.",
+     "The artwork in B feels more integrated with the interface, with consistent color palettes and textures that enhance immersion."
+    ]
+   }
+  },
+  {
+   "model": "qwen3-vl:8b-instruct",
+   "pair": "chamber-console|shipped",
+   "note": "is the hybrid better than the screen it replaces?",
+   "order": [
+    "shipped",
+    "chamber-console"
+   ],
+   "first": "shipped",
+   "second": "chamber-console",
+   "ms": 6924,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B's layout groups related elements (docket, justices, nominees) more cohesively, making the primary action areas clearer.",
+     "B uses consistent visual cues (e.g., gold highlights for active cases) that guide the eye more effectively.",
+     "B's color scheme and typography feel more unified and immersive, with a more cohesive visual language."
+    ]
+   }
+  }
+ ]
+}

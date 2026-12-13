@@ -32,7 +32,7 @@ whole-workspace screenshot. No page is a mock and no stylesheet of the game is e
   |---|---|
   | `crowded` | 22 open cases, 9 decided, 6 doctrines, 3 nominations pending |
   | `longnames` | long act names, long justice names, a long president's name |
-  | `vacancies` | 3 empty federal seats and 1 state seat, 3 nominations pending |
+  | `vacancies` | 3 empty federal seats, 3 nominations pending |
   | `largebench` | 13 federal seats, all filled |
   | `divided` | a 5–4 court ordered by philosophy, 10 cases, 2 nominations |
 
@@ -62,7 +62,7 @@ Standard fixture at 1440, federal bench; page height measured on the same captur
 |---|---|---|---|---|---|
 | Layout defects, all fixtures and widths | 2 | 0 | 0 | 0 | 0 |
 | Docket in the first screen | no — 1,751 px | yes — 599 px | no — 1,628 px | yes — 347 px | yes — 604 px |
-| Courts page height | 2,550 px | 2,135 px | 2,313 px | 1,298 px | 1,859 px |
+| Courts page height | 2,550 px | 2,135 px | 2,313 px | 1,360 px | 1,920 px |
 | Type steps per capture | 6–8 | 7–9 | 7–10 | 7–9 | 7–10 |
 | Declared-material coverage | 80.7 % | 80.6 % | 75.1 % | 89.2 % | 88.7 % |
 | Captures identical to the shipped screen | — | 0 | 0 | 0 | 0 |
@@ -76,7 +76,7 @@ Stress fixtures, federal bench at 1440 — the docket's position and the page he
 |---|---|---|---|---|---|
 | crowded docket | 1,751 / 4,218 | 599 / 3,678 | 1,628 / 3,777 | 347 / 2,512 | 604 / 3,323 |
 | long names | 1,818 / 2,681 | 599 / 2,264 | 1,683 / 2,431 | 347 / 1,350 | 604 / 1,985 |
-| four vacancies | 1,730 / 2,529 | 599 / 2,135 | 1,607 / 2,344 | 347 / 1,899 | 604 / 2,180 |
+| three seats empty | 1,730 / 2,529 | 599 / 2,135 | 1,607 / 2,344 | 347 / 1,899 | 604 / 2,180 |
 | thirteen seats | 2,364 / 3,435 | 599 / 2,706 | 1,962 / 2,894 | 347 / 1,512 | 604 / 2,196 |
 | divided court | 1,752 / 2,969 | 599 / 2,542 | 1,628 / 2,679 | 347 / 1,622 | 604 / 2,263 |
 
@@ -86,7 +86,7 @@ What the fixtures show that the standard one cannot:
   bench that takes the whole first screen. Every direction that puts the docket first holds it at 604 px or better.
 - **Long names do not break a layout, they add height.** The shipped screen grows 131 px and the hybrid 126 px; nothing
   clips in any direction, and the plaques wrap to two lines rather than truncating a justice's name.
-- **Four vacant seats and three pending nominations do not disturb the order.** The nomination panel grows, the docket
+- **Three vacant seats and three pending nominations do not disturb the order.** The nomination panel grows, the docket
   stays where it was, and no direction puts a nomination control under the 24 px floor.
 - **A 5–4 court ordered by philosophy is a shorter docket, not a different one.** The bench strip and the alignment
   panel read the same in every direction.
@@ -104,7 +104,30 @@ never repaired into a score. The report gives the median per criterion, the gap 
 they named most often. `QA/screenshots/courts-visual/critique.json` is pinned to the record by its sha256, so a critique
 of another revision cannot be shown beside these images.
 
-CRITIQUE_SECTION
+Two instruments, one finding about the instruments and one about the screens.
+
+**The first attempt could not see.** Each model was shown a whole capture — a page 2,500–4,200 px tall — and asked for
+five 1–5 scores, two faults and one improvement, one capture at a time. The 4B model answered 2 or 3 on every scale for
+every screen; the 8B model answered 5/5/5/5/5 "no faults" for three different screens. A model resizes what it is
+handed to about a million pixels, so a tall page arrives as a thin strip: that is a judgement of a strip, not a page.
+In the pairwise run of that pass the models picked the second image in 12 of 12 calls, including the same pairs shown
+in both orders — the answer tracked position, not the screen. Both runs are kept, as
+`critique-wholepage.json` and `pairwise-wholepage.json`, because the failure is the reason the second pass exists.
+
+**The second attempt sees the first screen.** `courts-crops.js` cuts each capture to 1440 × 900 — the frame a player
+sees — and both reads were repeated on those crops (`crops.json`, 20 files, each naming its capture).
+
+- **Pairwise, both orders, 12 calls, 12 answered.** The hybrid beats the marble on both models and in both orders, and
+  beats the shipped screen on the 8B in both orders. Hybrid against the console is a real disagreement: each model
+  picked a different side in the two orders, so no verdict is recorded — which is the honest answer, because the
+  console is the faster screen and the hybrid the warmer one, and these instruments cannot say which matters more.
+- **Absolute, 20 calls, 20 answered.** Docket-console 3.0, bench-ledger 2.7, shipped 2.5, chamber-console 2.4,
+  chamber-marble 2.4 (medians per criterion 2.5–3, artwork 2.5–3.5). This ordering contradicts the pairwise result and
+  the measurements, so it is published as what it is: the weaker instrument at this density.
+
+What the read is worth: a third opinion that agrees with the measurements on the one claim they both make — that the
+marble's identity is not worth a docket 1,628 px down — and disagrees with itself on the rest. It is not a ranking, it
+is not owner feedback, and no direction is chosen from it.
 
 A note on what this is worth: a general vision model has no stake in this game and no taste for it. The read is
 useful for what the numbers cannot see — a screen that measures clean and still reads like a dashboard, or artwork that
