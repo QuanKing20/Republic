@@ -7,6 +7,9 @@
  * The correction moves the outlier to the house radius. It changes no picture, no crop and no colour: only the corner
  * of the same approved portrait. Portraits are approved artwork and are not retouched by this lane.
  */
-.view[data-screen="Office"] .office-person-face {
-  border-radius: 5px;
+/* The shipped rule is `.shell .view[data-screen="Office"] .office-person-face{border-radius:3px}`, which outranks the
+   short form of this selector; the first capture of this correction still measured 3 px because of that. The correction
+   is stated at the same specificity and marked important, the way every overlay in this lane has to be. */
+.shell .view[data-screen="Office"] .office-person-face {
+  border-radius: 5px !important;
 }

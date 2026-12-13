@@ -35,6 +35,9 @@ const CLAIMS = {
   },
   "02-portrait-radius": {
     screen: "office", title: "Portrait finish", claim: "the 34 x 41 portrait carries the same 5 px radius it does in the chamber",
+    // This defect is measured ACROSS screens (defects.js reports it as a style-drift group, not as a per-screen finding),
+    // so there is no per-screen finding for it to close. The claim is the measurement itself, and the page says so.
+    measuredOnly: true,
     check: run => {
       const small = (run.images || []).filter(i => /portraits\//.test(i.src) && i.drawn[0] <= 40 && i.drawn[1] <= 44);
       const radii = [...new Set(small.map(i => i.radius))];
@@ -119,7 +122,7 @@ function main() {
     const remake = (before ? before.findings : []).find(f => f.code === "smallTarget" || f.code === "portraitDrift");
     corrections.push({
       variant, screen: claim.screen, title: claim.title, claim: claim.claim,
-      closed: closed.length > 0 && opened.length === 0 && measured.ok,
+      closed: measured.ok && opened.length === 0 && (closed.length > 0 || Boolean(claim.measuredOnly)),
       closedFindings: closed, openedFindings: opened,
       measurement: measured.measurement, measurementOk: measured.ok,
       note: closed.length || opened.length || !measured.ok
