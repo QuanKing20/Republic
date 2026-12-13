@@ -1,12 +1,12 @@
 {
   "label": "after",
   "revision": {
-    "sha": "d2b168cd34495f20136c7c0ce43daed307419965",
+    "sha": "0f9fc0f99ff18cffb0b3ca42544cffdcd8e2f508",
     "branch": "freebuff/successor-204-205-215",
-    "dirty": true,
+    "dirty": false,
     "root": "."
   },
-  "captured": "2026-12-13T15:20:12.464Z",
+  "captured": "2026-12-13T15:25:00.241Z",
   "command": "node tools/qa/courts-justice/publish.js --label=after",
   "widths": [
     1440,

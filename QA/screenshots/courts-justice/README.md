@@ -6,7 +6,7 @@ captures, functional evidence and image hashes. Open `index.html` by double-clic
 | | Commit | Branch | Captured (UTC) | State hash |
 | --- | --- | --- | --- | --- |
 | Before | `not captured` |  |  | `` |
-| After | `d2b168cd34495f20136c7c0ce43daed307419965` | freebuff/successor-204-205-215 (working tree) | 2026-12-13T15:20:12.464Z | `8e85c47c3d9b08d2` |
+| After | `0f9fc0f99ff18cffb0b3ca42544cffdcd8e2f508` | freebuff/successor-204-205-215 | 2026-12-13T15:25:00.241Z | `8e85c47c3d9b08d2` |
 
 Reproduce:
 
