@@ -20,16 +20,16 @@ def main():
     try:
         import torch
     except ImportError:
-        print(json.dumps(out, indent=1)); print("\nPyTorch is not installed. Run scripts/windows/setup-python-gpu.ps1 (it installs the CUDA 12.8 build)."); return 2
+        print(json.dumps(out, indent=1)); print("\nPyTorch is not installed. Run scripts/windows/setup-python-gpu.ps1 (it installs the CUDA 13.0 build)."); return 2
     out["torch"] = torch.__version__; out["torch_cuda_build"] = torch.version.cuda
     ok = True; notes = []
     if not torch.cuda.is_available():
-        ok = False; notes.append("torch.cuda.is_available() is False. Either the CPU-only PyTorch wheel is installed (reinstall from the cu128 index) or the NVIDIA driver is too old (RTX 50-series laptops need driver 570 or newer).")
+        ok = False; notes.append("torch.cuda.is_available() is False. Either the CPU-only PyTorch wheel is installed (use the isolated candidate installer) or the NVIDIA driver is too old (check compatibility with the wheel CUDA version).")
     else:
         i = torch.cuda.current_device(); p = torch.cuda.get_device_properties(i); cap = torch.cuda.get_device_capability(i)
         out.update({"device": p.name, "capability": f"{cap[0]}.{cap[1]}", "vram_gb": round(p.total_memory / 2**30, 1), "arch_list": torch.cuda.get_arch_list()})
         if cap[0] >= 12 and not any(a.startswith("sm_12") or a.startswith("compute_12") for a in out["arch_list"]):
-            ok = False; notes.append(f"This PyTorch build ({torch.__version__}, CUDA {torch.version.cuda}) has no kernels for compute capability {cap[0]}.{cap[1]}. Install torch from https://download.pytorch.org/whl/cu128 (2.7 or newer).")
+            ok = False; notes.append(f"This PyTorch build ({torch.__version__}, CUDA {torch.version.cuda}) has no kernels for compute capability {cap[0]}.{cap[1]}. Use the verified candidate installer.")
         if p.total_memory < 6 * 2**30:
             notes.append("Less than 6 GB of GPU memory: Stable Diffusion 1.5 should still fit in fp16; avoid batch sizes above 1.")
         if ok:

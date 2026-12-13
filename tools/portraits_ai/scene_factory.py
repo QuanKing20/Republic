@@ -58,7 +58,7 @@ def main():
  free,total=torch.cuda.mem_get_info()
  print("CUDA:",torch.cuda.get_device_name(0),"free GiB:",round(free/2**30,2),flush=True)
  if free<5*2**30: raise RuntimeError("Less than 5 GiB of GPU memory available. Finish other GPU workloads first.")
- pipe=Flux2KleinPipeline.from_pretrained(MODEL,torch_dtype=torch.bfloat16)
+ pipe=Flux2KleinPipeline.from_pretrained(MODEL,torch_dtype=torch.bfloat16,revision="e7b7dc27f91deacad38e78976d1f2b499d76a294",use_safetensors=True,trust_remote_code=False)
  if a.offload=="sequential": pipe.enable_sequential_cpu_offload()
  else: pipe.enable_model_cpu_offload()
  for row in rows:

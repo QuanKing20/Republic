@@ -83,7 +83,7 @@ Local setup assumed: Windows, Node.js 22, the repository cloned with Git, a Pyth
 .\scripts\windows\check-gpu.ps1 -Freeze  # also record the working package versions in tools\gpu\requirements-lock.txt
 ```
 
-`check-gpu.ps1` looks for `.venv-gpu`, `.venv`, `venv` or `env` in the repository, or use `-Python <path to python.exe>`. `setup-python-gpu.ps1` creates a venv only for a fresh machine; if `check-gpu.ps1` already says GPU READY, skip it. The RTX 5070 is Blackwell (compute capability 12.0): it needs a PyTorch build for CUDA 12.8 or newer (`https://download.pytorch.org/whl/cu128`), which the owner's environment already uses.
+`check-gpu.ps1` detects existing environments. For security qualification, run `scripts/windows/setup-python-gpu.ps1` from a separate checkout. It requires x64 Python 3.12 and creates a fresh `.venv-gpu-candidate` using the CUDA 13.0 wheel lock. It never installs a driver, consumes a historical freeze, updates an existing environment or switches ComfyUI. Use `-Python .\.venv-gpu-candidate\Scripts\python.exe` with the check script to retest. Hardware readiness alone does not certify model or artwork parity.
 
 The portrait pipeline (`tools/portraits_ai/`, `docs/research/portrait-ai.md`) belongs to the core developer. This QA work does not modify it and its checks do not need a GPU. `tools/gpu/verify_gpu.py` only reports whether the machine can compute on the GPU. If `gen.py` is changed to select CUDA, that change belongs to its owner; the QA suite will not be affected because portraits come from `lkPaint`/`lkSvg` (procedural) at run time, not from the generator.
 
