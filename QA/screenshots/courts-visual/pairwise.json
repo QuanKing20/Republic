@@ -1,6 +1,6 @@
 {
  "schema": "republic.courts.pairwise/1",
- "at": "2026-12-13T16:45:32.405Z",
+ "at": "2026-12-13T18:08:04.434Z",
  "record": {
   "file": "QA/screenshots/courts-visual/courts-visual.json",
   "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
@@ -20,22 +20,22 @@
    "pair": "chamber-console|chamber-marble",
    "note": "does the hybrid keep the chamber without losing the docket?",
    "votes": [
-    "A",
+    "B",
     "B"
    ],
    "winners": [
-    "chamber-console",
+    "chamber-marble",
     "chamber-console"
    ],
-   "verdict": "chamber-console",
-   "reason": null,
+   "verdict": "no verdict",
+   "reason": "the two orders disagree",
    "why": [
-    "A has a clearer visual hierarchy with distinct sections (Deck, The Justices, Recent Decisions) and prominent action buttons, making the primary tasks obvious.",
-    "A uses a cohesive dark theme with consistent visual elements (like the pillars in the background) that create an immersive, unified environment.",
-    "A presents the key interactive elements (cases, bench, nominations) in a compact, scrollable layout without requiring the user to scroll far to see what’s actionable.",
-    "B has a more intuitive visual hierarchy with clear sections and prominent action buttons, making it easier to identify the primary tasks.",
-    "B uses a more cohesive design with painted artwork and consistent materials that feel like a unified interface, enhancing immersion.",
-    "B presents the key information — cases, bench, and actions — in a more compact and visible layout without requiring a long scroll."
+    "B reveals the bench composition and case status more immediately, creating a clearer hierarchy for the user’s next actions.",
+    "B’s visual design, with its darker tones and architectural imagery, feels more immersive and cohesive than A’s more utilitarian layout.",
+    "B presents the key information — bench, cases, and nominees — in a more compact, scroll-friendly layout without requiring the user to navigate to a separate section.",
+    "B reveals the active cases and their stage more immediately, with 'YOUR CASE' labels and clear action buttons, making the primary task obvious.",
+    "B's layout feels more immersive with its darker, more textured background and consistent visual language, suggesting a cohesive game world.",
+    "B presents the bench composition and case docket in a more compact, visible layout without requiring a scroll, improving usability for quick decision-making."
    ]
   },
   {
@@ -53,12 +53,12 @@
    "verdict": "no verdict",
    "reason": "the two orders disagree",
    "why": [
-    "B uses a more consistent and cohesive layout with a darker, more unified color scheme that enhances visual hierarchy and focus on key actions.",
-    "B's design integrates the judicial elements more seamlessly into the overall aesthetic, creating a stronger sense of immersion through consistent visual language and minimal distractions.",
-    "B presents the critical information — dockets, bench, and recent decisions — in a more compact and immediately accessible manner, reducing the need for scrolling and improving usability.",
-    "B uses a more cohesive, immersive background image that integrates with the UI, creating a unified visual space, while A's background is a flat, generic dark panel.",
-    "B's layout prioritizes immediate action: the 'Nominate' buttons are large and prominent, and the 'Docket' and 'The Justices' sections are clearly delineated, making it easier to identify the primary tasks without scrolling.",
-    "B's design groups related information more intuitively — the 'Docket' is central, the 'Justices' are clearly labeled, and the 'Recent Decisions' are at the bottom — creating a natural flow. A's layout is more cluttered and less visually hierarchical."
+    "B shows the active case with 'YOUR CASE' highlighted and the 'Open' button, making the primary action immediately obvious.",
+    "B uses a more cohesive design with consistent visual cues like the highlighted 'Open' button and the 'YOUR CASE' label, creating a more immersive and unified interface.",
+    "B presents the cases and bench information in a more compact, scrollable layout without requiring the user to navigate to a separate section, improving usability.",
+    "B uses a more consistent and cohesive visual language with gold accents and a darker, more unified background, creating a stronger sense of a single, immersive environment.",
+    "B's layout prioritizes immediate action: the 'Open' buttons are clearly visible and prominent, and the 'Nominate' buttons are strategically placed, making the primary tasks obvious without needing to scroll.",
+    "B's design groups related information more intuitively — the docket, the bench philosophy, and the nominees are all clearly delineated and visually connected, reducing cognitive load and improving usability."
    ]
   },
   {
@@ -76,12 +76,12 @@
    "verdict": "no verdict",
    "reason": "the two orders disagree",
    "why": [
-    "B's layout groups related actions together (e.g., 'Nominate' buttons, case status bars) and uses visual cues like the 'Open' buttons to create a clear hierarchy of immediate actions.",
-    "B uses a more cohesive, immersive design with a consistent dark theme, subtle gradients, and a background image that feels like a real courtroom, enhancing the sense of being in the game world.",
-    "B presents the most critical information (cases, bench, nominations) in a compact, vertically aligned layout, allowing users to act without scrolling, whereas A's layout is more cluttered and less focused on immediate interaction.",
-    "B has a more focused layout with clear visual hierarchy: the docket and justices are prominently displayed, guiding the user to act first.",
-    "B uses a more immersive design with a consistent dark theme, realistic textures, and a cohesive visual language that feels like a single, unified environment.",
-    "B presents the key actionable elements (docket, justices, nominations) in a compact, scrollable view without requiring a long scroll to find them."
+    "B groups the core interactive elements (bench composition, cases, nominees) under distinct, labeled sections, creating a clearer visual hierarchy than A's more cluttered layout.",
+    "B uses more consistent visual cues like the 'THE JUSTICES' and 'NOMINEES AWAITING THE CHAMBER' headers, which feel more integrated with the theme than A's less cohesive layout.",
+    "B presents the key information (bench composition, case status, nominees) in a more compact, scrollable layout, making it easier to see what to act on without excessive scrolling, unlike A's more spread-out design.",
+    "B uses a more focused layout with a clear visual hierarchy: the 'YOUR CASE' indicator and the 'Docket' section are prominently displayed, guiding the user to act immediately.",
+    "B's design integrates the judicial imagery more seamlessly into the interface, with the Supreme Court background and iconography creating a cohesive, immersive atmosphere that feels like a real courtroom.",
+    "B presents the key information — the bench composition, the docket, and the nominees — in a compact, scrollable view without requiring the user to navigate away from the main screen, improving usability."
    ]
   },
   {
@@ -89,22 +89,22 @@
    "pair": "chamber-console|chamber-marble",
    "note": "does the hybrid keep the chamber without losing the docket?",
    "votes": [
-    "A",
+    "B",
     "B"
    ],
    "winners": [
-    "chamber-console",
+    "chamber-marble",
     "chamber-console"
    ],
-   "verdict": "chamber-console",
-   "reason": null,
+   "verdict": "no verdict",
+   "reason": "the two orders disagree",
    "why": [
-    "A has a clearer visual hierarchy with the 'Docket' section prominently placed and the 'Judges' section visually distinct, making it easier to identify the primary action area.",
-    "The artwork in A feels more integrated with the interface, with consistent dark tones and subtle textures that enhance immersion.",
-    "In A, the key interactive elements (cases, judges) are all visible without scrolling, improving usability.",
-    "B's layout groups related elements (cases, justices, nominees) more cohesively, making the primary action areas clearer.",
-    "B's visual hierarchy uses spacing and sectioning to guide the eye to the most actionable items first.",
-    "B's design integrates the artwork more seamlessly into the interface, avoiding the banner-like feel of A."
+    "B shows the justices' philosophy clearly, making the bench's lean more intuitive.",
+    "B's layout groups related info (docket, nominees) better for quick scanning.",
+    "B's visual hierarchy prioritizes the bench's composition over the docket, which aligns with the user's goal of understanding the court's stance first.",
+    "B shows the docket and cases clearly without scrolling, making usability superior.",
+    "B's layout better groups related elements (docket, nominees) for immediate action.",
+    "B's visual hierarchy guides the eye to the actionable items first."
    ]
   },
   {
@@ -112,22 +112,22 @@
    "pair": "chamber-console|docket-console",
    "note": "does the hybrid keep the console's order without losing the chamber?",
    "votes": [
-    "A",
-    "A"
+    "B",
+    "B"
    ],
    "winners": [
-    "chamber-console",
-    "docket-console"
+    "docket-console",
+    "chamber-console"
    ],
    "verdict": "no verdict",
    "reason": "the two orders disagree",
    "why": [
-    "A has a clearer visual hierarchy with the 'Docket' section prominently placed and the 'Nominees Awaiting the Chamber' section visually distinct, guiding the user to the most actionable items first.",
-    "The artwork in A has a more cohesive, immersive feel with consistent dark tones and subtle textures that blend with the interface, creating a unified environment.",
-    "In A, the key interactive elements — the docket cases and the justices — are all visible without scrolling, making it more usable for quick decision-making.",
-    "A has a clearer visual hierarchy with distinct sections and bold headers guiding the user's eye to key areas like 'Docket' and 'The Justices'.",
-    "The artwork in A is more cohesive, with consistent dark tones and subtle textures that feel like a unified environment rather than a UI overlay.",
-    "A presents the most critical information (cases, bench, nominations) in a compact, scroll-free view, making it more usable without navigation."
+    "B's layout clearly prioritizes the docket with cases and their stages, making the next action obvious at a glance.",
+    "B's visual design integrates the courtroom imagery more cohesively with the interface, enhancing immersion.",
+    "B presents the cases, their stages, and the bench in a single, scrollable view, improving usability without requiring long scrolling.",
+    "B's background image is more immersive, blending seamlessly with the UI elements.",
+    "B's layout is cleaner with less visual clutter, making the hierarchy clearer.",
+    "B's case status indicators are more visually distinct and easier to scan."
    ]
   },
   {
@@ -135,28 +135,26 @@
    "pair": "chamber-console|shipped",
    "note": "is the hybrid better than the screen it replaces?",
    "votes": [
-    "A",
+    "B",
     "B"
    ],
    "winners": [
-    "chamber-console",
+    "shipped",
     "chamber-console"
    ],
-   "verdict": "chamber-console",
-   "reason": null,
+   "verdict": "no verdict",
+   "reason": "the two orders disagree",
    "why": [
-    "A has a clearer visual hierarchy with the 'Deck' section prominently placed and the 'Judges' section visually distinct, guiding the user to act first on cases.",
-    "A uses more consistent and immersive dark-themed artwork with subtle textures that feel like a unified environment, unlike B's more generic layout.",
-    "A presents the key interactive elements (cases, judges) in a more compact and scannable layout, reducing the need for scrolling to find actionable items.",
-    "B has a clearer visual hierarchy with the 'Deck' section prominently placed and the 'Judges' section visually distinct, making the primary action area more obvious.",
-    "B's artwork and UI elements feel more cohesive and immersive, with consistent dark tones and subtle textures that blend the interface into the scene.",
-    "B presents the key information (cases, judges, and actions) in a more compact and scannable layout, reducing the need for scrolling to find actionable elements."
+    "B's layout clearly separates the 'Judicial Branch' title and the 'U.S. Supreme Court' heading with visual hierarchy, making the primary focus obvious.",
+    "The artwork in B integrates seamlessly with the interface, using consistent dark tones and gold accents that feel like part of the courtroom environment.",
+    "B presents the key actionable elements — the nominees and the cases — in a way that requires minimal scrolling, with the 'Nominees Awaiting the Chamber' and 'Docket' sections clearly visible at first glance.",
+    "The docket is clearly highlighted and the cases are immediately visible, making hierarchy stronger.",
+    "The artwork in B feels more integrated with the interface, with consistent lighting and materials.",
+    "The bench and cases are presented in a more compact, scroll-free layout, improving usability."
    ]
   }
  ],
- "wins": {
-  "chamber-console": 3
- },
+ "wins": {},
  "calls": [
   {
    "model": "qwen3-vl:4b-instruct",
@@ -168,15 +166,15 @@
    ],
    "first": "chamber-console",
    "second": "chamber-marble",
-   "ms": 7706,
+   "ms": 11210,
    "answer": {
     "ok": true,
-    "winner": "A",
-    "confidence": 0.95,
+    "winner": "B",
+    "confidence": 0.9,
     "why": [
-     "A has a clearer visual hierarchy with distinct sections (Deck, The Justices, Recent Decisions) and prominent action buttons, making the primary tasks obvious.",
-     "A uses a cohesive dark theme with consistent visual elements (like the pillars in the background) that create an immersive, unified environment.",
-     "A presents the key interactive elements (cases, bench, nominations) in a compact, scrollable layout without requiring the user to scroll far to see what’s actionable."
+     "B reveals the bench composition and case status more immediately, creating a clearer hierarchy for the user’s next actions.",
+     "B’s visual design, with its darker tones and architectural imagery, feels more immersive and cohesive than A’s more utilitarian layout.",
+     "B presents the key information — bench, cases, and nominees — in a more compact, scroll-friendly layout without requiring the user to navigate to a separate section."
     ]
    }
   },
@@ -190,15 +188,15 @@
    ],
    "first": "chamber-marble",
    "second": "chamber-console",
-   "ms": 2553,
+   "ms": 2754,
    "answer": {
     "ok": true,
     "winner": "B",
-    "confidence": 0.95,
+    "confidence": 0.9,
     "why": [
-     "B has a more intuitive visual hierarchy with clear sections and prominent action buttons, making it easier to identify the primary tasks.",
-     "B uses a more cohesive design with painted artwork and consistent materials that feel like a unified interface, enhancing immersion.",
-     "B presents the key information — cases, bench, and actions — in a more compact and visible layout without requiring a long scroll."
+     "B reveals the active cases and their stage more immediately, with 'YOUR CASE' labels and clear action buttons, making the primary task obvious.",
+     "B's layout feels more immersive with its darker, more textured background and consistent visual language, suggesting a cohesive game world.",
+     "B presents the bench composition and case docket in a more compact, visible layout without requiring a scroll, improving usability for quick decision-making."
     ]
    }
   },
@@ -212,15 +210,15 @@
    ],
    "first": "chamber-console",
    "second": "docket-console",
-   "ms": 2127,
+   "ms": 2174,
    "answer": {
     "ok": true,
     "winner": "B",
-    "confidence": 0.95,
+    "confidence": 0.9,
     "why": [
-     "B uses a more consistent and cohesive layout with a darker, more unified color scheme that enhances visual hierarchy and focus on key actions.",
-     "B's design integrates the judicial elements more seamlessly into the overall aesthetic, creating a stronger sense of immersion through consistent visual language and minimal distractions.",
-     "B presents the critical information — dockets, bench, and recent decisions — in a more compact and immediately accessible manner, reducing the need for scrolling and improving usability."
+     "B shows the active case with 'YOUR CASE' highlighted and the 'Open' button, making the primary action immediately obvious.",
+     "B uses a more cohesive design with consistent visual cues like the highlighted 'Open' button and the 'YOUR CASE' label, creating a more immersive and unified interface.",
+     "B presents the cases and bench information in a more compact, scrollable layout without requiring the user to navigate to a separate section, improving usability."
     ]
    }
   },
@@ -234,15 +232,15 @@
    ],
    "first": "docket-console",
    "second": "chamber-console",
-   "ms": 3204,
+   "ms": 3065,
    "answer": {
     "ok": true,
     "winner": "B",
     "confidence": 0.95,
     "why": [
-     "B uses a more cohesive, immersive background image that integrates with the UI, creating a unified visual space, while A's background is a flat, generic dark panel.",
-     "B's layout prioritizes immediate action: the 'Nominate' buttons are large and prominent, and the 'Docket' and 'The Justices' sections are clearly delineated, making it easier to identify the primary tasks without scrolling.",
-     "B's design groups related information more intuitively — the 'Docket' is central, the 'Justices' are clearly labeled, and the 'Recent Decisions' are at the bottom — creating a natural flow. A's layout is more cluttered and less visually hierarchical."
+     "B uses a more consistent and cohesive visual language with gold accents and a darker, more unified background, creating a stronger sense of a single, immersive environment.",
+     "B's layout prioritizes immediate action: the 'Open' buttons are clearly visible and prominent, and the 'Nominate' buttons are strategically placed, making the primary tasks obvious without needing to scroll.",
+     "B's design groups related information more intuitively — the docket, the bench philosophy, and the nominees are all clearly delineated and visually connected, reducing cognitive load and improving usability."
     ]
    }
   },
@@ -256,15 +254,15 @@
    ],
    "first": "chamber-console",
    "second": "shipped",
-   "ms": 2495,
+   "ms": 2614,
    "answer": {
     "ok": true,
     "winner": "B",
-    "confidence": 0.95,
+    "confidence": 0.9,
     "why": [
-     "B's layout groups related actions together (e.g., 'Nominate' buttons, case status bars) and uses visual cues like the 'Open' buttons to create a clear hierarchy of immediate actions.",
-     "B uses a more cohesive, immersive design with a consistent dark theme, subtle gradients, and a background image that feels like a real courtroom, enhancing the sense of being in the game world.",
-     "B presents the most critical information (cases, bench, nominations) in a compact, vertically aligned layout, allowing users to act without scrolling, whereas A's layout is more cluttered and less focused on immediate interaction."
+     "B groups the core interactive elements (bench composition, cases, nominees) under distinct, labeled sections, creating a clearer visual hierarchy than A's more cluttered layout.",
+     "B uses more consistent visual cues like the 'THE JUSTICES' and 'NOMINEES AWAITING THE CHAMBER' headers, which feel more integrated with the theme than A's less cohesive layout.",
+     "B presents the key information (bench composition, case status, nominees) in a more compact, scrollable layout, making it easier to see what to act on without excessive scrolling, unlike A's more spread-out design."
     ]
    }
   },
@@ -278,15 +276,15 @@
    ],
    "first": "shipped",
    "second": "chamber-console",
-   "ms": 2733,
+   "ms": 3101,
    "answer": {
     "ok": true,
     "winner": "B",
-    "confidence": 0.95,
+    "confidence": 0.9,
     "why": [
-     "B has a more focused layout with clear visual hierarchy: the docket and justices are prominently displayed, guiding the user to act first.",
-     "B uses a more immersive design with a consistent dark theme, realistic textures, and a cohesive visual language that feels like a single, unified environment.",
-     "B presents the key actionable elements (docket, justices, nominations) in a compact, scrollable view without requiring a long scroll to find them."
+     "B uses a more focused layout with a clear visual hierarchy: the 'YOUR CASE' indicator and the 'Docket' section are prominently displayed, guiding the user to act immediately.",
+     "B's design integrates the judicial imagery more seamlessly into the interface, with the Supreme Court background and iconography creating a cohesive, immersive atmosphere that feels like a real courtroom.",
+     "B presents the key information — the bench composition, the docket, and the nominees — in a compact, scrollable view without requiring the user to navigate away from the main screen, improving usability."
     ]
    }
   },
@@ -300,15 +298,15 @@
    ],
    "first": "chamber-console",
    "second": "chamber-marble",
-   "ms": 13894,
+   "ms": 16939,
    "answer": {
     "ok": true,
-    "winner": "A",
+    "winner": "B",
     "confidence": 0.9,
     "why": [
-     "A has a clearer visual hierarchy with the 'Docket' section prominently placed and the 'Judges' section visually distinct, making it easier to identify the primary action area.",
-     "The artwork in A feels more integrated with the interface, with consistent dark tones and subtle textures that enhance immersion.",
-     "In A, the key interactive elements (cases, judges) are all visible without scrolling, improving usability."
+     "B shows the justices' philosophy clearly, making the bench's lean more intuitive.",
+     "B's layout groups related info (docket, nominees) better for quick scanning.",
+     "B's visual hierarchy prioritizes the bench's composition over the docket, which aligns with the user's goal of understanding the court's stance first."
     ]
    }
   },
@@ -322,15 +320,15 @@
    ],
    "first": "chamber-marble",
    "second": "chamber-console",
-   "ms": 4531,
+   "ms": 4731,
    "answer": {
     "ok": true,
     "winner": "B",
     "confidence": 0.9,
     "why": [
-     "B's layout groups related elements (cases, justices, nominees) more cohesively, making the primary action areas clearer.",
-     "B's visual hierarchy uses spacing and sectioning to guide the eye to the most actionable items first.",
-     "B's design integrates the artwork more seamlessly into the interface, avoiding the banner-like feel of A."
+     "B shows the docket and cases clearly without scrolling, making usability superior.",
+     "B's layout better groups related elements (docket, nominees) for immediate action.",
+     "B's visual hierarchy guides the eye to the actionable items first."
     ]
    }
   },
@@ -344,15 +342,15 @@
    ],
    "first": "chamber-console",
    "second": "docket-console",
-   "ms": 4495,
+   "ms": 4322,
    "answer": {
     "ok": true,
-    "winner": "A",
+    "winner": "B",
     "confidence": 0.9,
     "why": [
-     "A has a clearer visual hierarchy with the 'Docket' section prominently placed and the 'Nominees Awaiting the Chamber' section visually distinct, guiding the user to the most actionable items first.",
-     "The artwork in A has a more cohesive, immersive feel with consistent dark tones and subtle textures that blend with the interface, creating a unified environment.",
-     "In A, the key interactive elements — the docket cases and the justices — are all visible without scrolling, making it more usable for quick decision-making."
+     "B's layout clearly prioritizes the docket with cases and their stages, making the next action obvious at a glance.",
+     "B's visual design integrates the courtroom imagery more cohesively with the interface, enhancing immersion.",
+     "B presents the cases, their stages, and the bench in a single, scrollable view, improving usability without requiring long scrolling."
     ]
    }
   },
@@ -366,15 +364,15 @@
    ],
    "first": "docket-console",
    "second": "chamber-console",
-   "ms": 5180,
+   "ms": 4444,
    "answer": {
     "ok": true,
-    "winner": "A",
+    "winner": "B",
     "confidence": 0.9,
     "why": [
-     "A has a clearer visual hierarchy with distinct sections and bold headers guiding the user's eye to key areas like 'Docket' and 'The Justices'.",
-     "The artwork in A is more cohesive, with consistent dark tones and subtle textures that feel like a unified environment rather than a UI overlay.",
-     "A presents the most critical information (cases, bench, nominations) in a compact, scroll-free view, making it more usable without navigation."
+     "B's background image is more immersive, blending seamlessly with the UI elements.",
+     "B's layout is cleaner with less visual clutter, making the hierarchy clearer.",
+     "B's case status indicators are more visually distinct and easier to scan."
     ]
    }
   },
@@ -388,15 +386,15 @@
    ],
    "first": "chamber-console",
    "second": "shipped",
-   "ms": 4173,
+   "ms": 4847,
    "answer": {
     "ok": true,
-    "winner": "A",
+    "winner": "B",
     "confidence": 0.9,
     "why": [
-     "A has a clearer visual hierarchy with the 'Deck' section prominently placed and the 'Judges' section visually distinct, guiding the user to act first on cases.",
-     "A uses more consistent and immersive dark-themed artwork with subtle textures that feel like a unified environment, unlike B's more generic layout.",
-     "A presents the key interactive elements (cases, judges) in a more compact and scannable layout, reducing the need for scrolling to find actionable items."
+     "B's layout clearly separates the 'Judicial Branch' title and the 'U.S. Supreme Court' heading with visual hierarchy, making the primary focus obvious.",
+     "The artwork in B integrates seamlessly with the interface, using consistent dark tones and gold accents that feel like part of the courtroom environment.",
+     "B presents the key actionable elements — the nominees and the cases — in a way that requires minimal scrolling, with the 'Nominees Awaiting the Chamber' and 'Docket' sections clearly visible at first glance."
     ]
    }
   },
@@ -410,15 +408,15 @@
    ],
    "first": "shipped",
    "second": "chamber-console",
-   "ms": 5276,
+   "ms": 4161,
    "answer": {
     "ok": true,
     "winner": "B",
     "confidence": 0.9,
     "why": [
-     "B has a clearer visual hierarchy with the 'Deck' section prominently placed and the 'Judges' section visually distinct, making the primary action area more obvious.",
-     "B's artwork and UI elements feel more cohesive and immersive, with consistent dark tones and subtle textures that blend the interface into the scene.",
-     "B presents the key information (cases, judges, and actions) in a more compact and scannable layout, reducing the need for scrolling to find actionable elements."
+     "The docket is clearly highlighted and the cases are immediately visible, making hierarchy stronger.",
+     "The artwork in B feels more integrated with the interface, with consistent lighting and materials.",
+     "The bench and cases are presented in a more compact, scroll-free layout, improving usability."
     ]
    }
   }

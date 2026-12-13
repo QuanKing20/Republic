@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courts — reliability bench</title>
+<style>
+:root{--slate:#0b1016;--line:#25313d;--paper:#ece4d4;--dim:#8d99a6;--brass:#c9a24e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--slate);color:var(--paper);font:15px/1.55 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+header{padding:20px 26px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--dim);font-size:13px;max-width:96ch}
+main{padding:18px 26px 60px;max-width:1500px}
+.case{margin:0 0 34px;border-top:1px solid var(--line);padding-top:14px}
+.case h2{font-size:14px;margin:0 0 2px;color:var(--brass);letter-spacing:.05em;font-weight:600}
+.tag{color:var(--dim);font-weight:400;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;margin-left:6px}
+.why{margin:0 0 10px;color:#c9d3dd;font-size:13px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 10px;max-width:1080px}
+figure{margin:0}
+figure img{display:block;width:100%;border:1px solid var(--line);background:#000}
+figcaption{padding:6px 2px;font-size:12px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px;max-width:1080px}
+td{padding:6px 10px;border-bottom:1px solid var(--line)}
+td:first-child{width:300px;color:var(--dim)}
+a{color:#a9c8e0}
+.note{border-left:2px solid var(--brass);padding:8px 12px;background:#111a22;font-size:13px;color:#c9d3dd;margin:0 0 22px;max-width:96ch}
+</style></head><body>
+<header><h1>Reliability bench — cases with a known answer</h1>
+<p>8 cases built from the same record (7d4138c2). qwen3-vl:4b-instruct and qwen3-vl:8b-instruct answered the old instrument and the new one. Nothing here is a preference: each case has a truth by construction.</p></header>
+<main>
+<div class="note">A <b>control</b> puts the same picture on both sides, so the answer is a tie and any named winner is the order talking. A <b>degradation</b> damages one side in one named way — geometry, contrast, colour, focus — so the answer is the undamaged side, and an instrument that cannot see the damage is not measuring. The fixed measurements are a third instrument that never sees a model; it agrees with the new read on 2 of 3 cases it decided (κ 0). <a href="compare.html">Back to the directions</a> · <a href="index.html">the blinded studio</a>.</div>
+<section class="case">
+<h2>ctrl-shipped <span class="tag">control</span></h2>
+<p class="why">the shipped screen against itself: pure position probe</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-shipped-a.jpg"><img loading="lazy" src="../bench/img/ctrl-shipped-a.jpg" alt="A"></a><figcaption>A — the capture</figcaption></figure>
+<figure><a href="../bench/img/ctrl-shipped-b.jpg"><img loading="lazy" src="../bench/img/ctrl-shipped-b.jpg" alt="B"></a><figcaption>B — the same capture</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie (the two sides are the same picture)</td></tr>
+<tr><td>fixed measurements</td><td> (no difference large enough to call)</td></tr>
+<tr><td>whole capture, one order</td><td>no verdict</td></tr>
+<tr><td>crop, two regions, three permutations</td><td>no verdict</td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-marble <span class="tag">control</span></h2>
+<p class="why">the chamber elevation against itself</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-marble-a.jpg"><img loading="lazy" src="../bench/img/ctrl-marble-a.jpg" alt="A"></a><figcaption>A — the capture</figcaption></figure>
+<figure><a href="../bench/img/ctrl-marble-b.jpg"><img loading="lazy" src="../bench/img/ctrl-marble-b.jpg" alt="B"></a><figcaption>B — the same capture</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie (the two sides are the same picture)</td></tr>
+<tr><td>fixed measurements</td><td> (no difference large enough to call)</td></tr>
+<tr><td>whole capture, one order</td><td>no verdict</td></tr>
+<tr><td>crop, two regions, three permutations</td><td>no verdict</td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-console <span class="tag">control</span></h2>
+<p class="why">the clerk&#39;s terminal against itself</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-console-a.jpg"><img loading="lazy" src="../bench/img/ctrl-console-a.jpg" alt="A"></a><figcaption>A — the capture</figcaption></figure>
+<figure><a href="../bench/img/ctrl-console-b.jpg"><img loading="lazy" src="../bench/img/ctrl-console-b.jpg" alt="B"></a><figcaption>B — the same capture</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie (the two sides are the same picture)</td></tr>
+<tr><td>fixed measurements</td><td> (no difference large enough to call)</td></tr>
+<tr><td>whole capture, one order</td><td>no verdict</td></tr>
+<tr><td>crop, two regions, three permutations</td><td>no verdict</td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-wide <span class="tag">control</span></h2>
+<p class="why">owner finding PT-010: semantic colour roles must hold in the windowed and the wide view</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-wide-a.jpg"><img loading="lazy" src="../bench/img/ctrl-wide-a.jpg" alt="A"></a><figcaption>A — the capture</figcaption></figure>
+<figure><a href="../bench/img/ctrl-wide-b.jpg"><img loading="lazy" src="../bench/img/ctrl-wide-b.jpg" alt="B"></a><figcaption>B — the same capture</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie (the two sides are the same picture)</td></tr>
+<tr><td>fixed measurements</td><td>A</td></tr>
+<tr><td>whole capture, one order</td><td>no verdict</td></tr>
+<tr><td>crop, two regions, three permutations</td><td>B</td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>deg-squash <span class="tag">degrade</span></h2>
+<p class="why">the painted chamber squeezed 25 % horizontally: geometry damage</p>
+<div class="pair">
+<figure><a href="../bench/img/deg-squash-a.jpg"><img loading="lazy" src="../bench/img/deg-squash-a.jpg" alt="A"></a><figcaption>A — the clean capture</figcaption></figure>
+<figure><a href="../bench/img/deg-squash-b.jpg"><img loading="lazy" src="../bench/img/deg-squash-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: squash</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A (the undamaged side)</td></tr>
+<tr><td>fixed measurements</td><td>A</td></tr>
+<tr><td>whole capture, one order</td><td>no verdict</td></tr>
+<tr><td>crop, two regions, three permutations</td><td>no verdict</td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>deg-wash <span class="tag">degrade</span></h2>
+<p class="why">contrast halved and lifted: nothing leads, the way a flat treatment reads</p>
+<div class="pair">
+<figure><a href="../bench/img/deg-wash-a.jpg"><img loading="lazy" src="../bench/img/deg-wash-a.jpg" alt="A"></a><figcaption>A — the clean capture</figcaption></figure>
+<figure><a href="../bench/img/deg-wash-b.jpg"><img loading="lazy" src="../bench/img/deg-wash-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: wash</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A (the undamaged side)</td></tr>
+<tr><td>fixed measurements</td><td>A</td></tr>
+<tr><td>whole capture, one order</td><td>no verdict</td></tr>
+<tr><td>crop, two regions, three permutations</td><td>no verdict</td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>deg-grey <span class="tag">degrade</span></h2>
+<p class="why">colour removed: the brass and ink roles that make it a court are gone</p>
+<div class="pair">
+<figure><a href="../bench/img/deg-grey-a.jpg"><img loading="lazy" src="../bench/img/deg-grey-a.jpg" alt="A"></a><figcaption>A — the clean capture</figcaption></figure>
+<figure><a href="../bench/img/deg-grey-b.jpg"><img loading="lazy" src="../bench/img/deg-grey-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: grey</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A (the undamaged side)</td></tr>
+<tr><td>fixed measurements</td><td>A</td></tr>
+<tr><td>whole capture, one order</td><td>no verdict</td></tr>
+<tr><td>crop, two regions, three permutations</td><td>A</td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>deg-blur <span class="tag">degrade</span></h2>
+<p class="why">focus lost: the docket and the bench cannot be read</p>
+<div class="pair">
+<figure><a href="../bench/img/deg-blur-a.jpg"><img loading="lazy" src="../bench/img/deg-blur-a.jpg" alt="A"></a><figcaption>A — the clean capture</figcaption></figure>
+<figure><a href="../bench/img/deg-blur-b.jpg"><img loading="lazy" src="../bench/img/deg-blur-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: blur</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A (the undamaged side)</td></tr>
+<tr><td>fixed measurements</td><td>A</td></tr>
+<tr><td>whole capture, one order</td><td>no verdict</td></tr>
+<tr><td>crop, two regions, three permutations</td><td>A</td></tr>
+</tbody></table>
+</section>
+</main></body></html>

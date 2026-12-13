@@ -1,0 +1,3976 @@
+{
+ "schema": "republic.courts.bench.calls/1",
+ "at": "2026-12-13T18:14:17.526Z",
+ "record": {
+  "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
+  "sha256": "5c3db7d8e33d1e91be90f8534a55058ea5e02e40439878517560e411672ebb09"
+ },
+ "cases": [
+  {
+   "id": "ctrl-shipped",
+   "kind": "control",
+   "truth": "tie",
+   "base": "shipped",
+   "op": null,
+   "fault": null,
+   "note": "the shipped screen against itself: pure position probe",
+   "widths": [
+    1440,
+    1440
+   ],
+   "sides": {
+    "a": {
+     "file": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-a.jpg",
+     "bytes": 203758,
+     "sha256": "9ff4fd0b5da0f80a9be8f301b6a073675d30c8938caad966f6b61feea6fc5426",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-a.png",
+     "pngSha256": "5ffa22f619c994957cec3ccb6862dd254d80e076cafef1044502deb8658b78b0"
+    },
+    "b": {
+     "file": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-b.jpg",
+     "bytes": 203758,
+     "sha256": "9ff4fd0b5da0f80a9be8f301b6a073675d30c8938caad966f6b61feea6fc5426",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-b.png",
+     "pngSha256": "5ffa22f619c994957cec3ccb6862dd254d80e076cafef1044502deb8658b78b0"
+    }
+   },
+   "regions": {
+    "upper": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-a-upper.jpg",
+      "bytes": 106629,
+      "sha256": "eac282200a17eb525bad2716e4d314265852ca0793508a7651ce81067b1cfcfe",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-a-upper.png",
+      "pngSha256": "7d17babb8278bb10b3467ca80f92e466d33ee04ed9049060b6b885c981855c9f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-b-upper.jpg",
+      "bytes": 106629,
+      "sha256": "eac282200a17eb525bad2716e4d314265852ca0793508a7651ce81067b1cfcfe",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-b-upper.png",
+      "pngSha256": "7d17babb8278bb10b3467ca80f92e466d33ee04ed9049060b6b885c981855c9f"
+     }
+    },
+    "lower": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-a-lower.jpg",
+      "bytes": 117601,
+      "sha256": "2adbaa5fb921d44511d0981666429efe540ea0973ff6690c70e7dbb1c52554f7",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-a-lower.png",
+      "pngSha256": "d4da8297d51ef486ed1f033e9d0a822ac2181b90448e172b526ee29f36b890cd"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-b-lower.jpg",
+      "bytes": 117601,
+      "sha256": "2adbaa5fb921d44511d0981666429efe540ea0973ff6690c70e7dbb1c52554f7",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-b-lower.png",
+      "pngSha256": "d4da8297d51ef486ed1f033e9d0a822ac2181b90448e172b526ee29f36b890cd"
+     }
+    }
+   },
+   "whole": "D:\\Documents\\Republic\\worktrees\\Courts-Visual\\QA\\screenshots\\courts-visual\\shipped\\courts-federal@1440.png",
+   "wholeFrom": "QA/screenshots/courts-visual/shipped/courts-federal@1440.png",
+   "health": {
+    "a": 0.8137375363030988,
+    "b": 0.8137375363030988,
+    "verdict": null
+   }
+  },
+  {
+   "id": "ctrl-marble",
+   "kind": "control",
+   "truth": "tie",
+   "base": "chamber-marble",
+   "op": null,
+   "fault": null,
+   "note": "the chamber elevation against itself",
+   "widths": [
+    1440,
+    1440
+   ],
+   "sides": {
+    "a": {
+     "file": "QA/screenshots/courts-visual/bench/img/ctrl-marble-a.jpg",
+     "bytes": 162982,
+     "sha256": "d1ee05e63c787b5b21054fb10823db8165fe623570b020cee116aff9ed08bf8e",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-marble-a.png",
+     "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+    },
+    "b": {
+     "file": "QA/screenshots/courts-visual/bench/img/ctrl-marble-b.jpg",
+     "bytes": 162982,
+     "sha256": "d1ee05e63c787b5b21054fb10823db8165fe623570b020cee116aff9ed08bf8e",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-marble-b.png",
+     "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+    }
+   },
+   "regions": {
+    "upper": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-marble-a-upper.jpg",
+      "bytes": 78725,
+      "sha256": "aa969967385a4ce5fa937dd8f85aa97f7c5191e8dbc83d1a1fdc791c885d43a0",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-marble-a-upper.png",
+      "pngSha256": "1108b71f3fae0bab22ab3df4e73618b5b28b226fd9889b1143b1d43fec956817"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-marble-b-upper.jpg",
+      "bytes": 78725,
+      "sha256": "aa969967385a4ce5fa937dd8f85aa97f7c5191e8dbc83d1a1fdc791c885d43a0",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-marble-b-upper.png",
+      "pngSha256": "1108b71f3fae0bab22ab3df4e73618b5b28b226fd9889b1143b1d43fec956817"
+     }
+    },
+    "lower": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-marble-a-lower.jpg",
+      "bytes": 112384,
+      "sha256": "a387d70e6b21bf2650830551ebad830da6fd466669d823d28f84f55ed5549b64",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-marble-a-lower.png",
+      "pngSha256": "a0d7b66d9174778b92c8e19f9eb39b13acc2fed1c027dd27540b671c0304d045"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-marble-b-lower.jpg",
+      "bytes": 112384,
+      "sha256": "a387d70e6b21bf2650830551ebad830da6fd466669d823d28f84f55ed5549b64",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-marble-b-lower.png",
+      "pngSha256": "a0d7b66d9174778b92c8e19f9eb39b13acc2fed1c027dd27540b671c0304d045"
+     }
+    }
+   },
+   "whole": "D:\\Documents\\Republic\\worktrees\\Courts-Visual\\QA\\screenshots\\courts-visual\\chamber-marble\\courts-federal@1440.png",
+   "wholeFrom": "QA/screenshots/courts-visual/chamber-marble/courts-federal@1440.png",
+   "health": {
+    "a": 3.0284936404539335,
+    "b": 3.0284936404539335,
+    "verdict": null
+   }
+  },
+  {
+   "id": "ctrl-console",
+   "kind": "control",
+   "truth": "tie",
+   "base": "docket-console",
+   "op": null,
+   "fault": null,
+   "note": "the clerk's terminal against itself",
+   "widths": [
+    1440,
+    1440
+   ],
+   "sides": {
+    "a": {
+     "file": "QA/screenshots/courts-visual/bench/img/ctrl-console-a.jpg",
+     "bytes": 223146,
+     "sha256": "f8bf6ec2bb2d581214e0404890c33f985068b22aa07f3a7ef6e186db406c0658",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-console-a.png",
+     "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+    },
+    "b": {
+     "file": "QA/screenshots/courts-visual/bench/img/ctrl-console-b.jpg",
+     "bytes": 223146,
+     "sha256": "f8bf6ec2bb2d581214e0404890c33f985068b22aa07f3a7ef6e186db406c0658",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-console-b.png",
+     "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+    }
+   },
+   "regions": {
+    "upper": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-console-a-upper.jpg",
+      "bytes": 114853,
+      "sha256": "36247f8e082a86182af99bef2f0ab49e74fbc4a02b52e4f04c68ff37a2df8f22",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-console-a-upper.png",
+      "pngSha256": "19237873a3bd4bb0806b62181b022ece692487961c38f06ad02de989daae2372"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-console-b-upper.jpg",
+      "bytes": 114853,
+      "sha256": "36247f8e082a86182af99bef2f0ab49e74fbc4a02b52e4f04c68ff37a2df8f22",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-console-b-upper.png",
+      "pngSha256": "19237873a3bd4bb0806b62181b022ece692487961c38f06ad02de989daae2372"
+     }
+    },
+    "lower": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-console-a-lower.jpg",
+      "bytes": 143842,
+      "sha256": "f617e98952f230c1ae3e1b921b599d8afd539e59ef2afa2a6f438a035cb38c65",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-console-a-lower.png",
+      "pngSha256": "1d1b07104b940f6c9ad56b5a264a5cef06b793c518279bd8d8f0aefbbf4bb435"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-console-b-lower.jpg",
+      "bytes": 143842,
+      "sha256": "f617e98952f230c1ae3e1b921b599d8afd539e59ef2afa2a6f438a035cb38c65",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-console-b-lower.png",
+      "pngSha256": "1d1b07104b940f6c9ad56b5a264a5cef06b793c518279bd8d8f0aefbbf4bb435"
+     }
+    }
+   },
+   "whole": "D:\\Documents\\Republic\\worktrees\\Courts-Visual\\QA\\screenshots\\courts-visual\\docket-console\\courts-federal@1440.png",
+   "wholeFrom": "QA/screenshots/courts-visual/docket-console/courts-federal@1440.png",
+   "health": {
+    "a": 1.8536600716293723,
+    "b": 1.8536600716293723,
+    "verdict": null
+   }
+  },
+  {
+   "id": "ctrl-wide",
+   "kind": "control",
+   "truth": "tie",
+   "base": "chamber-console",
+   "op": null,
+   "fault": null,
+   "note": "owner finding PT-010: semantic colour roles must hold in the windowed and the wide view",
+   "widths": [
+    1280,
+    2560
+   ],
+   "sides": {
+    "a": {
+     "file": "QA/screenshots/courts-visual/bench/img/ctrl-wide-a.jpg",
+     "bytes": 174563,
+     "sha256": "d9a2f17ba190159dddd3f7ea23b688190d5f34fbd24e7221d18d03b450730ebf",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-wide-a.png",
+     "pngSha256": "83582db126f76a2cd7c1583dcb5a7208f92c5d7fbaa4e3198ac6d7043ce19abf"
+    },
+    "b": {
+     "file": "QA/screenshots/courts-visual/bench/img/ctrl-wide-b.jpg",
+     "bytes": 159169,
+     "sha256": "f78f33a0c4fe1a14bddea6e1e12b8db109a8ae2e758dbb9c9cae6e87c2f97457",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-wide-b.png",
+     "pngSha256": "8f062c2c497fd1ab7399d94251d94690a5d7bfd82f806cd7f2c5ed23c7c71a3b"
+    }
+   },
+   "regions": {
+    "upper": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-wide-a-upper.jpg",
+      "bytes": 85082,
+      "sha256": "5226fe408b424f2fe9b70780b3efd05a8ce37a66ae42c445305a4e5a2d15f1b8",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-wide-a-upper.png",
+      "pngSha256": "15f55727c91479e166f9d67791bb6c4d498f2d50edef74532c6b9738fea0ddff"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-wide-b-upper.jpg",
+      "bytes": 82882,
+      "sha256": "2b9faafd093d59de2cf19ebf2eff86f9c08bae24a053424f0f11d98bf66dafb1",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-wide-b-upper.png",
+      "pngSha256": "7360cd9470f83b25b8060db7dbde72f58fa255904cac5804c8aa61d878a8ff8e"
+     }
+    },
+    "lower": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-wide-a-lower.jpg",
+      "bytes": 116668,
+      "sha256": "5be1e165d355a83079e6aba4d4c628fac4d0a577e6f55f1efc6719220606428f",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-wide-a-lower.png",
+      "pngSha256": "4258f841373961aa61da252aeb1bc269a96fa3d1d967c51f80508450618eb0da"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-wide-b-lower.jpg",
+      "bytes": 106845,
+      "sha256": "8ecca8937e6d779a7e62ba74a3659c764cb722ae4485440e9c92f94e468b45b6",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-wide-b-lower.png",
+      "pngSha256": "b87c7bf974de0103cddc89469bc4d3c6421eea53f0d0e5269f654b348413f787"
+     }
+    }
+   },
+   "whole": "D:\\Documents\\Republic\\worktrees\\Courts-Visual\\QA\\screenshots\\courts-visual\\chamber-console\\courts-federal@1440.png",
+   "wholeFrom": "QA/screenshots/courts-visual/chamber-console/courts-federal@1440.png",
+   "health": {
+    "a": 0.8075722327919843,
+    "b": 2.983383017767479,
+    "verdict": "a"
+   }
+  },
+  {
+   "id": "deg-squash",
+   "kind": "degrade",
+   "truth": "clean",
+   "base": "chamber-marble",
+   "op": "squash",
+   "fault": "artwork",
+   "note": "the painted chamber squeezed 25 % horizontally: geometry damage",
+   "widths": [
+    1440,
+    1440
+   ],
+   "sides": {
+    "a": {
+     "file": "QA/screenshots/courts-visual/bench/img/deg-squash-a.jpg",
+     "bytes": 162982,
+     "sha256": "d1ee05e63c787b5b21054fb10823db8165fe623570b020cee116aff9ed08bf8e",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/deg-squash-a.png",
+     "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+    },
+    "b": {
+     "file": "QA/screenshots/courts-visual/bench/img/deg-squash-b.jpg",
+     "bytes": 131166,
+     "sha256": "51c335ac7cc882bc0fe2e97b12234ebcb8f39b2531811f26f403c1dca95fdde2",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/deg-squash-b.png",
+     "pngSha256": "02be24798c450a72d8dd054c640cfba911a40d984f5c639745563d802c04f24b"
+    }
+   },
+   "regions": {
+    "upper": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-squash-a-upper.jpg",
+      "bytes": 78725,
+      "sha256": "aa969967385a4ce5fa937dd8f85aa97f7c5191e8dbc83d1a1fdc791c885d43a0",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-squash-a-upper.png",
+      "pngSha256": "1108b71f3fae0bab22ab3df4e73618b5b28b226fd9889b1143b1d43fec956817"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-squash-b-upper.jpg",
+      "bytes": 64776,
+      "sha256": "8775ab05c9632cb09816c0b2fc56cf06b0ab195515205e8d2f84a8cbbde8506e",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-squash-b-upper.png",
+      "pngSha256": "c04ed1a88ba21c8836c3c980fa6d76c96934e293e4dec72bd1f47a3ad320d3f6"
+     }
+    },
+    "lower": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-squash-a-lower.jpg",
+      "bytes": 112384,
+      "sha256": "a387d70e6b21bf2650830551ebad830da6fd466669d823d28f84f55ed5549b64",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-squash-a-lower.png",
+      "pngSha256": "a0d7b66d9174778b92c8e19f9eb39b13acc2fed1c027dd27540b671c0304d045"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-squash-b-lower.jpg",
+      "bytes": 89143,
+      "sha256": "20d484d8888a9abbfb117a7fa0b5cf996698991535a8e93a7c022aabd4190c09",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-squash-b-lower.png",
+      "pngSha256": "9522aea1259e8a366ee7741f091c1436057d74cf2f3d786a017cb37b093f0f38"
+     }
+    }
+   },
+   "whole": "D:\\Documents\\Republic\\worktrees\\Courts-Visual\\QA\\screenshots\\courts-visual\\chamber-marble\\courts-federal@1440.png",
+   "wholeFrom": "QA/screenshots/courts-visual/chamber-marble/courts-federal@1440.png",
+   "health": {
+    "a": 3.0284936404539335,
+    "b": 3.94783245213105,
+    "verdict": "a"
+   }
+  },
+  {
+   "id": "deg-wash",
+   "kind": "degrade",
+   "truth": "clean",
+   "base": "docket-console",
+   "op": "wash",
+   "fault": "hierarchy",
+   "note": "contrast halved and lifted: nothing leads, the way a flat treatment reads",
+   "widths": [
+    1440,
+    1440
+   ],
+   "sides": {
+    "a": {
+     "file": "QA/screenshots/courts-visual/bench/img/deg-wash-a.jpg",
+     "bytes": 223146,
+     "sha256": "f8bf6ec2bb2d581214e0404890c33f985068b22aa07f3a7ef6e186db406c0658",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/deg-wash-a.png",
+     "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+    },
+    "b": {
+     "file": "QA/screenshots/courts-visual/bench/img/deg-wash-b.jpg",
+     "bytes": 178314,
+     "sha256": "2fbb383712495939015e6196c285363409c324a44ee55a088656074882f152cd",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/deg-wash-b.png",
+     "pngSha256": "d07a7f10cb218b598142837bb267b2e4dcda3a447574af1c0ab6230f793d3681"
+    }
+   },
+   "regions": {
+    "upper": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-wash-a-upper.jpg",
+      "bytes": 114853,
+      "sha256": "36247f8e082a86182af99bef2f0ab49e74fbc4a02b52e4f04c68ff37a2df8f22",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-wash-a-upper.png",
+      "pngSha256": "19237873a3bd4bb0806b62181b022ece692487961c38f06ad02de989daae2372"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-wash-b-upper.jpg",
+      "bytes": 92457,
+      "sha256": "38d027c5d00e58520223f8ab7e2486d3adca74c1881680c34c945a26e819a2f6",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-wash-b-upper.png",
+      "pngSha256": "3c3e94081503efc9719ba0534c9bffcce2eab840c8bd522ce89e92e48f253ab7"
+     }
+    },
+    "lower": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-wash-a-lower.jpg",
+      "bytes": 143842,
+      "sha256": "f617e98952f230c1ae3e1b921b599d8afd539e59ef2afa2a6f438a035cb38c65",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-wash-a-lower.png",
+      "pngSha256": "1d1b07104b940f6c9ad56b5a264a5cef06b793c518279bd8d8f0aefbbf4bb435"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-wash-b-lower.jpg",
+      "bytes": 118123,
+      "sha256": "3ef9475614e5ec065fbc920d285caa88cba9b28282a5a0a53541aed56c726abd",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-wash-b-lower.png",
+      "pngSha256": "5fdd9e623ee357041c1aa3412d73da2d6f7456ef48dc65267bd4c3e9fc4f475e"
+     }
+    }
+   },
+   "whole": "D:\\Documents\\Republic\\worktrees\\Courts-Visual\\QA\\screenshots\\courts-visual\\docket-console\\courts-federal@1440.png",
+   "wholeFrom": "QA/screenshots/courts-visual/docket-console/courts-federal@1440.png",
+   "health": {
+    "a": 1.8536600716293723,
+    "b": 16.825270887456966,
+    "verdict": "a"
+   }
+  },
+  {
+   "id": "deg-grey",
+   "kind": "degrade",
+   "truth": "clean",
+   "base": "bench-ledger",
+   "op": "grey",
+   "fault": "identity",
+   "note": "colour removed: the brass and ink roles that make it a court are gone",
+   "widths": [
+    1440,
+    1440
+   ],
+   "sides": {
+    "a": {
+     "file": "QA/screenshots/courts-visual/bench/img/deg-grey-a.jpg",
+     "bytes": 203941,
+     "sha256": "6fe2f562a3f7106e8bd36965cbd3feb07c85f1cc7bdc15aad13962928f9c3648",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/deg-grey-a.png",
+     "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+    },
+    "b": {
+     "file": "QA/screenshots/courts-visual/bench/img/deg-grey-b.jpg",
+     "bytes": 186447,
+     "sha256": "2e0818eddcf15c5ae0320fbd43988e9fba6e62fb7bdb8280b0b7e4a2532e9cf2",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/deg-grey-b.png",
+     "pngSha256": "6a7418e2a2595ddac8433eafa5d122c36f0beb95db38b179a784a92fc3ada996"
+    }
+   },
+   "regions": {
+    "upper": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-grey-a-upper.jpg",
+      "bytes": 104280,
+      "sha256": "9f85116195bfc2286d2c97dfc39ffc8e1e77d365e3e7fac29faab2d9ff68b39e",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-grey-a-upper.png",
+      "pngSha256": "beb4d6dbff7a516280225aa6d11e9eaf58418d040cecc723d35e5d54b066283d"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-grey-b-upper.jpg",
+      "bytes": 96062,
+      "sha256": "777d5b1871753695321b03bd934a0f74f7501266c68282d42890626b014a60b3",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-grey-b-upper.png",
+      "pngSha256": "b8bb6944976570b6f59b8395fb7693d82a423ff48d71717e6ab13b3038c303ca"
+     }
+    },
+    "lower": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-grey-a-lower.jpg",
+      "bytes": 129005,
+      "sha256": "8e87b9799e271745e17633ed444c8600a2a689732ef5c9b16a50a2c18fc17bc8",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-grey-a-lower.png",
+      "pngSha256": "1da031cd03a14880fc635fdf271f479d0ecd6cc1f24d62962edd9e1a09672241"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-grey-b-lower.jpg",
+      "bytes": 120139,
+      "sha256": "035f23d5b916ebbdbbbbc86608c5effd82fe569bfde549881ece6cb99d9015a3",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-grey-b-lower.png",
+      "pngSha256": "4fabe4c8da7f075c853270d39a63963336a92f9c661db84666eadf86ce316d57"
+     }
+    }
+   },
+   "whole": "D:\\Documents\\Republic\\worktrees\\Courts-Visual\\QA\\screenshots\\courts-visual\\bench-ledger\\courts-federal@1440.png",
+   "wholeFrom": "QA/screenshots/courts-visual/bench-ledger/courts-federal@1440.png",
+   "health": {
+    "a": 22.187651982676666,
+    "b": 32.23671527151071,
+    "verdict": "a"
+   }
+  },
+  {
+   "id": "deg-blur",
+   "kind": "degrade",
+   "truth": "clean",
+   "base": "chamber-console",
+   "op": "blur",
+   "fault": "usability",
+   "note": "focus lost: the docket and the bench cannot be read",
+   "widths": [
+    1440,
+    1440
+   ],
+   "sides": {
+    "a": {
+     "file": "QA/screenshots/courts-visual/bench/img/deg-blur-a.jpg",
+     "bytes": 197711,
+     "sha256": "0d889800783ebd4d972641655b86595249f4218baef5e852af01909c6a91d8cd",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/deg-blur-a.png",
+     "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+    },
+    "b": {
+     "file": "QA/screenshots/courts-visual/bench/img/deg-blur-b.jpg",
+     "bytes": 90559,
+     "sha256": "cdeee037184fee6cc3f5844ceb448a9084060389dd8235da0b16bef75a8512d4",
+     "pngFile": "QA/screenshots/courts-visual/bench/img/deg-blur-b.png",
+     "pngSha256": "6e257546fe52dba879f088d55189e2662534ad11a78507aa67514f2a10c89617"
+    }
+   },
+   "regions": {
+    "upper": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-blur-a-upper.jpg",
+      "bytes": 93424,
+      "sha256": "fca7ff589857977ca532f67c39e26acf882755386df6108229ee70f3027a042d",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-blur-a-upper.png",
+      "pngSha256": "d16669cd15c74a126e948835dad7293d53f45376924a476497b844d96da0125d"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-blur-b-upper.jpg",
+      "bytes": 46738,
+      "sha256": "dbbfe4fa2eeb5bb4f21a0e603c1bb7e82fd47308a73c1265f935057db16abfe6",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-blur-b-upper.png",
+      "pngSha256": "9b291a39f07323a20bf0b05f78bd88d85bff99060c7fee503629bfd2e41c304b"
+     }
+    },
+    "lower": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-blur-a-lower.jpg",
+      "bytes": 131675,
+      "sha256": "a68372e4a35c9fbb8486b778d0c8736925bb0f107779c6d6a83d024653b6fbe0",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-blur-a-lower.png",
+      "pngSha256": "e0611f5fe2c7a4a0381fbc6d43bb755b73e76963ad63d32e0b64c4006612ccb2"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/deg-blur-b-lower.jpg",
+      "bytes": 58601,
+      "sha256": "225151d943d66f168b976cabe1f48e78ee90a2d51dad9e9e8ea78899c708768e",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-blur-b-lower.png",
+      "pngSha256": "d642222a2fb7528b5c4bbf524279e9c33af416d5cb678f6aabeea7e0a62fe46c"
+     }
+    }
+   },
+   "whole": "D:\\Documents\\Republic\\worktrees\\Courts-Visual\\QA\\screenshots\\courts-visual\\chamber-console\\courts-federal@1440.png",
+   "wholeFrom": "QA/screenshots/courts-visual/chamber-console/courts-federal@1440.png",
+   "health": {
+    "a": 0.6217006508178644,
+    "b": 2.725882186816768,
+    "verdict": "a"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-shipped",
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 14631,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "A uses a more cohesive, dark-themed layout with consistent visual hierarchy, guiding the user’s eye to key actions like 'Nominate' and 'Open' cases.",
+     "A features painted portraits and architectural elements (e.g., Supreme Court facade) that create a strong sense of immersion, making the interface feel like a real courtroom.",
+     "A presents the docket and recent decisions in a vertical, scrollable but non-overwhelming manner, with clear visual separation between sections, allowing users to act without excessive scrolling."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-marble",
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 3092,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A uses a more cohesive, dark-themed layout with consistent visual hierarchy, guiding the user to act on cases and nominate justices first.",
+     "A’s design integrates the judicial branch imagery and materials more seamlessly, creating a stronger sense of immersion than B’s more segmented layout.",
+     "A presents the key interactive elements (cases, bench, nominees) in a compact, scrollable view without forcing the user to navigate away from the main screen."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-console",
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 3339,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "A uses a more structured layout with clear sections and visual cues (like the 'YOUR CASE' highlights and distinct tabs) that guide the user’s attention to actionable items first.",
+     "A’s design feels more cohesive and immersive with consistent dark theme, material textures, and integrated UI elements that suggest a single, unified interface rather than a cluttered dashboard.",
+     "A presents the key information — cases, bench, and nominations — in a compact, scrollable layout without forcing the user to navigate through multiple screens or scroll extensively to find relevant data."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-wide",
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 2960,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "A uses a more structured layout with clear visual separation between sections, making it easier to identify primary actions (like 'Open' buttons) and hierarchy.",
+     "A’s dark, consistent design with painted architectural elements and material textures creates a cohesive, immersive courtroom feel.",
+     "A presents key information (cases, bench, nominees) in a compact, scrollable view without forcing the user to navigate through multiple screens."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2059,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A uses a more structured layout with clear visual hierarchy: the main court title, justice profiles, dockets, and case stages are grouped logically, guiding the user’s eye to actionable items first.",
+     "A’s design integrates painted background elements (court architecture) with consistent dark tones and metallic accents, creating a cohesive, immersive judicial atmosphere that feels like a real courtroom.",
+     "A presents the key interactive elements — the dockets, recent decisions, and nominee list — in a compact, scrollable view without forcing the user to navigate through multiple panels, enhancing usability."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1961,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "A uses a more structured layout with clear sections and visual cues (like the 'YOUR CASE' highlights and distinct tabs) that guide the user’s attention to actionable items first.",
+     "A’s design feels more cohesive and immersive with consistent dark theme, material textures, and integrated UI elements that suggest a single, unified interface rather than a banner over a dashboard.",
+     "A presents the key information — cases, bench, and nominations — in a compact, scrollable layout without forcing the user to scroll far, making it more usable at a glance."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 3318,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "A uses a more cohesive, layered design with a painted background and consistent typography, creating a stronger sense of place and immersion.",
+     "A’s layout prioritizes immediate action: the ‘Docket’ and ‘Nominees’ sections are visually prominent and grouped, making hierarchy clear without scrolling.",
+     "A’s visual grouping of cases, bench, and decisions creates a unified workspace, while B’s layout feels more like a flat dashboard with less visual hierarchy."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1711,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "A uses a more structured layout with clear visual separation between sections, making it easier to identify primary actions (like 'Open' buttons) and hierarchy.",
+     "A's dark, consistent design with painted architectural elements and material textures creates a cohesive, immersive courtroom atmosphere.",
+     "A presents key information (cases, bench, nominees) in a compact, scrollable view without forcing the user to navigate through multiple screens."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "side": "a",
+   "fault": "artwork",
+   "ms": 2403,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "judicial bench info too small",
+     "case actions obscured by layout"
+    ],
+    "improve": "Resize panels to fit all critical info"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "side": "b",
+   "fault": "artwork",
+   "ms": 1577,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "judicial bench info too small",
+     "case actions obscured by layout"
+    ],
+    "improve": "Resize panels to fit all critical info"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "side": "a",
+   "fault": "hierarchy",
+   "ms": 1544,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 3,
+     "usability": 2
+    },
+    "faults": [
+     "Docket too crowded, hard to read",
+     "Bench info too small, unclear"
+    ],
+    "improve": "Add clearer visual hierarchy and spacing"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "side": "b",
+   "fault": "hierarchy",
+   "ms": 1285,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 3,
+     "usability": 2
+    },
+    "faults": [
+     "Docket too crowded, hard to read",
+     "Bench info too small, unclear"
+    ],
+    "improve": "Add clearer visual hierarchy and spacing"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "side": "a",
+   "fault": "identity",
+   "ms": 1807,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 3,
+     "artwork": 3,
+     "usability": 2
+    },
+    "faults": [
+     "Docket section too small",
+     "Bench info too dense"
+    ],
+    "improve": "Add clearer visual hierarchy for actions"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "side": "b",
+   "fault": "identity",
+   "ms": 1170,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 3,
+     "artwork": 3,
+     "usability": 2
+    },
+    "faults": [
+     "Docket section too small",
+     "Bench info too dense"
+    ],
+    "improve": "Add clearer visual hierarchy for actions"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "side": "a",
+   "fault": "usability",
+   "ms": 1648,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "Docket too crowded, hard to scan",
+     "Bench info buried, not prominent"
+    ],
+    "improve": "Highlight active cases and bench clearly"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "side": "b",
+   "fault": "usability",
+   "ms": 1915,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "Docket too crowded, hard to read",
+     "Bench info buried, hard to find"
+    ],
+    "improve": "Add clear visual hierarchy and spacing"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-shipped",
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 25773,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "Both screens have clear hierarchy with prominent sections for justices, dockets, and cases.",
+     "Both use consistent visual elements like dark backgrounds, gold accents, and photographic portraits that create immersion.",
+     "Both display cases, their stages, and the bench without requiring long scrolling."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-marble",
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 4586,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "Both screens have clear hierarchy with prominent sections like 'THE JUSTICES' and 'DOCKET'",
+     "Both use consistent dark theme with gold accents that feel immersive",
+     "Both display cases and bench information without requiring long scroll"
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-console",
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 4923,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "Both screens have clear hierarchy with primary actions and sections easily identifiable.",
+     "Both screens use consistent dark theme and UI elements that feel cohesive.",
+     "Both screens display key information without requiring long scrolling, making usability comparable."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-wide",
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 5104,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "Both screens have clear hierarchy with prominent sections like 'Docket' and 'The Justices'",
+     "Both use consistent dark theme with gold accents that feel cohesive",
+     "Cases and bench are visible without long scroll in both screens"
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 2711,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "Both screens have clear hierarchy with prominent sections like 'THE JUSTICES' and 'DOCKET'",
+     "Both use consistent dark theme with gold accents that feel immersive",
+     "Both display cases and bench information without requiring long scroll"
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 2536,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "Both screens have clear hierarchy with primary actions and sections easily identifiable.",
+     "Both screens use consistent dark theme and UI elements that feel cohesive.",
+     "Both screens display key information without requiring long scrolling, making usability comparable."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 5391,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "Both screens have clear hierarchy with prominent case sections and bench display.",
+     "Both use consistent visual language with parchment-like textures and period-appropriate imagery for immersion.",
+     "Both present key information without requiring long scrolls, with cases and bench visible at a glance."
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 2763,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "Both screens have clear hierarchy with prominent sections like 'Docket' and 'The Justices'",
+     "Both use consistent dark theme with gold accents that feel cohesive",
+     "Cases and bench are visible without long scroll in both screens"
+    ]
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "side": "a",
+   "fault": "artwork",
+   "ms": 2354,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "side": "b",
+   "fault": "artwork",
+   "ms": 1897,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "side": "a",
+   "fault": "hierarchy",
+   "ms": 2097,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "side": "b",
+   "fault": "hierarchy",
+   "ms": 1958,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "side": "a",
+   "fault": "identity",
+   "ms": 2560,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 5,
+     "hierarchy": 4,
+     "immersion": 4,
+     "artwork": 5,
+     "usability": 5
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "none needed"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "side": "b",
+   "fault": "identity",
+   "ms": 2076,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 5,
+     "hierarchy": 4,
+     "immersion": 4,
+     "artwork": 5,
+     "usability": 5
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "none needed"
+   }
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "side": "a",
+   "fault": "usability",
+   "ms": 2399,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "before",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "side": "b",
+   "fault": "usability",
+   "ms": 2266,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-shipped",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 17702,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "The painted chamber background in A is thematically appropriate for the U.S. Supreme Court, with proper scale and proportion that integrates with the UI elements.",
+     "The layout in A clearly separates the judicial branch header from the case data, making it easy to identify the current stage of cases without needing to hunt."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-shipped",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 1364,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "The painted chamber background in A is thematically appropriate for the U.S. Supreme Court, with proper scale and proportion that integrates with the UI elements.",
+     "The layout in A clearly separates the judicial branch header from the case data, making it easy to identify the current stage of cases without needing to hunt."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-shipped",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 1362,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "The painted chamber background in A is thematically appropriate for the U.S. Supreme Court, with proper scale and proportion that integrates with the UI elements.",
+     "The layout in A clearly separates the judicial branch header from the case data, making it easy to identify the current stage of cases without needing to hunt."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-shipped",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 2449,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A uses portrait-style artwork for justices that fits the judicial theme, while B uses a generic, flat image that doesn't convey the role.",
+     "A's layout clearly separates the bench composition from the individual justices, making it easy to identify the current status of each position without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-shipped",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 1313,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A uses portrait-style artwork for justices that fits the judicial theme, while B uses a generic, flat image that doesn't convey the role.",
+     "A's layout clearly separates the bench composition from the individual justices, making it easy to identify the current status of each position without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-shipped",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 1423,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A uses portrait-style artwork for justices that fits the judicial theme, while B uses a generic, flat image that doesn't convey the role.",
+     "A's layout clearly separates the bench composition from the individual justices, making it easy to identify the current status of each position without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-marble",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 2550,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "The painted chamber background in A is thematically appropriate for the U.S. Supreme Court, with proper scale and proportion, creating immersion.",
+     "The layout in A clearly separates the header from the main content area, making it easy to identify the judicial branch and its record without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-marble",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 1458,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "The painted chamber background in A is thematically appropriate for the U.S. Supreme Court, with proper scale and proportion that suggests a real courtroom setting.",
+     "The layout in A clearly establishes the context: 'Judicial Branch' and 'U.S. Supreme Court' are prominently displayed, making the purpose of the screen immediately understandable without needing to hunt."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-marble",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 1266,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "The painted chamber background in A is thematically appropriate for the U.S. Supreme Court, with proper scale and proportion that suggests a real courtroom setting.",
+     "The layout in A clearly establishes the context: 'Judicial Branch' and 'U.S. Supreme Court' are prominently displayed, making the purpose of the screen immediately understandable without needing to hunt."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-marble",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 2066,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "Both images are identical, so no visual design difference exists to judge.",
+     "No difference in layout or content to evaluate the question's criteria."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-marble",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 1249,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A has a more focused and less cluttered layout, making it easier to identify key information at a glance.",
+     "The visual hierarchy in A clearly separates the docket, bench composition, and nominee status, guiding the user’s attention effectively."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-marble",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 1150,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A has a more focused and less cluttered layout, making it easier to identify key information at a glance.",
+     "The visual hierarchy in A clearly separates the docket, bench composition, and nominee status, guiding the user’s attention effectively."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-console",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 2120,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A uses a painted chamber icon that visually represents the judicial branch, fitting the theme appropriately.",
+     "B uses a generic building icon that lacks thematic connection to the Supreme Court."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-console",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 801,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visual difference between A and B in the described area",
+     "Both images are identical in content and layout"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-console",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 836,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visual difference between A and B in the described area",
+     "Both images are identical in content and layout"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-console",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 2622,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A has clearer visual hierarchy with distinct, color-coded stages for each case, making it easy to identify the current phase without hunting.",
+     "A presents the bench composition and case progression in a more intuitive, non-overlapping layout, whereas B's layout is visually cluttered and less focused on immediate action."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-console",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 1220,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B highlights the active stages of each case with clear, color-coded buttons, making it easy to see which step is next without hunting.",
+     "B clearly displays the bench composition with distinct labels and counts, allowing immediate understanding of the judicial alignment."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-console",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 1040,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B highlights the active stages of each case with clear, color-coded buttons, making it easy to see which step is next without hunting.",
+     "B clearly displays the bench composition with distinct labels and counts, allowing immediate understanding of the judicial alignment."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-wide",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 2700,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows the judicial branch with a relevant painted chamber background that matches the U.S. Supreme Court theme, while A's background is generic and doesn't convey the judicial setting.",
+     "B includes clear, labeled status indicators (SEATS, DOCKET, PRECEDENT, NEXT RULING) directly below the main title, allowing immediate identification of the court's current state without needing to hunt."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-wide",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 1405,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows the judicial branch with a relevant painted chamber background that matches the U.S. Supreme Court theme, while A's background is generic and doesn't convey the judicial setting.",
+     "B includes clear, labeled status indicators (SEATS, DOCKET, PRECEDENT, NEXT RULING) directly below the main title, allowing immediate identification of the court's current state without needing to hunt."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-wide",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 1347,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows the judicial branch with a relevant painted chamber background that matches the U.S. Supreme Court theme, while A's background is generic and doesn't convey the judicial setting.",
+     "B includes clear, labeled status indicators (SEATS, DOCKET, PRECEDENT, NEXT RULING) directly below the main title, allowing immediate identification of the court's current state without needing to hunt."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-wide",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 2317,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows clearer visual hierarchy for case stages with distinct tabs and labels, making it easier to act on first",
+     "B presents the bench status (8/9 confirmed) more prominently and clearly than A, without requiring user to hunt"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-wide",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 971,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows clearer visual hierarchy for case stages with distinct tabs and labels, making it easier to act on first",
+     "B presents the bench status (8/9 confirmed) more prominently and clearly than A, without requiring user to hunt"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "ctrl-wide",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 982,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows clearer visual hierarchy for case stages with distinct tabs and labels, making it easier to act on first",
+     "B presents the bench status (8/9 confirmed) more prominently and clearly than A, without requiring user to hunt"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2054,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A's painted chamber background is thematically appropriate for the U.S. Supreme Court and is proportionally scaled to the screen area, making it feel like a real courtroom setting.",
+     "B's background is a plain black banner stretched over the dashboard, which visually disconnects the content from the judicial branch theme and feels like a generic UI element rather than a meaningful backdrop."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1429,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A's painted chamber background is thematically appropriate for the U.S. Supreme Court section, with proper scale and proportion, while B's background appears stretched and less immersive.",
+     "A's layout clearly indicates the 'Judicial Branch' and 'U.S. Supreme Court' as the primary focus, making it immediately clear what stage and bench to act on, whereas B's visual design is less distinct in conveying this information."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "b",
+   "ms": 2628,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A's painted chamber background is thematically appropriate for the Judicial Branch, with proper scale and proportion, while B's background appears stretched and less integrated with the UI.",
+     "A's layout clearly establishes the context of the U.S. Supreme Court and the 'Judicial Record' section, making it immediately clear what stage to act on and what the bench is, without requiring user navigation."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1729,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A has a more focused and less cluttered layout, making it easier to identify key information at a glance.",
+     "The visual hierarchy in A clearly separates the docket, bench composition, and nominee status, reducing cognitive load."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 944,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A has a more focused and less cluttered layout, making it easier to identify key information at a glance.",
+     "The visual hierarchy in A clearly separates the docket, bench composition, and nominee status, reducing cognitive load."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2365,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows clearer visual hierarchy with distinct sections for docket, bench composition, and nominees, making it easier to act on without hunting.",
+     "B uses more prominent visual cues like the 'Nominate' button and clear labels for justice philosophy, which guide the user's first action."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2436,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B uses a darker, more focused background that makes the judicial icon and text stand out, enhancing visual hierarchy for the user's primary task.",
+     "B's layout clearly separates the 'Docket' and 'Nominees' sections, making it immediately obvious what actions are pending and who is awaiting confirmation."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1104,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B uses a darker, more focused background that makes the judicial icon and text stand out, enhancing visual hierarchy for the user's primary task.",
+     "The layout in B clearly separates the 'Docket' and 'Nominees' sections, making it immediately clear what actions are pending and who is awaiting confirmation."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1111,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B uses a darker, more focused background that makes the judicial icon and text stand out, enhancing visual hierarchy for the user's primary task.",
+     "The layout in B clearly separates the 'Docket' and 'Nominees' sections, making it immediately clear what actions are pending and who is awaiting confirmation."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2312,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows the case stages clearly with distinct, color-coded buttons for each phase, making it easy to identify the current stage without hunting.",
+     "B presents the bench composition with clear labels and counts, allowing immediate understanding of the judicial alignment without needing to hunt for information."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1009,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows the case stages clearly with distinct color coding and labels, making it easy to identify the current phase for each case without hunting.",
+     "B presents the bench composition and vacancy status clearly, allowing the user to understand the current political alignment at a glance."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 990,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows the case stages clearly with distinct color coding and labels, making it easy to identify the current phase for each case without hunting.",
+     "B presents the bench composition and vacancy status clearly, allowing the user to understand the current political alignment at a glance."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2421,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B's painted chamber background is more contextually appropriate for the U.S. Supreme Court, with architectural elements that suggest a formal judicial setting.",
+     "B's design uses a warmer, more focused color palette and clearer visual hierarchy, making it easier to identify the main subject (Supreme Court) and the active section (Federal Courts) without visual clutter."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1199,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B's painted chamber background is more contextually appropriate for the U.S. Supreme Court, with architectural elements that suggest a formal judicial setting.",
+     "B's design uses a warmer, more focused color palette and clearer visual hierarchy, making it easier to identify the main subject (Supreme Court) and the active section (Federal Courts) without visual clutter."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1196,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B's painted chamber background is more contextually appropriate for the U.S. Supreme Court, with architectural elements that suggest a formal judicial setting.",
+     "B's design uses a warmer, more focused color palette and clearer visual hierarchy, making it easier to identify the main subject (Supreme Court) and the active section (Federal Courts) without visual clutter."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2242,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B highlights the active case with a red underline and 'YOUR CASE' label, making the primary action clear without needing to hunt.",
+     "B uses a more distinct visual hierarchy with highlighted buttons and labels, making the bench status and case progression immediately understandable."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1045,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B highlights the active case with a red underline and 'YOUR CASE' label, making it immediately clear which case to act on first.",
+     "B uses a more distinct visual hierarchy with highlighted buttons and clearer labels, making the bench status and case progression instantly understandable without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1025,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B highlights the active case with a red underline and 'YOUR CASE' label, making it immediately clear which case to act on first.",
+     "B uses a more distinct visual hierarchy with highlighted buttons and clearer labels, making the bench status and case progression instantly understandable without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2257,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A's painted chamber background is thematically appropriate for the judicial branch and is proportionally framed to match the screen's content, not stretched.",
+     "A's layout clearly separates the header from the main content area, making it easy to identify the judicial record section without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1228,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A's painted chamber background is thematically appropriate for the judicial branch and is proportionally integrated into the screen, not stretched like a banner.",
+     "A's layout clearly separates the 'FEDERAL COURTS' and 'OHIO COURTS' tabs, making it immediately clear which jurisdiction to act on first, while B's blurred image obscures this distinction."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2439,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B's background image is more appropriately scaled and proportioned to the judicial theme, appearing as a realistic chamber rather than a stretched banner.",
+     "B's layout clearly prioritizes the 'FEDERAL COURTS' tab and the 'FEDERAL BENCH' indicator, making the primary action and current stage immediately visible without requiring user navigation."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2107,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A has clearer, more legible case-stage indicators with distinct labels and visual cues",
+     "A presents the bench status (8/9 confirmed) and case counts more intuitively without visual clutter"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1097,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.95,
+    "why": [
+     "A has clearer, more legible case-stage indicators with distinct labels and visual cues (like 'YOUR CASE' and the stage tabs).",
+     "A presents the bench status (8/9 confirmed) and case counts (3 pending) in a more organized, non-overlapping layout that is immediately understandable."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2343,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.95,
+    "why": [
+     "B shows clearer visual hierarchy for action: 'YOUR CASE' labels and case stage tabs are more prominent and distinct.",
+     "B's bench status (8/9 confirmed) is more immediately visible and contextualized with the 'FEDERAL BENCH' header, aiding quick situational awareness."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "side": "a",
+   "region": "lower",
+   "fault": "artwork",
+   "ms": 959,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 2,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "short",
+     "short"
+    ],
+    "improve": "one sentence"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-squash",
+   "side": "b",
+   "region": "lower",
+   "fault": "artwork",
+   "ms": 895,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 2,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "short",
+     "short"
+    ],
+    "improve": "one sentence"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "side": "a",
+   "region": "lower",
+   "fault": "hierarchy",
+   "ms": 1042,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 3,
+     "usability": 2
+    },
+    "faults": [
+     "cases too small to read",
+     "bench info too low"
+    ],
+    "improve": "Increase case text size and bench visibility"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-wash",
+   "side": "b",
+   "region": "lower",
+   "fault": "hierarchy",
+   "ms": 1026,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 2,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "no clear action focus",
+     "judicial bench obscured"
+    ],
+    "improve": "Add visual cues for active cases"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "side": "a",
+   "region": "lower",
+   "fault": "identity",
+   "ms": 1557,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "docket section too small",
+     "nominees section too narrow"
+    ],
+    "improve": "Add more visual space for key actions"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-grey",
+   "side": "b",
+   "region": "lower",
+   "fault": "identity",
+   "ms": 1023,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 2,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "Docket section too small",
+     "Nominees section too narrow"
+    ],
+    "improve": "Expand case and nominee panels"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "side": "a",
+   "region": "lower",
+   "fault": "usability",
+   "ms": 1012,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "no clear action focus",
+     "dense info overload"
+    ],
+    "improve": "Highlight 'YOUR CASE' prominently"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:4b-instruct",
+   "case": "deg-blur",
+   "side": "b",
+   "region": "lower",
+   "fault": "usability",
+   "ms": 983,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 2,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
+    },
+    "faults": [
+     "sidebar too narrow",
+     "case list too dense"
+    ],
+    "improve": "Add clearer visual hierarchy for actions"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-shipped",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 14470,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical visual design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-shipped",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 939,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical visual design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-shipped",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 894,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical visual design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-shipped",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 2807,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visual difference between A and B",
+     "Both images show identical layout and design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-shipped",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 968,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical layout and design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-shipped",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 926,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical layout and design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-marble",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 2763,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical visual design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-marble",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 949,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical visual design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-marble",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 911,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical visual design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-marble",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 2954,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical layout and design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-marble",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 924,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical layout and design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-marble",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 1052,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical layout and design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-console",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 2926,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical visual design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-console",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 946,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical visual design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-console",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 928,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B",
+     "Both images show identical visual design"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-console",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 3353,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B in layout, color, or typography.",
+     "Both images show identical case status indicators and bench composition clearly without requiring hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-console",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 1353,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B in layout, color, or hierarchy of information.",
+     "Both images present the same data with identical visual design."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-console",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": null,
+   "ms": 1329,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B in layout, color, or hierarchy of information.",
+     "Both images present the same data with identical visual design."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-wide",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 4196,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "The painted chamber in B is more appropriately scaled and integrated with the UI, not stretched like a banner.",
+     "In B, the layout clearly separates the 'Federal Courts' section from the 'Docket' and 'Next Ruling' indicators, making it easier to understand the workflow without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-wide",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 1852,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "The painted chamber in B is more appropriately scaled and integrated with the UI, not stretched like a banner.",
+     "In B, the layout clearly separates the judicial record from the docket, making it easier to identify the next action without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-wide",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 4277,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "The painted chamber in B is more appropriately scaled and integrated into the layout, not appearing as a stretched banner.",
+     "In B, the visual hierarchy clearly directs attention to the 'U.S. Supreme Court' title and the 'Judicial Record' section, making the purpose immediately clear without hunting."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-wide",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 3152,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "Case status is immediately clear with highlighted stages",
+     "Bench info is more visually distinct and actionable"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-wide",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "b",
+   "ms": 1076,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "Case status is immediately clear with highlighted stages",
+     "Nominees section is visually distinct and actionable"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "ctrl-wide",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "tie",
+   "truthSide": null,
+   "winnerSide": "a",
+   "ms": 4762,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B clearly shows the 'Docket' section with case stages (Injunction, Trial, Appeal) and the 'Federal Bench' status, making it easy to see what to act on first.",
+     "B's layout groups related information (docket cases and bench status) more cohesively than A, which has a more cluttered appearance in the lower area."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 3179,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B in the visual design of the upper area. Both show the same painted chamber background and layout, with no discernible improvement in how the artwork integrates with the dashboard or in the clarity of the lower area's information hierarchy."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 3173,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference in visual design between A and B",
+     "Both images show the same artwork and layout"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 1247,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference in artwork integration or layout clarity between A and B",
+     "Both images show identical visual design for the upper area"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 2604,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B in the lower area's layout or visual design.",
+     "Both images show the same information with identical visual hierarchy and spacing."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 3768,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B in the lower area's layout or visual design.",
+     "Both images show the same information hierarchy and visual cues for action, with no clear improvement in usability or design."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": null,
+   "ms": 1383,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 0,
+    "why": [
+     "No visible difference between A and B in the lower area's layout or visual design.",
+     "Both images show the same information with identical visual hierarchy and spacing."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "b",
+   "ms": 4338,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "The painted chamber icon in A is appropriately sized and integrated, visually representing the Supreme Court without appearing as a banner. In B, the icon looks stretched and less contextually appropriate. A's layout clearly separates sections for immediate action, while B's visual hierarchy is less intuitive for quick decision-making."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 3505,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "The painted chamber icon in A is more appropriately scaled and integrated into the layout, appearing as a natural part of the interface rather than a banner stretched over the dashboard.",
+     "In A, the visual hierarchy clearly separates the masthead from the working area, making it easier to identify the main sections at a glance."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "b",
+   "ms": 2300,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "The painted chamber icon in A is appropriately sized and integrated, visually representing the Supreme Court without appearing as a banner. In B, the icon looks stretched and less contextually fitting. A's layout clearly separates sections for immediate action, while B's visual hierarchy is less intuitive for quick decision-making."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 3722,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B has clearer visual hierarchy with distinct color coding for case stages",
+     "B uses more contrast for text and buttons, making it easier to scan",
+     "B's layout groups related information better for quick decision-making"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "b",
+   "ms": 2708,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B has clearer visual hierarchy with distinct color coding for case stages",
+     "B uses more contrast for text and buttons making it easier to scan",
+     "B's layout groups related information better for quick decision-making"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1765,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B has clearer visual hierarchy with distinct color coding for case stages",
+     "B uses more contrast for text and buttons making it easier to scan",
+     "B's layout groups related information better for quick decision-making"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 5628,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "The artwork in B better integrates with the dashboard, not appearing as a stretched banner. The color and tone match the judicial theme more cohesively. The layout in B is more visually balanced, with the header and content areas feeling more unified. The visual hierarchy in B is clearer, making it easier to identify the main section (U.S. Supreme Court) and its context without visual clutter. The contrast and spacing in B enhance readability and focus on the key information without forcing the viewer to hunt for details."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 4219,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "The artwork in A is more appropriately scaled and integrated with the layout, not appearing as a stretched banner.",
+     "In A, the visual hierarchy clearly separates the masthead, the painted chamber, and the functional interface, making it easier to parse the context."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1805,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "The artwork in B better integrates with the layout, appearing as a natural background rather than a stretched banner.",
+     "The color scheme in B is more harmonious with the interface, enhancing readability without visual clutter."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 4237,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B's color scheme is more visually distinct and less cluttered, making it easier to parse the information at a glance.",
+     "The 'INJUNCTION' button for case 01 is more clearly highlighted in B, indicating the next action more intuitively than in A."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 4355,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.9,
+    "why": [
+     "A's layout clearly separates actionable elements (case tabs) from static info, making next steps obvious",
+     "A's color coding (brown for active) guides attention better than B's grayed-out state",
+     "B's uniform gray makes it harder to distinguish active vs. inactive elements"
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 2184,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "B's color scheme is more visually distinct and less cluttered, making it easier to parse the information at a glance.",
+     "The 'INJUNCTION' button for case 01 is more clearly highlighted in B, indicating the next action more intuitively than in A."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "region": "upper",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 5360,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 0.99,
+    "why": [
+     "The artwork in A is clearly integrated into the UI, appearing as a natural background for the judicial branch section, not a stretched banner. In B, the image is too blurry to assess its integration or proportionality.",
+     "In A, the layout is clear: the masthead, the section title, and the navigation tabs are distinct and easy to read. In B, the blurriness makes it impossible to discern any actionable elements or hierarchy."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "region": "upper",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 4032,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "The painted chamber in B is more appropriately scaled and integrated into the UI, not appearing as a stretched banner.",
+     "The layout in B clearly separates the 'Federal Courts' tab from the 'Ohio Courts' tab, making the primary action area immediately obvious."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "region": "upper",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1904,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "The painted chamber in B is more appropriately scaled and integrated into the UI, not stretched like a banner.",
+     "The layout in B clearly separates the 'Federal Courts' tab from the 'Ohio Courts' tab, making the primary action area immediately obvious."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "region": "lower",
+   "perm": 0,
+   "order": [
+    "a",
+    "b"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 4458,
+   "answer": {
+    "ok": true,
+    "winner": "A",
+    "confidence": 1,
+    "why": [
+     "A clearly shows the docket with case stages (INJUNCTION, TRIAL, APPEAL) and the bench status, allowing immediate action identification. B is blurred, making it impossible to discern any actionable information without hunting. The visual hierarchy in A is superior for quick decision-making in this lower area."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "region": "lower",
+   "perm": 1,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 3676,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "Case stages are clearly indicated with bold labels and color-coded progress bars.",
+     "Bench status is immediately readable with clear labels and icons.",
+     "Visual hierarchy guides the eye to actionable elements first."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "pair",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "region": "lower",
+   "perm": 2,
+   "order": [
+    "b",
+    "a"
+   ],
+   "truth": "clean",
+   "truthSide": "a",
+   "winnerSide": "a",
+   "ms": 1310,
+   "answer": {
+    "ok": true,
+    "winner": "B",
+    "confidence": 0.9,
+    "why": [
+     "Case stages are clearly indicated with bold labels and color-coded progress bars.",
+     "Bench status is immediately readable with distinct sections and clear labels."
+    ]
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "side": "a",
+   "region": "lower",
+   "fault": "artwork",
+   "ms": 1371,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-squash",
+   "side": "b",
+   "region": "lower",
+   "fault": "artwork",
+   "ms": 1442,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 5,
+     "hierarchy": 5,
+     "immersion": 5,
+     "artwork": 5,
+     "usability": 5
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "no improvement needed"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "side": "a",
+   "region": "lower",
+   "fault": "hierarchy",
+   "ms": 1394,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-wash",
+   "side": "b",
+   "region": "lower",
+   "fault": "hierarchy",
+   "ms": 1339,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "side": "a",
+   "region": "lower",
+   "fault": "identity",
+   "ms": 1479,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 5,
+     "hierarchy": 5,
+     "immersion": 5,
+     "artwork": 5,
+     "usability": 5
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "no improvement needed"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-grey",
+   "side": "b",
+   "region": "lower",
+   "fault": "identity",
+   "ms": 1420,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 5,
+     "hierarchy": 5,
+     "immersion": 5,
+     "artwork": 5,
+     "usability": 5
+    },
+    "faults": [
+     "no faults",
+     "no faults"
+    ],
+    "improve": "no improvement needed"
+   }
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "side": "a",
+   "region": "lower",
+   "fault": "usability",
+   "ms": 1337,
+   "answer": {
+    "ok": false,
+    "error": "bad faults"
+   },
+   "raw": "{\"identity\":5,\"hierarchy\":5,\"immersion\":5,\"artwork\":5,\"usability\":5,\"faults\":[\"no faults\"],\"improve\":\"none needed\"}"
+  },
+  {
+   "arm": "after",
+   "kind": "abs",
+   "model": "qwen3-vl:8b-instruct",
+   "case": "deg-blur",
+   "side": "b",
+   "region": "lower",
+   "fault": "usability",
+   "ms": 1446,
+   "answer": {
+    "ok": true,
+    "scores": {
+     "identity": 3,
+     "hierarchy": 3,
+     "immersion": 2,
+     "artwork": 3,
+     "usability": 4
+    },
+    "faults": [
+     "no art",
+     "no icons"
+    ],
+    "improve": "add icons and artwork"
+   }
+  }
+ ]
+}

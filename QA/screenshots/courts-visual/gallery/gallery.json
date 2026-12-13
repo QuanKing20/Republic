@@ -1,6 +1,6 @@
 {
  "schema": "republic.courts.gallery/1",
- "at": "2026-12-13T16:52:54.061Z",
+ "at": "2026-12-13T18:16:43.228Z",
  "record": "QA/screenshots/courts-visual/courts-visual.json",
  "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
  "studio": {
@@ -16,7 +16,7 @@
  },
  "studioSha": "aa8a9aa126f9d79f80050963c3f49d476099f87f0544ff35e644afc80566e21c",
  "compare": "QA/screenshots/courts-visual/gallery/compare.html",
- "compareSha": "2918c81b843b82ef338aeeb3a2deeac474ba9bcd3713fdd83273eba66ce7f69e",
+ "compareSha": "43999900135edece4b5b6cff3eb8ce60a8f83743cd5e7abf66b37bc3f9e16e58",
  "directions": [
   {
    "variant": "shipped",
@@ -55,7 +55,7 @@
   "calls": 20,
   "summary": [
    {
-    "variant": "docket-console",
+    "variant": "bench-ledger",
     "calls": 4,
     "answered": 4,
     "abstained": 0,
@@ -63,71 +63,71 @@
      "identity": 3,
      "hierarchy": 3,
      "immersion": 2.5,
-     "artwork": 3.5,
+     "artwork": 3,
      "usability": 3
     },
     "modelSpread": {
-     "identity": 1,
+     "identity": 1.5,
      "hierarchy": 2,
-     "immersion": 1,
-     "artwork": 1.5,
-     "usability": 2
+     "immersion": 1.5,
+     "artwork": 2,
+     "usability": 2.5
     },
-    "mean": 3,
+    "mean": 2.9,
     "topFaults": [
      {
-      "fault": "no clear action zones",
+      "fault": "no faults",
+      "n": 2
+     },
+     {
+      "fault": "court banner feels detached",
       "n": 1
      },
      {
-      "fault": "dense case list",
+      "fault": "action buttons too small",
       "n": 1
      },
      {
-      "fault": "Too much data, no focus",
-      "n": 1
-     },
-     {
-      "fault": "No clear action buttons",
+      "fault": "no clear action buttons",
       "n": 1
      }
     ]
    },
    {
-    "variant": "bench-ledger",
+    "variant": "docket-console",
     "calls": 4,
-    "answered": 4,
-    "abstained": 0,
+    "answered": 3,
+    "abstained": 1,
     "medians": {
-     "identity": 2.5,
-     "hierarchy": 2.5,
-     "immersion": 2.5,
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
      "artwork": 3,
-     "usability": 3
+     "usability": 2
     },
     "modelSpread": {
-     "identity": 2,
-     "hierarchy": 1.5,
-     "immersion": 1.5,
+     "identity": 0.5,
+     "hierarchy": 2,
+     "immersion": 2,
      "artwork": 2.5,
-     "usability": 2.5
+     "usability": 2
     },
-    "mean": 2.7,
+    "mean": 2.4,
     "topFaults": [
      {
-      "fault": "court design feels generic",
+      "fault": "Docket too narrow",
       "n": 1
      },
      {
-      "fault": "no clear action cues",
+      "fault": "Bench info too small",
       "n": 1
      },
      {
-      "fault": "generic dashboard, not court",
+      "fault": "no clear action zone",
       "n": 1
      },
      {
-      "fault": "no clear action buttons",
+      "fault": "no visual priority cues",
       "n": 1
      }
     ]
@@ -135,38 +135,38 @@
    {
     "variant": "shipped",
     "calls": 4,
-    "answered": 4,
-    "abstained": 0,
+    "answered": 3,
+    "abstained": 1,
     "medians": {
-     "identity": 2.5,
-     "hierarchy": 2.5,
-     "immersion": 2.5,
-     "artwork": 2.5,
-     "usability": 2.5
+     "identity": 3,
+     "hierarchy": 2,
+     "immersion": 2,
+     "artwork": 2,
+     "usability": 2
     },
     "modelSpread": {
      "identity": 1.5,
-     "hierarchy": 1,
-     "immersion": 1,
-     "artwork": 1.5,
-     "usability": 1.5
+     "hierarchy": 3,
+     "immersion": 2,
+     "artwork": 3,
+     "usability": 2
     },
-    "mean": 2.5,
+    "mean": 2.2,
     "topFaults": [
      {
-      "fault": "court layout feels cluttered",
+      "fault": "artwork feels detached",
       "n": 1
      },
      {
-      "fault": "no clear action focus",
+      "fault": "nominations too small",
       "n": 1
      },
      {
-      "fault": "dark mode overwhelms user",
+      "fault": "no clear action zone",
       "n": 1
      },
      {
-      "fault": "no clear action buttons",
+      "fault": "no visual cue for next step",
       "n": 1
      }
     ]
@@ -174,38 +174,38 @@
    {
     "variant": "chamber-console",
     "calls": 4,
-    "answered": 4,
-    "abstained": 0,
+    "answered": 3,
+    "abstained": 1,
     "medians": {
-     "identity": 2.5,
-     "hierarchy": 2.5,
-     "immersion": 2,
-     "artwork": 2.5,
-     "usability": 2.5
-    },
-    "modelSpread": {
-     "identity": 2.5,
+     "identity": 3,
      "hierarchy": 2,
-     "immersion": 1.5,
-     "artwork": 2.5,
+     "immersion": 2,
+     "artwork": 2,
      "usability": 2
     },
-    "mean": 2.4,
+    "modelSpread": {
+     "identity": 1.5,
+     "hierarchy": 3,
+     "immersion": 2,
+     "artwork": 3,
+     "usability": 2
+    },
+    "mean": 2.2,
     "topFaults": [
      {
-      "fault": "court feel missing",
+      "fault": "court imagery mismatched",
       "n": 1
      },
      {
-      "fault": "action zones unclear",
+      "fault": "action buttons obscured",
       "n": 1
      },
      {
-      "fault": "generic dashboard, not court",
+      "fault": "no clear action zone",
       "n": 1
      },
      {
-      "fault": "no clear action zones",
+      "fault": "no visual cues for action",
       "n": 1
      }
     ]
@@ -213,43 +213,141 @@
    {
     "variant": "chamber-marble",
     "calls": 4,
-    "answered": 4,
-    "abstained": 0,
+    "answered": 3,
+    "abstained": 1,
     "medians": {
-     "identity": 2.5,
-     "hierarchy": 2.5,
+     "identity": 3,
+     "hierarchy": 2,
      "immersion": 2,
-     "artwork": 2.5,
-     "usability": 2.5
+     "artwork": 2,
+     "usability": 2
     },
     "modelSpread": {
      "identity": 1.5,
-     "hierarchy": 1,
-     "immersion": 0.5,
-     "artwork": 1.5,
-     "usability": 1
+     "hierarchy": 3,
+     "immersion": 2,
+     "artwork": 3,
+     "usability": 2
     },
-    "mean": 2.4,
+    "mean": 2.2,
     "topFaults": [
      {
       "fault": "court imagery feels generic",
       "n": 1
      },
      {
-      "fault": "screen clutter overwhelms focus",
+      "fault": "action buttons too small",
       "n": 1
      },
      {
-      "fault": "dark mode overwhelms user",
+      "fault": "no clear action indicators",
       "n": 1
      },
      {
-      "fault": "no clear action buttons",
+      "fault": "no visual hierarchy",
       "n": 1
      }
     ]
    }
   ]
+ },
+ "bench": {
+  "schema": "republic.courts.bench/1",
+  "suite": "courts-reliability-v1",
+  "cases": 8,
+  "permutations": 3,
+  "page": "QA/screenshots/courts-visual/gallery/bench.html",
+  "pageSha": "fb8d1646a136706899753b1c7e6e2f9ab18d6bef17f1c0558d44fa697c11d0c9",
+  "before": {
+   "calls": 16,
+   "answered": 16,
+   "secondSide": {
+    "named": 8,
+    "first": 8,
+    "second": 0,
+    "ties": 8,
+    "rate": 0
+   },
+   "outcomes": {
+    "controls": {
+     "n": 4,
+     "abstained": 4,
+     "falseWinner": 0
+    },
+    "degrade": {
+     "n": 4,
+     "correct": 0,
+     "wrong": 0,
+     "abstained": 4,
+     "accuracyOnDecided": null
+    }
+   },
+   "calibration": {
+    "n": 4,
+    "ece": 0.0875,
+    "brier": 0.0081
+   }
+  },
+  "after": {
+   "calls": 96,
+   "answered": 96,
+   "secondSide": {
+    "named": 69,
+    "first": 29,
+    "second": 40,
+    "ties": 27,
+    "rate": 0.5797
+   },
+   "outcomes": {
+    "controls": {
+     "n": 4,
+     "abstained": 3,
+     "falseWinner": 1
+    },
+    "degrade": {
+     "n": 4,
+     "correct": 2,
+     "wrong": 0,
+     "abstained": 2,
+     "accuracyOnDecided": 1
+    }
+   },
+   "calibration": {
+    "n": 42,
+    "ece": 0.0669,
+    "brier": 0.0052
+   }
+  },
+  "agreement": {
+   "n": 3,
+   "kappa": 0,
+   "agree": 2
+  },
+  "owner": {
+   "comparisons": 0,
+   "available": false,
+   "note": "no owner comparisons are recorded yet: evidence.json holds findings but no pairs, so no owner-based accuracy is claimed. The findings are used as coverage, not as truth.",
+   "findings": [
+    {
+     "id": "PT-010",
+     "screens": [
+      "Courts"
+     ],
+     "category": "style-drift",
+     "observation": "Unexplained desktop color changes",
+     "covered": "ctrl-wide: the same screen at 1024 and 2560 must look the same"
+    },
+    {
+     "id": "PT-011",
+     "screens": [
+      "Justice"
+     ],
+     "category": "hierarchy",
+     "observation": "Flat, undifferentiated presentation",
+     "covered": "deg-wash: a flat treatment is the injected damage"
+    }
+   ]
+  }
  },
  "pairwise": {
   "models": [
@@ -257,14 +355,12 @@
    "qwen3-vl:8b-instruct"
   ],
   "calls": 12,
-  "wins": {
-   "chamber-console": 3
-  },
+  "wins": {},
   "results": [
    {
     "pair": "chamber-console|chamber-marble",
     "model": "qwen3-vl:4b-instruct",
-    "verdict": "chamber-console"
+    "verdict": "no verdict"
    },
    {
     "pair": "chamber-console|docket-console",
@@ -279,7 +375,7 @@
    {
     "pair": "chamber-console|chamber-marble",
     "model": "qwen3-vl:8b-instruct",
-    "verdict": "chamber-console"
+    "verdict": "no verdict"
    },
    {
     "pair": "chamber-console|docket-console",
@@ -289,7 +385,7 @@
    {
     "pair": "chamber-console|shipped",
     "model": "qwen3-vl:8b-instruct",
-    "verdict": "chamber-console"
+    "verdict": "no verdict"
    }
   ]
  },
