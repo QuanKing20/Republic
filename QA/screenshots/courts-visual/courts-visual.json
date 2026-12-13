@@ -1,9 +1,9 @@
 {
  "schema": "republic.courts.visual/1",
  "label": "courts-visual",
- "at": "2026-12-13T16:23:28.893Z",
+ "at": "2026-12-13T16:27:18.538Z",
  "target": {
-  "revision": "957b7cb949b1e9ced21a5b474e7a53deebb9172b",
+  "revision": "abc7fcca8392eba3a3d30acb5b5ce8ae114a95e4",
   "branch": "freebuff/courts-visual-alternatives",
   "dirty": true,
   "base": "c73cde1e2a3ac2284d4fab1498f1b845867e702c",
@@ -62,7 +62,7 @@
    "lowContrastWorst": 99,
    "meanWarmth": 0.4832,
    "meanLum": 0.1281,
-   "tokenCoverage": 0.9378,
+   "tokenCoverage": 0.9379,
    "typeSteps": [
     8,
     8,
@@ -110,9 +110,9 @@
    "defects": 0,
    "byKind": {},
    "lowContrastWorst": 99,
-   "meanWarmth": 0.4836,
-   "meanLum": 0.1279,
-   "tokenCoverage": 0.9404,
+   "meanWarmth": 0.4835,
+   "meanLum": 0.1278,
+   "tokenCoverage": 0.9407,
    "typeSteps": [
     8,
     8,
@@ -129,9 +129,9 @@
    "defects": 0,
    "byKind": {},
    "lowContrastWorst": 99,
-   "meanWarmth": 0.4827,
-   "meanLum": 0.1264,
-   "tokenCoverage": 0.9404,
+   "meanWarmth": 0.4828,
+   "meanLum": 0.1266,
+   "tokenCoverage": 0.9398,
    "typeSteps": [
     8,
     8,
@@ -168,8 +168,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.4827,
-   "meanLum": 0.1296,
-   "tokenCoverage": 0.9356,
+   "meanLum": 0.1297,
+   "tokenCoverage": 0.9355,
    "typeSteps": [
     8,
     8,
@@ -187,8 +187,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.5345,
-   "meanLum": 0.636,
-   "tokenCoverage": 0.9383,
+   "meanLum": 0.6361,
+   "tokenCoverage": 0.9385,
    "typeSteps": [
     8,
     8,
@@ -218,8 +218,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.5355,
-   "meanLum": 0.6566,
-   "tokenCoverage": 0.9402,
+   "meanLum": 0.6568,
+   "tokenCoverage": 0.9404,
    "typeSteps": [
     8,
     8,
@@ -237,8 +237,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.535,
-   "meanLum": 0.6464,
-   "tokenCoverage": 0.9397,
+   "meanLum": 0.6472,
+   "tokenCoverage": 0.9406,
    "typeSteps": [
     8,
     8,
@@ -256,8 +256,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.5348,
-   "meanLum": 0.6469,
-   "tokenCoverage": 0.943,
+   "meanLum": 0.6472,
+   "tokenCoverage": 0.9433,
    "typeSteps": [
     8,
     8,
@@ -294,8 +294,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.535,
-   "meanLum": 0.6407,
-   "tokenCoverage": 0.9381,
+   "meanLum": 0.6404,
+   "tokenCoverage": 0.9377,
    "typeSteps": [
     8,
     8,
@@ -363,8 +363,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.4824,
-   "meanLum": 0.1105,
-   "tokenCoverage": 0.9552,
+   "meanLum": 0.1106,
+   "tokenCoverage": 0.9551,
    "typeSteps": [
     9,
     9,
@@ -383,7 +383,7 @@
    "lowContrastWorst": 99,
    "meanWarmth": 0.4832,
    "meanLum": 0.1112,
-   "tokenCoverage": 0.958,
+   "tokenCoverage": 0.9583,
    "typeSteps": [
     9,
     9,
@@ -402,7 +402,7 @@
    "lowContrastWorst": 99,
    "meanWarmth": 0.4824,
    "meanLum": 0.1167,
-   "tokenCoverage": 0.944,
+   "tokenCoverage": 0.9438,
    "typeSteps": [
     9,
     9,
@@ -420,8 +420,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.4827,
-   "meanLum": 0.1141,
-   "tokenCoverage": 0.9499,
+   "meanLum": 0.114,
+   "tokenCoverage": 0.9503,
    "typeSteps": [
     9,
     9,
@@ -439,8 +439,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.4823,
-   "meanLum": 0.1131,
-   "tokenCoverage": 0.9492,
+   "meanLum": 0.113,
+   "tokenCoverage": 0.9494,
    "typeSteps": [
     10,
     10,
@@ -470,8 +470,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.4822,
-   "meanLum": 0.1164,
-   "tokenCoverage": 0.9509,
+   "meanLum": 0.1165,
+   "tokenCoverage": 0.9505,
    "typeSteps": [
     10,
     10,
@@ -508,8 +508,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.4821,
-   "meanLum": 0.1107,
-   "tokenCoverage": 0.9544,
+   "meanLum": 0.1106,
+   "tokenCoverage": 0.9547,
    "typeSteps": [
     10,
     10,
@@ -526,9 +526,9 @@
    "defects": 0,
    "byKind": {},
    "lowContrastWorst": 99,
-   "meanWarmth": 0.4824,
-   "meanLum": 0.1151,
-   "tokenCoverage": 0.9447,
+   "meanWarmth": 0.4825,
+   "meanLum": 0.1152,
+   "tokenCoverage": 0.9445,
    "typeSteps": [
     10,
     10,
@@ -546,8 +546,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.4823,
-   "meanLum": 0.114,
-   "tokenCoverage": 0.9526,
+   "meanLum": 0.1142,
+   "tokenCoverage": 0.9522,
    "typeSteps": [
     10,
     10,
@@ -566,7 +566,7 @@
    "lowContrastWorst": 99,
    "meanWarmth": 0.4844,
    "meanLum": 0.117,
-   "tokenCoverage": 0.939,
+   "tokenCoverage": 0.9391,
    "typeSteps": [
     8,
     9,
@@ -597,7 +597,7 @@
    "lowContrastWorst": 99,
    "meanWarmth": 0.4849,
    "meanLum": 0.1219,
-   "tokenCoverage": 0.9325,
+   "tokenCoverage": 0.9326,
    "typeSteps": [
     9,
     9,
@@ -616,7 +616,7 @@
    "lowContrastWorst": 99,
    "meanWarmth": 0.4847,
    "meanLum": 0.118,
-   "tokenCoverage": 0.9299,
+   "tokenCoverage": 0.93,
    "typeSteps": [
     9,
     9,
@@ -634,8 +634,8 @@
    "byKind": {},
    "lowContrastWorst": 99,
    "meanWarmth": 0.4845,
-   "meanLum": 0.1168,
-   "tokenCoverage": 0.9334,
+   "meanLum": 0.1167,
+   "tokenCoverage": 0.9336,
    "typeSteps": [
     9,
     9,
@@ -652,9 +652,9 @@
    "defects": 0,
    "byKind": {},
    "lowContrastWorst": 99,
-   "meanWarmth": 0.4843,
+   "meanWarmth": 0.4844,
    "meanLum": 0.1182,
-   "tokenCoverage": 0.9346,
+   "tokenCoverage": 0.9345,
    "typeSteps": [
     9,
     9,
@@ -705,8 +705,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/shipped/courts-federal@1280.png",
-   "sha256": "7e7d7c6f6dd70c755ba39b18a0eb36472cc65f1795a08c22a1bcce7091bc9fd6",
-   "bytes": 656589,
+   "sha256": "907c6d49db65752b7fa6aa79492df3664ccb0486b82cd9b4d047c5cbd876ecc2",
+   "bytes": 616250,
    "defects": {},
    "layout": {
     "viewWidth": 1072,
@@ -729,51 +729,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.140571,
-     0.137264,
-     0.473222,
+     0.139367,
+     0.13651,
+     0.479014,
      0.005945,
-     0.483161,
-     0.317028,
+     0.482653,
+     0.319058,
      0.018191,
-     0.683459,
-     0.950763,
-     0.416546,
-     0.919331,
-     0.545174,
-     0.399831,
-     0.343039,
-     0.036185,
-     0.005742,
+     0.673321,
+     0.954407,
+     0.415089,
+     0.920331,
+     0.553537,
+     0.395406,
+     0.342835,
+     0.035317,
+     0.005285,
      0.013211,
      0.51204
     ],
     "measured": {
-     "meanLum": 0.140571,
-     "stdLum": 0.137264,
-     "shadowShare": 0.473222,
+     "meanLum": 0.139367,
+     "stdLum": 0.13651,
+     "shadowShare": 0.479014,
      "highlightShare": 0.005945,
-     "warmth": 0.483161,
-     "satMean": 0.317028,
+     "warmth": 0.482653,
+     "satMean": 0.319058,
      "satHigh": 0.018191,
-     "edgeDensity": 0.683459,
-     "thirdBalance": 0.950763,
-     "centerEnergy": 0.416546,
-     "symmetry": 0.919331,
-     "focusConcentration": 0.545174,
-     "paletteEntropy": 0.399831,
-     "dominantShare": 0.343039,
-     "brandDistance": 0.036185,
-     "darkNeutralShare": 0.005742,
+     "edgeDensity": 0.673321,
+     "thirdBalance": 0.954407,
+     "centerEnergy": 0.415089,
+     "symmetry": 0.920331,
+     "focusConcentration": 0.553537,
+     "paletteEntropy": 0.395406,
+     "dominantShare": 0.342835,
+     "brandDistance": 0.035317,
+     "darkNeutralShare": 0.005285,
      "paperShare": 0.013211,
      "verticalShift": 0.51204
     },
     "materials": {
-     "tokenCoverage": 0.9059451219512196,
+     "tokenCoverage": 0.9107215447154472,
      "tokenShare": {
       "brass": 0.006148,
-      "slate": 0.446951,
-      "ink": 0.447358,
+      "slate": 0.446799,
+      "ink": 0.452287,
       "paper": 0.005488
      }
     }
@@ -944,12 +944,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9059451219512196
+      "value": 0.9107215447154472
      },
      {
       "key": "dominantToken",
       "value": "ink",
-      "share": 0.447358
+      "share": 0.452287
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -2371,8 +2371,8 @@
     "made": 8
    },
    "file": "QA/screenshots/courts-visual/shipped/courts-federal-largebench@1440.png",
-   "sha256": "1d68c274183abb929b9aaace8df52b6ee9e1921861c2d1c74807fd4c31b4035e",
-   "bytes": 699095,
+   "sha256": "f346fb3b90bf4bda6e8ff2e8ebcd79e0a35db71c3f4ec219d151d1e6e07cd57a",
+   "bytes": 732021,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -2395,51 +2395,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.124897,
-     0.114243,
-     0.534556,
+     0.125698,
+     0.115196,
+     0.531043,
      0.004236,
-     0.480853,
-     0.315257,
+     0.481143,
+     0.3139,
      0.011364,
-     0.46998,
-     0.769526,
-     0.464279,
-     0.939219,
-     0.630052,
-     0.367875,
-     0.42624,
-     0.03069,
-     0.00532,
+     0.478543,
+     0.767539,
+     0.467755,
+     0.937914,
+     0.621694,
+     0.370221,
+     0.426343,
+     0.03118,
+     0.005785,
      0.009659,
      0.510834
     ],
     "measured": {
-     "meanLum": 0.124897,
-     "stdLum": 0.114243,
-     "shadowShare": 0.534556,
+     "meanLum": 0.125698,
+     "stdLum": 0.115196,
+     "shadowShare": 0.531043,
      "highlightShare": 0.004236,
-     "warmth": 0.480853,
-     "satMean": 0.315257,
+     "warmth": 0.481143,
+     "satMean": 0.3139,
      "satHigh": 0.011364,
-     "edgeDensity": 0.46998,
-     "thirdBalance": 0.769526,
-     "centerEnergy": 0.464279,
-     "symmetry": 0.939219,
-     "focusConcentration": 0.630052,
-     "paletteEntropy": 0.367875,
-     "dominantShare": 0.42624,
-     "brandDistance": 0.03069,
-     "darkNeutralShare": 0.00532,
+     "edgeDensity": 0.478543,
+     "thirdBalance": 0.767539,
+     "centerEnergy": 0.467755,
+     "symmetry": 0.937914,
+     "focusConcentration": 0.621694,
+     "paletteEntropy": 0.370221,
+     "dominantShare": 0.426343,
+     "brandDistance": 0.03118,
+     "darkNeutralShare": 0.005785,
      "paperShare": 0.009659,
      "verticalShift": 0.510834
     },
     "materials": {
-     "tokenCoverage": 0.9332644628099174,
+     "tokenCoverage": 0.9307334710743802,
      "tokenShare": {
       "brass": 0.000878,
-      "slate": 0.513946,
-      "ink": 0.414205,
+      "slate": 0.51405,
+      "ink": 0.41157,
       "paper": 0.004236
      }
     }
@@ -2610,12 +2610,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9332644628099174
+      "value": 0.9307334710743802
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.513946
+      "share": 0.51405
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -2923,8 +2923,8 @@
     "made": 6
    },
    "file": "QA/screenshots/courts-visual/shipped/courts-federal-vacancies@1440.png",
-   "sha256": "edb9908a9a577866e90bd7ac9d2e089d9fdfb87d13d27412aa1c550ce586214c",
-   "bytes": 696604,
+   "sha256": "8d3afbeedf60d1a0271b84478ecf6ad9479f191010188959c80a1a50d02eead2",
+   "bytes": 704031,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -2947,51 +2947,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.140592,
-     0.124027,
-     0.412802,
+     0.140809,
+     0.124236,
+     0.412046,
      0.005141,
-     0.481159,
-     0.315191,
+     0.481221,
+     0.314888,
      0.01497,
-     0.600906,
-     0.93039,
-     0.335476,
-     0.9204,
-     0.539018,
-     0.405214,
-     0.264567,
-     0.03797,
-     0.008216,
+     0.60281,
+     0.92745,
+     0.334416,
+     0.920075,
+     0.537621,
+     0.405779,
+     0.264617,
+     0.038104,
+     0.008266,
      0.010433,
      0.505553
     ],
     "measured": {
-     "meanLum": 0.140592,
-     "stdLum": 0.124027,
-     "shadowShare": 0.412802,
+     "meanLum": 0.140809,
+     "stdLum": 0.124236,
+     "shadowShare": 0.412046,
      "highlightShare": 0.005141,
-     "warmth": 0.481159,
-     "satMean": 0.315191,
+     "warmth": 0.481221,
+     "satMean": 0.314888,
      "satHigh": 0.01497,
-     "edgeDensity": 0.600906,
-     "thirdBalance": 0.93039,
-     "centerEnergy": 0.335476,
-     "symmetry": 0.9204,
-     "focusConcentration": 0.539018,
-     "paletteEntropy": 0.405214,
-     "dominantShare": 0.264567,
-     "brandDistance": 0.03797,
-     "darkNeutralShare": 0.008216,
+     "edgeDensity": 0.60281,
+     "thirdBalance": 0.92745,
+     "centerEnergy": 0.334416,
+     "symmetry": 0.920075,
+     "focusConcentration": 0.537621,
+     "paletteEntropy": 0.405779,
+     "dominantShare": 0.264617,
+     "brandDistance": 0.038104,
+     "darkNeutralShare": 0.008266,
      "paperShare": 0.010433,
      "verticalShift": 0.505553
     },
     "materials": {
-     "tokenCoverage": 0.9083669354838709,
+     "tokenCoverage": 0.9076612903225807,
      "tokenShare": {
       "brass": 0.00494,
       "slate": 0.384728,
-      "ink": 0.514163,
+      "ink": 0.513458,
       "paper": 0.004536
      }
     }
@@ -3162,12 +3162,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9083669354838709
+      "value": 0.9076612903225807
      },
      {
       "key": "dominantToken",
       "value": "ink",
-      "share": 0.514163
+      "share": 0.513458
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -3199,8 +3199,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/shipped/courts-state@1280.png",
-   "sha256": "a51c6ea0e869bccd0734446bba4b13797fc720ad6e643f21f23accc16af10386",
-   "bytes": 508064,
+   "sha256": "b759b87890d53120586bad2b77ec8dae4217186ab6be02d361522bcc84e1c3e4",
+   "bytes": 531031,
    "defects": {},
    "layout": {
     "viewWidth": 1072,
@@ -3223,51 +3223,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.12626,
-     0.121162,
-     0.557712,
+     0.127016,
+     0.121801,
+     0.554133,
      0.002571,
-     0.482864,
-     0.311914,
+     0.483203,
+     0.310757,
      0.012601,
-     0.505649,
-     0.783518,
-     0.432905,
-     0.937231,
-     0.664658,
-     0.382831,
+     0.512215,
+     0.782797,
+     0.436678,
+     0.936355,
+     0.657174,
+     0.384709,
      0.419304,
-     0.031098,
-     0.007712,
+     0.031598,
+     0.008165,
      0.010181,
      0.508949
     ],
     "measured": {
-     "meanLum": 0.12626,
-     "stdLum": 0.121162,
-     "shadowShare": 0.557712,
+     "meanLum": 0.127016,
+     "stdLum": 0.121801,
+     "shadowShare": 0.554133,
      "highlightShare": 0.002571,
-     "warmth": 0.482864,
-     "satMean": 0.311914,
+     "warmth": 0.483203,
+     "satMean": 0.310757,
      "satHigh": 0.012601,
-     "edgeDensity": 0.505649,
-     "thirdBalance": 0.783518,
-     "centerEnergy": 0.432905,
-     "symmetry": 0.937231,
-     "focusConcentration": 0.664658,
-     "paletteEntropy": 0.382831,
+     "edgeDensity": 0.512215,
+     "thirdBalance": 0.782797,
+     "centerEnergy": 0.436678,
+     "symmetry": 0.936355,
+     "focusConcentration": 0.657174,
+     "paletteEntropy": 0.384709,
      "dominantShare": 0.419304,
-     "brandDistance": 0.031098,
-     "darkNeutralShare": 0.007712,
+     "brandDistance": 0.031598,
+     "darkNeutralShare": 0.008165,
      "paperShare": 0.010181,
      "verticalShift": 0.508949
     },
     "materials": {
-     "tokenCoverage": 0.9294354838709677,
+     "tokenCoverage": 0.9264616935483871,
      "tokenShare": {
       "brass": 0.004032,
       "slate": 0.531905,
-      "ink": 0.390877,
+      "ink": 0.387903,
       "paper": 0.002621
      }
     }
@@ -3438,7 +3438,7 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9294354838709677
+      "value": 0.9264616935483871
      },
      {
       "key": "dominantToken",
@@ -4589,8 +4589,8 @@
     "made": 10
    },
    "file": "QA/screenshots/courts-visual/shipped/courts-state-divided@1440.png",
-   "sha256": "74bc2d9e268a2e49d821b88bc256594213be8c8faf2c1cd34d5d22a906b73c39",
-   "bytes": 626770,
+   "sha256": "4d1af1907b280000ec479990e6c10280083f4f5e9c380ebd492b1229f3c11ed1",
+   "bytes": 613685,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -4613,51 +4613,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.128491,
-     0.120217,
-     0.532025,
+     0.128257,
+     0.120071,
+     0.533264,
      0.003151,
-     0.483699,
-     0.304712,
+     0.48358,
+     0.305088,
      0.011777,
-     0.534701,
-     0.717029,
-     0.456594,
-     0.934676,
-     0.620473,
-     0.367314,
+     0.532646,
+     0.719796,
+     0.458356,
+     0.935143,
+     0.622994,
+     0.367,
      0.421591,
-     0.032492,
-     0.00687,
+     0.032312,
+     0.006663,
      0.007645,
      0.505366
     ],
     "measured": {
-     "meanLum": 0.128491,
-     "stdLum": 0.120217,
-     "shadowShare": 0.532025,
+     "meanLum": 0.128257,
+     "stdLum": 0.120071,
+     "shadowShare": 0.533264,
      "highlightShare": 0.003151,
-     "warmth": 0.483699,
-     "satMean": 0.304712,
+     "warmth": 0.48358,
+     "satMean": 0.305088,
      "satHigh": 0.011777,
-     "edgeDensity": 0.534701,
-     "thirdBalance": 0.717029,
-     "centerEnergy": 0.456594,
-     "symmetry": 0.934676,
-     "focusConcentration": 0.620473,
-     "paletteEntropy": 0.367314,
+     "edgeDensity": 0.532646,
+     "thirdBalance": 0.719796,
+     "centerEnergy": 0.458356,
+     "symmetry": 0.935143,
+     "focusConcentration": 0.622994,
+     "paletteEntropy": 0.367,
      "dominantShare": 0.421591,
-     "brandDistance": 0.032492,
-     "darkNeutralShare": 0.00687,
+     "brandDistance": 0.032312,
+     "darkNeutralShare": 0.006663,
      "paperShare": 0.007645,
      "verticalShift": 0.505366
     },
     "materials": {
-     "tokenCoverage": 0.927892561983471,
+     "tokenCoverage": 0.9289772727272727,
      "tokenShare": {
       "brass": 0.0047,
       "slate": 0.51782,
-      "ink": 0.402944,
+      "ink": 0.404029,
       "paper": 0.002428
      }
     }
@@ -4828,7 +4828,7 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.927892561983471
+      "value": 0.9289772727272727
      },
      {
       "key": "dominantToken",
@@ -10441,8 +10441,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/bench-ledger/courts-federal@1280.png",
-   "sha256": "cb592f4ed2475cbe4b13dcd42cf79577094f7bfd21c07de39f72f95422e5ee97",
-   "bytes": 475992,
+   "sha256": "c9e49df680cbd0d0ae51fca1ccfcc991fd74903a2b4478d346aad6151064d9dc",
+   "bytes": 467948,
    "defects": {},
    "layout": {
     "viewWidth": 1072,
@@ -10465,52 +10465,52 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.630577,
-     0.3907,
-     0.267149,
-     0.596591,
-     0.534725,
-     0.190183,
+     0.631386,
+     0.390664,
+     0.267252,
+     0.597882,
+     0.534699,
+     0.18985,
      0.0125,
-     0.954751,
-     0.955436,
-     0.339415,
-     0.720695,
-     0.575753,
-     0.412977,
-     0.475517,
-     0.038338,
-     0.004339,
-     0.606767,
-     0.52226
+     0.945285,
+     0.963458,
+     0.335013,
+     0.721609,
+     0.578636,
+     0.412013,
+     0.476033,
+     0.038223,
+     0.00439,
+     0.608006,
+     0.524112
     ],
     "measured": {
-     "meanLum": 0.630577,
-     "stdLum": 0.3907,
-     "shadowShare": 0.267149,
-     "highlightShare": 0.596591,
-     "warmth": 0.534725,
-     "satMean": 0.190183,
+     "meanLum": 0.631386,
+     "stdLum": 0.390664,
+     "shadowShare": 0.267252,
+     "highlightShare": 0.597882,
+     "warmth": 0.534699,
+     "satMean": 0.18985,
      "satHigh": 0.0125,
-     "edgeDensity": 0.954751,
-     "thirdBalance": 0.955436,
-     "centerEnergy": 0.339415,
-     "symmetry": 0.720695,
-     "focusConcentration": 0.575753,
-     "paletteEntropy": 0.412977,
-     "dominantShare": 0.475517,
-     "brandDistance": 0.038338,
-     "darkNeutralShare": 0.004339,
-     "paperShare": 0.606767,
-     "verticalShift": 0.52226
+     "edgeDensity": 0.945285,
+     "thirdBalance": 0.963458,
+     "centerEnergy": 0.335013,
+     "symmetry": 0.721609,
+     "focusConcentration": 0.578636,
+     "paletteEntropy": 0.412013,
+     "dominantShare": 0.476033,
+     "brandDistance": 0.038223,
+     "darkNeutralShare": 0.00439,
+     "paperShare": 0.608006,
+     "verticalShift": 0.524112
     },
     "materials": {
-     "tokenCoverage": 0.8948347107438016,
+     "tokenCoverage": 0.8961776859504132,
      "tokenShare": {
       "brass": 0.0047,
-      "slate": 0.270558,
-      "ink": 0.023554,
-      "paper": 0.596023
+      "slate": 0.270661,
+      "ink": 0.023502,
+      "paper": 0.597314
      }
     }
    },
@@ -10680,12 +10680,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.8948347107438016
+      "value": 0.8961776859504132
      },
      {
       "key": "dominantToken",
       "value": "paper",
-      "share": 0.596023
+      "share": 0.597314
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -11545,8 +11545,8 @@
     "made": 22
    },
    "file": "QA/screenshots/courts-visual/bench-ledger/courts-federal-crowded@1440.png",
-   "sha256": "0b9bbae68d43cdb466f2efe16a25a4e5bd0fd3dd54d17d16e6ba3e4a85b578f4",
-   "bytes": 656764,
+   "sha256": "c20104269193ba426b0c42c4e8eeb8b534596cfeaaf9caec5b7f1b8504f73b68",
+   "bytes": 651118,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -11569,52 +11569,52 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.681111,
-     0.374413,
-     0.2297,
-     0.672211,
-     0.537869,
-     0.175442,
+     0.681482,
+     0.374327,
+     0.229649,
+     0.672727,
+     0.537878,
+     0.175389,
      0.007128,
-     0.890268,
-     0.962614,
-     0.321454,
-     0.731678,
-     0.612056,
-     0.338321,
+     0.884909,
+     0.968444,
+     0.323401,
+     0.732348,
+     0.613178,
+     0.338429,
      0.601808,
-     0.030484,
-     0.00439,
-     0.680165,
-     0.517772
+     0.030443,
+     0.004132,
+     0.680682,
+     0.517211
     ],
     "measured": {
-     "meanLum": 0.681111,
-     "stdLum": 0.374413,
-     "shadowShare": 0.2297,
-     "highlightShare": 0.672211,
-     "warmth": 0.537869,
-     "satMean": 0.175442,
+     "meanLum": 0.681482,
+     "stdLum": 0.374327,
+     "shadowShare": 0.229649,
+     "highlightShare": 0.672727,
+     "warmth": 0.537878,
+     "satMean": 0.175389,
      "satHigh": 0.007128,
-     "edgeDensity": 0.890268,
-     "thirdBalance": 0.962614,
-     "centerEnergy": 0.321454,
-     "symmetry": 0.731678,
-     "focusConcentration": 0.612056,
-     "paletteEntropy": 0.338321,
+     "edgeDensity": 0.884909,
+     "thirdBalance": 0.968444,
+     "centerEnergy": 0.323401,
+     "symmetry": 0.732348,
+     "focusConcentration": 0.613178,
+     "paletteEntropy": 0.338429,
      "dominantShare": 0.601808,
-     "brandDistance": 0.030484,
-     "darkNeutralShare": 0.00439,
-     "paperShare": 0.680165,
-     "verticalShift": 0.517772
+     "brandDistance": 0.030443,
+     "darkNeutralShare": 0.004132,
+     "paperShare": 0.680682,
+     "verticalShift": 0.517211
     },
     "materials": {
-     "tokenCoverage": 0.9240185950413223,
+     "tokenCoverage": 0.9243285123966942,
      "tokenShare": {
       "brass": 0.002634,
-      "slate": 0.232696,
-      "ink": 0.017872,
-      "paper": 0.670816
+      "slate": 0.232645,
+      "ink": 0.017717,
+      "paper": 0.671333
      }
     }
    },
@@ -11782,12 +11782,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9240185950413223
+      "value": 0.9243285123966942
      },
      {
       "key": "dominantToken",
       "value": "paper",
-      "share": 0.670816
+      "share": 0.671333
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -11819,8 +11819,8 @@
     "made": 10
    },
    "file": "QA/screenshots/courts-visual/bench-ledger/courts-federal-divided@1440.png",
-   "sha256": "e799864c934ffaa47691b00ab5574664b9e1f0100b3321b36a63dfa306c0744c",
-   "bytes": 461948,
+   "sha256": "de94fb8cd361f02a7269a25f8dc73bf42119a1d454b210efa2eecde63b71cee6",
+   "bytes": 445298,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -11843,52 +11843,52 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.665034,
-     0.385127,
-     0.245313,
-     0.655847,
-     0.536577,
-     0.179116,
+     0.66657,
+     0.384921,
+     0.245212,
+     0.658115,
+     0.536586,
+     0.178784,
      0.007863,
-     0.737889,
-     0.879322,
-     0.310017,
-     0.744328,
-     0.694144,
-     0.365153,
+     0.714764,
+     0.894264,
+     0.30654,
+     0.746971,
+     0.702812,
+     0.364231,
      0.5563,
-     0.030451,
-     0.005897,
-     0.664869,
-     0.52546
+     0.03021,
+     0.005645,
+     0.667137,
+     0.523136
     ],
     "measured": {
-     "meanLum": 0.665034,
-     "stdLum": 0.385127,
-     "shadowShare": 0.245313,
-     "highlightShare": 0.655847,
-     "warmth": 0.536577,
-     "satMean": 0.179116,
+     "meanLum": 0.66657,
+     "stdLum": 0.384921,
+     "shadowShare": 0.245212,
+     "highlightShare": 0.658115,
+     "warmth": 0.536586,
+     "satMean": 0.178784,
      "satHigh": 0.007863,
-     "edgeDensity": 0.737889,
-     "thirdBalance": 0.879322,
-     "centerEnergy": 0.310017,
-     "symmetry": 0.744328,
-     "focusConcentration": 0.694144,
-     "paletteEntropy": 0.365153,
+     "edgeDensity": 0.714764,
+     "thirdBalance": 0.894264,
+     "centerEnergy": 0.30654,
+     "symmetry": 0.746971,
+     "focusConcentration": 0.702812,
+     "paletteEntropy": 0.364231,
      "dominantShare": 0.5563,
-     "brandDistance": 0.030451,
-     "darkNeutralShare": 0.005897,
-     "paperShare": 0.664869,
-     "verticalShift": 0.52546
+     "brandDistance": 0.03021,
+     "darkNeutralShare": 0.005645,
+     "paperShare": 0.667137,
+     "verticalShift": 0.523136
     },
     "materials": {
-     "tokenCoverage": 0.9319052419354839,
+     "tokenCoverage": 0.933820564516129,
      "tokenShare": {
       "brass": 0.002974,
-      "slate": 0.247782,
-      "ink": 0.026563,
-      "paper": 0.654587
+      "slate": 0.247631,
+      "ink": 0.026361,
+      "paper": 0.656855
      }
     }
    },
@@ -12056,12 +12056,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9319052419354839
+      "value": 0.933820564516129
      },
      {
       "key": "dominantToken",
       "value": "paper",
-      "share": 0.654587
+      "share": 0.656855
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -12093,8 +12093,8 @@
     "made": 8
    },
    "file": "QA/screenshots/courts-visual/bench-ledger/courts-federal-largebench@1440.png",
-   "sha256": "fa5e003e47235fe29ef8130e4ebba00a488ed499926470a1f6684bc324d1599c",
-   "bytes": 486917,
+   "sha256": "3e2b0e84d8ea90ce1b4013ba85b27a32cc3d8ade8bafca10b58c706230367006",
+   "bytes": 464446,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -12117,52 +12117,52 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.666968,
-     0.383805,
-     0.241942,
-     0.653874,
-     0.536569,
-     0.181724,
+     0.668302,
+     0.383633,
+     0.24189,
+     0.65594,
+     0.536579,
+     0.181492,
      0.007128,
-     0.833148,
-     0.908434,
-     0.333936,
-     0.743577,
-     0.645032,
-     0.375422,
+     0.807128,
+     0.928678,
+     0.335658,
+     0.746127,
+     0.654887,
+     0.374944,
      0.523347,
-     0.032912,
-     0.004081,
-     0.660899,
-     0.516427
+     0.032716,
+     0.003667,
+     0.662913,
+     0.515673
     ],
     "measured": {
-     "meanLum": 0.666968,
-     "stdLum": 0.383805,
-     "shadowShare": 0.241942,
-     "highlightShare": 0.653874,
-     "warmth": 0.536569,
-     "satMean": 0.181724,
+     "meanLum": 0.668302,
+     "stdLum": 0.383633,
+     "shadowShare": 0.24189,
+     "highlightShare": 0.65594,
+     "warmth": 0.536579,
+     "satMean": 0.181492,
      "satHigh": 0.007128,
-     "edgeDensity": 0.833148,
-     "thirdBalance": 0.908434,
-     "centerEnergy": 0.333936,
-     "symmetry": 0.743577,
-     "focusConcentration": 0.645032,
-     "paletteEntropy": 0.375422,
+     "edgeDensity": 0.807128,
+     "thirdBalance": 0.928678,
+     "centerEnergy": 0.335658,
+     "symmetry": 0.746127,
+     "focusConcentration": 0.654887,
+     "paletteEntropy": 0.374944,
      "dominantShare": 0.523347,
-     "brandDistance": 0.032912,
-     "darkNeutralShare": 0.004081,
-     "paperShare": 0.660899,
-     "verticalShift": 0.516427
+     "brandDistance": 0.032716,
+     "darkNeutralShare": 0.003667,
+     "paperShare": 0.662913,
+     "verticalShift": 0.515673
     },
     "materials": {
-     "tokenCoverage": 0.9255681818181818,
+     "tokenCoverage": 0.9270144628099174,
      "tokenShare": {
       "brass": 0.003461,
-      "slate": 0.245351,
-      "ink": 0.025103,
-      "paper": 0.651653
+      "slate": 0.2453,
+      "ink": 0.024535,
+      "paper": 0.653719
      }
     }
    },
@@ -12330,12 +12330,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9255681818181818
+      "value": 0.9270144628099174
      },
      {
       "key": "dominantToken",
       "value": "paper",
-      "share": 0.651653
+      "share": 0.653719
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -12641,8 +12641,8 @@
     "made": 6
    },
    "file": "QA/screenshots/courts-visual/bench-ledger/courts-federal-vacancies@1440.png",
-   "sha256": "7ee1f39a9ca4f813e8ae01f26eb38539f12fd290253b26639a47880e6bea3343",
-   "bytes": 538822,
+   "sha256": "4221923a2acc1036644b7adbe05051730d5a1d01da289f08d9fc50067f4c0c21",
+   "bytes": 527510,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -12665,52 +12665,52 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.645845,
-     0.387782,
+     0.64684,
+     0.387735,
      0.25292,
-     0.619723,
-     0.53688,
-     0.189968,
+     0.62126,
+     0.536877,
+     0.189729,
      0.011475,
-     0.874061,
-     0.909188,
-     0.239155,
-     0.745499,
-     0.604699,
-     0.396419,
+     0.861595,
+     0.907874,
+     0.228147,
+     0.747246,
+     0.607945,
+     0.395767,
      0.510502,
-     0.033033,
+     0.032862,
      0.005277,
-     0.632121,
-     0.527356
+     0.633658,
+     0.525838
     ],
     "measured": {
-     "meanLum": 0.645845,
-     "stdLum": 0.387782,
+     "meanLum": 0.64684,
+     "stdLum": 0.387735,
      "shadowShare": 0.25292,
-     "highlightShare": 0.619723,
-     "warmth": 0.53688,
-     "satMean": 0.189968,
+     "highlightShare": 0.62126,
+     "warmth": 0.536877,
+     "satMean": 0.189729,
      "satHigh": 0.011475,
-     "edgeDensity": 0.874061,
-     "thirdBalance": 0.909188,
-     "centerEnergy": 0.239155,
-     "symmetry": 0.745499,
-     "focusConcentration": 0.604699,
-     "paletteEntropy": 0.396419,
+     "edgeDensity": 0.861595,
+     "thirdBalance": 0.907874,
+     "centerEnergy": 0.228147,
+     "symmetry": 0.747246,
+     "focusConcentration": 0.607945,
+     "paletteEntropy": 0.395767,
      "dominantShare": 0.510502,
-     "brandDistance": 0.033033,
+     "brandDistance": 0.032862,
      "darkNeutralShare": 0.005277,
-     "paperShare": 0.632121,
-     "verticalShift": 0.527356
+     "paperShare": 0.633658,
+     "verticalShift": 0.525838
     },
     "materials": {
-     "tokenCoverage": 0.9152151639344263,
+     "tokenCoverage": 0.9165983606557377,
      "tokenShare": {
       "brass": 0.006762,
       "slate": 0.255738,
-      "ink": 0.033094,
-      "paper": 0.619621
+      "ink": 0.032941,
+      "paper": 0.621158
      }
     }
    },
@@ -12878,12 +12878,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9152151639344263
+      "value": 0.9165983606557377
      },
      {
       "key": "dominantToken",
       "value": "paper",
-      "share": 0.619621
+      "share": 0.621158
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -12915,8 +12915,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/bench-ledger/courts-state@1280.png",
-   "sha256": "a91efc6b5b10745fefa920b1b312821983ff728e715d216ca7367138d1cfde58",
-   "bytes": 391774,
+   "sha256": "cbe7fe94ef24b993c306cb80795b2e82f39680b0fc21d953a033bf36592e4f7a",
+   "bytes": 375109,
    "defects": {},
    "layout": {
     "viewWidth": 1072,
@@ -12939,52 +12939,52 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.63822,
-     0.395175,
-     0.27205,
-     0.6209,
-     0.534272,
-     0.187369,
+     0.64004,
+     0.39504,
+     0.2719,
+     0.6236,
+     0.534283,
+     0.187012,
      0.0078,
-     0.768648,
-     0.930647,
-     0.325986,
-     0.728367,
-     0.664928,
-     0.372105,
+     0.742211,
+     0.943288,
+     0.317089,
+     0.730951,
+     0.672648,
+     0.371101,
      0.52,
-     0.031431,
-     0.0066,
-     0.6303,
-     0.532822
+     0.03121,
+     0.00605,
+     0.633,
+     0.531601
     ],
     "measured": {
-     "meanLum": 0.63822,
-     "stdLum": 0.395175,
-     "shadowShare": 0.27205,
-     "highlightShare": 0.6209,
-     "warmth": 0.534272,
-     "satMean": 0.187369,
+     "meanLum": 0.64004,
+     "stdLum": 0.39504,
+     "shadowShare": 0.2719,
+     "highlightShare": 0.6236,
+     "warmth": 0.534283,
+     "satMean": 0.187012,
      "satHigh": 0.0078,
-     "edgeDensity": 0.768648,
-     "thirdBalance": 0.930647,
-     "centerEnergy": 0.325986,
-     "symmetry": 0.728367,
-     "focusConcentration": 0.664928,
-     "paletteEntropy": 0.372105,
+     "edgeDensity": 0.742211,
+     "thirdBalance": 0.943288,
+     "centerEnergy": 0.317089,
+     "symmetry": 0.730951,
+     "focusConcentration": 0.672648,
+     "paletteEntropy": 0.371101,
      "dominantShare": 0.52,
-     "brandDistance": 0.031431,
-     "darkNeutralShare": 0.0066,
-     "paperShare": 0.6303,
-     "verticalShift": 0.532822
+     "brandDistance": 0.03121,
+     "darkNeutralShare": 0.00605,
+     "paperShare": 0.633,
+     "verticalShift": 0.531601
     },
     "materials": {
-     "tokenCoverage": 0.92775,
+     "tokenCoverage": 0.92975,
      "tokenShare": {
       "brass": 0.00365,
-      "slate": 0.2748,
-      "ink": 0.0306,
-      "paper": 0.6187
+      "slate": 0.2746,
+      "ink": 0.0301,
+      "paper": 0.6214
      }
     }
    },
@@ -13154,12 +13154,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.92775
+      "value": 0.92975
      },
      {
       "key": "dominantToken",
       "value": "paper",
-      "share": 0.6187
+      "share": 0.6214
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -14019,8 +14019,8 @@
     "made": 22
    },
    "file": "QA/screenshots/courts-visual/bench-ledger/courts-state-crowded@1440.png",
-   "sha256": "4c4029a5c88c0feabc3d537b584cbf0641b878a26deca54a092fbd70357c88ca",
-   "bytes": 541917,
+   "sha256": "314e7891fb4a9f8cb2d6fd5a6c58bb5b95f9c305169895dcc8d7b2e3ece4e302",
+   "bytes": 535513,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -14043,52 +14043,52 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.686413,
-     0.374998,
-     0.228667,
-     0.68657,
-     0.536991,
-     0.171854,
+     0.686666,
+     0.375013,
+     0.228719,
+     0.687087,
+     0.536984,
+     0.171776,
      0.006147,
-     0.812068,
-     0.843128,
-     0.363141,
-     0.734501,
-     0.663905,
-     0.318856,
+     0.808451,
+     0.844377,
+     0.362243,
+     0.734736,
+     0.666244,
+     0.318198,
      0.619886,
-     0.029419,
-     0.003667,
-     0.696126,
-     0.521667
+     0.029357,
+     0.003719,
+     0.696643,
+     0.521185
     ],
     "measured": {
-     "meanLum": 0.686413,
-     "stdLum": 0.374998,
-     "shadowShare": 0.228667,
-     "highlightShare": 0.68657,
-     "warmth": 0.536991,
-     "satMean": 0.171854,
+     "meanLum": 0.686666,
+     "stdLum": 0.375013,
+     "shadowShare": 0.228719,
+     "highlightShare": 0.687087,
+     "warmth": 0.536984,
+     "satMean": 0.171776,
      "satHigh": 0.006147,
-     "edgeDensity": 0.812068,
-     "thirdBalance": 0.843128,
-     "centerEnergy": 0.363141,
-     "symmetry": 0.734501,
-     "focusConcentration": 0.663905,
-     "paletteEntropy": 0.318856,
+     "edgeDensity": 0.808451,
+     "thirdBalance": 0.844377,
+     "centerEnergy": 0.362243,
+     "symmetry": 0.734736,
+     "focusConcentration": 0.666244,
+     "paletteEntropy": 0.318198,
      "dominantShare": 0.619886,
-     "brandDistance": 0.029419,
-     "darkNeutralShare": 0.003667,
-     "paperShare": 0.696126,
-     "verticalShift": 0.521667
+     "brandDistance": 0.029357,
+     "darkNeutralShare": 0.003719,
+     "paperShare": 0.696643,
+     "verticalShift": 0.521185
     },
     "materials": {
-     "tokenCoverage": 0.9366735537190083,
+     "tokenCoverage": 0.9370867768595041,
      "tokenShare": {
       "brass": 0.001291,
-      "slate": 0.231095,
-      "ink": 0.018698,
-      "paper": 0.685589
+      "slate": 0.231147,
+      "ink": 0.018543,
+      "paper": 0.686105
      }
     }
    },
@@ -14256,12 +14256,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9366735537190083
+      "value": 0.9370867768595041
      },
      {
       "key": "dominantToken",
       "value": "paper",
-      "share": 0.685589
+      "share": 0.686105
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -14293,8 +14293,8 @@
     "made": 10
    },
    "file": "QA/screenshots/courts-visual/bench-ledger/courts-state-divided@1440.png",
-   "sha256": "a342bd222a24d3be5acdfcc228f26e3144f45f5fcd1c39aaf05e58b7f5755547",
-   "bytes": 449823,
+   "sha256": "eb5bf7ef1060b06d4a663aeac20517baef0b8800f93ecfcd409d530a0064ebb3",
+   "bytes": 426231,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -14317,52 +14317,52 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.661786,
-     0.385234,
-     0.245681,
-     0.649898,
-     0.536264,
-     0.179988,
+     0.663436,
+     0.385056,
+     0.24563,
+     0.652439,
+     0.536278,
+     0.179712,
      0.007927,
-     0.739597,
-     0.859938,
-     0.292146,
-     0.743838,
-     0.679702,
-     0.361984,
+     0.71435,
+     0.88544,
+     0.297581,
+     0.746812,
+     0.688473,
+     0.361465,
      0.567632,
-     0.031309,
-     0.006047,
-     0.6594,
-     0.529973
+     0.031063,
+     0.005539,
+     0.661941,
+     0.52842
     ],
     "measured": {
-     "meanLum": 0.661786,
-     "stdLum": 0.385234,
-     "shadowShare": 0.245681,
-     "highlightShare": 0.649898,
-     "warmth": 0.536264,
-     "satMean": 0.179988,
+     "meanLum": 0.663436,
+     "stdLum": 0.385056,
+     "shadowShare": 0.24563,
+     "highlightShare": 0.652439,
+     "warmth": 0.536278,
+     "satMean": 0.179712,
      "satHigh": 0.007927,
-     "edgeDensity": 0.739597,
-     "thirdBalance": 0.859938,
-     "centerEnergy": 0.292146,
-     "symmetry": 0.743838,
-     "focusConcentration": 0.679702,
-     "paletteEntropy": 0.361984,
+     "edgeDensity": 0.71435,
+     "thirdBalance": 0.88544,
+     "centerEnergy": 0.297581,
+     "symmetry": 0.746812,
+     "focusConcentration": 0.688473,
+     "paletteEntropy": 0.361465,
      "dominantShare": 0.567632,
-     "brandDistance": 0.031309,
-     "darkNeutralShare": 0.006047,
-     "paperShare": 0.6594,
-     "verticalShift": 0.529973
+     "brandDistance": 0.031063,
+     "darkNeutralShare": 0.005539,
+     "paperShare": 0.661941,
+     "verticalShift": 0.52842
     },
     "materials": {
-     "tokenCoverage": 0.926829268292683,
+     "tokenCoverage": 0.9285569105691057,
      "tokenShare": {
       "brass": 0.002947,
-      "slate": 0.248272,
-      "ink": 0.026931,
-      "paper": 0.648679
+      "slate": 0.248222,
+      "ink": 0.026169,
+      "paper": 0.65122
      }
     }
    },
@@ -14530,12 +14530,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.926829268292683
+      "value": 0.9285569105691057
      },
      {
       "key": "dominantToken",
       "value": "paper",
-      "share": 0.648679
+      "share": 0.65122
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -15115,8 +15115,8 @@
     "made": 6
    },
    "file": "QA/screenshots/courts-visual/bench-ledger/courts-state-vacancies@1440.png",
-   "sha256": "9a5c8d218d86207983046c72bbc6123d7ea0acb9db2d3306c8bce1c3837eb407",
-   "bytes": 386928,
+   "sha256": "a6dd6d62b8ff105c7b18dbebc7beded9f3a871d32d5e553e84a6ff15dd36f67f",
+   "bytes": 415804,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -15139,52 +15139,52 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.65816,
-     0.389014,
-     0.252818,
-     0.646158,
-     0.535895,
-     0.181297,
+     0.655727,
+     0.38921,
+     0.25292,
+     0.642316,
+     0.535878,
+     0.181749,
      0.006352,
-     0.691763,
-     0.891059,
-     0.26959,
-     0.755956,
-     0.710223,
-     0.366648,
+     0.725822,
+     0.864193,
+     0.271887,
+     0.751838,
+     0.699405,
+     0.36914,
      0.543186,
-     0.029901,
-     0.005635,
-     0.656352,
-     0.527276
+     0.030273,
+     0.006096,
+     0.65251,
+     0.528733
     ],
     "measured": {
-     "meanLum": 0.65816,
-     "stdLum": 0.389014,
-     "shadowShare": 0.252818,
-     "highlightShare": 0.646158,
-     "warmth": 0.535895,
-     "satMean": 0.181297,
+     "meanLum": 0.655727,
+     "stdLum": 0.38921,
+     "shadowShare": 0.25292,
+     "highlightShare": 0.642316,
+     "warmth": 0.535878,
+     "satMean": 0.181749,
      "satHigh": 0.006352,
-     "edgeDensity": 0.691763,
-     "thirdBalance": 0.891059,
-     "centerEnergy": 0.26959,
-     "symmetry": 0.755956,
-     "focusConcentration": 0.710223,
-     "paletteEntropy": 0.366648,
+     "edgeDensity": 0.725822,
+     "thirdBalance": 0.864193,
+     "centerEnergy": 0.271887,
+     "symmetry": 0.751838,
+     "focusConcentration": 0.699405,
+     "paletteEntropy": 0.36914,
      "dominantShare": 0.543186,
-     "brandDistance": 0.029901,
-     "darkNeutralShare": 0.005635,
-     "paperShare": 0.656352,
-     "verticalShift": 0.527276
+     "brandDistance": 0.030273,
+     "darkNeutralShare": 0.006096,
+     "paperShare": 0.65251,
+     "verticalShift": 0.528733
     },
     "materials": {
-     "tokenCoverage": 0.9369877049180327,
+     "tokenCoverage": 0.934016393442623,
      "tokenShare": {
       "brass": 0.003074,
-      "slate": 0.255123,
-      "ink": 0.03207,
-      "paper": 0.646721
+      "slate": 0.255225,
+      "ink": 0.032838,
+      "paper": 0.642879
      }
     }
    },
@@ -15352,12 +15352,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9369877049180327
+      "value": 0.934016393442623
      },
      {
       "key": "dominantToken",
       "value": "paper",
-      "share": 0.646721
+      "share": 0.642879
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -20265,8 +20265,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-federal@1280.png",
-   "sha256": "6b4a2c69d02de65926c5247f92b06d0ebc4099f7c670c3935e843d79e2310fe3",
-   "bytes": 484939,
+   "sha256": "f88ff839feb8ee962794a8d559b33eeadeaa10d15451b09157c965b247a320d9",
+   "bytes": 489570,
    "defects": {},
    "layout": {
     "viewWidth": 1072,
@@ -20289,51 +20289,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.118533,
-     0.122737,
-     0.588542,
+     0.118704,
+     0.12293,
+     0.587946,
      0.004514,
-     0.483409,
-     0.365396,
-     0.017956,
-     0.588763,
-     0.937473,
-     0.280758,
-     0.929637,
-     0.573105,
-     0.363791,
+     0.483462,
+     0.365197,
+     0.017361,
+     0.59135,
+     0.940494,
+     0.281156,
+     0.929387,
+     0.571232,
+     0.363396,
      0.318552,
-     0.032572,
+     0.032665,
      0.01498,
      0.007887,
-     0.515826
+     0.515713
     ],
     "measured": {
-     "meanLum": 0.118533,
-     "stdLum": 0.122737,
-     "shadowShare": 0.588542,
+     "meanLum": 0.118704,
+     "stdLum": 0.12293,
+     "shadowShare": 0.587946,
      "highlightShare": 0.004514,
-     "warmth": 0.483409,
-     "satMean": 0.365396,
-     "satHigh": 0.017956,
-     "edgeDensity": 0.588763,
-     "thirdBalance": 0.937473,
-     "centerEnergy": 0.280758,
-     "symmetry": 0.929637,
-     "focusConcentration": 0.573105,
-     "paletteEntropy": 0.363791,
+     "warmth": 0.483462,
+     "satMean": 0.365197,
+     "satHigh": 0.017361,
+     "edgeDensity": 0.59135,
+     "thirdBalance": 0.940494,
+     "centerEnergy": 0.281156,
+     "symmetry": 0.929387,
+     "focusConcentration": 0.571232,
+     "paletteEntropy": 0.363396,
      "dominantShare": 0.318552,
-     "brandDistance": 0.032572,
+     "brandDistance": 0.032665,
      "darkNeutralShare": 0.01498,
      "paperShare": 0.007887,
-     "verticalShift": 0.515826
+     "verticalShift": 0.515713
     },
     "materials": {
-     "tokenCoverage": 0.9353670634920634,
+     "tokenCoverage": 0.9348214285714286,
      "tokenShare": {
       "brass": 0.007044,
-      "slate": 0.556399,
-      "ink": 0.368452,
+      "slate": 0.555804,
+      "ink": 0.368502,
       "paper": 0.003472
      }
     }
@@ -20513,12 +20513,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9353670634920634
+      "value": 0.9348214285714286
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.556399
+      "share": 0.555804
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -21399,8 +21399,8 @@
     "made": 22
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-federal-crowded@1440.png",
-   "sha256": "09809f2ec67384546f7529d192e1ea73511cfa7568ea4b73a39d4398b3047fc7",
-   "bytes": 708006,
+   "sha256": "de02d8c8f71af0d8a757daa89ca2b83aba59c7dc543070206cf8401e0aa7c314",
+   "bytes": 695880,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -21423,51 +21423,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.126074,
-     0.122806,
-     0.552117,
+     0.125861,
+     0.122617,
+     0.552772,
      0.003478,
-     0.481528,
-     0.35072,
-     0.013306,
-     0.568491,
-     0.929625,
-     0.305518,
-     0.93237,
-     0.538435,
-     0.363498,
+     0.481464,
+     0.350974,
+     0.014063,
+     0.566221,
+     0.927489,
+     0.304365,
+     0.932732,
+     0.540517,
+     0.363261,
      0.283065,
-     0.037306,
-     0.008417,
+     0.037171,
+     0.008518,
      0.009879,
-     0.520133
+     0.520275
     ],
     "measured": {
-     "meanLum": 0.126074,
-     "stdLum": 0.122806,
-     "shadowShare": 0.552117,
+     "meanLum": 0.125861,
+     "stdLum": 0.122617,
+     "shadowShare": 0.552772,
      "highlightShare": 0.003478,
-     "warmth": 0.481528,
-     "satMean": 0.35072,
-     "satHigh": 0.013306,
-     "edgeDensity": 0.568491,
-     "thirdBalance": 0.929625,
-     "centerEnergy": 0.305518,
-     "symmetry": 0.93237,
-     "focusConcentration": 0.538435,
-     "paletteEntropy": 0.363498,
+     "warmth": 0.481464,
+     "satMean": 0.350974,
+     "satHigh": 0.014063,
+     "edgeDensity": 0.566221,
+     "thirdBalance": 0.927489,
+     "centerEnergy": 0.304365,
+     "symmetry": 0.932732,
+     "focusConcentration": 0.540517,
+     "paletteEntropy": 0.363261,
      "dominantShare": 0.283065,
-     "brandDistance": 0.037306,
-     "darkNeutralShare": 0.008417,
+     "brandDistance": 0.037171,
+     "darkNeutralShare": 0.008518,
      "paperShare": 0.009879,
-     "verticalShift": 0.520133
+     "verticalShift": 0.520275
     },
     "materials": {
-     "tokenCoverage": 0.9241935483870968,
+     "tokenCoverage": 0.9249495967741935,
      "tokenShare": {
       "brass": 0.004788,
-      "slate": 0.503125,
-      "ink": 0.412853,
+      "slate": 0.503831,
+      "ink": 0.412903,
       "paper": 0.003427
      }
     }
@@ -21645,12 +21645,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9241935483870968
+      "value": 0.9249495967741935
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.503125
+      "share": 0.503831
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -21682,8 +21682,8 @@
     "made": 10
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-federal-divided@1440.png",
-   "sha256": "dc3595001a266f3a1c457164c735afd9a4ab754b99e896cd05c51dc44aa8f367",
-   "bytes": 461065,
+   "sha256": "e3ffdc981fee952e6528ea8b380c7b5900f8ef7e8e01d2619b0964f0f6acc886",
+   "bytes": 466481,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -21706,51 +21706,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.107827,
-     0.107487,
-     0.643548,
+     0.107977,
+     0.107649,
+     0.642843,
      0.002319,
-     0.482642,
-     0.38001,
-     0.013609,
-     0.468121,
-     0.816832,
-     0.302838,
-     0.944615,
-     0.644374,
-     0.351427,
+     0.482666,
+     0.379655,
+     0.013004,
+     0.470009,
+     0.817568,
+     0.305638,
+     0.944557,
+     0.642322,
+     0.351159,
      0.366935,
-     0.028958,
-     0.012399,
+     0.029044,
+     0.012702,
      0.003982,
-     0.511417
+     0.511296
     ],
     "measured": {
-     "meanLum": 0.107827,
-     "stdLum": 0.107487,
-     "shadowShare": 0.643548,
+     "meanLum": 0.107977,
+     "stdLum": 0.107649,
+     "shadowShare": 0.642843,
      "highlightShare": 0.002319,
-     "warmth": 0.482642,
-     "satMean": 0.38001,
-     "satHigh": 0.013609,
-     "edgeDensity": 0.468121,
-     "thirdBalance": 0.816832,
-     "centerEnergy": 0.302838,
-     "symmetry": 0.944615,
-     "focusConcentration": 0.644374,
-     "paletteEntropy": 0.351427,
+     "warmth": 0.482666,
+     "satMean": 0.379655,
+     "satHigh": 0.013004,
+     "edgeDensity": 0.470009,
+     "thirdBalance": 0.817568,
+     "centerEnergy": 0.305638,
+     "symmetry": 0.944557,
+     "focusConcentration": 0.642322,
+     "paletteEntropy": 0.351159,
      "dominantShare": 0.366935,
-     "brandDistance": 0.028958,
-     "darkNeutralShare": 0.012399,
+     "brandDistance": 0.029044,
+     "darkNeutralShare": 0.012702,
      "paperShare": 0.003982,
-     "verticalShift": 0.511417
+     "verticalShift": 0.511296
     },
     "materials": {
-     "tokenCoverage": 0.9526713709677419,
+     "tokenCoverage": 0.9521673387096774,
      "tokenShare": {
       "brass": 0.005242,
-      "slate": 0.605696,
-      "ink": 0.339718,
+      "slate": 0.60499,
+      "ink": 0.339919,
       "paper": 0.002016
      }
     }
@@ -21928,12 +21928,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9526713709677419
+      "value": 0.9521673387096774
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.605696
+      "share": 0.60499
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -21965,8 +21965,8 @@
     "made": 8
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-federal-largebench@1440.png",
-   "sha256": "481ee618714a303c574dc3d22e76be31ebdba9be01bbccd40bc937ee866b471f",
-   "bytes": 498763,
+   "sha256": "4c290dcdf57ecd7788be5d63e953a101cb0bb225291b09b74c25066d6d02e8d9",
+   "bytes": 484767,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -21989,51 +21989,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.115044,
-     0.124907,
-     0.640071,
+     0.114794,
+     0.124712,
+     0.641179,
      0.002873,
-     0.484293,
-     0.388863,
-     0.014163,
-     0.596451,
-     0.856454,
-     0.377585,
-     0.938747,
-     0.606599,
-     0.368172,
+     0.484188,
+     0.389244,
+     0.015373,
+     0.593692,
+     0.856941,
+     0.375847,
+     0.939049,
+     0.609846,
+     0.369913,
      0.365323,
-     0.030568,
-     0.011391,
+     0.030396,
+     0.011341,
      0.007157,
-     0.516565
+     0.51662
     ],
     "measured": {
-     "meanLum": 0.115044,
-     "stdLum": 0.124907,
-     "shadowShare": 0.640071,
+     "meanLum": 0.114794,
+     "stdLum": 0.124712,
+     "shadowShare": 0.641179,
      "highlightShare": 0.002873,
-     "warmth": 0.484293,
-     "satMean": 0.388863,
-     "satHigh": 0.014163,
-     "edgeDensity": 0.596451,
-     "thirdBalance": 0.856454,
-     "centerEnergy": 0.377585,
-     "symmetry": 0.938747,
-     "focusConcentration": 0.606599,
-     "paletteEntropy": 0.368172,
+     "warmth": 0.484188,
+     "satMean": 0.389244,
+     "satHigh": 0.015373,
+     "edgeDensity": 0.593692,
+     "thirdBalance": 0.856941,
+     "centerEnergy": 0.375847,
+     "symmetry": 0.939049,
+     "focusConcentration": 0.609846,
+     "paletteEntropy": 0.369913,
      "dominantShare": 0.365323,
-     "brandDistance": 0.030568,
-     "darkNeutralShare": 0.011391,
+     "brandDistance": 0.030396,
+     "darkNeutralShare": 0.011341,
      "paperShare": 0.007157,
-     "verticalShift": 0.516565
+     "verticalShift": 0.51662
     },
     "materials": {
-     "tokenCoverage": 0.9455141129032258,
+     "tokenCoverage": 0.9464717741935483,
      "tokenShare": {
       "brass": 0.015171,
-      "slate": 0.601865,
-      "ink": 0.325605,
+      "slate": 0.602974,
+      "ink": 0.325454,
       "paper": 0.002873
      }
     }
@@ -22211,12 +22211,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9455141129032258
+      "value": 0.9464717741935483
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.601865
+      "share": 0.602974
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -22248,8 +22248,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-federal-longnames@1440.png",
-   "sha256": "8e1013af9f3eaae4c1a32f50cbcfd232b881669351f0130011535aadb249b281",
-   "bytes": 527486,
+   "sha256": "e3d918008cfc81fd601edb6a12c2a036442c14135d5a66efd5af163b7d38194d",
+   "bytes": 531863,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -22272,51 +22272,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.123806,
-     0.126938,
-     0.553968,
+     0.12387,
+     0.126956,
+     0.553621,
      0.004514,
-     0.482416,
-     0.362856,
-     0.015873,
-     0.625009,
-     0.935667,
-     0.295616,
-     0.929729,
-     0.543031,
-     0.376298,
+     0.48245,
+     0.362735,
+     0.015427,
+     0.625486,
+     0.936789,
+     0.295081,
+     0.929806,
+     0.542504,
+     0.376471,
      0.294841,
-     0.03445,
+     0.034506,
      0.013641,
      0.009028,
-     0.511952
+     0.511924
     ],
     "measured": {
-     "meanLum": 0.123806,
-     "stdLum": 0.126938,
-     "shadowShare": 0.553968,
+     "meanLum": 0.12387,
+     "stdLum": 0.126956,
+     "shadowShare": 0.553621,
      "highlightShare": 0.004514,
-     "warmth": 0.482416,
-     "satMean": 0.362856,
-     "satHigh": 0.015873,
-     "edgeDensity": 0.625009,
-     "thirdBalance": 0.935667,
-     "centerEnergy": 0.295616,
-     "symmetry": 0.929729,
-     "focusConcentration": 0.543031,
-     "paletteEntropy": 0.376298,
+     "warmth": 0.48245,
+     "satMean": 0.362735,
+     "satHigh": 0.015427,
+     "edgeDensity": 0.625486,
+     "thirdBalance": 0.936789,
+     "centerEnergy": 0.295081,
+     "symmetry": 0.929806,
+     "focusConcentration": 0.542504,
+     "paletteEntropy": 0.376471,
      "dominantShare": 0.294841,
-     "brandDistance": 0.03445,
+     "brandDistance": 0.034506,
      "darkNeutralShare": 0.013641,
      "paperShare": 0.009028,
-     "verticalShift": 0.511952
+     "verticalShift": 0.511924
     },
     "materials": {
-     "tokenCoverage": 0.9245039682539683,
+     "tokenCoverage": 0.9240079365079366,
      "tokenShare": {
       "brass": 0.00506,
-      "slate": 0.512946,
-      "ink": 0.40248,
+      "slate": 0.512599,
+      "ink": 0.402331,
       "paper": 0.004018
      }
     }
@@ -22494,12 +22494,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9245039682539683
+      "value": 0.9240079365079366
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.512946
+      "share": 0.512599
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -22531,8 +22531,8 @@
     "made": 6
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-federal-vacancies@1440.png",
-   "sha256": "e99a1a5ce0566dbcbd36178bc27dc21c0295f5c74f9f4f2246f1d3fcdc116c2f",
-   "bytes": 557306,
+   "sha256": "3504f65d7cb9d49da3dfc19dd60ea45a3c67183edd8d29961498d6239a478a5e",
+   "bytes": 547022,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -22555,51 +22555,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.12519,
-     0.124511,
-     0.53415,
+     0.124898,
+     0.124276,
+     0.5356,
      0.00515,
-     0.483149,
-     0.352221,
-     0.02055,
-     0.589278,
-     0.770903,
-     0.212955,
-     0.923807,
-     0.553631,
-     0.364766,
+     0.483021,
+     0.352747,
+     0.02085,
+     0.586838,
+     0.772452,
+     0.213841,
+     0.924127,
+     0.555813,
+     0.364271,
      0.27855,
-     0.035189,
-     0.0129,
+     0.03499,
+     0.01265,
      0.00845,
      0.506514
     ],
     "measured": {
-     "meanLum": 0.12519,
-     "stdLum": 0.124511,
-     "shadowShare": 0.53415,
+     "meanLum": 0.124898,
+     "stdLum": 0.124276,
+     "shadowShare": 0.5356,
      "highlightShare": 0.00515,
-     "warmth": 0.483149,
-     "satMean": 0.352221,
-     "satHigh": 0.02055,
-     "edgeDensity": 0.589278,
-     "thirdBalance": 0.770903,
-     "centerEnergy": 0.212955,
-     "symmetry": 0.923807,
-     "focusConcentration": 0.553631,
-     "paletteEntropy": 0.364766,
+     "warmth": 0.483021,
+     "satMean": 0.352747,
+     "satHigh": 0.02085,
+     "edgeDensity": 0.586838,
+     "thirdBalance": 0.772452,
+     "centerEnergy": 0.213841,
+     "symmetry": 0.924127,
+     "focusConcentration": 0.555813,
+     "paletteEntropy": 0.364271,
      "dominantShare": 0.27855,
-     "brandDistance": 0.035189,
-     "darkNeutralShare": 0.0129,
+     "brandDistance": 0.03499,
+     "darkNeutralShare": 0.01265,
      "paperShare": 0.00845,
      "verticalShift": 0.506514
     },
     "materials": {
-     "tokenCoverage": 0.93125,
+     "tokenCoverage": 0.93245,
      "tokenShare": {
       "brass": 0.0058,
-      "slate": 0.49975,
-      "ink": 0.4218,
+      "slate": 0.5,
+      "ink": 0.42275,
       "paper": 0.0039
      }
     }
@@ -22777,12 +22777,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.93125
+      "value": 0.93245
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.49975
+      "share": 0.5
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -22814,8 +22814,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-state@1280.png",
-   "sha256": "3c13c8bd017a297705df2cc17a58eaa8b03b81d2c07f06477b82c4001fd7f505",
-   "bytes": 383924,
+   "sha256": "0310d79468be9bd4c78d1c1641a5654cf51a1d601e9cc329f0cb31d0e649655f",
+   "bytes": 380360,
    "defects": {},
    "layout": {
     "viewWidth": 1072,
@@ -22838,51 +22838,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.107422,
-     0.115874,
-     0.682326,
+     0.107211,
+     0.11563,
+     0.683197,
      0.003074,
-     0.484033,
-     0.386998,
-     0.011475,
-     0.51102,
-     0.782589,
-     0.406575,
-     0.940904,
-     0.622535,
-     0.356447,
+     0.483979,
+     0.387376,
+     0.012295,
+     0.50797,
+     0.784907,
+     0.406635,
+     0.941148,
+     0.624239,
+     0.357105,
      0.401742,
-     0.028704,
-     0.015113,
+     0.028566,
+     0.014908,
      0.00625,
-     0.514293
+     0.514296
     ],
     "measured": {
-     "meanLum": 0.107422,
-     "stdLum": 0.115874,
-     "shadowShare": 0.682326,
+     "meanLum": 0.107211,
+     "stdLum": 0.11563,
+     "shadowShare": 0.683197,
      "highlightShare": 0.003074,
-     "warmth": 0.484033,
-     "satMean": 0.386998,
-     "satHigh": 0.011475,
-     "edgeDensity": 0.51102,
-     "thirdBalance": 0.782589,
-     "centerEnergy": 0.406575,
-     "symmetry": 0.940904,
-     "focusConcentration": 0.622535,
-     "paletteEntropy": 0.356447,
+     "warmth": 0.483979,
+     "satMean": 0.387376,
+     "satHigh": 0.012295,
+     "edgeDensity": 0.50797,
+     "thirdBalance": 0.784907,
+     "centerEnergy": 0.406635,
+     "symmetry": 0.941148,
+     "focusConcentration": 0.624239,
+     "paletteEntropy": 0.357105,
      "dominantShare": 0.401742,
-     "brandDistance": 0.028704,
-     "darkNeutralShare": 0.015113,
+     "brandDistance": 0.028566,
+     "darkNeutralShare": 0.014908,
      "paperShare": 0.00625,
-     "verticalShift": 0.514293
+     "verticalShift": 0.514296
     },
     "materials": {
-     "tokenCoverage": 0.9510245901639345,
+     "tokenCoverage": 0.9517418032786885,
      "tokenShare": {
       "brass": 0.010861,
-      "slate": 0.64083,
-      "ink": 0.296209,
+      "slate": 0.641701,
+      "ink": 0.296055,
       "paper": 0.003125
      }
     }
@@ -23062,12 +23062,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9510245901639345
+      "value": 0.9517418032786885
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.64083
+      "share": 0.641701
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -23948,8 +23948,8 @@
     "made": 22
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-state-crowded@1440.png",
-   "sha256": "f36d7499916d51ee9f850b89b1486c7e43f6d5af0b95c106a5da71b897d31b95",
-   "bytes": 553102,
+   "sha256": "72171b8512932d47536214347cb60d670301244647a7339155c0982d69e7662a",
+   "bytes": 565717,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -23972,51 +23972,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.113492,
-     0.109648,
-     0.618494,
+     0.113756,
+     0.110007,
+     0.617572,
      0.003023,
-     0.48157,
-     0.358224,
-     0.007223,
-     0.448532,
-     0.849485,
-     0.379832,
-     0.942355,
-     0.639342,
-     0.353795,
+     0.481649,
+     0.357882,
+     0.006301,
+     0.451757,
+     0.848066,
+     0.381766,
+     0.941992,
+     0.63598,
+     0.350966,
      0.353381,
-     0.032894,
-     0.007223,
-     0.006557,
-     0.515628
+     0.033029,
+     0.007275,
+     0.006609,
+     0.51541
     ],
     "measured": {
-     "meanLum": 0.113492,
-     "stdLum": 0.109648,
-     "shadowShare": 0.618494,
+     "meanLum": 0.113756,
+     "stdLum": 0.110007,
+     "shadowShare": 0.617572,
      "highlightShare": 0.003023,
-     "warmth": 0.48157,
-     "satMean": 0.358224,
-     "satHigh": 0.007223,
-     "edgeDensity": 0.448532,
-     "thirdBalance": 0.849485,
-     "centerEnergy": 0.379832,
-     "symmetry": 0.942355,
-     "focusConcentration": 0.639342,
-     "paletteEntropy": 0.353795,
+     "warmth": 0.481649,
+     "satMean": 0.357882,
+     "satHigh": 0.006301,
+     "edgeDensity": 0.451757,
+     "thirdBalance": 0.848066,
+     "centerEnergy": 0.381766,
+     "symmetry": 0.941992,
+     "focusConcentration": 0.63598,
+     "paletteEntropy": 0.350966,
      "dominantShare": 0.353381,
-     "brandDistance": 0.032894,
-     "darkNeutralShare": 0.007223,
-     "paperShare": 0.006557,
-     "verticalShift": 0.515628
+     "brandDistance": 0.033029,
+     "darkNeutralShare": 0.007275,
+     "paperShare": 0.006609,
+     "verticalShift": 0.51541
     },
     "materials": {
-     "tokenCoverage": 0.9468237704918033,
+     "tokenCoverage": 0.9460553278688525,
      "tokenShare": {
       "brass": 0.003689,
-      "slate": 0.569928,
-      "ink": 0.370031,
+      "slate": 0.569006,
+      "ink": 0.370184,
       "paper": 0.003176
      }
     }
@@ -24194,12 +24194,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9468237704918033
+      "value": 0.9460553278688525
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.569928
+      "share": 0.569006
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -24514,8 +24514,8 @@
     "made": 8
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-state-largebench@1440.png",
-   "sha256": "2f564154a4db48457d869ad47254f09f5562b7f59e1fa30fae35ca8a5d414cfa",
-   "bytes": 411466,
+   "sha256": "35bff73000f212b3493ee3ec908edded549ad7523f0a95fc2feec92277c7233d",
+   "bytes": 408972,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -24538,51 +24538,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.107668,
-     0.109603,
-     0.641496,
+     0.107618,
+     0.109551,
+     0.641803,
      0.003535,
-     0.482748,
-     0.373038,
-     0.009477,
-     0.447048,
-     0.802306,
-     0.341839,
-     0.945402,
-     0.662033,
-     0.345789,
+     0.482723,
+     0.373126,
+     0.009785,
+     0.446356,
+     0.802,
+     0.340819,
+     0.945456,
+     0.662711,
+     0.34596,
      0.380482,
-     0.028526,
+     0.028502,
      0.014549,
      0.007326,
      0.508278
     ],
     "measured": {
-     "meanLum": 0.107668,
-     "stdLum": 0.109603,
-     "shadowShare": 0.641496,
+     "meanLum": 0.107618,
+     "stdLum": 0.109551,
+     "shadowShare": 0.641803,
      "highlightShare": 0.003535,
-     "warmth": 0.482748,
-     "satMean": 0.373038,
-     "satHigh": 0.009477,
-     "edgeDensity": 0.447048,
-     "thirdBalance": 0.802306,
-     "centerEnergy": 0.341839,
-     "symmetry": 0.945402,
-     "focusConcentration": 0.662033,
-     "paletteEntropy": 0.345789,
+     "warmth": 0.482723,
+     "satMean": 0.373126,
+     "satHigh": 0.009785,
+     "edgeDensity": 0.446356,
+     "thirdBalance": 0.802,
+     "centerEnergy": 0.340819,
+     "symmetry": 0.945456,
+     "focusConcentration": 0.662711,
+     "paletteEntropy": 0.34596,
      "dominantShare": 0.380482,
-     "brandDistance": 0.028526,
+     "brandDistance": 0.028502,
      "darkNeutralShare": 0.014549,
      "paperShare": 0.007326,
      "verticalShift": 0.508278
     },
     "materials": {
-     "tokenCoverage": 0.9594774590163935,
+     "tokenCoverage": 0.9596311475409836,
      "tokenShare": {
       "brass": 0.004816,
-      "slate": 0.601793,
-      "ink": 0.34959,
+      "slate": 0.602049,
+      "ink": 0.349488,
       "paper": 0.003279
      }
     }
@@ -24760,12 +24760,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9594774590163935
+      "value": 0.9596311475409836
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.601793
+      "share": 0.602049
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -25080,8 +25080,8 @@
     "made": 6
    },
    "file": "QA/screenshots/courts-visual/chamber-console/courts-state-vacancies@1440.png",
-   "sha256": "524e04ae8ab34618b8f82ee184924d645226d87702cedca0be0657d030a72185",
-   "bytes": 407726,
+   "sha256": "8662a59744b45054001974a64eb7d689f855fc7dd343492c1c6b1abdb74b4c7a",
+   "bytes": 403134,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -25104,50 +25104,50 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.10911,
-     0.11154,
-     0.651895,
+     0.108956,
+     0.111311,
+     0.652305,
      0.002459,
-     0.481979,
-     0.377038,
-     0.008863,
-     0.500784,
-     0.777607,
-     0.348158,
-     0.944825,
-     0.594501,
-     0.357104,
+     0.481943,
+     0.377242,
+     0.009324,
+     0.498945,
+     0.780472,
+     0.349441,
+     0.945132,
+     0.596367,
+     0.357494,
      0.390625,
-     0.03115,
-     0.014652,
+     0.03106,
+     0.0146,
      0.006096,
-     0.506212
+     0.506296
     ],
     "measured": {
-     "meanLum": 0.10911,
-     "stdLum": 0.11154,
-     "shadowShare": 0.651895,
+     "meanLum": 0.108956,
+     "stdLum": 0.111311,
+     "shadowShare": 0.652305,
      "highlightShare": 0.002459,
-     "warmth": 0.481979,
-     "satMean": 0.377038,
-     "satHigh": 0.008863,
-     "edgeDensity": 0.500784,
-     "thirdBalance": 0.777607,
-     "centerEnergy": 0.348158,
-     "symmetry": 0.944825,
-     "focusConcentration": 0.594501,
-     "paletteEntropy": 0.357104,
+     "warmth": 0.481943,
+     "satMean": 0.377242,
+     "satHigh": 0.009324,
+     "edgeDensity": 0.498945,
+     "thirdBalance": 0.780472,
+     "centerEnergy": 0.349441,
+     "symmetry": 0.945132,
+     "focusConcentration": 0.596367,
+     "paletteEntropy": 0.357494,
      "dominantShare": 0.390625,
-     "brandDistance": 0.03115,
-     "darkNeutralShare": 0.014652,
+     "brandDistance": 0.03106,
+     "darkNeutralShare": 0.0146,
      "paperShare": 0.006096,
-     "verticalShift": 0.506212
+     "verticalShift": 0.506296
     },
     "materials": {
-     "tokenCoverage": 0.9411885245901639,
+     "tokenCoverage": 0.9415983606557377,
      "tokenShare": {
       "brass": 0.003893,
-      "slate": 0.619672,
+      "slate": 0.620082,
       "ink": 0.315061,
       "paper": 0.002561
      }
@@ -25326,12 +25326,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9411885245901639
+      "value": 0.9415983606557377
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.619672
+      "share": 0.620082
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -30366,8 +30366,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/chamber-marble/courts-federal@1280.png",
-   "sha256": "0a7bb1a912a72eb0d33a080f9c5bc104686fb0870d436f0101003ea85b6e06cd",
-   "bytes": 600900,
+   "sha256": "9e6670abcfe8c055f159cf6c1a7db989717379be84c0a2d49b31694bc64deda6",
+   "bytes": 574403,
    "defects": {},
    "layout": {
     "viewWidth": 1072,
@@ -30390,51 +30390,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.118211,
-     0.110173,
-     0.589533,
+     0.117396,
+     0.10926,
+     0.59314,
      0.00188,
-     0.484189,
-     0.355697,
-     0.011077,
-     0.51293,
-     0.981993,
-     0.341411,
-     0.935801,
-     0.591065,
-     0.373698,
+     0.483837,
+     0.356925,
+     0.012907,
+     0.504438,
+     0.991622,
+     0.343847,
+     0.93675,
+     0.597937,
+     0.373757,
      0.271138,
-     0.032625,
-     0.018445,
-     0.004065,
+     0.032109,
+     0.018293,
+     0.004014,
      0.503817
     ],
     "measured": {
-     "meanLum": 0.118211,
-     "stdLum": 0.110173,
-     "shadowShare": 0.589533,
+     "meanLum": 0.117396,
+     "stdLum": 0.10926,
+     "shadowShare": 0.59314,
      "highlightShare": 0.00188,
-     "warmth": 0.484189,
-     "satMean": 0.355697,
-     "satHigh": 0.011077,
-     "edgeDensity": 0.51293,
-     "thirdBalance": 0.981993,
-     "centerEnergy": 0.341411,
-     "symmetry": 0.935801,
-     "focusConcentration": 0.591065,
-     "paletteEntropy": 0.373698,
+     "warmth": 0.483837,
+     "satMean": 0.356925,
+     "satHigh": 0.012907,
+     "edgeDensity": 0.504438,
+     "thirdBalance": 0.991622,
+     "centerEnergy": 0.343847,
+     "symmetry": 0.93675,
+     "focusConcentration": 0.597937,
+     "paletteEntropy": 0.373757,
      "dominantShare": 0.271138,
-     "brandDistance": 0.032625,
-     "darkNeutralShare": 0.018445,
-     "paperShare": 0.004065,
+     "brandDistance": 0.032109,
+     "darkNeutralShare": 0.018293,
+     "paperShare": 0.004014,
      "verticalShift": 0.503817
     },
     "materials": {
-     "tokenCoverage": 0.9403455284552845,
+     "tokenCoverage": 0.9432418699186992,
      "tokenShare": {
       "brass": 0.012703,
-      "slate": 0.551778,
-      "ink": 0.37439,
+      "slate": 0.553252,
+      "ink": 0.375813,
       "paper": 0.001474
      }
     }
@@ -30618,12 +30618,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9403455284552845
+      "value": 0.9432418699186992
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.551778
+      "share": 0.553252
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -31516,8 +31516,8 @@
     "made": 22
    },
    "file": "QA/screenshots/courts-visual/chamber-marble/courts-federal-crowded@1440.png",
-   "sha256": "95bc5bb1b34467589ca99850bed1066cb6b9a54a16d5f0ae350818f1121f3bc7",
-   "bytes": 799230,
+   "sha256": "3272cc0d9c0a0c9ef1baf17cb19e5f70e61bd7d9694b01753e21cce793ee02fc",
+   "bytes": 820178,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -31540,51 +31540,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.118244,
-     0.108627,
-     0.579385,
+     0.118656,
+     0.109104,
+     0.577772,
      0.002873,
-     0.482586,
-     0.347176,
-     0.008518,
-     0.465188,
-     0.992266,
-     0.333077,
-     0.93855,
-     0.603423,
-     0.359165,
-     0.297228,
-     0.032791,
-     0.012097,
-     0.007006,
-     0.509572
+     0.482727,
+     0.346557,
+     0.006804,
+     0.468557,
+     0.988815,
+     0.334366,
+     0.938239,
+     0.59965,
+     0.358274,
+     0.297278,
+     0.033028,
+     0.012248,
+     0.007056,
+     0.510181
     ],
     "measured": {
-     "meanLum": 0.118244,
-     "stdLum": 0.108627,
-     "shadowShare": 0.579385,
+     "meanLum": 0.118656,
+     "stdLum": 0.109104,
+     "shadowShare": 0.577772,
      "highlightShare": 0.002873,
-     "warmth": 0.482586,
-     "satMean": 0.347176,
-     "satHigh": 0.008518,
-     "edgeDensity": 0.465188,
-     "thirdBalance": 0.992266,
-     "centerEnergy": 0.333077,
-     "symmetry": 0.93855,
-     "focusConcentration": 0.603423,
-     "paletteEntropy": 0.359165,
-     "dominantShare": 0.297228,
-     "brandDistance": 0.032791,
-     "darkNeutralShare": 0.012097,
-     "paperShare": 0.007006,
-     "verticalShift": 0.509572
+     "warmth": 0.482727,
+     "satMean": 0.346557,
+     "satHigh": 0.006804,
+     "edgeDensity": 0.468557,
+     "thirdBalance": 0.988815,
+     "centerEnergy": 0.334366,
+     "symmetry": 0.938239,
+     "focusConcentration": 0.59965,
+     "paletteEntropy": 0.358274,
+     "dominantShare": 0.297278,
+     "brandDistance": 0.033028,
+     "darkNeutralShare": 0.012248,
+     "paperShare": 0.007056,
+     "verticalShift": 0.510181
     },
     "materials": {
-     "tokenCoverage": 0.9496471774193549,
+     "tokenCoverage": 0.9482862903225806,
      "tokenShare": {
       "brass": 0.00499,
-      "slate": 0.52999,
-      "ink": 0.411794,
+      "slate": 0.528377,
+      "ink": 0.412046,
       "paper": 0.002873
      }
     }
@@ -31766,12 +31766,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9496471774193549
+      "value": 0.9482862903225806
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.52999
+      "share": 0.528377
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -32090,8 +32090,8 @@
     "made": 8
    },
    "file": "QA/screenshots/courts-visual/chamber-marble/courts-federal-largebench@1440.png",
-   "sha256": "d7e6dc5a752e5f3081206954474c36d72b43da594d5e69e6ca876d0363757de7",
-   "bytes": 645993,
+   "sha256": "b08e9add9503a81c8311f77e473f9b945c4475b7a15a0049699cc28c5596d97b",
+   "bytes": 621619,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -32114,51 +32114,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.104185,
-     0.101693,
-     0.685081,
+     0.103627,
+     0.100556,
+     0.686694,
      0.002067,
-     0.481872,
-     0.383836,
-     0.011341,
-     0.439225,
-     0.862045,
-     0.364062,
-     0.949658,
-     0.64239,
-     0.346559,
+     0.481727,
+     0.384503,
+     0.013054,
+     0.431955,
+     0.872033,
+     0.365669,
+     0.950577,
+     0.644487,
+     0.346498,
      0.376008,
-     0.028548,
-     0.012601,
-     0.005242,
+     0.028326,
+     0.01245,
+     0.00504,
      0.499392
     ],
     "measured": {
-     "meanLum": 0.104185,
-     "stdLum": 0.101693,
-     "shadowShare": 0.685081,
+     "meanLum": 0.103627,
+     "stdLum": 0.100556,
+     "shadowShare": 0.686694,
      "highlightShare": 0.002067,
-     "warmth": 0.481872,
-     "satMean": 0.383836,
-     "satHigh": 0.011341,
-     "edgeDensity": 0.439225,
-     "thirdBalance": 0.862045,
-     "centerEnergy": 0.364062,
-     "symmetry": 0.949658,
-     "focusConcentration": 0.64239,
-     "paletteEntropy": 0.346559,
+     "warmth": 0.481727,
+     "satMean": 0.384503,
+     "satHigh": 0.013054,
+     "edgeDensity": 0.431955,
+     "thirdBalance": 0.872033,
+     "centerEnergy": 0.365669,
+     "symmetry": 0.950577,
+     "focusConcentration": 0.644487,
+     "paletteEntropy": 0.346498,
      "dominantShare": 0.376008,
-     "brandDistance": 0.028548,
-     "darkNeutralShare": 0.012601,
-     "paperShare": 0.005242,
+     "brandDistance": 0.028326,
+     "darkNeutralShare": 0.01245,
+     "paperShare": 0.00504,
      "verticalShift": 0.499392
     },
     "materials": {
-     "tokenCoverage": 0.9551915322580645,
+     "tokenCoverage": 0.9566028225806451,
      "tokenShare": {
       "brass": 0.00247,
-      "slate": 0.635635,
-      "ink": 0.315423,
+      "slate": 0.637248,
+      "ink": 0.315222,
       "paper": 0.001663
      }
     }
@@ -32340,12 +32340,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9551915322580645
+      "value": 0.9566028225806451
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.635635
+      "share": 0.637248
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -32377,8 +32377,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/chamber-marble/courts-federal-longnames@1440.png",
-   "sha256": "05fbb3dd23e65c957571bd80f5ded82929476e98636e03ef17b86b4c66e12566",
-   "bytes": 652880,
+   "sha256": "872dc340a8f294cb02428522b77d2cd7346ac964c8fb53e033fa9bf263b86733",
+   "bytes": 664739,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -32401,51 +32401,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.116684,
-     0.115903,
-     0.609917,
+     0.116968,
+     0.116279,
+     0.608678,
      0.004907,
-     0.482849,
-     0.364706,
+     0.48297,
+     0.364315,
      0.013791,
-     0.52606,
-     0.968719,
-     0.351018,
-     0.936307,
-     0.583575,
-     0.367434,
+     0.529347,
+     0.975122,
+     0.348838,
+     0.93591,
+     0.580948,
+     0.368702,
      0.306405,
-     0.033065,
-     0.015134,
+     0.033205,
+     0.015238,
      0.007335,
      0.500583
     ],
     "measured": {
-     "meanLum": 0.116684,
-     "stdLum": 0.115903,
-     "shadowShare": 0.609917,
+     "meanLum": 0.116968,
+     "stdLum": 0.116279,
+     "shadowShare": 0.608678,
      "highlightShare": 0.004907,
-     "warmth": 0.482849,
-     "satMean": 0.364706,
+     "warmth": 0.48297,
+     "satMean": 0.364315,
      "satHigh": 0.013791,
-     "edgeDensity": 0.52606,
-     "thirdBalance": 0.968719,
-     "centerEnergy": 0.351018,
-     "symmetry": 0.936307,
-     "focusConcentration": 0.583575,
-     "paletteEntropy": 0.367434,
+     "edgeDensity": 0.529347,
+     "thirdBalance": 0.975122,
+     "centerEnergy": 0.348838,
+     "symmetry": 0.93591,
+     "focusConcentration": 0.580948,
+     "paletteEntropy": 0.368702,
      "dominantShare": 0.306405,
-     "brandDistance": 0.033065,
-     "darkNeutralShare": 0.015134,
+     "brandDistance": 0.033205,
+     "darkNeutralShare": 0.015238,
      "paperShare": 0.007335,
      "verticalShift": 0.500583
     },
     "materials": {
-     "tokenCoverage": 0.9364152892561983,
+     "tokenCoverage": 0.9355888429752066,
      "tokenShare": {
       "brass": 0.004804,
-      "slate": 0.564979,
-      "ink": 0.362552,
+      "slate": 0.565031,
+      "ink": 0.361674,
       "paper": 0.004081
      }
     }
@@ -32627,12 +32627,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9364152892561983
+      "value": 0.9355888429752066
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.564979
+      "share": 0.565031
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -32664,8 +32664,8 @@
     "made": 6
    },
    "file": "QA/screenshots/courts-visual/chamber-marble/courts-federal-vacancies@1440.png",
-   "sha256": "09849be17dbc79922abe69aafade431201bf19d969edcb057466f015add253ce",
-   "bytes": 639579,
+   "sha256": "9af75c1deaf4b74feca43e86804d18f114c65df947a651dc706e6d410356ac9e",
+   "bytes": 661685,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -32688,51 +32688,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.118008,
-     0.106776,
-     0.568492,
+     0.118547,
+     0.107356,
+     0.565961,
      0.002893,
-     0.4826,
-     0.351474,
-     0.015961,
-     0.488525,
-     0.911692,
-     0.265389,
-     0.93503,
-     0.59136,
-     0.372065,
-     0.272056,
-     0.032518,
-     0.015754,
-     0.00563,
+     0.482801,
+     0.350536,
+     0.013326,
+     0.494436,
+     0.920009,
+     0.26691,
+     0.934574,
+     0.586362,
+     0.371654,
+     0.272211,
+     0.032841,
+     0.016012,
+     0.005682,
      0.484904
     ],
     "measured": {
-     "meanLum": 0.118008,
-     "stdLum": 0.106776,
-     "shadowShare": 0.568492,
+     "meanLum": 0.118547,
+     "stdLum": 0.107356,
+     "shadowShare": 0.565961,
      "highlightShare": 0.002893,
-     "warmth": 0.4826,
-     "satMean": 0.351474,
-     "satHigh": 0.015961,
-     "edgeDensity": 0.488525,
-     "thirdBalance": 0.911692,
-     "centerEnergy": 0.265389,
-     "symmetry": 0.93503,
-     "focusConcentration": 0.59136,
-     "paletteEntropy": 0.372065,
-     "dominantShare": 0.272056,
-     "brandDistance": 0.032518,
-     "darkNeutralShare": 0.015754,
-     "paperShare": 0.00563,
+     "warmth": 0.482801,
+     "satMean": 0.350536,
+     "satHigh": 0.013326,
+     "edgeDensity": 0.494436,
+     "thirdBalance": 0.920009,
+     "centerEnergy": 0.26691,
+     "symmetry": 0.934574,
+     "focusConcentration": 0.586362,
+     "paletteEntropy": 0.371654,
+     "dominantShare": 0.272211,
+     "brandDistance": 0.032841,
+     "darkNeutralShare": 0.016012,
+     "paperShare": 0.005682,
      "verticalShift": 0.484904
     },
     "materials": {
-     "tokenCoverage": 0.9455061983471075,
+     "tokenCoverage": 0.943698347107438,
      "tokenShare": {
       "brass": 0.006353,
-      "slate": 0.527789,
-      "ink": 0.409091,
+      "slate": 0.52531,
+      "ink": 0.409762,
       "paper": 0.002273
      }
     }
@@ -32914,12 +32914,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9455061983471075
+      "value": 0.943698347107438
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.527789
+      "share": 0.52531
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -40486,8 +40486,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/docket-console/courts-federal@1280.png",
-   "sha256": "dad0d21eee3d258c86c2a24a01a865f18ca77df7ac71b79a4c10d4b393628c79",
-   "bytes": 324359,
+   "sha256": "50d30ff4c585539fc7e9fe177890facba3964df7e8efa5a34d9d86724eae8746",
+   "bytes": 318331,
    "defects": {},
    "layout": {
     "viewWidth": 1072,
@@ -40510,51 +40510,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.126744,
-     0.139434,
-     0.590071,
+     0.12651,
+     0.139265,
+     0.59128,
      0.005746,
-     0.485347,
-     0.345773,
+     0.485239,
+     0.346087,
      0.018347,
-     0.737568,
-     0.940319,
-     0.282711,
-     0.916034,
-     0.502455,
-     0.393626,
+     0.733686,
+     0.940845,
+     0.279757,
+     0.916288,
+     0.504955,
+     0.392982,
      0.264163,
-     0.039161,
+     0.039003,
      0.004738,
      0.009173,
-     0.517053
+     0.517406
     ],
     "measured": {
-     "meanLum": 0.126744,
-     "stdLum": 0.139434,
-     "shadowShare": 0.590071,
+     "meanLum": 0.12651,
+     "stdLum": 0.139265,
+     "shadowShare": 0.59128,
      "highlightShare": 0.005746,
-     "warmth": 0.485347,
-     "satMean": 0.345773,
+     "warmth": 0.485239,
+     "satMean": 0.346087,
      "satHigh": 0.018347,
-     "edgeDensity": 0.737568,
-     "thirdBalance": 0.940319,
-     "centerEnergy": 0.282711,
-     "symmetry": 0.916034,
-     "focusConcentration": 0.502455,
-     "paletteEntropy": 0.393626,
+     "edgeDensity": 0.733686,
+     "thirdBalance": 0.940845,
+     "centerEnergy": 0.279757,
+     "symmetry": 0.916288,
+     "focusConcentration": 0.504955,
+     "paletteEntropy": 0.392982,
      "dominantShare": 0.264163,
-     "brandDistance": 0.039161,
+     "brandDistance": 0.039003,
      "darkNeutralShare": 0.004738,
      "paperShare": 0.009173,
-     "verticalShift": 0.517053
+     "verticalShift": 0.517406
     },
     "materials": {
-     "tokenCoverage": 0.920211693548387,
+     "tokenCoverage": 0.9211693548387097,
      "tokenShare": {
       "brass": 0.010887,
       "slate": 0.564315,
-      "ink": 0.340877,
+      "ink": 0.341835,
       "paper": 0.004133
      }
     }
@@ -40726,7 +40726,7 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.920211693548387
+      "value": 0.9211693548387097
      },
      {
       "key": "dominantToken",
@@ -41606,8 +41606,8 @@
     "made": 22
    },
    "file": "QA/screenshots/courts-visual/docket-console/courts-federal-crowded@1440.png",
-   "sha256": "be97a190ae8e85c692d369bd63fffddc6154a0388f6b78680af01136ec5db745",
-   "bytes": 511789,
+   "sha256": "28f1e3ad91ab48fc452a186b771011071297b8fc9cd333e4e68a9c6c10c32bf8",
+   "bytes": 505406,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -41630,51 +41630,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.125793,
-     0.130886,
-     0.568899,
+     0.125656,
+     0.130743,
+     0.569444,
      0.003919,
-     0.485913,
-     0.339253,
+     0.485871,
+     0.339457,
      0.009821,
-     0.629098,
-     0.99539,
-     0.300225,
-     0.930216,
-     0.542142,
-     0.395321,
-     0.28001,
-     0.039757,
-     0.003968,
+     0.626428,
+     0.993018,
+     0.299594,
+     0.930489,
+     0.544003,
+     0.395357,
+     0.27996,
+     0.039676,
+     0.003869,
      0.0063,
      0.532302
     ],
     "measured": {
-     "meanLum": 0.125793,
-     "stdLum": 0.130886,
-     "shadowShare": 0.568899,
+     "meanLum": 0.125656,
+     "stdLum": 0.130743,
+     "shadowShare": 0.569444,
      "highlightShare": 0.003919,
-     "warmth": 0.485913,
-     "satMean": 0.339253,
+     "warmth": 0.485871,
+     "satMean": 0.339457,
      "satHigh": 0.009821,
-     "edgeDensity": 0.629098,
-     "thirdBalance": 0.99539,
-     "centerEnergy": 0.300225,
-     "symmetry": 0.930216,
-     "focusConcentration": 0.542142,
-     "paletteEntropy": 0.395321,
-     "dominantShare": 0.28001,
-     "brandDistance": 0.039757,
-     "darkNeutralShare": 0.003968,
+     "edgeDensity": 0.626428,
+     "thirdBalance": 0.993018,
+     "centerEnergy": 0.299594,
+     "symmetry": 0.930489,
+     "focusConcentration": 0.544003,
+     "paletteEntropy": 0.395357,
+     "dominantShare": 0.27996,
+     "brandDistance": 0.039676,
+     "darkNeutralShare": 0.003869,
      "paperShare": 0.0063,
      "verticalShift": 0.532302
     },
     "materials": {
-     "tokenCoverage": 0.9214285714285714,
+     "tokenCoverage": 0.921875,
      "tokenShare": {
       "brass": 0.014435,
-      "slate": 0.549454,
-      "ink": 0.354315,
+      "slate": 0.549405,
+      "ink": 0.354812,
       "paper": 0.003224
      }
     }
@@ -41850,12 +41850,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9214285714285714
+      "value": 0.921875
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.549454
+      "share": 0.549405
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -42168,8 +42168,8 @@
     "made": 8
    },
    "file": "QA/screenshots/courts-visual/docket-console/courts-federal-largebench@1440.png",
-   "sha256": "e6139b9ef49ba2ea2a4a90a59abaf3edacc3cdc38d412effd274abe646693bbc",
-   "bytes": 302375,
+   "sha256": "cf6d120dacb8b8efbbd921c36f897ed22f1cee381f53daa1666e87ef2c00728f",
+   "bytes": 294795,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -42192,51 +42192,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.107897,
-     0.125019,
-     0.695111,
+     0.107648,
+     0.124642,
+     0.696069,
      0.003377,
-     0.484476,
-     0.374724,
+     0.484407,
+     0.37508,
      0.009829,
-     0.572953,
-     0.807942,
-     0.364215,
-     0.936945,
-     0.557848,
-     0.386747,
+     0.569075,
+     0.811861,
+     0.365111,
+     0.937444,
+     0.559812,
+     0.386499,
      0.27878,
-     0.036455,
-     0.00499,
-     0.006048,
-     0.523092
+     0.036318,
+     0.004788,
+     0.005998,
+     0.523256
     ],
     "measured": {
-     "meanLum": 0.107897,
-     "stdLum": 0.125019,
-     "shadowShare": 0.695111,
+     "meanLum": 0.107648,
+     "stdLum": 0.124642,
+     "shadowShare": 0.696069,
      "highlightShare": 0.003377,
-     "warmth": 0.484476,
-     "satMean": 0.374724,
+     "warmth": 0.484407,
+     "satMean": 0.37508,
      "satHigh": 0.009829,
-     "edgeDensity": 0.572953,
-     "thirdBalance": 0.807942,
-     "centerEnergy": 0.364215,
-     "symmetry": 0.936945,
-     "focusConcentration": 0.557848,
-     "paletteEntropy": 0.386747,
+     "edgeDensity": 0.569075,
+     "thirdBalance": 0.811861,
+     "centerEnergy": 0.365111,
+     "symmetry": 0.937444,
+     "focusConcentration": 0.559812,
+     "paletteEntropy": 0.386499,
      "dominantShare": 0.27878,
-     "brandDistance": 0.036455,
-     "darkNeutralShare": 0.00499,
-     "paperShare": 0.006048,
-     "verticalShift": 0.523092
+     "brandDistance": 0.036318,
+     "darkNeutralShare": 0.004788,
+     "paperShare": 0.005998,
+     "verticalShift": 0.523256
     },
     "materials": {
-     "tokenCoverage": 0.9284778225806452,
+     "tokenCoverage": 0.9291834677419355,
      "tokenShare": {
       "brass": 0.006552,
-      "slate": 0.684627,
-      "ink": 0.235081,
+      "slate": 0.684577,
+      "ink": 0.235837,
       "paper": 0.002218
      }
     }
@@ -42412,12 +42412,12 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9284778225806452
+      "value": 0.9291834677419355
      },
      {
       "key": "dominantToken",
       "value": "slate",
-      "share": 0.684627
+      "share": 0.684577
      },
      {
       "key": "divergenceFromOwnScreens",
@@ -42449,8 +42449,8 @@
     "made": 5
    },
    "file": "QA/screenshots/courts-visual/docket-console/courts-federal-longnames@1440.png",
-   "sha256": "3677443792a5ae7a57300f90013f7be312dc206feae04f98d9adaac1118aac39",
-   "bytes": 348998,
+   "sha256": "1c15888416e4f1085ff7adaf97f32a22255316a7f81c86d118f2d8850ee04270",
+   "bytes": 352889,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -42473,51 +42473,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.124765,
-     0.137379,
-     0.586855,
+     0.124849,
+     0.137452,
+     0.586458,
      0.007391,
-     0.484359,
-     0.351165,
+     0.484386,
+     0.35104,
      0.017361,
-     0.715194,
-     0.965555,
-     0.289914,
-     0.924236,
-     0.499248,
-     0.399966,
+     0.716766,
+     0.966305,
+     0.290797,
+     0.924068,
+     0.498303,
+     0.400085,
      0.232192,
-     0.039718,
+     0.039772,
      0.005804,
      0.010962,
-     0.514722
+     0.514593
     ],
     "measured": {
-     "meanLum": 0.124765,
-     "stdLum": 0.137379,
-     "shadowShare": 0.586855,
+     "meanLum": 0.124849,
+     "stdLum": 0.137452,
+     "shadowShare": 0.586458,
      "highlightShare": 0.007391,
-     "warmth": 0.484359,
-     "satMean": 0.351165,
+     "warmth": 0.484386,
+     "satMean": 0.35104,
      "satHigh": 0.017361,
-     "edgeDensity": 0.715194,
-     "thirdBalance": 0.965555,
-     "centerEnergy": 0.289914,
-     "symmetry": 0.924236,
-     "focusConcentration": 0.499248,
-     "paletteEntropy": 0.399966,
+     "edgeDensity": 0.716766,
+     "thirdBalance": 0.966305,
+     "centerEnergy": 0.290797,
+     "symmetry": 0.924068,
+     "focusConcentration": 0.498303,
+     "paletteEntropy": 0.400085,
      "dominantShare": 0.232192,
-     "brandDistance": 0.039718,
+     "brandDistance": 0.039772,
      "darkNeutralShare": 0.005804,
      "paperShare": 0.010962,
-     "verticalShift": 0.514722
+     "verticalShift": 0.514593
     },
     "materials": {
-     "tokenCoverage": 0.9182043650793651,
+     "tokenCoverage": 0.9178571428571428,
      "tokenShare": {
       "brass": 0.008681,
       "slate": 0.564335,
-      "ink": 0.339484,
+      "ink": 0.339137,
       "paper": 0.005704
      }
     }
@@ -42693,7 +42693,7 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9182043650793651
+      "value": 0.9178571428571428
      },
      {
       "key": "dominantToken",
@@ -44131,8 +44131,8 @@
     "made": 22
    },
    "file": "QA/screenshots/courts-visual/docket-console/courts-state-crowded@1440.png",
-   "sha256": "5cc4423bf5afd0d21689b7f3097b03a9dc596a44d661da767e14e9cfa4d61424",
-   "bytes": 389105,
+   "sha256": "319ebe4ec7ab5a9968a5aeea7daf2b9852f3bfc91c39d0ca796b66119dde180d",
+   "bytes": 392827,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -44155,51 +44155,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.111432,
-     0.11973,
-     0.62753,
+     0.111498,
+     0.11976,
+     0.626935,
      0.004067,
-     0.484885,
-     0.35354,
+     0.484913,
+     0.353308,
      0.00754,
-     0.525303,
-     0.802448,
-     0.347484,
-     0.934868,
-     0.61141,
-     0.376322,
+     0.526215,
+     0.801948,
+     0.347773,
+     0.934806,
+     0.610351,
+     0.376007,
      0.28745,
-     0.036521,
-     0.003919,
+     0.036568,
+     0.004315,
      0.006597,
-     0.517083
+     0.516981
     ],
     "measured": {
-     "meanLum": 0.111432,
-     "stdLum": 0.11973,
-     "shadowShare": 0.62753,
+     "meanLum": 0.111498,
+     "stdLum": 0.11976,
+     "shadowShare": 0.626935,
      "highlightShare": 0.004067,
-     "warmth": 0.484885,
-     "satMean": 0.35354,
+     "warmth": 0.484913,
+     "satMean": 0.353308,
      "satHigh": 0.00754,
-     "edgeDensity": 0.525303,
-     "thirdBalance": 0.802448,
-     "centerEnergy": 0.347484,
-     "symmetry": 0.934868,
-     "focusConcentration": 0.61141,
-     "paletteEntropy": 0.376322,
+     "edgeDensity": 0.526215,
+     "thirdBalance": 0.801948,
+     "centerEnergy": 0.347773,
+     "symmetry": 0.934806,
+     "focusConcentration": 0.610351,
+     "paletteEntropy": 0.376007,
      "dominantShare": 0.28745,
-     "brandDistance": 0.036521,
-     "darkNeutralShare": 0.003919,
+     "brandDistance": 0.036568,
+     "darkNeutralShare": 0.004315,
      "paperShare": 0.006597,
-     "verticalShift": 0.517083
+     "verticalShift": 0.516981
     },
     "materials": {
-     "tokenCoverage": 0.9361111111111111,
+     "tokenCoverage": 0.9358134920634921,
      "tokenShare": {
       "brass": 0.008532,
       "slate": 0.619246,
-      "ink": 0.305407,
+      "ink": 0.305109,
       "paper": 0.002927
      }
     }
@@ -44375,7 +44375,7 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9361111111111111
+      "value": 0.9358134920634921
      },
      {
       "key": "dominantToken",
@@ -44412,8 +44412,8 @@
     "made": 10
    },
    "file": "QA/screenshots/courts-visual/docket-console/courts-state-divided@1440.png",
-   "sha256": "2a83fa8f900c72ea08b990a1dde3c35bc2eb310c7c289e5abe035d1fec5e5e9a",
-   "bytes": 290055,
+   "sha256": "b757d2dce2df3ccf07f728866900d5083630ae788caf7b3fdd0f74caf463a69e",
+   "bytes": 288088,
    "defects": {},
    "layout": {
     "viewWidth": 1232,
@@ -44436,51 +44436,51 @@
    "consoleErrors": [],
    "features": {
     "vector": [
-     0.112337,
-     0.129687,
-     0.666496,
+     0.112257,
+     0.129609,
+     0.666803,
      0.003074,
-     0.485316,
-     0.368397,
+     0.48529,
+     0.368494,
      0.010502,
-     0.605373,
-     0.813958,
-     0.368786,
-     0.932102,
-     0.546302,
-     0.393967,
+     0.60377,
+     0.813464,
+     0.36711,
+     0.932226,
+     0.547369,
+     0.394363,
      0.278176,
-     0.038398,
+     0.038346,
      0.003893,
      0.005533,
-     0.520829
+     0.520951
     ],
     "measured": {
-     "meanLum": 0.112337,
-     "stdLum": 0.129687,
-     "shadowShare": 0.666496,
+     "meanLum": 0.112257,
+     "stdLum": 0.129609,
+     "shadowShare": 0.666803,
      "highlightShare": 0.003074,
-     "warmth": 0.485316,
-     "satMean": 0.368397,
+     "warmth": 0.48529,
+     "satMean": 0.368494,
      "satHigh": 0.010502,
-     "edgeDensity": 0.605373,
-     "thirdBalance": 0.813958,
-     "centerEnergy": 0.368786,
-     "symmetry": 0.932102,
-     "focusConcentration": 0.546302,
-     "paletteEntropy": 0.393967,
+     "edgeDensity": 0.60377,
+     "thirdBalance": 0.813464,
+     "centerEnergy": 0.36711,
+     "symmetry": 0.932226,
+     "focusConcentration": 0.547369,
+     "paletteEntropy": 0.394363,
      "dominantShare": 0.278176,
-     "brandDistance": 0.038398,
+     "brandDistance": 0.038346,
      "darkNeutralShare": 0.003893,
      "paperShare": 0.005533,
-     "verticalShift": 0.520829
+     "verticalShift": 0.520951
     },
     "materials": {
-     "tokenCoverage": 0.9238729508196721,
+     "tokenCoverage": 0.9241803278688525,
      "tokenShare": {
       "brass": 0.007172,
       "slate": 0.655789,
-      "ink": 0.259016,
+      "ink": 0.259324,
       "paper": 0.001895
      }
     }
@@ -44656,7 +44656,7 @@
     "basis": [
      {
       "key": "tokenCoverage",
-      "value": 0.9238729508196721
+      "value": 0.9241803278688525
      },
      {
       "key": "dominantToken",
