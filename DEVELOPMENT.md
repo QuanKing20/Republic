@@ -20,7 +20,7 @@ and election night; 32 px age slider) and the sweep now reports 0 findings. The 
 (424 Ki/100 q against 1,200) instead of reconstructed JSON; retained history is 3,268 KB/100 q by design. Added
 `tools/checkpoint.js` + `docs/CHECKPOINT.md`/`CHECKPOINT.json` + tests: durable notes with branch/HEAD/dirty state,
 `--all --push`, read-only `--recover`, and refusal of blank or detached checkpoints. The rebuilt spoiler-free ZIP is
-588 files, 14,606,329 bytes, `sha256 60dbdd46fa42…`; package acceptance passes 9/9, including offline Edge/Chromium
+588 files, 14,606,329 bytes, `sha256 139f7e7b980b…`; package acceptance passes 9/9, including offline Edge/Chromium
 restart with 1,451,192 saved characters identical, and the archive is copied to `dist/Republic-successor-228.zip`.
 Evidence: `docs/desktop-successor-228/`.
 

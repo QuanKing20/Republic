@@ -81,6 +81,7 @@ Measured with `node tools/qa/qa.js gui --quick` before and after. All were low s
 | Justice `.justice-kpis .kp small` | 9.5 px | 11 px |
 | Main menu `.title-chapters` at 420 px | 10 px | 11 px |
 | Office `.shell .dossier-label` at 420 px | 10 px | 11 px |
+| Office dossier ribbon at 420 px | 206.5 px tall (limit 205) after the label change | row gap 4→2 px; 205 px or less, atlas passes |
 | Election night `.broadcast-brand` at 420 px (surfaced by the rerun) | 10 px | 11 px |
 | Wizard `#ng-age` slider at 420 px | 270×22 px | 32 px hit area |
 
@@ -132,7 +133,7 @@ proves the status is real, recovery changes nothing, and a blank checkpoint is r
 
 ## Packaged build
 
-`node tools/package.js` on this tree: **588 files, 14,606,329 bytes**, `sha256 60dbdd46fa420876c5d2d0abc2a0b9aeb3d83bcd7b1d316e676a680911daaf20`.
+`node tools/package.js` on this tree: **588 files, 14,606,329 bytes**, `sha256 139f7e7b980beb4d8f82f019ceba77e51185e201a567bf716fb1a93c84c1dbbf`.
 The archive keeps the spoiler-free layout (only `index.html`, `HOW_TO_PLAY.txt`, `src/` and `assets/`). The byte count and
 hash differ from the #227 archive because gameplay and CSS changed, as expected.
 
