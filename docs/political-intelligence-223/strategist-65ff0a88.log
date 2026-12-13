@@ -1,0 +1,255 @@
+D {
+ "q": 40,
+ "party": "D",
+ "off": 0,
+ "acc": 1,
+ "maj": {
+  "SH": "R",
+  "SS": "R",
+  "USH": "R",
+  "USS": "R"
+ },
+ "mine": [
+  {
+   "id": 220,
+   "t": "Small Business Tax Act",
+   "ch": "SH",
+   "st": "committee",
+   "cos": 0,
+   "att": 0.36
+  },
+  {
+   "id": 250,
+   "t": "Permit Reform Act",
+   "ch": "SH",
+   "st": "committee",
+   "cos": 0,
+   "att": 0.33
+  },
+  {
+   "id": 179,
+   "t": "Small Business Tax Act",
+   "ch": "SH",
+   "st": "dead",
+   "why": "Stalled in the Finance & Revenue Committee for two years with no action; the session ended.",
+   "cos": 4,
+   "att": 0.39
+  },
+  {
+   "id": 171,
+   "t": "Sales Tax Relief Act",
+   "ch": "SH",
+   "st": "dead",
+   "why": "Stalled in the Finance & Revenue Committee for two years with no action; the session ended.",
+   "cos": 0,
+   "att": 1
+  },
+  {
+   "id": 91,
+   "t": "Small Business Tax Act",
+   "st": "dead",
+   "why": "The bill lost its sponsor when you left that chamber.",
+   "cos": 0,
+   "att": 0
+  },
+  {
+   "id": 6,
+   "t": "Small Business Tax Act",
+   "st": "law",
+   "why": "Became law.",
+   "cos": 0,
+   "att": 0
+  }
+ ],
+ "office": [
+  {
+   "q": 1,
+   "off": 0,
+   "name": "State House"
+  },
+  {
+   "q": 15,
+   "off": -1,
+   "name": "Citizen"
+  },
+  {
+   "q": 23,
+   "off": 0,
+   "name": "State House"
+  }
+ ],
+ "elections": [
+  {
+   "yr": 2028,
+   "office": "seat",
+   "title": "2028 State legislative seat election",
+   "won": true,
+   "q": 7
+  },
+  {
+   "yr": 2030,
+   "office": "seat",
+   "title": "2030 State legislative seat election",
+   "won": false,
+   "q": 15
+  },
+  {
+   "yr": 2032,
+   "office": "seat",
+   "title": "2032 State legislative seat election",
+   "won": true,
+   "q": 23
+  },
+  {
+   "yr": 2034,
+   "office": "seat",
+   "title": "2034 State legislative seat election",
+   "won": true,
+   "q": 31
+  },
+  {
+   "yr": 2036,
+   "office": "seat",
+   "title": "2036 State legislative seat election",
+   "won": true,
+   "q": 39
+  }
+ ]
+}
+D errors []
+R {
+ "q": 40,
+ "party": "R",
+ "off": 0,
+ "acc": 7,
+ "maj": {
+  "SH": "R",
+  "SS": "R",
+  "USH": "D",
+  "USS": "R"
+ },
+ "mine": [
+  {
+   "id": 301,
+   "t": "Roads and Bridges Act",
+   "ch": "SH",
+   "st": "calendar",
+   "cos": 2,
+   "att": 0.36
+  },
+  {
+   "id": 308,
+   "t": "Permit Reform Act",
+   "ch": "SH",
+   "st": "committee",
+   "cos": 0,
+   "att": 0.36
+  },
+  {
+   "id": 245,
+   "t": "Classroom Funding Act",
+   "ch": "SS",
+   "st": "law",
+   "why": "Became law over a veto.",
+   "cos": 4,
+   "att": 0.6
+  },
+  {
+   "id": 187,
+   "t": "Transit Renewal Act",
+   "ch": "SS",
+   "st": "law",
+   "why": "Became law.",
+   "cos": 5,
+   "att": 0.32
+  },
+  {
+   "id": 179,
+   "t": "Roads and Bridges Act",
+   "ch": "SS",
+   "st": "law",
+   "why": "Became law.",
+   "cos": 3,
+   "att": 0.2
+  },
+  {
+   "id": 114,
+   "t": "Classroom Funding Act",
+   "ch": "SS",
+   "st": "law",
+   "why": "Became law over a veto.",
+   "cos": 4,
+   "att": 0.32
+  },
+  {
+   "id": 99,
+   "t": "Roads and Bridges Act",
+   "ch": "SS",
+   "st": "law",
+   "why": "Became law.",
+   "cos": 4,
+   "att": 0.3
+  },
+  {
+   "id": 6,
+   "t": "Classroom Funding Act",
+   "st": "law",
+   "why": "Became law over a veto.",
+   "cos": 0,
+   "att": 0
+  },
+  {
+   "id": 12,
+   "t": "Roads and Bridges Act",
+   "st": "law",
+   "why": "Became law.",
+   "cos": 0,
+   "att": 0
+  }
+ ],
+ "office": [
+  {
+   "q": 1,
+   "off": 0,
+   "name": "State House"
+  }
+ ],
+ "elections": [
+  {
+   "yr": 2028,
+   "office": "seat",
+   "title": "2028 State legislative seat election",
+   "won": true,
+   "q": 7
+  },
+  {
+   "yr": 2030,
+   "office": "seat",
+   "title": "2030 State legislative seat election",
+   "won": true,
+   "q": 15
+  },
+  {
+   "yr": 2032,
+   "office": "seat",
+   "title": "2032 State legislative seat election",
+   "won": true,
+   "q": 23
+  },
+  {
+   "yr": 2034,
+   "office": "seat",
+   "title": "2034 State legislative seat election",
+   "won": true,
+   "q": 31
+  },
+  {
+   "yr": 2036,
+   "office": "seat",
+   "title": "2036 State legislative seat election",
+   "won": true,
+   "q": 39
+  }
+ ]
+}
+R errors []

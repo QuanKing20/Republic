@@ -1,3 +1,47 @@
+## Dec 13 DESKTOP INTEGRATION CLOSURE: one verified candidate and one playable ZIP (`freebuff/desktop-integration-candidate`)
+
+Frozen #223 (`b01b24f7`) plus accepted measurement-only #225 (`37c3186b`, code `5d00ff17`) now sit on one isolated
+candidate. The application tree is byte-identical to `5d00ff17`; only two stale QA instruments changed. `SAVE_VER`
+stays 11, and the rebuilt ZIP is byte-identical to the frozen one: 588 files, 14,603,972 bytes,
+`sha256 7c35d3d681abbc8231b08fa25b4edd2a0a3fb743fe2967d6163fe9cfa0ba7e52`. Package acceptance passed 10/10,
+including OS extraction and offline Edge/Chromium restart with 1,449,937 saved characters identical.
+
+**Gates on the candidate.** Full suite 1480/1480, 0 fail, 0 skipped; six mandatory careers `accepted:true` (CA
+4/4/4, OH 1/1/1); desktop acceptance 252/252 across 1280, 1440, 1920 and 2560; keyboard/dialog accessibility 10/10;
+interface-design 75 checks with no page errors; `audit-m16` 0 defects and 0 overflow; long-career 9/9; 120-quarter
+browser profile with 14.6 ms worst render, 27 ms save, 33-57 ms cold load and 0 long tasks; 120-quarter strategist
+reload exact. The GUI sweep found eight low-severity typography/touch notes and no high or medium defect; they are
+listed, not hidden.
+
+**Instrument defects corrected, not waived.** `playtest-a11y.js` still expected the pre-gallery wizard, and
+`interface-design.js` measured only the scroll column's 16 px padding while ignoring the view's 118 px, producing a
+false command-bar clearance failure against a 71.5 px bar. Both instruments were fixed and rerun; no CSS or game
+logic was changed to obtain a pass. Evidence: `docs/desktop-integration-225/`. Superseded queue entries (#207,
+#217, #219, #220, #221) are retired with pointers; #223, #225 and the candidate retain the evidence chain.
+
+## Dec 13 POLITICAL INTELLIGENCE #221: measurement accepted, gameplay held back (`freebuff/political-intelligence-223`)
+
+#221's minority-party candidate (`creditCost`, `agendaBar` in `src/congress.js`) was reviewed against frozen #223 at
+`b01b24f7`. Its two measurement commits are integrated here: the political-intelligence baseline note and
+`tools/qa/political/benchmark.js`. The gameplay delta is **not** integrated.
+
+**Blocker.** On #223 plus all three #221 commits, the six mandatory careers fail. CA seed 12 modes 0-2 still reach the
+legislative slice with four agreements each; OH seed 8 modes 0-2 are all `political-defeat`, stalled in the Education
+Committee for two years. The hardened gate correctly returns `accepted: false`; no acceptance rule was relaxed. The
+political-intelligence strategist career on OH D seed 8 enacts one law against a required two (seven as R), and the
+failure is not caused by the review's cache fix (it enacts zero with the fix).
+
+**Additional defects found.** `creditCost` caches popularity by `bill.id + chamber`; every hypothetical bill in
+`intel.SCAN()` and the drafting desk has `id: -1`, so they share one `-1SH` slot, and the module cache survives
+`newGame` because the quarter restarts. A smaller NPC reproduction shows the federal majority rate 26.1% to 18.2%
+while the state majority is unchanged (24.7% to 25.5%), consistent with a real federal-specific restriction from the
+0.125 majority agenda bar. The PR's two D-to-R fixture changes are disclosed; a third D case fails undisclosed.
+
+**Review evidence.** `docs/political-intelligence-223/` (career gate output, focused tests, cache probe, NPC before/after
+JSON, exact revisions). No `src/`, `assets/` or `index.html` change; `SAVE_VER` stays 11, so saves, graphics and the
+six-career contract are unchanged. A revised #221 needs the cache fix, the missing test, and a defensible federal
+majority bar.
+
 ## Dec 13 DESKTOP CONSOLIDATION: verified political acceptance and native packaging on #216 (`freebuff/desktop-consolidation-220`)
 
 #219 and #220 each built on accepted #216, but no revision had ever run both. This branch is that revision: the
