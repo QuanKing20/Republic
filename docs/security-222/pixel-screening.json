@@ -1,0 +1,380 @@
+{
+  "mode": "pixel-screening-not-semantic-certification",
+  "threshold": 0.78,
+  "normalizedSize": [
+    256,
+    144
+  ],
+  "negative": [
+    {
+      "kind": "people",
+      "seed": 17,
+      "flatNeighborFraction": 0.850398,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "people",
+      "seed": 3,
+      "flatNeighborFraction": 0.848639,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "people",
+      "seed": 42,
+      "flatNeighborFraction": 0.849525,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "office",
+      "seed": 17,
+      "flatNeighborFraction": 0.850316,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "office",
+      "seed": 3,
+      "flatNeighborFraction": 0.851666,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "office",
+      "seed": 42,
+      "flatNeighborFraction": 0.85584,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "ceremony",
+      "seed": 17,
+      "flatNeighborFraction": 0.924913,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "ceremony",
+      "seed": 3,
+      "flatNeighborFraction": 0.925349,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "ceremony",
+      "seed": 42,
+      "flatNeighborFraction": 0.924954,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "chamber",
+      "seed": 17,
+      "flatNeighborFraction": 0.892319,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "chamber",
+      "seed": 3,
+      "flatNeighborFraction": 0.892279,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "chamber",
+      "seed": 42,
+      "flatNeighborFraction": 0.892238,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "press",
+      "seed": 17,
+      "flatNeighborFraction": 0.888692,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "press",
+      "seed": 3,
+      "flatNeighborFraction": 0.888692,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "press",
+      "seed": 42,
+      "flatNeighborFraction": 0.888692,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "court",
+      "seed": 17,
+      "flatNeighborFraction": 0.898934,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "court",
+      "seed": 3,
+      "flatNeighborFraction": 0.898702,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "court",
+      "seed": 42,
+      "flatNeighborFraction": 0.897638,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "hq",
+      "seed": 17,
+      "flatNeighborFraction": 0.87755,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "hq",
+      "seed": 3,
+      "flatNeighborFraction": 0.87755,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "hq",
+      "seed": 42,
+      "flatNeighborFraction": 0.87755,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "career",
+      "seed": 17,
+      "flatNeighborFraction": 0.945341,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "career",
+      "seed": 3,
+      "flatNeighborFraction": 0.945614,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "career",
+      "seed": 42,
+      "flatNeighborFraction": 0.946419,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "draft",
+      "seed": 17,
+      "flatNeighborFraction": 0.940241,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "draft",
+      "seed": 3,
+      "flatNeighborFraction": 0.939627,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "draft",
+      "seed": 42,
+      "flatNeighborFraction": 0.936614,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "laws",
+      "seed": 17,
+      "flatNeighborFraction": 0.886114,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "laws",
+      "seed": 3,
+      "flatNeighborFraction": 0.889101,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "laws",
+      "seed": 42,
+      "flatNeighborFraction": 0.887165,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "crisis",
+      "seed": 17,
+      "flatNeighborFraction": 0.890819,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "crisis",
+      "seed": 3,
+      "flatNeighborFraction": 0.890819,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "crisis",
+      "seed": 42,
+      "flatNeighborFraction": 0.890819,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "justice",
+      "seed": 17,
+      "flatNeighborFraction": 0.963138,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "justice",
+      "seed": 3,
+      "flatNeighborFraction": 0.963738,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "justice",
+      "seed": 42,
+      "flatNeighborFraction": 0.96352,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "nation",
+      "seed": 17,
+      "flatNeighborFraction": 0.906175,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "nation",
+      "seed": 3,
+      "flatNeighborFraction": 0.902166,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "nation",
+      "seed": 42,
+      "flatNeighborFraction": 0.909352,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "econ",
+      "seed": 17,
+      "flatNeighborFraction": 0.874632,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "econ",
+      "seed": 3,
+      "flatNeighborFraction": 0.8795,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "econ",
+      "seed": 42,
+      "flatNeighborFraction": 0.882541,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "grid",
+      "seed": 17,
+      "flatNeighborFraction": 0.93034,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "grid",
+      "seed": 3,
+      "flatNeighborFraction": 0.930463,
+      "flatStyleFlag": true
+    },
+    {
+      "kind": "grid",
+      "seed": 42,
+      "flatNeighborFraction": 0.930627,
+      "flatStyleFlag": true
+    }
+  ],
+  "painted": [
+    {
+      "key": "citizen-office",
+      "variant": "original",
+      "sha256": "fb29c28bc865febe8e97ef931987e56c3dd17bc4de06adf851532b2677f56a22",
+      "flatNeighborFraction": 0.534803,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "citizen-office",
+      "variant": "darkened",
+      "sha256": "fb29c28bc865febe8e97ef931987e56c3dd17bc4de06adf851532b2677f56a22",
+      "flatNeighborFraction": 0.673494,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "citizen-office",
+      "variant": "slightly-blurred",
+      "sha256": "fb29c28bc865febe8e97ef931987e56c3dd17bc4de06adf851532b2677f56a22",
+      "flatNeighborFraction": 0.582888,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "legislative-office",
+      "variant": "original",
+      "sha256": "a6ff111d0cf96d739d0fa78ccbdd1d698c7a1e221ba128d5f979be422e092a16",
+      "flatNeighborFraction": 0.535253,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "legislative-office",
+      "variant": "darkened",
+      "sha256": "a6ff111d0cf96d739d0fa78ccbdd1d698c7a1e221ba128d5f979be422e092a16",
+      "flatNeighborFraction": 0.671913,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "legislative-office",
+      "variant": "slightly-blurred",
+      "sha256": "a6ff111d0cf96d739d0fa78ccbdd1d698c7a1e221ba128d5f979be422e092a16",
+      "flatNeighborFraction": 0.59017,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "governor-office",
+      "variant": "original",
+      "sha256": "273d034b49ae81b168f5922d81d843472631a18a2347e05224b82b91b49fafdd",
+      "flatNeighborFraction": 0.489431,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "governor-office",
+      "variant": "darkened",
+      "sha256": "273d034b49ae81b168f5922d81d843472631a18a2347e05224b82b91b49fafdd",
+      "flatNeighborFraction": 0.64176,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "governor-office",
+      "variant": "slightly-blurred",
+      "sha256": "273d034b49ae81b168f5922d81d843472631a18a2347e05224b82b91b49fafdd",
+      "flatNeighborFraction": 0.55234,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "president-office",
+      "variant": "original",
+      "sha256": "1a774f1f19a32ef77e11d65e6ef7c35687c65e996e63986bce23f414300d3335",
+      "flatNeighborFraction": 0.351066,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "president-office",
+      "variant": "darkened",
+      "sha256": "1a774f1f19a32ef77e11d65e6ef7c35687c65e996e63986bce23f414300d3335",
+      "flatNeighborFraction": 0.50615,
+      "flatStyleFlag": false
+    },
+    {
+      "key": "president-office",
+      "variant": "slightly-blurred",
+      "sha256": "1a774f1f19a32ef77e11d65e6ef7c35687c65e996e63986bce23f414300d3335",
+      "flatNeighborFraction": 0.417153,
+      "flatStyleFlag": false
+    }
+  ],
+  "status": "pixel-screening-pass",
+  "limitations": [
+    "Threshold is provisional and specific to Republic decorative environments.",
+    "Smooth but suitable artwork can be flagged; noise can fool a flatness metric.",
+    "Original artwork and legacy seed 17 informed the threshold. Seeds 3 and 42 are additional variants, not independent art styles.",
+    "Passing this screen does not certify the semantic style or visual quality."
+  ],
+  "summary": {
+    "legacyFlagged": 45,
+    "legacyTotal": 45,
+    "paintedFlagged": 0,
+    "paintedTotal": 12,
+    "originalsPresent": 4
+  }
+}

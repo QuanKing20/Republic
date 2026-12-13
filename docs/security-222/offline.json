@@ -1,0 +1,1090 @@
+{
+  "PyPI": {
+    "archive": "dbb5d8cad9bf892a8b790ed74e616af16b0b8eabd95b6fa21646a0995905eeb2",
+    "counts": {
+      "integrated-qa-.venv-gpu": 36,
+      "preview-direct": 6,
+      "primary-project-.venv": 56,
+      "proposed-windows": 55,
+      "running-comfy-python": 88,
+      "system-python": 1
+    },
+    "findings": {
+      "integrated-qa-.venv-gpu": [
+        {
+          "advisory": "GHSA-29pf-2h5f-8g72",
+          "aliases": [
+            "CVE-2026-4372",
+            "PYSEC-2026-2289"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "GHSA-4j2p-28q2-5m79",
+          "aliases": [
+            "CVE-2026-69112",
+            "PYSEC-2026-3804"
+          ],
+          "match": "listed",
+          "package": "accelerate",
+          "version": "1.7.0"
+        },
+        {
+          "advisory": "GHSA-4w7r-h757-3r74",
+          "aliases": [
+            "CVE-2025-6921",
+            "PYSEC-2026-1980"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "GHSA-59p9-h35m-wg4g",
+          "aliases": [
+            "CVE-2025-6638",
+            "PYSEC-2026-1981"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "GHSA-63cw-57p8-fm3p",
+          "aliases": [
+            "BIT-pytorch-2026-24747",
+            "CVE-2026-24747",
+            "PYSEC-2026-1856",
+            "PYSEC-2026-2286"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "GHSA-69w3-r845-3855",
+          "aliases": [
+            "CVE-2026-1839",
+            "PYSEC-2026-2288"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "GHSA-7wx4-6vff-v64p",
+          "aliases": [
+            "CVE-2026-45804",
+            "PYSEC-2026-2446"
+          ],
+          "match": "listed",
+          "package": "diffusers",
+          "version": "0.33.1"
+        },
+        {
+          "advisory": "GHSA-887c-mr87-cxwp",
+          "aliases": [
+            "BIT-pytorch-2025-3730",
+            "CVE-2025-3730",
+            "PYSEC-2026-1970"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "GHSA-9356-575x-2w9m",
+          "aliases": [
+            "CVE-2025-5197",
+            "PYSEC-2026-1983"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "GHSA-98h9-4798-4q5v",
+          "aliases": [
+            "CVE-2026-44513",
+            "PYSEC-2026-40"
+          ],
+          "match": "listed",
+          "package": "diffusers",
+          "version": "0.33.1"
+        },
+        {
+          "advisory": "GHSA-fgcw-684q-jj6r",
+          "aliases": [
+            "CVE-2026-5241",
+            "PYSEC-2026-2290"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "GHSA-qfhq-4f3w-5fph",
+          "aliases": [
+            "BIT-pytorch-2025-3001",
+            "CVE-2025-3001",
+            "PYSEC-2025-195"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "GHSA-rcv9-qm8p-9p6j",
+          "aliases": [
+            "CVE-2025-6051",
+            "PYSEC-2026-1988"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "GHSA-rrmf-rvhw-rf47",
+          "aliases": [
+            "BIT-pytorch-2025-3000",
+            "CVE-2025-3000",
+            "PYSEC-2025-194"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "GHSA-vgrw-7cvw-pwgx",
+          "aliases": [
+            "BIT-pytorch-2025-2999",
+            "CVE-2025-2999",
+            "PYSEC-2025-193"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "GHSA-x9r9-c232-4q39",
+          "aliases": [
+            "CVE-2026-80047",
+            "PYSEC-2026-4174"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "GHSA-xrqw-3rrv-vx5w",
+          "aliases": [
+            "CVE-2026-9856",
+            "PYSEC-2026-3929"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2025-203",
+          "aliases": [
+            "BIT-pytorch-2025-55551",
+            "CVE-2025-55551"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "PYSEC-2025-204",
+          "aliases": [
+            "BIT-pytorch-2025-55552",
+            "CVE-2025-55552"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "PYSEC-2025-206",
+          "aliases": [
+            "BIT-pytorch-2025-55554",
+            "CVE-2025-55554"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "PYSEC-2025-210",
+          "aliases": [
+            "BIT-pytorch-2025-63396",
+            "CVE-2025-63396"
+          ],
+          "match": "review",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "PYSEC-2025-211",
+          "aliases": [
+            "CVE-2025-14920"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2025-212",
+          "aliases": [
+            "CVE-2025-14921"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2025-213",
+          "aliases": [
+            "CVE-2025-14924"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2025-214",
+          "aliases": [
+            "CVE-2025-14926"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2025-215",
+          "aliases": [
+            "CVE-2025-14927"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2025-216",
+          "aliases": [
+            "CVE-2025-14928"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2025-217",
+          "aliases": [
+            "CVE-2025-14929"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2025-218",
+          "aliases": [
+            "CVE-2025-14930"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2026-139",
+          "aliases": [
+            "BIT-pytorch-2026-4538",
+            "CVE-2026-4538"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "PYSEC-2026-1970",
+          "aliases": [
+            "BIT-pytorch-2025-3730",
+            "CVE-2025-3730",
+            "GHSA-887c-mr87-cxwp"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "PYSEC-2026-1980",
+          "aliases": [
+            "CVE-2025-6921",
+            "GHSA-4w7r-h757-3r74"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2026-1981",
+          "aliases": [
+            "CVE-2025-6638",
+            "GHSA-59p9-h35m-wg4g"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2026-1983",
+          "aliases": [
+            "CVE-2025-5197",
+            "GHSA-9356-575x-2w9m"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2026-1988",
+          "aliases": [
+            "CVE-2025-6051",
+            "GHSA-rcv9-qm8p-9p6j"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2026-2286",
+          "aliases": [
+            "BIT-pytorch-2026-24747",
+            "CVE-2026-24747",
+            "GHSA-63cw-57p8-fm3p",
+            "PYSEC-2026-1856"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.7.1+cu128"
+        },
+        {
+          "advisory": "PYSEC-2026-2288",
+          "aliases": [
+            "CVE-2026-1839",
+            "GHSA-69w3-r845-3855"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2026-2289",
+          "aliases": [
+            "CVE-2026-4372",
+            "GHSA-29pf-2h5f-8g72"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2026-2290",
+          "aliases": [
+            "CVE-2026-5241",
+            "GHSA-fgcw-684q-jj6r"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2026-2446",
+          "aliases": [
+            "CVE-2026-45804",
+            "GHSA-7wx4-6vff-v64p"
+          ],
+          "match": "listed",
+          "package": "diffusers",
+          "version": "0.33.1"
+        },
+        {
+          "advisory": "PYSEC-2026-3804",
+          "aliases": [
+            "CVE-2026-69112",
+            "GHSA-4j2p-28q2-5m79"
+          ],
+          "match": "listed",
+          "package": "accelerate",
+          "version": "1.7.0"
+        },
+        {
+          "advisory": "PYSEC-2026-3929",
+          "aliases": [
+            "CVE-2026-9856",
+            "GHSA-xrqw-3rrv-vx5w"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        },
+        {
+          "advisory": "PYSEC-2026-40",
+          "aliases": [
+            "CVE-2026-44513",
+            "GHSA-98h9-4798-4q5v"
+          ],
+          "match": "listed",
+          "package": "diffusers",
+          "version": "0.33.1"
+        },
+        {
+          "advisory": "PYSEC-2026-41",
+          "aliases": [
+            "CVE-2026-44827",
+            "GHSA-j7w6-vpvq-j3gm"
+          ],
+          "match": "listed",
+          "package": "diffusers",
+          "version": "0.33.1"
+        },
+        {
+          "advisory": "PYSEC-2026-4174",
+          "aliases": [
+            "CVE-2026-80047",
+            "GHSA-x9r9-c232-4q39"
+          ],
+          "match": "listed",
+          "package": "transformers",
+          "version": "4.52.4"
+        }
+      ],
+      "primary-project-.venv": [
+        {
+          "advisory": "GHSA-22wc-j8c9-7gxg",
+          "aliases": [
+            "CVE-2026-144395"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-386w-3w6q-9c53",
+          "aliases": [
+            "CVE-2026-144405"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-57mc-wxv7-332q",
+          "aliases": [
+            "CVE-2026-144339"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-5qxg-3g64-7g62",
+          "aliases": [
+            "CVE-2026-144338"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-5rjg-fvgr-3xxf",
+          "aliases": [
+            "BIT-setuptools-2025-47273",
+            "CVE-2025-47273",
+            "PYSEC-2025-49"
+          ],
+          "match": "listed",
+          "package": "setuptools",
+          "version": "78.1.0"
+        },
+        {
+          "advisory": "GHSA-69rv-9gxw-r2jh",
+          "aliases": [
+            "CVE-2026-144351"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-6hxh-7x44-pwfg",
+          "aliases": [
+            "CVE-2026-144389"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-6w8w-m5rc-xhvp",
+          "aliases": [
+            "CVE-2026-144403"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-7mx6-8qvh-pvc4",
+          "aliases": [
+            "CVE-2026-144382"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-8f2v-28m2-26xx",
+          "aliases": [
+            "CVE-2026-144388"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-8gxc-gmm5-cjc4",
+          "aliases": [
+            "CVE-2026-144383"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-c7vg-7rqj-fjhq",
+          "aliases": [
+            "CVE-2026-144340"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-cx2x-xp53-fq3w",
+          "aliases": [
+            "CVE-2026-144335"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-f37p-fqrx-f498",
+          "aliases": [
+            "CVE-2026-144392"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-f65c-c2qh-wf3m",
+          "aliases": [
+            "CVE-2026-144333"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-fff3-xpx8-wvvv",
+          "aliases": [
+            "CVE-2026-144394"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-fmp2-7mgr-gp5h",
+          "aliases": [
+            "CVE-2026-144334"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-gqj6-5294-r46r",
+          "aliases": [
+            "CVE-2026-144381"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-gvhc-qmqx-22pq",
+          "aliases": [
+            "CVE-2026-144350"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-h35f-9h28-mq5c",
+          "aliases": [
+            "BIT-setuptools-2026-59890",
+            "CVE-2026-59890",
+            "PYSEC-2026-3447"
+          ],
+          "match": "listed",
+          "package": "setuptools",
+          "version": "78.1.0"
+        },
+        {
+          "advisory": "GHSA-h4mc-mqxc-5vrm",
+          "aliases": [
+            "CVE-2026-144384"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-hjx8-83j4-9x3q",
+          "aliases": [
+            "CVE-2026-144353"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-j77v-qg7h-37qr",
+          "aliases": [
+            "CVE-2026-144387"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-jcf5-mpj4-xfg8",
+          "aliases": [
+            "CVE-2026-144349"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-jcqr-c9r9-vgjh",
+          "aliases": [
+            "CVE-2026-144342"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-jw9g-h6rh-jp8v",
+          "aliases": [
+            "CVE-2026-144393"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-q5j8-xrw5-8mhf",
+          "aliases": [
+            "CVE-2026-144391"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-qg3h-xpfc-449f",
+          "aliases": [
+            "CVE-2026-144336"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-qhq2-c99f-cqjv",
+          "aliases": [
+            "CVE-2026-144404"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-rrmf-rvhw-rf47",
+          "aliases": [
+            "BIT-pytorch-2025-3000",
+            "CVE-2025-3000",
+            "PYSEC-2025-194"
+          ],
+          "match": "listed",
+          "package": "torch",
+          "version": "2.11.0+cu128"
+        },
+        {
+          "advisory": "GHSA-v72p-9mx4-gh3c",
+          "aliases": [
+            "CVE-2026-144352"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-vggp-mrgc-7g8j",
+          "aliases": [
+            "CVE-2026-144385"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-x3f4-g3q6-f985",
+          "aliases": [
+            "CVE-2026-144386"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-xmj3-9gf7-h52w",
+          "aliases": [],
+          "match": "listed",
+          "package": "setuptools",
+          "version": "78.1.0"
+        },
+        {
+          "advisory": "PYSEC-2025-49",
+          "aliases": [
+            "BIT-setuptools-2025-47273",
+            "CVE-2025-47273",
+            "GHSA-5rjg-fvgr-3xxf"
+          ],
+          "match": "listed",
+          "package": "setuptools",
+          "version": "78.1.0"
+        },
+        {
+          "advisory": "PYSEC-2026-3447",
+          "aliases": [
+            "BIT-setuptools-2026-59890",
+            "CVE-2026-59890",
+            "GHSA-h35f-9h28-mq5c"
+          ],
+          "match": "listed",
+          "package": "setuptools",
+          "version": "78.1.0"
+        }
+      ],
+      "running-comfy-python": [
+        {
+          "advisory": "GHSA-22wc-j8c9-7gxg",
+          "aliases": [
+            "CVE-2026-144395"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-386w-3w6q-9c53",
+          "aliases": [
+            "CVE-2026-144405"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-57mc-wxv7-332q",
+          "aliases": [
+            "CVE-2026-144339"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-5qxg-3g64-7g62",
+          "aliases": [
+            "CVE-2026-144338"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-69rv-9gxw-r2jh",
+          "aliases": [
+            "CVE-2026-144351"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-6hxh-7x44-pwfg",
+          "aliases": [
+            "CVE-2026-144389"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-6w8w-m5rc-xhvp",
+          "aliases": [
+            "CVE-2026-144403"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-7mx6-8qvh-pvc4",
+          "aliases": [
+            "CVE-2026-144382"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-8f2v-28m2-26xx",
+          "aliases": [
+            "CVE-2026-144388"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-8gxc-gmm5-cjc4",
+          "aliases": [
+            "CVE-2026-144383"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-c7vg-7rqj-fjhq",
+          "aliases": [
+            "CVE-2026-144340"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-cx2x-xp53-fq3w",
+          "aliases": [
+            "CVE-2026-144335"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-f37p-fqrx-f498",
+          "aliases": [
+            "CVE-2026-144392"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-f65c-c2qh-wf3m",
+          "aliases": [
+            "CVE-2026-144333"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-fff3-xpx8-wvvv",
+          "aliases": [
+            "CVE-2026-144394"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-fmp2-7mgr-gp5h",
+          "aliases": [
+            "CVE-2026-144334"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-gqj6-5294-r46r",
+          "aliases": [
+            "CVE-2026-144381"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-gvhc-qmqx-22pq",
+          "aliases": [
+            "CVE-2026-144350"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-h4mc-mqxc-5vrm",
+          "aliases": [
+            "CVE-2026-144384"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-hjx8-83j4-9x3q",
+          "aliases": [
+            "CVE-2026-144353"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-j77v-qg7h-37qr",
+          "aliases": [
+            "CVE-2026-144387"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-jcf5-mpj4-xfg8",
+          "aliases": [
+            "CVE-2026-144349"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-jcqr-c9r9-vgjh",
+          "aliases": [
+            "CVE-2026-144342"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-jw9g-h6rh-jp8v",
+          "aliases": [
+            "CVE-2026-144393"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-q5j8-xrw5-8mhf",
+          "aliases": [
+            "CVE-2026-144391"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-qg3h-xpfc-449f",
+          "aliases": [
+            "CVE-2026-144336"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-qhq2-c99f-cqjv",
+          "aliases": [
+            "CVE-2026-144404"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-v72p-9mx4-gh3c",
+          "aliases": [
+            "CVE-2026-144352"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-vggp-mrgc-7g8j",
+          "aliases": [
+            "CVE-2026-144385"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        },
+        {
+          "advisory": "GHSA-x3f4-g3q6-f985",
+          "aliases": [
+            "CVE-2026-144386"
+          ],
+          "match": "listed",
+          "package": "filelock",
+          "version": "4.2.4"
+        }
+      ]
+    }
+  },
+  "npm": {
+    "archive": "ada2ea57544d40664f9b6ea55d7e5ab7114d0d1c65110b9f3655e6d273e63ff6",
+    "counts": {
+      "artwork-worktree": 0,
+      "audit-worktree": 0,
+      "freebuff-worktree": 0,
+      "graphics-dependencies": 5,
+      "integrated-qa": 0,
+      "local-agent-worktree": 0,
+      "primary-project": 2,
+      "republic-home": 0,
+      "vision-worktree": 0
+    },
+    "findings": {}
+  },
+  "observedAt": "2026-12-06T14:19:52.621Z"
+}
