@@ -225,3 +225,138 @@ test("an overlay can only reach the two workspaces it names", () => {
     assert.doesNotMatch(css, /@import|url\(/, f + " pulls in another resource");
   }
 });
+
+// ---- the reliability bench --------------------------------------------------------------------------------------
+// The bench says the change of instrument improved four measurable things. These guards keep it a bench: every case
+// carries a truth that came from how it was built, every call kept the permutation it was shown in, and the published
+// numbers are the ones the calls add up to. A score in a report is not evidence; the calls are.
+test("every bench case has a truth that comes from how it was built, not from taste", () => {
+  const file = path.join(ROOT, "QA/screenshots/courts-visual/bench/bench.json");
+  assert.ok(fs.existsSync(file), "the bench is missing: run courts-bench.js");
+  const b = read(file);
+  assert.equal(b.schema, "republic.courts.bench/1");
+  assert.equal(b.record.sha256, sha(fs.readFileSync(RECORD)), "the bench is about another record");
+  assert.ok(b.suite.cases.length >= 6, "a bench of " + b.suite.cases.length + " cases cannot measure a rate");
+  const kinds = new Set(b.suite.cases.map(c => c.kind));
+  assert.ok(kinds.has("control") && kinds.has("degrade"), "a bench needs a position control and a damaged side");
+  for (const c of b.suite.cases) {
+    if (c.kind === "control") {
+      assert.equal(c.truth, "tie", c.id + " is a control, so its truth is a tie");
+      // the same capture twice must be the same bytes twice: otherwise it is not a position probe
+      if (c.widths[0] === c.widths[1]) assert.equal(c.sides.a.sha256, c.sides.b.sha256, c.id + " calls two pictures the same picture");
+      else assert.notEqual(c.sides.a.sha256, c.sides.b.sha256, c.id + " compares a width with itself");
+    } else {
+      assert.equal(c.kind, "degrade");
+      assert.equal(c.truth, "clean");
+      assert.ok(["squash", "wash", "grey", "blur"].includes(c.op), c.id + " has no named damage");
+      assert.notEqual(c.sides.a.sha256, c.sides.b.sha256, c.id + " damages nothing");
+    }
+    for (const side of [c.sides.a, c.sides.b]) {
+      assert.ok(fs.existsSync(path.join(ROOT, side.file)), side.file + " is missing");
+      assert.equal(sha(fs.readFileSync(path.join(ROOT, side.file))), side.sha256, side.file + " changed since it was made");
+      assert.equal(sha(fs.readFileSync(path.join(ROOT, side.pngFile))), side.pngSha256, side.pngFile + " changed since it was made");
+    }
+  }
+});
+
+test("the improved read asks a randomised order, both regions, and every call is kept", () => {
+  const b = read(path.join(ROOT, "QA/screenshots/courts-visual/bench/bench.json"));
+  const after = b.metrics.after;
+  assert.ok(after.calls > 0, "the improved instrument was never run");
+  // a permutation is a property of the call, drawn from a seed; the two orders must both occur, or it is not random
+  const orders = new Set();
+  for (const c of b.suite.cases) for (const model of b.models) for (const region of ["upper", "lower"]) {
+    const mine = b.decisions.after.find(d => d.case === c.id).perModel[model].regions[region];
+    assert.equal(mine.votes.length, b.suite.permutations, c.id + " · " + region + " was not asked " + b.suite.permutations + " times");
+  }
+  const calls = JSON.parse(fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/bench/calls.json"), "utf8")).calls;
+  for (const call of calls.filter(c => c.arm === "after" && c.kind === "pair")) {
+    assert.equal(call.order.length, 2);
+    assert.notEqual(call.order[0], call.order[1], "a pair showed one side twice");
+    orders.add(call.order.join(""));
+    assert.ok(["upper", "lower"].includes(call.region), "a call has no region");
+    if (call.answer.ok) assert.ok(["a", "b", null].includes(call.winnerSide));
+    else assert.ok(call.raw && call.raw.length, "an abstention keeps what the model said");
+  }
+  assert.deepEqual([...orders].sort(), ["ab", "ba"], "the improved read did not show both orders");
+  // the before arm is the generation-one instrument: one call per pair, whole capture, no region
+  for (const call of calls.filter(c => c.arm === "before" && c.kind === "pair")) {
+    assert.equal(call.region, undefined);
+    assert.equal(call.perm, undefined);
+  }
+  assert.equal(calls.filter(c => c.arm === "before" && c.kind === "pair").length, b.suite.cases.length * b.models.length);
+  // a case is decided only when both models agree, and each model only when its two regions agree
+  for (const d of b.decisions.after) {
+    const per = b.models.map(m => d.perModel[m].verdict);
+    if (d.verdict) { assert.ok(per.every(v => v === d.verdict), d.case + " decides against a model"); }
+    else assert.ok(!per.every(v => v && v === per[0]), d.case + " withheld a verdict the models gave");
+  }
+});
+
+test("the bench's own numbers add up, and it claims nothing about the owner it does not have", () => {
+  const b = read(path.join(ROOT, "QA/screenshots/courts-visual/bench/bench.json"));
+  const calls = JSON.parse(fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/bench/calls.json"), "utf8")).calls;
+  for (const arm of ["before", "after"]) {
+    const m = b.metrics[arm], pair = calls.filter(c => c.arm === arm && c.kind === "pair");
+    assert.equal(m.calls, pair.length, arm + " counts calls it did not make");
+    assert.equal(m.answered, pair.filter(c => c.answer.ok).length);
+    assert.equal(m.abstained, pair.filter(c => !c.answer.ok).length);
+    assert.equal(m.outcomes.controls.n + m.outcomes.degrade.n, b.suite.cases.length);
+    // second-side rate is a count of named winners, never of calls
+    const named = pair.filter(c => c.answer.ok && c.answer.winner !== "tie");
+    assert.equal(m.secondSide.named, named.length);
+    assert.equal(m.secondSide.second, named.filter(c => c.answer.winner === "B").length);
+    // the five-point scale is asked of the damaged cases' two sides, and sensitivity can only be claimed from that
+    const abs = calls.filter(c => c.arm === arm && c.kind === "abs");
+    assert.equal(abs.length, 2 * b.suite.cases.filter(c => c.kind === "degrade").length * b.models.length);
+    for (const s of Object.values(m.absolute.perModel).flatMap(p => p.sensitivity))
+      assert.equal(s.gap, s.clean - s.damaged, "a gap is not the difference of its two scores");
+  }
+  // the third instrument is a measurement, so its verdict cannot be produced by a model count
+  for (const c of b.suite.cases) assert.ok(typeof c.health.a === "number" && typeof c.health.b === "number", c.id + " has no fixed measurement");
+  assert.equal(b.owner.available, b.owner.comparisons > 0, "owner evidence is claimed without owner comparisons");
+  if (!b.owner.available) assert.match(b.owner.note, /no owner comparisons/i, "an empty owner set must say so");
+  assert.equal(b.metrics.agreement.perCase.length, b.suite.cases.length);
+  assert.ok(b.suite.permutations >= 2, "one permutation cannot show a position effect");
+});
+
+test("the gallery publishes the bench it was built from, and the page can be reached again", () => {
+  const g = read(GALLERY), b = read(path.join(ROOT, "QA/screenshots/courts-visual/bench/bench.json"));
+  assert.ok(g.bench, "the gallery does not carry the bench");
+  assert.equal(g.bench.page, "QA/screenshots/courts-visual/gallery/bench.html");
+  assert.equal(sha(fs.readFileSync(path.join(ROOT, g.bench.page))), g.bench.pageSha, "the bench page changed after the gallery was built");
+  assert.equal(g.bench.before.secondSide.named, b.metrics.before.secondSide.named, "the sheet and the report disagree");
+  assert.equal(g.bench.after.outcomes.degrade.correct, b.metrics.after.outcomes.degrade.correct);
+  const page = fs.readFileSync(path.join(ROOT, g.bench.page), "utf8");
+  for (const c of b.suite.cases) assert.ok(page.includes(c.id), "the bench page omits " + c.id);
+  for (const c of b.suite.cases) assert.ok(page.includes(c.sides.a.file.split("/").pop()), "the bench page omits the " + c.id + " images");
+  // the studio is still blind: the bench names directions, its page is not the page the owner answers on
+  const studio = fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/gallery/index.html"), "utf8");
+  for (const v of record().variants) assert.ok(!studio.includes(v), "the studio page names " + v);
+  // and the serving tool that keeps it reachable is in the repository, with the gallery as its default
+  const serve = path.join(ROOT, "tools/qa/art-director/serve.js");
+  assert.ok(fs.existsSync(serve), "no way to serve the gallery was committed");
+  const { TYPES } = require(serve);
+  assert.equal(TYPES[".html"], "text/html; charset=utf-8");
+  assert.match(fs.readFileSync(serve, "utf8"), /127\.0\.0\.1/, "the server does not bind to the loopback address");
+});
+
+// A page that is served is not the same as a page whose pictures are there: the contact sheet once linked every capture
+// one folder too high, and every image was a 404 behind a 200. So each reference is resolved from the page that makes it.
+test("every picture a gallery page links to is where the page says it is", () => {
+  const dir = path.join(ROOT, "QA/screenshots/courts-visual/gallery");
+  for (const name of ["index.html", "compare.html", "bench.html"]) {
+    const file = path.join(dir, name);
+    assert.ok(fs.existsSync(file), name + " is missing");
+    const html = fs.readFileSync(file, "utf8");
+    const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1]).filter(u => !/^(https?:|#|data:)/.test(u));
+    // the studio builds its two images in script from `assets/`, so only the server-rendered pages must carry refs
+    if (name !== "index.html") assert.ok(refs.length > 0, name + " links to no picture");
+    for (const ref of new Set(refs)) {
+      const target = path.resolve(path.dirname(file), ref);
+      assert.ok(fs.existsSync(target), name + " links " + ref + ", which is not on disk");
+      // and it must be reachable through the folder the server is told to serve
+      assert.ok(target.startsWith(path.join(ROOT, "QA/screenshots/courts-visual") + path.sep), name + " links " + ref + " from outside the served folder");
+    }
+  }
+});
