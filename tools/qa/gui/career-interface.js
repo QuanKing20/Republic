@@ -36,9 +36,10 @@ const PRI = [
   "pos",
 ];
 const { judge, accept, scenarios } = require("./career-gate");
-async function career(browser, scenario) {
+async function career(browser, scenario, probe = null) {
+  const adaptive = probe?.policy;
   const { state, seed, mode } = scenario;
-  const out = path.join(output, state + "-" + seed + "-M" + mode);
+  const out = path.join(probe?.dir || output, state + "-" + seed + "-M" + mode);
   // Keep stale captures from supplying evidence on a later failed run.
   fs.rmSync(out, { recursive: true, force: true });
   const report = {
@@ -66,7 +67,7 @@ async function career(browser, scenario) {
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
   });
-  await context.tracing.start({
+  if (!probe) await context.tracing.start({
     screenshots: true,
     snapshots: true,
     sources: false,
@@ -75,7 +76,12 @@ async function career(browser, scenario) {
   page.setDefaultTimeout(5000);
   page.on("pageerror", (e) => report.errors.push(e.message));
   const read = () =>
-    page.evaluate(() => ({
+    page.evaluate((observe) => ({
+      ...(observe ? {
+        losses: G.me.lost || 0,
+        primaryLoss: G.camp?.out === "primary",
+        race: G.camp?.id ?? null,
+      } : {}),
       q: G.n.q,
       office: G.off,
       officeName: OFFN(),
@@ -94,7 +100,7 @@ async function career(browser, scenario) {
         .filter((b) => b.sp.id === 0 && !b.req)
         .map((b) => ({ id: b.id, title: b.t, status: b.st, ch: b.ch })),
       deals: G.dl.length,
-    }));
+    }), !!probe);
   async function click(loc, label, optional = false) {
     const el = loc.first();
     if (
@@ -143,6 +149,7 @@ async function career(browser, scenario) {
     );
   }
   async function shot(name) {
+    if (probe) return;
     await page.screenshot({
       animations: "disabled",
       path: path.join(out, name + ".png"),
@@ -190,7 +197,7 @@ async function career(browser, scenario) {
     save();
   }
   try {
-    await page.goto(url);
+    await page.goto(probe?.url || url);
     await page.evaluate(({ state, seed }) => {
       newGame({
         st: state,
@@ -248,13 +255,15 @@ async function career(browser, scenario) {
           report.milestones.filed = await read();
           await shot("02-candidate");
         }
-        for (const h of [
+        const choices = adaptive ? adaptive.campaign(await read(), report.quarters) : [
           "fund()",
           "adBuy('rec',0)",
           "fieldBuy(0)",
           "outreach()",
           "prepDebate()",
-        ]) {
+        ];
+        if (probe) (report.plans ??= []).push({q: (await read()).q, choices});
+        for (const h of choices) {
           const before = await read();
           if (
             (h === "fund()" || h === "outreach()" || h === "prepDebate()") &&
@@ -534,9 +543,18 @@ async function career(browser, scenario) {
               .locator("input:not(:checked)");
             if (await advocate.count()) await click(advocate, "invite witness");
           }
+          let limit = 2;
+          if (adaptive) {
+            const count = await page.evaluate(id => {
+              const bill = G.bills.find(x => x.id === id);
+              return whipN(bill, bill.ch);
+            }, id);
+            limit = adaptive.swings(count);
+            session.swingLimit = limit;
+          }
           for (const mid of contacts
             .filter((n) => n !== key && !b.commitments.includes(n))
-            .slice(0, 2)) {
+            .slice(0, limit)) {
             if (
               b.signature ||
               (await read()).slots < 1 ||
@@ -609,7 +627,7 @@ async function career(browser, scenario) {
     report.ms = Date.now() - start;
     report.status = judge(report);
     save();
-    await context.tracing.stop(
+    if (!probe) await context.tracing.stop(
       report.status === "legislative-slice-reached"
         ? {}
         : { path: path.join(out, "failure-trace.zip") },
@@ -662,7 +680,8 @@ async function run() {
   console.log(JSON.stringify(summary));
   if (!summary.accepted) process.exitCode = 1;
 }
-run().catch((e) => {
+module.exports = { career };
+if (require.main === module) run().catch((e) => {
   console.error(e);
   process.exitCode = 1;
 });
