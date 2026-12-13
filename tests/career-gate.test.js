@@ -1,7 +1,7 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { judge, accept, scenarios } = require("../tools/qa/gui/career-gate");
+const { judge, accept, scenarios } = require("../tools/qa/gui/career-contract");
 function valid(scenario = scenarios[0]) {
   const { state, mode } = scenario;
   const majority = state === "CA" ? "D" : "R";
