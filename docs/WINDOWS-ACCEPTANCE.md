@@ -6,7 +6,7 @@ Tool: `tools/qa/package-acceptance.js` (pure Node; also runs on Linux and macOS)
 ## What the hosted `windows` job does and does not cover
 
 The existing job (`.github/workflows/windows-compatibility.yml`) parses the PowerShell scripts and runs the QA launcher `qa-lab.ps1 -Task quick`. It **never builds or opens the packaged game**.
-On Windows `tools/package.js` builds the ZIP with `tar.exe`. Use `--build` to exercise that Windows-specific path or `--zip=PATH` to verify an existing archive.
+Node 22+ writes ZIP directly on every platform. Use `--build` to exercise the writer or `--zip=PATH` to verify an existing archive.
 
 ## A. The owner's check (about 10 minutes, once per release candidate)
 
@@ -21,7 +21,7 @@ On Windows `tools/package.js` builds the ZIP with `tar.exe`. Use `--build` to ex
 
 | Step | Catches |
 |---|---|
-| build with `tools/package.js` (`--build`) | the `tar.exe` path failing or producing an empty or odd zip |
+| build with `tools/package.js` (`--build`) | the ZIP writer failing or producing an empty or odd zip |
 | read the zip in Node | a damaged archive; records `sha256` of the zip |
 | structure | backslashes or absolute or `..` names (Explorer and macOS extract them wrongly), more than one top folder, tests, tools, QA material, secrets or experimental portraits inside the package, any file `index.html` loads that the zip does not hold |
 | extract with Node, CRC-checking every file, into a folder whose name has a space and an umlaut | a CRC error; code that breaks on `C:\Users\Jose Muñoz\Downloads`-style paths |

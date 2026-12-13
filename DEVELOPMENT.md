@@ -1,3 +1,34 @@
+## Dec 13 DESKTOP CONSOLIDATION: verified political acceptance and native packaging on #216 (`freebuff/desktop-consolidation-220`)
+
+#219 and #220 each built on accepted #216, but no revision had ever run both. This branch is that revision: the
+political acceptance hardening verified through #217/#219, plus #220's distribution work at `c6e6ae5d`. `src/`,
+`assets/` and `index.html` are byte-identical to `44290682`; `SAVE_VER` stays 11. The four commits keep their
+original authorship so each reviewer's part stays attributable.
+
+**Composition.** The two deltas touch disjoint files, so the stack applied without conflict and every carried file is
+byte-identical to its origin. `tools/qa/gui/career-contract.js` is still the #216 gate blob `49ee215f`. #219's one-line
+change to `tests/career-gate.test.js` re-points the legacy suite at the frozen contract rather than relaxing it; the
+hardened gate calls `contract.judge` and `contract.accept` on top of `measure()`, so both requirements stand.
+
+**Verified on the consolidation head (Windows, Node 26, Chromium 159, Edge 159).** Focused political suite 80/80;
+damaged-evidence controls 81/81 rejected byte-identical to the published set (35 false successes and 13 false defeats
+eliminated); six mandatory careers `accepted: true`, all `legislative-slice-reached` (CA 4/4/4 agreements, OH 1/1/1),
+and the hardened gate accepts those same six rows; #220's gates 7/7 including the new vacancy controls and the
+PATH-free ZIP test; full suite 1480/1480 with 0 failures and 0 skipped.
+
+**Distribution.** `tools/package.js` builds a real ZIP32 without `tar.exe` or `zip` (588 files, sha256 `7c35d3d6…`,
+identical on rebuild). `package-acceptance --build --os-extract --browsers=msedge,chromium` passes 10/10: structural
+check, OS extraction byte-identical, both browsers open the build offline with no errors, and a full browser restart
+reloads the same quarter with 1,449,937 saved characters identical.
+
+**Graphics.** No rendering input changed and `gameplay-art-preview.js` exits 0 on both trees with 50/50 structural
+records identical. 118 of 136 PNGs are byte-identical; two runs of unmodified #216 already differ in 20 of the same
+files, so the capture set is not byte-stable here and pixel equality is not claimed.
+
+**Limitation.** The preregistered holdout names base `53d2620b`, so its `git diff --exit-code` guard refuses to run on
+#216 gameplay; the registration was not edited and no substitute cohort was invented. Evidence:
+`docs/desktop-consolidation-220/`.
+
 ## Dec 12 EXECUTIVE REVIEW CORRECTIONS: the fold is measured inside the dock (`freebuff/executive-combined-polish`)
 
 Claude's independent review of #196 (`ddc9e013`) confirmed three defects, and one of them was in our own evidence.
@@ -859,3 +890,9 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - #204 L-1 closed by regeneration: the four `art-executive-polish` records now come from one instrument on one machine (ribbon 91, dock 649, fold 558 at 1280x720), so the 91-vs-104 and 558-vs-545 split is gone. N-1 is recorded as a dated platform note in `QA/screenshots/consolidated-candidate/README.md`.
 - Known tooling limitation (pre-existing, archive code unchanged from #204): `tools/package.js` builds the zip with `tar.exe -a`; under Git Bash `tar` is GNU tar, which ignores `-a` and writes a tar under the `.zip` name. Run the packaging gate with `C:\Windows\System32` first on `PATH` (bsdtar).
 - Note: the suite rewrites `QA/screenshots/save-integrity/nominee-browser.png` and `.visual/polish-*`; the committed copies are the post-run state, so a fresh run leaves no diff.
+
+## Political acceptance review and tooling port (Freebuff independent review, 2026-12-13)
+- Reviewed #217 (`d6b75b63`) against `53d2620b`: accepted in substance. The frozen six-case judge is byte-for-byte preserved (`49ee215f`), and the public gate now requires evidence integrity, a signed outcome, all ten capabilities and the contract. Independently reproduced 80/80 focused tests, 81/81 damaged-evidence controls (35 false successes and 13 false defeats eliminated; identical `challenges.json`), 12/12 consistent holdout careers (7 signed, 5 defeats), 0 changes in the 36-case replay, and the candidate's own CA passes / OH 8 veto defeats.
+- The candidate's red career gate and two suite failures are inherited from the #206 base: its `src`/`assets`/`index.html` are identical to the base, the frozen judge also returns `political-defeat` for all three OH rows, and both failing tests (M14b public-plant ledger seed 10; advisor prompt 1,849 characters) fail identically on `53d2620b` and pass on #216. #217 adds tooling only; neither fixes nor worsens them.
+- Ported the verified tooling onto `freebuff/tooling-hardening-217` (`52ee4af0`, base #216 `44290682`): 19 files, 12 from the candidate plus the tooling-only prerequisite at `53d2620b` (`measure.js`, `plan.json`, `policy.js`, `run.js`, `political-shadow.test.js`, five fixtures). No `src`, asset, workflow or save-version change; excluded all #206 gameplay including judicial selection and retirement.
+- Verification on the ported revision: 80/80 focused tests, 81/81 controls byte-identical, six original careers `accepted:true` (all consistent, signed, 10/10 capabilities), full suite 1,477/1,477 pass, 0 fail, 0 skipped (183.6 s). The predeclared holdout correctly refuses to run on this gameplay tree because its registered base is `53d2620b`; it was not re-registered. Evidence: `docs/political-acceptance-217/README.md`, `verification.json`, `career-interface.json`, `hashes.txt`.

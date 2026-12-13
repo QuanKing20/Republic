@@ -1,0 +1,78 @@
+{
+ "tool": "package-acceptance",
+ "platform": "win32 10.0.26300",
+ "arch": "x64",
+ "node": "v26.14.0",
+ "verdict": "PASS",
+ "steps": [
+  {
+   "name": "build with tools/package.js",
+   "ok": true,
+   "ms": 717,
+   "detail": "dist/Republic.zip"
+  },
+  {
+   "name": "read the zip",
+   "ok": true,
+   "ms": 10,
+   "detail": "588 entries, 14.6 MB, sha256 7c35d3d681ab"
+  },
+  {
+   "name": "structure: portable names, one top folder, nothing that must not ship, every referenced file present",
+   "ok": true,
+   "ms": 1,
+   "detail": "ok"
+  },
+  {
+   "name": "extract with Node, CRC-checking every file, into a path with a space and a non-ASCII letter",
+   "ok": true,
+   "ms": 488,
+   "detail": "588 files into C:\\Users\\dquan\\AppData\\Local\\Temp\\Republic Accept ü rwAp2Q"
+  },
+  {
+   "name": "extract with the operating system's own tool and compare byte for byte",
+   "ok": true,
+   "ms": 4641,
+   "detail": "588 files identical"
+  },
+  {
+   "name": "load Playwright",
+   "ok": true,
+   "ms": 150,
+   "detail": ""
+  },
+  {
+   "name": "msedge: opens from file:// offline with no errors and no broken images",
+   "ok": true,
+   "ms": 2325,
+   "detail": "1 images, 159.0.4402.55"
+  },
+  {
+   "name": "msedge: new game, eight quarters, save, close the browser, reopen the same profile, load, identical",
+   "ok": true,
+   "ms": 2382,
+   "detail": "quarter 8, 1449937 characters identical"
+  },
+  {
+   "name": "chromium: opens from file:// offline with no errors and no broken images",
+   "ok": true,
+   "ms": 1514,
+   "detail": "1 images, 159.0.8154.6"
+  },
+  {
+   "name": "chromium: new game, eight quarters, save, close the browser, reopen the same profile, load, identical",
+   "ok": true,
+   "ms": 843,
+   "detail": "quarter 8, 1449937 characters identical"
+  }
+ ],
+ "zip": {
+  "path": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\.review\\consolidate\\dist\\Republic.zip",
+  "bytes": 14603972,
+  "sha256": "7c35d3d681abbc8231b08fa25b4edd2a0a3fb743fe2967d6163fe9cfa0ba7e52",
+  "entries": 588
+ },
+ "browser_msedge": "159.0.4402.55",
+ "browser_chromium": "159.0.8154.6",
+ "filesSha256": "793cb2e53e6d7ec7e421c8543a8859969b7833756200e18926440b3afdb8a90e"
+}

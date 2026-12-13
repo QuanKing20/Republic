@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/windows/**'
+      - 'tools/package.js'
       - 'QA/**'
       - 'tools/orchestrator/**'
       - 'tools/qa/**'
@@ -54,4 +55,45 @@ jobs:
           path: |
             qa-report/quick/REPORT.md
             qa-report/quick/report.json
+          retention-days: 7
+
+  desktop-package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Build with Git Bash
+        shell: bash
+        run: |
+          set -eu
+          git rev-parse HEAD
+          node tools/package.js
+          sha256sum dist/Republic.zip > dist/desktop.sha256
+          cat dist/desktop.sha256
+      - name: Compare PowerShell output and exercise native extraction and restart
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node tools/package.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash dist/Republic.zip).Hash.ToLowerInvariant()
+          if ($hash -ne (Get-Content dist/desktop.sha256).Split(' ')[0]) { throw 'Archive mismatch' }
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.66.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npx --no-install playwright install chromium
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tools/qa/package-acceptance.js --os-extract --browsers=msedge,chromium --out=qa-report/desktop
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node -e "const r=require('./qa-report/desktop/report.json'); console.log(r.zip.sha256,r.browser_msedge,r.browser_chromium); if(!r.browser_msedge||!r.browser_chromium||r.verdict!=='PASS')process.exit(1)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: desktop-package-report
+          path: qa-report/desktop/report.json
           retention-days: 7
