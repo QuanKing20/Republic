@@ -19,17 +19,29 @@ function one(job) {
     for (const o of m.office) if (!(o.name in first)) first[o.name] = o.q;
     const won = m.elections.filter(e => e.won), lost = m.elections.filter(e => !e.won);
     const st = bot.state() || {};
-    snaps[q] = { top, topName: RNAME[top], now: m.office.length ? m.office[m.office.length - 1].name : "?", first, elections: m.elections.length, won: won.length, lost: lost.length,
-      wonOffices: won.map(e => e.office), lostOffices: lost.map(e => e.office), age: st.age, bills: { ...m.bills }, funnel: JSON.parse(JSON.stringify(m.funnel || {})), ladder: JSON.parse(JSON.stringify(m.ladder || {})), errors: bot.errors.length };
+    // how many offices the player holds at once (chambers by their seated flag plus the two executives). A career must
+    // never hold two; the holdout gate reads this from a snapshot instead of trusting the election path.
+    const held = bot.call("held", `(()=>{const c=["SH","SS","USH","USS"].filter(ch=>members(ch).some(m=>m.P)).length;return c+(G.gov&&G.gov.P?1:0)+(G.prs&&G.prs.P?1:0)})()`);
+    snaps[q] = { top, topName: RNAME[top], now: m.office.length ? m.office[m.office.length - 1].name : "?", first, held, cash: Math.round(st.cash || 0), elections: m.elections.length, won: won.length, lost: lost.length,
+      wonOffices: won.map(e => e.office), lostOffices: lost.map(e => e.office), age: st.age, bills: { ...m.bills }, funnel: JSON.parse(JSON.stringify(m.funnel || {})), ladder: JSON.parse(JSON.stringify(m.ladder || {})), errors: bot.errors.length, errs: bot.errors.slice(0, 2).map(e => e.actual) };
   };
   // per-race record: the player's terms in the last quarter before each election, joined with the result (so losses can be explained by term)
   const races = [], last = {};
-  const watch = () => { const c = bot.call("camp", `(()=>{const C=G.camp;if(!C||C.dead)return null;let T;try{T=termsOf(C,{poll:1})}catch(e){return null}const sh=shareOf(C,{poll:1}),me=G.me;return {k:C.k,yr:C.yr,ph:C.ph,fl:C.fl,cash:Math.round(G.cash),myShare:+(me.p=="D"?sh.sh:100-sh.sh).toFixed(1),terms:T.x.P.map(x=>[x[0],+(+x[1]*(me.p=="D"?1:-1)).toFixed(2)]),age:plAge(),yrs:+G.yrs.toFixed(1)}})()`); if (c) last[c.k + c.yr] = c; };
+  const watch = () => { const c = bot.call("camp", `(()=>{const C=G.camp;if(!C||C.dead)return null;let T;try{T=termsOf(C,{poll:1})}catch(e){return null}const sh=shareOf(C,{poll:1}),me=G.me;
+ // mine is false once a primary is lost: the campaign object lives until November, but the poll is then the
+ // nominees' race. Without this flag a poll of someone else's general election was read as the player's own (18
+ // apparent sure-thing losses, all primary losses, in the first 30-career audit).
+ // An independent is not a party share: the game's own campaign card reads V.I for them, so the bench must too
+ // (reading the two-party share as an independent's produced 12 more false leads in the second run).
+ const ind=C.ind===me;
+ // Three-way race: the game's card reads V[your party] (or V.I for you as the independent), never the two-party share.
+ const share=C.ind?(ind?sh.V.I:sh.V[me.p])*100:(me.p=="D"?sh.sh:100-sh.sh);
+ return {k:C.k,yr:C.yr,ph:C.ph,fl:C.fl,ind,three:!!C.ind,mine:!!(C.nom[me.p]===me||ind),cash:Math.round(G.cash),myShare:+(share||0).toFixed(1),terms:T.x.P.map(x=>[x[0],+(+x[1]*(me.p=="D"?1:-1)).toFixed(2)]),age:plAge(),yrs:+G.yrs.toFixed(1)}})()`); if (c) last[c.k + c.yr] = c; };
   for (let i = 0; i < job.q && !bot.dead && !bot.crashed; i++) {
     try { S.quarter(bot, i); } catch (e) { bot.exception("strategy " + job.strategy, e); }
     if (job.races) watch();
     const nE = bot.m.elections.length; bot.tick(); if (bot.crashed) break;
-    if (job.races && bot.m.elections.length > nE) { const e = bot.m.elections[bot.m.elections.length - 1], w = last[e.office + e.yr]; races.push({ office: e.office, yr: e.yr, won: e.won, q: e.q, pre: w || null }); }
+    if (job.races && bot.m.elections.length > nE) { const e = bot.m.elections[bot.m.elections.length - 1], w = last[e.office + e.yr]; races.push({ office: e.office, yr: e.yr, won: e.won, q: e.q, pre: w || null, res: bot.call("enShare", "G.en&&G.en.myShare!=null?+G.en.myShare.toFixed(1):null") }); }
     if (HORIZONS.includes(i + 1)) snap(i + 1);
   }
   bot.finish(); if (!snaps[job.q]) snap(job.q);
