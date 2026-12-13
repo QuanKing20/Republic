@@ -1,0 +1,197 @@
+{
+ "schema": "republic.game.corrections/1",
+ "at": "2026-12-13T23:55:15.802Z",
+ "record": {
+  "file": "QA/screenshots/game-corrections/game-corrections.json",
+  "revision": "2ec19e0a3245a26ef0571006ad716546c07b3737",
+  "dirty": false
+ },
+ "defects": "QA/screenshots/game-corrections/defects.json",
+ "corrections": [
+  {
+   "variant": "01-disclosure-target",
+   "screen": "office",
+   "title": "Disclosure target",
+   "claim": "the Office \"Hide\" control is at least 24 px tall",
+   "closed": true,
+   "closedFindings": [
+    "smallTarget|undefined"
+   ],
+   "openedFindings": [],
+   "measurement": {
+    "targets": 0,
+    "minHeight": 24
+   },
+   "measurementOk": true,
+   "note": "closed: smallTarget|undefined; opened: nothing; measurement holds"
+  },
+  {
+   "variant": "02-portrait-radius",
+   "screen": "office",
+   "title": "Portrait finish",
+   "claim": "the 34 x 41 portrait carries the same 5 px radius it does in the chamber",
+   "closed": true,
+   "closedFindings": [],
+   "openedFindings": [],
+   "measurement": {
+    "radii": [
+     "5px"
+    ],
+    "portraits": 3
+   },
+   "measurementOk": true,
+   "note": "the finding is gone on the corrected side and no new finding appeared"
+  }
+ ],
+ "screens": [
+  {
+   "screen": "office",
+   "variant": "shipped",
+   "file": "QA/screenshots/game-corrections/screens/office@1440.png",
+   "status": "technical",
+   "findings": [
+    {
+     "code": "smallTarget",
+     "kind": "technical",
+     "severity": "low"
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "screen": "legislature",
+   "variant": "shipped",
+   "file": "QA/screenshots/game-corrections/screens/legislature@1440.png",
+   "status": "clean",
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "screen": "election-night",
+   "variant": "shipped",
+   "file": "QA/screenshots/game-corrections/screens/election-night@1440.png",
+   "status": "budget",
+   "findings": [
+    {
+     "code": "flatFrame",
+     "kind": "budget",
+     "severity": "medium"
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "screen": "office",
+   "variant": "01-disclosure-target",
+   "file": "QA/screenshots/game-corrections/screens/office--01-disclosure-target@1440.png",
+   "status": "clean",
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "screen": "legislature",
+   "variant": "01-disclosure-target",
+   "file": "QA/screenshots/game-corrections/screens/legislature--01-disclosure-target@1440.png",
+   "status": "clean",
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "screen": "election-night",
+   "variant": "01-disclosure-target",
+   "file": "QA/screenshots/game-corrections/screens/election-night--01-disclosure-target@1440.png",
+   "status": "budget",
+   "findings": [
+    {
+     "code": "flatFrame",
+     "kind": "budget",
+     "severity": "medium"
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "screen": "office",
+   "variant": "02-portrait-radius",
+   "file": "QA/screenshots/game-corrections/screens/office--02-portrait-radius@1440.png",
+   "status": "technical",
+   "findings": [
+    {
+     "code": "smallTarget",
+     "kind": "technical",
+     "severity": "low"
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "screen": "legislature",
+   "variant": "02-portrait-radius",
+   "file": "QA/screenshots/game-corrections/screens/legislature--02-portrait-radius@1440.png",
+   "status": "clean",
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "screen": "election-night",
+   "variant": "02-portrait-radius",
+   "file": "QA/screenshots/game-corrections/screens/election-night--02-portrait-radius@1440.png",
+   "status": "budget",
+   "findings": [
+    {
+     "code": "flatFrame",
+     "kind": "budget",
+     "severity": "medium"
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "corrections": 2,
+  "closed": 2,
+  "opened": 0,
+  "merged": false
+ },
+ "note": "Corrections are CSS overlays on an isolated branch. They are evidence for a decision, not a design change to the shipped game."
+}

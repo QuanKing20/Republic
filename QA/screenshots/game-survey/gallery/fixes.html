@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Visual corrections</title>
+<style>
+ :root{color-scheme:dark}
+ body{margin:0;padding:28px 32px 60px;background:#0d1219;color:#d7dee6;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:0 0 8px;color:#e8d7ac}h2 small{color:#8fa0b3;font-weight:400}h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#9fb0c2;margin:0 0 6px}
+ p{margin:0 0 12px;max-width:78ch;color:#b9c6d3}.claim{color:#cfd8e2}
+ section{border:1px solid #26313d;border-radius:8px;padding:16px 18px;margin:0 0 22px;background:#111923}
+ .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+ figure{margin:0}img{width:100%;height:auto;border:1px solid #2b3846;border-radius:5px;display:block}
+ figcaption{font-size:12px;color:#8fa0b3;margin-top:5px}
+ .findings{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ ul{margin:0;padding-left:18px}.none{color:#7f8fa1;list-style:none;padding-left:0}
+ .k{font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:1px 5px;border-radius:3px;margin-right:6px}
+ .k.technical{background:#5b2020;color:#ffd9d9}.k.budget{background:#5a4a1c;color:#ffe9b0}.k.preference{background:#1e3a52;color:#cfe6ff}
+ .b{font-size:12px;padding:2px 8px;border-radius:10px}.b.ok{background:#1d4a32;color:#c9f5da}.b.no{background:#5b2020;color:#ffd9d9}
+ .note{color:#9fb0c2;font-size:13px}
+ a{color:#8fc7ff}
+</style></head><body>
+<h1>Visual corrections</h1>
+<p>Two confirmed defects, each corrected by a scoped CSS overlay and captured again from the same fixture and revision. The
+overlay is injected into the shipped page and thrown away: no file under <code>src/</code> is edited by this lane, and
+nothing is merged. A correction is “closed” only when the finding it names is gone and no new finding appeared.</p>
+<p>2 of 2 claims are closed by measurement; 0 finding(s) appeared on a corrected side. Captured on 2ec19e0a.</p>
+<section>
+  <h2>Disclosure target <small>01-disclosure-target</small> <span class="b ok">closed</span></h2>
+  <p class="claim">Claim: the Office "Hide" control is at least 24 px tall. Measured after: {"targets":0,"minHeight":24}</p>
+  <div class="pair">
+    <figure><a href="../../game-corrections/screens/office@1440.png"><img src="../../game-corrections/screens/office@1440.png" alt="shipped office"></a><figcaption>shipped · office</figcaption></figure>
+    <figure><a href="../../game-corrections/screens/office--01-disclosure-target@1440.png"><img src="../../game-corrections/screens/office--01-disclosure-target@1440.png" alt="corrected office"></a><figcaption>corrected · 01-disclosure-target</figcaption></figure>
+  </div>
+  <div class="findings"><div><h3>Shipped</h3><ul><li><span class="k technical">technical</span> smallTarget</li><li><span class="k preference">preference</span> repetition</li></ul></div><div><h3>Corrected</h3><ul><li><span class="k preference">preference</span> repetition</li></ul></div></div>
+  <p class="note">closed: smallTarget|undefined; opened: nothing; measurement holds</p>
+</section>
+<section>
+  <h2>Portrait finish <small>02-portrait-radius</small> <span class="b ok">closed</span></h2>
+  <p class="claim">Claim: the 34 x 41 portrait carries the same 5 px radius it does in the chamber. Measured after: {"radii":["5px"],"portraits":3}</p>
+  <div class="pair">
+    <figure><a href="../../game-corrections/screens/office@1440.png"><img src="../../game-corrections/screens/office@1440.png" alt="shipped office"></a><figcaption>shipped · office</figcaption></figure>
+    <figure><a href="../../game-corrections/screens/office--02-portrait-radius@1440.png"><img src="../../game-corrections/screens/office--02-portrait-radius@1440.png" alt="corrected office"></a><figcaption>corrected · 02-portrait-radius</figcaption></figure>
+  </div>
+  <div class="findings"><div><h3>Shipped</h3><ul><li><span class="k technical">technical</span> smallTarget</li><li><span class="k preference">preference</span> repetition</li></ul></div><div><h3>Corrected</h3><ul><li><span class="k technical">technical</span> smallTarget</li><li><span class="k preference">preference</span> repetition</li></ul></div></div>
+  <p class="note">the finding is gone on the corrected side and no new finding appeared</p>
+</section>
+<p><a href="index.html">← back to the game-wide audit</a></p>
+</body></html>

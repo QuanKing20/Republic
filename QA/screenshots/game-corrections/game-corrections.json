@@ -1,0 +1,7740 @@
+{
+ "schema": "republic.game.visual/1",
+ "label": "game-corrections",
+ "at": "2026-12-13T23:55:10.601Z",
+ "target": {
+  "revision": "2ec19e0a3245a26ef0571006ad716546c07b3737",
+  "branch": "freebuff/game-visual-intelligence",
+  "dirty": false,
+  "srcTree": "88e6862b1b06a36b14e49793798b06592a93b2e9",
+  "courts": "2ec19e0a",
+  "note": "revision and dirty describe the tree when the run began; srcTree identifies the game code that was drawn"
+ },
+ "playwright": "1.65.2",
+ "engine": "chromium 159.0.8154.6",
+ "screens": [
+  {
+   "id": "office",
+   "family": "Office",
+   "tab": "Office",
+   "role": "legislator",
+   "holdout": false,
+   "note": "the career desk of a sitting state legislator"
+  },
+  {
+   "id": "legislature",
+   "family": "Legislature",
+   "tab": "Legislature",
+   "role": "legislator",
+   "holdout": false,
+   "note": "the chamber: bills, stages, committee work"
+  },
+  {
+   "id": "election-night",
+   "family": "Elections",
+   "tab": "Elections",
+   "role": "legislator",
+   "holdout": false,
+   "note": "election night: the count in progress"
+  }
+ ],
+ "variants": [
+  "shipped",
+  "01-disclosure-target",
+  "02-portrait-radius"
+ ],
+ "overlayBytes": {
+  "shipped": 0,
+  "01-disclosure-target": 1005,
+  "02-portrait-radius": 1026
+ },
+ "families": [
+  "Office",
+  "Legislature",
+  "Elections"
+ ],
+ "widths": [
+  1440
+ ],
+ "runs": [
+  {
+   "screen": "office",
+   "variant": "shipped",
+   "family": "Office",
+   "holdout": false,
+   "note": "the career desk of a sitting state legislator",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-corrections/screens/office@1440.png",
+   "sha256": "00438e61bf2fa17358923ef1f1161c9bad8d7de80e49a7adc26d511d750646af",
+   "bytes": 513739,
+   "full": "QA/screenshots/game-corrections/screens/office@1440-full.png",
+   "fullBytes": 774404,
+   "state": {
+    "ok": true,
+    "tab": "Office",
+    "want": "Office",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {
+    "smallTarget": [
+     {
+      "text": "Hide",
+      "size": [
+       45,
+       21
+      ]
+     }
+    ]
+   },
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 2107,
+    "mastheadShare": 0.013,
+    "firstContentY": 294,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 2107,
+    "columns": "none",
+    "headings": 13,
+    "controls": 20,
+    "focusable": 23,
+    "textChars": 4421,
+    "cards": 24,
+    "images": 5,
+    "gridChildren": [
+     7,
+     6,
+     3
+    ]
+   },
+   "type": {
+    "ladder": [
+     43,
+     22,
+     21,
+     18,
+     15.5,
+     15,
+     14,
+     13.5,
+     13,
+     12.5,
+     12,
+     11.5,
+     10.5
+    ],
+    "steps": 13,
+    "biggest": 43,
+    "body": 18,
+    "counts": {
+     "12": 10,
+     "13": 7,
+     "14": 23,
+     "15": 7,
+     "18": 1,
+     "21": 1,
+     "22": 2,
+     "43": 1,
+     "11.5": 12,
+     "12.5": 21,
+     "15.5": 2,
+     "13.5": 2,
+     "10.5": 3
+    },
+    "headings": [
+     43.2,
+     22,
+     15,
+     22,
+     15,
+     12,
+     12,
+     15,
+     12,
+     12,
+     12,
+     15
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/legislative-office.webp",
+     "alt": "",
+     "natural": [
+      830,
+      464
+     ],
+     "drawn": [
+      1182,
+      252
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 252
+     },
+     "scale": 1.424,
+     "aspectError": 1.6221,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast295b.webp",
+     "alt": "Portrait of Dana Whitfield",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      170,
+      204
+     ],
+     "box": {
+      "x": 257,
+      "y": 141,
+      "w": 170,
+      "h": 204
+     },
+     "scale": 0.266,
+     "aspectError": 0.0417,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast214c.webp",
+     "alt": "Portrait of Jerome Barlow",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 976,
+      "y": 757,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "3px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast286b.webp",
+     "alt": "Portrait of Cliff Bennett",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 976,
+      "y": 840,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "3px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast106c.webp",
+     "alt": "Portrait of Cliff Ramirez",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 976,
+      "y": 904,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "3px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": false
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "State legislature · Q2 2029",
+     "box": {
+      "x": 456,
+      "y": 170,
+      "w": 347,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Dana Whitfield",
+     "box": {
+      "x": 456,
+      "y": 192,
+      "w": 347,
+      "h": 44
+     },
+     "size": 43.2
+    },
+    {
+     "t": "1 year in office; the next general elect",
+     "box": {
+      "x": 456,
+      "y": 277,
+      "w": 308,
+      "h": 39
+     },
+     "size": 13
+    },
+    {
+     "t": "This quarter",
+     "box": {
+      "x": 255,
+      "y": 411,
+      "w": 324,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "What the State House is doing",
+     "box": {
+      "x": 255,
+      "y": 428,
+      "w": 324,
+      "h": 26
+     },
+     "size": 22
+    },
+    {
+     "t": "Nothing waits on your answer. This is th",
+     "box": {
+      "x": 255,
+      "y": 455,
+      "w": 324,
+      "h": 19
+     },
+     "size": 12
+    },
+    {
+     "t": "Your move",
+     "box": {
+      "x": 255,
+      "y": 494,
+      "w": 664,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "No bill of yours is moving in this chamb",
+     "box": {
+      "x": 255,
+      "y": 513,
+      "w": 664,
+      "h": 23
+     },
+     "size": 18
+    },
+    {
+     "t": "Drafting is where a record starts: write",
+     "box": {
+      "x": 255,
+      "y": 543,
+      "w": 664,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Your committees",
+     "box": {
+      "x": 255,
+      "y": 662,
+      "w": 207,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Education",
+     "box": {
+      "x": 255,
+      "y": 693,
+      "w": 64,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Moving in the chamber",
+     "box": {
+      "x": 491,
+      "y": 662,
+      "w": 192,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "on the calendar",
+     "box": {
+      "x": 491,
+      "y": 694,
+      "w": 134,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "Small Business Relief Act",
+     "box": {
+      "x": 491,
+      "y": 693,
+      "w": 179,
+      "h": 40
+     },
+     "size": 14
+    },
+    {
+     "t": "Awaiting scheduling by the leader.",
+     "box": {
+      "x": 491,
+      "y": 737,
+      "w": 192,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "The chamber",
+     "box": {
+      "x": 713,
+      "y": 662,
+      "w": 192,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Republican majority, 36–63. You sit in t",
+     "box": {
+      "x": 713,
+      "y": 685,
+      "w": 192,
+      "h": 65
+     },
+     "size": 14
+    },
+    {
+     "t": "1 of these is on the calendar now; the r",
+     "box": {
+      "x": 713,
+      "y": 800,
+      "w": 192,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Background",
+     "box": {
+      "x": 255,
+      "y": 922,
+      "w": 88,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Files to read",
+     "box": {
+      "x": 255,
+      "y": 939,
+      "w": 88,
+      "h": 18
+     },
+     "size": 15
+    },
+    {
+     "t": "Investment",
+     "box": {
+      "x": 255,
+      "y": 976,
+      "w": 91,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "Liberty Medical Group shops a 440-job pl",
+     "box": {
+      "x": 255,
+      "y": 996,
+      "w": 533,
+      "h": 21
+     },
+     "size": 15.5
+    },
+    {
+     "t": "Rival governors bid: Oregon $10 million,",
+     "box": {
+      "x": 255,
+      "y": 1021,
+      "w": 533,
+      "h": 20
+     },
+     "size": 13
+    },
+    {
+     "t": "Integrity",
+     "box": {
+      "x": 255,
+      "y": 1065,
+      "w": 75,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "Questions about Noor Ulrich’s Commerce D",
+     "box": {
+      "x": 255,
+      "y": 1085,
+      "w": 501,
+      "h": 21
+     },
+     "size": 15.5
+    },
+    {
+     "t": "Documents leak showing $70 million in in",
+     "box": {
+      "x": 255,
+      "y": 1110,
+      "w": 501,
+      "h": 20
+     },
+     "size": 13
+    },
+    {
+     "t": "Responsibilities",
+     "box": {
+      "x": 255,
+      "y": 1201,
+      "w": 159,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Your legislation",
+     "box": {
+      "x": 255,
+      "y": 1218,
+      "w": 159,
+      "h": 26
+     },
+     "size": 22
+    },
+    {
+     "t": "No bill of yours is in motion. Drafting ",
+     "box": {
+      "x": 255,
+      "y": 1250,
+      "w": 664,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Your bills move only when you work them:",
+     "box": {
+      "x": 255,
+      "y": 1304,
+      "w": 664,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Unemployment in Ohio is 3.6%, unchanged ",
+     "box": {
+      "x": 253,
+      "y": 1397,
+      "w": 668,
+      "h": 42
+     },
+     "size": 13.5
+    },
+    {
+     "t": "The State House is Republican-controlled",
+     "box": {
+      "x": 253,
+      "y": 1445,
+      "w": 668,
+      "h": 42
+     },
+     "size": 13.5
+    },
+    {
+     "t": "Responsibilities",
+     "box": {
+      "x": 250,
+      "y": 1540,
+      "w": 425,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Your agenda",
+     "box": {
+      "x": 250,
+      "y": 1557,
+      "w": 425,
+      "h": 18
+     },
+     "size": 15
+    },
+    {
+     "t": "Each promise on your platform, and where",
+     "box": {
+      "x": 250,
+      "y": 1579,
+      "w": 425,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Education",
+     "box": {
+      "x": 250,
+      "y": 1616,
+      "w": 64,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Not started",
+     "box": {
+      "x": 250,
+      "y": 1639,
+      "w": 63,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Healthcare",
+     "box": {
+      "x": 250,
+      "y": 1677,
+      "w": 69,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Not started",
+     "box": {
+      "x": 250,
+      "y": 1700,
+      "w": 63,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your first term ? Hide",
+     "box": {
+      "x": 250,
+      "y": 1773,
+      "w": 674,
+      "h": 34
+     },
+     "size": 12
+    },
+    {
+     "t": "Suggestions, not orders (0 of 5 done). E",
+     "box": {
+      "x": 250,
+      "y": 1819,
+      "w": 674,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Draft a bill on it (Drafting), or amend ",
+     "box": {
+      "x": 629,
+      "y": 1858,
+      "w": 295,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Talk to a member about a bill (open a bi",
+     "box": {
+      "x": 436,
+      "y": 1899,
+      "w": 488,
+      "h": 38
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Leaders schedule floor votes. Find them ",
+     "box": {
+      "x": 611,
+      "y": 1959,
+      "w": 313,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "See the Caucuses card in the Chamber.",
+     "box": {
+      "x": 707,
+      "y": 1999,
+      "w": 217,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Committee chairs decide; their trust and",
+     "box": {
+      "x": 542,
+      "y": 2039,
+      "w": 382,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your district: Maple Heights ?",
+     "box": {
+      "x": 976,
+      "y": 404,
+      "w": 422,
+      "h": 34
+     },
+     "size": 12
+    },
+    {
+     "t": "An inner suburbs district in Ohio: profe",
+     "box": {
+      "x": 976,
+      "y": 450,
+      "w": 422,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Competitive: evenly split; drifting Demo",
+     "box": {
+      "x": 1106,
+      "y": 509,
+      "w": 292,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "Professional & tech; incomes 12% above t",
+     "box": {
+      "x": 1106,
+      "y": 549,
+      "w": 292,
+      "h": 42
+     },
+     "size": 14
+    },
+    {
+     "t": "education, housing, healthcare",
+     "box": {
+      "x": 1106,
+      "y": 610,
+      "w": 292,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "Relationships",
+     "box": {
+      "x": 976,
+      "y": 705,
+      "w": 165,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "The people who matter",
+     "box": {
+      "x": 976,
+      "y": 722,
+      "w": 165,
+      "h": 18
+     },
+     "size": 15
+    },
+    {
+     "t": "schedules the floor; your bills wait on ",
+     "box": {
+      "x": 1020,
+      "y": 784,
+      "w": 378,
+      "h": 36
+     },
+     "size": 12.5
+    },
+    {
+     "t": "your strongest ally in the chamber. has ",
+     "box": {
+      "x": 1020,
+      "y": 866,
+      "w": 378,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "the colleague who trusts you least. cord",
+     "box": {
+      "x": 1020,
+      "y": 930,
+      "w": 378,
+      "h": 54
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Trust is built in the Chamber and rememb",
+     "box": {
+      "x": 976,
+      "y": 1004,
+      "w": 422,
+      "h": 38
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Political standing",
+     "box": {
+      "x": 976,
+      "y": 1087,
+      "w": 422,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "Name recognition",
+     "box": {
+      "x": 976,
+      "y": 1128,
+      "w": 124,
+      "h": 14
+     },
+     "size": 10.5
+    },
+    {
+     "t": "Your word",
+     "box": {
+      "x": 1131,
+      "y": 1128,
+      "w": 113,
+      "h": 14
+     },
+     "size": 10.5
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "legislature",
+   "variant": "shipped",
+   "family": "Legislature",
+   "holdout": false,
+   "note": "the chamber: bills, stages, committee work",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-corrections/screens/legislature@1440.png",
+   "sha256": "f960e33f425882ad43c6c9c5370316fc898efeb1df92f00e7ffc0ca0041f2d30",
+   "bytes": 346708,
+   "full": "QA/screenshots/game-corrections/screens/legislature@1440-full.png",
+   "fullBytes": 579721,
+   "state": {
+    "ok": true,
+    "tab": "Legislature",
+    "want": "Legislature",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 2767,
+    "mastheadShare": 0.014,
+    "firstContentY": 60,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 2767,
+    "columns": "none",
+    "headings": 9,
+    "controls": 26,
+    "focusable": 126,
+    "textChars": 2848,
+    "cards": 18,
+    "images": 9,
+    "gridChildren": [
+     70,
+     20,
+     8
+    ]
+   },
+   "type": {
+    "ladder": [
+     36,
+     23,
+     22,
+     14.5,
+     14,
+     13.5,
+     13,
+     12.5,
+     12,
+     11.5,
+     11
+    ],
+    "steps": 11,
+    "biggest": 36,
+    "body": 14.5,
+    "counts": {
+     "11": 133,
+     "12": 146,
+     "13": 1,
+     "14": 81,
+     "22": 1,
+     "23": 1,
+     "36": 1,
+     "11.5": 2,
+     "14.5": 1,
+     "12.5": 37,
+     "13.5": 6
+    },
+    "headings": [
+     36,
+     23,
+     12,
+     12,
+     22,
+     12,
+     12,
+     12,
+     12
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/legislative-chamber.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1182,
+      117
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 117
+     },
+     "scale": 1.154,
+     "aspectError": 4.7056,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast214c.webp",
+     "alt": "Portrait of Jerome Barlow",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 1006,
+      "y": 616,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast263c.webp",
+     "alt": "Portrait of Thea Mbeki",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 1006,
+      "y": 679,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast124b.webp",
+     "alt": "Portrait of Gus Carver",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 1006,
+      "y": 743,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast115b.webp",
+     "alt": "Portrait of Tamika Larsen",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2153,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast075c.webp",
+     "alt": "Portrait of Ada Hart",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2383,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast151c.webp",
+     "alt": "Portrait of Nora Delgado",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2613,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast114b.webp",
+     "alt": "Portrait of Boris Voss",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2844,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast259b.webp",
+     "alt": "Portrait of Rosa Murphy",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 3074,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "The legislature",
+     "box": {
+      "x": 257,
+      "y": 137,
+      "w": 103,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "State House",
+     "box": {
+      "x": 257,
+      "y": 154,
+      "w": 279,
+      "h": 39
+     },
+     "size": 36
+    },
+    {
+     "t": "Click any seat to read that member’s dos",
+     "box": {
+      "x": 257,
+      "y": 197,
+      "w": 279,
+      "h": 20
+     },
+     "size": 14
+    },
+    {
+     "t": "Legislative agenda · Q2 2029",
+     "box": {
+      "x": 270,
+      "y": 332,
+      "w": 980,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Make your record in the chamber",
+     "box": {
+      "x": 270,
+      "y": 352,
+      "w": 980,
+      "h": 28
+     },
+     "size": 23
+    },
+    {
+     "t": "Work the legislation you have introduced",
+     "box": {
+      "x": 270,
+      "y": 385,
+      "w": 543,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "active bills here",
+     "box": {
+      "x": 1268,
+      "y": 363,
+      "w": 110,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "schedule slots",
+     "box": {
+      "x": 1268,
+      "y": 410,
+      "w": 110,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "Draft legislation",
+     "box": {
+      "x": 265,
+      "y": 466,
+      "w": 1005,
+      "h": 19
+     },
+     "size": 14.5
+    },
+    {
+     "t": "Write a proposal and review its fiscal a",
+     "box": {
+      "x": 265,
+      "y": 487,
+      "w": 1005,
+      "h": 17
+     },
+     "size": 12
+    },
+    {
+     "t": "Party alignment · 99 seats",
+     "box": {
+      "x": 815,
+      "y": 630,
+      "w": 124,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Leadership",
+     "box": {
+      "x": 1006,
+      "y": 565,
+      "w": 392,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "R · Mainstream Republicans",
+     "box": {
+      "x": 1153,
+      "y": 639,
+      "w": 154,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Minority leader",
+     "box": {
+      "x": 1050,
+      "y": 680,
+      "w": 85,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "D · Progressive Caucus",
+     "box": {
+      "x": 1134,
+      "y": 703,
+      "w": 126,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Governor",
+     "box": {
+      "x": 1050,
+      "y": 743,
+      "w": 52,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "D · Mainstream Democrats",
+     "box": {
+      "x": 1129,
+      "y": 766,
+      "w": 148,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Republican majority. Simple majority; th",
+     "box": {
+      "x": 1006,
+      "y": 805,
+      "w": 392,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "You sit on: Education",
+     "box": {
+      "x": 1006,
+      "y": 854,
+      "w": 392,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Chamber record · State House",
+     "box": {
+      "x": 250,
+      "y": 1105,
+      "w": 236,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Wage Uniformity Act",
+     "box": {
+      "x": 250,
+      "y": 1127,
+      "w": 236,
+      "h": 30
+     },
+     "size": 22
+    },
+    {
+     "t": "passage · Q2 2029",
+     "box": {
+      "x": 250,
+      "y": 1165,
+      "w": 102,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Not voting",
+     "box": {
+      "x": 1128,
+      "y": 1216,
+      "w": 259,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "99 recorded members · Grouped by recorde",
+     "box": {
+      "x": 250,
+      "y": 1328,
+      "w": 1148,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Yea · 70",
+     "box": {
+      "x": 250,
+      "y": 1408,
+      "w": 42,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Nay · 20",
+     "box": {
+      "x": 250,
+      "y": 1694,
+      "w": 45,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Present · 1",
+     "box": {
+      "x": 250,
+      "y": 1823,
+      "w": 56,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Not voting · 8",
+     "box": {
+      "x": 250,
+      "y": 1888,
+      "w": 76,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Caucuses ?",
+     "box": {
+      "x": 250,
+      "y": 1441,
+      "w": 1148,
+      "h": 34
+     },
+     "size": 12
+    },
+    {
+     "t": "Infrastructure Caucus",
+     "box": {
+      "x": 250,
+      "y": 1498,
+      "w": 137,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Chair Thea Mbeki · 9 members (5 D, 4 R) ",
+     "box": {
+      "x": 250,
+      "y": 1521,
+      "w": 403,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your bills here",
+     "box": {
+      "x": 250,
+      "y": 1596,
+      "w": 1148,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "You have no bills in this chamber. Draft",
+     "box": {
+      "x": 250,
+      "y": 1635,
+      "w": 1148,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Committees",
+     "box": {
+      "x": 250,
+      "y": 1711,
+      "w": 1148,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "Finance & Revenue",
+     "box": {
+      "x": 250,
+      "y": 1750,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1750,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "Labor & Human Services",
+     "box": {
+      "x": 250,
+      "y": 1791,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1791,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "Education",
+     "box": {
+      "x": 250,
+      "y": 1831,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1831,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1872,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "Infrastructure",
+     "box": {
+      "x": 250,
+      "y": 1913,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1913,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1953,
+      "w": 243,
+      "h": 40
+     },
+     "size": 14
+    },
+    {
+     "t": "Routine business in the State House",
+     "box": {
+      "x": 250,
+      "y": 2094,
+      "w": 203,
+      "h": 12
+     },
+     "size": 12
+    },
+    {
+     "t": "(5 bills, handled by the chamber)",
+     "box": {
+      "x": 782,
+      "y": 2093,
+      "w": 276,
+      "h": 15
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Schools Investment Act",
+     "box": {
+      "x": 312,
+      "y": 2163,
+      "w": 150,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "state · Tamika Larsen (D) · Education",
+     "box": {
+      "x": 1191,
+      "y": 2164,
+      "w": 192,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "add about $1785M a year for education; r",
+     "box": {
+      "x": 268,
+      "y": 2233,
+      "w": 378,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Chair Elena Delgado (R) has declined to ",
+     "box": {
+      "x": 268,
+      "y": 2259,
+      "w": 1115,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Q3 2027 · State House · intro",
+     "box": {
+      "x": 268,
+      "y": 2360,
+      "w": 154,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q4 2027 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2421,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q3 2028 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2482,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Infrastructure Jobs Act",
+     "box": {
+      "x": 312,
+      "y": 2393,
+      "w": 145,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "state · Ada Hart (R) · Finance & Revenue",
+     "box": {
+      "x": 1170,
+      "y": 2395,
+      "w": 213,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "add about $1428M a year for infrastructu",
+     "box": {
+      "x": 268,
+      "y": 2464,
+      "w": 390,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Chair Jerome Barlow (R) has declined to ",
+     "box": {
+      "x": 268,
+      "y": 2490,
+      "w": 1115,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Q2 2028 · State House · intro",
+     "box": {
+      "x": 268,
+      "y": 2590,
+      "w": 154,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q3 2028 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2651,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q2 2029 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2712,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "election-night",
+   "variant": "shipped",
+   "family": "Elections",
+   "holdout": false,
+   "note": "election night: the count in progress",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-corrections/screens/election-night@1440.png",
+   "sha256": "c3115f9cd8429abafa152f15ae3039d9418599d1c18d6ddfe3e81529e5ee3a16",
+   "bytes": 532732,
+   "full": "QA/screenshots/game-corrections/screens/election-night@1440-full.png",
+   "fullBytes": 801690,
+   "state": {
+    "ok": true,
+    "tab": "Elections",
+    "want": "Elections",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": true
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 2457,
+    "mastheadShare": 0.019,
+    "firstContentY": 83,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 2457,
+    "columns": "none",
+    "headings": 15,
+    "controls": 10,
+    "focusable": 10,
+    "textChars": 4875,
+    "cards": 14,
+    "images": 2,
+    "gridChildren": [
+     7,
+     3,
+     2
+    ]
+   },
+   "type": {
+    "ladder": [
+     41,
+     25,
+     22,
+     20,
+     14,
+     12.5,
+     12,
+     11.5,
+     11,
+     10
+    ],
+    "steps": 10,
+    "biggest": 41,
+    "body": 14,
+    "counts": {
+     "10": 1,
+     "11": 6,
+     "12": 22,
+     "14": 29,
+     "20": 7,
+     "22": 2,
+     "25": 1,
+     "41": 1,
+     "11.5": 3,
+     "12.5": 22
+    },
+    "headings": [
+     41,
+     25,
+     12,
+     12,
+     11,
+     11,
+     11,
+     11,
+     11,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/campaign-hq.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1182,
+      170
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 170
+     },
+     "scale": 1.154,
+     "aspectError": 2.911,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast295b.webp",
+     "alt": "Portrait of Dana Whitfield",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      100,
+      126
+     ],
+     "box": {
+      "x": 265,
+      "y": 139,
+      "w": 100,
+      "h": 126
+     },
+     "scale": 0.158,
+     "aspectError": 0.0079,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "Campaign headquarters",
+     "box": {
+      "x": 385,
+      "y": 160,
+      "w": 173,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Dana Whitfield for Ohio",
+     "box": {
+      "x": 385,
+      "y": 177,
+      "w": 850,
+      "h": 46
+     },
+     "size": 41
+    },
+    {
+     "t": "Races, polls and the machine that wins t",
+     "box": {
+      "x": 385,
+      "y": 227,
+      "w": 392,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Election cycle",
+     "box": {
+      "x": 1274,
+      "y": 162,
+      "w": 113,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "Official result · 2030 State legislative",
+     "box": {
+      "x": 250,
+      "y": 320,
+      "w": 673,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Dana Whitfield (D) wins",
+     "box": {
+      "x": 250,
+      "y": 337,
+      "w": 673,
+      "h": 29
+     },
+     "size": 25
+    },
+    {
+     "t": "The count is final, after 6 reporting ba",
+     "box": {
+      "x": 250,
+      "y": 366,
+      "w": 673,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Dana Whitfield (D)",
+     "box": {
+      "x": 262,
+      "y": 409,
+      "w": 307,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Andre Iverson (R)",
+     "box": {
+      "x": 603,
+      "y": 409,
+      "w": 307,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "The last published poll before the vote ",
+     "box": {
+      "x": 250,
+      "y": 483,
+      "w": 673,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "61.6% Democratic · 50% of the vote",
+     "box": {
+      "x": 696,
+      "y": 543,
+      "w": 227,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "54.6% Democratic · 42% of the vote",
+     "box": {
+      "x": 694,
+      "y": 583,
+      "w": 229,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "46.6% Democratic · 8% of the vote",
+     "box": {
+      "x": 702,
+      "y": 623,
+      "w": 221,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "The 2030 election",
+     "box": {
+      "x": 250,
+      "y": 746,
+      "w": 673,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "Choose a path. You may explore offices f",
+     "box": {
+      "x": 250,
+      "y": 785,
+      "w": 673,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Ohio: lower house 2-year terms, elected ",
+     "box": {
+      "x": 250,
+      "y": 838,
+      "w": 651,
+      "h": 38
+     },
+     "size": 12
+    },
+    {
+     "t": "State House of Representatives",
+     "box": {
+      "x": 264,
+      "y": 898,
+      "w": 288,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Two-year term · One legislative district",
+     "box": {
+      "x": 264,
+      "y": 947,
+      "w": 233,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "State Senate",
+     "box": {
+      "x": 605,
+      "y": 898,
+      "w": 113,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Four-year term · One Senate district, la",
+     "box": {
+      "x": 605,
+      "y": 947,
+      "w": 303,
+      "h": 35
+     },
+     "size": 12.5
+    },
+    {
+     "t": "0 of 150 signatures. Open this office to",
+     "box": {
+      "x": 605,
+      "y": 991,
+      "w": 290,
+      "h": 24
+     },
+     "size": 12
+    },
+    {
+     "t": "U.S. House",
+     "box": {
+      "x": 264,
+      "y": 1053,
+      "w": 103,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Two-year term · One congressional distri",
+     "box": {
+      "x": 264,
+      "y": 1103,
+      "w": 245,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "you need a $1,740 filing fee (a typical ",
+     "box": {
+      "x": 264,
+      "y": 1129,
+      "w": 303,
+      "h": 57
+     },
+     "size": 12
+    },
+    {
+     "t": "U.S. Senate",
+     "box": {
+      "x": 605,
+      "y": 1053,
+      "w": 105,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Six-year term · The whole state",
+     "box": {
+      "x": 605,
+      "y": 1103,
+      "w": 179,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "you need a $1,740 filing fee (a typical ",
+     "box": {
+      "x": 605,
+      "y": 1129,
+      "w": 303,
+      "h": 57
+     },
+     "size": 12
+    },
+    {
+     "t": "Governor",
+     "box": {
+      "x": 264,
+      "y": 1225,
+      "w": 89,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Four-year term · The whole state",
+     "box": {
+      "x": 264,
+      "y": 1274,
+      "w": 188,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "you need a $3,500 filing fee (a typical ",
+     "box": {
+      "x": 264,
+      "y": 1301,
+      "w": 303,
+      "h": 57
+     },
+     "size": 12
+    },
+    {
+     "t": "President",
+     "box": {
+      "x": 605,
+      "y": 1225,
+      "w": 88,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Four-year term · The nation, through the",
+     "box": {
+      "x": 605,
+      "y": 1274,
+      "w": 303,
+      "h": 35
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Presidents are elected in years divisibl",
+     "box": {
+      "x": 605,
+      "y": 1318,
+      "w": 264,
+      "h": 24
+     },
+     "size": 12
+    },
+    {
+     "t": "Not seeking re-election",
+     "box": {
+      "x": 264,
+      "y": 1396,
+      "w": 215,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Build your record and relationships inst",
+     "box": {
+      "x": 264,
+      "y": 1446,
+      "w": 252,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Two-year term",
+     "box": {
+      "x": 485,
+      "y": 1525,
+      "w": 82,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your own seat is on the ballot.",
+     "box": {
+      "x": 250,
+      "y": 1565,
+      "w": 673,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "What the office does",
+     "box": {
+      "x": 250,
+      "y": 1607,
+      "w": 355,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "(not a measure of ability)",
+     "box": {
+      "x": 373,
+      "y": 1779,
+      "w": 209,
+      "h": 15
+     },
+     "size": 12.5
+    },
+    {
+     "t": "met — Your character is a lifelong resid",
+     "box": {
+      "x": 250,
+      "y": 1853,
+      "w": 309,
+      "h": 37
+     },
+     "size": 12.5
+    },
+    {
+     "t": "party petition / 100 signatures — Your p",
+     "box": {
+      "x": 250,
+      "y": 1914,
+      "w": 346,
+      "h": 58
+     },
+     "size": 12.5
+    },
+    {
+     "t": "State constitution: minimum age 21; resi",
+     "box": {
+      "x": 250,
+      "y": 1986,
+      "w": 341,
+      "h": 37
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Incumbent",
+     "box": {
+      "x": 766,
+      "y": 1607,
+      "w": 76,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "Incumbency and your record carry into th",
+     "box": {
+      "x": 623,
+      "y": 1629,
+      "w": 267,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "The race",
+     "box": {
+      "x": 623,
+      "y": 1659,
+      "w": 300,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "Constituency:",
+     "box": {
+      "x": 623,
+      "y": 1689,
+      "w": 87,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Outlook:",
+     "box": {
+      "x": 623,
+      "y": 1729,
+      "w": 56,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "— the electorate leans neither way (even",
+     "box": {
+      "x": 623,
+      "y": 1731,
+      "w": 290,
+      "h": 58
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Incumbent:",
+     "box": {
+      "x": 623,
+      "y": 1811,
+      "w": 73,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "No named challengers are known yet.",
+     "box": {
+      "x": 667,
+      "y": 1853,
+      "w": 210,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Calendar",
+     "box": {
+      "x": 623,
+      "y": 1892,
+      "w": 300,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "Primary:",
+     "box": {
+      "x": 623,
+      "y": 1962,
+      "w": 54,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "· Debates: third quarter",
+     "box": {
+      "x": 623,
+      "y": 1964,
+      "w": 291,
+      "h": 37
+     },
+     "size": 12.5
+    },
+    {
+     "t": "General election:",
+     "box": {
+      "x": 623,
+      "y": 2023,
+      "w": 108,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Inside the State House",
+     "box": {
+      "x": 250,
+      "y": 2162,
+      "w": 673,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "You rank #32 of 35 in your caucus for mi",
+     "box": {
+      "x": 250,
+      "y": 2193,
+      "w": 673,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Speaker Jerome Barlow:",
+     "box": {
+      "x": 250,
+      "y": 2241,
+      "w": 153,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "No committee leadership yet; seniority a",
+     "box": {
+      "x": 250,
+      "y": 2265,
+      "w": 333,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "You are not on the ballot this cycle.",
+     "box": {
+      "x": 250,
+      "y": 2337,
+      "w": 673,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "(a slot in your schedule)",
+     "box": {
+      "x": 332,
+      "y": 2375,
+      "w": 133,
+      "h": 16
+     },
+     "size": 12
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "office",
+   "variant": "01-disclosure-target",
+   "family": "Office",
+   "holdout": false,
+   "note": "the career desk of a sitting state legislator",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-corrections/screens/office--01-disclosure-target@1440.png",
+   "sha256": "d21f28cb07e5c095455e90b2e1416c6bdcb4cbde2e4e6f51a5130fb6a2f2aa46",
+   "bytes": 514730,
+   "full": "QA/screenshots/game-corrections/screens/office--01-disclosure-target@1440-full.png",
+   "fullBytes": 775226,
+   "state": {
+    "ok": true,
+    "tab": "Office",
+    "want": "Office",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 2101,
+    "mastheadShare": 0.013,
+    "firstContentY": 294,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 2101,
+    "columns": "none",
+    "headings": 13,
+    "controls": 20,
+    "focusable": 23,
+    "textChars": 4421,
+    "cards": 24,
+    "images": 5,
+    "gridChildren": [
+     7,
+     6,
+     3
+    ]
+   },
+   "type": {
+    "ladder": [
+     43,
+     22,
+     21,
+     18,
+     15.5,
+     15,
+     14,
+     13.5,
+     13,
+     12.5,
+     12,
+     11.5,
+     10.5
+    ],
+    "steps": 13,
+    "biggest": 43,
+    "body": 18,
+    "counts": {
+     "12": 10,
+     "13": 7,
+     "14": 23,
+     "15": 7,
+     "18": 1,
+     "21": 1,
+     "22": 2,
+     "43": 1,
+     "11.5": 12,
+     "12.5": 21,
+     "15.5": 2,
+     "13.5": 2,
+     "10.5": 3
+    },
+    "headings": [
+     43.2,
+     22,
+     15,
+     22,
+     15,
+     12,
+     12,
+     15,
+     12,
+     12,
+     12,
+     15
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/legislative-office.webp",
+     "alt": "",
+     "natural": [
+      830,
+      464
+     ],
+     "drawn": [
+      1182,
+      252
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 252
+     },
+     "scale": 1.424,
+     "aspectError": 1.6221,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast295b.webp",
+     "alt": "Portrait of Dana Whitfield",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      170,
+      204
+     ],
+     "box": {
+      "x": 257,
+      "y": 141,
+      "w": 170,
+      "h": 204
+     },
+     "scale": 0.266,
+     "aspectError": 0.0417,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast214c.webp",
+     "alt": "Portrait of Jerome Barlow",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 976,
+      "y": 756,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "3px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast286b.webp",
+     "alt": "Portrait of Cliff Bennett",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 976,
+      "y": 838,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "3px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast106c.webp",
+     "alt": "Portrait of Cliff Ramirez",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 976,
+      "y": 902,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "3px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": false
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "State legislature · Q2 2029",
+     "box": {
+      "x": 456,
+      "y": 170,
+      "w": 347,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Dana Whitfield",
+     "box": {
+      "x": 456,
+      "y": 192,
+      "w": 347,
+      "h": 44
+     },
+     "size": 43.2
+    },
+    {
+     "t": "1 year in office; the next general elect",
+     "box": {
+      "x": 456,
+      "y": 277,
+      "w": 308,
+      "h": 39
+     },
+     "size": 13
+    },
+    {
+     "t": "This quarter",
+     "box": {
+      "x": 255,
+      "y": 411,
+      "w": 324,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "What the State House is doing",
+     "box": {
+      "x": 255,
+      "y": 428,
+      "w": 324,
+      "h": 26
+     },
+     "size": 22
+    },
+    {
+     "t": "Nothing waits on your answer. This is th",
+     "box": {
+      "x": 255,
+      "y": 455,
+      "w": 324,
+      "h": 19
+     },
+     "size": 12
+    },
+    {
+     "t": "Your move",
+     "box": {
+      "x": 255,
+      "y": 494,
+      "w": 664,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "No bill of yours is moving in this chamb",
+     "box": {
+      "x": 255,
+      "y": 513,
+      "w": 664,
+      "h": 23
+     },
+     "size": 18
+    },
+    {
+     "t": "Drafting is where a record starts: write",
+     "box": {
+      "x": 255,
+      "y": 543,
+      "w": 664,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Your committees",
+     "box": {
+      "x": 255,
+      "y": 662,
+      "w": 207,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Education",
+     "box": {
+      "x": 255,
+      "y": 693,
+      "w": 64,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Moving in the chamber",
+     "box": {
+      "x": 491,
+      "y": 662,
+      "w": 192,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "on the calendar",
+     "box": {
+      "x": 491,
+      "y": 694,
+      "w": 134,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "Small Business Relief Act",
+     "box": {
+      "x": 491,
+      "y": 693,
+      "w": 179,
+      "h": 40
+     },
+     "size": 14
+    },
+    {
+     "t": "Awaiting scheduling by the leader.",
+     "box": {
+      "x": 491,
+      "y": 737,
+      "w": 192,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "The chamber",
+     "box": {
+      "x": 713,
+      "y": 662,
+      "w": 192,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Republican majority, 36–63. You sit in t",
+     "box": {
+      "x": 713,
+      "y": 685,
+      "w": 192,
+      "h": 65
+     },
+     "size": 14
+    },
+    {
+     "t": "1 of these is on the calendar now; the r",
+     "box": {
+      "x": 713,
+      "y": 794,
+      "w": 192,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Background",
+     "box": {
+      "x": 255,
+      "y": 916,
+      "w": 88,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Files to read",
+     "box": {
+      "x": 255,
+      "y": 933,
+      "w": 88,
+      "h": 18
+     },
+     "size": 15
+    },
+    {
+     "t": "Investment",
+     "box": {
+      "x": 255,
+      "y": 970,
+      "w": 91,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "Liberty Medical Group shops a 440-job pl",
+     "box": {
+      "x": 255,
+      "y": 990,
+      "w": 533,
+      "h": 21
+     },
+     "size": 15.5
+    },
+    {
+     "t": "Rival governors bid: Oregon $10 million,",
+     "box": {
+      "x": 255,
+      "y": 1015,
+      "w": 533,
+      "h": 20
+     },
+     "size": 13
+    },
+    {
+     "t": "Integrity",
+     "box": {
+      "x": 255,
+      "y": 1059,
+      "w": 75,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "Questions about Noor Ulrich’s Commerce D",
+     "box": {
+      "x": 255,
+      "y": 1079,
+      "w": 501,
+      "h": 21
+     },
+     "size": 15.5
+    },
+    {
+     "t": "Documents leak showing $70 million in in",
+     "box": {
+      "x": 255,
+      "y": 1104,
+      "w": 501,
+      "h": 20
+     },
+     "size": 13
+    },
+    {
+     "t": "Responsibilities",
+     "box": {
+      "x": 255,
+      "y": 1195,
+      "w": 159,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Your legislation",
+     "box": {
+      "x": 255,
+      "y": 1212,
+      "w": 159,
+      "h": 26
+     },
+     "size": 22
+    },
+    {
+     "t": "No bill of yours is in motion. Drafting ",
+     "box": {
+      "x": 255,
+      "y": 1244,
+      "w": 664,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Your bills move only when you work them:",
+     "box": {
+      "x": 255,
+      "y": 1298,
+      "w": 664,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Unemployment in Ohio is 3.6%, unchanged ",
+     "box": {
+      "x": 253,
+      "y": 1391,
+      "w": 668,
+      "h": 42
+     },
+     "size": 13.5
+    },
+    {
+     "t": "The State House is Republican-controlled",
+     "box": {
+      "x": 253,
+      "y": 1439,
+      "w": 668,
+      "h": 42
+     },
+     "size": 13.5
+    },
+    {
+     "t": "Responsibilities",
+     "box": {
+      "x": 250,
+      "y": 1534,
+      "w": 425,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Your agenda",
+     "box": {
+      "x": 250,
+      "y": 1551,
+      "w": 425,
+      "h": 18
+     },
+     "size": 15
+    },
+    {
+     "t": "Each promise on your platform, and where",
+     "box": {
+      "x": 250,
+      "y": 1573,
+      "w": 425,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Education",
+     "box": {
+      "x": 250,
+      "y": 1610,
+      "w": 64,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Not started",
+     "box": {
+      "x": 250,
+      "y": 1633,
+      "w": 63,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Healthcare",
+     "box": {
+      "x": 250,
+      "y": 1671,
+      "w": 69,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Not started",
+     "box": {
+      "x": 250,
+      "y": 1694,
+      "w": 63,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your first term ? Hide",
+     "box": {
+      "x": 250,
+      "y": 1767,
+      "w": 674,
+      "h": 34
+     },
+     "size": 12
+    },
+    {
+     "t": "Suggestions, not orders (0 of 5 done). E",
+     "box": {
+      "x": 250,
+      "y": 1813,
+      "w": 674,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Draft a bill on it (Drafting), or amend ",
+     "box": {
+      "x": 629,
+      "y": 1852,
+      "w": 295,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Talk to a member about a bill (open a bi",
+     "box": {
+      "x": 436,
+      "y": 1893,
+      "w": 488,
+      "h": 38
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Leaders schedule floor votes. Find them ",
+     "box": {
+      "x": 611,
+      "y": 1953,
+      "w": 313,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "See the Caucuses card in the Chamber.",
+     "box": {
+      "x": 707,
+      "y": 1993,
+      "w": 217,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Committee chairs decide; their trust and",
+     "box": {
+      "x": 542,
+      "y": 2033,
+      "w": 382,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your district: Maple Heights ?",
+     "box": {
+      "x": 976,
+      "y": 404,
+      "w": 422,
+      "h": 34
+     },
+     "size": 12
+    },
+    {
+     "t": "An inner suburbs district in Ohio: profe",
+     "box": {
+      "x": 976,
+      "y": 450,
+      "w": 422,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Competitive: evenly split; drifting Demo",
+     "box": {
+      "x": 1106,
+      "y": 509,
+      "w": 292,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "Professional & tech; incomes 12% above t",
+     "box": {
+      "x": 1106,
+      "y": 549,
+      "w": 292,
+      "h": 42
+     },
+     "size": 14
+    },
+    {
+     "t": "education, housing, healthcare",
+     "box": {
+      "x": 1106,
+      "y": 610,
+      "w": 292,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "Relationships",
+     "box": {
+      "x": 976,
+      "y": 704,
+      "w": 165,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "The people who matter",
+     "box": {
+      "x": 976,
+      "y": 722,
+      "w": 165,
+      "h": 18
+     },
+     "size": 15
+    },
+    {
+     "t": "schedules the floor; your bills wait on ",
+     "box": {
+      "x": 1020,
+      "y": 782,
+      "w": 378,
+      "h": 36
+     },
+     "size": 12.5
+    },
+    {
+     "t": "your strongest ally in the chamber. has ",
+     "box": {
+      "x": 1020,
+      "y": 864,
+      "w": 378,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "the colleague who trusts you least. cord",
+     "box": {
+      "x": 1020,
+      "y": 929,
+      "w": 378,
+      "h": 54
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Trust is built in the Chamber and rememb",
+     "box": {
+      "x": 976,
+      "y": 1002,
+      "w": 422,
+      "h": 38
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Political standing",
+     "box": {
+      "x": 976,
+      "y": 1085,
+      "w": 422,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "Name recognition",
+     "box": {
+      "x": 976,
+      "y": 1126,
+      "w": 124,
+      "h": 14
+     },
+     "size": 10.5
+    },
+    {
+     "t": "Your word",
+     "box": {
+      "x": 1131,
+      "y": 1126,
+      "w": 113,
+      "h": 14
+     },
+     "size": 10.5
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "legislature",
+   "variant": "01-disclosure-target",
+   "family": "Legislature",
+   "holdout": false,
+   "note": "the chamber: bills, stages, committee work",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-corrections/screens/legislature--01-disclosure-target@1440.png",
+   "sha256": "f960e33f425882ad43c6c9c5370316fc898efeb1df92f00e7ffc0ca0041f2d30",
+   "bytes": 346708,
+   "full": "QA/screenshots/game-corrections/screens/legislature--01-disclosure-target@1440-full.png",
+   "fullBytes": 579721,
+   "state": {
+    "ok": true,
+    "tab": "Legislature",
+    "want": "Legislature",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 2767,
+    "mastheadShare": 0.014,
+    "firstContentY": 60,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 2767,
+    "columns": "none",
+    "headings": 9,
+    "controls": 26,
+    "focusable": 126,
+    "textChars": 2848,
+    "cards": 18,
+    "images": 9,
+    "gridChildren": [
+     70,
+     20,
+     8
+    ]
+   },
+   "type": {
+    "ladder": [
+     36,
+     23,
+     22,
+     14.5,
+     14,
+     13.5,
+     13,
+     12.5,
+     12,
+     11.5,
+     11
+    ],
+    "steps": 11,
+    "biggest": 36,
+    "body": 14.5,
+    "counts": {
+     "11": 133,
+     "12": 146,
+     "13": 1,
+     "14": 81,
+     "22": 1,
+     "23": 1,
+     "36": 1,
+     "11.5": 2,
+     "14.5": 1,
+     "12.5": 37,
+     "13.5": 6
+    },
+    "headings": [
+     36,
+     23,
+     12,
+     12,
+     22,
+     12,
+     12,
+     12,
+     12
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/legislative-chamber.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1182,
+      117
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 117
+     },
+     "scale": 1.154,
+     "aspectError": 4.7056,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast214c.webp",
+     "alt": "Portrait of Jerome Barlow",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 1006,
+      "y": 616,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast263c.webp",
+     "alt": "Portrait of Thea Mbeki",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 1006,
+      "y": 679,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast124b.webp",
+     "alt": "Portrait of Gus Carver",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 1006,
+      "y": 743,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast115b.webp",
+     "alt": "Portrait of Tamika Larsen",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2153,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast075c.webp",
+     "alt": "Portrait of Ada Hart",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2383,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast151c.webp",
+     "alt": "Portrait of Nora Delgado",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2613,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast114b.webp",
+     "alt": "Portrait of Boris Voss",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2844,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast259b.webp",
+     "alt": "Portrait of Rosa Murphy",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 3074,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "The legislature",
+     "box": {
+      "x": 257,
+      "y": 137,
+      "w": 103,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "State House",
+     "box": {
+      "x": 257,
+      "y": 154,
+      "w": 279,
+      "h": 39
+     },
+     "size": 36
+    },
+    {
+     "t": "Click any seat to read that member’s dos",
+     "box": {
+      "x": 257,
+      "y": 197,
+      "w": 279,
+      "h": 20
+     },
+     "size": 14
+    },
+    {
+     "t": "Legislative agenda · Q2 2029",
+     "box": {
+      "x": 270,
+      "y": 332,
+      "w": 980,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Make your record in the chamber",
+     "box": {
+      "x": 270,
+      "y": 352,
+      "w": 980,
+      "h": 28
+     },
+     "size": 23
+    },
+    {
+     "t": "Work the legislation you have introduced",
+     "box": {
+      "x": 270,
+      "y": 385,
+      "w": 543,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "active bills here",
+     "box": {
+      "x": 1268,
+      "y": 363,
+      "w": 110,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "schedule slots",
+     "box": {
+      "x": 1268,
+      "y": 410,
+      "w": 110,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "Draft legislation",
+     "box": {
+      "x": 265,
+      "y": 466,
+      "w": 1005,
+      "h": 19
+     },
+     "size": 14.5
+    },
+    {
+     "t": "Write a proposal and review its fiscal a",
+     "box": {
+      "x": 265,
+      "y": 487,
+      "w": 1005,
+      "h": 17
+     },
+     "size": 12
+    },
+    {
+     "t": "Party alignment · 99 seats",
+     "box": {
+      "x": 815,
+      "y": 630,
+      "w": 124,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Leadership",
+     "box": {
+      "x": 1006,
+      "y": 565,
+      "w": 392,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "R · Mainstream Republicans",
+     "box": {
+      "x": 1153,
+      "y": 639,
+      "w": 154,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Minority leader",
+     "box": {
+      "x": 1050,
+      "y": 680,
+      "w": 85,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "D · Progressive Caucus",
+     "box": {
+      "x": 1134,
+      "y": 703,
+      "w": 126,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Governor",
+     "box": {
+      "x": 1050,
+      "y": 743,
+      "w": 52,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "D · Mainstream Democrats",
+     "box": {
+      "x": 1129,
+      "y": 766,
+      "w": 148,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Republican majority. Simple majority; th",
+     "box": {
+      "x": 1006,
+      "y": 805,
+      "w": 392,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "You sit on: Education",
+     "box": {
+      "x": 1006,
+      "y": 854,
+      "w": 392,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Chamber record · State House",
+     "box": {
+      "x": 250,
+      "y": 1105,
+      "w": 236,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Wage Uniformity Act",
+     "box": {
+      "x": 250,
+      "y": 1127,
+      "w": 236,
+      "h": 30
+     },
+     "size": 22
+    },
+    {
+     "t": "passage · Q2 2029",
+     "box": {
+      "x": 250,
+      "y": 1165,
+      "w": 102,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Not voting",
+     "box": {
+      "x": 1128,
+      "y": 1216,
+      "w": 259,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "99 recorded members · Grouped by recorde",
+     "box": {
+      "x": 250,
+      "y": 1328,
+      "w": 1148,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Yea · 70",
+     "box": {
+      "x": 250,
+      "y": 1408,
+      "w": 42,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Nay · 20",
+     "box": {
+      "x": 250,
+      "y": 1694,
+      "w": 45,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Present · 1",
+     "box": {
+      "x": 250,
+      "y": 1823,
+      "w": 56,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Not voting · 8",
+     "box": {
+      "x": 250,
+      "y": 1888,
+      "w": 76,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Caucuses ?",
+     "box": {
+      "x": 250,
+      "y": 1441,
+      "w": 1148,
+      "h": 34
+     },
+     "size": 12
+    },
+    {
+     "t": "Infrastructure Caucus",
+     "box": {
+      "x": 250,
+      "y": 1498,
+      "w": 137,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Chair Thea Mbeki · 9 members (5 D, 4 R) ",
+     "box": {
+      "x": 250,
+      "y": 1521,
+      "w": 403,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your bills here",
+     "box": {
+      "x": 250,
+      "y": 1596,
+      "w": 1148,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "You have no bills in this chamber. Draft",
+     "box": {
+      "x": 250,
+      "y": 1635,
+      "w": 1148,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Committees",
+     "box": {
+      "x": 250,
+      "y": 1711,
+      "w": 1148,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "Finance & Revenue",
+     "box": {
+      "x": 250,
+      "y": 1750,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1750,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "Labor & Human Services",
+     "box": {
+      "x": 250,
+      "y": 1791,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1791,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "Education",
+     "box": {
+      "x": 250,
+      "y": 1831,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1831,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1872,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "Infrastructure",
+     "box": {
+      "x": 250,
+      "y": 1913,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1913,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1953,
+      "w": 243,
+      "h": 40
+     },
+     "size": 14
+    },
+    {
+     "t": "Routine business in the State House",
+     "box": {
+      "x": 250,
+      "y": 2094,
+      "w": 203,
+      "h": 12
+     },
+     "size": 12
+    },
+    {
+     "t": "(5 bills, handled by the chamber)",
+     "box": {
+      "x": 782,
+      "y": 2093,
+      "w": 276,
+      "h": 15
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Schools Investment Act",
+     "box": {
+      "x": 312,
+      "y": 2163,
+      "w": 150,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "state · Tamika Larsen (D) · Education",
+     "box": {
+      "x": 1191,
+      "y": 2164,
+      "w": 192,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "add about $1785M a year for education; r",
+     "box": {
+      "x": 268,
+      "y": 2233,
+      "w": 378,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Chair Elena Delgado (R) has declined to ",
+     "box": {
+      "x": 268,
+      "y": 2259,
+      "w": 1115,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Q3 2027 · State House · intro",
+     "box": {
+      "x": 268,
+      "y": 2360,
+      "w": 154,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q4 2027 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2421,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q3 2028 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2482,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Infrastructure Jobs Act",
+     "box": {
+      "x": 312,
+      "y": 2393,
+      "w": 145,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "state · Ada Hart (R) · Finance & Revenue",
+     "box": {
+      "x": 1170,
+      "y": 2395,
+      "w": 213,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "add about $1428M a year for infrastructu",
+     "box": {
+      "x": 268,
+      "y": 2464,
+      "w": 390,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Chair Jerome Barlow (R) has declined to ",
+     "box": {
+      "x": 268,
+      "y": 2490,
+      "w": 1115,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Q2 2028 · State House · intro",
+     "box": {
+      "x": 268,
+      "y": 2590,
+      "w": 154,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q3 2028 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2651,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q2 2029 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2712,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "election-night",
+   "variant": "01-disclosure-target",
+   "family": "Elections",
+   "holdout": false,
+   "note": "election night: the count in progress",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-corrections/screens/election-night--01-disclosure-target@1440.png",
+   "sha256": "c3115f9cd8429abafa152f15ae3039d9418599d1c18d6ddfe3e81529e5ee3a16",
+   "bytes": 532732,
+   "full": "QA/screenshots/game-corrections/screens/election-night--01-disclosure-target@1440-full.png",
+   "fullBytes": 801690,
+   "state": {
+    "ok": true,
+    "tab": "Elections",
+    "want": "Elections",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": true
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 2457,
+    "mastheadShare": 0.019,
+    "firstContentY": 83,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 2457,
+    "columns": "none",
+    "headings": 15,
+    "controls": 10,
+    "focusable": 10,
+    "textChars": 4875,
+    "cards": 14,
+    "images": 2,
+    "gridChildren": [
+     7,
+     3,
+     2
+    ]
+   },
+   "type": {
+    "ladder": [
+     41,
+     25,
+     22,
+     20,
+     14,
+     12.5,
+     12,
+     11.5,
+     11,
+     10
+    ],
+    "steps": 10,
+    "biggest": 41,
+    "body": 14,
+    "counts": {
+     "10": 1,
+     "11": 6,
+     "12": 22,
+     "14": 29,
+     "20": 7,
+     "22": 2,
+     "25": 1,
+     "41": 1,
+     "11.5": 3,
+     "12.5": 22
+    },
+    "headings": [
+     41,
+     25,
+     12,
+     12,
+     11,
+     11,
+     11,
+     11,
+     11,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/campaign-hq.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1182,
+      170
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 170
+     },
+     "scale": 1.154,
+     "aspectError": 2.911,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast295b.webp",
+     "alt": "Portrait of Dana Whitfield",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      100,
+      126
+     ],
+     "box": {
+      "x": 265,
+      "y": 139,
+      "w": 100,
+      "h": 126
+     },
+     "scale": 0.158,
+     "aspectError": 0.0079,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "Campaign headquarters",
+     "box": {
+      "x": 385,
+      "y": 160,
+      "w": 173,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Dana Whitfield for Ohio",
+     "box": {
+      "x": 385,
+      "y": 177,
+      "w": 850,
+      "h": 46
+     },
+     "size": 41
+    },
+    {
+     "t": "Races, polls and the machine that wins t",
+     "box": {
+      "x": 385,
+      "y": 227,
+      "w": 392,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Election cycle",
+     "box": {
+      "x": 1274,
+      "y": 162,
+      "w": 113,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "Official result · 2030 State legislative",
+     "box": {
+      "x": 250,
+      "y": 320,
+      "w": 673,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Dana Whitfield (D) wins",
+     "box": {
+      "x": 250,
+      "y": 337,
+      "w": 673,
+      "h": 29
+     },
+     "size": 25
+    },
+    {
+     "t": "The count is final, after 6 reporting ba",
+     "box": {
+      "x": 250,
+      "y": 366,
+      "w": 673,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Dana Whitfield (D)",
+     "box": {
+      "x": 262,
+      "y": 409,
+      "w": 307,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Andre Iverson (R)",
+     "box": {
+      "x": 603,
+      "y": 409,
+      "w": 307,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "The last published poll before the vote ",
+     "box": {
+      "x": 250,
+      "y": 483,
+      "w": 673,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "61.6% Democratic · 50% of the vote",
+     "box": {
+      "x": 696,
+      "y": 543,
+      "w": 227,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "54.6% Democratic · 42% of the vote",
+     "box": {
+      "x": 694,
+      "y": 583,
+      "w": 229,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "46.6% Democratic · 8% of the vote",
+     "box": {
+      "x": 702,
+      "y": 623,
+      "w": 221,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "The 2030 election",
+     "box": {
+      "x": 250,
+      "y": 746,
+      "w": 673,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "Choose a path. You may explore offices f",
+     "box": {
+      "x": 250,
+      "y": 785,
+      "w": 673,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Ohio: lower house 2-year terms, elected ",
+     "box": {
+      "x": 250,
+      "y": 838,
+      "w": 651,
+      "h": 38
+     },
+     "size": 12
+    },
+    {
+     "t": "State House of Representatives",
+     "box": {
+      "x": 264,
+      "y": 898,
+      "w": 288,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Two-year term · One legislative district",
+     "box": {
+      "x": 264,
+      "y": 947,
+      "w": 233,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "State Senate",
+     "box": {
+      "x": 605,
+      "y": 898,
+      "w": 113,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Four-year term · One Senate district, la",
+     "box": {
+      "x": 605,
+      "y": 947,
+      "w": 303,
+      "h": 35
+     },
+     "size": 12.5
+    },
+    {
+     "t": "0 of 150 signatures. Open this office to",
+     "box": {
+      "x": 605,
+      "y": 991,
+      "w": 290,
+      "h": 24
+     },
+     "size": 12
+    },
+    {
+     "t": "U.S. House",
+     "box": {
+      "x": 264,
+      "y": 1053,
+      "w": 103,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Two-year term · One congressional distri",
+     "box": {
+      "x": 264,
+      "y": 1103,
+      "w": 245,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "you need a $1,740 filing fee (a typical ",
+     "box": {
+      "x": 264,
+      "y": 1129,
+      "w": 303,
+      "h": 57
+     },
+     "size": 12
+    },
+    {
+     "t": "U.S. Senate",
+     "box": {
+      "x": 605,
+      "y": 1053,
+      "w": 105,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Six-year term · The whole state",
+     "box": {
+      "x": 605,
+      "y": 1103,
+      "w": 179,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "you need a $1,740 filing fee (a typical ",
+     "box": {
+      "x": 605,
+      "y": 1129,
+      "w": 303,
+      "h": 57
+     },
+     "size": 12
+    },
+    {
+     "t": "Governor",
+     "box": {
+      "x": 264,
+      "y": 1225,
+      "w": 89,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Four-year term · The whole state",
+     "box": {
+      "x": 264,
+      "y": 1274,
+      "w": 188,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "you need a $3,500 filing fee (a typical ",
+     "box": {
+      "x": 264,
+      "y": 1301,
+      "w": 303,
+      "h": 57
+     },
+     "size": 12
+    },
+    {
+     "t": "President",
+     "box": {
+      "x": 605,
+      "y": 1225,
+      "w": 88,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Four-year term · The nation, through the",
+     "box": {
+      "x": 605,
+      "y": 1274,
+      "w": 303,
+      "h": 35
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Presidents are elected in years divisibl",
+     "box": {
+      "x": 605,
+      "y": 1318,
+      "w": 264,
+      "h": 24
+     },
+     "size": 12
+    },
+    {
+     "t": "Not seeking re-election",
+     "box": {
+      "x": 264,
+      "y": 1396,
+      "w": 215,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Build your record and relationships inst",
+     "box": {
+      "x": 264,
+      "y": 1446,
+      "w": 252,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Two-year term",
+     "box": {
+      "x": 485,
+      "y": 1525,
+      "w": 82,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your own seat is on the ballot.",
+     "box": {
+      "x": 250,
+      "y": 1565,
+      "w": 673,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "What the office does",
+     "box": {
+      "x": 250,
+      "y": 1607,
+      "w": 355,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "(not a measure of ability)",
+     "box": {
+      "x": 373,
+      "y": 1779,
+      "w": 209,
+      "h": 15
+     },
+     "size": 12.5
+    },
+    {
+     "t": "met — Your character is a lifelong resid",
+     "box": {
+      "x": 250,
+      "y": 1853,
+      "w": 309,
+      "h": 37
+     },
+     "size": 12.5
+    },
+    {
+     "t": "party petition / 100 signatures — Your p",
+     "box": {
+      "x": 250,
+      "y": 1914,
+      "w": 346,
+      "h": 58
+     },
+     "size": 12.5
+    },
+    {
+     "t": "State constitution: minimum age 21; resi",
+     "box": {
+      "x": 250,
+      "y": 1986,
+      "w": 341,
+      "h": 37
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Incumbent",
+     "box": {
+      "x": 766,
+      "y": 1607,
+      "w": 76,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "Incumbency and your record carry into th",
+     "box": {
+      "x": 623,
+      "y": 1629,
+      "w": 267,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "The race",
+     "box": {
+      "x": 623,
+      "y": 1659,
+      "w": 300,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "Constituency:",
+     "box": {
+      "x": 623,
+      "y": 1689,
+      "w": 87,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Outlook:",
+     "box": {
+      "x": 623,
+      "y": 1729,
+      "w": 56,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "— the electorate leans neither way (even",
+     "box": {
+      "x": 623,
+      "y": 1731,
+      "w": 290,
+      "h": 58
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Incumbent:",
+     "box": {
+      "x": 623,
+      "y": 1811,
+      "w": 73,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "No named challengers are known yet.",
+     "box": {
+      "x": 667,
+      "y": 1853,
+      "w": 210,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Calendar",
+     "box": {
+      "x": 623,
+      "y": 1892,
+      "w": 300,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "Primary:",
+     "box": {
+      "x": 623,
+      "y": 1962,
+      "w": 54,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "· Debates: third quarter",
+     "box": {
+      "x": 623,
+      "y": 1964,
+      "w": 291,
+      "h": 37
+     },
+     "size": 12.5
+    },
+    {
+     "t": "General election:",
+     "box": {
+      "x": 623,
+      "y": 2023,
+      "w": 108,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Inside the State House",
+     "box": {
+      "x": 250,
+      "y": 2162,
+      "w": 673,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "You rank #32 of 35 in your caucus for mi",
+     "box": {
+      "x": 250,
+      "y": 2193,
+      "w": 673,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Speaker Jerome Barlow:",
+     "box": {
+      "x": 250,
+      "y": 2241,
+      "w": 153,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "No committee leadership yet; seniority a",
+     "box": {
+      "x": 250,
+      "y": 2265,
+      "w": 333,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "You are not on the ballot this cycle.",
+     "box": {
+      "x": 250,
+      "y": 2337,
+      "w": 673,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "(a slot in your schedule)",
+     "box": {
+      "x": 332,
+      "y": 2375,
+      "w": 133,
+      "h": 16
+     },
+     "size": 12
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "office",
+   "variant": "02-portrait-radius",
+   "family": "Office",
+   "holdout": false,
+   "note": "the career desk of a sitting state legislator",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-corrections/screens/office--02-portrait-radius@1440.png",
+   "sha256": "469e39df36b55c70adcf7f6997e81b10e395774ba13d85256d767d19b077bd7e",
+   "bytes": 513820,
+   "full": "QA/screenshots/game-corrections/screens/office--02-portrait-radius@1440-full.png",
+   "fullBytes": 774640,
+   "state": {
+    "ok": true,
+    "tab": "Office",
+    "want": "Office",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {
+    "smallTarget": [
+     {
+      "text": "Hide",
+      "size": [
+       45,
+       21
+      ]
+     }
+    ]
+   },
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 2107,
+    "mastheadShare": 0.013,
+    "firstContentY": 294,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 2107,
+    "columns": "none",
+    "headings": 13,
+    "controls": 20,
+    "focusable": 23,
+    "textChars": 4421,
+    "cards": 24,
+    "images": 5,
+    "gridChildren": [
+     7,
+     6,
+     3
+    ]
+   },
+   "type": {
+    "ladder": [
+     43,
+     22,
+     21,
+     18,
+     15.5,
+     15,
+     14,
+     13.5,
+     13,
+     12.5,
+     12,
+     11.5,
+     10.5
+    ],
+    "steps": 13,
+    "biggest": 43,
+    "body": 18,
+    "counts": {
+     "12": 10,
+     "13": 7,
+     "14": 23,
+     "15": 7,
+     "18": 1,
+     "21": 1,
+     "22": 2,
+     "43": 1,
+     "11.5": 12,
+     "12.5": 21,
+     "15.5": 2,
+     "13.5": 2,
+     "10.5": 3
+    },
+    "headings": [
+     43.2,
+     22,
+     15,
+     22,
+     15,
+     12,
+     12,
+     15,
+     12,
+     12,
+     12,
+     15
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/legislative-office.webp",
+     "alt": "",
+     "natural": [
+      830,
+      464
+     ],
+     "drawn": [
+      1182,
+      252
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 252
+     },
+     "scale": 1.424,
+     "aspectError": 1.6221,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast295b.webp",
+     "alt": "Portrait of Dana Whitfield",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      170,
+      204
+     ],
+     "box": {
+      "x": 257,
+      "y": 141,
+      "w": 170,
+      "h": 204
+     },
+     "scale": 0.266,
+     "aspectError": 0.0417,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast214c.webp",
+     "alt": "Portrait of Jerome Barlow",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 976,
+      "y": 757,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast286b.webp",
+     "alt": "Portrait of Cliff Bennett",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 976,
+      "y": 840,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast106c.webp",
+     "alt": "Portrait of Cliff Ramirez",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 976,
+      "y": 904,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": false
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "State legislature · Q2 2029",
+     "box": {
+      "x": 456,
+      "y": 170,
+      "w": 347,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Dana Whitfield",
+     "box": {
+      "x": 456,
+      "y": 192,
+      "w": 347,
+      "h": 44
+     },
+     "size": 43.2
+    },
+    {
+     "t": "1 year in office; the next general elect",
+     "box": {
+      "x": 456,
+      "y": 277,
+      "w": 308,
+      "h": 39
+     },
+     "size": 13
+    },
+    {
+     "t": "This quarter",
+     "box": {
+      "x": 255,
+      "y": 411,
+      "w": 324,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "What the State House is doing",
+     "box": {
+      "x": 255,
+      "y": 428,
+      "w": 324,
+      "h": 26
+     },
+     "size": 22
+    },
+    {
+     "t": "Nothing waits on your answer. This is th",
+     "box": {
+      "x": 255,
+      "y": 455,
+      "w": 324,
+      "h": 19
+     },
+     "size": 12
+    },
+    {
+     "t": "Your move",
+     "box": {
+      "x": 255,
+      "y": 494,
+      "w": 664,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "No bill of yours is moving in this chamb",
+     "box": {
+      "x": 255,
+      "y": 513,
+      "w": 664,
+      "h": 23
+     },
+     "size": 18
+    },
+    {
+     "t": "Drafting is where a record starts: write",
+     "box": {
+      "x": 255,
+      "y": 543,
+      "w": 664,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Your committees",
+     "box": {
+      "x": 255,
+      "y": 662,
+      "w": 207,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Education",
+     "box": {
+      "x": 255,
+      "y": 693,
+      "w": 64,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Moving in the chamber",
+     "box": {
+      "x": 491,
+      "y": 662,
+      "w": 192,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "on the calendar",
+     "box": {
+      "x": 491,
+      "y": 694,
+      "w": 134,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "Small Business Relief Act",
+     "box": {
+      "x": 491,
+      "y": 693,
+      "w": 179,
+      "h": 40
+     },
+     "size": 14
+    },
+    {
+     "t": "Awaiting scheduling by the leader.",
+     "box": {
+      "x": 491,
+      "y": 737,
+      "w": 192,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "The chamber",
+     "box": {
+      "x": 713,
+      "y": 662,
+      "w": 192,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Republican majority, 36–63. You sit in t",
+     "box": {
+      "x": 713,
+      "y": 685,
+      "w": 192,
+      "h": 65
+     },
+     "size": 14
+    },
+    {
+     "t": "1 of these is on the calendar now; the r",
+     "box": {
+      "x": 713,
+      "y": 800,
+      "w": 192,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Background",
+     "box": {
+      "x": 255,
+      "y": 922,
+      "w": 88,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Files to read",
+     "box": {
+      "x": 255,
+      "y": 939,
+      "w": 88,
+      "h": 18
+     },
+     "size": 15
+    },
+    {
+     "t": "Investment",
+     "box": {
+      "x": 255,
+      "y": 976,
+      "w": 91,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "Liberty Medical Group shops a 440-job pl",
+     "box": {
+      "x": 255,
+      "y": 996,
+      "w": 533,
+      "h": 21
+     },
+     "size": 15.5
+    },
+    {
+     "t": "Rival governors bid: Oregon $10 million,",
+     "box": {
+      "x": 255,
+      "y": 1021,
+      "w": 533,
+      "h": 20
+     },
+     "size": 13
+    },
+    {
+     "t": "Integrity",
+     "box": {
+      "x": 255,
+      "y": 1065,
+      "w": 75,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "Questions about Noor Ulrich’s Commerce D",
+     "box": {
+      "x": 255,
+      "y": 1085,
+      "w": 501,
+      "h": 21
+     },
+     "size": 15.5
+    },
+    {
+     "t": "Documents leak showing $70 million in in",
+     "box": {
+      "x": 255,
+      "y": 1110,
+      "w": 501,
+      "h": 20
+     },
+     "size": 13
+    },
+    {
+     "t": "Responsibilities",
+     "box": {
+      "x": 255,
+      "y": 1201,
+      "w": 159,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Your legislation",
+     "box": {
+      "x": 255,
+      "y": 1218,
+      "w": 159,
+      "h": 26
+     },
+     "size": 22
+    },
+    {
+     "t": "No bill of yours is in motion. Drafting ",
+     "box": {
+      "x": 255,
+      "y": 1250,
+      "w": 664,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Your bills move only when you work them:",
+     "box": {
+      "x": 255,
+      "y": 1304,
+      "w": 664,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Unemployment in Ohio is 3.6%, unchanged ",
+     "box": {
+      "x": 253,
+      "y": 1397,
+      "w": 668,
+      "h": 42
+     },
+     "size": 13.5
+    },
+    {
+     "t": "The State House is Republican-controlled",
+     "box": {
+      "x": 253,
+      "y": 1445,
+      "w": 668,
+      "h": 42
+     },
+     "size": 13.5
+    },
+    {
+     "t": "Responsibilities",
+     "box": {
+      "x": 250,
+      "y": 1540,
+      "w": 425,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Your agenda",
+     "box": {
+      "x": 250,
+      "y": 1557,
+      "w": 425,
+      "h": 18
+     },
+     "size": 15
+    },
+    {
+     "t": "Each promise on your platform, and where",
+     "box": {
+      "x": 250,
+      "y": 1579,
+      "w": 425,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Education",
+     "box": {
+      "x": 250,
+      "y": 1616,
+      "w": 64,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Not started",
+     "box": {
+      "x": 250,
+      "y": 1639,
+      "w": 63,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Healthcare",
+     "box": {
+      "x": 250,
+      "y": 1677,
+      "w": 69,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Not started",
+     "box": {
+      "x": 250,
+      "y": 1700,
+      "w": 63,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your first term ? Hide",
+     "box": {
+      "x": 250,
+      "y": 1773,
+      "w": 674,
+      "h": 34
+     },
+     "size": 12
+    },
+    {
+     "t": "Suggestions, not orders (0 of 5 done). E",
+     "box": {
+      "x": 250,
+      "y": 1819,
+      "w": 674,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Draft a bill on it (Drafting), or amend ",
+     "box": {
+      "x": 629,
+      "y": 1858,
+      "w": 295,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Talk to a member about a bill (open a bi",
+     "box": {
+      "x": 436,
+      "y": 1899,
+      "w": 488,
+      "h": 38
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Leaders schedule floor votes. Find them ",
+     "box": {
+      "x": 611,
+      "y": 1959,
+      "w": 313,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "See the Caucuses card in the Chamber.",
+     "box": {
+      "x": 707,
+      "y": 1999,
+      "w": 217,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Committee chairs decide; their trust and",
+     "box": {
+      "x": 542,
+      "y": 2039,
+      "w": 382,
+      "h": 19
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your district: Maple Heights ?",
+     "box": {
+      "x": 976,
+      "y": 404,
+      "w": 422,
+      "h": 34
+     },
+     "size": 12
+    },
+    {
+     "t": "An inner suburbs district in Ohio: profe",
+     "box": {
+      "x": 976,
+      "y": 450,
+      "w": 422,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Competitive: evenly split; drifting Demo",
+     "box": {
+      "x": 1106,
+      "y": 509,
+      "w": 292,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "Professional & tech; incomes 12% above t",
+     "box": {
+      "x": 1106,
+      "y": 549,
+      "w": 292,
+      "h": 42
+     },
+     "size": 14
+    },
+    {
+     "t": "education, housing, healthcare",
+     "box": {
+      "x": 1106,
+      "y": 610,
+      "w": 292,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "Relationships",
+     "box": {
+      "x": 976,
+      "y": 705,
+      "w": 165,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "The people who matter",
+     "box": {
+      "x": 976,
+      "y": 722,
+      "w": 165,
+      "h": 18
+     },
+     "size": 15
+    },
+    {
+     "t": "schedules the floor; your bills wait on ",
+     "box": {
+      "x": 1020,
+      "y": 784,
+      "w": 378,
+      "h": 36
+     },
+     "size": 12.5
+    },
+    {
+     "t": "your strongest ally in the chamber. has ",
+     "box": {
+      "x": 1020,
+      "y": 866,
+      "w": 378,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "the colleague who trusts you least. cord",
+     "box": {
+      "x": 1020,
+      "y": 930,
+      "w": 378,
+      "h": 54
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Trust is built in the Chamber and rememb",
+     "box": {
+      "x": 976,
+      "y": 1004,
+      "w": 422,
+      "h": 38
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Political standing",
+     "box": {
+      "x": 976,
+      "y": 1087,
+      "w": 422,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "Name recognition",
+     "box": {
+      "x": 976,
+      "y": 1128,
+      "w": 124,
+      "h": 14
+     },
+     "size": 10.5
+    },
+    {
+     "t": "Your word",
+     "box": {
+      "x": 1131,
+      "y": 1128,
+      "w": 113,
+      "h": 14
+     },
+     "size": 10.5
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "legislature",
+   "variant": "02-portrait-radius",
+   "family": "Legislature",
+   "holdout": false,
+   "note": "the chamber: bills, stages, committee work",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-corrections/screens/legislature--02-portrait-radius@1440.png",
+   "sha256": "f960e33f425882ad43c6c9c5370316fc898efeb1df92f00e7ffc0ca0041f2d30",
+   "bytes": 346708,
+   "full": "QA/screenshots/game-corrections/screens/legislature--02-portrait-radius@1440-full.png",
+   "fullBytes": 579721,
+   "state": {
+    "ok": true,
+    "tab": "Legislature",
+    "want": "Legislature",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 2767,
+    "mastheadShare": 0.014,
+    "firstContentY": 60,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 2767,
+    "columns": "none",
+    "headings": 9,
+    "controls": 26,
+    "focusable": 126,
+    "textChars": 2848,
+    "cards": 18,
+    "images": 9,
+    "gridChildren": [
+     70,
+     20,
+     8
+    ]
+   },
+   "type": {
+    "ladder": [
+     36,
+     23,
+     22,
+     14.5,
+     14,
+     13.5,
+     13,
+     12.5,
+     12,
+     11.5,
+     11
+    ],
+    "steps": 11,
+    "biggest": 36,
+    "body": 14.5,
+    "counts": {
+     "11": 133,
+     "12": 146,
+     "13": 1,
+     "14": 81,
+     "22": 1,
+     "23": 1,
+     "36": 1,
+     "11.5": 2,
+     "14.5": 1,
+     "12.5": 37,
+     "13.5": 6
+    },
+    "headings": [
+     36,
+     23,
+     12,
+     12,
+     22,
+     12,
+     12,
+     12,
+     12
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/legislative-chamber.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1182,
+      117
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 117
+     },
+     "scale": 1.154,
+     "aspectError": 4.7056,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast214c.webp",
+     "alt": "Portrait of Jerome Barlow",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 1006,
+      "y": 616,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast263c.webp",
+     "alt": "Portrait of Thea Mbeki",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 1006,
+      "y": 679,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast124b.webp",
+     "alt": "Portrait of Gus Carver",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 1006,
+      "y": 743,
+      "w": 34,
+      "h": 41
+     },
+     "scale": 0.053,
+     "aspectError": 0.0366,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast115b.webp",
+     "alt": "Portrait of Tamika Larsen",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2153,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast075c.webp",
+     "alt": "Portrait of Ada Hart",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2383,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast151c.webp",
+     "alt": "Portrait of Nora Delgado",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2613,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast114b.webp",
+     "alt": "Portrait of Boris Voss",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 2844,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    },
+    {
+     "src": "portraits/cast259b.webp",
+     "alt": "Portrait of Rosa Murphy",
+     "natural": [
+      0,
+      0
+     ],
+     "drawn": [
+      34,
+      41
+     ],
+     "box": {
+      "x": 268,
+      "y": 3074,
+      "w": 34,
+      "h": 41
+     },
+     "scale": null,
+     "aspectError": null,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": false,
+     "inFirstScreen": false
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "The legislature",
+     "box": {
+      "x": 257,
+      "y": 137,
+      "w": 103,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "State House",
+     "box": {
+      "x": 257,
+      "y": 154,
+      "w": 279,
+      "h": 39
+     },
+     "size": 36
+    },
+    {
+     "t": "Click any seat to read that member’s dos",
+     "box": {
+      "x": 257,
+      "y": 197,
+      "w": 279,
+      "h": 20
+     },
+     "size": 14
+    },
+    {
+     "t": "Legislative agenda · Q2 2029",
+     "box": {
+      "x": 270,
+      "y": 332,
+      "w": 980,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Make your record in the chamber",
+     "box": {
+      "x": 270,
+      "y": 352,
+      "w": 980,
+      "h": 28
+     },
+     "size": 23
+    },
+    {
+     "t": "Work the legislation you have introduced",
+     "box": {
+      "x": 270,
+      "y": 385,
+      "w": 543,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "active bills here",
+     "box": {
+      "x": 1268,
+      "y": 363,
+      "w": 110,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "schedule slots",
+     "box": {
+      "x": 1268,
+      "y": 410,
+      "w": 110,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "Draft legislation",
+     "box": {
+      "x": 265,
+      "y": 466,
+      "w": 1005,
+      "h": 19
+     },
+     "size": 14.5
+    },
+    {
+     "t": "Write a proposal and review its fiscal a",
+     "box": {
+      "x": 265,
+      "y": 487,
+      "w": 1005,
+      "h": 17
+     },
+     "size": 12
+    },
+    {
+     "t": "Party alignment · 99 seats",
+     "box": {
+      "x": 815,
+      "y": 630,
+      "w": 124,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Leadership",
+     "box": {
+      "x": 1006,
+      "y": 565,
+      "w": 392,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "R · Mainstream Republicans",
+     "box": {
+      "x": 1153,
+      "y": 639,
+      "w": 154,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Minority leader",
+     "box": {
+      "x": 1050,
+      "y": 680,
+      "w": 85,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "D · Progressive Caucus",
+     "box": {
+      "x": 1134,
+      "y": 703,
+      "w": 126,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Governor",
+     "box": {
+      "x": 1050,
+      "y": 743,
+      "w": 52,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "D · Mainstream Democrats",
+     "box": {
+      "x": 1129,
+      "y": 766,
+      "w": 148,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Republican majority. Simple majority; th",
+     "box": {
+      "x": 1006,
+      "y": 805,
+      "w": 392,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "You sit on: Education",
+     "box": {
+      "x": 1006,
+      "y": 854,
+      "w": 392,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Chamber record · State House",
+     "box": {
+      "x": 250,
+      "y": 1105,
+      "w": 236,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Wage Uniformity Act",
+     "box": {
+      "x": 250,
+      "y": 1127,
+      "w": 236,
+      "h": 30
+     },
+     "size": 22
+    },
+    {
+     "t": "passage · Q2 2029",
+     "box": {
+      "x": 250,
+      "y": 1165,
+      "w": 102,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Not voting",
+     "box": {
+      "x": 1128,
+      "y": 1216,
+      "w": 259,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "99 recorded members · Grouped by recorde",
+     "box": {
+      "x": 250,
+      "y": 1328,
+      "w": 1148,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Yea · 70",
+     "box": {
+      "x": 250,
+      "y": 1408,
+      "w": 42,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Nay · 20",
+     "box": {
+      "x": 250,
+      "y": 1694,
+      "w": 45,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Present · 1",
+     "box": {
+      "x": 250,
+      "y": 1823,
+      "w": 56,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Not voting · 8",
+     "box": {
+      "x": 250,
+      "y": 1888,
+      "w": 76,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Caucuses ?",
+     "box": {
+      "x": 250,
+      "y": 1441,
+      "w": 1148,
+      "h": 34
+     },
+     "size": 12
+    },
+    {
+     "t": "Infrastructure Caucus",
+     "box": {
+      "x": 250,
+      "y": 1498,
+      "w": 137,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Chair Thea Mbeki · 9 members (5 D, 4 R) ",
+     "box": {
+      "x": 250,
+      "y": 1521,
+      "w": 403,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your bills here",
+     "box": {
+      "x": 250,
+      "y": 1596,
+      "w": 1148,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "You have no bills in this chamber. Draft",
+     "box": {
+      "x": 250,
+      "y": 1635,
+      "w": 1148,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Committees",
+     "box": {
+      "x": 250,
+      "y": 1711,
+      "w": 1148,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "Finance & Revenue",
+     "box": {
+      "x": 250,
+      "y": 1750,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1750,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "Labor & Human Services",
+     "box": {
+      "x": 250,
+      "y": 1791,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1791,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "Education",
+     "box": {
+      "x": 250,
+      "y": 1831,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1831,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1872,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "Infrastructure",
+     "box": {
+      "x": 250,
+      "y": 1913,
+      "w": 428,
+      "h": 41
+     },
+     "size": 13.5
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1913,
+      "w": 243,
+      "h": 41
+     },
+     "size": 14
+    },
+    {
+     "t": "33 members",
+     "box": {
+      "x": 678,
+      "y": 1953,
+      "w": 243,
+      "h": 40
+     },
+     "size": 14
+    },
+    {
+     "t": "Routine business in the State House",
+     "box": {
+      "x": 250,
+      "y": 2094,
+      "w": 203,
+      "h": 12
+     },
+     "size": 12
+    },
+    {
+     "t": "(5 bills, handled by the chamber)",
+     "box": {
+      "x": 782,
+      "y": 2093,
+      "w": 276,
+      "h": 15
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Schools Investment Act",
+     "box": {
+      "x": 312,
+      "y": 2163,
+      "w": 150,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "state · Tamika Larsen (D) · Education",
+     "box": {
+      "x": 1191,
+      "y": 2164,
+      "w": 192,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "add about $1785M a year for education; r",
+     "box": {
+      "x": 268,
+      "y": 2233,
+      "w": 378,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Chair Elena Delgado (R) has declined to ",
+     "box": {
+      "x": 268,
+      "y": 2259,
+      "w": 1115,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Q3 2027 · State House · intro",
+     "box": {
+      "x": 268,
+      "y": 2360,
+      "w": 154,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q4 2027 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2421,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q3 2028 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2482,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Infrastructure Jobs Act",
+     "box": {
+      "x": 312,
+      "y": 2393,
+      "w": 145,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "state · Ada Hart (R) · Finance & Revenue",
+     "box": {
+      "x": 1170,
+      "y": 2395,
+      "w": 213,
+      "h": 18
+     },
+     "size": 12
+    },
+    {
+     "t": "add about $1428M a year for infrastructu",
+     "box": {
+      "x": 268,
+      "y": 2464,
+      "w": 390,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Chair Jerome Barlow (R) has declined to ",
+     "box": {
+      "x": 268,
+      "y": 2490,
+      "w": 1115,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Q2 2028 · State House · intro",
+     "box": {
+      "x": 268,
+      "y": 2590,
+      "w": 154,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q3 2028 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2651,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "Q2 2029 · State House · hearing",
+     "box": {
+      "x": 268,
+      "y": 2712,
+      "w": 169,
+      "h": 16
+     },
+     "size": 12
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "election-night",
+   "variant": "02-portrait-radius",
+   "family": "Elections",
+   "holdout": false,
+   "note": "election night: the count in progress",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-corrections/screens/election-night--02-portrait-radius@1440.png",
+   "sha256": "c3115f9cd8429abafa152f15ae3039d9418599d1c18d6ddfe3e81529e5ee3a16",
+   "bytes": 532732,
+   "full": "QA/screenshots/game-corrections/screens/election-night--02-portrait-radius@1440-full.png",
+   "fullBytes": 801690,
+   "state": {
+    "ok": true,
+    "tab": "Elections",
+    "want": "Elections",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": true
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 2457,
+    "mastheadShare": 0.019,
+    "firstContentY": 83,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 2457,
+    "columns": "none",
+    "headings": 15,
+    "controls": 10,
+    "focusable": 10,
+    "textChars": 4875,
+    "cards": 14,
+    "images": 2,
+    "gridChildren": [
+     7,
+     3,
+     2
+    ]
+   },
+   "type": {
+    "ladder": [
+     41,
+     25,
+     22,
+     20,
+     14,
+     12.5,
+     12,
+     11.5,
+     11,
+     10
+    ],
+    "steps": 10,
+    "biggest": 41,
+    "body": 14,
+    "counts": {
+     "10": 1,
+     "11": 6,
+     "12": 22,
+     "14": 29,
+     "20": 7,
+     "22": 2,
+     "25": 1,
+     "41": 1,
+     "11.5": 3,
+     "12.5": 22
+    },
+    "headings": [
+     41,
+     25,
+     12,
+     12,
+     11,
+     11,
+     11,
+     11,
+     11,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/campaign-hq.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1182,
+      170
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 170
+     },
+     "scale": 1.154,
+     "aspectError": 2.911,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    },
+    {
+     "src": "portraits/cast295b.webp",
+     "alt": "Portrait of Dana Whitfield",
+     "natural": [
+      640,
+      800
+     ],
+     "drawn": [
+      100,
+      126
+     ],
+     "box": {
+      "x": 265,
+      "y": 139,
+      "w": 100,
+      "h": 126
+     },
+     "scale": 0.158,
+     "aspectError": 0.0079,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "5px",
+     "shadow": "shadow",
+     "border": "1px solid",
+     "loaded": true,
+     "inFirstScreen": true
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "Campaign headquarters",
+     "box": {
+      "x": 385,
+      "y": 160,
+      "w": 173,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Dana Whitfield for Ohio",
+     "box": {
+      "x": 385,
+      "y": 177,
+      "w": 850,
+      "h": 46
+     },
+     "size": 41
+    },
+    {
+     "t": "Races, polls and the machine that wins t",
+     "box": {
+      "x": 385,
+      "y": 227,
+      "w": 392,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Election cycle",
+     "box": {
+      "x": 1274,
+      "y": 162,
+      "w": 113,
+      "h": 17
+     },
+     "size": 11
+    },
+    {
+     "t": "Official result · 2030 State legislative",
+     "box": {
+      "x": 250,
+      "y": 320,
+      "w": 673,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Dana Whitfield (D) wins",
+     "box": {
+      "x": 250,
+      "y": 337,
+      "w": 673,
+      "h": 29
+     },
+     "size": 25
+    },
+    {
+     "t": "The count is final, after 6 reporting ba",
+     "box": {
+      "x": 250,
+      "y": 366,
+      "w": 673,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Dana Whitfield (D)",
+     "box": {
+      "x": 262,
+      "y": 409,
+      "w": 307,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Andre Iverson (R)",
+     "box": {
+      "x": 603,
+      "y": 409,
+      "w": 307,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "The last published poll before the vote ",
+     "box": {
+      "x": 250,
+      "y": 483,
+      "w": 673,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "61.6% Democratic · 50% of the vote",
+     "box": {
+      "x": 696,
+      "y": 543,
+      "w": 227,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "54.6% Democratic · 42% of the vote",
+     "box": {
+      "x": 694,
+      "y": 583,
+      "w": 229,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "46.6% Democratic · 8% of the vote",
+     "box": {
+      "x": 702,
+      "y": 623,
+      "w": 221,
+      "h": 21
+     },
+     "size": 14
+    },
+    {
+     "t": "The 2030 election",
+     "box": {
+      "x": 250,
+      "y": 746,
+      "w": 673,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "Choose a path. You may explore offices f",
+     "box": {
+      "x": 250,
+      "y": 785,
+      "w": 673,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Ohio: lower house 2-year terms, elected ",
+     "box": {
+      "x": 250,
+      "y": 838,
+      "w": 651,
+      "h": 38
+     },
+     "size": 12
+    },
+    {
+     "t": "State House of Representatives",
+     "box": {
+      "x": 264,
+      "y": 898,
+      "w": 288,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Two-year term · One legislative district",
+     "box": {
+      "x": 264,
+      "y": 947,
+      "w": 233,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "State Senate",
+     "box": {
+      "x": 605,
+      "y": 898,
+      "w": 113,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Four-year term · One Senate district, la",
+     "box": {
+      "x": 605,
+      "y": 947,
+      "w": 303,
+      "h": 35
+     },
+     "size": 12.5
+    },
+    {
+     "t": "0 of 150 signatures. Open this office to",
+     "box": {
+      "x": 605,
+      "y": 991,
+      "w": 290,
+      "h": 24
+     },
+     "size": 12
+    },
+    {
+     "t": "U.S. House",
+     "box": {
+      "x": 264,
+      "y": 1053,
+      "w": 103,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Two-year term · One congressional distri",
+     "box": {
+      "x": 264,
+      "y": 1103,
+      "w": 245,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "you need a $1,740 filing fee (a typical ",
+     "box": {
+      "x": 264,
+      "y": 1129,
+      "w": 303,
+      "h": 57
+     },
+     "size": 12
+    },
+    {
+     "t": "U.S. Senate",
+     "box": {
+      "x": 605,
+      "y": 1053,
+      "w": 105,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Six-year term · The whole state",
+     "box": {
+      "x": 605,
+      "y": 1103,
+      "w": 179,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "you need a $1,740 filing fee (a typical ",
+     "box": {
+      "x": 605,
+      "y": 1129,
+      "w": 303,
+      "h": 57
+     },
+     "size": 12
+    },
+    {
+     "t": "Governor",
+     "box": {
+      "x": 264,
+      "y": 1225,
+      "w": 89,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Four-year term · The whole state",
+     "box": {
+      "x": 264,
+      "y": 1274,
+      "w": 188,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "you need a $3,500 filing fee (a typical ",
+     "box": {
+      "x": 264,
+      "y": 1301,
+      "w": 303,
+      "h": 57
+     },
+     "size": 12
+    },
+    {
+     "t": "President",
+     "box": {
+      "x": 605,
+      "y": 1225,
+      "w": 88,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Four-year term · The nation, through the",
+     "box": {
+      "x": 605,
+      "y": 1274,
+      "w": 303,
+      "h": 35
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Presidents are elected in years divisibl",
+     "box": {
+      "x": 605,
+      "y": 1318,
+      "w": 264,
+      "h": 24
+     },
+     "size": 12
+    },
+    {
+     "t": "Not seeking re-election",
+     "box": {
+      "x": 264,
+      "y": 1396,
+      "w": 215,
+      "h": 24
+     },
+     "size": 20
+    },
+    {
+     "t": "Build your record and relationships inst",
+     "box": {
+      "x": 264,
+      "y": 1446,
+      "w": 252,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Two-year term",
+     "box": {
+      "x": 485,
+      "y": 1525,
+      "w": 82,
+      "h": 18
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Your own seat is on the ballot.",
+     "box": {
+      "x": 250,
+      "y": 1565,
+      "w": 673,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "What the office does",
+     "box": {
+      "x": 250,
+      "y": 1607,
+      "w": 355,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "(not a measure of ability)",
+     "box": {
+      "x": 373,
+      "y": 1779,
+      "w": 209,
+      "h": 15
+     },
+     "size": 12.5
+    },
+    {
+     "t": "met — Your character is a lifelong resid",
+     "box": {
+      "x": 250,
+      "y": 1853,
+      "w": 309,
+      "h": 37
+     },
+     "size": 12.5
+    },
+    {
+     "t": "party petition / 100 signatures — Your p",
+     "box": {
+      "x": 250,
+      "y": 1914,
+      "w": 346,
+      "h": 58
+     },
+     "size": 12.5
+    },
+    {
+     "t": "State constitution: minimum age 21; resi",
+     "box": {
+      "x": 250,
+      "y": 1986,
+      "w": 341,
+      "h": 37
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Incumbent",
+     "box": {
+      "x": 766,
+      "y": 1607,
+      "w": 76,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "Incumbency and your record carry into th",
+     "box": {
+      "x": 623,
+      "y": 1629,
+      "w": 267,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "The race",
+     "box": {
+      "x": 623,
+      "y": 1659,
+      "w": 300,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "Constituency:",
+     "box": {
+      "x": 623,
+      "y": 1689,
+      "w": 87,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Outlook:",
+     "box": {
+      "x": 623,
+      "y": 1729,
+      "w": 56,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "— the electorate leans neither way (even",
+     "box": {
+      "x": 623,
+      "y": 1731,
+      "w": 290,
+      "h": 58
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Incumbent:",
+     "box": {
+      "x": 623,
+      "y": 1811,
+      "w": 73,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "No named challengers are known yet.",
+     "box": {
+      "x": 667,
+      "y": 1853,
+      "w": 210,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Calendar",
+     "box": {
+      "x": 623,
+      "y": 1892,
+      "w": 300,
+      "h": 13
+     },
+     "size": 11
+    },
+    {
+     "t": "Primary:",
+     "box": {
+      "x": 623,
+      "y": 1962,
+      "w": 54,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "· Debates: third quarter",
+     "box": {
+      "x": 623,
+      "y": 1964,
+      "w": 291,
+      "h": 37
+     },
+     "size": 12.5
+    },
+    {
+     "t": "General election:",
+     "box": {
+      "x": 623,
+      "y": 2023,
+      "w": 108,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "Inside the State House",
+     "box": {
+      "x": 250,
+      "y": 2162,
+      "w": 673,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "You rank #32 of 35 in your caucus for mi",
+     "box": {
+      "x": 250,
+      "y": 2193,
+      "w": 673,
+      "h": 43
+     },
+     "size": 14
+    },
+    {
+     "t": "Speaker Jerome Barlow:",
+     "box": {
+      "x": 250,
+      "y": 2241,
+      "w": 153,
+      "h": 19
+     },
+     "size": 14
+    },
+    {
+     "t": "No committee leadership yet; seniority a",
+     "box": {
+      "x": 250,
+      "y": 2265,
+      "w": 333,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "You are not on the ballot this cycle.",
+     "box": {
+      "x": 250,
+      "y": 2337,
+      "w": 673,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "(a slot in your schedule)",
+     "box": {
+      "x": 332,
+      "y": 2375,
+      "w": 133,
+      "h": 16
+     },
+     "size": 12
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  }
+ ],
+ "summary": [
+  {
+   "screen": "office",
+   "family": "Office",
+   "holdout": false,
+   "captures": 3,
+   "defects": 2,
+   "byKind": {
+    "smallTarget": 2
+   },
+   "pageErrors": 0,
+   "lowContrastWorst": 99,
+   "textChars": 4421
+  },
+  {
+   "screen": "legislature",
+   "family": "Legislature",
+   "holdout": false,
+   "captures": 3,
+   "defects": 0,
+   "byKind": {},
+   "pageErrors": 0,
+   "lowContrastWorst": 99,
+   "textChars": 2848
+  },
+  {
+   "screen": "election-night",
+   "family": "Elections",
+   "holdout": false,
+   "captures": 3,
+   "defects": 0,
+   "byKind": {},
+   "pageErrors": 0,
+   "lowContrastWorst": 99,
+   "textChars": 4875
+  }
+ ],
+ "errors": [],
+ "note": "Each capture is the shipped screen at a fixed frame, from a pinned fixture. The overlay used for the full plate is injected and removed: no game, asset or stylesheet file is edited by this run."
+}

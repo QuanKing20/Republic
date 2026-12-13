@@ -1,0 +1,1710 @@
+{
+ "schema": "republic.game.defects/1",
+ "at": "2026-12-13T23:55:15.729Z",
+ "record": {
+  "file": "QA/screenshots/game-corrections/game-corrections.json",
+  "revision": "2ec19e0a3245a26ef0571006ad716546c07b3737",
+  "sha256": "87546410b8a7dcdfe3c5e1802b9eff34c1cd5674ea47e3f09bdd3fecd94e8f82"
+ },
+ "bench": null,
+ "thresholds": {
+  "glareBright95": 0.04,
+  "glareMean": 0.42,
+  "glareDarkFloor": 0.15,
+  "textContrastFloor": 4.5,
+  "largeTextContrastFloor": 3,
+  "targetMin": 24,
+  "photoMass": 0.1,
+  "photoShare": 0.45,
+  "glyphGap": 0.22,
+  "topEnergy": 0.16,
+  "typeSteps": 4,
+  "typeLead": 1.45,
+  "sparseChars": 900,
+  "artOverTextShare": 0.2
+ },
+ "evidence": null,
+ "summary": {
+  "screens": 9,
+  "calibration": 9,
+  "holdout": 0,
+  "clean": [
+   "legislature",
+   "office",
+   "legislature",
+   "legislature"
+  ],
+  "technical": [
+   {
+    "screen": "office",
+    "findings": [
+     "smallTarget"
+    ]
+   },
+   {
+    "screen": "office",
+    "findings": [
+     "smallTarget"
+    ]
+   }
+  ],
+  "budget": [
+   {
+    "screen": "election-night",
+    "findings": [
+     "flatFrame"
+    ]
+   },
+   {
+    "screen": "election-night",
+    "findings": [
+     "flatFrame"
+    ]
+   },
+   {
+    "screen": "election-night",
+    "findings": [
+     "flatFrame"
+    ]
+   }
+  ],
+  "preference": [],
+  "byCode": {
+   "smallTarget": 2,
+   "repetition": 9,
+   "flatFrame": 3
+  },
+  "families": [
+   {
+    "family": "Office",
+    "screens": [
+     "office",
+     "office",
+     "office"
+    ],
+    "technical": 2,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.157,
+    "meanTypeSteps": 13
+   },
+   {
+    "family": "Legislature",
+    "screens": [
+     "legislature",
+     "legislature",
+     "legislature"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.15,
+    "meanTypeSteps": 11
+   },
+   {
+    "family": "Elections",
+    "screens": [
+     "election-night",
+     "election-night",
+     "election-night"
+    ],
+    "technical": 0,
+    "budget": 3,
+    "preference": 0,
+    "meanLum": 0.099,
+    "meanTypeSteps": 10
+   }
+  ],
+  "distinctPairs": 27,
+  "pairs": 36,
+  "meanBright95": 0.001
+ },
+ "screens": [
+  {
+   "screen": "office",
+   "variant": "shipped",
+   "family": "Office",
+   "holdout": false,
+   "file": "QA/screenshots/game-corrections/screens/office@1440.png",
+   "full": "QA/screenshots/game-corrections/screens/office@1440-full.png",
+   "note": "the career desk of a sitting state legislator",
+   "sha256": "00438e61bf2fa17358923ef1f1161c9bad8d7de80e49a7adc26d511d750646af",
+   "measures": {
+    "luminance": {
+     "mean": 0.1569,
+     "median": 0.13,
+     "p95": 0.55,
+     "bright85": 0.0099,
+     "bright95": 0.0006,
+     "dark15": 0.6823,
+     "byThird": [
+      0.368,
+      0.312,
+      0.32
+     ]
+    },
+    "saturation": 0.339,
+    "region": {
+     "score": -1.8303,
+     "median": 6.7546,
+     "below3": 1,
+     "of": 70,
+     "photoShare": 0.1241,
+     "photoMass": 0.027,
+     "glyphGap": 0.6129,
+     "topEnergy": 0.2907,
+     "lumStd": 0.1547,
+     "strength": 0.2626,
+     "byThird": [
+      0.3466,
+      0.3294,
+      0.324
+     ]
+    },
+    "type": {
+     "steps": 13,
+     "biggest": 43,
+     "body": 18,
+     "lead": 2.389
+    },
+    "content": {
+     "chars": 4421,
+     "images": 5,
+     "controls": 20,
+     "cards": 24,
+     "pageHeight": 2107
+    }
+   },
+   "findings": [
+    {
+     "code": "smallTarget",
+     "kind": "technical",
+     "severity": "low",
+     "measurement": {
+      "text": "Hide",
+      "size": [
+       45,
+       21
+      ]
+     },
+     "threshold": ">= 24 px",
+     "message": "\"Hide\" is 45x21 px, below the 24 px target",
+     "standard": null
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "office",
+       "office",
+       "office"
+      ],
+      "ssim": 0.9878,
+      "dhash": 0
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as office, office, office (SSIM 0.988, 0 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 1,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "technical",
+   "repetition": [
+    {
+     "with": "office",
+     "ssim": 0.9878,
+     "dhash": 0
+    },
+    {
+     "with": "office",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "office",
+     "ssim": 0.9878,
+     "dhash": 0
+    }
+   ]
+  },
+  {
+   "screen": "legislature",
+   "variant": "shipped",
+   "family": "Legislature",
+   "holdout": false,
+   "file": "QA/screenshots/game-corrections/screens/legislature@1440.png",
+   "full": "QA/screenshots/game-corrections/screens/legislature@1440-full.png",
+   "note": "the chamber: bills, stages, committee work",
+   "sha256": "f960e33f425882ad43c6c9c5370316fc898efeb1df92f00e7ffc0ca0041f2d30",
+   "measures": {
+    "luminance": {
+     "mean": 0.1504,
+     "median": 0.11,
+     "p95": 0.47,
+     "bright85": 0.0051,
+     "bright95": 0.0009,
+     "dark15": 0.5848,
+     "byThird": [
+      0.354,
+      0.358,
+      0.288
+     ]
+    },
+    "saturation": 0.315,
+    "region": {
+     "score": -2.4593,
+     "median": 6.5196,
+     "below3": 1,
+     "of": 88,
+     "photoShare": 0.0515,
+     "photoMass": 0.0044,
+     "glyphGap": 0.5806,
+     "topEnergy": 0.3307,
+     "lumStd": 0.1426,
+     "strength": 0.193,
+     "byThird": [
+      0.3975,
+      0.2549,
+      0.3476
+     ]
+    },
+    "type": {
+     "steps": 11,
+     "biggest": 36,
+     "body": 14.5,
+     "lead": 2.483
+    },
+    "content": {
+     "chars": 2848,
+     "images": 9,
+     "controls": 26,
+     "cards": 18,
+     "pageHeight": 2767
+    }
+   },
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "legislature",
+       "legislature",
+       "legislature"
+      ],
+      "ssim": 1,
+      "dhash": 0
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as legislature, legislature, legislature (SSIM 1, 0 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": [
+    {
+     "with": "legislature",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "legislature",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "legislature",
+     "ssim": 1,
+     "dhash": 0
+    }
+   ]
+  },
+  {
+   "screen": "election-night",
+   "variant": "shipped",
+   "family": "Elections",
+   "holdout": false,
+   "file": "QA/screenshots/game-corrections/screens/election-night@1440.png",
+   "full": "QA/screenshots/game-corrections/screens/election-night@1440-full.png",
+   "note": "election night: the count in progress",
+   "sha256": "c3115f9cd8429abafa152f15ae3039d9418599d1c18d6ddfe3e81529e5ee3a16",
+   "measures": {
+    "luminance": {
+     "mean": 0.0989,
+     "median": 0.07,
+     "p95": 0.19,
+     "bright85": 0.0036,
+     "bright95": 0,
+     "dark15": 0.8738,
+     "byThird": [
+      0.462,
+      0.329,
+      0.209
+     ]
+    },
+    "saturation": 0.584,
+    "region": {
+     "score": -2.173,
+     "median": 5.7607,
+     "below3": 0,
+     "of": 44,
+     "photoShare": 0.0022,
+     "photoMass": 0.0007,
+     "glyphGap": 1,
+     "topEnergy": 0.4376,
+     "lumStd": 0.0861,
+     "strength": 0.3117,
+     "byThird": [
+      0.5768,
+      0.344,
+      0.0792
+     ]
+    },
+    "type": {
+     "steps": 10,
+     "biggest": 41,
+     "body": 14,
+     "lead": 2.929
+    },
+    "content": {
+     "chars": 4875,
+     "images": 2,
+     "controls": 10,
+     "cards": 14,
+     "pageHeight": 2457
+    }
+   },
+   "findings": [
+    {
+     "code": "flatFrame",
+     "kind": "budget",
+     "severity": "medium",
+     "measurement": {
+      "lumStd": 0.0861,
+      "threshold": 0.1
+     },
+     "threshold": ">= 0.10 luminance spread",
+     "message": "the frame's luminance spread is 0.0861: a page with almost no light and shade",
+     "standard": "bench: flatWork"
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "election-night",
+       "election-night",
+       "election-night"
+      ],
+      "ssim": 1,
+      "dhash": 0
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as election-night, election-night, election-night (SSIM 1, 0 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 1,
+    "preference": 0
+   },
+   "status": "budget",
+   "repetition": [
+    {
+     "with": "election-night",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "election-night",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "election-night",
+     "ssim": 1,
+     "dhash": 0
+    }
+   ]
+  },
+  {
+   "screen": "office",
+   "variant": "01-disclosure-target",
+   "family": "Office",
+   "holdout": false,
+   "file": "QA/screenshots/game-corrections/screens/office--01-disclosure-target@1440.png",
+   "full": "QA/screenshots/game-corrections/screens/office--01-disclosure-target@1440-full.png",
+   "note": "the career desk of a sitting state legislator",
+   "sha256": "d21f28cb07e5c095455e90b2e1416c6bdcb4cbde2e4e6f51a5130fb6a2f2aa46",
+   "measures": {
+    "luminance": {
+     "mean": 0.157,
+     "median": 0.13,
+     "p95": 0.55,
+     "bright85": 0.0099,
+     "bright95": 0.0006,
+     "dark15": 0.6825,
+     "byThird": [
+      0.368,
+      0.312,
+      0.32
+     ]
+    },
+    "saturation": 0.339,
+    "region": {
+     "score": -1.609,
+     "median": 6.7546,
+     "below3": 1,
+     "of": 71,
+     "photoShare": 0.127,
+     "photoMass": 0.027,
+     "glyphGap": 0.4516,
+     "topEnergy": 0.2892,
+     "lumStd": 0.1549,
+     "strength": 0.2627,
+     "byThird": [
+      0.3448,
+      0.3276,
+      0.3276
+     ]
+    },
+    "type": {
+     "steps": 13,
+     "biggest": 43,
+     "body": 18,
+     "lead": 2.389
+    },
+    "content": {
+     "chars": 4421,
+     "images": 5,
+     "controls": 20,
+     "cards": 24,
+     "pageHeight": 2101
+    }
+   },
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "office",
+       "office",
+       "office"
+      ],
+      "ssim": 0.9878,
+      "dhash": 0
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as office, office, office (SSIM 0.988, 0 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": [
+    {
+     "with": "office",
+     "ssim": 0.9878,
+     "dhash": 0
+    },
+    {
+     "with": "office",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "office",
+     "ssim": 0.9878,
+     "dhash": 0
+    }
+   ]
+  },
+  {
+   "screen": "legislature",
+   "variant": "01-disclosure-target",
+   "family": "Legislature",
+   "holdout": false,
+   "file": "QA/screenshots/game-corrections/screens/legislature--01-disclosure-target@1440.png",
+   "full": "QA/screenshots/game-corrections/screens/legislature--01-disclosure-target@1440-full.png",
+   "note": "the chamber: bills, stages, committee work",
+   "sha256": "f960e33f425882ad43c6c9c5370316fc898efeb1df92f00e7ffc0ca0041f2d30",
+   "measures": {
+    "luminance": {
+     "mean": 0.1504,
+     "median": 0.11,
+     "p95": 0.47,
+     "bright85": 0.0051,
+     "bright95": 0.0009,
+     "dark15": 0.5848,
+     "byThird": [
+      0.354,
+      0.358,
+      0.288
+     ]
+    },
+    "saturation": 0.315,
+    "region": {
+     "score": -2.4593,
+     "median": 6.5196,
+     "below3": 1,
+     "of": 88,
+     "photoShare": 0.0515,
+     "photoMass": 0.0044,
+     "glyphGap": 0.5806,
+     "topEnergy": 0.3307,
+     "lumStd": 0.1426,
+     "strength": 0.193,
+     "byThird": [
+      0.3975,
+      0.2549,
+      0.3476
+     ]
+    },
+    "type": {
+     "steps": 11,
+     "biggest": 36,
+     "body": 14.5,
+     "lead": 2.483
+    },
+    "content": {
+     "chars": 2848,
+     "images": 9,
+     "controls": 26,
+     "cards": 18,
+     "pageHeight": 2767
+    }
+   },
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "legislature",
+       "legislature",
+       "legislature"
+      ],
+      "ssim": 1,
+      "dhash": 0
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as legislature, legislature, legislature (SSIM 1, 0 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": [
+    {
+     "with": "legislature",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "legislature",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "legislature",
+     "ssim": 1,
+     "dhash": 0
+    }
+   ]
+  },
+  {
+   "screen": "election-night",
+   "variant": "01-disclosure-target",
+   "family": "Elections",
+   "holdout": false,
+   "file": "QA/screenshots/game-corrections/screens/election-night--01-disclosure-target@1440.png",
+   "full": "QA/screenshots/game-corrections/screens/election-night--01-disclosure-target@1440-full.png",
+   "note": "election night: the count in progress",
+   "sha256": "c3115f9cd8429abafa152f15ae3039d9418599d1c18d6ddfe3e81529e5ee3a16",
+   "measures": {
+    "luminance": {
+     "mean": 0.0989,
+     "median": 0.07,
+     "p95": 0.19,
+     "bright85": 0.0036,
+     "bright95": 0,
+     "dark15": 0.8738,
+     "byThird": [
+      0.462,
+      0.329,
+      0.209
+     ]
+    },
+    "saturation": 0.584,
+    "region": {
+     "score": -2.173,
+     "median": 5.7607,
+     "below3": 0,
+     "of": 44,
+     "photoShare": 0.0022,
+     "photoMass": 0.0007,
+     "glyphGap": 1,
+     "topEnergy": 0.4376,
+     "lumStd": 0.0861,
+     "strength": 0.3117,
+     "byThird": [
+      0.5768,
+      0.344,
+      0.0792
+     ]
+    },
+    "type": {
+     "steps": 10,
+     "biggest": 41,
+     "body": 14,
+     "lead": 2.929
+    },
+    "content": {
+     "chars": 4875,
+     "images": 2,
+     "controls": 10,
+     "cards": 14,
+     "pageHeight": 2457
+    }
+   },
+   "findings": [
+    {
+     "code": "flatFrame",
+     "kind": "budget",
+     "severity": "medium",
+     "measurement": {
+      "lumStd": 0.0861,
+      "threshold": 0.1
+     },
+     "threshold": ">= 0.10 luminance spread",
+     "message": "the frame's luminance spread is 0.0861: a page with almost no light and shade",
+     "standard": "bench: flatWork"
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "election-night",
+       "election-night",
+       "election-night"
+      ],
+      "ssim": 1,
+      "dhash": 0
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as election-night, election-night, election-night (SSIM 1, 0 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 1,
+    "preference": 0
+   },
+   "status": "budget",
+   "repetition": [
+    {
+     "with": "election-night",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "election-night",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "election-night",
+     "ssim": 1,
+     "dhash": 0
+    }
+   ]
+  },
+  {
+   "screen": "office",
+   "variant": "02-portrait-radius",
+   "family": "Office",
+   "holdout": false,
+   "file": "QA/screenshots/game-corrections/screens/office--02-portrait-radius@1440.png",
+   "full": "QA/screenshots/game-corrections/screens/office--02-portrait-radius@1440-full.png",
+   "note": "the career desk of a sitting state legislator",
+   "sha256": "469e39df36b55c70adcf7f6997e81b10e395774ba13d85256d767d19b077bd7e",
+   "measures": {
+    "luminance": {
+     "mean": 0.1569,
+     "median": 0.13,
+     "p95": 0.55,
+     "bright85": 0.0099,
+     "bright95": 0.0006,
+     "dark15": 0.6823,
+     "byThird": [
+      0.368,
+      0.312,
+      0.32
+     ]
+    },
+    "saturation": 0.339,
+    "region": {
+     "score": -1.8296,
+     "median": 6.7546,
+     "below3": 1,
+     "of": 70,
+     "photoShare": 0.1241,
+     "photoMass": 0.027,
+     "glyphGap": 0.6129,
+     "topEnergy": 0.2907,
+     "lumStd": 0.1547,
+     "strength": 0.2627,
+     "byThird": [
+      0.3466,
+      0.3294,
+      0.324
+     ]
+    },
+    "type": {
+     "steps": 13,
+     "biggest": 43,
+     "body": 18,
+     "lead": 2.389
+    },
+    "content": {
+     "chars": 4421,
+     "images": 5,
+     "controls": 20,
+     "cards": 24,
+     "pageHeight": 2107
+    }
+   },
+   "findings": [
+    {
+     "code": "smallTarget",
+     "kind": "technical",
+     "severity": "low",
+     "measurement": {
+      "text": "Hide",
+      "size": [
+       45,
+       21
+      ]
+     },
+     "threshold": ">= 24 px",
+     "message": "\"Hide\" is 45x21 px, below the 24 px target",
+     "standard": null
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "office",
+       "office",
+       "office"
+      ],
+      "ssim": 0.9878,
+      "dhash": 0
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as office, office, office (SSIM 0.988, 0 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 1,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "technical",
+   "repetition": [
+    {
+     "with": "office",
+     "ssim": 0.9878,
+     "dhash": 0
+    },
+    {
+     "with": "office",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "office",
+     "ssim": 0.9878,
+     "dhash": 0
+    }
+   ]
+  },
+  {
+   "screen": "legislature",
+   "variant": "02-portrait-radius",
+   "family": "Legislature",
+   "holdout": false,
+   "file": "QA/screenshots/game-corrections/screens/legislature--02-portrait-radius@1440.png",
+   "full": "QA/screenshots/game-corrections/screens/legislature--02-portrait-radius@1440-full.png",
+   "note": "the chamber: bills, stages, committee work",
+   "sha256": "f960e33f425882ad43c6c9c5370316fc898efeb1df92f00e7ffc0ca0041f2d30",
+   "measures": {
+    "luminance": {
+     "mean": 0.1504,
+     "median": 0.11,
+     "p95": 0.47,
+     "bright85": 0.0051,
+     "bright95": 0.0009,
+     "dark15": 0.5848,
+     "byThird": [
+      0.354,
+      0.358,
+      0.288
+     ]
+    },
+    "saturation": 0.315,
+    "region": {
+     "score": -2.4593,
+     "median": 6.5196,
+     "below3": 1,
+     "of": 88,
+     "photoShare": 0.0515,
+     "photoMass": 0.0044,
+     "glyphGap": 0.5806,
+     "topEnergy": 0.3307,
+     "lumStd": 0.1426,
+     "strength": 0.193,
+     "byThird": [
+      0.3975,
+      0.2549,
+      0.3476
+     ]
+    },
+    "type": {
+     "steps": 11,
+     "biggest": 36,
+     "body": 14.5,
+     "lead": 2.483
+    },
+    "content": {
+     "chars": 2848,
+     "images": 9,
+     "controls": 26,
+     "cards": 18,
+     "pageHeight": 2767
+    }
+   },
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "legislature",
+       "legislature",
+       "legislature"
+      ],
+      "ssim": 1,
+      "dhash": 0
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as legislature, legislature, legislature (SSIM 1, 0 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": [
+    {
+     "with": "legislature",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "legislature",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "legislature",
+     "ssim": 1,
+     "dhash": 0
+    }
+   ]
+  },
+  {
+   "screen": "election-night",
+   "variant": "02-portrait-radius",
+   "family": "Elections",
+   "holdout": false,
+   "file": "QA/screenshots/game-corrections/screens/election-night--02-portrait-radius@1440.png",
+   "full": "QA/screenshots/game-corrections/screens/election-night--02-portrait-radius@1440-full.png",
+   "note": "election night: the count in progress",
+   "sha256": "c3115f9cd8429abafa152f15ae3039d9418599d1c18d6ddfe3e81529e5ee3a16",
+   "measures": {
+    "luminance": {
+     "mean": 0.0989,
+     "median": 0.07,
+     "p95": 0.19,
+     "bright85": 0.0036,
+     "bright95": 0,
+     "dark15": 0.8738,
+     "byThird": [
+      0.462,
+      0.329,
+      0.209
+     ]
+    },
+    "saturation": 0.584,
+    "region": {
+     "score": -2.173,
+     "median": 5.7607,
+     "below3": 0,
+     "of": 44,
+     "photoShare": 0.0022,
+     "photoMass": 0.0007,
+     "glyphGap": 1,
+     "topEnergy": 0.4376,
+     "lumStd": 0.0861,
+     "strength": 0.3117,
+     "byThird": [
+      0.5768,
+      0.344,
+      0.0792
+     ]
+    },
+    "type": {
+     "steps": 10,
+     "biggest": 41,
+     "body": 14,
+     "lead": 2.929
+    },
+    "content": {
+     "chars": 4875,
+     "images": 2,
+     "controls": 10,
+     "cards": 14,
+     "pageHeight": 2457
+    }
+   },
+   "findings": [
+    {
+     "code": "flatFrame",
+     "kind": "budget",
+     "severity": "medium",
+     "measurement": {
+      "lumStd": 0.0861,
+      "threshold": 0.1
+     },
+     "threshold": ">= 0.10 luminance spread",
+     "message": "the frame's luminance spread is 0.0861: a page with almost no light and shade",
+     "standard": "bench: flatWork"
+    },
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "election-night",
+       "election-night",
+       "election-night"
+      ],
+      "ssim": 1,
+      "dhash": 0
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as election-night, election-night, election-night (SSIM 1, 0 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 1,
+    "preference": 0
+   },
+   "status": "budget",
+   "repetition": [
+    {
+     "with": "election-night",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "election-night",
+     "ssim": 1,
+     "dhash": 0
+    },
+    {
+     "with": "election-night",
+     "ssim": 1,
+     "dhash": 0
+    }
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "a": "office",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.4703,
+   "dhash": 20,
+   "histogram": 0.0509,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.2904,
+   "dhash": 32,
+   "histogram": 0.1217,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "office",
+   "sameFamily": true,
+   "ssim": 0.9878,
+   "dhash": 0,
+   "histogram": 0.0006,
+   "distinct": false
+  },
+  {
+   "a": "office",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.4703,
+   "dhash": 20,
+   "histogram": 0.0509,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.2904,
+   "dhash": 32,
+   "histogram": 0.1217,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "office",
+   "sameFamily": true,
+   "ssim": 1,
+   "dhash": 0,
+   "histogram": 0,
+   "distinct": false
+  },
+  {
+   "a": "office",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.4703,
+   "dhash": 20,
+   "histogram": 0.0509,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.2904,
+   "dhash": 32,
+   "histogram": 0.1217,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "office",
+   "sameFamily": false,
+   "ssim": 0.4673,
+   "dhash": 20,
+   "histogram": 0.0505,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "legislature",
+   "sameFamily": true,
+   "ssim": 1,
+   "dhash": 0,
+   "histogram": 0,
+   "distinct": false
+  },
+  {
+   "a": "legislature",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "office",
+   "sameFamily": false,
+   "ssim": 0.4703,
+   "dhash": 20,
+   "histogram": 0.0508,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "legislature",
+   "sameFamily": true,
+   "ssim": 1,
+   "dhash": 0,
+   "histogram": 0,
+   "distinct": false
+  },
+  {
+   "a": "legislature",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "office",
+   "sameFamily": false,
+   "ssim": 0.2878,
+   "dhash": 32,
+   "histogram": 0.1214,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "election-night",
+   "sameFamily": true,
+   "ssim": 1,
+   "dhash": 0,
+   "histogram": 0,
+   "distinct": false
+  },
+  {
+   "a": "election-night",
+   "b": "office",
+   "sameFamily": false,
+   "ssim": 0.2904,
+   "dhash": 32,
+   "histogram": 0.1217,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "election-night",
+   "sameFamily": true,
+   "ssim": 1,
+   "dhash": 0,
+   "histogram": 0,
+   "distinct": false
+  },
+  {
+   "a": "office",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.4673,
+   "dhash": 20,
+   "histogram": 0.0505,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.2878,
+   "dhash": 32,
+   "histogram": 0.1214,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "office",
+   "sameFamily": true,
+   "ssim": 0.9878,
+   "dhash": 0,
+   "histogram": 0.0006,
+   "distinct": false
+  },
+  {
+   "a": "office",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.4673,
+   "dhash": 20,
+   "histogram": 0.0505,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.2878,
+   "dhash": 32,
+   "histogram": 0.1214,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "office",
+   "sameFamily": false,
+   "ssim": 0.4703,
+   "dhash": 20,
+   "histogram": 0.0508,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "legislature",
+   "sameFamily": true,
+   "ssim": 1,
+   "dhash": 0,
+   "histogram": 0,
+   "distinct": false
+  },
+  {
+   "a": "legislature",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "office",
+   "sameFamily": false,
+   "ssim": 0.2904,
+   "dhash": 32,
+   "histogram": 0.1217,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "election-night",
+   "sameFamily": true,
+   "ssim": 1,
+   "dhash": 0,
+   "histogram": 0,
+   "distinct": false
+  },
+  {
+   "a": "office",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.4703,
+   "dhash": 20,
+   "histogram": 0.0508,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.2904,
+   "dhash": 32,
+   "histogram": 0.1217,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  }
+ ],
+ "portraits": [
+  {
+   "screen": "office",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    170,
+    204
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast286b.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast106c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast263c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast124b.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "election-night",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    100,
+    126
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    170,
+    204
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast286b.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast106c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast263c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast124b.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "election-night",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    100,
+    126
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    170,
+    204
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast286b.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast106c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast263c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast124b.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "election-night",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    100,
+    126
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  }
+ ],
+ "styleDrift": [
+  {
+   "drawn": "34x41",
+   "count": 18,
+   "radii": [
+    "3px",
+    "5px"
+   ],
+   "shadows": [
+    "shadow"
+   ],
+   "borders": [
+    "1px solid"
+   ],
+   "screens": [
+    "office",
+    "legislature"
+   ],
+   "note": "the same drawn size is finished differently on different screens"
+  }
+ ],
+ "note": "Technical findings are defects a fix can close. Budget findings are measurements against a stated threshold, each with a bench family behind it. Preference findings are numbers about design and choose nothing. No detector here outranks the owner's eye."
+}
