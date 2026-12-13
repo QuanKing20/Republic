@@ -98,7 +98,7 @@ async function run(opts) {
     report.ok = errors.length === 0 && report.cycles.every(c => c.sameText && c.sameQuarter && c.viewRendered && c.execShared && c.judgeShared && c.duplicates.length === 0);
     fs.mkdirSync(OUT, { recursive: true });
     // Only a passing run may touch the accepted evidence image.
-    if (report.ok) await page.screenshot({ path: path.join(OUT, "nominee-browser.png") });
+    if (report.ok && o.write !== false) await page.screenshot({ path: path.join(OUT, "nominee-browser.png") });
     return report;
   } finally {
     await browser.close();

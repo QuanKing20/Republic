@@ -12,7 +12,7 @@
 //   6. writes a report with the zip's sha256 and the sha256 of every packaged file. `--compare=other-report.json` lists every file whose bytes differ from another run
 //      (for example the Windows build against the Linux build: line-ending changes from git autocrlf would show up here).
 //   node tools/qa/package-acceptance.js [--build] [--zip=dist/Republic.zip] [--browsers=chromium,firefox,webkit,msedge,chrome] [--os-extract] [--out=DIR] [--compare=report.json]
-// Exit code 0 only if every step passed. Needs Playwright with the browsers installed (the repository already depends on it).
+// Explicit --browsers= runs structure tests only. It cannot produce a PASS verdict. Exit code 0 only if every requested step passed. Needs Playwright with the browsers installed (the repository already depends on it).
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), zlib = require("node:zlib"), crypto = require("node:crypto"), cp = require("node:child_process");
 const { pathToFileURL } = require("node:url");
 const ROOT = path.resolve(__dirname, "../..");
@@ -48,7 +48,13 @@ const NEVER_SHIP = /^[^/]*\/(tests|tools|qa|qa-report|qa-review|docs|legacy|\.gi
 /** structural problems with a package listing (pure): names must be portable and contain only what a player needs */
 function structure(entries, indexHtml) {
   const bad = [], names = entries.map(e => e.name), files = names.filter(n => !n.endsWith("/"));
+  const seen = new Set();
   for (const n of names) {
+    const key = n.normalize("NFC").toLowerCase().replace(/\/$/, "");
+    if (seen.has(key)) bad.push("duplicate portable name: " + n);
+    seen.add(key);
+    const parts = n.replace(/\/$/, "").split("/");
+    if (parts.some(part => !part || /[\x00-\x1f<>:"|?*]|[ .]$/.test(part) || /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part))) bad.push("unsafe entry name: " + n);
     if (n.includes("\\")) bad.push(`backslash in entry name: ${n} (Explorer and macOS extract it as one file name)`);
     if (/^([A-Za-z]:|\/)/.test(n) || n.split("/").includes("..")) bad.push("unsafe entry name: " + n);
     if (NEVER_SHIP.test(n)) bad.push("must not ship: " + n);
@@ -103,6 +109,10 @@ async function main() {
   });
   const url = pathToFileURL(path.join(game, "index.html")).href;
   const want = (arg("browsers") ?? "chromium").split(",").map(s => s.trim()).filter(Boolean);
+  report.browsers = want;
+  if (new Set(want).size !== want.length || want.some(n => !["msedge","chrome","chromium","webkit","firefox"].includes(n)))
+    await step("browser selection", () => { throw Error("duplicate or unknown browser"); });
+  if (failed) return finish(report, outDir);
   let pw;
   if (want.length) {
     await step("load Playwright", () => { pw = require("playwright"); });
@@ -127,7 +137,7 @@ async function main() {
     });
     await step(`${name}: new game, eight quarters, save, close the browser, reopen the same profile, load, identical`, async () => {
       let { ctx, p } = await open();
-      saved = await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 21, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; for (let i = 0; i < 8; i++) tick(1); sv("1", 1); return { q: G.n.q, nm: G.me.nm, text: saveText() }; });
+      saved = await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 21, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; const start = G.n.q; for (let i = 0; i < 8; i++) { tick(1); if (G.n.q !== start + i + 1) throw Error("quarter did not advance once"); } if (sv("1", 1) === false || slotText("1") !== saveText()) throw Error("manual save was not persisted exactly"); return { q: G.n.q, nm: G.me.nm, text: saveText() }; });
       await ctx.close(); ({ ctx, p } = await open());
       const back = await p.evaluate(() => { const had = !!(localStorage.getItem("rps1")); const ok = ld("1"); return { had, ok: ok !== false && typeof G !== "undefined" && !!G, q: G && G.n.q, nm: G && G.me.nm, text: G && saveText() }; });
       await ctx.close(); if (problems.length) throw new Error(problems.slice(0, 3).join("; "));
@@ -140,7 +150,7 @@ async function main() {
   if (cmp) await step("compare every packaged file with another run", () => { const other = JSON.parse(fs.readFileSync(path.resolve(cmp), "utf8")).files || {}, all = [...new Set([...Object.keys(report.files), ...Object.keys(other)])], diff = all.filter(f => report.files[f] !== other[f]); if (diff.length) throw new Error(`${diff.length} file(s) differ, e.g. ${diff.slice(0, 5).join(", ")} (line endings changed by git on Windows would show here)`); return `${all.length} files identical`; });
   return finish(report, outDir);
 }
-function finish(report, outDir) { report.verdict = failed ? "FAIL" : "PASS"; fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 1)); console.log(`\n${report.verdict}: ${steps.filter(s => s.ok).length} of ${steps.length} steps passed -> ${path.join(outDir, "report.json")}`); return failed ? 1 : 0; }
+function finish(report, outDir) { report.verdict = failed ? "FAIL" : report.browsers?.length ? "PASS" : "STRUCTURE_ONLY"; fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 1)); console.log(`\n${report.verdict}: ${steps.filter(s => s.ok).length} of ${steps.length} steps passed -> ${path.join(outDir, "report.json")}`); return failed ? 1 : 0; }
 
 function localResource(url) { return /^(?:file:\/\/\/|data:|blob:)/i.test(url); }
 module.exports = { localResource, readZip, entryData, structure, crc32, NEVER_SHIP };

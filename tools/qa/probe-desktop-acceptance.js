@@ -113,7 +113,7 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
         await page.waitForTimeout(300);
         const after = await q();
         const onStaff = await page.evaluate(r => { try { return !!(typeof HQ === "function" && HQ()[r]); } catch (e) { return false; } }, enabled[0].role);
-        ok("hiring charges exactly the quoted amount", Number.isFinite(amount) && Math.abs((before.cash - after.cash) - amount) < 1, { before: before.cash, after: after.cash, amount });
+        ok("hiring charges exactly the quoted amount", Number.isFinite(amount) && Math.abs((before.cash - after.cash) - amount) < 1e-6, { before: before.cash, after: after.cash, amount });
         ok("the hired role appears on staff", onStaff, null);
         await page.screenshot({ path: path.join(SHOTS, `hiring-${w}.png`) });
       }
@@ -127,6 +127,7 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
 
     // 5. Save and reload: the career comes back at the same quarter and office
     const saved = await q();
+    const expectedText = await page.evaluate(() => saveText());
     // the in-game Save & Load drawer is the player's save path
     const railSave = page.locator('.rail .foot button[aria-label="Save and load"]').first();
     if (await railSave.count()) { await railSave.click(); await page.waitForTimeout(250); }
@@ -135,24 +136,19 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
     if (await slotSelect.count()) {
       await slotSelect.selectOption("1");
       const saveBtn = page.getByRole("button", { name: "Save", exact: true }).first();
-      if (await saveBtn.count()) { await saveBtn.click(); await page.waitForTimeout(500); }
+      await saveBtn.click({ timeout: 5000 }); await page.waitForTimeout(500);
     }
-    const stored = await page.evaluate(() => Object.keys(localStorage).filter(k => /^rps|^rpm/.test(k)).length);
-    ok("the save is written to browser storage", stored > 0, stored);
+    const stored = await page.evaluate(expected => slotText("1") === expected, expectedText);
+    ok("the save is written to browser storage", stored === true, stored);
     await page.screenshot({ path: path.join(SHOTS, `save-drawer-${w}.png`) });
     await page.reload();
     await page.waitForFunction(() => typeof newGame === "function", null, { timeout: 15000 });
     await page.waitForTimeout(300);
-    const cont = page.locator('button:has-text("Continue career"), button:has-text("Continue")').first();
-    if (await cont.count()) { await cont.click(); }
-    else {
-      const loadCareer = page.locator('button:has-text("Load career")').first();
-      if (await loadCareer.count()) { await loadCareer.click(); await page.waitForTimeout(300); }
-      const slot = page.locator('button[onclick="mnLoad(\'1\')"]').first();
-      if (await slot.count()) { await slot.click(); }
-    }
-    await page.waitForFunction(() => typeof G !== "undefined" && G && G.n, null, { timeout: 10000 }).catch(() => { });
-    await page.waitForTimeout(300);
+    // Continue may select an autosave with the same quarter, office and player name.
+    await page.getByRole("button", {name:/Load career/i}).first().click({timeout:5000});
+    await page.locator("button[onclick=\"mnLoad('1')\"]").click({timeout:5000});
+    await page.waitForFunction(() => typeof G !== "undefined" && G && G.n, null, {timeout:10000});
+    ok("manual slot 1 restores the entire career", await page.evaluate(expected => saveText() === expected, expectedText));
     const loaded = await q();
     ok("the save reloads at the same quarter", loaded.q === saved.q, { saved: saved.q, loaded: loaded.q });
     ok("the save reloads the same career", loaded.office === saved.office && loaded.name === saved.name, { saved: saved.name, loaded: loaded.name });
@@ -170,7 +166,7 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
       const txt = await page.evaluate(() => document.querySelector("#main-content").innerText.replace(/\s+/g, " "));
       ok(`${label}: Office names the office`, txt.includes(label), txt.slice(0, 90));
       ok(`${label}: Office has real actions`, await page.locator("#main-content button:not([disabled])").count() >= 2, null);
-      const before = await page.evaluate(() => ({ cap: G.cap, q: G.n.q, ord: (G.ex && G.ex.or || []).length, tab }));
+      const before = await page.evaluate(() => ({ cap: G.cap, q: G.n.q, ord: (G.ex && G.ex.ord || []).length, tab }));
       const main = page.locator("#main-content");
       let acted = null;
       for (const selector of [".office-order button:enabled", ".office-act-row button:enabled", ".office-desk button:enabled"]) {
@@ -181,7 +177,7 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
         break;
       }
       await page.waitForTimeout(400);
-      const after = await page.evaluate(() => ({ cap: G.cap, q: G.n.q, ord: (G.ex && G.ex.or || []).length, tab, msg: typeof msg === "string" ? msg.slice(0, 80) : "" }));
+      const after = await page.evaluate(() => ({ cap: G.cap, q: G.n.q, ord: (G.ex && G.ex.ord || []).length, tab, msg: typeof msg === "string" ? msg.slice(0, 80) : "" }));
       // an effect is a spent slot, a signed order, a quarter passed, or a real navigation (a desk card that opens the drafting desk)
       ok(`${label}: a desk action runs and changes state`, !!acted && (after.cap !== before.cap || after.ord !== before.ord || after.q !== before.q || after.tab !== before.tab), { acted, before, after });
       await page.screenshot({ path: path.join(SHOTS, `career-${off}-${w}.png`) });
@@ -206,8 +202,8 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
     await page.waitForTimeout(400);
     const exAfter = await page.evaluate(() => ({ ord: ((G.ex && G.ex.ord) || []).length, cap: G.cap, last: ((G.ex && G.ex.ord) || []).slice(-1)[0] || null }));
     ok("an executive order is signed through the Executive tab", !!order && exAfter.ord === exBefore.ord + 1, { order, before: exBefore.ord, after: exAfter.ord });
-    ok("signing an order spends the slot its button quotes", !order || exAfter.cap === exBefore.cap - 1, { before: exBefore.cap, after: exAfter.cap });
-    ok("the signed order is recorded as an order", !order || !!(exAfter.last && Object.keys(exAfter.last).length >= 2), exAfter.last && Object.keys(exAfter.last).slice(0, 6));
+    ok("signing an order spends the slot its button quotes", !!order && exAfter.cap === exBefore.cap - 1, { before: exBefore.cap, after: exAfter.cap });
+    ok("the signed order is recorded as an order", !!order && !!(exAfter.last && Object.keys(exAfter.last).length >= 2), exAfter.last && Object.keys(exAfter.last).slice(0, 6));
     await page.screenshot({ path: path.join(SHOTS, `executive-order-${w}.png`) });
 
     // congressional: the chamber tabs switch a House member to the federal chamber, and the roll call desk follows
@@ -229,10 +225,10 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
       const box = s && (s.querySelector(".drawer,.dossier,.panel,article,aside") || s.nextElementSibling);
       return { open: !!s && getComputedStyle(s).display !== "none", overlay: s ? s.className : null, panel: box ? box.className : null, chars: box ? (box.innerText || "").trim().length : 0 };
     });
-    ok("a member's dossier opens from the chamber list", !linkCount || (drawer.open && drawer.chars > 40), { links: linkCount, member: memberName, drawer });
+    ok("a member's dossier opens from the chamber list", linkCount > 0 && drawer.open && drawer.chars > 40, { links: linkCount, member: memberName, drawer });
     const closed = await page.evaluate(() => { const s = document.querySelector(".scrim"); if (!s) return null; const x = document.querySelector(".scrim .x, .drawer .x"); if (x) x.click(); else s.click(); return true; });
     await page.waitForTimeout(240);
-    ok("the dossier closes again without losing the workspace", closed === null || !(await page.evaluate(() => !!document.querySelector(".scrim"))), { closed });
+    ok("the dossier closes again without losing the workspace", closed === true && !(await page.evaluate(() => !!document.querySelector(".scrim"))), { closed });
     ok("the workspace is intact after the dossier closes", (await page.evaluate(() => (document.querySelector("#main-content") || {}).innerText || "")).length > 200, null);
 
     ok("no console or page errors", errors.length === 0, errors.slice(0, 3));

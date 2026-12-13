@@ -31,7 +31,7 @@ function cosAsk(bid,mid){const b=bOf(bid),m=who(mid);if(!b||!m||m.P||b.sp.id!=0|
  const rel=relOf(m);if(rel<30){if(G.cap<1){msg="Your schedule is full this quarter. Only people who already trust you take your calls.";return render()}G.cap--}
  G.cq[mid]=G.n.q;const w=cosWill(m,b),A=wrS();
  if(w.ok){b.cos.push(mid);remember(m,"ally",w.x?3:2,`agreed to co-sponsor your ${b.t}`,b.id);if(w.x){A.xp=Math.min(8,+(A.xp+.8).toFixed(1));chron(m,`Co-sponsored a bill with ${G.me.nm} across party lines`)}
-  log(b,b.ch,"cosp",`${m.nm} (${m.p}) signed on as a co-sponsor.`);{const ld=G.ld[b.ch];if(w.x||(ld&&m.p==ld.maj))obMake(m,G.me,b,"cosponsor")}b.att=cl((b.att||0)+.15,0,1);msg=`${m.nm} agrees to co-sponsor “${b.t}”${w.x?"; a colleague from the other party signing on will be noticed on both sides":""}. They will expect you to return the favor on a bill of theirs.`}
+  log(b,b.ch,"cosp",`${m.nm} (${m.p}) signed on as a co-sponsor.`);const ld=G.ld[b.ch],debt=(w.x||ld&&m.p==ld.maj)&&obMake(m,G.me,b,"cosponsor");b.att=cl((b.att||0)+.15,0,1);msg=`${m.nm} agrees to co-sponsor “${b.t}”${w.x?"; a colleague from the other party signing on will be noticed on both sides":""}.${debt?" They will expect you to return the favor on a bill they sponsor or support.":""}`}
  else{if(rel<10&&w.v<-.3)remember(m,"note",-.3,`you asked them to co-sponsor ${b.t}, which they could not support`,b.id);msg=`${m.nm} declines to co-sponsor: ${String(w.why).replace(/^./,c=>c.toLowerCase())}`.replace(/\.?$/,".")}
  render()}
 // joining a colleague's bill: it costs a slot, ties you to the sponsor, and puts your name on the record

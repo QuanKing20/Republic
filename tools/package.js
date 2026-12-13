@@ -42,7 +42,16 @@ const local = [], central = [];
 let offset = 0;
 for (const file of files) {
   const name = Buffer.from(file);
-  const data = fs.readFileSync(path.join(dist, file));
+  // Match the accepted Windows artifact even on LF checkouts. Only touch copied runtime text.
+  const target = path.join(dist, file);
+  let data = fs.readFileSync(target);
+  if (/\.(?:html|css|js|json)$/.test(file)) {
+    const text = data.toString("utf8");
+    if (!Buffer.from(text).equals(data)) throw Error("Invalid UTF-8 " + file);
+    const canonical = Buffer.from(text.replace(/\r?\n/g, "\r\n"));
+    if (!canonical.equals(data)) fs.writeFileSync(target, canonical);
+    data = canonical;
+  }
   const compressed = zlib.deflateRawSync(data);
   const header = Buffer.alloc(30);
   header.writeUInt32LE(0x04034b50);
