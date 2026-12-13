@@ -1,3 +1,27 @@
+## Dec 13 DESKTOP SUCCESSOR: #228 obligations accepted, Courts defect corrected (`freebuff/desktop-successor-228`)
+
+Claude's recovery candidate #228 (`be99989c`) was replayed independently on #227 (`d3a74d64`). Its co-sponsorship
+ledger (`G.ob`: `world.js`, `office.js`, `alliance.js`, optional saved field, `SAVE_VER` unchanged) is accepted; the
+rest of #228 was based on the older `37c3186b` and would have reverted the desktop records and two QA-instrument
+corrections, so only those source/test/research files were applied.
+
+**The Courts failures were three, not two, and only one was a defect.** The trial ruling hard-coded "measure upheld"
+when the judge struck the measure (wrong assumption); the unanswered orphan's 7/9 bench was two retirements in the
+final quarter; the answered orphan's next-quarter shortfall was a rejected nominee (`f=1`). Stepping further found
+the real defect: an NPC chief always named their own party's closest nominee, so a divided Senate could leave two
+seats empty for years (`q=208` to `q=224`, five rejections). After two rejections the third nominee is now a
+consensus pick from the confirming chamber's majority and the NPC chooses by actual confirmation outlook; first and
+second attempts are unchanged, which keeps the six-career contract (`accepted:true`, CA 4/4/4, OH 1/1/1) and the
+career-progression distribution intact. Orphan seats fill inside six quarters.
+
+**Polish and tooling.** All eight low GUI notes are fixed (11 px labels on Stories/Courts/Justice/Office, menu chapters
+and election night; 32 px age slider) and the sweep now reports 0 findings. The advisor prompt is compact again
+(1,864 → 1,764 characters) after the changed world exposed more live items. The profile now warns on packed storage
+(424 Ki/100 q against 1,200) instead of reconstructed JSON; retained history is 3,268 KB/100 q by design. Added
+`tools/checkpoint.js` + `docs/CHECKPOINT.md`/`CHECKPOINT.json` + tests: durable notes with branch/HEAD/dirty state,
+`--all --push`, read-only `--recover`, and refusal of blank or detached checkpoints. Evidence:
+`docs/desktop-successor-228/`.
+
 ## Dec 13 DESKTOP INTEGRATION CLOSURE: one verified candidate and one playable ZIP (`freebuff/desktop-integration-candidate`)
 
 Frozen #223 (`b01b24f7`) plus accepted measurement-only #225 (`37c3186b`, code `5d00ff17`) now sit on one isolated

@@ -71,7 +71,7 @@ function goalOf(o) {
 /** An option is binding when it creates a promise the player may not be able to keep. Mirrors planner.decide, which learned it from BL-039. */
 function binding(it, optId, o) {
   const lawmaker = [0, 3, 4, 5].includes(o.off);
-  if ((it.k === "con" || it.k === "grp") && optId === "pledge") return "a pledge to act that you will not follow up; a broken one is gossiped to colleagues in every chamber";
+  if ((it.k === "con" || it.k === "grp") && optId === "pledge") return "a pledge you cannot keep is remembered";
   if (it.k === "ask" && (optId === "yes" || optId === "swap") && /back/.test(it.t || "") && !lawmaker) return "a promised vote you cannot cast without a seat in the chamber";
   return "";
 }
@@ -214,7 +214,7 @@ function render(a, max = 12) {
   for (const it of a.inbox) {
     let caution = "";
     if (it.avoid.length) { const why = it.avoid[0].why, once = whySeen.has(why); whySeen.add(why); caution = `; avoid ${it.avoid.map(x => x.id).join(", ")} (${once ? "same reason as above" : why})` }
-    L.push(`Open item ${it.id} (${it.kind}) "${it.title}": ${it.ranked ? "choose" : it.kind === "sx" ? "suggested" : "choose"} ${it.recommend}` + caution + ".");
+    L.push(`Item ${it.id} (${it.kind}) "${it.title}": ${it.ranked ? "choose" : it.kind === "sx" ? "suggested" : "choose"} ${it.recommend}` + caution + ".");
   }
   L.push("Useful now: " + a.actions.slice(0, max).map(x => x.stale ? `${x.ui} [skip: no effect]` : x.ui).join("; ") + ".");
   return L.join("\n");

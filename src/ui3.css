@@ -415,7 +415,7 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .shell .dossier-metric{min-width:0;padding:3px 8px;overflow-wrap:anywhere}
 .shell .dossier-guide{justify-self:end}
 @media(max-width:1100px){.shell .dossier-ribbon{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:7px 10px}.shell .dossier-resources{grid-column:1/-1;grid-row:2}.shell .dossier-guide{grid-column:2;grid-row:1}.shell .dossier-detail{display:none}.shell .dossier-metric{gap:2px;padding:3px 6px}.shell .dossier-value{font-size:18px}}
-@media(max-width:600px){.shell .dossier-resources{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.shell .dossier-metric{padding:2px 5px}.shell .dossier-label{font-size:10px}.shell .dossier-value{font-size:17px}.shell .dossier-identity h2{font-size:17px}.shell .dossier-identity .pt.sq{width:34px;height:38px}.shell .dossier-ribbon{position:relative;padding-block:3px;row-gap:5px}}
+@media(max-width:600px){.shell .dossier-resources{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.shell .dossier-metric{padding:2px 5px}.shell .dossier-label{font-size:11px}.shell .dossier-value{font-size:17px}.shell .dossier-identity h2{font-size:17px}.shell .dossier-identity .pt.sq{width:34px;height:38px}.shell .dossier-ribbon{position:relative;padding-block:3px;row-gap:5px}}
 
 /* Office: the dossier ribbon owns recognition, approval and resource metrics. */
 .shell .command-brief{display:flex;justify-content:flex-start;align-items:center;max-width:250px}
@@ -768,7 +768,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .wz .stp-i.on{background:linear-gradient(90deg,#ad8c523b,#b79b6b08);box-shadow:inset 2px 0 #d0ad77}
 .wz .stp-i.on i{background:var(--material-gold);box-shadow:0 2px 5px #0005}
 @media(max-width:900px){.mn.mn-title{padding:35px 20px 42px;align-items:flex-start}.mn.mn-title .box{grid-template-columns:1fr;gap:24px;max-width:590px}.title-frame{inset:8px}.title-identity{padding:0}.mn-title .seal{width:42px;height:42px;margin:0 0 8px}.title-kicker{font-size:10px;margin-bottom:8px}.mn.mn-title .box h1{font-size:clamp(40px,10vw,68px)}.title-rule{margin:10px 0}.mn-title .title-chapters{margin-top:12px}.mn.mn-title .ver{position:static;margin-top:12px}.mn.mn-title{flex-direction:column}.mn.mn-title .menu{padding:14px}.mn .pane.menu-pane{padding:18px;max-height:calc(100vh - 88px);margin-top:45px}.setr .ctl{min-width:0}.setr input[type=range]{width:min(140px,30vw)}}
-@media(max-width:480px){.setr{align-items:flex-start;flex-direction:column;gap:7px}.setr .ctl{justify-content:flex-start;flex-wrap:wrap}.slotc{flex-wrap:wrap}.slotc .t{min-width:110px}.mn.mn-title .menu .menu-action{padding:10px 11px}.title-chapters{font-size:10px;gap:7px}}
+@media(max-width:480px){.setr{align-items:flex-start;flex-direction:column;gap:7px}.setr .ctl{justify-content:flex-start;flex-wrap:wrap}.slotc{flex-wrap:wrap}.slotc .t{min-width:110px}.mn.mn-title .menu .menu-action{padding:10px 11px}.title-chapters{font-size:11px;gap:7px}}
 @media(prefers-reduced-motion:reduce){.mn .menu-action,.sw2:before,.slotc,.wz .stp-i i{transition:none}}
 .rm .mn .menu-action,.rm .sw2:before,.rm .slotc,.rm .wz .stp-i i{transition:none!important}
 
@@ -811,7 +811,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .broadcast-result h3{font:600 clamp(24px,3vw,38px)/1.2 var(--serif);color:#f4e7cd;margin:8px 0}
 .broadcast-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
 .broadcast-actions button{min-height:40px}
-@media(max-width:600px){.broadcast-masthead{gap:6px}.broadcast-brand{font-size:10px;letter-spacing:.08em}.broadcast-desk.nbox{padding:12px}.broadcast-desk .election-map{padding:8px}.broadcast-call-list{grid-template-columns:repeat(2,minmax(0,1fr))}.broadcast-map-key{gap:7px}.broadcast-actions{justify-content:stretch}.broadcast-actions button{flex:1}}
+@media(max-width:600px){.broadcast-masthead{gap:6px}.broadcast-brand{font-size:11px;letter-spacing:.08em}.broadcast-desk.nbox{padding:12px}.broadcast-desk .election-map{padding:8px}.broadcast-call-list{grid-template-columns:repeat(2,minmax(0,1fr))}.broadcast-map-key{gap:7px}.broadcast-actions{justify-content:stretch}.broadcast-actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){.broadcast-desk .meter i,.broadcast-desk .evb span,.broadcast-desk .nb2 i{transition:none!important}}
 .rm .broadcast-desk .meter i,.rm .broadcast-desk .evb span,.rm .broadcast-desk .nb2 i{transition:none!important}
 
@@ -847,7 +847,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .view[data-screen="Stories"] .case h3{font:600 clamp(22px,2.5vw,30px)/1.18 var(--serif);color:#f2e5d0;margin:0 0 6px}
 .view[data-screen="Stories"] .case .m,.view[data-screen="Stories"] .case small.m{color:#bac8d2}
 .view[data-screen="Stories"] .case .cause{background:#111e29;border-left:2px solid var(--k);padding:13px 14px;margin:14px 0;line-height:1.65;color:#e0e5eb}
-.story-label{font:650 10px var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#d7c198;margin:16px 0 7px}
+.story-label{font:650 11px var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#d7c198;margin:16px 0 7px}
 .view[data-screen="Stories"] .case .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
 .view[data-screen="Stories"] .case .cc{min-width:0;align-items:center;background:#263642;padding:8px;border:1px solid #536471;border-radius:4px}
 .view[data-screen="Stories"] .case .tl{border-color:#586b7a;margin-left:4px;padding-left:16px}.view[data-screen="Stories"] .case .tl li{line-height:1.55;padding-bottom:7px}.view[data-screen="Stories"] .case .tl li small{display:block;font-size:11px;color:#b5c7d4}
@@ -1366,6 +1366,9 @@ small.m,.case .story-case-meta,.chip .cs{font-size:12.5px}
 .view .k.lk,.view .k[aria-disabled="true"]{border-style:dashed;border-color:#44525f;background:#111a24}
 .view .k.lk b,.view .k[aria-disabled="true"] b{color:#c2ccd6}
 .view .k.off{opacity:.78}
+
+/* Touch targets: the starting-age slider keeps a 32 px hit area at the narrow wizard width. */
+#ng-age{min-height:32px}
 
 /* ---- Stories: one situation read top to bottom (what happened, why, what you can do,
    where the work happens) with the record folded underneath. */

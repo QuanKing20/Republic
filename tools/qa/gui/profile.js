@@ -56,7 +56,10 @@ async function main(o = args(process.argv.slice(2))) {
   if (worstRender > LIMITS.renderMs) rep.findings.push(`render() of a tab takes ${worstRender} ms (limit ${LIMITS.renderMs})`);
   if (Math.max(...samples.map(s => s.loadMs + s.loadRenderMs)) > LIMITS.loadMs) rep.findings.push(`loading a save takes longer than ${LIMITS.loadMs} ms`);
   if (rep.growth.heapMBPer100q > LIMITS.heapGrowthMBPer100q) rep.findings.push(`the JS heap grows ${rep.growth.heapMBPer100q} MB per 100 quarters after garbage collection (limit ${LIMITS.heapGrowthMBPer100q})`);
-  if (rep.growth.saveKbPer100q / 100 > LIMITS.saveKbPerQuarter) rep.warnings.push(`Uncompressed JSON grows ${rep.growth.saveKbPer100q} Ki code units per 100 quarters; investigate retained-state anatomy, without pruning history.`);
+  // The browser stores the packed text, not the reconstructed JSON. Report the retained-history anatomy, and warn on
+  // the bytes the player's quota actually holds; an uncompressed-growth warning could not be acted on without pruning history.
+  rep.retained = { jsonKbPer100q: rep.growth.saveKbPer100q, packedKbPer100q: rep.storage.packedGrowthKbPer100q, limitKbPerQuarter: LIMITS.saveKbPerQuarter };
+  if (rep.storage.packedGrowthKbPer100q != null && rep.storage.packedGrowthKbPer100q / 100 > LIMITS.saveKbPerQuarter) rep.warnings.push(`Packed save grows ${rep.storage.packedGrowthKbPer100q} Ki code units per 100 quarters (limit ${LIMITS.saveKbPerQuarter * 100}); investigate retained state without pruning history.`);
   if(rep.storage.maxUtf16Bytes>LIMITS.storageBytes)rep.findings.push("Actual localStorage usage exceeded conservative 4 MiB UTF-16 storage estimate");
   if(rep.storage.packedGrowthKbPer100q===null||rep.storage.packedGrowthKbPer100q/100>LIMITS.saveKbPerQuarter)rep.findings.push("Packed save growth missing or exceeds 12 Ki code units per quarter");
   if(samples.some(x=>!x.slotRestored||!x.slotExact||x.slotQuarter!==x.quarter))rep.findings.push("Actual autosave failed exact round-trip or quarter check");
@@ -74,7 +77,7 @@ function table(r) {
     "| Quarters | p50 ms | tick | autosave | render |", "|---|---|---|---|---|", ...r.byDecade.map(d => `| ${d.from}-${d.to} | ${d.p50} | ${d.tick} | ${d.save} | ${d.render} |`), "",
     "| After q | heap MB (after GC) | raw Ki chars | stored Ki chars | save ms | load ms (+render) | DOM nodes | people | laws | log |", "|---|---|---|---|---|---|---|---|---|---|", ...r.samples.map(s => `| ${s.q} | ${s.heapMB} | ${s.kb} | ${s.storedKb} | ${s.saveMs} | ${s.loadMs} (+${s.loadRenderMs}) | ${s.nodes} | ${s.people} | ${s.laws} | ${s.alog} |`), "",
     `Slowest tab render at any sample: ${r.worstRender} ms. Per tab at the last sample: ${Object.entries(r.samples[r.samples.length - 1].rows).map(([k, v]) => `${k} ${v}`).join(", ")}.`,
-    `Growth per 100 quarters: heap ${r.growth.heapMBPer100q} MB, save ${r.growth.saveKbPer100q} KB. Cold load of the final save (3 reloads): ${r.cold.map(c => c.ms + " ms").join(", ")}. Long tasks ${r.longTasks.n} (worst ${r.longTasks.worst} ms).`,
+    `Growth per 100 quarters: heap ${r.growth.heapMBPer100q} MB, save ${r.growth.saveKbPer100q} KB, packed ${r.retained.packedKbPer100q} KB (limit ${r.retained.limitKbPerQuarter * 100}). Cold load of the final save (3 reloads): ${r.cold.map(c => c.ms + " ms").join(", ")}. Long tasks ${r.longTasks.n} (worst ${r.longTasks.worst} ms).`,
     `Storage: peak ${r.storage.maxCodeUnits} code units (${r.storage.maxUtf16Bytes} estimated UTF-16 bytes); packed growth ${r.storage.packedGrowthKbPer100q} Ki code units per 100 quarters; exact autosave restores ${r.storage.exactRestores}/${r.samples.length}.`,...r.warnings.map(x=>"WARNING: "+x),
     r.findings.length ? "\nFINDINGS:\n- " + r.findings.join("\n- ") : "\nNo limit broken."];
   return L.join("\n");
