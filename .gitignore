@@ -6,3 +6,6 @@ qa-report/
 __pycache__/
 *.pyc
 *.pyo
+
+# Disposable isolated art dependency trials
+.venv-gpu-candidate*/

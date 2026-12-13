@@ -4,9 +4,9 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from diffusers import StableDiffusionPipeline, LCMScheduler
 torch.set_num_threads(4)
-pipe=StableDiffusionPipeline.from_pretrained("stable-diffusion-v1-5/stable-diffusion-v1-5",torch_dtype=torch.float32,safety_checker=None,variant="fp16" if False else None)
+pipe=StableDiffusionPipeline.from_pretrained("stable-diffusion-v1-5/stable-diffusion-v1-5",torch_dtype=torch.float32,safety_checker=None,revision="451f4fe16113bff5a5d2269ed5ad43b0592e9a14",use_safetensors=True,trust_remote_code=False)
 pipe.scheduler=LCMScheduler.from_config(pipe.scheduler.config)
-pipe.load_lora_weights("latent-consistency/lcm-lora-sdv1-5",weight_name="pytorch_lora_weights.safetensors")
+pipe.load_lora_weights("latent-consistency/lcm-lora-sdv1-5",weight_name="pytorch_lora_weights.safetensors",revision="cf2fced511dbe7e26c8d1d397e728fbab875db4b",use_safetensors=True)
 pipe.fuse_lora()
 from diffusers import StableDiffusionImg2ImgPipeline
 i2i=StableDiffusionImg2ImgPipeline(**pipe.components)
