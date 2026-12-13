@@ -4,6 +4,44 @@ Owner-review record of interface changes. Every entry pairs captures of the **sa
 
 Base: `05aa01d` (staging visual pass). This batch: the SVG label, focus and workspace-coverage pass.
 
+## Dec 12 (correction) — the fold measured inside the dock, an emergency brought to the top, 1280×720 cleared
+
+Independent review of the first polish pass found the instrument 94px too generous and two visibility defects.
+Corrected and re-measured on the same fixture at 1280×720, 1440×900, 1920×1080 and 2560×1440; captures and exact
+blobs in `QA/screenshots/art-executive-polish/` (`before-*.png` on the candidate, `*.png` here).
+
+| | President 1280 | Governor 1280 | President 1440 | Governor 1440 | Governor 1920 |
+|---|---|---|---|---|---|
+| First option, candidate → corrected | 664 → **414** (below dock → **above it**) | 662 → **444** (below → **above**) | 644 → **472** | 642 → **478** | 685 → **419** |
+| Option rows fully above the dock | 0 → 1 | 0 → 1 | 1 → 1 | 1 → 1 | 4 → 2 |
+| Matters named above the dock | 1 → 2 | 1 → 2 | 1 → 2 | 1 → 2 | 2 → 3 |
+
+The first pass had reported "2 option rows in the fold at 1440"; against the dock it was one. What is real: the first
+option moved ~170–220px up, a second matter's title is readable, the column is 17–27% shorter, the Governor's first
+controls clear the dock at 1280×720, and an emergency in force is now a strip under the masthead instead of a panel
+after section 08. At 1920 the candidate's four visible Governor rows came from 151px-wide memo bodies; the corrected
+page shows two readable matters.
+
+---
+## Dec 12 — the Executive preview desk, before and after, at both desktop widths
+
+The opt-in L2 desk on the combined candidate (`b52bbe90`) was measured with one harness and then rebuilt. Same
+fixture, same seed, same viewports; captures and the exact file blobs are in `QA/screenshots/art-executive-polish/`
+(`before-*.png` on the candidate, `*.png` on this revision). Full record: `report.md`, `polish.md`.
+
+| | President 1440 | Governor 1440 | President 1920 | Governor 1920 |
+|---|---|---|---|---|
+| First option, candidate → polished | 644 → **472** | 642 → **478** | 557 → **413** | 685 → **419** |
+| Option rows above the fold | 1 → **2** | 1 → **2** | 2 → 2 | 2 → **3** |
+| Column height | 5461 → **4421** | 5512 → **4449** | 5308 → **4105** | 5569 → **4117** |
+| Memo measure (est. chars) | 72 | 72 | 74 | 74 |
+
+What the pictures show: the banner and the second title block are one masthead over the painted room; sections are a
+number on the rule and their own name, so "The pen" no longer labels two instruments; the Governor's paper is the
+President's width with a state letterhead instead of a squeezed two-up memo column (151px → a document measure); the
+pen is a spread at 1920; the cabinet is two-up with its measurements under each name; and the observer's dossier
+opens on the state's room.
+
 ## Dec 8 — the 232 contrast review samples, measured instead of excused
 
 On the alpha candidate (#160, head `5e23e13f`) the strict desktop audit had **0 findings and 232 review samples** over 66/66 views. They were one hole and one nesting bug, not 232 pictures to inspect:

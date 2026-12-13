@@ -1,0 +1,552 @@
+{
+  "basis": "Independent mutations of fresh Chromium reports in this folder. No gameplay input or simulation changes.",
+  "rejected": 78,
+  "results": [
+    {
+      "name": "missingCandidacy",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingCandidacy",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingCandidacy",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingCandidacy",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingCandidacy",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingCandidacy",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingElection",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingElection",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingElection",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingElection",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingElection",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingElection",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongMode",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongMode",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongMode",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongMode",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongMode",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongMode",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noChair",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noChair",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noChair",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noChair",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noChair",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noChair",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "meetingsOnly",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "meetingsOnly",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "meetingsOnly",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "meetingsOnly",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "meetingsOnly",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "meetingsOnly",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongBill",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongBill",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongBill",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongBill",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongBill",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "wrongBill",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noAmendment",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noAmendment",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noAmendment",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noAmendment",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noAmendment",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noAmendment",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noCoalition",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noCoalition",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noCoalition",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noCoalition",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noCoalition",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "noCoalition",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingHouse",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingHouse",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingHouse",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingHouse",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingHouse",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingHouse",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSenate",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSenate",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSenate",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSenate",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSenate",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSenate",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSignature",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSignature",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSignature",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSignature",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSignature",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingSignature",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingLaw",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingLaw",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingLaw",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingLaw",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingLaw",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "missingLaw",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "coverage-gap"
+    },
+    {
+      "name": "exception",
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "result": "interaction-failure"
+    },
+    {
+      "name": "exception",
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "result": "interaction-failure"
+    },
+    {
+      "name": "exception",
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "result": "interaction-failure"
+    },
+    {
+      "name": "exception",
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "result": "interaction-failure"
+    },
+    {
+      "name": "exception",
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "result": "interaction-failure"
+    },
+    {
+      "name": "exception",
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "result": "interaction-failure"
+    }
+  ]
+}

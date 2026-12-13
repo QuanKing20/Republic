@@ -210,6 +210,7 @@ const GT=[
 <p>The executive branch: agencies, the cabinet, executive orders, budgets, crises and oversight.</p>
 <details><summary>If you hold executive office</summary><p>You can appoint and dismiss leaders, issue orders where the law gives you authority, and propose a budget. Each action states its legal authority first. Courts can overturn orders without one.</p></details>
 <details><summary>If you do not</summary><p>You can still read how the government is run: who leads each agency, how it is performing and what the governor or president has ordered.</p></details>
+<details><summary>The preview desk</summary><p>In <b>Settings</b>, under Display, <b>Executive desk (preview)</b> draws this tab as a working desk: decisions as memoranda, the cabinet as a roster, and the queue of business in a column beside it. The current screen stays the default, the switch returns to it immediately, and every control on the preview is the same action as on the current screen.</p></details>
 <details><summary>Why an action is unavailable</summary><p>The button says why: not your office, no statutory authority, already used this quarter, or no schedule slot.</p></details>`)},
 {id:"s-courts",c:"scr",t:"Courts",k:"courts justices cases rulings precedent",h:GU(`
 <p>Justices, pending cases, rulings and precedents.</p>
