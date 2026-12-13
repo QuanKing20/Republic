@@ -361,20 +361,23 @@
 .shell .view[data-screen="Courts"] .judicial-bench > h3 { margin: 0 0 8px; padding: 0; border: 0; font: 700 9px/1.4 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--brass-1); }
 .shell .view[data-screen="Courts"] .judicial-bench .bench { display: flex; flex-wrap: wrap; gap: 5px; }
 .shell .view[data-screen="Courts"] .judicial-bench .jus {
-  flex: 1 1 152px; min-width: 0; display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-rows: auto auto;
-  gap: 1px 7px; align-items: center; padding: 5px 7px 6px;
+  flex: 1 1 calc(33.333% - 6px); max-width: calc(33.333% - 6px); min-width: 0; display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto auto auto;
+  gap: 1px 8px; align-items: center; padding: 6px 8px 7px;
   border: 1px solid var(--vein); border-top: 2px solid var(--brass-1); border-radius: 0;
   background: linear-gradient(180deg, #18212b, #121a22);
 }
 .shell .view[data-screen="Courts"] .judicial-bench .jus .pf { grid-column: 1; grid-row: 1/3; margin: 0; }
 .shell .view[data-screen="Courts"] .judicial-bench .jus .pf img { width: 28px; height: 34px; object-fit: cover; border: 1px solid #2b3644; border-radius: 0; }
-.shell .view[data-screen="Courts"] .judicial-bench .jus h4 { grid-column: 2; grid-row: 1; margin: 0; font: 500 12.5px/1.2 var(--serif); color: #f0ead9; }
+/* A plaque name wraps at a word, never inside one: `ui3.css` allows any word to break, which turned the empty seat
+ * into "Vac / ant" and the nomination line into "nom / inati / on". */
+.shell .view[data-screen="Courts"] .judicial-bench .jus h4 { grid-column: 2; grid-row: 1; margin: 0; font: 500 13px/1.2 var(--serif); color: #f0ead9; overflow-wrap: normal; word-break: normal; hyphens: none; }
 .shell .view[data-screen="Courts"] .judicial-bench .jus small.m,
 .shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta small { font: 9.5px/1.3 var(--sans); color: var(--ink-3); }
 .shell .view[data-screen="Courts"] .judicial-bench .jus small.m { grid-column: 2; grid-row: 2; margin: 0; }
-.shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta { grid-column: 2; grid-row: 2; margin: 0; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta { grid-column: 1/-1; grid-row: 3; margin: 2px 0 0; padding-top: 3px; border-top: 1px solid #26313d; overflow-wrap: normal; word-break: normal; }
 .shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta small { font: 9.5px/1.3 var(--sans); color: var(--ink-3); }
 .shell .view[data-screen="Courts"] .judicial-bench .jus.vac { border-top-color: var(--brass-1); background: repeating-linear-gradient(135deg, #141b23, #141b23 6px, #10171e 6px, #10171e 12px); }
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac h4 { white-space: nowrap; }
 .shell .view[data-screen="Courts"] .judicial-bench .jus.vac h4 { color: var(--brass-2); }
 
 /* ---- Justice: the same chamber, two columns of brief ---------------------------------------------------------- */
@@ -389,3 +392,19 @@
  * inheriting a 15 px line from the heading it sits in. */
 .shell .view[data-screen="Courts"] .judicial-bench .jus h4 .lnk { display: inline-block; min-height: 26px; line-height: 26px; }
 .shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta a { display: inline-block; min-height: 26px; line-height: 26px; }
+
+/* ---- The empty seat -----------------------------------------------------------------------------------------
+ * A vacancy is not a plaque with a portrait: the markup is a block of text where the others have a face, so on a
+ * two-column card grid it fell into the 30 px portrait column and broke "Vacant" into "Vaca / nt". The empty seat
+ * gets the whole plaque and wraps at its words.
+ */
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac > div:not(.pf) {
+  grid-column: 1/-1; grid-row: 1/span 2; align-self: start;
+  overflow-wrap: normal; word-break: normal; hyphens: none;
+}
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac > div:not(.pf) b {
+  display: block; font: 500 14px/1.3 var(--serif); color: var(--brass-2); letter-spacing: .02em;
+}
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac > div:not(.pf) small.m {
+  display: block; margin-top: 3px; font: 10px/1.4 var(--sans); color: var(--ink-3);
+}

@@ -140,7 +140,7 @@
   display: flex; flex-wrap: wrap; gap: 5px;
 }
 .shell .view[data-screen="Courts"] .judicial-bench .jus {
-  flex: 1 1 132px; min-width: 0; display: grid; grid-template-columns: 26px minmax(0, 1fr); grid-template-rows: auto auto;
+  flex: 1 1 176px; min-width: 0; display: grid; grid-template-columns: 26px minmax(0, 1fr); grid-template-rows: auto auto;
   gap: 0 7px; align-items: center; padding: 5px 7px; border: 1px solid var(--con-line); border-left: 2px solid var(--con-line-2);
   border-radius: 0; background: #0c1218; box-shadow: none;
 }
@@ -298,3 +298,18 @@
 .shell .view[data-screen="Courts"] .judicial-bench .jus h4 .lnk { display: inline-block; min-height: 26px; padding: 3px 0; }
 .shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta small { color: #93a2b1 !important; }
 .shell .view[data-screen="Courts"] .court-report :is(.judicial-case .stg span.dn) { color: #a7b5c3 !important; }
+
+/* ---- The empty seat -----------------------------------------------------------------------------------------
+ * A vacancy is a block of text where the other seats have a portrait, so on the two-column chip grid it landed in the
+ * 26 px portrait column and broke "Vacant" and "nomination pending" mid-word. It takes the whole chip instead.
+ */
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac > div:not(.pf) {
+  grid-column: 1/-1; grid-row: 1/span 2; align-self: start;
+  overflow-wrap: normal; word-break: normal;
+}
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac > div:not(.pf) b {
+  display: block; font: 600 11px/1.3 var(--sans); color: var(--amber);
+}
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac > div:not(.pf) small.m {
+  display: block; margin-top: 2px; font: 9.5px/1.4 var(--sans); color: var(--con-dim);
+}
