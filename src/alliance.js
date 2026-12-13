@@ -17,8 +17,8 @@ const defeatFade=()=>{const s=G.me.sv;if(!s||s.lq==null||G.off>=0&&s.run>4)retur
 // ---- co-sponsorship
 const bOf=id=>G.bills.find(x=>x.id==id);
 function cosWill(m,b){const P=b.ver[b.ch]||b.p,bb=bv(b,P),v=V(m,bb),x=m.p!=G.me.p,rel=relPeek(m);
- const need=x?.3:.1,minRel=x?-5:-20,block=m.rv&&rel<-30?"the rivalry has to be dealt with first":(x&&m.loy>.8&&v<.6)?"a member that loyal to the other party will not cross over on this":null;
- let why=null;if(block)why=block;else if(v<need){const o=objOf(m,b,P);why=o&&o.txt?o.txt:"it does not fit their views"}else if(rel<minRel)why="they do not trust you enough yet";
+ const cr=credOf(),need=(x?.3:.1)+(cr.b>=2&&cr.c<.5?(.5-cr.c)*.6:0),minRel=x?-5:-20,block=m.rv&&rel<-30?"the rivalry has to be dealt with first":(x&&m.loy>.8&&v<.6)?"a member that loyal to the other party will not cross over on this":null;
+ let why=null;if(block)why=block;else if(v<need){const o=objOf(m,b,P);why=v>=(x?.3:.1)?"they have heard that you do not always follow through on what you promise":o&&o.txt?o.txt:"it does not fit their views"}else if(rel<minRel)why="they do not trust you enough yet";
  return{ok:!why,v,x,rel,why}}
 function cosCands(b){const ch=b.ch,A=G.me.al||{},have=b.cos||[],sp=b.sp&&b.sp.id;if(b.sp.id!=0||b.req||!["committee","calendar"].includes(b.st))return[];
  const C=b.cm&&G.cm[ch]?cmte(ch,b.cm):null,M=members(ch).filter(m=>!m.P&&m.id!=sp&&!have.includes(m.id)&&(!C||b.st!="committee"||C.mem.includes(m.id)||true));
