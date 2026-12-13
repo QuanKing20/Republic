@@ -1,6 +1,6 @@
 "use strict";
 // Packaged-game acceptance (issue #65, Windows and desktop release). It checks the file a player actually receives, not the repository:
-//   1. (--build) builds dist/Republic.zip with tools/package.js (on Windows that runs tar.exe, a code path no Linux run can exercise);
+//   1. (--build) builds dist/Republic.zip with the cross-platform Node 22+ writer in tools/package.js,
 //   2. reads the zip in pure Node (no unzip or PowerShell needed): rejects backslash or absolute or ".." entry names, a missing top folder, files that must never ship
 //      (tests, tools, QA material, experimental portraits), a bad CRC, and any file that index.html references but the zip does not hold;
 //   3. extracts it with Node into a path that contains a space and a non-ASCII letter (as C:\Users\Jose Muñoz\Downloads does), and, with --os-extract, ALSO with the
