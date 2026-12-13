@@ -1,0 +1,1180 @@
+{
+ "schema": "republic.game.visual/1",
+ "label": "game-directions",
+ "at": "2026-12-13T23:55:25.342Z",
+ "target": {
+  "revision": "84bd8fecbcdef672e67ca8a8c66ea041bcf72b89",
+  "branch": "freebuff/game-visual-intelligence",
+  "dirty": false,
+  "srcTree": "88e6862b1b06a36b14e49793798b06592a93b2e9",
+  "courts": "84bd8fec",
+  "note": "revision and dirty describe the tree when the run began; srcTree identifies the game code that was drawn"
+ },
+ "playwright": "1.65.2",
+ "engine": "chromium 159.0.8154.6",
+ "screens": [
+  {
+   "id": "laws",
+   "family": "Laws",
+   "tab": "Laws",
+   "role": "legislator",
+   "holdout": true,
+   "note": "the law ledger"
+  }
+ ],
+ "variants": [
+  "shipped",
+  "01-law-catalogue",
+  "02-law-statute",
+  "03-law-register"
+ ],
+ "overlayBytes": {
+  "shipped": 0,
+  "01-law-catalogue": 7271,
+  "02-law-statute": 7739,
+  "03-law-register": 7746
+ },
+ "families": [
+  "Laws"
+ ],
+ "widths": [
+  1440
+ ],
+ "runs": [
+  {
+   "screen": "laws",
+   "variant": "shipped",
+   "family": "Laws",
+   "holdout": true,
+   "note": "the law ledger",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-lines/screens/laws@1440.png",
+   "sha256": "3580344cb966e9d563e342625c73832afdbcf80aec69b094e55f9f054158f28f",
+   "bytes": 509576,
+   "full": "QA/screenshots/game-lines/screens/laws@1440-full.png",
+   "fullBytes": 613726,
+   "state": {
+    "ok": true,
+    "tab": "Laws",
+    "want": "Laws",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 1056,
+    "mastheadShare": 0.037,
+    "firstContentY": 60,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 1056,
+    "columns": "none",
+    "headings": 6,
+    "controls": 0,
+    "focusable": 0,
+    "textChars": 743,
+    "cards": 5,
+    "images": 1,
+    "gridChildren": []
+   },
+   "type": {
+    "ladder": [
+     36,
+     14,
+     12.5,
+     12,
+     11
+    ],
+    "steps": 5,
+    "biggest": 36,
+    "body": 14,
+    "counts": {
+     "11": 1,
+     "12": 5,
+     "14": 2,
+     "36": 1,
+     "12.5": 8
+    },
+    "headings": [
+     36,
+     12,
+     21,
+     21,
+     21,
+     21
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/law-library.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1182,
+      117
+     ],
+     "box": {
+      "x": 233,
+      "y": 117,
+      "w": 1182,
+      "h": 117
+     },
+     "scale": 1.154,
+     "aspectError": 4.7056,
+     "fit": "cover",
+     "filter": "none",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "The lawbook",
+     "box": {
+      "x": 257,
+      "y": 137,
+      "w": 86,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Laws in force",
+     "box": {
+      "x": 257,
+      "y": 154,
+      "w": 385,
+      "h": 39
+     },
+     "size": 36
+    },
+    {
+     "t": "Every enacted law, its provisions, its e",
+     "box": {
+      "x": 257,
+      "y": 197,
+      "w": 385,
+      "h": 20
+     },
+     "size": 14
+    },
+    {
+     "t": "Enacted laws in Ohio",
+     "box": {
+      "x": 250,
+      "y": 266,
+      "w": 1148,
+      "h": 27
+     },
+     "size": 12
+    },
+    {
+     "t": "● fully supported · ◐ partially supporte",
+     "box": {
+      "x": 250,
+      "y": 305,
+      "w": 1148,
+      "h": 22
+     },
+     "size": 14
+    },
+    {
+     "t": "Q2 2029 · active",
+     "box": {
+      "x": 536,
+      "y": 384,
+      "w": 91,
+      "h": 17
+     },
+     "size": 12.5
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 253,
+      "y": 425,
+      "w": 51,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 253,
+      "y": 467,
+      "w": 161,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Q4 2028 · active",
+     "box": {
+      "x": 509,
+      "y": 552,
+      "w": 91,
+      "h": 17
+     },
+     "size": 12.5
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 253,
+      "y": 594,
+      "w": 51,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 253,
+      "y": 636,
+      "w": 161,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Q4 2028 · active",
+     "box": {
+      "x": 450,
+      "y": 721,
+      "w": 91,
+      "h": 17
+     },
+     "size": 12.5
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 253,
+      "y": 762,
+      "w": 51,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 253,
+      "y": 804,
+      "w": 161,
+      "h": 16
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Q3 2027 · struck",
+     "box": {
+      "x": 815,
+      "y": 889,
+      "w": 93,
+      "h": 17
+     },
+     "size": 12.5
+    },
+    {
+     "t": "● struck down or canceled until Q3 2030",
+     "box": {
+      "x": 253,
+      "y": 930,
+      "w": 217,
+      "h": 16
+     },
+     "size": 12
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 253,
+      "y": 972,
+      "w": 161,
+      "h": 16
+     },
+     "size": 12.5
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "laws",
+   "variant": "01-law-catalogue",
+   "family": "Laws",
+   "holdout": true,
+   "note": "the law ledger",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-lines/screens/laws--01-law-catalogue@1440.png",
+   "sha256": "6dc2b507edbd3acd572e8320b217f5c9c19f4216e68c82e4d8cc7396bed7165b",
+   "bytes": 294715,
+   "full": "QA/screenshots/game-lines/screens/laws--01-law-catalogue@1440-full.png",
+   "fullBytes": 294332,
+   "state": {
+    "ok": true,
+    "tab": "Laws",
+    "want": "Laws",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 474,
+    "mastheadShare": 0.053,
+    "firstContentY": 49,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 900,
+    "columns": "590px 590px",
+    "headings": 6,
+    "controls": 0,
+    "focusable": 0,
+    "textChars": 739,
+    "cards": 5,
+    "images": 1,
+    "gridChildren": [
+     3
+    ]
+   },
+   "type": {
+    "ladder": [
+     23,
+     11.5,
+     11,
+     10,
+     9
+    ],
+    "steps": 5,
+    "biggest": 23,
+    "body": 11.5,
+    "counts": {
+     "9": 9,
+     "10": 1,
+     "11": 1,
+     "23": 1,
+     "11.5": 5
+    },
+    "headings": [
+     23,
+     10,
+     16.5,
+     16.5,
+     16.5,
+     16.5
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/law-library.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1194,
+      82
+     ],
+     "box": {
+      "x": 227,
+      "y": 109,
+      "w": 1194,
+      "h": 82
+     },
+     "scale": 1.166,
+     "aspectError": 7.1905,
+     "fit": "cover",
+     "filter": "saturate(0.7) contrast(1.05) brightness(0.85)",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "The lawbook",
+     "box": {
+      "x": 245,
+      "y": 131,
+      "w": 1158,
+      "h": 11
+     },
+     "size": 9
+    },
+    {
+     "t": "Laws in force",
+     "box": {
+      "x": 245,
+      "y": 143,
+      "w": 156,
+      "h": 25
+     },
+     "size": 23
+    },
+    {
+     "t": "Every enacted law, its provisions, its e",
+     "box": {
+      "x": 419,
+      "y": 152,
+      "w": 322,
+      "h": 16
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Enacted laws in Ohio",
+     "box": {
+      "x": 241,
+      "y": 217,
+      "w": 154,
+      "h": 24
+     },
+     "size": 10
+    },
+    {
+     "t": "● fully supported · ◐ partially supporte",
+     "box": {
+      "x": 409,
+      "y": 216,
+      "w": 603,
+      "h": 16
+     },
+     "size": 11
+    },
+    {
+     "t": "Q2 2029 · active",
+     "box": {
+      "x": 281,
+      "y": 304,
+      "w": 520,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 281,
+      "y": 335,
+      "w": 60,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 281,
+      "y": 355,
+      "w": 520,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Q4 2028 · active",
+     "box": {
+      "x": 887,
+      "y": 304,
+      "w": 520,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 887,
+      "y": 335,
+      "w": 60,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 887,
+      "y": 355,
+      "w": 520,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Q4 2028 · active",
+     "box": {
+      "x": 281,
+      "y": 448,
+      "w": 520,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 281,
+      "y": 480,
+      "w": 60,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 281,
+      "y": 500,
+      "w": 520,
+      "h": 17
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Q3 2027 · struck",
+     "box": {
+      "x": 887,
+      "y": 448,
+      "w": 520,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "● struck down or canceled until Q3 2030",
+     "box": {
+      "x": 887,
+      "y": 480,
+      "w": 242,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 887,
+      "y": 500,
+      "w": 520,
+      "h": 17
+     },
+     "size": 11.5
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "laws",
+   "variant": "02-law-statute",
+   "family": "Laws",
+   "holdout": true,
+   "note": "the law ledger",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-lines/screens/laws--02-law-statute@1440.png",
+   "sha256": "a5980635f629ff954b3075ef90f0fd5e8fba01edf15a19951eceb812b3cf0f3d",
+   "bytes": 205205,
+   "full": "QA/screenshots/game-lines/screens/laws--02-law-statute@1440-full.png",
+   "fullBytes": 207397,
+   "state": {
+    "ok": true,
+    "tab": "Laws",
+    "want": "Laws",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 784,
+    "mastheadShare": 0.034,
+    "firstContentY": 35,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 900,
+    "columns": "none",
+    "headings": 6,
+    "controls": 0,
+    "focusable": 0,
+    "textChars": 739,
+    "cards": 5,
+    "images": 1,
+    "gridChildren": [
+     3,
+     2,
+     2
+    ]
+   },
+   "type": {
+    "ladder": [
+     24,
+     12.5,
+     12,
+     11.5,
+     8.5
+    ],
+    "steps": 5,
+    "biggest": 24,
+    "body": 12.5,
+    "counts": {
+     "12": 1,
+     "24": 1,
+     "8.5": 10,
+     "11.5": 1,
+     "12.5": 4
+    },
+    "headings": [
+     24,
+     8.5,
+     20,
+     20,
+     20,
+     20
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/law-library.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1232,
+      85
+     ],
+     "box": {
+      "x": 208,
+      "y": 94,
+      "w": 1232,
+      "h": 85
+     },
+     "scale": 1.203,
+     "aspectError": 7.1529,
+     "fit": "cover",
+     "filter": "grayscale(0.4) sepia(0.12) brightness(0.8)",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "The lawbook",
+     "box": {
+      "x": 444,
+      "y": 117,
+      "w": 760,
+      "h": 12
+     },
+     "size": 8.5
+    },
+    {
+     "t": "Laws in force",
+     "box": {
+      "x": 444,
+      "y": 129,
+      "w": 182,
+      "h": 26
+     },
+     "size": 24
+    },
+    {
+     "t": "Every enacted law, its provisions, its e",
+     "box": {
+      "x": 644,
+      "y": 139,
+      "w": 312,
+      "h": 17
+     },
+     "size": 12
+    },
+    {
+     "t": "Enacted laws in Ohio",
+     "box": {
+      "x": 444,
+      "y": 198,
+      "w": 760,
+      "h": 23
+     },
+     "size": 8.5
+    },
+    {
+     "t": "● fully supported · ◐ partially supporte",
+     "box": {
+      "x": 444,
+      "y": 223,
+      "w": 760,
+      "h": 18
+     },
+     "size": 11.5
+    },
+    {
+     "t": "Q2 2029 · active",
+     "box": {
+      "x": 546,
+      "y": 305,
+      "w": 624,
+      "h": 12
+     },
+     "size": 8.5
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 546,
+      "y": 335,
+      "w": 61,
+      "h": 11
+     },
+     "size": 8.5
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 546,
+      "y": 355,
+      "w": 616,
+      "h": 20
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Q4 2028 · active",
+     "box": {
+      "x": 546,
+      "y": 452,
+      "w": 624,
+      "h": 12
+     },
+     "size": 8.5
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 546,
+      "y": 482,
+      "w": 61,
+      "h": 11
+     },
+     "size": 8.5
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 546,
+      "y": 502,
+      "w": 616,
+      "h": 20
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Q4 2028 · active",
+     "box": {
+      "x": 546,
+      "y": 599,
+      "w": 624,
+      "h": 12
+     },
+     "size": 8.5
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 546,
+      "y": 629,
+      "w": 61,
+      "h": 11
+     },
+     "size": 8.5
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 546,
+      "y": 649,
+      "w": 616,
+      "h": 20
+     },
+     "size": 12.5
+    },
+    {
+     "t": "Q3 2027 · struck",
+     "box": {
+      "x": 546,
+      "y": 746,
+      "w": 624,
+      "h": 12
+     },
+     "size": 8.5
+    },
+    {
+     "t": "● struck down or canceled until Q3 2030",
+     "box": {
+      "x": 546,
+      "y": 776,
+      "w": 248,
+      "h": 11
+     },
+     "size": 8.5
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 546,
+      "y": 796,
+      "w": 616,
+      "h": 20
+     },
+     "size": 12.5
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  },
+  {
+   "screen": "laws",
+   "variant": "03-law-register",
+   "family": "Laws",
+   "holdout": true,
+   "note": "the law ledger",
+   "role": "legislator",
+   "width": 1440,
+   "height": 900,
+   "file": "QA/screenshots/game-lines/screens/laws--03-law-register@1440.png",
+   "sha256": "bb8e9138b7e1b7efdbdee59e9aa108b6e6358adc0ecd8ce86336958e0e1372f4",
+   "bytes": 175081,
+   "full": "QA/screenshots/game-lines/screens/laws--03-law-register@1440-full.png",
+   "fullBytes": 175353,
+   "state": {
+    "ok": true,
+    "tab": "Laws",
+    "want": "Laws",
+    "matches": true,
+    "q": 9,
+    "off": 0,
+    "cash": 0,
+    "bills": 39,
+    "laws": 4,
+    "stories": 5,
+    "headlines": 70,
+    "en": false
+   },
+   "defects": {},
+   "layout": {
+    "viewWidth": 1232,
+    "viewHeight": 383,
+    "mastheadShare": 0.053,
+    "firstContentY": 32,
+    "firstContentInFirstScreen": true,
+    "verticalScroll": 0,
+    "pageHeight": 900,
+    "columns": "none",
+    "headings": 6,
+    "controls": 0,
+    "focusable": 0,
+    "textChars": 735,
+    "cards": 5,
+    "images": 1,
+    "gridChildren": [
+     2,
+     2,
+     2
+    ]
+   },
+   "type": {
+    "ladder": [
+     17,
+     11,
+     10.5,
+     9,
+     8.5,
+     8
+    ],
+    "steps": 6,
+    "biggest": 17,
+    "body": 17,
+    "counts": {
+     "8": 1,
+     "9": 5,
+     "11": 5,
+     "17": 1,
+     "10.5": 1,
+     "8.5": 4
+    },
+    "headings": [
+     17,
+     9,
+     14.5,
+     14.5,
+     14.5,
+     14.5
+    ]
+   },
+   "images": [
+    {
+     "src": "scenes/law-library.webp",
+     "alt": "",
+     "natural": [
+      1024,
+      576
+     ],
+     "drawn": [
+      1188,
+      60
+     ],
+     "box": {
+      "x": 230,
+      "y": 106,
+      "w": 1188,
+      "h": 60
+     },
+     "scale": 1.16,
+     "aspectError": 10.1375,
+     "fit": "cover",
+     "filter": "grayscale(0.7) contrast(1.1)",
+     "radius": "0px",
+     "shadow": null,
+     "border": "0px none",
+     "loaded": true,
+     "inFirstScreen": true
+    }
+   ],
+   "textRuns": [
+    {
+     "t": "The lawbook",
+     "box": {
+      "x": 234,
+      "y": 134,
+      "w": 84,
+      "h": 10
+     },
+     "size": 8
+    },
+    {
+     "t": "Laws in force",
+     "box": {
+      "x": 330,
+      "y": 126,
+      "w": 169,
+      "h": 20
+     },
+     "size": 17
+    },
+    {
+     "t": "Every enacted law, its provisions, its e",
+     "box": {
+      "x": 1133,
+      "y": 131,
+      "w": 281,
+      "h": 14
+     },
+     "size": 11
+    },
+    {
+     "t": "Enacted laws in Ohio",
+     "box": {
+      "x": 240,
+      "y": 183,
+      "w": 210,
+      "h": 23
+     },
+     "size": 9
+    },
+    {
+     "t": "● fully supported · ◐ partially supporte",
+     "box": {
+      "x": 466,
+      "y": 183,
+      "w": 593,
+      "h": 15
+     },
+     "size": 10.5
+    },
+    {
+     "t": "Q2 2029 · active",
+     "box": {
+      "x": 496,
+      "y": 228,
+      "w": 91,
+      "h": 12
+     },
+     "size": 8.5
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 300,
+      "y": 247,
+      "w": 60,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 566,
+      "y": 245,
+      "w": 129,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Q4 2028 · active",
+     "box": {
+      "x": 477,
+      "y": 285,
+      "w": 91,
+      "h": 12
+     },
+     "size": 8.5
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 300,
+      "y": 304,
+      "w": 60,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 508,
+      "y": 302,
+      "w": 129,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Q4 2028 · active",
+     "box": {
+      "x": 438,
+      "y": 343,
+      "w": 91,
+      "h": 12
+     },
+     "size": 8.5
+    },
+    {
+     "t": "● in force",
+     "box": {
+      "x": 300,
+      "y": 362,
+      "w": 60,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 504,
+      "y": 360,
+      "w": 129,
+      "h": 15
+     },
+     "size": 11
+    },
+    {
+     "t": "Q3 2027 · struck",
+     "box": {
+      "x": 685,
+      "y": 400,
+      "w": 94,
+      "h": 12
+     },
+     "size": 8.5
+    },
+    {
+     "t": "● struck down or canceled until Q3 2030",
+     "box": {
+      "x": 300,
+      "y": 419,
+      "w": 242,
+      "h": 12
+     },
+     "size": 9
+    },
+    {
+     "t": "no measurable outcomes yet",
+     "box": {
+      "x": 748,
+      "y": 417,
+      "w": 129,
+      "h": 15
+     },
+     "size": 11
+    }
+   ],
+   "errors": [],
+   "consoleErrors": []
+  }
+ ],
+ "summary": [
+  {
+   "screen": "laws",
+   "family": "Laws",
+   "holdout": true,
+   "captures": 4,
+   "defects": 0,
+   "byKind": {},
+   "pageErrors": 0,
+   "lowContrastWorst": 99,
+   "textChars": 743
+  }
+ ],
+ "errors": [],
+ "note": "Each capture is the shipped screen at a fixed frame, from a pinned fixture. The overlay used for the full plate is injected and removed: no game, asset or stylesheet file is edited by this run."
+}

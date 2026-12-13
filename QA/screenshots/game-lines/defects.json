@@ -1,0 +1,473 @@
+{
+ "schema": "republic.game.defects/1",
+ "at": "2026-12-13T23:55:26.945Z",
+ "record": {
+  "file": "QA/screenshots/game-lines/game-directions.json",
+  "revision": "84bd8fecbcdef672e67ca8a8c66ea041bcf72b89",
+  "sha256": "0e2da6553c2ddbd944158678904d668dbf2cfee83a869a5c29a8333792aa57ff"
+ },
+ "bench": null,
+ "thresholds": {
+  "glareBright95": 0.04,
+  "glareMean": 0.42,
+  "glareDarkFloor": 0.15,
+  "textContrastFloor": 4.5,
+  "largeTextContrastFloor": 3,
+  "targetMin": 24,
+  "photoMass": 0.1,
+  "photoShare": 0.45,
+  "glyphGap": 0.22,
+  "topEnergy": 0.16,
+  "typeSteps": 4,
+  "typeLead": 1.45,
+  "sparseChars": 900,
+  "artOverTextShare": 0.2
+ },
+ "evidence": null,
+ "summary": {
+  "screens": 4,
+  "calibration": 0,
+  "holdout": 4,
+  "clean": [
+   "laws",
+   "laws",
+   "laws",
+   "laws"
+  ],
+  "technical": [],
+  "budget": [],
+  "preference": [
+   {
+    "screen": "laws",
+    "findings": [
+     "sparse"
+    ]
+   },
+   {
+    "screen": "laws",
+    "findings": [
+     "sparse"
+    ]
+   },
+   {
+    "screen": "laws",
+    "findings": [
+     "sparse"
+    ]
+   },
+   {
+    "screen": "laws",
+    "findings": [
+     "shortLadder",
+     "sparse"
+    ]
+   }
+  ],
+  "byCode": {
+   "sparse": 4,
+   "shortLadder": 1
+  },
+  "families": [
+   {
+    "family": "Laws",
+    "screens": [
+     "laws",
+     "laws",
+     "laws",
+     "laws"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 5,
+    "meanLum": 0.216,
+    "meanTypeSteps": 5.25
+   }
+  ],
+  "distinctPairs": 6,
+  "pairs": 6,
+  "meanBright95": 0
+ },
+ "screens": [
+  {
+   "screen": "laws",
+   "variant": "shipped",
+   "family": "Laws",
+   "holdout": true,
+   "file": "QA/screenshots/game-lines/screens/laws@1440.png",
+   "full": "QA/screenshots/game-lines/screens/laws@1440-full.png",
+   "note": "the law ledger",
+   "sha256": "3580344cb966e9d563e342625c73832afdbcf80aec69b094e55f9f054158f28f",
+   "measures": {
+    "luminance": {
+     "mean": 0.1501,
+     "median": 0.13,
+     "p95": 0.39,
+     "bright85": 0.0055,
+     "bright95": 0.0001,
+     "dark15": 0.6254,
+     "byThird": [
+      0.352,
+      0.338,
+      0.31
+     ]
+    },
+    "saturation": 0.376,
+    "region": {
+     "score": -1.8836,
+     "median": 4.0271,
+     "below3": 3,
+     "of": 156,
+     "photoShare": 0.0819,
+     "photoMass": 0.01,
+     "glyphGap": 0.1613,
+     "topEnergy": 0.3707,
+     "lumStd": 0.1315,
+     "strength": 0.2537,
+     "byThird": [
+      0.4731,
+      0.2806,
+      0.2463
+     ]
+    },
+    "type": {
+     "steps": 5,
+     "biggest": 36,
+     "body": 14,
+     "lead": 2.571
+    },
+    "content": {
+     "chars": 743,
+     "images": 1,
+     "controls": 0,
+     "cards": 5,
+     "pageHeight": 1056
+    }
+   },
+   "findings": [
+    {
+     "code": "sparse",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "textChars": 743,
+      "cards": 5
+     },
+     "threshold": ">= 900 characters in the first screen",
+     "message": "the first screen holds 743 characters of record: a workspace with little to read",
+     "standard": null
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 1
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "laws",
+   "variant": "01-law-catalogue",
+   "family": "Laws",
+   "holdout": true,
+   "file": "QA/screenshots/game-lines/screens/laws--01-law-catalogue@1440.png",
+   "full": "QA/screenshots/game-lines/screens/laws--01-law-catalogue@1440-full.png",
+   "note": "the law ledger",
+   "sha256": "6dc2b507edbd3acd572e8320b217f5c9c19f4216e68c82e4d8cc7396bed7165b",
+   "measures": {
+    "luminance": {
+     "mean": 0.2667,
+     "median": 0.11,
+     "p95": 0.81,
+     "bright85": 0.0022,
+     "bright95": 0.0001,
+     "dark15": 0.6966,
+     "byThird": [
+      0.256,
+      0.637,
+      0.108
+     ]
+    },
+    "saturation": 0.251,
+    "region": {
+     "score": -2.6132,
+     "median": 4.8006,
+     "below3": 76,
+     "of": 229,
+     "photoShare": 0.0378,
+     "photoMass": 0.0044,
+     "glyphGap": 0.7742,
+     "topEnergy": 0.4183,
+     "lumStd": 0.3019,
+     "strength": 0.2344,
+     "byThird": [
+      0.4704,
+      0.3909,
+      0.1387
+     ]
+    },
+    "type": {
+     "steps": 5,
+     "biggest": 23,
+     "body": 11.5,
+     "lead": 2
+    },
+    "content": {
+     "chars": 739,
+     "images": 1,
+     "controls": 0,
+     "cards": 5,
+     "pageHeight": 900
+    }
+   },
+   "findings": [
+    {
+     "code": "sparse",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "textChars": 739,
+      "cards": 5
+     },
+     "threshold": ">= 900 characters in the first screen",
+     "message": "the first screen holds 739 characters of record: a workspace with little to read",
+     "standard": null
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 1
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "laws",
+   "variant": "02-law-statute",
+   "family": "Laws",
+   "holdout": true,
+   "file": "QA/screenshots/game-lines/screens/laws--02-law-statute@1440.png",
+   "full": "QA/screenshots/game-lines/screens/laws--02-law-statute@1440-full.png",
+   "note": "the law ledger",
+   "sha256": "a5980635f629ff954b3075ef90f0fd5e8fba01edf15a19951eceb812b3cf0f3d",
+   "measures": {
+    "luminance": {
+     "mean": 0.3455,
+     "median": 0.11,
+     "p95": 0.81,
+     "bright85": 0.0019,
+     "bright95": 0.0001,
+     "dark15": 0.6119,
+     "byThird": [
+      0.178,
+      0.453,
+      0.369
+     ]
+    },
+    "saturation": 0.246,
+    "region": {
+     "score": -1.732,
+     "median": 4.2476,
+     "below3": 83,
+     "of": 201,
+     "photoShare": 0.0378,
+     "photoMass": 0.0044,
+     "glyphGap": 0.1613,
+     "topEnergy": 0.4154,
+     "lumStd": 0.3413,
+     "strength": 0.2518,
+     "byThird": [
+      0.4299,
+      0.2354,
+      0.3346
+     ]
+    },
+    "type": {
+     "steps": 5,
+     "biggest": 24,
+     "body": 12.5,
+     "lead": 1.92
+    },
+    "content": {
+     "chars": 739,
+     "images": 1,
+     "controls": 0,
+     "cards": 5,
+     "pageHeight": 900
+    }
+   },
+   "findings": [
+    {
+     "code": "sparse",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "textChars": 739,
+      "cards": 5
+     },
+     "threshold": ">= 900 characters in the first screen",
+     "message": "the first screen holds 739 characters of record: a workspace with little to read",
+     "standard": null
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 1
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "laws",
+   "variant": "03-law-register",
+   "family": "Laws",
+   "holdout": true,
+   "file": "QA/screenshots/game-lines/screens/laws--03-law-register@1440.png",
+   "full": "QA/screenshots/game-lines/screens/laws--03-law-register@1440-full.png",
+   "note": "the law ledger",
+   "sha256": "bb8e9138b7e1b7efdbdee59e9aa108b6e6358adc0ecd8ce86336958e0e1372f4",
+   "measures": {
+    "luminance": {
+     "mean": 0.1016,
+     "median": 0.07,
+     "p95": 0.21,
+     "bright85": 0.003,
+     "bright95": 0.0001,
+     "dark15": 0.932,
+     "byThird": [
+      0.409,
+      0.309,
+      0.282
+     ]
+    },
+    "saturation": 0.305,
+    "region": {
+     "score": -2.6058,
+     "median": 5.5672,
+     "below3": 0,
+     "of": 22,
+     "photoShare": 0.0504,
+     "photoMass": 0.0096,
+     "glyphGap": 1,
+     "topEnergy": 0.4599,
+     "lumStd": 0.1125,
+     "strength": 0.2556,
+     "byThird": [
+      0.5263,
+      0.3195,
+      0.1542
+     ]
+    },
+    "type": {
+     "steps": 6,
+     "biggest": 17,
+     "body": 17,
+     "lead": 1
+    },
+    "content": {
+     "chars": 735,
+     "images": 1,
+     "controls": 0,
+     "cards": 5,
+     "pageHeight": 900
+    }
+   },
+   "findings": [
+    {
+     "code": "shortLadder",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "steps": 6,
+      "biggest": 17,
+      "body": 17,
+      "lead": 1
+     },
+     "threshold": ">= 4 steps, biggest at least 1.45x body",
+     "message": "the screen sets 6 sizes, the largest 1x the body: little hierarchy in type",
+     "standard": null
+    },
+    {
+     "code": "sparse",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "textChars": 735,
+      "cards": 5
+     },
+     "threshold": ">= 900 characters in the first screen",
+     "message": "the first screen holds 735 characters of record: a workspace with little to read",
+     "standard": null
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 2
+   },
+   "status": "clean",
+   "repetition": []
+  }
+ ],
+ "pairs": [
+  {
+   "a": "laws",
+   "b": "laws",
+   "sameFamily": true,
+   "ssim": 0.5143,
+   "dhash": 26,
+   "histogram": 0.2217,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "laws",
+   "sameFamily": true,
+   "ssim": 0.4892,
+   "dhash": 26,
+   "histogram": 0.3283,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "laws",
+   "sameFamily": true,
+   "ssim": 0.6152,
+   "dhash": 27,
+   "histogram": 0.0765,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "laws",
+   "sameFamily": true,
+   "ssim": 0.4843,
+   "dhash": 22,
+   "histogram": 0.1104,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "laws",
+   "sameFamily": true,
+   "ssim": 0.6294,
+   "dhash": 11,
+   "histogram": 0.2363,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "laws",
+   "sameFamily": true,
+   "ssim": 0.5422,
+   "dhash": 23,
+   "histogram": 0.333,
+   "distinct": true
+  }
+ ],
+ "portraits": [],
+ "styleDrift": [],
+ "note": "Technical findings are defects a fix can close. Budget findings are measurements against a stated threshold, each with a bench family behind it. Preference findings are numbers about design and choose nothing. No detector here outranks the owner's eye."
+}

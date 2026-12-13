@@ -147,30 +147,32 @@ test("the Laws directions are diverse, inside the budget, and keep the record", 
   const r = need(path.join(LINES, "game-directions.json"), "the directions record");
   assert.equal(d.schema, "republic.game.directions/1");
   assert.equal(r.target.dirty, false, "the directions were captured on a dirty tree");
+  assert.equal(d.record.dirty, false);
+  const page = d.screens.find(s => s.screen === "laws");
+  assert.ok(page, "the Laws screen is not in the directions report");
   const variants = r.variants.filter(v => v !== "shipped");
   assert.ok(variants.length >= 3, "only " + variants.length + " directions");
-  for (const v of variants) assert.ok(d.competitive.includes(v), v + " reached the sheet without clearing the gate: " + JSON.stringify((d.rejected || []).find(x => x.variant === v)));
-  for (const v of (d.rejected || d.summary.rejected || [])) {
-    const x = d.directions.find(y => y.variant === (v.variant || v));
-    assert.ok(x && x.reasons && x.reasons.length, (v.variant || v) + " was rejected without a reason");
+  const competitive = page.summary.competitive;
+  for (const v of variants) assert.ok(competitive.includes(v), v + " reached the sheet without clearing the gate");
+  for (const v of page.summary.rejected) {
+    const x = page.directions.find(y => y.variant === v.variant);
+    assert.ok(x && x.reasons && x.reasons.length, v.variant + " was rejected without a reason");
   }
   // The gate can reject: a direction is competitive only with zero technical and zero budget findings.
-  for (const v of d.competitive) {
-    const x = d.directions.find(y => y.variant === v);
-    assert.equal(x.findings.technical, 0, v + " carries a technical finding");
-    assert.equal(x.findings.budget, 0, v + " carries a budget finding");
-    assert.ok(x.bright95 <= d.gate.bright95, v + " is over the near-white budget");
-    assert.ok(x.mean <= d.gate.meanLum, v + " is over the mean-luminance budget");
+  for (const v of competitive) {
+    const x = page.directions.find(y => y.variant === v);
+    assert.equal(x.counts.technical, 0, v + " carries a technical finding");
+    assert.equal(x.counts.budget, 0, v + " carries a budget finding");
+    assert.ok(x.luminance.bright95 <= d.gate.bright95, v + " is over the near-white budget");
+    assert.ok(x.luminance.mean <= d.gate.meanLum, v + " is over the mean-luminance budget");
+    assert.ok(x.luminance.dark15 >= d.gate.dark15, v + " has no dark ground");
     assert.deepEqual(x.nearDuplicateOf, [], v + " reads as another direction's composition");
+    assert.equal(x.keepsContent, true, v + " hides part of the record");
   }
-  const distinct = Object.values(d.pairs || {}).filter(p => p.distinct).length || d.summary.distinctPairs;
-  assert.ok(distinct >= 6, "only " + distinct + " distinct pairs among four renderings");
-  // A direction may restyle the page; it may not delete the law. Every direction keeps the record's text.
-  const shipped = r.runs.find(x => x.variant === "shipped" && x.screen === "laws");
-  for (const v of variants) {
-    const run = r.runs.find(x => x.variant === v && x.screen === "laws");
-    assert.ok(run.layout.textChars >= shipped.layout.textChars * 0.9, v + " hides part of the record (" + run.layout.textChars + " vs " + shipped.layout.textChars + " characters)");
-  }
+  const distinct = page.pairs.filter(p => p.distinct).length;
+  assert.equal(page.pairs.length, (variants.length + 1) * variants.length / 2, "every pair was not compared");
+  assert.equal(distinct, page.pairs.length, "a pair of renderings reads as the same composition");
+  assert.ok(fs.existsSync(path.join(ROOT, d.gallery)), "the labelled sheet is missing");
 });
 
 test("a correction is closed only by a measurement, and it opens nothing", () => {
