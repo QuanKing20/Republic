@@ -1,0 +1,220 @@
+{
+  "head": "d6b75b6362e140ae88a8cfbfc33584e4b22cae4f",
+  "runs": [
+    {
+      "id": 49128709507,
+      "name": "alpha-endurance",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 385,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128709507/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128709507/logs",
+      "workflow_id": 442996624
+    },
+    {
+      "id": 49128709881,
+      "name": "tests",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 778,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128709881/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128709881/logs",
+      "workflow_id": 438998281
+    },
+    {
+      "id": 49128708893,
+      "name": "legislative-comparison",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 364,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708893/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708893/logs",
+      "workflow_id": 443039228
+    },
+    {
+      "id": 49128708578,
+      "name": "windows-compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 423,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708578/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708578/logs",
+      "workflow_id": 441595865
+    },
+    {
+      "id": 49128708610,
+      "name": "deep-graphics",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 384,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708610/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708610/logs",
+      "workflow_id": 443001140
+    },
+    {
+      "id": 49128708587,
+      "name": "exhaustive-system-audit",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 366,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708587/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708587/logs",
+      "workflow_id": 443055119
+    },
+    {
+      "id": 49128708976,
+      "name": "repository-audit",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 369,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708976/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708976/logs",
+      "workflow_id": 443047992
+    },
+    {
+      "id": 49128708846,
+      "name": "installed-stack-verification",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 222,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708846/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708846/logs",
+      "workflow_id": 443062074
+    },
+    {
+      "id": 49128708680,
+      "name": "qa",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 609,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708680/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708680/logs",
+      "workflow_id": 441270028
+    },
+    {
+      "id": 49128708814,
+      "name": "career-interface",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 301,
+      "jobs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708814/jobs",
+      "logs_url": "https://api.github.com/repos/QuanKing20/Republic/actions/runs/49128708814/logs",
+      "workflow_id": 442727004
+    }
+  ],
+  "regression": [
+    {
+      "id": 151126471918,
+      "name": "Regression shard 2/4",
+      "conclusion": "success",
+      "counts": [
+        "# tests 809",
+        "# pass 808",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 1"
+      ],
+      "skip": [
+        "ok 482 - five save and load cycles through the Save & load panel keep one record per person # SKIP playwright is not installed"
+      ],
+      "examples": 18
+    },
+    {
+      "id": 151126472075,
+      "name": "Regression shard 1/4",
+      "conclusion": "success",
+      "counts": [
+        "# tests 208",
+        "# pass 208",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ],
+      "skip": [],
+      "examples": 0
+    },
+    {
+      "id": 151126472207,
+      "name": "Regression shard 4/4",
+      "conclusion": "success",
+      "counts": [
+        "# tests 227",
+        "# pass 227",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ],
+      "skip": [],
+      "examples": 0
+    },
+    {
+      "id": 151126472253,
+      "name": "Regression shard 3/4",
+      "conclusion": "success",
+      "counts": [
+        "# tests 234",
+        "# pass 234",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ],
+      "skip": [],
+      "examples": 0
+    }
+  ],
+  "career": {
+    "revision": "d6e90aaa9080f7aa6d74a142070b7bc1934e5e56",
+    "browser": "160.0.8195.19",
+    "accepted": false,
+    "cases": [
+      {
+        "state": "CA",
+        "seed": 12,
+        "mode": 0,
+        "status": "legislative-slice-reached",
+        "ms": 60061,
+        "agreements": 4
+      },
+      {
+        "state": "CA",
+        "seed": 12,
+        "mode": 1,
+        "status": "legislative-slice-reached",
+        "ms": 61582,
+        "agreements": 4
+      },
+      {
+        "state": "CA",
+        "seed": 12,
+        "mode": 2,
+        "status": "legislative-slice-reached",
+        "ms": 61333,
+        "agreements": 4
+      },
+      {
+        "state": "OH",
+        "seed": 8,
+        "mode": 0,
+        "status": "political-defeat",
+        "ms": 60464,
+        "agreements": 3
+      },
+      {
+        "state": "OH",
+        "seed": 8,
+        "mode": 1,
+        "status": "political-defeat",
+        "ms": 63939,
+        "agreements": 3
+      },
+      {
+        "state": "OH",
+        "seed": 8,
+        "mode": 2,
+        "status": "political-defeat",
+        "ms": 62677,
+        "agreements": 3
+      }
+    ]
+  }
+}

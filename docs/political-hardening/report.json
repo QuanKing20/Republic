@@ -1,0 +1,283 @@
+{
+  "revision": "d6b75b6362e140ae88a8cfbfc33584e4b22cae4f",
+  "base": "53d2620b74f30faf434df04aa1d1fa345883a5f9",
+  "browser": "149.0.7827.0",
+  "node": "v24.24.0",
+  "ms": 149971,
+  "diagnosticPassed": true,
+  "releaseAuthority": false,
+  "byState": {
+    "CA": {
+      "n": 6,
+      "signed": 6,
+      "full": 6,
+      "defeats": 0
+    },
+    "OH": {
+      "n": 6,
+      "signed": 1,
+      "full": 1,
+      "defeats": 5
+    }
+  },
+  "cases": [
+    {
+      "state": "CA",
+      "seed": 101,
+      "mode": 0,
+      "group": "cohort",
+      "ms": 53570,
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "mode": 1,
+      "group": "cohort",
+      "ms": 39234,
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "mode": 2,
+      "group": "cohort",
+      "ms": 41344,
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    {
+      "state": "CA",
+      "seed": 104,
+      "mode": 0,
+      "group": "cohort",
+      "ms": 39130,
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "mode": 1,
+      "group": "cohort",
+      "ms": 61571,
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "mode": 2,
+      "group": "cohort",
+      "ms": 45710,
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    {
+      "state": "OH",
+      "seed": 101,
+      "mode": 0,
+      "group": "cohort",
+      "ms": 41253,
+      "integrity": "consistent",
+      "outcome": "veto",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS"
+      ],
+      "status": "political-defeat"
+    },
+    {
+      "state": "OH",
+      "seed": 102,
+      "mode": 1,
+      "group": "cohort",
+      "ms": 49459,
+      "integrity": "consistent",
+      "outcome": "chair-refusal",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "coalition"
+      ],
+      "status": "political-defeat"
+    },
+    {
+      "state": "OH",
+      "seed": 103,
+      "mode": 2,
+      "group": "cohort",
+      "ms": 49508,
+      "integrity": "consistent",
+      "outcome": "markup-refusal",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH"
+      ],
+      "status": "political-defeat"
+    },
+    {
+      "state": "OH",
+      "seed": 104,
+      "mode": 0,
+      "group": "cohort",
+      "ms": 61805,
+      "integrity": "consistent",
+      "outcome": "chair-refusal",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "coalition"
+      ],
+      "status": "political-defeat"
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "mode": 1,
+      "group": "cohort",
+      "ms": 42901,
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    {
+      "state": "OH",
+      "seed": 106,
+      "mode": 2,
+      "group": "cohort",
+      "ms": 46912,
+      "integrity": "consistent",
+      "outcome": "seat-loss",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "coalition"
+      ],
+      "status": "political-defeat"
+    }
+  ]
+}

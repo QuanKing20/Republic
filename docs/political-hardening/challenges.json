@@ -1,0 +1,657 @@
+{
+  "revision": "d6b75b6362e140ae88a8cfbfc33584e4b22cae4f",
+  "diagnosticPassed": true,
+  "n": 81,
+  "legacyFalseSuccess": 35,
+  "detected": 81,
+  "results": [
+    {
+      "state": "CA",
+      "seed": 104,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 104,
+      "name": "missing final state",
+      "before": "coverage-gap",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 104,
+      "name": "quarter sequence",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 104,
+      "name": "SH submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 104,
+      "name": "SH deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 104,
+      "name": "SH scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 104,
+      "name": "SS submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 104,
+      "name": "SS deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 104,
+      "name": "SS scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "name": "missing final state",
+      "before": "coverage-gap",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "name": "quarter sequence",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "name": "SH submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "name": "SH deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "name": "SH scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "name": "SS submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "name": "SS deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 102,
+      "name": "SS scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "name": "missing final state",
+      "before": "coverage-gap",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "name": "quarter sequence",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "name": "SH submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "name": "SH deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "name": "SH scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "name": "SS submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "name": "SS deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 103,
+      "name": "SS scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 101,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 101,
+      "name": "missing final state",
+      "before": "coverage-gap",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 101,
+      "name": "quarter sequence",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 101,
+      "name": "SH submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 101,
+      "name": "SH deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 101,
+      "name": "SH scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 101,
+      "name": "SS submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 101,
+      "name": "SS deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 101,
+      "name": "SS scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 101,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 101,
+      "name": "missing final state",
+      "before": "political-defeat",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 101,
+      "name": "quarter sequence",
+      "before": "political-defeat",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 101,
+      "name": "deleted override vote",
+      "before": "political-defeat",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 101,
+      "name": "deleted passage in veto",
+      "before": "political-defeat",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 101,
+      "name": "both chambers override yet bill dies",
+      "before": "political-defeat",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "name": "missing final state",
+      "before": "coverage-gap",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "name": "quarter sequence",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "name": "SH submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "name": "SH deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "name": "SH scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "name": "SS submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "name": "SS deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 106,
+      "name": "SS scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "name": "missing final state",
+      "before": "coverage-gap",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "name": "quarter sequence",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "name": "SH submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "name": "SH deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "name": "SH scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "name": "SS submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "name": "SS deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "CA",
+      "seed": 105,
+      "name": "SS scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 102,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 102,
+      "name": "missing final state",
+      "before": "political-defeat",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 102,
+      "name": "quarter sequence",
+      "before": "political-defeat",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 103,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 103,
+      "name": "missing final state",
+      "before": "political-defeat",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 103,
+      "name": "quarter sequence",
+      "before": "political-defeat",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "name": "missing final state",
+      "before": "coverage-gap",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "name": "quarter sequence",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "name": "SH submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "name": "SH deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "name": "SH scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "name": "SS submajority",
+      "before": "legislative-slice-reached",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "name": "SS deleted passage",
+      "before": "coverage-gap",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 105,
+      "name": "SS scheduled only",
+      "before": "legislative-slice-reached",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 104,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 104,
+      "name": "missing final state",
+      "before": "political-defeat",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 104,
+      "name": "quarter sequence",
+      "before": "political-defeat",
+      "after": "integrity-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 106,
+      "name": "browser exception",
+      "before": "interaction-failure",
+      "after": "interaction-failure",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 106,
+      "name": "missing final state",
+      "before": "political-defeat",
+      "after": "coverage-gap",
+      "detected": true
+    },
+    {
+      "state": "OH",
+      "seed": 106,
+      "name": "quarter sequence",
+      "before": "political-defeat",
+      "after": "integrity-failure",
+      "detected": true
+    }
+  ]
+}
