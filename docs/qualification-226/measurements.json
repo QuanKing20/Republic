@@ -1,0 +1,311 @@
+{
+  "source": "e052fe5b205f063eb8b0835c35fd507f0528c876",
+  "tree": "41f4d401c16420976072e92415971691151f80ae",
+  "zipSHA256": "7fb0f36a3ec9da12726286e376c936975b7432bdf339baf9f764a4f4f02a6c21",
+  "cpu": {
+    "primary-1": {
+      "torch": "2.11.0+cpu",
+      "vision": "0.26.0+cpu",
+      "transformers": "5.26.0",
+      "fixtures": "996f7ea326760c94c48896ae85ae4b33f163e78d650604879dd20d7a639f6304",
+      "eager": {
+        "medianMs": 21.998760999849765,
+        "samplesMs": [
+          69.66736600043077,
+          38.59245200010264,
+          22.610441999859177,
+          30.800607000401214,
+          38.53328599961969,
+          20.03566699977455,
+          21.998760999849765,
+          18.757481999728043,
+          16.952281999692786,
+          15.872324000156368,
+          15.058280999710405
+        ],
+        "sha256": "53ad10f193b0ef2796a02b6b1e855154badb383db18148d78419f1c253320d28"
+      },
+      "sdpa": {
+        "medianMs": 12.092229000245425,
+        "samplesMs": [
+          13.360172999909992,
+          12.092229000245425,
+          13.258897000014258,
+          10.915408000073512,
+          12.406389999796374,
+          15.262058999724104,
+          10.850239000319561,
+          11.67708599996331,
+          11.970832000315568,
+          13.789364999865938,
+          11.248751000039192
+        ],
+        "sha256": "771c28698b782b80703889a23be019400cc6c71c07e247a8f55a58020f0f0cf5"
+      }
+    },
+    "AI-1": {
+      "torch": "2.13.0+cpu",
+      "vision": "0.28.0+cpu",
+      "transformers": "5.27.1",
+      "fixtures": "996f7ea326760c94c48896ae85ae4b33f163e78d650604879dd20d7a639f6304",
+      "eager": {
+        "medianMs": 25.34648799974093,
+        "samplesMs": [
+          71.88620599981732,
+          25.34648799974093,
+          30.233757999667432,
+          28.641003999837267,
+          28.283242000270548,
+          19.264436999947065,
+          17.828656999881787,
+          16.557744999772694,
+          20.23274000021047,
+          124.08033099973181,
+          17.20948199999839
+        ],
+        "sha256": "81894bea504cdff19ade74c9c1cda78712db17789d52abbdc9520970b5bb9783"
+      },
+      "sdpa": {
+        "medianMs": 11.03721699973903,
+        "samplesMs": [
+          11.960326000007626,
+          11.148704999868642,
+          14.33609300011085,
+          18.8813649997428,
+          10.07823100007954,
+          9.823249999953987,
+          11.03721699973903,
+          10.563709000052768,
+          9.643411999604723,
+          9.771667999757483,
+          18.570435000128782
+        ],
+        "sha256": "e16dfea103a02183bb0b7d1374315a565dcf646a8e3349674c964ec2380e3635"
+      }
+    },
+    "AI-2": {
+      "torch": "2.13.0+cpu",
+      "vision": "0.28.0+cpu",
+      "transformers": "5.27.1",
+      "fixtures": "996f7ea326760c94c48896ae85ae4b33f163e78d650604879dd20d7a639f6304",
+      "eager": {
+        "medianMs": 16.944687999966845,
+        "samplesMs": [
+          76.54215100001238,
+          24.10755099981543,
+          21.935534000022017,
+          16.116631999921083,
+          15.867615000388469,
+          17.400377999820194,
+          18.070116999751917,
+          16.944687999966845,
+          15.88228499986144,
+          16.860078999798134,
+          15.295927999886771
+        ],
+        "sha256": "81894bea504cdff19ade74c9c1cda78712db17789d52abbdc9520970b5bb9783"
+      },
+      "sdpa": {
+        "medianMs": 12.033617999804846,
+        "samplesMs": [
+          10.978964000059932,
+          11.33164900011252,
+          15.639552000266121,
+          11.741943999822979,
+          13.127537999935157,
+          13.29919299996618,
+          12.737072999698285,
+          11.739852000118844,
+          11.753298999792605,
+          21.85865699993883,
+          12.033617999804846
+        ],
+        "sha256": "e16dfea103a02183bb0b7d1374315a565dcf646a8e3349674c964ec2380e3635"
+      }
+    },
+    "primary-2": {
+      "torch": "2.11.0+cpu",
+      "vision": "0.26.0+cpu",
+      "transformers": "5.26.0",
+      "fixtures": "996f7ea326760c94c48896ae85ae4b33f163e78d650604879dd20d7a639f6304",
+      "eager": {
+        "medianMs": 19.485739000174362,
+        "samplesMs": [
+          78.80141900022863,
+          40.13762700014922,
+          16.104177000215714,
+          26.003583999681723,
+          19.485739000174362,
+          19.280142999832606,
+          18.170336999901338,
+          35.53788800036273,
+          27.685246999681112,
+          16.826340000079654,
+          16.888553999706346
+        ],
+        "sha256": "53ad10f193b0ef2796a02b6b1e855154badb383db18148d78419f1c253320d28"
+      },
+      "sdpa": {
+        "medianMs": 11.256899000272824,
+        "samplesMs": [
+          11.422118000155024,
+          11.256899000272824,
+          12.146512000072107,
+          10.66982799966354,
+          10.37601200005156,
+          10.507776000395097,
+          12.980880000213801,
+          11.349316000178078,
+          10.38832900030684,
+          12.242719999903784,
+          9.74185299992314
+        ],
+        "sha256": "771c28698b782b80703889a23be019400cc6c71c07e247a8f55a58020f0f0cf5"
+      }
+    }
+  },
+  "sameWeights": {
+    "weights": "9d58379a4f98775bc32ea72366036e6f77d36300d65080cc7f73dc24e05a5123",
+    "input": "7eb2ededa193ca87914a9804304ddf830b89a258958f79b343ee71108530f1b4",
+    "reference": "771c28698b782b80703889a23be019400cc6c71c07e247a8f55a58020f0f0cf5",
+    "candidate": "771c28698b782b80703889a23be019400cc6c71c07e247a8f55a58020f0f0cf5",
+    "maxAbs": 0.0,
+    "cosine": 1.0000009536743164
+  },
+  "sdxl": {
+    "base": "d3aeedbc122bb332fa956104803b297481db7863d1fb2d8879b9a1041e5086a9",
+    "tiled": "c617d21725e2b4df7d38bb74ce69d48cea0e6e568f0b3622bed324f23ce5fa96",
+    "image": "950055e20ebf52cf1264fff07a0bc64e9db7aaad65b18ab8ba6bee8a9ea48c99"
+  },
+  "smoke": {
+    "torch": "2.13.0+cpu",
+    "vision": "0.28.0+cpu",
+    "cuda_build": null,
+    "device": "cpu",
+    "flux_import": true,
+    "sketch_webp": true,
+    "synthetic_lora": true,
+    "text_to_image": true,
+    "image_to_image": true
+  },
+  "osv": {
+    "PyPI": {
+      "hash": "dbb5d8cad9bf892a8b790ed74e616af16b0b8eabd95b6fa21646a0995905eeb2",
+      "counts": {
+        "integrated-qa-.venv-gpu": 36,
+        "preview-direct": 6,
+        "primary-project-.venv": 56,
+        "proposed-windows": 55,
+        "running-comfy-python": 88,
+        "system-python": 1
+      },
+      "matches": {
+        "integrated-qa-.venv-gpu": 45,
+        "preview-direct": 0,
+        "primary-project-.venv": 36,
+        "proposed-windows": 0,
+        "running-comfy-python": 30,
+        "system-python": 0
+      }
+    },
+    "npm": {
+      "hash": "ada2ea57544d40664f9b6ea55d7e5ab7114d0d1c65110b9f3655e6d273e63ff6",
+      "counts": {
+        "artwork-worktree": 0,
+        "audit-worktree": 0,
+        "freebuff-worktree": 0,
+        "graphics-dependencies": 5,
+        "integrated-qa": 0,
+        "local-agent-worktree": 0,
+        "primary-project": 2,
+        "republic-home": 0,
+        "vision-worktree": 0
+      },
+      "matches": {
+        "artwork-worktree": 0,
+        "audit-worktree": 0,
+        "freebuff-worktree": 0,
+        "graphics-dependencies": 0,
+        "integrated-qa": 0,
+        "local-agent-worktree": 0,
+        "primary-project": 0,
+        "republic-home": 0,
+        "vision-worktree": 0
+      }
+    }
+  },
+  "historical-cpu": {
+    "head": "147fae5bdf0a9977621f4a6e6f554cd5d8ee20f6",
+    "benchmarkSha256": "94bef03a40daa85ac31ef0a37bd848aaf9898f30b1203ebd8eeb559b8502c7eb",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.21.0",
+      "model": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "revision": "114c1379950215c8b35dfcd4e90a5c251dde0d32",
+      "weightsBytes": 86406384,
+      "weightsSha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+      "Pillow": "13.0.0"
+    },
+    "phasesSeconds": {
+      "corpus": 1.3694531000219285,
+      "features": 26.91006790008396,
+      "scoringAndControls": 0.002835799939930439
+    },
+    "holdout": {
+      "tp": 96,
+      "fp": 4,
+      "tn": 27,
+      "fn": 0,
+      "abstainPositive": 0,
+      "abstainNegative": 65,
+      "precision": 0.96,
+      "recall": 1.0,
+      "abstention": 0.3385416666666667
+    },
+    "controls": {
+      "sameImageCorrect": 24,
+      "sameImageCount": 24,
+      "reversedAgreement": 192,
+      "reversedCount": 192
+    },
+    "peakCudaAllocatorReservedBytes": null,
+    "reportSHA256": "89a59b0ff29e30dfca54f8949b24a2b1ef0b03db3973672f7071a5e055d0075a"
+  },
+  "historical-cuda": {
+    "head": "147fae5bdf0a9977621f4a6e6f554cd5d8ee20f6",
+    "benchmarkSha256": "94bef03a40daa85ac31ef0a37bd848aaf9898f30b1203ebd8eeb559b8502c7eb",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.21.0",
+      "model": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "revision": "114c1379950215c8b35dfcd4e90a5c251dde0d32",
+      "weightsBytes": 86406384,
+      "weightsSha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+      "Pillow": "13.0.0"
+    },
+    "phasesSeconds": {
+      "corpus": 1.4157873999793082,
+      "features": 9.851506400154904,
+      "scoringAndControls": 0.0026901999954134226
+    },
+    "holdout": {
+      "tp": 96,
+      "fp": 4,
+      "tn": 27,
+      "fn": 0,
+      "abstainPositive": 0,
+      "abstainNegative": 65,
+      "precision": 0.96,
+      "recall": 1.0,
+      "abstention": 0.3385416666666667
+    },
+    "controls": {
+      "sameImageCorrect": 24,
+      "sameImageCount": 24,
+      "reversedAgreement": 192,
+      "reversedCount": 192
+    },
+    "peakCudaAllocatorReservedBytes": 234881024,
+    "reportSHA256": "a07b43409f445946c7d9a67c8603cdadd25fe62dbbf339a4d453ca457b2ae3a2"
+  }
+}

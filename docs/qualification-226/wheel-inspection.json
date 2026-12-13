@@ -1,0 +1,107 @@
+[
+  {
+    "package": "huggingface-hub",
+    "version": "2.3.0",
+    "wheel": "huggingface_hub-2.3.0-py3-none-any.whl",
+    "sha256": "5da369600233568a126eb5578754935b2add9446b42d9e2fc0927d56840ac1a5",
+    "lockReferences": {
+      "huggingface_hub/file_download.py": [
+        1258,
+        1273,
+        1485,
+        1503
+      ],
+      "huggingface_hub/utils/_fixes.py": [
+        77,
+        90,
+        109
+      ]
+    }
+  },
+  {
+    "package": "huggingface-hub",
+    "version": "2.6.0",
+    "wheel": "huggingface_hub-2.6.0-py3-none-any.whl",
+    "sha256": "d3b9bd106a477dc45cff89c2dff8877ea5bb6938c0b8427dba02a8a7f6fcbe79",
+    "lockReferences": {
+      "huggingface_hub/file_download.py": [
+        1271,
+        1286,
+        1449
+      ],
+      "huggingface_hub/utils/_fixes.py": [
+        78,
+        94,
+        96,
+        117,
+        125
+      ]
+    }
+  },
+  {
+    "package": "huggingface-hub",
+    "version": "2.7.0",
+    "wheel": "huggingface_hub-2.7.0-py3-none-any.whl",
+    "sha256": "25ba03433b07d6283d9e2e44dec70dc81995018c2800d72653dcb2ec2a2f8ad6",
+    "lockReferences": {
+      "huggingface_hub/file_download.py": [
+        1271,
+        1286,
+        1449
+      ],
+      "huggingface_hub/utils/_fixes.py": [
+        78,
+        94,
+        96,
+        117,
+        125
+      ]
+    }
+  },
+  {
+    "package": "filelock",
+    "version": "4.2.4",
+    "wheel": "filelock-4.2.4-py3-none-any.whl",
+    "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+    "lockReferences": {
+      "filelock/__init__.py": [
+        27,
+        39,
+        40,
+        45,
+        47,
+        62,
+        88,
+        89,
+        91,
+        101,
+        104,
+        141,
+        142,
+        144,
+        162,
+        165,
+        168
+      ],
+      "filelock/_api.py": [
+        70,
+        349,
+        417,
+        671,
+        1799
+      ],
+      "filelock/_windows.py": [
+        250,
+        271,
+        755,
+        766
+      ],
+      "filelock/_soft_rw/__init__.py": [
+        7,
+        8,
+        12,
+        13
+      ]
+    }
+  }
+]
