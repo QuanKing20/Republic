@@ -1,6 +1,6 @@
 {
  "schema": "republic.game.gallery/1",
- "at": "2026-12-13T23:48:23.713Z",
+ "at": "2026-12-13T23:50:45.742Z",
  "revision": "74f42ac4cfc5b4c43760e940a3cde2254151940e",
  "recordSha256": "a3c09331325fee3d91d695376687d38173b6d9d38e0f630ae672671fa30c6f3a",
  "pages": [
@@ -205,10 +205,10 @@
     "falsePositives": 0
    },
    "R2_measured_dinov3": {
-    "decided": 75,
+    "decided": 84,
     "correct": 75,
-    "wrong": 0,
-    "falsePositives": 0
+    "wrong": 9,
+    "falsePositives": 9
    }
   }
  },

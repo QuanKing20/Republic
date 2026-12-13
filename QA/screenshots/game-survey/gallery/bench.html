@@ -58,18 +58,18 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
 <div class="sub" style="margin-top:10px">Revision <code>74f42ac4</code> · 120 cases · calibration screens: office, legislature, elections, candidacy, election-night, elections-ballot, executive, stories · holdout screens: news, people, energy, history</div>
 <h2>Rules, all cases</h2><div class="sec"><table><tr><th>rule</th><th class="n">decided</th><th class="n">correct</th><th class="n">wrong</th><th class="n">false positives</th><th class="n">misses</th><th class="n">abstain</th><th class="n">accuracy</th></tr>
     <tr><td>R1_measured</td><td class="n">75</td><td class="n">75</td><td class="n">0</td>
-    <td class="n">0 / 36</td><td class="n">9 / 84</td><td class="n">37.5 %</td><td class="n">1.000</td></tr><tr><td>R2_measured_dinov3</td><td class="n">75</td><td class="n">75</td><td class="n">0</td>
-    <td class="n">0 / 36</td><td class="n">9 / 84</td><td class="n">37.5 %</td><td class="n">1.000</td></tr></table></div>
+    <td class="n">0 / 36</td><td class="n">9 / 84</td><td class="n">37.5 %</td><td class="n">1.000</td></tr><tr><td>R2_measured_dinov3</td><td class="n">84</td><td class="n">75</td><td class="n">9</td>
+    <td class="n">9 / 36</td><td class="n">9 / 84</td><td class="n">30.0 %</td><td class="n">0.893</td></tr></table></div>
 <h2>Holdout screens only</h2><div class="sec"><div class="sub">The number that answers “does this transfer”: the same thresholds, on screens that were not looked at while they were chosen.</div>
     <table><tr><th>rule</th><th class="n">decided</th><th class="n">correct</th><th class="n">wrong</th><th class="n">false positives</th><th class="n">misses</th><th class="n">abstain</th><th class="n">accuracy</th></tr><tr><td>R1_measured</td><td class="n">26</td><td class="n">26</td><td class="n">0</td>
-    <td class="n">0 / 12</td><td class="n">2 / 28</td><td class="n">35.0 %</td><td class="n">1.000</td></tr><tr><td>R2_measured_dinov3</td><td class="n">26</td><td class="n">26</td><td class="n">0</td>
-    <td class="n">0 / 12</td><td class="n">2 / 28</td><td class="n">35.0 %</td><td class="n">1.000</td></tr></table></div>
+    <td class="n">0 / 12</td><td class="n">2 / 28</td><td class="n">35.0 %</td><td class="n">1.000</td></tr><tr><td>R2_measured_dinov3</td><td class="n">30</td><td class="n">26</td><td class="n">4</td>
+    <td class="n">4 / 12</td><td class="n">2 / 28</td><td class="n">25.0 %</td><td class="n">0.867</td></tr></table></div>
 <h2>Instruments</h2><div class="sec"><table><tr><th>rule</th><th class="n">decided</th><th class="n">correct</th><th class="n">wrong</th><th class="n">false positives</th><th class="n">misses</th><th class="n">abstain</th><th class="n">accuracy</th></tr>
     <tr><td>perceptual</td><td class="n">83</td><td class="n">83</td><td class="n">0</td>
     <td class="n">0 / 36</td><td class="n">1 / 84</td><td class="n">30.8 %</td><td class="n">1.000</td></tr><tr><td>regions</td><td class="n">47</td><td class="n">37</td><td class="n">10</td>
     <td class="n">0 / 36</td><td class="n">37 / 84</td><td class="n">60.8 %</td><td class="n">0.787</td></tr><tr><td>semantic</td><td class="n">22</td><td class="n">22</td><td class="n">0</td>
-    <td class="n">0 / 36</td><td class="n">62 / 84</td><td class="n">81.7 %</td><td class="n">1.000</td></tr><tr><td>dinov3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td>
-    <td class="n">0 / 36</td><td class="n">84 / 84</td><td class="n">100.0 %</td><td class="n">—</td></tr></table></div>
+    <td class="n">0 / 36</td><td class="n">62 / 84</td><td class="n">81.7 %</td><td class="n">1.000</td></tr><tr><td>dinov3</td><td class="n">24</td><td class="n">15</td><td class="n">9</td>
+    <td class="n">9 / 36</td><td class="n">69 / 84</td><td class="n">80.0 %</td><td class="n">0.625</td></tr></table></div>
 <h2>By damage</h2><div class="sec"><div class="sub">A rule that only works on a blur is a blur detector. Each operation is a different way for a screen to be wrong.</div>
     <table><tr><th>operation</th><th class="n">cases</th><th class="n">holdout cases</th><th class="n">perceptual</th><th class="n">regions</th><th class="n">semantic</th><th class="n">dinov3</th><th class="n">R1</th></tr>
     <tr><td>identical</td><td class="n">12</td><td class="n">4</td>
@@ -77,9 +77,9 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
       <td class="n">0 / 0</td></tr><tr><td>roundTrip</td><td class="n">12</td><td class="n">4</td>
       <td class="n">0 / 0</td><td class="n">0 / 0</td><td class="n">0 / 0</td><td class="n">0 / 0</td>
       <td class="n">0 / 0</td></tr><tr><td>recompress</td><td class="n">12</td><td class="n">4</td>
-      <td class="n">0 / 0</td><td class="n">0 / 0</td><td class="n">0 / 0</td><td class="n">0 / 0</td>
+      <td class="n">0 / 0</td><td class="n">0 / 0</td><td class="n">0 / 0</td><td class="n">0 / 9</td>
       <td class="n">0 / 0</td></tr><tr><td>squash</td><td class="n">12</td><td class="n">4</td>
-      <td class="n">12 / 12</td><td class="n">6 / 7</td><td class="n">12 / 12</td><td class="n">0 / 0</td>
+      <td class="n">12 / 12</td><td class="n">6 / 7</td><td class="n">12 / 12</td><td class="n">4 / 4</td>
       <td class="n">12 / 12</td></tr><tr><td>blur</td><td class="n">12</td><td class="n">4</td>
       <td class="n">12 / 12</td><td class="n">3 / 3</td><td class="n">0 / 0</td><td class="n">0 / 0</td>
       <td class="n">12 / 12</td></tr><tr><td>tint</td><td class="n">12</td><td class="n">4</td>
@@ -91,7 +91,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
       <td class="n">12 / 12</td></tr><tr><td>flatWork</td><td class="n">12</td><td class="n">4</td>
       <td class="n">12 / 12</td><td class="n">12 / 12</td><td class="n">0 / 0</td><td class="n">0 / 0</td>
       <td class="n">12 / 12</td></tr><tr><td>substituteBand</td><td class="n">12</td><td class="n">4</td>
-      <td class="n">11 / 11</td><td class="n">0 / 1</td><td class="n">10 / 10</td><td class="n">0 / 0</td>
+      <td class="n">11 / 11</td><td class="n">0 / 1</td><td class="n">10 / 10</td><td class="n">11 / 11</td>
       <td class="n">11 / 11</td></tr></table></div>
 <h2>Every case</h2><div class="sec"><table>
     <tr><th>case</th><th>screen</th><th>kind</th><th>damage</th><th>truth</th><th>perceptual</th><th>regions</th><th>semantic</th><th>DINOv3</th><th>R1 measured</th><th>note</th></tr>
@@ -110,7 +110,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-office</td><td>office</td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>the screen squeezed by a fifth</td></tr><tr><td>dmg-blur-office</td><td>office</td>
         <td>defect</td><td>blur</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
@@ -134,7 +134,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-office</td><td>office</td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-legislature</td><td>legislature</td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -174,7 +174,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-legislature</td><td>legislature</td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-elections</td><td>elections</td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -186,7 +186,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>resampled 1440 → 2560 → 1440: no design change, only pixels</td></tr><tr><td>ctrl-recompress-elections</td><td>elections</td>
         <td>control</td><td>recompress</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-elections</td><td>elections</td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
@@ -226,7 +226,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>resampled 1440 → 2560 → 1440: no design change, only pixels</td></tr><tr><td>ctrl-recompress-candidacy</td><td>candidacy</td>
         <td>control</td><td>recompress</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-candidacy</td><td>candidacy</td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="miss">damaged</span></td>
@@ -254,7 +254,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-candidacy</td><td>candidacy</td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-election-night</td><td>election-night</td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -266,11 +266,11 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>resampled 1440 → 2560 → 1440: no design change, only pixels</td></tr><tr><td>ctrl-recompress-election-night</td><td>election-night</td>
         <td>control</td><td>recompress</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-election-night</td><td>election-night</td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>the screen squeezed by a fifth</td></tr><tr><td>dmg-blur-election-night</td><td>election-night</td>
         <td>defect</td><td>blur</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
@@ -294,7 +294,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-election-night</td><td>election-night</td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-elections-ballot</td><td>elections-ballot</td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -306,7 +306,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>resampled 1440 → 2560 → 1440: no design change, only pixels</td></tr><tr><td>ctrl-recompress-elections-ballot</td><td>elections-ballot</td>
         <td>control</td><td>recompress</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-elections-ballot</td><td>elections-ballot</td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
@@ -334,7 +334,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-elections-ballot</td><td>elections-ballot</td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="miss">damaged</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-executive</td><td>executive</td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -374,7 +374,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-executive</td><td>executive</td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-stories</td><td>stories</td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -386,11 +386,11 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>resampled 1440 → 2560 → 1440: no design change, only pixels</td></tr><tr><td>ctrl-recompress-stories</td><td>stories</td>
         <td>control</td><td>recompress</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-stories</td><td>stories</td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>the screen squeezed by a fifth</td></tr><tr><td>dmg-blur-stories</td><td>stories</td>
         <td>defect</td><td>blur</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
@@ -414,7 +414,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-stories</td><td>stories</td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-news</td><td>news <span class="badge holdout">holdout</span></td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -426,7 +426,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>resampled 1440 → 2560 → 1440: no design change, only pixels</td></tr><tr><td>ctrl-recompress-news</td><td>news <span class="badge holdout">holdout</span></td>
         <td>control</td><td>recompress</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-news</td><td>news <span class="badge holdout">holdout</span></td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
@@ -454,7 +454,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-news</td><td>news <span class="badge holdout">holdout</span></td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-people</td><td>people <span class="badge holdout">holdout</span></td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -466,11 +466,11 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>resampled 1440 → 2560 → 1440: no design change, only pixels</td></tr><tr><td>ctrl-recompress-people</td><td>people <span class="badge holdout">holdout</span></td>
         <td>control</td><td>recompress</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-people</td><td>people <span class="badge holdout">holdout</span></td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>the screen squeezed by a fifth</td></tr><tr><td>dmg-blur-people</td><td>people <span class="badge holdout">holdout</span></td>
         <td>defect</td><td>blur</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
@@ -494,7 +494,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-people</td><td>people <span class="badge holdout">holdout</span></td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-energy</td><td>energy <span class="badge holdout">holdout</span></td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -506,7 +506,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>resampled 1440 → 2560 → 1440: no design change, only pixels</td></tr><tr><td>ctrl-recompress-energy</td><td>energy <span class="badge holdout">holdout</span></td>
         <td>control</td><td>recompress</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-energy</td><td>energy <span class="badge holdout">holdout</span></td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
@@ -534,7 +534,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-energy</td><td>energy <span class="badge holdout">holdout</span></td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr><tr><td>ctrl-same-history</td><td>history <span class="badge holdout">holdout</span></td>
         <td>control</td><td>—</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
@@ -546,7 +546,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="abstain">—</span></td><td>resampled 1440 → 2560 → 1440: no design change, only pixels</td></tr><tr><td>ctrl-recompress-history</td><td>history <span class="badge holdout">holdout</span></td>
         <td>control</td><td>recompress</td><td>tie</td>
         <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
-        <td><span class="abstain">—</span></td><td><span class="abstain">—</span></td>
+        <td><span class="abstain">—</span></td><td><span class="right">approved</span></td>
         <td><span class="abstain">—</span></td><td>a low-quality JPEG pass: artefacts, no design change</td></tr><tr><td>dmg-squash-history</td><td>history <span class="badge holdout">holdout</span></td>
         <td>defect</td><td>squash</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
@@ -574,7 +574,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <td><span class="right">approved</span></td><td>the working area flattened: nothing leads</td></tr><tr><td>dmg-substituteBand-history</td><td>history <span class="badge holdout">holdout</span></td>
         <td>defect</td><td>substituteBand</td><td>a</td>
         <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
-        <td><span class="right">approved</span></td><td><span class="abstain">—</span></td>
+        <td><span class="right">approved</span></td><td><span class="right">approved</span></td>
         <td><span class="right">approved</span></td><td>another screen's painting in the artwork band: the wrong place, well drawn</td></tr></table></div>
 <h2>What failed, with its numbers</h2><div class="sec">
     <div class="sub">9 case(s) named the wrong side, called a control, or were not named at all. They are kept here rather than tuned away: an instrument that fits its own cases says nothing about a new screen.</div>
@@ -591,4 +591,4 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
       <td class="meas">votes=a/b, whitePoint=0/0.041, saturation=0/0.169, ssim=1/0.996, regionsDelta=-0.527</td></tr>
     </table></div>
 <h2>DINOv3</h2><div class="sec"><div class="sub">The CPU DINOv3 arm is present and scored as a fourth instrument.</div></div>
-<div class="sub" style="margin-top:16px">A control that one instrument calls is a false positive on a case whose truth is a tie; a defect no instrument names is a miss. Both are kept: an instrument that had to be tuned per screen would not transfer, and a number that hid these would not be a measurement. Truth comes from how each case is built. No direction, defect or preference is selected here, and no model is consulted.</div></main><footer>Read from <code>bench.json</code>; 120 cases measured in 161 s, 0 model calls.</footer></body></html>
+<div class="sub" style="margin-top:16px">A control that one instrument calls is a false positive on a case whose truth is a tie; a defect no instrument names is a miss. Both are kept: an instrument that had to be tuned per screen would not transfer, and a number that hid these would not be a measurement. Truth comes from how each case is built. No direction, defect or preference is selected here, and no model is consulted.</div></main><footer>Read from <code>bench.json</code>; 120 cases measured in 96 s, 0 model calls.</footer></body></html>

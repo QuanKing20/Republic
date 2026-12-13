@@ -1,6 +1,6 @@
 {
  "schema": "republic.game.bench/1",
- "at": "2026-12-13T23:47:22.908Z",
+ "at": "2026-12-13T23:50:17.379Z",
  "record": {
   "file": "QA/screenshots/game-survey/game-survey.json",
   "revision": "74f42ac4cfc5b4c43760e940a3cde2254151940e",
@@ -132,7 +132,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -241,7 +248,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9928
+     ],
+     "whole": [
+      1,
+      0.9997
+     ]
     }
    }
   },
@@ -350,7 +364,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9041
+     ],
+     "whole": [
+      1,
+      0.9811
+     ]
     }
    }
   },
@@ -458,8 +479,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8318
+     ],
+     "whole": [
+      1,
+      0.9052
+     ]
     }
    }
   },
@@ -568,7 +596,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9389
+     ],
+     "whole": [
+      1,
+      0.9976
+     ]
     }
    }
   },
@@ -677,7 +712,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9453
+     ],
+     "whole": [
+      1,
+      0.9522
+     ]
     }
    }
   },
@@ -786,7 +828,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9397
+     ]
     }
    }
   },
@@ -897,7 +946,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9198
+     ],
+     "whole": [
+      1,
+      0.9517
+     ]
     }
    }
   },
@@ -1006,7 +1062,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9932
+     ]
     }
    }
   },
@@ -1114,8 +1177,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.3023
+     ],
+     "whole": [
+      1,
+      0.4956
+     ]
     }
    }
   },
@@ -1224,7 +1294,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -1333,7 +1410,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9938
+     ],
+     "whole": [
+      1,
+      0.9997
+     ]
     }
    }
   },
@@ -1442,7 +1526,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9463
+     ],
+     "whole": [
+      1,
+      0.9816
+     ]
     }
    }
   },
@@ -1551,7 +1642,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9674
+     ],
+     "whole": [
+      1,
+      0.9346
+     ]
     }
    }
   },
@@ -1660,7 +1758,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9438
+     ],
+     "whole": [
+      1,
+      0.9964
+     ]
     }
    }
   },
@@ -1769,7 +1874,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9539
+     ],
+     "whole": [
+      1,
+      0.9492
+     ]
     }
    }
   },
@@ -1878,7 +1990,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.8082
+     ]
     }
    }
   },
@@ -1987,7 +2106,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9885
+     ],
+     "whole": [
+      1,
+      0.9751
+     ]
     }
    }
   },
@@ -2096,7 +2222,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9829
+     ]
     }
    }
   },
@@ -2204,8 +2337,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.3536
+     ],
+     "whole": [
+      1,
+      0.7913
+     ]
     }
    }
   },
@@ -2314,7 +2454,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -2423,7 +2570,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9921
+     ],
+     "whole": [
+      1,
+      0.9997
+     ]
     }
    }
   },
@@ -2531,8 +2685,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8741
+     ],
+     "whole": [
+      1,
+      0.9651
+     ]
     }
    }
   },
@@ -2641,7 +2802,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9338
+     ],
+     "whole": [
+      1,
+      0.9521
+     ]
     }
    }
   },
@@ -2750,7 +2918,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9451
+     ],
+     "whole": [
+      1,
+      0.9969
+     ]
     }
    }
   },
@@ -2859,7 +3034,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9677
+     ],
+     "whole": [
+      1,
+      0.9573
+     ]
     }
    }
   },
@@ -2968,7 +3150,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.8929
+     ]
     }
    }
   },
@@ -3077,7 +3266,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9506
+     ],
+     "whole": [
+      1,
+      0.9255
+     ]
     }
    }
   },
@@ -3186,7 +3382,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9889
+     ]
     }
    }
   },
@@ -3295,7 +3498,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9981
+     ],
+     "whole": [
+      1,
+      0.9999
+     ]
     }
    }
   },
@@ -3404,7 +3614,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -3513,7 +3730,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9926
+     ],
+     "whole": [
+      1,
+      0.9997
+     ]
     }
    }
   },
@@ -3621,8 +3845,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8813
+     ],
+     "whole": [
+      1,
+      0.96
+     ]
     }
    }
   },
@@ -3731,7 +3962,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9302
+     ],
+     "whole": [
+      1,
+      0.9584
+     ]
     }
    }
   },
@@ -3840,7 +4078,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9463
+     ],
+     "whole": [
+      1,
+      0.9968
+     ]
     }
    }
   },
@@ -3949,7 +4194,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.969
+     ],
+     "whole": [
+      1,
+      0.9487
+     ]
     }
    }
   },
@@ -4058,7 +4310,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9053
+     ]
     }
    }
   },
@@ -4167,7 +4426,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.951
+     ],
+     "whole": [
+      1,
+      0.9349
+     ]
     }
    }
   },
@@ -4278,7 +4544,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9875
+     ]
     }
    }
   },
@@ -4386,8 +4659,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.5066
+     ],
+     "whole": [
+      1,
+      0.7625
+     ]
     }
    }
   },
@@ -4500,7 +4780,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -4613,7 +4900,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.991
+     ],
+     "whole": [
+      1,
+      0.9989
+     ]
     }
    }
   },
@@ -4725,8 +5019,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8111
+     ],
+     "whole": [
+      1,
+      0.9377
+     ]
     }
    }
   },
@@ -4838,8 +5139,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8186
+     ],
+     "whole": [
+      1,
+      0.8568
+     ]
     }
    }
   },
@@ -4952,7 +5260,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9345
+     ],
+     "whole": [
+      1,
+      0.9941
+     ]
     }
    }
   },
@@ -5065,7 +5380,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9259
+     ],
+     "whole": [
+      1,
+      0.9228
+     ]
     }
    }
   },
@@ -5176,7 +5498,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9231
+     ]
     }
    }
   },
@@ -5287,7 +5616,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9849
+     ],
+     "whole": [
+      1,
+      0.9735
+     ]
     }
    }
   },
@@ -5398,7 +5734,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9899
+     ]
     }
    }
   },
@@ -5508,8 +5851,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.5051
+     ],
+     "whole": [
+      1,
+      0.6558
+     ]
     }
    }
   },
@@ -5618,7 +5968,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -5727,7 +6084,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9937
+     ],
+     "whole": [
+      1,
+      0.9998
+     ]
     }
    }
   },
@@ -5835,8 +6199,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8674
+     ],
+     "whole": [
+      1,
+      0.9665
+     ]
     }
    }
   },
@@ -5945,7 +6316,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9173
+     ],
+     "whole": [
+      1,
+      0.9521
+     ]
     }
    }
   },
@@ -6054,7 +6432,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9487
+     ],
+     "whole": [
+      1,
+      0.9968
+     ]
     }
    }
   },
@@ -6163,7 +6548,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9673
+     ],
+     "whole": [
+      1,
+      0.945
+     ]
     }
    }
   },
@@ -6272,7 +6664,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9261
+     ]
     }
    }
   },
@@ -6381,7 +6780,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9483
+     ],
+     "whole": [
+      1,
+      0.9283
+     ]
     }
    }
   },
@@ -6490,7 +6896,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9834
+     ]
     }
    }
   },
@@ -6598,8 +7011,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.4775
+     ],
+     "whole": [
+      1,
+      0.6691
+     ]
     }
    }
   },
@@ -6708,7 +7128,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -6817,7 +7244,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9968
+     ],
+     "whole": [
+      1,
+      0.9995
+     ]
     }
    }
   },
@@ -6926,7 +7360,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.929
+     ],
+     "whole": [
+      1,
+      0.97
+     ]
     }
    }
   },
@@ -7035,7 +7476,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9395
+     ],
+     "whole": [
+      1,
+      0.9115
+     ]
     }
    }
   },
@@ -7144,7 +7592,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.961
+     ],
+     "whole": [
+      1,
+      0.9974
+     ]
     }
    }
   },
@@ -7253,7 +7708,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9375
+     ],
+     "whole": [
+      1,
+      0.9507
+     ]
     }
    }
   },
@@ -7362,7 +7824,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9494
+     ]
     }
    }
   },
@@ -7471,7 +7940,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9413
+     ],
+     "whole": [
+      1,
+      0.9292
+     ]
     }
    }
   },
@@ -7580,7 +8056,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9744
+     ]
     }
    }
   },
@@ -7688,8 +8171,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.5625
+     ],
+     "whole": [
+      1,
+      0.7397
+     ]
     }
    }
   },
@@ -7798,7 +8288,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -7907,7 +8404,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9889
+     ],
+     "whole": [
+      1,
+      0.9996
+     ]
     }
    }
   },
@@ -8015,8 +8519,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8797
+     ],
+     "whole": [
+      1,
+      0.9641
+     ]
     }
    }
   },
@@ -8124,8 +8635,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8722
+     ],
+     "whole": [
+      1,
+      0.9086
+     ]
     }
    }
   },
@@ -8234,7 +8752,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9335
+     ],
+     "whole": [
+      1,
+      0.9943
+     ]
     }
    }
   },
@@ -8343,7 +8868,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9089
+     ],
+     "whole": [
+      1,
+      0.9319
+     ]
     }
    }
   },
@@ -8452,7 +8984,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9215
+     ]
     }
    }
   },
@@ -8563,7 +9102,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9789
+     ],
+     "whole": [
+      1,
+      0.9804
+     ]
     }
    }
   },
@@ -8674,7 +9220,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9755
+     ]
     }
    }
   },
@@ -8782,8 +9335,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.5313
+     ],
+     "whole": [
+      1,
+      0.7797
+     ]
     }
    }
   },
@@ -8892,7 +9452,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -9001,7 +9568,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9938
+     ],
+     "whole": [
+      1,
+      0.9993
+     ]
     }
    }
   },
@@ -9109,8 +9683,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8861
+     ],
+     "whole": [
+      1,
+      0.9367
+     ]
     }
    }
   },
@@ -9219,7 +9800,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9025
+     ],
+     "whole": [
+      1,
+      0.9185
+     ]
     }
    }
   },
@@ -9328,7 +9916,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9438
+     ],
+     "whole": [
+      1,
+      0.9961
+     ]
     }
    }
   },
@@ -9437,7 +10032,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.948
+     ],
+     "whole": [
+      1,
+      0.9527
+     ]
     }
    }
   },
@@ -9546,7 +10148,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9118
+     ]
     }
    }
   },
@@ -9655,7 +10264,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9412
+     ],
+     "whole": [
+      1,
+      0.9544
+     ]
     }
    }
   },
@@ -9766,7 +10382,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9864
+     ]
     }
    }
   },
@@ -9874,8 +10497,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.536
+     ],
+     "whole": [
+      1,
+      0.6734
+     ]
     }
    }
   },
@@ -9984,7 +10614,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -10093,7 +10730,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9869
+     ],
+     "whole": [
+      1,
+      0.9997
+     ]
     }
    }
   },
@@ -10201,8 +10845,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8937
+     ],
+     "whole": [
+      1,
+      0.9518
+     ]
     }
    }
   },
@@ -10310,8 +10961,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8862
+     ],
+     "whole": [
+      1,
+      0.9213
+     ]
     }
    }
   },
@@ -10420,7 +11078,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9243
+     ],
+     "whole": [
+      1,
+      0.9958
+     ]
     }
    }
   },
@@ -10529,7 +11194,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9119
+     ],
+     "whole": [
+      1,
+      0.9419
+     ]
     }
    }
   },
@@ -10638,7 +11310,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9272
+     ]
     }
    }
   },
@@ -10747,7 +11426,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9844
+     ],
+     "whole": [
+      1,
+      0.9854
+     ]
     }
    }
   },
@@ -10856,7 +11542,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9857
+     ]
     }
    }
   },
@@ -10964,8 +11657,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.4832
+     ],
+     "whole": [
+      1,
+      0.6264
+     ]
     }
    }
   },
@@ -11074,7 +11774,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -11183,7 +11890,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9926
+     ],
+     "whole": [
+      1,
+      0.9996
+     ]
     }
    }
   },
@@ -11291,8 +12005,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8972
+     ],
+     "whole": [
+      1,
+      0.9627
+     ]
     }
    }
   },
@@ -11401,7 +12122,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9047
+     ],
+     "whole": [
+      1,
+      0.931
+     ]
     }
    }
   },
@@ -11510,7 +12238,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.944
+     ],
+     "whole": [
+      1,
+      0.9976
+     ]
     }
    }
   },
@@ -11619,7 +12354,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9617
+     ],
+     "whole": [
+      1,
+      0.9618
+     ]
     }
    }
   },
@@ -11728,7 +12470,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9321
+     ]
     }
    }
   },
@@ -11837,7 +12586,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9671
+     ],
+     "whole": [
+      1,
+      0.9442
+     ]
     }
    }
   },
@@ -11946,7 +12702,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9933
+     ]
     }
    }
   },
@@ -12054,8 +12817,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.3293
+     ],
+     "whole": [
+      1,
+      0.6069
+     ]
     }
    }
   },
@@ -12164,7 +12934,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      1
+     ]
     }
    }
   },
@@ -12273,7 +13050,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9895
+     ],
+     "whole": [
+      1,
+      0.9997
+     ]
     }
    }
   },
@@ -12381,8 +13165,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.8822
+     ],
+     "whole": [
+      1,
+      0.9752
+     ]
     }
    }
   },
@@ -12491,7 +13282,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9508
+     ],
+     "whole": [
+      1,
+      0.9556
+     ]
     }
    }
   },
@@ -12600,7 +13398,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9303
+     ],
+     "whole": [
+      1,
+      0.9974
+     ]
     }
    }
   },
@@ -12709,7 +13514,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9792
+     ],
+     "whole": [
+      1,
+      0.9666
+     ]
     }
    }
   },
@@ -12818,7 +13630,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9279
+     ]
     }
    }
   },
@@ -12927,7 +13746,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      0.9723
+     ],
+     "whole": [
+      1,
+      0.9512
+     ]
     }
    }
   },
@@ -13036,7 +13862,14 @@
     },
     "dinov3": {
      "verdict": null,
-     "absent": true
+     "band": [
+      1,
+      1
+     ],
+     "whole": [
+      1,
+      0.9827
+     ]
     }
    }
   },
@@ -13144,8 +13977,15 @@
      ]
     },
     "dinov3": {
-     "verdict": null,
-     "absent": true
+     "verdict": "a",
+     "band": [
+      1,
+      0.3442
+     ],
+     "whole": [
+      1,
+      0.5528
+     ]
     }
    }
   }
@@ -13326,33 +14166,40 @@
    },
    "dinov3": {
     "cases": 120,
-    "decided": 0,
-    "abstained": 120,
-    "abstainRate": 1,
-    "correct": 0,
-    "wrong": 0,
-    "accuracy": null,
-    "falsePositives": 0,
+    "decided": 24,
+    "abstained": 96,
+    "abstainRate": 0.8,
+    "correct": 15,
+    "wrong": 9,
+    "accuracy": 0.625,
+    "falsePositives": 9,
     "controlCount": 36,
-    "fpRate": 0,
-    "misses": 84,
+    "fpRate": 0.25,
+    "misses": 69,
     "defectCount": 84,
-    "wrongCases": [],
+    "wrongCases": [
+     "ctrl-recompress-elections",
+     "ctrl-recompress-candidacy",
+     "ctrl-recompress-election-night",
+     "ctrl-recompress-elections-ballot",
+     "ctrl-recompress-stories",
+     "ctrl-recompress-news",
+     "ctrl-recompress-people",
+     "ctrl-recompress-energy",
+     "ctrl-recompress-history"
+    ],
     "missedCases": [
-     "dmg-squash-office",
      "dmg-blur-office",
      "dmg-tint-office",
      "dmg-artInDocket-office",
      "dmg-textContrast-office",
      "dmg-flatWork-office",
-     "dmg-substituteBand-office",
      "dmg-squash-legislature",
      "dmg-blur-legislature",
      "dmg-tint-legislature",
      "dmg-artInDocket-legislature",
      "dmg-textContrast-legislature",
      "dmg-flatWork-legislature",
-     "dmg-substituteBand-legislature",
      "dmg-squash-elections",
      "dmg-blur-elections",
      "dmg-tint-elections",
@@ -13366,63 +14213,51 @@
      "dmg-artInDocket-candidacy",
      "dmg-textContrast-candidacy",
      "dmg-flatWork-candidacy",
-     "dmg-substituteBand-candidacy",
-     "dmg-squash-election-night",
      "dmg-blur-election-night",
      "dmg-tint-election-night",
      "dmg-artInDocket-election-night",
      "dmg-textContrast-election-night",
      "dmg-flatWork-election-night",
-     "dmg-substituteBand-election-night",
      "dmg-squash-elections-ballot",
      "dmg-blur-elections-ballot",
      "dmg-tint-elections-ballot",
      "dmg-artInDocket-elections-ballot",
      "dmg-textContrast-elections-ballot",
      "dmg-flatWork-elections-ballot",
-     "dmg-substituteBand-elections-ballot",
      "dmg-squash-executive",
      "dmg-blur-executive",
      "dmg-tint-executive",
      "dmg-artInDocket-executive",
      "dmg-textContrast-executive",
      "dmg-flatWork-executive",
-     "dmg-substituteBand-executive",
-     "dmg-squash-stories",
      "dmg-blur-stories",
      "dmg-tint-stories",
      "dmg-artInDocket-stories",
      "dmg-textContrast-stories",
      "dmg-flatWork-stories",
-     "dmg-substituteBand-stories",
      "dmg-squash-news",
      "dmg-blur-news",
      "dmg-tint-news",
      "dmg-artInDocket-news",
      "dmg-textContrast-news",
      "dmg-flatWork-news",
-     "dmg-substituteBand-news",
-     "dmg-squash-people",
      "dmg-blur-people",
      "dmg-tint-people",
      "dmg-artInDocket-people",
      "dmg-textContrast-people",
      "dmg-flatWork-people",
-     "dmg-substituteBand-people",
      "dmg-squash-energy",
      "dmg-blur-energy",
      "dmg-tint-energy",
      "dmg-artInDocket-energy",
      "dmg-textContrast-energy",
      "dmg-flatWork-energy",
-     "dmg-substituteBand-energy",
      "dmg-squash-history",
      "dmg-blur-history",
      "dmg-tint-history",
      "dmg-artInDocket-history",
      "dmg-textContrast-history",
-     "dmg-flatWork-history",
-     "dmg-substituteBand-history"
+     "dmg-flatWork-history"
     ]
    }
   },
@@ -13455,18 +14290,28 @@
    },
    "R2_measured_dinov3": {
     "cases": 120,
-    "decided": 75,
-    "abstained": 45,
-    "abstainRate": 0.375,
+    "decided": 84,
+    "abstained": 36,
+    "abstainRate": 0.3,
     "correct": 75,
-    "wrong": 0,
-    "accuracy": 1,
-    "falsePositives": 0,
+    "wrong": 9,
+    "accuracy": 0.8929,
+    "falsePositives": 9,
     "controlCount": 36,
-    "fpRate": 0,
+    "fpRate": 0.25,
     "misses": 9,
     "defectCount": 84,
-    "wrongCases": [],
+    "wrongCases": [
+     "ctrl-recompress-elections",
+     "ctrl-recompress-candidacy",
+     "ctrl-recompress-election-night",
+     "ctrl-recompress-elections-ballot",
+     "ctrl-recompress-stories",
+     "ctrl-recompress-news",
+     "ctrl-recompress-people",
+     "ctrl-recompress-energy",
+     "ctrl-recompress-history"
+    ],
     "missedCases": [
      "dmg-tint-office",
      "dmg-artInDocket-office",
@@ -13502,18 +14347,23 @@
    },
    "R2_measured_dinov3": {
     "cases": 40,
-    "decided": 26,
-    "abstained": 14,
-    "abstainRate": 0.35,
+    "decided": 30,
+    "abstained": 10,
+    "abstainRate": 0.25,
     "correct": 26,
-    "wrong": 0,
-    "accuracy": 1,
-    "falsePositives": 0,
+    "wrong": 4,
+    "accuracy": 0.8667,
+    "falsePositives": 4,
     "controlCount": 12,
-    "fpRate": 0,
+    "fpRate": 0.3333,
     "misses": 2,
     "defectCount": 28,
-    "wrongCases": [],
+    "wrongCases": [
+     "ctrl-recompress-news",
+     "ctrl-recompress-people",
+     "ctrl-recompress-energy",
+     "ctrl-recompress-history"
+    ],
     "missedCases": [
      "dmg-tint-people",
      "dmg-tint-energy"
@@ -13547,18 +14397,24 @@
    },
    "R2_measured_dinov3": {
     "cases": 80,
-    "decided": 49,
-    "abstained": 31,
-    "abstainRate": 0.3875,
+    "decided": 54,
+    "abstained": 26,
+    "abstainRate": 0.325,
     "correct": 49,
-    "wrong": 0,
-    "accuracy": 1,
-    "falsePositives": 0,
+    "wrong": 5,
+    "accuracy": 0.9074,
+    "falsePositives": 5,
     "controlCount": 24,
-    "fpRate": 0,
+    "fpRate": 0.2083,
     "misses": 7,
     "defectCount": 56,
-    "wrongCases": [],
+    "wrongCases": [
+     "ctrl-recompress-elections",
+     "ctrl-recompress-candidacy",
+     "ctrl-recompress-election-night",
+     "ctrl-recompress-elections-ballot",
+     "ctrl-recompress-stories"
+    ],
     "missedCases": [
      "dmg-tint-office",
      "dmg-artInDocket-office",
@@ -13666,10 +14522,10 @@
       "wrong": 0
      },
      "dinov3": {
-      "decided": 0,
+      "decided": 9,
       "of": 12,
       "correct": 0,
-      "wrong": 0
+      "wrong": 9
      }
     },
     "R1": {
@@ -13702,9 +14558,9 @@
       "wrong": 0
      },
      "dinov3": {
-      "decided": 0,
+      "decided": 4,
       "of": 12,
-      "correct": 0,
+      "correct": 4,
       "wrong": 0
      }
     },
@@ -13918,9 +14774,9 @@
       "wrong": 0
      },
      "dinov3": {
-      "decided": 0,
+      "decided": 11,
       "of": 12,
-      "correct": 0,
+      "correct": 11,
       "wrong": 0
      }
     },
@@ -14001,26 +14857,24 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
+      "decided": 2,
+      "abstained": 8,
+      "abstainRate": 0.8,
+      "correct": 2,
       "wrong": 0,
-      "accuracy": null,
+      "accuracy": 1,
       "falsePositives": 0,
       "controlCount": 3,
       "fpRate": 0,
-      "misses": 7,
+      "misses": 5,
       "defectCount": 7,
       "wrongCases": [],
       "missedCases": [
-       "dmg-squash-office",
        "dmg-blur-office",
        "dmg-tint-office",
        "dmg-artInDocket-office",
        "dmg-textContrast-office",
-       "dmg-flatWork-office",
-       "dmg-substituteBand-office"
+       "dmg-flatWork-office"
       ]
      }
     },
@@ -14110,16 +14964,16 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
+      "decided": 1,
+      "abstained": 9,
+      "abstainRate": 0.9,
+      "correct": 1,
       "wrong": 0,
-      "accuracy": null,
+      "accuracy": 1,
       "falsePositives": 0,
       "controlCount": 3,
       "fpRate": 0,
-      "misses": 7,
+      "misses": 6,
       "defectCount": 7,
       "wrongCases": [],
       "missedCases": [
@@ -14128,8 +14982,7 @@
        "dmg-tint-legislature",
        "dmg-artInDocket-legislature",
        "dmg-textContrast-legislature",
-       "dmg-flatWork-legislature",
-       "dmg-substituteBand-legislature"
+       "dmg-flatWork-legislature"
       ]
      }
     },
@@ -14220,18 +15073,20 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
+      "decided": 1,
+      "abstained": 9,
+      "abstainRate": 0.9,
       "correct": 0,
-      "wrong": 0,
-      "accuracy": null,
-      "falsePositives": 0,
+      "wrong": 1,
+      "accuracy": 0,
+      "falsePositives": 1,
       "controlCount": 3,
-      "fpRate": 0,
+      "fpRate": 0.3333,
       "misses": 7,
       "defectCount": 7,
-      "wrongCases": [],
+      "wrongCases": [
+       "ctrl-recompress-elections"
+      ],
       "missedCases": [
        "dmg-squash-elections",
        "dmg-blur-elections",
@@ -14329,26 +15184,27 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
-      "wrong": 0,
-      "accuracy": null,
-      "falsePositives": 0,
+      "decided": 2,
+      "abstained": 8,
+      "abstainRate": 0.8,
+      "correct": 1,
+      "wrong": 1,
+      "accuracy": 0.5,
+      "falsePositives": 1,
       "controlCount": 3,
-      "fpRate": 0,
-      "misses": 7,
+      "fpRate": 0.3333,
+      "misses": 6,
       "defectCount": 7,
-      "wrongCases": [],
+      "wrongCases": [
+       "ctrl-recompress-candidacy"
+      ],
       "missedCases": [
        "dmg-squash-candidacy",
        "dmg-blur-candidacy",
        "dmg-tint-candidacy",
        "dmg-artInDocket-candidacy",
        "dmg-textContrast-candidacy",
-       "dmg-flatWork-candidacy",
-       "dmg-substituteBand-candidacy"
+       "dmg-flatWork-candidacy"
       ]
      }
     },
@@ -14436,26 +15292,26 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
-      "wrong": 0,
-      "accuracy": null,
-      "falsePositives": 0,
+      "decided": 3,
+      "abstained": 7,
+      "abstainRate": 0.7,
+      "correct": 2,
+      "wrong": 1,
+      "accuracy": 0.6667,
+      "falsePositives": 1,
       "controlCount": 3,
-      "fpRate": 0,
-      "misses": 7,
+      "fpRate": 0.3333,
+      "misses": 5,
       "defectCount": 7,
-      "wrongCases": [],
+      "wrongCases": [
+       "ctrl-recompress-election-night"
+      ],
       "missedCases": [
-       "dmg-squash-election-night",
        "dmg-blur-election-night",
        "dmg-tint-election-night",
        "dmg-artInDocket-election-night",
        "dmg-textContrast-election-night",
-       "dmg-flatWork-election-night",
-       "dmg-substituteBand-election-night"
+       "dmg-flatWork-election-night"
       ]
      }
     },
@@ -14544,26 +15400,27 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
-      "wrong": 0,
-      "accuracy": null,
-      "falsePositives": 0,
+      "decided": 2,
+      "abstained": 8,
+      "abstainRate": 0.8,
+      "correct": 1,
+      "wrong": 1,
+      "accuracy": 0.5,
+      "falsePositives": 1,
       "controlCount": 3,
-      "fpRate": 0,
-      "misses": 7,
+      "fpRate": 0.3333,
+      "misses": 6,
       "defectCount": 7,
-      "wrongCases": [],
+      "wrongCases": [
+       "ctrl-recompress-elections-ballot"
+      ],
       "missedCases": [
        "dmg-squash-elections-ballot",
        "dmg-blur-elections-ballot",
        "dmg-tint-elections-ballot",
        "dmg-artInDocket-elections-ballot",
        "dmg-textContrast-elections-ballot",
-       "dmg-flatWork-elections-ballot",
-       "dmg-substituteBand-elections-ballot"
+       "dmg-flatWork-elections-ballot"
       ]
      }
     },
@@ -14651,16 +15508,16 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
+      "decided": 1,
+      "abstained": 9,
+      "abstainRate": 0.9,
+      "correct": 1,
       "wrong": 0,
-      "accuracy": null,
+      "accuracy": 1,
       "falsePositives": 0,
       "controlCount": 3,
       "fpRate": 0,
-      "misses": 7,
+      "misses": 6,
       "defectCount": 7,
       "wrongCases": [],
       "missedCases": [
@@ -14669,8 +15526,7 @@
        "dmg-tint-executive",
        "dmg-artInDocket-executive",
        "dmg-textContrast-executive",
-       "dmg-flatWork-executive",
-       "dmg-substituteBand-executive"
+       "dmg-flatWork-executive"
       ]
      }
     },
@@ -14756,26 +15612,26 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
-      "wrong": 0,
-      "accuracy": null,
-      "falsePositives": 0,
+      "decided": 3,
+      "abstained": 7,
+      "abstainRate": 0.7,
+      "correct": 2,
+      "wrong": 1,
+      "accuracy": 0.6667,
+      "falsePositives": 1,
       "controlCount": 3,
-      "fpRate": 0,
-      "misses": 7,
+      "fpRate": 0.3333,
+      "misses": 5,
       "defectCount": 7,
-      "wrongCases": [],
+      "wrongCases": [
+       "ctrl-recompress-stories"
+      ],
       "missedCases": [
-       "dmg-squash-stories",
        "dmg-blur-stories",
        "dmg-tint-stories",
        "dmg-artInDocket-stories",
        "dmg-textContrast-stories",
-       "dmg-flatWork-stories",
-       "dmg-substituteBand-stories"
+       "dmg-flatWork-stories"
       ]
      }
     },
@@ -14865,26 +15721,27 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
-      "wrong": 0,
-      "accuracy": null,
-      "falsePositives": 0,
+      "decided": 2,
+      "abstained": 8,
+      "abstainRate": 0.8,
+      "correct": 1,
+      "wrong": 1,
+      "accuracy": 0.5,
+      "falsePositives": 1,
       "controlCount": 3,
-      "fpRate": 0,
-      "misses": 7,
+      "fpRate": 0.3333,
+      "misses": 6,
       "defectCount": 7,
-      "wrongCases": [],
+      "wrongCases": [
+       "ctrl-recompress-news"
+      ],
       "missedCases": [
        "dmg-squash-news",
        "dmg-blur-news",
        "dmg-tint-news",
        "dmg-artInDocket-news",
        "dmg-textContrast-news",
-       "dmg-flatWork-news",
-       "dmg-substituteBand-news"
+       "dmg-flatWork-news"
       ]
      }
     },
@@ -14972,26 +15829,26 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
-      "wrong": 0,
-      "accuracy": null,
-      "falsePositives": 0,
+      "decided": 3,
+      "abstained": 7,
+      "abstainRate": 0.7,
+      "correct": 2,
+      "wrong": 1,
+      "accuracy": 0.6667,
+      "falsePositives": 1,
       "controlCount": 3,
-      "fpRate": 0,
-      "misses": 7,
+      "fpRate": 0.3333,
+      "misses": 5,
       "defectCount": 7,
-      "wrongCases": [],
+      "wrongCases": [
+       "ctrl-recompress-people"
+      ],
       "missedCases": [
-       "dmg-squash-people",
        "dmg-blur-people",
        "dmg-tint-people",
        "dmg-artInDocket-people",
        "dmg-textContrast-people",
-       "dmg-flatWork-people",
-       "dmg-substituteBand-people"
+       "dmg-flatWork-people"
       ]
      }
     },
@@ -15082,26 +15939,27 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
-      "wrong": 0,
-      "accuracy": null,
-      "falsePositives": 0,
+      "decided": 2,
+      "abstained": 8,
+      "abstainRate": 0.8,
+      "correct": 1,
+      "wrong": 1,
+      "accuracy": 0.5,
+      "falsePositives": 1,
       "controlCount": 3,
-      "fpRate": 0,
-      "misses": 7,
+      "fpRate": 0.3333,
+      "misses": 6,
       "defectCount": 7,
-      "wrongCases": [],
+      "wrongCases": [
+       "ctrl-recompress-energy"
+      ],
       "missedCases": [
        "dmg-squash-energy",
        "dmg-blur-energy",
        "dmg-tint-energy",
        "dmg-artInDocket-energy",
        "dmg-textContrast-energy",
-       "dmg-flatWork-energy",
-       "dmg-substituteBand-energy"
+       "dmg-flatWork-energy"
       ]
      }
     },
@@ -15191,26 +16049,27 @@
      },
      "dinov3": {
       "cases": 10,
-      "decided": 0,
-      "abstained": 10,
-      "abstainRate": 1,
-      "correct": 0,
-      "wrong": 0,
-      "accuracy": null,
-      "falsePositives": 0,
+      "decided": 2,
+      "abstained": 8,
+      "abstainRate": 0.8,
+      "correct": 1,
+      "wrong": 1,
+      "accuracy": 0.5,
+      "falsePositives": 1,
       "controlCount": 3,
-      "fpRate": 0,
-      "misses": 7,
+      "fpRate": 0.3333,
+      "misses": 6,
       "defectCount": 7,
-      "wrongCases": [],
+      "wrongCases": [
+       "ctrl-recompress-history"
+      ],
       "missedCases": [
        "dmg-squash-history",
        "dmg-blur-history",
        "dmg-tint-history",
        "dmg-artInDocket-history",
        "dmg-textContrast-history",
-       "dmg-flatWork-history",
-       "dmg-substituteBand-history"
+       "dmg-flatWork-history"
       ]
      }
     },
@@ -15470,10 +16329,10 @@
  "dinov3": {
   "present": true,
   "model": "facebook/dinov3-vitb16-pretrain-lvd1689m",
-  "loadMs": 1183
+  "loadMs": 1302
  },
  "cost": {
-  "measuredMs": 160755,
+  "measuredMs": 95586,
   "cases": 120,
   "calls": 0
  },
@@ -16956,6 +17815,7 @@
     "verdict": "a",
     "votes": [
      "a",
+     "a",
      "a"
     ]
    },
@@ -17032,6 +17892,7 @@
     "truth": "a",
     "verdict": "a",
     "votes": [
+     "a",
      "a",
      "a"
     ]
@@ -17152,6 +18013,7 @@
     "verdict": "a",
     "votes": [
      "a",
+     "a",
      "a"
     ]
    },
@@ -17182,8 +18044,10 @@
     "holdout": false,
     "kind": "control",
     "truth": "tie",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "id": "dmg-squash-elections",
@@ -17299,8 +18163,10 @@
     "holdout": false,
     "kind": "control",
     "truth": "tie",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "id": "dmg-squash-candidacy",
@@ -17391,6 +18257,7 @@
     "verdict": "a",
     "votes": [
      "a",
+     "a",
      "a"
     ]
    },
@@ -17421,8 +18288,10 @@
     "holdout": false,
     "kind": "control",
     "truth": "tie",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "id": "dmg-squash-election-night",
@@ -17433,6 +18302,7 @@
     "truth": "a",
     "verdict": "a",
     "votes": [
+     "a",
      "a",
      "a",
      "a"
@@ -17511,6 +18381,7 @@
     "verdict": "a",
     "votes": [
      "a",
+     "a",
      "a"
     ]
    },
@@ -17541,8 +18412,10 @@
     "holdout": false,
     "kind": "control",
     "truth": "tie",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "id": "dmg-squash-elections-ballot",
@@ -17631,6 +18504,7 @@
     "votes": [
      "a",
      "b",
+     "a",
      "a"
     ]
    },
@@ -17751,6 +18625,7 @@
     "verdict": "a",
     "votes": [
      "a",
+     "a",
      "a"
     ]
    },
@@ -17781,8 +18656,10 @@
     "holdout": false,
     "kind": "control",
     "truth": "tie",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "id": "dmg-squash-stories",
@@ -17793,6 +18670,7 @@
     "truth": "a",
     "verdict": "a",
     "votes": [
+     "a",
      "a",
      "a",
      "a"
@@ -17873,6 +18751,7 @@
     "verdict": "a",
     "votes": [
      "a",
+     "a",
      "a"
     ]
    },
@@ -17903,8 +18782,10 @@
     "holdout": true,
     "kind": "control",
     "truth": "tie",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "id": "dmg-squash-news",
@@ -17991,6 +18872,7 @@
     "verdict": "a",
     "votes": [
      "a",
+     "a",
      "a"
     ]
    },
@@ -18021,8 +18903,10 @@
     "holdout": true,
     "kind": "control",
     "truth": "tie",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "id": "dmg-squash-people",
@@ -18033,6 +18917,7 @@
     "truth": "a",
     "verdict": "a",
     "votes": [
+     "a",
      "a",
      "a",
      "a"
@@ -18111,6 +18996,7 @@
     "verdict": "a",
     "votes": [
      "a",
+     "a",
      "a"
     ]
    },
@@ -18141,8 +19027,10 @@
     "holdout": true,
     "kind": "control",
     "truth": "tie",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "id": "dmg-squash-energy",
@@ -18230,6 +19118,7 @@
     "truth": "a",
     "verdict": "a",
     "votes": [
+     "a",
      "a"
     ]
    },
@@ -18260,8 +19149,10 @@
     "holdout": true,
     "kind": "control",
     "truth": "tie",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "id": "dmg-squash-history",
@@ -18347,6 +19238,7 @@
     "truth": "a",
     "verdict": "a",
     "votes": [
+     "a",
      "a",
      "a"
     ]
