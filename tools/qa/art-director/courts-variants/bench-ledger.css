@@ -1,0 +1,446 @@
+/* BENCH-LEDGER — Courts and Justice as a bound public record.
+ *
+ * The shipped screen is a dark console: a painted banner, a nine-card bench grid three rows deep, and the docket
+ * below the fold. This direction answers one question — what if the judicial branch read as the document it is?
+ * A record sheet on a desk: warm paper, printer's ink, brass rules, a letterhead made of the same painted chamber
+ * the game already ships, the docket first, and the bench as one compact panel beneath it.
+ *
+ * It changes no markup and no game file. Every rule is scoped to the two workspaces.
+ */
+
+.shell .view[data-screen="Courts"], .shell .view[data-screen="Justice"] {
+  --ledger-paper: #f4ecd9;
+  --ledger-paper-2: #efe4cc;
+  --ledger-ink: #241c12;
+  --ledger-ink-2: #453724;
+  --ledger-quiet: #6a5433;
+  --ledger-rule: #bda985;
+  --ledger-rule-2: #8d7748;
+  --ledger-brass: #7d5f1f;
+  --ledger-seal: #8f2c22;
+  background: #14110d;
+}
+
+/* ---- The sheet --------------------------------------------------------------------------------------------- */
+.shell .view[data-screen="Courts"] .court-report,
+.shell .view[data-screen="Justice"] .economic-report {
+  background: var(--ledger-paper);
+  color: var(--ledger-ink);
+  border: 1px solid var(--ledger-rule);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 #fff8 inset, 0 18px 44px #0007;
+  padding: 0 0 24px;
+  overflow: hidden;
+}
+.shell .view[data-screen="Courts"] .court-report > *,
+.shell .view[data-screen="Justice"] .economic-report > * { padding-left: 30px; padding-right: 30px; }
+
+/* ---- Letterhead: the painted chamber, kept, but printed as a ruled band ------------------------------------ */
+.shell .view[data-screen="Courts"] .report-hero,
+.shell .view[data-screen="Justice"] .report-hero {
+  display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: end;
+  grid-template-rows: 118px auto; gap: 0 18px;
+  margin: 0 0 18px; padding: 0 30px 14px !important; min-height: 0;
+  border: 0; border-bottom: 3px double var(--ledger-rule-2); border-radius: 0;
+  background: var(--ledger-paper); isolation: isolate;
+}
+.shell .view[data-screen="Courts"] .report-hero > .scene-paint,
+.shell .view[data-screen="Justice"] .report-hero > .scene-paint {
+  position: static; grid-column: 1/-1; grid-row: 1; width: calc(100% + 60px); height: 118px;
+  margin: 0 -30px; object-fit: cover; object-position: center 42%;
+  filter: sepia(.62) saturate(.72) contrast(1.04) brightness(1.02); opacity: 0;
+}
+.shell .view[data-screen="Courts"] .report-hero > .scene-paint.is-ready,
+.shell .view[data-screen="Justice"] .report-hero > .scene-paint.is-ready { opacity: .92; }
+.shell .view[data-screen="Courts"] .report-hero:has(>.scene-paint.is-ready):before,
+.shell .view[data-screen="Justice"] .report-hero:has(>.scene-paint.is-ready):before {
+  inset: 0 0 auto 0; height: 118px; z-index: -1;
+  background: linear-gradient(180deg, #f4ecd900 20%, #f4ecd9a0 62%, var(--ledger-paper) 97%);
+}
+.shell .view[data-screen="Courts"] .report-hero-emblem,
+.shell .view[data-screen="Justice"] .report-hero-emblem {
+  grid-column: 1; grid-row: 2; align-self: center; width: 46px; height: 46px;
+  color: var(--ledger-brass); border: 1px solid var(--ledger-rule-2); background: #fbf5e7;
+  box-shadow: 0 0 0 3px #fbf5e7, 0 0 0 4px var(--ledger-rule);
+}
+.shell .view[data-screen="Courts"] .report-hero-heading,
+.shell .view[data-screen="Justice"] .report-hero-heading { grid-column: 2; grid-row: 2; padding-top: 12px; }
+.shell .view[data-screen="Courts"] .report-hero-heading small,
+.shell .view[data-screen="Justice"] .report-hero-heading small {
+  font: 700 10.5px/1.4 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--ledger-quiet);
+}
+.shell .view[data-screen="Courts"] .report-hero-heading h2,
+.shell .view[data-screen="Justice"] .report-hero-heading h2 {
+  font: 600 38px/1.05 var(--serif); color: var(--ledger-ink); margin: 4px 0 3px; letter-spacing: -.01em;
+}
+.shell .view[data-screen="Courts"] .report-hero-heading p,
+.shell .view[data-screen="Justice"] .report-hero-heading p {
+  font: italic 13px/1.4 var(--serif); color: var(--ledger-quiet); margin: 0;
+}
+.shell .view[data-screen="Courts"] .report-issue,
+.shell .view[data-screen="Justice"] .report-issue {
+  grid-column: 3; grid-row: 2; align-self: center; max-width: 176px; padding: 7px 0 7px 16px;
+  border-left: 1px solid var(--ledger-rule-2); text-align: right;
+  background: var(--ledger-paper); position: relative; z-index: 2;
+}
+.shell .view[data-screen="Courts"] .report-issue small,
+.shell .view[data-screen="Justice"] .report-issue small { font: 700 9px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ledger-quiet); }
+.shell .view[data-screen="Courts"] .report-issue time,
+.shell .view[data-screen="Justice"] .report-issue time { font: 600 22px/1.15 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Courts"] .report-issue span,
+.shell .view[data-screen="Justice"] .report-issue span { font: 11px/1.4 var(--sans); color: var(--ledger-ink-2); }
+
+/* ---- Ink: everything on the sheet is printed in ink, then the few coloured marks are set again below ---------- */
+.shell .view[data-screen="Courts"] .court-report :is(div,span,p,b,small,strong,em,li,td,th,dt,dd,h2,h3,h4,time,figcaption,summary,label,article,section,header,nav,aside),
+.shell .view[data-screen="Justice"] .economic-report :is(div,span,p,b,small,strong,em,li,td,th,dt,dd,h2,h3,h4,time,figcaption,summary,label,article,section,header,nav,aside) {
+  color: inherit;
+}
+
+/* ---- The jurisdiction bar and the bench strip ---------------------------------------------------------------- */
+.shell .view[data-screen="Courts"] .court-nav { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--ledger-rule); }
+.shell .view[data-screen="Courts"] .court-nav small.m { font: 11.5px/1.55 var(--sans); color: var(--ledger-quiet); }
+.shell .view[data-screen="Courts"] .subnav button,
+.shell .view[data-screen="Justice"] .subnav button {
+  font: 600 11px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ledger-ink-2); background: #efe4cc; border: 1px solid var(--ledger-rule); border-radius: 2px;
+  min-height: 32px; padding: 7px 14px;
+}
+.shell .view[data-screen="Courts"] .subnav button.on,
+.shell .view[data-screen="Justice"] .subnav button.on {
+  background: var(--ledger-ink); color: var(--ledger-paper); border-color: var(--ledger-ink);
+}
+.shell .view[data-screen="Courts"] .court-strip {
+  grid-template-columns: minmax(0, 1fr) auto 154px; gap: 14px;
+  margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--ledger-rule); border-left: 3px solid var(--ledger-brass);
+  border-radius: 2px; background: var(--ledger-paper-2);
+}
+.shell .view[data-screen="Courts"] .court-strip-copy .command-kicker,
+.shell .view[data-screen="Justice"] .command-kicker,
+.shell .view[data-screen="Justice"] .just-brief .command-kicker {
+  font: 700 9.5px/1.5 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ledger-brass);
+}
+.shell .view[data-screen="Courts"] .court-strip-copy p { font: 13px/1.55 var(--sans); color: var(--ledger-ink-2); }
+.shell .view[data-screen="Courts"] .court-strip-stats { border-left: 1px solid var(--ledger-rule); }
+.shell .view[data-screen="Courts"] .cs-stat { border-right: 1px solid var(--ledger-rule); }
+.shell .view[data-screen="Courts"] .cs-stat small { font: 700 9px/1.5 var(--sans); letter-spacing: .14em; color: var(--ledger-quiet); }
+.shell .view[data-screen="Courts"] .cs-stat b { font: 600 26px/1.05 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Courts"] .cs-stat span { font: 10.5px/1.4 var(--sans); color: var(--ledger-quiet); }
+.shell .view[data-screen="Courts"] .court-facade { width: 154px; height: 84px; color: var(--ledger-brass); opacity: .85; }
+.shell .view[data-screen="Courts"] .court-facade .cf-wash rect, .shell .view[data-screen="Courts"] .court-facade .cf-wash path { fill: currentColor; opacity: .1; }
+.shell .view[data-screen="Courts"] .court-facade .cf-seal { fill: var(--ledger-seal); }
+
+/* ---- Two columns: the record on the left, the working papers on the right ------------------------------------ */
+.shell .view[data-screen="Courts"] .cols {
+  display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 0 26px; align-items: start; margin: 0;
+}
+.shell .view[data-screen="Courts"] .cols > div:first-child { display: flex; flex-direction: column; order: 0; }
+.shell .view[data-screen="Courts"] .court-docket { order: -1; margin-bottom: 18px; }
+.shell .view[data-screen="Courts"] .judicial-bench { order: 0; margin-bottom: 18px; padding: 13px 15px; background: var(--ledger-paper-2); border: 1px solid var(--ledger-rule); border-radius: 2px; }
+.shell .view[data-screen="Courts"] .court-recent { order: 1; }
+
+/* ---- Bench: one panel, the shipped facts, a portrait a player can recognise ---------------------------------- */
+.shell .view[data-screen="Courts"] .judicial-bench > h3 { margin: 0 0 8px; }
+.shell .view[data-screen="Courts"] .judicial-alignment {
+  background: #fbf5e7; border: 1px solid var(--ledger-rule); border-radius: 2px; padding: 9px 12px; margin: 0 0 10px;
+}
+.shell .view[data-screen="Courts"] .judicial-alignment-heading small { font: 700 9px/1.5 var(--sans); letter-spacing: .2em; color: var(--ledger-brass); }
+.shell .view[data-screen="Courts"] .judicial-alignment-heading span { font: 11.5px/1.5 var(--sans); color: var(--ledger-ink-2); }
+.shell .view[data-screen="Courts"] .judicial-alignment-grid { gap: 10px; }
+.shell .view[data-screen="Courts"] .judicial-band {
+  background: var(--ledger-paper); border: 1px solid var(--ledger-rule); border-radius: 2px;
+  padding: 6px 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px;
+}
+.shell .view[data-screen="Courts"] .judicial-band span { font: 700 9.5px/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ledger-quiet); }
+.shell .view[data-screen="Courts"] .judicial-band strong { font: 600 19px/1 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Courts"] .judicial-markers { grid-column: 1/-1; display: flex; gap: 3px; margin-top: 4px; }
+.shell .view[data-screen="Courts"] .judicial-markers i { width: 7px; height: 7px; background: var(--ledger-rule-2); }
+.shell .view[data-screen="Courts"] .judicial-band.lib .judicial-markers i { background: #45666d; }
+.shell .view[data-screen="Courts"] .judicial-band.con .judicial-markers i { background: #8a5343; }
+.shell .view[data-screen="Courts"] .judicial-band.mid .judicial-markers i { background: var(--ledger-brass); }
+
+.shell .view[data-screen="Courts"] .judicial-bench .bench { grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 8px; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus {
+  background: #fbf5e7; border: 1px solid var(--ledger-rule); border-top: 2px solid var(--ledger-rule-2);
+  border-radius: 2px; padding: 9px 9px 10px; box-shadow: none; min-width: 0;
+}
+.shell .view[data-screen="Courts"] .judicial-bench .jus[data-philosophy="lib"] { border-top-color: #45666d; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus[data-philosophy="con"] { border-top-color: #8a5343; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus[data-philosophy="mid"] { border-top-color: var(--ledger-brass); }
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac { background: repeating-linear-gradient(135deg, #f0e6d1 0 6px, #e9dec6 6px 12px); }
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac b { font: 600 13px/1.3 var(--serif); }
+.shell .view[data-screen="Courts"] .judicial-bench .jus .pf { margin: 0 0 6px; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus .pf img { width: 46px; height: 58px; object-fit: cover; border: 1px solid var(--ledger-rule-2); border-radius: 1px; filter: grayscale(.3) sepia(.16) contrast(1.02); }
+.shell .view[data-screen="Courts"] .judicial-bench .jus h4 { font: 600 12.5px/1.3 var(--serif); margin: 0 0 3px; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus h4 .lnk { display: inline-block; min-height: 26px; padding: 2px 0; color: var(--ledger-ink); text-decoration-color: var(--ledger-rule); }
+.shell .view[data-screen="Courts"] .judicial-bench .jus small.m,
+.shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta small { font: 10.5px/1.45 var(--sans); color: var(--ledger-ink-2); }
+.shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta { margin: 0 0 2px; }
+
+/* ---- Panels: a printer's heading, ruled from margin to margin ------------------------------------------------ */
+/* ui3.css paints every `.c` as a dark card through `.shell .view[data-screen] .c:not(...)`. The sheet keeps its
+   panels as printer's blocks, so the card surface is cleared on the sheet's own container, which carries the extra
+   class that the card rule does not. */
+.shell .view[data-screen="Courts"] .court-report .c,
+.shell .view[data-screen="Justice"] .economic-report .c {
+  background: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 0; margin: 0 0 18px;
+}
+.shell .view[data-screen="Courts"] .court-report .c > h3,
+.shell .view[data-screen="Justice"] .economic-report .c > h3 {
+  font: 700 10.5px/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ledger-brass);
+  border-bottom: 1px solid var(--ledger-rule-2); padding: 0 0 5px; margin: 0 0 10px;
+  display: flex; align-items: center; gap: 7px;
+}
+.shell .view[data-screen="Courts"] .c > h3 svg,
+.shell .view[data-screen="Justice"] .c > h3 svg { width: 13px; height: 13px; color: var(--ledger-brass); }
+.shell .view[data-screen="Courts"] .court-report .c p,
+.shell .view[data-screen="Justice"] .economic-report .c p { font: 12.5px/1.6 var(--sans); color: var(--ledger-ink-2); }
+.shell .view[data-screen="Courts"] .court-report .c small,
+.shell .view[data-screen="Justice"] .economic-report .c small { color: var(--ledger-ink-2); }
+
+/* ---- Docket: a numbered ledger ------------------------------------------------------------------------------- */
+.shell .view[data-screen="Courts"] .court-docket-head { border-bottom: 2px solid var(--ledger-ink); padding-bottom: 4px; }
+.shell .view[data-screen="Courts"] .court-docket-head h3 { border: 0; margin: 0; padding: 0; }
+.shell .view[data-screen="Courts"] .court-docket-head small { color: var(--ledger-quiet); font-variant-numeric: tabular-nums; }
+.shell .view[data-screen="Courts"] .court-stages { background: #fbf5e7; border: 1px solid var(--ledger-rule); border-radius: 2px; padding: 8px 12px; gap: 3px; }
+.shell .view[data-screen="Courts"] .court-stage { grid-template-columns: 88px minmax(0, 1fr) 20px; font: 11px/1.5 var(--sans); color: var(--ledger-quiet); }
+.shell .view[data-screen="Courts"] .court-stage i { background: #e6dac1; border-radius: 0; height: 5px; }
+.shell .view[data-screen="Courts"] .court-stage u { background: var(--ledger-rule-2); border-radius: 0; }
+.shell .view[data-screen="Courts"] .court-stage.on { color: var(--ledger-ink); font-weight: 600; }
+.shell .view[data-screen="Courts"] .court-stage.on u { background: var(--ledger-brass); }
+.shell .view[data-screen="Courts"] .court-stage b { color: var(--ledger-ink); font: 700 11.5px var(--sans); }
+
+.shell .view[data-screen="Courts"] .court-docket { counter-reset: docket; }
+.shell .view[data-screen="Courts"] .judicial-case {
+  border-top: 1px solid var(--ledger-rule); padding: 10px 0 8px; counter-increment: docket; position: relative;
+}
+.shell .view[data-screen="Courts"] .judicial-case .row { align-items: start; gap: 12px; }
+.shell .view[data-screen="Courts"] .judicial-case .row > span:first-child { padding-left: 30px; position: relative; }
+.shell .view[data-screen="Courts"] .court-docket .judicial-case .row > span:first-child:before {
+  content: counter(docket, decimal-leading-zero); position: absolute; left: 0; top: 1px;
+  font: 600 12px/1.2 var(--serif); color: var(--ledger-rule-2); font-variant-numeric: tabular-nums;
+}
+.shell .view[data-screen="Courts"] .judicial-case b { font: 600 14.5px/1.35 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Courts"] .judicial-case small { font: 11.5px/1.55 var(--sans); color: var(--ledger-ink-2); }
+.shell .view[data-screen="Courts"] .judicial-case .stg { margin: 7px 0 3px; }
+.shell .view[data-screen="Courts"] .judicial-case .stg span {
+  font: 700 9px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: #6f6047; border-top: 2px solid #d3c4a4; padding: 4px 0 0; margin-right: 10px; min-width: 62px;
+}
+.shell .view[data-screen="Courts"] .judicial-case .stg span.dn { color: #4a3d2a; border-top-color: #9c8862; }
+.shell .view[data-screen="Courts"] .judicial-case .stg span.on { color: var(--ledger-ink); border-top-color: var(--ledger-seal); }
+.shell .view[data-screen="Courts"] .judicial-case .vt { display: grid; gap: 4px; margin-top: 4px; }
+.shell .view[data-screen="Courts"] .judicial-case .vt > span { font: 12px/1.5 var(--sans); color: var(--ledger-ink-2); }
+.shell .view[data-screen="Courts"] .judicial-case .vt > b { font: 700 11.5px/1.5 var(--sans); color: var(--ledger-seal); }
+.shell .view[data-screen="Courts"] .pill {
+  font: 700 9px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  border: 1px solid var(--ledger-rule-2); background: #f7efdd; color: var(--ledger-ink-2); border-radius: 1px;
+}
+.shell .view[data-screen="Courts"] .pill.good { background: #e7ecd9; border-color: #6f7d4f; color: #37401f; }
+.shell .view[data-screen="Courts"] .pill.bad { background: #f3ddd6; border-color: #9c4a3c; color: #742a20; }
+
+/* ---- Controls become printed keys --------------------------------------------------------------------------- */
+.shell .view[data-screen="Courts"] button.s,
+.shell .view[data-screen="Justice"] button.s {
+  background: #fbf5e7; border: 1px solid var(--ledger-rule-2); color: var(--ledger-ink);
+  border-radius: 2px; box-shadow: 0 1px 0 #fff inset, 0 1px 0 #0002; font: 600 11.5px/1.4 var(--sans);
+}
+.shell .view[data-screen="Courts"] button.s:hover,
+.shell .view[data-screen="Justice"] button.s:hover { background: #f2e7cf; border-color: var(--ledger-ink); }
+.shell .view[data-screen="Courts"] button:focus-visible,
+.shell .view[data-screen="Justice"] button:focus-visible { outline: 2px solid var(--ledger-seal); outline-offset: 2px; }
+
+/* ---- Decisions: motion sheets, compact, one argument per line ------------------------------------------------ */
+.shell .view[data-screen="Courts"] .court-decisions .n,
+.shell .view[data-screen="Courts"] .court-recent .n {
+  border: 1px solid var(--ledger-rule); border-left: 3px solid var(--ledger-seal);
+  background: #fbf5e7; border-radius: 2px; padding: 8px 10px; margin: 0 0 7px;
+}
+.shell .view[data-screen="Courts"] .court-decisions .n > div > b,
+.shell .view[data-screen="Courts"] .court-recent .n > b { font: 600 13px/1.32 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Courts"] .court-decisions p,
+.shell .view[data-screen="Courts"] .court-recent p { font: 11px/1.5 var(--sans); color: var(--ledger-quiet); margin: 4px 0 0; }
+.shell .view[data-screen="Courts"] .court-decisions .n button,
+.shell .view[data-screen="Courts"] .court-recent .n button {
+  min-height: 30px; padding: 4px 9px; font: 600 11px/1.35 var(--sans); text-align: left; margin-top: 5px;
+}
+.shell .view[data-screen="Courts"] .court-decisions .n > div[style],
+.shell .view[data-screen="Courts"] .court-recent .n > div[style] { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px !important; }
+.shell .view[data-screen="Courts"] .court-decisions .n > div[style] > button,
+.shell .view[data-screen="Courts"] .court-recent .n > div[style] > button { flex: 1 1 168px; }
+
+/* ---- Nominations -------------------------------------------------------------------------------------------- */
+.shell .view[data-screen="Courts"] .nom-cand { gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--ledger-rule); }
+.shell .view[data-screen="Courts"] .nom-cand img { width: 40px; height: 50px; object-fit: cover; border: 1px solid var(--ledger-rule-2); filter: grayscale(.3) sepia(.15); }
+.shell .view[data-screen="Courts"] .nom-cand b { font: 600 13px/1.3 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Courts"] .nom-cand small { font: 10.5px/1.5 var(--sans); color: var(--ledger-ink-2); }
+
+/* ---- Precedent: a register of doctrine ---------------------------------------------------------------------- */
+.shell .view[data-screen="Courts"] .prec-row { border-bottom: 1px solid var(--ledger-rule); padding: 8px 0; }
+.shell .view[data-screen="Courts"] .prec-row b { font: 600 13px/1.35 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Courts"] .prec-row small { font: 11px/1.5 var(--sans); color: var(--ledger-ink-2); }
+.shell .view[data-screen="Courts"] .court-route { background: #efe4cc; border: 1px solid var(--ledger-rule); border-radius: 2px; }
+.shell .view[data-screen="Courts"] .court-route > summary {
+  font: 700 10px/1.5 var(--sans); letter-spacing: .18em; color: var(--ledger-brass); padding: 9px 12px;
+}
+.shell .view[data-screen="Courts"] .court-route[open] > summary { border-bottom: 1px solid var(--ledger-rule); }
+.shell .view[data-screen="Courts"] .court-route ol { color: var(--ledger-ink-2); }
+.shell .view[data-screen="Courts"] .court-route li { font: 12.5px/1.6 var(--sans); }
+.shell .view[data-screen="Courts"] .court-route li b { color: var(--ledger-ink); }
+
+/* ---- Justice: the measure band, the lead, and the record ----------------------------------------------------- */
+.shell .view[data-screen="Justice"] .justice-kpis {
+  background: var(--ledger-paper-2); border: 1px solid var(--ledger-rule); border-radius: 2px; padding: 0;
+  gap: 0; overflow: hidden; margin-bottom: 16px;
+}
+.shell .view[data-screen="Justice"] .justice-kpis .kp { padding: 9px 14px 10px; border-left: 1px solid var(--ledger-rule); background: none; }
+.shell .view[data-screen="Justice"] .justice-kpis .kp:first-child { border-left: 0; }
+.shell .view[data-screen="Justice"] .justice-kpis .kp small { font: 700 9px/1.5 var(--sans); letter-spacing: .16em; color: var(--ledger-brass); }
+.shell .view[data-screen="Justice"] .justice-kpis .kp b { font: 600 27px/1.05 var(--serif); color: var(--ledger-ink); margin: 2px 0 0; }
+.shell .view[data-screen="Justice"] .justice-kpis .kp span { font: 10.5px/1.45 var(--sans); color: var(--ledger-quiet); }
+.shell .view[data-screen="Justice"] .justice-kpis .kp .kp-spark { height: 18px; opacity: .8; }
+.shell .view[data-screen="Justice"] .justice-kpis .kp.bad { background: #f6e6df; border-left-color: var(--ledger-seal); }
+.shell .view[data-screen="Justice"] .justice-kpis .kp.bad b { color: var(--ledger-seal); }
+
+.shell .view[data-screen="Justice"] .just-brief {
+  margin: 0 0 18px; padding: 12px 16px 13px; border: 1px solid var(--ledger-rule);
+  border-left: 3px solid var(--ledger-brass); border-radius: 2px; background: #fbf5e7;
+}
+.shell .view[data-screen="Justice"] .just-brief p:first-of-type { font: 15.5px/1.62 var(--serif); color: var(--ledger-ink); margin: 5px 0; }
+.shell .view[data-screen="Justice"] .just-brief p:first-of-type:first-letter {
+  float: left; font: 600 44px/.86 var(--serif); color: var(--ledger-brass); padding: 4px 8px 0 0;
+}
+.shell .view[data-screen="Justice"] .just-brief p.m { font: 11.5px/1.6 var(--sans); color: var(--ledger-quiet); }
+
+.shell .view[data-screen="Justice"] .stand-row { border-bottom: 1px solid var(--ledger-rule); padding-bottom: 9px; margin-bottom: 9px; }
+.shell .view[data-screen="Justice"] .stand-row figcaption b { font: 600 13px/1.3 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Justice"] .stand-row figcaption span { font: 600 17px/1.2 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Justice"] .stand-row figcaption small { font: 10.5px/1.45 var(--sans); color: var(--ledger-quiet); }
+.shell .view[data-screen="Justice"] .stand-track { background: #e6dac1; border-radius: 0; }
+.shell .view[data-screen="Justice"] .stand-track i { background: #b9a880; border-radius: 0; }
+.shell .view[data-screen="Justice"] .stand-track i.me { background: var(--ledger-seal); width: 3px; }
+
+.shell .view[data-screen="Justice"] .fiscal-chart { background: #fbf5e7; border: 1px solid var(--ledger-rule); border-radius: 2px; padding: 10px 12px 4px; }
+.shell .view[data-screen="Justice"] .fiscal-chart figcaption { font: 700 9.5px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ledger-brass); }
+.shell .view[data-screen="Justice"] .fiscal-chart figcaption small { font: 10px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ledger-quiet); }
+.shell .view[data-screen="Justice"] .fiscal-chart svg { max-height: 168px; }
+.shell .view[data-screen="Justice"] .fiscal-chart svg text { fill: var(--ledger-ink-2); }
+
+.shell .view[data-screen="Justice"] .just-draft .n { border-top: 1px solid var(--ledger-rule); padding: 7px 0; }
+.shell .view[data-screen="Justice"] .just-draft .n .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.shell .view[data-screen="Justice"] .just-draft .n b { font: 600 12.5px/1.3 var(--serif); color: var(--ledger-ink); }
+.shell .view[data-screen="Justice"] .just-draft .n small { font: 11px/1.5 var(--sans); color: var(--ledger-ink-2); }
+
+@media (min-width: 1600px) {
+  .shell .view[data-screen="Courts"] .cols { grid-template-columns: minmax(0, 1fr) 420px; }
+  .shell .view[data-screen="Justice"] .economic-report .cols { grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr); gap: 24px; }
+}
+@media (max-width: 1330px) {
+  .shell .view[data-screen="Courts"] .cols { grid-template-columns: minmax(0, 1fr) 340px; gap: 0 20px; }
+  .shell .view[data-screen="Courts"] .judicial-bench .bench { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+}
+
+/* ---- Ink, asserted last ---------------------------------------------------------------------------------------
+   ui3.css paints information cards through `.shell .view[data-screen] .c:not(...):not(...)` — five classes before
+   the child — so every ordinary colour declaration loses to it, and a `small.m` inside a card keeps its dark-panel
+   grey on paper. An overlay is not allowed to edit that file, and repeating its :not() chains would make this sheet
+   a copy of it. The ink is therefore asserted, on the sheet only, in one place: a reader can see every colour the
+   paper direction sets, and nothing outside these two workspaces is touched. */
+.shell .view[data-screen="Courts"] .court-report :is(p, small, b, span, li, td, th, dt, dd, h2, h3, h4, time, figcaption, summary, label, div, article, section, header),
+.shell .view[data-screen="Justice"] .economic-report :is(p, small, b, span, li, td, th, dt, dd, h2, h3, h4, time, figcaption, summary, label, div, article, section, header) {
+  color: var(--ledger-ink) !important;
+}
+.shell .view[data-screen="Courts"] .court-report :is(.m, small.m, .judicial-profile-meta small, .court-strip-copy p, .prec-row small.m, .judicial-case small.m, .nom-cand small.m),
+.shell .view[data-screen="Justice"] .economic-report :is(.m, small.m, .just-brief p.m) {
+  color: var(--ledger-ink-2) !important;
+}
+.shell .view[data-screen="Courts"] .court-report :is(.command-kicker, .c > h3, .court-route > summary, .judicial-alignment-heading small, .fiscal-chart figcaption),
+.shell .view[data-screen="Justice"] .economic-report :is(.command-kicker, .c > h3, .fiscal-chart figcaption, .just-brief .command-kicker) {
+  color: var(--ledger-brass) !important;
+}
+.shell .view[data-screen="Courts"] .court-report :is(.cs-stat small, .cs-stat span, .court-docket-head small, .court-nav small.m, .judicial-band span, .judicial-alignment-heading span, .court-stage, .stand-row figcaption small, .court-strip-copy p),
+.shell .view[data-screen="Justice"] .economic-report :is(.stand-row figcaption small, .justice-kpis .kp span, .kp span, .fiscal-chart figcaption small) {
+  color: var(--ledger-quiet) !important;
+}
+.shell .view[data-screen="Courts"] .court-report :is(.cs-stat b, .judicial-band strong, .judicial-case b, .judicial-bench .jus h4, .judicial-bench .jus .lnk, .prec-row b, .nom-cand b, .court-decisions .n > div > b, .court-recent .n > b),
+.shell .view[data-screen="Justice"] .economic-report :is(.justice-kpis .kp b, .kp b, .stand-row figcaption b, .stand-row figcaption span, .just-brief p:first-of-type, .c > h3 + p b) {
+  color: var(--ledger-ink) !important;
+}
+.shell .view[data-screen="Courts"] .court-report :is(.judicial-case .stg span) { color: #6f6047 !important; }
+.shell .view[data-screen="Courts"] .court-report :is(.judicial-case .stg span.dn) { color: #4a3d2a !important; }
+.shell .view[data-screen="Courts"] .court-report :is(.judicial-case .stg span.on) { color: var(--ledger-ink) !important; }
+.shell .view[data-screen="Courts"] .court-report :is(.judicial-case .vt > b) { color: var(--ledger-seal) !important; }
+.shell .view[data-screen="Courts"] .court-report :is(.prec-count .pill.good) { color: #37401f !important; }
+.shell .view[data-screen="Courts"] .court-report :is(.prec-count .pill.bad) { color: #742a20 !important; }
+.shell .view[data-screen="Justice"] .economic-report :is(.justice-kpis .kp.bad b, .kp.bad b) { color: var(--ledger-seal) !important; }
+.shell .view[data-screen="Courts"] .court-report :is(.c, .c > h3, .court-docket, .court-recent, .court-decisions, .judicial-bench) { background: transparent !important; box-shadow: none !important; }
+.shell .view[data-screen="Justice"] .economic-report :is(.c, .just-stand) { background: transparent !important; box-shadow: none !important; }
+.shell .view[data-screen="Courts"] .court-report .judicial-bench { background: var(--ledger-paper-2) !important; }
+
+/* The inbox card (.it) is the dark plate every decision sits on; on paper it is a ruled item instead. The stage
+   chips carry their own dark fill, and the secondary keys are painted by a five-class rule in ui3. */
+.shell .view[data-screen="Courts"] .court-report :is(.it, .n, .judicial-case .stg span, .court-stages, .court-strip, .judicial-alignment) {
+  background: transparent !important;
+}
+.shell .view[data-screen="Courts"] .court-report :is(.it) { border: 0 !important; box-shadow: none !important; }
+.shell .view[data-screen="Courts"] .court-report :is(.court-strip) { background: var(--ledger-paper-2) !important; }
+.shell .view[data-screen="Courts"] .court-report :is(.court-stages) { background: #fbf5e7 !important; }
+.shell .view[data-screen="Courts"] .court-report :is(.judicial-alignment) { background: #fbf5e7 !important; }
+.shell .view[data-screen="Courts"] button.s,
+.shell .view[data-screen="Justice"] button.s {
+  background: #fbf5e7 !important; border: 1px solid var(--ledger-rule-2) !important; color: var(--ledger-ink) !important;
+  box-shadow: 0 1px 0 #fff inset, 0 1px 0 #0002 !important; text-shadow: none !important;
+}
+.shell .view[data-screen="Courts"] button.s:hover,
+.shell .view[data-screen="Justice"] button.s:hover { background: #f2e7cf !important; border-color: var(--ledger-ink) !important; }
+.shell .view[data-screen="Courts"] .subnav button.on,
+.shell .view[data-screen="Justice"] .subnav button.on { background: var(--ledger-ink) !important; color: var(--ledger-paper) !important; border-color: var(--ledger-ink) !important; }
+
+/* Chart labels are SVG text painted by the chart renderer, so they keep the dark-panel grey on paper. */
+.shell .view[data-screen="Justice"] .economic-report svg text,
+.shell .view[data-screen="Justice"] .economic-report svg tspan,
+.shell .view[data-screen="Courts"] .court-report svg text,
+.shell .view[data-screen="Courts"] .court-report svg tspan { fill: var(--ledger-ink-2) !important; }
+.shell .view[data-screen="Justice"] .economic-report svg :is(line, path, polyline, rect):not(.kp-spark *) { }
+
+/* The chart body is a dark plate in ui3 (`.shell .view .viz-chart`); on paper it is a ruled plot, and the axis
+   labels and grid lines are re-inked so the series still reads. */
+.shell .view[data-screen="Justice"] .economic-report :is(.viz-chart, .chart, .viz-summary, .onept) { background: transparent !important; }
+.shell .view[data-screen="Justice"] .economic-report .viz-current b { color: var(--ledger-ink) !important; }
+.shell .view[data-screen="Justice"] .economic-report .viz-current small { color: var(--ledger-quiet) !important; }
+.shell .view[data-screen="Justice"] .economic-report .chart .gl { stroke: #cdbd9b !important; }
+.shell .view[data-screen="Justice"] .economic-report .chart .ax { fill: #5c4b30 !important; }
+.shell .view[data-screen="Courts"] .court-report .viz-current b { color: var(--ledger-ink) !important; }
+.shell .view[data-screen="Courts"] .court-report .viz-chart { background: transparent !important; }
+
+/* Option keys inside a motion, portrait wells and the stage funnel are painted by shared rules on a dark ground.
+   On the sheet they are paper: a keyed list, a framed photograph and a printed bar. */
+.shell .view[data-screen="Courts"] .court-report :is(.court-decisions, .court-recent) button,
+.shell .view[data-screen="Justice"] .economic-report .just-draft button {
+  background: #fbf5e7 !important; border: 1px solid var(--ledger-rule-2) !important; color: var(--ledger-ink) !important;
+  box-shadow: inset 3px 0 0 var(--ledger-brass) !important; text-shadow: none !important;
+}
+.shell .view[data-screen="Courts"] .court-report :is(.court-decisions, .court-recent) button:hover {
+  background: #f2e7cf !important; border-color: var(--ledger-ink) !important;
+}
+.shell .view[data-screen="Courts"] .court-report .judicial-bench .pf,
+.shell .view[data-screen="Courts"] .court-report .pf { background: transparent !important; }
+.shell .view[data-screen="Courts"] .court-report .court-stage i { background: #e6dac1 !important; border: 0 !important; box-shadow: none !important; }
+.shell .view[data-screen="Courts"] .court-report .court-stage u { background-image: none !important; box-shadow: none !important; }
+
+/* The funnel is a gauge on a rule; three of its four stages hold one case, so a full-width track would read as a
+   divider rather than a count. */
+.shell .view[data-screen="Courts"] .court-report .court-stage { grid-template-columns: 88px 148px 20px; }
+
+/* The painted chamber is 1024 x 576. At 2560 the shipped report draws it 2111 px wide, twice its own pixels, and the
+   picture goes soft; the letterhead is therefore a plate at its native width, centred on paper. The comparison
+   table's header is a dark plate on a light sheet, so it is re-set as a printer's header. */
+.shell .view[data-screen="Courts"] .report-hero > .scene-paint,
+.shell .view[data-screen="Justice"] .report-hero > .scene-paint {
+  width: min(1024px, 100%) !important; justify-self: center !important; margin: 0 !important;
+}
+.shell .view[data-screen="Justice"] .economic-report :is(table.tb th, .tb th) {
+  background: #efe4cc !important; color: var(--ledger-ink-2) !important; border-bottom: 1px solid var(--ledger-rule-2) !important;
+  font: 700 9.5px/1.4 var(--sans); letter-spacing: .1em;
+}
+.shell .view[data-screen="Justice"] .economic-report :is(table.tb td, .tb td) { border-bottom: 1px solid #e2d6bc !important; color: var(--ledger-ink-2) !important; }
+.shell .view[data-screen="Justice"] .economic-report :is(table.tb tr.me td, .tb tr.me td) { background: #f7eedb !important; color: var(--ledger-ink) !important; }

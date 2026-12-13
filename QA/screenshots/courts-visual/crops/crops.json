@@ -1,0 +1,174 @@
+{
+ "schema": "republic.courts.crops/1",
+ "at": "2026-12-13T18:05:48.563Z",
+ "record": {
+  "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
+  "sha256": "5c3db7d8e33d1e91be90f8534a55058ea5e02e40439878517560e411672ebb09"
+ },
+ "width": 1440,
+ "height": 900,
+ "quality": 85,
+ "method": "canvas draw of the capture's first screen, fitted; not a screenshot of an image document",
+ "crops": [
+  {
+   "file": "QA/screenshots/courts-visual/crops/shipped-courts-federal@1440-top.jpg",
+   "bytes": 185233,
+   "sha256": "2823ce0976df956d81807f35b50402c30bd8544a99a2292474f6e53e3049f673",
+   "from": "QA/screenshots/courts-visual/shipped/courts-federal@1440.png",
+   "variant": "shipped",
+   "screen": "courts-federal"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/shipped-courts-state@1440-top.jpg",
+   "bytes": 170192,
+   "sha256": "5b8ff9e00d4b695b45ec0acce8eb8b2144be71038912df8d3f7377eddf013588",
+   "from": "QA/screenshots/courts-visual/shipped/courts-state@1440.png",
+   "variant": "shipped",
+   "screen": "courts-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/shipped-justice-state@1440-top.jpg",
+   "bytes": 169104,
+   "sha256": "0bd9364ebc1fbef9fa5bd8614cd603689a00334c2148e57b0c17c243891ff4f9",
+   "from": "QA/screenshots/courts-visual/shipped/justice-state@1440.png",
+   "variant": "shipped",
+   "screen": "justice-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/shipped-justice-compare@1440-top.jpg",
+   "bytes": 146826,
+   "sha256": "e172ffcf6047caf682a8a0e276ac8be6560b06c2b0b94f961f321192643eb260",
+   "from": "QA/screenshots/courts-visual/shipped/justice-compare@1440.png",
+   "variant": "shipped",
+   "screen": "justice-compare"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/bench-ledger-courts-federal@1440-top.jpg",
+   "bytes": 185844,
+   "sha256": "4d0b22fe7617eed8d653e5e792cb2c34b3ebdbbda9cb57ab69519689ed56e92f",
+   "from": "QA/screenshots/courts-visual/bench-ledger/courts-federal@1440.png",
+   "variant": "bench-ledger",
+   "screen": "courts-federal"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/bench-ledger-courts-state@1440-top.jpg",
+   "bytes": 171978,
+   "sha256": "25dcb413a7e1108a2c68ae5fe9f38ff09902d79f6c6816c7dddc6701f53b4961",
+   "from": "QA/screenshots/courts-visual/bench-ledger/courts-state@1440.png",
+   "variant": "bench-ledger",
+   "screen": "courts-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/bench-ledger-justice-state@1440-top.jpg",
+   "bytes": 156801,
+   "sha256": "2e498e01b62d14ce8b8810b75679d9cd9afb1c47b06daea4bacfea58ef87c593",
+   "from": "QA/screenshots/courts-visual/bench-ledger/justice-state@1440.png",
+   "variant": "bench-ledger",
+   "screen": "justice-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/bench-ledger-justice-compare@1440-top.jpg",
+   "bytes": 140507,
+   "sha256": "b1291b979d4dca009f53840bc146a3f746ce93f3bce98b26281fc7b6a01517b4",
+   "from": "QA/screenshots/courts-visual/bench-ledger/justice-compare@1440.png",
+   "variant": "bench-ledger",
+   "screen": "justice-compare"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/chamber-console-courts-federal@1440-top.jpg",
+   "bytes": 179931,
+   "sha256": "890d1a20704165ed636da118cc1cf5ebf7b7fcef7eea91561ff7882a56505bee",
+   "from": "QA/screenshots/courts-visual/chamber-console/courts-federal@1440.png",
+   "variant": "chamber-console",
+   "screen": "courts-federal"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/chamber-console-courts-state@1440-top.jpg",
+   "bytes": 161779,
+   "sha256": "9f4ab1331639fff45f8daeff721b482ee068975a791e05654f3a5cc9ac11207e",
+   "from": "QA/screenshots/courts-visual/chamber-console/courts-state@1440.png",
+   "variant": "chamber-console",
+   "screen": "courts-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/chamber-console-justice-state@1440-top.jpg",
+   "bytes": 159193,
+   "sha256": "e85e6847aa83fb2de263ad75373444a92b67304394b4db1833bebd4afefd94c7",
+   "from": "QA/screenshots/courts-visual/chamber-console/justice-state@1440.png",
+   "variant": "chamber-console",
+   "screen": "justice-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/chamber-console-justice-compare@1440-top.jpg",
+   "bytes": 134443,
+   "sha256": "15624254095ede2ab5c98e7ff233d419179fc91322bfd6bb709322ea0312b527",
+   "from": "QA/screenshots/courts-visual/chamber-console/justice-compare@1440.png",
+   "variant": "chamber-console",
+   "screen": "justice-compare"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/chamber-marble-courts-federal@1440-top.jpg",
+   "bytes": 147637,
+   "sha256": "fb82f6d47ef45273bedf683ca41ac80fd3cacfaa1cb1bdf4f33edc1bb35747d7",
+   "from": "QA/screenshots/courts-visual/chamber-marble/courts-federal@1440.png",
+   "variant": "chamber-marble",
+   "screen": "courts-federal"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/chamber-marble-courts-state@1440-top.jpg",
+   "bytes": 143159,
+   "sha256": "b54ba725b0046e6dee664e03520f66aa551098076ac6a6618471665804b40147",
+   "from": "QA/screenshots/courts-visual/chamber-marble/courts-state@1440.png",
+   "variant": "chamber-marble",
+   "screen": "courts-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/chamber-marble-justice-state@1440-top.jpg",
+   "bytes": 135078,
+   "sha256": "66152983567813b08deb5e3282b41bbd1bbd4eb0cdede27247af8d1c9d207a0e",
+   "from": "QA/screenshots/courts-visual/chamber-marble/justice-state@1440.png",
+   "variant": "chamber-marble",
+   "screen": "justice-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/chamber-marble-justice-compare@1440-top.jpg",
+   "bytes": 123706,
+   "sha256": "1b6760c0e83a136f75fd951946d9ec9923de62d1537c0f41d1a61c0b940fffc2",
+   "from": "QA/screenshots/courts-visual/chamber-marble/justice-compare@1440.png",
+   "variant": "chamber-marble",
+   "screen": "justice-compare"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/docket-console-courts-federal@1440-top.jpg",
+   "bytes": 203777,
+   "sha256": "17390676ecb3e00247e6602632324400901b8f2206e5c08629808bf2de79b993",
+   "from": "QA/screenshots/courts-visual/docket-console/courts-federal@1440.png",
+   "variant": "docket-console",
+   "screen": "courts-federal"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/docket-console-courts-state@1440-top.jpg",
+   "bytes": 171193,
+   "sha256": "38eb23ec1cdf8e59c47988c109946118f5f6896cdae4c179f3ef3a8f3b399f35",
+   "from": "QA/screenshots/courts-visual/docket-console/courts-state@1440.png",
+   "variant": "docket-console",
+   "screen": "courts-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/docket-console-justice-state@1440-top.jpg",
+   "bytes": 194468,
+   "sha256": "648803fa9f3c0643cec9e927266d1699fd22d9ea01b10b71f3e2c86f27340855",
+   "from": "QA/screenshots/courts-visual/docket-console/justice-state@1440.png",
+   "variant": "docket-console",
+   "screen": "justice-state"
+  },
+  {
+   "file": "QA/screenshots/courts-visual/crops/docket-console-justice-compare@1440-top.jpg",
+   "bytes": 144973,
+   "sha256": "0e2716cadf034eefc5fdef0ba8457ca6b95baa2337653ca56100821baa7eb928",
+   "from": "QA/screenshots/courts-visual/docket-console/justice-compare@1440.png",
+   "variant": "docket-console",
+   "screen": "justice-compare"
+  }
+ ]
+}

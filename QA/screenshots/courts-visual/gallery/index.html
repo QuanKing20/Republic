@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courts and Justice: which courtroom do you want?</title>
+<style>
+:root{--slate:#0d121a;--ink:#151d28;--brass:#c9a24e;--paper:#f0e8d6;--dim:#8c8778;--line:#2a3442}
+*{box-sizing:border-box}
+body{margin:0;background:var(--slate);color:var(--paper);font:15px/1.5 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+header{padding:18px 26px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+h1{font-size:19px;margin:0;letter-spacing:.02em}
+.sub{color:var(--dim);font-size:13px}
+.bar{margin-left:auto;min-width:180px;height:6px;background:#1d2531;border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--brass);transition:width .25s ease}
+main{padding:22px 26px 40px;max-width:1500px;margin:0 auto}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;background:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+figure:hover{border-color:#4a5768}
+figure.sel{border-color:var(--brass);box-shadow:0 0 0 2px rgba(201,162,78,.28)}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:9px 12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between}
+figcaption b{color:var(--paper);letter-spacing:.2em}
+.ask{margin:22px 0 14px;font-size:17px}
+.ask span{color:var(--dim);font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:15px;padding:11px 20px;border-radius:5px;border:1px solid var(--line);background:#1b2330;color:var(--paper);cursor:pointer;min-height:46px}
+button:hover{background:#232d3d}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button.primary{background:var(--brass);color:#1a1509;border-color:var(--brass);font-weight:600}
+button.quiet{background:transparent;color:var(--dim)}
+kbd{font:12px/1 ui-monospace,Menlo,monospace;background:#0a0e14;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--paper)}
+.hint{color:var(--dim);font-size:13px;margin-top:16px}
+.done{display:none}
+.done h2{font-size:22px;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:400;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td.win{color:var(--brass)}
+td.tie{color:var(--dim)}
+.note{background:#141b25;border-left:3px solid var(--brass);padding:12px 14px;font-size:13.5px;color:#cfc8b6;margin:16px 0;border-radius:0 4px 4px 0}
+a.dl{display:inline-block;text-decoration:none}
+</style></head><body>
+<header><h1>Courts and Justice: which courtroom do you want?</h1><span class="sub" id="step">Comparison 1</span><div class="bar"><i id="progress"></i></div></header>
+<main>
+  <section id="review">
+    <div class="board">
+      <figure id="fA" tabindex="0" role="button" aria-label="Choose candidate A"><img id="imgA" alt="Candidate A render"><figcaption><b>A</b><span id="shotA"></span></figcaption></figure>
+      <figure id="fB" tabindex="0" role="button" aria-label="Choose candidate B"><img id="imgB" alt="Candidate B render"><figcaption><b>B</b><span id="shotB"></span></figcaption></figure>
+    </div>
+    <p class="ask">Which of these two looks like the Republic you want? <span id="prompt"></span></p>
+    <div class="row">
+      <button id="pickA" class="primary">A is better <kbd>1</kbd></button>
+      <button id="pickB" class="primary">B is better <kbd>2</kbd></button>
+      <button id="pickTie">Too close to call <kbd>3</kbd></button>
+      <button id="pickNone" class="quiet">Neither works <kbd>0</kbd></button>
+    </div>
+    <p class="hint">Both images are the same game state at 1440&nbsp;&times;&nbsp;900. You are not being told which is the current build. <kbd>←</kbd> goes back one comparison.</p>
+  </section>
+  <section id="done" class="done">
+    <h2>All comparisons answered</h2>
+    <p class="sub" id="tally"></p>
+    <div class="note" id="reveal"></div>
+    <table id="summary"><thead><tr><th>Comparison</th><th>Screen</th><th>Pair</th><th>Your answer</th></tr></thead><tbody></tbody></table>
+    <div class="row"><button id="save" class="primary">Save my verdicts</button><button id="again" class="quiet">Review again</button></div>
+    <p class="hint" id="savedHint"></p>
+  </section>
+</main>
+<script>
+const STUDIO = {"schema":"republic.art.studio/1","title":"Courts and Justice: which courtroom do you want?","decisions":[{"id":"p001","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p001-a.png","rightFile":"assets/p001-b.png","leftSha":"4e582c0753dc26825f39beee670ba516da3cafb836b52d97d0a9c8a56140bb4d","rightSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9"},{"id":"p002","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p002-a.png","rightFile":"assets/p002-b.png","leftSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9","rightSha":"4345df1125d961b77b9fd8fb128b92424622e080e7f3d5b6ac33ff3413b4de09"},{"id":"p003","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p003-a.png","rightFile":"assets/p003-b.png","leftSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9","rightSha":"64aa92c0bac2f876e630614db02d256a7adf00b49c952d42d7fcf55da59a0b3c"},{"id":"p004","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p004-a.png","rightFile":"assets/p004-b.png","leftSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9","rightSha":"515403550552ad5e97ee057cfc713c2c0c90ecba72628180711ccf0be33e9c64"},{"id":"p005","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p005-a.png","rightFile":"assets/p005-b.png","leftSha":"778d942ac26842c3e91bae560d01711e761518e7e04d0645ed7d9390c42fe76d","rightSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf"},{"id":"p006","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p006-a.png","rightFile":"assets/p006-b.png","leftSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf","rightSha":"1a123ec8574eb870af648a4b44110d18bf8515b9463444aca6fade3fb096bf4f"},{"id":"p007","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p007-a.png","rightFile":"assets/p007-b.png","leftSha":"2887c6dd762a5d06ddf53ba4a6dd8b58adc6f65bb7e67c6248e71e4d46636018","rightSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf"},{"id":"p008","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p008-a.png","rightFile":"assets/p008-b.png","leftSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf","rightSha":"cf57c8bf9be9658e0da75be7d409cfd9af3fe4ca355f5f2a2dd235b86a73c9e7"},{"id":"p009","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p009-a.png","rightFile":"assets/p009-b.png","leftSha":"3690a31cb8fdc0a13b9a6609029320b1ec97d50c887f6c11facd55b7d8d4b0e5","rightSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954"},{"id":"p010","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p010-a.png","rightFile":"assets/p010-b.png","leftSha":"d7cb6c6508efaecb40a65ea811cc63b7e9319dba4932283b34f5f280cee33861","rightSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954"},{"id":"p011","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p011-a.png","rightFile":"assets/p011-b.png","leftSha":"f0952df5062cb827a99742f1df94a8a9932c07848166defdff7d529597f0e427","rightSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954"},{"id":"p012","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p012-a.png","rightFile":"assets/p012-b.png","leftSha":"21e5b3854c0c1bfc9c3c82c2abb9bd464e00f470196f781691861332621e9641","rightSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954"},{"id":"p013","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p013-a.png","rightFile":"assets/p013-b.png","leftSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629","rightSha":"1337bc77b0fc2494cb591cc47d6c6bb295db5bca25ebfaac76c81e77158feb3e"},{"id":"p014","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p014-a.png","rightFile":"assets/p014-b.png","leftSha":"f982472f421dcfef9fe85010c3213fa9ca53f08891669d9bf89d495153d940d4","rightSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629"},{"id":"p015","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p015-a.png","rightFile":"assets/p015-b.png","leftSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629","rightSha":"f0845ee7ac59eda80a4c5fca6e598a2c87a4e1ceae3d466ecfc965b7ab7eed18"},{"id":"p016","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p016-a.png","rightFile":"assets/p016-b.png","leftSha":"10fe5c7259c545fb9c9465bbe7f696ede1130bd4bb2fb87bf9fc246ce9ffe49a","rightSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629"}]};
+const KEY = "republic.art.studio/" + STUDIO.decisions.length + "/" + STUDIO.decisions.map(d => d.id).join(",");
+let at = 0, answers = {};
+try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); answers = s.answers || {}; at = Math.min(s.at || 0, STUDIO.decisions.length); } } catch (e) {}
+const $ = id => document.getElementById(id);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ answers, at })); } catch (e) {} };
+function paint() {
+  if (at >= STUDIO.decisions.length) return finish();
+  const d = STUDIO.decisions[at], prev = answers[d.id];
+  $("review").style.display = "block"; $("done").style.display = "none";
+  $("imgA").src = d.leftFile; $("imgB").src = d.rightFile;
+  $("shotA").textContent = d.screen; $("shotB").textContent = d.screen;
+  $("prompt").textContent = "This is " + d.screen.replace(/^./, c => c.toUpperCase()) + ".";
+  $("step").textContent = "Comparison " + (at + 1) + " of " + STUDIO.decisions.length;
+  $("progress").style.width = (100 * at / STUDIO.decisions.length) + "%";
+  $("fA").className = prev === "a" ? "sel" : ""; $("fB").className = prev === "b" ? "sel" : "";
+  save();
+}
+function answer(v) {
+  const d = STUDIO.decisions[at];
+  answers[d.id] = v; at++;
+  if (at >= STUDIO.decisions.length) finish(); else paint();
+  save();
+}
+function finish() {
+  $("review").style.display = "none"; $("done").style.display = "block";
+  $("progress").style.width = "100%";
+  $("step").textContent = "Complete";
+  const decided = STUDIO.decisions.filter(d => answers[d.id] === "a" || answers[d.id] === "b");
+  $("tally").textContent = decided.length + " of " + STUDIO.decisions.length + " comparisons recorded a preference; "
+    + STUDIO.decisions.filter(d => answers[d.id] === "tie").length + " were too close to call and "
+    + STUDIO.decisions.filter(d => answers[d.id] === "none").length + " found neither candidate acceptable.";
+  $("reveal").textContent = "A and B were two rendered candidates for each screen in a random order, and which side a candidate appeared on is recorded with your answer. The page never showed which was the current build.";
+  const rows = STUDIO.decisions.map(d => {
+    const v = answers[d.id] || "unanswered";
+    const which = v === "a" ? "A" : v === "b" ? "B" : v === "tie" ? "tie" : v === "none" ? "neither" : "\u2014";
+    const cls = v === "a" || v === "b" ? "win" : "tie";
+    return "<tr><td>" + d.id + "</td><td>" + d.screen + "</td><td class=\"" + cls + "\">" + which + "</td></tr>";
+  }).join("");
+  $("summary").querySelector("tbody").innerHTML = rows;
+  $("save").dataset.ready = "1";
+}
+function verdicts() {
+  return {
+    schema: "republic.art.studio/1", title: STUDIO.title, created: new Date().toISOString(),
+    note: "Recorded in the comparison studio. Each answer names the image shown on that side and its sha256, so the importer can prove it read the image the owner saw.",
+    decisions: STUDIO.decisions.map(d => {
+      const v = answers[d.id] || null;
+      return { id: d.id, screen: d.screen, choice: v === "a" ? "left" : v === "b" ? "right" : v === "tie" ? "tie" : v === "none" ? "neither" : "unanswered",
+        left: { path: d.leftFile, sha256: d.leftSha }, right: { path: d.rightFile, sha256: d.rightSha } };
+    })
+  };
+}
+$("pickA").onclick = () => answer("a");
+$("pickB").onclick = () => answer("b");
+$("pickTie").onclick = () => answer("tie");
+$("pickNone").onclick = () => answer("none");
+$("fA").onclick = () => answer("a"); $("fB").onclick = () => answer("b");
+$("again").onclick = () => { at = 0; paint(); };
+$("save").onclick = () => {
+  const blob = new Blob([JSON.stringify(verdicts(), null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "verdicts.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  $("savedHint").textContent = "Saved as verdicts.json. Hand that single file back and it becomes preference evidence \u2014 no further commands are needed for individual comparisons.";
+};
+addEventListener("keydown", e => {
+  if (e.key === "1") answer("a"); else if (e.key === "2") answer("b");
+  else if (e.key === "3") answer("tie"); else if (e.key === "0") answer("none");
+  else if (e.key === "ArrowLeft" && at > 0) { at--; paint(); }
+  else if (e.key === "Enter" && at >= STUDIO.decisions.length) $("save").click();
+});
+paint();
+</script>
+</body></html>

@@ -1,0 +1,153 @@
+{
+ "record": {
+  "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
+  "sha256": "5c3db7d8e33d1e91be90f8534a55058ea5e02e40439878517560e411672ebb09"
+ },
+ "cases": 24,
+ "items": [
+  {
+   "id": "ctrl-shipped",
+   "ref": "QA/screenshots/courts-visual/bench/ref/shipped.png",
+   "a": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-b.png"
+  },
+  {
+   "id": "ctrl-marble",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-visual/bench/img/ctrl-marble-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/ctrl-marble-b.png"
+  },
+  {
+   "id": "ctrl-console",
+   "ref": "QA/screenshots/courts-visual/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/ctrl-console-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/ctrl-console-b.png"
+  },
+  {
+   "id": "ctrl-hybrid",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/ctrl-hybrid-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/ctrl-hybrid-b.png"
+  },
+  {
+   "id": "ctrl-ledger",
+   "ref": "QA/screenshots/courts-visual/bench/ref/bench-ledger.png",
+   "a": "QA/screenshots/courts-visual/bench/img/ctrl-ledger-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/ctrl-ledger-b.png"
+  },
+  {
+   "id": "ctrl-resample-hybrid",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/ctrl-resample-hybrid-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/ctrl-resample-hybrid-b.png"
+  },
+  {
+   "id": "ctrl-resample-console",
+   "ref": "QA/screenshots/courts-visual/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/ctrl-resample-console-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/ctrl-resample-console-b.png"
+  },
+  {
+   "id": "ctrl-resample-marble",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-visual/bench/img/ctrl-resample-marble-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/ctrl-resample-marble-b.png"
+  },
+  {
+   "id": "geo-squash",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-visual/bench/img/geo-squash-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/geo-squash-b.png"
+  },
+  {
+   "id": "geo-squash-subtle",
+   "ref": "QA/screenshots/courts-visual/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/geo-squash-subtle-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/geo-squash-subtle-b.png"
+  },
+  {
+   "id": "geo-mirror",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/geo-mirror-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/geo-mirror-b.png"
+  },
+  {
+   "id": "colour-grey",
+   "ref": "QA/screenshots/courts-visual/bench/ref/bench-ledger.png",
+   "a": "QA/screenshots/courts-visual/bench/img/colour-grey-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/colour-grey-b.png"
+  },
+  {
+   "id": "colour-tint",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/colour-tint-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/colour-tint-b.png"
+  },
+  {
+   "id": "focus-blur",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/focus-blur-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/focus-blur-b.png"
+  },
+  {
+   "id": "focus-blur-soft",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-visual/bench/img/focus-blur-soft-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/focus-blur-soft-b.png"
+  },
+  {
+   "id": "text-contrast",
+   "ref": "QA/screenshots/courts-visual/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/text-contrast-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/text-contrast-b.png"
+  },
+  {
+   "id": "text-contrast-ledger",
+   "ref": "QA/screenshots/courts-visual/bench/ref/bench-ledger.png",
+   "a": "QA/screenshots/courts-visual/bench/img/text-contrast-ledger-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/text-contrast-ledger-b.png"
+  },
+  {
+   "id": "place-occludes",
+   "ref": "QA/screenshots/courts-visual/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/place-occludes-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/place-occludes-b.png"
+  },
+  {
+   "id": "place-drops",
+   "ref": "QA/screenshots/courts-visual/bench/ref/bench-ledger.png",
+   "a": "QA/screenshots/courts-visual/bench/img/place-drops-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/place-drops-b.png"
+  },
+  {
+   "id": "art-substitute-map",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/art-substitute-map-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/art-substitute-map-b.png"
+  },
+  {
+   "id": "art-substitute-portrait",
+   "ref": "QA/screenshots/courts-visual/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/art-substitute-portrait-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/art-substitute-portrait-b.png"
+  },
+  {
+   "id": "art-soft-upscale",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-visual/bench/img/art-soft-upscale-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/art-soft-upscale-b.png"
+  },
+  {
+   "id": "hier-flat",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/hier-flat-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/hier-flat-b.png"
+  },
+  {
+   "id": "hier-desk",
+   "ref": "QA/screenshots/courts-visual/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-visual/bench/img/hier-desk-a.png",
+   "b": "QA/screenshots/courts-visual/bench/img/hier-desk-b.png"
+  }
+ ]
+}

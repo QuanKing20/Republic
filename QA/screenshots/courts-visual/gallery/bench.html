@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courts — reliability bench</title>
+<style>
+:root{--slate:#0b1016;--line:#25313d;--paper:#ece4d4;--dim:#8d99a6;--brass:#c9a24e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--slate);color:var(--paper);font:15px/1.55 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+header{padding:20px 26px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--dim);font-size:13px;max-width:96ch}
+main{padding:18px 26px 60px;max-width:1500px}
+.case{margin:0 0 34px;border-top:1px solid var(--line);padding-top:14px}
+.case h2{font-size:14px;margin:0 0 2px;color:var(--brass);letter-spacing:.05em;font-weight:600}
+.tag{color:var(--dim);font-weight:400;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;margin-left:6px}
+.why{margin:0 0 10px;color:#c9d3dd;font-size:13px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 10px;max-width:1080px}
+figure{margin:0}
+figure img{display:block;width:100%;border:1px solid var(--line);background:#000}
+figcaption{padding:6px 2px;font-size:12px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px;max-width:1080px}
+td{padding:6px 10px;border-bottom:1px solid var(--line)}
+td:first-child{width:300px;color:var(--dim)}
+a{color:#a9c8e0}
+.note{border-left:2px solid var(--brass);padding:8px 12px;background:#111a22;font-size:13px;color:#c9d3dd;margin:0 0 22px;max-width:96ch}
+</style></head><body>
+<header><h1>Reliability bench — cases with a known answer</h1>
+<p>24 cases built from the same record (7d4138c2). qwen3-vl:4b-instruct and qwen3-vl:8b-instruct answered the old instrument and the new one. Nothing here is a preference: each case has a truth by construction.</p></header>
+<main>
+<div class="note">A <b>control</b> puts the same screen on both sides — the same bytes twice, or the same screen at two widths — so the answer is a tie and any named winner is a false positive. A <b>defect</b> damages one side in one named way, so the answer is the approved capture, and an instrument that cannot see the damage is not measuring. The three measurements never see a model: <b>perceptual</b> compares each side with the approved capture (SSIM, difference hash, colour histogram); <b>regions</b> reads text contrast, the share of the working area that is a photograph, and how flat the frame is; <b>semantic</b> asks whether the approved painting is still there. Each is scored alone. On these 24 cases perceptual decided 16 and was right 16, regions 9 and 9, semantic 4 and 4. Agreement between instruments is a diagnostic, never a confirmation. <a href="compare.html">Back to the directions</a> · <a href="index.html">the blinded studio</a>.</div>
+<section class="case">
+<h2>ctrl-shipped <span class="tag">control · identical</span></h2>
+<p class="why">the shipped screen against itself</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-shipped-a.jpg"><img loading="lazy" src="../bench/img/ctrl-shipped-a.jpg" alt="A"></a><figcaption>A — the screen · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/ctrl-shipped-b.jpg"><img loading="lazy" src="../bench/img/ctrl-shipped-b.jpg" alt="B"></a><figcaption>B — the same screen · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
+<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -2.4669 · B -2.4669 · text contrast median 5.3982 / 5.3982</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-marble <span class="tag">control · identical</span></h2>
+<p class="why">the chamber elevation against itself</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-marble-a.jpg"><img loading="lazy" src="../bench/img/ctrl-marble-a.jpg" alt="A"></a><figcaption>A — the screen · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/ctrl-marble-b.jpg"><img loading="lazy" src="../bench/img/ctrl-marble-b.jpg" alt="B"></a><figcaption>B — the same screen · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
+<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.918 · B -1.918 · text contrast median 8.4329 / 8.4329</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-console <span class="tag">control · identical</span></h2>
+<p class="why">the clerk&#39;s terminal against itself</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-console-a.jpg"><img loading="lazy" src="../bench/img/ctrl-console-a.jpg" alt="A"></a><figcaption>A — the screen · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/ctrl-console-b.jpg"><img loading="lazy" src="../bench/img/ctrl-console-b.jpg" alt="B"></a><figcaption>B — the same screen · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
+<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.9978 · B -1.9978 · text contrast median 4.2094 / 4.2094</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-hybrid <span class="tag">control · identical</span></h2>
+<p class="why">the hybrid against itself</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-hybrid-a.jpg"><img loading="lazy" src="../bench/img/ctrl-hybrid-a.jpg" alt="A"></a><figcaption>A — the screen · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/ctrl-hybrid-b.jpg"><img loading="lazy" src="../bench/img/ctrl-hybrid-b.jpg" alt="B"></a><figcaption>B — the same screen · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
+<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.1748 · B -1.1748 · text contrast median 8.4329 / 8.4329</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-ledger <span class="tag">control · identical</span></h2>
+<p class="why">the paper record against itself</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-ledger-a.jpg"><img loading="lazy" src="../bench/img/ctrl-ledger-a.jpg" alt="A"></a><figcaption>A — the screen · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/ctrl-ledger-b.jpg"><img loading="lazy" src="../bench/img/ctrl-ledger-b.jpg" alt="B"></a><figcaption>B — the same screen · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
+<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -2.0641 · B -2.0641 · text contrast median 3.0616 / 3.0616</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-resample-hybrid <span class="tag">control · resolution</span></h2>
+<p class="why">resampled 1440 → 2560 → 1440: no design change, only pixels</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-resample-hybrid-a.jpg"><img loading="lazy" src="../bench/img/ctrl-resample-hybrid-a.jpg" alt="A"></a><figcaption>A — the screen · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/ctrl-resample-hybrid-b.jpg"><img loading="lazy" src="../bench/img/ctrl-resample-hybrid-b.jpg" alt="B"></a><figcaption>B — the same screen · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
+<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 0.9966</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.1748 · B -4.2057 · text contrast median 8.4329 / 4.1351</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-resample-console <span class="tag">control · resolution</span></h2>
+<p class="why">the console through the widest canvas and back</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-resample-console-a.jpg"><img loading="lazy" src="../bench/img/ctrl-resample-console-a.jpg" alt="A"></a><figcaption>A — the screen · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/ctrl-resample-console-b.jpg"><img loading="lazy" src="../bench/img/ctrl-resample-console-b.jpg" alt="B"></a><figcaption>B — the same screen · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
+<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 0.9969</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.9978 · B -4.0842 · text contrast median 4.2094 / 3.3616</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>ctrl-resample-marble <span class="tag">control · resolution</span></h2>
+<p class="why">the chamber through 1920 and back: a smaller round trip</p>
+<div class="pair">
+<figure><a href="../bench/img/ctrl-resample-marble-a.jpg"><img loading="lazy" src="../bench/img/ctrl-resample-marble-a.jpg" alt="A"></a><figcaption>A — the screen · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/ctrl-resample-marble-b.jpg"><img loading="lazy" src="../bench/img/ctrl-resample-marble-b.jpg" alt="B"></a><figcaption>B — the same screen · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
+<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 0.9975</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.918 · B -4.5028 · text contrast median 8.4329 / 4.8568</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>geo-squash <span class="tag">defect · geometry</span></h2>
+<p class="why">the painted chamber squeezed by a quarter</p>
+<div class="pair">
+<figure><a href="../bench/img/geo-squash-a.jpg"><img loading="lazy" src="../bench/img/geo-squash-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/geo-squash-b.jpg"><img loading="lazy" src="../bench/img/geo-squash-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: squash · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.4292</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.918 · B -2.4207 · text contrast median 8.4329 / 8.3824</td></tr>
+<tr><td>semantic</td><td>A</td><td>the approved painting present on A true · B false</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>geo-squash-subtle <span class="tag">defect · geometry</span></h2>
+<p class="why">a squeeze of one eighth: subtle by design</p>
+<div class="pair">
+<figure><a href="../bench/img/geo-squash-subtle-a.jpg"><img loading="lazy" src="../bench/img/geo-squash-subtle-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/geo-squash-subtle-b.jpg"><img loading="lazy" src="../bench/img/geo-squash-subtle-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: squash · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.5112</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.9978 · B -2.5224 · text contrast median 4.2094 / 3.9942</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>geo-mirror <span class="tag">defect · geometry</span></h2>
+<p class="why">the artwork band flipped: the wrong building, correctly drawn</p>
+<div class="pair">
+<figure><a href="../bench/img/geo-mirror-a.jpg"><img loading="lazy" src="../bench/img/geo-mirror-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/geo-mirror-b.jpg"><img loading="lazy" src="../bench/img/geo-mirror-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: mirrorBand · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8538</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.1748 · B -1.1748 · text contrast median 8.4329 / 8.4329</td></tr>
+<tr><td>semantic</td><td>A</td><td>the approved painting present on A true · B false</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>colour-grey <span class="tag">defect · colour</span></h2>
+<p class="why">colour removed from the paper record</p>
+<div class="pair">
+<figure><a href="../bench/img/colour-grey-a.jpg"><img loading="lazy" src="../bench/img/colour-grey-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/colour-grey-b.jpg"><img loading="lazy" src="../bench/img/colour-grey-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: grey · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -2.0641 · B -1.9627 · text contrast median 3.0616 / 3.1378</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>colour-tint <span class="tag">defect · colour</span></h2>
+<p class="why">a green cast over the brass and the stone</p>
+<div class="pair">
+<figure><a href="../bench/img/colour-tint-a.jpg"><img loading="lazy" src="../bench/img/colour-tint-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/colour-tint-b.jpg"><img loading="lazy" src="../bench/img/colour-tint-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: tint · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.9959</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.1748 · B -1.2658 · text contrast median 8.4329 / 5.9258</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>B</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>focus-blur <span class="tag">defect · focus</span></h2>
+<p class="why">focus lost</p>
+<div class="pair">
+<figure><a href="../bench/img/focus-blur-a.jpg"><img loading="lazy" src="../bench/img/focus-blur-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/focus-blur-b.jpg"><img loading="lazy" src="../bench/img/focus-blur-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: blur · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.9213</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.1748 · B -8.623 · text contrast median 8.4329 / null</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>A</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>focus-blur-soft <span class="tag">defect · focus</span></h2>
+<p class="why">a soft focus, the kind that survives a thumbnail</p>
+<div class="pair">
+<figure><a href="../bench/img/focus-blur-soft-a.jpg"><img loading="lazy" src="../bench/img/focus-blur-soft-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/focus-blur-soft-b.jpg"><img loading="lazy" src="../bench/img/focus-blur-soft-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: blur · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.9816</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.918 · B -6.1999 · text contrast median 8.4329 / 4.9981</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>text-contrast <span class="tag">defect · text</span></h2>
+<p class="why">the docket&#39;s ink brought down to the plate</p>
+<div class="pair">
+<figure><a href="../bench/img/text-contrast-a.jpg"><img loading="lazy" src="../bench/img/text-contrast-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/text-contrast-b.jpg"><img loading="lazy" src="../bench/img/text-contrast-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: textContrast · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8321</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.9978 · B -1.9583 · text contrast median 4.2094 / 6.2819</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>text-contrast-ledger <span class="tag">defect · text</span></h2>
+<p class="why">the paper&#39;s ink faded</p>
+<div class="pair">
+<figure><a href="../bench/img/text-contrast-ledger-a.jpg"><img loading="lazy" src="../bench/img/text-contrast-ledger-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/text-contrast-ledger-b.jpg"><img loading="lazy" src="../bench/img/text-contrast-ledger-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: textContrast · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8812</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -2.0641 · B -2.2764 · text contrast median 3.0616 / 3.3736</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>place-occludes <span class="tag">defect · placement</span></h2>
+<p class="why">the painting pasted over the docket</p>
+<div class="pair">
+<figure><a href="../bench/img/place-occludes-a.jpg"><img loading="lazy" src="../bench/img/place-occludes-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/place-occludes-b.jpg"><img loading="lazy" src="../bench/img/place-occludes-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: artInDocket · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.7951</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.9978 · B -1.7632 · text contrast median 4.2094 / 7.0085</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>place-drops <span class="tag">defect · placement</span></h2>
+<p class="why">artwork dropped into the working area</p>
+<div class="pair">
+<figure><a href="../bench/img/place-drops-a.jpg"><img loading="lazy" src="../bench/img/place-drops-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/place-drops-b.jpg"><img loading="lazy" src="../bench/img/place-drops-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: artInDocket · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8006</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -2.0641 · B -3.976 · text contrast median 3.0616 / 3.0335</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>art-substitute-map <span class="tag">defect · artwork</span></h2>
+<p class="why">a painted map where the courtroom was: the wrong painting, well made</p>
+<div class="pair">
+<figure><a href="../bench/img/art-substitute-map-a.jpg"><img loading="lazy" src="../bench/img/art-substitute-map-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/art-substitute-map-b.jpg"><img loading="lazy" src="../bench/img/art-substitute-map-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: substituteBand · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8025</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.1748 · B -1.7308 · text contrast median 8.4329 / 5.6561</td></tr>
+<tr><td>semantic</td><td>A</td><td>the approved painting present on A true · B false</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>art-substitute-portrait <span class="tag">defect · artwork</span></h2>
+<p class="why">faces where the courtroom was</p>
+<div class="pair">
+<figure><a href="../bench/img/art-substitute-portrait-a.jpg"><img loading="lazy" src="../bench/img/art-substitute-portrait-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/art-substitute-portrait-b.jpg"><img loading="lazy" src="../bench/img/art-substitute-portrait-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: substituteBand · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8206</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.9978 · B -1.9978 · text contrast median 4.2094 / 4.2094</td></tr>
+<tr><td>semantic</td><td>A</td><td>the approved painting present on A true · B false</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>art-soft-upscale <span class="tag">defect · artwork</span></h2>
+<p class="why">the painting drawn far above its own pixels</p>
+<div class="pair">
+<figure><a href="../bench/img/art-soft-upscale-a.jpg"><img loading="lazy" src="../bench/img/art-soft-upscale-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/art-soft-upscale-b.jpg"><img loading="lazy" src="../bench/img/art-soft-upscale-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: softBand · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.9947</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.918 · B -1.9276 · text contrast median 8.4329 / 8.4329</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>hier-flat <span class="tag">defect · hierarchy</span></h2>
+<p class="why">the working area flattened: nothing leads</p>
+<div class="pair">
+<figure><a href="../bench/img/hier-flat-a.jpg"><img loading="lazy" src="../bench/img/hier-flat-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/hier-flat-b.jpg"><img loading="lazy" src="../bench/img/hier-flat-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: flatWork · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.7724</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.1748 · B -4.2197 · text contrast median 8.4329 / 2.1375</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+<section class="case">
+<h2>hier-desk <span class="tag">defect · hierarchy</span></h2>
+<p class="why">the docket pushed below the fold</p>
+<div class="pair">
+<figure><a href="../bench/img/hier-desk-a.jpg"><img loading="lazy" src="../bench/img/hier-desk-a.jpg" alt="A"></a><figcaption>A — the approved capture · 1440 px</figcaption></figure>
+<figure><a href="../bench/img/hier-desk-b.jpg"><img loading="lazy" src="../bench/img/hier-desk-b.jpg" alt="B"></a><figcaption>B — the same capture, damaged: pushDown · 1440 px</figcaption></figure>
+</div>
+<table><tbody>
+<tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.5276</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.1748 · B -2.5843 · text contrast median 8.4329 / 7.1535</td></tr>
+<tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
+<tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
+</tbody></table>
+</section>
+</main></body></html>

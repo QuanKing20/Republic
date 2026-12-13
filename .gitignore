@@ -6,3 +6,7 @@ qa-report/
 __pycache__/
 *.pyc
 *.pyo
+
+# Bench crops are rebuilt from the record by the case table; the record is committed, the crops are not.
+QA/screenshots/courts-directions/bench/img/
+QA/screenshots/courts-directions/bench/ref/
