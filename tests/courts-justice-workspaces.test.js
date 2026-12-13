@@ -129,7 +129,9 @@ test("a case opens on its provisions, and a ruling shows the vote it was decided
     const judge = g.run(`esc(G.ct.cs.find(c=>c.id===${id}).judge.nm)`);
     assert.ok(h.includes(`by ${judge}`), "the trial judge who decided it is named");
     assert.ok(!h.includes(`by ${vote.y}–${vote.n}`), "one judge's decision is not printed as a 0–1 vote");
-    assert.ok(h.includes("Closed: measure upheld by " + judge), "the closed record names its author");
+    const verdict = { upheld: "measure upheld", struck: "measure struck down", partial: "partly struck down", moot: "moot" }[c1.res];
+    assert.ok(verdict, "the ruling has a recorded outcome: " + c1.res);
+    assert.ok(h.includes(`Closed: ${verdict} by ${judge}`), "the closed record names its author and states the outcome it recorded: " + verdict);
   }
   // A three-judge panel is a real vote, and the margin must be published with its members counted.
   const id2 = g.run(`ctOpen({src:'law',lv:'F',t:'Second Test Act',P:[{t:'approp',d:1},{t:'sp',d:1}],refs:[],own:1}).id`);

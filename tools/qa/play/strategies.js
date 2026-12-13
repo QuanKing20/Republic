@@ -81,13 +81,15 @@ const STRATEGIES = {
   statesman: { label: "Statesman: experienced (age 45) in a competitive seat; campaigns when an election is near, meets swing members and chairs, trades and compromises to pass bills, builds ballot access and runs when the game itself rates the run 'Competitive'", controlled: false, start: "office", se: "comp", age: 45,
     quarter(b, i) {
       b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI));
-      const s = b.state(), fed = s.off === 4 || s.off === 5, CAMPAIGN = `(()=>{let n=0;for(const f of [()=>fund(),()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()]){if(G.cap<1||n>=3)break;try{f();n++}catch(e){throw e}}})()`;
+      const s = b.state(), CAMPAIGN = `(()=>{let n=0;for(const f of [()=>fund(),()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()]){if(G.cap<1||n>=3)break;try{f();n++}catch(e){throw e}}})()`;
       // 1. an election this year comes first: money, name recognition, field work, debate preparation
       if (s.camp && s.ph !== "prim" || s.camp && s.q % 4 >= 2) b.call("campaign", CAMPAIGN);
       // 2. legislate: keep two bills alive and work the gatekeepers and swing members
       if (s.off >= 0 && s.off !== 2) {
         const live = b.call("live", "G.bills.filter(x=>x.sp.id==0&&!x.req&&x.st!='dead'&&x.st!='law').length") || 0;
-        if (live < 2 && i % 2 === 0) { const [t, x] = BILLS[(i / 2 + b.cfg.sd) % BILLS.length | 0]; b.file(fed ? "Federal. " + x : x, fed ? "[Federal] " + t : t); }
+        // The chamber comes from the office the player holds (introOpts), never from the text. A "Federal." prefix is
+        // not a parsed provision, so the draft desk correctly rejected it and this strategy filed nothing for 16 tries.
+        if (live < 2 && i % 2 === 0) { const [t, x] = BILLS[(i / 2 + b.cfg.sd) % BILLS.length | 0]; b.file(x, t); }
         b.negotiate(2);
       }
       // 3. higher office only when the game rates it Competitive or better and ballot access is in hand
@@ -136,7 +138,7 @@ const STRATEGIES = {
     quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); } },
   congress: { label: "[controlled] U.S. House member from the first quarter: federal bills, committees, two-year elections", controlled: true, start: "office",
     setup(b) { b.call("promote", "(()=>{const c='USH',M=members(c),t=M.find(m=>m.st==G.home&&m.p==G.me.p)||M.find(m=>m.st==G.home);const i=G.leg.indexOf(G.me);if(i>=0)G.leg[i]=Object.assign(nmem(G.me.dl,G.me.p),{yrs:0});seatPlayer(c,t);G.off=4;IX=null;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()})()"); },
-    quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); const s = b.state(); if (s.off >= 0 && i % 2 === 0) { const [t, x] = BILLS[(i / 2 + b.cfg.sd) % BILLS.length | 0]; b.file("Federal. " + x, "[Federal] " + t); } if (!s.camp && i % 4 === 1) b.climb(["pres", "uss", "ush"]); } },
+    quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); const s = b.state(); if (s.off >= 0 && i % 2 === 0) { const [t, x] = BILLS[(i / 2 + b.cfg.sd) % BILLS.length | 0]; b.file(x, t); } if (!s.camp && i % 4 === 1) b.climb(["pres", "uss", "ush"]); } },
   comeback: { label: "[controlled] Defeated incumbent: out of office from the first quarter, rebuilding for a comeback", controlled: true, start: "office",
     setup(b) { b.call("lose", "(()=>{const i=G.leg.indexOf(G.me);if(i>=0){G.leg[i]=Object.assign(nmem(G.me.dl,G.me.p),{yrs:3});G.off=-1;G.bud=0;G.stf=0;G.run='none';IX=null;G.me.held=true;G.me.lost=1;syncSeat()}})()"); },
     quarter(b, i) { STRATEGIES.grassroots.quarter(b, i); } },

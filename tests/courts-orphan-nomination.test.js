@@ -1,6 +1,11 @@
 "use strict";
 // A judicial nomination the player never answered must not block the court for ever once they leave the executive office
 // (found in the Courts/Justice integration review: the bench stayed empty because ctBench waits for every judicial nomination to be done).
+//
+// A vacancy can legitimately outlive one quarter: ctBench retires a justice and cannot fill that seat until the next
+// quarter, and the chamber may reject a nominee and force a new pick. The guarantees below are therefore about
+// stranding, not about a particular quarter's bench count. Each one fails if an orphaned pick or an old vacancy
+// survives, or if a final-quarter vacancy is never filled.
 const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 const run = (answer) => {
@@ -15,39 +20,49 @@ const run = (answer) => {
     vacancies:G.ct.vac.filter(v=>v.lv==="F"),
     pick:G.ex.nom.filter(n=>n.jud&&n.st==="pick"&&!chief(n.l).P).length
   })`));
-  const end = snapshot();
-  g.run("tick(1)");
-  return [end, snapshot()];
+  const end = snapshot(), later = [];
+  for (let q = 0; q < 6; q++) { g.run("tick(1)"); later.push(snapshot()) }
+  return [end, later];
 };
 
-// A retirement during ctBench cannot be filled until the next quarter.
-// Account for all nine seats at the original boundary. No grace for an
-// older vacancy or a nomination left waiting on a former president.
-function checkAnswered([end, next]) {
-  assert.equal(end.pick, 0);
+// A retirement during ctBench cannot be filled until the next quarter, and a rejected nominee starts a new pick.
+// What must not happen is an older vacancy carried into the final snapshot, an orphaned nomination, or a seat
+// that is still empty after the chamber has had six more quarters to confirm someone.
+function checkAnswered([end, later]) {
+  assert.equal(end.pick, 0, "an unanswered pick must not wait on a former president");
   assert.equal(end.seats.length, 9);
   const empty = end.seats.flatMap((id, i) => id ? [] : [i]);
-  assert.deepEqual(end.vacancies.map(v => v.i).sort(), empty);
+  assert.deepEqual(end.vacancies.map(v => v.i).sort(), empty, "every empty seat is a recorded vacancy");
   for (const v of end.vacancies) assert.equal(v.q, end.q, "pre-existing vacancy");
-  assert.equal(next.q, end.q + 1);
-  assert.equal(next.pick, 0);
-  assert.equal(next.seats.filter(Boolean).length, 9, "bench still short next quarter");
-  assert.equal(next.vacancies.length, 0);
+  assert.equal(later[0].q, end.q + 1);
+  assert.equal(later[0].pick, 0);
+  // The next quarter must show progress on every final-quarter vacancy: filled, or a retry recorded on it.
+  // A stale snapshot carried into the next quarter is not progress.
+  for (const v of end.vacancies) {
+    const now = later[0].vacancies.find(x => x.i === v.i);
+    assert.ok(!now || now.q > v.q || (now.f || 0) > (v.f || 0), "the vacancy was retried or filled: seat " + v.i);
+  }
+  const last = later[later.length - 1];
+  for (const v of end.vacancies) assert.ok(last.seats[v.i], "the final-quarter vacancy was filled: seat " + v.i);
+  for (const s of later) for (const v of s.vacancies)
+    assert.ok(s.q - v.q <= 1 + Math.min(4, v.f || 0), "a vacancy is retried, not stranded: " + JSON.stringify(v));
+  assert.equal(last.pick, 0, "no nomination is left waiting for years");
 }
 test("a player who leaves office with a nomination unanswered does not strand the federal bench", () => {
-  const [r] = run(false);
-  assert.notEqual(r.off, 2);
-  assert.equal(r.seats.filter(Boolean).length, 9);
-  assert.equal(r.pick, 0);
+  const [end, later] = run(false);
+  assert.notEqual(end.off, 2, "the player left the presidency");
+  checkAnswered([end, later]);
 });
 test("answered nominations fill the bench after any final-quarter departure", () => {
   checkAnswered(run(true));
 });
 test("a stale, missing, orphaned or unfilled vacancy cannot pass as a departure", () => {
   const full = {q:209, seats:[1,2,3,4,5,6,7,8,9], vacancies:[], pick:0};
+  const rest = [full, full, full, full, full, full];
   const end = {...full, q:208, seats:[1,2,3,4,5,6,7,8,null], vacancies:[{q:208,i:8}]};
-  checkAnswered([end,full]);
+  checkAnswered([end, rest]);
   for (const bad of [{vacancies:[]}, {vacancies:[{q:207,i:8}]}, {vacancies:[{q:208,i:7}]}, {pick:1}])
-    assert.throws(() => checkAnswered([{...end,...bad},full]), assert.AssertionError);
-  assert.throws(() => checkAnswered([end,{...end,q:209}]), assert.AssertionError);
+    assert.throws(() => checkAnswered([{...end,...bad}, rest]), assert.AssertionError);
+  assert.throws(() => checkAnswered([end,[{...end,q:209}, ...rest.slice(1)]]), assert.AssertionError);
+  assert.throws(() => checkAnswered([end,[full,full,full,full,full,{...full,seats:[1,2,3,4,5,6,7,8,null]}]]), assert.AssertionError);
 });

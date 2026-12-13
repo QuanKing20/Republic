@@ -1,3 +1,29 @@
+## Dec 13 DESKTOP SUCCESSOR: #228 obligations accepted, Courts defect corrected (`freebuff/desktop-successor-228`)
+
+Claude's recovery candidate #228 (`be99989c`) was replayed independently on #227 (`d3a74d64`). Its co-sponsorship
+ledger (`G.ob`: `world.js`, `office.js`, `alliance.js`, optional saved field, `SAVE_VER` unchanged) is accepted; the
+rest of #228 was based on the older `37c3186b` and would have reverted the desktop records and two QA-instrument
+corrections, so only those source/test/research files were applied.
+
+**The Courts failures were three, not two, and only one was a defect.** The trial ruling hard-coded "measure upheld"
+when the judge struck the measure (wrong assumption); the unanswered orphan's 7/9 bench was two retirements in the
+final quarter; the answered orphan's next-quarter shortfall was a rejected nominee (`f=1`). Stepping further found
+the real defect: an NPC chief always named their own party's closest nominee, so a divided Senate could leave two
+seats empty for years (`q=208` to `q=224`, five rejections). After two rejections the third nominee is now a
+consensus pick from the confirming chamber's majority and the NPC chooses by actual confirmation outlook; first and
+second attempts are unchanged, which keeps the six-career contract (`accepted:true`, CA 4/4/4, OH 1/1/1) and the
+career-progression distribution intact. Orphan seats fill inside six quarters.
+
+**Polish and tooling.** All eight low GUI notes are fixed (11 px labels on Stories/Courts/Justice/Office, menu chapters
+and election night; 32 px age slider) and the sweep now reports 0 findings. The advisor prompt is compact again
+(1,864 → 1,764 characters) after the changed world exposed more live items. The profile now warns on packed storage
+(424 Ki/100 q against 1,200) instead of reconstructed JSON; retained history is 3,268 KB/100 q by design. Added
+`tools/checkpoint.js` + `docs/CHECKPOINT.md`/`CHECKPOINT.json` + tests: durable notes with branch/HEAD/dirty state,
+`--all --push`, read-only `--recover`, and refusal of blank or detached checkpoints. The rebuilt spoiler-free ZIP is
+588 files, 14,606,329 bytes, `sha256 139f7e7b980b…`; package acceptance passes 9/9, including offline Edge/Chromium
+restart with 1,451,192 saved characters identical, and the archive is copied to `dist/Republic-successor-228.zip`.
+Evidence: `docs/desktop-successor-228/`.
+
 ## Dec 13 DESKTOP INTEGRATION CLOSURE: one verified candidate and one playable ZIP (`freebuff/desktop-integration-candidate`)
 
 Frozen #223 (`b01b24f7`) plus accepted measurement-only #225 (`37c3186b`, code `5d00ff17`) now sit on one isolated
@@ -940,3 +966,15 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - The candidate's red career gate and two suite failures are inherited from the #206 base: its `src`/`assets`/`index.html` are identical to the base, the frozen judge also returns `political-defeat` for all three OH rows, and both failing tests (M14b public-plant ledger seed 10; advisor prompt 1,849 characters) fail identically on `53d2620b` and pass on #216. #217 adds tooling only; neither fixes nor worsens them.
 - Ported the verified tooling onto `freebuff/tooling-hardening-217` (`52ee4af0`, base #216 `44290682`): 19 files, 12 from the candidate plus the tooling-only prerequisite at `53d2620b` (`measure.js`, `plan.json`, `policy.js`, `run.js`, `political-shadow.test.js`, five fixtures). No `src`, asset, workflow or save-version change; excluded all #206 gameplay including judicial selection and retirement.
 - Verification on the ported revision: 80/80 focused tests, 81/81 controls byte-identical, six original careers `accepted:true` (all consistent, signed, 10/10 capabilities), full suite 1,477/1,477 pass, 0 fail, 0 skipped (183.6 s). The predeclared holdout correctly refuses to run on this gameplay tree because its registered base is `53d2620b`; it was not re-registered. Evidence: `docs/political-acceptance-217/README.md`, `verification.json`, `career-interface.json`, `hashes.txt`.
+
+## Desktop gameplay quality and career depth audit (Freebuff, 2026-12-13)
+- Base: #229 at `e6448746` on `freebuff/desktop-successor-228`. `SAVE_VER` stays 11; no saved shape changed. Evidence: `docs/desktop-gameplay-audit/README.md`.
+- **Lost primary shown as a live candidacy (fixed).** Natural career `networker VT D 161`, 2034 governor race: after the primary loss the Elections tab read "On the ballot: Governor — Filing is behind you; the campaign below decides the result", offered "Withdraw from the race", and the office grid offered a "Not seeking re-election" card that would have written `G.me.nr` for the next election. `src/candidacy.js` now renders a truthful campaign-over card on `filedH`, `detailH` and `candCard`, hides the withdrawal/sit-out cards, and keeps the live path unchanged. Tests: `tests/election-lost-primary.test.js` (7).
+- **Payroll trap (fixed).** After a lost primary `campTick` kept charging staff salaries while `hqHire` refused every change ("Staff changes require an active campaign"). Releasing staff now needs no live race; hiring still does and says so (`src/career.js`). Same test file.
+- **Poll instrument (fixed).** `tools/career-bench.js` recorded a general-election poll as the player's own share after a primary loss: 18 apparent "sure-thing losses" (up to 84%) were all primary losses. It now records `mine`, `res`, `held` and `cash`, so a probe can separate a lost primary from a lost general and measure poll error. Replaying `climber VT D 159` (U.S. House 2028) proved the cause.
+- **Federal QA play (fixed).** The `congress` career filed 0 of 16 drafts because it prefixed text with "Federal."; the draft desk correctly rejected the unparsed provision. The chamber already comes from the office held (`introOpts`), so the strategy now files plain text and a holdout test requires a federal bill to be filed.
+- **Independent holdout.** `tests/career-holdout.test.js`: five held-back careers (seeds 301-305; OH/TX/NE/KY/VT; `cautious`, `chaos`, `idle`, `statesman`, `grassroots`) assert no exception, never two offices at once (with a live negative control), campaign funds never negative, every election-night record a win or loss, a real displayed age, a measured ladder, and that passive play is not ejected from every office. A held-back seed also replays exactly.
+- **Measured, no defect.** 30 natural careers x 120 quarters: 0 crashes, 0 exceptions; 14 State House, 7 U.S. House, 3 U.S. Senate, 2 Governor, 2 President, 2 State Senate at quarter 120; the funnel's dominant blockers are the election window, petition signatures and the filing fee. Inbox peaks at 8 open decisions, 0 older than eight quarters. 160-quarter browser profile: p95 wait 269 ms (limit 1,000), packed growth 324 Ki/100 q (limit 1,200), 9/9 exact autosave restores, cold loads 140/72/62 ms, worst tab render 41.5 ms, 2 long tasks (worst 112 ms), 0 findings, 0 warnings. The autosave is 80% of the wait and grows with retained history; it is the part to watch, not the simulation.
+- **Contract.** The accepted six-career contract is unchanged and still `accepted:true` (CA 4/4/4, OH 1/1/1).
+- **Gates on `5b6de4d3`.** Full regression **1499/1499** pass, 0 fail, 0 skipped; six-career contract **`accepted:true`** (CA 4/4/4, OH 1/1/1) at that revision; 160-quarter profile 0 findings and no limit broken.
+- **Open.** 200-quarter profile; more states in the holdout; poll calibration is measured, not tuned. No GPU workload, merge, release, spending or mobile work.

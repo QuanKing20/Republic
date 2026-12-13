@@ -124,4 +124,27 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Frozen #223 + measurement-only #225 on one candidate; application tree unchanged, `SAVE_VER` 11 | Done; evidence `docs/desktop-integration-225/` |
 | Full regression, six mandatory careers, 252/252 desktop acceptance, keyboard/dialog accessibility, interface design, interaction audit, long-career and 120-quarter profile | Done; 1480/1480 tests, `accepted:true` (CA 4/4/4, OH 1/1/1), 0 high/medium GUI findings |
 | Spoiler-free Windows ZIP and checksum | Done; 588 files, 14,603,972 bytes, `sha256 7c35d3d681ab…`, package acceptance 10/10 including offline Edge/Chromium restart |
-| Open polish | Eight low-severity typography/touch notes (9.5-10 px labels, 22 px age slider at 420 px); retained-history JSON growth warning at 120 quarters, packed save 836 Ki against 4 MiB |
+| Open polish | Closed on the successor below: all eight low notes fixed, and the profile now measures packed storage. The original #227 archive remains as recorded |
+
+## Desktop successor: #228 obligations and Courts corrections (2026-12-13, `freebuff/desktop-successor-228`)
+| Item | State |
+|---|---|
+| Co-sponsorship obligations from #228 (`G.ob`; `world.js`, `office.js`, `alliance.js`, optional saved field) | Accepted after independent six-career, slice and productivity replay; `SAVE_VER` 11; tests `cosponsor-obligations.test.js` |
+| Courts failures reproduced and classified | Three, not two: trial-ruling assertion (wrong assumption), final-quarter retirements, rejected nominee. All test assumptions corrected without weakening the checks |
+| Real NPC nomination stranding defect | Fixed: after two chamber rejections the third nominee is a consensus pick from the confirming majority and is chosen by confirmation outlook; first two attempts unchanged; stranded seats fill inside six quarters |
+| Eight low GUI findings | Done; 11 px labels and a 32 px age slider; GUI sweep 0 findings |
+| Retained-history growth and storage | Investigated: packed growth 424 Ki/100 q (limit 1,200), peak 1.45 M code units, exact restores; profile warns on packed bytes, not reconstructed JSON; history not pruned |
+| Durable session checkpoints | `tools/checkpoint.js` + `docs/CHECKPOINT.json`/`CHECKPOINT.md`; records branch/HEAD/dirty state, commits, optional push; read-only `--recover`; tests |
+| Gates | Full suite 1487/1487; six careers `accepted:true` (CA 4/4/4, OH 1/1/1); career progression and orphan 15/15; GUI 0; advisor 18/18; 120-quarter profile no limit broken |
+
+## Desktop gameplay quality and career depth audit (2026-12-13, `freebuff/desktop-successor-228`)
+| Item | State |
+|---|---|
+| Lost primary shown as a live candidacy | **Fixed.** The Elections filed card, office card, detail pane and office grid now say the player is not on the November ballot, name the nominee, and offer no withdrawal, no ballot access and no sit-out decision. Evidence `tests/election-lost-primary.test.js` (7 tests) and `docs/desktop-gameplay-audit/` |
+| Payroll charged for staff who could not be released | **Fixed.** Releasing staff no longer needs a live race; hiring still does and says so. Same test file |
+| Poll instrument read another candidate's race as the player's | **Fixed in `tools/career-bench.js`** (`mine`, `res`, `held`, `cash` per race/snapshot). The 18 apparent sure-thing losses were all primary losses |
+| Federal QA play filed 0 of 16 drafts | **Fixed in `tools/qa/play/strategies.js`** (a "Federal." prefix is not a provision). The game's rejection was correct; the audit had no federal filer. Guarded by a holdout test |
+| Independent holdout | **Added** `tests/career-holdout.test.js`: five held-back careers (seeds 301–305), one-office invariant with a live negative control, non-negative funds, election records complete, replay determinism |
+| Career matrix | 30 natural careers × 120 quarters, 0 crashes, 0 exceptions; offices and ladder blockers measured; inbox peaks at 8 open and 0 stale; 160-quarter profile no limit broken (autosave is 80% of the wait and grows) |
+| Six-career contract | Unchanged; `accepted:true` (CA 4/4/4, OH 1/1/1) |
+| Open | 200-quarter profile; more states in the holdout; polls are measured, not tuned |
