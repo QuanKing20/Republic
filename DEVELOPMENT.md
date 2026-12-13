@@ -1,3 +1,26 @@
+## Dec 13 POLITICAL INTELLIGENCE #221: measurement accepted, gameplay held back (`freebuff/political-intelligence-223`)
+
+#221's minority-party candidate (`creditCost`, `agendaBar` in `src/congress.js`) was reviewed against frozen #223 at
+`b01b24f7`. Its two measurement commits are integrated here: the political-intelligence baseline note and
+`tools/qa/political/benchmark.js`. The gameplay delta is **not** integrated.
+
+**Blocker.** On #223 plus all three #221 commits, the six mandatory careers fail. CA seed 12 modes 0-2 still reach the
+legislative slice with four agreements each; OH seed 8 modes 0-2 are all `political-defeat`, stalled in the Education
+Committee for two years. The hardened gate correctly returns `accepted: false`; no acceptance rule was relaxed. The
+political-intelligence strategist career on OH D seed 8 enacts one law against a required two (seven as R), and the
+failure is not caused by the review's cache fix (it enacts zero with the fix).
+
+**Additional defects found.** `creditCost` caches popularity by `bill.id + chamber`; every hypothetical bill in
+`intel.SCAN()` and the drafting desk has `id: -1`, so they share one `-1SH` slot, and the module cache survives
+`newGame` because the quarter restarts. A smaller NPC reproduction shows the federal majority rate 26.1% to 18.2%
+while the state majority is unchanged (24.7% to 25.5%), consistent with a real federal-specific restriction from the
+0.125 majority agenda bar. The PR's two D-to-R fixture changes are disclosed; a third D case fails undisclosed.
+
+**Review evidence.** `docs/political-intelligence-223/` (career gate output, focused tests, cache probe, NPC before/after
+JSON, exact revisions). No `src/`, `assets/` or `index.html` change; `SAVE_VER` stays 11, so saves, graphics and the
+six-career contract are unchanged. A revised #221 needs the cache fix, the missing test, and a defensible federal
+majority bar.
+
 ## Dec 13 DESKTOP CONSOLIDATION: verified political acceptance and native packaging on #216 (`freebuff/desktop-consolidation-220`)
 
 #219 and #220 each built on accepted #216, but no revision had ever run both. This branch is that revision: the
