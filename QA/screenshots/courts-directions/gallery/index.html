@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courts and Justice: which courtroom do you want?</title>
+<style>
+:root{--slate:#0d121a;--ink:#151d28;--brass:#c9a24e;--paper:#f0e8d6;--dim:#8c8778;--line:#2a3442}
+*{box-sizing:border-box}
+body{margin:0;background:var(--slate);color:var(--paper);font:15px/1.5 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+header{padding:18px 26px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+h1{font-size:19px;margin:0;letter-spacing:.02em}
+.sub{color:var(--dim);font-size:13px}
+.bar{margin-left:auto;min-width:180px;height:6px;background:#1d2531;border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--brass);transition:width .25s ease}
+main{padding:22px 26px 40px;max-width:1500px;margin:0 auto}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;background:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+figure:hover{border-color:#4a5768}
+figure.sel{border-color:var(--brass);box-shadow:0 0 0 2px rgba(201,162,78,.28)}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:9px 12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between}
+figcaption b{color:var(--paper);letter-spacing:.2em}
+.ask{margin:22px 0 14px;font-size:17px}
+.ask span{color:var(--dim);font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:15px;padding:11px 20px;border-radius:5px;border:1px solid var(--line);background:#1b2330;color:var(--paper);cursor:pointer;min-height:46px}
+button:hover{background:#232d3d}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button.primary{background:var(--brass);color:#1a1509;border-color:var(--brass);font-weight:600}
+button.quiet{background:transparent;color:var(--dim)}
+kbd{font:12px/1 ui-monospace,Menlo,monospace;background:#0a0e14;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--paper)}
+.hint{color:var(--dim);font-size:13px;margin-top:16px}
+.done{display:none}
+.done h2{font-size:22px;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:400;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td.win{color:var(--brass)}
+td.tie{color:var(--dim)}
+.note{background:#141b25;border-left:3px solid var(--brass);padding:12px 14px;font-size:13.5px;color:#cfc8b6;margin:16px 0;border-radius:0 4px 4px 0}
+a.dl{display:inline-block;text-decoration:none}
+</style></head><body>
+<header><h1>Courts and Justice: which courtroom do you want?</h1><span class="sub" id="step">Comparison 1</span><div class="bar"><i id="progress"></i></div></header>
+<main>
+  <section id="review">
+    <div class="board">
+      <figure id="fA" tabindex="0" role="button" aria-label="Choose candidate A"><img id="imgA" alt="Candidate A render"><figcaption><b>A</b><span id="shotA"></span></figcaption></figure>
+      <figure id="fB" tabindex="0" role="button" aria-label="Choose candidate B"><img id="imgB" alt="Candidate B render"><figcaption><b>B</b><span id="shotB"></span></figcaption></figure>
+    </div>
+    <p class="ask">Which of these two looks like the Republic you want? <span id="prompt"></span></p>
+    <div class="row">
+      <button id="pickA" class="primary">A is better <kbd>1</kbd></button>
+      <button id="pickB" class="primary">B is better <kbd>2</kbd></button>
+      <button id="pickTie">Too close to call <kbd>3</kbd></button>
+      <button id="pickNone" class="quiet">Neither works <kbd>0</kbd></button>
+    </div>
+    <p class="hint">Both images are the same game state at 1440&nbsp;&times;&nbsp;900. You are not being told which is the current build. <kbd>←</kbd> goes back one comparison.</p>
+  </section>
+  <section id="done" class="done">
+    <h2>All comparisons answered</h2>
+    <p class="sub" id="tally"></p>
+    <div class="note" id="reveal"></div>
+    <table id="summary"><thead><tr><th>Comparison</th><th>Screen</th><th>Pair</th><th>Your answer</th></tr></thead><tbody></tbody></table>
+    <div class="row"><button id="save" class="primary">Save my verdicts</button><button id="again" class="quiet">Review again</button></div>
+    <p class="hint" id="savedHint"></p>
+  </section>
+</main>
+<script>
+const STUDIO = {"schema":"republic.art.studio/1","title":"Courts and Justice: which courtroom do you want?","decisions":[{"id":"p001","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p001-a.png","rightFile":"assets/p001-b.png","leftSha":"fe0fe11f80a4ce71c949ab07ca720090526ddfab1e12199ef2df0814d0f10ba2","rightSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9"},{"id":"p002","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p002-a.png","rightFile":"assets/p002-b.png","leftSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9","rightSha":"9030d94ff0bb0893a1ae6af230bb984f5e36baf42aac771943d5f7ff0db4956d"},{"id":"p003","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p003-a.png","rightFile":"assets/p003-b.png","leftSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9","rightSha":"c85a59c894354c38e0b72ce8e9a8edf22958055854a03003c97d771d0694388e"},{"id":"p004","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p004-a.png","rightFile":"assets/p004-b.png","leftSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9","rightSha":"4345df1125d961b77b9fd8fb128b92424622e080e7f3d5b6ac33ff3413b4de09"},{"id":"p005","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p005-a.png","rightFile":"assets/p005-b.png","leftSha":"64aa92c0bac2f876e630614db02d256a7adf00b49c952d42d7fcf55da59a0b3c","rightSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9"},{"id":"p006","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p006-a.png","rightFile":"assets/p006-b.png","leftSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9","rightSha":"899213aa6dd92cd41dc3353d7d735a8db007c12316817f210bf7dc9b66513e3b"},{"id":"p007","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p007-a.png","rightFile":"assets/p007-b.png","leftSha":"394d2183c1ac2b2a181e8c694de867082cd70c8ac30d63ab2862722e704eb55c","rightSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9"},{"id":"p008","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p008-a.png","rightFile":"assets/p008-b.png","leftSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9","rightSha":"26dfb9b0d94c7b7f2ff4d837cd0622819ade340b2f8e7190f297e93b4f38d4ad"},{"id":"p009","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p009-a.png","rightFile":"assets/p009-b.png","leftSha":"515403550552ad5e97ee057cfc713c2c0c90ecba72628180711ccf0be33e9c64","rightSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9"},{"id":"p010","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p010-a.png","rightFile":"assets/p010-b.png","leftSha":"6c27ddee6bb36369e3d812ef365e06a5d158f6c7dc4acf6dc2b60a2005affe58","rightSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9"},{"id":"p011","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p011-a.png","rightFile":"assets/p011-b.png","leftSha":"55cbe7c9d3b2fc83d01c30f0b0543612af5f7c267feeb3a4fbd751fd40f76b21","rightSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9"},{"id":"p012","screen":"courts-federal","note":"same game state, same revision","leftFile":"assets/p012-a.png","rightFile":"assets/p012-b.png","leftSha":"4f6e23790b2e98776ec85d36fb46c468fbec443fdd4cfa0a35e43953d32fade0","rightSha":"90bde9b849d31ff5e94a38641a47118b54a791c47360495f180ea5632835b1d9"},{"id":"p013","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p013-a.png","rightFile":"assets/p013-b.png","leftSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf","rightSha":"6e37e895ba440be2d64e46bfcc3c2f47487f6125b516db409a4684c1a8dc8424"},{"id":"p014","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p014-a.png","rightFile":"assets/p014-b.png","leftSha":"9d6126139ca609ba88bfc7c008a49e31d3aae4450225efd59690a487e1bc950c","rightSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf"},{"id":"p015","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p015-a.png","rightFile":"assets/p015-b.png","leftSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf","rightSha":"13a6b37d082bc966e96027497908d8b51fb834e860808831d99ddfe771b079fe"},{"id":"p016","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p016-a.png","rightFile":"assets/p016-b.png","leftSha":"1a123ec8574eb870af648a4b44110d18bf8515b9463444aca6fade3fb096bf4f","rightSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf"},{"id":"p017","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p017-a.png","rightFile":"assets/p017-b.png","leftSha":"2887c6dd762a5d06ddf53ba4a6dd8b58adc6f65bb7e67c6248e71e4d46636018","rightSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf"},{"id":"p018","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p018-a.png","rightFile":"assets/p018-b.png","leftSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf","rightSha":"ddb35bfa63ccc757edb79b4015f4e0ef96b04548f02b9b32d5cf5ec6c504796c"},{"id":"p019","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p019-a.png","rightFile":"assets/p019-b.png","leftSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf","rightSha":"c1a4cc49dcbe29532db738ed490b986c51bc1b017cf32a8d87b4a1544a9f7596"},{"id":"p020","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p020-a.png","rightFile":"assets/p020-b.png","leftSha":"45f8ec13b4762de3608739d2c3486b89dfc50186d47d5e85293b561b52bbf7ac","rightSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf"},{"id":"p021","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p021-a.png","rightFile":"assets/p021-b.png","leftSha":"cf57c8bf9be9658e0da75be7d409cfd9af3fe4ca355f5f2a2dd235b86a73c9e7","rightSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf"},{"id":"p022","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p022-a.png","rightFile":"assets/p022-b.png","leftSha":"4ed7f2f215655ae2eaa2bf2e56b944ddd34e28d8685697d8cd6f9506511d1524","rightSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf"},{"id":"p023","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p023-a.png","rightFile":"assets/p023-b.png","leftSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf","rightSha":"60e492eb1b95fd86d3f20a79f07041d70bdf977f3b317b3fc2d28575571f0dde"},{"id":"p024","screen":"courts-state","note":"same game state, same revision","leftFile":"assets/p024-a.png","rightFile":"assets/p024-b.png","leftSha":"2d091748a8c56363238fa1cb271bf7f1dc0c0c6341ddc3d8caa28797951721cf","rightSha":"6462472a863d0730063d1a614e4e78c5757d9c4577824438b54961481d88f47a"},{"id":"p025","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p025-a.png","rightFile":"assets/p025-b.png","leftSha":"6f14c91cf3b92bf2d96c4853b6fbc30f1c11e335d7f9144f3b48d6b982a4441d","rightSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954"},{"id":"p026","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p026-a.png","rightFile":"assets/p026-b.png","leftSha":"09e50a2c4ad86e25e767697417dfa0d87001c87e74d2415840bd53a61419ca87","rightSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954"},{"id":"p027","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p027-a.png","rightFile":"assets/p027-b.png","leftSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954","rightSha":"b807309bf438ae993032c2284a10420ef16dafb63218f830e3691432484298d0"},{"id":"p028","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p028-a.png","rightFile":"assets/p028-b.png","leftSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954","rightSha":"d7cb6c6508efaecb40a65ea811cc63b7e9319dba4932283b34f5f280cee33861"},{"id":"p029","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p029-a.png","rightFile":"assets/p029-b.png","leftSha":"f0952df5062cb827a99742f1df94a8a9932c07848166defdff7d529597f0e427","rightSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954"},{"id":"p030","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p030-a.png","rightFile":"assets/p030-b.png","leftSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954","rightSha":"41351a7f8b69dc8903b95898431838837fb3edfd10f8aa2f3186b2972f7481fd"},{"id":"p031","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p031-a.png","rightFile":"assets/p031-b.png","leftSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954","rightSha":"68dbdf64c0e712ba7405c9b5e975ae9a2116583acf83b5bad9438ccf9ae1accc"},{"id":"p032","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p032-a.png","rightFile":"assets/p032-b.png","leftSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954","rightSha":"5bf66f85ee0f1d11d71a8dc1bb20b7cd0eb84910276721afc9e088717b872430"},{"id":"p033","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p033-a.png","rightFile":"assets/p033-b.png","leftSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954","rightSha":"21e5b3854c0c1bfc9c3c82c2abb9bd464e00f470196f781691861332621e9641"},{"id":"p034","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p034-a.png","rightFile":"assets/p034-b.png","leftSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954","rightSha":"ce770b1f4ac6849eff62f6aa22a7f50e8a9b71e177895d941b0aad52ab2638e7"},{"id":"p035","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p035-a.png","rightFile":"assets/p035-b.png","leftSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954","rightSha":"dfb2ef4e49423a0177f6ef0975da8729b95ef0ff210d1a92a6c9c6550bd2949e"},{"id":"p036","screen":"justice-state","note":"same game state, same revision","leftFile":"assets/p036-a.png","rightFile":"assets/p036-b.png","leftSha":"3459b722c135dca5b84ae2e47b360279937992aea5433f1cb01b1de808ac87b3","rightSha":"69989a2163297c0f9e909a872bebcc35da93d29c2024efe04a4e0d83c0b46954"},{"id":"p037","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p037-a.png","rightFile":"assets/p037-b.png","leftSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629","rightSha":"b48792ab13b997a6c7dd36e21f19050fdefaa6cfb9858721645c1c31c25437e0"},{"id":"p038","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p038-a.png","rightFile":"assets/p038-b.png","leftSha":"18b2a21b85d33025e36fb90aae230929da467ad8754a3acb848ea51bb7374bb0","rightSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629"},{"id":"p039","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p039-a.png","rightFile":"assets/p039-b.png","leftSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629","rightSha":"4e20c33fcae31f13f7fd4e36bb6a83d91ea971d1d9b867aa5ff405cacffd6c20"},{"id":"p040","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p040-a.png","rightFile":"assets/p040-b.png","leftSha":"f982472f421dcfef9fe85010c3213fa9ca53f08891669d9bf89d495153d940d4","rightSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629"},{"id":"p041","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p041-a.png","rightFile":"assets/p041-b.png","leftSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629","rightSha":"f0845ee7ac59eda80a4c5fca6e598a2c87a4e1ceae3d466ecfc965b7ab7eed18"},{"id":"p042","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p042-a.png","rightFile":"assets/p042-b.png","leftSha":"9736f6d05adda9e999470ac3d98ec16a1e9c538b40331f166518d54b3a8974de","rightSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629"},{"id":"p043","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p043-a.png","rightFile":"assets/p043-b.png","leftSha":"24e8d9e3516e5a8f32f455638b0381d1de50633303e1724dba6d773800660a2b","rightSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629"},{"id":"p044","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p044-a.png","rightFile":"assets/p044-b.png","leftSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629","rightSha":"2a3afaa815b6869d0ef2fcb73032d987b7c8935f5cd062f9bb06a795166fb7be"},{"id":"p045","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p045-a.png","rightFile":"assets/p045-b.png","leftSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629","rightSha":"10fe5c7259c545fb9c9465bbe7f696ede1130bd4bb2fb87bf9fc246ce9ffe49a"},{"id":"p046","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p046-a.png","rightFile":"assets/p046-b.png","leftSha":"7d76572586acbe4795384bd7e78609997bc8ff7a8d43d05eae2c396deb70981f","rightSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629"},{"id":"p047","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p047-a.png","rightFile":"assets/p047-b.png","leftSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629","rightSha":"8cca7ba872930aaa708d94075fc1be4c4cc45d7832088fc92adefb9b1b9c3e3e"},{"id":"p048","screen":"justice-compare","note":"same game state, same revision","leftFile":"assets/p048-a.png","rightFile":"assets/p048-b.png","leftSha":"78247bce4c03f0f13cd2d0f8b389fa88fd5ed5e654ddc324bb587ee634d32629","rightSha":"7b52266952b77ce629ab5e5b93794be13372932a9a7fb4fac823ff3bfdb4863d"}]};
+const KEY = "republic.art.studio/" + STUDIO.decisions.length + "/" + STUDIO.decisions.map(d => d.id).join(",");
+let at = 0, answers = {};
+try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); answers = s.answers || {}; at = Math.min(s.at || 0, STUDIO.decisions.length); } } catch (e) {}
+const $ = id => document.getElementById(id);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ answers, at })); } catch (e) {} };
+function paint() {
+  if (at >= STUDIO.decisions.length) return finish();
+  const d = STUDIO.decisions[at], prev = answers[d.id];
+  $("review").style.display = "block"; $("done").style.display = "none";
+  $("imgA").src = d.leftFile; $("imgB").src = d.rightFile;
+  $("shotA").textContent = d.screen; $("shotB").textContent = d.screen;
+  $("prompt").textContent = "This is " + d.screen.replace(/^./, c => c.toUpperCase()) + ".";
+  $("step").textContent = "Comparison " + (at + 1) + " of " + STUDIO.decisions.length;
+  $("progress").style.width = (100 * at / STUDIO.decisions.length) + "%";
+  $("fA").className = prev === "a" ? "sel" : ""; $("fB").className = prev === "b" ? "sel" : "";
+  save();
+}
+function answer(v) {
+  const d = STUDIO.decisions[at];
+  answers[d.id] = v; at++;
+  if (at >= STUDIO.decisions.length) finish(); else paint();
+  save();
+}
+function finish() {
+  $("review").style.display = "none"; $("done").style.display = "block";
+  $("progress").style.width = "100%";
+  $("step").textContent = "Complete";
+  const decided = STUDIO.decisions.filter(d => answers[d.id] === "a" || answers[d.id] === "b");
+  $("tally").textContent = decided.length + " of " + STUDIO.decisions.length + " comparisons recorded a preference; "
+    + STUDIO.decisions.filter(d => answers[d.id] === "tie").length + " were too close to call and "
+    + STUDIO.decisions.filter(d => answers[d.id] === "none").length + " found neither candidate acceptable.";
+  $("reveal").textContent = "A and B were two rendered candidates for each screen in a random order, and which side a candidate appeared on is recorded with your answer. The page never showed which was the current build.";
+  const rows = STUDIO.decisions.map(d => {
+    const v = answers[d.id] || "unanswered";
+    const which = v === "a" ? "A" : v === "b" ? "B" : v === "tie" ? "tie" : v === "none" ? "neither" : "\u2014";
+    const cls = v === "a" || v === "b" ? "win" : "tie";
+    return "<tr><td>" + d.id + "</td><td>" + d.screen + "</td><td class=\"" + cls + "\">" + which + "</td></tr>";
+  }).join("");
+  $("summary").querySelector("tbody").innerHTML = rows;
+  $("save").dataset.ready = "1";
+}
+function verdicts() {
+  return {
+    schema: "republic.art.studio/1", title: STUDIO.title, created: new Date().toISOString(),
+    note: "Recorded in the comparison studio. Each answer names the image shown on that side and its sha256, so the importer can prove it read the image the owner saw.",
+    decisions: STUDIO.decisions.map(d => {
+      const v = answers[d.id] || null;
+      return { id: d.id, screen: d.screen, choice: v === "a" ? "left" : v === "b" ? "right" : v === "tie" ? "tie" : v === "none" ? "neither" : "unanswered",
+        left: { path: d.leftFile, sha256: d.leftSha }, right: { path: d.rightFile, sha256: d.rightSha } };
+    })
+  };
+}
+$("pickA").onclick = () => answer("a");
+$("pickB").onclick = () => answer("b");
+$("pickTie").onclick = () => answer("tie");
+$("pickNone").onclick = () => answer("none");
+$("fA").onclick = () => answer("a"); $("fB").onclick = () => answer("b");
+$("again").onclick = () => { at = 0; paint(); };
+$("save").onclick = () => {
+  const blob = new Blob([JSON.stringify(verdicts(), null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "verdicts.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  $("savedHint").textContent = "Saved as verdicts.json. Hand that single file back and it becomes preference evidence \u2014 no further commands are needed for individual comparisons.";
+};
+addEventListener("keydown", e => {
+  if (e.key === "1") answer("a"); else if (e.key === "2") answer("b");
+  else if (e.key === "3") answer("tie"); else if (e.key === "0") answer("none");
+  else if (e.key === "ArrowLeft" && at > 0) { at--; paint(); }
+  else if (e.key === "Enter" && at >= STUDIO.decisions.length) $("save").click();
+});
+paint();
+</script>
+</body></html>

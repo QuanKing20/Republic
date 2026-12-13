@@ -1,0 +1,579 @@
+{
+ "schema": "republic.courts.gallery/1",
+ "at": "2026-12-13T21:41:30.437Z",
+ "record": "QA/screenshots/courts-directions/courts-directions.json",
+ "revision": "874dba0af358769774908940d1665c3d3f447a26",
+ "studio": {
+  "file": "QA/screenshots/courts-directions/gallery/index.html",
+  "comparisons": 48,
+  "screens": [
+   "courts-federal",
+   "courts-state",
+   "justice-state",
+   "justice-compare"
+  ],
+  "seed": 11
+ },
+ "studioSha": "65bc8e5eb8ad8e147f5df65a35e9b74cea23a397f8f235eec2f9b702e3b437ed",
+ "compare": "QA/screenshots/courts-directions/gallery/compare.html",
+ "compareSha": "c75bced3aaefa88e1c42f5792ad0b5c4b3564de7d4138e509e166fc0a8f04399",
+ "directions": [
+  {
+   "variant": "shipped",
+   "intent": "The screen as it ships: a painted banner over a nine-card bench grid, the docket below the fold."
+  },
+  {
+   "variant": "archive-dossier",
+   "intent": "The court as a box of case files: a ruled letterhead, numbered file cards with a stamped stage, a roster bench, vermilion for the file mark."
+  },
+  {
+   "variant": "bench-ledger",
+   "intent": "The court as a bound record: paper, ink, a letterhead made of the painted chamber, the docket numbered and first."
+  },
+  {
+   "variant": "broadsheet-night",
+   "intent": "The court as the front page of a serious paper after dark: nameplate, three columns, kickers, hairline rules, one signal red."
+  },
+  {
+   "variant": "caseboard",
+   "intent": "An investigation board: pinned case cards at a slight angle, a pin at the top of each, portraits as index photos down the right."
+  },
+  {
+   "variant": "chamber-console",
+   "intent": "The chamber, arranged for work: the painted elevation kept, but shortened, with the docket first, the bench a strip of stone plaques and the counts in a monospaced rail."
+  },
+  {
+   "variant": "chamber-marble",
+   "intent": "The courthouse as an elevation: a tall painted porch, engraved counts, nine stone plaques, a processional docket spine."
+  },
+  {
+   "variant": "chancery-engraving",
+   "intent": "A single engraved plate: the chamber in a gold hairline at top centre, the docket in two printed columns, the bench as medallions."
+  },
+  {
+   "variant": "civic-signage",
+   "intent": "A 1972 government information system: flat medium ground, division colours as bands, boxed counts, every rule 2 px, no shadow."
+  },
+  {
+   "variant": "court-roll",
+   "intent": "A cinema title sequence: a 21:9 letterboxed still with the title in the frame, the bench as a filmstrip, the docket as two-up panels."
+  },
+  {
+   "variant": "docket-console",
+   "intent": "The clerk's terminal: a one-line masthead, a monospaced measure rail, the docket as a table, the bench as chips."
+  },
+  {
+   "variant": "jury-box",
+   "intent": "A split dais: the bench as a jury box of medallions down the left rail, the court's business as rows with a large stage number at the right."
+  },
+  {
+   "variant": "register-olive",
+   "intent": "A bound register on a lit desk: one ruled sheet, marginal numbers, a red rule, every case a line, the bench a short register at the foot."
+  },
+  {
+   "variant": "vellum-inset",
+   "intent": "A warm paper plate in a dark reading room: one vellum title plate with a drop cap, everything below near-black with bone ink."
+  }
+ ],
+ "comfort": {
+  "gate": {
+   "bright95": 0.04,
+   "meanLum": 0.42,
+   "dark15": 0.15,
+   "contrast": 4.2
+  },
+  "summary": {
+   "directions": 14,
+   "competitive": [
+    "shipped",
+    "archive-dossier",
+    "broadsheet-night",
+    "caseboard",
+    "chamber-console",
+    "chamber-marble",
+    "chancery-engraving",
+    "civic-signage",
+    "court-roll",
+    "docket-console",
+    "jury-box",
+    "register-olive",
+    "vellum-inset"
+   ],
+   "rejected": [
+    {
+     "variant": "bench-ledger",
+     "reasons": [
+      "near-white 9 % > 4 %",
+      "mean luminance 0.6462 > 0.42"
+     ]
+    }
+   ],
+   "meanBright95": 0.0064,
+   "meanPairSsim": 0.339,
+   "distinctPairs": 91,
+   "pairs": 91
+  }
+ },
+ "scenarios": [
+  "standard",
+  "crowded",
+  "longnames"
+ ],
+ "critique": null,
+ "bench": {
+  "schema": "republic.courts.bench/3",
+  "suite": "courts-reliability-v3",
+  "cases": 36,
+  "families": [
+   "identical",
+   "resolution",
+   "geometry",
+   "colour",
+   "focus",
+   "text",
+   "placement",
+   "artwork",
+   "hierarchy",
+   "holdout-identical",
+   "holdout-resolution",
+   "holdout-noise",
+   "holdout-defect"
+  ],
+  "permutations": 3,
+  "models": [
+   "qwen3-vl:4b-instruct",
+   "qwen3-vl:8b-instruct"
+  ],
+  "page": "QA/screenshots/courts-directions/gallery/bench.html",
+  "pageSha": "c0aa44bf78089dab6974cf0044d5a174a98deefc86bfbd9cc5c9185ccf16e03d",
+  "rules": {
+   "R1_models_agree": {
+    "cases": 36,
+    "decided": 2,
+    "abstained": 34,
+    "abstainRate": 0.9444,
+    "correct": 1,
+    "wrong": 1,
+    "accuracy": 0.5,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 19,
+    "defectCount": 21,
+    "wrongCases": [
+     "colour-tint"
+    ],
+    "missedCases": [
+     "geo-squash",
+     "geo-squash-subtle",
+     "geo-mirror",
+     "colour-grey",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-substitute-map",
+     "art-substitute-portrait",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk",
+     "h-squash-dossier",
+     "h-occlude-roll",
+     "h-blur-signage",
+     "h-tint-vellum",
+     "h-contrast-jury"
+    ]
+   },
+   "R2_measured": {
+    "cases": 36,
+    "decided": 20,
+    "abstained": 16,
+    "abstainRate": 0.4444,
+    "correct": 20,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 1,
+    "defectCount": 21,
+    "wrongCases": [],
+    "missedCases": [
+     "h-tint-vellum"
+    ]
+   },
+   "R3_measured_vetoed": {
+    "cases": 36,
+    "decided": 20,
+    "abstained": 16,
+    "abstainRate": 0.4444,
+    "correct": 20,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 1,
+    "defectCount": 21,
+    "wrongCases": [],
+    "missedCases": [
+     "h-tint-vellum"
+    ]
+   },
+   "R4_measured_dinov3": {
+    "cases": 36,
+    "decided": 20,
+    "abstained": 16,
+    "abstainRate": 0.4444,
+    "correct": 20,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 1,
+    "defectCount": 21,
+    "wrongCases": [],
+    "missedCases": [
+     "h-tint-vellum"
+    ]
+   }
+  },
+  "measured": {
+   "perceptual": {
+    "cases": 36,
+    "decided": 21,
+    "abstained": 15,
+    "abstainRate": 0.4167,
+    "correct": 21,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 0,
+    "defectCount": 21,
+    "wrongCases": [],
+    "missedCases": []
+   },
+   "regions": {
+    "cases": 36,
+    "decided": 11,
+    "abstained": 25,
+    "abstainRate": 0.6944,
+    "correct": 10,
+    "wrong": 1,
+    "accuracy": 0.9091,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 10,
+    "defectCount": 21,
+    "wrongCases": [
+     "h-tint-vellum"
+    ],
+    "missedCases": [
+     "geo-mirror",
+     "colour-grey",
+     "colour-tint",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "art-substitute-portrait",
+     "art-soft-upscale",
+     "h-occlude-roll",
+     "h-blur-signage"
+    ]
+   },
+   "semantic": {
+    "cases": 36,
+    "decided": 5,
+    "abstained": 31,
+    "abstainRate": 0.8611,
+    "correct": 5,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 16,
+    "defectCount": 21,
+    "wrongCases": [],
+    "missedCases": [
+     "geo-squash-subtle",
+     "colour-grey",
+     "colour-tint",
+     "focus-blur",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk",
+     "h-occlude-roll",
+     "h-blur-signage",
+     "h-tint-vellum",
+     "h-contrast-jury"
+    ]
+   },
+   "dinov3": {
+    "cases": 36,
+    "decided": 5,
+    "abstained": 31,
+    "abstainRate": 0.8611,
+    "correct": 5,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 16,
+    "defectCount": 21,
+    "wrongCases": [],
+    "missedCases": [
+     "geo-squash-subtle",
+     "geo-mirror",
+     "colour-grey",
+     "colour-tint",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk",
+     "h-squash-dossier",
+     "h-occlude-roll",
+     "h-tint-vellum",
+     "h-contrast-jury"
+    ]
+   }
+  },
+  "modelScores": {
+   "qwen3-vl:4b-instruct": {
+    "after": {
+     "cases": 36,
+     "decided": 20,
+     "abstained": 16,
+     "abstainRate": 0.4444,
+     "correct": 6,
+     "wrong": 14,
+     "accuracy": 0.3,
+     "falsePositives": 11,
+     "controlCount": 15,
+     "fpRate": 0.7333,
+     "misses": 12,
+     "defectCount": 21,
+     "wrongCases": [
+      "ctrl-shipped",
+      "ctrl-marble",
+      "ctrl-console",
+      "ctrl-hybrid",
+      "ctrl-ledger",
+      "ctrl-resample-hybrid",
+      "ctrl-resample-marble",
+      "colour-tint",
+      "art-substitute-map",
+      "h-ctrl-roll",
+      "h-ctrl-signage",
+      "h-resample-jury",
+      "h-ctrl-shift",
+      "h-tint-vellum"
+     ],
+     "missedCases": [
+      "geo-squash-subtle",
+      "geo-mirror",
+      "colour-grey",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "hier-desk",
+      "h-squash-dossier",
+      "h-occlude-roll",
+      "h-contrast-jury"
+     ]
+    },
+    "before": {
+     "cases": 36,
+     "decided": 36,
+     "abstained": 0,
+     "abstainRate": 0,
+     "correct": 21,
+     "wrong": 15,
+     "accuracy": 0.5833,
+     "falsePositives": 15,
+     "controlCount": 15,
+     "fpRate": 1,
+     "misses": 0,
+     "defectCount": 21,
+     "wrongCases": [
+      "ctrl-shipped",
+      "ctrl-marble",
+      "ctrl-console",
+      "ctrl-hybrid",
+      "ctrl-ledger",
+      "ctrl-resample-hybrid",
+      "ctrl-resample-console",
+      "ctrl-resample-marble",
+      "h-ctrl-dossier",
+      "h-ctrl-roll",
+      "h-ctrl-signage",
+      "h-resample-jury",
+      "h-resample-vellum",
+      "h-ctrl-jpeg",
+      "h-ctrl-shift"
+     ],
+     "missedCases": []
+    },
+    "positions": {
+     "named": 208,
+     "first": 149,
+     "second": 59,
+     "ties": 8,
+     "rate": 0.2837
+    },
+    "positionsBefore": {
+     "named": 36,
+     "first": 36,
+     "second": 0,
+     "ties": 0,
+     "rate": 0
+    }
+   },
+   "qwen3-vl:8b-instruct": {
+    "after": {
+     "cases": 36,
+     "decided": 4,
+     "abstained": 32,
+     "abstainRate": 0.8889,
+     "correct": 3,
+     "wrong": 1,
+     "accuracy": 0.75,
+     "falsePositives": 0,
+     "controlCount": 15,
+     "fpRate": 0,
+     "misses": 17,
+     "defectCount": 21,
+     "wrongCases": [
+      "colour-tint"
+     ],
+     "missedCases": [
+      "geo-squash",
+      "geo-squash-subtle",
+      "geo-mirror",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "art-substitute-map",
+      "art-substitute-portrait",
+      "art-soft-upscale",
+      "hier-flat",
+      "hier-desk",
+      "h-squash-dossier",
+      "h-occlude-roll",
+      "h-blur-signage",
+      "h-tint-vellum"
+     ]
+    },
+    "before": {
+     "cases": 36,
+     "decided": 0,
+     "abstained": 36,
+     "abstainRate": 1,
+     "correct": 0,
+     "wrong": 0,
+     "accuracy": null,
+     "falsePositives": 0,
+     "controlCount": 15,
+     "fpRate": 0,
+     "misses": 21,
+     "defectCount": 21,
+     "wrongCases": [],
+     "missedCases": [
+      "geo-squash",
+      "geo-squash-subtle",
+      "geo-mirror",
+      "colour-grey",
+      "colour-tint",
+      "focus-blur",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "art-substitute-map",
+      "art-substitute-portrait",
+      "art-soft-upscale",
+      "hier-flat",
+      "hier-desk",
+      "h-squash-dossier",
+      "h-occlude-roll",
+      "h-blur-signage",
+      "h-tint-vellum",
+      "h-contrast-jury"
+     ]
+    },
+    "positions": {
+     "named": 68,
+     "first": 25,
+     "second": 43,
+     "ties": 148,
+     "rate": 0.6324
+    },
+    "positionsBefore": {
+     "named": 0,
+     "first": 0,
+     "second": 0,
+     "ties": 36,
+     "rate": null
+    }
+   }
+  },
+  "calibration": {
+   "qwen3-vl:4b-instruct": {
+    "n": 208,
+    "ece": 0.5942,
+    "brier": 0.5823
+   },
+   "qwen3-vl:8b-instruct": {
+    "n": 68,
+    "ece": 0.2476,
+    "brier": 0.2796
+   }
+  },
+  "cost": {
+   "before": {
+    "calls": 72,
+    "meanMs": 3988
+   },
+   "after": {
+    "calls": 432,
+    "meanMs": 2177
+   },
+   "measuredMs": 9495
+  },
+  "agreement": {
+   "perceptual_vs_regions": {
+    "n": 11,
+    "agree": 10,
+    "kappa": 0
+   },
+   "measured_vs_models": {
+    "n": 2,
+    "agree": 1,
+    "kappa": 0
+   },
+   "note": "Agreement is a diagnostic. Two instruments can be wrong together, and the bench counts that as a false positive, not as a confirmation."
+  }
+ },
+ "pairwise": null,
+ "blinded": true
+}
