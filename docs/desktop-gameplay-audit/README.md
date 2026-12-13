@@ -172,6 +172,19 @@ broken at 160 quarters. The 200-quarter point was not profiled in this pass and 
   it to 2), and one proves a held-back seed replays exactly.
 - The accepted six-career contract is unchanged and still returns `accepted:true` (CA 4/4/4, OH 1/1/1).
 
+## Gates on `5b6de4d3323b40d79492595e76e19aecbae1e984`
+
+| Gate | Result |
+| --- | --- |
+| Full regression (`node --test "tests/*.test.js"`) | **1499 / 1499 pass**, 0 fail, 0 cancelled, 0 skipped |
+| Six-career contract (`node tools/qa/gui/career-interface.js`) | **`accepted:true`** (CA 4/4/4, OH 1/1/1), revision `5b6de4d3…` |
+| New tests | 12 (8 screen, 4 holdout) over the previous 1487 |
+| 160-quarter profile | 0 findings, 0 warnings, no limit broken |
+| Save version | 11, unchanged |
+
+Hosted checks on this exact commit are recorded on PR #229 and in the ledgers. Local Windows results are
+not CI.
+
 ## Limits
 
 - The matrix is 30–24 careers per run, not an exhaustive search. It covers five strategies and ten
