@@ -65,8 +65,9 @@
     "save_version": 11
   },
   "checks": {
-    "full_suite": null,
-    "career_gate": null,
-    "package_acceptance": null
+    "revision": "5d00ff172758b9503bbc0fbf4383c2b8d8341d1a",
+    "full_suite": { "tests": 1480, "pass": 1480, "fail": 0, "skipped": 0, "duration_ms": 314902.6313 },
+    "career_gate": { "accepted": true, "browser": "159.0.8154.6", "ca_agreements": [4, 4, 4], "oh_agreements": [1, 1, 1] },
+    "package_acceptance": { "steps_passed": 10, "steps_total": 10, "zip_sha256": "7c35d3d681abbc8231b08fa25b4edd2a0a3fb743fe2967d6163fe9cfa0ba7e52", "zip_bytes": 14603972, "zip_entries": 588, "edge": "159.0.4402.55", "chromium": "159.0.8154.6", "quarter": 8, "saved_characters_identical": 1449937 }
   }
 }

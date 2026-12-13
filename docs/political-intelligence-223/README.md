@@ -81,6 +81,15 @@ node tools/qa/political/benchmark.js --seeds=4
 
 The NPC table was produced by `.review/measure-npc.cjs` from the review workspace; it edits no game state and calls only `newGame` and `tick(1)`.
 
+## Integration checks
+
+On the measurement-only head `5d00ff17` (code unchanged from frozen #223):
+
+- Full suite: 1480 tests, 1480 pass, 0 fail, 0 skipped (314.9 s). A first run under two benchmark jobs and a browser gate failed one timing test in `tests/devtools.test.js`; the test passes 23/23 alone and the clean full-suite rerun above is the recorded result.
+- Six-career gate: `accepted: true`; CA seed 12 modes 0-2 at four agreements each, OH seed 8 modes 0-2 at one agreement each (Chromium 159.0.8154.6).
+- Packaging: `package-acceptance --build --os-extract --browsers=msedge,chromium` passes 10/10. The ZIP is byte-identical to #223: 588 files, 14,603,972 bytes, `sha256 7c35d3d6…`; OS extraction is identical; Edge 159.0.4402.55 and Chromium 159.0.8154.6 open it offline; quarter 8 reloads with 1,449,937 saved characters identical after a full browser restart.
+- `src/`, `assets/` and `index.html` are unchanged; `SAVE_VER` stays 11, so graphics and saves are preserved by construction.
+
 ## Limitation
 
 The NPC sample is one seed per state and is not the PR's sample, so the percentages are not directly comparable to its table; the direction and the state/federal split are. The full 192-career benchmark was started at both revisions but did not finish in the review window, so its table is not re-published here. The career and focused-test evidence is complete and exact-revision.
