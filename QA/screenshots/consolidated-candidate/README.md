@@ -15,6 +15,7 @@ Contents of the candidate: #200 (Legislature M1/M2 and natural career testing, w
 
 ## Reconciliation notes
 - #196 and #198 merged into #200's tree without source conflicts; all conflicts were generated evidence (art-executive-optin, save-integrity/gov.json). Neither stale side was kept: all were regenerated here.
-- The combined shell's ribbon above the Executive desk is 104 px (91 px on #196 alone), so the Governor's fold at 1280x720 is 545 px, not 558. The test's fixed 558 was replaced by the invariant (fold = dock edge − ribbon, at least 500 px) and the first-option-clear-of-dock assertions remain (first option at 422 px).
+- The combined shell's ribbon above the Executive desk is 104 px on the Linux sandbox (91 px on #196 alone), so the Governor's fold at 1280x720 is 545 px, not 558. The test's fixed 558 was replaced by the invariant (fold = dock edge − ribbon, at least 500 px) and the first-option-clear-of-dock assertions remain (first option at 422 px).
+  - *Added 2026-12-13 (N-1).* On Windows Chromium 159 the same ribbon wraps to 91 px and the same desk folds at 558 px. The 13 px is platform text wrapping, not a shell change; the figure is not a property of the shell.
 - E-1: the career-closure evidence (df36477) is now committed on the branch. E-2: medianDelta recomputed from columns in all three paired files and defined as #200 minus #197. E-3: per-run medians shown; the 435-seat M2 cell is no longer presented as a regression. E-4: career-interface.yml now triggers on tools/qa/gui/career-gate.js and tests/career-gate.test.js. The two limits noted by the reviewer are written beside `judge()`.
 - career-closure/ remains the historical record for df36477; this folder is the record for the combined revision.
