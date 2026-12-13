@@ -126,30 +126,22 @@ function carryWhip(b,ch){const car=who(b.carry);if(!b.carry||!car||car.P||b.req|
   if(x.debt){x.debt.called=G.n.q;x.debt.bill=b.id;log(b,ch,"whip",`${nm2(car)} called in a favor from ${nm2(m)}, who promised a Yea on the floor.`);if(b.sp.id==0)buzz("whip",`${nm2(car)} collects a favor from ${nm2(m)} for “${b.t}” in the ${CHN[ch]}.`,[car.id,m.id])}
   else{log(b,ch,"whip",`${nm2(car)} worked the floor and won ${nm2(m)}’s commitment for the vote.`);if(b.sp.id==0)buzz("whip",`${nm2(car)} is managing “${b.t}” in the ${CHN[ch]} and has ${nm2(m)}’s vote.`,[car.id,m.id])}}
  return won}
-// Credit denial (minority-party constraint). A majority chair weighs more than the merits: reporting an opposition member's bill hands
-// that member a record to run on. The cost grows with how much the chair cares about the policy area it touches (their own salience for the
-// bill's strongest area, beliefs.js) and with how narrow the majority is, because a thin majority guards its agenda. It shrinks when the
-// majority shares the credit: each co-sponsor from the chair's own party (up to two) removes half, so a bill with two majority names is no longer the minority's win, and a co-sponsoring chair removes it.
-// Nothing here is a random roll or a flat penalty on success: it is a named term that the log, the drafting desk and the chair's
-// refusal text all show.
+// Credit denial (minority-party constraint, issue ownership). Reporting an opposition member's bill hands them a record to run on, and the
+// majority chair minds that only where the credit is worth something: on an issue the sponsor's party "owns" in voters' minds (Petrocik 1996,
+// "Issue Ownership in Presidential Elections"; Egan 2013, "Partisan Priorities": Democrats on education, health, labor, housing, the
+// environment and civil liberties; Republicans on taxes, crime, defense, immigration, foreign policy and regulation). Valence and
+// general-purpose bills (roads, ordinary spending, the size of the state) earn little partisan credit and are not priced. The cost scales
+// with the chair's own salience for that area (beliefs.js) and with how thin the majority is, and it falls by half for each co-sponsor from the
+// chair's own party (up to two): a bill with two majority names is no longer the minority's signature win. A co-sponsoring chair
+// removes it. It is a named term in the chair's decision and in the refusal text, not a random roll or a flat penalty on success.
+const OWNS={edu:"D",health:"D",labor:"D",housing:"D",env:"D",civil:"D",tax:"R",crime:"R",defense:"R",immig:"R",foreign:"R",reg:"R"};
 function creditCost(c,b,ch){const ld=G.ld[ch];if(!ld||!c||c.P||b.req||!b.sp||c.p!=ld.maj||b.sp.p==c.p)return 0;
  const cs=(b.cos||[]).map(who).filter(Boolean);if(cs.some(x=>x.id==c.id))return 0;
- let sal=1;try{const pv=pvOf(b.ver[ch]||b.p),bi=beliefTerm(c,pv)[1];if(bi>=0)sal=salOf(c)[bi]}catch(e){}
+ let ai=-1,sal=1;try{const pv=pvOf(b.ver[ch]||b.p);let best=.25;for(let a=0;a<POLN;a++){const k=POL[a][0];if(k=="spend"||k=="gov")continue;if(Math.abs(pv[a])>best){best=Math.abs(pv[a]);ai=a}}if(ai>=0)sal=salOf(c)[ai]}catch(e){}
+ if(ai<0||OWNS[POL[ai][0]]!=b.sp.p)return 0;
  const M=members(ch),mj=M.filter(m=>m.p==ld.maj).length/Math.max(1,M.length),thin=mj<.56?1.35:mj<.62?1.15:1,shared=Math.min(2,cs.filter(x=>x.p==c.p).length);
- // the more of the chamber would vote for it, the more credit it earns its sponsor and the more the majority has to lose by reporting it
- // cached per game, quarter and bill text; hypothetical bills (drafting desk and scans carry id -1 or none) are never cached, and a new game starts clean
- if(CRP.g!==G||CRP.k!=G.n.q){CRP.g=G;CRP.k=G.n.q;CRP.v={}}
- const ck=b.id>0?b.id+":"+ch+":"+(b.am||0)+":"+(b.cos||[]).length+":"+(b.ver&&b.ver[ch]?1:0):null;let pop=ck?CRP.v[ck]:null;
- if(pop==null){const bb=bv(b,b.ver[ch]||b.p);pop=M.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,M.length);if(ck)CRP.v[ck]=pop}
- return +((.1+.5*pop)*sal*thin*(1-shared/2)).toFixed(3)}
-const CRP={g:null,k:-1,v:{}};
-// Competing priorities. A committee hears a small share of what is filed; the chamber's real bill volume (about 10,000 House bills a Congress, a few
-// thousand in a large state) is not simulated one bill at a time, so it shows up as an agenda bar a bill must clear before the chair spends a
-// hearing slot on it. The bar is higher in Congress than in a state house, zero for the chair's own party (the majority sets the calendar, so its own bills are not competing for a slot they control), and it falls as the sponsor builds a case: attention the bill has won (press, constituents, pressing it) and
-// co-sponsors from both sides. A member's own request as Governor/President, and fast-tracked bills, are not subject to it.
-function agendaBar(c,b,ch){if(!c||c.P||b.req||b.fast||!b.sp)return 0;const ld=G.ld[ch],mine=ld&&b.sp.p==ld.maj,fed=isFedCh(ch);
- if(mine)return 0;return +Math.max(0,(fed?.5:.2)*1.15-.3*Math.min(1,b.att||0)-.06*Math.min(4,(b.cos||[]).length)).toFixed(3)}
-const chairOK=(c,b,k)=>c&&(c.P?G.act["h"+b.id]!==0&&(G.act["h"+b.id]===1||vote(G.me,bv(b,b.p))>k):vote(c,bv(b,b.ver[b.ch]||b.p))+(c.p==b.sp.p?.25:-.15)-creditCost(c,b,b.ch)-(b.hn?0:agendaBar(c,b,b.ch))+(b.fast?.3:0)>k);
+ return +(.3*sal*thin*(1-shared/2)).toFixed(3)}
+const chairOK=(c,b,k)=>c&&(c.P?G.act["h"+b.id]!==0&&(G.act["h"+b.id]===1||vote(G.me,bv(b,b.p))>k):vote(c,bv(b,b.ver[b.ch]||b.p))+(c.p==b.sp.p?.25:-.15)-creditCost(c,b,b.ch)+(b.fast?.3:0)>k);
 function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.mem.map(who).filter(Boolean),mine=b.sp.id==0&&!b.req;
  if(b.age>8)return kill(b,ch,`Stalled in the ${C.nm} Committee for two years with no action; the session ended.`);
  if(!b.hn){const waive=b.pass[b.org]&&ch!=b.org;

@@ -10,7 +10,7 @@ const I = require("../tools/qa/lab/intel");
 const mk = (st, pt, sd, start = "office", age = 45) => new Bot({ st, pt, sd, start, se: "comp", age, nm: "QA Player" }, { label: "test" });
 
 test("intel: a bill the committee chair would bury is ranked below one that can actually move", () => {
-  const b = mk("OH", "R", 3), r = I.rank(b.call("intel.scan", I.SCAN()), {});
+  const b = mk("OH", "D", 3), r = I.rank(b.call("intel.scan", I.SCAN()), {});
   assert.ok(r.length >= 8, "candidates were scored: " + r.length);
   const education = r.find(x => x.text === "Spend $40 million on education.");
   const roads = r.find(x => x.nm === "Roads and Bridges Act");
@@ -170,7 +170,7 @@ test("a bill pressed once keeps moving after its momentum fades", () => {
   // Regression: the leader's urgency test read momentum, which decays 40% a quarter, so a bill that passed committee 32–1 was
   // later called abandoned and died on the calendar while the sponsor worked on other things. Pressing it once is now enough
   // (an unpressed bill still dies: see tests/office.test.js "an idle bill cannot reach law").
-  const b = mk("OH", "R", 8);
+  const b = mk("OH", "D", 8);
   b.file("Spend $50 million on roads.", "Roads and Bridges Act");
   const id = b.call("id", `G.bills.find(x=>x.sp.id==0&&x.t=="Roads and Bridges Act").id`);
   for (let i = 0; i < 3; i++) b.tick();
