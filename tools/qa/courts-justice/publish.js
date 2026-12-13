@@ -3,7 +3,7 @@
 //
 // The #65 review asked for screenshots a reviewer can open through GitHub, bound to an exact revision: before and
 // after at 1440x900 and 1920x1080, full-scroll captures, functional evidence, and image hashes. This script writes
-// them into the tracked tree (qa/screenshots/courts-justice) rather than the ignored qa-report directory, so the
+// them into the tracked tree (QA/screenshots/courts-justice) rather than the ignored qa-report directory, so the
 // images are part of the commit they describe.
 //
 //   node tools/qa/courts-justice/publish.js --label=after
@@ -19,7 +19,7 @@ const { execSync } = require("node:child_process");
 const { a11y } = require("../art-director/probe.js");
 
 const REPO = path.resolve(__dirname, "../../..");
-const OUT = path.join(REPO, "qa", "screenshots", "courts-justice");
+const OUT = path.join(REPO, "QA", "screenshots", "courts-justice");
 const WIDTHS = [[1440, 900], [1920, 1080]];
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith("--" + k + "=")); return m ? m.split("=").slice(1).join("=") : d; };
 const sha256 = b => crypto.createHash("sha256").update(b).digest("hex");
