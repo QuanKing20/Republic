@@ -121,6 +121,8 @@ proves the status is real, recovery changes nothing, and a blank checkpoint is r
 | Gate | Result |
 | --- | --- |
 | Full regression, `node --test tests/` | **1487 / 1487 pass**, 0 fail, 0 skipped |
+| Desktop acceptance, 1280×720, 1440×900, 1920×1080, 2560×1440 | **252 / 252 checks pass**, 0 failures |
+| `tools/audit-m16.js` | 0 errors, 0 defects, 0 overflow |
 | Six mandatory careers, `tools/qa/gui/career-interface.js` | **`accepted:true`** (CA 4/4/4, OH 1/1/1) |
 | GUI sweep, `qa.js gui --quick` | **0 findings** |
 | Advisor prompt and tests | 18 / 18; prompt 1,764 characters (limit 1,800) |
@@ -128,7 +130,20 @@ proves the status is real, recovery changes nothing, and a blank checkpoint is r
 | 120-quarter browser profile | no limit broken (table above) |
 | Courts/Cosponsor focused files | 24 / 24 |
 
-Hosted checks and packaged acceptance are recorded below when the exact revision is pushed.
+## Packaged build
+
+`node tools/package.js` on this tree: **588 files, 14,606,329 bytes**, `sha256 60dbdd46fa420876c5d2d0abc2a0b9aeb3d83bcd7b1d316e676a680911daaf20`.
+The archive keeps the spoiler-free layout (only `index.html`, `HOW_TO_PLAY.txt`, `src/` and `assets/`). The byte count and
+hash differ from the #227 archive because gameplay and CSS changed, as expected.
+
+`node tools/qa/package-acceptance.js --zip=dist/Republic.zip --os-extract --browsers=msedge,chromium`:
+**9 / 9 steps pass** — readable ZIP with the recorded hash; portable structure with every referenced file; Node
+extraction with per-file CRC into a path containing a space and `ü`; the operating system's own extraction compared
+byte for byte; Edge and Chromium open offline with no page, console or request errors; each starts a career, plays
+eight quarters, saves, closes, reopens the same profile, loads it, and reports **quarter 8 with 1,451,192 characters
+identical**.
+
+Hosted workflow results are added to the pull-request record for the exact pushed commit; local Windows gates are not CI.
 
 ## Limits
 
