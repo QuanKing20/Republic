@@ -1,0 +1,1058 @@
+[
+  {
+    "path": "CA-12-M0/report.json",
+    "status": "legislative-slice-reached",
+    "scenario": {
+      "state": "CA",
+      "seed": 12,
+      "mode": 0
+    },
+    "partyRole": "majority",
+    "office": 15,
+    "bill": {
+      "id": 99,
+      "title": "Learning Fund Act",
+      "status": "committee",
+      "ch": "SH"
+    },
+    "history": [
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "intro",
+        "t": "Introduced in the State House by Jordan Ellis (D); read the first time (by title) and referred to the Education Committee."
+      },
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Carmen Osei (D) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "amend",
+        "t": "Negotiated with Calvin Dietrich: amendment: \u201cRaise sales tax by 0.3 pts\u201d is struck from the bill."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Chair Carmen Osei set a hearing for next quarter (Q2 2031). You can choose the witnesses."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Calvin Dietrich (D) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q2 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Hearing before the Education Committee (Chair Carmen Osei). Witnesses: Teachers\u2019 Union (for); Yasmin Moreno, high-school teacher from Stonedale (for). Objections: Tomas Dietrich \u2014 \u201cI agree with the goal, but not with the size of it.\u201d Kofi Dietrich \u2014 \u201cI would want it narrower before I put my name to it.\u201d After testimony 26 of 27 members lean Yea."
+      },
+      {
+        "q": "Q3 2031",
+        "ch": "SH",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 26\u20131 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SH",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 71 Yea, 9 Nay (5 undecided; 41 needed)."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SH",
+        "ev": "passage",
+        "t": "Passed the State House on third reading: Yeas 67, Nays 9 (4 Not Voting) (D 62\u20130, R 5\u20139)."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "Sent to the State Senate."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "carry",
+        "t": "Sen. Noor Dunn agreed to carry the bill in the State Senate (Education Committee)."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "hearing",
+        "t": "Hearing waived: the State House already passed it."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 12\u20132 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 35 Yea, 5 Nay (2 undecided; 21 needed)."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "whip",
+        "t": "Sen. Noor Dunn worked the floor and won Sen. Priya Banks\u2019s commitment for the vote."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "whip",
+        "t": "Sen. Noor Dunn worked the floor and won Sen. Riley Mahoney\u2019s commitment for the vote."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "passage",
+        "t": "Passed the State Senate on third reading: Yeas 35, Nays 3 (2 Not Voting) (D 33\u20130, R 2\u20133). Brought up over the leadership\u2019s objection."
+      },
+      {
+        "q": "Q1 2033",
+        "ch": "SS",
+        "ev": "law",
+        "t": "Signed into law by the Governor."
+      }
+    ],
+    "rolls": [
+      {
+        "q": "Q1 2032",
+        "ch": "SH",
+        "kind": "passage",
+        "y": 67,
+        "n": 9,
+        "p": 0,
+        "nv": 4,
+        "t": "D 62\u20130, R 5\u20139"
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "kind": "passage",
+        "y": 35,
+        "n": 3,
+        "p": 0,
+        "nv": 2,
+        "t": "D 33\u20130, R 2\u20133"
+      }
+    ],
+    "reason": "Became law."
+  },
+  {
+    "path": "CA-12-M1/report.json",
+    "status": "legislative-slice-reached",
+    "scenario": {
+      "state": "CA",
+      "seed": 12,
+      "mode": 1
+    },
+    "partyRole": "majority",
+    "office": 15,
+    "bill": {
+      "id": 99,
+      "title": "Learning Fund Act",
+      "status": "committee",
+      "ch": "SH"
+    },
+    "history": [
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "intro",
+        "t": "Introduced in the State House by Jordan Ellis (D); read the first time (by title) and referred to the Education Committee."
+      },
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Carmen Osei (D) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "amend",
+        "t": "Negotiated with Calvin Dietrich: amendment: \u201cRaise sales tax by 0.3 pts\u201d is struck from the bill."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Chair Carmen Osei set a hearing for next quarter (Q2 2031). You can choose the witnesses."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Calvin Dietrich (D) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q2 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Hearing before the Education Committee (Chair Carmen Osei). Witnesses: Teachers\u2019 Union (for); Yasmin Moreno, high-school teacher from Stonedale (for). Objections: Tomas Dietrich \u2014 \u201cI agree with the goal, but not with the size of it.\u201d Kofi Dietrich \u2014 \u201cI would want it narrower before I put my name to it.\u201d After testimony 26 of 27 members lean Yea."
+      },
+      {
+        "q": "Q3 2031",
+        "ch": "SH",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 26\u20131 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SH",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 71 Yea, 9 Nay (5 undecided; 41 needed)."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SH",
+        "ev": "passage",
+        "t": "Passed the State House on third reading: Yeas 67, Nays 9 (4 Not Voting) (D 62\u20130, R 5\u20139)."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "Sent to the State Senate."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "carry",
+        "t": "Sen. Noor Dunn agreed to carry the bill in the State Senate (Education Committee)."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "hearing",
+        "t": "Hearing waived: the State House already passed it."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 12\u20132 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 35 Yea, 5 Nay (2 undecided; 21 needed)."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "whip",
+        "t": "Sen. Noor Dunn worked the floor and won Sen. Priya Banks\u2019s commitment for the vote."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "whip",
+        "t": "Sen. Noor Dunn worked the floor and won Sen. Riley Mahoney\u2019s commitment for the vote."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "passage",
+        "t": "Passed the State Senate on third reading: Yeas 35, Nays 3 (2 Not Voting) (D 33\u20130, R 2\u20133). Brought up over the leadership\u2019s objection."
+      },
+      {
+        "q": "Q1 2033",
+        "ch": "SS",
+        "ev": "law",
+        "t": "Signed into law by the Governor."
+      }
+    ],
+    "rolls": [
+      {
+        "q": "Q1 2032",
+        "ch": "SH",
+        "kind": "passage",
+        "y": 67,
+        "n": 9,
+        "p": 0,
+        "nv": 4,
+        "t": "D 62\u20130, R 5\u20139"
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "kind": "passage",
+        "y": 35,
+        "n": 3,
+        "p": 0,
+        "nv": 2,
+        "t": "D 33\u20130, R 2\u20133"
+      }
+    ],
+    "reason": "Became law."
+  },
+  {
+    "path": "CA-12-M2/report.json",
+    "status": "legislative-slice-reached",
+    "scenario": {
+      "state": "CA",
+      "seed": 12,
+      "mode": 2
+    },
+    "partyRole": "majority",
+    "office": 15,
+    "bill": {
+      "id": 99,
+      "title": "Learning Fund Act",
+      "status": "committee",
+      "ch": "SH"
+    },
+    "history": [
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "intro",
+        "t": "Introduced in the State House by Jordan Ellis (D); read the first time (by title) and referred to the Education Committee."
+      },
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Carmen Osei (D) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "amend",
+        "t": "Negotiated with Calvin Dietrich: amendment: \u201cRaise sales tax by 0.3 pts\u201d is struck from the bill."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Chair Carmen Osei set a hearing for next quarter (Q2 2031). You can choose the witnesses."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Calvin Dietrich (D) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q2 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Hearing before the Education Committee (Chair Carmen Osei). Witnesses: Teachers\u2019 Union (for); Yasmin Moreno, high-school teacher from Stonedale (for). Objections: Tomas Dietrich \u2014 \u201cI agree with the goal, but not with the size of it.\u201d Kofi Dietrich \u2014 \u201cI would want it narrower before I put my name to it.\u201d After testimony 26 of 27 members lean Yea."
+      },
+      {
+        "q": "Q3 2031",
+        "ch": "SH",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 26\u20131 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SH",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 71 Yea, 9 Nay (5 undecided; 41 needed)."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SH",
+        "ev": "passage",
+        "t": "Passed the State House on third reading: Yeas 67, Nays 9 (4 Not Voting) (D 62\u20130, R 5\u20139)."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "Sent to the State Senate."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "carry",
+        "t": "Sen. Noor Dunn agreed to carry the bill in the State Senate (Education Committee)."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "hearing",
+        "t": "Hearing waived: the State House already passed it."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 12\u20132 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 35 Yea, 5 Nay (2 undecided; 21 needed)."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "whip",
+        "t": "Sen. Noor Dunn worked the floor and won Sen. Priya Banks\u2019s commitment for the vote."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "whip",
+        "t": "Sen. Noor Dunn worked the floor and won Sen. Riley Mahoney\u2019s commitment for the vote."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "passage",
+        "t": "Passed the State Senate on third reading: Yeas 35, Nays 3 (2 Not Voting) (D 33\u20130, R 2\u20133). Brought up over the leadership\u2019s objection."
+      },
+      {
+        "q": "Q1 2033",
+        "ch": "SS",
+        "ev": "law",
+        "t": "Signed into law by the Governor."
+      }
+    ],
+    "rolls": [
+      {
+        "q": "Q1 2032",
+        "ch": "SH",
+        "kind": "passage",
+        "y": 67,
+        "n": 9,
+        "p": 0,
+        "nv": 4,
+        "t": "D 62\u20130, R 5\u20139"
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "kind": "passage",
+        "y": 35,
+        "n": 3,
+        "p": 0,
+        "nv": 2,
+        "t": "D 33\u20130, R 2\u20133"
+      }
+    ],
+    "reason": "Became law."
+  },
+  {
+    "path": "OH-8-M0/report.json",
+    "status": "political-defeat",
+    "scenario": {
+      "state": "OH",
+      "seed": 8,
+      "mode": 0
+    },
+    "partyRole": "minority",
+    "office": 15,
+    "bill": {
+      "id": 104,
+      "title": "Community Education Act",
+      "status": "committee",
+      "ch": "SH"
+    },
+    "history": [
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "intro",
+        "t": "Introduced in the State House by Jordan Ellis (D); read the first time (by title) and referred to the Education Committee."
+      },
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Lila Dietrich (R) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Chair Taylor Kim set a hearing for next quarter (Q2 2031). You can choose the witnesses."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Kofi Foster (R) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q2 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Hearing before the Education Committee (Chair Taylor Kim). Witnesses: Teachers\u2019 Union (for); Taylor Garcia, high-school teacher from Oakburg (for). Objections: Opal Tran \u2014 \u201cI could support the idea. Not this version.\u201d Imani Barlow \u2014 \u201cMy constituents did not send me to expand government this far.\u201d Jordan Zimmer \u2014 \u201cIt goes further than I can support.\u201d Avery Ortega \u2014 \u201cI would want it narrower before I put my name to it.\u201d After testimony 23 of 33 members lean Yea."
+      },
+      {
+        "q": "Q3 2031",
+        "ch": "SH",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 23\u201310 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SH",
+        "ev": "passage",
+        "t": "Passed the State House on third reading: Yeas 56, Nays 42 (1 Not Voting) (D 41\u20131, R 15\u201341). Brought up over the leadership\u2019s objection."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "Sent to the State Senate."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SS",
+        "ev": "carry",
+        "t": "Sen. Sam Hayes agreed to carry the bill in the State Senate (Education Committee)."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SS",
+        "ev": "amend",
+        "t": "Negotiated with Silas Pruitt: amendment: \u201cAdd about $101M a year for education\u201d is cut to 50% of its size."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "hearing",
+        "t": "Hearing waived: the State House already passed it."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 10\u20131 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "whip",
+        "t": "Sen. Sam Hayes worked the floor and won Sen. Stan Thatcher\u2019s commitment for the vote."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "passage",
+        "t": "Passed the State Senate on third reading: Yeas 21, Nays 11 (1 Not Voting) (D 17\u20130, R 4\u201311). Brought up over the leadership\u2019s objection."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "The State Senate passed a different version; a conference committee is needed."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "ev": "conference",
+        "t": "Conference committee (7 conferees) agreed on a compromise averaging both versions."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SH",
+        "ev": "conference vote",
+        "t": "Conference report adopted by the State House: Yeas 55, Nays 41 (2 Present, 1 Not Voting) (D 41\u20131, R 14\u201340)."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "ev": "conference vote",
+        "t": "Conference report adopted by the State Senate: Yeas 20, Nays 11 (2 Not Voting) (D 16\u20130, R 4\u201311)."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "veto",
+        "t": "Governor Maya Ramirez (R) vetoed the bill (ideology gap 1.36)."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "dead",
+        "t": "Veto sustained: override failed (State House, Yeas 51, Nays 43; State Senate, Yeas 22, Nays 10; three-fifths of the members elected needed in each chamber)."
+      }
+    ],
+    "rolls": [
+      {
+        "q": "Q4 2031",
+        "ch": "SH",
+        "kind": "passage",
+        "y": 56,
+        "n": 42,
+        "p": 0,
+        "nv": 1,
+        "t": "D 41\u20131, R 15\u201341"
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "kind": "passage",
+        "y": 21,
+        "n": 11,
+        "p": 0,
+        "nv": 1,
+        "t": "D 17\u20130, R 4\u201311"
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SH",
+        "kind": "conference report",
+        "y": 55,
+        "n": 41,
+        "p": 2,
+        "nv": 1,
+        "t": "D 41\u20131, R 14\u201340"
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "kind": "conference report",
+        "y": 20,
+        "n": 11,
+        "p": 0,
+        "nv": 2,
+        "t": "D 16\u20130, R 4\u201311"
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SH",
+        "kind": "override",
+        "y": 51,
+        "n": 43,
+        "p": 0,
+        "nv": 5,
+        "t": "D 40\u20131, R 11\u201342"
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "kind": "override",
+        "y": 22,
+        "n": 10,
+        "p": 0,
+        "nv": 1,
+        "t": "D 18\u20130, R 4\u201310"
+      }
+    ],
+    "reason": "Veto sustained: override failed (State House, Yeas 51, Nays 43; State Senate, Yeas 22, Nays 10; three-fifths of the members elected needed in each chamber)."
+  },
+  {
+    "path": "OH-8-M1/report.json",
+    "status": "political-defeat",
+    "scenario": {
+      "state": "OH",
+      "seed": 8,
+      "mode": 1
+    },
+    "partyRole": "minority",
+    "office": 15,
+    "bill": {
+      "id": 104,
+      "title": "Community Education Act",
+      "status": "committee",
+      "ch": "SH"
+    },
+    "history": [
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "intro",
+        "t": "Introduced in the State House by Jordan Ellis (D); read the first time (by title) and referred to the Education Committee."
+      },
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Lila Dietrich (R) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Chair Taylor Kim set a hearing for next quarter (Q2 2031). You can choose the witnesses."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Kofi Foster (R) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q2 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Hearing before the Education Committee (Chair Taylor Kim). Witnesses: Teachers\u2019 Union (for); Taylor Garcia, high-school teacher from Oakburg (for). Objections: Opal Tran \u2014 \u201cI could support the idea. Not this version.\u201d Imani Barlow \u2014 \u201cMy constituents did not send me to expand government this far.\u201d Jordan Zimmer \u2014 \u201cIt goes further than I can support.\u201d Avery Ortega \u2014 \u201cI would want it narrower before I put my name to it.\u201d After testimony 23 of 33 members lean Yea."
+      },
+      {
+        "q": "Q3 2031",
+        "ch": "SH",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 23\u201310 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SH",
+        "ev": "passage",
+        "t": "Passed the State House on third reading: Yeas 56, Nays 42 (1 Not Voting) (D 41\u20131, R 15\u201341). Brought up over the leadership\u2019s objection."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "Sent to the State Senate."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SS",
+        "ev": "carry",
+        "t": "Sen. Sam Hayes agreed to carry the bill in the State Senate (Education Committee)."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SS",
+        "ev": "amend",
+        "t": "Negotiated with Silas Pruitt: amendment: \u201cAdd about $101M a year for education\u201d is cut to 50% of its size."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "hearing",
+        "t": "Hearing waived: the State House already passed it."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 10\u20131 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "whip",
+        "t": "Sen. Sam Hayes worked the floor and won Sen. Stan Thatcher\u2019s commitment for the vote."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "passage",
+        "t": "Passed the State Senate on third reading: Yeas 21, Nays 11 (1 Not Voting) (D 17\u20130, R 4\u201311). Brought up over the leadership\u2019s objection."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "The State Senate passed a different version; a conference committee is needed."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "ev": "conference",
+        "t": "Conference committee (7 conferees) agreed on a compromise averaging both versions."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SH",
+        "ev": "conference vote",
+        "t": "Conference report adopted by the State House: Yeas 55, Nays 41 (2 Present, 1 Not Voting) (D 41\u20131, R 14\u201340)."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "ev": "conference vote",
+        "t": "Conference report adopted by the State Senate: Yeas 20, Nays 11 (2 Not Voting) (D 16\u20130, R 4\u201311)."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "veto",
+        "t": "Governor Maya Ramirez (R) vetoed the bill (ideology gap 1.36)."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "dead",
+        "t": "Veto sustained: override failed (State House, Yeas 51, Nays 43; State Senate, Yeas 22, Nays 10; three-fifths of the members elected needed in each chamber)."
+      }
+    ],
+    "rolls": [
+      {
+        "q": "Q4 2031",
+        "ch": "SH",
+        "kind": "passage",
+        "y": 56,
+        "n": 42,
+        "p": 0,
+        "nv": 1,
+        "t": "D 41\u20131, R 15\u201341"
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "kind": "passage",
+        "y": 21,
+        "n": 11,
+        "p": 0,
+        "nv": 1,
+        "t": "D 17\u20130, R 4\u201311"
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SH",
+        "kind": "conference report",
+        "y": 55,
+        "n": 41,
+        "p": 2,
+        "nv": 1,
+        "t": "D 41\u20131, R 14\u201340"
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "kind": "conference report",
+        "y": 20,
+        "n": 11,
+        "p": 0,
+        "nv": 2,
+        "t": "D 16\u20130, R 4\u201311"
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SH",
+        "kind": "override",
+        "y": 51,
+        "n": 43,
+        "p": 0,
+        "nv": 5,
+        "t": "D 40\u20131, R 11\u201342"
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "kind": "override",
+        "y": 22,
+        "n": 10,
+        "p": 0,
+        "nv": 1,
+        "t": "D 18\u20130, R 4\u201310"
+      }
+    ],
+    "reason": "Veto sustained: override failed (State House, Yeas 51, Nays 43; State Senate, Yeas 22, Nays 10; three-fifths of the members elected needed in each chamber)."
+  },
+  {
+    "path": "OH-8-M2/report.json",
+    "status": "political-defeat",
+    "scenario": {
+      "state": "OH",
+      "seed": 8,
+      "mode": 2
+    },
+    "partyRole": "minority",
+    "office": 15,
+    "bill": {
+      "id": 104,
+      "title": "Community Education Act",
+      "status": "committee",
+      "ch": "SH"
+    },
+    "history": [
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "intro",
+        "t": "Introduced in the State House by Jordan Ellis (D); read the first time (by title) and referred to the Education Committee."
+      },
+      {
+        "q": "Q4 2030",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Lila Dietrich (R) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Chair Taylor Kim set a hearing for next quarter (Q2 2031). You can choose the witnesses."
+      },
+      {
+        "q": "Q1 2031",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Kofi Foster (R) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q2 2031",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Hearing before the Education Committee (Chair Taylor Kim). Witnesses: Teachers\u2019 Union (for); Taylor Garcia, high-school teacher from Oakburg (for). Objections: Opal Tran \u2014 \u201cI could support the idea. Not this version.\u201d Imani Barlow \u2014 \u201cMy constituents did not send me to expand government this far.\u201d Jordan Zimmer \u2014 \u201cIt goes further than I can support.\u201d Avery Ortega \u2014 \u201cI would want it narrower before I put my name to it.\u201d After testimony 23 of 33 members lean Yea."
+      },
+      {
+        "q": "Q3 2031",
+        "ch": "SH",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 23\u201310 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SH",
+        "ev": "passage",
+        "t": "Passed the State House on third reading: Yeas 56, Nays 42 (1 Not Voting) (D 41\u20131, R 15\u201341). Brought up over the leadership\u2019s objection."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "Sent to the State Senate."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SS",
+        "ev": "carry",
+        "t": "Sen. Sam Hayes agreed to carry the bill in the State Senate (Education Committee)."
+      },
+      {
+        "q": "Q4 2031",
+        "ch": "SS",
+        "ev": "amend",
+        "t": "Negotiated with Silas Pruitt: amendment: \u201cAdd about $101M a year for education\u201d is cut to 50% of its size."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "hearing",
+        "t": "Hearing waived: the State House already passed it."
+      },
+      {
+        "q": "Q1 2032",
+        "ch": "SS",
+        "ev": "markup",
+        "t": "Markup: Education Committee voted 10\u20131 to report the bill to the floor; second reading, and the bill is placed on the calendar."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "whip",
+        "t": "Sen. Sam Hayes worked the floor and won Sen. Stan Thatcher\u2019s commitment for the vote."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "passage",
+        "t": "Passed the State Senate on third reading: Yeas 21, Nays 11 (1 Not Voting) (D 17\u20130, R 4\u201311). Brought up over the leadership\u2019s objection."
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "The State Senate passed a different version; a conference committee is needed."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "ev": "conference",
+        "t": "Conference committee (7 conferees) agreed on a compromise averaging both versions."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SH",
+        "ev": "conference vote",
+        "t": "Conference report adopted by the State House: Yeas 55, Nays 41 (2 Present, 1 Not Voting) (D 41\u20131, R 14\u201340)."
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "ev": "conference vote",
+        "t": "Conference report adopted by the State Senate: Yeas 20, Nays 11 (2 Not Voting) (D 16\u20130, R 4\u201311)."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "veto",
+        "t": "Governor Maya Ramirez (R) vetoed the bill (ideology gap 1.36)."
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "ev": "dead",
+        "t": "Veto sustained: override failed (State House, Yeas 51, Nays 43; State Senate, Yeas 22, Nays 10; three-fifths of the members elected needed in each chamber)."
+      }
+    ],
+    "rolls": [
+      {
+        "q": "Q4 2031",
+        "ch": "SH",
+        "kind": "passage",
+        "y": 56,
+        "n": 42,
+        "p": 0,
+        "nv": 1,
+        "t": "D 41\u20131, R 15\u201341"
+      },
+      {
+        "q": "Q2 2032",
+        "ch": "SS",
+        "kind": "passage",
+        "y": 21,
+        "n": 11,
+        "p": 0,
+        "nv": 1,
+        "t": "D 17\u20130, R 4\u201311"
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SH",
+        "kind": "conference report",
+        "y": 55,
+        "n": 41,
+        "p": 2,
+        "nv": 1,
+        "t": "D 41\u20131, R 14\u201340"
+      },
+      {
+        "q": "Q3 2032",
+        "ch": "SS",
+        "kind": "conference report",
+        "y": 20,
+        "n": 11,
+        "p": 0,
+        "nv": 2,
+        "t": "D 16\u20130, R 4\u201311"
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SH",
+        "kind": "override",
+        "y": 51,
+        "n": 43,
+        "p": 0,
+        "nv": 5,
+        "t": "D 40\u20131, R 11\u201342"
+      },
+      {
+        "q": "Q4 2032",
+        "ch": "SS",
+        "kind": "override",
+        "y": 22,
+        "n": 10,
+        "p": 0,
+        "nv": 1,
+        "t": "D 18\u20130, R 4\u201310"
+      }
+    ],
+    "reason": "Veto sustained: override failed (State House, Yeas 51, Nays 43; State Senate, Yeas 22, Nays 10; three-fifths of the members elected needed in each chamber)."
+  }
+]

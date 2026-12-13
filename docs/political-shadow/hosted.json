@@ -1,0 +1,632 @@
+[
+  {
+    "pr": 204,
+    "title": "[Desktop] Consolidated candidate: Legislature closure + Executive L2 + district and nominee save integrity",
+    "head": "7bcdea6c06f2eafc04cd1d395e71b2c377547e8b",
+    "run": 49021583683,
+    "job": 150784247263,
+    "conclusion": "success",
+    "v": {
+      "revision": "f65bdb581a549a71dcd04d54f467f51966bbe0e4",
+      "browser": "160.0.8195.19",
+      "accepted": true,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 70538,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 71761,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 69415,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 67071,
+          "agreements": 1
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 71025,
+          "agreements": 1
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 70186,
+          "agreements": 1
+        }
+      ]
+    }
+  },
+  {
+    "pr": 206,
+    "title": "[Desktop] Courts and Justice successor: real state courts, selection, FBI/BJS baselines (draft)",
+    "head": "8374b033f94a0f30090fe6ebba296facc02d3238",
+    "run": 49081194040,
+    "job": 150976387604,
+    "conclusion": "failure",
+    "v": {
+      "revision": "cb1d76bf5b77c21d743e247435bd5dd9cd9c5570",
+      "browser": "160.0.8195.19",
+      "accepted": false,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 61506,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 62207,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 66840,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "political-defeat",
+          "ms": 66370,
+          "agreements": 3
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "political-defeat",
+          "ms": 70245,
+          "agreements": 3
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "political-defeat",
+          "ms": 69064,
+          "agreements": 3
+        }
+      ]
+    }
+  },
+  {
+    "pr": 208,
+    "title": "[Diagnostic] Diagnostic control: #204 + #201 + #202 only (draft)",
+    "head": "83dbc2a37633c845b381644066197c0c3fd43d6f",
+    "run": 49073946638,
+    "job": 150953585788,
+    "conclusion": "failure",
+    "v": {
+      "revision": "8a5969a5ec9e2711aee8926b25833ae85c2191ff",
+      "browser": "160.0.8195.19",
+      "accepted": false,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 60474,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 61954,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 60576,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "political-defeat",
+          "ms": 71448,
+          "agreements": 0
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "political-defeat",
+          "ms": 79089,
+          "agreements": 0
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "political-defeat",
+          "ms": 79347,
+          "agreements": 0
+        }
+      ]
+    }
+  },
+  {
+    "pr": 209,
+    "title": "[Diagnostic] Diagnostic: court selection only (draft)",
+    "head": "4326c24736638ad2dc19c2550073eb62edd992f0",
+    "run": 49073948697,
+    "job": 150953591800,
+    "conclusion": "failure",
+    "v": {
+      "revision": "001ad11dbe749e6de605ff2a437d15ea97c6177a",
+      "browser": "160.0.8195.19",
+      "accepted": false,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 71013,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 72304,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 70913,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "political-defeat",
+          "ms": 72178,
+          "agreements": 3
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "political-defeat",
+          "ms": 75262,
+          "agreements": 3
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "political-defeat",
+          "ms": 75680,
+          "agreements": 3
+        }
+      ]
+    }
+  },
+  {
+    "pr": 210,
+    "title": "[Diagnostic] Diagnostic: justice baselines only (draft)",
+    "head": "d40057d21acd6676920ed7285c4405231ed60808",
+    "run": 49073951825,
+    "job": 150953600949,
+    "conclusion": "failure",
+    "v": {
+      "revision": "d79cd1f9541cd25b92795bfcfb92a3fc8af1c6e2",
+      "browser": "160.0.8195.19",
+      "accepted": false,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 54090,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 55106,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 53848,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "political-defeat",
+          "ms": 61772,
+          "agreements": 0
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "political-defeat",
+          "ms": 66174,
+          "agreements": 0
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "political-defeat",
+          "ms": 66745,
+          "agreements": 0
+        }
+      ]
+    }
+  },
+  {
+    "pr": 211,
+    "title": "[Diagnostic] #204 + #201 only (draft)",
+    "head": "06d4aebe4297f63def574377119e82e54138ad56",
+    "run": 49074394847,
+    "job": 150954970447,
+    "conclusion": "success",
+    "v": {
+      "revision": "56e9b9f5691bb036e72a2734b1f384fc7a3b05e7",
+      "browser": "160.0.8195.19",
+      "accepted": true,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 60949,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 61560,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 61352,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 59946,
+          "agreements": 1
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 62325,
+          "agreements": 1
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 61353,
+          "agreements": 1
+        }
+      ]
+    }
+  },
+  {
+    "pr": 212,
+    "title": "[Diagnostic] #204 + #202 only (draft)",
+    "head": "98fbb60f07fe0a3a99b00ed114784d0140929076",
+    "run": 49074399215,
+    "job": 150954982732,
+    "conclusion": "failure",
+    "v": {
+      "revision": "3b7117cdaec377ac58ca1774afaf75cf093e7a24",
+      "browser": "160.0.8195.19",
+      "accepted": false,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 66839,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 67918,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 67935,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "political-defeat",
+          "ms": 78583,
+          "agreements": 0
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "political-defeat",
+          "ms": 84798,
+          "agreements": 0
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "political-defeat",
+          "ms": 86035,
+          "agreements": 0
+        }
+      ]
+    }
+  },
+  {
+    "pr": 213,
+    "title": "[Diagnostic] #201 + court selection (no #202) (draft)",
+    "head": "28bba56f8a9ec6fdc73e68987e72e89b65ecb5b5",
+    "run": 49075245933,
+    "job": 150957654430,
+    "conclusion": "failure",
+    "v": {
+      "revision": "e33b876de40f7fb952e6d9c39de2db928cab3855",
+      "browser": "160.0.8195.19",
+      "accepted": false,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 74242,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 74137,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 62718,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "political-defeat",
+          "ms": 72479,
+          "agreements": 0
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "political-defeat",
+          "ms": 80281,
+          "agreements": 0
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "political-defeat",
+          "ms": 82045,
+          "agreements": 0
+        }
+      ]
+    }
+  },
+  {
+    "pr": 214,
+    "title": "[Diagnostic] #201 + justice baselines (no #202) (draft)",
+    "head": "ad4809af611b1f3d30e84171e1d29322c837b0f5",
+    "run": 49075248407,
+    "job": 150957661974,
+    "conclusion": "success",
+    "v": {
+      "revision": "332cbd9c54bef8bfa3306a4e91026bf0eb810b9a",
+      "browser": "160.0.8195.19",
+      "accepted": true,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 54718,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 56142,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 54470,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 52637,
+          "agreements": 1
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 53313,
+          "agreements": 1
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 54197,
+          "agreements": 1
+        }
+      ]
+    }
+  },
+  {
+    "pr": 215,
+    "title": "[Desktop] Criminal-justice FBI/BJS state baselines (draft)",
+    "head": "c73cde1e2a3ac2284d4fab1498f1b845867e702c",
+    "run": 49081052929,
+    "job": 150975933631,
+    "conclusion": "success",
+    "v": {
+      "revision": "38762456f0ce98e8c7383bcda4fe4bb444810235",
+      "browser": "160.0.8195.19",
+      "accepted": true,
+      "cases": [
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 69323,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 70707,
+          "agreements": 4
+        },
+        {
+          "state": "CA",
+          "seed": 12,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 69636,
+          "agreements": 4
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 0,
+          "status": "legislative-slice-reached",
+          "ms": 67721,
+          "agreements": 1
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 1,
+          "status": "legislative-slice-reached",
+          "ms": 69890,
+          "agreements": 1
+        },
+        {
+          "state": "OH",
+          "seed": 8,
+          "mode": 2,
+          "status": "legislative-slice-reached",
+          "ms": 69895,
+          "agreements": 1
+        }
+      ]
+    }
+  }
+]
