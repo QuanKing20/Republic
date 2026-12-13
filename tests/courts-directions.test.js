@@ -154,7 +154,7 @@ test("the studio carries only the directions that cleared the budget", () => {
   const page = fs.readFileSync(path.join(GALLERY, "index.html"), "utf8");
   for (const v of r.variants) assert.ok(!page.includes(v), "the studio page names " + v);
   // the labelled sheet names every direction it shows, and the held-back ones with their reason
-  const sheet = fs.readFileSync(path.join(GALLERY, g.compare), "utf8");
+  const sheet = fs.readFileSync(path.join(ROOT, g.compare), "utf8");
   for (const v of shown) assert.ok(sheet.includes(v), "the contact sheet omits " + v);
   for (const v of c.summary.rejected.map(x => x.variant)) assert.ok(sheet.includes(v), "the sheet hides " + v + " without saying so");
 });

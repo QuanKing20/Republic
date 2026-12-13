@@ -171,13 +171,25 @@ function analyse(buf) {
  */
 function compare(a, b, margin = 0.35) {
   const d = a.score - b.score;
-  const occluded = (x, y) => x.structure.glyphGap >= 0.22 && y.structure.glyphGap >= 0 &&
-    x.structure.glyphGap >= 2 * Math.max(0.06, y.structure.glyphGap) && y.workingArea.textBlocks >= 6;
+  // The veto is about a picture pasted over a docket, and a squeeze also leaves a long text-free run. A pair whose
+  // aspect differs is a geometry change, which the likeness channel already names; the veto stays out of it.
+  const aspect = x => x.size[0] / x.size[1];
+  const sameShape = Math.abs(aspect(a) - aspect(b)) / aspect(a) < 0.01;
+  // A covered docket needs a picture in it: the accused side must carry a real photograph run, not just a long gap.
+  // A squeeze leaves a gap and no picture, and the veto must not read that as a covered docket.
+  const occluded = (x, y) => sameShape && x.structure.glyphGap >= 0.22 && y.structure.glyphGap >= 0 &&
+    x.structure.glyphGap >= 2 * Math.max(0.06, y.structure.glyphGap) && y.workingArea.textBlocks >= 6 &&
+    x.workingArea.photoMass >= 0.02;
   const aOccluded = occluded(a, b), bOccluded = occluded(b, a);
-  if (aOccluded !== bOccluded)
-    return { a: a.score, b: b.score, delta: round(d), winner: aOccluded ? "b" : "a", margin, rule: "docketOccluded",
+  const scoreWinner = Math.abs(d) < margin ? null : d > 0 ? "a" : "b";
+  // The rule overrides a score that prefers the covered side, and nothing else. A squeeze also leaves a long text-free
+  // run, and there the score already prefers the clean side: overriding it would turn a correct call into a wrong one.
+  const occludedSide = aOccluded !== bOccluded ? (aOccluded ? "a" : "b") : null;
+  const cleanSide = occludedSide === "a" ? "b" : "a";
+  if (occludedSide && scoreWinner !== cleanSide)
+    return { a: a.score, b: b.score, delta: round(d), winner: occludedSide === "a" ? "b" : "a", margin, rule: "docketOccluded",
       detail: { glyphGap: [a.structure.glyphGap, b.structure.glyphGap], photoMass: [a.workingArea.photoMass, b.workingArea.photoMass] } };
-  return { a: a.score, b: b.score, delta: round(d), winner: Math.abs(d) < margin ? null : d > 0 ? "a" : "b", margin };
+  return { a: a.score, b: b.score, delta: round(d), winner: scoreWinner, margin };
 }
 
 module.exports = { analyse, compare, B, DOCKET_LINE };

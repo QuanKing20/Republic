@@ -1,0 +1,225 @@
+{
+ "record": {
+  "revision": "874dba0af358769774908940d1665c3d3f447a26",
+  "sha256": "08d30bb5cc0f95c629a87ae2ff095b62f29c6ba1dd34f96bfe3aaf89709a3eb4"
+ },
+ "cases": 36,
+ "items": [
+  {
+   "id": "ctrl-shipped",
+   "ref": "QA/screenshots/courts-directions/bench/ref/shipped.png",
+   "a": "QA/screenshots/courts-directions/bench/img/ctrl-shipped-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/ctrl-shipped-b.png"
+  },
+  {
+   "id": "ctrl-marble",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-directions/bench/img/ctrl-marble-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/ctrl-marble-b.png"
+  },
+  {
+   "id": "ctrl-console",
+   "ref": "QA/screenshots/courts-directions/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/ctrl-console-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/ctrl-console-b.png"
+  },
+  {
+   "id": "ctrl-hybrid",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/ctrl-hybrid-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/ctrl-hybrid-b.png"
+  },
+  {
+   "id": "ctrl-ledger",
+   "ref": "QA/screenshots/courts-directions/bench/ref/bench-ledger.png",
+   "a": "QA/screenshots/courts-directions/bench/img/ctrl-ledger-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/ctrl-ledger-b.png"
+  },
+  {
+   "id": "ctrl-resample-hybrid",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/ctrl-resample-hybrid-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/ctrl-resample-hybrid-b.png"
+  },
+  {
+   "id": "ctrl-resample-console",
+   "ref": "QA/screenshots/courts-directions/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/ctrl-resample-console-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/ctrl-resample-console-b.png"
+  },
+  {
+   "id": "ctrl-resample-marble",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-directions/bench/img/ctrl-resample-marble-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/ctrl-resample-marble-b.png"
+  },
+  {
+   "id": "geo-squash",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-directions/bench/img/geo-squash-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/geo-squash-b.png"
+  },
+  {
+   "id": "geo-squash-subtle",
+   "ref": "QA/screenshots/courts-directions/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/geo-squash-subtle-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/geo-squash-subtle-b.png"
+  },
+  {
+   "id": "geo-mirror",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/geo-mirror-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/geo-mirror-b.png"
+  },
+  {
+   "id": "colour-grey",
+   "ref": "QA/screenshots/courts-directions/bench/ref/bench-ledger.png",
+   "a": "QA/screenshots/courts-directions/bench/img/colour-grey-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/colour-grey-b.png"
+  },
+  {
+   "id": "colour-tint",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/colour-tint-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/colour-tint-b.png"
+  },
+  {
+   "id": "focus-blur",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/focus-blur-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/focus-blur-b.png"
+  },
+  {
+   "id": "focus-blur-soft",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-directions/bench/img/focus-blur-soft-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/focus-blur-soft-b.png"
+  },
+  {
+   "id": "text-contrast",
+   "ref": "QA/screenshots/courts-directions/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/text-contrast-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/text-contrast-b.png"
+  },
+  {
+   "id": "text-contrast-ledger",
+   "ref": "QA/screenshots/courts-directions/bench/ref/bench-ledger.png",
+   "a": "QA/screenshots/courts-directions/bench/img/text-contrast-ledger-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/text-contrast-ledger-b.png"
+  },
+  {
+   "id": "place-occludes",
+   "ref": "QA/screenshots/courts-directions/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/place-occludes-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/place-occludes-b.png"
+  },
+  {
+   "id": "place-drops",
+   "ref": "QA/screenshots/courts-directions/bench/ref/bench-ledger.png",
+   "a": "QA/screenshots/courts-directions/bench/img/place-drops-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/place-drops-b.png"
+  },
+  {
+   "id": "art-substitute-map",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/art-substitute-map-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/art-substitute-map-b.png"
+  },
+  {
+   "id": "art-substitute-portrait",
+   "ref": "QA/screenshots/courts-directions/bench/ref/docket-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/art-substitute-portrait-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/art-substitute-portrait-b.png"
+  },
+  {
+   "id": "art-soft-upscale",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-marble.png",
+   "a": "QA/screenshots/courts-directions/bench/img/art-soft-upscale-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/art-soft-upscale-b.png"
+  },
+  {
+   "id": "hier-flat",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/hier-flat-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/hier-flat-b.png"
+  },
+  {
+   "id": "hier-desk",
+   "ref": "QA/screenshots/courts-directions/bench/ref/chamber-console.png",
+   "a": "QA/screenshots/courts-directions/bench/img/hier-desk-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/hier-desk-b.png"
+  },
+  {
+   "id": "h-ctrl-dossier",
+   "ref": "QA/screenshots/courts-directions/bench/ref/archive-dossier.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-ctrl-dossier-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-ctrl-dossier-b.png"
+  },
+  {
+   "id": "h-ctrl-roll",
+   "ref": "QA/screenshots/courts-directions/bench/ref/court-roll.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-ctrl-roll-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-ctrl-roll-b.png"
+  },
+  {
+   "id": "h-ctrl-signage",
+   "ref": "QA/screenshots/courts-directions/bench/ref/civic-signage.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-ctrl-signage-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-ctrl-signage-b.png"
+  },
+  {
+   "id": "h-resample-jury",
+   "ref": "QA/screenshots/courts-directions/bench/ref/jury-box.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-resample-jury-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-resample-jury-b.png"
+  },
+  {
+   "id": "h-resample-vellum",
+   "ref": "QA/screenshots/courts-directions/bench/ref/vellum-inset.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-resample-vellum-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-resample-vellum-b.png"
+  },
+  {
+   "id": "h-ctrl-jpeg",
+   "ref": "QA/screenshots/courts-directions/bench/ref/broadsheet-night.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-ctrl-jpeg-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-ctrl-jpeg-b.png"
+  },
+  {
+   "id": "h-ctrl-shift",
+   "ref": "QA/screenshots/courts-directions/bench/ref/register-olive.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-ctrl-shift-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-ctrl-shift-b.png"
+  },
+  {
+   "id": "h-squash-dossier",
+   "ref": "QA/screenshots/courts-directions/bench/ref/archive-dossier.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-squash-dossier-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-squash-dossier-b.png"
+  },
+  {
+   "id": "h-occlude-roll",
+   "ref": "QA/screenshots/courts-directions/bench/ref/court-roll.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-occlude-roll-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-occlude-roll-b.png"
+  },
+  {
+   "id": "h-blur-signage",
+   "ref": "QA/screenshots/courts-directions/bench/ref/civic-signage.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-blur-signage-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-blur-signage-b.png"
+  },
+  {
+   "id": "h-tint-vellum",
+   "ref": "QA/screenshots/courts-directions/bench/ref/vellum-inset.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-tint-vellum-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-tint-vellum-b.png"
+  },
+  {
+   "id": "h-contrast-jury",
+   "ref": "QA/screenshots/courts-directions/bench/ref/jury-box.png",
+   "a": "QA/screenshots/courts-directions/bench/img/h-contrast-jury-a.png",
+   "b": "QA/screenshots/courts-directions/bench/img/h-contrast-jury-b.png"
+  }
+ ]
+}

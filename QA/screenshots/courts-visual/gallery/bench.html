@@ -26,7 +26,7 @@ a{color:#a9c8e0}
 <header><h1>Reliability bench — cases with a known answer</h1>
 <p>24 cases built from the same record (7d4138c2). qwen3-vl:4b-instruct and qwen3-vl:8b-instruct answered the old instrument and the new one. Nothing here is a preference: each case has a truth by construction.</p></header>
 <main>
-<div class="note">A <b>control</b> puts the same screen on both sides — the same bytes twice, or the same screen at two widths — so the answer is a tie and any named winner is a false positive. A <b>defect</b> damages one side in one named way, so the answer is the approved capture, and an instrument that cannot see the damage is not measuring. The three measurements never see a model: <b>perceptual</b> compares each side with the approved capture (SSIM, difference hash, colour histogram); <b>regions</b> reads text contrast, the share of the working area that is a photograph, and how flat the frame is; <b>semantic</b> asks whether the approved painting is still there. Each is scored alone. On these 24 cases perceptual decided 12 and was right 12, regions 8 and 7, semantic 4 and 4. Agreement between instruments is a diagnostic, never a confirmation. <a href="compare.html">Back to the directions</a> · <a href="index.html">the blinded studio</a>.</div>
+<div class="note">A <b>control</b> puts the same screen on both sides — the same bytes twice, or the same screen at two widths — so the answer is a tie and any named winner is a false positive. A <b>defect</b> damages one side in one named way, so the answer is the approved capture, and an instrument that cannot see the damage is not measuring. The three measurements never see a model: <b>perceptual</b> compares each side with the approved capture (SSIM, difference hash, colour histogram); <b>regions</b> reads text contrast, the share of the working area that is a photograph, and how flat the frame is; <b>semantic</b> asks whether the approved painting is still there. Each is scored alone. On these 24 cases perceptual decided 16 and was right 16, regions 9 and 9, semantic 4 and 4. Agreement between instruments is a diagnostic, never a confirmation. <a href="compare.html">Back to the directions</a> · <a href="index.html">the blinded studio</a>.</div>
 <section class="case">
 <h2>ctrl-shipped <span class="tag">control · identical</span></h2>
 <p class="why">the shipped screen against itself</p>
@@ -37,7 +37,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
 <tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -1.9272 · B -1.9272 · text contrast median 5.3982 / 5.3982</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -2.4669 · B -2.4669 · text contrast median 5.3982 / 5.3982</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
@@ -54,7 +54,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
 <tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -1.2435 · B -1.2435 · text contrast median 8.4329 / 8.4329</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.918 · B -1.918 · text contrast median 8.4329 / 8.4329</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
@@ -71,7 +71,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
 <tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -1.9741 · B -1.9741 · text contrast median 4.2094 / 4.2094</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.9978 · B -1.9978 · text contrast median 4.2094 / 4.2094</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
@@ -88,7 +88,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
 <tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -0.9119 · B -0.9119 · text contrast median 8.4329 / 8.4329</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.1748 · B -1.1748 · text contrast median 8.4329 / 8.4329</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
@@ -105,7 +105,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
 <tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -2.0582 · B -2.0582 · text contrast median 3.0616 / 3.0616</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -2.0641 · B -2.0641 · text contrast median 3.0616 / 3.0616</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
@@ -122,7 +122,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
 <tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 0.9966</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -0.9119 · B -3.9028 · text contrast median 8.4329 / 4.1351</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.1748 · B -4.2057 · text contrast median 8.4329 / 4.1351</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
@@ -139,7 +139,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
 <tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 0.9969</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -1.9741 · B -4.0583 · text contrast median 4.2094 / 3.3616</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.9978 · B -4.0842 · text contrast median 4.2094 / 3.3616</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
@@ -156,7 +156,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>tie — the two sides are the same screen</td><td></td></tr>
 <tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 0.9975</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -1.2435 · B -4.1207 · text contrast median 8.4329 / 4.8568</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.918 · B -4.5028 · text contrast median 8.4329 / 4.8568</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
@@ -173,7 +173,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.4292</td></tr>
-<tr><td>regions</td><td>A</td><td>score A -1.2435 · B -1.7528 · text contrast median 8.4329 / 8.3824</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.918 · B -2.4207 · text contrast median 8.4329 / 8.3824</td></tr>
 <tr><td>semantic</td><td>A</td><td>the approved painting present on A true · B false</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -190,7 +190,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.5112</td></tr>
-<tr><td>regions</td><td>A</td><td>score A -1.9741 · B -2.4031 · text contrast median 4.2094 / 3.9942</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.9978 · B -2.5224 · text contrast median 4.2094 / 3.9942</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -207,7 +207,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8538</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -0.9119 · B -0.9119 · text contrast median 8.4329 / 8.4329</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.1748 · B -1.1748 · text contrast median 8.4329 / 8.4329</td></tr>
 <tr><td>semantic</td><td>A</td><td>the approved painting present on A true · B false</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -223,12 +223,12 @@ a{color:#a9c8e0}
 </div>
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
-<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -2.0582 · B -1.9627 · text contrast median 3.0616 / 3.1378</td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 1</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -2.0641 · B -1.9627 · text contrast median 3.0616 / 3.1378</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
-<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
-<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
 </tbody></table>
 </section>
 <section class="case">
@@ -240,12 +240,12 @@ a{color:#a9c8e0}
 </div>
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
-<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 0.9959</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -0.9119 · B -1.1828 · text contrast median 8.4329 / 5.9258</td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.9959</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.1748 · B -1.2658 · text contrast median 8.4329 / 5.9258</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>B</td><td>the rule version 1 used</td></tr>
-<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
-<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
 </tbody></table>
 </section>
 <section class="case">
@@ -258,7 +258,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.9213</td></tr>
-<tr><td>regions</td><td>A</td><td>score A -0.9119 · B -7.391 · text contrast median 8.4329 / null</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.1748 · B -8.623 · text contrast median 8.4329 / null</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>A</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -274,12 +274,12 @@ a{color:#a9c8e0}
 </div>
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
-<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 0.9816</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -1.2435 · B -5.5543 · text contrast median 8.4329 / 4.9981</td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.9816</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.918 · B -6.1999 · text contrast median 8.4329 / 4.9981</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
-<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
-<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
 </tbody></table>
 </section>
 <section class="case">
@@ -292,7 +292,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8321</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -1.9741 · B -1.9346 · text contrast median 4.2094 / 6.2819</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.9978 · B -1.9583 · text contrast median 4.2094 / 6.2819</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -309,7 +309,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8812</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -2.0582 · B -2.2134 · text contrast median 3.0616 / 3.3736</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -2.0641 · B -2.2764 · text contrast median 3.0616 / 3.3736</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -326,11 +326,11 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.7951</td></tr>
-<tr><td>regions</td><td>B</td><td>score A -1.9741 · B -1.4537 · text contrast median 4.2094 / 7.0085</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.9978 · B -1.7632 · text contrast median 4.2094 / 7.0085</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
-<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
-<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
 </tbody></table>
 </section>
 <section class="case">
@@ -343,7 +343,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8006</td></tr>
-<tr><td>regions</td><td>A</td><td>score A -2.0582 · B -3.97 · text contrast median 3.0616 / 3.0335</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -2.0641 · B -3.976 · text contrast median 3.0616 / 3.0335</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -360,7 +360,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8025</td></tr>
-<tr><td>regions</td><td>A</td><td>score A -0.9119 · B -1.4679 · text contrast median 8.4329 / 5.6561</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.1748 · B -1.7308 · text contrast median 8.4329 / 5.6561</td></tr>
 <tr><td>semantic</td><td>A</td><td>the approved painting present on A true · B false</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -377,7 +377,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.8206</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -1.9741 · B -1.9741 · text contrast median 4.2094 / 4.2094</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.9978 · B -1.9978 · text contrast median 4.2094 / 4.2094</td></tr>
 <tr><td>semantic</td><td>A</td><td>the approved painting present on A true · B false</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -393,12 +393,12 @@ a{color:#a9c8e0}
 </div>
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
-<tr><td>perceptual</td><td>no call</td><td>SSIM against the approved capture A 1 · B 0.9947</td></tr>
-<tr><td>regions</td><td>no call</td><td>score A -1.2435 · B -1.2531 · text contrast median 8.4329 / 8.4329</td></tr>
+<tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.9947</td></tr>
+<tr><td>regions</td><td>no call</td><td>score A -1.918 · B -1.9276 · text contrast median 8.4329 / 8.4329</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
-<tr><td>R2 measured majority</td><td>no call</td><td>no model consulted</td></tr>
-<tr><td>R3 measured, model veto</td><td>no call</td><td></td></tr>
+<tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
+<tr><td>R3 measured, model veto</td><td>A</td><td></td></tr>
 </tbody></table>
 </section>
 <section class="case">
@@ -411,7 +411,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.7724</td></tr>
-<tr><td>regions</td><td>A</td><td>score A -0.9119 · B -4.1611 · text contrast median 8.4329 / 2.1375</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.1748 · B -4.2197 · text contrast median 8.4329 / 2.1375</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>
@@ -428,7 +428,7 @@ a{color:#a9c8e0}
 <table><tbody>
 <tr><td>truth</td><td>A — the undamaged capture</td><td></td></tr>
 <tr><td>perceptual</td><td>A</td><td>SSIM against the approved capture A 1 · B 0.5276</td></tr>
-<tr><td>regions</td><td>A</td><td>score A -0.9119 · B -2.0008 · text contrast median 8.4329 / 7.1535</td></tr>
+<tr><td>regions</td><td>A</td><td>score A -1.1748 · B -2.5843 · text contrast median 8.4329 / 7.1535</td></tr>
 <tr><td>semantic</td><td>no call</td><td>the approved painting present on A true · B true</td></tr>
 <tr><td>R1 models agree</td><td>no call</td><td>the rule version 1 used</td></tr>
 <tr><td>R2 measured majority</td><td>A</td><td>no model consulted</td></tr>

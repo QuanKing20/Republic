@@ -1,6 +1,6 @@
 {
  "schema": "republic.courts.gallery/1",
- "at": "2026-12-13T19:25:55.921Z",
+ "at": "2026-12-13T20:48:06.113Z",
  "record": "QA/screenshots/courts-visual/courts-visual.json",
  "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
  "studio": {
@@ -16,7 +16,7 @@
  },
  "studioSha": "aa8a9aa126f9d79f80050963c3f49d476099f87f0544ff35e644afc80566e21c",
  "compare": "QA/screenshots/courts-visual/gallery/compare.html",
- "compareSha": "7f8f0d89bced1663264fd1462fb5398b66cf69da350f88c809a9472907cac0f5",
+ "compareSha": "dbb1e6f4dfb1fcbd6aab08c9bbf3cc47a064e7be62fe07cdef1d2e8a903db9e8",
  "directions": [
   {
    "variant": "shipped",
@@ -39,6 +39,7 @@
    "intent": "The clerk's terminal: a one-line masthead, a monospaced measure rail, the docket as a table, the bench as chips."
   }
  ],
+ "comfort": null,
  "scenarios": [
   "standard",
   "crowded",
@@ -253,7 +254,7 @@
  },
  "bench": {
   "schema": "republic.courts.bench/2",
-  "suite": "courts-reliability-v2",
+  "suite": "courts-reliability-v3",
   "cases": 24,
   "families": [
    "identical",
@@ -264,7 +265,11 @@
    "text",
    "placement",
    "artwork",
-   "hierarchy"
+   "hierarchy",
+   "holdout-identical",
+   "holdout-resolution",
+   "holdout-noise",
+   "holdout-defect"
   ],
   "permutations": 3,
   "models": [
@@ -272,7 +277,7 @@
    "qwen3-vl:8b-instruct"
   ],
   "page": "QA/screenshots/courts-visual/gallery/bench.html",
-  "pageSha": "3b5b5d70622daa22d0744900dfea6116e9e079f7e81786f727f2b0d318677dff",
+  "pageSha": "b9437a1880788133134e4f9552d6b8b9355fa98d48998293b630be2f4536d764",
   "rules": {
    "R1_models_agree": {
     "cases": 24,
@@ -309,92 +314,88 @@
    },
    "R2_measured": {
     "cases": 24,
-    "decided": 11,
-    "abstained": 13,
-    "abstainRate": 0.5417,
-    "correct": 11,
+    "decided": 16,
+    "abstained": 8,
+    "abstainRate": 0.3333,
+    "correct": 16,
     "wrong": 0,
     "accuracy": 1,
     "falsePositives": 0,
     "controlCount": 8,
     "fpRate": 0,
-    "misses": 5,
+    "misses": 0,
     "defectCount": 16,
     "wrongCases": [],
-    "missedCases": [
-     "colour-grey",
-     "colour-tint",
-     "focus-blur-soft",
-     "place-occludes",
-     "art-soft-upscale"
-    ]
+    "missedCases": []
    },
    "R3_measured_vetoed": {
     "cases": 24,
-    "decided": 11,
-    "abstained": 13,
-    "abstainRate": 0.5417,
-    "correct": 11,
+    "decided": 16,
+    "abstained": 8,
+    "abstainRate": 0.3333,
+    "correct": 16,
     "wrong": 0,
     "accuracy": 1,
     "falsePositives": 0,
     "controlCount": 8,
     "fpRate": 0,
-    "misses": 5,
+    "misses": 0,
     "defectCount": 16,
     "wrongCases": [],
-    "missedCases": [
-     "colour-grey",
-     "colour-tint",
-     "focus-blur-soft",
-     "place-occludes",
-     "art-soft-upscale"
-    ]
+    "missedCases": []
+   },
+   "R4_measured_dinov3": {
+    "cases": 24,
+    "decided": 16,
+    "abstained": 8,
+    "abstainRate": 0.3333,
+    "correct": 16,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 0,
+    "defectCount": 16,
+    "wrongCases": [],
+    "missedCases": []
    }
   },
   "measured": {
    "perceptual": {
     "cases": 24,
-    "decided": 12,
-    "abstained": 12,
-    "abstainRate": 0.5,
-    "correct": 12,
+    "decided": 16,
+    "abstained": 8,
+    "abstainRate": 0.3333,
+    "correct": 16,
     "wrong": 0,
     "accuracy": 1,
     "falsePositives": 0,
     "controlCount": 8,
     "fpRate": 0,
-    "misses": 4,
+    "misses": 0,
     "defectCount": 16,
     "wrongCases": [],
-    "missedCases": [
-     "colour-grey",
-     "colour-tint",
-     "focus-blur-soft",
-     "art-soft-upscale"
-    ]
+    "missedCases": []
    },
    "regions": {
     "cases": 24,
-    "decided": 8,
-    "abstained": 16,
-    "abstainRate": 0.6667,
-    "correct": 7,
-    "wrong": 1,
-    "accuracy": 0.875,
+    "decided": 9,
+    "abstained": 15,
+    "abstainRate": 0.625,
+    "correct": 9,
+    "wrong": 0,
+    "accuracy": 1,
     "falsePositives": 0,
     "controlCount": 8,
     "fpRate": 0,
-    "misses": 8,
+    "misses": 7,
     "defectCount": 16,
-    "wrongCases": [
-     "place-occludes"
-    ],
+    "wrongCases": [],
     "missedCases": [
      "geo-mirror",
      "colour-grey",
      "colour-tint",
-     "focus-blur-soft",
      "text-contrast",
      "text-contrast-ledger",
      "art-substitute-portrait",
@@ -420,6 +421,35 @@
      "colour-grey",
      "colour-tint",
      "focus-blur",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk"
+    ]
+   },
+   "dinov3": {
+    "cases": 24,
+    "decided": 4,
+    "abstained": 20,
+    "abstainRate": 0.8333,
+    "correct": 4,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 12,
+    "defectCount": 16,
+    "wrongCases": [],
+    "missedCases": [
+     "geo-squash-subtle",
+     "geo-mirror",
+     "colour-grey",
+     "colour-tint",
      "focus-blur-soft",
      "text-contrast",
      "text-contrast-ledger",
@@ -611,18 +641,18 @@
     "calls": 288,
     "meanMs": 2440
    },
-   "measuredMs": 4901
+   "measuredMs": 4508
   },
   "agreement": {
    "perceptual_vs_regions": {
-    "n": 8,
-    "agree": 7,
-    "kappa": 0
+    "n": 9,
+    "agree": 9,
+    "kappa": null
    },
    "measured_vs_models": {
-    "n": 1,
+    "n": 2,
     "agree": 1,
-    "kappa": null
+    "kappa": 0
    },
    "note": "Agreement is a diagnostic. Two instruments can be wrong together, and the bench counts that as a false positive, not as a confirmation."
   }

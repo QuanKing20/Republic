@@ -27,9 +27,11 @@ const ROOT = path.join(__dirname, "..", "..", "..");
 const arg = n => { const a = process.argv.find(x => x.startsWith("--" + n + "=")); return a ? a.slice(n.length + 3) : null; };
 const round = (v, d = 4) => (v == null || !isFinite(v) ? null : Math.round(v * 10 ** d) / 10 ** d);
 
-// The budget. It is a design constraint, not a law: 4 % of the frame may be near-white, the mean must stay under 0.42
-// (a lit room, not a white page), and 55 % must be below 0.15 so the screen reads as dark at a glance.
-const GATE = { bright95: 0.04, meanLum: 0.42, dark15: 0.45, contrast: 4.2 };
+// The budget. It is a design constraint, not a law: 4 % of the frame may be near-white and the mean must stay under
+// 0.42, which admits a medium-tone sheet and rejects a white page. The dark floor is deliberately low: a slate or olive
+// direction is a legitimate answer to glare, and a gate that demanded a black frame would reject the very directions
+// the brief asked for. It only catches a frame with no ground at all.
+const GATE = { bright95: 0.04, meanLum: 0.42, dark15: 0.15, contrast: 4.2 };
 
 function luminance(buf) {
   const { w, h, data } = decode(buf);
@@ -54,8 +56,8 @@ function luminance(buf) {
 }
 
 function main() {
-  const recordPath = path.resolve(ROOT, arg("record") || "QA/screenshots/courts-visual/courts-directions.json");
-  const outPath = path.resolve(ROOT, arg("out") || "QA/screenshots/courts-visual/comfort.json");
+  const recordPath = path.resolve(ROOT, arg("record") || "QA/screenshots/courts-directions/courts-directions.json");
+  const outPath = path.resolve(ROOT, arg("out") || path.join(path.dirname(recordPath), "comfort.json"));
   const record = JSON.parse(fs.readFileSync(recordPath, "utf8"));
   // The comfort lane reads the standard fixture at the review width: one page, one width, every direction.
   const rows = record.runs.filter(r => r.scenario === "standard" && r.width === 1440 && r.screen === "courts-federal");
@@ -65,7 +67,6 @@ function main() {
     const contrasts = (r.defects.lowContrast || []).map(x => x.ratio);
     byVariant.set(r.variant, {
       variant: r.variant, file: r.file, ...f,
-      textContrastMedian: r.features && r.features.measured ? null : null,
       worstContrast: contrasts.length ? Math.min(...contrasts) : null,
       lowContrast: contrasts.length,
       defects: Object.values(r.defects).reduce((a, b) => a + b.length, 0),
@@ -82,7 +83,7 @@ function main() {
     if (x.defects) x.reasons.push(x.defects + " layout defect(s): " + x.defectKinds.join(", "));
     if (x.bright95 > GATE.bright95) x.reasons.push("near-white " + Math.round(x.bright95 * 100) + " % > " + Math.round(GATE.bright95 * 100) + " %");
     if (x.mean > GATE.meanLum) x.reasons.push("mean luminance " + x.mean + " > " + GATE.meanLum);
-    if (x.dark15 < GATE.dark15) x.reasons.push("dark share " + Math.round(x.dark15 * 100) + " % < " + Math.round(GATE.dark15 * 100) + " %");
+    if (x.dark15 < GATE.dark15) x.reasons.push("ground share below 0.15 is " + Math.round(x.dark15 * 100) + " % < " + Math.round(GATE.dark15 * 100) + " %");
     if (x.lowContrast) x.reasons.push(x.lowContrast + " text element(s) under the contrast floor");
   }
 

@@ -124,6 +124,33 @@ function detail(grid) {
 const hueDistance = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / 2;
 
 /**
+ * The frame's white point: the mean red and green share of each pixel's colour, over a box-averaged grid.
+ *
+ * This is the channel a colour cast moves and a compression pass does not. The hue histogram was tried first and it
+ * failed its own holdout: a JPEG at quality 0.35 moved the saturation-weighted hue distribution by 0.84, more than the
+ * green cast it was supposed to catch, because chroma subsampling reshapes the histogram without changing the colour
+ * of anything. Averaging first removes the artefacts and keeps the cast, and the measured separation is wide — every
+ * control sits at or below 0.016 and the two casts sit at 0.031 and 0.062.
+ */
+function whitePoint(img, w = 96, h = 60) {
+  const sx = img.w / w, sy = img.h / h;
+  let R = 0, G = 0, n = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const x0 = Math.floor(x * sx), x1 = Math.max(x0 + 1, Math.floor((x + 1) * sx));
+    const y0 = Math.floor(y * sy), y1 = Math.max(y0 + 1, Math.floor((y + 1) * sy));
+    let r = 0, g = 0, b = 0, c = 0;
+    for (let yy = y0; yy < Math.min(y1, img.h); yy++) for (let xx = x0; xx < Math.min(x1, img.w); xx++) {
+      const o = (yy * img.w + xx) * 4; r += img.rgba[o]; g += img.rgba[o + 1]; b += img.rgba[o + 2]; c++;
+    }
+    if (!c) continue;
+    const s = r + g + b || 1;
+    R += r / s; G += g / s; n++;
+  }
+  return { r: R / (n || 1), g: G / (n || 1) };
+}
+const whitePointDistance = (a, b) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g);
+
+/**
  * Fine detail in the artwork band, at full resolution. The comparison grid is 320 px wide, so a painting drawn above
  * its own pixels or blurred after the fact is averaged away there; in the band, at native pixels, it is not.
  */
@@ -148,6 +175,7 @@ function compare(bufA, bufB) {
   const s = ssim(ga, gb), d = hamming(dhash(ga), dhash(gb));
   const hist = histogramDistance(histogram(ia), histogram(ib));
   const ca = chroma(ia), cb = chroma(ib);
+  const wp = whitePointDistance(whitePoint(ia), whitePoint(ib));
   const da = detail(ga), db = detail(gb);
   const bda = bandDetail(ia), bdb = bandDetail(ib);
   const aspectA = ia.w / ia.h, aspectB = ib.w / ib.h;
@@ -161,7 +189,9 @@ function compare(bufA, bufB) {
     size: [ia.w, ia.h], other: [ib.w, ib.h],
     aspect: { a: +aspectA.toFixed(4), b: +aspectB.toFixed(4), error: +(Math.abs(aspectA - aspectB) / aspectA).toFixed(4) },
     ssim: +s.toFixed(4), dhash: d, histogram: +hist.toFixed(4),
-    chroma: { saturation, hueDistance: +hueDistance(ca.hue, cb.hue).toFixed(4), hueWeight: [+ca.weight.toFixed(4), +cb.weight.toFixed(4)] },
+    chroma: { saturation, saturationDistance: +Math.abs(ca.saturation - cb.saturation).toFixed(4),
+      hueDistance: +hueDistance(ca.hue, cb.hue).toFixed(4), whitePoint: +wp.toFixed(4),
+      hueWeight: [+ca.weight.toFixed(4), +cb.weight.toFixed(4)] },
     detail: detailEnergy,
     bandDetail: { a: +bda.toFixed(5), b: +bdb.toFixed(5), ratio: +(bdb / (bda || 1e-9)).toFixed(4) },
     nearDuplicate: same,
@@ -171,7 +201,7 @@ function compare(bufA, bufB) {
   };
 }
 
-module.exports = { image, resize, ssim, dhash, histogram, histogramDistance, hamming, chroma, detail, bandDetail, hueDistance, compare, GW, GH };
+module.exports = { image, resize, ssim, dhash, histogram, histogramDistance, hamming, chroma, whitePoint, whitePointDistance, detail, bandDetail, hueDistance, compare, GW, GH };
 
 if (require.main === module) {
   const fs = require("fs"), [a, b] = process.argv.slice(2);

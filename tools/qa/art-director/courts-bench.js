@@ -349,12 +349,17 @@ function measurements(suite, recordSha) {
     const dp = pa.ssim - pb.ssim;
     // Structure, likeness, colour and finish are separate questions, and each may name a side. The colour and finish
     // channels are reference-aware: they compare each side with the approved capture, so they can see a cast or a
-    // lost painting that a paired SSIM calls identical. Their thresholds sit far outside what a resample round trip
-    // moves — 0.25 hue distance against 0.009 measured, a 2.5× band-detail ratio against 1.8 measured.
+    // lost painting that a paired SSIM calls identical.
     const likenessVerdict = !samePair && Math.abs(dp) > 0.06 && Math.min(pa.ssim, pb.ssim) < 0.93 ? (dp > 0 ? "a" : "b") : null;
-    const hue = [pa.chroma.hueDistance, pb.chroma.hueDistance];
-    // The farther side is the damaged one, so the verdict is the side with the SMALLER distance to the approved capture.
-    const colourVerdict = Math.abs(hue[0] - hue[1]) > 0.25 ? (hue[0] > hue[1] ? "b" : "a") : null;
+    // Colour is two questions: did the chroma go (saturation), and did the white point move (a cast)? The hue histogram
+    // was the first attempt and it failed its holdout — a JPEG at quality 0.35 moved it by 0.84, more than the cast it
+    // was meant to catch. The white point survives compression and moves with a cast: every control sits at or below
+    // 0.016, the two casts at 0.031 and 0.062. The thresholds are 0.10 of saturation and 0.022 of white point.
+    const sat = [pa.chroma.saturationDistance, pb.chroma.saturationDistance];
+    const wp = [pa.chroma.whitePoint, pb.chroma.whitePoint];
+    const colourVerdict = Math.abs(sat[0] - sat[1]) > 0.10 ? (sat[0] > sat[1] ? "b" : "a")
+      : Math.abs(wp[0] - wp[1]) > 0.022 ? (wp[0] > wp[1] ? "b" : "a") : null;
+    const colourChannel = Math.abs(sat[0] - sat[1]) > 0.10 ? "saturation" : colourVerdict ? "whitePoint" : null;
     // bandDetail.ratio is approved detail over this side's detail: above 1 means softer than the approved capture.
     const band = [pa.bandDetail.ratio, pb.bandDetail.ratio];
     const softVerdict = Math.abs(Math.log2(band[0] / band[1])) > 1.32 ? (band[0] > band[1] ? "b" : "a") : null;
@@ -374,9 +379,9 @@ function measurements(suite, recordSha) {
       (dv.band.ref_a < 0.90 && dv.band.ref_b - dv.band.ref_a > 0.06 ? "b" : null)) : null;
     c.measured = {
       samePair: { nearDuplicate: samePair, ssim: pair.ssim, dhash: pair.dhash },
-      perceptual: { verdict: perceptual, channel: likenessVerdict ? "likeness" : colourVerdict ? "colour" : softVerdict ? "finish" : null,
+      perceptual: { verdict: perceptual, channel: likenessVerdict ? "likeness" : colourVerdict ? colourChannel : softVerdict ? "finish" : null,
         ssim: likeness, delta: round(dp), nearDuplicate: [pa.nearDuplicate, pb.nearDuplicate],
-        hue, bandDetail: band },
+        saturation: sat, whitePoint: wp, bandDetail: band },
       regions: { verdict: regions, rule: regionCall.rule || null, score: [ra.score, rb.score], delta: round(ra.score - rb.score),
         median: [ra.text.contrastMedian, rb.text.contrastMedian], photo: [ra.workingArea.photoShare, rb.workingArea.photoShare],
         glyphGap: [ra.structure.glyphGap, rb.structure.glyphGap],
@@ -400,23 +405,30 @@ async function beforePhase(suite, models, timeoutMs) {
   return calls;
 }
 
-async function afterPhase(suite, models, perms, timeoutMs) {
-  const calls = [];
+// The after phase is the long one — several hundred calls — so it takes the calls already on disk and writes its own
+// progress every forty calls. A run that is interrupted loses one checkpoint, not an arm.
+async function afterPhase(suite, models, perms, timeoutMs, have, sink, checkpoint) {
+  let done = 0;
   for (const [mi, model] of models.entries()) {
     let i = 0;
     for (const c of suite) {
       const orders = permutations(perms, 1000 + (i++) + mi * 500);
       for (const region of ["upper", "lower"]) for (const [k, order] of orders.entries()) {
+        const key = [model, c.id, region, k].join("|");
+        if (have.has(key)) continue;
         const files = order.map(s => path.join(ROOT, c.regions[region][s].file));
         const got = await ask(model, AFTER_PAIR(REGION_NOTE[region]), files, timeoutMs, 180);
         const answer = got.error ? { ok: false, error: got.error } : parsePair(got.text);
         const winnerSide = answer.ok && answer.winner !== "tie" ? order[answer.winner === "A" ? 0 : 1] : null;
-        calls.push({ arm: "after", model, case: c.id, region, perm: k, order, winnerSide, ms: got.ms, answer, raw: answer.ok ? undefined : got.text.slice(0, 240) });
+        sink.push({ arm: "after", model, case: c.id, region, perm: k, order, winnerSide, ms: got.ms, answer, raw: answer.ok ? undefined : got.text.slice(0, 240) });
+        have.add(key);
         process.stderr.write("[after · " + model.split(":")[1] + " · " + c.id + " · " + region + " · " + order.join("") + "] " + (answer.ok ? (winnerSide || "tie") : "abstained") + "\n");
+        if (++done % 40 === 0) checkpoint();
       }
     }
   }
-  return calls;
+  checkpoint();
+  return sink;
 }
 
 // --- scoring -----------------------------------------------------------------------------------------------------
@@ -462,6 +474,9 @@ async function main() {
   const timeoutMs = Number(arg("timeout") || 420000);
   const only = arg("cases") ? arg("cases").split(",") : null;
   const resummarize = Boolean(arg("resummarize"));
+  // `--resume=1 --phase=after` keeps the calls already on disk (images included) and finishes the arm that was cut,
+  // which is the difference between a lost hour and a lost run.
+  const resume = Boolean(arg("resume"));
 
   const record = JSON.parse(fs.readFileSync(RECORD, "utf8"));
   if (record.target.dirty) throw new Error("the record was taken on a dirty tree; a bench of it would not be reproducible");
@@ -470,7 +485,7 @@ async function main() {
   const cases = only ? CASES.filter(c => only.includes(c.id)) : CASES;
   if (!cases.length) throw new Error("no case matches --cases");
   let suite, calls = [];
-  if (resummarize) {
+  if (resummarize || resume) {
     const prev = JSON.parse(fs.readFileSync(path.join(OUT, "calls.json"), "utf8"));
     if (prev.record.sha256 !== sha(fs.readFileSync(RECORD))) throw new Error("the saved calls are about another record");
     suite = prev.cases; calls.push(...prev.calls);
@@ -487,7 +502,10 @@ async function main() {
   if (!resummarize) {
     if (phase !== "after") calls.push(...await beforePhase(suite, models, timeoutMs));
     save();
-    if (phase !== "before") calls.push(...await afterPhase(suite, models, perms, timeoutMs));
+    if (phase !== "before") {
+      const have = new Set(calls.filter(c => c.arm === "after").map(c => [c.model, c.case, c.region, c.perm].join("|")));
+      await afterPhase(suite, models, perms, timeoutMs, have, calls, save);
+    }
     save();
   }
 

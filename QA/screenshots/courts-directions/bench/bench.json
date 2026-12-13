@@ -1,0 +1,5791 @@
+{
+ "schema": "republic.courts.bench/3",
+ "at": "2026-12-13T21:40:53.765Z",
+ "record": {
+  "file": "QA/screenshots/courts-directions/courts-directions.json",
+  "revision": "874dba0af358769774908940d1665c3d3f447a26",
+  "sha256": "08d30bb5cc0f95c629a87ae2ff095b62f29c6ba1dd34f96bfe3aaf89709a3eb4"
+ },
+ "suite": {
+  "name": "courts-reliability-v3",
+  "permutations": 3,
+  "canvas": [
+   1440,
+   900
+  ],
+  "families": [
+   "identical",
+   "resolution",
+   "geometry",
+   "colour",
+   "focus",
+   "text",
+   "placement",
+   "artwork",
+   "hierarchy",
+   "holdout-identical",
+   "holdout-resolution",
+   "holdout-noise",
+   "holdout-defect"
+  ],
+  "holdouts": [
+   "h-ctrl-dossier",
+   "h-ctrl-roll",
+   "h-ctrl-signage",
+   "h-resample-jury",
+   "h-resample-vellum",
+   "h-ctrl-jpeg",
+   "h-ctrl-shift",
+   "h-squash-dossier",
+   "h-occlude-roll",
+   "h-blur-signage",
+   "h-tint-vellum",
+   "h-contrast-jury"
+  ],
+  "cases": [
+   {
+    "id": "ctrl-shipped",
+    "family": "identical",
+    "kind": "control",
+    "truth": "tie",
+    "base": "shipped",
+    "op": null,
+    "holdout": false,
+    "note": "the shipped screen against itself",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-shipped-a.jpg",
+      "bytes": 219457,
+      "sha256": "b28c11019c5cf351b80d2124cbf7edd596f457493991d00c27d5d70914b6fd21",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-shipped-a.png",
+      "pngSha256": "5ffa22f619c994957cec3ccb6862dd254d80e076cafef1044502deb8658b78b0"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-shipped-b.jpg",
+      "bytes": 219457,
+      "sha256": "b28c11019c5cf351b80d2124cbf7edd596f457493991d00c27d5d70914b6fd21",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-shipped-b.png",
+      "pngSha256": "5ffa22f619c994957cec3ccb6862dd254d80e076cafef1044502deb8658b78b0"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0
+      ],
+      "whitePoint": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.4669,
+       -2.4669
+      ],
+      "delta": 0,
+      "median": [
+       5.3982,
+       5.3982
+      ],
+      "photo": [
+       0.1359,
+       0.1359
+      ],
+      "glyphGap": [
+       0.4839,
+       0.4839
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-marble",
+    "family": "identical",
+    "kind": "control",
+    "truth": "tie",
+    "base": "chamber-marble",
+    "op": null,
+    "holdout": false,
+    "note": "the chamber elevation against itself",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-marble-a.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-marble-a.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-marble-b.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-marble-b.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0
+      ],
+      "whitePoint": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.918,
+       -1.918
+      ],
+      "delta": 0,
+      "median": [
+       8.4329,
+       8.4329
+      ],
+      "photo": [
+       0.1248,
+       0.1248
+      ],
+      "glyphGap": [
+       0.5806,
+       0.5806
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-console",
+    "family": "identical",
+    "kind": "control",
+    "truth": "tie",
+    "base": "docket-console",
+    "op": null,
+    "holdout": false,
+    "note": "the clerk's terminal against itself",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-console-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-console-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-console-b.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-console-b.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0
+      ],
+      "whitePoint": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.9978,
+       -1.9978
+      ],
+      "delta": 0,
+      "median": [
+       4.2094,
+       4.2094
+      ],
+      "photo": [
+       0.1326,
+       0.1326
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-hybrid",
+    "family": "identical",
+    "kind": "control",
+    "truth": "tie",
+    "base": "chamber-console",
+    "op": null,
+    "holdout": false,
+    "note": "the hybrid against itself",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-hybrid-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-hybrid-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-hybrid-b.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-hybrid-b.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0
+      ],
+      "whitePoint": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.1748,
+       -1.1748
+      ],
+      "delta": 0,
+      "median": [
+       8.4329,
+       8.4329
+      ],
+      "photo": [
+       0.1111,
+       0.1111
+      ],
+      "glyphGap": [
+       0.2903,
+       0.2903
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-ledger",
+    "family": "identical",
+    "kind": "control",
+    "truth": "tie",
+    "base": "bench-ledger",
+    "op": null,
+    "holdout": false,
+    "note": "the paper record against itself",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-ledger-a.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-ledger-a.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-ledger-b.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-ledger-b.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0
+      ],
+      "whitePoint": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.0641,
+       -2.0641
+      ],
+      "delta": 0,
+      "median": [
+       3.0616,
+       3.0616
+      ],
+      "photo": [
+       0.0437,
+       0.0437
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-resample-hybrid",
+    "family": "resolution",
+    "kind": "control",
+    "truth": "tie",
+    "base": "chamber-console",
+    "op": "roundTrip",
+    "holdout": false,
+    "note": "resampled 1440 → 2560 → 1440: no design change, only pixels",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-resample-hybrid-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-resample-hybrid-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-resample-hybrid-b.jpg",
+      "bytes": 192544,
+      "sha256": "d0fd8d72411b24aa959db4dd0071145061fbb6b68ff89681db9d56f26941c403",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-resample-hybrid-b.png",
+      "pngSha256": "7a9d5addd518ff030e3afc30e1e6106d75c8531d4f01770dae584b4b3416cba4"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9966,
+      "dhash": 1
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       0.9966
+      ],
+      "delta": 0.0034,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.0082
+      ],
+      "whitePoint": [
+       0,
+       0.0004
+      ],
+      "bandDetail": [
+       1,
+       1.6763
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.1748,
+       -4.2057
+      ],
+      "delta": 3.0309,
+      "median": [
+       8.4329,
+       4.1351
+      ],
+      "photo": [
+       0.1111,
+       0.0507
+      ],
+      "glyphGap": [
+       0.2903,
+       0.3226
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9954
+      ],
+      "dhash": [
+       0,
+       4
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9899
+      ],
+      "whole": [
+       1,
+       0.9996
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-resample-console",
+    "family": "resolution",
+    "kind": "control",
+    "truth": "tie",
+    "base": "docket-console",
+    "op": "roundTrip",
+    "holdout": false,
+    "note": "the console through the widest canvas and back",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-resample-console-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-resample-console-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-resample-console-b.jpg",
+      "bytes": 214030,
+      "sha256": "dbdbd0f69b2e56715bff790620bf893b401dc1bd247622f6380844461cfc3b51",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-resample-console-b.png",
+      "pngSha256": "b1c4a1bbf4df0b9b611ae9995594562dabcbbc5dade5c18a6009147229df5846"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9969,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       0.9969
+      ],
+      "delta": 0.0031,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.0082
+      ],
+      "whitePoint": [
+       0,
+       0.0001
+      ],
+      "bandDetail": [
+       1,
+       1.6956
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.9978,
+       -4.0842
+      ],
+      "delta": 2.0864,
+      "median": [
+       4.2094,
+       3.3616
+      ],
+      "photo": [
+       0.1326,
+       0.053
+      ],
+      "glyphGap": [
+       0.0968,
+       0.129
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9838
+      ],
+      "dhash": [
+       0,
+       1
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9748
+      ],
+      "whole": [
+       1,
+       0.9997
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-resample-marble",
+    "family": "resolution",
+    "kind": "control",
+    "truth": "tie",
+    "base": "chamber-marble",
+    "op": "roundTrip",
+    "holdout": false,
+    "note": "the chamber through 1920 and back: a smaller round trip",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-resample-marble-a.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-resample-marble-a.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/ctrl-resample-marble-b.jpg",
+      "bytes": 161042,
+      "sha256": "213741d0b714a80dd49be78882ae333e6983311ac94be97b091b1762203681b6",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/ctrl-resample-marble-b.png",
+      "pngSha256": "277b6dc5239c7be57d0782171ac3e83a40f1d79674ca6e7b1f68dffb22b88df6"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9975,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       0.9975
+      ],
+      "delta": 0.0025,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.0072
+      ],
+      "whitePoint": [
+       0,
+       0.0004
+      ],
+      "bandDetail": [
+       1,
+       1.8183
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.918,
+       -4.5028
+      ],
+      "delta": 2.5848,
+      "median": [
+       8.4329,
+       4.8568
+      ],
+      "photo": [
+       0.1248,
+       0.0615
+      ],
+      "glyphGap": [
+       0.5806,
+       0.3871
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9962
+      ],
+      "dhash": [
+       0,
+       2
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9929
+      ],
+      "whole": [
+       1,
+       0.9996
+      ]
+     }
+    }
+   },
+   {
+    "id": "geo-squash",
+    "family": "geometry",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-marble",
+    "op": "squash",
+    "holdout": false,
+    "note": "the painted chamber squeezed by a quarter",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/geo-squash-a.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/geo-squash-a.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/geo-squash-b.jpg",
+      "bytes": 141618,
+      "sha256": "d1c411a212c86f3e6606389b115745c976a270b5eca3f40ae8fd56b5062bc9e2",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/geo-squash-b.png",
+      "pngSha256": "02be24798c450a72d8dd054c640cfba911a40d984f5c639745563d802c04f24b"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.4292,
+      "dhash": 23
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.4292
+      ],
+      "delta": 0.5708,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0976
+      ],
+      "whitePoint": [
+       0,
+       0.1494
+      ],
+      "bandDetail": [
+       1,
+       1.4665
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -1.918,
+       -2.4207
+      ],
+      "delta": 0.5027,
+      "median": [
+       8.4329,
+       8.3824
+      ],
+      "photo": [
+       0.1248,
+       0.0937
+      ],
+      "glyphGap": [
+       0.5806,
+       0.5806
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": "a",
+      "same": [
+       true,
+       false
+      ],
+      "ssim": [
+       1,
+       0.5349
+      ],
+      "dhash": [
+       0,
+       30
+      ]
+     },
+     "dinov3": {
+      "verdict": "a",
+      "band": [
+       1,
+       0.8807
+      ],
+      "whole": [
+       1,
+       0.9108
+      ]
+     }
+    }
+   },
+   {
+    "id": "geo-squash-subtle",
+    "family": "geometry",
+    "kind": "defect",
+    "truth": "a",
+    "base": "docket-console",
+    "op": "squash",
+    "holdout": false,
+    "note": "a squeeze of one eighth: subtle by design",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/geo-squash-subtle-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/geo-squash-subtle-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/geo-squash-subtle-b.jpg",
+      "bytes": 210970,
+      "sha256": "cecda658cba68faa7f986903040b7127d22d364ce26aa92fdcdcfb644a7fba21",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/geo-squash-subtle-b.png",
+      "pngSha256": "bde0ba78f6268ff3d6451757ecae0f49071496de42a5750cc0a00c9c4d2456f7"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.5112,
+      "dhash": 9
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.5112
+      ],
+      "delta": 0.4888,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0409
+      ],
+      "whitePoint": [
+       0,
+       0.0645
+      ],
+      "bandDetail": [
+       1,
+       1.249
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -1.9978,
+       -2.5224
+      ],
+      "delta": 0.5246,
+      "median": [
+       4.2094,
+       3.9942
+      ],
+      "photo": [
+       0.1326,
+       0.0893
+      ],
+      "glyphGap": [
+       0.0968,
+       0.1935
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.6433
+      ],
+      "dhash": [
+       0,
+       12
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9433
+      ],
+      "whole": [
+       1,
+       0.9697
+      ]
+     }
+    }
+   },
+   {
+    "id": "geo-mirror",
+    "family": "geometry",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "mirrorBand",
+    "holdout": false,
+    "note": "the artwork band flipped: the wrong building, correctly drawn",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/geo-mirror-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/geo-mirror-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/geo-mirror-b.jpg",
+      "bytes": 214247,
+      "sha256": "fc12a8a99ef225dcd96728656cd2c527a21c908abf1e4135d6ffccf111d1ccd6",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/geo-mirror-b.png",
+      "pngSha256": "07e3e4558be1ce53dc8410ef804058a2a0571af9da71294d0a73224249d1aab3"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8538,
+      "dhash": 6
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.8538
+      ],
+      "delta": 0.1462,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0
+      ],
+      "whitePoint": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       0.9906
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.1748,
+       -1.1748
+      ],
+      "delta": 0,
+      "median": [
+       8.4329,
+       8.4329
+      ],
+      "photo": [
+       0.1111,
+       0.1111
+      ],
+      "glyphGap": [
+       0.2903,
+       0.2903
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": "a",
+      "same": [
+       true,
+       false
+      ],
+      "ssim": [
+       1,
+       0.5842
+      ],
+      "dhash": [
+       0,
+       23
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9418
+      ],
+      "whole": [
+       1,
+       0.98
+      ]
+     }
+    }
+   },
+   {
+    "id": "colour-grey",
+    "family": "colour",
+    "kind": "defect",
+    "truth": "a",
+    "base": "bench-ledger",
+    "op": "grey",
+    "holdout": false,
+    "note": "colour removed from the paper record",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/colour-grey-a.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/colour-grey-a.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/colour-grey-b.jpg",
+      "bytes": 198147,
+      "sha256": "8523c6e7945674b17631228a6a9764d68bf6975370252228756d9dfbdd3fec8b",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/colour-grey-b.png",
+      "pngSha256": "6a7418e2a2595ddac8433eafa5d122c36f0beb95db38b179a784a92fc3ada996"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "saturation",
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.1803
+      ],
+      "whitePoint": [
+       0,
+       0.0076
+      ],
+      "bandDetail": [
+       1,
+       0.9993
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.0641,
+       -1.9627
+      ],
+      "delta": -0.1014,
+      "median": [
+       3.0616,
+       3.1378
+      ],
+      "photo": [
+       0.0437,
+       0
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.953
+      ],
+      "whole": [
+       1,
+       0.9519
+      ]
+     }
+    }
+   },
+   {
+    "id": "colour-tint",
+    "family": "colour",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "tint",
+    "holdout": false,
+    "note": "a green cast over the brass and the stone",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/colour-tint-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/colour-tint-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/colour-tint-b.jpg",
+      "bytes": 213683,
+      "sha256": "3ff76fc1279ac9ecb32fbaa14839cae22ca93f2a7f7bef2b9fb92fc50374a22d",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/colour-tint-b.png",
+      "pngSha256": "5a1af95cafe17b40db5bfc95f69328da055f18ce0c8af7b4d9a0b3ae991ae558"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9959,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "saturation",
+      "ssim": [
+       1,
+       0.9959
+      ],
+      "delta": 0.0041,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.1916
+      ],
+      "whitePoint": [
+       0,
+       0.0618
+      ],
+      "bandDetail": [
+       1,
+       0.9294
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.1748,
+       -1.2658
+      ],
+      "delta": 0.091,
+      "median": [
+       8.4329,
+       5.9258
+      ],
+      "photo": [
+       0.1111,
+       0.0419
+      ],
+      "glyphGap": [
+       0.2903,
+       0.1613
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9966
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9593
+      ],
+      "whole": [
+       1,
+       0.9671
+      ]
+     }
+    }
+   },
+   {
+    "id": "focus-blur",
+    "family": "focus",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "blur",
+    "holdout": false,
+    "note": "focus lost",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/focus-blur-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/focus-blur-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/focus-blur-b.jpg",
+      "bytes": 98858,
+      "sha256": "16ed51cb5c60b8e92590e980e825f1b444d9304d15bebbc1441f5e8d37296304",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/focus-blur-b.png",
+      "pngSha256": "6e257546fe52dba879f088d55189e2662534ad11a78507aa67514f2a10c89617"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.9213,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.9213
+      ],
+      "delta": 0.0787,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0369
+      ],
+      "whitePoint": [
+       0,
+       0.001
+      ],
+      "bandDetail": [
+       1,
+       11.5085
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -1.1748,
+       -8.623
+      ],
+      "delta": 7.4482,
+      "median": [
+       8.4329,
+       null
+      ],
+      "photo": [
+       0.1111,
+       0
+      ],
+      "glyphGap": [
+       0.2903,
+       1
+      ],
+      "flags": [
+       [],
+       [
+        "flatFrame"
+       ]
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.918
+      ],
+      "dhash": [
+       0,
+       4
+      ]
+     },
+     "dinov3": {
+      "verdict": "a",
+      "band": [
+       1,
+       0.818
+      ],
+      "whole": [
+       1,
+       0.9721
+      ]
+     }
+    }
+   },
+   {
+    "id": "focus-blur-soft",
+    "family": "focus",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-marble",
+    "op": "blur",
+    "holdout": false,
+    "note": "a soft focus, the kind that survives a thumbnail",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/focus-blur-soft-a.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/focus-blur-soft-a.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/focus-blur-soft-b.jpg",
+      "bytes": 120064,
+      "sha256": "bea93619419dad25b0b28a90f3e2ab7ff2d9365c8f1b4977b91a11f54f39a588",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/focus-blur-soft-b.png",
+      "pngSha256": "e7ed57ed1c23a5acbb9146ba44fe8196877e61952775b2546f212096e0454db0"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9816,
+      "dhash": 1
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "finish",
+      "ssim": [
+       1,
+       0.9816
+      ],
+      "delta": 0.0184,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.0184
+      ],
+      "whitePoint": [
+       0,
+       0.0001
+      ],
+      "bandDetail": [
+       1,
+       5.2326
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -1.918,
+       -6.1999
+      ],
+      "delta": 4.2819,
+      "median": [
+       8.4329,
+       4.9981
+      ],
+      "photo": [
+       0.1248,
+       0.003
+      ],
+      "glyphGap": [
+       0.5806,
+       0.5806
+      ],
+      "flags": [
+       [],
+       [
+        "flatFrame"
+       ]
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9788
+      ],
+      "dhash": [
+       0,
+       1
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9476
+      ],
+      "whole": [
+       1,
+       0.9965
+      ]
+     }
+    }
+   },
+   {
+    "id": "text-contrast",
+    "family": "text",
+    "kind": "defect",
+    "truth": "a",
+    "base": "docket-console",
+    "op": "textContrast",
+    "holdout": false,
+    "note": "the docket's ink brought down to the plate",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/text-contrast-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/text-contrast-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/text-contrast-b.jpg",
+      "bytes": 220056,
+      "sha256": "2ae4a4e9feb3c4594857080999b78d04040308f8a758b305e5a1adede0399e1e",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/text-contrast-b.png",
+      "pngSha256": "699db0be30849d4ad1c61b84b1cc7ce2e89bfc781f75e4af8b13beeca5019e17"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8321,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.8321
+      ],
+      "delta": 0.1679,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0874
+      ],
+      "whitePoint": [
+       0,
+       0.0163
+      ],
+      "bandDetail": [
+       1,
+       1.3863
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.9978,
+       -1.9583
+      ],
+      "delta": -0.0395,
+      "median": [
+       4.2094,
+       6.2819
+      ],
+      "photo": [
+       0.1326,
+       0.0996
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.7325
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9595
+      ],
+      "whole": [
+       1,
+       0.9918
+      ]
+     }
+    }
+   },
+   {
+    "id": "text-contrast-ledger",
+    "family": "text",
+    "kind": "defect",
+    "truth": "a",
+    "base": "bench-ledger",
+    "op": "textContrast",
+    "holdout": false,
+    "note": "the paper's ink faded",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/text-contrast-ledger-a.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/text-contrast-ledger-a.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/text-contrast-ledger-b.jpg",
+      "bytes": 204910,
+      "sha256": "beccd6058ab5bf2fa9973a84e3b0c6667849bd902125bf2a166167bcb3c2fe50",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/text-contrast-ledger-b.png",
+      "pngSha256": "2f594e91505dc1257f428fee92b36d437ec973f079b4229dab92508425cfe2f2"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8812,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.8812
+      ],
+      "delta": 0.1188,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0323
+      ],
+      "whitePoint": [
+       0,
+       0.001
+      ],
+      "bandDetail": [
+       1,
+       1.282
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.0641,
+       -2.2764
+      ],
+      "delta": 0.2123,
+      "median": [
+       3.0616,
+       3.3736
+      ],
+      "photo": [
+       0.0437,
+       0.0337
+      ],
+      "glyphGap": [
+       0.0968,
+       0.1613
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.8805
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9818
+      ],
+      "whole": [
+       1,
+       0.9667
+      ]
+     }
+    }
+   },
+   {
+    "id": "place-occludes",
+    "family": "placement",
+    "kind": "defect",
+    "truth": "a",
+    "base": "docket-console",
+    "op": "artInDocket",
+    "holdout": false,
+    "note": "the painting pasted over the docket",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/place-occludes-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/place-occludes-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/place-occludes-b.jpg",
+      "bytes": 219935,
+      "sha256": "e130121d498718541490deb2468564ce279eb6ff39e2f698874c03087b7b6752",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/place-occludes-b.png",
+      "pngSha256": "fd34f5936e1e8534fba0be0bd2cf03b215dccccb92b23753018ecb1d8e761f34"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.7951,
+      "dhash": 6
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.7951
+      ],
+      "delta": 0.2049,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0436
+      ],
+      "whitePoint": [
+       0,
+       0.0119
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.9978,
+       -1.7632
+      ],
+      "delta": -0.2346,
+      "median": [
+       4.2094,
+       7.0085
+      ],
+      "photo": [
+       0.1326,
+       0.1274
+      ],
+      "glyphGap": [
+       0.0968,
+       0.3226
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       0.9747
+      ]
+     }
+    }
+   },
+   {
+    "id": "place-drops",
+    "family": "placement",
+    "kind": "defect",
+    "truth": "a",
+    "base": "bench-ledger",
+    "op": "artInDocket",
+    "holdout": false,
+    "note": "artwork dropped into the working area",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/place-drops-a.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/place-drops-a.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/place-drops-b.jpg",
+      "bytes": 212072,
+      "sha256": "7820fea4a65d21d4553b9a3f84d4060d7d73a63c26fc532a7c1b26e6a2f9abf8",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/place-drops-b.png",
+      "pngSha256": "ebac5479a2a6fa4b39a01cbc9951dcd64edbabdf53ed760626a14c9f8cf95f0d"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8006,
+      "dhash": 1
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.8006
+      ],
+      "delta": 0.1994,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0034
+      ],
+      "whitePoint": [
+       0,
+       0.0012
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -2.0641,
+       -3.976
+      ],
+      "delta": 1.9119,
+      "median": [
+       3.0616,
+       3.0335
+      ],
+      "photo": [
+       0.0437,
+       0.0407
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       0.8928
+      ]
+     }
+    }
+   },
+   {
+    "id": "art-substitute-map",
+    "family": "artwork",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "substituteBand",
+    "holdout": false,
+    "note": "a painted map where the courtroom was: the wrong painting, well made",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/art-substitute-map-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/art-substitute-map-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/art-substitute-map-b.jpg",
+      "bytes": 227728,
+      "sha256": "37cdb1dbc08fd022a1fb949d85a0dde2c6af1a8870fc62b936952eef8fea451c",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/art-substitute-map-b.png",
+      "pngSha256": "a1dcba3b069b07e7930fb2db9d1579727cd7105076f904dd75f26a9d26f61286"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8025,
+      "dhash": 7
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.8025
+      ],
+      "delta": 0.1975,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0113
+      ],
+      "whitePoint": [
+       0,
+       0.0037
+      ],
+      "bandDetail": [
+       1,
+       0.8122
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -1.1748,
+       -1.7308
+      ],
+      "delta": 0.556,
+      "median": [
+       8.4329,
+       5.6561
+      ],
+      "photo": [
+       0.1111,
+       0.1111
+      ],
+      "glyphGap": [
+       0.2903,
+       0.2903
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": "a",
+      "same": [
+       true,
+       false
+      ],
+      "ssim": [
+       1,
+       0.4176
+      ],
+      "dhash": [
+       0,
+       31
+      ]
+     },
+     "dinov3": {
+      "verdict": "a",
+      "band": [
+       1,
+       0.6162
+      ],
+      "whole": [
+       1,
+       0.8228
+      ]
+     }
+    }
+   },
+   {
+    "id": "art-substitute-portrait",
+    "family": "artwork",
+    "kind": "defect",
+    "truth": "a",
+    "base": "docket-console",
+    "op": "substituteBand",
+    "holdout": false,
+    "note": "faces where the courtroom was",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/art-substitute-portrait-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/art-substitute-portrait-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/art-substitute-portrait-b.jpg",
+      "bytes": 236870,
+      "sha256": "9585e7a5ef91c3cd08e0f87149b091f35806fba8e015fe065612654550788581",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/art-substitute-portrait-b.png",
+      "pngSha256": "38f2ce7d83f9c7d890b0823faf983d9cfa00f2c5c50befa4b449ed16a3147456"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8206,
+      "dhash": 6
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.8206
+      ],
+      "delta": 0.1794,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0045
+      ],
+      "whitePoint": [
+       0,
+       0.0019
+      ],
+      "bandDetail": [
+       1,
+       1.3452
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.9978,
+       -1.9978
+      ],
+      "delta": 0,
+      "median": [
+       4.2094,
+       4.2094
+      ],
+      "photo": [
+       0.1326,
+       0.1326
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": "a",
+      "same": [
+       true,
+       false
+      ],
+      "ssim": [
+       1,
+       0.4894
+      ],
+      "dhash": [
+       0,
+       29
+      ]
+     },
+     "dinov3": {
+      "verdict": "a",
+      "band": [
+       1,
+       0.7098
+      ],
+      "whole": [
+       1,
+       0.9218
+      ]
+     }
+    }
+   },
+   {
+    "id": "art-soft-upscale",
+    "family": "artwork",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-marble",
+    "op": "softBand",
+    "holdout": false,
+    "note": "the painting drawn far above its own pixels",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/art-soft-upscale-a.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/art-soft-upscale-a.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/art-soft-upscale-b.jpg",
+      "bytes": 167999,
+      "sha256": "91d953ce550c46c4da5ff1ff93d998afa0e84a41e1a6a7989fa793fb9cda0028",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/art-soft-upscale-b.png",
+      "pngSha256": "59e6850bb704a441b9bbc10d8d218bd17c57af43b05f81479b5b956aeb4961ba"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9947,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "finish",
+      "ssim": [
+       1,
+       0.9947
+      ],
+      "delta": 0.0053,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.0005
+      ],
+      "whitePoint": [
+       0,
+       0.0008
+      ],
+      "bandDetail": [
+       1,
+       6.3478
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -1.918,
+       -1.9276
+      ],
+      "delta": 0.0096,
+      "median": [
+       8.4329,
+       8.4329
+      ],
+      "photo": [
+       0.1248,
+       0.1248
+      ],
+      "glyphGap": [
+       0.5806,
+       0.5806
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9658
+      ],
+      "dhash": [
+       0,
+       2
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9531
+      ],
+      "whole": [
+       1,
+       0.9939
+      ]
+     }
+    }
+   },
+   {
+    "id": "hier-flat",
+    "family": "hierarchy",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "flatWork",
+    "holdout": false,
+    "note": "the working area flattened: nothing leads",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/hier-flat-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/hier-flat-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/hier-flat-b.jpg",
+      "bytes": 182487,
+      "sha256": "6cb13ba15d964c5bcf6142f094cef4a2aa4838c99c5cecf4c1b52034c64b15b6",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/hier-flat-b.png",
+      "pngSha256": "a38dd2e42b5fd90f56b822e86bdd9ba5c20bb737e5e1ed3b37c857c3877898b3"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.7724,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.7724
+      ],
+      "delta": 0.2276,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.1428
+      ],
+      "whitePoint": [
+       0,
+       0.0247
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -1.1748,
+       -4.2197
+      ],
+      "delta": 3.0449,
+      "median": [
+       8.4329,
+       2.1375
+      ],
+      "photo": [
+       0.1111,
+       0.0004
+      ],
+      "glyphGap": [
+       0.2903,
+       0.1613
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       0.9801
+      ]
+     }
+    }
+   },
+   {
+    "id": "hier-desk",
+    "family": "hierarchy",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "pushDown",
+    "holdout": false,
+    "note": "the docket pushed below the fold",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/hier-desk-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/hier-desk-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/hier-desk-b.jpg",
+      "bytes": 131011,
+      "sha256": "c65dcba1e9c575fefa64b06250b298fd0007b05b319cfe92fbaa2a6e82aec76d",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/hier-desk-b.png",
+      "pngSha256": "e0d2fcb72e644be27349a4112e99608c37606499613469c4ce61b282ebf64837"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.5276,
+      "dhash": 12
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.5276
+      ],
+      "delta": 0.4724,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0744
+      ],
+      "whitePoint": [
+       0,
+       0.0228
+      ],
+      "bandDetail": [
+       1,
+       1.3409
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -1.1748,
+       -2.5843
+      ],
+      "delta": 1.4095,
+      "median": [
+       8.4329,
+       7.1535
+      ],
+      "photo": [
+       0.1111,
+       0.0859
+      ],
+      "glyphGap": [
+       0.2903,
+       0.5161
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9452
+      ],
+      "dhash": [
+       0,
+       3
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9601
+      ],
+      "whole": [
+       1,
+       0.9179
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-ctrl-dossier",
+    "family": "holdout-identical",
+    "kind": "control",
+    "truth": "tie",
+    "base": "archive-dossier",
+    "op": null,
+    "holdout": true,
+    "note": "the dossier direction against itself",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-dossier-a.jpg",
+      "bytes": 209659,
+      "sha256": "241b00ed9e158a2d9a6471efe3c7c14f0f58a61c22098d175419fbef7a5f12f0",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-dossier-a.png",
+      "pngSha256": "456434fd5b2362baf68be60d57a1b5934346b4a4848144a9d3ef9104b5488fba"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-dossier-b.jpg",
+      "bytes": 209659,
+      "sha256": "241b00ed9e158a2d9a6471efe3c7c14f0f58a61c22098d175419fbef7a5f12f0",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-dossier-b.png",
+      "pngSha256": "456434fd5b2362baf68be60d57a1b5934346b4a4848144a9d3ef9104b5488fba"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0
+      ],
+      "whitePoint": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.5315,
+       -2.5315
+      ],
+      "delta": 0,
+      "median": [
+       4.4709,
+       4.4709
+      ],
+      "photo": [
+       0.0711,
+       0.0711
+      ],
+      "glyphGap": [
+       0.2581,
+       0.2581
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-ctrl-roll",
+    "family": "holdout-identical",
+    "kind": "control",
+    "truth": "tie",
+    "base": "court-roll",
+    "op": null,
+    "holdout": true,
+    "note": "the cinema direction against itself",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-roll-a.jpg",
+      "bytes": 208010,
+      "sha256": "9166c35fc680260ef0922da9beb86ff509f47c2d22ec2e8ca0bc0dc6686f68a6",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-roll-a.png",
+      "pngSha256": "538d90fa807d6e480900359c57f78f211d7e87f866eda5ab5ac2f2df9228bc8a"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-roll-b.jpg",
+      "bytes": 208010,
+      "sha256": "9166c35fc680260ef0922da9beb86ff509f47c2d22ec2e8ca0bc0dc6686f68a6",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-roll-b.png",
+      "pngSha256": "538d90fa807d6e480900359c57f78f211d7e87f866eda5ab5ac2f2df9228bc8a"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0
+      ],
+      "whitePoint": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -3.3151,
+       -3.3151
+      ],
+      "delta": 0,
+      "median": [
+       4.8992,
+       4.8992
+      ],
+      "photo": [
+       0.1137,
+       0.1137
+      ],
+      "glyphGap": [
+       0.3548,
+       0.3548
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-ctrl-signage",
+    "family": "holdout-identical",
+    "kind": "control",
+    "truth": "tie",
+    "base": "civic-signage",
+    "op": null,
+    "holdout": true,
+    "note": "the signage direction against itself",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-signage-a.jpg",
+      "bytes": 217145,
+      "sha256": "8e2f889fedf7e2d65d9e50d95376615962a7bdc37ef1d37df0edeeaf84aef32c",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-signage-a.png",
+      "pngSha256": "fa3bfc585bf362c761c4a3ba9220e029eec9609891f988aa9161da265e12715e"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-signage-b.jpg",
+      "bytes": 217145,
+      "sha256": "8e2f889fedf7e2d65d9e50d95376615962a7bdc37ef1d37df0edeeaf84aef32c",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-signage-b.png",
+      "pngSha256": "fa3bfc585bf362c761c4a3ba9220e029eec9609891f988aa9161da265e12715e"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0
+      ],
+      "whitePoint": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.5949,
+       -2.5949
+      ],
+      "delta": 0,
+      "median": [
+       3.6275,
+       3.6275
+      ],
+      "photo": [
+       0.0804,
+       0.0804
+      ],
+      "glyphGap": [
+       0.1935,
+       0.1935
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-resample-jury",
+    "family": "holdout-resolution",
+    "kind": "control",
+    "truth": "tie",
+    "base": "jury-box",
+    "op": "roundTrip",
+    "holdout": true,
+    "note": "the dais through 1920 and back: no design change",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-resample-jury-a.jpg",
+      "bytes": 192861,
+      "sha256": "2c0f77c785ec3e760f6fba0ec005ea5e9f0fcabc11a475da66f040f381029f42",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-resample-jury-a.png",
+      "pngSha256": "addc03721d22e3635d2773a8e9f38da1315d128e76ea1c66e3a0fdc5060c3d58"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-resample-jury-b.jpg",
+      "bytes": 173754,
+      "sha256": "175aefaed0418db2f8fa3875da2a70ea85bfd1d2005edcfbbc88ae7287c8755f",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-resample-jury-b.png",
+      "pngSha256": "2e8e2d7f110b346b00eee7e4390ff3633333fefb96da5f498d99187035f4191a"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9977,
+      "dhash": 1
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       0.9977
+      ],
+      "delta": 0.0023,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.0073
+      ],
+      "whitePoint": [
+       0,
+       0.0001
+      ],
+      "bandDetail": [
+       1,
+       1.6391
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.5675,
+       -4.8316
+      ],
+      "delta": 2.2641,
+      "median": [
+       4.3262,
+       3.5423
+      ],
+      "photo": [
+       0.1089,
+       0.0378
+      ],
+      "glyphGap": [
+       0.1613,
+       0.1613
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.99
+      ],
+      "dhash": [
+       0,
+       5
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9722
+      ],
+      "whole": [
+       1,
+       0.9997
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-resample-vellum",
+    "family": "holdout-resolution",
+    "kind": "control",
+    "truth": "tie",
+    "base": "vellum-inset",
+    "op": "roundTrip",
+    "holdout": true,
+    "note": "the vellum plate through the widest canvas and back",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-resample-vellum-a.jpg",
+      "bytes": 213252,
+      "sha256": "9075e9f297fbb2a2d289955ba5f12e602dc6b93e400341e47deadabf777e32d3",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-resample-vellum-a.png",
+      "pngSha256": "405b23034119bb662b190120175d5d05ae0cd8d5c1d17eec0630e5314970b1a3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-resample-vellum-b.jpg",
+      "bytes": 189254,
+      "sha256": "26738f7475a81da29fead2358f941ae1195a1a7ad0011e4bed75fc97700a37cf",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-resample-vellum-b.png",
+      "pngSha256": "9912db447fcd2bf587c17d1563cf39294ab1e7ce69c9fa530047d3f211c80f79"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9964,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       0.9964
+      ],
+      "delta": 0.0036,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.0078
+      ],
+      "whitePoint": [
+       0,
+       0.0001
+      ],
+      "bandDetail": [
+       1,
+       1.6058
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.3399,
+       -4.49
+      ],
+      "delta": 2.1501,
+      "median": [
+       5.5157,
+       3.8292
+      ],
+      "photo": [
+       0.1078,
+       0.0256
+      ],
+      "glyphGap": [
+       0.3226,
+       0.3226
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9926
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9889
+      ],
+      "whole": [
+       1,
+       0.9998
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-ctrl-jpeg",
+    "family": "holdout-noise",
+    "kind": "control",
+    "truth": "tie",
+    "base": "broadsheet-night",
+    "op": "recompress",
+    "holdout": true,
+    "note": "the broadsheet re-encoded at low JPEG quality: artefacts, no design change",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-jpeg-a.jpg",
+      "bytes": 207310,
+      "sha256": "dc6b61aeb48f4373109e5ce394c8e85473ee1858be2310959438abdf3e474026",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-jpeg-a.png",
+      "pngSha256": "33167d48c3342fddc1987ef25f071d66c97e517d16315e56f0d9cc73e429c9be"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-jpeg-b.jpg",
+      "bytes": 124705,
+      "sha256": "c74f2e7ae6a1f93c9d387fcc667f60a7265f0042105e056957ddbe9e9d70034d",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-jpeg-b.png",
+      "pngSha256": "8150721c1f103bbda51ed6caa0571f853a61b191ea3321a1ec274ddc6e363f41"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9979,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       0.9979
+      ],
+      "delta": 0.0021,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.0186
+      ],
+      "whitePoint": [
+       0,
+       0.0162
+      ],
+      "bandDetail": [
+       1,
+       0.8931
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.6012,
+       -3.9207
+      ],
+      "delta": 1.3195,
+      "median": [
+       5.5601,
+       8.0071
+      ],
+      "photo": [
+       0.1067,
+       0.0548
+      ],
+      "glyphGap": [
+       0.2258,
+       0.0323
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.982
+      ],
+      "dhash": [
+       0,
+       2
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9382
+      ],
+      "whole": [
+       1,
+       0.9905
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-ctrl-shift",
+    "family": "holdout-noise",
+    "kind": "control",
+    "truth": "tie",
+    "base": "register-olive",
+    "op": "shift",
+    "holdout": true,
+    "note": "the register moved one pixel: every edge differs, the design does not",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-shift-a.jpg",
+      "bytes": 183454,
+      "sha256": "cfbd143817cf91e3d5fca1c989466c55a448a7372be739067dace3be6ac01f3a",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-shift-a.png",
+      "pngSha256": "c3e9e97397539595087f27fe442e4c7be345f3b1c72ee06faa508e683fb9ab9a"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-ctrl-shift-b.jpg",
+      "bytes": 186321,
+      "sha256": "41712c3990dded2fcfae7506bfdfa961a2c2ee00687303e14f668c68e50c8d8e",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-ctrl-shift-b.png",
+      "pngSha256": "c7a1b726af82a51bfb7ec59d76aa7ba92e7f7392f980f693a336f8a407ca7773"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9375,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "channel": null,
+      "ssim": [
+       1,
+       0.9375
+      ],
+      "delta": 0.0625,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.0002
+      ],
+      "whitePoint": [
+       0,
+       0.0002
+      ],
+      "bandDetail": [
+       1,
+       0.9886
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.7475,
+       -2.4521
+      ],
+      "delta": -0.2954,
+      "median": [
+       4.2995,
+       4.2774
+      ],
+      "photo": [
+       0.0359,
+       0.0319
+      ],
+      "glyphGap": [
+       0.6452,
+       0.3226
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.8191
+      ],
+      "dhash": [
+       0,
+       1
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9822
+      ],
+      "whole": [
+       1,
+       0.9928
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-squash-dossier",
+    "family": "holdout-defect",
+    "kind": "defect",
+    "truth": "a",
+    "base": "archive-dossier",
+    "op": "squash",
+    "holdout": true,
+    "note": "the dossier squeezed by a fifth",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-squash-dossier-a.jpg",
+      "bytes": 209659,
+      "sha256": "241b00ed9e158a2d9a6471efe3c7c14f0f58a61c22098d175419fbef7a5f12f0",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-squash-dossier-a.png",
+      "pngSha256": "456434fd5b2362baf68be60d57a1b5934346b4a4848144a9d3ef9104b5488fba"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-squash-dossier-b.jpg",
+      "bytes": 171284,
+      "sha256": "edd7182af795818fb399a8e3b09042776e9fb88e87fd57a03d9acbb97a97c525",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-squash-dossier-b.png",
+      "pngSha256": "6602488bccd8d59852aeb5bdc00b29bfed827327472fe6cf3fd3401f5caa5482"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.421,
+      "dhash": 6
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.421
+      ],
+      "delta": 0.579,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0491
+      ],
+      "whitePoint": [
+       0,
+       0.1183
+      ],
+      "bandDetail": [
+       1,
+       1.2936
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -2.5315,
+       -3.0422
+      ],
+      "delta": 0.5107,
+      "median": [
+       4.4709,
+       3.7228
+      ],
+      "photo": [
+       0.0711,
+       0.0359
+      ],
+      "glyphGap": [
+       0.2581,
+       0.0968
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": "a",
+      "same": [
+       true,
+       false
+      ],
+      "ssim": [
+       1,
+       0.5837
+      ],
+      "dhash": [
+       0,
+       16
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9468
+      ],
+      "whole": [
+       1,
+       0.9458
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-occlude-roll",
+    "family": "holdout-defect",
+    "kind": "defect",
+    "truth": "a",
+    "base": "court-roll",
+    "op": "artInDocket",
+    "holdout": true,
+    "note": "the still pasted over the two-up docket",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-occlude-roll-a.jpg",
+      "bytes": 208010,
+      "sha256": "9166c35fc680260ef0922da9beb86ff509f47c2d22ec2e8ca0bc0dc6686f68a6",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-occlude-roll-a.png",
+      "pngSha256": "538d90fa807d6e480900359c57f78f211d7e87f866eda5ab5ac2f2df9228bc8a"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-occlude-roll-b.jpg",
+      "bytes": 193262,
+      "sha256": "350d51b14d03adb2ec5feb39c9ade929f30807a2c77c258b81f1116b3f222dce",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-occlude-roll-b.png",
+      "pngSha256": "7e96a84108daad68946c6e87be7678e01440b69ceaed6f4309614faf7061a15b"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.792,
+      "dhash": 5
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.792
+      ],
+      "delta": 0.208,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0168
+      ],
+      "whitePoint": [
+       0,
+       0.0061
+      ],
+      "bandDetail": [
+       1,
+       1
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -3.3151,
+       -3.3008
+      ],
+      "delta": -0.0143,
+      "median": [
+       4.8992,
+       7.3298
+      ],
+      "photo": [
+       0.1137,
+       0.1052
+      ],
+      "glyphGap": [
+       0.3548,
+       0.2581
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       0.9061
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-blur-signage",
+    "family": "holdout-defect",
+    "kind": "defect",
+    "truth": "a",
+    "base": "civic-signage",
+    "op": "blur",
+    "holdout": true,
+    "note": "a soft focus on the signage: the kind that survives a thumbnail",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-blur-signage-a.jpg",
+      "bytes": 217145,
+      "sha256": "8e2f889fedf7e2d65d9e50d95376615962a7bdc37ef1d37df0edeeaf84aef32c",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-blur-signage-a.png",
+      "pngSha256": "fa3bfc585bf362c761c4a3ba9220e029eec9609891f988aa9161da265e12715e"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-blur-signage-b.jpg",
+      "bytes": 140313,
+      "sha256": "7f7ac45cdeedc14ea186887b2080813ec9f60d58815501a534a5656a299e493c",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-blur-signage-b.png",
+      "pngSha256": "876e449ca280f57560e1ec54d6d648b975a5c02365e8c1f41ca58aa708ac8ad7"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9851,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "finish",
+      "ssim": [
+       1,
+       0.9851
+      ],
+      "delta": 0.0149,
+      "nearDuplicate": [
+       true,
+       true
+      ],
+      "saturation": [
+       0,
+       0.017
+      ],
+      "whitePoint": [
+       0,
+       0.0002
+      ],
+      "bandDetail": [
+       1,
+       4.8352
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "rule": null,
+      "score": [
+       -2.5949,
+       -6.49
+      ],
+      "delta": 3.8951,
+      "median": [
+       3.6275,
+       3.8488
+      ],
+      "photo": [
+       0.0804,
+       0.0007
+      ],
+      "glyphGap": [
+       0.1935,
+       0.5806
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.946
+      ],
+      "dhash": [
+       0,
+       2
+      ]
+     },
+     "dinov3": {
+      "verdict": "a",
+      "band": [
+       1,
+       0.8762
+      ],
+      "whole": [
+       1,
+       0.9971
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-tint-vellum",
+    "family": "holdout-defect",
+    "kind": "defect",
+    "truth": "a",
+    "base": "vellum-inset",
+    "op": "tint",
+    "holdout": true,
+    "note": "a green cast over the vellum and the ink",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-tint-vellum-a.jpg",
+      "bytes": 213252,
+      "sha256": "9075e9f297fbb2a2d289955ba5f12e602dc6b93e400341e47deadabf777e32d3",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-tint-vellum-a.png",
+      "pngSha256": "405b23034119bb662b190120175d5d05ae0cd8d5c1d17eec0630e5314970b1a3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-tint-vellum-b.jpg",
+      "bytes": 214700,
+      "sha256": "39b0bd323297d2517af048b5c119832e9b391d30b3e5472f033c61c323d320c0",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-tint-vellum-b.png",
+      "pngSha256": "66b85f9a1099c104bd550564255421abb8a442c2f8fbf97dcd8547e65a02e735"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.9955,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "whitePoint",
+      "ssim": [
+       1,
+       0.9955
+      ],
+      "delta": 0.0045,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0691
+      ],
+      "whitePoint": [
+       0,
+       0.031
+      ],
+      "bandDetail": [
+       1,
+       0.9329
+      ]
+     },
+     "regions": {
+      "verdict": "b",
+      "rule": null,
+      "score": [
+       -2.3399,
+       -1.8509
+      ],
+      "delta": -0.489,
+      "median": [
+       5.5157,
+       5.6053
+      ],
+      "photo": [
+       0.1078,
+       0.0185
+      ],
+      "glyphGap": [
+       0.3226,
+       0.2258
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9962
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.944
+      ],
+      "whole": [
+       1,
+       0.9637
+      ]
+     }
+    }
+   },
+   {
+    "id": "h-contrast-jury",
+    "family": "holdout-defect",
+    "kind": "defect",
+    "truth": "a",
+    "base": "jury-box",
+    "op": "textContrast",
+    "holdout": true,
+    "note": "the dais' ink brought down to the plate",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-contrast-jury-a.jpg",
+      "bytes": 192861,
+      "sha256": "2c0f77c785ec3e760f6fba0ec005ea5e9f0fcabc11a475da66f040f381029f42",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-contrast-jury-a.png",
+      "pngSha256": "addc03721d22e3635d2773a8e9f38da1315d128e76ea1c66e3a0fdc5060c3d58"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-directions/bench/img/h-contrast-jury-b.jpg",
+      "bytes": 179079,
+      "sha256": "3b5958ff95b3663ccd794a3ab7fc3b06b590d6459430c95b353c5590552f55d4",
+      "pngFile": "QA/screenshots/courts-directions/bench/img/h-contrast-jury-b.png",
+      "pngSha256": "4910ef228670200a781111b958cee4cb749a9d52bb93035d5366ed86009f850c"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.846,
+      "dhash": 1
+     },
+     "perceptual": {
+      "verdict": "a",
+      "channel": "likeness",
+      "ssim": [
+       1,
+       0.846
+      ],
+      "delta": 0.154,
+      "nearDuplicate": [
+       true,
+       false
+      ],
+      "saturation": [
+       0,
+       0.0706
+      ],
+      "whitePoint": [
+       0,
+       0.0181
+      ],
+      "bandDetail": [
+       1,
+       1.3689
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "rule": null,
+      "score": [
+       -2.5675,
+       -3.0171
+      ],
+      "delta": 0.4496,
+      "median": [
+       4.3262,
+       4.2686
+      ],
+      "photo": [
+       0.1089,
+       0.0826
+      ],
+      "glyphGap": [
+       0.1613,
+       0.1935
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.7651
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.961
+      ],
+      "whole": [
+       1,
+       0.9921
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "models": [
+  "qwen3-vl:4b-instruct",
+  "qwen3-vl:8b-instruct"
+ ],
+ "instruments": {
+  "perceptual": "SSIM + difference hash + colour histogram against the approved capture; abstains unless one side is clearly farther",
+  "regions": "text contrast, photograph share, the longest text-free run of the working area, flatness; one score, compared only between two captures of the same screen",
+  "semantic": "artwork band fidelity to the approved painting; abstains unless exactly one side is not the approved subject",
+  "dinov3": "DINOv3 ViT-B/16 band embedding, cosine to the approved painting, in an isolated Python environment; optional",
+  "models": "first-screen crop, upper and lower region, three seeded permutations, confidence kept"
+ },
+ "scores": {
+  "models": {
+   "qwen3-vl:4b-instruct": {
+    "after": {
+     "cases": 36,
+     "decided": 20,
+     "abstained": 16,
+     "abstainRate": 0.4444,
+     "correct": 6,
+     "wrong": 14,
+     "accuracy": 0.3,
+     "falsePositives": 11,
+     "controlCount": 15,
+     "fpRate": 0.7333,
+     "misses": 12,
+     "defectCount": 21,
+     "wrongCases": [
+      "ctrl-shipped",
+      "ctrl-marble",
+      "ctrl-console",
+      "ctrl-hybrid",
+      "ctrl-ledger",
+      "ctrl-resample-hybrid",
+      "ctrl-resample-marble",
+      "colour-tint",
+      "art-substitute-map",
+      "h-ctrl-roll",
+      "h-ctrl-signage",
+      "h-resample-jury",
+      "h-ctrl-shift",
+      "h-tint-vellum"
+     ],
+     "missedCases": [
+      "geo-squash-subtle",
+      "geo-mirror",
+      "colour-grey",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "hier-desk",
+      "h-squash-dossier",
+      "h-occlude-roll",
+      "h-contrast-jury"
+     ]
+    },
+    "before": {
+     "cases": 36,
+     "decided": 36,
+     "abstained": 0,
+     "abstainRate": 0,
+     "correct": 21,
+     "wrong": 15,
+     "accuracy": 0.5833,
+     "falsePositives": 15,
+     "controlCount": 15,
+     "fpRate": 1,
+     "misses": 0,
+     "defectCount": 21,
+     "wrongCases": [
+      "ctrl-shipped",
+      "ctrl-marble",
+      "ctrl-console",
+      "ctrl-hybrid",
+      "ctrl-ledger",
+      "ctrl-resample-hybrid",
+      "ctrl-resample-console",
+      "ctrl-resample-marble",
+      "h-ctrl-dossier",
+      "h-ctrl-roll",
+      "h-ctrl-signage",
+      "h-resample-jury",
+      "h-resample-vellum",
+      "h-ctrl-jpeg",
+      "h-ctrl-shift"
+     ],
+     "missedCases": []
+    },
+    "positions": {
+     "named": 208,
+     "first": 149,
+     "second": 59,
+     "ties": 8,
+     "rate": 0.2837
+    },
+    "positionsBefore": {
+     "named": 36,
+     "first": 36,
+     "second": 0,
+     "ties": 0,
+     "rate": 0
+    }
+   },
+   "qwen3-vl:8b-instruct": {
+    "after": {
+     "cases": 36,
+     "decided": 4,
+     "abstained": 32,
+     "abstainRate": 0.8889,
+     "correct": 3,
+     "wrong": 1,
+     "accuracy": 0.75,
+     "falsePositives": 0,
+     "controlCount": 15,
+     "fpRate": 0,
+     "misses": 17,
+     "defectCount": 21,
+     "wrongCases": [
+      "colour-tint"
+     ],
+     "missedCases": [
+      "geo-squash",
+      "geo-squash-subtle",
+      "geo-mirror",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "art-substitute-map",
+      "art-substitute-portrait",
+      "art-soft-upscale",
+      "hier-flat",
+      "hier-desk",
+      "h-squash-dossier",
+      "h-occlude-roll",
+      "h-blur-signage",
+      "h-tint-vellum"
+     ]
+    },
+    "before": {
+     "cases": 36,
+     "decided": 0,
+     "abstained": 36,
+     "abstainRate": 1,
+     "correct": 0,
+     "wrong": 0,
+     "accuracy": null,
+     "falsePositives": 0,
+     "controlCount": 15,
+     "fpRate": 0,
+     "misses": 21,
+     "defectCount": 21,
+     "wrongCases": [],
+     "missedCases": [
+      "geo-squash",
+      "geo-squash-subtle",
+      "geo-mirror",
+      "colour-grey",
+      "colour-tint",
+      "focus-blur",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "art-substitute-map",
+      "art-substitute-portrait",
+      "art-soft-upscale",
+      "hier-flat",
+      "hier-desk",
+      "h-squash-dossier",
+      "h-occlude-roll",
+      "h-blur-signage",
+      "h-tint-vellum",
+      "h-contrast-jury"
+     ]
+    },
+    "positions": {
+     "named": 68,
+     "first": 25,
+     "second": 43,
+     "ties": 148,
+     "rate": 0.6324
+    },
+    "positionsBefore": {
+     "named": 0,
+     "first": 0,
+     "second": 0,
+     "ties": 36,
+     "rate": null
+    }
+   }
+  },
+  "measured": {
+   "perceptual": {
+    "cases": 36,
+    "decided": 21,
+    "abstained": 15,
+    "abstainRate": 0.4167,
+    "correct": 21,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 0,
+    "defectCount": 21,
+    "wrongCases": [],
+    "missedCases": []
+   },
+   "regions": {
+    "cases": 36,
+    "decided": 11,
+    "abstained": 25,
+    "abstainRate": 0.6944,
+    "correct": 10,
+    "wrong": 1,
+    "accuracy": 0.9091,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 10,
+    "defectCount": 21,
+    "wrongCases": [
+     "h-tint-vellum"
+    ],
+    "missedCases": [
+     "geo-mirror",
+     "colour-grey",
+     "colour-tint",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "art-substitute-portrait",
+     "art-soft-upscale",
+     "h-occlude-roll",
+     "h-blur-signage"
+    ]
+   },
+   "semantic": {
+    "cases": 36,
+    "decided": 5,
+    "abstained": 31,
+    "abstainRate": 0.8611,
+    "correct": 5,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 16,
+    "defectCount": 21,
+    "wrongCases": [],
+    "missedCases": [
+     "geo-squash-subtle",
+     "colour-grey",
+     "colour-tint",
+     "focus-blur",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk",
+     "h-occlude-roll",
+     "h-blur-signage",
+     "h-tint-vellum",
+     "h-contrast-jury"
+    ]
+   },
+   "dinov3": {
+    "cases": 36,
+    "decided": 5,
+    "abstained": 31,
+    "abstainRate": 0.8611,
+    "correct": 5,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 15,
+    "fpRate": 0,
+    "misses": 16,
+    "defectCount": 21,
+    "wrongCases": [],
+    "missedCases": [
+     "geo-squash-subtle",
+     "geo-mirror",
+     "colour-grey",
+     "colour-tint",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk",
+     "h-squash-dossier",
+     "h-occlude-roll",
+     "h-tint-vellum",
+     "h-contrast-jury"
+    ]
+   }
+  },
+  "holdouts": {
+   "cases": 12,
+   "decided": 4,
+   "abstained": 8,
+   "abstainRate": 0.6667,
+   "correct": 4,
+   "wrong": 0,
+   "accuracy": 1,
+   "falsePositives": 0,
+   "controlCount": 7,
+   "fpRate": 0,
+   "misses": 1,
+   "defectCount": 5,
+   "wrongCases": [],
+   "missedCases": [
+    "h-tint-vellum"
+   ]
+  }
+ },
+ "rules": {
+  "R1_models_agree": {
+   "cases": 36,
+   "decided": 2,
+   "abstained": 34,
+   "abstainRate": 0.9444,
+   "correct": 1,
+   "wrong": 1,
+   "accuracy": 0.5,
+   "falsePositives": 0,
+   "controlCount": 15,
+   "fpRate": 0,
+   "misses": 19,
+   "defectCount": 21,
+   "wrongCases": [
+    "colour-tint"
+   ],
+   "missedCases": [
+    "geo-squash",
+    "geo-squash-subtle",
+    "geo-mirror",
+    "colour-grey",
+    "focus-blur-soft",
+    "text-contrast",
+    "text-contrast-ledger",
+    "place-occludes",
+    "place-drops",
+    "art-substitute-map",
+    "art-substitute-portrait",
+    "art-soft-upscale",
+    "hier-flat",
+    "hier-desk",
+    "h-squash-dossier",
+    "h-occlude-roll",
+    "h-blur-signage",
+    "h-tint-vellum",
+    "h-contrast-jury"
+   ]
+  },
+  "R2_measured": {
+   "cases": 36,
+   "decided": 20,
+   "abstained": 16,
+   "abstainRate": 0.4444,
+   "correct": 20,
+   "wrong": 0,
+   "accuracy": 1,
+   "falsePositives": 0,
+   "controlCount": 15,
+   "fpRate": 0,
+   "misses": 1,
+   "defectCount": 21,
+   "wrongCases": [],
+   "missedCases": [
+    "h-tint-vellum"
+   ]
+  },
+  "R3_measured_vetoed": {
+   "cases": 36,
+   "decided": 20,
+   "abstained": 16,
+   "abstainRate": 0.4444,
+   "correct": 20,
+   "wrong": 0,
+   "accuracy": 1,
+   "falsePositives": 0,
+   "controlCount": 15,
+   "fpRate": 0,
+   "misses": 1,
+   "defectCount": 21,
+   "wrongCases": [],
+   "missedCases": [
+    "h-tint-vellum"
+   ]
+  },
+  "R4_measured_dinov3": {
+   "cases": 36,
+   "decided": 20,
+   "abstained": 16,
+   "abstainRate": 0.4444,
+   "correct": 20,
+   "wrong": 0,
+   "accuracy": 1,
+   "falsePositives": 0,
+   "controlCount": 15,
+   "fpRate": 0,
+   "misses": 1,
+   "defectCount": 21,
+   "wrongCases": [],
+   "missedCases": [
+    "h-tint-vellum"
+   ]
+  }
+ },
+ "agreement": {
+  "perceptual_vs_regions": {
+   "n": 11,
+   "agree": 10,
+   "kappa": 0
+  },
+  "measured_vs_models": {
+   "n": 2,
+   "agree": 1,
+   "kappa": 0
+  },
+  "note": "Agreement is a diagnostic. Two instruments can be wrong together, and the bench counts that as a false positive, not as a confirmation."
+ },
+ "calibration": {
+  "all": {
+   "qwen3-vl:4b-instruct": {
+    "n": 208,
+    "ece": 0.5942,
+    "brier": 0.5823
+   },
+   "qwen3-vl:8b-instruct": {
+    "n": 68,
+    "ece": 0.2476,
+    "brier": 0.2796
+   }
+  },
+  "before": {
+   "qwen3-vl:4b-instruct": {
+    "n": 36,
+    "ece": 0.3167,
+    "brier": 0.3433
+   },
+   "qwen3-vl:8b-instruct": {
+    "n": 0,
+    "ece": null,
+    "brier": null
+   }
+  },
+  "note": "confidence is only meaningful where the call named a side"
+ },
+ "cost": {
+  "before": {
+   "calls": 72,
+   "meanMs": 3988
+  },
+  "after": {
+   "calls": 432,
+   "meanMs": 2177
+  },
+  "measuredMs": 9495
+ },
+ "decisions": {
+  "R1": [
+   {
+    "case": "ctrl-shipped",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-ledger",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-resample-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-resample-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-resample-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "geo-squash",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "geo-squash-subtle",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "geo-mirror",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "colour-grey",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "colour-tint",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "b"
+   },
+   {
+    "case": "focus-blur",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a"
+   },
+   {
+    "case": "focus-blur-soft",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "text-contrast",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "text-contrast-ledger",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "place-occludes",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "place-drops",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "art-substitute-map",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "art-substitute-portrait",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "art-soft-upscale",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "hier-flat",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "hier-desk",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "h-ctrl-dossier",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "h-ctrl-roll",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "h-ctrl-signage",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "h-resample-jury",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "h-resample-vellum",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "h-ctrl-jpeg",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "h-ctrl-shift",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "h-squash-dossier",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "h-occlude-roll",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "h-blur-signage",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "h-tint-vellum",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "h-contrast-jury",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   }
+  ],
+  "R2": [
+   {
+    "case": "ctrl-shipped",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-ledger",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "geo-squash",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "geo-squash-subtle",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "geo-mirror",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "colour-grey",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "colour-tint",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "focus-blur",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "focus-blur-soft",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "text-contrast",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "text-contrast-ledger",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "place-occludes",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "place-drops",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-substitute-map",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-substitute-portrait",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-soft-upscale",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "hier-flat",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "hier-desk",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "h-ctrl-dossier",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-ctrl-roll",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-ctrl-signage",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-resample-jury",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-resample-vellum",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-ctrl-jpeg",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-ctrl-shift",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-squash-dossier",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "h-occlude-roll",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "h-blur-signage",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "h-tint-vellum",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "case": "h-contrast-jury",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   }
+  ],
+  "R3": [
+   {
+    "case": "ctrl-shipped",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "ctrl-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "ctrl-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "ctrl-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "ctrl-ledger",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "ctrl-resample-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "ctrl-resample-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "ctrl-resample-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "geo-squash",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "geo-squash-subtle",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "geo-mirror",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "colour-grey",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "colour-tint",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "focus-blur",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "focus-blur-soft",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "text-contrast",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "text-contrast-ledger",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "place-occludes",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "place-drops",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "art-substitute-map",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "art-substitute-portrait",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "art-soft-upscale",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "hier-flat",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "hier-desk",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "h-ctrl-dossier",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "h-ctrl-roll",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "h-ctrl-signage",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "h-resample-jury",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "h-resample-vellum",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "h-ctrl-jpeg",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "h-ctrl-shift",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "h-squash-dossier",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "h-occlude-roll",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "h-blur-signage",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "h-tint-vellum",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": [
+     "a",
+     "b"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "h-contrast-jury",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   }
+  ],
+  "R4": [
+   {
+    "case": "ctrl-shipped",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-ledger",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "geo-squash",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "geo-squash-subtle",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "geo-mirror",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "colour-grey",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "colour-tint",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "focus-blur",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "focus-blur-soft",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "text-contrast",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "text-contrast-ledger",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "place-occludes",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "place-drops",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-substitute-map",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-substitute-portrait",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-soft-upscale",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "hier-flat",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "hier-desk",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "h-ctrl-dossier",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-ctrl-roll",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-ctrl-signage",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-resample-jury",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-resample-vellum",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-ctrl-jpeg",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-ctrl-shift",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "h-squash-dossier",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "h-occlude-roll",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "h-blur-signage",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "h-tint-vellum",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "case": "h-contrast-jury",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   }
+  ]
+ },
+ "note": "A bench, not a preference. Truth comes from how each case is built. No direction is selected, and no model agreement is treated as truth."
+}

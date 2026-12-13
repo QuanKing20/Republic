@@ -193,8 +193,11 @@ td:first-child,th:first-child{width:190px;color:var(--dim)}
 .screen{margin:0 0 34px}
 .screen h2{font-size:15px;margin:0 0 8px;color:var(--brass);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+main table{font-size:12px}
+main table th,main table td{padding:6px 7px}
 figure{margin:0}
-figure img{display:block;width:100%;border:1px solid var(--line);background:#fff}
+figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;border:1px solid var(--line);background:#0b1016}
+figure img.tall{aspect-ratio:16/10}
 figcaption{padding:6px 2px;font-size:12px;color:var(--dim)}
 .note{border-left:2px solid var(--brass);padding:8px 12px;background:#111a22;font-size:13px;color:#c9d3dd;margin:18px 0}
 a{color:#a9c8e0}

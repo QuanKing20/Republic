@@ -1,0 +1,1157 @@
+{
+ "schema": "republic.courts.comfort/1",
+ "at": "2026-12-13T20:54:25.366Z",
+ "record": "QA/screenshots/courts-directions/courts-directions.json",
+ "revision": "874dba0af358769774908940d1665c3d3f447a26",
+ "gate": {
+  "bright95": 0.04,
+  "meanLum": 0.42,
+  "dark15": 0.15,
+  "contrast": 4.2
+ },
+ "summary": {
+  "directions": 14,
+  "competitive": [
+   "shipped",
+   "archive-dossier",
+   "broadsheet-night",
+   "caseboard",
+   "chamber-console",
+   "chamber-marble",
+   "chancery-engraving",
+   "civic-signage",
+   "court-roll",
+   "docket-console",
+   "jury-box",
+   "register-olive",
+   "vellum-inset"
+  ],
+  "rejected": [
+   {
+    "variant": "bench-ledger",
+    "reasons": [
+     "near-white 9 % > 4 %",
+     "mean luminance 0.6462 > 0.42"
+    ]
+   }
+  ],
+  "meanBright95": 0.0064,
+  "meanPairSsim": 0.339,
+  "distinctPairs": 91,
+  "pairs": 91
+ },
+ "directions": [
+  {
+   "variant": "shipped",
+   "file": "QA/screenshots/courts-directions/shipped/courts-federal@1440.png",
+   "size": [
+    1440,
+    2732
+   ],
+   "mean": 0.1372,
+   "median": 0.11,
+   "p95": 0.37,
+   "bright85": 0.005,
+   "bright95": 0.0004,
+   "dark15": 0.6857,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 1751,
+   "firstRecordInFirstScreen": false,
+   "viewHeight": 2550,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "archive-dossier",
+   "file": "QA/screenshots/courts-directions/archive-dossier/courts-federal@1440.png",
+   "size": [
+    1440,
+    2463
+   ],
+   "mean": 0.1353,
+   "median": 0.11,
+   "p95": 0.25,
+   "bright85": 0.001,
+   "bright95": 0.0002,
+   "dark15": 0.5521,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 330,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 2282,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "bench-ledger",
+   "file": "QA/screenshots/courts-directions/bench-ledger/courts-federal@1440.png",
+   "size": [
+    1440,
+    2317
+   ],
+   "mean": 0.6462,
+   "median": 0.93,
+   "p95": 0.97,
+   "bright85": 0.6211,
+   "bright95": 0.085,
+   "dark15": 0.2813,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 599,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 2135,
+   "controls": 20,
+   "competitive": false,
+   "reasons": [
+    "near-white 9 % > 4 %",
+    "mean luminance 0.6462 > 0.42"
+   ],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "broadsheet-night",
+   "file": "QA/screenshots/courts-directions/broadsheet-night/courts-federal@1440.png",
+   "size": [
+    1440,
+    2311
+   ],
+   "mean": 0.1052,
+   "median": 0.07,
+   "p95": 0.25,
+   "bright85": 0.0037,
+   "bright95": 0.0002,
+   "dark15": 0.7735,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 355,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 2130,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "caseboard",
+   "file": "QA/screenshots/courts-directions/caseboard/courts-federal@1440.png",
+   "size": [
+    1440,
+    1827
+   ],
+   "mean": 0.138,
+   "median": 0.11,
+   "p95": 0.37,
+   "bright85": 0.0024,
+   "bright95": 0.0003,
+   "dark15": 0.6282,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 849,
+   "firstRecordInFirstScreen": false,
+   "viewHeight": 1645,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "chamber-console",
+   "file": "QA/screenshots/courts-directions/chamber-console/courts-federal@1440.png",
+   "size": [
+    1440,
+    2102
+   ],
+   "mean": 0.1228,
+   "median": 0.09,
+   "p95": 0.35,
+   "bright85": 0.0043,
+   "bright95": 0.0003,
+   "dark15": 0.7028,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 604,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 1920,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "chamber-marble",
+   "file": "QA/screenshots/courts-directions/chamber-marble/courts-federal@1440.png",
+   "size": [
+    1440,
+    2495
+   ],
+   "mean": 0.1179,
+   "median": 0.07,
+   "p95": 0.29,
+   "bright85": 0.0036,
+   "bright95": 0.0002,
+   "dark15": 0.712,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 1628,
+   "firstRecordInFirstScreen": false,
+   "viewHeight": 2313,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "chancery-engraving",
+   "file": "QA/screenshots/courts-directions/chancery-engraving/courts-federal@1440.png",
+   "size": [
+    1440,
+    1601
+   ],
+   "mean": 0.1356,
+   "median": 0.11,
+   "p95": 0.35,
+   "bright85": 0.0026,
+   "bright95": 0.0004,
+   "dark15": 0.5793,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 466,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 1420,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "civic-signage",
+   "file": "QA/screenshots/courts-directions/civic-signage/courts-federal@1440.png",
+   "size": [
+    1440,
+    1702
+   ],
+   "mean": 0.177,
+   "median": 0.15,
+   "p95": 0.45,
+   "bright85": 0.0079,
+   "bright95": 0.0004,
+   "dark15": 0.2627,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 379,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 1520,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "court-roll",
+   "file": "QA/screenshots/courts-directions/court-roll/courts-federal@1440.png",
+   "size": [
+    1440,
+    2141
+   ],
+   "mean": 0.1161,
+   "median": 0.09,
+   "p95": 0.29,
+   "bright85": 0.0028,
+   "bright95": 0.0004,
+   "dark15": 0.6477,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 653,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 1960,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "docket-console",
+   "file": "QA/screenshots/courts-directions/docket-console/courts-federal@1440.png",
+   "size": [
+    1440,
+    1541
+   ],
+   "mean": 0.1252,
+   "median": 0.07,
+   "p95": 0.39,
+   "bright85": 0.0058,
+   "bright95": 0.0012,
+   "dark15": 0.6555,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 347,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 1360,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "jury-box",
+   "file": "QA/screenshots/courts-directions/jury-box/courts-federal@1440.png",
+   "size": [
+    1440,
+    1788
+   ],
+   "mean": 0.1292,
+   "median": 0.09,
+   "p95": 0.33,
+   "bright85": 0.0027,
+   "bright95": 0.0003,
+   "dark15": 0.7225,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 345,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 1606,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "register-olive",
+   "file": "QA/screenshots/courts-directions/register-olive/courts-federal@1440.png",
+   "size": [
+    1440,
+    1870
+   ],
+   "mean": 0.1884,
+   "median": 0.15,
+   "p95": 0.33,
+   "bright85": 0.0025,
+   "bright95": 0.0003,
+   "dark15": 0.2195,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 303,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 1688,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  },
+  {
+   "variant": "vellum-inset",
+   "file": "QA/screenshots/courts-directions/vellum-inset/courts-federal@1440.png",
+   "size": [
+    1440,
+    1684
+   ],
+   "mean": 0.1753,
+   "median": 0.11,
+   "p95": 0.87,
+   "bright85": 0.0678,
+   "bright95": 0.0005,
+   "dark15": 0.5475,
+   "worstContrast": null,
+   "lowContrast": 0,
+   "defects": 0,
+   "defectKinds": [],
+   "docketRows": 4,
+   "benchCards": 9,
+   "firstRecordY": 414,
+   "firstRecordInFirstScreen": true,
+   "viewHeight": 1503,
+   "controls": 20,
+   "competitive": true,
+   "reasons": [],
+   "nearDuplicateOf": []
+  }
+ ],
+ "pairs": [
+  {
+   "a": "shipped",
+   "b": "archive-dossier",
+   "ssim": 0.453,
+   "dhash": 22,
+   "histogram": 0.0333,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "bench-ledger",
+   "ssim": 0.2402,
+   "dhash": 26,
+   "histogram": 0.6435,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "broadsheet-night",
+   "ssim": 0.4264,
+   "dhash": 28,
+   "histogram": 0.0335,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "caseboard",
+   "ssim": 0.3174,
+   "dhash": 18,
+   "histogram": 0.0371,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "chamber-console",
+   "ssim": 0.3622,
+   "dhash": 17,
+   "histogram": 0.0218,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "chamber-marble",
+   "ssim": 0.411,
+   "dhash": 19,
+   "histogram": 0.0255,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "chancery-engraving",
+   "ssim": 0.332,
+   "dhash": 21,
+   "histogram": 0.0188,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "civic-signage",
+   "ssim": 0.2778,
+   "dhash": 17,
+   "histogram": 0.0539,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "court-roll",
+   "ssim": 0.3446,
+   "dhash": 21,
+   "histogram": 0.0243,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "docket-console",
+   "ssim": 0.2606,
+   "dhash": 21,
+   "histogram": 0.0181,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "jury-box",
+   "ssim": 0.3732,
+   "dhash": 16,
+   "histogram": 0.025,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "register-olive",
+   "ssim": 0.3027,
+   "dhash": 26,
+   "histogram": 0.0652,
+   "distinct": true
+  },
+  {
+   "a": "shipped",
+   "b": "vellum-inset",
+   "ssim": 0.2743,
+   "dhash": 28,
+   "histogram": 0.0766,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "bench-ledger",
+   "ssim": 0.276,
+   "dhash": 20,
+   "histogram": 0.6611,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "broadsheet-night",
+   "ssim": 0.4778,
+   "dhash": 28,
+   "histogram": 0.0061,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "caseboard",
+   "ssim": 0.3697,
+   "dhash": 24,
+   "histogram": 0.0478,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "chamber-console",
+   "ssim": 0.3974,
+   "dhash": 19,
+   "histogram": 0.0194,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "chamber-marble",
+   "ssim": 0.5022,
+   "dhash": 17,
+   "histogram": 0.0127,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "chancery-engraving",
+   "ssim": 0.3855,
+   "dhash": 23,
+   "histogram": 0.025,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "civic-signage",
+   "ssim": 0.3657,
+   "dhash": 15,
+   "histogram": 0.0681,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "court-roll",
+   "ssim": 0.4056,
+   "dhash": 25,
+   "histogram": 0.0189,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "docket-console",
+   "ssim": 0.2957,
+   "dhash": 17,
+   "histogram": 0.0325,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "jury-box",
+   "ssim": 0.4278,
+   "dhash": 18,
+   "histogram": 0.0209,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "register-olive",
+   "ssim": 0.3799,
+   "dhash": 22,
+   "histogram": 0.072,
+   "distinct": true
+  },
+  {
+   "a": "archive-dossier",
+   "b": "vellum-inset",
+   "ssim": 0.3074,
+   "dhash": 26,
+   "histogram": 0.0887,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "broadsheet-night",
+   "ssim": 0.2897,
+   "dhash": 36,
+   "histogram": 0.6606,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "caseboard",
+   "ssim": 0.217,
+   "dhash": 18,
+   "histogram": 0.6464,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "chamber-console",
+   "ssim": 0.2396,
+   "dhash": 25,
+   "histogram": 0.6509,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "chamber-marble",
+   "ssim": 0.2496,
+   "dhash": 25,
+   "histogram": 0.6554,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "chancery-engraving",
+   "ssim": 0.2088,
+   "dhash": 27,
+   "histogram": 0.6517,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "civic-signage",
+   "ssim": 0.1896,
+   "dhash": 21,
+   "histogram": 0.6432,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "court-roll",
+   "ssim": 0.2419,
+   "dhash": 25,
+   "histogram": 0.6541,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "docket-console",
+   "ssim": 0.1694,
+   "dhash": 27,
+   "histogram": 0.649,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "jury-box",
+   "ssim": 0.2069,
+   "dhash": 20,
+   "histogram": 0.6571,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "register-olive",
+   "ssim": 0.2426,
+   "dhash": 18,
+   "histogram": 0.6521,
+   "distinct": true
+  },
+  {
+   "a": "bench-ledger",
+   "b": "vellum-inset",
+   "ssim": 0.2193,
+   "dhash": 18,
+   "histogram": 0.582,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "caseboard",
+   "ssim": 0.3622,
+   "dhash": 28,
+   "histogram": 0.0497,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "chamber-console",
+   "ssim": 0.3859,
+   "dhash": 27,
+   "histogram": 0.0213,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "chamber-marble",
+   "ssim": 0.4081,
+   "dhash": 29,
+   "histogram": 0.0136,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "chancery-engraving",
+   "ssim": 0.3669,
+   "dhash": 27,
+   "histogram": 0.0259,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "civic-signage",
+   "ssim": 0.2966,
+   "dhash": 29,
+   "histogram": 0.067,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "court-roll",
+   "ssim": 0.4249,
+   "dhash": 33,
+   "histogram": 0.02,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "docket-console",
+   "ssim": 0.3177,
+   "dhash": 25,
+   "histogram": 0.0335,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "jury-box",
+   "ssim": 0.4497,
+   "dhash": 26,
+   "histogram": 0.0223,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "register-olive",
+   "ssim": 0.324,
+   "dhash": 30,
+   "histogram": 0.0708,
+   "distinct": true
+  },
+  {
+   "a": "broadsheet-night",
+   "b": "vellum-inset",
+   "ssim": 0.3335,
+   "dhash": 28,
+   "histogram": 0.0909,
+   "distinct": true
+  },
+  {
+   "a": "caseboard",
+   "b": "chamber-console",
+   "ssim": 0.386,
+   "dhash": 15,
+   "histogram": 0.0405,
+   "distinct": true
+  },
+  {
+   "a": "caseboard",
+   "b": "chamber-marble",
+   "ssim": 0.3479,
+   "dhash": 19,
+   "histogram": 0.0437,
+   "distinct": true
+  },
+  {
+   "a": "caseboard",
+   "b": "chancery-engraving",
+   "ssim": 0.3845,
+   "dhash": 27,
+   "histogram": 0.0354,
+   "distinct": true
+  },
+  {
+   "a": "caseboard",
+   "b": "civic-signage",
+   "ssim": 0.3458,
+   "dhash": 19,
+   "histogram": 0.0555,
+   "distinct": true
+  },
+  {
+   "a": "caseboard",
+   "b": "court-roll",
+   "ssim": 0.3748,
+   "dhash": 21,
+   "histogram": 0.0381,
+   "distinct": true
+  },
+  {
+   "a": "caseboard",
+   "b": "docket-console",
+   "ssim": 0.3279,
+   "dhash": 17,
+   "histogram": 0.0406,
+   "distinct": true
+  },
+  {
+   "a": "caseboard",
+   "b": "jury-box",
+   "ssim": 0.4778,
+   "dhash": 20,
+   "histogram": 0.0396,
+   "distinct": true
+  },
+  {
+   "a": "caseboard",
+   "b": "register-olive",
+   "ssim": 0.3707,
+   "dhash": 22,
+   "histogram": 0.0626,
+   "distinct": true
+  },
+  {
+   "a": "caseboard",
+   "b": "vellum-inset",
+   "ssim": 0.4028,
+   "dhash": 16,
+   "histogram": 0.0742,
+   "distinct": true
+  },
+  {
+   "a": "chamber-console",
+   "b": "chamber-marble",
+   "ssim": 0.4188,
+   "dhash": 10,
+   "histogram": 0.0089,
+   "distinct": true
+  },
+  {
+   "a": "chamber-console",
+   "b": "chancery-engraving",
+   "ssim": 0.3615,
+   "dhash": 24,
+   "histogram": 0.0164,
+   "distinct": true
+  },
+  {
+   "a": "chamber-console",
+   "b": "civic-signage",
+   "ssim": 0.2958,
+   "dhash": 18,
+   "histogram": 0.0582,
+   "distinct": true
+  },
+  {
+   "a": "chamber-console",
+   "b": "court-roll",
+   "ssim": 0.4561,
+   "dhash": 16,
+   "histogram": 0.0126,
+   "distinct": true
+  },
+  {
+   "a": "chamber-console",
+   "b": "docket-console",
+   "ssim": 0.3306,
+   "dhash": 14,
+   "histogram": 0.0172,
+   "distinct": true
+  },
+  {
+   "a": "chamber-console",
+   "b": "jury-box",
+   "ssim": 0.3789,
+   "dhash": 23,
+   "histogram": 0.0129,
+   "distinct": true
+  },
+  {
+   "a": "chamber-console",
+   "b": "register-olive",
+   "ssim": 0.3084,
+   "dhash": 21,
+   "histogram": 0.0656,
+   "distinct": true
+  },
+  {
+   "a": "chamber-console",
+   "b": "vellum-inset",
+   "ssim": 0.3239,
+   "dhash": 19,
+   "histogram": 0.0787,
+   "distinct": true
+  },
+  {
+   "a": "chamber-marble",
+   "b": "chancery-engraving",
+   "ssim": 0.3595,
+   "dhash": 24,
+   "histogram": 0.0205,
+   "distinct": true
+  },
+  {
+   "a": "chamber-marble",
+   "b": "civic-signage",
+   "ssim": 0.2839,
+   "dhash": 20,
+   "histogram": 0.0632,
+   "distinct": true
+  },
+  {
+   "a": "chamber-marble",
+   "b": "court-roll",
+   "ssim": 0.3829,
+   "dhash": 22,
+   "histogram": 0.0146,
+   "distinct": true
+  },
+  {
+   "a": "chamber-marble",
+   "b": "docket-console",
+   "ssim": 0.2886,
+   "dhash": 18,
+   "histogram": 0.025,
+   "distinct": true
+  },
+  {
+   "a": "chamber-marble",
+   "b": "jury-box",
+   "ssim": 0.3443,
+   "dhash": 25,
+   "histogram": 0.0159,
+   "distinct": true
+  },
+  {
+   "a": "chamber-marble",
+   "b": "register-olive",
+   "ssim": 0.2944,
+   "dhash": 27,
+   "histogram": 0.0681,
+   "distinct": true
+  },
+  {
+   "a": "chamber-marble",
+   "b": "vellum-inset",
+   "ssim": 0.2636,
+   "dhash": 27,
+   "histogram": 0.0841,
+   "distinct": true
+  },
+  {
+   "a": "chancery-engraving",
+   "b": "civic-signage",
+   "ssim": 0.3599,
+   "dhash": 20,
+   "histogram": 0.0543,
+   "distinct": true
+  },
+  {
+   "a": "chancery-engraving",
+   "b": "court-roll",
+   "ssim": 0.3926,
+   "dhash": 26,
+   "histogram": 0.0145,
+   "distinct": true
+  },
+  {
+   "a": "chancery-engraving",
+   "b": "docket-console",
+   "ssim": 0.3735,
+   "dhash": 20,
+   "histogram": 0.0208,
+   "distinct": true
+  },
+  {
+   "a": "chancery-engraving",
+   "b": "jury-box",
+   "ssim": 0.4318,
+   "dhash": 29,
+   "histogram": 0.0138,
+   "distinct": true
+  },
+  {
+   "a": "chancery-engraving",
+   "b": "register-olive",
+   "ssim": 0.3349,
+   "dhash": 25,
+   "histogram": 0.0642,
+   "distinct": true
+  },
+  {
+   "a": "chancery-engraving",
+   "b": "vellum-inset",
+   "ssim": 0.3591,
+   "dhash": 29,
+   "histogram": 0.0728,
+   "distinct": true
+  },
+  {
+   "a": "civic-signage",
+   "b": "court-roll",
+   "ssim": 0.3207,
+   "dhash": 24,
+   "histogram": 0.0591,
+   "distinct": true
+  },
+  {
+   "a": "civic-signage",
+   "b": "docket-console",
+   "ssim": 0.2736,
+   "dhash": 16,
+   "histogram": 0.0553,
+   "distinct": true
+  },
+  {
+   "a": "civic-signage",
+   "b": "jury-box",
+   "ssim": 0.3704,
+   "dhash": 23,
+   "histogram": 0.0607,
+   "distinct": true
+  },
+  {
+   "a": "civic-signage",
+   "b": "register-olive",
+   "ssim": 0.3843,
+   "dhash": 19,
+   "histogram": 0.0603,
+   "distinct": true
+  },
+  {
+   "a": "civic-signage",
+   "b": "vellum-inset",
+   "ssim": 0.3199,
+   "dhash": 21,
+   "histogram": 0.0739,
+   "distinct": true
+  },
+  {
+   "a": "court-roll",
+   "b": "docket-console",
+   "ssim": 0.3291,
+   "dhash": 24,
+   "histogram": 0.0233,
+   "distinct": true
+  },
+  {
+   "a": "court-roll",
+   "b": "jury-box",
+   "ssim": 0.3747,
+   "dhash": 25,
+   "histogram": 0.0125,
+   "distinct": true
+  },
+  {
+   "a": "court-roll",
+   "b": "register-olive",
+   "ssim": 0.3077,
+   "dhash": 21,
+   "histogram": 0.0662,
+   "distinct": true
+  },
+  {
+   "a": "court-roll",
+   "b": "vellum-inset",
+   "ssim": 0.3422,
+   "dhash": 27,
+   "histogram": 0.0789,
+   "distinct": true
+  },
+  {
+   "a": "docket-console",
+   "b": "jury-box",
+   "ssim": 0.3378,
+   "dhash": 23,
+   "histogram": 0.0221,
+   "distinct": true
+  },
+  {
+   "a": "docket-console",
+   "b": "register-olive",
+   "ssim": 0.2236,
+   "dhash": 19,
+   "histogram": 0.0654,
+   "distinct": true
+  },
+  {
+   "a": "docket-console",
+   "b": "vellum-inset",
+   "ssim": 0.3375,
+   "dhash": 19,
+   "histogram": 0.0729,
+   "distinct": true
+  },
+  {
+   "a": "jury-box",
+   "b": "register-olive",
+   "ssim": 0.3946,
+   "dhash": 20,
+   "histogram": 0.0673,
+   "distinct": true
+  },
+  {
+   "a": "jury-box",
+   "b": "vellum-inset",
+   "ssim": 0.3691,
+   "dhash": 24,
+   "histogram": 0.0777,
+   "distinct": true
+  },
+  {
+   "a": "register-olive",
+   "b": "vellum-inset",
+   "ssim": 0.2935,
+   "dhash": 22,
+   "histogram": 0.0862,
+   "distinct": true
+  }
+ ],
+ "note": "Brightness, contrast and density are measured on the capture. Composition distance is measured between two captures of the same screen; a pair that is not distinct is a recolour. The gate is a budget for this lane, not a law."
+}
