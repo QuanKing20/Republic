@@ -14,7 +14,13 @@
 - After: mean exit about 77, range 70-93, mean tenure 20 years (the starting bench begins mid-career, which lowers the mean).
 - Nomination text showed a random "age N" different from the age the seated justice then held. Fixed: age is set once when candidates are generated.
 
+## State courts of last resort (implemented)
+Source: National Center for State Courts and Brennan Center tables as reproduced at https://en.wikipedia.org/wiki/State_supreme_courts_in_the_United_States (secondary; primary NCSC page to verify). The table lives in `SCT` (`src/courts.js`): size 5, 7 or 9 per state, selection method (partisan election, nonpartisan election, Missouri plan, governor plus commission, governor plus Senate, governor plus council, legislature), term and mandatory retirement age.
+- Elected and Missouri-plan courts: vacancies are filled by the governor with no Senate vote; at the end of a term the voters decide (`ctVoters`). Outliers relative to the state's own politics lose far more often than mainstream justices (tested). Missouri-plan and commission shortlists are drawn closer to the center.
+- Confirmation states (governor plus Senate or council, legislature) keep the confirmation vote.
+- A mandatory retirement age forces a justice off the bench; others follow the same late-70s hazard as the federal bench.
+- OK and TX also have a criminal-appeals court of last resort; only the main civil court is modelled. Re-appointment of governor-appointed justices at term end is treated as automatic.
+
 ## Simplifications (deliberate, still open)
-- Every state court has seven justices, governor nominates, state senate confirms. Per-state sizes and selection methods are not modelled (to verify and add).
 - State laws are reviewed only by the state supreme court; real federal-claim challenges would go to federal courts and the U.S. Supreme Court.
 - No recusals, no certiorari discretion beyond the salience rule.
