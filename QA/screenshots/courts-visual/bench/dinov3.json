@@ -1,0 +1,306 @@
+{
+ "schema": "republic.courts.dinov3/1",
+ "model": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+ "at": "2026-12-13T20:32:42Z",
+ "band": [
+  0.1,
+  0.38
+ ],
+ "loadMs": 922,
+ "record": {
+  "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
+  "sha256": "5c3db7d8e33d1e91be90f8534a55058ea5e02e40439878517560e411672ebb09"
+ },
+ "cases": 24,
+ "rows": {
+  "ctrl-shipped": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-marble": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-console": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-hybrid": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-ledger": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-resample-hybrid": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9996,
+    "a_b": 0.9996
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9899,
+    "a_b": 0.9899
+   }
+  },
+  "ctrl-resample-console": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9997,
+    "a_b": 0.9997
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9748,
+    "a_b": 0.9748
+   }
+  },
+  "ctrl-resample-marble": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9996,
+    "a_b": 0.9996
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9929,
+    "a_b": 0.9929
+   }
+  },
+  "geo-squash": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9108,
+    "a_b": 0.9108
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8807,
+    "a_b": 0.8807
+   }
+  },
+  "geo-squash-subtle": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9697,
+    "a_b": 0.9697
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9433,
+    "a_b": 0.9433
+   }
+  },
+  "geo-mirror": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.98,
+    "a_b": 0.98
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9418,
+    "a_b": 0.9418
+   }
+  },
+  "colour-grey": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9519,
+    "a_b": 0.9519
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.953,
+    "a_b": 0.953
+   }
+  },
+  "colour-tint": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9671,
+    "a_b": 0.9671
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9593,
+    "a_b": 0.9593
+   }
+  },
+  "focus-blur": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9721,
+    "a_b": 0.9721
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.818,
+    "a_b": 0.818
+   }
+  },
+  "focus-blur-soft": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9965,
+    "a_b": 0.9965
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9476,
+    "a_b": 0.9476
+   }
+  },
+  "text-contrast": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9918,
+    "a_b": 0.9918
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9595,
+    "a_b": 0.9595
+   }
+  },
+  "text-contrast-ledger": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9667,
+    "a_b": 0.9667
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9818,
+    "a_b": 0.9818
+   }
+  },
+  "place-occludes": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9747,
+    "a_b": 0.9747
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "place-drops": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.8928,
+    "a_b": 0.8928
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "art-substitute-map": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.8228,
+    "a_b": 0.8228
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.6162,
+    "a_b": 0.6162
+   }
+  },
+  "art-substitute-portrait": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9218,
+    "a_b": 0.9218
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.7098,
+    "a_b": 0.7098
+   }
+  },
+  "art-soft-upscale": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9939,
+    "a_b": 0.9939
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9531,
+    "a_b": 0.9531
+   }
+  },
+  "hier-flat": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9801,
+    "a_b": 0.9801
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "hier-desk": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9179,
+    "a_b": 0.9179
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9601,
+    "a_b": 0.9601
+   }
+  }
+ },
+ "note": "Cosine similarity of DINOv3 embeddings against the approved capture. Reference-aware, like the perceptual instrument; scored on the bench and never used as a verdict on its own."
+}

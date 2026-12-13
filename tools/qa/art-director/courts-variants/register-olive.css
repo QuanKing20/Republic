@@ -1,0 +1,205 @@
+/* REGISTER-OLIVE — the court as a bound register on a reading desk.
+ *
+ * Structural bet: one ruled sheet, no cards at all. Every case is a line in a single register with a running head, a
+ * marginal file number, a wide name column, a narrow stage column and a date column; a red vertical rule keeps the
+ * margin. The bench is a short register at the foot of the sheet. Ground is a medium olive-grey — a lit desk, not a
+ * white page — and the ruling is muted red and buff, like a clerk's book.
+ *
+ * CSS only. Markup, mechanics and artwork are the shipped ones.
+ */
+
+.shell .view[data-screen="Courts"],
+.shell .view[data-screen="Justice"] {
+  --reg-desk: #2f332c;
+  --reg-sheet: #383d34;
+  --reg-sheet-2: #3e433a;
+  --reg-rule: #5a5f4f;
+  --reg-rule-2: #787d68;
+  --reg-buff: #f0e8d4;
+  --reg-ink: #23261f;
+  --reg-body: #ddd6c2;
+  --reg-dim: #b8b6a3;
+  --reg-red: #f2856f;
+  --reg-blue: #8fa6b4;
+  background: var(--reg-desk);
+  color: var(--reg-body);
+  font-family: var(--serif);
+}
+.shell .view[data-screen="Courts"] *,
+.shell .view[data-screen="Justice"] * { border-radius: 0; }
+
+/* ---- Heading printed on the sheet ------------------------------------------------------------------------ */
+.shell .view[data-screen="Courts"] .report-hero,
+.shell .view[data-screen="Justice"] .report-hero {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 0 16px;
+  margin: 0 0 4px; padding: 12px 18px 11px; min-height: 0;
+  border: 0; border-bottom: 2px solid var(--reg-ink); background: var(--reg-sheet-2);
+}
+.shell .view[data-screen="Courts"] .report-hero > .scene-paint,
+.shell .view[data-screen="Justice"] .report-hero > .scene-paint {
+  position: relative; inset: auto; order: 3; width: 150px; height: 62px; object-fit: cover; object-position: center 45%;
+  grid-column: 3; grid-row: 1; opacity: .68; filter: saturate(.45) contrast(1.1) brightness(.9);
+  border: 1px solid var(--reg-rule-2); z-index: 0;
+}
+.shell .view[data-screen="Courts"] .report-hero:has(>.scene-paint.is-ready):before,
+.shell .view[data-screen="Justice"] .report-hero:has(>.scene-paint.is-ready):before { content: none; }
+.shell .view[data-screen="Courts"] .report-hero-emblem,
+.shell .view[data-screen="Justice"] .report-hero-emblem {
+  grid-column: 1; width: 46px; height: 46px; border: 2px solid var(--reg-red); color: var(--reg-red); background: none;
+}
+.shell .view[data-screen="Courts"] .report-hero-emblem svg,
+.shell .view[data-screen="Justice"] .report-hero-emblem svg { width: 24px; height: 24px; }
+.shell .view[data-screen="Courts"] .report-hero-heading,
+.shell .view[data-screen="Justice"] .report-hero-heading { grid-column: 2; min-width: 0; padding-right: 14px; }
+.shell .view[data-screen="Courts"] .report-hero-heading small,
+.shell .view[data-screen="Justice"] .report-hero-heading small {
+  font: 700 8px/1.4 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: #ffbcaa;
+}
+.shell .view[data-screen="Courts"] .report-hero-heading h2,
+.shell .view[data-screen="Justice"] .report-hero-heading h2 {
+  font: 400 28px/1.05 var(--serif); font-variant: small-caps; letter-spacing: .06em; color: var(--reg-buff); margin: 2px 0 0;
+}
+.shell .view[data-screen="Courts"] .report-hero-heading p,
+.shell .view[data-screen="Justice"] .report-hero-heading p {
+  font: 9px/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--reg-dim); margin: 3px 0 0;
+}
+.shell .view[data-screen="Courts"] .report-issue,
+.shell .view[data-screen="Justice"] .report-issue {
+  grid-column: 3; grid-row: 1; align-self: end; flex-direction: column; align-items: flex-end; gap: 1px;
+  border: 0; padding: 0 0 2px; text-align: right;
+}
+.shell .view[data-screen="Courts"] .report-issue small,
+.shell .view[data-screen="Justice"] .report-issue small { font: 700 7px/1.3 var(--sans); letter-spacing: .2em; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .report-issue time,
+.shell .view[data-screen="Justice"] .report-issue time { font: 500 11px/1.2 ui-monospace, Menlo, monospace; color: var(--reg-body); }
+.shell .view[data-screen="Courts"] .report-issue span,
+.shell .view[data-screen="Justice"] .report-issue span { display: none; }
+
+/* ---- Nav: index tabs on the sheet edge ------------------------------------------------------------------ */
+.shell .view[data-screen="Courts"] .court-nav { margin: 0; padding: 7px 18px 8px; border: 0; background: var(--reg-sheet); border-bottom: 1px solid var(--reg-rule); }
+.shell .view[data-screen="Courts"] .subnav { gap: 6px; margin: 0 0 4px; }
+.shell .view[data-screen="Courts"] .subnav button {
+  font: 700 8.5px/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--reg-body); background: none; border: 1px solid transparent; min-height: 26px; padding: 3px 10px;
+}
+.shell .view[data-screen="Courts"] .subnav button.on { border-color: var(--reg-red); color: var(--reg-buff); background: #43362f; }
+.shell .view[data-screen="Courts"] .court-nav small.m { font: 10.5px/1.5 var(--serif); font-style: italic; color: var(--reg-dim); max-width: 86ch; }
+
+/* ---- Strip: the sheet's standfirst --------------------------------------------------------------------- */
+.shell .view[data-screen="Courts"] .court-strip {
+  grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; margin: 0; padding: 9px 18px;
+  border: 0; border-bottom: 1px solid var(--reg-rule); background: var(--reg-sheet);
+}
+.shell .view[data-screen="Courts"] .court-strip-copy .command-kicker { font: 700 7.5px/1.4 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .court-strip-copy p { font: 12.5px/1.55 var(--serif); color: var(--reg-body); margin: 2px 0 0; max-width: 90ch; }
+.shell .view[data-screen="Courts"] .court-strip-stats { border: 0; display: flex; gap: 0; align-self: center; }
+.shell .view[data-screen="Courts"] .cs-stat { padding: 0 14px; border-left: 1px solid var(--reg-rule); text-align: right; }
+.shell .view[data-screen="Courts"] .cs-stat small { font: 700 7px/1.4 var(--sans); letter-spacing: .18em; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .cs-stat b { font: 400 17px/1.05 var(--serif); color: var(--reg-buff); }
+.shell .view[data-screen="Courts"] .cs-stat span { font: 8px/1.3 var(--serif); font-style: italic; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .court-facade { display: none; }
+
+/* ---- The register ------------------------------------------------------------------------------------- */
+.shell .view[data-screen="Courts"] .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--reg-sheet); border-bottom: 1px solid var(--reg-rule); }
+.shell .view[data-screen="Courts"] .cols > div:first-child { display: contents; }
+.shell .view[data-screen="Courts"] .court-docket { grid-column: 1; grid-row: 1; padding: 0; border: 0; background: none; }
+.shell .view[data-screen="Courts"] .judicial-bench { grid-column: 1; grid-row: 2; margin: 0; padding: 10px 18px 14px; border-top: 2px solid var(--reg-ink); }
+.shell .view[data-screen="Courts"] .court-recent { grid-column: 1; grid-row: 3; padding: 0 18px 14px; }
+.shell .view[data-screen="Courts"] .cols > div + div { grid-column: 1; grid-row: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 22px; padding: 12px 18px 16px; border-top: 1px solid var(--reg-rule); }
+.shell .view[data-screen="Courts"] .court-docket-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px;
+  margin: 0; padding: 9px 18px 7px; border-bottom: 1px solid var(--reg-rule); background: var(--reg-sheet-2);
+}
+.shell .view[data-screen="Courts"] .court-docket-head h3 { font: 400 15px/1.3 var(--serif); font-variant: small-caps; letter-spacing: .12em; color: var(--reg-buff); }
+.shell .view[data-screen="Courts"] .court-docket-head small.m { font: 9px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .court-stages {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 5px 18px;
+  border-bottom: 1px solid var(--reg-rule); background: var(--reg-sheet);
+}
+.shell .view[data-screen="Courts"] .court-stage { display: flex; align-items: baseline; gap: 7px; padding-right: 12px; border-right: 1px solid var(--reg-rule); }
+.shell .view[data-screen="Courts"] .court-stage:last-child { border-right: 0; }
+.shell .view[data-screen="Courts"] .court-stage span { font: 7.5px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .court-stage b { font: 400 12px/1 var(--serif); color: var(--reg-buff); }
+.shell .view[data-screen="Courts"] .court-stage i { display: none; }
+
+.shell .view[data-screen="Courts"] .judicial-case {
+  counter-increment: regline; display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 128px 118px; gap: 0 14px; align-items: start;
+  margin: 0; padding: 8px 18px 7px 0; border: 0; border-bottom: 1px solid rgba(122, 127, 104, .45);
+  background: none; box-shadow: none; position: relative;
+}
+.shell .view[data-screen="Courts"] .court-docket { counter-reset: regline; }
+.shell .view[data-screen="Courts"] .judicial-case:before {
+  content: counter(regline, decimal-leading-zero); grid-column: 1; grid-row: 1 / span 4; justify-self: end;
+  font: 400 11px/1.3 ui-monospace, Menlo, monospace; color: var(--reg-dim); padding-top: 2px;
+}
+.shell .view[data-screen="Courts"] .judicial-case:after {
+  content: ""; position: absolute; left: 48px; top: 0; bottom: 0; width: 1px; background: rgba(184, 87, 74, .5);
+}
+.shell .view[data-screen="Courts"] .judicial-case .row { display: contents; }
+.shell .view[data-screen="Courts"] .judicial-case .row > span { grid-column: 2; grid-row: 1; }
+.shell .view[data-screen="Courts"] .judicial-case .row > button { grid-column: 4; grid-row: 1; justify-self: end; }
+.shell .view[data-screen="Courts"] .judicial-case .row span > b { font: 500 12.5px/1.35 var(--serif); color: var(--reg-buff); }
+.shell .view[data-screen="Courts"] .judicial-case .row small.m { font: 9.5px/1.45 var(--serif); font-style: italic; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .judicial-case button.s {
+  font: 700 7.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--reg-ink);
+  background: var(--reg-buff); border: 0; min-height: 24px; padding: 3px 9px;
+}
+.shell .view[data-screen="Courts"] .judicial-case .stg { grid-column: 3; grid-row: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin: 1px 0 0; }
+.shell .view[data-screen="Courts"] .judicial-case .stg span {
+  font: 0/0 var(--sans); height: 5px; background: rgba(122, 127, 104, .35); color: var(--reg-buff); border: 0; padding: 0; overflow: hidden;
+}
+.shell .view[data-screen="Courts"] .judicial-case .stg span.dn { background: var(--reg-blue); color: var(--reg-ink); }
+.shell .view[data-screen="Courts"] .judicial-case .stg span.on { background: var(--reg-red); color: var(--reg-ink); }
+.shell .view[data-screen="Courts"] .judicial-case > small.m { grid-column: 2 / 4; grid-row: 2; font: 9px/1.5 var(--sans); color: var(--reg-body); margin-top: 3px; }
+.shell .view[data-screen="Courts"] .judicial-case > div[style] { grid-column: 2 / 5; grid-row: 3; }
+.shell .view[data-screen="Courts"] .judicial-case .n { border: 0; background: none; padding: 3px 0; }
+
+/* ---- Bench as a short register at the foot ------------------------------------------------------------ */
+.shell .view[data-screen="Courts"] .judicial-bench > h3 { font: 400 13px/1.3 var(--serif); font-variant: small-caps; letter-spacing: .12em; color: var(--reg-buff); margin: 0 0 6px; }
+.shell .view[data-screen="Courts"] .judicial-alignment { border: 0; background: none; padding: 0; margin: 0 0 8px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.shell .view[data-screen="Courts"] .judicial-alignment-heading { display: flex; align-items: baseline; gap: 7px; }
+.shell .view[data-screen="Courts"] .judicial-alignment-heading small { font: 700 7px/1.4 var(--sans); letter-spacing: .2em; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .judicial-alignment-heading span { font: 9px/1.4 var(--serif); font-style: italic; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .judicial-alignment-grid { display: flex; gap: 14px; }
+.shell .view[data-screen="Courts"] .judicial-band { display: flex; align-items: baseline; gap: 5px; background: none; border: 0; padding: 0; }
+.shell .view[data-screen="Courts"] .judicial-band span { font: 8px/1.4 var(--serif); font-variant: small-caps; color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .judicial-band strong { font: 400 12px/1 var(--serif); color: var(--reg-buff); }
+.shell .view[data-screen="Courts"] .judicial-markers { display: none; }
+.shell .view[data-screen="Courts"] .judicial-bench .bench {
+  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0;
+  border-top: 1px solid var(--reg-rule-2); border-bottom: 1px solid var(--reg-rule-2);
+}
+.shell .view[data-screen="Courts"] .judicial-bench .jus {
+  display: block; padding: 6px 7px 7px; border: 0; border-right: 1px solid rgba(122, 127, 104, .45); background: none; box-shadow: none;
+}
+.shell .view[data-screen="Courts"] .judicial-bench .jus:last-child { border-right: 0; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus .pf { width: 26px; height: 26px; margin: 0 0 4px; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus .pf img { filter: grayscale(.8) contrast(1.1) sepia(.1); }
+.shell .view[data-screen="Courts"] .judicial-bench .jus h4 { margin: 0; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus h4 button { font: 400 9px/1.3 var(--serif); color: var(--reg-body); text-align: left; min-height: 24px; padding: 2px 0; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta,
+.shell .view[data-screen="Courts"] .judicial-bench .jus > small.m { display: none; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac b { font: 400 9px/1.3 var(--serif); font-variant: small-caps; color: var(--reg-red); }
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac small.m { display: block; font: 7.5px/1.3 var(--serif); font-style: italic; color: var(--reg-dim); }
+
+/* ---- Right block: three briefs across the foot of the sheet -------------------------------------------- */
+.shell .view[data-screen="Courts"] .cols > div + div .c { padding: 0; border: 0; border-left: 1px solid var(--reg-rule); background: none; padding-left: 16px; }
+.shell .view[data-screen="Courts"] .cols > div + div .c:first-child { border-left: 0; padding-left: 0; }
+.shell .view[data-screen="Courts"] .cols > div + div h3 { font: 400 11.5px/1.3 var(--serif); font-variant: small-caps; letter-spacing: .1em; color: var(--reg-buff); margin: 0 0 4px; }
+.shell .view[data-screen="Courts"] .cols > div + div p.m,
+.shell .view[data-screen="Courts"] .cols > div + div small.m { font: 9.5px/1.55 var(--serif); color: var(--reg-dim); }
+.shell .view[data-screen="Courts"] .court-prec .prec-row { border-top: 1px solid rgba(122, 127, 104, .45); padding: 5px 0; }
+.shell .view[data-screen="Courts"] .court-prec .prec-row b { font: 400 10px/1.3 var(--serif); font-variant: small-caps; color: var(--reg-buff); }
+.shell .view[data-screen="Courts"] .pill { border: 1px solid var(--reg-rule-2); background: none; color: var(--reg-body); font: 700 7px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.shell .view[data-screen="Courts"] .pill.good { border-color: var(--reg-blue); color: #b8ccd6; }
+.shell .view[data-screen="Courts"] .pill.bad { border-color: var(--reg-red); color: #e5a79c; }
+.shell .view[data-screen="Courts"] .court-route { border: 0; background: none; }
+.shell .view[data-screen="Courts"] .court-route summary { font: 700 7.5px/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--reg-dim); }
+
+/* ---- Justice: one sheet, two registers ---------------------------------------------------------------- */
+.shell .view[data-screen="Justice"] .cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 22px; padding: 0 18px 18px; align-items: start; }
+.shell .view[data-screen="Justice"] .c { padding: 9px 0; border: 0; border-bottom: 1px solid rgba(122, 127, 104, .45); background: none; }
+.shell .view[data-screen="Justice"] h3 { font: 400 12px/1.3 var(--serif); font-variant: small-caps; letter-spacing: .1em; color: var(--reg-buff); }
+.shell .view[data-screen="Justice"] .subnav button { font: 700 8.5px/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--reg-body); background: none; border: 1px solid transparent; min-height: 26px; padding: 3px 10px; }
+.shell .view[data-screen="Justice"] .subnav button.on { border-color: var(--reg-red); color: var(--reg-buff); background: #43362f; }

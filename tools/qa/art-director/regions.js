@@ -30,6 +30,7 @@ function analyse(buf) {
   const { w, h, data } = decode(buf);
   const bw = Math.floor(w / B), bh = Math.floor(h / B);
   const ratios = [], rowEnergy = new Array(bh).fill(0), steps = [];
+  const photo = new Uint8Array(bw * bh), glyphRow = new Uint8Array(bh);
   let photoLow = 0, blocksLow = 0, textLow = 0, lumSum = 0, lumSq = 0, n = 0;
 
   for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) {
@@ -69,12 +70,12 @@ function analyse(buf) {
     // between a line and the gap under it. Texture passes the first three and fails the last two.
     if (range > 0.30 && e > 0.03 && satMean < 0.40 && ink >= 0.02 && ink <= 0.40 && plate >= 0.35 && proj >= 0.5) {
       ratios.push((hi + 0.05) / (lo + 0.05));
-      if (by * B > h * DOCKET_LINE) textLow++;
+      if (by * B > h * DOCKET_LINE) { textLow++; glyphRow[by] = 1; }
     }
     if (by * B > h * DOCKET_LINE) {
       blocksLow++;
       // Photograph rather than interface: coloured, detailed, and not a plate.
-      if (satMean > 0.25 && e > 0.05 && range > 0.20) photoLow++;
+      if (satMean > 0.25 && e > 0.05 && range > 0.20) { photoLow++; photo[by * bw + bx] = 1; }
     }
   }
 
@@ -87,6 +88,41 @@ function analyse(buf) {
   for (let y = 0; y < bh; y++) byThird[Math.min(2, Math.floor(y / third))] += rowEnergy[y];
   const lumMean = lumSum / n, lumStd = Math.sqrt(Math.max(0, lumSq / n - lumMean * lumMean));
   const photoShare = blocksLow ? photoLow / blocksLow : 0;
+  // The largest connected run of photograph in the working area. A picture in one corner is a picture; a picture that
+  // stretches across the docket is the docket gone, and the share alone cannot tell those apart. Four-way connectivity
+  // over the 16 px block grid, no model, no colour threshold borrowed from another screen.
+  let photoMass = 0;
+  {
+    const seen = new Uint8Array(bw * bh);
+    const y0 = Math.floor(bh * DOCKET_LINE);
+    for (let by = y0; by < bh; by++) for (let bx = 0; bx < bw; bx++) {
+      const start = by * bw + bx;
+      if (!photo[start] || seen[start]) continue;
+      let count = 0, stack = [start];
+      seen[start] = 1;
+      while (stack.length) {
+        const i = stack.pop(); count++;
+        const x = i % bw, y = (i / bw) | 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= bw || ny >= bh) continue;
+          const j = ny * bw + nx;
+          if (photo[j] && !seen[j]) { seen[j] = 1; stack.push(j); }
+        }
+      }
+      photoMass = Math.max(photoMass, count);
+    }
+    photoMass = blocksLow ? photoMass / blocksLow : 0;
+  }
+  const textBlocksLow = textLow;
+  // The longest run of working-area rows with no glyph block in them. A docket has text nearly everywhere; a band of
+  // artwork pasted over it leaves a long clean hole, and that hole is what a share cannot see. Measured in rows of the
+  // block grid, then reported as a share of the working area.
+  let glyphGap = 0, run = 0;
+  const firstRow = Math.floor(bh * DOCKET_LINE);
+  for (let by = firstRow; by < bh; by++) { if (glyphRow[by]) { glyphGap = Math.max(glyphGap, run); run = 0; } else run++; }
+  glyphGap = Math.max(glyphGap, run);
+  const workingRows = Math.max(1, bh - firstRow);
   steps.sort((a, b) => a - b);
   const strength = steps.length ? steps[Math.floor(steps.length * 0.5)] : 0;
 
@@ -105,6 +141,8 @@ function analyse(buf) {
     legibility                                            // legibility, in stops
     + 2.0 * Math.log2(strength + 0.02)                    // the typical ink/plate step in the working area
     - 2.0 * photoShare                                    // interface replaced by picture
+    - 2.0 * photoMass                                     // one picture across the working area, not a patch of one
+    - 1.4 * Math.max(0, glyphGap / workingRows - 0.12)    // a band of the docket with no text in it at all
     - 1.2 * Math.max(0, 0.12 - lumStd) / 0.12             // a frame with no contrast at all
     - 1.0 * Math.max(0, 0.16 - topEnergy) / 0.16,         // nothing leads
   );
@@ -117,15 +155,28 @@ function analyse(buf) {
 
   return {
     schema: "republic.courts.regions/2", size: [w, h],
-    text, workingArea: { photoShare: round(photoShare), textBlocks: textLow, of: blocksLow },
-    structure: { lumMean: round(lumMean), lumStd: round(lumStd), strength: round(strength), topEnergy: round(topEnergy), byThird: byThird.map(v => round(v / rowTotal)) },
+    text, workingArea: { photoShare: round(photoShare), photoMass: round(photoMass), textBlocks: textBlocksLow, of: blocksLow },
+    structure: { lumMean: round(lumMean), lumStd: round(lumStd), strength: round(strength), topEnergy: round(topEnergy), glyphGap: round(glyphGap / workingRows), byThird: byThird.map(v => round(v / rowTotal)) },
     score, flags,
   };
 }
 
-/** Paired comparison of two captures of the same screen. A margin, because two identical pictures must not decide. */
+/**
+ * Paired comparison of two captures of the same screen. A margin, because two identical pictures must not decide.
+ *
+ * One structural rule sits above the score, and it is narrow on purpose: when one side has a single run of photograph
+ * across the working area AND has lost more than half of the text blocks the other side still has, that side is not a
+ * worse design, it is a covered docket. The score alone can prefer it — a picture band raises the typical ink step —
+ * which is the blind spot this rule closes.
+ */
 function compare(a, b, margin = 0.35) {
   const d = a.score - b.score;
+  const occluded = (x, y) => x.structure.glyphGap >= 0.22 && y.structure.glyphGap >= 0 &&
+    x.structure.glyphGap >= 2 * Math.max(0.06, y.structure.glyphGap) && y.workingArea.textBlocks >= 6;
+  const aOccluded = occluded(a, b), bOccluded = occluded(b, a);
+  if (aOccluded !== bOccluded)
+    return { a: a.score, b: b.score, delta: round(d), winner: aOccluded ? "b" : "a", margin, rule: "docketOccluded",
+      detail: { glyphGap: [a.structure.glyphGap, b.structure.glyphGap], photoMass: [a.workingArea.photoMass, b.workingArea.photoMass] } };
   return { a: a.score, b: b.score, delta: round(d), winner: Math.abs(d) < margin ? null : d > 0 ? "a" : "b", margin };
 }
 

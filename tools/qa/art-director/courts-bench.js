@@ -25,6 +25,9 @@
 //                between two captures of the same screen.
 //   semantic     pure Node. The artwork band's fidelity to the approved painting: is this the right picture, or was it
 //                replaced. It abstains unless exactly one side is recognisably not the approved subject.
+//   dinov3       optional. The gated DINOv3 weights, embedded in an isolated Python environment by `dinov3.py`, read
+//                the artwork band's cosine similarity to the approved painting. Optional because the weights need a
+//                licence and a token; when it is absent the bench still runs and says so.
 //   qwen3-vl 4b and 8b   the same models as version 1, on the version-1 design: first-screen crop, upper and lower
 //                region, three seeded permutations, confidence kept, a verdict only when the regions agree.
 //
@@ -45,8 +48,10 @@ const ROOT = path.join(__dirname, "..", "..", "..");
 const arg = n => { const a = process.argv.find(x => x.startsWith("--" + n + "=")); return a ? a.slice(n.length + 3) : null; };
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const round = (v, d = 4) => (v == null || !isFinite(v) ? null : Math.round(v * 10 ** d) / 10 ** d);
-const RECORD = path.join(ROOT, "QA/screenshots/courts-visual/courts-visual.json");
-const OUT = path.join(ROOT, "QA/screenshots/courts-visual/bench");
+// The record is named on the command line so the reliability bench can follow the directions lane without moving the
+// evidence of the lane before it. The bench writes beside the record it was given.
+const RECORD = path.resolve(ROOT, arg("record") || "QA/screenshots/courts-visual/courts-visual.json");
+const OUT = path.join(path.dirname(RECORD), "bench");
 const W = 1440, H = 900, REGION_H = 480;
 
 // --- prompts -----------------------------------------------------------------------------------------------------
@@ -108,6 +113,25 @@ const CASES = [
   { id: "art-soft-upscale", family: "artwork", kind: "defect", base: "chamber-marble", op: "softBand", note: "the painting drawn far above its own pixels" },
   { id: "hier-flat", family: "hierarchy", kind: "defect", base: "chamber-console", op: "flatWork", amount: 0.5, note: "the working area flattened: nothing leads" },
   { id: "hier-desk", family: "hierarchy", kind: "defect", base: "chamber-console", op: "pushDown", amount: 240, note: "the docket pushed below the fold" },
+
+  // ---- holdouts: directions and damages the instruments were not tuned on -------------------------------------
+  // Every case above was used while the regions and perceptual terms were calibrated. These are not: the base is a
+  // direction written after the instruments, and the damage is the same kind applied blind. A holdout that the
+  // instrument was fitted to is not a holdout, and the page names which side of that line each case sits on.
+  { id: "h-ctrl-dossier", family: "holdout-identical", kind: "control", base: "archive-dossier", holdout: true, note: "the dossier direction against itself" },
+  { id: "h-ctrl-roll", family: "holdout-identical", kind: "control", base: "court-roll", holdout: true, note: "the cinema direction against itself" },
+  { id: "h-ctrl-signage", family: "holdout-identical", kind: "control", base: "civic-signage", holdout: true, note: "the signage direction against itself" },
+  { id: "h-resample-jury", family: "holdout-resolution", kind: "control", base: "jury-box", op: "roundTrip", amount: 1920, holdout: true, note: "the dais through 1920 and back: no design change" },
+  { id: "h-resample-vellum", family: "holdout-resolution", kind: "control", base: "vellum-inset", op: "roundTrip", amount: 2560, holdout: true, note: "the vellum plate through the widest canvas and back" },
+  // Difficult negative controls: the pixels are not identical and the design is. A JPEG pass and a one-pixel
+  // translation are the two ways a capture differs from itself without anything having been redesigned.
+  { id: "h-ctrl-jpeg", family: "holdout-noise", kind: "control", base: "broadsheet-night", op: "recompress", amount: 0.35, holdout: true, note: "the broadsheet re-encoded at low JPEG quality: artefacts, no design change" },
+  { id: "h-ctrl-shift", family: "holdout-noise", kind: "control", base: "register-olive", op: "shift", amount: 1, holdout: true, note: "the register moved one pixel: every edge differs, the design does not" },
+  { id: "h-squash-dossier", family: "holdout-defect", kind: "defect", base: "archive-dossier", op: "squash", amount: 0.8, holdout: true, note: "the dossier squeezed by a fifth" },
+  { id: "h-occlude-roll", family: "holdout-defect", kind: "defect", base: "court-roll", op: "artInDocket", holdout: true, note: "the still pasted over the two-up docket" },
+  { id: "h-blur-signage", family: "holdout-defect", kind: "defect", base: "civic-signage", op: "blur", amount: 1.2, holdout: true, note: "a soft focus on the signage: the kind that survives a thumbnail" },
+  { id: "h-tint-vellum", family: "holdout-defect", kind: "defect", base: "vellum-inset", op: "tint", holdout: true, note: "a green cast over the vellum and the ink" },
+  { id: "h-contrast-jury", family: "holdout-defect", kind: "defect", base: "jury-box", op: "textContrast", amount: 0.45, holdout: true, note: "the dais' ink brought down to the plate" },
 ];
 
 // --- models ------------------------------------------------------------------------------------------------------
@@ -209,6 +233,15 @@ async function buildImages(browser, record, cases) {
       } else if (op === "pushDown") {
         ctx.fillStyle = "#0b1016"; ctx.fillRect(0, Math.round(H * 0.34), W, H);
         ctx.drawImage(img, 0, Math.round(a.sh * 0.34), f.sx, f.sy - Math.round(a.sh * 0.34), f.dx, Math.round(H * 0.34) + (amount || 240), f.dw, f.dh);
+      } else if (op === "shift") {
+        ctx.drawImage(img, 0, 0, f.sx, f.sy, f.dx + (amount || 1), f.dy + (amount || 1), f.dw, f.dh);
+      } else if (op === "recompress") {
+        // Through the encoder and back: the design is untouched, the pixels are not.
+        const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H;
+        tmp.getContext("2d").drawImage(img, 0, 0, f.sx, f.sy, f.dx, f.dy, f.dw, f.dh);
+        const jpg = tmp.toDataURL("image/jpeg", amount || 0.35);
+        const again = new Image(); again.src = jpg; await again.decode();
+        ctx.drawImage(again, 0, 0, W, H);
       } else if (op === "textContrast") {
         ctx.save(); ctx.beginPath(); ctx.rect(0, Math.round(H * 0.26), W, Math.round(H * 0.30)); ctx.clip();
         ctx.filter = `contrast(${amount || 0.45})`; ctx.drawImage(img, 0, 0, f.sx, f.sy, f.dx, f.dy, f.dw, f.dh); ctx.restore(); ctx.filter = "none";
@@ -269,7 +302,7 @@ async function buildImages(browser, record, cases) {
     }
     const whole = record.runs.find(x => x.variant === base && x.screen === "courts-federal" && x.scenario === "standard" && x.width === 1440);
     suite.push({ id: c.id, family: c.family, kind: c.kind, truth: c.kind === "control" ? "tie" : "a", base, op: c.op || null,
-      note: c.note, widths: [c.aWidth || 1440, c.kind === "defect" ? (c.aWidth || 1440) : (c.bWidth || c.aWidth || 1440)],
+      holdout: Boolean(c.holdout), note: c.note, widths: [c.aWidth || 1440, c.kind === "defect" ? (c.aWidth || 1440) : (c.bWidth || c.aWidth || 1440)],
       sides, regions, whole: path.join(ROOT, whole.file), approved: approved.get(base).pngFile });
     process.stderr.write("[bench] " + c.id + " (" + c.family + ", " + c.kind + ")\n");
   }
@@ -278,7 +311,27 @@ async function buildImages(browser, record, cases) {
 }
 
 // --- the measurements --------------------------------------------------------------------------------------------
-function measurements(suite) {
+// DINOv3 is optional: `dinov3.py` writes one file, and it is read only when it describes this bench's record. A missing
+// token or a missing environment must not stop the Node instruments, so absence is a stated abstention, not an error.
+function dinov3For(recordSha) {
+  const file = path.join(OUT, "dinov3.json");
+  if (!fs.existsSync(file)) return null;
+  const d = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (!d.record || d.record.sha256 !== recordSha) return null;
+  return d;
+}
+/**
+ * A reference-aware verdict names the side that is CLOSER to the approved capture, because the bench's truth is the
+ * winning side and the approved capture is side A. A channel that names the damaged side would be inverted here.
+ */
+function referenceVerdict(refScore, otherScore, floor, gap) {
+  if (refScore == null || otherScore == null) return null;
+  if (otherScore < floor && refScore - otherScore > gap) return "a";
+  return null;
+}
+
+function measurements(suite, recordSha) {
+  const dinov3 = dinov3For(recordSha);
   for (const c of suite) {
     const ref = fs.readFileSync(path.join(ROOT, c.approved));
     const side = s => fs.readFileSync(path.join(ROOT, c.sides[s].pngFile));
@@ -294,17 +347,42 @@ function measurements(suite) {
     // perceptual: only a clear difference in likeness to the approved capture counts, and only if the far side is far.
     const likeness = [round(pa.ssim), round(pb.ssim)];
     const dp = pa.ssim - pb.ssim;
-    const perceptual = !samePair && Math.abs(dp) > 0.06 && Math.min(pa.ssim, pb.ssim) < 0.93 ? (dp > 0 ? "a" : "b") : null;
-    const regions = samePair ? null : REGIONS.compare(ra, rb).winner;
+    // Structure, likeness, colour and finish are separate questions, and each may name a side. The colour and finish
+    // channels are reference-aware: they compare each side with the approved capture, so they can see a cast or a
+    // lost painting that a paired SSIM calls identical. Their thresholds sit far outside what a resample round trip
+    // moves — 0.25 hue distance against 0.009 measured, a 2.5× band-detail ratio against 1.8 measured.
+    const likenessVerdict = !samePair && Math.abs(dp) > 0.06 && Math.min(pa.ssim, pb.ssim) < 0.93 ? (dp > 0 ? "a" : "b") : null;
+    const hue = [pa.chroma.hueDistance, pb.chroma.hueDistance];
+    // The farther side is the damaged one, so the verdict is the side with the SMALLER distance to the approved capture.
+    const colourVerdict = Math.abs(hue[0] - hue[1]) > 0.25 ? (hue[0] > hue[1] ? "b" : "a") : null;
+    // bandDetail.ratio is approved detail over this side's detail: above 1 means softer than the approved capture.
+    const band = [pa.bandDetail.ratio, pb.bandDetail.ratio];
+    const softVerdict = Math.abs(Math.log2(band[0] / band[1])) > 1.32 ? (band[0] > band[1] ? "b" : "a") : null;
+    const perceptual = likenessVerdict || colourVerdict || softVerdict;
+    // A near-duplicate pair abstains, unless one side is measurably degenerate: a resample round trip raises no flag,
+    // a blurred screen raises flatFrame, and the flag is the difference between "same picture" and "same picture, gone".
+    const degenerate = r => r.flags.some(f => f.code === "flatFrame" || f.code === "unreadableText");
+    const regionCall = REGIONS.compare(ra, rb);
+    const regions = samePair && !degenerate(ra) && !degenerate(rb) ? null : regionCall.winner;
     // semantic: decides only when exactly one side is not the approved painting.
     const semantic = !samePair && sa.sameSubject !== sb.sameSubject ? (sa.sameSubject ? "a" : "b") : null;
+    const dv = dinov3 && dinov3.rows[c.id];
+    const dinov3Band = dv ? [dv.band.ref_a, dv.band.ref_b] : null;
+    // Calibrated on the eight controls: the quietest control band is 0.975, the loudest substitution 0.710, a heavy
+    // blur 0.818. A floor of 0.90 with a 0.06 gap names the damaged side and leaves every control untouched.
+    const dinov3Verdict = dv ? (referenceVerdict(dv.band.ref_a, dv.band.ref_b, 0.90, 0.06) ||
+      (dv.band.ref_a < 0.90 && dv.band.ref_b - dv.band.ref_a > 0.06 ? "b" : null)) : null;
     c.measured = {
       samePair: { nearDuplicate: samePair, ssim: pair.ssim, dhash: pair.dhash },
-      perceptual: { verdict: perceptual, ssim: likeness, delta: round(dp), nearDuplicate: [pa.nearDuplicate, pb.nearDuplicate] },
-      regions: { verdict: regions, score: [ra.score, rb.score], delta: round(ra.score - rb.score),
+      perceptual: { verdict: perceptual, channel: likenessVerdict ? "likeness" : colourVerdict ? "colour" : softVerdict ? "finish" : null,
+        ssim: likeness, delta: round(dp), nearDuplicate: [pa.nearDuplicate, pb.nearDuplicate],
+        hue, bandDetail: band },
+      regions: { verdict: regions, rule: regionCall.rule || null, score: [ra.score, rb.score], delta: round(ra.score - rb.score),
         median: [ra.text.contrastMedian, rb.text.contrastMedian], photo: [ra.workingArea.photoShare, rb.workingArea.photoShare],
+        glyphGap: [ra.structure.glyphGap, rb.structure.glyphGap],
         flags: [ra.flags.map(f => f.code), rb.flags.map(f => f.code)] },
       semantic: { verdict: semantic, same: [sa.sameSubject, sb.sameSubject], ssim: [sa.ssim, sb.ssim], dhash: [sa.dhash, sb.dhash] },
+      dinov3: dv ? { verdict: dinov3Verdict, band: dinov3Band, whole: [dv.whole.ref_a, dv.whole.ref_b] } : { verdict: null, absent: true },
     };
   }
 }
@@ -402,7 +480,7 @@ async function main() {
     const browser = await chromium.launch();
     try { suite = await buildImages(browser, record, cases); } finally { await browser.close(); }
   }
-  measurements(suite);
+  measurements(suite, sha(fs.readFileSync(RECORD)));
 
   const save = () => fs.writeFileSync(path.join(OUT, "calls.json"), JSON.stringify({ schema: "republic.courts.bench.calls/2",
     at: new Date().toISOString(), record: { revision: record.target.revision, sha256: sha(fs.readFileSync(RECORD)) }, cases: suite, calls }, null, 1) + "\n");
@@ -441,7 +519,14 @@ async function main() {
     perceptual: score(suite.map(c => ({ case: c.id, kind: c.kind, truth: c.truth, verdict: c.measured.perceptual.verdict }))),
     regions: score(suite.map(c => ({ case: c.id, kind: c.kind, truth: c.truth, verdict: c.measured.regions.verdict }))),
     semantic: score(suite.map(c => ({ case: c.id, kind: c.kind, truth: c.truth, verdict: c.measured.semantic.verdict }))),
+    dinov3: score(suite.map(c => ({ case: c.id, kind: c.kind, truth: c.truth, verdict: c.measured.dinov3.verdict }))),
   };
+  // The same instruments on the holdouts alone: the number that answers "does it generalise past the cases I fitted".
+  const holdouts = score(suite.filter(c => c.holdout).map(c => {
+    const v = [c.measured.perceptual.verdict, c.measured.regions.verdict, c.measured.semantic.verdict].filter(Boolean);
+    const a = v.filter(x => x === "a").length, b = v.filter(x => x === "b").length;
+    return { case: c.id, kind: c.kind, truth: c.truth, verdict: v.length && Math.max(a, b) * 2 > v.length ? (a > b ? "a" : "b") : null };
+  }));
 
   // ---- decision rules
   const ruleR1 = suite.map(c => {
@@ -458,6 +543,13 @@ async function main() {
     const veto = models.map(m => modelVerdict(m, c.id)).filter(Boolean);
     const against = c.verdict && veto.length && veto.every(v => v !== c.verdict);
     return { ...c, verdict: against ? null : c.verdict, vetoed: Boolean(against) };
+  });
+  // R4 adds DINOv3 as a fourth measurement when its file exists. It is reported separately so the three-instrument
+  // numbers stay comparable with the run before it.
+  const ruleR4 = suite.map(c => {
+    const v = [c.measured.perceptual.verdict, c.measured.regions.verdict, c.measured.semantic.verdict, c.measured.dinov3.verdict].filter(Boolean);
+    const a = v.filter(x => x === "a").length, b = v.filter(x => x === "b").length;
+    return { case: c.id, kind: c.kind, truth: c.truth, verdict: v.length && Math.max(a, b) * 2 > v.length ? (a > b ? "a" : "b") : null, votes: v };
   });
 
   // the old arm's confidence is scored the same way, so the calibration change is measured and not asserted
@@ -491,17 +583,19 @@ async function main() {
 
   const report = {
     schema: "republic.courts.bench/2", at: new Date().toISOString(),
-    record: { file: "QA/screenshots/courts-visual/courts-visual.json", revision: record.target.revision, sha256: sha(fs.readFileSync(RECORD)) },
-    suite: { name: "courts-reliability-v2", permutations: perms, canvas: [W, H], families: [...new Set(CASES.map(c => c.family))],
-      cases: suite.map(c => ({ id: c.id, family: c.family, kind: c.kind, truth: c.truth, base: c.base, op: c.op, note: c.note, widths: c.widths, sides: c.sides, measured: c.measured })) },
+    record: { file: path.relative(ROOT, RECORD).split(path.sep).join("/"), revision: record.target.revision, sha256: sha(fs.readFileSync(RECORD)) },
+    suite: { name: "courts-reliability-v3", permutations: perms, canvas: [W, H], families: [...new Set(CASES.map(c => c.family))],
+      holdouts: CASES.filter(c => c.holdout).map(c => c.id),
+      cases: suite.map(c => ({ id: c.id, family: c.family, kind: c.kind, truth: c.truth, base: c.base, op: c.op, holdout: Boolean(c.holdout), note: c.note, widths: c.widths, sides: c.sides, measured: c.measured })) },
     models, instruments: {
       perceptual: "SSIM + difference hash + colour histogram against the approved capture; abstains unless one side is clearly farther",
-      regions: "text contrast, photograph share of the working area, flatness; one score, compared only between two captures of the same screen",
+      regions: "text contrast, photograph share, the longest text-free run of the working area, flatness; one score, compared only between two captures of the same screen",
       semantic: "artwork band fidelity to the approved painting; abstains unless exactly one side is not the approved subject",
+      dinov3: "DINOv3 ViT-B/16 band embedding, cosine to the approved painting, in an isolated Python environment; optional",
       models: "first-screen crop, upper and lower region, three seeded permutations, confidence kept",
     },
-    scores: { models: perModel, measured },
-    rules: { R1_models_agree: score(ruleR1), R2_measured: score(ruleR2), R3_measured_vetoed: score(ruleR3) },
+    scores: { models: perModel, measured, holdouts },
+    rules: { R1_models_agree: score(ruleR1), R2_measured: score(ruleR2), R3_measured_vetoed: score(ruleR3), R4_measured_dinov3: score(ruleR4) },
     agreement: {
       perceptual_vs_regions: pairsAgree(c => c.measured.perceptual.verdict, c => c.measured.regions.verdict),
       measured_vs_models: pairsAgree(c => ruleR2.find(r => r.case === c.id).verdict, c => ruleR1.find(r => r.case === c.id).verdict),
@@ -509,11 +603,11 @@ async function main() {
     },
     calibration: { all: conf.perModel, before: confBefore, note: "confidence is only meaningful where the call named a side" },
     cost,
-    decisions: { R1: ruleR1, R2: ruleR2, R3: ruleR3 },
+    decisions: { R1: ruleR1, R2: ruleR2, R3: ruleR3, R4: ruleR4 },
     note: "A bench, not a preference. Truth comes from how each case is built. No direction is selected, and no model agreement is treated as truth.",
   };
   fs.writeFileSync(path.join(OUT, "bench.json"), JSON.stringify(report, null, 1) + "\n");
-  console.log(JSON.stringify({ cases: suite.length, families: report.suite.families.length, calls: after.length + before.length,
+  console.log(JSON.stringify({ cases: suite.length, holdouts: holdouts.cases, families: report.suite.families.length, calls: after.length + before.length,
     rules: Object.fromEntries(Object.entries(report.rules).map(([k, v]) => [k, { decided: v.decided, correct: v.correct, wrong: v.wrong, fp: v.falsePositives + "/" + v.controlCount, abstain: v.abstainRate }])),
     measured: Object.fromEntries(Object.entries(measured).map(([k, v]) => [k, { decided: v.decided, correct: v.correct, wrong: v.wrong, fp: v.falsePositives + "/" + v.controlCount }])),
     models: Object.fromEntries(models.map(m => [m, { after: perModel[m].after.decided + " decided, " + perModel[m].after.correct + " right, " + perModel[m].after.wrong + " wrong, fp " + perModel[m].after.falsePositives }]))

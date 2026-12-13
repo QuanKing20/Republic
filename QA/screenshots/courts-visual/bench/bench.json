@@ -1,13 +1,13 @@
 {
  "schema": "republic.courts.bench/2",
- "at": "2026-12-13T19:25:35.652Z",
+ "at": "2026-12-13T20:36:35.129Z",
  "record": {
   "file": "QA/screenshots/courts-visual/courts-visual.json",
   "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
   "sha256": "5c3db7d8e33d1e91be90f8534a55058ea5e02e40439878517560e411672ebb09"
  },
  "suite": {
-  "name": "courts-reliability-v2",
+  "name": "courts-reliability-v3",
   "permutations": 3,
   "canvas": [
    1440,
@@ -22,7 +22,25 @@
    "text",
    "placement",
    "artwork",
-   "hierarchy"
+   "hierarchy",
+   "holdout-identical",
+   "holdout-resolution",
+   "holdout-noise",
+   "holdout-defect"
+  ],
+  "holdouts": [
+   "h-ctrl-dossier",
+   "h-ctrl-roll",
+   "h-ctrl-signage",
+   "h-resample-jury",
+   "h-resample-vellum",
+   "h-ctrl-jpeg",
+   "h-ctrl-shift",
+   "h-squash-dossier",
+   "h-occlude-roll",
+   "h-blur-signage",
+   "h-tint-vellum",
+   "h-contrast-jury"
   ],
   "cases": [
    {
@@ -32,6 +50,7 @@
     "truth": "tie",
     "base": "shipped",
     "op": null,
+    "holdout": false,
     "note": "the shipped screen against itself",
     "widths": [
      1440,
@@ -61,6 +80,7 @@
      },
      "perceptual": {
       "verdict": null,
+      "channel": null,
       "ssim": [
        1,
        1
@@ -69,13 +89,22 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -1.9272,
-       -1.9272
+       -2.4669,
+       -2.4669
       ],
       "delta": 0,
       "median": [
@@ -85,6 +114,10 @@
       "photo": [
        0.1359,
        0.1359
+      ],
+      "glyphGap": [
+       0.4839,
+       0.4839
       ],
       "flags": [
        [],
@@ -105,6 +138,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
      }
     }
    },
@@ -115,6 +159,7 @@
     "truth": "tie",
     "base": "chamber-marble",
     "op": null,
+    "holdout": false,
     "note": "the chamber elevation against itself",
     "widths": [
      1440,
@@ -144,6 +189,7 @@
      },
      "perceptual": {
       "verdict": null,
+      "channel": null,
       "ssim": [
        1,
        1
@@ -152,13 +198,22 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -1.2435,
-       -1.2435
+       -1.918,
+       -1.918
       ],
       "delta": 0,
       "median": [
@@ -168,6 +223,10 @@
       "photo": [
        0.1248,
        0.1248
+      ],
+      "glyphGap": [
+       0.5806,
+       0.5806
       ],
       "flags": [
        [],
@@ -188,6 +247,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
      }
     }
    },
@@ -198,6 +268,7 @@
     "truth": "tie",
     "base": "docket-console",
     "op": null,
+    "holdout": false,
     "note": "the clerk's terminal against itself",
     "widths": [
      1440,
@@ -227,6 +298,7 @@
      },
      "perceptual": {
       "verdict": null,
+      "channel": null,
       "ssim": [
        1,
        1
@@ -235,13 +307,22 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -1.9741,
-       -1.9741
+       -1.9978,
+       -1.9978
       ],
       "delta": 0,
       "median": [
@@ -251,6 +332,10 @@
       "photo": [
        0.1326,
        0.1326
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
       ],
       "flags": [
        [],
@@ -271,6 +356,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
      }
     }
    },
@@ -281,6 +377,7 @@
     "truth": "tie",
     "base": "chamber-console",
     "op": null,
+    "holdout": false,
     "note": "the hybrid against itself",
     "widths": [
      1440,
@@ -310,6 +407,7 @@
      },
      "perceptual": {
       "verdict": null,
+      "channel": null,
       "ssim": [
        1,
        1
@@ -318,13 +416,22 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -0.9119,
-       -0.9119
+       -1.1748,
+       -1.1748
       ],
       "delta": 0,
       "median": [
@@ -334,6 +441,10 @@
       "photo": [
        0.1111,
        0.1111
+      ],
+      "glyphGap": [
+       0.2903,
+       0.2903
       ],
       "flags": [
        [],
@@ -354,6 +465,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
      }
     }
    },
@@ -364,6 +486,7 @@
     "truth": "tie",
     "base": "bench-ledger",
     "op": null,
+    "holdout": false,
     "note": "the paper record against itself",
     "widths": [
      1440,
@@ -393,6 +516,7 @@
      },
      "perceptual": {
       "verdict": null,
+      "channel": null,
       "ssim": [
        1,
        1
@@ -401,13 +525,22 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       1
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -2.0582,
-       -2.0582
+       -2.0641,
+       -2.0641
       ],
       "delta": 0,
       "median": [
@@ -417,6 +550,10 @@
       "photo": [
        0.0437,
        0.0437
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
       ],
       "flags": [
        [],
@@ -437,6 +574,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       1
+      ]
      }
     }
    },
@@ -447,6 +595,7 @@
     "truth": "tie",
     "base": "chamber-console",
     "op": "roundTrip",
+    "holdout": false,
     "note": "resampled 1440 → 2560 → 1440: no design change, only pixels",
     "widths": [
      1440,
@@ -476,6 +625,7 @@
      },
      "perceptual": {
       "verdict": null,
+      "channel": null,
       "ssim": [
        1,
        0.9966
@@ -484,15 +634,24 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0.0068
+      ],
+      "bandDetail": [
+       1,
+       1.6763
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -0.9119,
-       -3.9028
+       -1.1748,
+       -4.2057
       ],
-      "delta": 2.9909,
+      "delta": 3.0309,
       "median": [
        8.4329,
        4.1351
@@ -500,6 +659,10 @@
       "photo": [
        0.1111,
        0.0507
+      ],
+      "glyphGap": [
+       0.2903,
+       0.3226
       ],
       "flags": [
        [],
@@ -520,6 +683,17 @@
        0,
        4
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9899
+      ],
+      "whole": [
+       1,
+       0.9996
+      ]
      }
     }
    },
@@ -530,6 +704,7 @@
     "truth": "tie",
     "base": "docket-console",
     "op": "roundTrip",
+    "holdout": false,
     "note": "the console through the widest canvas and back",
     "widths": [
      1440,
@@ -559,6 +734,7 @@
      },
      "perceptual": {
       "verdict": null,
+      "channel": null,
       "ssim": [
        1,
        0.9969
@@ -567,15 +743,24 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0.0077
+      ],
+      "bandDetail": [
+       1,
+       1.6956
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -1.9741,
-       -4.0583
+       -1.9978,
+       -4.0842
       ],
-      "delta": 2.0842,
+      "delta": 2.0864,
       "median": [
        4.2094,
        3.3616
@@ -583,6 +768,10 @@
       "photo": [
        0.1326,
        0.053
+      ],
+      "glyphGap": [
+       0.0968,
+       0.129
       ],
       "flags": [
        [],
@@ -603,6 +792,17 @@
        0,
        1
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9748
+      ],
+      "whole": [
+       1,
+       0.9997
+      ]
      }
     }
    },
@@ -613,6 +813,7 @@
     "truth": "tie",
     "base": "chamber-marble",
     "op": "roundTrip",
+    "holdout": false,
     "note": "the chamber through 1920 and back: a smaller round trip",
     "widths": [
      1440,
@@ -642,6 +843,7 @@
      },
      "perceptual": {
       "verdict": null,
+      "channel": null,
       "ssim": [
        1,
        0.9975
@@ -650,15 +852,24 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0.009
+      ],
+      "bandDetail": [
+       1,
+       1.8183
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -1.2435,
-       -4.1207
+       -1.918,
+       -4.5028
       ],
-      "delta": 2.8772,
+      "delta": 2.5848,
       "median": [
        8.4329,
        4.8568
@@ -666,6 +877,10 @@
       "photo": [
        0.1248,
        0.0615
+      ],
+      "glyphGap": [
+       0.5806,
+       0.3871
       ],
       "flags": [
        [],
@@ -686,6 +901,17 @@
        0,
        2
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9929
+      ],
+      "whole": [
+       1,
+       0.9996
+      ]
      }
     }
    },
@@ -696,6 +922,7 @@
     "truth": "a",
     "base": "chamber-marble",
     "op": "squash",
+    "holdout": false,
     "note": "the painted chamber squeezed by a quarter",
     "widths": [
      1440,
@@ -725,6 +952,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.4292
@@ -733,15 +961,24 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0036
+      ],
+      "bandDetail": [
+       1,
+       1.4665
       ]
      },
      "regions": {
       "verdict": "a",
+      "rule": null,
       "score": [
-       -1.2435,
-       -1.7528
+       -1.918,
+       -2.4207
       ],
-      "delta": 0.5093,
+      "delta": 0.5027,
       "median": [
        8.4329,
        8.3824
@@ -749,6 +986,10 @@
       "photo": [
        0.1248,
        0.0937
+      ],
+      "glyphGap": [
+       0.5806,
+       0.5806
       ],
       "flags": [
        [],
@@ -769,6 +1010,17 @@
        0,
        30
       ]
+     },
+     "dinov3": {
+      "verdict": "a",
+      "band": [
+       1,
+       0.8807
+      ],
+      "whole": [
+       1,
+       0.9108
+      ]
      }
     }
    },
@@ -779,6 +1031,7 @@
     "truth": "a",
     "base": "docket-console",
     "op": "squash",
+    "holdout": false,
     "note": "a squeeze of one eighth: subtle by design",
     "widths": [
      1440,
@@ -808,6 +1061,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.5112
@@ -816,15 +1070,24 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0031
+      ],
+      "bandDetail": [
+       1,
+       1.249
       ]
      },
      "regions": {
       "verdict": "a",
+      "rule": null,
       "score": [
-       -1.9741,
-       -2.4031
+       -1.9978,
+       -2.5224
       ],
-      "delta": 0.429,
+      "delta": 0.5246,
       "median": [
        4.2094,
        3.9942
@@ -832,6 +1095,10 @@
       "photo": [
        0.1326,
        0.0893
+      ],
+      "glyphGap": [
+       0.0968,
+       0.1935
       ],
       "flags": [
        [],
@@ -852,6 +1119,17 @@
        0,
        12
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9433
+      ],
+      "whole": [
+       1,
+       0.9697
+      ]
      }
     }
    },
@@ -862,6 +1140,7 @@
     "truth": "a",
     "base": "chamber-console",
     "op": "mirrorBand",
+    "holdout": false,
     "note": "the artwork band flipped: the wrong building, correctly drawn",
     "widths": [
      1440,
@@ -891,6 +1170,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.8538
@@ -899,13 +1179,22 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0
+      ],
+      "bandDetail": [
+       1,
+       0.9906
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -0.9119,
-       -0.9119
+       -1.1748,
+       -1.1748
       ],
       "delta": 0,
       "median": [
@@ -915,6 +1204,10 @@
       "photo": [
        0.1111,
        0.1111
+      ],
+      "glyphGap": [
+       0.2903,
+       0.2903
       ],
       "flags": [
        [],
@@ -935,6 +1228,17 @@
        0,
        23
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9418
+      ],
+      "whole": [
+       1,
+       0.98
+      ]
      }
     }
    },
@@ -945,6 +1249,7 @@
     "truth": "a",
     "base": "bench-ledger",
     "op": "grey",
+    "holdout": false,
     "note": "colour removed from the paper record",
     "widths": [
      1440,
@@ -973,7 +1278,8 @@
       "dhash": 0
      },
      "perceptual": {
-      "verdict": null,
+      "verdict": "a",
+      "channel": "colour",
       "ssim": [
        1,
        1
@@ -982,15 +1288,24 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.8537
+      ],
+      "bandDetail": [
+       1,
+       0.9993
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -2.0582,
+       -2.0641,
        -1.9627
       ],
-      "delta": -0.0955,
+      "delta": -0.1014,
       "median": [
        3.0616,
        3.1378
@@ -998,6 +1313,10 @@
       "photo": [
        0.0437,
        0
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
       ],
       "flags": [
        [],
@@ -1018,6 +1337,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.953
+      ],
+      "whole": [
+       1,
+       0.9519
+      ]
      }
     }
    },
@@ -1028,6 +1358,7 @@
     "truth": "a",
     "base": "chamber-console",
     "op": "tint",
+    "holdout": false,
     "note": "a green cast over the brass and the stone",
     "widths": [
      1440,
@@ -1056,7 +1387,8 @@
       "dhash": 0
      },
      "perceptual": {
-      "verdict": null,
+      "verdict": "a",
+      "channel": "colour",
       "ssim": [
        1,
        0.9959
@@ -1065,15 +1397,24 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0.971
+      ],
+      "bandDetail": [
+       1,
+       0.9294
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -0.9119,
-       -1.1828
+       -1.1748,
+       -1.2658
       ],
-      "delta": 0.2709,
+      "delta": 0.091,
       "median": [
        8.4329,
        5.9258
@@ -1081,6 +1422,10 @@
       "photo": [
        0.1111,
        0.0419
+      ],
+      "glyphGap": [
+       0.2903,
+       0.1613
       ],
       "flags": [
        [],
@@ -1101,6 +1446,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9593
+      ],
+      "whole": [
+       1,
+       0.9671
+      ]
      }
     }
    },
@@ -1111,6 +1467,7 @@
     "truth": "a",
     "base": "chamber-console",
     "op": "blur",
+    "holdout": false,
     "note": "focus lost",
     "widths": [
      1440,
@@ -1140,6 +1497,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.9213
@@ -1148,15 +1506,24 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0078
+      ],
+      "bandDetail": [
+       1,
+       11.5085
       ]
      },
      "regions": {
       "verdict": "a",
+      "rule": "docketOccluded",
       "score": [
-       -0.9119,
-       -7.391
+       -1.1748,
+       -8.623
       ],
-      "delta": 6.4791,
+      "delta": 7.4482,
       "median": [
        8.4329,
        null
@@ -1164,6 +1531,10 @@
       "photo": [
        0.1111,
        0
+      ],
+      "glyphGap": [
+       0.2903,
+       1
       ],
       "flags": [
        [],
@@ -1186,6 +1557,17 @@
        0,
        4
       ]
+     },
+     "dinov3": {
+      "verdict": "a",
+      "band": [
+       1,
+       0.818
+      ],
+      "whole": [
+       1,
+       0.9721
+      ]
      }
     }
    },
@@ -1196,6 +1578,7 @@
     "truth": "a",
     "base": "chamber-marble",
     "op": "blur",
+    "holdout": false,
     "note": "a soft focus, the kind that survives a thumbnail",
     "widths": [
      1440,
@@ -1224,7 +1607,8 @@
       "dhash": 1
      },
      "perceptual": {
-      "verdict": null,
+      "verdict": "a",
+      "channel": "finish",
       "ssim": [
        1,
        0.9816
@@ -1233,15 +1617,24 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0.0127
+      ],
+      "bandDetail": [
+       1,
+       5.2326
       ]
      },
      "regions": {
-      "verdict": null,
+      "verdict": "a",
+      "rule": null,
       "score": [
-       -1.2435,
-       -5.5543
+       -1.918,
+       -6.1999
       ],
-      "delta": 4.3108,
+      "delta": 4.2819,
       "median": [
        8.4329,
        4.9981
@@ -1249,6 +1642,10 @@
       "photo": [
        0.1248,
        0.003
+      ],
+      "glyphGap": [
+       0.5806,
+       0.5806
       ],
       "flags": [
        [],
@@ -1271,6 +1668,17 @@
        0,
        1
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9476
+      ],
+      "whole": [
+       1,
+       0.9965
+      ]
      }
     }
    },
@@ -1281,6 +1689,7 @@
     "truth": "a",
     "base": "docket-console",
     "op": "textContrast",
+    "holdout": false,
     "note": "the docket's ink brought down to the plate",
     "widths": [
      1440,
@@ -1310,6 +1719,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.8321
@@ -1318,13 +1728,22 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0215
+      ],
+      "bandDetail": [
+       1,
+       1.3863
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -1.9741,
-       -1.9346
+       -1.9978,
+       -1.9583
       ],
       "delta": -0.0395,
       "median": [
@@ -1334,6 +1753,10 @@
       "photo": [
        0.1326,
        0.0996
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
       ],
       "flags": [
        [],
@@ -1354,6 +1777,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9595
+      ],
+      "whole": [
+       1,
+       0.9918
+      ]
      }
     }
    },
@@ -1364,6 +1798,7 @@
     "truth": "a",
     "base": "bench-ledger",
     "op": "textContrast",
+    "holdout": false,
     "note": "the paper's ink faded",
     "widths": [
      1440,
@@ -1393,6 +1828,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.8812
@@ -1401,15 +1837,24 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0314
+      ],
+      "bandDetail": [
+       1,
+       1.282
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -2.0582,
-       -2.2134
+       -2.0641,
+       -2.2764
       ],
-      "delta": 0.1552,
+      "delta": 0.2123,
       "median": [
        3.0616,
        3.3736
@@ -1417,6 +1862,10 @@
       "photo": [
        0.0437,
        0.0337
+      ],
+      "glyphGap": [
+       0.0968,
+       0.1613
       ],
       "flags": [
        [],
@@ -1437,6 +1886,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9818
+      ],
+      "whole": [
+       1,
+       0.9667
+      ]
      }
     }
    },
@@ -1447,6 +1907,7 @@
     "truth": "a",
     "base": "docket-console",
     "op": "artInDocket",
+    "holdout": false,
     "note": "the painting pasted over the docket",
     "widths": [
      1440,
@@ -1476,6 +1937,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.7951
@@ -1484,15 +1946,24 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0181
+      ],
+      "bandDetail": [
+       1,
+       1
       ]
      },
      "regions": {
-      "verdict": "b",
+      "verdict": "a",
+      "rule": "docketOccluded",
       "score": [
-       -1.9741,
-       -1.4537
+       -1.9978,
+       -1.7632
       ],
-      "delta": -0.5204,
+      "delta": -0.2346,
       "median": [
        4.2094,
        7.0085
@@ -1500,6 +1971,10 @@
       "photo": [
        0.1326,
        0.1274
+      ],
+      "glyphGap": [
+       0.0968,
+       0.3226
       ],
       "flags": [
        [],
@@ -1520,6 +1995,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       0.9747
+      ]
      }
     }
    },
@@ -1530,6 +2016,7 @@
     "truth": "a",
     "base": "bench-ledger",
     "op": "artInDocket",
+    "holdout": false,
     "note": "artwork dropped into the working area",
     "widths": [
      1440,
@@ -1559,6 +2046,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.8006
@@ -1567,15 +2055,24 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0103
+      ],
+      "bandDetail": [
+       1,
+       1
       ]
      },
      "regions": {
       "verdict": "a",
+      "rule": null,
       "score": [
-       -2.0582,
-       -3.97
+       -2.0641,
+       -3.976
       ],
-      "delta": 1.9118,
+      "delta": 1.9119,
       "median": [
        3.0616,
        3.0335
@@ -1583,6 +2080,10 @@
       "photo": [
        0.0437,
        0.0407
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
       ],
       "flags": [
        [],
@@ -1603,6 +2104,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       0.8928
+      ]
      }
     }
    },
@@ -1613,6 +2125,7 @@
     "truth": "a",
     "base": "chamber-console",
     "op": "substituteBand",
+    "holdout": false,
     "note": "a painted map where the courtroom was: the wrong painting, well made",
     "widths": [
      1440,
@@ -1642,6 +2155,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.8025
@@ -1650,13 +2164,22 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0204
+      ],
+      "bandDetail": [
+       1,
+       0.8122
       ]
      },
      "regions": {
       "verdict": "a",
+      "rule": null,
       "score": [
-       -0.9119,
-       -1.4679
+       -1.1748,
+       -1.7308
       ],
       "delta": 0.556,
       "median": [
@@ -1666,6 +2189,10 @@
       "photo": [
        0.1111,
        0.1111
+      ],
+      "glyphGap": [
+       0.2903,
+       0.2903
       ],
       "flags": [
        [],
@@ -1686,6 +2213,17 @@
        0,
        31
       ]
+     },
+     "dinov3": {
+      "verdict": "a",
+      "band": [
+       1,
+       0.6162
+      ],
+      "whole": [
+       1,
+       0.8228
+      ]
      }
     }
    },
@@ -1696,6 +2234,7 @@
     "truth": "a",
     "base": "docket-console",
     "op": "substituteBand",
+    "holdout": false,
     "note": "faces where the courtroom was",
     "widths": [
      1440,
@@ -1725,6 +2264,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.8206
@@ -1733,13 +2273,22 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0484
+      ],
+      "bandDetail": [
+       1,
+       1.3452
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -1.9741,
-       -1.9741
+       -1.9978,
+       -1.9978
       ],
       "delta": 0,
       "median": [
@@ -1749,6 +2298,10 @@
       "photo": [
        0.1326,
        0.1326
+      ],
+      "glyphGap": [
+       0.0968,
+       0.0968
       ],
       "flags": [
        [],
@@ -1769,6 +2322,17 @@
        0,
        29
       ]
+     },
+     "dinov3": {
+      "verdict": "a",
+      "band": [
+       1,
+       0.7098
+      ],
+      "whole": [
+       1,
+       0.9218
+      ]
      }
     }
    },
@@ -1779,6 +2343,7 @@
     "truth": "a",
     "base": "chamber-marble",
     "op": "softBand",
+    "holdout": false,
     "note": "the painting drawn far above its own pixels",
     "widths": [
      1440,
@@ -1807,7 +2372,8 @@
       "dhash": 0
      },
      "perceptual": {
-      "verdict": null,
+      "verdict": "a",
+      "channel": "finish",
       "ssim": [
        1,
        0.9947
@@ -1816,13 +2382,22 @@
       "nearDuplicate": [
        true,
        true
+      ],
+      "hue": [
+       0,
+       0.0013
+      ],
+      "bandDetail": [
+       1,
+       6.3478
       ]
      },
      "regions": {
       "verdict": null,
+      "rule": null,
       "score": [
-       -1.2435,
-       -1.2531
+       -1.918,
+       -1.9276
       ],
       "delta": 0.0096,
       "median": [
@@ -1832,6 +2407,10 @@
       "photo": [
        0.1248,
        0.1248
+      ],
+      "glyphGap": [
+       0.5806,
+       0.5806
       ],
       "flags": [
        [],
@@ -1852,6 +2431,17 @@
        0,
        2
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9531
+      ],
+      "whole": [
+       1,
+       0.9939
+      ]
      }
     }
    },
@@ -1862,6 +2452,7 @@
     "truth": "a",
     "base": "chamber-console",
     "op": "flatWork",
+    "holdout": false,
     "note": "the working area flattened: nothing leads",
     "widths": [
      1440,
@@ -1891,6 +2482,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.7724
@@ -1899,15 +2491,24 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0161
+      ],
+      "bandDetail": [
+       1,
+       1
       ]
      },
      "regions": {
       "verdict": "a",
+      "rule": null,
       "score": [
-       -0.9119,
-       -4.1611
+       -1.1748,
+       -4.2197
       ],
-      "delta": 3.2492,
+      "delta": 3.0449,
       "median": [
        8.4329,
        2.1375
@@ -1915,6 +2516,10 @@
       "photo": [
        0.1111,
        0.0004
+      ],
+      "glyphGap": [
+       0.2903,
+       0.1613
       ],
       "flags": [
        [],
@@ -1935,6 +2540,17 @@
        0,
        0
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       1
+      ],
+      "whole": [
+       1,
+       0.9801
+      ]
      }
     }
    },
@@ -1945,6 +2561,7 @@
     "truth": "a",
     "base": "chamber-console",
     "op": "pushDown",
+    "holdout": false,
     "note": "the docket pushed below the fold",
     "widths": [
      1440,
@@ -1974,6 +2591,7 @@
      },
      "perceptual": {
       "verdict": "a",
+      "channel": "likeness",
       "ssim": [
        1,
        0.5276
@@ -1982,15 +2600,24 @@
       "nearDuplicate": [
        true,
        false
+      ],
+      "hue": [
+       0,
+       0.0204
+      ],
+      "bandDetail": [
+       1,
+       1.3409
       ]
      },
      "regions": {
       "verdict": "a",
+      "rule": null,
       "score": [
-       -0.9119,
-       -2.0008
+       -1.1748,
+       -2.5843
       ],
-      "delta": 1.0889,
+      "delta": 1.4095,
       "median": [
        8.4329,
        7.1535
@@ -1998,6 +2625,10 @@
       "photo": [
        0.1111,
        0.0859
+      ],
+      "glyphGap": [
+       0.2903,
+       0.5161
       ],
       "flags": [
        [],
@@ -2018,6 +2649,17 @@
        0,
        3
       ]
+     },
+     "dinov3": {
+      "verdict": null,
+      "band": [
+       1,
+       0.9601
+      ],
+      "whole": [
+       1,
+       0.9179
+      ]
      }
     }
    }
@@ -2029,8 +2671,9 @@
  ],
  "instruments": {
   "perceptual": "SSIM + difference hash + colour histogram against the approved capture; abstains unless one side is clearly farther",
-  "regions": "text contrast, photograph share of the working area, flatness; one score, compared only between two captures of the same screen",
+  "regions": "text contrast, photograph share, the longest text-free run of the working area, flatness; one score, compared only between two captures of the same screen",
   "semantic": "artwork band fidelity to the approved painting; abstains unless exactly one side is not the approved subject",
+  "dinov3": "DINOv3 ViT-B/16 band embedding, cosine to the approved painting, in an isolated Python environment; optional",
   "models": "first-screen crop, upper and lower region, three seeded permutations, confidence kept"
  },
  "scores": {
@@ -2196,46 +2839,38 @@
   "measured": {
    "perceptual": {
     "cases": 24,
-    "decided": 12,
-    "abstained": 12,
-    "abstainRate": 0.5,
-    "correct": 12,
+    "decided": 16,
+    "abstained": 8,
+    "abstainRate": 0.3333,
+    "correct": 16,
     "wrong": 0,
     "accuracy": 1,
     "falsePositives": 0,
     "controlCount": 8,
     "fpRate": 0,
-    "misses": 4,
+    "misses": 0,
     "defectCount": 16,
     "wrongCases": [],
-    "missedCases": [
-     "colour-grey",
-     "colour-tint",
-     "focus-blur-soft",
-     "art-soft-upscale"
-    ]
+    "missedCases": []
    },
    "regions": {
     "cases": 24,
-    "decided": 8,
-    "abstained": 16,
-    "abstainRate": 0.6667,
-    "correct": 7,
-    "wrong": 1,
-    "accuracy": 0.875,
+    "decided": 9,
+    "abstained": 15,
+    "abstainRate": 0.625,
+    "correct": 9,
+    "wrong": 0,
+    "accuracy": 1,
     "falsePositives": 0,
     "controlCount": 8,
     "fpRate": 0,
-    "misses": 8,
+    "misses": 7,
     "defectCount": 16,
-    "wrongCases": [
-     "place-occludes"
-    ],
+    "wrongCases": [],
     "missedCases": [
      "geo-mirror",
      "colour-grey",
      "colour-tint",
-     "focus-blur-soft",
      "text-contrast",
      "text-contrast-ledger",
      "art-substitute-portrait",
@@ -2270,7 +2905,52 @@
      "hier-flat",
      "hier-desk"
     ]
+   },
+   "dinov3": {
+    "cases": 24,
+    "decided": 4,
+    "abstained": 20,
+    "abstainRate": 0.8333,
+    "correct": 4,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 12,
+    "defectCount": 16,
+    "wrongCases": [],
+    "missedCases": [
+     "geo-squash-subtle",
+     "geo-mirror",
+     "colour-grey",
+     "colour-tint",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk"
+    ]
    }
+  },
+  "holdouts": {
+   "cases": 0,
+   "decided": 0,
+   "abstained": 0,
+   "abstainRate": null,
+   "correct": 0,
+   "wrong": 0,
+   "accuracy": null,
+   "falsePositives": 0,
+   "controlCount": 0,
+   "fpRate": null,
+   "misses": 0,
+   "defectCount": 0,
+   "wrongCases": [],
+   "missedCases": []
   }
  },
  "rules": {
@@ -2309,59 +2989,63 @@
   },
   "R2_measured": {
    "cases": 24,
-   "decided": 11,
-   "abstained": 13,
-   "abstainRate": 0.5417,
-   "correct": 11,
+   "decided": 16,
+   "abstained": 8,
+   "abstainRate": 0.3333,
+   "correct": 16,
    "wrong": 0,
    "accuracy": 1,
    "falsePositives": 0,
    "controlCount": 8,
    "fpRate": 0,
-   "misses": 5,
+   "misses": 0,
    "defectCount": 16,
    "wrongCases": [],
-   "missedCases": [
-    "colour-grey",
-    "colour-tint",
-    "focus-blur-soft",
-    "place-occludes",
-    "art-soft-upscale"
-   ]
+   "missedCases": []
   },
   "R3_measured_vetoed": {
    "cases": 24,
-   "decided": 11,
-   "abstained": 13,
-   "abstainRate": 0.5417,
-   "correct": 11,
+   "decided": 16,
+   "abstained": 8,
+   "abstainRate": 0.3333,
+   "correct": 16,
    "wrong": 0,
    "accuracy": 1,
    "falsePositives": 0,
    "controlCount": 8,
    "fpRate": 0,
-   "misses": 5,
+   "misses": 0,
    "defectCount": 16,
    "wrongCases": [],
-   "missedCases": [
-    "colour-grey",
-    "colour-tint",
-    "focus-blur-soft",
-    "place-occludes",
-    "art-soft-upscale"
-   ]
+   "missedCases": []
+  },
+  "R4_measured_dinov3": {
+   "cases": 24,
+   "decided": 16,
+   "abstained": 8,
+   "abstainRate": 0.3333,
+   "correct": 16,
+   "wrong": 0,
+   "accuracy": 1,
+   "falsePositives": 0,
+   "controlCount": 8,
+   "fpRate": 0,
+   "misses": 0,
+   "defectCount": 16,
+   "wrongCases": [],
+   "missedCases": []
   }
  },
  "agreement": {
   "perceptual_vs_regions": {
-   "n": 8,
-   "agree": 7,
-   "kappa": 0
+   "n": 9,
+   "agree": 9,
+   "kappa": null
   },
   "measured_vs_models": {
-   "n": 1,
+   "n": 2,
    "agree": 1,
-   "kappa": null
+   "kappa": 0
   },
   "note": "Agreement is a diagnostic. Two instruments can be wrong together, and the bench counts that as a false positive, not as a confirmation."
  },
@@ -2401,7 +3085,7 @@
    "calls": 288,
    "meanMs": 2440
   },
-  "measuredMs": 4901
+  "measuredMs": 4508
  },
  "decisions": {
   "R1": [
@@ -2642,15 +3326,19 @@
     "case": "colour-grey",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "case": "colour-tint",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "case": "focus-blur",
@@ -2666,8 +3354,11 @@
     "case": "focus-blur-soft",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
    },
    {
     "case": "text-contrast",
@@ -2691,10 +3382,10 @@
     "case": "place-occludes",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
+    "verdict": "a",
     "votes": [
      "a",
-     "b"
+     "a"
     ]
    },
    {
@@ -2732,8 +3423,10 @@
     "case": "art-soft-upscale",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
-    "votes": []
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
    },
    {
     "case": "hier-flat",
@@ -2859,16 +3552,20 @@
     "case": "colour-grey",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
-    "votes": [],
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
     "vetoed": false
    },
    {
     "case": "colour-tint",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
-    "votes": [],
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
     "vetoed": false
    },
    {
@@ -2886,8 +3583,11 @@
     "case": "focus-blur-soft",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
-    "votes": [],
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
     "vetoed": false
    },
    {
@@ -2914,10 +3614,10 @@
     "case": "place-occludes",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
+    "verdict": "a",
     "votes": [
      "a",
-     "b"
+     "a"
     ],
     "vetoed": false
    },
@@ -2959,8 +3659,10 @@
     "case": "art-soft-upscale",
     "kind": "defect",
     "truth": "a",
-    "verdict": null,
-    "votes": [],
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
     "vetoed": false
    },
    {
@@ -2984,6 +3686,225 @@
      "a"
     ],
     "vetoed": false
+   }
+  ],
+  "R4": [
+   {
+    "case": "ctrl-shipped",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-ledger",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "geo-squash",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "geo-squash-subtle",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "geo-mirror",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "colour-grey",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "colour-tint",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "focus-blur",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "focus-blur-soft",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "text-contrast",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "text-contrast-ledger",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "place-occludes",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "place-drops",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-substitute-map",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-substitute-portrait",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-soft-upscale",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "hier-flat",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "hier-desk",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
    }
   ]
  },

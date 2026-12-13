@@ -3,11 +3,15 @@
 //
 //   node tools/qa/art-director/perceptual.js <a.png> <b.png>
 //
-// A vision model is a judgement; this is an instrument. It answers three narrow questions and abstains from the rest:
+// A vision model is a judgement; this is an instrument. It answers five narrow questions and abstains from the rest:
 //
 //   * are these the same picture, at the same size or after a resize? (SSIM over a fixed grid, plus a difference hash)
 //   * how far apart are their colour distributions? (a 4 × 4 × 4 RGB histogram, L1 distance)
 //   * is the aspect preserved? (box aspect against the other's, so a squeeze is visible without a model)
+//   * was the colour changed while the picture stayed? (mean saturation, and a hue histogram weighted by saturation —
+//     a cast moves the hue even when the histogram buckets did not; a de-saturated screen loses its chroma)
+//   * was the detail changed while the shape stayed? (fine-detail energy: the mean absolute Laplacian of the luma at
+//     the comparison grid, which falls when a band is blurred or drawn above its own pixels)
 //
 // Every image is resampled to the same 320 × 200 grid before comparison, so a 2560 capture and a 1440 capture of the
 // same screen compare as what they are — the same picture at two sizes — and a squeezed one does not. That is what
@@ -85,6 +89,55 @@ const histogramDistance = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i])
 
 const hamming = (a, b) => a.reduce((s, v, i) => s + (v === b[i] ? 0 : 1), 0);
 
+/** Mean saturation of a frame, and the saturation-weighted hue histogram: the two channels a colour cast moves. */
+function chroma(img, bins = 12) {
+  const h = new Float64Array(bins);
+  let satSum = 0, weight = 0, n = 0;
+  for (let o = 0; o < img.w * img.h * 4; o += 4) {
+    const r = img.rgba[o] / 255, g = img.rgba[o + 1] / 255, b = img.rgba[o + 2] / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    const s = mx ? (mx - mn) / mx : 0;
+    satSum += s; n++;
+    if (s < 0.08) continue;
+    let hue;
+    const d = mx - mn;
+    if (mx === r) hue = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+    else if (mx === g) hue = ((b - r) / d + 2) / 6;
+    else hue = ((r - g) / d + 4) / 6;
+    h[Math.min(bins - 1, Math.floor(hue * bins))] += s; weight += s;
+  }
+  if (weight > 0) for (let i = 0; i < bins; i++) h[i] /= weight;
+  return { saturation: satSum / (n || 1), hue: Array.from(h), weight: weight / (n || 1) };
+}
+
+/** Fine detail: the mean absolute Laplacian of the 320 × 200 luma grid. A blur or an upscale lowers it. */
+function detail(grid) {
+  let sum = 0, n = 0;
+  for (let y = 1; y < grid.h - 1; y++) for (let x = 1; x < grid.w - 1; x++) {
+    const i = y * grid.w + x;
+    const lap = 4 * grid.lum[i] - grid.lum[i - 1] - grid.lum[i + 1] - grid.lum[i - grid.w] - grid.lum[i + grid.w];
+    sum += Math.abs(lap); n++;
+  }
+  return sum / (n || 1);
+}
+/** Distance between two hue distributions, 0–1: half the L1 distance, so a full flip is 1. */
+const hueDistance = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / 2;
+
+/**
+ * Fine detail in the artwork band, at full resolution. The comparison grid is 320 px wide, so a painting drawn above
+ * its own pixels or blurred after the fact is averaged away there; in the band, at native pixels, it is not.
+ */
+function bandDetail(img, y0 = 0.10, y1 = 0.38) {
+  const top = Math.max(1, Math.round(img.h * y0)), bot = Math.min(img.h - 1, Math.round(img.h * y1));
+  let sum = 0, n = 0;
+  for (let y = top; y < bot; y += 2) for (let x = 1; x < img.w - 1; x += 2) {
+    const i = y * img.w + x;
+    const lap = 4 * img.lum[i] - img.lum[i - 1] - img.lum[i + 1] - img.lum[i - img.w] - img.lum[i + img.w];
+    sum += Math.abs(lap); n++;
+  }
+  return sum / (n || 1);
+}
+
 /**
  * Compare two PNGs. `nearDuplicate` is deliberately conservative: it is used to say "this is the same picture", so a
  * false "same" would hide a defect and the threshold is set where the record's own distinct screens sit far away.
@@ -94,20 +147,31 @@ function compare(bufA, bufB) {
   const ga = resize(ia), gb = resize(ib);
   const s = ssim(ga, gb), d = hamming(dhash(ga), dhash(gb));
   const hist = histogramDistance(histogram(ia), histogram(ib));
+  const ca = chroma(ia), cb = chroma(ib);
+  const da = detail(ga), db = detail(gb);
+  const bda = bandDetail(ia), bdb = bandDetail(ib);
   const aspectA = ia.w / ia.h, aspectB = ib.w / ib.h;
   // A pair is "the same picture" only when all three agree. Any one of them disagreeing is enough to say otherwise.
   const same = s >= 0.93 && d <= 8 && hist <= 0.06;
+  // The colour and detail channels are reported, not folded into `same`: a soft copy and a re-cast copy are the same
+  // layout with a different finish, and the bench needs to see the finish. A resample round trip moves both a little.
+  const saturation = { a: +ca.saturation.toFixed(4), b: +cb.saturation.toFixed(4) };
+  const detailEnergy = { a: +da.toFixed(5), b: +db.toFixed(5), ratio: +(db / (da || 1e-9)).toFixed(4) };
   return {
     size: [ia.w, ia.h], other: [ib.w, ib.h],
     aspect: { a: +aspectA.toFixed(4), b: +aspectB.toFixed(4), error: +(Math.abs(aspectA - aspectB) / aspectA).toFixed(4) },
     ssim: +s.toFixed(4), dhash: d, histogram: +hist.toFixed(4),
+    chroma: { saturation, hueDistance: +hueDistance(ca.hue, cb.hue).toFixed(4), hueWeight: [+ca.weight.toFixed(4), +cb.weight.toFixed(4)] },
+    detail: detailEnergy,
+    bandDetail: { a: +bda.toFixed(5), b: +bdb.toFixed(5), ratio: +(bdb / (bda || 1e-9)).toFixed(4) },
     nearDuplicate: same,
     // A difference in scale alone should not count as a difference in picture: say what kind of difference it is.
-    kind: same ? "same picture" : s >= 0.93 ? "layout or colour moved" : d <= 8 ? "geometry moved" : "different picture",
+    kind: same ? (Math.abs(db / (da || 1e-9) - 1) > 0.12 ? "same layout, softer finish" : "same picture")
+      : s >= 0.93 ? "layout or colour moved" : d <= 8 ? "geometry moved" : "different picture",
   };
 }
 
-module.exports = { image, resize, ssim, dhash, histogram, histogramDistance, hamming, compare, GW, GH };
+module.exports = { image, resize, ssim, dhash, histogram, histogramDistance, hamming, chroma, detail, bandDetail, hueDistance, compare, GW, GH };
 
 if (require.main === module) {
   const fs = require("fs"), [a, b] = process.argv.slice(2);

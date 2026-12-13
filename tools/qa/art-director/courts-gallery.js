@@ -30,6 +30,15 @@ const INTENT = {
   "chamber-marble": "The courthouse as an elevation: a tall painted porch, engraved counts, nine stone plaques, a processional docket spine.",
   "docket-console": "The clerk's terminal: a one-line masthead, a monospaced measure rail, the docket as a table, the bench as chips.",
   "chamber-console": "The chamber, arranged for work: the painted elevation kept, but shortened, with the docket first, the bench a strip of stone plaques and the counts in a monospaced rail.",
+  "archive-dossier": "The court as a box of case files: a ruled letterhead, numbered file cards with a stamped stage, a roster bench, vermilion for the file mark.",
+  "broadsheet-night": "The court as the front page of a serious paper after dark: nameplate, three columns, kickers, hairline rules, one signal red.",
+  "civic-signage": "A 1972 government information system: flat medium ground, division colours as bands, boxed counts, every rule 2 px, no shadow.",
+  "chancery-engraving": "A single engraved plate: the chamber in a gold hairline at top centre, the docket in two printed columns, the bench as medallions.",
+  "court-roll": "A cinema title sequence: a 21:9 letterboxed still with the title in the frame, the bench as a filmstrip, the docket as two-up panels.",
+  "register-olive": "A bound register on a lit desk: one ruled sheet, marginal numbers, a red rule, every case a line, the bench a short register at the foot.",
+  "jury-box": "A split dais: the bench as a jury box of medallions down the left rail, the court's business as rows with a large stage number at the right.",
+  "vellum-inset": "A warm paper plate in a dark reading room: one vellum title plate with a drop cap, everything below near-black with bone ink.",
+  "caseboard": "An investigation board: pinned case cards at a slight angle, a pin at the top of each, portraits as index photos down the right.",
 };
 
 const SCENARIO_NOTE = {
@@ -53,13 +62,24 @@ function main() {
   const std = record.runs.filter(r => r.scenario === "standard");
   const base = screen => std.find(r => r.screen === screen && r.width === 1440 && r.variant === "shipped");
 
-  // ---- 1. the blinded studio: shipped against each direction, on the standard fixture at the review width
+  // The comfort gate: a direction reaches the studio only when it clears every budget in comfort.js. The page says
+  // which directions were held back and why, so "not shown" is a measured statement rather than a silent cut.
+  let comfort = null;
+  const comfortPath = path.join(path.dirname(recordPath), "comfort.json");
+  if (fs.existsSync(comfortPath)) {
+    const c = JSON.parse(fs.readFileSync(comfortPath, "utf8"));
+    if (c.record === path.relative(ROOT, recordPath).split(path.sep).join("/") && c.revision === record.target.revision) comfort = c;
+  }
+  const competitive = comfort ? new Set(comfort.summary.competitive) : new Set(record.variants);
+  const held = comfort ? comfort.summary.rejected : [];
+
+  // ---- 1. the blinded studio: shipped against each competitive direction, on the standard fixture at the width
   const comparisons = [];
   const screens = [...new Set(std.map(r => r.screen))];
   for (const screen of screens) {
     const b = base(screen);
     if (!b) throw new Error("no shipped capture for " + screen);
-    for (const r of std.filter(r => r.screen === screen && r.width === 1440 && r.variant !== "shipped"))
+    for (const r of std.filter(r => r.screen === screen && r.width === 1440 && r.variant !== "shipped" && competitive.has(r.variant)))
       comparisons.push({ a: b.file, b: r.file, screen, note: "same game state, same revision" });
   }
   const manifest = path.join(out, "manifest.json");
@@ -72,6 +92,7 @@ function main() {
   if (leaked.length) throw new Error("the studio page names a direction: " + leaked.join(", "));
 
   // ---- 2. the labelled contact sheet
+  const shown = record.variants.filter(v => v === "shipped" || competitive.has(v));
   const of = v => std.filter(r => r.variant === v);
   const rows = [
     { label: "captures (standard fixture)", get: v => String(of(v).length) },
@@ -82,6 +103,12 @@ function main() {
     { label: "brand-token coverage", get: v => (100 * of(v).reduce((a, x) => a + x.features.materials.tokenCoverage, 0) / of(v).length).toFixed(1) + "%" },
     { label: "docket in the first screen", get: v => { const r = of(v).find(x => x.screen === "courts-federal" && x.width === 1440); return r.layout.firstRecordInFirstScreen ? "yes, at " + r.layout.firstRecordY + " px" : "no, at " + r.layout.firstRecordY + " px"; } },
     { label: "page height at 1440", get: v => { const r = of(v).find(x => x.screen === "courts-federal" && x.width === 1440); return Math.round(r.layout.viewHeight) + " px"; } },
+    // ---- comfort, from comfort.js: the owner's two objections made countable
+    { label: "mean luminance (0–1)", get: v => { const c = comfort && comfort.directions.find(x => x.variant === v); return c ? String(c.mean) : "—"; } },
+    { label: "near-white share (> 0.95)", get: v => { const c = comfort && comfort.directions.find(x => x.variant === v); return c ? Math.round(c.bright95 * 100) + " %" : "—"; } },
+    { label: "dark share (< 0.15)", get: v => { const c = comfort && comfort.directions.find(x => x.variant === v); return c ? Math.round(c.dark15 * 100) + " %" : "—"; } },
+    { label: "nearest neighbour (SSIM)", get: v => { const c = comfort && comfort.directions.find(x => x.variant === v); if (!c) return "—"; const near = comfort.pairs.filter(p => p.a === v || p.b === v).sort((x, y) => y.ssim - x.ssim)[0]; return near ? near.ssim + " vs " + (near.a === v ? near.b : near.a) : "—"; } },
+    { label: "competitive", get: v => { const c = comfort && comfort.directions.find(x => x.variant === v); return c ? (c.competitive ? "yes" : "no — " + c.reasons.join("; ")) : "—"; } },
   ];
 
   // The local vision critique is shown only when it was taken from this exact record: a critique of another
@@ -174,11 +201,12 @@ a{color:#a9c8e0}
 @media(max-width:1400px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><h1>Courts and Justice — ${record.variants.length - 1} directions, one game state</h1>
+<header><h1>Courts and Justice — ${shown.length - 1} directions, one game state</h1>
 <p>${esc(record.engine)} at ${record.widths.join(", ")} px wide. Each column is the same career, the same quarter and the same revision (${esc(record.target.revision.slice(0, 8))}), captured from the shipped game with one CSS overlay applied. Nothing under <code>src/</code> differs between the columns. This page names the directions; the blinded studio (<a href="index.html">index.html</a>) does not, and is the page to answer.</p></header>
 <main>
 <div class="note">Open <a href="index.html">the comparison studio</a> to choose. It shows two captures at a time without saying which is the shipped build, and exports one file of your verdicts. Stress fixtures — crowded dockets, long names, vacancies, a large bench, a divided court — are at the foot of this page.</div>
-${rows.length ? `<table><thead><tr><th>measure</th>${record.variants.map(v => `<th>${esc(v)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.label)}</td>${record.variants.map(v => `<td>${esc(r.get(v))}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+${held.length ? `<div class="note"><b>Held back before you see them.</b> ${held.map(h => `<b>${esc(h.variant)}</b> — ${esc(h.reasons.join("; "))}`).join(". ")}. The reasons are in <code>comfort.json</code>; nothing was deleted.</div>` : ""}
+${rows.length ? `<table><thead><tr><th>measure</th>${shown.map(v => `<th>${esc(v)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.label)}</td>${shown.map(v => `<td>${esc(r.get(v))}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
 ${critique ? `<h2 style="font-size:15px;color:var(--brass);letter-spacing:.06em;text-transform:uppercase">Local vision models — median score per criterion (identity / hierarchy / immersion / artwork / usability)</h2>
 <p style="color:var(--dim);font-size:13px;max-width:92ch;margin:0 0 8px">${esc(critique.models.join(" and "))}, one capture at a time, five-point scales, two named faults each. Descriptive, not a preference: the models have no stake in this game. ${esc(String(record.variants.length))} screens — the shipped one and ${esc(String(record.variants.length - 1))} directions — ${critique.calls.length} calls, ${critique.calls.filter(c => c.answer.ok).length} answered.</p>
 <table><thead><tr><th>direction</th><th>median score</th><th>answered</th><th>most named faults</th></tr></thead><tbody>${critiqueRows}</tbody></table>
@@ -190,8 +218,8 @@ ${bench ? `<h2 style="font-size:15px;color:var(--brass);letter-spacing:.06em;tex
 <p style="color:var(--dim);font-size:13px;max-width:92ch;margin:0 0 8px">${esc(String(bench.suite.cases.length))} cases in ${esc(String(bench.suite.families.length))} families whose answer is known by construction: identical pictures on both sides, the same screen at two widths, or one side damaged in one named way. ${esc(bench.models.join(" and "))} answered the old read and the new one; three measurements that never see a model answer separately. Lower is better for a false positive, a position rate and a calibration error. No column here is owner evidence: ${esc(String(bench.suite.ownerComparisons || 0))} owner comparisons exist.</p>
 <table><thead><tr><th>measure</th><th>before the change</th><th>after the change</th><th>what it means</th></tr></thead><tbody>${benchRows}</tbody></table>
 <p style="color:var(--dim);font-size:13px;max-width:92ch;margin:-10px 0 22px">The change is a change of instrument, not of the screens: the same captures, the same two models. <a href="bench.html">The bench</a> shows every case with both images and each instrument's answer. A model naming a side is not evidence of a defect, and two models agreeing is not either; only a case whose truth comes from how it was built is scored.</p>` : ""}
-${screens.map(s2 => `<section class="screen"><h2>${esc(s2)}</h2><div class="grid">${record.variants.map(v => cell(v, s2)).join("")}</div><p style="font-size:13px;color:#8d99a6;margin:8px 0 0">${esc(record.variants.map(v => v + ": " + (INTENT[v] || "")).join("  ·  "))}</p></section>`).join("")}
-${stress.length ? `<section class="screen"><h2>Stress fixtures — courts-federal at 1440</h2>${stress.map(sc => `<p style="font-size:13px;color:#c9d3dd;margin:16px 0 6px"><b>${esc(sc)}</b> — ${esc(SCENARIO_NOTE[sc] || "")}</p><div class="grid">${record.variants.map(v => { const r = record.runs.find(x => x.variant === v && x.screen === "courts-federal" && x.scenario === sc && x.width === 1440); return r ? shot(v, r) : ""; }).join("")}</div>`).join("")}</section>` : ""}
+${screens.map(s2 => `<section class="screen"><h2>${esc(s2)}</h2><div class="grid">${shown.map(v => cell(v, s2)).join("")}</div><p style="font-size:13px;color:#8d99a6;margin:8px 0 0">${esc(shown.map(v => v + ": " + (INTENT[v] || "")).join("  ·  "))}</p></section>`).join("")}
+${stress.length ? `<section class="screen"><h2>Stress fixtures — courts-federal at 1440</h2>${stress.map(sc => `<p style="font-size:13px;color:#c9d3dd;margin:16px 0 6px"><b>${esc(sc)}</b> — ${esc(SCENARIO_NOTE[sc] || "")}</p><div class="grid">${shown.map(v => { const r = record.runs.find(x => x.variant === v && x.screen === "courts-federal" && x.scenario === sc && x.width === 1440); return r ? shot(v, r) : ""; }).join("")}</div>`).join("")}</section>` : ""}
 </main></body></html>`;
   fs.writeFileSync(path.join(out, "compare.html"), html);
 
@@ -267,6 +295,7 @@ ${cases}
     compare: path.relative(ROOT, path.join(out, "compare.html")).split(path.sep).join("/"),
     compareSha: sha(fs.readFileSync(path.join(out, "compare.html"))),
     directions: record.variants.map(v => ({ variant: v, intent: INTENT[v] || null })),
+    comfort: comfort ? { gate: comfort.gate, summary: comfort.summary } : null,
     scenarios: record.scenarios || null,
     critique: critique ? { models: critique.models, calls: critique.calls.length, summary: critique.summary } : null,
     bench: bench ? { schema: bench.schema, suite: bench.suite.name, cases: bench.suite.cases.length, families: bench.suite.families,
