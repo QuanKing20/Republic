@@ -1,0 +1,209 @@
+/* LAW-REGISTER — the lawbook as a ruled register: every act one entry, nothing stacked.
+ *
+ * Structural bet: the four acts are entries of a clerk's register, not four cards. Each entry is a folio number in the
+ * margin, the act name and its quarter on the first line, and the effect with its status on a second line under it; a
+ * hairline closes the entry. The left edge carries a constant rule so the register reads as a bound column. The markup
+ * carries no status class, so the status word stays where the game puts it — inline in the entry — and the rule is one
+ * colour for the whole register rather than a colour per status.
+ *
+ * Material: blue-black ledger paper, buff ink, one gold rule. Light: flat, ruled, no shadow.
+ *
+ * CSS only, injected and thrown away. Markup, mechanics and artwork are the shipped ones; every act title and every
+ * effect line stays on the page. `!important` appears because the shipped sheets set these same boxes at a higher
+ * specificity than a sketch overlay can reach without rewriting them; nothing here is proposed as production CSS.
+ */
+
+.shell .view[data-screen="Laws"] {
+  padding: 12px 22px 34px !important;
+  background: #0f1216 !important;
+  color: #cfd6dd !important;
+  counter-reset: folio;
+}
+
+/* ---- Masthead: a ruled band, not a hero ------------------------------------------------------------ */
+.shell .view[data-screen="Laws"] > header.scene {
+  position: relative !important;
+  height: 62px !important;
+  min-height: 0 !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 2px solid #d8b271 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #161a1f !important;
+  overflow: hidden !important;
+}
+.shell .view[data-screen="Laws"] > header.scene > .scene-paint {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 40% !important;
+  opacity: .26 !important;
+  filter: grayscale(.7) contrast(1.1) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.shell .view[data-screen="Laws"] > header.scene > .cap {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  padding: 0 4px !important;
+  background: linear-gradient(90deg, #0f1216d9 0%, #0f121699 60%, #0f121644 100%) !important;
+}
+.shell .view[data-screen="Laws"] > header.scene .scene-heading {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 4px 12px !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+}
+.shell .view[data-screen="Laws"] > header.scene .scene-heading > small {
+  font: 700 8px/1.3 var(--sans) !important;
+  letter-spacing: .3em !important;
+  text-transform: uppercase !important;
+  color: #a3aab2 !important;
+  margin: 0 !important;
+}
+.shell .view[data-screen="Laws"] > header.scene .scene-heading > h2 {
+  font: 400 17px/1.2 var(--serif) !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: #e8e0cc !important;
+  margin: 0 !important;
+}
+.shell .view[data-screen="Laws"] > header.scene .scene-heading > p {
+  font: italic 11px/1.3 var(--serif) !important;
+  color: #a3aab2 !important;
+  margin: 0 0 0 auto !important;
+}
+
+/* ---- Register head ------------------------------------------------------------------------------- */
+.shell .view[data-screen="Laws"] > .c {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 5px 0 6px 10px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #2a3038 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+.shell .view[data-screen="Laws"] > .c > h3 {
+  font: 700 9px/1.4 var(--sans) !important;
+  letter-spacing: .22em !important;
+  text-transform: uppercase !important;
+  color: #d8b271 !important;
+  margin: 0 !important;
+  min-width: 210px !important;
+}
+.shell .view[data-screen="Laws"] > .c > h3 > svg { display: inline-block !important; width: 10px !important; height: 10px !important; margin-right: 5px !important; }
+.shell .view[data-screen="Laws"] > .c > p.m {
+  font: 10.5px/1.45 var(--sans) !important;
+  letter-spacing: .02em !important;
+  color: #a3aab2 !important;
+  margin: 0 !important;
+}
+
+/* ---- An entry ------------------------------------------------------------------------------------ */
+.shell .view[data-screen="Laws"] > .doc {
+  counter-increment: folio;
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 44px minmax(0, 1fr) !important;
+  gap: 2px 16px !important;
+  align-items: baseline !important;
+  margin: 0 !important;
+  padding: 9px 10px 8px 10px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #262c33 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #14181d !important;
+  color: #cfd6dd !important;
+}
+.shell .view[data-screen="Laws"] > .doc:before {
+  content: counter(folio, decimal-leading-zero) !important;
+  display: block !important;
+  /* The shipped sheets position `.doc:before` themselves; cleared here so the folio lands in the margin column of
+     the grid instead of at the far right of the screen. */
+  position: static !important;
+  float: none !important;
+  left: auto !important;
+  top: auto !important;
+  right: auto !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  height: auto !important;
+  width: auto !important;
+  font: 400 10.5px/1.5 ui-monospace, Menlo, monospace !important;
+  color: #a3aab2 !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+.shell .view[data-screen="Laws"] > .doc:after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 7px !important;
+  bottom: 7px !important;
+  width: 3px !important;
+  background: #6f5931 !important;
+}
+.shell .view[data-screen="Laws"] > .doc > h3 {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 4px 10px !important;
+  flex-wrap: wrap !important;
+  min-width: 0 !important;
+  font: 400 14.5px/1.4 var(--serif) !important;
+  color: #e8e0cc !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  text-decoration: none !important;
+}
+.shell .view[data-screen="Laws"] > .doc > h3 > small.m {
+  font: 700 8.5px/1.4 var(--sans) !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: #a3aab2 !important;
+}
+.shell .view[data-screen="Laws"] > .doc > .n {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font: 11.5px/1.5 var(--sans) !important;
+  color: #cfd6dd !important;
+}
+.shell .view[data-screen="Laws"] > .doc > .n br { display: none !important; }
+.shell .view[data-screen="Laws"] > .doc > .n > small {
+  font: 700 9px/1.4 var(--sans) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  color: #d8b271 !important;
+  margin-right: 7px !important;
+}
+.shell .view[data-screen="Laws"] > .doc > .n > small > span { margin-right: 3px; }
+.shell .view[data-screen="Laws"] > .doc > .n > small.m {
+  display: inline !important;
+  margin: 0 0 0 9px !important;
+  font: italic 11px/1.4 var(--serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #a3aab2 !important;
+}
+.shell .view[data-screen="Laws"] > .doc > .n > small.m:before { content: "· " !important; color: #6f757d !important; }

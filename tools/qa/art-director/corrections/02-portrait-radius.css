@@ -1,0 +1,12 @@
+/* CORRECTION 2 — one portrait, two finishes.
+ *
+ * Measured: a portrait drawn 34 x 41 px carries a 3 px corner radius beside an Office name (`.office-person-face`) and
+ * a 5 px radius in the chamber roster (`.pt.pf`), at the same drawn size. The large portrait (170 x 204) and the
+ * chamber rows both use 5 px, so 3 px is the outlier, not the house style.
+ *
+ * The correction moves the outlier to the house radius. It changes no picture, no crop and no colour: only the corner
+ * of the same approved portrait. Portraits are approved artwork and are not retouched by this lane.
+ */
+.view[data-screen="Office"] .office-person-face {
+  border-radius: 5px;
+}

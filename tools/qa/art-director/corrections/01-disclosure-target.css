@@ -1,0 +1,20 @@
+/* CORRECTION 1 — the Office disclosure button is 20.8 px tall.
+ *
+ * Measured: the "Hide" control beside the first-term panel is a `button.s` at 44.5 x 20.8 px — 12 px type, a 16.8 px
+ * line box and 1 px of vertical padding. WCAG 2.2 2.5.8 asks for a 24 px target, and the earlier `screen-shots.js`
+ * audits already had to grow one other small control on this screen for the same reason.
+ *
+ * The correction grows the line box, not the type: the button gains 4 px of padding above and below, so it meets the
+ * target without changing the words, the colour or the column it sits in. It is scoped to the Office screen, where the
+ * defect was measured, and applies to the small secondary buttons on that screen only.
+ */
+.view[data-screen="Office"] button.s {
+  min-block-size: 24px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* The same rule for a disclosure summary: a summary is a control even when it is set as a line of text. */
+.view[data-screen="Office"] summary {
+  min-block-size: 24px;
+}

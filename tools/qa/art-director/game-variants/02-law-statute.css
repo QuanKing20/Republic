@@ -1,0 +1,210 @@
+/* LAW-STATUTE — the lawbook as a printed statute: one narrow page of codex on a dark desk, numbered sections.
+ *
+ * Structural bet: the workspace is a page of a bound statute, not a stack of panels. The four acts are sections of one
+ * parchment page — a single centred measure of about 70 characters, with the folio and section number in a ruled
+ * margin, a hairline between sections and the quarter and status set as a printed marginal note under each head. The
+ * page is one bounded object: it is bright, and the room around it is not.
+ *
+ * Material: buff parchment on a dark desk, ink-brown rules, one gold section number. Light: raking, from the page.
+ *
+ * CSS only, injected and thrown away. Markup, mechanics and artwork are the shipped ones; every act title and every
+ * effect line stays on the page. `!important` appears because the shipped sheets set these same boxes at a higher
+ * specificity than a sketch overlay can reach without rewriting them; nothing here is proposed as production CSS.
+ */
+
+.shell .view[data-screen="Laws"] {
+  padding: 0 0 40px !important;
+  background: #16191d !important;
+  color: #2a271f !important;
+  font-family: var(--serif) !important;
+  counter-reset: sec;
+}
+
+.shell .view[data-screen="Laws"] > header.scene {
+  position: relative !important;
+  height: 86px !important;
+  min-height: 0 !important;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #2d3238 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #1b1f24 !important;
+  overflow: hidden !important;
+}
+.shell .view[data-screen="Laws"] > header.scene > .scene-paint {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 45% !important;
+  opacity: .26 !important;
+  filter: grayscale(.4) sepia(.12) brightness(.8) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.shell .view[data-screen="Laws"] > header.scene > .cap {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: linear-gradient(180deg, #16191d99, #16191df2) !important;
+}
+.shell .view[data-screen="Laws"] > header.scene .scene-heading {
+  width: min(760px, calc(100% - 48px)) !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  align-items: baseline !important;
+  gap: 0 18px !important;
+}
+.shell .view[data-screen="Laws"] > header.scene .scene-heading > small {
+  grid-column: 1 / -1 !important;
+  font: 700 8.5px/1.4 var(--sans) !important;
+  letter-spacing: .32em !important;
+  text-transform: uppercase !important;
+  color: #9a9484 !important;
+  margin: 0 !important;
+}
+.shell .view[data-screen="Laws"] > header.scene .scene-heading > h2 {
+  grid-column: 1 !important;
+  font: 400 24px/1.1 var(--serif) !important;
+  font-variant: small-caps !important;
+  letter-spacing: .1em !important;
+  color: #e8dcc2 !important;
+  margin: 0 !important;
+}
+.shell .view[data-screen="Laws"] > header.scene .scene-heading > p {
+  grid-column: 2 !important;
+  font: italic 12px/1.4 var(--serif) !important;
+  color: #a39c8b !important;
+  margin: 0 !important;
+  text-align: right !important;
+}
+
+/* The desk label above the page: the shipped legend, kept but set as a caption, not a panel. */
+.shell .view[data-screen="Laws"] > .c {
+  display: block !important;
+  text-align: center !important;
+  width: min(760px, calc(100% - 48px)) !important;
+  margin: 0 auto 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+.shell .view[data-screen="Laws"] > .c > h3 {
+  display: block !important;
+  font: 700 8.5px/1.5 var(--sans) !important;
+  letter-spacing: .22em !important;
+  text-transform: uppercase !important;
+  color: #b8ac8e !important;
+  margin: 0 0 2px !important;
+}
+.shell .view[data-screen="Laws"] > .c > h3 > svg { display: inline-block !important; width: 10px !important; height: 10px !important; opacity: .7 !important; }
+.shell .view[data-screen="Laws"] > .c > p.m {
+  display: block !important;
+  font: italic 11.5px/1.55 var(--serif) !important;
+  color: #a49c89 !important;
+  margin: 0 !important;
+}
+
+/* ---- The page ------------------------------------------------------------------------------------ */
+.shell .view[data-screen="Laws"] > .doc {
+  counter-increment: sec;
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 58px minmax(0, 1fr) !important;
+  gap: 0 18px !important;
+  width: min(760px, calc(100% - 48px)) !important;
+  margin: 0 auto !important;
+  padding: 24px 34px 22px 26px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #b3a88e !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #d9cfb6 !important;
+  color: #2a271f !important;
+}
+.shell .view[data-screen="Laws"] > .doc:first-of-type {
+  border-top: 2px solid #8a7f66 !important;
+  border-radius: 2px 2px 0 0 !important;
+}
+.shell .view[data-screen="Laws"] > .doc:last-of-type {
+  border-bottom: 0 !important;
+  border-radius: 0 0 2px 2px !important;
+  box-shadow: 0 18px 34px #00000055 !important;
+}
+.shell .view[data-screen="Laws"] > .doc:before {
+  content: "§ " counter(sec) !important;
+  display: block !important;
+  /* The shipped sheets give `.doc:before` its own position; a pseudo-element in a grid only lands in the margin if
+     that position is cleared, which is what the first render of this direction got wrong. */
+  position: static !important;
+  float: none !important;
+  left: auto !important;
+  top: auto !important;
+  right: auto !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  height: auto !important;
+  width: auto !important;
+  font: 400 13px/1.6 var(--serif) !important;
+  font-variant: small-caps !important;
+  color: #7a5a2e !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+.shell .view[data-screen="Laws"] > .doc > h3 {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  font: 400 20px/1.28 var(--serif) !important;
+  letter-spacing: .01em !important;
+  color: #221f18 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  text-decoration: none !important;
+}
+.shell .view[data-screen="Laws"] > .doc > h3 > small.m {
+  display: block !important;
+  margin-top: 5px !important;
+  font: 700 8.5px/1.4 var(--sans) !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  color: #4e4838 !important;
+}
+.shell .view[data-screen="Laws"] > .doc > .n {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font: 14px/1.68 var(--serif) !important;
+  color: #2a271f !important;
+}
+.shell .view[data-screen="Laws"] > .doc > .n br { display: none !important; }
+.shell .view[data-screen="Laws"] > .doc > .n > small {
+  font: 700 8.5px/1.4 var(--sans) !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: #7a5a2e !important;
+  margin-right: 8px !important;
+}
+.shell .view[data-screen="Laws"] > .doc > .n > small > span { margin-right: 2px; }
+.shell .view[data-screen="Laws"] > .doc > .n > small.m {
+  display: block !important;
+  margin-top: 4px !important;
+  font: italic 12.5px/1.6 var(--serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #4e4838 !important;
+}

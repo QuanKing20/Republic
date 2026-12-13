@@ -10,3 +10,7 @@ __pycache__/
 # Bench crops are rebuilt from the record by the case table; the record is committed, the crops are not.
 QA/screenshots/courts-directions/bench/img/
 QA/screenshots/courts-directions/bench/ref/
+
+# The survey bench: crops are rebuilt from the record and the case table; the record and the JSONs are committed.
+QA/screenshots/game-survey/bench/img/
+QA/screenshots/game-survey/bench/ref/
