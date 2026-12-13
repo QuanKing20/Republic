@@ -117,3 +117,11 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Cross-chamber floor manager for NPC bills (`carryPick` now covers any bill, not only the player's) | Done; test |
 | The floor manager whips the second chamber (`carryWhip`): two undecided colleagues a quarter, debtors first, commitments in `b.cmt`, collected favors settled at the roll call | Done; test. Measured 101 → 105 NPC laws per three 12-year careers, U.S. House 24 → 32 |
 | Obstruction has a cost: a majority-party chair that holds up a bill most of the chamber supports carries a public record (`m.bot`) that lowers its leadership and committee standing at the next election (`leadSc`, `organize`) | Done; tests. Open: no separate caucus vote on chairs; the penalty is folded into the existing selection scores |
+
+## Desktop distribution closure (2026-12-13, `freebuff/desktop-integration-candidate`)
+| Item | State |
+|---|---|
+| Frozen #223 + measurement-only #225 on one candidate; application tree unchanged, `SAVE_VER` 11 | Done; evidence `docs/desktop-integration-225/` |
+| Full regression, six mandatory careers, 252/252 desktop acceptance, keyboard/dialog accessibility, interface design, interaction audit, long-career and 120-quarter profile | Done; 1480/1480 tests, `accepted:true` (CA 4/4/4, OH 1/1/1), 0 high/medium GUI findings |
+| Spoiler-free Windows ZIP and checksum | Done; 588 files, 14,603,972 bytes, `sha256 7c35d3d681ab…`, package acceptance 10/10 including offline Edge/Chromium restart |
+| Open polish | Eight low-severity typography/touch notes (9.5-10 px labels, 22 px age slider at 420 px); retained-history JSON growth warning at 120 quarters, packed save 836 Ki against 4 MiB |

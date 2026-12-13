@@ -1,3 +1,24 @@
+## Dec 13 DESKTOP INTEGRATION CLOSURE: one verified candidate and one playable ZIP (`freebuff/desktop-integration-candidate`)
+
+Frozen #223 (`b01b24f7`) plus accepted measurement-only #225 (`37c3186b`, code `5d00ff17`) now sit on one isolated
+candidate. The application tree is byte-identical to `5d00ff17`; only two stale QA instruments changed. `SAVE_VER`
+stays 11, and the rebuilt ZIP is byte-identical to the frozen one: 588 files, 14,603,972 bytes,
+`sha256 7c35d3d681abbc8231b08fa25b4edd2a0a3fb743fe2967d6163fe9cfa0ba7e52`. Package acceptance passed 10/10,
+including OS extraction and offline Edge/Chromium restart with 1,449,937 saved characters identical.
+
+**Gates on the candidate.** Full suite 1480/1480, 0 fail, 0 skipped; six mandatory careers `accepted:true` (CA
+4/4/4, OH 1/1/1); desktop acceptance 252/252 across 1280, 1440, 1920 and 2560; keyboard/dialog accessibility 10/10;
+interface-design 75 checks with no page errors; `audit-m16` 0 defects and 0 overflow; long-career 9/9; 120-quarter
+browser profile with 14.6 ms worst render, 27 ms save, 33-57 ms cold load and 0 long tasks; 120-quarter strategist
+reload exact. The GUI sweep found eight low-severity typography/touch notes and no high or medium defect; they are
+listed, not hidden.
+
+**Instrument defects corrected, not waived.** `playtest-a11y.js` still expected the pre-gallery wizard, and
+`interface-design.js` measured only the scroll column's 16 px padding while ignoring the view's 118 px, producing a
+false command-bar clearance failure against a 71.5 px bar. Both instruments were fixed and rerun; no CSS or game
+logic was changed to obtain a pass. Evidence: `docs/desktop-integration-225/`. Superseded queue entries (#207,
+#217, #219, #220, #221) are retired with pointers; #223, #225 and the candidate retain the evidence chain.
+
 ## Dec 13 POLITICAL INTELLIGENCE #221: measurement accepted, gameplay held back (`freebuff/political-intelligence-223`)
 
 #221's minority-party candidate (`creditCost`, `agendaBar` in `src/congress.js`) was reviewed against frozen #223 at

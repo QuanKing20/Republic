@@ -25,7 +25,7 @@ const paintedExamples = new Set(["Office", "Elections", "Economy", "State", "New
 async function inspect(page) {
   return page.evaluate(async () => {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    const view = document.querySelector("main.view"), scene = view.querySelector(":scope > .scene");
+    const view = document.querySelector("main.view"), column = document.querySelector(".shell > .main"), scene = view.querySelector(":scope > .scene");
     const caption = scene?.querySelector(".cap");
     const title = caption?.querySelector("h2") ?? view.querySelector("h1,h2,h3");
     const report = view.querySelector(".report-hero");
@@ -48,7 +48,9 @@ async function inspect(page) {
       titleFont: parseFloat(getComputedStyle(title).fontSize),
       sceneHeight: scene ? Math.round(r(scene).height) : null,
       sceneOverflow: Math.ceil(outside(r(title), r(caption ?? view))),
-      commandClearance: parseFloat(getComputedStyle(document.querySelector(".shell > .main")).paddingBottom),
+      // The scroll column and the view inside it both reserve space below the content; the fixed quarter bar
+      // must fit in their sum. Measuring only the column understated the clearance by the view's 118px.
+      commandClearance: (parseFloat(getComputedStyle(column).paddingBottom) || 0) + (column.contains(view) ? (parseFloat(getComputedStyle(view).paddingBottom) || 0) : 0),
       viewOverflow: Math.max(0, view.scrollWidth - view.clientWidth),
       documentOverflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
       barOverflow: Math.max(0, bar.scrollWidth - bar.clientWidth),
