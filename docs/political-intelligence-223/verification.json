@@ -1,0 +1,72 @@
+{
+  "review": {
+    "date": "2026-12-13",
+    "candidate_pr": 221,
+    "candidate_revision": "65ff0a8802b4c33e73b461c22c0b7970a9066c57",
+    "candidate_base": "f933a28c250175a2d8c5ee59f637806b294396a9",
+    "frozen_pr": 223,
+    "frozen_revision": "b01b24f73536130d77ecc3d0721439c0e75cad25",
+    "review_head": "bcc1d8b9360ccafac282437f23634ae68acd7704",
+    "review_head_composition": "frozen 223 + all three 221 commits + credit-cache review fix",
+    "decision": "measurement-only integration; gameplay delta not accepted"
+  },
+  "mandatory_careers": {
+    "tool": "tools/qa/gui/career-interface.js",
+    "browser": "159.0.8154.6",
+    "revision": "bcc1d8b9360ccafac282437f23634ae68acd7704",
+    "accepted": false,
+    "cases": [
+      { "state": "CA", "seed": 12, "mode": 0, "status": "legislative-slice-reached", "agreements": 4 },
+      { "state": "CA", "seed": 12, "mode": 1, "status": "legislative-slice-reached", "agreements": 4 },
+      { "state": "CA", "seed": 12, "mode": 2, "status": "legislative-slice-reached", "agreements": 4 },
+      { "state": "OH", "seed": 8, "mode": 0, "status": "political-defeat", "agreements": 0, "reason": "Stalled in the Education Committee for two years with no action; the session ended." },
+      { "state": "OH", "seed": 8, "mode": 1, "status": "political-defeat", "agreements": 0, "reason": "Stalled in the Education Committee for two years with no action; the session ended." },
+      { "state": "OH", "seed": 8, "mode": 2, "status": "political-defeat", "agreements": 0, "reason": "Stalled in the Education Committee for two years with no action; the session ended." }
+    ]
+  },
+  "focused_tests": {
+    "command": "node --test tests/credit-denial.test.js tests/political-intelligence.test.js",
+    "before": { "revision": "97df9dbc9c16e3084ff900a61aa0018d75534364", "tests": 23, "pass": 23, "fail": 0 },
+    "candidate": { "revision": "65ff0a8802b4c33e73b461c22c0b7970a9066c57", "tests": 27, "pass": 26, "fail": 1, "failure": "strategist OH D seed 8 enacted 1 law; expected at least 2" },
+    "review_head": { "revision": "bcc1d8b9360ccafac282437f23634ae68acd7704", "tests": 27, "pass": 26, "fail": 1, "failure": "same career enacted 0 laws after the cache fix" },
+    "party_control": { "D": { "laws": 1 }, "R": { "laws": 7 } }
+  },
+  "credit_cache": {
+    "defect": "creditCost cached popularity by bill id and chamber; hypothetical bills all use id -1, and the cache survived newGame",
+    "shared_key": "-1SH",
+    "cross_game": { "cached": 0.63, "fresh_after_reset": 0.637, "equal": false },
+    "review_fix": "skip the cache for id < 0 and reset when the G object changes",
+    "integrated": false
+  },
+  "npc_world": {
+    "method": "12 states x 100 quarters x 1 seed, no player actions, resolved bills only (law or dead)",
+    "states": ["OH", "TX", "CA", "NY", "FL", "PA", "MI", "GA", "WA", "IL", "NC", "AZ"],
+    "before": { "revision": "97df9dbc9c16e3084ff900a61aa0018d75534364", "fed_majority": { "law": 61, "n": 234, "pct": 26.1 }, "fed_minority": { "law": 48, "n": 241, "pct": 19.9 }, "state_majority": { "law": 37, "n": 150, "pct": 24.7 }, "state_minority": { "law": 17, "n": 95, "pct": 17.9 } },
+    "after": { "revision": "65ff0a8802b4c33e73b461c22c0b7970a9066c57", "fed_majority": { "law": 29, "n": 159, "pct": 18.2 }, "fed_minority": { "law": 32, "n": 338, "pct": 9.5 }, "state_majority": { "law": 38, "n": 149, "pct": 25.5 }, "state_minority": { "law": 4, "n": 74, "pct": 5.4 } },
+    "candidate_claim": { "fed_majority": [28.1, 14.9], "fed_minority": [16.1, 10.7], "state_majority": [23.5, 24.6], "state_minority": [16.3, 10.4] },
+    "finding": "The federal majority restriction is real in the smaller sample (26.1 to 18.2) while the state majority is unchanged; the effect is caused by the 0.125 federal majority agenda bar."
+  },
+  "fixtures": {
+    "file": "tests/political-intelligence.test.js",
+    "changed": [
+      { "test": "intel: a bill the committee chair would bury is ranked below one that can actually move", "change": "OH D seed 3 to OH R seed 3", "assertions": "unchanged" },
+      { "test": "a bill pressed once keeps moving after its momentum fades", "change": "OH D seed 8 to OH R seed 8", "assertions": "unchanged" }
+    ],
+    "undisclosed_failure": { "test": "intel: a career with the strategist enacts laws, records deals and does not run out of campaign money", "party": "D", "seed": 8 }
+  },
+  "integration": {
+    "branch": "freebuff/political-intelligence-223",
+    "base": "b01b24f73536130d77ecc3d0721439c0e75cad25",
+    "commits": ["06e004b6fbeddee5abecb34beee963b22863cdf4", "0ff4f4fbfd6c1b7d7e881a0172ea25ba589a878c"],
+    "carried_from_221": ["Record political-intelligence baseline measurements (no behaviour change)", "Add political benchmark (seat type x chamber role) and corrected calibration findings"],
+    "src_changed": false,
+    "assets_changed": false,
+    "index_changed": false,
+    "save_version": 11
+  },
+  "checks": {
+    "full_suite": null,
+    "career_gate": null,
+    "package_acceptance": null
+  }
+}
