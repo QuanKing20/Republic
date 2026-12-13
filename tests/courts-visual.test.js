@@ -1,0 +1,148 @@
+// The Courts and Justice visual alternatives, guarded against their own evidence.
+//
+// The record is the only thing a reader has to trust, so every claim this lane makes is re-read here: the revision,
+// the matrix, the defect counts, the files with their digests, the gallery's blindness, and the promise that no
+// overlay can touch a screen it does not name. Nothing here re-renders a page; the live run is
+// `node tools/qa/art-director/courts-visual.js`, and this file proves the record it wrote.
+const test = require("node:test"), assert = require("node:assert");
+const fs = require("fs"), path = require("path"), crypto = require("crypto");
+
+const ROOT = path.join(__dirname, "..");
+const RECORD = path.join(ROOT, "QA/screenshots/courts-visual/courts-visual.json");
+const GALLERY = path.join(ROOT, "QA/screenshots/courts-visual/gallery/gallery.json");
+const BASELINE = "c73cde1e2a3ac2284d4fab1498f1b845867e702c";
+const sha = b => crypto.createHash("sha256").update(b).digest("hex");
+const read = f => JSON.parse(fs.readFileSync(f, "utf8"));
+
+const record = () => {
+  assert.ok(fs.existsSync(RECORD), "the Courts visual record is missing: run tools/qa/art-director/courts-visual.js");
+  return read(RECORD);
+};
+
+test("the record is the passing #215 candidate, measured on a clean tree", () => {
+  const r = record();
+  assert.equal(r.schema, "republic.courts.visual/1");
+  assert.equal(r.target.base, BASELINE, "the branch must descend from the #215 head");
+  assert.equal(r.target.dirty, false, "a dirty tree would make the captures unreproducible");
+  assert.ok(r.target.revision, "the measured revision is recorded");
+  // The strongest claim available: the tree that was drawn has the candidate's game code, byte for byte.
+  assert.equal(r.target.srcTree, r.target.baselineSrcTree, "src/ differs from the #215 candidate");
+  assert.match(r.target.baseline, /#215/);
+  assert.equal(r.overlayBytes.shipped, 0, "the shipped capture carries no overlay");
+  for (const v of r.variants) if (v !== "shipped") assert.ok(r.overlayBytes[v] > 2000, v + " has no real overlay");
+});
+
+test("every screen is measured at every desktop width, in every direction", () => {
+  const r = record();
+  assert.deepEqual(r.screens, ["courts-federal", "courts-state", "justice-state", "justice-compare"]);
+  assert.deepEqual(r.widths, [1280, 1440, 1920, 2560]);
+  assert.deepEqual(r.variants, ["shipped", "bench-ledger", "chamber-marble", "docket-console"]);
+  assert.equal(r.runs.length, r.screens.length * r.widths.length * r.variants.length);
+  const seen = new Set(r.runs.map(x => [x.screen, x.width, x.variant].join("|")));
+  assert.equal(seen.size, r.runs.length, "a capture is listed twice");
+  for (const x of r.runs) {
+    assert.ok(x.width >= 1280, "a desktop review does not claim a smaller width");
+    assert.equal(x.height, { 1280: 800, 1440: 900, 1920: 1080, 2560: 1440 }[x.width]);
+    assert.deepEqual(x.errors, [], x.screen + " @" + x.width + " raised a page error");
+    assert.deepEqual(x.consoleErrors, [], x.screen + " @" + x.width + " logged a console error");
+  }
+});
+
+test("every direction is a different picture, and none of them is the shipped screen", () => {
+  const r = record();
+  for (const s of r.summary) {
+    if (s.variant === "shipped") continue;
+    assert.equal(s.identicalToShipped, 0, s.variant + " renders the shipped pixels on at least one screen");
+  }
+});
+
+test("no direction introduces a layout defect at any width", () => {
+  const r = record();
+  for (const x of r.runs) {
+    if (x.variant === "shipped") continue;
+    const total = Object.values(x.defects).reduce((a, l) => a + l.length, 0);
+    assert.equal(total, 0, x.variant + " · " + x.screen + " @" + x.width + ": " + JSON.stringify(x.defects).slice(0, 240));
+  }
+});
+
+test("the one baseline defect is recorded as the finding it is", () => {
+  const r = record();
+  const shipped = r.runs.filter(x => x.variant === "shipped").flatMap(x => Object.entries(x.defects).map(([k, l]) => ({ k, l, x })));
+  assert.equal(shipped.length, 2, "the shipped screen has exactly the two 2560 captures this lane reports");
+  for (const { k, l, x } of shipped) {
+    assert.equal(k, "upscaledArt");
+    assert.equal(x.width, 2560, "the banner is drawn at twice its pixels only at the widest canvas");
+    assert.ok(l[0].scale >= 2 && l[0].scale < 2.2, "the measured scale is recorded");
+    assert.deepEqual(l[0].natural, [1024, 576], "the asset's own size is recorded");
+  }
+  // and the directions fix it
+  for (const v of r.variants.filter(v => v !== "shipped")) {
+    const arts = r.runs.filter(x => x.variant === v && x.screen === "courts-federal").flatMap(x => x.defects.upscaledArt || []);
+    assert.equal(arts.length, 0, v + " still stretches the painted chamber");
+  }
+});
+
+test("the picture the review promises is on disk, byte for byte", () => {
+  const r = record();
+  for (const x of r.runs) {
+    const file = path.join(ROOT, x.file);
+    assert.ok(fs.existsSync(file), x.file + " is missing");
+    const buf = fs.readFileSync(file);
+    assert.equal(sha(buf), x.sha256, x.file + " changed since it was measured");
+    assert.equal(buf.length, x.bytes);
+  }
+});
+
+test("the rubric's channels are present, not invented", () => {
+  const r = record();
+  for (const x of r.runs) {
+    assert.equal(x.typography.measured, true, x.screen + " @" + x.width + " has no typography specimen");
+    const steps = x.typography.basis.find(b => b.key === "typeSteps").value;
+    assert.ok(steps >= 4 && steps <= 12, "a type scale of " + steps + " steps is not a scale");
+    assert.equal(x.relevance.measured, true);
+    assert.notEqual(x.relevance.verdict, "off subject", x.screen + " says nothing about its own subject");
+    assert.ok(x.features.materials.tokenCoverage > 0.2, "the screen is not built from the declared materials");
+    assert.equal(x.features.vector.length, 18, "the frozen vector is 18 numbers");
+  }
+  // the two directions that keep the dark ground share it; the paper one is measurably lighter
+  const meanLum = v => r.runs.filter(x => x.variant === v).reduce((a, x) => a + x.features.measured.meanLum, 0) / r.runs.filter(x => x.variant === v).length;
+  assert.ok(meanLum("bench-ledger") > meanLum("docket-console") + 0.02, "paper is brighter than the console");
+});
+
+test("the gallery is built from the record and stays blind", () => {
+  assert.ok(fs.existsSync(GALLERY), "the gallery is missing: run tools/qa/art-director/courts-gallery.js");
+  const g = read(GALLERY), r = record();
+  assert.equal(g.revision, r.target.revision);
+  assert.equal(g.studio.comparisons, 12, "four screens against three directions");
+  assert.equal(g.blinded, true);
+  const page = fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/gallery/index.html"), "utf8");
+  for (const v of r.variants) assert.ok(!page.includes(v), "the studio page names " + v);
+  assert.equal(sha(fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/gallery/index.html"))), g.studioSha);
+  assert.equal(sha(fs.readFileSync(path.join(ROOT, g.compare))), g.compareSha);
+  const manifest = read(path.join(ROOT, "QA/screenshots/courts-visual/gallery/manifest.json"));
+  for (const c of manifest.comparisons) {
+    for (const side of [c.a, c.b]) assert.ok(fs.existsSync(path.join(ROOT, side)), side + " is missing from the studio");
+  }
+  // the contact sheet is the labelled one, and it names every direction
+  const sheet = fs.readFileSync(path.join(ROOT, g.compare), "utf8");
+  for (const v of r.variants) assert.ok(sheet.includes(v), "the contact sheet omits " + v);
+});
+
+test("an overlay can only reach the two workspaces it names", () => {
+  const dir = path.join(ROOT, "tools/qa/art-director/courts-variants");
+  const files = fs.readdirSync(dir).filter(f => f.endsWith(".css")).sort();
+  assert.deepEqual(files, ["bench-ledger.css", "chamber-marble.css", "docket-console.css"]);
+  for (const f of files) {
+    const css = fs.readFileSync(path.join(dir, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    // every selector that opens a block, in order, ignoring at-rule preludes
+    const selectors = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(s => !s.startsWith("@"));
+    assert.ok(selectors.length > 40, f + " is too small to be a direction");
+    for (const list of selectors) for (const one of list.split(",")) {
+      const sel = one.trim();
+      if (!sel) continue;
+      assert.match(sel, /^\.shell \.view\[data-screen="(Courts|Justice)"\]/, f + ' leaks outside the two workspaces: "' + sel + '"');
+    }
+    // and it may not carry a game or an asset with it
+    assert.doesNotMatch(css, /@import|url\(/, f + " pulls in another resource");
+  }
+});
