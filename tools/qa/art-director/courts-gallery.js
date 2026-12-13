@@ -113,17 +113,24 @@ function main() {
   const pct = v => (v == null ? "—" : Math.round(v * 100) + " %");
   const num = v => (v == null ? "—" : String(v));
   const benchRows = bench ? (() => {
-    const B = bench.metrics.before, A = bench.metrics.after;
+    const M = bench.models, S = bench.scores.models, Me = bench.scores.measured, R = bench.rules, C = bench.cost;
     const row = (label, x, y, note) => `<tr><td>${esc(label)}</td><td>${esc(x)}</td><td>${esc(y)}</td><td>${esc(note || "")}</td></tr>`;
+    const per = (arm, f) => M.map(m => f(S[m][arm])).join("  ·  ");
+    const defN = S[M[0]].after.defectCount, ctlN = S[M[0]].after.controlCount;
     return [
-      row("presentation", "one order, whole capture", `${bench.suite.permutations} shuffled permutations, two regions`, "the first read showed A then B, once"),
-      row("calls / answered", `${num(B.answered)} of ${num(B.calls)}`, `${num(A.answered)} of ${num(A.calls)}`, A.calls ? "mean " + A.meanMs + " ms per call" : ""),
-      row("which slot won, first / second", `${num(B.secondSide.first)} / ${num(B.secondSide.second)} of ${num(B.secondSide.named)} named`, `${num(A.secondSide.first)} / ${num(A.secondSide.second)} of ${num(A.secondSide.named)} named`, "before, every named answer was the first image; after, the two slots are close to even"),
-      row("named a winner on identical images", `${num(B.outcomes.controls.falseWinner)} of ${num(B.outcomes.controls.n)}`, `${num(A.outcomes.controls.falseWinner)} of ${num(A.outcomes.controls.n)}`, "the truth is a tie; the other controls abstained"),
-      row("saw the damage", `${num(B.outcomes.degrade.correct)} of ${num(B.outcomes.degrade.n)} (${pct(B.outcomes.degrade.accuracyOnDecided)})`, `${num(A.outcomes.degrade.correct)} of ${num(A.outcomes.degrade.n)} (${pct(A.outcomes.degrade.accuracyOnDecided)})`, `${num(A.outcomes.degrade.abstained)} abstained after the change, ${num(B.outcomes.degrade.abstained)} before`),
-      row("confidence calibration (ECE)", num(B.calibration.ece), num(A.calibration.ece), `Brier ${num(B.calibration.brier)} before, ${num(A.calibration.brier)} after; lower is better`),
-      row("five-point scale separated the damage", `${num(B.absolute.sensitivity.seen)} of ${num(B.absolute.sensitivity.cases)}`, `${num(A.absolute.sensitivity.seen)} of ${num(A.absolute.sensitivity.cases)}`, `mean gap ${num(B.absolute.sensitivity.meanGap)} before, ${num(A.absolute.sensitivity.meanGap)} after`),
-      row("agree with the fixed measurements", "—", `κ ${num(bench.metrics.agreement.deterministic.kappa)} on ${num(bench.metrics.agreement.deterministic.n)} cases`, "a third instrument that never sees a model"),
+      row("cases", `${bench.suite.cases.length} · ${ctlN} controls, ${defN} defects`, `${bench.suite.families.length} families`, `one truth per case, from how it was built`),
+      row("model calls, mean cost", `${num(C.before.calls)} · ${num(C.before.meanMs)} ms`, `${num(C.after.calls)} · ${num(C.after.meanMs)} ms`, `the three measurements made no model calls; ${num(C.measuredMs)} ms to measure ${bench.suite.cases.length} cases in Node`),
+      row("named a winner on a control (false positive)", per("before", s => `${num(s.falsePositives)} of ${num(s.controlCount)}`), per("after", s => `${num(s.falsePositives)} of ${num(s.controlCount)}`), "the truth is a tie on every control; each name is a false positive"),
+      row("saw the damage, per model", per("before", s => `${num(s.correct)} of ${num(s.defectCount)}`), per("after", s => `${num(s.correct)} of ${num(s.defectCount)}`), `abstention ${per("before", s => pct(s.abstainRate))} before, ${per("after", s => pct(s.abstainRate))} after`),
+      row("the winner was the second slot", per("before", () => "—"), M.map(m => pct(S[m].positions.rate) + " of " + num(S[m].positions.named)).join("  ·  "), "a rate near 50 % means the slot no longer decides"),
+      row("calibration (ECE / Brier)", M.map(m => (bench.calibration.all[m] ? `${num(bench.calibration.all[m].ece)} / ${num(bench.calibration.all[m].brier)}` : "—")).join("  ·  "), "—", "confidence is scored only where a side was named"),
+      row("measured: perceptual", `${num(Me.perceptual.correct)} of ${num(Me.perceptual.defectCount)} damages`, `${num(Me.perceptual.falsePositives)} of ${num(Me.perceptual.controlCount)} controls called`, `abstained on ${pct(Me.perceptual.abstainRate)}`),
+      row("measured: regions", `${num(Me.regions.correct)} of ${num(Me.regions.defectCount)} damages`, `${num(Me.regions.falsePositives)} of ${num(Me.regions.controlCount)} controls called`, `abstained on ${pct(Me.regions.abstainRate)}`),
+      row("measured: semantic", `${num(Me.semantic.correct)} of ${num(Me.semantic.defectCount)} damages`, `${num(Me.semantic.falsePositives)} of ${num(Me.semantic.controlCount)} controls called`, `abstained on ${pct(Me.semantic.abstainRate)}`),
+      row("rule R1 — models agree (the old read)", `${num(R.R1_models_agree.decided)} decided · ${num(R.R1_models_agree.correct)} right · ${num(R.R1_models_agree.wrong)} wrong`, `false positives ${num(R.R1_models_agree.falsePositives)} of ${num(R.R1_models_agree.controlCount)}`, `what version 1 called a verdict`),
+      row("rule R2 — a majority of the measurements", `${num(R.R2_measured.decided)} decided · ${num(R.R2_measured.correct)} right · ${num(R.R2_measured.wrong)} wrong`, `false positives ${num(R.R2_measured.falsePositives)} of ${num(R.R2_measured.controlCount)}`, "no model is consulted"),
+      row("rule R3 — R2 with a model veto", `${num(R.R3_measured_vetoed.decided)} decided · ${num(R.R3_measured_vetoed.correct)} right · ${num(R.R3_measured_vetoed.wrong)} wrong`, `false positives ${num(R.R3_measured_vetoed.falsePositives)} of ${num(R.R3_measured_vetoed.controlCount)}`, `${num(bench.decisions.R3.filter(d => d.vetoed).length)} verdicts were vetoed by a model`),
+      row("do the measurements and the models agree (κ)", `models vs measurements: ${num(bench.agreement.measured_vs_models.kappa)} on ${num(bench.agreement.measured_vs_models.n)}`, `perceptual vs regions: ${num(bench.agreement.perceptual_vs_regions.kappa)} on ${num(bench.agreement.perceptual_vs_regions.n)}`, "a diagnostic, never a confirmation: two instruments can be wrong together"),
     ].join("");
   })() : "";
 
@@ -180,9 +187,9 @@ ${pairwise ? `<h2 style="font-size:15px;color:var(--brass);letter-spacing:.06em;
 <p style="color:var(--dim);font-size:13px;max-width:92ch;margin:0 0 8px">Each pair is shown in both orders, with the images swapped. A pair has a verdict only when the same screen wins both times; a reversal, a tie or an abstention is recorded as no verdict. ${pairwise.calls.filter(c => c.answer.ok).length} of ${pairwise.calls.length} calls answered.</p>
 <table><thead><tr><th>pair</th><th>model</th><th>verdict</th><th>first order / second order</th></tr></thead><tbody>${pairwiseRows}</tbody></table>` : ""}
 ${bench ? `<h2 style="font-size:15px;color:var(--brass);letter-spacing:.06em;text-transform:uppercase">Reliability of the local visual read — before and after the change</h2>
-<p style="color:var(--dim);font-size:13px;max-width:92ch;margin:0 0 8px">${esc(String(bench.suite.cases.length))} cases whose answer is known by construction: identical pictures on both sides (the truth is a tie), and one side damaged in a named way (the truth is the undamaged side). ${esc(bench.models.join(" and "))} answered both instruments. Lower is better for a position rate, a calibration error and a false winner.</p>
-<table><thead><tr><th>measure</th><th>before</th><th>after</th><th>what it means</th></tr></thead><tbody>${benchRows}</tbody></table>
-<p style="color:var(--dim);font-size:13px;max-width:92ch;margin:-10px 0 22px">The change is a change of instrument, not of the screens: the same captures, the same two models, the same prompt shape. <a href="bench.html">The bench</a> shows every case with both images and each instrument's answer. ${bench.owner.available ? "" : "Owner comparisons: " + esc(String(bench.owner.comparisons)) + " recorded, so no owner-based accuracy is claimed."}</p>` : ""}
+<p style="color:var(--dim);font-size:13px;max-width:92ch;margin:0 0 8px">${esc(String(bench.suite.cases.length))} cases in ${esc(String(bench.suite.families.length))} families whose answer is known by construction: identical pictures on both sides, the same screen at two widths, or one side damaged in one named way. ${esc(bench.models.join(" and "))} answered the old read and the new one; three measurements that never see a model answer separately. Lower is better for a false positive, a position rate and a calibration error. No column here is owner evidence: ${esc(String(bench.suite.ownerComparisons || 0))} owner comparisons exist.</p>
+<table><thead><tr><th>measure</th><th>before the change</th><th>after the change</th><th>what it means</th></tr></thead><tbody>${benchRows}</tbody></table>
+<p style="color:var(--dim);font-size:13px;max-width:92ch;margin:-10px 0 22px">The change is a change of instrument, not of the screens: the same captures, the same two models. <a href="bench.html">The bench</a> shows every case with both images and each instrument's answer. A model naming a side is not evidence of a defect, and two models agreeing is not either; only a case whose truth comes from how it was built is scored.</p>` : ""}
 ${screens.map(s2 => `<section class="screen"><h2>${esc(s2)}</h2><div class="grid">${record.variants.map(v => cell(v, s2)).join("")}</div><p style="font-size:13px;color:#8d99a6;margin:8px 0 0">${esc(record.variants.map(v => v + ": " + (INTENT[v] || "")).join("  ·  "))}</p></section>`).join("")}
 ${stress.length ? `<section class="screen"><h2>Stress fixtures — courts-federal at 1440</h2>${stress.map(sc => `<p style="font-size:13px;color:#c9d3dd;margin:16px 0 6px"><b>${esc(sc)}</b> — ${esc(SCENARIO_NOTE[sc] || "")}</p><div class="grid">${record.variants.map(v => { const r = record.runs.find(x => x.variant === v && x.screen === "courts-federal" && x.scenario === sc && x.width === 1440); return r ? shot(v, r) : ""; }).join("")}</div>`).join("")}</section>` : ""}
 </main></body></html>`;
@@ -191,27 +198,31 @@ ${stress.length ? `<section class="screen"><h2>Stress fixtures — courts-federa
   // ---- 3. the bench, page by page: what each case asked, and what each instrument answered
   if (bench) {
     const rel = f => "../" + path.relative(path.dirname(recordPath), path.join(ROOT, f)).split(path.sep).join("/");
-    const beforeOf = id => (bench.decisions.before.find(d => d.case === id) || {}).verdict || "no verdict";
-    const afterOf = id => (bench.decisions.after.find(d => d.case === id) || {}).verdict || "no verdict";
-    const sideName = v => (v === "a" ? "A" : v === "b" ? "B" : v);
+    const sideName = v => (v === "a" ? "A" : v === "b" ? "B" : "no call");
+    const rules = (r, cc) => (bench.decisions[r].find(d => d.case === cc.id) || {}).verdict || null;
     const cases = bench.suite.cases.map(c => {
-      const truth = c.kind === "control" ? "tie (the two sides are the same picture)" : "A (the undamaged side)";
+      const truth = c.kind === "control" ? "tie — the two sides are the same screen" : "A — the undamaged capture";
+      const m = c.measured || {};
+      const call = (label, v, detail) => `<tr><td>${esc(label)}</td><td>${esc(sideName(v))}</td><td>${esc(detail || "")}</td></tr>`;
       return `<section class="case">
-<h2>${esc(c.id)} <span class="tag">${esc(c.kind)}</span></h2>
+<h2>${esc(c.id)} <span class="tag">${esc(c.kind)} · ${esc(c.family)}</span></h2>
 <p class="why">${esc(c.note)}</p>
 <div class="pair">
-<figure><a href="${esc(rel(c.sides.a.file))}"><img loading="lazy" src="${esc(rel(c.sides.a.file))}" alt="A"></a><figcaption>A — ${esc(c.kind === "degrade" ? "the clean capture" : "the capture")}</figcaption></figure>
-<figure><a href="${esc(rel(c.sides.b.file))}"><img loading="lazy" src="${esc(rel(c.sides.b.file))}" alt="B"></a><figcaption>B — ${esc(c.kind === "degrade" ? "the same capture, damaged: " + c.op : "the same capture")}</figcaption></figure>
+<figure><a href="${esc(rel(c.sides.a.file))}"><img loading="lazy" src="${esc(rel(c.sides.a.file))}" alt="A"></a><figcaption>A — ${esc(c.kind === "defect" ? "the approved capture" : "the screen")} · ${esc(String(c.widths[0]))} px</figcaption></figure>
+<figure><a href="${esc(rel(c.sides.b.file))}"><img loading="lazy" src="${esc(rel(c.sides.b.file))}" alt="B"></a><figcaption>B — ${esc(c.kind === "defect" ? "the same capture, damaged: " + (c.op || "") : "the same screen")} · ${esc(String(c.widths[1]))} px</figcaption></figure>
 </div>
 <table><tbody>
-<tr><td>truth</td><td>${esc(truth)}</td></tr>
-<tr><td>fixed measurements</td><td>${esc(sideName(c.health.verdict))}${c.health.verdict ? "" : " (no difference large enough to call)"}</td></tr>
-<tr><td>whole capture, one order</td><td>${esc(sideName(beforeOf(c.id)))}</td></tr>
-<tr><td>crop, two regions, three permutations</td><td>${esc(sideName(afterOf(c.id)))}</td></tr>
+<tr><td>truth</td><td>${esc(truth)}</td><td></td></tr>
+${call("perceptual", m.perceptual && m.perceptual.verdict, m.perceptual ? `SSIM against the approved capture A ${m.perceptual.ssim[0]} · B ${m.perceptual.ssim[1]}` : "")}
+${call("regions", m.regions && m.regions.verdict, m.regions ? `score A ${m.regions.score[0]} · B ${m.regions.score[1]} · text contrast median ${m.regions.median[0]} / ${m.regions.median[1]}` : "")}
+${call("semantic", m.semantic && m.semantic.verdict, m.semantic ? `the approved painting present on A ${m.semantic.same[0]} · B ${m.semantic.same[1]}` : "")}
+${call("R1 models agree", rules("R1", c), "the rule version 1 used")}
+${call("R2 measured majority", rules("R2", c), "no model consulted")}
+${call("R3 measured, model veto", rules("R3", c), (bench.decisions.R3.find(d => d.case === c.id) || {}).vetoed ? "a model named the other side" : "")}
 </tbody></table>
 </section>`;
     }).join("\n");
-    const int = bench.metrics.agreement.deterministic;
+    const Me = bench.scores.measured;
     const page = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Courts — reliability bench</title>
@@ -240,7 +251,7 @@ a{color:#a9c8e0}
 <header><h1>Reliability bench — cases with a known answer</h1>
 <p>${esc(String(bench.suite.cases.length))} cases built from the same record (${esc(bench.record.revision.slice(0, 8))}). ${esc(bench.models.join(" and "))} answered the old instrument and the new one. Nothing here is a preference: each case has a truth by construction.</p></header>
 <main>
-<div class="note">A <b>control</b> puts the same picture on both sides, so the answer is a tie and any named winner is the order talking. A <b>degradation</b> damages one side in one named way — geometry, contrast, colour, focus — so the answer is the undamaged side, and an instrument that cannot see the damage is not measuring. The fixed measurements are a third instrument that never sees a model; it agrees with the new read on ${esc(String(int.agree))} of ${esc(String(int.n))} cases it decided (κ ${esc(String(int.kappa))}). <a href="compare.html">Back to the directions</a> · <a href="index.html">the blinded studio</a>.</div>
+<div class="note">A <b>control</b> puts the same screen on both sides — the same bytes twice, or the same screen at two widths — so the answer is a tie and any named winner is a false positive. A <b>defect</b> damages one side in one named way, so the answer is the approved capture, and an instrument that cannot see the damage is not measuring. The three measurements never see a model: <b>perceptual</b> compares each side with the approved capture (SSIM, difference hash, colour histogram); <b>regions</b> reads text contrast, the share of the working area that is a photograph, and how flat the frame is; <b>semantic</b> asks whether the approved painting is still there. Each is scored alone. On these ${esc(String(bench.suite.cases.length))} cases perceptual decided ${esc(String(Me.perceptual.decided))} and was right ${esc(String(Me.perceptual.correct))}, regions ${esc(String(Me.regions.decided))} and ${esc(String(Me.regions.correct))}, semantic ${esc(String(Me.semantic.decided))} and ${esc(String(Me.semantic.correct))}. Agreement between instruments is a diagnostic, never a confirmation. <a href="compare.html">Back to the directions</a> · <a href="index.html">the blinded studio</a>.</div>
 ${cases}
 </main></body></html>`;
     fs.writeFileSync(path.join(out, "bench.html"), page);
@@ -258,14 +269,12 @@ ${cases}
     directions: record.variants.map(v => ({ variant: v, intent: INTENT[v] || null })),
     scenarios: record.scenarios || null,
     critique: critique ? { models: critique.models, calls: critique.calls.length, summary: critique.summary } : null,
-    bench: bench ? { schema: bench.schema, suite: bench.suite.name, cases: bench.suite.cases.length, permutations: bench.suite.permutations,
+    bench: bench ? { schema: bench.schema, suite: bench.suite.name, cases: bench.suite.cases.length, families: bench.suite.families,
+      permutations: bench.suite.permutations, models: bench.models,
       page: path.relative(ROOT, path.join(out, "bench.html")).split(path.sep).join("/"),
       pageSha: sha(fs.readFileSync(path.join(out, "bench.html"))),
-      before: { calls: bench.metrics.before.calls, answered: bench.metrics.before.answered, secondSide: bench.metrics.before.secondSide,
-        outcomes: bench.metrics.before.outcomes, calibration: bench.metrics.before.calibration },
-      after: { calls: bench.metrics.after.calls, answered: bench.metrics.after.answered, secondSide: bench.metrics.after.secondSide,
-        outcomes: bench.metrics.after.outcomes, calibration: bench.metrics.after.calibration },
-      agreement: bench.metrics.agreement.deterministic, owner: bench.owner } : null,
+      rules: bench.rules, measured: bench.scores.measured, modelScores: bench.scores.models,
+      calibration: bench.calibration.all, cost: bench.cost, agreement: bench.agreement } : null,
     pairwise: pairwise ? { models: pairwise.models, calls: pairwise.calls.length, wins: pairwise.wins, results: pairwise.results.map(r => ({ pair: r.pair, model: r.model, verdict: r.verdict })) } : null,
     blinded: leaked.length === 0,
   };

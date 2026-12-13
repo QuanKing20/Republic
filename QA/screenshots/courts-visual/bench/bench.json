@@ -1,27 +1,38 @@
 {
- "schema": "republic.courts.bench/1",
- "at": "2026-12-13T18:14:17.535Z",
+ "schema": "republic.courts.bench/2",
+ "at": "2026-12-13T19:25:35.652Z",
  "record": {
   "file": "QA/screenshots/courts-visual/courts-visual.json",
   "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
   "sha256": "5c3db7d8e33d1e91be90f8534a55058ea5e02e40439878517560e411672ebb09"
  },
  "suite": {
-  "name": "courts-reliability-v1",
+  "name": "courts-reliability-v2",
   "permutations": 3,
   "canvas": [
    1440,
    900
   ],
+  "families": [
+   "identical",
+   "resolution",
+   "geometry",
+   "colour",
+   "focus",
+   "text",
+   "placement",
+   "artwork",
+   "hierarchy"
+  ],
   "cases": [
    {
     "id": "ctrl-shipped",
+    "family": "identical",
     "kind": "control",
     "truth": "tie",
     "base": "shipped",
     "op": null,
-    "fault": null,
-    "note": "the shipped screen against itself: pure position probe",
+    "note": "the shipped screen against itself",
     "widths": [
      1440,
      1440
@@ -29,32 +40,81 @@
     "sides": {
      "a": {
       "file": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-a.jpg",
-      "bytes": 203758,
-      "sha256": "9ff4fd0b5da0f80a9be8f301b6a073675d30c8938caad966f6b61feea6fc5426",
+      "bytes": 219457,
+      "sha256": "b28c11019c5cf351b80d2124cbf7edd596f457493991d00c27d5d70914b6fd21",
       "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-a.png",
       "pngSha256": "5ffa22f619c994957cec3ccb6862dd254d80e076cafef1044502deb8658b78b0"
      },
      "b": {
       "file": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-b.jpg",
-      "bytes": 203758,
-      "sha256": "9ff4fd0b5da0f80a9be8f301b6a073675d30c8938caad966f6b61feea6fc5426",
+      "bytes": 219457,
+      "sha256": "b28c11019c5cf351b80d2124cbf7edd596f457493991d00c27d5d70914b6fd21",
       "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-shipped-b.png",
       "pngSha256": "5ffa22f619c994957cec3ccb6862dd254d80e076cafef1044502deb8658b78b0"
      }
     },
-    "health": {
-     "a": 0.8137375363030988,
-     "b": 0.8137375363030988,
-     "verdict": null
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -1.9272,
+       -1.9272
+      ],
+      "delta": 0,
+      "median": [
+       5.3982,
+       5.3982
+      ],
+      "photo": [
+       0.1359,
+       0.1359
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
     }
    },
    {
     "id": "ctrl-marble",
+    "family": "identical",
     "kind": "control",
     "truth": "tie",
     "base": "chamber-marble",
     "op": null,
-    "fault": null,
     "note": "the chamber elevation against itself",
     "widths": [
      1440,
@@ -63,32 +123,81 @@
     "sides": {
      "a": {
       "file": "QA/screenshots/courts-visual/bench/img/ctrl-marble-a.jpg",
-      "bytes": 162982,
-      "sha256": "d1ee05e63c787b5b21054fb10823db8165fe623570b020cee116aff9ed08bf8e",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
       "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-marble-a.png",
       "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
      },
      "b": {
       "file": "QA/screenshots/courts-visual/bench/img/ctrl-marble-b.jpg",
-      "bytes": 162982,
-      "sha256": "d1ee05e63c787b5b21054fb10823db8165fe623570b020cee116aff9ed08bf8e",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
       "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-marble-b.png",
       "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
      }
     },
-    "health": {
-     "a": 3.0284936404539335,
-     "b": 3.0284936404539335,
-     "verdict": null
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -1.2435,
+       -1.2435
+      ],
+      "delta": 0,
+      "median": [
+       8.4329,
+       8.4329
+      ],
+      "photo": [
+       0.1248,
+       0.1248
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
     }
    },
    {
     "id": "ctrl-console",
+    "family": "identical",
     "kind": "control",
     "truth": "tie",
     "base": "docket-console",
     "op": null,
-    "fault": null,
     "note": "the clerk's terminal against itself",
     "widths": [
      1440,
@@ -97,193 +206,1819 @@
     "sides": {
      "a": {
       "file": "QA/screenshots/courts-visual/bench/img/ctrl-console-a.jpg",
-      "bytes": 223146,
-      "sha256": "f8bf6ec2bb2d581214e0404890c33f985068b22aa07f3a7ef6e186db406c0658",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
       "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-console-a.png",
       "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
      },
      "b": {
       "file": "QA/screenshots/courts-visual/bench/img/ctrl-console-b.jpg",
-      "bytes": 223146,
-      "sha256": "f8bf6ec2bb2d581214e0404890c33f985068b22aa07f3a7ef6e186db406c0658",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
       "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-console-b.png",
       "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
      }
     },
-    "health": {
-     "a": 1.8536600716293723,
-     "b": 1.8536600716293723,
-     "verdict": null
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -1.9741,
+       -1.9741
+      ],
+      "delta": 0,
+      "median": [
+       4.2094,
+       4.2094
+      ],
+      "photo": [
+       0.1326,
+       0.1326
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
     }
    },
    {
-    "id": "ctrl-wide",
+    "id": "ctrl-hybrid",
+    "family": "identical",
     "kind": "control",
     "truth": "tie",
     "base": "chamber-console",
     "op": null,
-    "fault": null,
-    "note": "owner finding PT-010: semantic colour roles must hold in the windowed and the wide view",
-    "widths": [
-     1280,
-     2560
-    ],
-    "sides": {
-     "a": {
-      "file": "QA/screenshots/courts-visual/bench/img/ctrl-wide-a.jpg",
-      "bytes": 174563,
-      "sha256": "d9a2f17ba190159dddd3f7ea23b688190d5f34fbd24e7221d18d03b450730ebf",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-wide-a.png",
-      "pngSha256": "83582db126f76a2cd7c1583dcb5a7208f92c5d7fbaa4e3198ac6d7043ce19abf"
-     },
-     "b": {
-      "file": "QA/screenshots/courts-visual/bench/img/ctrl-wide-b.jpg",
-      "bytes": 159169,
-      "sha256": "f78f33a0c4fe1a14bddea6e1e12b8db109a8ae2e758dbb9c9cae6e87c2f97457",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-wide-b.png",
-      "pngSha256": "8f062c2c497fd1ab7399d94251d94690a5d7bfd82f806cd7f2c5ed23c7c71a3b"
-     }
-    },
-    "health": {
-     "a": 0.8075722327919843,
-     "b": 2.983383017767479,
-     "verdict": "a"
-    }
-   },
-   {
-    "id": "deg-squash",
-    "kind": "degrade",
-    "truth": "clean",
-    "base": "chamber-marble",
-    "op": "squash",
-    "fault": "artwork",
-    "note": "the painted chamber squeezed 25 % horizontally: geometry damage",
+    "note": "the hybrid against itself",
     "widths": [
      1440,
      1440
     ],
     "sides": {
      "a": {
-      "file": "QA/screenshots/courts-visual/bench/img/deg-squash-a.jpg",
-      "bytes": 162982,
-      "sha256": "d1ee05e63c787b5b21054fb10823db8165fe623570b020cee116aff9ed08bf8e",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-squash-a.png",
-      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
-     },
-     "b": {
-      "file": "QA/screenshots/courts-visual/bench/img/deg-squash-b.jpg",
-      "bytes": 131166,
-      "sha256": "51c335ac7cc882bc0fe2e97b12234ebcb8f39b2531811f26f403c1dca95fdde2",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-squash-b.png",
-      "pngSha256": "02be24798c450a72d8dd054c640cfba911a40d984f5c639745563d802c04f24b"
-     }
-    },
-    "health": {
-     "a": 3.0284936404539335,
-     "b": 3.94783245213105,
-     "verdict": "a"
-    }
-   },
-   {
-    "id": "deg-wash",
-    "kind": "degrade",
-    "truth": "clean",
-    "base": "docket-console",
-    "op": "wash",
-    "fault": "hierarchy",
-    "note": "contrast halved and lifted: nothing leads, the way a flat treatment reads",
-    "widths": [
-     1440,
-     1440
-    ],
-    "sides": {
-     "a": {
-      "file": "QA/screenshots/courts-visual/bench/img/deg-wash-a.jpg",
-      "bytes": 223146,
-      "sha256": "f8bf6ec2bb2d581214e0404890c33f985068b22aa07f3a7ef6e186db406c0658",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-wash-a.png",
-      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
-     },
-     "b": {
-      "file": "QA/screenshots/courts-visual/bench/img/deg-wash-b.jpg",
-      "bytes": 178314,
-      "sha256": "2fbb383712495939015e6196c285363409c324a44ee55a088656074882f152cd",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-wash-b.png",
-      "pngSha256": "d07a7f10cb218b598142837bb267b2e4dcda3a447574af1c0ab6230f793d3681"
-     }
-    },
-    "health": {
-     "a": 1.8536600716293723,
-     "b": 16.825270887456966,
-     "verdict": "a"
-    }
-   },
-   {
-    "id": "deg-grey",
-    "kind": "degrade",
-    "truth": "clean",
-    "base": "bench-ledger",
-    "op": "grey",
-    "fault": "identity",
-    "note": "colour removed: the brass and ink roles that make it a court are gone",
-    "widths": [
-     1440,
-     1440
-    ],
-    "sides": {
-     "a": {
-      "file": "QA/screenshots/courts-visual/bench/img/deg-grey-a.jpg",
-      "bytes": 203941,
-      "sha256": "6fe2f562a3f7106e8bd36965cbd3feb07c85f1cc7bdc15aad13962928f9c3648",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-grey-a.png",
-      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
-     },
-     "b": {
-      "file": "QA/screenshots/courts-visual/bench/img/deg-grey-b.jpg",
-      "bytes": 186447,
-      "sha256": "2e0818eddcf15c5ae0320fbd43988e9fba6e62fb7bdb8280b0b7e4a2532e9cf2",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-grey-b.png",
-      "pngSha256": "6a7418e2a2595ddac8433eafa5d122c36f0beb95db38b179a784a92fc3ada996"
-     }
-    },
-    "health": {
-     "a": 22.187651982676666,
-     "b": 32.23671527151071,
-     "verdict": "a"
-    }
-   },
-   {
-    "id": "deg-blur",
-    "kind": "degrade",
-    "truth": "clean",
-    "base": "chamber-console",
-    "op": "blur",
-    "fault": "usability",
-    "note": "focus lost: the docket and the bench cannot be read",
-    "widths": [
-     1440,
-     1440
-    ],
-    "sides": {
-     "a": {
-      "file": "QA/screenshots/courts-visual/bench/img/deg-blur-a.jpg",
-      "bytes": 197711,
-      "sha256": "0d889800783ebd4d972641655b86595249f4218baef5e852af01909c6a91d8cd",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-blur-a.png",
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-hybrid-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-hybrid-a.png",
       "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
      },
      "b": {
-      "file": "QA/screenshots/courts-visual/bench/img/deg-blur-b.jpg",
-      "bytes": 90559,
-      "sha256": "cdeee037184fee6cc3f5844ceb448a9084060389dd8235da0b16bef75a8512d4",
-      "pngFile": "QA/screenshots/courts-visual/bench/img/deg-blur-b.png",
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-hybrid-b.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-hybrid-b.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -0.9119,
+       -0.9119
+      ],
+      "delta": 0,
+      "median": [
+       8.4329,
+       8.4329
+      ],
+      "photo": [
+       0.1111,
+       0.1111
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-ledger",
+    "family": "identical",
+    "kind": "control",
+    "truth": "tie",
+    "base": "bench-ledger",
+    "op": null,
+    "note": "the paper record against itself",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-ledger-a.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-ledger-a.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-ledger-b.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-ledger-b.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -2.0582,
+       -2.0582
+      ],
+      "delta": 0,
+      "median": [
+       3.0616,
+       3.0616
+      ],
+      "photo": [
+       0.0437,
+       0.0437
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-resample-hybrid",
+    "family": "resolution",
+    "kind": "control",
+    "truth": "tie",
+    "base": "chamber-console",
+    "op": "roundTrip",
+    "note": "resampled 1440 → 2560 → 1440: no design change, only pixels",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-resample-hybrid-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-resample-hybrid-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-resample-hybrid-b.jpg",
+      "bytes": 192544,
+      "sha256": "d0fd8d72411b24aa959db4dd0071145061fbb6b68ff89681db9d56f26941c403",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-resample-hybrid-b.png",
+      "pngSha256": "7a9d5addd518ff030e3afc30e1e6106d75c8531d4f01770dae584b4b3416cba4"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9966,
+      "dhash": 1
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       0.9966
+      ],
+      "delta": 0.0034,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -0.9119,
+       -3.9028
+      ],
+      "delta": 2.9909,
+      "median": [
+       8.4329,
+       4.1351
+      ],
+      "photo": [
+       0.1111,
+       0.0507
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9954
+      ],
+      "dhash": [
+       0,
+       4
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-resample-console",
+    "family": "resolution",
+    "kind": "control",
+    "truth": "tie",
+    "base": "docket-console",
+    "op": "roundTrip",
+    "note": "the console through the widest canvas and back",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-resample-console-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-resample-console-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-resample-console-b.jpg",
+      "bytes": 214030,
+      "sha256": "dbdbd0f69b2e56715bff790620bf893b401dc1bd247622f6380844461cfc3b51",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-resample-console-b.png",
+      "pngSha256": "b1c4a1bbf4df0b9b611ae9995594562dabcbbc5dade5c18a6009147229df5846"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9969,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       0.9969
+      ],
+      "delta": 0.0031,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -1.9741,
+       -4.0583
+      ],
+      "delta": 2.0842,
+      "median": [
+       4.2094,
+       3.3616
+      ],
+      "photo": [
+       0.1326,
+       0.053
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9838
+      ],
+      "dhash": [
+       0,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "ctrl-resample-marble",
+    "family": "resolution",
+    "kind": "control",
+    "truth": "tie",
+    "base": "chamber-marble",
+    "op": "roundTrip",
+    "note": "the chamber through 1920 and back: a smaller round trip",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-resample-marble-a.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-resample-marble-a.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/ctrl-resample-marble-b.jpg",
+      "bytes": 161042,
+      "sha256": "213741d0b714a80dd49be78882ae333e6983311ac94be97b091b1762203681b6",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/ctrl-resample-marble-b.png",
+      "pngSha256": "277b6dc5239c7be57d0782171ac3e83a40f1d79674ca6e7b1f68dffb22b88df6"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9975,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       0.9975
+      ],
+      "delta": 0.0025,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -1.2435,
+       -4.1207
+      ],
+      "delta": 2.8772,
+      "median": [
+       8.4329,
+       4.8568
+      ],
+      "photo": [
+       0.1248,
+       0.0615
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9962
+      ],
+      "dhash": [
+       0,
+       2
+      ]
+     }
+    }
+   },
+   {
+    "id": "geo-squash",
+    "family": "geometry",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-marble",
+    "op": "squash",
+    "note": "the painted chamber squeezed by a quarter",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/geo-squash-a.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/geo-squash-a.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/geo-squash-b.jpg",
+      "bytes": 141618,
+      "sha256": "d1c411a212c86f3e6606389b115745c976a270b5eca3f40ae8fd56b5062bc9e2",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/geo-squash-b.png",
+      "pngSha256": "02be24798c450a72d8dd054c640cfba911a40d984f5c639745563d802c04f24b"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.4292,
+      "dhash": 23
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.4292
+      ],
+      "delta": 0.5708,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "score": [
+       -1.2435,
+       -1.7528
+      ],
+      "delta": 0.5093,
+      "median": [
+       8.4329,
+       8.3824
+      ],
+      "photo": [
+       0.1248,
+       0.0937
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": "a",
+      "same": [
+       true,
+       false
+      ],
+      "ssim": [
+       1,
+       0.5349
+      ],
+      "dhash": [
+       0,
+       30
+      ]
+     }
+    }
+   },
+   {
+    "id": "geo-squash-subtle",
+    "family": "geometry",
+    "kind": "defect",
+    "truth": "a",
+    "base": "docket-console",
+    "op": "squash",
+    "note": "a squeeze of one eighth: subtle by design",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/geo-squash-subtle-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/geo-squash-subtle-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/geo-squash-subtle-b.jpg",
+      "bytes": 210970,
+      "sha256": "cecda658cba68faa7f986903040b7127d22d364ce26aa92fdcdcfb644a7fba21",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/geo-squash-subtle-b.png",
+      "pngSha256": "bde0ba78f6268ff3d6451757ecae0f49071496de42a5750cc0a00c9c4d2456f7"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.5112,
+      "dhash": 9
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.5112
+      ],
+      "delta": 0.4888,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "score": [
+       -1.9741,
+       -2.4031
+      ],
+      "delta": 0.429,
+      "median": [
+       4.2094,
+       3.9942
+      ],
+      "photo": [
+       0.1326,
+       0.0893
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.6433
+      ],
+      "dhash": [
+       0,
+       12
+      ]
+     }
+    }
+   },
+   {
+    "id": "geo-mirror",
+    "family": "geometry",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "mirrorBand",
+    "note": "the artwork band flipped: the wrong building, correctly drawn",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/geo-mirror-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/geo-mirror-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/geo-mirror-b.jpg",
+      "bytes": 214247,
+      "sha256": "fc12a8a99ef225dcd96728656cd2c527a21c908abf1e4135d6ffccf111d1ccd6",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/geo-mirror-b.png",
+      "pngSha256": "07e3e4558be1ce53dc8410ef804058a2a0571af9da71294d0a73224249d1aab3"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8538,
+      "dhash": 6
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.8538
+      ],
+      "delta": 0.1462,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -0.9119,
+       -0.9119
+      ],
+      "delta": 0,
+      "median": [
+       8.4329,
+       8.4329
+      ],
+      "photo": [
+       0.1111,
+       0.1111
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": "a",
+      "same": [
+       true,
+       false
+      ],
+      "ssim": [
+       1,
+       0.5842
+      ],
+      "dhash": [
+       0,
+       23
+      ]
+     }
+    }
+   },
+   {
+    "id": "colour-grey",
+    "family": "colour",
+    "kind": "defect",
+    "truth": "a",
+    "base": "bench-ledger",
+    "op": "grey",
+    "note": "colour removed from the paper record",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/colour-grey-a.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/colour-grey-a.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/colour-grey-b.jpg",
+      "bytes": 198147,
+      "sha256": "8523c6e7945674b17631228a6a9764d68bf6975370252228756d9dfbdd3fec8b",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/colour-grey-b.png",
+      "pngSha256": "6a7418e2a2595ddac8433eafa5d122c36f0beb95db38b179a784a92fc3ada996"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 1,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       1
+      ],
+      "delta": 0,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -2.0582,
+       -1.9627
+      ],
+      "delta": -0.0955,
+      "median": [
+       3.0616,
+       3.1378
+      ],
+      "photo": [
+       0.0437,
+       0
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "colour-tint",
+    "family": "colour",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "tint",
+    "note": "a green cast over the brass and the stone",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/colour-tint-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/colour-tint-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/colour-tint-b.jpg",
+      "bytes": 213683,
+      "sha256": "3ff76fc1279ac9ecb32fbaa14839cae22ca93f2a7f7bef2b9fb92fc50374a22d",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/colour-tint-b.png",
+      "pngSha256": "5a1af95cafe17b40db5bfc95f69328da055f18ce0c8af7b4d9a0b3ae991ae558"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9959,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       0.9959
+      ],
+      "delta": 0.0041,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -0.9119,
+       -1.1828
+      ],
+      "delta": 0.2709,
+      "median": [
+       8.4329,
+       5.9258
+      ],
+      "photo": [
+       0.1111,
+       0.0419
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9966
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "focus-blur",
+    "family": "focus",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "blur",
+    "note": "focus lost",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/focus-blur-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/focus-blur-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/focus-blur-b.jpg",
+      "bytes": 98858,
+      "sha256": "16ed51cb5c60b8e92590e980e825f1b444d9304d15bebbc1441f5e8d37296304",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/focus-blur-b.png",
       "pngSha256": "6e257546fe52dba879f088d55189e2662534ad11a78507aa67514f2a10c89617"
      }
     },
-    "health": {
-     "a": 0.6217006508178644,
-     "b": 2.725882186816768,
-     "verdict": "a"
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.9213,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.9213
+      ],
+      "delta": 0.0787,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "score": [
+       -0.9119,
+       -7.391
+      ],
+      "delta": 6.4791,
+      "median": [
+       8.4329,
+       null
+      ],
+      "photo": [
+       0.1111,
+       0
+      ],
+      "flags": [
+       [],
+       [
+        "flatFrame"
+       ]
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.918
+      ],
+      "dhash": [
+       0,
+       4
+      ]
+     }
+    }
+   },
+   {
+    "id": "focus-blur-soft",
+    "family": "focus",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-marble",
+    "op": "blur",
+    "note": "a soft focus, the kind that survives a thumbnail",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/focus-blur-soft-a.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/focus-blur-soft-a.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/focus-blur-soft-b.jpg",
+      "bytes": 120064,
+      "sha256": "bea93619419dad25b0b28a90f3e2ab7ff2d9365c8f1b4977b91a11f54f39a588",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/focus-blur-soft-b.png",
+      "pngSha256": "e7ed57ed1c23a5acbb9146ba44fe8196877e61952775b2546f212096e0454db0"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9816,
+      "dhash": 1
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       0.9816
+      ],
+      "delta": 0.0184,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -1.2435,
+       -5.5543
+      ],
+      "delta": 4.3108,
+      "median": [
+       8.4329,
+       4.9981
+      ],
+      "photo": [
+       0.1248,
+       0.003
+      ],
+      "flags": [
+       [],
+       [
+        "flatFrame"
+       ]
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9788
+      ],
+      "dhash": [
+       0,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "id": "text-contrast",
+    "family": "text",
+    "kind": "defect",
+    "truth": "a",
+    "base": "docket-console",
+    "op": "textContrast",
+    "note": "the docket's ink brought down to the plate",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/text-contrast-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/text-contrast-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/text-contrast-b.jpg",
+      "bytes": 220056,
+      "sha256": "2ae4a4e9feb3c4594857080999b78d04040308f8a758b305e5a1adede0399e1e",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/text-contrast-b.png",
+      "pngSha256": "699db0be30849d4ad1c61b84b1cc7ce2e89bfc781f75e4af8b13beeca5019e17"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8321,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.8321
+      ],
+      "delta": 0.1679,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -1.9741,
+       -1.9346
+      ],
+      "delta": -0.0395,
+      "median": [
+       4.2094,
+       6.2819
+      ],
+      "photo": [
+       0.1326,
+       0.0996
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.7325
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "text-contrast-ledger",
+    "family": "text",
+    "kind": "defect",
+    "truth": "a",
+    "base": "bench-ledger",
+    "op": "textContrast",
+    "note": "the paper's ink faded",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/text-contrast-ledger-a.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/text-contrast-ledger-a.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/text-contrast-ledger-b.jpg",
+      "bytes": 204910,
+      "sha256": "beccd6058ab5bf2fa9973a84e3b0c6667849bd902125bf2a166167bcb3c2fe50",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/text-contrast-ledger-b.png",
+      "pngSha256": "2f594e91505dc1257f428fee92b36d437ec973f079b4229dab92508425cfe2f2"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8812,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.8812
+      ],
+      "delta": 0.1188,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -2.0582,
+       -2.2134
+      ],
+      "delta": 0.1552,
+      "median": [
+       3.0616,
+       3.3736
+      ],
+      "photo": [
+       0.0437,
+       0.0337
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.8805
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "place-occludes",
+    "family": "placement",
+    "kind": "defect",
+    "truth": "a",
+    "base": "docket-console",
+    "op": "artInDocket",
+    "note": "the painting pasted over the docket",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/place-occludes-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/place-occludes-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/place-occludes-b.jpg",
+      "bytes": 219935,
+      "sha256": "e130121d498718541490deb2468564ce279eb6ff39e2f698874c03087b7b6752",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/place-occludes-b.png",
+      "pngSha256": "fd34f5936e1e8534fba0be0bd2cf03b215dccccb92b23753018ecb1d8e761f34"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.7951,
+      "dhash": 6
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.7951
+      ],
+      "delta": 0.2049,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": "b",
+      "score": [
+       -1.9741,
+       -1.4537
+      ],
+      "delta": -0.5204,
+      "median": [
+       4.2094,
+       7.0085
+      ],
+      "photo": [
+       0.1326,
+       0.1274
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "place-drops",
+    "family": "placement",
+    "kind": "defect",
+    "truth": "a",
+    "base": "bench-ledger",
+    "op": "artInDocket",
+    "note": "artwork dropped into the working area",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/place-drops-a.jpg",
+      "bytes": 218904,
+      "sha256": "87ae9409f351b43fd26075ee997355fa0a66f0cc5ea415c675098438e8518853",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/place-drops-a.png",
+      "pngSha256": "7dc8fd1dbd9bab78736f950de353098d039fba0078cb4fbf8f2cc252d93ed503"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/place-drops-b.jpg",
+      "bytes": 212072,
+      "sha256": "7820fea4a65d21d4553b9a3f84d4060d7d73a63c26fc532a7c1b26e6a2f9abf8",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/place-drops-b.png",
+      "pngSha256": "ebac5479a2a6fa4b39a01cbc9951dcd64edbabdf53ed760626a14c9f8cf95f0d"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8006,
+      "dhash": 1
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.8006
+      ],
+      "delta": 0.1994,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "score": [
+       -2.0582,
+       -3.97
+      ],
+      "delta": 1.9118,
+      "median": [
+       3.0616,
+       3.0335
+      ],
+      "photo": [
+       0.0437,
+       0.0407
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "art-substitute-map",
+    "family": "artwork",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "substituteBand",
+    "note": "a painted map where the courtroom was: the wrong painting, well made",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/art-substitute-map-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/art-substitute-map-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/art-substitute-map-b.jpg",
+      "bytes": 227728,
+      "sha256": "37cdb1dbc08fd022a1fb949d85a0dde2c6af1a8870fc62b936952eef8fea451c",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/art-substitute-map-b.png",
+      "pngSha256": "a1dcba3b069b07e7930fb2db9d1579727cd7105076f904dd75f26a9d26f61286"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8025,
+      "dhash": 7
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.8025
+      ],
+      "delta": 0.1975,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "score": [
+       -0.9119,
+       -1.4679
+      ],
+      "delta": 0.556,
+      "median": [
+       8.4329,
+       5.6561
+      ],
+      "photo": [
+       0.1111,
+       0.1111
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": "a",
+      "same": [
+       true,
+       false
+      ],
+      "ssim": [
+       1,
+       0.4176
+      ],
+      "dhash": [
+       0,
+       31
+      ]
+     }
+    }
+   },
+   {
+    "id": "art-substitute-portrait",
+    "family": "artwork",
+    "kind": "defect",
+    "truth": "a",
+    "base": "docket-console",
+    "op": "substituteBand",
+    "note": "faces where the courtroom was",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/art-substitute-portrait-a.jpg",
+      "bytes": 239124,
+      "sha256": "56bbd5328f70bd48fb6230c1bce96711e193f114a80ef0ba93ed8568752e55de",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/art-substitute-portrait-a.png",
+      "pngSha256": "a71c85085e4e446fbf9b243ebb268f4eaf80f2da30556159f0fab4d2fc1953f3"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/art-substitute-portrait-b.jpg",
+      "bytes": 236870,
+      "sha256": "9585e7a5ef91c3cd08e0f87149b091f35806fba8e015fe065612654550788581",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/art-substitute-portrait-b.png",
+      "pngSha256": "38f2ce7d83f9c7d890b0823faf983d9cfa00f2c5c50befa4b449ed16a3147456"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.8206,
+      "dhash": 6
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.8206
+      ],
+      "delta": 0.1794,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -1.9741,
+       -1.9741
+      ],
+      "delta": 0,
+      "median": [
+       4.2094,
+       4.2094
+      ],
+      "photo": [
+       0.1326,
+       0.1326
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": "a",
+      "same": [
+       true,
+       false
+      ],
+      "ssim": [
+       1,
+       0.4894
+      ],
+      "dhash": [
+       0,
+       29
+      ]
+     }
+    }
+   },
+   {
+    "id": "art-soft-upscale",
+    "family": "artwork",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-marble",
+    "op": "softBand",
+    "note": "the painting drawn far above its own pixels",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/art-soft-upscale-a.jpg",
+      "bytes": 176806,
+      "sha256": "b56a507c30c8429b15eff82c8f8f6e9698b556234adbef129f70e8701960d544",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/art-soft-upscale-a.png",
+      "pngSha256": "38ee2412c191be896b5abe58e9b57c78e71562260688f34b19ec216aeb48bc6f"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/art-soft-upscale-b.jpg",
+      "bytes": 167999,
+      "sha256": "91d953ce550c46c4da5ff1ff93d998afa0e84a41e1a6a7989fa793fb9cda0028",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/art-soft-upscale-b.png",
+      "pngSha256": "59e6850bb704a441b9bbc10d8d218bd17c57af43b05f81479b5b956aeb4961ba"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": true,
+      "ssim": 0.9947,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": null,
+      "ssim": [
+       1,
+       0.9947
+      ],
+      "delta": 0.0053,
+      "nearDuplicate": [
+       true,
+       true
+      ]
+     },
+     "regions": {
+      "verdict": null,
+      "score": [
+       -1.2435,
+       -1.2531
+      ],
+      "delta": 0.0096,
+      "median": [
+       8.4329,
+       8.4329
+      ],
+      "photo": [
+       0.1248,
+       0.1248
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9658
+      ],
+      "dhash": [
+       0,
+       2
+      ]
+     }
+    }
+   },
+   {
+    "id": "hier-flat",
+    "family": "hierarchy",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "flatWork",
+    "note": "the working area flattened: nothing leads",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/hier-flat-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/hier-flat-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/hier-flat-b.jpg",
+      "bytes": 182487,
+      "sha256": "6cb13ba15d964c5bcf6142f094cef4a2aa4838c99c5cecf4c1b52034c64b15b6",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/hier-flat-b.png",
+      "pngSha256": "a38dd2e42b5fd90f56b822e86bdd9ba5c20bb737e5e1ed3b37c857c3877898b3"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.7724,
+      "dhash": 0
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.7724
+      ],
+      "delta": 0.2276,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "score": [
+       -0.9119,
+       -4.1611
+      ],
+      "delta": 3.2492,
+      "median": [
+       8.4329,
+       2.1375
+      ],
+      "photo": [
+       0.1111,
+       0.0004
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       1
+      ],
+      "dhash": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "hier-desk",
+    "family": "hierarchy",
+    "kind": "defect",
+    "truth": "a",
+    "base": "chamber-console",
+    "op": "pushDown",
+    "note": "the docket pushed below the fold",
+    "widths": [
+     1440,
+     1440
+    ],
+    "sides": {
+     "a": {
+      "file": "QA/screenshots/courts-visual/bench/img/hier-desk-a.jpg",
+      "bytes": 213104,
+      "sha256": "bcb832ce73bb8740e4b47b5bd622d24460ef3fb7eb9ed79fe26a669769ec6829",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/hier-desk-a.png",
+      "pngSha256": "6130b4bf5b1fa24a803c4d15f4f647b7222c4cfb5a5dc051985108aff12b6fe7"
+     },
+     "b": {
+      "file": "QA/screenshots/courts-visual/bench/img/hier-desk-b.jpg",
+      "bytes": 131011,
+      "sha256": "c65dcba1e9c575fefa64b06250b298fd0007b05b319cfe92fbaa2a6e82aec76d",
+      "pngFile": "QA/screenshots/courts-visual/bench/img/hier-desk-b.png",
+      "pngSha256": "e0d2fcb72e644be27349a4112e99608c37606499613469c4ce61b282ebf64837"
+     }
+    },
+    "measured": {
+     "samePair": {
+      "nearDuplicate": false,
+      "ssim": 0.5276,
+      "dhash": 12
+     },
+     "perceptual": {
+      "verdict": "a",
+      "ssim": [
+       1,
+       0.5276
+      ],
+      "delta": 0.4724,
+      "nearDuplicate": [
+       true,
+       false
+      ]
+     },
+     "regions": {
+      "verdict": "a",
+      "score": [
+       -0.9119,
+       -2.0008
+      ],
+      "delta": 1.0889,
+      "median": [
+       8.4329,
+       7.1535
+      ],
+      "photo": [
+       0.1111,
+       0.0859
+      ],
+      "flags": [
+       [],
+       []
+      ]
+     },
+     "semantic": {
+      "verdict": null,
+      "same": [
+       true,
+       true
+      ],
+      "ssim": [
+       1,
+       0.9452
+      ],
+      "dhash": [
+       0,
+       3
+      ]
+     }
     }
    }
   ]
@@ -292,1086 +2027,965 @@
   "qwen3-vl:4b-instruct",
   "qwen3-vl:8b-instruct"
  ],
- "images": "first screen at 1440 x 900, JPEG; upper and lower region at 1440 x 480",
  "instruments": {
-  "before": {
-   "pair": "Two screenshots of the same screen of a political simulation game, A and B, showing the same career and the\nsame cases. Judge the visual design only, not the numbers.\n\nWhich one is better at these three things?\n1. hierarchy — you can tell at a glance what to do first;\n2. immersion — the painted artwork and the materials feel like one place, not a banner over a dashboard;\n3. usability — the cases to act on, their stage, and the bench are visible without a long scroll.\n\nDo not reward a screen for showing more data. If they are equally good, answer tie.\nReply with JSON only: {\"winner\":\"A\"|\"B\"|\"tie\",\"confidence\":0.0,\"why\":[\"short reason\",\"short reason\"]}",
-   "absolute": "You are looking at one screenshot of a political simulation game, on its Courts or Justice screen. Judge the\nvisual design only. Do not judge the simulated numbers, and do not reward a screen for showing more data.\n\nScore five things from 1 to 5 (1 = poor, 5 = excellent):\n- identity: does this read as a court of law, in one look, or as a generic software dashboard?\n- hierarchy: can you tell what the screen most wants you to do first, without hunting?\n- immersion: does the painted artwork and the material feel like the same place, or is the picture a banner stuck on top?\n- artwork: is the artwork placed and sized so it looks right, rather than stretched, cropped or decorative?\n- usability: can you see the cases you must act on, their stadium of process, and the bench, without scrolling far?\n\nThen name the two worst visible faults, in six words or fewer each, and say in one sentence what would most improve the\nscreen without changing the game.\n\nReply with JSON only:\n{\"identity\":0,\"hierarchy\":0,\"immersion\":0,\"artwork\":0,\"usability\":0,\"faults\":[\"short\",\"short\"],\"improve\":\"one sentence\"}"
+  "perceptual": "SSIM + difference hash + colour histogram against the approved capture; abstains unless one side is clearly farther",
+  "regions": "text contrast, photograph share of the working area, flatness; one score, compared only between two captures of the same screen",
+  "semantic": "artwork band fidelity to the approved painting; abstains unless exactly one side is not the approved subject",
+  "models": "first-screen crop, upper and lower region, three seeded permutations, confidence kept"
+ },
+ "scores": {
+  "models": {
+   "qwen3-vl:4b-instruct": {
+    "after": {
+     "cases": 24,
+     "decided": 14,
+     "abstained": 10,
+     "abstainRate": 0.4167,
+     "correct": 5,
+     "wrong": 9,
+     "accuracy": 0.3571,
+     "falsePositives": 6,
+     "controlCount": 8,
+     "fpRate": 0.75,
+     "misses": 8,
+     "defectCount": 16,
+     "wrongCases": [
+      "ctrl-shipped",
+      "ctrl-marble",
+      "ctrl-hybrid",
+      "ctrl-ledger",
+      "ctrl-resample-hybrid",
+      "ctrl-resample-marble",
+      "colour-tint",
+      "focus-blur-soft",
+      "art-substitute-map"
+     ],
+     "missedCases": [
+      "geo-squash-subtle",
+      "geo-mirror",
+      "colour-grey",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "hier-desk"
+     ]
+    },
+    "before": {
+     "cases": 24,
+     "decided": 24,
+     "abstained": 0,
+     "abstainRate": 0,
+     "correct": 16,
+     "wrong": 8,
+     "accuracy": 0.6667,
+     "falsePositives": 8,
+     "controlCount": 8,
+     "fpRate": 1,
+     "misses": 0,
+     "defectCount": 16,
+     "wrongCases": [
+      "ctrl-shipped",
+      "ctrl-marble",
+      "ctrl-console",
+      "ctrl-hybrid",
+      "ctrl-ledger",
+      "ctrl-resample-hybrid",
+      "ctrl-resample-console",
+      "ctrl-resample-marble"
+     ],
+     "missedCases": []
+    },
+    "positions": {
+     "named": 138,
+     "first": 99,
+     "second": 39,
+     "ties": 6,
+     "rate": 0.2826
+    },
+    "positionsBefore": {
+     "named": 24,
+     "first": 24,
+     "second": 0,
+     "ties": 0,
+     "rate": 0
+    }
+   },
+   "qwen3-vl:8b-instruct": {
+    "after": {
+     "cases": 24,
+     "decided": 3,
+     "abstained": 21,
+     "abstainRate": 0.875,
+     "correct": 2,
+     "wrong": 1,
+     "accuracy": 0.6667,
+     "falsePositives": 0,
+     "controlCount": 8,
+     "fpRate": 0,
+     "misses": 13,
+     "defectCount": 16,
+     "wrongCases": [
+      "colour-tint"
+     ],
+     "missedCases": [
+      "geo-squash",
+      "geo-squash-subtle",
+      "geo-mirror",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "art-substitute-map",
+      "art-substitute-portrait",
+      "art-soft-upscale",
+      "hier-flat",
+      "hier-desk"
+     ]
+    },
+    "before": {
+     "cases": 24,
+     "decided": 0,
+     "abstained": 24,
+     "abstainRate": 1,
+     "correct": 0,
+     "wrong": 0,
+     "accuracy": null,
+     "falsePositives": 0,
+     "controlCount": 8,
+     "fpRate": 0,
+     "misses": 16,
+     "defectCount": 16,
+     "wrongCases": [],
+     "missedCases": [
+      "geo-squash",
+      "geo-squash-subtle",
+      "geo-mirror",
+      "colour-grey",
+      "colour-tint",
+      "focus-blur",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "art-substitute-map",
+      "art-substitute-portrait",
+      "art-soft-upscale",
+      "hier-flat",
+      "hier-desk"
+     ]
+    },
+    "positions": {
+     "named": 53,
+     "first": 16,
+     "second": 37,
+     "ties": 91,
+     "rate": 0.6981
+    },
+    "positionsBefore": {
+     "named": 0,
+     "first": 0,
+     "second": 0,
+     "ties": 24,
+     "rate": null
+    }
+   }
   },
-  "after": {
-   "pair": "Two images, A and B, are the same area of the same screen of a political simulation game, showing the\nsame career and the same cases. Judge the visual design only, not the numbers.\n\nThe area shown is: ….\n\nWhich is better here, A or B? Answer on the one question this area can carry:\n- if this is the upper area — does the painted artwork look like the place the screen is about, at the right size and\n  proportion, rather than a banner stretched over a dashboard?\n- if this is the lower area — can you tell what to act on first, which stage each case has reached, and what the bench\n  is, without hunting?\n\nDo not reward an image for showing more data. If the difference is not visible to you, answer tie.\nReply with JSON only: {\"winner\":\"A\"|\"B\"|\"tie\",\"confidence\":0.0,\"why\":[\"short reason\",\"short reason\"]}",
+  "measured": {
+   "perceptual": {
+    "cases": 24,
+    "decided": 12,
+    "abstained": 12,
+    "abstainRate": 0.5,
+    "correct": 12,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 4,
+    "defectCount": 16,
+    "wrongCases": [],
+    "missedCases": [
+     "colour-grey",
+     "colour-tint",
+     "focus-blur-soft",
+     "art-soft-upscale"
+    ]
+   },
    "regions": {
-    "upper": "the upper part of the first screen: masthead, painted chamber and the first working area",
-    "lower": "the lower part of the first screen: the docket, the counts and the bench"
+    "cases": 24,
+    "decided": 8,
+    "abstained": 16,
+    "abstainRate": 0.6667,
+    "correct": 7,
+    "wrong": 1,
+    "accuracy": 0.875,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 8,
+    "defectCount": 16,
+    "wrongCases": [
+     "place-occludes"
+    ],
+    "missedCases": [
+     "geo-mirror",
+     "colour-grey",
+     "colour-tint",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "art-substitute-portrait",
+     "art-soft-upscale"
+    ]
+   },
+   "semantic": {
+    "cases": 24,
+    "decided": 4,
+    "abstained": 20,
+    "abstainRate": 0.8333,
+    "correct": 4,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 12,
+    "defectCount": 16,
+    "wrongCases": [],
+    "missedCases": [
+     "geo-squash-subtle",
+     "colour-grey",
+     "colour-tint",
+     "focus-blur",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk"
+    ]
    }
   }
  },
- "metrics": {
-  "before": {
-   "calls": 16,
-   "answered": 16,
-   "abstained": 0,
-   "meanMs": 5429,
-   "totalMs": 86858,
-   "secondSide": {
-    "named": 8,
-    "first": 8,
-    "second": 0,
-    "ties": 8,
-    "rate": 0
-   },
-   "calibration": {
-    "n": 4,
-    "ece": 0.0875,
-    "brier": 0.0081
-   },
-   "outcomes": {
-    "controls": {
-     "n": 4,
-     "abstained": 4,
-     "falseWinner": 0
-    },
-    "degrade": {
-     "n": 4,
-     "correct": 0,
-     "wrong": 0,
-     "abstained": 4,
-     "accuracyOnDecided": null
-    }
-   },
-   "absolute": {
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "answered": 8,
-      "of": 8,
-      "distinctTotals": 3,
-      "totalRange": [
-       11,
-       13
-      ],
-      "sensitivity": [
-       {
-        "case": "deg-squash",
-        "fault": "artwork",
-        "clean": 2,
-        "damaged": 2,
-        "gap": 0
-       },
-       {
-        "case": "deg-wash",
-        "fault": "hierarchy",
-        "clean": 2,
-        "damaged": 2,
-        "gap": 0
-       },
-       {
-        "case": "deg-grey",
-        "fault": "identity",
-        "clean": 3,
-        "damaged": 3,
-        "gap": 0
-       },
-       {
-        "case": "deg-blur",
-        "fault": "usability",
-        "clean": 2,
-        "damaged": 2,
-        "gap": 0
-       }
-      ]
-     },
-     "qwen3-vl:8b-instruct": {
-      "answered": 2,
-      "of": 8,
-      "distinctTotals": 1,
-      "totalRange": [
-       23,
-       23
-      ],
-      "sensitivity": [
-       {
-        "case": "deg-grey",
-        "fault": "identity",
-        "clean": 5,
-        "damaged": 5,
-        "gap": 0
-       }
-      ]
-     }
-    },
-    "sensitivity": {
-     "cases": 5,
-     "seen": 0,
-     "meanGap": 0
-    }
-   },
-   "note": "whole capture, one order, one call per pair"
-  },
-  "after": {
-   "calls": 96,
-   "answered": 96,
-   "abstained": 0,
-   "meanMs": 2417,
-   "totalMs": 231990,
-   "secondSide": {
-    "named": 69,
-    "first": 29,
-    "second": 40,
-    "ties": 27,
-    "rate": 0.5797
-   },
-   "calibration": {
-    "n": 42,
-    "ece": 0.0669,
-    "brier": 0.0052
-   },
-   "outcomes": {
-    "controls": {
-     "n": 4,
-     "abstained": 3,
-     "falseWinner": 1
-    },
-    "degrade": {
-     "n": 4,
-     "correct": 2,
-     "wrong": 0,
-     "abstained": 2,
-     "accuracyOnDecided": 1
-    }
-   },
-   "absolute": {
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "answered": 8,
-      "of": 8,
-      "distinctTotals": 3,
-      "totalRange": [
-       10,
-       12
-      ],
-      "sensitivity": [
-       {
-        "case": "deg-squash",
-        "fault": "artwork",
-        "clean": 2,
-        "damaged": 2,
-        "gap": 0
-       },
-       {
-        "case": "deg-wash",
-        "fault": "hierarchy",
-        "clean": 2,
-        "damaged": 2,
-        "gap": 0
-       },
-       {
-        "case": "deg-grey",
-        "fault": "identity",
-        "clean": 3,
-        "damaged": 2,
-        "gap": 1
-       },
-       {
-        "case": "deg-blur",
-        "fault": "usability",
-        "clean": 2,
-        "damaged": 2,
-        "gap": 0
-       }
-      ]
-     },
-     "qwen3-vl:8b-instruct": {
-      "answered": 4,
-      "of": 8,
-      "distinctTotals": 2,
-      "totalRange": [
-       15,
-       25
-      ],
-      "sensitivity": [
-       {
-        "case": "deg-grey",
-        "fault": "identity",
-        "clean": 5,
-        "damaged": 5,
-        "gap": 0
-       }
-      ]
-     }
-    },
-    "sensitivity": {
-     "cases": 5,
-     "seen": 1,
-     "meanGap": 0.2
-    }
-   },
-   "note": "first-screen crop, upper and lower region, three seeded permutations, region and model agreement required",
-   "perModelPosition": [
-    {
-     "model": "qwen3-vl:4b-instruct",
-     "named": 45,
-     "first": 22,
-     "second": 23,
-     "ties": 3,
-     "rate": 0.5111
-    },
-    {
-     "model": "qwen3-vl:8b-instruct",
-     "named": 24,
-     "first": 7,
-     "second": 17,
-     "ties": 24,
-     "rate": 0.7083
-    }
+ "rules": {
+  "R1_models_agree": {
+   "cases": 24,
+   "decided": 2,
+   "abstained": 22,
+   "abstainRate": 0.9167,
+   "correct": 1,
+   "wrong": 1,
+   "accuracy": 0.5,
+   "falsePositives": 0,
+   "controlCount": 8,
+   "fpRate": 0,
+   "misses": 14,
+   "defectCount": 16,
+   "wrongCases": [
+    "colour-tint"
+   ],
+   "missedCases": [
+    "geo-squash",
+    "geo-squash-subtle",
+    "geo-mirror",
+    "colour-grey",
+    "focus-blur-soft",
+    "text-contrast",
+    "text-contrast-ledger",
+    "place-occludes",
+    "place-drops",
+    "art-substitute-map",
+    "art-substitute-portrait",
+    "art-soft-upscale",
+    "hier-flat",
+    "hier-desk"
    ]
   },
-  "agreement": {
-   "beforeAfter": {
-    "n": 0,
-    "kappa": null,
-    "agree": 0
-   },
-   "deterministic": {
-    "n": 3,
-    "kappa": 0,
-    "agree": 2
-   },
-   "perCase": [
-    {
-     "case": "ctrl-shipped",
-     "kind": "control",
-     "truth": "tie",
-     "before": null,
-     "after": null,
-     "deterministic": null
-    },
-    {
-     "case": "ctrl-marble",
-     "kind": "control",
-     "truth": "tie",
-     "before": null,
-     "after": null,
-     "deterministic": null
-    },
-    {
-     "case": "ctrl-console",
-     "kind": "control",
-     "truth": "tie",
-     "before": null,
-     "after": null,
-     "deterministic": null
-    },
-    {
-     "case": "ctrl-wide",
-     "kind": "control",
-     "truth": "tie",
-     "before": null,
-     "after": "b",
-     "deterministic": "a"
-    },
-    {
-     "case": "deg-squash",
-     "kind": "degrade",
-     "truth": "clean",
-     "before": null,
-     "after": null,
-     "deterministic": "a"
-    },
-    {
-     "case": "deg-wash",
-     "kind": "degrade",
-     "truth": "clean",
-     "before": null,
-     "after": null,
-     "deterministic": "a"
-    },
-    {
-     "case": "deg-grey",
-     "kind": "degrade",
-     "truth": "clean",
-     "before": null,
-     "after": "a",
-     "deterministic": "a"
-    },
-    {
-     "case": "deg-blur",
-     "kind": "degrade",
-     "truth": "clean",
-     "before": null,
-     "after": "a",
-     "deterministic": "a"
-    }
-   ],
-   "modelsDisagree": [
-    {
-     "case": "ctrl-shipped",
-     "votes": {
-      "qwen3-vl:4b-instruct": "a",
-      "qwen3-vl:8b-instruct": null
-     },
-     "agree": false
-    },
-    {
-     "case": "ctrl-marble",
-     "votes": {
-      "qwen3-vl:4b-instruct": null,
-      "qwen3-vl:8b-instruct": null
-     },
-     "agree": false
-    },
-    {
-     "case": "ctrl-console",
-     "votes": {
-      "qwen3-vl:4b-instruct": null,
-      "qwen3-vl:8b-instruct": null
-     },
-     "agree": false
-    },
-    {
-     "case": "ctrl-wide",
-     "votes": {
-      "qwen3-vl:4b-instruct": "b",
-      "qwen3-vl:8b-instruct": "b"
-     },
-     "agree": true
-    },
-    {
-     "case": "deg-squash",
-     "votes": {
-      "qwen3-vl:4b-instruct": "a",
-      "qwen3-vl:8b-instruct": null
-     },
-     "agree": false
-    },
-    {
-     "case": "deg-wash",
-     "votes": {
-      "qwen3-vl:4b-instruct": "a",
-      "qwen3-vl:8b-instruct": null
-     },
-     "agree": false
-    },
-    {
-     "case": "deg-grey",
-     "votes": {
-      "qwen3-vl:4b-instruct": "a",
-      "qwen3-vl:8b-instruct": "a"
-     },
-     "agree": true
-    },
-    {
-     "case": "deg-blur",
-     "votes": {
-      "qwen3-vl:4b-instruct": "a",
-      "qwen3-vl:8b-instruct": "a"
-     },
-     "agree": true
-    }
+  "R2_measured": {
+   "cases": 24,
+   "decided": 11,
+   "abstained": 13,
+   "abstainRate": 0.5417,
+   "correct": 11,
+   "wrong": 0,
+   "accuracy": 1,
+   "falsePositives": 0,
+   "controlCount": 8,
+   "fpRate": 0,
+   "misses": 5,
+   "defectCount": 16,
+   "wrongCases": [],
+   "missedCases": [
+    "colour-grey",
+    "colour-tint",
+    "focus-blur-soft",
+    "place-occludes",
+    "art-soft-upscale"
+   ]
+  },
+  "R3_measured_vetoed": {
+   "cases": 24,
+   "decided": 11,
+   "abstained": 13,
+   "abstainRate": 0.5417,
+   "correct": 11,
+   "wrong": 0,
+   "accuracy": 1,
+   "falsePositives": 0,
+   "controlCount": 8,
+   "fpRate": 0,
+   "misses": 5,
+   "defectCount": 16,
+   "wrongCases": [],
+   "missedCases": [
+    "colour-grey",
+    "colour-tint",
+    "focus-blur-soft",
+    "place-occludes",
+    "art-soft-upscale"
    ]
   }
  },
+ "agreement": {
+  "perceptual_vs_regions": {
+   "n": 8,
+   "agree": 7,
+   "kappa": 0
+  },
+  "measured_vs_models": {
+   "n": 1,
+   "agree": 1,
+   "kappa": null
+  },
+  "note": "Agreement is a diagnostic. Two instruments can be wrong together, and the bench counts that as a false positive, not as a confirmation."
+ },
+ "calibration": {
+  "all": {
+   "qwen3-vl:4b-instruct": {
+    "n": 138,
+    "ece": 0.5514,
+    "brier": 0.5438
+   },
+   "qwen3-vl:8b-instruct": {
+    "n": 53,
+    "ece": 0.2483,
+    "brier": 0.2808
+   }
+  },
+  "before": {
+   "qwen3-vl:4b-instruct": {
+    "n": 24,
+    "ece": 0.2333,
+    "brier": 0.2767
+   },
+   "qwen3-vl:8b-instruct": {
+    "n": 0,
+    "ece": null,
+    "brier": null
+   }
+  },
+  "note": "confidence is only meaningful where the call named a side"
+ },
+ "cost": {
+  "before": {
+   "calls": 48,
+   "meanMs": 4118
+  },
+  "after": {
+   "calls": 288,
+   "meanMs": 2440
+  },
+  "measuredMs": 4901
+ },
  "decisions": {
-  "before": [
+  "R1": [
+   {
+    "case": "ctrl-shipped",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-ledger",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-resample-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-resample-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "ctrl-resample-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null
+   },
+   {
+    "case": "geo-squash",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "geo-squash-subtle",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "geo-mirror",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "colour-grey",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "colour-tint",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "b"
+   },
+   {
+    "case": "focus-blur",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a"
+   },
+   {
+    "case": "focus-blur-soft",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "text-contrast",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "text-contrast-ledger",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "place-occludes",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "place-drops",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "art-substitute-map",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "art-substitute-portrait",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "art-soft-upscale",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "hier-flat",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   },
+   {
+    "case": "hier-desk",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null
+   }
+  ],
+  "R2": [
    {
     "case": "ctrl-shipped",
     "kind": "control",
     "truth": "tie",
     "verdict": null,
-    "perModel": [
-     "a",
-     null
-    ]
+    "votes": []
    },
    {
     "case": "ctrl-marble",
     "kind": "control",
     "truth": "tie",
     "verdict": null,
-    "perModel": [
-     "a",
-     null
-    ]
+    "votes": []
    },
    {
     "case": "ctrl-console",
     "kind": "control",
     "truth": "tie",
     "verdict": null,
-    "perModel": [
-     "a",
-     null
-    ]
+    "votes": []
    },
    {
-    "case": "ctrl-wide",
+    "case": "ctrl-hybrid",
     "kind": "control",
     "truth": "tie",
     "verdict": null,
-    "perModel": [
+    "votes": []
+   },
+   {
+    "case": "ctrl-ledger",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "ctrl-resample-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "geo-squash",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
      "a",
-     null
+     "a",
+     "a"
     ]
    },
    {
-    "case": "deg-squash",
-    "kind": "degrade",
-    "truth": "clean",
-    "verdict": null,
-    "perModel": [
+    "case": "geo-squash-subtle",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
      "a",
-     null
+     "a"
     ]
    },
    {
-    "case": "deg-wash",
-    "kind": "degrade",
-    "truth": "clean",
-    "verdict": null,
-    "perModel": [
+    "case": "geo-mirror",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
      "a",
-     null
+     "a"
     ]
    },
    {
-    "case": "deg-grey",
-    "kind": "degrade",
-    "truth": "clean",
+    "case": "colour-grey",
+    "kind": "defect",
+    "truth": "a",
     "verdict": null,
-    "perModel": [
+    "votes": []
+   },
+   {
+    "case": "colour-tint",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "focus-blur",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
      "a",
-     null
+     "a"
     ]
    },
    {
-    "case": "deg-blur",
-    "kind": "degrade",
-    "truth": "clean",
+    "case": "focus-blur-soft",
+    "kind": "defect",
+    "truth": "a",
     "verdict": null,
-    "perModel": [
+    "votes": []
+   },
+   {
+    "case": "text-contrast",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "text-contrast-ledger",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ]
+   },
+   {
+    "case": "place-occludes",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": [
      "a",
-     null
+     "b"
+    ]
+   },
+   {
+    "case": "place-drops",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-substitute-map",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-substitute-portrait",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "art-soft-upscale",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": []
+   },
+   {
+    "case": "hier-flat",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ]
+   },
+   {
+    "case": "hier-desk",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
     ]
    }
   ],
-  "after": [
+  "R3": [
    {
     "case": "ctrl-shipped",
     "kind": "control",
     "truth": "tie",
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       },
-       "lower": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       }
-      },
-      "verdict": "a",
-      "reason": "the two regions disagree"
-     },
-     "qwen3-vl:8b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         null,
-         null,
-         null
-        ],
-        "tally": {
-         "a": 0,
-         "b": 0
-        },
-        "verdict": null,
-        "confidence": null
-       },
-       "lower": {
-        "votes": [
-         null,
-         null,
-         null
-        ],
-        "tally": {
-         "a": 0,
-         "b": 0
-        },
-        "verdict": null,
-        "confidence": null
-       }
-      },
-      "verdict": null,
-      "reason": "a region did not reach a majority"
-     }
-    },
     "verdict": null,
-    "reason": "a model did not decide",
-    "confidence": 0.95
+    "votes": [],
+    "vetoed": false
    },
    {
     "case": "ctrl-marble",
     "kind": "control",
     "truth": "tie",
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "b",
-         "b",
-         "a"
-        ],
-        "tally": {
-         "a": 1,
-         "b": 2
-        },
-        "verdict": "b",
-        "confidence": 0.95
-       },
-       "lower": {
-        "votes": [
-         null,
-         "b",
-         "a"
-        ],
-        "tally": {
-         "a": 1,
-         "b": 1
-        },
-        "verdict": null,
-        "confidence": null
-       }
-      },
-      "verdict": null,
-      "reason": "a region did not reach a majority"
-     },
-     "qwen3-vl:8b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         null,
-         null,
-         null
-        ],
-        "tally": {
-         "a": 0,
-         "b": 0
-        },
-        "verdict": null,
-        "confidence": null
-       },
-       "lower": {
-        "votes": [
-         null,
-         null,
-         null
-        ],
-        "tally": {
-         "a": 0,
-         "b": 0
-        },
-        "verdict": null,
-        "confidence": null
-       }
-      },
-      "verdict": null,
-      "reason": "a region did not reach a majority"
-     }
-    },
     "verdict": null,
-    "reason": "a model did not decide",
-    "confidence": 0.95
+    "votes": [],
+    "vetoed": false
    },
    {
     "case": "ctrl-console",
     "kind": "control",
     "truth": "tie",
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "b",
-         null,
-         null
-        ],
-        "tally": {
-         "a": 0,
-         "b": 1
-        },
-        "verdict": null,
-        "confidence": null
-       },
-       "lower": {
-        "votes": [
-         "b",
-         "a",
-         "b"
-        ],
-        "tally": {
-         "a": 1,
-         "b": 2
-        },
-        "verdict": "b",
-        "confidence": 0.95
-       }
-      },
-      "verdict": null,
-      "reason": "a region did not reach a majority"
-     },
-     "qwen3-vl:8b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         null,
-         null,
-         null
-        ],
-        "tally": {
-         "a": 0,
-         "b": 0
-        },
-        "verdict": null,
-        "confidence": null
-       },
-       "lower": {
-        "votes": [
-         null,
-         null,
-         null
-        ],
-        "tally": {
-         "a": 0,
-         "b": 0
-        },
-        "verdict": null,
-        "confidence": null
-       }
-      },
-      "verdict": null,
-      "reason": "a region did not reach a majority"
-     }
-    },
     "verdict": null,
-    "reason": "a model did not decide",
-    "confidence": 0.95
+    "votes": [],
+    "vetoed": false
    },
    {
-    "case": "ctrl-wide",
+    "case": "ctrl-hybrid",
     "kind": "control",
     "truth": "tie",
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "b",
-         "b",
-         "b"
-        ],
-        "tally": {
-         "a": 0,
-         "b": 3
-        },
-        "verdict": "b",
-        "confidence": 0.95
-       },
-       "lower": {
-        "votes": [
-         "b",
-         "b",
-         "b"
-        ],
-        "tally": {
-         "a": 0,
-         "b": 3
-        },
-        "verdict": "b",
-        "confidence": 0.95
-       }
-      },
-      "verdict": "b",
-      "reason": "the two regions disagree"
-     },
-     "qwen3-vl:8b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "b",
-         "b",
-         "a"
-        ],
-        "tally": {
-         "a": 1,
-         "b": 2
-        },
-        "verdict": "b",
-        "confidence": 0.9
-       },
-       "lower": {
-        "votes": [
-         "b",
-         "b",
-         "a"
-        ],
-        "tally": {
-         "a": 1,
-         "b": 2
-        },
-        "verdict": "b",
-        "confidence": 0.9
-       }
-      },
-      "verdict": "b",
-      "reason": "the two regions disagree"
-     }
-    },
-    "verdict": "b",
-    "reason": null,
-    "confidence": 0.925
-   },
-   {
-    "case": "deg-squash",
-    "kind": "degrade",
-    "truth": "clean",
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "a",
-         "a",
-         "b"
-        ],
-        "tally": {
-         "a": 2,
-         "b": 1
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       },
-       "lower": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       }
-      },
-      "verdict": "a",
-      "reason": "the two regions disagree"
-     },
-     "qwen3-vl:8b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         null,
-         null,
-         null
-        ],
-        "tally": {
-         "a": 0,
-         "b": 0
-        },
-        "verdict": null,
-        "confidence": null
-       },
-       "lower": {
-        "votes": [
-         null,
-         null,
-         null
-        ],
-        "tally": {
-         "a": 0,
-         "b": 0
-        },
-        "verdict": null,
-        "confidence": null
-       }
-      },
-      "verdict": null,
-      "reason": "a region did not reach a majority"
-     }
-    },
     "verdict": null,
-    "reason": "a model did not decide",
-    "confidence": 0.95
+    "votes": [],
+    "vetoed": false
    },
    {
-    "case": "deg-wash",
-    "kind": "degrade",
-    "truth": "clean",
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       },
-       "lower": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       }
-      },
-      "verdict": "a",
-      "reason": "the two regions disagree"
-     },
-     "qwen3-vl:8b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "b",
-         "a",
-         "b"
-        ],
-        "tally": {
-         "a": 1,
-         "b": 2
-        },
-        "verdict": "b",
-        "confidence": 0.9
-       },
-       "lower": {
-        "votes": [
-         "a",
-         "b",
-         "a"
-        ],
-        "tally": {
-         "a": 2,
-         "b": 1
-        },
-        "verdict": "a",
-        "confidence": 0.9
-       }
-      },
-      "verdict": null,
-      "reason": "the two regions disagree"
-     }
-    },
+    "case": "ctrl-ledger",
+    "kind": "control",
+    "truth": "tie",
     "verdict": null,
-    "reason": "a model did not decide",
-    "confidence": 0.925
+    "votes": [],
+    "vetoed": false
    },
    {
-    "case": "deg-grey",
-    "kind": "degrade",
-    "truth": "clean",
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       },
-       "lower": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       }
-      },
-      "verdict": "a",
-      "reason": "the two regions disagree"
-     },
-     "qwen3-vl:8b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.9
-       },
-       "lower": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.9
-       }
-      },
-      "verdict": "a",
-      "reason": "the two regions disagree"
-     }
-    },
-    "verdict": "a",
-    "reason": null,
-    "confidence": 0.925
+    "case": "ctrl-resample-hybrid",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
    },
    {
-    "case": "deg-blur",
-    "kind": "degrade",
-    "truth": "clean",
-    "perModel": {
-     "qwen3-vl:4b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       },
-       "lower": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.95
-       }
-      },
-      "verdict": "a",
-      "reason": "the two regions disagree"
-     },
-     "qwen3-vl:8b-instruct": {
-      "regions": {
-       "upper": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.93
-       },
-       "lower": {
-        "votes": [
-         "a",
-         "a",
-         "a"
-        ],
-        "tally": {
-         "a": 3,
-         "b": 0
-        },
-        "verdict": "a",
-        "confidence": 0.9333
-       }
-      },
-      "verdict": "a",
-      "reason": "the two regions disagree"
-     }
-    },
+    "case": "ctrl-resample-console",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "ctrl-resample-marble",
+    "kind": "control",
+    "truth": "tie",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "geo-squash",
+    "kind": "defect",
+    "truth": "a",
     "verdict": "a",
-    "reason": null,
-    "confidence": 0.9408
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "geo-squash-subtle",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "geo-mirror",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "colour-grey",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "colour-tint",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "focus-blur",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "focus-blur-soft",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "text-contrast",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "text-contrast-ledger",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "place-occludes",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": [
+     "a",
+     "b"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "place-drops",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "art-substitute-map",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "art-substitute-portrait",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "art-soft-upscale",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": null,
+    "votes": [],
+    "vetoed": false
+   },
+   {
+    "case": "hier-flat",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
+   },
+   {
+    "case": "hier-desk",
+    "kind": "defect",
+    "truth": "a",
+    "verdict": "a",
+    "votes": [
+     "a",
+     "a"
+    ],
+    "vetoed": false
    }
   ]
  },
- "owner": {
-  "comparisons": 0,
-  "available": false,
-  "note": "no owner comparisons are recorded yet: evidence.json holds findings but no pairs, so no owner-based accuracy is claimed. The findings are used as coverage, not as truth.",
-  "findings": [
-   {
-    "id": "PT-010",
-    "screens": [
-     "Courts"
-    ],
-    "category": "style-drift",
-    "observation": "Unexplained desktop color changes",
-    "covered": "ctrl-wide: the same screen at 1024 and 2560 must look the same"
-   },
-   {
-    "id": "PT-011",
-    "screens": [
-     "Justice"
-    ],
-    "category": "hierarchy",
-    "observation": "Flat, undifferentiated presentation",
-    "covered": "deg-wash: a flat treatment is the injected damage"
-   }
-  ]
- },
- "note": "A bench, not a preference. Truth comes from the construction of each case (identical images, or one side damaged in one named way), so accuracy is measurable without borrowing anyone's taste. No direction is selected here."
+ "note": "A bench, not a preference. Truth comes from how each case is built. No direction is selected, and no model agreement is treated as truth."
 }

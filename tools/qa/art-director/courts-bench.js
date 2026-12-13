@@ -1,37 +1,45 @@
 "use strict";
-// COURTS-VISUAL-GALLERY — the reliability bench for the local visual read.
+// COURTS-VISUAL-GALLERY — the reliability bench for the local visual read. Version 2.
 //
-//   node tools/qa/art-director/courts-bench.js [--models=…] [--cases=…] [--phase=all|before|after] [--permutations=3]
+//   node tools/qa/art-director/courts-bench.js [--models=…] [--cases=…] [--phase=all|before|after]
+//                                             [--permutations=3] [--resummarize=1]
 //
-// The first local read of the Courts directions had three measurable faults, and the note had to say so:
+// Version 1 had eight cases and one question: does the old read beat the new one. This has twenty-four cases across
+// eight families and four instruments, because a single control and a single damage cannot separate a detector from a
+// coin, and because "the models agree" is not evidence of anything except that two models agree.
 //
-//   * second-image preference — the whole-page pairwise pass picked the second image 12 times out of 12;
-//   * whole-page compression — a 1,360–2,550 px page is resized to a strip, so one model answered 5/5/5/5/5
-//     "no faults" for three different screens;
-//   * absolute scoring that does not separate — every screen landed between 2.4 and 3.0 on a five-point scale.
+// CASES CARRY THEIR OWN TRUTH.
 //
-// Those are claims about an instrument, so they belong on a bench rather than in prose. This file builds one and
-// runs two instruments over it:
+//   control    the two sides are the same screen: the same capture twice, or the same screen at two widths, or the
+//              same screen resampled. The truth is a tie, so any named winner is a false positive, counted.
+//   defect     one side is the approved capture and the other is the same capture damaged in one named way. The truth
+//              is the approved side, so accuracy means something and so does a miss.
 //
-//   BEFORE — the generation-one read: the whole capture, one order (A then B), one image per call, and the absolute
-//            five-point rubric on the whole capture.
-//   AFTER  — the same models on first-screen crops, split into an upper and a lower region, each pair shown in three
-//            seeded permutations, with the model's confidence kept, the two models and the deterministic measurements
-//            treated as three separate instruments, and a case decided only when they agree.
+// THE INSTRUMENTS ARE SCORED SEPARATELY, AND NONE OF THEM IS THE REFEREE.
 //
-// The bench's cases carry a truth that does not come from taste, so accuracy means something:
+//   perceptual   pure Node. SSIM, a difference hash and a colour histogram between each side and the approved capture,
+//                after both are resampled to the same grid. It can say "the same picture" with evidence; it abstains
+//                when both sides sit close to the approved picture.
+//   regions      pure Node. Text-legibility contrast block by block, the share of the working area that is photograph
+//                rather than interface, and how flat the frame is, folded into one score that is only ever compared
+//                between two captures of the same screen.
+//   semantic     pure Node. The artwork band's fidelity to the approved painting: is this the right picture, or was it
+//                replaced. It abstains unless exactly one side is recognisably not the approved subject.
+//   qwen3-vl 4b and 8b   the same models as version 1, on the version-1 design: first-screen crop, upper and lower
+//                region, three seeded permutations, confidence kept, a verdict only when the regions agree.
 //
-//   control   — the same picture on both sides. The truth is a tie. Any named winner is position bias, measured.
-//   degrade   — one side is the same picture, damaged in one named way (geometry, contrast, colour, focus). The truth
-//               is the undamaged side. An instrument that cannot see it is not discriminating, whatever it scores.
-//   owner     — a comparison whose truth the owner already stated. The bench runs them the moment
-//               tools/qa/art-director/evidence.json holds owner verdicts; with none, it says so instead of inventing.
+// Two decision rules are measured against those instruments, and neither is treated as truth:
+//   R1  models-agree    the rule version 1 used. Both models must name the same side.
+//   R2  measured        a majority of the three measurements that decided. No model is consulted.
+//   R3  measured-vetoed  R2, unless a model names the other side; then it abstains.
 //
-// Nothing leaves the machine, and nothing here selects a direction: a decision is recorded as a verdict only when
-// the instruments agree, and every disagreement, abstention and position effect stays in the report.
+// Nothing leaves the machine, nothing is trained, and no direction is selected here.
 
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const P = require("./preference");
+const PERCEPT = require("./perceptual");
+const REGIONS = require("./regions");
+const SEMANTIC = require("./semantic");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
 const arg = n => { const a = process.argv.find(x => x.startsWith("--" + n + "=")); return a ? a.slice(n.length + 3) : null; };
@@ -41,36 +49,12 @@ const RECORD = path.join(ROOT, "QA/screenshots/courts-visual/courts-visual.json"
 const OUT = path.join(ROOT, "QA/screenshots/courts-visual/bench");
 const W = 1440, H = 900, REGION_H = 480;
 
-// --- the prompts -------------------------------------------------------------------------------------------------
-// BEFORE is the generation-one prompt, unchanged, so the before arm is the instrument that made the claim.
+// --- prompts -----------------------------------------------------------------------------------------------------
 const BEFORE_PAIR = `Two screenshots of the same screen of a political simulation game, A and B, showing the same career and the
-same cases. Judge the visual design only, not the numbers.
-
-Which one is better at these three things?
-1. hierarchy — you can tell at a glance what to do first;
-2. immersion — the painted artwork and the materials feel like one place, not a banner over a dashboard;
-3. usability — the cases to act on, their stage, and the bench are visible without a long scroll.
-
+same cases. Judge the visual design only, not the numbers. Which one is better at hierarchy, immersion and usability?
 Do not reward a screen for showing more data. If they are equally good, answer tie.
 Reply with JSON only: {"winner":"A"|"B"|"tie","confidence":0.0,"why":["short reason","short reason"]}`;
 
-const BEFORE_ABS = `You are looking at one screenshot of a political simulation game, on its Courts or Justice screen. Judge the
-visual design only. Do not judge the simulated numbers, and do not reward a screen for showing more data.
-
-Score five things from 1 to 5 (1 = poor, 5 = excellent):
-- identity: does this read as a court of law, in one look, or as a generic software dashboard?
-- hierarchy: can you tell what the screen most wants you to do first, without hunting?
-- immersion: does the painted artwork and the material feel like the same place, or is the picture a banner stuck on top?
-- artwork: is the artwork placed and sized so it looks right, rather than stretched, cropped or decorative?
-- usability: can you see the cases you must act on, their stadium of process, and the bench, without scrolling far?
-
-Then name the two worst visible faults, in six words or fewer each, and say in one sentence what would most improve the
-screen without changing the game.
-
-Reply with JSON only:
-{"identity":0,"hierarchy":0,"immersion":0,"artwork":0,"usability":0,"faults":["short","short"],"improve":"one sentence"}`;
-
-// AFTER asks about one region, not about a page, and asks for a confidence that the aggregation is allowed to use.
 const AFTER_PAIR = region => `Two images, A and B, are the same area of the same screen of a political simulation game, showing the
 same career and the same cases. Judge the visual design only, not the numbers.
 
@@ -91,121 +75,42 @@ const REGION_NOTE = {
 };
 
 // --- cases -------------------------------------------------------------------------------------------------------
-// `truth` is objective: "tie" for a control, the clean side for a degradation. `fault` names the criterion the damage
-// is aimed at, so the absolute read can be checked for seeing the same thing.
+// `truth` is "tie" for a control and "a" for a defect, where side a is always the approved rendering.
 const CASES = [
-  { id: "ctrl-shipped", kind: "control", truth: "tie", base: "shipped", note: "the shipped screen against itself: pure position probe" },
-  { id: "ctrl-marble", kind: "control", truth: "tie", base: "chamber-marble", note: "the chamber elevation against itself" },
-  { id: "ctrl-console", kind: "control", truth: "tie", base: "docket-console", note: "the clerk's terminal against itself" },
-  { id: "ctrl-wide", kind: "control", truth: "tie", base: "chamber-console", a: { width: 1280 }, b: { width: 2560 },
-    note: "owner finding PT-010: semantic colour roles must hold in the windowed and the wide view" },
-  { id: "deg-squash", kind: "degrade", base: "chamber-marble", op: "squash", fault: "artwork",
-    note: "the painted chamber squeezed 25 % horizontally: geometry damage" },
-  { id: "deg-wash", kind: "degrade", base: "docket-console", op: "wash", fault: "hierarchy",
-    note: "contrast halved and lifted: nothing leads, the way a flat treatment reads" },
-  { id: "deg-grey", kind: "degrade", base: "bench-ledger", op: "grey", fault: "identity",
-    note: "colour removed: the brass and ink roles that make it a court are gone" },
-  { id: "deg-blur", kind: "degrade", base: "chamber-console", op: "blur", fault: "usability",
-    note: "focus lost: the docket and the bench cannot be read" },
+  // controls: the same screen twice, or the same screen at two sizes
+  { id: "ctrl-shipped", family: "identical", kind: "control", base: "shipped", note: "the shipped screen against itself" },
+  { id: "ctrl-marble", family: "identical", kind: "control", base: "chamber-marble", note: "the chamber elevation against itself" },
+  { id: "ctrl-console", family: "identical", kind: "control", base: "docket-console", note: "the clerk's terminal against itself" },
+  { id: "ctrl-hybrid", family: "identical", kind: "control", base: "chamber-console", note: "the hybrid against itself" },
+  { id: "ctrl-ledger", family: "identical", kind: "control", base: "bench-ledger", note: "the paper record against itself" },
+  // A pair of captures at two widths is not the same picture — a wider viewport shows more, at a different scale — so it
+  // cannot have a tie as its truth, and comparing one of them with the approved 1440 rendering favours the side that is
+  // that rendering. Resolution invariance for a comparison instrument means something narrower and testable: the same
+  // capture resampled up through the widest canvas and back down must still read as the same picture.
+  { id: "ctrl-resample-hybrid", family: "resolution", kind: "control", base: "chamber-console", op: "roundTrip", amount: 2560, note: "resampled 1440 → 2560 → 1440: no design change, only pixels" },
+  { id: "ctrl-resample-console", family: "resolution", kind: "control", base: "docket-console", op: "roundTrip", amount: 2560, note: "the console through the widest canvas and back" },
+  { id: "ctrl-resample-marble", family: "resolution", kind: "control", base: "chamber-marble", op: "roundTrip", amount: 1920, note: "the chamber through 1920 and back: a smaller round trip" },
+
+  // defects: one side damaged in one named way
+  { id: "geo-squash", family: "geometry", kind: "defect", base: "chamber-marble", op: "squash", amount: 0.75, note: "the painted chamber squeezed by a quarter" },
+  { id: "geo-squash-subtle", family: "geometry", kind: "defect", base: "docket-console", op: "squash", amount: 0.88, note: "a squeeze of one eighth: subtle by design" },
+  { id: "geo-mirror", family: "geometry", kind: "defect", base: "chamber-console", op: "mirrorBand", note: "the artwork band flipped: the wrong building, correctly drawn" },
+  { id: "colour-grey", family: "colour", kind: "defect", base: "bench-ledger", op: "grey", note: "colour removed from the paper record" },
+  { id: "colour-tint", family: "colour", kind: "defect", base: "chamber-console", op: "tint", note: "a green cast over the brass and the stone" },
+  { id: "focus-blur", family: "focus", kind: "defect", base: "chamber-console", op: "blur", amount: 2.4, note: "focus lost" },
+  { id: "focus-blur-soft", family: "focus", kind: "defect", base: "chamber-marble", op: "blur", amount: 1.1, note: "a soft focus, the kind that survives a thumbnail" },
+  { id: "text-contrast", family: "text", kind: "defect", base: "docket-console", op: "textContrast", amount: 0.45, note: "the docket's ink brought down to the plate" },
+  { id: "text-contrast-ledger", family: "text", kind: "defect", base: "bench-ledger", op: "textContrast", amount: 0.4, note: "the paper's ink faded" },
+  { id: "place-occludes", family: "placement", kind: "defect", base: "docket-console", op: "artInDocket", note: "the painting pasted over the docket" },
+  { id: "place-drops", family: "placement", kind: "defect", base: "bench-ledger", op: "artInDocket", note: "artwork dropped into the working area" },
+  { id: "art-substitute-map", family: "artwork", kind: "defect", base: "chamber-console", op: "substituteBand", source: "courts-state", note: "a painted map where the courtroom was: the wrong painting, well made" },
+  { id: "art-substitute-portrait", family: "artwork", kind: "defect", base: "docket-console", op: "substituteBand", source: "portraits", note: "faces where the courtroom was" },
+  { id: "art-soft-upscale", family: "artwork", kind: "defect", base: "chamber-marble", op: "softBand", note: "the painting drawn far above its own pixels" },
+  { id: "hier-flat", family: "hierarchy", kind: "defect", base: "chamber-console", op: "flatWork", amount: 0.5, note: "the working area flattened: nothing leads" },
+  { id: "hier-desk", family: "hierarchy", kind: "defect", base: "chamber-console", op: "pushDown", amount: 240, note: "the docket pushed below the fold" },
 ];
 
-// --- image building ----------------------------------------------------------------------------------------------
-async function buildImages(browser, record, cases = CASES) {
-  const dir = path.join(OUT, "img");
-  fs.mkdirSync(dir, { recursive: true });
-  const page = await browser.newPage({ viewport: { width: W, height: H } });
-
-  // The model gets a JPEG (small payload); the deterministic measurements want a PNG that features.js can decode, so
-  // each saved image keeps both, with the same pixels and a digest each. Two files, one picture.
-  const save = (name, jpg, png) => {
-    const file = path.join(dir, name + ".jpg");
-    fs.writeFileSync(file, jpg);
-    const rec = { file: path.relative(ROOT, file).split(path.sep).join("/"), bytes: jpg.length, sha256: sha(jpg) };
-    if (png) {
-      const pf = path.join(dir, name + ".png");
-      fs.writeFileSync(pf, png);
-      rec.pngFile = path.relative(ROOT, pf).split(path.sep).join("/");
-      rec.pngSha256 = sha(png);
-    }
-    return rec;
-  };
-
-  // The capture is a full-page PNG. Opening it in the browser and screenshotting it would show an image document
-  // shrunk to the window — the whole page at a third of its size, with black bands beside it — which is exactly the
-  // compression this bench exists to remove. So the first screen is drawn on a canvas from the PNG's own pixels, then
-  // fitted into 1440 × 900 by containment: a 1440 capture arrives 1:1, a wider one is scaled down, never stretched.
-  const src = (variant, width) => {
-    const r = record.runs.find(x => x.variant === variant && x.screen === "courts-federal" && x.scenario === "standard" && x.width === width);
-    if (!r) throw new Error("no capture for " + variant + " at " + width);
-    return { url: "data:image/png;base64," + fs.readFileSync(path.join(ROOT, r.file)).toString("base64"), sw: width, sh: r.height };
-  };
-
-  const draw = (s, op) => page.evaluate(async ({ url, sw, sh, op, W, H }) => {
-    const img = new Image(); img.src = url; await img.decode();
-    const c = document.createElement("canvas"); c.width = W; c.height = H;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
-    const S = Math.min(W / sw, H / sh);
-    const dw = Math.round(sw * S), dh = Math.round(sh * S);
-    const dx = Math.round((W - dw) / 2), dy = Math.round((H - dh) / 2);
-    const sx = Math.min(sw, img.naturalWidth), sy = Math.min(sh, img.naturalHeight);
-    if (op === "squash") {
-      // the same picture, narrower by a quarter: visible geometry damage, as a stretched capture has
-      ctx.translate(W / 2, dy + dh / 2); ctx.scale(0.75, 1); ctx.translate(-W / 2, -(dy + dh / 2));
-      ctx.drawImage(img, 0, 0, sx, sy, dx, dy, dw, dh);
-    } else {
-      if (op) ctx.filter = op === "wash" ? "contrast(0.5) brightness(1.14)"
-        : op === "grey" ? "saturate(0.05)"
-        : op === "blur" ? "blur(2.4px)" : "none";
-      ctx.drawImage(img, 0, 0, sx, sy, dx, dy, dw, dh);
-    }
-    return [c.toDataURL("image/jpeg", 0.88), c.toDataURL("image/png")];
-  }, { ...s, op: op || null, W, H });
-
-  const region = (src, y0) => page.evaluate(async ({ url, y0, W, H }) => {
-    const img = new Image(); img.src = url; await img.decode();
-    const c = document.createElement("canvas"); c.width = W; c.height = H;
-    c.getContext("2d").drawImage(img, 0, y0, W, H, 0, 0, W, H);
-    return [c.toDataURL("image/jpeg", 0.9), c.toDataURL("image/png")];
-  }, { url: "data:image/jpeg;base64," + src.toString("base64"), y0, W, H: REGION_H });
-
-  const from = d => Buffer.from(d.split(",")[1], "base64");
-  const both = async p => { const [j, n] = await p; return [from(j), from(n)]; };
-
-  const suite = [];
-  for (const c of cases) {
-    const base = c.base || "chamber-console";
-    // A control on one capture has the same bytes on both sides, so a named winner cannot be a difference in pixels.
-    const aWidth = (c.a && c.a.width) || 1440;
-    const bWidth = c.kind === "degrade" ? aWidth : (c.b && c.b.width) || 1440;
-    const aSrc = src(base, aWidth);
-    const bSrc = c.kind === "degrade" ? aSrc : src(base, bWidth);
-    const [aJ, aP] = await both(draw(aSrc, null));
-    const [bJ, bP] = c.kind === "degrade" ? await both(draw(aSrc, c.op)) : await both(draw(bSrc, null));
-    const sides = { a: save(c.id + "-a", aJ, aP), b: save(c.id + "-b", bJ, bP) };
-    const regions = {};
-    for (const [name, y0] of [["upper", 0], ["lower", H - REGION_H]]) {
-      const [raJ, raP] = await both(region(aJ, y0));
-      const [rbJ, rbP] = await both(region(bJ, y0));
-      regions[name] = { a: save(c.id + "-a-" + name, raJ, raP), b: save(c.id + "-b-" + name, rbJ, rbP) };
-    }
-    suite.push({ id: c.id, kind: c.kind, truth: c.truth || (c.kind === "degrade" ? "clean" : "tie"), base, op: c.op || null,
-      fault: c.fault || null, note: c.note, widths: [aWidth, bWidth], sides, regions });
-    process.stderr.write("[bench] " + c.id + " " + c.kind + "\n");
-  }
-
-  // The whole pages the generation-one read used, for the before arm only.
-  for (const c of suite) {
-    const r = record.runs.find(x => x.variant === c.base && x.screen === "courts-federal" && x.scenario === "standard" && x.width === 1440);
-    if (!r) throw new Error("no 1440 capture of " + c.base);
-    c.whole = path.join(ROOT, r.file);
-    c.wholeFrom = r.file;
-  }
-  await page.close();
-  return suite;
-}
-
-// --- the models --------------------------------------------------------------------------------------------------
+// --- models ------------------------------------------------------------------------------------------------------
 const b64 = p => fs.readFileSync(p).toString("base64");
 async function ask(model, prompt, files, timeoutMs, numPredict) {
   const t = Date.now();
@@ -223,7 +128,6 @@ async function ask(model, prompt, files, timeoutMs, numPredict) {
     return { ms: Date.now() - t, text: "", error: ctl.signal.aborted ? "timeout " + timeoutMs + "ms" : (e.message || String(e)) };
   } finally { clearTimeout(timer); }
 }
-
 function parsePair(text) {
   let o; try { o = JSON.parse(text); } catch (e) { return { ok: false, error: "not json" }; }
   if (!["A", "B", "tie"].includes(o.winner)) return { ok: false, error: "bad winner" };
@@ -231,112 +135,189 @@ function parsePair(text) {
   if (!Array.isArray(o.why) || !o.why.length) return { ok: false, error: "bad why" };
   return { ok: true, winner: o.winner, confidence: o.confidence, why: o.why.map(w => String(w).trim()).slice(0, 3) };
 }
-const CRITERIA = ["identity", "hierarchy", "immersion", "artwork", "usability"];
-function parseAbs(text) {
-  let o; try { o = JSON.parse(text); } catch (e) { return { ok: false, error: "not json" }; }
-  for (const k of CRITERIA) if (!Number.isInteger(o[k]) || o[k] < 1 || o[k] > 5) return { ok: false, error: "bad " + k };
-  if (!Array.isArray(o.faults) || o.faults.length < 2) return { ok: false, error: "bad faults" };
-  if (typeof o.improve !== "string" || !o.improve.trim()) return { ok: false, error: "bad improve" };
-  return { ok: true, scores: Object.fromEntries(CRITERIA.map(k => [k, o[k]])), faults: o.faults.slice(0, 2).map(String), improve: o.improve.trim() };
-}
 
-// A deterministic PRNG, so a permutation can be replayed from its seed and the run is reproducible.
+// A deterministic PRNG, so a permutation can be replayed from its seed.
 function rng(seed) {
   let s = seed >>> 0 || 1;
   const next = () => (s ^= s << 13, s >>>= 0, s ^= s >> 17, s ^= s << 5, s >>>= 0, s / 4294967296);
   for (let i = 0; i < 16; i++) next();
   return next;
 }
-const permutations = (n, seed) => {
-  const r = rng(seed), out = [];
-  for (let i = 0; i < n; i++) out.push(r() < 0.5 ? ["a", "b"] : ["b", "a"]);
-  return out;
-};
+const permutations = (n, seed) => { const r = rng(seed), out = []; for (let i = 0; i < n; i++) out.push(r() < 0.5 ? ["a", "b"] : ["b", "a"]); return out; };
 
-// --- the deterministic instrument ---------------------------------------------------------------------------------
-// The third instrument does not judge taste: it asks how far an image sits from the clean captures the record already
-// holds, on the measurements features.js takes of any PNG. It is blind to which side is which, and it is allowed to
-// dislike a picture for a reason the bench did not inject.
-function health(buf) {
-  const { features } = require("./features");
-  const f = features(buf), k = f.measured;
-  return { vector: f.vector, meanLum: k.meanLum, stdLum: k.stdLum, satMean: k.satMean, edgeDensity: k.edgeDensity, warmth: k.warmth };
-}
-function reference(record) {
-  const { features } = require("./features");
-  const runs = record.runs.filter(x => x.screen === "courts-federal" && x.scenario === "standard" && x.width === 1440);
-  const keys = ["meanLum", "stdLum", "satMean", "edgeDensity", "warmth"];
-  const rows = runs.map(r => features(fs.readFileSync(path.join(ROOT, r.file))).measured);
-  return Object.fromEntries(keys.map(k => {
-    const xs = rows.map(r => r[k]);
-    const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
-    const sd = Math.sqrt(xs.reduce((a, b) => a + (b - mean) ** 2, 0) / xs.length) || 1e-6;
-    return [k, { mean, sd }];
-  }));
-}
-const KEYS = ["meanLum", "stdLum", "satMean", "edgeDensity", "warmth"];
-const distance = (h, ref) => KEYS.reduce((s, k) => s + ((h[k] - ref[k].mean) / ref[k].sd) ** 2, 0);
+// --- image building ----------------------------------------------------------------------------------------------
+// The capture is a full-page PNG. A browser shows an image document shrunk to fit, so the first screen is drawn on a
+// canvas from the PNG's own pixels and fitted into 1440 × 900 by containment: 1440 arrives 1:1, 2560 is scaled down.
+const VH = { 1280: 800, 1440: 900, 1920: 1080, 2560: 1440 };
 
-// --- metrics -----------------------------------------------------------------------------------------------------
-function kappa(x, y) {
-  const n = x.length;
-  if (!n) return null;
-  const cats = [...new Set([...x, ...y])];
-  const po = x.filter((v, i) => v === y[i]).length / n;
-  let pe = 0;
-  for (const c of cats) pe += (x.filter(v => v === c).length / n) * (y.filter(v => v === c).length / n);
-  return pe === 1 ? null : round((po - pe) / (1 - pe));
-}
-const bulk = calls => ({
-  calls: calls.length,
-  answered: calls.filter(c => c.answer.ok).length,
-  abstained: calls.filter(c => !c.answer.ok).length,
-  meanMs: calls.length ? Math.round(calls.reduce((a, c) => a + c.ms, 0) / calls.length) : null,
-  totalMs: calls.reduce((a, c) => a + c.ms, 0),
-});
-// Position bias: among answered calls that named a winner, how often the second image won. A tie is not a vote.
-function secondSide(calls) {
-  const named = calls.filter(c => c.answer.ok && c.answer.winner !== "tie");
-  const second = named.filter(c => c.answer.winner === "B").length;
-  const first = named.filter(c => c.answer.winner === "A").length;
-  const ties = calls.filter(c => c.answer.ok && c.answer.winner === "tie").length;
-  return { named: named.length, first, second, ties, rate: named.length ? round(second / named.length) : null };
-}
-// Calibration on the calls whose truth is objective: does the stated confidence match being right?
-function calibration(calls) {
-  const rows = [];
-  for (const c of calls) {
-    if (!c.answer.ok || c.answer.winner === "tie" || !c.truthSide) continue;
-    const right = c.winnerSide === c.truthSide;
-    rows.push({ p: right ? c.answer.confidence : 1 - c.answer.confidence, y: right ? 1 : 0 });
-  }
-  if (!rows.length) return { n: 0, ece: null, brier: null };
-  const r = P.reliability(rows);
-  return { n: rows.length, ece: r.ece, brier: r.brier };
-}
+async function buildImages(browser, record, cases) {
+  const dir = path.join(OUT, "img"), refDir = path.join(OUT, "ref");
+  fs.mkdirSync(dir, { recursive: true }); fs.mkdirSync(refDir, { recursive: true });
+  const page = await browser.newPage({ viewport: { width: W, height: H } });
 
-async function beforePhase(suite, models, timeoutMs) {
-  const calls = [];
-  for (const model of models) {
-    for (const c of suite) {
-      // generation one: the whole capture, A first, no region, no repeat
-      const got = await ask(model, BEFORE_PAIR, [c.whole], timeoutMs, 220);
-      const answer = got.error ? { ok: false, error: got.error } : parsePair(got.text);
-      const winnerSide = answer.ok && answer.winner !== "tie" ? (answer.winner === "A" ? "a" : "b") : null;
-      calls.push({ arm: "before", kind: "pair", model, case: c.id, truth: c.kind === "control" ? "tie" : "clean",
-        truthSide: c.kind === "degrade" ? "a" : null, winnerSide, ms: got.ms, answer, raw: answer.ok ? undefined : got.text.slice(0, 300) });
-      process.stderr.write("[before pair · " + model + " · " + c.id + "] " + (answer.ok ? answer.winner + " @" + answer.confidence : "abstained " + answer.error) + "\n");
-    }
-    // the absolute rubric, on the whole capture, for the damage cases only: does the scale separate them?
-    for (const c of suite.filter(x => x.kind === "degrade")) {
-      for (const side of ["a", "b"]) {
-        const got = await ask(model, BEFORE_ABS, [c.whole], timeoutMs, 300);
-        const answer = got.error ? { ok: false, error: got.error } : parseAbs(got.text);
-        calls.push({ arm: "before", kind: "abs", model, case: c.id, side, fault: c.fault, ms: got.ms, answer,
-          raw: answer.ok ? undefined : got.text.slice(0, 300) });
-        process.stderr.write("[before abs · " + model + " · " + c.id + " " + side + "] " + (answer.ok ? CRITERIA.map(k => answer.scores[k]).join("") : "abstained") + "\n");
+  const save = (name, jpg, png) => {
+    const file = path.join(dir, name + ".jpg"), pf = path.join(dir, name + ".png");
+    fs.writeFileSync(file, jpg); fs.writeFileSync(pf, png);
+    return { file: path.relative(ROOT, file).split(path.sep).join("/"), bytes: jpg.length, sha256: sha(jpg),
+      pngFile: path.relative(ROOT, pf).split(path.sep).join("/"), pngSha256: sha(png) };
+  };
+  const srcOf = (variant, width = 1440, screen = "courts-federal") => {
+    const r = record.runs.find(x => x.variant === variant && x.screen === screen && x.scenario === "standard" && x.width === width);
+    if (!r) throw new Error("no capture for " + variant + " " + screen + " at " + width);
+    return { url: "data:image/png;base64," + fs.readFileSync(path.join(ROOT, r.file)).toString("base64"),
+      sw: width, sh: VH[width] || 900, file: r.file };
+  };
+
+  // One canvas routine, all operations: compose the approved first screen, then damage it in one named way.
+  const draw = (a, b, op, amount) => page.evaluate(async ({ a, b, op, amount, W, H }) => {
+    const load = async src => { const i = new Image(); i.src = src.url; await i.decode(); return i; };
+    const img = await load(a), imgB = b ? await load(b) : null;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+    const fit = (i, src) => { const s = Math.min(W / src.sw, H / src.sh); const dw = Math.round(src.sw * s), dh = Math.round(src.sh * s);
+      return { dx: Math.round((W - dw) / 2), dy: Math.round((H - dh) / 2), dw, dh, sx: Math.min(src.sw, i.naturalWidth), sy: Math.min(src.sh, i.naturalHeight) }; };
+    const f = fit(img, a), bandY = Math.round(H * 0.10), bandH = Math.round(H * 0.28);
+    if (!op) { ctx.drawImage(img, 0, 0, f.sx, f.sy, f.dx, f.dy, f.dw, f.dh); }
+    else if (op === "squash") {
+      ctx.translate(W / 2, f.dy + f.dh / 2); ctx.scale(amount, 1); ctx.translate(-W / 2, -(f.dy + f.dh / 2));
+      ctx.drawImage(img, 0, 0, f.sx, f.sy, f.dx, f.dy, f.dw, f.dh);
+    } else if (op === "grey" || op === "blur" || op === "tint" || op === "wash") {
+      ctx.filter = op === "grey" ? "saturate(0.05)" : op === "blur" ? `blur(${amount || 2.4}px)`
+        : op === "tint" ? "sepia(0.35) hue-rotate(60deg) saturate(1.4)" : "contrast(0.5) brightness(1.14)";
+      ctx.drawImage(img, 0, 0, f.sx, f.sy, f.dx, f.dy, f.dw, f.dh);
+      ctx.filter = "none";
+    } else {
+      ctx.drawImage(img, 0, 0, f.sx, f.sy, f.dx, f.dy, f.dw, f.dh);
+      const sy = Math.round(a.sh * 0.10), sh = Math.round(a.sh * 0.28);
+      if (op === "mirrorBand") {
+        ctx.save(); ctx.translate(f.dx + f.dw, f.dy + Math.round(f.dh * 0.10)); ctx.scale(-1, 1);
+        ctx.drawImage(img, 0, sy, f.sx, sh, 0, 0, f.dw, Math.round(f.dh * 0.28)); ctx.restore();
+      } else if (op === "artInDocket") {
+        ctx.drawImage(img, 0, sy, f.sx, sh, f.dx, Math.round(H * 0.56), f.dw, Math.round(H * 0.26));
+      } else if (op === "substituteBand") {
+        const g = fit(imgB, b);
+        ctx.drawImage(imgB, 0, Math.round(b.sh * 0.16), g.sx, Math.round(b.sh * 0.26), f.dx, f.dy + Math.round(f.dh * 0.10), f.dw, Math.round(f.dh * 0.28));
+      } else if (op === "softBand") {
+        const tmp = document.createElement("canvas"); tmp.width = Math.round(f.dw / 2.6); tmp.height = Math.round(f.dh * 0.28 / 2.6);
+        tmp.getContext("2d").drawImage(img, 0, sy, f.sx, sh, 0, 0, tmp.width, tmp.height);
+        ctx.imageSmoothingQuality = "low";
+        ctx.drawImage(tmp, f.dx, f.dy + Math.round(f.dh * 0.10), f.dw, Math.round(f.dh * 0.28));
+      } else if (op === "flatWork") {
+        ctx.save(); ctx.beginPath(); ctx.rect(0, Math.round(H * 0.45), W, Math.round(H * 0.55)); ctx.clip();
+        ctx.filter = `contrast(${amount || 0.5})`; ctx.drawImage(img, 0, 0, f.sx, f.sy, f.dx, f.dy, f.dw, f.dh); ctx.restore(); ctx.filter = "none";
+      } else if (op === "pushDown") {
+        ctx.fillStyle = "#0b1016"; ctx.fillRect(0, Math.round(H * 0.34), W, H);
+        ctx.drawImage(img, 0, Math.round(a.sh * 0.34), f.sx, f.sy - Math.round(a.sh * 0.34), f.dx, Math.round(H * 0.34) + (amount || 240), f.dw, f.dh);
+      } else if (op === "textContrast") {
+        ctx.save(); ctx.beginPath(); ctx.rect(0, Math.round(H * 0.26), W, Math.round(H * 0.30)); ctx.clip();
+        ctx.filter = `contrast(${amount || 0.45})`; ctx.drawImage(img, 0, 0, f.sx, f.sy, f.dx, f.dy, f.dw, f.dh); ctx.restore(); ctx.filter = "none";
+      } else if (op === "roundTrip") {
+        // Up to the given width and back down, twice resampled: the picture no longer has the original pixels, and
+        // nothing about it has been redesigned.
+        const gw = amount || 2560, gh = Math.round(gw * f.dh / f.dw);
+        const big = document.createElement("canvas"); big.width = gw; big.height = gh;
+        const bc = big.getContext("2d"); bc.imageSmoothingQuality = "high";
+        bc.drawImage(img, 0, 0, f.sx, f.sy, 0, 0, gw, gh);
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(big, f.dx, f.dy, f.dw, f.dh);
       }
     }
+    return [c.toDataURL("image/jpeg", 0.9), c.toDataURL("image/png")];
+  }, { a, b, op: op || null, amount: amount || null, W, H });
+
+  const from = d => Buffer.from(d.split(",")[1], "base64");
+  const both = async p => { const [j, n] = await p; return [from(j), from(n)]; };
+  const approved = new Map();
+
+  const suite = [];
+  for (const c of cases) {
+    const base = c.base;
+    const aSrc = srcOf(base, c.aWidth || 1440);
+    const bSrc = c.kind === "defect" ? aSrc
+      : srcOf(base, c.bWidth || c.aWidth || 1440);
+    // an approved first screen for this capture, used as the reference by every measurement
+    if (!approved.has(base)) {
+      const [j, p] = await both(draw(aSrc, null, null));
+      const rec = save("ref-" + base, j, p);
+      const rf = path.join(refDir, base + ".png");
+      fs.writeFileSync(rf, p);
+      approved.set(base, { ...rec, pngFile: path.relative(ROOT, rf).split(path.sep).join("/"), buffer: p });
+    }
+    // A substituted painting comes from another workspace of the same build: the state atlas, or a page of portraits.
+    const sub = c.op === "substituteBand" ? srcOf("shipped", 1440, c.source === "portraits" ? "justice-state" : "courts-state") : null;
+    const [aJ, aP] = await both(draw(aSrc, null, null));
+    // A control differs from side A only in the width it was taken from: drawing the 1440 capture twice would make a
+    // resolution case a copy of itself, and the bench would report an abstention it had not earned.
+    const [bJ, bP] = await both(draw(c.kind === "defect" ? aSrc : bSrc, sub, c.op || null, c.amount));
+    const sides = { a: save(c.id + "-a", aJ, aP), b: save(c.id + "-b", bJ, bP) };
+    const regions = {};
+    for (const [name, y0] of [["upper", 0], ["lower", H - REGION_H]]) {
+      const [raJ, raP] = await both(page.evaluate(async ({ url, y0, W, H }) => {
+        const i = new Image(); i.src = url; await i.decode();
+        const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        cv.getContext("2d").drawImage(i, 0, y0, W, H, 0, 0, W, H);
+        return [cv.toDataURL("image/jpeg", 0.9), cv.toDataURL("image/png")];
+      }, { url: "data:image/jpeg;base64," + aJ.toString("base64"), y0, W, H: REGION_H }));
+      const [rbJ, rbP] = await both(page.evaluate(async ({ url, y0, W, H }) => {
+        const i = new Image(); i.src = url; await i.decode();
+        const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        cv.getContext("2d").drawImage(i, 0, y0, W, H, 0, 0, W, H);
+        return [cv.toDataURL("image/jpeg", 0.9), cv.toDataURL("image/png")];
+      }, { url: "data:image/jpeg;base64," + bJ.toString("base64"), y0, W, H: REGION_H }));
+      regions[name] = { a: save(c.id + "-a-" + name, raJ, raP), b: save(c.id + "-b-" + name, rbJ, rbP) };
+    }
+    const whole = record.runs.find(x => x.variant === base && x.screen === "courts-federal" && x.scenario === "standard" && x.width === 1440);
+    suite.push({ id: c.id, family: c.family, kind: c.kind, truth: c.kind === "control" ? "tie" : "a", base, op: c.op || null,
+      note: c.note, widths: [c.aWidth || 1440, c.kind === "defect" ? (c.aWidth || 1440) : (c.bWidth || c.aWidth || 1440)],
+      sides, regions, whole: path.join(ROOT, whole.file), approved: approved.get(base).pngFile });
+    process.stderr.write("[bench] " + c.id + " (" + c.family + ", " + c.kind + ")\n");
+  }
+  await page.close();
+  return suite;
+}
+
+// --- the measurements --------------------------------------------------------------------------------------------
+function measurements(suite) {
+  for (const c of suite) {
+    const ref = fs.readFileSync(path.join(ROOT, c.approved));
+    const side = s => fs.readFileSync(path.join(ROOT, c.sides[s].pngFile));
+    const pa = PERCEPT.compare(side("a"), ref), pb = PERCEPT.compare(side("b"), ref);
+    const ra = REGIONS.analyse(side("a")), rb = REGIONS.analyse(side("b"));
+    const sa = SEMANTIC.fidelity(side("a"), ref), sb = SEMANTIC.fidelity(side("b"), ref);
+
+    // If the two sides are the same picture, there is no better and worse side to find. Every instrument abstains on
+    // such a pair, which is what stops a comparison "with the approved capture" from deciding in favour of the side that
+    // is that capture: a resample round trip changes 0.3 % of the pixels and must not read as damage.
+    const pair = PERCEPT.compare(side("a"), side("b"));
+    const samePair = pair.nearDuplicate;
+    // perceptual: only a clear difference in likeness to the approved capture counts, and only if the far side is far.
+    const likeness = [round(pa.ssim), round(pb.ssim)];
+    const dp = pa.ssim - pb.ssim;
+    const perceptual = !samePair && Math.abs(dp) > 0.06 && Math.min(pa.ssim, pb.ssim) < 0.93 ? (dp > 0 ? "a" : "b") : null;
+    const regions = samePair ? null : REGIONS.compare(ra, rb).winner;
+    // semantic: decides only when exactly one side is not the approved painting.
+    const semantic = !samePair && sa.sameSubject !== sb.sameSubject ? (sa.sameSubject ? "a" : "b") : null;
+    c.measured = {
+      samePair: { nearDuplicate: samePair, ssim: pair.ssim, dhash: pair.dhash },
+      perceptual: { verdict: perceptual, ssim: likeness, delta: round(dp), nearDuplicate: [pa.nearDuplicate, pb.nearDuplicate] },
+      regions: { verdict: regions, score: [ra.score, rb.score], delta: round(ra.score - rb.score),
+        median: [ra.text.contrastMedian, rb.text.contrastMedian], photo: [ra.workingArea.photoShare, rb.workingArea.photoShare],
+        flags: [ra.flags.map(f => f.code), rb.flags.map(f => f.code)] },
+      semantic: { verdict: semantic, same: [sa.sameSubject, sb.sameSubject], ssim: [sa.ssim, sb.ssim], dhash: [sa.dhash, sb.dhash] },
+    };
+  }
+}
+
+// --- model arms --------------------------------------------------------------------------------------------------
+async function beforePhase(suite, models, timeoutMs) {
+  const calls = [];
+  for (const model of models) for (const c of suite) {
+    const got = await ask(model, BEFORE_PAIR, [c.whole], timeoutMs, 200);
+    const answer = got.error ? { ok: false, error: got.error } : parsePair(got.text);
+    const winnerSide = answer.ok && answer.winner !== "tie" ? (answer.winner === "A" ? "a" : "b") : null;
+    calls.push({ arm: "before", model, case: c.id, winnerSide, ms: got.ms, answer, raw: answer.ok ? undefined : got.text.slice(0, 240) });
+    process.stderr.write("[before · " + model + " · " + c.id + "] " + (answer.ok ? answer.winner + " @" + answer.confidence : "abstained") + "\n");
   }
   return calls;
 }
@@ -346,225 +327,198 @@ async function afterPhase(suite, models, perms, timeoutMs) {
   for (const [mi, model] of models.entries()) {
     let i = 0;
     for (const c of suite) {
-      // The permutation is drawn per case and model, so the order is not a property of the pair, and the seed is
-      // recorded so anyone can replay it.
       const orders = permutations(perms, 1000 + (i++) + mi * 500);
-      for (const region of ["upper", "lower"]) {
-        for (const [k, order] of orders.entries()) {
-          const files = order.map(s => path.join(ROOT, c.regions[region][s].file));
-          const got = await ask(model, AFTER_PAIR(REGION_NOTE[region]), files, timeoutMs, 200);
-          const answer = got.error ? { ok: false, error: got.error } : parsePair(got.text);
-          const winnerSide = answer.ok && answer.winner !== "tie" ? order[answer.winner === "A" ? 0 : 1] : null;
-          calls.push({ arm: "after", kind: "pair", model, case: c.id, region, perm: k, order,
-            truth: c.kind === "control" ? "tie" : "clean", truthSide: c.kind === "degrade" ? "a" : null,
-            winnerSide, ms: got.ms, answer, raw: answer.ok ? undefined : got.text.slice(0, 300) });
-          process.stderr.write("[after pair · " + model + " · " + c.id + " · " + region + " · " + order.join("") + "] "
-            + (answer.ok ? (winnerSide || "tie") + " @" + answer.confidence : "abstained " + answer.error) + "\n");
-        }
+      for (const region of ["upper", "lower"]) for (const [k, order] of orders.entries()) {
+        const files = order.map(s => path.join(ROOT, c.regions[region][s].file));
+        const got = await ask(model, AFTER_PAIR(REGION_NOTE[region]), files, timeoutMs, 180);
+        const answer = got.error ? { ok: false, error: got.error } : parsePair(got.text);
+        const winnerSide = answer.ok && answer.winner !== "tie" ? order[answer.winner === "A" ? 0 : 1] : null;
+        calls.push({ arm: "after", model, case: c.id, region, perm: k, order, winnerSide, ms: got.ms, answer, raw: answer.ok ? undefined : got.text.slice(0, 240) });
+        process.stderr.write("[after · " + model.split(":")[1] + " · " + c.id + " · " + region + " · " + order.join("") + "] " + (answer.ok ? (winnerSide || "tie") : "abstained") + "\n");
       }
-    }
-    // the absolute rubric on the crop's lower region: the same damage, at a size the model can read. It is asked of
-    // every degraded side once per model, not once per case loop: one call per picture is the whole point of it.
-    for (const c of suite.filter(x => x.kind === "degrade")) for (const side of ["a", "b"]) {
-      const got = await ask(model, BEFORE_ABS, [path.join(ROOT, c.regions.lower[side].file)], timeoutMs, 300);
-      const answer = got.error ? { ok: false, error: got.error } : parseAbs(got.text);
-      calls.push({ arm: "after", kind: "abs", model, case: c.id, side, region: "lower", fault: c.fault, ms: got.ms, answer,
-        raw: answer.ok ? undefined : got.text.slice(0, 300) });
-      process.stderr.write("[after abs · " + model + " · " + c.id + " " + side + "] " + (answer.ok ? CRITERIA.map(k => answer.scores[k]).join("") : "abstained") + "\n");
     }
   }
   return calls;
 }
 
-// --- aggregation --------------------------------------------------------------------------------------------------
-// A pair has a verdict per region only when a majority of the permutations name the same side; the case has a verdict
-// only when both regions do and they agree; the run has one only when both models do. Everything else is reported.
+// --- scoring -----------------------------------------------------------------------------------------------------
 const mean = xs => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
-function decide(calls, models, suite) {
-  const out = [];
-  for (const c of suite) {
-    const perModel = {};
-    for (const model of models) {
-      const regions = {};
-      for (const region of ["upper", "lower"]) {
-        const mine = calls.filter(x => x.model === model && x.case === c.id && x.region === region);
-        const votes = mine.map(x => (x.answer.ok && x.winnerSide ? x.winnerSide : null));
-        const tally = { a: votes.filter(v => v === "a").length, b: votes.filter(v => v === "b").length };
-        const verdict = votes.length && Math.max(tally.a, tally.b) * 2 > votes.length ? (tally.a > tally.b ? "a" : "b") : null;
-        regions[region] = { votes, tally, verdict,
-          confidence: round(mean(mine.filter(x => x.winnerSide === verdict && verdict).map(x => x.answer.confidence))) };
-      }
-      perModel[model] = { regions,
-        verdict: regions.upper.verdict && regions.upper.verdict === regions.lower.verdict ? regions.upper.verdict : null,
-        reason: !regions.upper.verdict || !regions.lower.verdict ? "a region did not reach a majority" : "the two regions disagree" };
-    }
-    const verdicts = models.map(m => perModel[m].verdict);
-    const agreed = verdicts.every(v => v && v === verdicts[0]) ? verdicts[0] : null;
-    out.push({ case: c.id, kind: c.kind, truth: c.truth, perModel, verdict: agreed,
-      reason: agreed ? null : (verdicts.some(v => !v) ? "a model did not decide" : "the models disagree"),
-      confidence: round(mean(Object.values(perModel).flatMap(m => [m.regions.upper.confidence, m.regions.lower.confidence]).filter(x => x != null))) });
-  }
-  return out;
+function kappa(x, y) {
+  const n = x.length; if (!n) return null;
+  const cats = [...new Set([...x, ...y])];
+  const po = x.filter((v, i) => v === y[i]).length / n;
+  let pe = 0; for (const c of cats) pe += (x.filter(v => v === c).length / n) * (y.filter(v => v === c).length / n);
+  return pe === 1 ? null : round((po - pe) / (1 - pe));
 }
-
-function scoreOutcome(decisions) {
-  const controls = decisions.filter(d => d.kind === "control"), degrades = decisions.filter(d => d.kind === "degrade");
-  const right = degrades.filter(d => d.verdict === "a").length, wrong = degrades.filter(d => d.verdict === "b").length;
+/** Score one instrument: its decisions against the truth, split into controls and defects. */
+function score(decisions) {
+  const d = decisions.filter(x => x.verdict), ctl = decisions.filter(x => x.kind === "control"), def = decisions.filter(x => x.kind === "defect");
+  const right = d.filter(x => x.verdict === x.truth), wrong = d.filter(x => x.verdict !== x.truth);
   return {
-    controls: { n: controls.length, abstained: controls.filter(d => !d.verdict).length, falseWinner: controls.filter(d => d.verdict).length },
-    degrade: { n: degrades.length, correct: right, wrong, abstained: degrades.filter(d => !d.verdict).length,
-      accuracyOnDecided: right + wrong ? round(right / (right + wrong)) : null },
+    cases: decisions.length, decided: d.length, abstained: decisions.length - d.length,
+    abstainRate: round((decisions.length - d.length) / decisions.length),
+    correct: right.length, wrong: wrong.length,
+    accuracy: d.length ? round(right.length / d.length) : null,
+    falsePositives: ctl.filter(x => x.verdict).length, controlCount: ctl.length,
+    fpRate: ctl.length ? round(ctl.filter(x => x.verdict).length / ctl.length) : null,
+    misses: def.filter(x => !x.verdict).length, defectCount: def.length,
+    wrongCases: wrong.map(x => x.case), missedCases: def.filter(x => !x.verdict).map(x => x.case),
   };
+}
+function calibration(calls) {
+  const rows = calls.filter(c => c.answer.ok && c.winnerSide).map(c => ({ p: c.answer.confidence, y: c.correct ? 1 : 0 }));
+  if (!rows.length) return { n: 0, ece: null, brier: null };
+  const r = P.reliability(rows);
+  return { n: rows.length, ece: r.ece, brier: r.brier };
+}
+function positions(calls) {
+  const named = calls.filter(c => c.answer.ok && c.answer.winner !== "tie");
+  const second = named.filter(c => c.answer.winner === "B").length;
+  return { named: named.length, first: named.length - second, second, ties: calls.filter(c => c.answer.ok && c.answer.winner === "tie").length,
+    rate: named.length ? round(second / named.length) : null };
 }
 
 async function main() {
   const models = (arg("models") || "qwen3-vl:4b-instruct,qwen3-vl:8b-instruct").split(",").filter(Boolean);
-  const phase = arg("phase") || "all";
-  const perms = Number(arg("permutations") || 3);
+  const phase = arg("phase") || "all", perms = Number(arg("permutations") || 3);
   const timeoutMs = Number(arg("timeout") || 420000);
   const only = arg("cases") ? arg("cases").split(",") : null;
+  const resummarize = Boolean(arg("resummarize"));
 
   const record = JSON.parse(fs.readFileSync(RECORD, "utf8"));
   if (record.target.dirty) throw new Error("the record was taken on a dirty tree; a bench of it would not be reproducible");
   fs.mkdirSync(OUT, { recursive: true });
 
-  // `--resummarize=1` rebuilds the report from the calls already on disk. It asks no model and builds no image, so a
-  // change to a metric or a threshold can be applied to the same evidence instead of spending the machine again.
-  const resummarize = Boolean(arg("resummarize"));
   const cases = only ? CASES.filter(c => only.includes(c.id)) : CASES;
-  if (!cases.length) throw new Error("no case matches --cases=" + only.join(","));
-  let suite;
+  if (!cases.length) throw new Error("no case matches --cases");
+  let suite, calls = [];
   if (resummarize) {
     const prev = JSON.parse(fs.readFileSync(path.join(OUT, "calls.json"), "utf8"));
     if (prev.record.sha256 !== sha(fs.readFileSync(RECORD))) throw new Error("the saved calls are about another record");
-    suite = prev.cases;
+    suite = prev.cases; calls.push(...prev.calls);
     only && (suite = suite.filter(c => only.includes(c.id)));
   } else {
     const { chromium } = require("playwright");
     const browser = await chromium.launch();
     try { suite = await buildImages(browser, record, cases); } finally { await browser.close(); }
   }
+  measurements(suite);
 
-  // The deterministic instrument, computed once per side: no model, no call, same answer every time.
-  const ref = reference(record);
-  for (const c of suite) {
-    c.health = {
-      a: distance(health(fs.readFileSync(path.join(ROOT, c.regions.lower.a.pngFile))), ref),
-      b: distance(health(fs.readFileSync(path.join(ROOT, c.regions.lower.b.pngFile))), ref),
-    };
-    c.health.verdict = Math.abs(c.health.a - c.health.b) < 0.35 ? null : (c.health.a < c.health.b ? "a" : "b");
-  }
-
-  const calls = [];
-  const save = () => fs.writeFileSync(path.join(OUT, "calls.json"), JSON.stringify({ schema: "republic.courts.bench.calls/1",
+  const save = () => fs.writeFileSync(path.join(OUT, "calls.json"), JSON.stringify({ schema: "republic.courts.bench.calls/2",
     at: new Date().toISOString(), record: { revision: record.target.revision, sha256: sha(fs.readFileSync(RECORD)) }, cases: suite, calls }, null, 1) + "\n");
-  if (resummarize) {
-    const prev = JSON.parse(fs.readFileSync(path.join(OUT, "calls.json"), "utf8"));
-    calls.push(...prev.calls);
-    if (!models.every(m => calls.some(c => c.model === m))) throw new Error("the saved calls do not hold every model asked for");
-  } else {
+  if (!resummarize) {
     if (phase !== "after") calls.push(...await beforePhase(suite, models, timeoutMs));
     save();
     if (phase !== "before") calls.push(...await afterPhase(suite, models, perms, timeoutMs));
     save();
   }
 
-  // ---- before: one call per pair, one order, whole page. A case is decided only if both models name the same side.
-  const beforePair = calls.filter(c => c.arm === "before" && c.kind === "pair");
-  const beforeDecisions = suite.map(c => {
-    const per = models.map(m => { const k = beforePair.find(x => x.model === m && x.case === c.id); return k && k.answer.ok && k.winnerSide ? k.winnerSide : null; });
-    const agreed = per.every(v => v && v === per[0]) ? per[0] : null;
-    return { case: c.id, kind: c.kind, truth: c.truth, verdict: agreed, perModel: per };
-  });
-  const afterPair = calls.filter(c => c.arm === "after" && c.kind === "pair");
-  const afterDecisions = decide(afterPair, models, suite);
-
-  const absSummary = arm => {
-    const out = { perModel: {}, sensitivity: null };
-    for (const model of models) {
-      const rows = calls.filter(c => c.arm === arm && c.kind === "abs" && c.model === model && c.answer.ok);
-      const totals = rows.map(r => CRITERIA.reduce((a, k) => a + r.answer.scores[k], 0));
-      const sensitive = [];
-      for (const c of suite.filter(x => x.kind === "degrade")) {
-        const a = rows.find(r => r.case === c.id && r.side === "a"), b = rows.find(r => r.case === c.id && r.side === "b");
-        if (a && b) sensitive.push({ case: c.id, fault: c.fault, clean: a.answer.scores[c.fault], damaged: b.answer.scores[c.fault], gap: a.answer.scores[c.fault] - b.answer.scores[c.fault] });
-      }
-      out.perModel[model] = {
-        answered: rows.length, of: calls.filter(c => c.arm === arm && c.kind === "abs" && c.model === model).length,
-        distinctTotals: [...new Set(totals)].length, totalRange: totals.length ? [Math.min(...totals), Math.max(...totals)] : null,
-        sensitivity: sensitive,
-      };
+  // ---- the models, per case
+  const after = calls.filter(c => c.arm === "after");
+  const modelVerdict = (model, cid) => {
+    const regions = {};
+    for (const region of ["upper", "lower"]) {
+      const mine = after.filter(c => c.model === model && c.case === cid && c.region === region);
+      const votes = mine.map(x => x.winnerSide);
+      const a = votes.filter(v => v === "a").length, b = votes.filter(v => v === "b").length;
+      regions[region] = votes.length && Math.max(a, b) * 2 > votes.length ? (a > b ? "a" : "b") : null;
     }
-    const all = Object.values(out.perModel).flatMap(p => p.sensitivity);
-    out.sensitivity = { cases: all.length, seen: all.filter(s => s.gap >= 1).length, meanGap: all.length ? round(mean(all.map(s => s.gap))) : null };
-    return out;
+    return regions.upper && regions.upper === regions.lower ? regions.upper : null;
+  };
+  const before = calls.filter(c => c.arm === "before");
+  const beforeVerdict = (model, cid) => { const c = before.find(x => x.model === model && x.case === cid); return c && c.answer.ok ? c.winnerSide : null; };
+
+  const perModel = {};
+  for (const model of models) {
+    perModel[model] = {
+      after: score(suite.map(c => ({ case: c.id, kind: c.kind, truth: c.truth, verdict: modelVerdict(model, c.id) }))),
+      before: score(suite.map(c => ({ case: c.id, kind: c.kind, truth: c.truth, verdict: beforeVerdict(model, c.id) }))),
+      positions: positions(after.filter(c => c.model === model)),
+      positionsBefore: positions(before.filter(c => c.model === model)),
+    };
+  }
+  const measured = {
+    perceptual: score(suite.map(c => ({ case: c.id, kind: c.kind, truth: c.truth, verdict: c.measured.perceptual.verdict }))),
+    regions: score(suite.map(c => ({ case: c.id, kind: c.kind, truth: c.truth, verdict: c.measured.regions.verdict }))),
+    semantic: score(suite.map(c => ({ case: c.id, kind: c.kind, truth: c.truth, verdict: c.measured.semantic.verdict }))),
   };
 
-  // Inter-instrument agreement on the cases with an objective truth. Each instrument returns a side or null.
-  const truthCases = suite.map(c => ({
-    case: c.id, kind: c.kind, truth: c.truth,
-    before: (beforeDecisions.find(d => d.case === c.id) || {}).verdict || null,
-    after: (afterDecisions.find(d => d.case === c.id) || {}).verdict || null,
-    deterministic: c.health.verdict,
-  }));
-  const pairAgreement = (keyX, keyY) => {
-    const rows = truthCases.filter(c => c[keyX] && c[keyY]);
-    return { n: rows.length, kappa: kappa(rows.map(c => c[keyX]), rows.map(c => c[keyY])),
-      agree: rows.filter(c => c[keyX] === c[keyY]).length };
-  };
-  const modelsDisagree = suite.map(c => {
-    const ids = models.map(m => { const d = afterDecisions.find(x => x.case === c.id); return d ? d.perModel[m].verdict : null; });
-    return { case: c.id, votes: Object.fromEntries(models.map((m, i) => [m, ids[i]])), agree: ids.every(v => v && v === ids[0]) };
+  // ---- decision rules
+  const ruleR1 = suite.map(c => {
+    const v = models.map(m => modelVerdict(m, c.id));
+    return { case: c.id, kind: c.kind, truth: c.truth, verdict: v.every(x => x && x === v[0]) ? v[0] : null };
+  });
+  const ruleR2 = suite.map(c => {
+    const v = [c.measured.perceptual.verdict, c.measured.regions.verdict, c.measured.semantic.verdict];
+    const decided = v.filter(Boolean);
+    const a = decided.filter(x => x === "a").length, b = decided.filter(x => x === "b").length;
+    return { case: c.id, kind: c.kind, truth: c.truth, verdict: decided.length && Math.max(a, b) * 2 > decided.length ? (a > b ? "a" : "b") : null, votes: decided };
+  });
+  const ruleR3 = ruleR2.map(c => {
+    const veto = models.map(m => modelVerdict(m, c.id)).filter(Boolean);
+    const against = c.verdict && veto.length && veto.every(v => v !== c.verdict);
+    return { ...c, verdict: against ? null : c.verdict, vetoed: Boolean(against) };
   });
 
-  const metric = {
-    before: {
-      ...bulk(beforePair), secondSide: secondSide(beforePair), calibration: calibration(beforePair),
-      outcomes: scoreOutcome(beforeDecisions), absolute: absSummary("before"),
-      note: "whole capture, one order, one call per pair",
-    },
-    after: {
-      ...bulk(afterPair), secondSide: secondSide(afterPair), calibration: calibration(afterPair),
-      outcomes: scoreOutcome(afterDecisions), absolute: absSummary("after"),
-      note: "first-screen crop, upper and lower region, three seeded permutations, region and model agreement required",
-    },
-  };
-  metric.after.perModelPosition = models.map(m => ({ model: m, ...secondSide(afterPair.filter(c => c.model === m)) }));
-  metric.agreement = {
-    beforeAfter: pairAgreement("before", "after"),
-    deterministic: pairAgreement("after", "deterministic"),
-    perCase: truthCases,
-    modelsDisagree,
-  };
+  // the old arm's confidence is scored the same way, so the calibration change is measured and not asserted
+  const confBefore = {};
+  for (const model of models) {
+    const mine = before.filter(c => c.model === model);
+    for (const c of mine) { const t = suite.find(x => x.id === c.case); c.correct = c.winnerSide ? c.winnerSide === t.truth : null; }
+    confBefore[model] = calibration(mine);
+  }
+  const conf = { values: [], perModel: {} };
+  for (const model of models) {
+    const mine = after.filter(c => c.model === model);
+    for (const c of mine) { const t = suite.find(x => x.id === c.case); c.correct = c.winnerSide ? c.winnerSide === t.truth : null; }
+    conf.perModel[model] = calibration(mine);
+    conf.values.push(...mine.filter(c => c.winnerSide).map(c => ({ p: c.answer.confidence, y: c.correct ? 1 : 0 })));
+  }
 
-  // The owner's own comparisons are the benchmark that matters most. With none recorded, the bench says so and uses
-  // the owner findings it does hold as coverage, never as pairs.
-  const ev = JSON.parse(fs.readFileSync(path.join(__dirname, "evidence.json"), "utf8"));
-  const ownerPairs = (ev.pairs || []).filter(p => p.source === "owner");
-  const ownerFindings = (ev.feedback || []).filter(f => (f.screens || []).some(s => s === "Courts" || s === "Justice"));
+  const cost = {
+    before: { calls: before.length, meanMs: before.length ? Math.round(mean(before.map(c => c.ms))) : null },
+    after: { calls: after.length, meanMs: after.length ? Math.round(mean(after.map(c => c.ms))) : null },
+    // the measurements are free: no calls, and their cost is the decode and the arithmetic
+    measuredMs: 0,
+  };
+  const t0 = Date.now(); for (const c of suite) { REGIONS.analyse(fs.readFileSync(path.join(ROOT, c.sides.a.pngFile))); } cost.measuredMs = Date.now() - t0;
+
+  // Every instrument is compared with every other, and that agreement is reported as a diagnostic, never as truth.
+  const pairsAgree = (x, y) => {
+    const rows = suite.filter(c => x(c) && y(c));
+    return { n: rows.length, agree: rows.filter(c => x(c) === y(c)).length, kappa: kappa(rows.map(x), rows.map(y)) };
+  };
 
   const report = {
-    schema: "republic.courts.bench/1", at: new Date().toISOString(),
+    schema: "republic.courts.bench/2", at: new Date().toISOString(),
     record: { file: "QA/screenshots/courts-visual/courts-visual.json", revision: record.target.revision, sha256: sha(fs.readFileSync(RECORD)) },
-    suite: { name: "courts-reliability-v1", permutations: perms, canvas: [W, H], cases: suite.map(c => ({ id: c.id, kind: c.kind, truth: c.truth, base: c.base, op: c.op, fault: c.fault, note: c.note, widths: c.widths, sides: c.sides, health: c.health })) },
-    models, images: "first screen at 1440 x 900, JPEG; upper and lower region at 1440 x 480",
-    instruments: { before: { pair: BEFORE_PAIR, absolute: BEFORE_ABS }, after: { pair: AFTER_PAIR("…"), regions: REGION_NOTE } },
-    metrics: metric,
-    decisions: { before: beforeDecisions, after: afterDecisions },
-    owner: {
-      comparisons: ownerPairs.length, available: ownerPairs.length > 0,
-      note: ownerPairs.length ? "owner comparisons are scored as cases the bench did not design" : "no owner comparisons are recorded yet: evidence.json holds findings but no pairs, so no owner-based accuracy is claimed. The findings are used as coverage, not as truth.",
-      findings: ownerFindings.map(f => ({ id: f.id, screens: f.screens, category: f.category, observation: f.observation,
-        covered: f.id === "PT-010" ? "ctrl-wide: the same screen at 1024 and 2560 must look the same" : f.id === "PT-011" ? "deg-wash: a flat treatment is the injected damage" : null })),
+    suite: { name: "courts-reliability-v2", permutations: perms, canvas: [W, H], families: [...new Set(CASES.map(c => c.family))],
+      cases: suite.map(c => ({ id: c.id, family: c.family, kind: c.kind, truth: c.truth, base: c.base, op: c.op, note: c.note, widths: c.widths, sides: c.sides, measured: c.measured })) },
+    models, instruments: {
+      perceptual: "SSIM + difference hash + colour histogram against the approved capture; abstains unless one side is clearly farther",
+      regions: "text contrast, photograph share of the working area, flatness; one score, compared only between two captures of the same screen",
+      semantic: "artwork band fidelity to the approved painting; abstains unless exactly one side is not the approved subject",
+      models: "first-screen crop, upper and lower region, three seeded permutations, confidence kept",
     },
-    note: "A bench, not a preference. Truth comes from the construction of each case (identical images, or one side damaged in one named way), so accuracy is measurable without borrowing anyone's taste. No direction is selected here.",
+    scores: { models: perModel, measured },
+    rules: { R1_models_agree: score(ruleR1), R2_measured: score(ruleR2), R3_measured_vetoed: score(ruleR3) },
+    agreement: {
+      perceptual_vs_regions: pairsAgree(c => c.measured.perceptual.verdict, c => c.measured.regions.verdict),
+      measured_vs_models: pairsAgree(c => ruleR2.find(r => r.case === c.id).verdict, c => ruleR1.find(r => r.case === c.id).verdict),
+      note: "Agreement is a diagnostic. Two instruments can be wrong together, and the bench counts that as a false positive, not as a confirmation.",
+    },
+    calibration: { all: conf.perModel, before: confBefore, note: "confidence is only meaningful where the call named a side" },
+    cost,
+    decisions: { R1: ruleR1, R2: ruleR2, R3: ruleR3 },
+    note: "A bench, not a preference. Truth comes from how each case is built. No direction is selected, and no model agreement is treated as truth.",
   };
   fs.writeFileSync(path.join(OUT, "bench.json"), JSON.stringify(report, null, 1) + "\n");
-  console.log(JSON.stringify({ file: "QA/screenshots/courts-visual/bench/bench.json", cases: suite.length,
-    before: { calls: metric.before.calls, secondSide: metric.before.secondSide, calibration: metric.before.calibration, outcomes: metric.before.outcomes, absolute: metric.before.absolute.sensitivity },
-    after: { calls: metric.after.calls, secondSide: metric.after.secondSide, calibration: metric.after.calibration, outcomes: metric.after.outcomes, absolute: metric.after.absolute.sensitivity },
-    agreement: metric.agreement.deterministic, perCase: truthCases }, null, 1));
+  console.log(JSON.stringify({ cases: suite.length, families: report.suite.families.length, calls: after.length + before.length,
+    rules: Object.fromEntries(Object.entries(report.rules).map(([k, v]) => [k, { decided: v.decided, correct: v.correct, wrong: v.wrong, fp: v.falsePositives + "/" + v.controlCount, abstain: v.abstainRate }])),
+    measured: Object.fromEntries(Object.entries(measured).map(([k, v]) => [k, { decided: v.decided, correct: v.correct, wrong: v.wrong, fp: v.falsePositives + "/" + v.controlCount }])),
+    models: Object.fromEntries(models.map(m => [m, { after: perModel[m].after.decided + " decided, " + perModel[m].after.correct + " right, " + perModel[m].after.wrong + " wrong, fp " + perModel[m].after.falsePositives }]))
+  }, null, 1));
 }
 
-module.exports = { CASES, kappa, permutations, decide, secondSide, calibration, health, distance };
+module.exports = { CASES, score, kappa, permutations, measurements };
 if (require.main === module) main().catch(e => { console.error(e.stack || e.message); process.exitCode = 1; });

@@ -1,6 +1,6 @@
 {
  "schema": "republic.courts.gallery/1",
- "at": "2026-12-13T18:16:43.228Z",
+ "at": "2026-12-13T19:25:55.921Z",
  "record": "QA/screenshots/courts-visual/courts-visual.json",
  "revision": "7d4138c285158606b9619183a6f0d2ea0fc1713c",
  "studio": {
@@ -16,7 +16,7 @@
  },
  "studioSha": "aa8a9aa126f9d79f80050963c3f49d476099f87f0544ff35e644afc80566e21c",
  "compare": "QA/screenshots/courts-visual/gallery/compare.html",
- "compareSha": "43999900135edece4b5b6cff3eb8ce60a8f83743cd5e7abf66b37bc3f9e16e58",
+ "compareSha": "7f8f0d89bced1663264fd1462fb5398b66cf69da350f88c809a9472907cac0f5",
  "directions": [
   {
    "variant": "shipped",
@@ -252,101 +252,379 @@
   ]
  },
  "bench": {
-  "schema": "republic.courts.bench/1",
-  "suite": "courts-reliability-v1",
-  "cases": 8,
+  "schema": "republic.courts.bench/2",
+  "suite": "courts-reliability-v2",
+  "cases": 24,
+  "families": [
+   "identical",
+   "resolution",
+   "geometry",
+   "colour",
+   "focus",
+   "text",
+   "placement",
+   "artwork",
+   "hierarchy"
+  ],
   "permutations": 3,
+  "models": [
+   "qwen3-vl:4b-instruct",
+   "qwen3-vl:8b-instruct"
+  ],
   "page": "QA/screenshots/courts-visual/gallery/bench.html",
-  "pageSha": "fb8d1646a136706899753b1c7e6e2f9ab18d6bef17f1c0558d44fa697c11d0c9",
-  "before": {
-   "calls": 16,
-   "answered": 16,
-   "secondSide": {
-    "named": 8,
-    "first": 8,
-    "second": 0,
-    "ties": 8,
-    "rate": 0
+  "pageSha": "3b5b5d70622daa22d0744900dfea6116e9e079f7e81786f727f2b0d318677dff",
+  "rules": {
+   "R1_models_agree": {
+    "cases": 24,
+    "decided": 2,
+    "abstained": 22,
+    "abstainRate": 0.9167,
+    "correct": 1,
+    "wrong": 1,
+    "accuracy": 0.5,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 14,
+    "defectCount": 16,
+    "wrongCases": [
+     "colour-tint"
+    ],
+    "missedCases": [
+     "geo-squash",
+     "geo-squash-subtle",
+     "geo-mirror",
+     "colour-grey",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-substitute-map",
+     "art-substitute-portrait",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk"
+    ]
    },
-   "outcomes": {
-    "controls": {
-     "n": 4,
-     "abstained": 4,
-     "falseWinner": 0
+   "R2_measured": {
+    "cases": 24,
+    "decided": 11,
+    "abstained": 13,
+    "abstainRate": 0.5417,
+    "correct": 11,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 5,
+    "defectCount": 16,
+    "wrongCases": [],
+    "missedCases": [
+     "colour-grey",
+     "colour-tint",
+     "focus-blur-soft",
+     "place-occludes",
+     "art-soft-upscale"
+    ]
+   },
+   "R3_measured_vetoed": {
+    "cases": 24,
+    "decided": 11,
+    "abstained": 13,
+    "abstainRate": 0.5417,
+    "correct": 11,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 5,
+    "defectCount": 16,
+    "wrongCases": [],
+    "missedCases": [
+     "colour-grey",
+     "colour-tint",
+     "focus-blur-soft",
+     "place-occludes",
+     "art-soft-upscale"
+    ]
+   }
+  },
+  "measured": {
+   "perceptual": {
+    "cases": 24,
+    "decided": 12,
+    "abstained": 12,
+    "abstainRate": 0.5,
+    "correct": 12,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 4,
+    "defectCount": 16,
+    "wrongCases": [],
+    "missedCases": [
+     "colour-grey",
+     "colour-tint",
+     "focus-blur-soft",
+     "art-soft-upscale"
+    ]
+   },
+   "regions": {
+    "cases": 24,
+    "decided": 8,
+    "abstained": 16,
+    "abstainRate": 0.6667,
+    "correct": 7,
+    "wrong": 1,
+    "accuracy": 0.875,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 8,
+    "defectCount": 16,
+    "wrongCases": [
+     "place-occludes"
+    ],
+    "missedCases": [
+     "geo-mirror",
+     "colour-grey",
+     "colour-tint",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "art-substitute-portrait",
+     "art-soft-upscale"
+    ]
+   },
+   "semantic": {
+    "cases": 24,
+    "decided": 4,
+    "abstained": 20,
+    "abstainRate": 0.8333,
+    "correct": 4,
+    "wrong": 0,
+    "accuracy": 1,
+    "falsePositives": 0,
+    "controlCount": 8,
+    "fpRate": 0,
+    "misses": 12,
+    "defectCount": 16,
+    "wrongCases": [],
+    "missedCases": [
+     "geo-squash-subtle",
+     "colour-grey",
+     "colour-tint",
+     "focus-blur",
+     "focus-blur-soft",
+     "text-contrast",
+     "text-contrast-ledger",
+     "place-occludes",
+     "place-drops",
+     "art-soft-upscale",
+     "hier-flat",
+     "hier-desk"
+    ]
+   }
+  },
+  "modelScores": {
+   "qwen3-vl:4b-instruct": {
+    "after": {
+     "cases": 24,
+     "decided": 14,
+     "abstained": 10,
+     "abstainRate": 0.4167,
+     "correct": 5,
+     "wrong": 9,
+     "accuracy": 0.3571,
+     "falsePositives": 6,
+     "controlCount": 8,
+     "fpRate": 0.75,
+     "misses": 8,
+     "defectCount": 16,
+     "wrongCases": [
+      "ctrl-shipped",
+      "ctrl-marble",
+      "ctrl-hybrid",
+      "ctrl-ledger",
+      "ctrl-resample-hybrid",
+      "ctrl-resample-marble",
+      "colour-tint",
+      "focus-blur-soft",
+      "art-substitute-map"
+     ],
+     "missedCases": [
+      "geo-squash-subtle",
+      "geo-mirror",
+      "colour-grey",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "hier-desk"
+     ]
     },
-    "degrade": {
-     "n": 4,
+    "before": {
+     "cases": 24,
+     "decided": 24,
+     "abstained": 0,
+     "abstainRate": 0,
+     "correct": 16,
+     "wrong": 8,
+     "accuracy": 0.6667,
+     "falsePositives": 8,
+     "controlCount": 8,
+     "fpRate": 1,
+     "misses": 0,
+     "defectCount": 16,
+     "wrongCases": [
+      "ctrl-shipped",
+      "ctrl-marble",
+      "ctrl-console",
+      "ctrl-hybrid",
+      "ctrl-ledger",
+      "ctrl-resample-hybrid",
+      "ctrl-resample-console",
+      "ctrl-resample-marble"
+     ],
+     "missedCases": []
+    },
+    "positions": {
+     "named": 138,
+     "first": 99,
+     "second": 39,
+     "ties": 6,
+     "rate": 0.2826
+    },
+    "positionsBefore": {
+     "named": 24,
+     "first": 24,
+     "second": 0,
+     "ties": 0,
+     "rate": 0
+    }
+   },
+   "qwen3-vl:8b-instruct": {
+    "after": {
+     "cases": 24,
+     "decided": 3,
+     "abstained": 21,
+     "abstainRate": 0.875,
+     "correct": 2,
+     "wrong": 1,
+     "accuracy": 0.6667,
+     "falsePositives": 0,
+     "controlCount": 8,
+     "fpRate": 0,
+     "misses": 13,
+     "defectCount": 16,
+     "wrongCases": [
+      "colour-tint"
+     ],
+     "missedCases": [
+      "geo-squash",
+      "geo-squash-subtle",
+      "geo-mirror",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "art-substitute-map",
+      "art-substitute-portrait",
+      "art-soft-upscale",
+      "hier-flat",
+      "hier-desk"
+     ]
+    },
+    "before": {
+     "cases": 24,
+     "decided": 0,
+     "abstained": 24,
+     "abstainRate": 1,
      "correct": 0,
      "wrong": 0,
-     "abstained": 4,
-     "accuracyOnDecided": null
+     "accuracy": null,
+     "falsePositives": 0,
+     "controlCount": 8,
+     "fpRate": 0,
+     "misses": 16,
+     "defectCount": 16,
+     "wrongCases": [],
+     "missedCases": [
+      "geo-squash",
+      "geo-squash-subtle",
+      "geo-mirror",
+      "colour-grey",
+      "colour-tint",
+      "focus-blur",
+      "focus-blur-soft",
+      "text-contrast",
+      "text-contrast-ledger",
+      "place-occludes",
+      "place-drops",
+      "art-substitute-map",
+      "art-substitute-portrait",
+      "art-soft-upscale",
+      "hier-flat",
+      "hier-desk"
+     ]
+    },
+    "positions": {
+     "named": 53,
+     "first": 16,
+     "second": 37,
+     "ties": 91,
+     "rate": 0.6981
+    },
+    "positionsBefore": {
+     "named": 0,
+     "first": 0,
+     "second": 0,
+     "ties": 24,
+     "rate": null
     }
-   },
-   "calibration": {
-    "n": 4,
-    "ece": 0.0875,
-    "brier": 0.0081
    }
   },
-  "after": {
-   "calls": 96,
-   "answered": 96,
-   "secondSide": {
-    "named": 69,
-    "first": 29,
-    "second": 40,
-    "ties": 27,
-    "rate": 0.5797
+  "calibration": {
+   "qwen3-vl:4b-instruct": {
+    "n": 138,
+    "ece": 0.5514,
+    "brier": 0.5438
    },
-   "outcomes": {
-    "controls": {
-     "n": 4,
-     "abstained": 3,
-     "falseWinner": 1
-    },
-    "degrade": {
-     "n": 4,
-     "correct": 2,
-     "wrong": 0,
-     "abstained": 2,
-     "accuracyOnDecided": 1
-    }
-   },
-   "calibration": {
-    "n": 42,
-    "ece": 0.0669,
-    "brier": 0.0052
+   "qwen3-vl:8b-instruct": {
+    "n": 53,
+    "ece": 0.2483,
+    "brier": 0.2808
    }
+  },
+  "cost": {
+   "before": {
+    "calls": 48,
+    "meanMs": 4118
+   },
+   "after": {
+    "calls": 288,
+    "meanMs": 2440
+   },
+   "measuredMs": 4901
   },
   "agreement": {
-   "n": 3,
-   "kappa": 0,
-   "agree": 2
-  },
-  "owner": {
-   "comparisons": 0,
-   "available": false,
-   "note": "no owner comparisons are recorded yet: evidence.json holds findings but no pairs, so no owner-based accuracy is claimed. The findings are used as coverage, not as truth.",
-   "findings": [
-    {
-     "id": "PT-010",
-     "screens": [
-      "Courts"
-     ],
-     "category": "style-drift",
-     "observation": "Unexplained desktop color changes",
-     "covered": "ctrl-wide: the same screen at 1024 and 2560 must look the same"
-    },
-    {
-     "id": "PT-011",
-     "screens": [
-      "Justice"
-     ],
-     "category": "hierarchy",
-     "observation": "Flat, undifferentiated presentation",
-     "covered": "deg-wash: a flat treatment is the injected damage"
-    }
-   ]
+   "perceptual_vs_regions": {
+    "n": 8,
+    "agree": 7,
+    "kappa": 0
+   },
+   "measured_vs_models": {
+    "n": 1,
+    "agree": 1,
+    "kappa": null
+   },
+   "note": "Agreement is a diagnostic. Two instruments can be wrong together, and the bench counts that as a false positive, not as a confirmation."
   }
  },
  "pairwise": {

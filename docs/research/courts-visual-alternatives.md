@@ -140,98 +140,172 @@ useful for what the numbers cannot see — a screen that measures clean and stil
 sits on the page as a sticker rather than as the room — and it is not a ranking. The numbers above and the owner's own
 eye remain the instruments; this is a third opinion, and it is published with its disagreements intact.
 
-## The reliability bench
+## Beyond the vision model: three instruments that do not call one
 
-The two reads above are what the instruments said. The section below is what the instruments are worth, measured,
-because "the second image won 12 of 12" is a claim about an instrument and a claim about an instrument needs cases with
-a known answer.
+The reads above are what two general vision models said. A model is an expensive instrument with no stated reliability: it
+answers every question, in a prompt-shaped way, with a confidence nobody has checked. This section is about what can be
+added locally, for nothing, that is not a model — and what each added instrument is worth on cases with a known answer.
 
-`courts-bench.js` builds eight such cases out of the record the gallery already publishes, and runs two instruments over
-them:
+### What was tried and could not be used
 
-- **Before** — the generation-one read, unchanged: the whole capture, one order (A then B), one call per pair, and the
-  absolute 1–5 rubric on the whole capture.
-- **After** — the same two models on a 1440 × 900 first-screen crop, split into an upper region (masthead and painted
-  chamber) and a lower region (docket, counts, bench), each pair asked in three permutations drawn from a seed, with
-  the model's own confidence kept, and three instruments kept apart: the 4B model, the 8B model, and the repository's
-  fixed pixel measurements, which never see a model at all.
+1. **DINOv3** (`facebook/dinov3-vits16-pretrain-lvd1689m`, 86 MB, and the larger checkpoints). The weights are gated: an
+   unauthenticated request for `model.safetensors` returns **401**, so no local copy exists without accepting Meta's
+   licence with a Hugging Face account token. Even with a token, this machine has Python 3.15, for which `torch` and
+   `onnxruntime` publish no wheel — `pip install onnxruntime` answers `No matching distribution found`. Both facts were
+   checked before any download was attempted; nothing was installed and no request was sent with a credential.
+2. **The local multimodal embedder.** `embeddinggemma-2:440m-q8_0-text-vision` is already installed, and it accepts an
+   image, but it is image-blind in practice: embedding four different screens — a courtroom, the state docket, a
+   squash court and a flat grey field — returns vectors with **cosine 1.0000 for every pair**, and an image-only call
+   returns no vector at all. It embeds the caption, not the picture. It cannot rank subjects and is not used.
 
-A case is decided in the new read only when a majority of permutations in both regions name the same side, and only when
-both models do; anything else is recorded as undecided with its reason. The old read decided a case when a single call
-from each model named the same side.
+The instruments below are therefore deterministic and written here in Node: no download, no account, no runtime beyond
+the one the repository already uses.
 
-**The cases get their truth from how they were built, never from taste.**
+### The three instruments
 
-| kind | cases | truth |
+- **Perceptual similarity** (`perceptual.js`). SSIM on a 320 × 200 grey grid, a 64-bit difference hash on 9 × 8, and a
+  32-bin luminance histogram, all computed after both images are resampled to the same grid. It answers "is this the
+  same picture", so it is used two ways: to catch a pair of identical screens (a near duplicate is a tie by
+  construction), and to say which of two sides is farther from the approved capture. Near duplicate = SSIM ≥ 0.93,
+  dHash ≤ 8, histogram ≤ 0.06, calibrated on the record's own captures.
+- **Region-aware defect detection** (`regions.js`). Text is found without OCR: a block must show an ink/plate share, an
+  edge density and a row-projection variance (`proj ≥ 0.5`) before it counts, which is what separates letterforms from
+  paper texture. On each such block the WCAG contrast ratio is measured, and the working area adds the share that is
+  photograph rather than interface (saturation, edge density, range), the luminance spread, and the typical ink/plate
+  step between neighbouring pixels. These fold into one **score**, used only as a paired comparison between two
+  captures of the same screen: a margin under 0.35 is an abstention, never a margin of victory.
+  *Calibration:* run over twenty clean first screens of the record, the block test with `proj ≥ 0.5` produced **0
+  false text flags**; the earlier absolute threshold flagged paper texture as glyphs, which is why the projection
+  variance was added and why the legibility number is never compared across materials.
+- **Semantic relevance** (`semantic.js`). A band of the first screen (10 %–38 % of the height) is compared with the same
+  band of the approved capture, and the question asked is narrow on purpose: **is the approved painting still there**.
+  It detects substitution, mirroring, an absent painting and a painting that has been covered, and it says nothing about
+  whether a painting is good. The band is encoded to PNG by a 40-line writer in the module, so a crop can be published
+  and re-measured without a native image library.
+
+None of the three treats agreement with a model as confirmation. Each is scored against the case's own truth, and the
+bench reports where two of them are wrong together.
+
+### The bench: 24 cases, 8 families
+
+The v1 bench had eight cases and could not separate a detector from a coin: four controls and four damages give a
+false-positive rate in steps of 25 %. This one has eight controls and sixteen defects across identical screens,
+resolution, geometry, colour, focus, text, placement, artwork and hierarchy.
+
+| family | cases | what makes the truth |
 | --- | --- | --- |
-| control | shipped, chamber-marble, docket-console, and chamber-console at 1280 against 2560 | a tie — the two sides are the same picture, or the same screen at two widths |
-| degradation | marble squeezed 25 % horizontally, console with contrast halved and lifted, ledger desaturated, hybrid blurred | the undamaged side |
+| identical | 5 | the same capture on both sides; any named winner is a false positive |
+| resolution | 3 | the same capture resampled up through 1920 or 2560 and back; a tie, because no design change was made |
+| geometry | 3 | a 25 % and a 12 % horizontal squeeze, and the artwork band mirrored |
+| colour | 2 | the record's paper desaturated; a green cast over brass and stone |
+| focus | 2 | blur at 2.4 px, and at 1.1 px — the soft focus that survives a thumbnail |
+| text | 2 | the docket's ink and the paper's ink brought down toward the plate |
+| placement | 2 | the painting pasted over the docket; artwork dropped into the working area |
+| artwork | 3 | the painting replaced by a state map and by portraits; the painting drawn at 2.6 × its pixels |
+| hierarchy | 2 | the working area flattened; the docket pushed 240 px below the fold |
 
-The width control is owner finding PT-010 ("keep semantic colour roles stable in windowed and wide views") turned into a
-case: at two widths the same screen should not have a better and a worse side. The other three damages deliberately
-repeat faults the eye found in this lane — geometry, a flat treatment, lost colour, lost focus.
+The damages are drawn on a canvas from the record's own pixels, so a case is reproducible from its operation and its
+amount, and each side's JPEG and PNG are kept with their digests. The mission's misleading artwork is the artwork family:
+a well-made painting of the wrong subject, which a perceptual instrument must not accept.
 
-| measure | before | after |
+The resolution family is narrower than it first looks, and the reason is a defect this bench found in itself. A capture at
+2560 is **not the same picture** as a capture at 1440: the wider viewport shows more content, at a different scale. Any
+instrument that compares both sides with the approved 1440 rendering therefore scores the side that *is* that rendering
+at exactly 1.0 and the other side lower — a decision produced by the comparison, not by the screen. That is what the
+first version of this bench reported as "the width control was decided wrongly", and it was a fault in the case, not a
+finding about the design. The controls therefore test what a comparison instrument can actually be asked: the same
+capture resampled up through the widest canvas and back must still read as the same picture. Whether a direction keeps
+its colour roles across widths remains a real question, but it is answered by the record's own defect scan at each width,
+not by comparing two different pictures.
+
+**Before and after are two rules, not two designs.**
+
+- **R1 — models agree.** The v1 rule: both models name the same side, each after a majority of permutations in both
+  regions. This is the "independent model agreement" the mission asks about, and it is measured, not trusted.
+- **R2 — a majority of the measurements.** The three deterministic instruments vote; a strict majority of those that
+  decided carries. No model is consulted, so no model agreement can be mistaken for truth.
+- **R3 — R2 with a model veto.** A measurement verdict stands unless every model that named a side named the other one.
+
+### Results
+
+336 model calls, and no model call at all for the measurements. Every number below is in `bench/bench.json`, which is
+built from `bench/calls.json` — 288 calls from the new read and 48 from the old one, each keeping its permutation — and
+`bench.html` shows every case with both of its images.
+
+| measure | R1 — models agree (the v1 rule) | R2 — a majority of the measurements |
 | --- | --- | --- |
-| presentation | whole capture, A then B, one call | crop, upper and lower region, three seeded permutations |
-| calls / answered | 32 / 32 | 144 / 144 |
-| the first image won | 8 of 8 named | 38 of 72 named |
-| the second image won | 0 of 8 named | 34 of 72 named |
-| identical pairs, a winner named per call | 4 of 8 — all of them "A" | 27 of 48 — 13 "A", 14 "B" |
-| control pairs decided | 0 of 4 | 1 of 4 — the width control, wrongly |
-| damage cases decided | 0 of 4 | 2 of 4, both correct, none wrong, 2 undecided |
-| confidence, ECE / Brier (n) | 0.088 / 0.0081 (n = 4) | 0.067 / 0.0052 (n = 42) |
-| the 1–5 scale separated clean from damaged | 0 of 5 pairs | 1 of 5 pairs |
-| distinct totals the 8B used | 1 (always 23) | 2 (15 and 25) |
-| the 8B answered the 1–5 rubric at all | 2 of 8 | 4 of 8 |
-| agreement with the fixed measurements | nothing was decided | 3 cases decided by both, 2 agreed, κ 0 |
-| mean call time | 5.4 s | 2.4 s |
+| cases | 24 — 8 controls, 16 defects, 9 families | 24 |
+| decided | 2 | 11 |
+| right / wrong | 1 / 1 | **11 / 0** |
+| named a winner on a control (false positive) | 0 of 8 | 0 of 8 |
+| abstention | 92 % | 54 % |
+| defect families it decided | colour only | geometry, focus, text, placement, artwork, hierarchy |
+| mean call time | 4.1 s | 2.4 s a model call, 0 for a measurement |
+| model calls for the suite | 288 | 288 — R2 needs none of them |
 
-What changed, and what did not:
+The three instruments, each scored alone against the same truth:
 
-1. **The slot effect is gone at call level; the willingness to name a winner is not.** Every named answer in the old
-   read was the first image, 8 of 8 — |2p − 1| = 1.00. The new read names the first 29 times and the second 40 (0.16),
-   and on identical pictures it splits 13 against 14, so what is left is not a slot. It still names a winner on 27 of
-   48 identical pairs: the models will pick a side when there is nothing to pick.
-2. **It decides cases the old read could not decide at all.** The old instrument decided none of the eight: the 4B named
-   "A" on every pair and the 8B answered tie on every pair, so the two never met. The new one decides the two damages it
-   can see — desaturation and blur — correctly, with no wrong call, and leaves the other two undecided instead of
-   guessing.
-3. **It also decided a control wrongly, and that is the honest headline.** The width control — the same screen at 1280
-   and 2560 — came back "b" from both models and from the fixed measurements. This is the one place the new instrument
-   does worse than the old, whose zero was accidental: it abstained because two models never met, not because it knew. An
-   instrument that abstains is not safe; it is untested. Either the wider view genuinely reads better, which makes the
-   control's truth arguable, or the semantic roles drift with width — which is exactly what owner finding PT-010
-   forbids. The bench records the call and the next step must settle the cause.
-4. **Confidence became a measurement.** The old read expressed a probability on 4 calls; the new read on 42, and the
-   probabilities were better calibrated (ECE 0.088 → 0.067, Brier 0.0081 → 0.0052). A confidence checked against known
-   answers is worth keeping; one that was never tested is decoration.
-5. **The five-point scale still barely separates anything.** The 8B used one total for all eight whole pages (23) and
-   answered 2 of 8 rubric calls; on the lower region it used two totals (15 and 25) and answered 4 of 8. A gap of at
-   least one point between clean and damaged went from 0 of 5 pairs to 1 of 5. The 4B uses three totals. This is not an
-   instrument to rank directions with at any size, and the note does not average it into one.
-6. **Agreement is reported, not assumed.** The fixed measurements and the new read agreed on 2 of the 3 cases both
-   decided, κ 0. One of those agreements is the false verdict on the width control, where a model and a pixel count
-   were wrong together. Agreement between instruments does not make a claim true; it makes it harder to ignore.
-7. **Cost.** 144 calls against 32 for the same eight cases, 2.4 s a call against 5.4 s: about six minutes of model time
-   against three, for the second region, the extra permutations and the confidence. That is the price of the two
-   decisions and the calibration, and it is worth paying once per instrument change, not once per screen.
+| instrument | decided | right | wrong | false positives on controls | what it missed |
+| --- | --- | --- | --- | --- | --- |
+| perceptual | 12 | 12 | 0 | 0 of 8 | desaturation, tint, 1.1 px blur, 2.6 × upscale |
+| regions | 8 | 7 | 1 | 0 of 8 | mirror, colour, both text cases, soft upscale, portrait swap |
+| semantic | 4 | 4 | 0 | 0 of 8 | everything that is not a substitution or a squeeze |
 
-**Owner preferences.** `evidence.json` holds fifteen owner findings and **no owner comparisons**. A finding is a
-constraint, not a preference: it says what a screen must do, not which of two screens is better, and inventing the
-second from the first would fabricate owner approval. So the bench claims no owner-based accuracy. The two findings
-that name these screens are carried into the case set instead — PT-011 (Justice's flat hierarchy) as the contrast
-damage, PT-010 (colour roles across widths) as the width control. The width control is the case every instrument
-decided, and decided against its truth, which is a question for the owner and not for a model: either the wide view is
-better or its colour roles moved. When the owner's verdicts arrive, the bench scores them as cases it did not design, and the
-`owner.comparisons` count in `bench.json` is where that shows.
+What the numbers say:
 
-The full report is `QA/screenshots/courts-visual/bench/bench.json`, with every call, permutation, confidence and
-abstention in `bench/calls.json`; `gallery/bench.html` shows each case with both images and what each instrument
-answered. `--resummarize=1` rebuilds the report from the calls on disk without asking a model again.
+1. **The measured majority decides and is never wrong on this suite.** Eleven decisions, eleven right, none of them on a
+   control. It also does not decide the cases it cannot see: desaturation, tint, a soft blur, the 2.6 × upscale and the
+   painting pasted over the docket all come back undecided rather than guessed.
+2. **Abstention is where the work is.** The five misses name the next changes, in order: a chroma term for `regions`, so
+   desaturation and tint are visible; a sharper near-duplicate threshold, or a blur-specific measure, for the soft
+   blur and the soft upscale; and a layout-structure term for pasted artwork. None of these is a threshold to lower:
+   each is a measurement the instrument does not currently make.
+3. **One instrument is wrong, and the bench says which.** `place-occludes` — the painting pasted over the docket — is
+   read by `regions` as **better**, because pasted art adds contrast and edge energy to the working area. That is a
+   confirmed blind spot of a single instrument, not of the rule: perceptual named the approved side, so the vote was
+   one to one, R2 abstained, and the case is listed in `wrongCases`.
+4. **Model agreement is not evidence, and now there is a number for it.** R1 decided 2 of 24 and one of those two is
+   wrong: on `colour-tint` both models named the tinted side. Its 92 % abstention is not caution — the 4B names a side
+   on almost everything and the 8B answers tie on almost everything. The 4B named a winner on **all eight controls** in
+   the old arm (8 of 8) and on 6 of 8 in the new one; the 8B named none in the old arm and none on a control in the new
+   one. Two models agreeing is a statement about two models.
+5. **Slot bias survived the permutation.** The 4B named the first image 24 times out of 24 in the old arm (rate 0.00) and
+   names the second 28 % of 138 calls in the new one; the 8B goes from no named answer to 70 % second. The permutation
+   removes the constant, not the sensitivity, which is a second reason not to read a model verdict as a measurement.
+6. **Confidence did not get better; it got more visible.** The 4B's ECE rises from 0.233 on 24 calls to 0.551 on 138 —
+   it states 0.9 and is right 5 times in 14 — and the 8B moves from no confidence at all to 0.248 on 53. On this task a
+   model's stated confidence is not a probability. The deterministic instruments make no confidence claim, which is
+   their advantage.
+7. **The measurements cost almost nothing.** All three measured 24 cases, both sides, in 4.9 s — about 200 ms a case,
+   no model loaded, no prompt. The same suite through two models is 288 calls at 2.4 s, about eleven minutes of wall
+   clock. Where a measurement can answer it is roughly twelve times cheaper and can be re-run after every change.
 
-No direction is selected here, and the four directions are untouched. The bench measures the instruments, not the taste
-of the person who will choose.
+**A rule the bench needed, found by its own controls.** The three resample controls showed `regions` calling a 0.3 %
+pixel change a difference — 0.35 of score on a pair whose SSIM is 0.997. A comparison instrument that always compares
+one side *with* the approved capture will prefer the side that is that capture, so any pair that is already the same
+picture must get no verdict at all. All three instruments now abstain when the two sides are near duplicates. That is
+what brought the false-positive rate on eight controls to zero, and it is a property of the instrument, not of the four
+directions.
+
+**Evaluation defects this bench confirmed and corrected.** Each of these was a fault in the instrument, found by the
+cases, and fixed in the same pass:
+
+- The v1 bench accepted a model's winner on a resolution control as a verdict about the design. A control now has a tie
+  by construction, and any name is counted as a false positive.
+- A resolution control was drawn twice from the same 1440 capture — the 2560 side was never rendered — so those three
+  cases were copies of themselves and their abstentions were not earned. A guard in `tests/courts-visual.test.js` caught
+  it, because it compares the two sides' digests.
+- A pair of captures at two widths was carried as a control, and no reference-based instrument can call such a pair a
+  tie. The family now tests resampling instead, which is the question an instrument can answer.
+- The glyph test flagged paper texture as text on the ledger direction. The block test now requires a row-projection
+  variance as well as ink and plate shares; on twenty clean first screens it produces **0 flags**.
+- The legibility median was computed only over blocks that had already passed the glyph test, so a screen that lost
+  contrast also lost the blocks that would have shown it — a survivor bias. The score now adds the typical ink/plate step
+  of the working area, which is not filtered, and the defect becomes visible instead of hiding.
+- A screen with no glyph-like block returned a contrast of 0 and was scored as unreadable. A null is now neutral.
+
+No CSS defect was confirmed by this suite, so **no direction was changed**: the four overlays are the same files, and the
+only edits in this pass are in the instruments, the bench, the gallery and this note.
 
 ## Defects found and corrected during the work
 
@@ -307,8 +381,13 @@ node tools/qa/art-director/courts-visual.js --only=courts-federal --widths=1440 
 # the local vision read (needs Ollama and the two models)
 node tools/qa/art-director/courts-critique.js
 
-# the reliability bench: 8 cases, two instruments, 160 calls, ~12 minutes on this machine
+# the reliability bench: 24 cases, 8 families, 4 instruments, 336 model calls, ~9 minutes on this machine
 node tools/qa/art-director/courts-bench.js
+
+# the three deterministic instruments on their own, after a change
+node tools/qa/art-director/regions.js --dir=/path/to/first-screens
+node tools/qa/art-director/semantic.js some-screen.png --ref=approved-screen.png
+node tools/qa/art-director/perceptual.js one.png two.png
 
 # rebuild the report from the calls already on disk, without asking a model
 node tools/qa/art-director/courts-bench.js --resummarize=1
@@ -333,7 +412,11 @@ On this Windows machine Playwright resolves through `NODE_PATH=C:/Users/dquan/Pr
 - The stress fixtures stress layout, not the model. The thirteen-seat bench is filled with people who also sit on the
   state bench: it is a page that must lay out thirteen cards, not a claim that the game has a thirteen-seat court.
 - The vision read is two general models on one frame per call. It sees a static page and cannot test a control, and the
-  bench shows what it still misses: identical pictures get a named winner on 21 of 24 calls from the small model, and
-  proportion and flatness damage go undecided. The agreement rule keeps a wrong verdict out; it does not make the
-  models see better.
+  bench shows what it still misses: identical pictures still get a named winner from both models, and proportion and
+  flatness damage go undecided. The agreement rule keeps a wrong verdict out; it does not make the models see better.
+- The three deterministic instruments see what they were written to see, and no more. Perceptual and semantic compare
+  against an approved capture, so they cannot judge a design they have no approved capture of, and a change to every
+  direction at once would look like damage to all of them. Regions reads legibility, photo share and flatness; it
+  misses artwork pasted over the docket, which is why the other two exist. None of them reads meaning, and none of them
+  can say whether a screen is good.
 - Times are absent on purpose: this lane measures structure, not speed.

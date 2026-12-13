@@ -227,28 +227,30 @@ test("an overlay can only reach the two workspaces it names", () => {
 });
 
 // ---- the reliability bench --------------------------------------------------------------------------------------
-// The bench says the change of instrument improved four measurable things. These guards keep it a bench: every case
-// carries a truth that came from how it was built, every call kept the permutation it was shown in, and the published
-// numbers are the ones the calls add up to. A score in a report is not evidence; the calls are.
-test("every bench case has a truth that comes from how it was built, not from taste", () => {
-  const file = path.join(ROOT, "QA/screenshots/courts-visual/bench/bench.json");
-  assert.ok(fs.existsSync(file), "the bench is missing: run courts-bench.js");
-  const b = read(file);
-  assert.equal(b.schema, "republic.courts.bench/1");
+// Version 2 benches four instruments on twenty-four cases. These guards keep it a bench: every truth comes from how a
+// case was built, every call keeps the order it was shown in, the published numbers are the calls added up, and no
+// agreement between instruments is ever promoted to evidence.
+const BENCH = path.join(ROOT, "QA/screenshots/courts-visual/bench");
+const bench = () => {
+  assert.ok(fs.existsSync(path.join(BENCH, "bench.json")), "the bench is missing: run courts-bench.js");
+  return read(path.join(BENCH, "bench.json"));
+};
+test("every bench case carries a truth that comes from how it was built", () => {
+  const b = bench();
+  assert.equal(b.schema, "republic.courts.bench/2");
   assert.equal(b.record.sha256, sha(fs.readFileSync(RECORD)), "the bench is about another record");
-  assert.ok(b.suite.cases.length >= 6, "a bench of " + b.suite.cases.length + " cases cannot measure a rate");
-  const kinds = new Set(b.suite.cases.map(c => c.kind));
-  assert.ok(kinds.has("control") && kinds.has("degrade"), "a bench needs a position control and a damaged side");
+  assert.ok(b.suite.cases.length >= 20, "a bench of " + b.suite.cases.length + " cases cannot measure a rate");
+  assert.ok(b.suite.families.length >= 6, "the cases fall into " + b.suite.families.length + " families");
   for (const c of b.suite.cases) {
     if (c.kind === "control") {
       assert.equal(c.truth, "tie", c.id + " is a control, so its truth is a tie");
-      // the same capture twice must be the same bytes twice: otherwise it is not a position probe
-      if (c.widths[0] === c.widths[1]) assert.equal(c.sides.a.sha256, c.sides.b.sha256, c.id + " calls two pictures the same picture");
-      else assert.notEqual(c.sides.a.sha256, c.sides.b.sha256, c.id + " compares a width with itself");
+      // an identical control is the same bytes twice; a resample control is the same design and different pixels
+      if (c.op === "roundTrip") assert.notEqual(c.sides.a.sha256, c.sides.b.sha256, c.id + " resamples nothing");
+      else assert.equal(c.sides.a.sha256, c.sides.b.sha256, c.id + " calls two different pictures the same picture");
     } else {
-      assert.equal(c.kind, "degrade");
-      assert.equal(c.truth, "clean");
-      assert.ok(["squash", "wash", "grey", "blur"].includes(c.op), c.id + " has no named damage");
+      assert.equal(c.kind, "defect");
+      assert.equal(c.truth, "a", c.id + " is a defect, so the approved side is the answer");
+      assert.ok(c.op, c.id + " has no named damage");
       assert.notEqual(c.sides.a.sha256, c.sides.b.sha256, c.id + " damages nothing");
     }
     for (const side of [c.sides.a, c.sides.b]) {
@@ -256,68 +258,91 @@ test("every bench case has a truth that comes from how it was built, not from ta
       assert.equal(sha(fs.readFileSync(path.join(ROOT, side.file))), side.sha256, side.file + " changed since it was made");
       assert.equal(sha(fs.readFileSync(path.join(ROOT, side.pngFile))), side.pngSha256, side.pngFile + " changed since it was made");
     }
+    assert.ok(c.measured, c.id + " was never measured");
   }
+  // the families the mission names are all present, by name
+  const need = ["identical", "resolution", "geometry", "colour", "focus", "text", "placement", "artwork", "hierarchy"];
+  for (const f of need) assert.ok(b.suite.families.includes(f), "no case in the " + f + " family");
 });
 
-test("the improved read asks a randomised order, both regions, and every call is kept", () => {
-  const b = read(path.join(ROOT, "QA/screenshots/courts-visual/bench/bench.json"));
-  const after = b.metrics.after;
-  assert.ok(after.calls > 0, "the improved instrument was never run");
-  // a permutation is a property of the call, drawn from a seed; the two orders must both occur, or it is not random
+test("every call keeps the order it was shown in, and the improved read shows both", () => {
+  const b = bench();
+  const calls = read(path.join(BENCH, "calls.json")).calls;
+  const after = calls.filter(c => c.arm === "after"), before = calls.filter(c => c.arm === "before");
+  assert.equal(before.length, b.suite.cases.length * b.models.length, "the old read was asked once per case and model");
+  assert.equal(after.length, b.suite.cases.length * b.models.length * 2 * b.suite.permutations, "the new read was not asked in full");
   const orders = new Set();
-  for (const c of b.suite.cases) for (const model of b.models) for (const region of ["upper", "lower"]) {
-    const mine = b.decisions.after.find(d => d.case === c.id).perModel[model].regions[region];
-    assert.equal(mine.votes.length, b.suite.permutations, c.id + " · " + region + " was not asked " + b.suite.permutations + " times");
-  }
-  const calls = JSON.parse(fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/bench/calls.json"), "utf8")).calls;
-  for (const call of calls.filter(c => c.arm === "after" && c.kind === "pair")) {
+  for (const call of after) {
     assert.equal(call.order.length, 2);
     assert.notEqual(call.order[0], call.order[1], "a pair showed one side twice");
     orders.add(call.order.join(""));
     assert.ok(["upper", "lower"].includes(call.region), "a call has no region");
+    assert.ok(call.perm >= 0 && call.perm < b.suite.permutations, "a call has no permutation index");
     if (call.answer.ok) assert.ok(["a", "b", null].includes(call.winnerSide));
     else assert.ok(call.raw && call.raw.length, "an abstention keeps what the model said");
   }
-  assert.deepEqual([...orders].sort(), ["ab", "ba"], "the improved read did not show both orders");
-  // the before arm is the generation-one instrument: one call per pair, whole capture, no region
-  for (const call of calls.filter(c => c.arm === "before" && c.kind === "pair")) {
-    assert.equal(call.region, undefined);
-    assert.equal(call.perm, undefined);
-  }
-  assert.equal(calls.filter(c => c.arm === "before" && c.kind === "pair").length, b.suite.cases.length * b.models.length);
-  // a case is decided only when both models agree, and each model only when its two regions agree
-  for (const d of b.decisions.after) {
-    const per = b.models.map(m => d.perModel[m].verdict);
-    if (d.verdict) { assert.ok(per.every(v => v === d.verdict), d.case + " decides against a model"); }
-    else assert.ok(!per.every(v => v && v === per[0]), d.case + " withheld a verdict the models gave");
-  }
+  assert.deepEqual([...orders].sort(), ["ab", "ba"], "the new read did not show both orders");
+  for (const call of before) { assert.equal(call.region, undefined); assert.equal(call.perm, undefined); }
 });
 
-test("the bench's own numbers add up, and it claims nothing about the owner it does not have", () => {
-  const b = read(path.join(ROOT, "QA/screenshots/courts-visual/bench/bench.json"));
-  const calls = JSON.parse(fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/bench/calls.json"), "utf8")).calls;
-  for (const arm of ["before", "after"]) {
-    const m = b.metrics[arm], pair = calls.filter(c => c.arm === arm && c.kind === "pair");
-    assert.equal(m.calls, pair.length, arm + " counts calls it did not make");
-    assert.equal(m.answered, pair.filter(c => c.answer.ok).length);
-    assert.equal(m.abstained, pair.filter(c => !c.answer.ok).length);
-    assert.equal(m.outcomes.controls.n + m.outcomes.degrade.n, b.suite.cases.length);
-    // second-side rate is a count of named winners, never of calls
-    const named = pair.filter(c => c.answer.ok && c.answer.winner !== "tie");
-    assert.equal(m.secondSide.named, named.length);
-    assert.equal(m.secondSide.second, named.filter(c => c.answer.winner === "B").length);
-    // the five-point scale is asked of the damaged cases' two sides, and sensitivity can only be claimed from that
-    const abs = calls.filter(c => c.arm === arm && c.kind === "abs");
-    assert.equal(abs.length, 2 * b.suite.cases.filter(c => c.kind === "degrade").length * b.models.length);
-    for (const s of Object.values(m.absolute.perModel).flatMap(p => p.sensitivity))
-      assert.equal(s.gap, s.clean - s.damaged, "a gap is not the difference of its two scores");
+test("the bench's numbers are its calls added up, and agreement is never called truth", () => {
+  const b = bench();
+  const calls = read(path.join(BENCH, "calls.json")).calls;
+  const n = b.suite.cases.length;
+  assert.equal(b.cost.before.calls, calls.filter(c => c.arm === "before").length);
+  assert.equal(b.cost.after.calls, calls.filter(c => c.arm === "after").length);
+  for (const model of b.models) {
+    for (const arm of ["before", "after"]) {
+      const s = b.scores.models[model][arm];
+      assert.equal(s.cases, n, model + "/" + arm + " scored another suite");
+      assert.equal(s.correct + s.wrong, s.decided);
+      assert.equal(s.decided + s.abstained, n);
+      assert.ok(s.falsePositives <= s.controlCount, "more false positives than controls");
+    }
   }
-  // the third instrument is a measurement, so its verdict cannot be produced by a model count
-  for (const c of b.suite.cases) assert.ok(typeof c.health.a === "number" && typeof c.health.b === "number", c.id + " has no fixed measurement");
-  assert.equal(b.owner.available, b.owner.comparisons > 0, "owner evidence is claimed without owner comparisons");
-  if (!b.owner.available) assert.match(b.owner.note, /no owner comparisons/i, "an empty owner set must say so");
-  assert.equal(b.metrics.agreement.perCase.length, b.suite.cases.length);
-  assert.ok(b.suite.permutations >= 2, "one permutation cannot show a position effect");
+  for (const k of ["perceptual", "regions", "semantic"]) {
+    const s = b.scores.measured[k];
+    assert.equal(s.cases, n, k + " scored another suite");
+    assert.equal(s.correct + s.wrong, s.decided);
+    assert.ok(s.falsePositives <= s.controlCount);
+  }
+  // R3 may never keep a verdict a model vetoed
+  for (const d of b.decisions.R3) if (d.vetoed) assert.equal(d.verdict, null, d.case + " kept a vetoed verdict");
+  // R2 has at most three votes, and needs a strict majority of those that decided
+  for (const d of b.decisions.R2) {
+    assert.ok(d.votes.length <= 3);
+    if (d.verdict) assert.ok(d.votes.filter(v => v === d.verdict).length * 2 > d.votes.length, d.case + " decided without a majority");
+    else assert.ok(d.votes.filter(v => v === "a").length === d.votes.filter(v => v === "b").length || !d.votes.length);
+  }
+  assert.match(b.agreement.note, /never as (truth|a confirmation)|diagnostic/i, "agreement is presented as evidence");
+  assert.match(b.note, /No direction is selected/);
+});
+
+test("the measurements are measurements: identical is identical, damage is not", () => {
+  const P = require("../tools/qa/art-director/perceptual.js");
+  const S = require("../tools/qa/art-director/semantic.js");
+  const R = require("../tools/qa/art-director/regions.js");
+  const b = bench();
+  const png = id => fs.readFileSync(path.join(ROOT, b.suite.cases.find(c => c.id === id).sides.a.pngFile));
+  const both = id => { const c = b.suite.cases.find(x => x.id === id); return [fs.readFileSync(path.join(ROOT, c.sides.a.pngFile)), fs.readFileSync(path.join(ROOT, c.sides.b.pngFile))]; };
+  // an image against itself is a perfect match, and the instrument says so rather than "very close"
+  const same = P.compare(png("ctrl-shipped"), png("ctrl-shipped"));
+  assert.equal(same.ssim, 1); assert.equal(same.dhash, 0); assert.equal(same.nearDuplicate, true);
+  // a squeeze is not a near duplicate, and the region score drops with it
+  const [sa, sb] = both("geo-squash");
+  assert.equal(P.compare(sa, sb).nearDuplicate, false, "a quarter-squeezed screen read as the same picture");
+  assert.equal(R.compare(R.analyse(sa), R.analyse(sb)).winner, "a", "the regions instrument did not see the squeeze");
+  assert.equal(R.compare(R.analyse(sa), R.analyse(sa)).winner, null, "an identical pair was decided");
+  // the band writer round-trips: a crop decoded is the crop encoded
+  const band = S.band(sa);
+  const back = require("../tools/qa/visual/png.js").decode(S.encode(band));
+  assert.deepEqual([back.w, back.h], [band.w, band.h]);
+  assert.deepEqual([...back.data.slice(0, 4)], [...band.data.slice(0, 4)]);
+  // subject fidelity: the approved painting is found on the approved screen and not on the substituted one. Both sides
+  // of the substituted case share a layout, so the only thing that differs is the painting.
+  const [subA, subB] = both("art-substitute-map"), ref = png("ctrl-hybrid");
+  assert.equal(S.fidelity(subA, ref).sameSubject, true, "the approved painting was not found on the approved screen");
+  assert.equal(S.fidelity(subB, ref).sameSubject, false, "a substituted painting was accepted as the approved one");
 });
 
 test("the gallery publishes the bench it was built from, and the page can be reached again", () => {
@@ -325,8 +350,9 @@ test("the gallery publishes the bench it was built from, and the page can be rea
   assert.ok(g.bench, "the gallery does not carry the bench");
   assert.equal(g.bench.page, "QA/screenshots/courts-visual/gallery/bench.html");
   assert.equal(sha(fs.readFileSync(path.join(ROOT, g.bench.page))), g.bench.pageSha, "the bench page changed after the gallery was built");
-  assert.equal(g.bench.before.secondSide.named, b.metrics.before.secondSide.named, "the sheet and the report disagree");
-  assert.equal(g.bench.after.outcomes.degrade.correct, b.metrics.after.outcomes.degrade.correct);
+  assert.equal(g.bench.cases, b.suite.cases.length);
+  assert.equal(g.bench.rules.R2_measured.correct, b.rules.R2_measured.correct, "the sheet and the report disagree");
+  assert.equal(g.bench.measured.semantic.decided, b.scores.measured.semantic.decided);
   const page = fs.readFileSync(path.join(ROOT, g.bench.page), "utf8");
   for (const c of b.suite.cases) assert.ok(page.includes(c.id), "the bench page omits " + c.id);
   for (const c of b.suite.cases) assert.ok(page.includes(c.sides.a.file.split("/").pop()), "the bench page omits the " + c.id + " images");
