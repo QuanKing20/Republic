@@ -8,7 +8,7 @@
  * It changes no markup and no game file. Every rule is scoped to the two workspaces.
  */
 
-.shell .view[data-screen="Courts"], .view[data-screen="Justice"] {
+.shell .view[data-screen="Courts"], .shell .view[data-screen="Justice"] {
   --ledger-paper: #f4ecd9;
   --ledger-paper-2: #efe4cc;
   --ledger-ink: #241c12;
@@ -126,7 +126,7 @@
 .shell .view[data-screen="Courts"] .cs-stat b { font: 600 26px/1.05 var(--serif); color: var(--ledger-ink); }
 .shell .view[data-screen="Courts"] .cs-stat span { font: 10.5px/1.4 var(--sans); color: var(--ledger-quiet); }
 .shell .view[data-screen="Courts"] .court-facade { width: 154px; height: 84px; color: var(--ledger-brass); opacity: .85; }
-.shell .view[data-screen="Courts"] .court-facade .cf-wash rect, .view[data-screen="Courts"] .court-facade .cf-wash path { fill: currentColor; opacity: .1; }
+.shell .view[data-screen="Courts"] .court-facade .cf-wash rect, .shell .view[data-screen="Courts"] .court-facade .cf-wash path { fill: currentColor; opacity: .1; }
 .shell .view[data-screen="Courts"] .court-facade .cf-seal { fill: var(--ledger-seal); }
 
 /* ---- Two columns: the record on the left, the working papers on the right ------------------------------------ */

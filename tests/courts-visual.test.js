@@ -135,11 +135,12 @@ test("an overlay can only reach the two workspaces it names", () => {
   for (const f of files) {
     const css = fs.readFileSync(path.join(dir, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     // every selector that opens a block, in order, ignoring at-rule preludes
-    const selectors = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(s => !s.startsWith("@"));
-    assert.ok(selectors.length > 40, f + " is too small to be a direction");
-    for (const list of selectors) for (const one of list.split(",")) {
-      const sel = one.trim();
-      if (!sel) continue;
+    const lists = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(s => !s.startsWith("@"));
+    assert.ok(lists.length > 40, f + " is too small to be a direction");
+    // a comma inside :is(...) is not a separator; split only at the top level, or every argument of every
+    // :is() would be read as a whole selector and fail a check it never touched
+    const split = s => { const out = []; let depth = 0, cur = ""; for (const ch of s) { if (ch === "(") depth++; else if (ch === ")") depth--; if (ch === "," && depth === 0) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
+    for (const list of lists) for (const sel of split(list)) {
       assert.match(sel, /^\.shell \.view\[data-screen="(Courts|Justice)"\]/, f + ' leaks outside the two workspaces: "' + sel + '"');
     }
     // and it may not carry a game or an asset with it
