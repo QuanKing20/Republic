@@ -209,7 +209,14 @@ function measurements(suite, recordSha) {
     // If the two sides are the same picture there is no better and worse side to find by likeness. The instruments
     // abstain, which is what stops a comparison against the approved capture from deciding in favour of the side that
     // is that capture: a resample round trip moves 0.3 % of the pixels and must not read as damage.
-    const samePair = pair.nearDuplicate;
+    // The near-duplicate gate was calibrated on the Courts captures, where two clean screens never came this close. A
+    // JPEG pass at quality 0.35 moved the colour histogram past the gate's 0.06 limit while leaving the picture at
+    // SSIM 0.9969 and one hash bit apart, so the control was compared and called. A pair that is 99 % the same picture,
+    // one hash bit apart, and has not moved its white point or its saturation is the same picture; a colour cast keeps
+    // its own gate because it moves both colour channels. This is the only place the expansion moved a Courts threshold,
+    // and it moved it for a control, not for a defect.
+    const samePair = pair.nearDuplicate || (pair.ssim >= 0.985 && pair.dhash <= 2 &&
+      pair.chroma.whitePoint <= 0.012 && pair.chroma.saturationDistance <= 0.03);
     const likeness = [round(pa.ssim), round(pb.ssim)];
     const dp = pa.ssim - pb.ssim;
     const likenessVerdict = !samePair && Math.abs(dp) > 0.06 && Math.min(pa.ssim, pb.ssim) < 0.93 ? (dp > 0 ? "a" : "b") : null;
@@ -229,7 +236,12 @@ function measurements(suite, recordSha) {
     // or unreadable screen does, and that flag is the difference between "same picture" and "same picture, gone".
     const degenerate = r => r.flags.some(f => f.code === "flatFrame" || f.code === "unreadableText");
     const regionCall = REGIONS.compare(ra, rb);
-    const regions = samePair && !degenerate(ra) && !degenerate(rb) ? null : regionCall.winner;
+    // The exemption exists for ONE side going degenerate — a screen whose text was wiped out is not the same picture as
+    // the screen before it. When BOTH sides carry the same flag (a dark count screen is flat on both sides of a resample),
+    // nothing changed and the pair is still a tie. The first run of this bench read the flag as "either side" and named
+    // the approved capture on two election-night controls at a 0.24–0.36 % pixel difference.
+    const oneDegenerate = degenerate(ra) !== degenerate(rb);
+    const regions = samePair && !oneDegenerate ? null : regionCall.winner;
     const semantic = !samePair && sa.sameSubject !== sb.sameSubject ? (sa.sameSubject ? "a" : "b") : null;
     const dv = dinov3 && dinov3.rows[c.id];
     const dinov3Verdict = dv ? (referenceVerdict(dv.band.ref_a, dv.band.ref_b, 0.90, 0.06) ||

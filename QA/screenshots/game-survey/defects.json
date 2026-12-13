@@ -1,0 +1,3486 @@
+{
+ "schema": "republic.game.defects/1",
+ "at": "2026-12-13T23:48:23.607Z",
+ "record": {
+  "file": "QA/screenshots/game-survey/game-survey.json",
+  "revision": "74f42ac4cfc5b4c43760e940a3cde2254151940e",
+  "sha256": "a3c09331325fee3d91d695376687d38173b6d9d38e0f630ae672671fa30c6f3a"
+ },
+ "bench": {
+  "file": "QA/screenshots/game-survey/bench/bench.json",
+  "schema": "republic.game.bench/1",
+  "cases": 0,
+  "holdoutCases": 0
+ },
+ "thresholds": {
+  "glareBright95": 0.04,
+  "glareMean": 0.42,
+  "glareDarkFloor": 0.15,
+  "textContrastFloor": 4.5,
+  "largeTextContrastFloor": 3,
+  "targetMin": 24,
+  "photoMass": 0.1,
+  "photoShare": 0.45,
+  "glyphGap": 0.22,
+  "topEnergy": 0.16,
+  "typeSteps": 4,
+  "typeLead": 1.45,
+  "sparseChars": 900,
+  "artOverTextShare": 0.2
+ },
+ "evidence": null,
+ "summary": {
+  "screens": 17,
+  "calibration": 9,
+  "holdout": 8,
+  "clean": [
+   "legislature",
+   "elections",
+   "candidacy",
+   "elections-ballot",
+   "executive",
+   "executive-president",
+   "stories",
+   "laws",
+   "draft",
+   "people",
+   "state",
+   "economy",
+   "energy",
+   "news",
+   "history"
+  ],
+  "technical": [
+   {
+    "screen": "office",
+    "findings": [
+     "smallTarget"
+    ]
+   }
+  ],
+  "budget": [
+   {
+    "screen": "election-night",
+    "findings": [
+     "flatFrame"
+    ]
+   }
+  ],
+  "preference": [
+   {
+    "screen": "laws",
+    "findings": [
+     "sparse"
+    ]
+   }
+  ],
+  "byCode": {
+   "smallTarget": 1,
+   "repetition": 4,
+   "flatFrame": 1,
+   "sparse": 1
+  },
+  "families": [
+   {
+    "family": "Office",
+    "screens": [
+     "office"
+    ],
+    "technical": 1,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.157,
+    "meanTypeSteps": 13
+   },
+   {
+    "family": "Legislature",
+    "screens": [
+     "legislature"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.15,
+    "meanTypeSteps": 11
+   },
+   {
+    "family": "Elections",
+    "screens": [
+     "elections",
+     "candidacy",
+     "election-night",
+     "elections-ballot"
+    ],
+    "technical": 0,
+    "budget": 1,
+    "preference": 0,
+    "meanLum": 0.16,
+    "meanTypeSteps": 10
+   },
+   {
+    "family": "Executive",
+    "screens": [
+     "executive",
+     "executive-president"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.157,
+    "meanTypeSteps": 10
+   },
+   {
+    "family": "Stories",
+    "screens": [
+     "stories"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.158,
+    "meanTypeSteps": 10
+   },
+   {
+    "family": "Laws",
+    "screens": [
+     "laws"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 1,
+    "meanLum": 0.15,
+    "meanTypeSteps": 5
+   },
+   {
+    "family": "Draft",
+    "screens": [
+     "draft"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.15,
+    "meanTypeSteps": 6
+   },
+   {
+    "family": "People",
+    "screens": [
+     "people"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.164,
+    "meanTypeSteps": 9
+   },
+   {
+    "family": "State",
+    "screens": [
+     "state"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.199,
+    "meanTypeSteps": 10
+   },
+   {
+    "family": "Economy",
+    "screens": [
+     "economy"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.149,
+    "meanTypeSteps": 9
+   },
+   {
+    "family": "Energy",
+    "screens": [
+     "energy"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.173,
+    "meanTypeSteps": 11
+   },
+   {
+    "family": "News",
+    "screens": [
+     "news"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.158,
+    "meanTypeSteps": 10
+   },
+   {
+    "family": "History",
+    "screens": [
+     "history"
+    ],
+    "technical": 0,
+    "budget": 0,
+    "preference": 0,
+    "meanLum": 0.152,
+    "meanTypeSteps": 8
+   }
+  ],
+  "distinctPairs": 134,
+  "pairs": 136,
+  "meanBright95": 0.001
+ },
+ "screens": [
+  {
+   "screen": "office",
+   "variant": "shipped",
+   "family": "Office",
+   "holdout": false,
+   "file": "QA/screenshots/game-survey/screens/office@1440.png",
+   "full": "QA/screenshots/game-survey/screens/office@1440-full.png",
+   "note": "the career desk of a sitting state legislator",
+   "sha256": "00438e61bf2fa17358923ef1f1161c9bad8d7de80e49a7adc26d511d750646af",
+   "measures": {
+    "luminance": {
+     "mean": 0.1569,
+     "median": 0.13,
+     "p95": 0.55,
+     "bright85": 0.0099,
+     "bright95": 0.0006,
+     "dark15": 0.6823,
+     "byThird": [
+      0.368,
+      0.312,
+      0.32
+     ]
+    },
+    "saturation": 0.339,
+    "region": {
+     "score": -1.8303,
+     "median": 6.7546,
+     "below3": 1,
+     "of": 70,
+     "photoShare": 0.1241,
+     "photoMass": 0.027,
+     "glyphGap": 0.6129,
+     "topEnergy": 0.2907,
+     "lumStd": 0.1547,
+     "strength": 0.2626,
+     "byThird": [
+      0.3466,
+      0.3294,
+      0.324
+     ]
+    },
+    "type": {
+     "steps": 13,
+     "biggest": 43,
+     "body": 18,
+     "lead": 2.389
+    },
+    "content": {
+     "chars": 4421,
+     "images": 5,
+     "controls": 20,
+     "cards": 24,
+     "pageHeight": 2107
+    }
+   },
+   "findings": [
+    {
+     "code": "smallTarget",
+     "kind": "technical",
+     "severity": "low",
+     "measurement": {
+      "text": "Hide",
+      "size": [
+       45,
+       21
+      ]
+     },
+     "threshold": ">= 24 px",
+     "message": "\"Hide\" is 45x21 px, below the 24 px target",
+     "standard": null
+    }
+   ],
+   "counts": {
+    "technical": 1,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "technical",
+   "repetition": []
+  },
+  {
+   "screen": "legislature",
+   "variant": "shipped",
+   "family": "Legislature",
+   "holdout": false,
+   "file": "QA/screenshots/game-survey/screens/legislature@1440.png",
+   "full": "QA/screenshots/game-survey/screens/legislature@1440-full.png",
+   "note": "the chamber: bills, stages, committee work",
+   "sha256": "f960e33f425882ad43c6c9c5370316fc898efeb1df92f00e7ffc0ca0041f2d30",
+   "measures": {
+    "luminance": {
+     "mean": 0.1504,
+     "median": 0.11,
+     "p95": 0.47,
+     "bright85": 0.0051,
+     "bright95": 0.0009,
+     "dark15": 0.5848,
+     "byThird": [
+      0.354,
+      0.358,
+      0.288
+     ]
+    },
+    "saturation": 0.315,
+    "region": {
+     "score": -2.4593,
+     "median": 6.5196,
+     "below3": 1,
+     "of": 88,
+     "photoShare": 0.0515,
+     "photoMass": 0.0044,
+     "glyphGap": 0.5806,
+     "topEnergy": 0.3307,
+     "lumStd": 0.1426,
+     "strength": 0.193,
+     "byThird": [
+      0.3975,
+      0.2549,
+      0.3476
+     ]
+    },
+    "type": {
+     "steps": 11,
+     "biggest": 36,
+     "body": 14.5,
+     "lead": 2.483
+    },
+    "content": {
+     "chars": 2848,
+     "images": 9,
+     "controls": 26,
+     "cards": 18,
+     "pageHeight": 2767
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "elections",
+   "variant": "shipped",
+   "family": "Elections",
+   "holdout": false,
+   "file": "QA/screenshots/game-survey/screens/elections@1440.png",
+   "full": "QA/screenshots/game-survey/screens/elections@1440-full.png",
+   "note": "the Elections tab before a filing",
+   "sha256": "c5d0cf88066704a435a31d6142e10bb7f53d97c9d8a55c33f6510c57767c8283",
+   "measures": {
+    "luminance": {
+     "mean": 0.168,
+     "median": 0.15,
+     "p95": 0.55,
+     "bright85": 0.0101,
+     "bright95": 0.0016,
+     "dark15": 0.4618,
+     "byThird": [
+      0.366,
+      0.338,
+      0.296
+     ]
+    },
+    "saturation": 0.279,
+    "region": {
+     "score": -1.9403,
+     "median": 5.4153,
+     "below3": 1,
+     "of": 90,
+     "photoShare": 0.103,
+     "photoMass": 0.0126,
+     "glyphGap": 0.6452,
+     "topEnergy": 0.3316,
+     "lumStd": 0.1556,
+     "strength": 0.2798,
+     "byThird": [
+      0.3351,
+      0.3844,
+      0.2805
+     ]
+    },
+    "type": {
+     "steps": 12,
+     "biggest": 41,
+     "body": 14.5,
+     "lead": 2.828
+    },
+    "content": {
+     "chars": 6749,
+     "images": 3,
+     "controls": 31,
+     "cards": 22,
+     "pageHeight": 4370
+    }
+   },
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "candidacy"
+      ],
+      "ssim": 0.8052,
+      "dhash": 7
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as candidacy (SSIM 0.805, 7 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": [
+    {
+     "with": "candidacy",
+     "ssim": 0.8052,
+     "dhash": 7
+    }
+   ]
+  },
+  {
+   "screen": "candidacy",
+   "variant": "shipped",
+   "family": "Elections",
+   "holdout": false,
+   "file": "QA/screenshots/game-survey/screens/candidacy@1440.png",
+   "full": "QA/screenshots/game-survey/screens/candidacy@1440-full.png",
+   "note": "candidate creation: the declaration card for the state seat",
+   "sha256": "6226303d13540939de35585613d77fb3cf631da509ecbc07a207fd51e6bf1f5f",
+   "measures": {
+    "luminance": {
+     "mean": 0.199,
+     "median": 0.15,
+     "p95": 0.81,
+     "bright85": 0.0117,
+     "bright95": 0.0002,
+     "dark15": 0.429,
+     "byThird": [
+      0.309,
+      0.401,
+      0.289
+     ]
+    },
+    "saturation": 0.319,
+    "region": {
+     "score": -2.3269,
+     "median": 5.6345,
+     "below3": 1,
+     "of": 82,
+     "photoShare": 0.2048,
+     "photoMass": 0.0185,
+     "glyphGap": 0.8065,
+     "topEnergy": 0.3099,
+     "lumStd": 0.1954,
+     "strength": 0.2798,
+     "byThird": [
+      0.2862,
+      0.4047,
+      0.3091
+     ]
+    },
+    "type": {
+     "steps": 12,
+     "biggest": 41,
+     "body": 14.5,
+     "lead": 2.828
+    },
+    "content": {
+     "chars": 9106,
+     "images": 3,
+     "controls": 39,
+     "cards": 23,
+     "pageHeight": 5707
+    }
+   },
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "elections"
+      ],
+      "ssim": 0.8052,
+      "dhash": 7
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as elections (SSIM 0.805, 7 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": [
+    {
+     "with": "elections",
+     "ssim": 0.8052,
+     "dhash": 7
+    }
+   ]
+  },
+  {
+   "screen": "election-night",
+   "variant": "shipped",
+   "family": "Elections",
+   "holdout": false,
+   "file": "QA/screenshots/game-survey/screens/election-night@1440.png",
+   "full": "QA/screenshots/game-survey/screens/election-night@1440-full.png",
+   "note": "election night: the count in progress",
+   "sha256": "c3115f9cd8429abafa152f15ae3039d9418599d1c18d6ddfe3e81529e5ee3a16",
+   "measures": {
+    "luminance": {
+     "mean": 0.0989,
+     "median": 0.07,
+     "p95": 0.19,
+     "bright85": 0.0036,
+     "bright95": 0,
+     "dark15": 0.8738,
+     "byThird": [
+      0.462,
+      0.329,
+      0.209
+     ]
+    },
+    "saturation": 0.584,
+    "region": {
+     "score": -2.173,
+     "median": 5.7607,
+     "below3": 0,
+     "of": 44,
+     "photoShare": 0.0022,
+     "photoMass": 0.0007,
+     "glyphGap": 1,
+     "topEnergy": 0.4376,
+     "lumStd": 0.0861,
+     "strength": 0.3117,
+     "byThird": [
+      0.5768,
+      0.344,
+      0.0792
+     ]
+    },
+    "type": {
+     "steps": 10,
+     "biggest": 41,
+     "body": 14,
+     "lead": 2.929
+    },
+    "content": {
+     "chars": 4875,
+     "images": 2,
+     "controls": 10,
+     "cards": 14,
+     "pageHeight": 2457
+    }
+   },
+   "findings": [
+    {
+     "code": "flatFrame",
+     "kind": "budget",
+     "severity": "medium",
+     "measurement": {
+      "lumStd": 0.0861,
+      "threshold": 0.1
+     },
+     "threshold": ">= 0.10 luminance spread",
+     "message": "the frame's luminance spread is 0.0861: a page with almost no light and shade",
+     "standard": "bench: flatWork"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 1,
+    "preference": 0
+   },
+   "status": "budget",
+   "repetition": []
+  },
+  {
+   "screen": "elections-ballot",
+   "variant": "shipped",
+   "family": "Elections",
+   "holdout": false,
+   "file": "QA/screenshots/game-survey/screens/elections-ballot@1440.png",
+   "full": "QA/screenshots/game-survey/screens/elections-ballot@1440-full.png",
+   "note": "candidate creation from the outside: ballot access, no campaign yet",
+   "sha256": "7046f7194042616f51d96e0c58323ea26e585044f531a59a5f4f69ef53c2a127",
+   "measures": {
+    "luminance": {
+     "mean": 0.174,
+     "median": 0.15,
+     "p95": 0.57,
+     "bright85": 0.0107,
+     "bright95": 0.0006,
+     "dark15": 0.485,
+     "byThird": [
+      0.352,
+      0.318,
+      0.329
+     ]
+    },
+    "saturation": 0.304,
+    "region": {
+     "score": -2.4908,
+     "median": 5.5337,
+     "below3": 1,
+     "of": 94,
+     "photoShare": 0.1715,
+     "photoMass": 0.0137,
+     "glyphGap": 0.8387,
+     "topEnergy": 0.336,
+     "lumStd": 0.165,
+     "strength": 0.2626,
+     "byThird": [
+      0.2915,
+      0.3796,
+      0.329
+     ]
+    },
+    "type": {
+     "steps": 6,
+     "biggest": 41,
+     "body": 14,
+     "lead": 2.929
+    },
+    "content": {
+     "chars": 4892,
+     "images": 2,
+     "controls": 12,
+     "cards": 9,
+     "pageHeight": 2714
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "executive",
+   "variant": "shipped",
+   "family": "Executive",
+   "holdout": false,
+   "file": "QA/screenshots/game-survey/screens/executive@1440.png",
+   "full": "QA/screenshots/game-survey/screens/executive@1440-full.png",
+   "note": "the governor's desk",
+   "sha256": "b688fe68e2cad04542ca70a7b81a0574b048266ebd699b5e8e60f3977876adb9",
+   "measures": {
+    "luminance": {
+     "mean": 0.1477,
+     "median": 0.11,
+     "p95": 0.43,
+     "bright85": 0.0087,
+     "bright95": 0.002,
+     "dark15": 0.647,
+     "byThird": [
+      0.32,
+      0.358,
+      0.322
+     ]
+    },
+    "saturation": 0.321,
+    "region": {
+     "score": -1.6105,
+     "median": 9.4658,
+     "below3": 0,
+     "of": 56,
+     "photoShare": 0.1011,
+     "photoMass": 0.0104,
+     "glyphGap": 0.9355,
+     "topEnergy": 0.3442,
+     "lumStd": 0.1434,
+     "strength": 0.2746,
+     "byThird": [
+      0.3754,
+      0.3055,
+      0.3192
+     ]
+    },
+    "type": {
+     "steps": 10,
+     "biggest": 36,
+     "body": 15,
+     "lead": 2.4
+    },
+    "content": {
+     "chars": 4360,
+     "images": 9,
+     "controls": 23,
+     "cards": 7,
+     "pageHeight": 2271
+    }
+   },
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "executive-president"
+      ],
+      "ssim": 0.8346,
+      "dhash": 9
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as executive-president (SSIM 0.835, 9 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": [
+    {
+     "with": "executive-president",
+     "ssim": 0.8346,
+     "dhash": 9
+    }
+   ]
+  },
+  {
+   "screen": "executive-president",
+   "variant": "shipped",
+   "family": "Executive",
+   "holdout": false,
+   "file": "QA/screenshots/game-survey/screens/executive-president@1440.png",
+   "full": "QA/screenshots/game-survey/screens/executive-president@1440-full.png",
+   "note": "the president's desk",
+   "sha256": "c4901664af5581be1b7450e05ecf4527dfd0edf59472b60142e73db73a7de5f7",
+   "measures": {
+    "luminance": {
+     "mean": 0.1653,
+     "median": 0.11,
+     "p95": 0.51,
+     "bright85": 0.009,
+     "bright95": 0.002,
+     "dark15": 0.5722,
+     "byThird": [
+      0.323,
+      0.39,
+      0.288
+     ]
+    },
+    "saturation": 0.332,
+    "region": {
+     "score": -2.3521,
+     "median": 7.0574,
+     "below3": 2,
+     "of": 52,
+     "photoShare": 0.1015,
+     "photoMass": 0.0104,
+     "glyphGap": 0.9355,
+     "topEnergy": 0.3181,
+     "lumStd": 0.1547,
+     "strength": 0.2428,
+     "byThird": [
+      0.3865,
+      0.3163,
+      0.2973
+     ]
+    },
+    "type": {
+     "steps": 10,
+     "biggest": 36,
+     "body": 15,
+     "lead": 2.4
+    },
+    "content": {
+     "chars": 4715,
+     "images": 9,
+     "controls": 25,
+     "cards": 8,
+     "pageHeight": 2709
+    }
+   },
+   "findings": [
+    {
+     "code": "repetition",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "readsLike": [
+       "executive"
+      ],
+      "ssim": 0.8346,
+      "dhash": 9
+     },
+     "threshold": "a distinct composition",
+     "message": "this screen reads as the same composition as executive (SSIM 0.835, 9 hash bits apart)",
+     "standard": "composition distance, measured between captures"
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": [
+    {
+     "with": "executive",
+     "ssim": 0.8346,
+     "dhash": 9
+    }
+   ]
+  },
+  {
+   "screen": "stories",
+   "variant": "shipped",
+   "family": "Stories",
+   "holdout": false,
+   "file": "QA/screenshots/game-survey/screens/stories@1440.png",
+   "full": "QA/screenshots/game-survey/screens/stories@1440-full.png",
+   "note": "a story file that needs a decision",
+   "sha256": "2c3e184b4b90e8b772cb01f756c5625e3fbe45e685a4908660cbfd0c36d7f94f",
+   "measures": {
+    "luminance": {
+     "mean": 0.158,
+     "median": 0.11,
+     "p95": 0.55,
+     "bright85": 0.0109,
+     "bright95": 0.0009,
+     "dark15": 0.7132,
+     "byThird": [
+      0.316,
+      0.324,
+      0.36
+     ]
+    },
+    "saturation": 0.384,
+    "region": {
+     "score": -1.8812,
+     "median": 4.0899,
+     "below3": 1,
+     "of": 161,
+     "photoShare": 0.1996,
+     "photoMass": 0.0267,
+     "glyphGap": 0.1613,
+     "topEnergy": 0.2932,
+     "lumStd": 0.1559,
+     "strength": 0.2785,
+     "byThird": [
+      0.2674,
+      0.3515,
+      0.3811
+     ]
+    },
+    "type": {
+     "steps": 10,
+     "biggest": 36,
+     "body": 16.5,
+     "lead": 2.182
+    },
+    "content": {
+     "chars": 2839,
+     "images": 3,
+     "controls": 7,
+     "cards": 10,
+     "pageHeight": 1747
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "laws",
+   "variant": "shipped",
+   "family": "Laws",
+   "holdout": true,
+   "file": "QA/screenshots/game-survey/screens/laws@1440.png",
+   "full": "QA/screenshots/game-survey/screens/laws@1440-full.png",
+   "note": "the law ledger",
+   "sha256": "3580344cb966e9d563e342625c73832afdbcf80aec69b094e55f9f054158f28f",
+   "measures": {
+    "luminance": {
+     "mean": 0.1501,
+     "median": 0.13,
+     "p95": 0.39,
+     "bright85": 0.0055,
+     "bright95": 0.0001,
+     "dark15": 0.6254,
+     "byThird": [
+      0.352,
+      0.338,
+      0.31
+     ]
+    },
+    "saturation": 0.376,
+    "region": {
+     "score": -1.8836,
+     "median": 4.0271,
+     "below3": 3,
+     "of": 156,
+     "photoShare": 0.0819,
+     "photoMass": 0.01,
+     "glyphGap": 0.1613,
+     "topEnergy": 0.3707,
+     "lumStd": 0.1315,
+     "strength": 0.2537,
+     "byThird": [
+      0.4731,
+      0.2806,
+      0.2463
+     ]
+    },
+    "type": {
+     "steps": 5,
+     "biggest": 36,
+     "body": 14,
+     "lead": 2.571
+    },
+    "content": {
+     "chars": 743,
+     "images": 1,
+     "controls": 0,
+     "cards": 5,
+     "pageHeight": 1056
+    }
+   },
+   "findings": [
+    {
+     "code": "sparse",
+     "kind": "preference",
+     "severity": "low",
+     "measurement": {
+      "textChars": 743,
+      "cards": 5
+     },
+     "threshold": ">= 900 characters in the first screen",
+     "message": "the first screen holds 743 characters of record: a workspace with little to read",
+     "standard": null
+    }
+   ],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 1
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "draft",
+   "variant": "shipped",
+   "family": "Draft",
+   "holdout": true,
+   "file": "QA/screenshots/game-survey/screens/draft@1440.png",
+   "full": "QA/screenshots/game-survey/screens/draft@1440-full.png",
+   "note": "the drafting desk",
+   "sha256": "435306f0bce34968c30503814e174108c4f8472354e7dcf7a38a4f09c1f2ed1a",
+   "measures": {
+    "luminance": {
+     "mean": 0.1499,
+     "median": 0.11,
+     "p95": 0.45,
+     "bright85": 0.0082,
+     "bright95": 0.0007,
+     "dark15": 0.6269,
+     "byThird": [
+      0.301,
+      0.364,
+      0.335
+     ]
+    },
+    "saturation": 0.357,
+    "region": {
+     "score": -1.713,
+     "median": 3.8768,
+     "below3": 1,
+     "of": 67,
+     "photoShare": 0.1496,
+     "photoMass": 0.0189,
+     "glyphGap": 0.1935,
+     "topEnergy": 0.298,
+     "lumStd": 0.1456,
+     "strength": 0.2967,
+     "byThird": [
+      0.2777,
+      0.3845,
+      0.3378
+     ]
+    },
+    "type": {
+     "steps": 6,
+     "biggest": 36,
+     "body": 14,
+     "lead": 2.571
+    },
+    "content": {
+     "chars": 1375,
+     "images": 1,
+     "controls": 13,
+     "cards": 4,
+     "pageHeight": 1063
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "people",
+   "variant": "shipped",
+   "family": "People",
+   "holdout": true,
+   "file": "QA/screenshots/game-survey/screens/people@1440.png",
+   "full": "QA/screenshots/game-survey/screens/people@1440-full.png",
+   "note": "people and institutions",
+   "sha256": "51bc25dfc06a84f7338419d7938489f5e1d2878a2a04970fd426e3061488cfc4",
+   "measures": {
+    "luminance": {
+     "mean": 0.1638,
+     "median": 0.11,
+     "p95": 0.55,
+     "bright85": 0.0061,
+     "bright95": 0.0005,
+     "dark15": 0.6129,
+     "byThird": [
+      0.302,
+      0.327,
+      0.371
+     ]
+    },
+    "saturation": 0.31,
+    "region": {
+     "score": -2.1872,
+     "median": 5.378,
+     "below3": 4,
+     "of": 31,
+     "photoShare": 0.0881,
+     "photoMass": 0.0052,
+     "glyphGap": 0.3548,
+     "topEnergy": 0.2909,
+     "lumStd": 0.1548,
+     "strength": 0.2162,
+     "byThird": [
+      0.3058,
+      0.2882,
+      0.406
+     ]
+    },
+    "type": {
+     "steps": 9,
+     "biggest": 36,
+     "body": 17.5,
+     "lead": 2.057
+    },
+    "content": {
+     "chars": 5396,
+     "images": 37,
+     "controls": 50,
+     "cards": 29,
+     "pageHeight": 3287
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "state",
+   "variant": "shipped",
+   "family": "State",
+   "holdout": true,
+   "file": "QA/screenshots/game-survey/screens/state@1440.png",
+   "full": "QA/screenshots/game-survey/screens/state@1440-full.png",
+   "note": "the nation",
+   "sha256": "bedbd009efc28d2ca086be494a716bded6ec7b7f6c88c7279c89a1d544dc5051",
+   "measures": {
+    "luminance": {
+     "mean": 0.1985,
+     "median": 0.15,
+     "p95": 0.59,
+     "bright85": 0.0077,
+     "bright95": 0.0011,
+     "dark15": 0.5019,
+     "byThird": [
+      0.275,
+      0.401,
+      0.323
+     ]
+    },
+    "saturation": 0.293,
+    "region": {
+     "score": -1.9132,
+     "median": 4.8691,
+     "below3": 5,
+     "of": 91,
+     "photoShare": 0.1026,
+     "photoMass": 0.0226,
+     "glyphGap": 0.129,
+     "topEnergy": 0.2977,
+     "lumStd": 0.189,
+     "strength": 0.2295,
+     "byThird": [
+      0.3238,
+      0.3078,
+      0.3684
+     ]
+    },
+    "type": {
+     "steps": 10,
+     "biggest": 41,
+     "body": 14,
+     "lead": 2.929
+    },
+    "content": {
+     "chars": 1866,
+     "images": 1,
+     "controls": 7,
+     "cards": 6,
+     "pageHeight": 1727
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "economy",
+   "variant": "shipped",
+   "family": "Economy",
+   "holdout": true,
+   "file": "QA/screenshots/game-survey/screens/economy@1440.png",
+   "full": "QA/screenshots/game-survey/screens/economy@1440-full.png",
+   "note": "the economy",
+   "sha256": "1e8974330c20a4765348ee1e2c1de87e064689aa0cec67bb04c1ff6f36dd2022",
+   "measures": {
+    "luminance": {
+     "mean": 0.1488,
+     "median": 0.11,
+     "p95": 0.43,
+     "bright85": 0.0092,
+     "bright95": 0.0005,
+     "dark15": 0.6093,
+     "byThird": [
+      0.362,
+      0.323,
+      0.316
+     ]
+    },
+    "saturation": 0.321,
+    "region": {
+     "score": -1.7278,
+     "median": 5.5642,
+     "below3": 0,
+     "of": 56,
+     "photoShare": 0.1196,
+     "photoMass": 0.0189,
+     "glyphGap": 0.6129,
+     "topEnergy": 0.3191,
+     "lumStd": 0.1447,
+     "strength": 0.2986,
+     "byThird": [
+      0.3389,
+      0.2907,
+      0.3704
+     ]
+    },
+    "type": {
+     "steps": 9,
+     "biggest": 36,
+     "body": 14,
+     "lead": 2.571
+    },
+    "content": {
+     "chars": 2458,
+     "images": 1,
+     "controls": 3,
+     "cards": 6,
+     "pageHeight": 2252
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "energy",
+   "variant": "shipped",
+   "family": "Energy",
+   "holdout": true,
+   "file": "QA/screenshots/game-survey/screens/energy@1440.png",
+   "full": "QA/screenshots/game-survey/screens/energy@1440-full.png",
+   "note": "energy",
+   "sha256": "ac460edb5ca66a473922e6c50517ffb96ff55c8561b76cf10bf9b33bce0241cb",
+   "measures": {
+    "luminance": {
+     "mean": 0.1729,
+     "median": 0.11,
+     "p95": 0.63,
+     "bright85": 0.0112,
+     "bright95": 0.0002,
+     "dark15": 0.5419,
+     "byThird": [
+      0.338,
+      0.292,
+      0.37
+     ]
+    },
+    "saturation": 0.315,
+    "region": {
+     "score": -2.1528,
+     "median": 5.209,
+     "below3": 0,
+     "of": 69,
+     "photoShare": 0.1574,
+     "photoMass": 0.0178,
+     "glyphGap": 0.8387,
+     "topEnergy": 0.322,
+     "lumStd": 0.1713,
+     "strength": 0.3048,
+     "byThird": [
+      0.2692,
+      0.3077,
+      0.4231
+     ]
+    },
+    "type": {
+     "steps": 11,
+     "biggest": 36,
+     "body": 15,
+     "lead": 2.4
+    },
+    "content": {
+     "chars": 3567,
+     "images": 1,
+     "controls": 3,
+     "cards": 7,
+     "pageHeight": 2541
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "news",
+   "variant": "shipped",
+   "family": "News",
+   "holdout": true,
+   "file": "QA/screenshots/game-survey/screens/news@1440.png",
+   "full": "QA/screenshots/game-survey/screens/news@1440-full.png",
+   "note": "the press",
+   "sha256": "7d7fcd59464545333aa2572d894de5227091c02ef6277b2d77a9f3c5d49075d1",
+   "measures": {
+    "luminance": {
+     "mean": 0.1578,
+     "median": 0.11,
+     "p95": 0.59,
+     "bright85": 0.0195,
+     "bright95": 0.0001,
+     "dark15": 0.5892,
+     "byThird": [
+      0.304,
+      0.296,
+      0.4
+     ]
+    },
+    "saturation": 0.368,
+    "region": {
+     "score": -1.552,
+     "median": 4.8659,
+     "below3": 0,
+     "of": 160,
+     "photoShare": 0.1726,
+     "photoMass": 0.0378,
+     "glyphGap": 0.1613,
+     "topEnergy": 0.3381,
+     "lumStd": 0.1635,
+     "strength": 0.2848,
+     "byThird": [
+      0.3084,
+      0.3446,
+      0.347
+     ]
+    },
+    "type": {
+     "steps": 10,
+     "biggest": 54,
+     "body": 17,
+     "lead": 3.176
+    },
+    "content": {
+     "chars": 3024,
+     "images": 1,
+     "controls": 6,
+     "cards": 1,
+     "pageHeight": 1766
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  },
+  {
+   "screen": "history",
+   "variant": "shipped",
+   "family": "History",
+   "holdout": true,
+   "file": "QA/screenshots/game-survey/screens/history@1440.png",
+   "full": "QA/screenshots/game-survey/screens/history@1440-full.png",
+   "note": "the record of the career",
+   "sha256": "8df6f8d3c2b67ad3e425b686c704062bcaa1046bdebf97b5e4cb67bccffa3212",
+   "measures": {
+    "luminance": {
+     "mean": 0.1515,
+     "median": 0.15,
+     "p95": 0.41,
+     "bright85": 0.0068,
+     "bright95": 0.0002,
+     "dark15": 0.4681,
+     "byThird": [
+      0.352,
+      0.325,
+      0.323
+     ]
+    },
+    "saturation": 0.277,
+    "region": {
+     "score": -2.2998,
+     "median": 5.9609,
+     "below3": 0,
+     "of": 58,
+     "photoShare": 0.1037,
+     "photoMass": 0.0074,
+     "glyphGap": 1,
+     "topEnergy": 0.358,
+     "lumStd": 0.1373,
+     "strength": 0.2793,
+     "byThird": [
+      0.3818,
+      0.2113,
+      0.4069
+     ]
+    },
+    "type": {
+     "steps": 8,
+     "biggest": 36,
+     "body": 14,
+     "lead": 2.571
+    },
+    "content": {
+     "chars": 1100,
+     "images": 1,
+     "controls": 2,
+     "cards": 6,
+     "pageHeight": 944
+    }
+   },
+   "findings": [],
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "status": "clean",
+   "repetition": []
+  }
+ ],
+ "pairs": [
+  {
+   "a": "office",
+   "b": "legislature",
+   "sameFamily": false,
+   "ssim": 0.4703,
+   "dhash": 20,
+   "histogram": 0.0509,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "elections",
+   "sameFamily": false,
+   "ssim": 0.4614,
+   "dhash": 14,
+   "histogram": 0.0207,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "candidacy",
+   "sameFamily": false,
+   "ssim": 0.4434,
+   "dhash": 15,
+   "histogram": 0.1782,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.2904,
+   "dhash": 32,
+   "histogram": 0.1217,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "elections-ballot",
+   "sameFamily": false,
+   "ssim": 0.4479,
+   "dhash": 17,
+   "histogram": 0.0514,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "executive",
+   "sameFamily": false,
+   "ssim": 0.4622,
+   "dhash": 16,
+   "histogram": 0.0332,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "executive-president",
+   "sameFamily": false,
+   "ssim": 0.4415,
+   "dhash": 19,
+   "histogram": 0.0618,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "stories",
+   "sameFamily": false,
+   "ssim": 0.5073,
+   "dhash": 11,
+   "histogram": 0.0418,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "laws",
+   "sameFamily": false,
+   "ssim": 0.519,
+   "dhash": 19,
+   "histogram": 0.0672,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.4692,
+   "dhash": 15,
+   "histogram": 0.0648,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.4694,
+   "dhash": 19,
+   "histogram": 0.1515,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.4682,
+   "dhash": 15,
+   "histogram": 0.1316,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4734,
+   "dhash": 20,
+   "histogram": 0.0662,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4295,
+   "dhash": 17,
+   "histogram": 0.0567,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.45,
+   "dhash": 17,
+   "histogram": 0.0821,
+   "distinct": true
+  },
+  {
+   "a": "office",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.4631,
+   "dhash": 14,
+   "histogram": 0.0649,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "elections",
+   "sameFamily": false,
+   "ssim": 0.4718,
+   "dhash": 20,
+   "histogram": 0.0541,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "candidacy",
+   "sameFamily": false,
+   "ssim": 0.4614,
+   "dhash": 23,
+   "histogram": 0.1989,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "election-night",
+   "sameFamily": false,
+   "ssim": 0.3058,
+   "dhash": 36,
+   "histogram": 0.0807,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "elections-ballot",
+   "sameFamily": false,
+   "ssim": 0.4792,
+   "dhash": 19,
+   "histogram": 0.07,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "executive",
+   "sameFamily": false,
+   "ssim": 0.4791,
+   "dhash": 18,
+   "histogram": 0.0375,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "executive-president",
+   "sameFamily": false,
+   "ssim": 0.4821,
+   "dhash": 23,
+   "histogram": 0.0906,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "stories",
+   "sameFamily": false,
+   "ssim": 0.4844,
+   "dhash": 19,
+   "histogram": 0.0553,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "laws",
+   "sameFamily": false,
+   "ssim": 0.5655,
+   "dhash": 17,
+   "histogram": 0.0349,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.4634,
+   "dhash": 17,
+   "histogram": 0.0434,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.488,
+   "dhash": 19,
+   "histogram": 0.1666,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.4833,
+   "dhash": 13,
+   "histogram": 0.139,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.471,
+   "dhash": 20,
+   "histogram": 0.0351,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4497,
+   "dhash": 21,
+   "histogram": 0.0694,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.4723,
+   "dhash": 17,
+   "histogram": 0.082,
+   "distinct": true
+  },
+  {
+   "a": "legislature",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.4947,
+   "dhash": 16,
+   "histogram": 0.0359,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "candidacy",
+   "sameFamily": true,
+   "ssim": 0.8052,
+   "dhash": 7,
+   "histogram": 0.1681,
+   "distinct": false
+  },
+  {
+   "a": "elections",
+   "b": "election-night",
+   "sameFamily": true,
+   "ssim": 0.2664,
+   "dhash": 34,
+   "histogram": 0.1178,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "elections-ballot",
+   "sameFamily": true,
+   "ssim": 0.6435,
+   "dhash": 7,
+   "histogram": 0.0445,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "executive",
+   "sameFamily": false,
+   "ssim": 0.4608,
+   "dhash": 18,
+   "histogram": 0.036,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "executive-president",
+   "sameFamily": false,
+   "ssim": 0.4685,
+   "dhash": 17,
+   "histogram": 0.0717,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "stories",
+   "sameFamily": false,
+   "ssim": 0.4356,
+   "dhash": 15,
+   "histogram": 0.0335,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "laws",
+   "sameFamily": false,
+   "ssim": 0.506,
+   "dhash": 17,
+   "histogram": 0.0645,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.4731,
+   "dhash": 11,
+   "histogram": 0.0564,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.4428,
+   "dhash": 21,
+   "histogram": 0.1487,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.4516,
+   "dhash": 15,
+   "histogram": 0.1251,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4662,
+   "dhash": 18,
+   "histogram": 0.0567,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4587,
+   "dhash": 13,
+   "histogram": 0.0437,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.4656,
+   "dhash": 13,
+   "histogram": 0.0737,
+   "distinct": true
+  },
+  {
+   "a": "elections",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.5285,
+   "dhash": 14,
+   "histogram": 0.057,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "election-night",
+   "sameFamily": true,
+   "ssim": 0.2283,
+   "dhash": 29,
+   "histogram": 0.2504,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "elections-ballot",
+   "sameFamily": true,
+   "ssim": 0.6205,
+   "dhash": 12,
+   "histogram": 0.1499,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "executive",
+   "sameFamily": false,
+   "ssim": 0.4435,
+   "dhash": 21,
+   "histogram": 0.193,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "executive-president",
+   "sameFamily": false,
+   "ssim": 0.4437,
+   "dhash": 20,
+   "histogram": 0.1905,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "stories",
+   "sameFamily": false,
+   "ssim": 0.4192,
+   "dhash": 18,
+   "histogram": 0.1888,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "laws",
+   "sameFamily": false,
+   "ssim": 0.479,
+   "dhash": 14,
+   "histogram": 0.1874,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.4524,
+   "dhash": 16,
+   "histogram": 0.1922,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.4297,
+   "dhash": 16,
+   "histogram": 0.1607,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.459,
+   "dhash": 16,
+   "histogram": 0.2064,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4597,
+   "dhash": 21,
+   "histogram": 0.2025,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4499,
+   "dhash": 14,
+   "histogram": 0.1927,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.4747,
+   "dhash": 14,
+   "histogram": 0.1574,
+   "distinct": true
+  },
+  {
+   "a": "candidacy",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.4981,
+   "dhash": 17,
+   "histogram": 0.2074,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "elections-ballot",
+   "sameFamily": true,
+   "ssim": 0.245,
+   "dhash": 33,
+   "histogram": 0.1374,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "executive",
+   "sameFamily": false,
+   "ssim": 0.2844,
+   "dhash": 32,
+   "histogram": 0.1017,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "executive-president",
+   "sameFamily": false,
+   "ssim": 0.2668,
+   "dhash": 29,
+   "histogram": 0.1589,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "stories",
+   "sameFamily": false,
+   "ssim": 0.2695,
+   "dhash": 27,
+   "histogram": 0.1152,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "laws",
+   "sameFamily": false,
+   "ssim": 0.3731,
+   "dhash": 25,
+   "histogram": 0.068,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.293,
+   "dhash": 29,
+   "histogram": 0.0741,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.2376,
+   "dhash": 23,
+   "histogram": 0.2201,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.2544,
+   "dhash": 27,
+   "histogram": 0.191,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.3212,
+   "dhash": 34,
+   "histogram": 0.0676,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.2677,
+   "dhash": 29,
+   "histogram": 0.1238,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.2875,
+   "dhash": 27,
+   "histogram": 0.1044,
+   "distinct": true
+  },
+  {
+   "a": "election-night",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.3133,
+   "dhash": 32,
+   "histogram": 0.0633,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "executive",
+   "sameFamily": false,
+   "ssim": 0.4518,
+   "dhash": 15,
+   "histogram": 0.067,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "executive-president",
+   "sameFamily": false,
+   "ssim": 0.4573,
+   "dhash": 16,
+   "histogram": 0.0665,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "stories",
+   "sameFamily": false,
+   "ssim": 0.4077,
+   "dhash": 14,
+   "histogram": 0.066,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "laws",
+   "sameFamily": false,
+   "ssim": 0.4991,
+   "dhash": 18,
+   "histogram": 0.085,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.4422,
+   "dhash": 14,
+   "histogram": 0.0766,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.4264,
+   "dhash": 20,
+   "histogram": 0.1397,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.4693,
+   "dhash": 12,
+   "histogram": 0.1183,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4555,
+   "dhash": 15,
+   "histogram": 0.0855,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4659,
+   "dhash": 10,
+   "histogram": 0.0739,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.4562,
+   "dhash": 14,
+   "histogram": 0.0904,
+   "distinct": true
+  },
+  {
+   "a": "elections-ballot",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.4912,
+   "dhash": 15,
+   "histogram": 0.0899,
+   "distinct": true
+  },
+  {
+   "a": "executive",
+   "b": "executive-president",
+   "sameFamily": true,
+   "ssim": 0.8346,
+   "dhash": 9,
+   "histogram": 0.0599,
+   "distinct": false
+  },
+  {
+   "a": "executive",
+   "b": "stories",
+   "sameFamily": false,
+   "ssim": 0.4592,
+   "dhash": 19,
+   "histogram": 0.042,
+   "distinct": true
+  },
+  {
+   "a": "executive",
+   "b": "laws",
+   "sameFamily": false,
+   "ssim": 0.5303,
+   "dhash": 17,
+   "histogram": 0.0565,
+   "distinct": true
+  },
+  {
+   "a": "executive",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.4755,
+   "dhash": 13,
+   "histogram": 0.0446,
+   "distinct": true
+  },
+  {
+   "a": "executive",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.4564,
+   "dhash": 23,
+   "histogram": 0.1616,
+   "distinct": true
+  },
+  {
+   "a": "executive",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.4504,
+   "dhash": 17,
+   "histogram": 0.1348,
+   "distinct": true
+  },
+  {
+   "a": "executive",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4608,
+   "dhash": 20,
+   "histogram": 0.0466,
+   "distinct": true
+  },
+  {
+   "a": "executive",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4544,
+   "dhash": 15,
+   "histogram": 0.0667,
+   "distinct": true
+  },
+  {
+   "a": "executive",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.5103,
+   "dhash": 17,
+   "histogram": 0.0854,
+   "distinct": true
+  },
+  {
+   "a": "executive",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.4748,
+   "dhash": 18,
+   "histogram": 0.0507,
+   "distinct": true
+  },
+  {
+   "a": "executive-president",
+   "b": "stories",
+   "sameFamily": false,
+   "ssim": 0.4387,
+   "dhash": 22,
+   "histogram": 0.0808,
+   "distinct": true
+  },
+  {
+   "a": "executive-president",
+   "b": "laws",
+   "sameFamily": false,
+   "ssim": 0.5312,
+   "dhash": 18,
+   "histogram": 0.1153,
+   "distinct": true
+  },
+  {
+   "a": "executive-president",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.4547,
+   "dhash": 20,
+   "histogram": 0.1008,
+   "distinct": true
+  },
+  {
+   "a": "executive-president",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.4488,
+   "dhash": 24,
+   "histogram": 0.1626,
+   "distinct": true
+  },
+  {
+   "a": "executive-president",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.4468,
+   "dhash": 22,
+   "histogram": 0.1313,
+   "distinct": true
+  },
+  {
+   "a": "executive-president",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4554,
+   "dhash": 17,
+   "histogram": 0.1039,
+   "distinct": true
+  },
+  {
+   "a": "executive-president",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4536,
+   "dhash": 18,
+   "histogram": 0.093,
+   "distinct": true
+  },
+  {
+   "a": "executive-president",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.5032,
+   "dhash": 14,
+   "histogram": 0.1177,
+   "distinct": true
+  },
+  {
+   "a": "executive-president",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.4719,
+   "dhash": 21,
+   "histogram": 0.1088,
+   "distinct": true
+  },
+  {
+   "a": "stories",
+   "b": "laws",
+   "sameFamily": false,
+   "ssim": 0.5125,
+   "dhash": 16,
+   "histogram": 0.0691,
+   "distinct": true
+  },
+  {
+   "a": "stories",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.5019,
+   "dhash": 10,
+   "histogram": 0.0482,
+   "distinct": true
+  },
+  {
+   "a": "stories",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.5137,
+   "dhash": 14,
+   "histogram": 0.1382,
+   "distinct": true
+  },
+  {
+   "a": "stories",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.4571,
+   "dhash": 12,
+   "histogram": 0.1305,
+   "distinct": true
+  },
+  {
+   "a": "stories",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4616,
+   "dhash": 23,
+   "histogram": 0.0601,
+   "distinct": true
+  },
+  {
+   "a": "stories",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4468,
+   "dhash": 16,
+   "histogram": 0.0598,
+   "distinct": true
+  },
+  {
+   "a": "stories",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.4824,
+   "dhash": 16,
+   "histogram": 0.0728,
+   "distinct": true
+  },
+  {
+   "a": "stories",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.4713,
+   "dhash": 11,
+   "histogram": 0.0663,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "draft",
+   "sameFamily": false,
+   "ssim": 0.5355,
+   "dhash": 14,
+   "histogram": 0.032,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.552,
+   "dhash": 10,
+   "histogram": 0.1558,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.5083,
+   "dhash": 14,
+   "histogram": 0.1434,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.5201,
+   "dhash": 17,
+   "histogram": 0.0358,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4851,
+   "dhash": 14,
+   "histogram": 0.0748,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.4988,
+   "dhash": 8,
+   "histogram": 0.0638,
+   "distinct": true
+  },
+  {
+   "a": "laws",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.5471,
+   "dhash": 19,
+   "histogram": 0.0366,
+   "distinct": true
+  },
+  {
+   "a": "draft",
+   "b": "people",
+   "sameFamily": false,
+   "ssim": 0.446,
+   "dhash": 18,
+   "histogram": 0.1574,
+   "distinct": true
+  },
+  {
+   "a": "draft",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.4434,
+   "dhash": 16,
+   "histogram": 0.1332,
+   "distinct": true
+  },
+  {
+   "a": "draft",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4561,
+   "dhash": 23,
+   "histogram": 0.0401,
+   "distinct": true
+  },
+  {
+   "a": "draft",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4685,
+   "dhash": 16,
+   "histogram": 0.0698,
+   "distinct": true
+  },
+  {
+   "a": "draft",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.4453,
+   "dhash": 18,
+   "histogram": 0.0614,
+   "distinct": true
+  },
+  {
+   "a": "draft",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.4867,
+   "dhash": 17,
+   "histogram": 0.0464,
+   "distinct": true
+  },
+  {
+   "a": "people",
+   "b": "state",
+   "sameFamily": false,
+   "ssim": 0.4294,
+   "dhash": 18,
+   "histogram": 0.1757,
+   "distinct": true
+  },
+  {
+   "a": "people",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4334,
+   "dhash": 25,
+   "histogram": 0.1826,
+   "distinct": true
+  },
+  {
+   "a": "people",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.4248,
+   "dhash": 18,
+   "histogram": 0.1732,
+   "distinct": true
+  },
+  {
+   "a": "people",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.4536,
+   "dhash": 16,
+   "histogram": 0.171,
+   "distinct": true
+  },
+  {
+   "a": "people",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.4654,
+   "dhash": 19,
+   "histogram": 0.1816,
+   "distinct": true
+  },
+  {
+   "a": "state",
+   "b": "economy",
+   "sameFamily": false,
+   "ssim": 0.4917,
+   "dhash": 19,
+   "histogram": 0.135,
+   "distinct": true
+  },
+  {
+   "a": "state",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.489,
+   "dhash": 12,
+   "histogram": 0.1305,
+   "distinct": true
+  },
+  {
+   "a": "state",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.5052,
+   "dhash": 12,
+   "histogram": 0.1517,
+   "distinct": true
+  },
+  {
+   "a": "state",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.5085,
+   "dhash": 13,
+   "histogram": 0.1403,
+   "distinct": true
+  },
+  {
+   "a": "economy",
+   "b": "energy",
+   "sameFamily": false,
+   "ssim": 0.5824,
+   "dhash": 15,
+   "histogram": 0.0587,
+   "distinct": true
+  },
+  {
+   "a": "economy",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.5045,
+   "dhash": 15,
+   "histogram": 0.0786,
+   "distinct": true
+  },
+  {
+   "a": "economy",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.5904,
+   "dhash": 18,
+   "histogram": 0.0122,
+   "distinct": true
+  },
+  {
+   "a": "energy",
+   "b": "news",
+   "sameFamily": false,
+   "ssim": 0.4867,
+   "dhash": 14,
+   "histogram": 0.0779,
+   "distinct": true
+  },
+  {
+   "a": "energy",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.5605,
+   "dhash": 13,
+   "histogram": 0.0607,
+   "distinct": true
+  },
+  {
+   "a": "news",
+   "b": "history",
+   "sameFamily": false,
+   "ssim": 0.5201,
+   "dhash": 15,
+   "histogram": 0.084,
+   "distinct": true
+  }
+ ],
+ "portraits": [
+  {
+   "screen": "office",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    170,
+    204
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast286b.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "office",
+   "src": "portraits/cast106c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast263c.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "legislature",
+   "src": "portraits/cast124b.webp",
+   "drawn": [
+    34,
+    41
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "elections",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    100,
+    126
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "elections",
+   "src": "portraits/cast237b.webp",
+   "drawn": [
+    52,
+    62
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "candidacy",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    100,
+    126
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "candidacy",
+   "src": "portraits/cast237b.webp",
+   "drawn": [
+    52,
+    62
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "election-night",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    100,
+    126
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "elections-ballot",
+   "src": "portraits/cast295b.webp",
+   "drawn": [
+    100,
+    126
+   ],
+   "radius": "5px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive",
+   "src": "portraits/cast054b.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive",
+   "src": "portraits/cast285b.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive",
+   "src": "portraits/cast237c.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive",
+   "src": "portraits/cast238c.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive",
+   "src": "portraits/cast175c.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive",
+   "src": "portraits/cast237c.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive",
+   "src": "portraits/cast206c.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive-president",
+   "src": "portraits/cast255b.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive-president",
+   "src": "portraits/cast106c.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive-president",
+   "src": "portraits/cast267b.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive-president",
+   "src": "portraits/cast214b.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive-president",
+   "src": "portraits/cast176b.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive-president",
+   "src": "portraits/cast168c.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "executive-president",
+   "src": "portraits/cast101b.webp",
+   "drawn": [
+    48,
+    48
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "stories",
+   "src": "portraits/cast286b.webp",
+   "drawn": [
+    26,
+    32
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "stories",
+   "src": "portraits/cast198c.webp",
+   "drawn": [
+    26,
+    32
+   ],
+   "radius": "3px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast263c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast095c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast277c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast267c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast105c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast175c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast106c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast028c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast269c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast286c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast130c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/new22c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast214c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast194b.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast299c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast243c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast071c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast136c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/new22c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast065c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast025c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast277c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast138b.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast173c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/new22b.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast198c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast255b.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast267c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast257c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast269c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast075c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast124c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast278c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast184b.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  },
+  {
+   "screen": "people",
+   "src": "portraits/cast241c.webp",
+   "drawn": [
+    96,
+    116
+   ],
+   "radius": "4px",
+   "shadow": "shadow",
+   "border": "1px solid",
+   "fit": "cover"
+  }
+ ],
+ "styleDrift": [
+  {
+   "drawn": "34x41",
+   "count": 6,
+   "radii": [
+    "3px",
+    "5px"
+   ],
+   "shadows": [
+    "shadow"
+   ],
+   "borders": [
+    "1px solid"
+   ],
+   "screens": [
+    "office",
+    "legislature"
+   ],
+   "note": "the same drawn size is finished differently on different screens"
+  }
+ ],
+ "note": "Technical findings are defects a fix can close. Budget findings are measurements against a stated threshold, each with a bench family behind it. Preference findings are numbers about design and choose nothing. No detector here outranks the owner's eye."
+}

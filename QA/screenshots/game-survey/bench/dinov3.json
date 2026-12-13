@@ -1,0 +1,1579 @@
+{
+ "schema": "republic.courts.dinov3/1",
+ "model": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+ "at": "2026-12-13T23:47:28Z",
+ "band": [
+  0.1,
+  0.38
+ ],
+ "loadMs": 1302,
+ "record": {
+  "sha256": "a3c09331325fee3d91d695376687d38173b6d9d38e0f630ae672671fa30c6f3a",
+  "revision": "74f42ac4cfc5b4c43760e940a3cde2254151940e"
+ },
+ "cases": [
+  "ctrl-same-office",
+  "ctrl-roundTrip-office",
+  "ctrl-recompress-office",
+  "dmg-squash-office",
+  "dmg-blur-office",
+  "dmg-tint-office",
+  "dmg-artInDocket-office",
+  "dmg-textContrast-office",
+  "dmg-flatWork-office",
+  "dmg-substituteBand-office",
+  "ctrl-same-legislature",
+  "ctrl-roundTrip-legislature",
+  "ctrl-recompress-legislature",
+  "dmg-squash-legislature",
+  "dmg-blur-legislature",
+  "dmg-tint-legislature",
+  "dmg-artInDocket-legislature",
+  "dmg-textContrast-legislature",
+  "dmg-flatWork-legislature",
+  "dmg-substituteBand-legislature",
+  "ctrl-same-elections",
+  "ctrl-roundTrip-elections",
+  "ctrl-recompress-elections",
+  "dmg-squash-elections",
+  "dmg-blur-elections",
+  "dmg-tint-elections",
+  "dmg-artInDocket-elections",
+  "dmg-textContrast-elections",
+  "dmg-flatWork-elections",
+  "dmg-substituteBand-elections",
+  "ctrl-same-candidacy",
+  "ctrl-roundTrip-candidacy",
+  "ctrl-recompress-candidacy",
+  "dmg-squash-candidacy",
+  "dmg-blur-candidacy",
+  "dmg-tint-candidacy",
+  "dmg-artInDocket-candidacy",
+  "dmg-textContrast-candidacy",
+  "dmg-flatWork-candidacy",
+  "dmg-substituteBand-candidacy",
+  "ctrl-same-election-night",
+  "ctrl-roundTrip-election-night",
+  "ctrl-recompress-election-night",
+  "dmg-squash-election-night",
+  "dmg-blur-election-night",
+  "dmg-tint-election-night",
+  "dmg-artInDocket-election-night",
+  "dmg-textContrast-election-night",
+  "dmg-flatWork-election-night",
+  "dmg-substituteBand-election-night",
+  "ctrl-same-elections-ballot",
+  "ctrl-roundTrip-elections-ballot",
+  "ctrl-recompress-elections-ballot",
+  "dmg-squash-elections-ballot",
+  "dmg-blur-elections-ballot",
+  "dmg-tint-elections-ballot",
+  "dmg-artInDocket-elections-ballot",
+  "dmg-textContrast-elections-ballot",
+  "dmg-flatWork-elections-ballot",
+  "dmg-substituteBand-elections-ballot",
+  "ctrl-same-executive",
+  "ctrl-roundTrip-executive",
+  "ctrl-recompress-executive",
+  "dmg-squash-executive",
+  "dmg-blur-executive",
+  "dmg-tint-executive",
+  "dmg-artInDocket-executive",
+  "dmg-textContrast-executive",
+  "dmg-flatWork-executive",
+  "dmg-substituteBand-executive",
+  "ctrl-same-stories",
+  "ctrl-roundTrip-stories",
+  "ctrl-recompress-stories",
+  "dmg-squash-stories",
+  "dmg-blur-stories",
+  "dmg-tint-stories",
+  "dmg-artInDocket-stories",
+  "dmg-textContrast-stories",
+  "dmg-flatWork-stories",
+  "dmg-substituteBand-stories",
+  "ctrl-same-news",
+  "ctrl-roundTrip-news",
+  "ctrl-recompress-news",
+  "dmg-squash-news",
+  "dmg-blur-news",
+  "dmg-tint-news",
+  "dmg-artInDocket-news",
+  "dmg-textContrast-news",
+  "dmg-flatWork-news",
+  "dmg-substituteBand-news",
+  "ctrl-same-people",
+  "ctrl-roundTrip-people",
+  "ctrl-recompress-people",
+  "dmg-squash-people",
+  "dmg-blur-people",
+  "dmg-tint-people",
+  "dmg-artInDocket-people",
+  "dmg-textContrast-people",
+  "dmg-flatWork-people",
+  "dmg-substituteBand-people",
+  "ctrl-same-energy",
+  "ctrl-roundTrip-energy",
+  "ctrl-recompress-energy",
+  "dmg-squash-energy",
+  "dmg-blur-energy",
+  "dmg-tint-energy",
+  "dmg-artInDocket-energy",
+  "dmg-textContrast-energy",
+  "dmg-flatWork-energy",
+  "dmg-substituteBand-energy",
+  "ctrl-same-history",
+  "ctrl-roundTrip-history",
+  "ctrl-recompress-history",
+  "dmg-squash-history",
+  "dmg-blur-history",
+  "dmg-tint-history",
+  "dmg-artInDocket-history",
+  "dmg-textContrast-history",
+  "dmg-flatWork-history",
+  "dmg-substituteBand-history"
+ ],
+ "rows": {
+  "ctrl-same-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9997,
+    "a_b": 0.9997
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9928,
+    "a_b": 0.9928
+   }
+  },
+  "ctrl-recompress-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9811,
+    "a_b": 0.9811
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9041,
+    "a_b": 0.9041
+   }
+  },
+  "dmg-squash-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9052,
+    "a_b": 0.9052
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8318,
+    "a_b": 0.8318
+   }
+  },
+  "dmg-blur-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9976,
+    "a_b": 0.9976
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9389,
+    "a_b": 0.9389
+   }
+  },
+  "dmg-tint-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9522,
+    "a_b": 0.9522
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9453,
+    "a_b": 0.9453
+   }
+  },
+  "dmg-artInDocket-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9397,
+    "a_b": 0.9397
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9517,
+    "a_b": 0.9517
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9198,
+    "a_b": 0.9198
+   }
+  },
+  "dmg-flatWork-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9932,
+    "a_b": 0.9932
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-office": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.4956,
+    "a_b": 0.4956
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.3023,
+    "a_b": 0.3023
+   }
+  },
+  "ctrl-same-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9997,
+    "a_b": 0.9997
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9938,
+    "a_b": 0.9938
+   }
+  },
+  "ctrl-recompress-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9816,
+    "a_b": 0.9816
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9463,
+    "a_b": 0.9463
+   }
+  },
+  "dmg-squash-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9346,
+    "a_b": 0.9346
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9674,
+    "a_b": 0.9674
+   }
+  },
+  "dmg-blur-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9964,
+    "a_b": 0.9964
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9438,
+    "a_b": 0.9438
+   }
+  },
+  "dmg-tint-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9492,
+    "a_b": 0.9492
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9539,
+    "a_b": 0.9539
+   }
+  },
+  "dmg-artInDocket-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.8082,
+    "a_b": 0.8082
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9751,
+    "a_b": 0.9751
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9885,
+    "a_b": 0.9885
+   }
+  },
+  "dmg-flatWork-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9829,
+    "a_b": 0.9829
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-legislature": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.7913,
+    "a_b": 0.7913
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.3536,
+    "a_b": 0.3536
+   }
+  },
+  "ctrl-same-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9997,
+    "a_b": 0.9997
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9921,
+    "a_b": 0.9921
+   }
+  },
+  "ctrl-recompress-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9651,
+    "a_b": 0.9651
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8741,
+    "a_b": 0.8741
+   }
+  },
+  "dmg-squash-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9521,
+    "a_b": 0.9521
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9338,
+    "a_b": 0.9338
+   }
+  },
+  "dmg-blur-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9969,
+    "a_b": 0.9969
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9451,
+    "a_b": 0.9451
+   }
+  },
+  "dmg-tint-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9573,
+    "a_b": 0.9573
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9677,
+    "a_b": 0.9677
+   }
+  },
+  "dmg-artInDocket-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.8929,
+    "a_b": 0.8929
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9255,
+    "a_b": 0.9255
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9506,
+    "a_b": 0.9506
+   }
+  },
+  "dmg-flatWork-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9889,
+    "a_b": 0.9889
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-elections": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9999,
+    "a_b": 0.9999
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9981,
+    "a_b": 0.9981
+   }
+  },
+  "ctrl-same-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9997,
+    "a_b": 0.9997
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9926,
+    "a_b": 0.9926
+   }
+  },
+  "ctrl-recompress-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.96,
+    "a_b": 0.96
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8813,
+    "a_b": 0.8813
+   }
+  },
+  "dmg-squash-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9584,
+    "a_b": 0.9584
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9302,
+    "a_b": 0.9302
+   }
+  },
+  "dmg-blur-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9968,
+    "a_b": 0.9968
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9463,
+    "a_b": 0.9463
+   }
+  },
+  "dmg-tint-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9487,
+    "a_b": 0.9487
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.969,
+    "a_b": 0.969
+   }
+  },
+  "dmg-artInDocket-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9053,
+    "a_b": 0.9053
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9349,
+    "a_b": 0.9349
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.951,
+    "a_b": 0.951
+   }
+  },
+  "dmg-flatWork-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9875,
+    "a_b": 0.9875
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-candidacy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.7625,
+    "a_b": 0.7625
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.5066,
+    "a_b": 0.5066
+   }
+  },
+  "ctrl-same-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9989,
+    "a_b": 0.9989
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.991,
+    "a_b": 0.991
+   }
+  },
+  "ctrl-recompress-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9377,
+    "a_b": 0.9377
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8111,
+    "a_b": 0.8111
+   }
+  },
+  "dmg-squash-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.8568,
+    "a_b": 0.8568
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8186,
+    "a_b": 0.8186
+   }
+  },
+  "dmg-blur-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9941,
+    "a_b": 0.9941
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9345,
+    "a_b": 0.9345
+   }
+  },
+  "dmg-tint-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9228,
+    "a_b": 0.9228
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9259,
+    "a_b": 0.9259
+   }
+  },
+  "dmg-artInDocket-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9231,
+    "a_b": 0.9231
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9735,
+    "a_b": 0.9735
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9849,
+    "a_b": 0.9849
+   }
+  },
+  "dmg-flatWork-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9899,
+    "a_b": 0.9899
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-election-night": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.6558,
+    "a_b": 0.6558
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.5051,
+    "a_b": 0.5051
+   }
+  },
+  "ctrl-same-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9998,
+    "a_b": 0.9998
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9937,
+    "a_b": 0.9937
+   }
+  },
+  "ctrl-recompress-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9665,
+    "a_b": 0.9665
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8674,
+    "a_b": 0.8674
+   }
+  },
+  "dmg-squash-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9521,
+    "a_b": 0.9521
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9173,
+    "a_b": 0.9173
+   }
+  },
+  "dmg-blur-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9968,
+    "a_b": 0.9968
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9487,
+    "a_b": 0.9487
+   }
+  },
+  "dmg-tint-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.945,
+    "a_b": 0.945
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9673,
+    "a_b": 0.9673
+   }
+  },
+  "dmg-artInDocket-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9261,
+    "a_b": 0.9261
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9283,
+    "a_b": 0.9283
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9483,
+    "a_b": 0.9483
+   }
+  },
+  "dmg-flatWork-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9834,
+    "a_b": 0.9834
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-elections-ballot": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.6691,
+    "a_b": 0.6691
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.4775,
+    "a_b": 0.4775
+   }
+  },
+  "ctrl-same-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9995,
+    "a_b": 0.9995
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9968,
+    "a_b": 0.9968
+   }
+  },
+  "ctrl-recompress-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.97,
+    "a_b": 0.97
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.929,
+    "a_b": 0.929
+   }
+  },
+  "dmg-squash-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9115,
+    "a_b": 0.9115
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9395,
+    "a_b": 0.9395
+   }
+  },
+  "dmg-blur-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9974,
+    "a_b": 0.9974
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.961,
+    "a_b": 0.961
+   }
+  },
+  "dmg-tint-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9507,
+    "a_b": 0.9507
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9375,
+    "a_b": 0.9375
+   }
+  },
+  "dmg-artInDocket-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9494,
+    "a_b": 0.9494
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9292,
+    "a_b": 0.9292
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9413,
+    "a_b": 0.9413
+   }
+  },
+  "dmg-flatWork-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9744,
+    "a_b": 0.9744
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-executive": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.7397,
+    "a_b": 0.7397
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.5625,
+    "a_b": 0.5625
+   }
+  },
+  "ctrl-same-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9996,
+    "a_b": 0.9996
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9889,
+    "a_b": 0.9889
+   }
+  },
+  "ctrl-recompress-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9641,
+    "a_b": 0.9641
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8797,
+    "a_b": 0.8797
+   }
+  },
+  "dmg-squash-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9086,
+    "a_b": 0.9086
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8722,
+    "a_b": 0.8722
+   }
+  },
+  "dmg-blur-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9943,
+    "a_b": 0.9943
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9335,
+    "a_b": 0.9335
+   }
+  },
+  "dmg-tint-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9319,
+    "a_b": 0.9319
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9089,
+    "a_b": 0.9089
+   }
+  },
+  "dmg-artInDocket-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9215,
+    "a_b": 0.9215
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9804,
+    "a_b": 0.9804
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9789,
+    "a_b": 0.9789
+   }
+  },
+  "dmg-flatWork-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9755,
+    "a_b": 0.9755
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-stories": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.7797,
+    "a_b": 0.7797
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.5313,
+    "a_b": 0.5313
+   }
+  },
+  "ctrl-same-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9993,
+    "a_b": 0.9993
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9938,
+    "a_b": 0.9938
+   }
+  },
+  "ctrl-recompress-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9367,
+    "a_b": 0.9367
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8861,
+    "a_b": 0.8861
+   }
+  },
+  "dmg-squash-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9185,
+    "a_b": 0.9185
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9025,
+    "a_b": 0.9025
+   }
+  },
+  "dmg-blur-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9961,
+    "a_b": 0.9961
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9438,
+    "a_b": 0.9438
+   }
+  },
+  "dmg-tint-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9527,
+    "a_b": 0.9527
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.948,
+    "a_b": 0.948
+   }
+  },
+  "dmg-artInDocket-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9118,
+    "a_b": 0.9118
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9544,
+    "a_b": 0.9544
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9412,
+    "a_b": 0.9412
+   }
+  },
+  "dmg-flatWork-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9864,
+    "a_b": 0.9864
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-news": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.6734,
+    "a_b": 0.6734
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.536,
+    "a_b": 0.536
+   }
+  },
+  "ctrl-same-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9997,
+    "a_b": 0.9997
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9869,
+    "a_b": 0.9869
+   }
+  },
+  "ctrl-recompress-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9518,
+    "a_b": 0.9518
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8937,
+    "a_b": 0.8937
+   }
+  },
+  "dmg-squash-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9213,
+    "a_b": 0.9213
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8862,
+    "a_b": 0.8862
+   }
+  },
+  "dmg-blur-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9958,
+    "a_b": 0.9958
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9243,
+    "a_b": 0.9243
+   }
+  },
+  "dmg-tint-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9419,
+    "a_b": 0.9419
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9119,
+    "a_b": 0.9119
+   }
+  },
+  "dmg-artInDocket-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9272,
+    "a_b": 0.9272
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9854,
+    "a_b": 0.9854
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9844,
+    "a_b": 0.9844
+   }
+  },
+  "dmg-flatWork-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9857,
+    "a_b": 0.9857
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-people": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.6264,
+    "a_b": 0.6264
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.4832,
+    "a_b": 0.4832
+   }
+  },
+  "ctrl-same-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9996,
+    "a_b": 0.9996
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9926,
+    "a_b": 0.9926
+   }
+  },
+  "ctrl-recompress-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9627,
+    "a_b": 0.9627
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8972,
+    "a_b": 0.8972
+   }
+  },
+  "dmg-squash-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.931,
+    "a_b": 0.931
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9047,
+    "a_b": 0.9047
+   }
+  },
+  "dmg-blur-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9976,
+    "a_b": 0.9976
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.944,
+    "a_b": 0.944
+   }
+  },
+  "dmg-tint-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9618,
+    "a_b": 0.9618
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9617,
+    "a_b": 0.9617
+   }
+  },
+  "dmg-artInDocket-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9321,
+    "a_b": 0.9321
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9442,
+    "a_b": 0.9442
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9671,
+    "a_b": 0.9671
+   }
+  },
+  "dmg-flatWork-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9933,
+    "a_b": 0.9933
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-energy": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.6069,
+    "a_b": 0.6069
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.3293,
+    "a_b": 0.3293
+   }
+  },
+  "ctrl-same-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "ctrl-roundTrip-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9997,
+    "a_b": 0.9997
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9895,
+    "a_b": 0.9895
+   }
+  },
+  "ctrl-recompress-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9752,
+    "a_b": 0.9752
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.8822,
+    "a_b": 0.8822
+   }
+  },
+  "dmg-squash-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9556,
+    "a_b": 0.9556
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9508,
+    "a_b": 0.9508
+   }
+  },
+  "dmg-blur-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9974,
+    "a_b": 0.9974
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9303,
+    "a_b": 0.9303
+   }
+  },
+  "dmg-tint-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9666,
+    "a_b": 0.9666
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9792,
+    "a_b": 0.9792
+   }
+  },
+  "dmg-artInDocket-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9279,
+    "a_b": 0.9279
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-textContrast-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9512,
+    "a_b": 0.9512
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.9723,
+    "a_b": 0.9723
+   }
+  },
+  "dmg-flatWork-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.9827,
+    "a_b": 0.9827
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 1.0,
+    "a_b": 1.0
+   }
+  },
+  "dmg-substituteBand-history": {
+   "whole": {
+    "ref_a": 1.0,
+    "ref_b": 0.5528,
+    "a_b": 0.5528
+   },
+   "band": {
+    "ref_a": 1.0,
+    "ref_b": 0.3442,
+    "a_b": 0.3442
+   }
+  }
+ },
+ "note": "Cosine similarity of DINOv3 embeddings against the approved capture. Reference-aware, like the perceptual instrument; scored on the bench and never used as a verdict on its own."
+}

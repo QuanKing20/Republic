@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game-wide visual audit</title><style>
+:root{--bg:#0d1218;--panel:#141c25;--panel2:#101821;--ink:#dfe7ef;--dim:#9cabb9;--line:#26313d;--gold:#d8b874;
+--tech:#e4776b;--budget:#e2b25a;--pref:#7fa9d8;--ok:#7fb98a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
+header.p{border-bottom:1px solid var(--line);padding:22px 30px 16px;background:linear-gradient(180deg,#131c26,#0d1218)}
+h1{margin:0 0 4px;font:600 22px/1.25 ui-serif,Georgia,serif;letter-spacing:.01em;color:#f0e6d2}
+h2{margin:30px 30px 10px;font:600 17px/1.3 ui-serif,Georgia,serif;color:#efe6d6}
+h3{margin:0 0 6px;font:600 14px/1.35 ui-sans-serif,system-ui;letter-spacing:.02em;color:#e8dfcf}
+main{padding:0 30px 60px}
+.sec{padding:0 0 4px}
+.sub{color:var(--dim);font-size:13.5px;max-width:108ch}
+a{color:#cfe0f2;text-decoration:none;border-bottom:1px solid #33465a}
+a:hover{border-bottom-color:#7fa9d8}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+nav a{border:1px solid var(--line);border-radius:5px;padding:5px 11px;font-size:13px;background:#111922}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:18px 0 6px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:10px 12px}
+.kpi b{display:block;font:600 21px/1.2 ui-sans-serif;color:#f2ead9}
+.kpi small{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:14px 0 4px}
+.legend div{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:6px;padding:9px 12px;font-size:13px;color:#c8d4e0}
+.legend .technical{border-left-color:var(--tech)} .legend .budget{border-left-color:var(--budget)} .legend .preference{border-left-color:var(--pref)}
+.fam{margin:26px 30px 8px;font:600 13px/1.3 ui-sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:16px;padding:0 30px}
+.screen{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
+.screen .shot{background:#070a0d;border-bottom:1px solid var(--line)}
+.screen .shot img{display:block;width:100%;height:auto}
+.screen .body{padding:12px 14px 14px}
+.head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.head h3{margin:0;font-size:15.5px;color:#f1e7d5}
+.badge{font:600 10.5px/1 ui-sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:4px 6px;border:1px solid var(--line);color:var(--dim)}
+.badge.technical{color:#f0b0a8;border-color:#5a3230;background:#2a1715}
+.badge.budget{color:#f0d39a;border-color:#5a482a;background:#2a2317}
+.badge.preference{color:#bcd6ef;border-color:#2c4257;background:#16222c}
+.badge.clean{color:#a9d6b4;border-color:#2f4a37;background:#152318}
+.badge.holdout{color:#d8c3ee;border-color:#463a58;background:#211a2b}
+.badge.warn{color:#f0b0a8;border-color:#5a3230;background:#2a1715}
+.note{color:var(--dim);font-size:13px;margin:2px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.find{border-top:1px dashed var(--line);padding:7px 0 0;margin-top:7px}
+.find .msg{font-size:13.2px;color:#dbe4ee}
+.find .meta{color:var(--dim);font-size:12px;margin-top:2px}
+.find .meas{color:#a9b7c6;font-size:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-word}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#070a0d}
+.miss{color:#f0b0a8} .right{color:#a9d6b4} .abstain{color:var(--dim)}
+footer{margin:36px 30px 0;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px}
+code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1px 4px;font-size:12.5px}
+</style></head>
+<body><header class="p"><h1>Game-wide visual audit</h1><nav><a href="index.html">Screens</a><a href="bench.html">Defect bench</a><a href="corrections.html">Corrections</a></nav></header>
+<main><div class="strip">
+    <div class="kpi"><b>17</b><small>screens</small></div><div class="kpi"><b>15</b><small>clean</small></div><div class="kpi"><b>1</b><small>technical</small></div>
+    <div class="kpi"><b>1</b><small>budget</small></div><div class="kpi"><b>1</b><small>preference</small></div>
+    <div class="kpi"><b>134 / 136</b><small>distinct compositions</small></div><div class="kpi"><b>0.10 %</b><small>mean near-white</small></div>
+  </div>
+<div class="sub">Revision <code>74f42ac4</code>, chromium 159.0.8154.6, one 1440 px frame per screen, from the fixtures in <code>tools/qa/art-director/game-survey.js</code>. The whole-plate capture of each screen is one click away.</div>
+<div class="legend">
+    <div class="technical"><b>TECHNICAL</b> — the rendering is wrong whatever you like: a control that names no handler, a picture that never painted, text cut off, a target too small, a picture at the wrong aspect.</div>
+    <div class="budget"><b>BUDGET</b> — a measurement against a stated threshold (near-white area, a picture over the working area, a flat frame). Each has a bench family that proves the instrument can see the defect it claims.</div>
+    <div class="preference"><b>PREFERENCE</b> — a number about design taste: repetition, a short type ladder, a sparse screen. Shown with its measurement; it chooses nothing.</div>
+  </div>
+<div class="sub" style="margin-top:14px"><b>Held out:</b> 8 screens (laws, draft, people, state, economy, energy, news, history) were not used to set the thresholds. <b>Calibration:</b> 9 screens.</div>
+<div class="fam" id="fam-office">Office</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/office@1440.png"><img loading="lazy" src="../screens/office@1440.png" alt="office first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>office</h3>
+            <span class="badge technical">technical</span>
+            
+            <a href="../screens/office@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the career desk of a sitting state legislator</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.157</td><td class="n">0.06 %</td><td class="n">68.2 %</td>
+          <td class="n">13</td><td class="n">4421</td><td class="n">5</td></tr></table>
+          <div class="find">
+    <span class="badge technical">technical</span>
+    <span class="msg">&quot;Hide&quot; is 45x21 px, below the 24 px target</span>
+    <div class="meas">smallTarget · low · measured text=Hide, size=45/21 · rule &gt;= 24 px</div>
+  </div>
+        </div></section>
+</div>
+<div class="fam" id="fam-legislature">Legislature</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/legislature@1440.png"><img loading="lazy" src="../screens/legislature@1440.png" alt="legislature first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>legislature</h3>
+            <span class="badge clean">no finding</span>
+            
+            <a href="../screens/legislature@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the chamber: bills, stages, committee work</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.150</td><td class="n">0.09 %</td><td class="n">58.5 %</td>
+          <td class="n">11</td><td class="n">2848</td><td class="n">9</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<div class="fam" id="fam-elections">Elections</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/elections@1440.png"><img loading="lazy" src="../screens/elections@1440.png" alt="elections first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>elections</h3>
+            <span class="badge clean">no finding</span>
+            
+            <a href="../screens/elections@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the Elections tab before a filing</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.168</td><td class="n">0.16 %</td><td class="n">46.2 %</td>
+          <td class="n">12</td><td class="n">6749</td><td class="n">3</td></tr></table>
+          <div class="find">
+    <span class="badge preference">preference</span>
+    <span class="msg">this screen reads as the same composition as candidacy (SSIM 0.805, 7 hash bits apart)</span>
+    <div class="meas">repetition · low · measured readsLike=candidacy, ssim=0.805, dhash=7 · rule a distinct composition · composition distance, measured between captures</div>
+  </div>
+        </div></section>
+<section class="screen">
+        <div class="shot"><a href="../screens/candidacy@1440.png"><img loading="lazy" src="../screens/candidacy@1440.png" alt="candidacy first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>candidacy</h3>
+            <span class="badge clean">no finding</span>
+            
+            <a href="../screens/candidacy@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">candidate creation: the declaration card for the state seat</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.199</td><td class="n">0.02 %</td><td class="n">42.9 %</td>
+          <td class="n">12</td><td class="n">9106</td><td class="n">3</td></tr></table>
+          <div class="find">
+    <span class="badge preference">preference</span>
+    <span class="msg">this screen reads as the same composition as elections (SSIM 0.805, 7 hash bits apart)</span>
+    <div class="meas">repetition · low · measured readsLike=elections, ssim=0.805, dhash=7 · rule a distinct composition · composition distance, measured between captures</div>
+  </div>
+        </div></section>
+<section class="screen">
+        <div class="shot"><a href="../screens/election-night@1440.png"><img loading="lazy" src="../screens/election-night@1440.png" alt="election-night first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>election-night</h3>
+            <span class="badge budget">budget</span>
+            
+            <a href="../screens/election-night@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">election night: the count in progress</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.099</td><td class="n">0.00 %</td><td class="n">87.4 %</td>
+          <td class="n">10</td><td class="n">4875</td><td class="n">2</td></tr></table>
+          <div class="find">
+    <span class="badge budget">budget</span>
+    <span class="msg">the frame's luminance spread is 0.0861: a page with almost no light and shade</span>
+    <div class="meas">flatFrame · medium · measured lumStd=0.086, threshold=0.1 · rule &gt;= 0.10 luminance spread · bench: flatWork</div>
+  </div>
+        </div></section>
+<section class="screen">
+        <div class="shot"><a href="../screens/elections-ballot@1440.png"><img loading="lazy" src="../screens/elections-ballot@1440.png" alt="elections-ballot first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>elections-ballot</h3>
+            <span class="badge clean">no finding</span>
+            
+            <a href="../screens/elections-ballot@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">candidate creation from the outside: ballot access, no campaign yet</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.174</td><td class="n">0.06 %</td><td class="n">48.5 %</td>
+          <td class="n">6</td><td class="n">4892</td><td class="n">2</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<div class="fam" id="fam-executive">Executive</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/executive@1440.png"><img loading="lazy" src="../screens/executive@1440.png" alt="executive first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>executive</h3>
+            <span class="badge clean">no finding</span>
+            
+            <a href="../screens/executive@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the governor's desk</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.148</td><td class="n">0.20 %</td><td class="n">64.7 %</td>
+          <td class="n">10</td><td class="n">4360</td><td class="n">9</td></tr></table>
+          <div class="find">
+    <span class="badge preference">preference</span>
+    <span class="msg">this screen reads as the same composition as executive-president (SSIM 0.835, 9 hash bits apart)</span>
+    <div class="meas">repetition · low · measured readsLike=executive-president, ssim=0.835, dhash=9 · rule a distinct composition · composition distance, measured between captures</div>
+  </div>
+        </div></section>
+<section class="screen">
+        <div class="shot"><a href="../screens/executive-president@1440.png"><img loading="lazy" src="../screens/executive-president@1440.png" alt="executive-president first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>executive-president</h3>
+            <span class="badge clean">no finding</span>
+            
+            <a href="../screens/executive-president@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the president's desk</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.165</td><td class="n">0.20 %</td><td class="n">57.2 %</td>
+          <td class="n">10</td><td class="n">4715</td><td class="n">9</td></tr></table>
+          <div class="find">
+    <span class="badge preference">preference</span>
+    <span class="msg">this screen reads as the same composition as executive (SSIM 0.835, 9 hash bits apart)</span>
+    <div class="meas">repetition · low · measured readsLike=executive, ssim=0.835, dhash=9 · rule a distinct composition · composition distance, measured between captures</div>
+  </div>
+        </div></section>
+</div>
+<div class="fam" id="fam-stories">Stories</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/stories@1440.png"><img loading="lazy" src="../screens/stories@1440.png" alt="stories first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>stories</h3>
+            <span class="badge clean">no finding</span>
+            
+            <a href="../screens/stories@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">a story file that needs a decision</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.158</td><td class="n">0.09 %</td><td class="n">71.3 %</td>
+          <td class="n">10</td><td class="n">2839</td><td class="n">3</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<div class="fam" id="fam-laws">Laws</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/laws@1440.png"><img loading="lazy" src="../screens/laws@1440.png" alt="laws first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>laws</h3>
+            <span class="badge clean">no finding</span>
+            <span class="badge holdout">holdout</span>
+            <a href="../screens/laws@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the law ledger</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.150</td><td class="n">0.01 %</td><td class="n">62.5 %</td>
+          <td class="n">5</td><td class="n">743</td><td class="n">1</td></tr></table>
+          <div class="find">
+    <span class="badge preference">preference</span>
+    <span class="msg">the first screen holds 743 characters of record: a workspace with little to read</span>
+    <div class="meas">sparse · low · measured textChars=743, cards=5 · rule &gt;= 900 characters in the first screen</div>
+  </div>
+        </div></section>
+</div>
+<div class="fam" id="fam-draft">Draft</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/draft@1440.png"><img loading="lazy" src="../screens/draft@1440.png" alt="draft first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>draft</h3>
+            <span class="badge clean">no finding</span>
+            <span class="badge holdout">holdout</span>
+            <a href="../screens/draft@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the drafting desk</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.150</td><td class="n">0.07 %</td><td class="n">62.7 %</td>
+          <td class="n">6</td><td class="n">1375</td><td class="n">1</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<div class="fam" id="fam-people">People</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/people@1440.png"><img loading="lazy" src="../screens/people@1440.png" alt="people first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>people</h3>
+            <span class="badge clean">no finding</span>
+            <span class="badge holdout">holdout</span>
+            <a href="../screens/people@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">people and institutions</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.164</td><td class="n">0.05 %</td><td class="n">61.3 %</td>
+          <td class="n">9</td><td class="n">5396</td><td class="n">37</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<div class="fam" id="fam-state">State</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/state@1440.png"><img loading="lazy" src="../screens/state@1440.png" alt="state first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>state</h3>
+            <span class="badge clean">no finding</span>
+            <span class="badge holdout">holdout</span>
+            <a href="../screens/state@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the nation</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.199</td><td class="n">0.11 %</td><td class="n">50.2 %</td>
+          <td class="n">10</td><td class="n">1866</td><td class="n">1</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<div class="fam" id="fam-economy">Economy</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/economy@1440.png"><img loading="lazy" src="../screens/economy@1440.png" alt="economy first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>economy</h3>
+            <span class="badge clean">no finding</span>
+            <span class="badge holdout">holdout</span>
+            <a href="../screens/economy@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the economy</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.149</td><td class="n">0.05 %</td><td class="n">60.9 %</td>
+          <td class="n">9</td><td class="n">2458</td><td class="n">1</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<div class="fam" id="fam-energy">Energy</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/energy@1440.png"><img loading="lazy" src="../screens/energy@1440.png" alt="energy first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>energy</h3>
+            <span class="badge clean">no finding</span>
+            <span class="badge holdout">holdout</span>
+            <a href="../screens/energy@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">energy</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.173</td><td class="n">0.02 %</td><td class="n">54.2 %</td>
+          <td class="n">11</td><td class="n">3567</td><td class="n">1</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<div class="fam" id="fam-news">News</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/news@1440.png"><img loading="lazy" src="../screens/news@1440.png" alt="news first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>news</h3>
+            <span class="badge clean">no finding</span>
+            <span class="badge holdout">holdout</span>
+            <a href="../screens/news@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the press</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.158</td><td class="n">0.01 %</td><td class="n">58.9 %</td>
+          <td class="n">10</td><td class="n">3024</td><td class="n">1</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<div class="fam" id="fam-history">History</div><div class="grid">
+<section class="screen">
+        <div class="shot"><a href="../screens/history@1440.png"><img loading="lazy" src="../screens/history@1440.png" alt="history first screen"></a></div>
+        <div class="body">
+          <div class="head"><h3>history</h3>
+            <span class="badge clean">no finding</span>
+            <span class="badge holdout">holdout</span>
+            <a href="../screens/history@1440-full.png">whole plate</a>
+          </div>
+          <div class="note">the record of the career</div>
+          <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">below .15</th><th class="n">type steps</th><th class="n">chars</th><th class="n">images</th></tr>
+          <tr><td class="n">0.151</td><td class="n">0.02 %</td><td class="n">46.8 %</td>
+          <td class="n">8</td><td class="n">1100</td><td class="n">1</td></tr></table>
+          <div class="find"><div class="msg">No finding.</div></div>
+        </div></section>
+</div>
+<h2>Composition distance</h2><div class="sec">
+    <div class="sub">134 of 136 pairs of screens read as different compositions (SSIM and a difference hash on the same grid). The pairs below read as the same composition; both are listed, and only a person can say whether that is house style or a rut.</div>
+    <table><tr><th>screen</th><th>reads like</th><th class="n">SSIM</th><th class="n">hash bits</th><th>same family</th></tr>
+    <tr><td>elections</td><td>candidacy</td><td class="n">0.805</td><td class="n">7</td><td>yes</td></tr><tr><td>executive</td><td>executive-president</td><td class="n">0.835</td><td class="n">9</td><td>yes</td></tr>
+    </table></div>
+<h2>Image styling</h2><div class="sec">
+    <div class="sub">Portraits are compared with other portraits of the same drawn size, across screens. A difference here is a finish that drifted, not a design.</div>
+    <table><tr><th>drawn size</th><th class="n">count</th><th>radii</th><th>shadow</th><th>screens</th></tr>
+    <tr><td>34x41</td><td class="n">6</td><td>3px, 5px</td><td>shadow</td><td>office, legislature</td></tr>
+    </table></div>
+<h2>Thresholds</h2><div class="sec"><div class="sub">Every rule the page used, with the standard or bench family behind it. They are data in <code>defects.js</code>.</div>
+    <table><tr><th>measure</th><th class="n">value</th></tr>
+    <tr><td>glareBright95</td><td class="n">0.04</td></tr><tr><td>glareMean</td><td class="n">0.42</td></tr><tr><td>glareDarkFloor</td><td class="n">0.15</td></tr><tr><td>textContrastFloor</td><td class="n">4.5</td></tr><tr><td>largeTextContrastFloor</td><td class="n">3</td></tr><tr><td>targetMin</td><td class="n">24</td></tr><tr><td>photoMass</td><td class="n">0.1</td></tr><tr><td>photoShare</td><td class="n">0.45</td></tr><tr><td>glyphGap</td><td class="n">0.22</td></tr><tr><td>topEnergy</td><td class="n">0.16</td></tr><tr><td>typeSteps</td><td class="n">4</td></tr><tr><td>typeLead</td><td class="n">1.45</td></tr><tr><td>sparseChars</td><td class="n">900</td></tr><tr><td>artOverTextShare</td><td class="n">0.2</td></tr></table></div></main><footer>Read from <code>game-survey.json</code> (sha256 <code>a3c09331</code>) and <code>defects.json</code>. Technical findings are defects a fix can close. Budget findings are measurements against a stated threshold, each with a bench family behind it. Preference findings are numbers about design and choose nothing. No detector here outranks the owner's eye.</footer></body></html>

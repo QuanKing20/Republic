@@ -1,0 +1,220 @@
+{
+ "schema": "republic.game.gallery/1",
+ "at": "2026-12-13T23:48:23.713Z",
+ "revision": "74f42ac4cfc5b4c43760e940a3cde2254151940e",
+ "recordSha256": "a3c09331325fee3d91d695376687d38173b6d9d38e0f630ae672671fa30c6f3a",
+ "pages": [
+  "index.html",
+  "bench.html",
+  "corrections.html"
+ ],
+ "screens": [
+  {
+   "screen": "office",
+   "status": "technical",
+   "counts": {
+    "technical": 1,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": [
+    "smallTarget"
+   ]
+  },
+  {
+   "screen": "legislature",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  },
+  {
+   "screen": "elections",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": [
+    "repetition"
+   ]
+  },
+  {
+   "screen": "candidacy",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": [
+    "repetition"
+   ]
+  },
+  {
+   "screen": "election-night",
+   "status": "budget",
+   "counts": {
+    "technical": 0,
+    "budget": 1,
+    "preference": 0
+   },
+   "findings": [
+    "flatFrame"
+   ]
+  },
+  {
+   "screen": "elections-ballot",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  },
+  {
+   "screen": "executive",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": [
+    "repetition"
+   ]
+  },
+  {
+   "screen": "executive-president",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": [
+    "repetition"
+   ]
+  },
+  {
+   "screen": "stories",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  },
+  {
+   "screen": "laws",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 1
+   },
+   "findings": [
+    "sparse"
+   ]
+  },
+  {
+   "screen": "draft",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  },
+  {
+   "screen": "people",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  },
+  {
+   "screen": "state",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  },
+  {
+   "screen": "economy",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  },
+  {
+   "screen": "energy",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  },
+  {
+   "screen": "news",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  },
+  {
+   "screen": "history",
+   "status": "clean",
+   "counts": {
+    "technical": 0,
+    "budget": 0,
+    "preference": 0
+   },
+   "findings": []
+  }
+ ],
+ "bench": {
+  "cases": 120,
+  "holdouts": 40,
+  "rules": {
+   "R1_measured": {
+    "decided": 75,
+    "correct": 75,
+    "wrong": 0,
+    "falsePositives": 0
+   },
+   "R2_measured_dinov3": {
+    "decided": 75,
+    "correct": 75,
+    "wrong": 0,
+    "falsePositives": 0
+   }
+  }
+ },
+ "links": {
+  "checked": 43,
+  "missing": 0
+ },
+ "note": "Numbers are copied from the records beside this folder; the page measures nothing."
+}

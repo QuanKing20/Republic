@@ -1,0 +1,854 @@
+{
+ "items": [
+  {
+   "id": "ctrl-same-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-office-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-office-b.png"
+  },
+  {
+   "id": "ctrl-recompress-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-office-b.png"
+  },
+  {
+   "id": "dmg-squash-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-office-b.png"
+  },
+  {
+   "id": "dmg-blur-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-office-b.png"
+  },
+  {
+   "id": "dmg-tint-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-office-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-office-b.png"
+  },
+  {
+   "id": "dmg-textContrast-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-office-b.png"
+  },
+  {
+   "id": "dmg-flatWork-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-office-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-office",
+   "ref": "QA/screenshots/game-survey/bench/ref/office.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-office-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-office-b.png"
+  },
+  {
+   "id": "ctrl-same-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-legislature-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-legislature-b.png"
+  },
+  {
+   "id": "ctrl-recompress-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-legislature-b.png"
+  },
+  {
+   "id": "dmg-squash-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-legislature-b.png"
+  },
+  {
+   "id": "dmg-blur-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-legislature-b.png"
+  },
+  {
+   "id": "dmg-tint-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-legislature-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-legislature-b.png"
+  },
+  {
+   "id": "dmg-textContrast-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-legislature-b.png"
+  },
+  {
+   "id": "dmg-flatWork-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-legislature-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-legislature",
+   "ref": "QA/screenshots/game-survey/bench/ref/legislature.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-legislature-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-legislature-b.png"
+  },
+  {
+   "id": "ctrl-same-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-elections-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-elections-b.png"
+  },
+  {
+   "id": "ctrl-recompress-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-elections-b.png"
+  },
+  {
+   "id": "dmg-squash-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-elections-b.png"
+  },
+  {
+   "id": "dmg-blur-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-elections-b.png"
+  },
+  {
+   "id": "dmg-tint-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-elections-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-elections-b.png"
+  },
+  {
+   "id": "dmg-textContrast-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-elections-b.png"
+  },
+  {
+   "id": "dmg-flatWork-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-elections-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-elections",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-elections-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-elections-b.png"
+  },
+  {
+   "id": "ctrl-same-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-candidacy-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-candidacy-b.png"
+  },
+  {
+   "id": "ctrl-recompress-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-candidacy-b.png"
+  },
+  {
+   "id": "dmg-squash-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-candidacy-b.png"
+  },
+  {
+   "id": "dmg-blur-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-candidacy-b.png"
+  },
+  {
+   "id": "dmg-tint-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-candidacy-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-candidacy-b.png"
+  },
+  {
+   "id": "dmg-textContrast-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-candidacy-b.png"
+  },
+  {
+   "id": "dmg-flatWork-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-candidacy-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-candidacy",
+   "ref": "QA/screenshots/game-survey/bench/ref/candidacy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-candidacy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-candidacy-b.png"
+  },
+  {
+   "id": "ctrl-same-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-election-night-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-election-night-b.png"
+  },
+  {
+   "id": "ctrl-recompress-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-election-night-b.png"
+  },
+  {
+   "id": "dmg-squash-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-election-night-b.png"
+  },
+  {
+   "id": "dmg-blur-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-election-night-b.png"
+  },
+  {
+   "id": "dmg-tint-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-election-night-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-election-night-b.png"
+  },
+  {
+   "id": "dmg-textContrast-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-election-night-b.png"
+  },
+  {
+   "id": "dmg-flatWork-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-election-night-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-election-night",
+   "ref": "QA/screenshots/game-survey/bench/ref/election-night.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-election-night-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-election-night-b.png"
+  },
+  {
+   "id": "ctrl-same-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-elections-ballot-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-elections-ballot-b.png"
+  },
+  {
+   "id": "ctrl-recompress-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-elections-ballot-b.png"
+  },
+  {
+   "id": "dmg-squash-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-elections-ballot-b.png"
+  },
+  {
+   "id": "dmg-blur-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-elections-ballot-b.png"
+  },
+  {
+   "id": "dmg-tint-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-elections-ballot-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-elections-ballot-b.png"
+  },
+  {
+   "id": "dmg-textContrast-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-elections-ballot-b.png"
+  },
+  {
+   "id": "dmg-flatWork-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-elections-ballot-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-elections-ballot",
+   "ref": "QA/screenshots/game-survey/bench/ref/elections-ballot.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-elections-ballot-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-elections-ballot-b.png"
+  },
+  {
+   "id": "ctrl-same-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-executive-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-executive-b.png"
+  },
+  {
+   "id": "ctrl-recompress-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-executive-b.png"
+  },
+  {
+   "id": "dmg-squash-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-executive-b.png"
+  },
+  {
+   "id": "dmg-blur-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-executive-b.png"
+  },
+  {
+   "id": "dmg-tint-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-executive-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-executive-b.png"
+  },
+  {
+   "id": "dmg-textContrast-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-executive-b.png"
+  },
+  {
+   "id": "dmg-flatWork-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-executive-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-executive",
+   "ref": "QA/screenshots/game-survey/bench/ref/executive.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-executive-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-executive-b.png"
+  },
+  {
+   "id": "ctrl-same-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-stories-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-stories-b.png"
+  },
+  {
+   "id": "ctrl-recompress-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-stories-b.png"
+  },
+  {
+   "id": "dmg-squash-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-stories-b.png"
+  },
+  {
+   "id": "dmg-blur-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-stories-b.png"
+  },
+  {
+   "id": "dmg-tint-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-stories-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-stories-b.png"
+  },
+  {
+   "id": "dmg-textContrast-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-stories-b.png"
+  },
+  {
+   "id": "dmg-flatWork-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-stories-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-stories",
+   "ref": "QA/screenshots/game-survey/bench/ref/stories.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-stories-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-stories-b.png"
+  },
+  {
+   "id": "ctrl-same-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-news-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-news-b.png"
+  },
+  {
+   "id": "ctrl-recompress-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-news-b.png"
+  },
+  {
+   "id": "dmg-squash-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-news-b.png"
+  },
+  {
+   "id": "dmg-blur-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-news-b.png"
+  },
+  {
+   "id": "dmg-tint-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-news-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-news-b.png"
+  },
+  {
+   "id": "dmg-textContrast-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-news-b.png"
+  },
+  {
+   "id": "dmg-flatWork-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-news-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-news",
+   "ref": "QA/screenshots/game-survey/bench/ref/news.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-news-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-news-b.png"
+  },
+  {
+   "id": "ctrl-same-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-people-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-people-b.png"
+  },
+  {
+   "id": "ctrl-recompress-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-people-b.png"
+  },
+  {
+   "id": "dmg-squash-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-people-b.png"
+  },
+  {
+   "id": "dmg-blur-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-people-b.png"
+  },
+  {
+   "id": "dmg-tint-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-people-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-people-b.png"
+  },
+  {
+   "id": "dmg-textContrast-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-people-b.png"
+  },
+  {
+   "id": "dmg-flatWork-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-people-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-people",
+   "ref": "QA/screenshots/game-survey/bench/ref/people.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-people-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-people-b.png"
+  },
+  {
+   "id": "ctrl-same-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-energy-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-energy-b.png"
+  },
+  {
+   "id": "ctrl-recompress-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-energy-b.png"
+  },
+  {
+   "id": "dmg-squash-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-energy-b.png"
+  },
+  {
+   "id": "dmg-blur-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-energy-b.png"
+  },
+  {
+   "id": "dmg-tint-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-energy-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-energy-b.png"
+  },
+  {
+   "id": "dmg-textContrast-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-energy-b.png"
+  },
+  {
+   "id": "dmg-flatWork-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-energy-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-energy",
+   "ref": "QA/screenshots/game-survey/bench/ref/energy.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-energy-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-energy-b.png"
+  },
+  {
+   "id": "ctrl-same-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-same-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-same-history-b.png"
+  },
+  {
+   "id": "ctrl-roundTrip-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-roundTrip-history-b.png"
+  },
+  {
+   "id": "ctrl-recompress-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/ctrl-recompress-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/ctrl-recompress-history-b.png"
+  },
+  {
+   "id": "dmg-squash-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-squash-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-squash-history-b.png"
+  },
+  {
+   "id": "dmg-blur-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-blur-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-blur-history-b.png"
+  },
+  {
+   "id": "dmg-tint-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-tint-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-tint-history-b.png"
+  },
+  {
+   "id": "dmg-artInDocket-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-artInDocket-history-b.png"
+  },
+  {
+   "id": "dmg-textContrast-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-textContrast-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-textContrast-history-b.png"
+  },
+  {
+   "id": "dmg-flatWork-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-flatWork-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-flatWork-history-b.png"
+  },
+  {
+   "id": "dmg-substituteBand-history",
+   "ref": "QA/screenshots/game-survey/bench/ref/history.png",
+   "a": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-history-a.png",
+   "b": "QA/screenshots/game-survey/bench/img/dmg-substituteBand-history-b.png"
+  }
+ ],
+ "record": {
+  "sha256": "a3c09331325fee3d91d695376687d38173b6d9d38e0f630ae672671fa30c6f3a",
+  "revision": "74f42ac4cfc5b4c43760e940a3cde2254151940e"
+ },
+ "cases": [
+  "ctrl-same-office",
+  "ctrl-roundTrip-office",
+  "ctrl-recompress-office",
+  "dmg-squash-office",
+  "dmg-blur-office",
+  "dmg-tint-office",
+  "dmg-artInDocket-office",
+  "dmg-textContrast-office",
+  "dmg-flatWork-office",
+  "dmg-substituteBand-office",
+  "ctrl-same-legislature",
+  "ctrl-roundTrip-legislature",
+  "ctrl-recompress-legislature",
+  "dmg-squash-legislature",
+  "dmg-blur-legislature",
+  "dmg-tint-legislature",
+  "dmg-artInDocket-legislature",
+  "dmg-textContrast-legislature",
+  "dmg-flatWork-legislature",
+  "dmg-substituteBand-legislature",
+  "ctrl-same-elections",
+  "ctrl-roundTrip-elections",
+  "ctrl-recompress-elections",
+  "dmg-squash-elections",
+  "dmg-blur-elections",
+  "dmg-tint-elections",
+  "dmg-artInDocket-elections",
+  "dmg-textContrast-elections",
+  "dmg-flatWork-elections",
+  "dmg-substituteBand-elections",
+  "ctrl-same-candidacy",
+  "ctrl-roundTrip-candidacy",
+  "ctrl-recompress-candidacy",
+  "dmg-squash-candidacy",
+  "dmg-blur-candidacy",
+  "dmg-tint-candidacy",
+  "dmg-artInDocket-candidacy",
+  "dmg-textContrast-candidacy",
+  "dmg-flatWork-candidacy",
+  "dmg-substituteBand-candidacy",
+  "ctrl-same-election-night",
+  "ctrl-roundTrip-election-night",
+  "ctrl-recompress-election-night",
+  "dmg-squash-election-night",
+  "dmg-blur-election-night",
+  "dmg-tint-election-night",
+  "dmg-artInDocket-election-night",
+  "dmg-textContrast-election-night",
+  "dmg-flatWork-election-night",
+  "dmg-substituteBand-election-night",
+  "ctrl-same-elections-ballot",
+  "ctrl-roundTrip-elections-ballot",
+  "ctrl-recompress-elections-ballot",
+  "dmg-squash-elections-ballot",
+  "dmg-blur-elections-ballot",
+  "dmg-tint-elections-ballot",
+  "dmg-artInDocket-elections-ballot",
+  "dmg-textContrast-elections-ballot",
+  "dmg-flatWork-elections-ballot",
+  "dmg-substituteBand-elections-ballot",
+  "ctrl-same-executive",
+  "ctrl-roundTrip-executive",
+  "ctrl-recompress-executive",
+  "dmg-squash-executive",
+  "dmg-blur-executive",
+  "dmg-tint-executive",
+  "dmg-artInDocket-executive",
+  "dmg-textContrast-executive",
+  "dmg-flatWork-executive",
+  "dmg-substituteBand-executive",
+  "ctrl-same-stories",
+  "ctrl-roundTrip-stories",
+  "ctrl-recompress-stories",
+  "dmg-squash-stories",
+  "dmg-blur-stories",
+  "dmg-tint-stories",
+  "dmg-artInDocket-stories",
+  "dmg-textContrast-stories",
+  "dmg-flatWork-stories",
+  "dmg-substituteBand-stories",
+  "ctrl-same-news",
+  "ctrl-roundTrip-news",
+  "ctrl-recompress-news",
+  "dmg-squash-news",
+  "dmg-blur-news",
+  "dmg-tint-news",
+  "dmg-artInDocket-news",
+  "dmg-textContrast-news",
+  "dmg-flatWork-news",
+  "dmg-substituteBand-news",
+  "ctrl-same-people",
+  "ctrl-roundTrip-people",
+  "ctrl-recompress-people",
+  "dmg-squash-people",
+  "dmg-blur-people",
+  "dmg-tint-people",
+  "dmg-artInDocket-people",
+  "dmg-textContrast-people",
+  "dmg-flatWork-people",
+  "dmg-substituteBand-people",
+  "ctrl-same-energy",
+  "ctrl-roundTrip-energy",
+  "ctrl-recompress-energy",
+  "dmg-squash-energy",
+  "dmg-blur-energy",
+  "dmg-tint-energy",
+  "dmg-artInDocket-energy",
+  "dmg-textContrast-energy",
+  "dmg-flatWork-energy",
+  "dmg-substituteBand-energy",
+  "ctrl-same-history",
+  "ctrl-roundTrip-history",
+  "ctrl-recompress-history",
+  "dmg-squash-history",
+  "dmg-blur-history",
+  "dmg-tint-history",
+  "dmg-artInDocket-history",
+  "dmg-textContrast-history",
+  "dmg-flatWork-history",
+  "dmg-substituteBand-history"
+ ],
+ "band": [
+  0.1,
+  0.38
+ ]
+}
