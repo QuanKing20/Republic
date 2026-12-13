@@ -1,0 +1,435 @@
+{
+  "head": "c6e6ae5dd19f14dc836082a049500b43dfeb154e",
+  "checkout": "2eb512363685e9ab4c13c117d7f5fad2d8c746b5",
+  "workflows": [
+    {
+      "id": 49133870265,
+      "name": "legislative-comparison",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 49133870173,
+      "name": "alpha-endurance",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 49133870194,
+      "name": "installed-stack-verification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 49133870354,
+      "name": "codeql",
+      "conclusion": "success"
+    },
+    {
+      "id": 49133870073,
+      "name": "deep-graphics",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 49133870213,
+      "name": "exhaustive-system-audit",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 49133870062,
+      "name": "repository-audit",
+      "conclusion": "success"
+    },
+    {
+      "id": 49133870085,
+      "name": "secret-scan",
+      "conclusion": "success"
+    },
+    {
+      "id": 49133870094,
+      "name": "executive-design-lock",
+      "conclusion": "success"
+    },
+    {
+      "id": 49133870016,
+      "name": "portrait-preview",
+      "conclusion": "success"
+    },
+    {
+      "id": 49133870060,
+      "name": "career-interface",
+      "conclusion": "success"
+    },
+    {
+      "id": 49133870075,
+      "name": "qa",
+      "conclusion": "success"
+    },
+    {
+      "id": 49133870048,
+      "name": "tests",
+      "conclusion": "success"
+    },
+    {
+      "id": 49133870152,
+      "name": "windows-compatibility",
+      "conclusion": "success"
+    },
+    {
+      "id": 49133870038,
+      "name": "integration-gate",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 151143042985,
+      "name": "analyze (javascript-typescript)",
+      "workflow": "codeql",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143043246,
+      "name": "analyze (python)",
+      "workflow": "codeql",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143041686,
+      "name": "inventory",
+      "workflow": "repository-audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143042297,
+      "name": "scan",
+      "workflow": "secret-scan",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "# tests 11",
+        "# pass 11",
+        "# fail 0",
+        "# skipped 0",
+        "{\"trackedFilesScanned\":690,\"treeFindings\":0,\"historyScanned\":false,\"historyFindings\":\"not scanned\",\"historyExcused\":0}"
+      ]
+    },
+    {
+      "id": 151143041833,
+      "name": "lock",
+      "workflow": "executive-design-lock",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "# tests 5",
+        "# pass 5",
+        "# fail 0",
+        "# skipped 0",
+        "Executive design lock passed (6 renders)."
+      ]
+    },
+    {
+      "id": 151143042309,
+      "name": "preview",
+      "workflow": "portrait-preview",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143041900,
+      "name": "real-interface",
+      "workflow": "career-interface",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "{\"revision\":\"2eb512363685e9ab4c13c117d7f5fad2d8c746b5\",\"browser\":\"160.0.8195.19\",\"accepted\":true,\"cases\":[{\"state\":\"CA\",\"seed\":12,\"mode\":0,\"status\":\"legislative-slice-reached\",\"ms\":65967,\"agreements\":4},{\"state\":\"CA\",\"seed\":12,\"mode\":1,\"status\":\"legislative-slice-reached\",\"ms\":67911,\"agreements\":4},{\"state\":\"CA\",\"seed\":12,\"mode\":2,\"status\":\"legislative-slice-reached\",\"ms\":67743,\"agreements\":4},{\"state\":\"OH\",\"seed\":8,\"mode\":0,\"status\":\"legislative-slice-reached\",\"ms\":64751,\"agreements\":1},{\"state\":\"OH\",\"seed\":8,\"mode\":1,\"status\":\"legislative-slice-reached\",\"ms\":66592,\"agreements\":1},{\"state\":\"OH\",\"seed\":8,\"mode\":2,\"status\":\"legislative-slice-reached\",\"ms\":66847,\"agreements\":1}]}",
+        "# tests 2",
+        "# pass 2",
+        "# fail 0",
+        "# skipped 0"
+      ]
+    },
+    {
+      "id": 151143042213,
+      "name": "visual-atlas",
+      "workflow": "career-interface",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143042111,
+      "name": "quick",
+      "workflow": "qa",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143043585,
+      "name": "integrated-simulation",
+      "workflow": "qa",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151143043629,
+      "name": "integrated-browser",
+      "workflow": "qa",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151143043881,
+      "name": "integrated-sequential",
+      "workflow": "qa",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151143043889,
+      "name": "distributed-benchmark",
+      "workflow": "qa",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151143044096,
+      "name": "integrated-parallel",
+      "workflow": "qa",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151143094786,
+      "name": "deep",
+      "workflow": "qa",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151143041703,
+      "name": "Regression shard 1/4",
+      "workflow": "tests",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "ok 23 - answered nominations fill the bench after any final-quarter departure",
+        "ok 24 - a stale, missing, orphaned or unfilled vacancy cannot pass as a departure",
+        "# tests 176",
+        "# pass 176",
+        "# fail 0",
+        "# skipped 0"
+      ]
+    },
+    {
+      "id": 151143041902,
+      "name": "Regression shard 2/4",
+      "workflow": "tests",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "ok 117 - Courts capture and review use the same tracked QA directory",
+        "ok 493 - five save and load cycles through the Save & load panel keep one record per person # SKIP playwright is not installed",
+        "ok 647 - a PATH without archive utilities produces a repeatable real ZIP with UTF-8 file names",
+        "# tests 776",
+        "# pass 775",
+        "# fail 0",
+        "# skipped 1"
+      ]
+    },
+    {
+      "id": 151143041938,
+      "name": "Regression shard 4/4",
+      "workflow": "tests",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "# tests 220",
+        "# pass 220",
+        "# fail 0",
+        "# skipped 0"
+      ]
+    },
+    {
+      "id": 151143041985,
+      "name": "Regression shard 3/4",
+      "workflow": "tests",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "# tests 255",
+        "# pass 255",
+        "# fail 0",
+        "# skipped 0"
+      ]
+    },
+    {
+      "id": 151144839609,
+      "name": "test",
+      "workflow": "tests",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143042261,
+      "name": "windows",
+      "workflow": "windows-compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "static: 2 findings",
+        "QA quick: 2 findings (2 new, 0 known)  2 low   [460.3s]",
+        "WINDOWS_LAUNCHER workers=4 seconds=461.5225053 exit=0"
+      ]
+    },
+    {
+      "id": 151143042538,
+      "name": "desktop-package",
+      "workflow": "windows-compatibility",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143041841,
+      "name": "plan",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143230254,
+      "name": "endurance",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143230281,
+      "name": "integration-browser",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "SOURCE_SHA: 2eb512363685e9ab4c13c117d7f5fad2d8c746b5",
+        "SOURCE_SHA: 2eb512363685e9ab4c13c117d7f5fad2d8c746b5",
+        "SOURCE_SHA: 2eb512363685e9ab4c13c117d7f5fad2d8c746b5",
+        "SOURCE_SHA: 2eb512363685e9ab4c13c117d7f5fad2d8c746b5",
+        "SOURCE_SHA: 2eb512363685e9ab4c13c117d7f5fad2d8c746b5"
+      ]
+    },
+    {
+      "id": 151143230363,
+      "name": "careers (1)",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143230382,
+      "name": "careers (5)",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143230409,
+      "name": "careers (2)",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143230414,
+      "name": "careers (6)",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143230459,
+      "name": "careers (8)",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143230469,
+      "name": "careers (7)",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143230474,
+      "name": "careers (4)",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143230511,
+      "name": "careers (3)",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151143232219,
+      "name": "player-profile",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151143232398,
+      "name": "post-merge-baseline",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 151146724144,
+      "name": "integrated",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151147421896,
+      "name": "integration-required",
+      "workflow": "integration-gate",
+      "status": "completed",
+      "conclusion": "success",
+      "excerpt": [
+        "COMBINED: 2eb512363685e9ab4c13c117d7f5fad2d8c746b5",
+        "HEAD_SHA: c6e6ae5dd19f14dc836082a049500b43dfeb154e",
+        "HEAD_SHA: c6e6ae5dd19f14dc836082a049500b43dfeb154e"
+      ]
+    }
+  ],
+  "integration": {
+    "cases": 109,
+    "careers": 104,
+    "summary": {
+      "total": 13,
+      "new": 2,
+      "known": 11,
+      "bySeverity": {
+        "low": 13
+      },
+      "bySystem": {
+        "balance": 2,
+        "interface": 8,
+        "repository": 2,
+        "text": 1
+      }
+    },
+    "timings": {
+      "static checks": 1.4,
+      "careers and scenarios": 0,
+      "existing tools (fuzz, soak)": 21,
+      "property tests": 74.5,
+      "graphical checks": 286.763
+    }
+  },
+  "windowsReport": "sha256:51869220fb5fb856924d7975ee7d7a3655dd46c28bac809a6d69b8ee46e2c102"
+}
