@@ -13,11 +13,17 @@
 //   long sentences are mildly criminogenic. Dollars are model dollars on this game's state budget (justice ~ 70% of "other spending").
 // ============================================================================================================
 const JK={v:{n:"violent crime",o:390,len:3.0,cl:.50,pr:.55},p:{n:"property crime",o:2100,len:1.2,cl:.18,pr:.22},d:{n:"drug offenses",o:600,len:1.0,cl:.60,pr:.15}},JCR=.65,JPO=2.3,JSH={p:.38,c:.17,k:.32,r:.06,v:.07},JCN=["v","p","d"];
-const jsm=s=>.78+((s.id.charCodeAt(0)*7+s.id.charCodeAt(1)*13)%50)/100,jsum=o=>JCN.reduce((a,c)=>a+o[c],0),jpp=s=>s.pop*10; // jpp: population in units of 100,000
+// Real state baselines: [incarceration rate per 100,000 in prisons, jails and federal facilities (Prison Policy Initiative 2024, from BJS counts; U.S. 608),
+// violent crime rate per 100,000 (FBI Crime Data Explorer, 2024; U.S. 359.1)]. See docs/research/criminal-justice.md. Property and drug offending use damped
+// versions of the violent-crime ratio because no state series for them is used here; sentencing intensity is incarceration relative to what crime would predict.
+const JDAT={AK:[744,724.1],AL:[898,359.9],AR:[912,579.4],AZ:[710,421.9],CA:[494,486.0],CO:[556,476.3],CT:[326,136.0],DE:[539,360.8],FL:[705,267.1],GA:[881,325.7],HI:[367,217.7],IA:[550,243.3],ID:[720,230.6],IL:[433,289.2],IN:[721,312.9],KS:[648,438.7],KY:[889,213.1],LA:[1067,519.8],MA:[241,314.7],MD:[475,420.4],ME:[272,100.1],MI:[535,434.3],MN:[323,256.6],MO:[713,462.0],MS:[1020,210.5],MT:[758,423.5],NC:[559,375.8],ND:[560,254.3],NE:[591,220.5],NH:[278,110.1],NJ:[270,217.7],NM:[647,717.1],NV:[610,402.0],NY:[317,380.2],OH:[621,293.7],OK:[905,422.8],OR:[494,331.0],PA:[589,245.6],RI:[254,153.6],SC:[606,436.7],SD:[812,362.3],TN:[817,592.3],TX:[751,389.4],UT:[396,229.6],VA:[679,217.9],VT:[245,219.1],WA:[373,326.1],WI:[615,278.5],WV:[674,248.8],WY:[785,203.4]},JINC=608,JVIO=359.1;
+const jsm=s=>{const d=JDAT[s.id];return d?cl(d[1]/JVIO,.28,2.1):.78+((s.id.charCodeAt(0)*7+s.id.charCodeAt(1)*13)%50)/100},
+ jmc=s=>{const m=jsm(s);return{v:m,p:Math.pow(m,.35),d:Math.pow(m,.25)}},
+ jsi=s=>{const d=JDAT[s.id];return d?cl((d[0]/JINC)/Math.pow(jsm(s),.35),.45,2):1},jsum=o=>JCN.reduce((a,c)=>a+o[c],0),jpp=s=>s.pop*10; // jpp: population in units of 100,000
 // helpers for NPC bills and state agendas: a number scaled to this state's own starting budgets, and how pressing crime and crowding are
 const JLAW_=["jus","prison","sent","mand","decrim","divert"],jb=(s,k,f)=>+(((s.jx||jxInit(s)).b0[k])*f).toFixed(1),jxRise=s=>{const J=s.jx;return J&&J.V0?cl((J.O.v/J.V0-1)*6,0,1.2):0},jxCrowdN=s=>{const J=s.jx;return J&&J.cap?cl(jsum(J.inm)/J.cap-.9,0,1):0};
-function jxInit(s){const J0=.7*s.oth,m=jsm(s),pp=jpp(s),J={b0:{p:JSH.p*J0,c:JSH.c*J0,r:JSH.r*J0,v:JSH.v*J0},k0:JSH.k*J0,m,pov0:s.pov,u0:s.u,h0:s.h,po:JPO,off:6,O:{},A:{},clr:{},inm:{},bl:0,pend:0,cr:JCR,oc:.96,rr0:.55,rr:.55,pf:1,dc:0,vc:0,ho:[],ord:0,over:0,rel:0,adm:0,len:1,div:0,pc:{v:0,p:0,d:0},mm0:{v:1,p:0,d:1},prA:0,cvA:0,q0:G.n.q};
- for(const c of JCN){J.O[c]=JK[c].o*m;J.clr[c]=JK[c].cl;J.A[c]=J.O[c]*J.clr[c]*pp;J.inm[c]=J.A[c]*JCR*JK[c].pr*JK[c].len}
+function jxInit(s){const J0=.7*s.oth,m=jsm(s),mc=jmc(s),si=jsi(s),pp=jpp(s),J={mc,si,b0:{p:JSH.p*J0,c:JSH.c*J0,r:JSH.r*J0,v:JSH.v*J0},k0:JSH.k*J0,m,pov0:s.pov,u0:s.u,h0:s.h,po:JPO,off:6,O:{},A:{},clr:{},inm:{},bl:0,pend:0,cr:JCR,oc:.96,rr0:.55,rr:.55,pf:1,dc:0,vc:0,ho:[],ord:0,over:0,rel:0,adm:0,len:1,div:0,pc:{v:0,p:0,d:0},mm0:{v:1,p:0,d:1},prA:0,cvA:0,q0:G.n.q};
+ for(const c of JCN){J.O[c]=JK[c].o*mc[c];J.clr[c]=JK[c].cl;J.A[c]=J.O[c]*J.clr[c]*pp;J.inm[c]=J.A[c]*JCR*Math.min(.95,JK[c].pr*si)*JK[c].len}
  J.inm0=jsum(J.inm);J.cap=J.inm0/.96;J.cap0=J.cap;J.cpi0=J.k0*s.pop*1e6/J.inm0;J.co=J.b0.p*1000/JPO;J.A0=jsum(J.A);J.pp0=pp;J.V0=J.O.v;J.P0=J.O.p;J.vc0=J.O.v*15000/1e5+J.O.p*2500/1e5;J.vc=J.vc0;
  J.b={...J.b0};J.pf=1;s.jx=J;return J}
 // model dollars per person for a policy "unit": an officer, a bed
@@ -43,8 +49,8 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  const pool=Math.pow(J.off/6,.9),crimeIdx=.6*J.O.v/J.V0+.4*J.O.p/J.P0;
  // clearance depends on detectives' workload; offenses on pool, police presence and certainty of being caught
  const cw=Math.min(1.4,Math.max(.6,Math.pow(poR/Math.max(.5,crimeIdx),.45))),cert=Math.pow(cw,-.25);
- const T={v:J.m*390*pool*pv*Math.pow(ue,.8)*Math.pow(poR,-.3)*cert,p:J.m*2100*pool*Math.pow(ue,1.5)*Math.pow(pv,.5)*hs*Math.pow(poR,-.35)*cert,
-  d:J.m*600*Math.pow(pv,.6)*Math.pow(b.r/J.b0.r,-.1)*(1-.7*dec)*Math.pow(poR,.5)};
+ const mc=J.mc||{v:J.m,p:J.m,d:J.m},T={v:mc.v*390*pool*pv*Math.pow(ue,.8)*Math.pow(poR,-.3)*cert,p:mc.p*2100*pool*Math.pow(ue,1.5)*Math.pow(pv,.5)*hs*Math.pow(poR,-.35)*cert,
+  d:mc.d*600*Math.pow(pv,.6)*Math.pow(b.r/J.b0.r,-.1)*(1-.7*dec)*Math.pow(poR,.5)};
  for(const c of JCN){J.O[c]+=.35*(T[c]-J.O[c]);J.clr[c]=JK[c].cl*(c=="d"?Math.pow(poR,.3):cw)}
  // courts: capacity follows the courts budget; arrests that cannot be processed become backlog, and delay lowers convictions
  let ar=0;const A={};for(const c of JCN){A[c]=J.O[c]*J.clr[c]*pp;ar+=A[c]}J.A=A;
@@ -54,9 +60,13 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  const proc=Math.min(tq,capC*q),fr=tq>0?proc/tq:0;for(const c of JCN){PR[c]=Q[c]*fr;J.pc[c]=Q[c]-PR[c]}J.pend=Math.max(0,tq-proc);J.bl=J.pend/Math.max(1,capC);J.cr=JCR*(1-.35*Math.min(1,J.bl/.5));
  // sentencing, admissions, releases
  let adm=0,rel=0,dvc=0,cvA=0;J.ho=J.ho||[];
- for(const c of JCN){const cv=PR[c]/q*J.cr;cvA+=cv;const sh=cl(JK[c].pr*(1+.22*mf(c))*(1-X.div[c])*(c=="d"?1-.85*dec:1),0,.95),len=Math.max(.2,JK[c].len*X.sen[c]*(1+.15*mf(c))),a=cv*sh,out=J.inm[c]/len*(1+2.2*Math.max(0,J.oc-1.05));
+ for(const c of JCN){const cv=PR[c]/q*J.cr;cvA+=cv;const sh=cl(JK[c].pr*(J.si||1)*(1+.22*mf(c))*(1-X.div[c])*(c=="d"?1-.85*dec:1),0,.95),len=Math.max(.2,JK[c].len*X.sen[c]*(1+.15*mf(c))),a=cv*sh,out=J.inm[c]/len*(1+2.2*Math.max(0,J.oc-1.05));
   J.inm[c]=Math.max(0,J.inm[c]+q*(a-out));adm+=a;rel+=out;dvc+=cv*JK[c].pr*X.div[c]}
  J.prA=proc/q;J.cvA=cvA;J.capC=capC;
+ // The measure the Justice tab prints is the share of cases FILED that end in conviction, not the conditional rate among the
+ // cases a court could reach: when the docket backs up most cases are never heard, and the two numbers diverge by orders of
+ // magnitude. Both are kept: cr is the model's chance per case heard, cf is what a person filing or victimising experiences.
+ J.cf=cl(ar>0?cvA/ar:(J.cr||JCR),0,1);
  J.adm=adm;J.rel=rel;J.div=cl(dvc/Math.max(1,cvA*.25),0,1);J.len=lenW;
  const inm=jsum(J.inm);J.oc=inm/Math.max(1,J.cap);
  // court-ordered release when prisons stay far beyond capacity
@@ -67,18 +77,21 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  // outcomes: victimisation losses, perceived crime (lags the real thing), mood
  J.vc=J.O.v*15000/1e5+J.O.p*2500/1e5;const idx=.6*J.O.v/J.V0+.4*J.O.p/J.P0;J.pf+=.15*(idx-J.pf);J.sf=100/J.pf;
  s.mood=cl(s.mood-.5*(J.pf-1),-3,3);
- J.h=J.h||[];J.h.push([Math.round(J.O.v),Math.round(J.O.p),Math.round(J.O.d),Math.round(inm),+J.oc.toFixed(2),+J.rr.toFixed(2),+J.po.toFixed(2),+J.bl.toFixed(2),Math.round(J.cap)]);if(J.h.length>60)J.h.shift();
+ J.h=J.h||[];J.h.push([Math.round(J.O.v),Math.round(J.O.p),Math.round(J.O.d),Math.round(inm),+J.oc.toFixed(2),+J.rr.toFixed(2),+J.po.toFixed(2),+J.bl.toFixed(2),Math.round(J.cap),+J.cf.toFixed(3)]);if(J.h.length>60)J.h.shift();
  // crime waves and falls become news for the home state only
  if(real&&s.id==G.home&&G.n.q%4==0&&J.h.length>=9){const a=J.h[J.h.length-9],d=(J.O.v-a[0])/a[0];if(Math.abs(d)>.12&&(!J.wv||G.n.q-J.wv>=12)){J.wv=G.n.q;const t=d>0?`Violent crime in ${sn(s.id)} is up ${Math.round(d*100)}% in two years`:`Violent crime in ${sn(s.id)} is down ${Math.round(-d*100)}% in two years`;news(t,jxWhy(s));alog("state",`${t}.`,{w:2,st:s.id})}}
  return J}
+// A backlog is measured in quarters of the court's own capacity. The text gives a duration a person can picture and stops
+// before it prints something no institution could have (a 90% budget cut once read as "a backlog of 1,267 months").
+function jBackTxt(J){const m=(J.bl||0)*12;return m<1?"under a month":m<24?`${f1(m)} months`:m<120?`${f1(m/12)} years`:"more than ten years"}
 // the "why", always from the live numbers
-function jxWhy(s){const J=s.jx;if(!J)return"";const po=J.po/JPO,bits=[];
+function jxWhy(s){const J=s.jx;if(!J)return"";const po=J.po/JPO,bits=[],cf=J.cf!=null?J.cf:J.cr;
  bits.push(`${f1(J.po)} officers per 1,000 residents (${po>=1?"+":""}${Math.round((po-1)*100)}% vs. the start) clear ${Math.round(J.clr.v*100)}% of violent offenses`);
  bits.push(`${Math.round(J.rr*100)}% of released prisoners are re-arrested within three years (rehabilitation funding per inmate ${f2((J.b.r/J.b0.r)/Math.max(.5,jsum(J.inm)/J.inm0*jpp(s)/J.pp0))}× the starting level${J.oc>1.05?`, prisons ${Math.round(J.oc*100)}% full`:""})`);
- bits.push(J.bl>.15?`courts carry a backlog of ${f1(J.bl*12)} months, so ${Math.round((1-J.cr/JCR)*100)}% fewer cases end in conviction`:`courts keep up with arrests`);
+ bits.push(J.bl>.15?`courts carry a backlog of ${jBackTxt(J)}, so ${Math.round((1-cf/JCR)*100)}% fewer cases filed end in conviction`:`courts keep up with arrests`);
  bits.push(`poverty ${f1(s.pov)}% and unemployment ${f1(s.u)}% set the pressure on offending`);return bits.join("; ")+"."}
 function jxBrief(s){const J=s.jx;if(!J)return"No data yet.";const h=J.h||[],a=h.length>=9?h[h.length-9]:h[0]||[J.O.v,J.O.p,J.O.d,jsum(J.inm),J.oc],V=J.O.v,dv=a[0]?(V-a[0])/a[0]:0,inm=jsum(J.inm);
- return`Violent crime is ${Math.round(V)} per 100,000 residents${Math.abs(dv)>.02?`, ${dv>0?"up":"down"} ${Math.round(Math.abs(dv)*100)}% in two years`:", about where it was two years ago"}. Prisons hold ${Math.round(inm).toLocaleString("en-US")} people in ${Math.round(J.cap).toLocaleString("en-US")} beds (${Math.round(J.oc*100)}%${J.oc>1.25?", dangerously crowded":J.oc>1.05?", crowded":""}), and ${Math.round(J.rr*100)}% of those released are back within three years. ${J.bl>.25?"Courts are falling behind: cases wait months for a hearing. ":""}${J.pf>1.12?"Residents feel less safe than they did.":J.pf<.92?"Residents feel safer than they did.":""}`}
+ return`Violent crime is ${Math.round(V)} per 100,000 residents${Math.abs(dv)>.02?`, ${dv>0?"up":"down"} ${Math.round(Math.abs(dv)*100)}% in two years`:", about where it was two years ago"}. Prisons hold ${Math.round(inm).toLocaleString("en-US")} people in ${Math.round(J.cap).toLocaleString("en-US")} beds (${Math.round(J.oc*100)}%${J.oc>1.25?", dangerously crowded":J.oc>1.05?", crowded":""}), and ${Math.round(J.rr*100)}% of those released are back within three years. ${J.bl>.25?`Courts are falling behind: cases wait ${J.bl*12>24?"more than two years":"months"} for a hearing. `:""}${J.pf>1.12?"Residents feel less safe than they did.":J.pf<.92?"Residents feel safer than they did.":""}`}
 // ---------------------------------------------------------------------------------------------------- provisions
 const jusN={police:"policing",courts:"the courts, prosecutors and public defenders",rehab:"rehabilitation, treatment and re-entry programs",prev:"violence prevention and youth programs"},JCAT={v:"violent crime",p:"property crime",d:"drug offenses"};
 const jusCat=c=>/\b(violent|assault|murder|homicide|robbery|rape|armed)\b/.test(c)?"v":/\b(property|theft|burglary|larceny|fraud|shoplift\w*|vandal\w*)\b/.test(c)?"p":/\b(drug|narcotic\w*|marijuana|cannabis|possession|opioid\w*)\b/.test(c)?"d":null;

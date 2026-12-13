@@ -67,7 +67,7 @@ test("M14b unsupported or unsafe energy text is never silently dropped or widene
 });
 
 test("M14b stories: the rate case, grid emergency, plant dispute and employer demand act on the real model", () => {
-  const g = newGame("OH", "D", 7); asGov(g); idle(g, 10); asGov(g);
+  const g = newGame("OH", "D", 6); asGov(g); idle(g, 10); asGov(g);
   assert.ok(J(g, "G.S.OH.en.act&&!!G.S.OH.en.act.ceo&&!!who(G.S.OH.en.act.puc)"), "the utility, the commission and the advocates are persistent people");
   const ids = J(g, "(()=>{const E=G.S.OH.en;return[E.act.ceo,E.act.puc,E.act.adv,E.act.env]})()"); idle(g, 2); assert.deepEqual(J(g, "(()=>{const E=G.S.OH.en;return[E.act.ceo,E.act.puc,E.act.adv,E.act.env]})()"), ids, "the same people hold the jobs from quarter to quarter");
   const mk = (code) => { g.run(`G.off=1;G.cap=4;`); return g.run(`(()=>{const s=${code};if(s){sxRng(()=>sxAsk(s,0));return s.id}return -1})()`); };

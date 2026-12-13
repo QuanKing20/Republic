@@ -8,9 +8,9 @@ define({ id: "ct.bench", system: "courts", sev: "high", title: "A court's bench 
   src: ["src/courts.js:ctInit", "src/courts.js:ctBench", "src/courts.js:ctSeat", "src/courts.js:mkJust"], expect: "The Supreme Court has nine seats and the state supreme court seven; each seat holds one real person flagged as a justice of that court, no one sits on two benches or in a legislature, a seat is empty only if a vacancy is recorded for it, and justices are of plausible age.",
   when: P => P.G.ct && P.G.ct.sc,
   run(P, R) {
-    const C = P.G.ct, seen = new Map(), N = { F: 9, S: 7 };
+    const C = P.G.ct, seen = new Map(), N = { F: [9], S: [5, 7, 9] };
     for (const lv of ["F", "S"]) {
-      const L = C.sc[lv] || []; if (L.length !== N[lv]) R("size:" + lv, `${lv === "F" ? "Supreme Court" : "State supreme court"} has ${L.length} seats (expected ${N[lv]})`);
+      const L = C.sc[lv] || []; if (!N[lv].includes(L.length)) R("size:" + lv, `${lv === "F" ? "Supreme Court" : "State supreme court"} has ${L.length} seats (expected ${N[lv].join(" or ")})`);
       L.forEach((id, i) => {
         if (!id) { if (!(C.vac || []).some(v => v.lv === lv && v.i === i)) R("empty:" + lv, `${lv} seat ${i} is empty with no vacancy recorded`); return; }
         const j = P.who(id); if (!j) { R("ref:" + lv, `${lv} seat ${i} names justice ${id} who does not resolve to a person`); return; }

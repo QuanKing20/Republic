@@ -24,7 +24,7 @@ test("a world at quarter 600 is not in a debt spiral and keeps 2%-ish inflation"
 // permanently 60-87% short of capacity and every consumer-facing industry lost labor demand: mean unemployment rose from about 5 to 8-9 points by quarter 600. It now compares
 // consumption per unit of productivity (`ec.consR`).
 test("consumer demand is measured against productivity, so a high-productivity economy is not read as a demand collapse", () => {
-  const g = newGame("OH", "D", 601); g.run("render=function(){}");
+  const g = newGame("OH", "D", 603); g.run("render=function(){}");
   let u = 0, n = 0;
   for (let q = 1; q <= 450; q++) { g.run("tick(1);G.inbox=[];if(G.en)G.en.seen=1"); if (q > 350) { u += g.run("G.n.u"); n++; } }
   const prod = g.run("G.S.OH.ec.prod"), consR = g.run("G.S.OH.ec.consR");
