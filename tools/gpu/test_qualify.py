@@ -17,7 +17,7 @@ def fixture():
         smoke=dict(complete=True),
         comfyNodes=True,
         vision={
-            m: dict(digest="a" * 64, correct=True, seconds=2, tokensPerSecond=12)
+            m: dict(digest=q.MODELS[m], correct=True, seconds=2, tokensPerSecond=12)
             for m in q.MODELS
         },
         art=dict(compare={}),
@@ -158,6 +158,26 @@ class Controls(unittest.TestCase):
             r.return_value.stdout = b"17\n18\n"
             self.assertEqual(q.collect_alerts()["dependabot"], [17, 18])
             self.assertNotIn("private", json.dumps(q.collect_alerts()))
+
+    def test_changed_vision_model(self):
+        name = next(iter(q.MODELS))
+        d = fixture()
+        d["vision"][name]["digest"] = "b" * 64
+        self.assertEqual(q.evaluate(d)["status"], "HOLD")
+        with patch.object(
+            q, "local", return_value={"models": [dict(name=name, digest="b" * 64)]}
+        ) as api:
+            self.assertIn("error", q.vision(name, Path(".")))
+            self.assertEqual(api.call_count, 1)
+
+    def test_wrong_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "x.safetensors"
+            from qualify_art import sdxl_candidate
+
+            for payload in [b"", b"x" * 8192, (2).to_bytes(8, "little") + b"{}"]:
+                p.write_bytes(payload)
+                self.assertFalse(sdxl_candidate(p))
 
     def test_worker(self):
         with tempfile.TemporaryDirectory() as tmp:

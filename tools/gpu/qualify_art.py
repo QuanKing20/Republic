@@ -64,6 +64,10 @@ def sdxl_candidate(path):
         return False
 
 
+def enable_tiles(pipe):
+    pipe.vae.enable_tiling()
+
+
 def render(checkpoint, mode, out):
     import numpy as np
     import torch
@@ -87,7 +91,7 @@ def render(checkpoint, mode, out):
     )
     img = StableDiffusionXLImg2ImgPipeline.from_pipe(pipe)
     if mode == "tiled":
-        pipe.enable_vae_tiling()
+        enable_tiles(pipe)
     if torch.cuda.mem_get_info()[0] < 5 * 1024**3:
         return {"error": "busy"}
     fixture = (

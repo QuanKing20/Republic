@@ -28,7 +28,10 @@ FIXTURES = "996f7ea326760c94c48896ae85ae4b33f163e78d650604879dd20d7a639f6304"
 LOCK = "f02cc8e10cfe650e381c71063c5603e540e08a17d77ccc122f9a1f22b9ff3888"
 BASE = "8cab1f6979619a428f01e4ad0b299aab14ac2fbc"
 CONFIG = "462165984030d82259a11f4367a4eed129e94a7b"
-MODELS = ("qwen3-vl:4b-instruct", "qwen3-vl:8b-instruct")
+MODELS = {
+    "qwen3-vl:4b-instruct": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318",
+    "qwen3-vl:8b-instruct": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+}
 ROLES = ("primary", "comfy", "candidate")
 ALERTS = ("dependabot", "code-scanning", "secret-scanning")
 ROOT = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "RepublicQualification"
@@ -136,11 +139,11 @@ def vision(name, out):
         models = local(11434, "/api/tags")["models"]
         tag = next(r for r in models if r["name"] == name)
         if (
-            not re.fullmatch("[0-9a-f]{64}", tag["digest"])
+            tag["digest"] != MODELS[name]
             or tag.get("remote_host")
             or tag.get("remote_model")
         ):
-            return {"error": "remote"}
+            return {"error": "remote-or-changed-digest"}
         if not ready():
             return {"error": "busy"}
         image = (out / "vision.png").read_bytes()
@@ -483,7 +486,7 @@ def evaluate(data):
                 m["correct"] is True
                 and positive(m["tokensPerSecond"])
                 and positive(m["seconds"])
-                and re.fullmatch("[a-f0-9]{64}", m["digest"]),
+                and m["digest"] == MODELS[model],
                 model + " failed. Inspect local Ollama.",
             )
 
@@ -611,6 +614,17 @@ def run(args):
         installed=False,
     )
     save(data, out)
+    try:
+        driver = subprocess.check_output(
+            ["nvidia-smi.exe", "--query-gpu=driver_version", "--format=csv,noheader"],
+            text=True,
+            timeout=10,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        if re.fullmatch(r"[0-9.]{3,16}", driver):
+            data["driver"] = driver
+    except (OSError, subprocess.SubprocessError):
+        pass
     if args.github:
         data["alerts"] = collect_alerts()
     portable = [

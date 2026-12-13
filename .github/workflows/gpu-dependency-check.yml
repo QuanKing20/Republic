@@ -46,3 +46,7 @@ jobs:
         run: |
           $env:HF_HUB_OFFLINE = "1"
           & .\.venv-gpu-candidate\Scripts\python.exe -I -B tools/gpu/dino_probe.py
+      - name: Repeat SDXL text, VAE tiling and image conditioning on CPU with synthetic weights
+        shell: pwsh
+        run: |
+          & .\.venv-gpu-candidate\Scripts\python.exe -I -B tools/gpu/smoke_sdxl.py
