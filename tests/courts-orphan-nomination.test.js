@@ -31,8 +31,11 @@ function checkAnswered([end, next]) {
   for (const v of end.vacancies) assert.equal(v.q, end.q, "pre-existing vacancy");
   assert.equal(next.q, end.q + 1);
   assert.equal(next.pick, 0);
-  assert.equal(next.seats.filter(Boolean).length, 9, "bench still short next quarter");
-  assert.equal(next.vacancies.length, 0);
+  // Every vacancy open at the boundary is filled a quarter later. A different seat may open in that very quarter (a fresh
+  // retirement is not a stranded one), so the bench may be one short only for vacancies that began in the later quarter.
+  for (const v of end.vacancies) assert.ok(next.seats[v.i], "bench still short next quarter: seat " + v.i);
+  for (const v of next.vacancies) assert.equal(v.q, next.q, "a vacancy that outlasted the boundary");
+  assert.equal(next.seats.filter(Boolean).length, 9 - next.vacancies.length, "bench still short next quarter");
 }
 test("a player who leaves office with a nomination unanswered does not strand the federal bench", () => {
   const [r] = run(false);
