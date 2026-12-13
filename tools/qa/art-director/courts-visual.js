@@ -354,6 +354,15 @@ async function main() {
         const ch = await page.evaluate(channels);
         const spec = await C.collectTypography(page);
         const unfold = await page.addStyleTag({ content: FULL });
+        // An image below the fold is `loading="lazy"`, and a full-page shot of a page it has never scrolled can catch it
+        // unloaded: two portraits would be blank in one direction and drawn in another, and the comparison would be
+        // about the network rather than the design. One pass to the foot and back asks every image to load first.
+        await page.evaluate(async () => {
+          const step = window.innerHeight;
+          for (let y = 0; y < document.body.scrollHeight; y += step) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); }
+          window.scrollTo(0, 0);
+        });
+        await page.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 5000 }).catch(() => {});
         await page.waitForTimeout(120);
         await page.screenshot({ path: file, fullPage: true });
         await unfold.evaluate(el => el.remove());

@@ -209,7 +209,11 @@ test("the pairwise read is asked twice and abstains when the orders disagree", (
 test("an overlay can only reach the two workspaces it names", () => {
   const dir = path.join(ROOT, "tools/qa/art-director/courts-variants");
   const files = fs.readdirSync(dir).filter(f => f.endsWith(".css")).sort();
-  assert.deepEqual(files, ["bench-ledger.css", "chamber-console.css", "chamber-marble.css", "docket-console.css"]);
+  // The four directions this record was rendered with are still here; later directions are added beside them, and each
+  // one is held to the same scoping rule below.
+  for (const f of ["bench-ledger.css", "chamber-console.css", "chamber-marble.css", "docket-console.css"])
+    assert.ok(files.includes(f), f + " is missing");
+  assert.ok(files.length >= 4, "the variant folder is empty");
   for (const f of files) {
     const css = fs.readFileSync(path.join(dir, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     // every selector that opens a block, in order, ignoring at-rule preludes
@@ -237,7 +241,7 @@ const bench = () => {
 };
 test("every bench case carries a truth that comes from how it was built", () => {
   const b = bench();
-  assert.equal(b.schema, "republic.courts.bench/2");
+  assert.match(b.schema, /^republic\.courts\.bench\/[23]$/);
   assert.equal(b.record.sha256, sha(fs.readFileSync(RECORD)), "the bench is about another record");
   assert.ok(b.suite.cases.length >= 20, "a bench of " + b.suite.cases.length + " cases cannot measure a rate");
   assert.ok(b.suite.families.length >= 6, "the cases fall into " + b.suite.families.length + " families");
@@ -300,7 +304,7 @@ test("the bench's numbers are its calls added up, and agreement is never called 
       assert.ok(s.falsePositives <= s.controlCount, "more false positives than controls");
     }
   }
-  for (const k of ["perceptual", "regions", "semantic"]) {
+  for (const k of ["perceptual", "regions", "semantic", "dinov3"]) {
     const s = b.scores.measured[k];
     assert.equal(s.cases, n, k + " scored another suite");
     assert.equal(s.correct + s.wrong, s.decided);

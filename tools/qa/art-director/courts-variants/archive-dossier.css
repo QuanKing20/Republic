@@ -101,7 +101,7 @@
 .shell .view[data-screen="Courts"] .cols > div:first-child { display: flex; flex-direction: column; }
 .shell .view[data-screen="Courts"] .court-docket { order: 0; }
 .shell .view[data-screen="Courts"] .judicial-bench { order: 1; }
-.shell .view[data-screen="Courts"] .court-recent { order: 2; }
+.shell .view[data-screen="Courts"] .court-recent { order: 2; counter-reset: dosfile; }
 
 /* ---- The docket: a stack of numbered case files ---------------------------------------------------------- */
 .shell .view[data-screen="Courts"] .court-docket { padding: 0; border: 0; background: none; }
@@ -175,7 +175,8 @@
 }
 .shell .view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta small,
 .shell .view[data-screen="Courts"] .judicial-bench .jus > small.m { font: 9.5px/1.45 var(--sans); color: var(--dos-dim); }
-.shell .view[data-screen="Courts"] .judicial-bench .jus.vac { border-bottom-style: dashed; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac { grid-template-columns: minmax(0, 1fr); justify-items: start; border-bottom-style: dashed; }
+.shell .view[data-screen="Courts"] .judicial-bench .jus.vac > div { grid-column: 1; grid-row: 1; }
 
 /* ---- Right file: nominations and precedent, also as records ---------------------------------------------- */
 .shell .view[data-screen="Courts"] .cols > div + div .c {

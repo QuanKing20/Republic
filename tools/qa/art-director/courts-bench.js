@@ -582,7 +582,7 @@ async function main() {
   };
 
   const report = {
-    schema: "republic.courts.bench/2", at: new Date().toISOString(),
+    schema: "republic.courts.bench/3", at: new Date().toISOString(),
     record: { file: path.relative(ROOT, RECORD).split(path.sep).join("/"), revision: record.target.revision, sha256: sha(fs.readFileSync(RECORD)) },
     suite: { name: "courts-reliability-v3", permutations: perms, canvas: [W, H], families: [...new Set(CASES.map(c => c.family))],
       holdouts: CASES.filter(c => c.holdout).map(c => c.id),
