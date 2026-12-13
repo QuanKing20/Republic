@@ -1,3 +1,34 @@
+## Dec 13 DESKTOP CONSOLIDATION: verified political acceptance and native packaging on #216 (`freebuff/desktop-consolidation-220`)
+
+#219 and #220 each built on accepted #216, but no revision had ever run both. This branch is that revision: the
+political acceptance hardening verified through #217/#219, plus #220's distribution work at `c6e6ae5d`. `src/`,
+`assets/` and `index.html` are byte-identical to `44290682`; `SAVE_VER` stays 11. The four commits keep their
+original authorship so each reviewer's part stays attributable.
+
+**Composition.** The two deltas touch disjoint files, so the stack applied without conflict and every carried file is
+byte-identical to its origin. `tools/qa/gui/career-contract.js` is still the #216 gate blob `49ee215f`. #219's one-line
+change to `tests/career-gate.test.js` re-points the legacy suite at the frozen contract rather than relaxing it; the
+hardened gate calls `contract.judge` and `contract.accept` on top of `measure()`, so both requirements stand.
+
+**Verified on the consolidation head (Windows, Node 26, Chromium 159, Edge 159).** Focused political suite 80/80;
+damaged-evidence controls 81/81 rejected byte-identical to the published set (35 false successes and 13 false defeats
+eliminated); six mandatory careers `accepted: true`, all `legislative-slice-reached` (CA 4/4/4 agreements, OH 1/1/1),
+and the hardened gate accepts those same six rows; #220's gates 7/7 including the new vacancy controls and the
+PATH-free ZIP test; full suite 1480/1480 with 0 failures and 0 skipped.
+
+**Distribution.** `tools/package.js` builds a real ZIP32 without `tar.exe` or `zip` (588 files, sha256 `7c35d3d6…`,
+identical on rebuild). `package-acceptance --build --os-extract --browsers=msedge,chromium` passes 10/10: structural
+check, OS extraction byte-identical, both browsers open the build offline with no errors, and a full browser restart
+reloads the same quarter with 1,449,937 saved characters identical.
+
+**Graphics.** No rendering input changed and `gameplay-art-preview.js` exits 0 on both trees with 50/50 structural
+records identical. 118 of 136 PNGs are byte-identical; two runs of unmodified #216 already differ in 20 of the same
+files, so the capture set is not byte-stable here and pixel equality is not claimed.
+
+**Limitation.** The preregistered holdout names base `53d2620b`, so its `git diff --exit-code` guard refuses to run on
+#216 gameplay; the registration was not edited and no substitute cohort was invented. Evidence:
+`docs/desktop-consolidation-220/`.
+
 ## Dec 12 EXECUTIVE REVIEW CORRECTIONS: the fold is measured inside the dock (`freebuff/executive-combined-polish`)
 
 Claude's independent review of #196 (`ddc9e013`) confirmed three defects, and one of them was in our own evidence.
