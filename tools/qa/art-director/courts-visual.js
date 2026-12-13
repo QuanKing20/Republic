@@ -52,45 +52,111 @@ const FIXTURE = (screen) => {
   G.off = 2; syncSeat(); setExec("pres", G.me);
   // The career gives a real budget and real institutions; the docket is then built outright, because a docket drawn
   // from sixteen random quarters is a different screen on every run and a review needs one repeated page. Every case
-  // still comes from ctOpen, so the names, provisions and claims are the game's own.
+  // still comes from ctOpen, every vacancy from the bench array, and every nomination from ctNom, so the names,
+  // provisions, claims and candidates are the game's own. A scenario only changes how much of each there is.
+  const SC = {
+    standard: { open: 5, closed: 2, prec: 3, vacF: 1, vacS: 0, nom: 1 },
+    crowded: { open: 22, closed: 9, prec: 6, vacF: 2, vacS: 1, nom: 3 },
+    longnames: { open: 5, closed: 2, prec: 3, vacF: 1, vacS: 0, nom: 1, long: 1 },
+    vacancies: { open: 6, closed: 2, prec: 3, vacF: 3, vacS: 1, nom: 3 },
+    largebench: { open: 8, closed: 3, prec: 3, vacF: 0, vacS: 0, nom: 0, bigF: 13 },
+    divided: { open: 10, closed: 4, prec: 4, vacF: 1, vacS: 0, nom: 2, split: 1 },
+  };
+  const sc = SC[screen.scenario || "standard"] || SC.standard;
   G.ct.cs = []; G.ct.pr = []; G.ct.vac = [];
   G.ex.nom = (G.ex.nom || []).filter(n => !n.jud);
-  const seed = [
-    ["F", "Geothermal Leasing Act", "takings", "a regulation that takes the value of private property", "inj"],
-    ["F", "Emergency Powers Review", "an order moving funds without an appropriation", "ultra", "trial"],
-    ["F", "Interstate Licensing Act", "a rule that burdens trade", "commerce", "appeal"],
-    ["S", "Sentencing Standards Act", "enforcement without adequate safeguards", "dueproc", "trial"],
-    ["S", "Diversion Funding Act", "a program that treats groups differently", "eqprot", "inj"],
-  ];
+  const TITLES = ["Geothermal Leasing Act", "Emergency Powers Review", "Interstate Licensing Act", "Sentencing Standards Act",
+    "Diversion Funding Act", "Reapportionment Review", "Rent Stabilization Act", "Clean Water Permitting Act",
+    "Public Sector Bargaining Act", "School Funding Equalization Act", "Firearms Storage Act", "Data Privacy Act",
+    "Election Audit Act", "Transit Funding Act", "Pharmacy Pricing Act", "Wetlands Protection Act",
+    "Campus Speech Act", "Minimum Wage Act", "Right to Repair Act", "Emergency Shelter Act",
+    "Ballot Access Act", "Custody Standards Act", "Utility Rate Act", "Home Schooling Act"];
+  const LONG_TITLES = ["Emergency Supplemental Appropriations and Border Enforcement Reconciliation Act of 2033",
+    "Omnibus Permitting Reform and Environmental Review Streamlining Amendments Act",
+    "National Emergency Powers Limitation and Congressional Notification Act",
+    "Interstate Commerce and Professional Licensing Reciprocity Modernization Act"];
+  const LONG_NAMES = ["The Association of Independent Telecommunications Providers of the Great Lakes Region v. United States",
+    "Whitfield-Rosenbaum v. State of Ohio Department of Administrative Services",
+    "Consolidated Freight Carriers of North America v. United States Department of Transportation",
+    "The Central States Municipal Employees Retirement System v. United States"];
+  const JUSTICES = ["Alexandria Konstantinopoulos-Reyes", "Bartholomew Fitzwilliam Ashcombe", "Clementine Okonkwo-Whitmore",
+    "Demetrius van der Berg", "Evangeline Marisol Quintanilla", "Frederick Augustus Pemberton", "Gwendolyn Achterberg-Osei"];
+  const CLAIMS = ["taking", "ultra", "commerce", "dueproc", "eqprot", "fed", "approp"];
+  const STAGES = ["inj", "trial", "appeal"];
+  const SUB = {
+    inj: "a regulation that takes the value of private property without compensation",
+    trial: "an order moving funds without an appropriation from the legislature",
+    appeal: "a rule that burdens trade between the states without a clear federal purpose",
+  };
   const made = [];
-  for (const [lv, t, why, claim, st] of seed) {
-    const c = ctOpen({ src: "law", lv, t, P: [{ t: "jus", d: 1 }], refs: [], sp: 0, par: 0, claim });
+  for (let i = 0; i < sc.open; i++) {
+    const lv = i % 2 ? "S" : "F";
+    const t = sc.long ? LONG_TITLES[i % LONG_TITLES.length] : TITLES[i % TITLES.length];
+    const c = ctOpen({ src: "law", lv, t, P: [{ t: "jus", d: 1 }], refs: [], sp: 0, par: 0, claim: CLAIMS[i % CLAIMS.length] });
     if (!c) continue;
-    c.sub = why; c.st = st; c.due = G.n.q + (st === "inj" ? 1 : st === "trial" ? 2 : 3);
+    const st = STAGES[i % STAGES.length];
+    c.sub = SUB[st]; c.st = st; c.due = G.n.q + (st === "inj" ? 1 : st === "trial" ? 2 : 3);
     c.hist = [{ tier: st === "inj" ? 0 : 1, k: st === "inj" ? "Preliminary injunction" : "Appeals ruling", inv: st === "inj" ? [0] : [],
       vt: [{ d: c.provs[0].desc.slice(0, 70), y: st === "inj" ? 1 : 2, n: st === "inj" ? 0 : 1 }] }];
+    if (sc.long) c.nm = LONG_NAMES[i % LONG_NAMES.length];
     made.push(c);
   }
   // Two decided cases and a doctrine register, stated rather than simulated, so the panel has a record to lay out.
-  for (const [lv, t, res, claim, v] of [["F", "Reapportionment Review", "upheld", "eqprot", "5–4"], ["S", "Rent Stabilization Act", "struck", "taking", "4–3"]]) {
-    const c = ctOpen({ src: "law", lv, t, P: [{ t: "jus", d: 1 }], refs: [], sp: 1, par: 0, claim });
+  for (let i = 0; i < sc.closed; i++) {
+    const lv = i % 2 ? "S" : "F";
+    const c = ctOpen({ src: "law", lv, t: TITLES[(i + 7) % TITLES.length], P: [{ t: "jus", d: 1 }], refs: [], sp: 1, par: 0,
+      claim: CLAIMS[(i + 3) % CLAIMS.length] });
     if (!c) continue;
+    const res = i % 3 === 1 ? "struck" : "upheld";
+    const v = lv === "F" ? (res === "struck" ? "5–4" : "6–3") : (res === "struck" ? "4–3" : "5–2");
     c.st = "closed"; c.res = res; c.end = G.n.q - 1; c.inv = res === "struck" ? [0] : [];
     c.hist = [{ tier: 2, k: "Supreme Court ruling", inv: c.inv, vt: [{ d: c.provs[0].desc.slice(0, 70), y: +v.split("–")[0], n: +v.split("–")[1] }] }];
+    c.nm = lv === "F" ? c.nm : "State of Ohio v. " + (c.pl || "the Republic");
   }
-  G.ct.pr = [
-    { claim: "taking", lv: "F", dir: "struck", t: "Rent Stabilization Act", q: G.n.q - 4, tier: 2, v: "5–4" },
-    { claim: "eqprot", lv: "F", dir: "upheld", t: "Reapportionment Review", q: G.n.q - 1, tier: 2, v: "5–4" },
-    { claim: "commerce", lv: "S", dir: "upheld", t: "Interstate Licensing Act", q: G.n.q - 6, tier: 1, v: "2–1" },
-  ];
-  // A vacancy, so the nomination panel is on the screen, and one nominee the chamber must vote on.
-  G.ct.sc.F[1] = null; G.ct.vac = [{ lv: "F", i: 1, q: G.n.q - 9 }];
+  for (let i = 0; i < sc.prec; i++) {
+    const lv = i % 2 ? "S" : "F";
+    G.ct.pr.push({ claim: CLAIMS[i % CLAIMS.length], lv, dir: i % 2 ? "upheld" : "struck",
+      t: TITLES[(i + 11) % TITLES.length], q: G.n.q - 4 - i * 2, tier: i % 3 === 2 ? 1 : 2,
+      v: lv === "F" ? (i % 2 ? "6–3" : "5–4") : (i % 2 ? "5–2" : "4–3") });
+  }
+  // Vacancies, taken from the bench itself, so the bench renders the holes the game would render.
+  for (let k = 0; k < (sc.vacF || 0); k++) {
+    const i2 = 1 + k * 2;
+    if (G.ct.sc.F[i2] !== undefined && G.ct.sc.F[i2] !== null) { G.ct.sc.F[i2] = null; G.ct.vac.push({ lv: "F", i: i2, q: G.n.q - 9 + k }); }
+  }
+  for (let k = 0; k < (sc.vacS || 0); k++) {
+    const i2 = 2 + k * 2;
+    if (G.ct.sc.S[i2] !== undefined && G.ct.sc.S[i2] !== null) { G.ct.sc.S[i2] = null; G.ct.vac.push({ lv: "S", i: i2, q: G.n.q - 8 + k }); }
+  }
+  // A large bench: extra seats filled with sitting people, so the strip has to lay out thirteen cards rather than nine.
+  if (sc.bigF) {
+    const need = sc.bigF - G.ct.sc.F.filter(Boolean).length;
+    const donors = (G.ct.sc.S || []).filter(Boolean).slice(0, Math.max(0, need));
+    for (const id of donors) G.ct.sc.F.push(id);
+  }
+  // A divided court: order the bench by philosophy, so the chief and the median sit where a 5–4 court puts them.
+  if (sc.split) {
+    const ids = G.ct.sc.F.filter(Boolean).slice().sort((a, b) => (who(a).ph || 0) - (who(b).ph || 0));
+    G.ct.sc.F = ids.concat(G.ct.sc.F.filter(x => !x));
+  }
+  if (sc.long) {
+    let n = 0;
+    for (const lv of ["F", "S"]) for (const id of (G.ct.sc[lv] || [])) if (id && who(id)) who(id).nm = JUSTICES[n++ % JUSTICES.length];
+    G.me.nm = "Alexandria Konstantinopoulos-Reyes";
+  }
   try { ctBench(); } catch (e) { }
-  G.en = null;
+  // Nominations the game made on its own, plus the ones this scenario asks for, all through ctNom.
+  G.post = [];
+  const wanted = Math.min(sc.nom || 0, G.ct.vac.length);
+  for (let k = 0; k < wanted; k++) { try { ctNom(G.ct.vac[k].lv, G.ct.vac[k]); } catch (e) { } }
+  G.post = []; G.inbox = []; G.en = null;
   if (screen.id.startsWith("courts")) { CTV = screen.sub; CTC = null; tab = "Courts"; }
   else { JSUB = screen.sub; tab = "Justice"; }
   render();
-  return { tab, q: G.n.q, cases: G.ct.cs.length, open: G.ct.cs.filter(c => c.st !== "closed").length, pr: G.ct.pr.length, nominations: G.ex.nom.filter(n => n.jud).length, made: made.length };
+  return { scenario: screen.scenario || "standard", tab, q: G.n.q, cases: G.ct.cs.length,
+    open: G.ct.cs.filter(c => c.st !== "closed").length, pr: G.ct.pr.length,
+    benchF: G.ct.sc.F.filter(Boolean).length, benchS: G.ct.sc.S.filter(Boolean).length,
+    vacancies: G.ct.vac.length, nominations: G.ex.nom.filter(n => n.jud).length, made: made.length };
 };
 
 /** What the studio reads back from the page: layout defects a picture would not name, plus the rubric's channels. */
@@ -243,6 +309,7 @@ async function main() {
   const only = (arg("only") || "").split(",").filter(Boolean);
   const screens = only.length ? SCREENS.filter(s => only.includes(s.id)) : SCREENS;
   const widths = (arg("widths") || "1280,1440,1920,2560").split(",").map(Number).filter(w => WIDTHS[w]);
+  const scenarios = (arg("scenarios") || "standard").split(",").filter(x => x).sort((x, y) => (x === "standard" ? -1 : y === "standard" ? 1 : x.localeCompare(y)));
   const variantDir = path.resolve(ROOT, arg("variants") || "tools/qa/art-director/courts-variants");
   const out = path.resolve(ROOT, arg("out") || "QA/screenshots/courts-visual");
   const label = arg("label") || "courts-visual";
@@ -265,22 +332,24 @@ async function main() {
   const engine = "chromium " + browser.version();
   const runs = [];
   for (const v of variants) {
-    for (const s of screens) {
+    for (const s of screens) for (const scn of scenarios) {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
       const errors = [], consoleErrors = [];
       page.on("pageerror", e => errors.push(e.message));
       page.on("console", m => { if (m.type() === "error") consoleErrors.push(m.text()); });
       await page.goto("file://" + path.join(ROOT, "index.html"));
       await page.waitForFunction(() => typeof newGame === "function", null, { timeout: 30000 });
-      const state = await page.evaluate(FIXTURE, { id: s.id, sub: s.sub, tab: s.tab });
+      const state = await page.evaluate(FIXTURE, { id: s.id, sub: s.sub, tab: s.tab, scenario: scn });
       if (v.css) await page.addStyleTag({ content: v.css });
-      for (const w of widths) {
+      // The full desktop matrix runs on the standard fixture. A stress fixture is a layout question, not a width
+      // question, so it is measured at the review width only; `--widths=1440` on a stress-only run keeps that true.
+      for (const w of (scn === "standard" ? widths : widths.filter(x => x === 1440))) {
         const h = WIDTHS[w];
         await page.setViewportSize({ width: w, height: h });
         await page.waitForTimeout(220);
         const dir = path.join(out, v.name);
         fs.mkdirSync(dir, { recursive: true });
-        const file = path.join(dir, s.id + "@" + w + ".png");
+        const file = path.join(dir, s.id + (scn === "standard" ? "" : "-" + scn) + "@" + w + ".png");
         const found = await page.evaluate(inspect);
         const ch = await page.evaluate(channels);
         const spec = await C.collectTypography(page);
@@ -292,7 +361,7 @@ async function main() {
         const doc = fs.readFileSync(file);
         const f = features(doc);
         runs.push({
-          screen: s.id, screenLabel: s.label, variant: v.name, width: w, height: h, state,
+          screen: s.id, screenLabel: s.label, variant: v.name, scenario: scn, width: w, height: h, state,
           file: rel(file), sha256: sha(doc), bytes: doc.length,
           defects: found.defects, layout: found.layout, a11y: found.a11y,
           errors: errors.slice(), consoleErrors: consoleErrors.slice(),
@@ -302,7 +371,7 @@ async function main() {
           identity: C.identityReport(f, null),
         });
         const n = Object.values(found.defects).reduce((a, b) => a + b.length, 0);
-        stage(v.name + " · " + s.id + " @ " + w + " · " + n + " defect(s)");
+        stage(v.name + " · " + s.id + (scn === "standard" ? "" : " · " + scn) + " @ " + w + " · " + n + " defect(s)");
       }
       await page.close();
     }
@@ -310,23 +379,25 @@ async function main() {
   await browser.close();
 
   // A direction that renders the shipped pixels is not a direction; say so rather than rank it.
-  const shipped = new Map(runs.filter(r => r.variant === "shipped").map(r => [r.screen + "@" + r.width, r.sha256]));
-  const summary = variants.map(v => {
-    const own = runs.filter(r => r.variant === v.name);
-    const same = own.filter(r => shipped.get(r.screen + "@" + r.width) === r.sha256).length;
+  const shipped = new Map(runs.filter(r => r.variant === "shipped").map(r => [r.screen + "@" + r.width + "@" + r.scenario, r.sha256]));
+  const summary = [];
+  for (const v of variants) for (const scn of scenarios) {
+    const own = runs.filter(r => r.variant === v.name && r.scenario === scn);
+    if (!own.length) continue;
+    const same = own.filter(r => shipped.get(r.screen + "@" + r.width + "@" + r.scenario) === r.sha256).length;
     const byKind = {};
     for (const r of own) for (const [k, l] of Object.entries(r.defects)) byKind[k] = (byKind[k] || 0) + l.length;
-    return {
-      variant: v.name, captures: own.length, identicalToShipped: same,
+    summary.push({
+      variant: v.name, scenario: scn, captures: own.length, identicalToShipped: same,
       defects: Object.values(byKind).reduce((a, b) => a + b, 0), byKind,
       lowContrastWorst: own.flatMap(r => r.defects.lowContrast || []).reduce((m, x) => Math.min(m, x.ratio), 99),
       meanWarmth: +(own.reduce((a, r) => a + r.features.measured.warmth, 0) / own.length).toFixed(4),
       meanLum: +(own.reduce((a, r) => a + r.features.measured.meanLum, 0) / own.length).toFixed(4),
       tokenCoverage: +(own.reduce((a, r) => a + r.features.materials.tokenCoverage, 0) / own.length).toFixed(4),
-      typeSteps: own.map(r => (r.typography.measured ? r.typography.basis.find(b => b.key === "typeSteps").value : null)).filter(v2 => v2 != null),
+      typeSteps: own.map(r => (r.typography.measured ? r.typography.basis.find(b => b.key === "typeSteps").value : null)).filter(x => x != null),
       pageErrors: own.reduce((a, r) => a + r.errors.length + r.consoleErrors.length, 0),
-    };
-  });
+    });
+  }
 
   const record = {
     schema: "republic.courts.visual/1", label, at: new Date().toISOString(),
@@ -338,7 +409,7 @@ async function main() {
     playwright: require("playwright/package.json").version,
     engine,
     note: "Each capture is the shipped screen under one CSS overlay. The overlay is injected and discarded: no game, asset or stylesheet file is edited by this run.",
-    screens: screens.map(s => s.id), widths, variants: variants.map(v => v.name),
+    screens: screens.map(s => s.id), widths, scenarios, variants: variants.map(v => v.name),
     // a variant is judged on the page it produces, so a direction that carries no pixels says so
     overlayBytes: Object.fromEntries(variants.map(v => [v.name, v.css.length])),
     summary, runs,

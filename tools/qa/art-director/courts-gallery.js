@@ -1,5 +1,5 @@
 "use strict";
-// COURTS-GRAPHICS-CLOSURE — the owner's selection gallery for the Courts and Justice directions.
+// COURTS-VISUAL-GALLERY — the owner's selection gallery for the Courts and Justice directions.
 //
 //   node tools/qa/art-director/courts-gallery.js [--record=QA/screenshots/courts-visual/courts-visual.json]
 //
@@ -8,8 +8,9 @@
 //   * `gallery/index.html` — the blinded comparison studio (studio.js): the shipped screen against each direction,
 //     two images at a time, A and B drawn from a seeded shuffle, no direction named until the owner has answered.
 //     It exports one `verdicts.json`, which `review.js --import` turns into preference evidence.
-//   * `gallery/compare.html` — the labelled contact sheet, for a reader who wants to see all four at once, with the
-//     measurements that were actually taken (defects, worst contrast, type steps, warmth, token coverage).
+//   * `gallery/compare.html` — the labelled contact sheet, for a reader who wants to see every direction for a
+//     screen at once, with the measurements that were actually taken (defects, worst contrast, type steps, warmth,
+//     token coverage), and the stress fixtures underneath.
 //
 // The record is the only input. A direction that is missing from the record cannot appear in either page, so the
 // gallery cannot show a screen that was never rendered.
@@ -28,30 +29,38 @@ const INTENT = {
   "bench-ledger": "The court as a bound record: paper, ink, a letterhead made of the painted chamber, the docket numbered and first.",
   "chamber-marble": "The courthouse as an elevation: a tall painted porch, engraved counts, nine stone plaques, a processional docket spine.",
   "docket-console": "The clerk's terminal: a one-line masthead, a monospaced measure rail, the docket as a table, the bench as chips.",
+  "chamber-console": "The chamber, arranged for work: the painted elevation kept, but shortened, with the docket first, the bench a strip of stone plaques and the counts in a monospaced rail.",
+};
+
+const SCENARIO_NOTE = {
+  standard: "the review fixture: nine federal seats, one vacancy, five open cases at three stages",
+  crowded: "twenty-two open cases, nine decided, six doctrines, three pending nominations",
+  longnames: "long case names, long justice names, a long president's name",
+  vacancies: "four empty seats across both benches, three nominations pending",
+  largebench: "thirteen federal seats, all filled",
+  divided: "a 5–4 court ordered by philosophy, ten cases, two nominations",
 };
 
 function main() {
-  const record = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg("record") || "QA/screenshots/courts-visual/courts-visual.json"), "utf8"));
+  const recordPath = path.resolve(ROOT, arg("record") || "QA/screenshots/courts-visual/courts-visual.json");
+  const record = JSON.parse(fs.readFileSync(recordPath, "utf8"));
   if (record.schema !== "republic.courts.visual/1") throw new Error("not a courts visual record: " + record.schema);
-  const out = path.join(path.dirname(path.resolve(ROOT, arg("record") || "QA/screenshots/courts-visual/courts-visual.json")), "gallery");
+  const out = path.join(path.dirname(recordPath), "gallery");
   fs.mkdirSync(out, { recursive: true });
 
-  const at = w => record.runs.filter(r => r.width === w);
-  const byScreen = new Map();
-  for (const r of at(1440)) {
-    if (!byScreen.has(r.screen)) byScreen.set(r.screen, []);
-    byScreen.get(r.screen).push(r);
-  }
+  const scenarios = record.scenarios || ["standard"];
+  const stress = scenarios.filter(s => s !== "standard");
+  const std = record.runs.filter(r => r.scenario === "standard");
+  const base = screen => std.find(r => r.screen === screen && r.width === 1440 && r.variant === "shipped");
 
-  // ---- 1. the blinded studio: shipped against each direction, screen by screen
+  // ---- 1. the blinded studio: shipped against each direction, on the standard fixture at the review width
   const comparisons = [];
-  for (const [screen, runs] of byScreen) {
-    const base = runs.find(r => r.variant === "shipped");
-    if (!base) throw new Error("no shipped capture for " + screen);
-    for (const r of runs) {
-      if (r.variant === "shipped") continue;
-      comparisons.push({ a: base.file, b: r.file, screen, note: "same game state, same revision" });
-    }
+  const screens = [...new Set(std.map(r => r.screen))];
+  for (const screen of screens) {
+    const b = base(screen);
+    if (!b) throw new Error("no shipped capture for " + screen);
+    for (const r of std.filter(r => r.screen === screen && r.width === 1440 && r.variant !== "shipped"))
+      comparisons.push({ a: b.file, b: r.file, screen, note: "same game state, same revision" });
   }
   const manifest = path.join(out, "manifest.json");
   fs.writeFileSync(manifest, JSON.stringify({ title: "Courts and Justice: which courtroom do you want?", comparisons }, null, 1) + "\n");
@@ -63,25 +72,40 @@ function main() {
   if (leaked.length) throw new Error("the studio page names a direction: " + leaked.join(", "));
 
   // ---- 2. the labelled contact sheet
-  const widths = record.widths;
+  const of = v => std.filter(r => r.variant === v);
   const rows = [
-    { label: "captures", get: v => String(record.runs.filter(r => r.variant === v).length) },
-    { label: "layout defects", get: v => { const n = record.runs.filter(r => r.variant === v).reduce((a, r) => a + Object.values(r.defects).reduce((p, q) => p + q.length, 0), 0); return n ? n + " (see record)" : "0" } },
-    { label: "worst body contrast", get: v => { const m = record.runs.filter(r => r.variant === v).flatMap(r => r.defects.lowContrast || []).reduce((a, x) => Math.min(a, x.ratio), 99); return m === 99 ? "≥ 4.5 : 1 everywhere it was measured" : m + " : 1" } },
-    { label: "type steps (per capture)", get: v => [...new Set(record.runs.filter(r => r.variant === v).map(r => r.typography.measured ? r.typography.basis.find(b => b.key === "typeSteps").value : "—"))].join(", ") },
-    { label: "warmth / luminance", get: v => { const r = record.runs.filter(x => x.variant === v); const f = k => (r.reduce((a, x) => a + x.features.measured[k], 0) / r.length).toFixed(3); return f("warmth") + " / " + f("meanLum"); } },
-    { label: "brand-token coverage", get: v => (100 * record.runs.filter(x => x.variant === v).reduce((a, x) => a + x.features.materials.tokenCoverage, 0) / record.runs.filter(x => x.variant === v).length).toFixed(1) + "%" },
-    { label: "docket in the first screen", get: v => { const r = record.runs.find(x => x.variant === v && x.screen === "courts-federal" && x.width === 1440); return r.layout.firstRecordInFirstScreen ? "yes, at " + r.layout.firstRecordY + " px" : "no, at " + r.layout.firstRecordY + " px"; } },
-    { label: "page height at 1440", get: v => { const r = record.runs.find(x => x.variant === v && x.screen === "courts-federal" && x.width === 1440); return Math.round(r.layout.viewHeight) + " px"; } },
+    { label: "captures (standard fixture)", get: v => String(of(v).length) },
+    { label: "layout defects, all fixtures", get: v => { const n = record.runs.filter(r => r.variant === v).reduce((a, r) => a + Object.values(r.defects).reduce((p, q) => p + q.length, 0), 0); return n ? n + " (see record)" : "0" } },
+    { label: "worst body contrast", get: v => { const m = of(v).flatMap(r => r.defects.lowContrast || []).reduce((a, x) => Math.min(a, x.ratio), 99); return m === 99 ? "≥ 4.5 : 1 everywhere it was measured" : m + " : 1" } },
+    { label: "type steps (per capture)", get: v => [...new Set(of(v).map(r => r.typography.measured ? r.typography.basis.find(b => b.key === "typeSteps").value : "—"))].join(", ") },
+    { label: "warmth / luminance", get: v => { const r = of(v); const f = k => (r.reduce((a, x) => a + x.features.measured[k], 0) / r.length).toFixed(3); return f("warmth") + " / " + f("meanLum"); } },
+    { label: "brand-token coverage", get: v => (100 * of(v).reduce((a, x) => a + x.features.materials.tokenCoverage, 0) / of(v).length).toFixed(1) + "%" },
+    { label: "docket in the first screen", get: v => { const r = of(v).find(x => x.screen === "courts-federal" && x.width === 1440); return r.layout.firstRecordInFirstScreen ? "yes, at " + r.layout.firstRecordY + " px" : "no, at " + r.layout.firstRecordY + " px"; } },
+    { label: "page height at 1440", get: v => { const r = of(v).find(x => x.screen === "courts-federal" && x.width === 1440); return Math.round(r.layout.viewHeight) + " px"; } },
   ];
-  const shots = /\/([^/]+)\/([^/]+)\.png$/;
+
+  // The local vision critique is shown only when it was taken from this exact record: a critique of another
+  // revision is another document, and the numbers must not be presented as if they describe these images.
+  let critique = null;
+  const critiquePath = path.join(path.dirname(recordPath), "critique.json");
+  if (fs.existsSync(critiquePath)) {
+    const c = JSON.parse(fs.readFileSync(critiquePath, "utf8"));
+    if (c.record && c.record.sha256 === sha(fs.readFileSync(recordPath))) critique = c;
+  }
+  const critiqueRows = critique ? critique.summary.map(s => {
+    const cell2 = s.medians.identity == null ? "abstained" : ["identity", "hierarchy", "immersion", "artwork", "usability"].map(k => s.medians[k]).join(" / ");
+    return `<tr><td>${esc(s.variant)}</td><td>${cell2}</td><td>${s.answered}/${s.calls}</td><td>${esc(s.topFaults.map(f => f.fault + " ×" + f.n).join("; "))}</td></tr>`;
+  }).join("") : "";
+
+  const shot = (v, r) => `<figure><a href="../${r.file.split("/").slice(2).join("/")}"><img loading="lazy" src="../${r.file.split("/").slice(2).join("/")}" alt="${esc(v + " · " + r.screen + " · " + r.scenario)}"></a><figcaption>${esc(v)}</figcaption></figure>`;
   const cell = (v, screen) => {
-    const r = record.runs.find(x => x.variant === v && x.screen === screen && x.width === 1440);
-    return `<figure><a href="../${r.variant}/${screen}@1440.png"><img loading="lazy" src="../${r.variant}/${screen}@1440.png" alt="${esc(v + " · " + screen)}"></a><figcaption>${esc(v)}</figcaption></figure>`;
+    const r = std.find(x => x.variant === v && x.screen === screen && x.width === 1440);
+    return shot(v, r);
   };
+
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Courts and Justice — four directions</title>
+<title>Courts and Justice — five directions</title>
 <style>
 :root{--slate:#0b1016;--ink:#141d26;--line:#25313d;--paper:#ece4d4;--dim:#8d99a6;--brass:#c9a24e}
 *{box-sizing:border-box}
@@ -96,33 +120,40 @@ th{color:var(--dim);font-weight:400;font-size:11.5px;letter-spacing:.1em;text-tr
 td:first-child,th:first-child{width:190px;color:var(--dim)}
 .screen{margin:0 0 34px}
 .screen h2{font-size:15px;margin:0 0 8px;color:var(--brass);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 figure{margin:0}
 figure img{display:block;width:100%;border:1px solid var(--line);background:#fff}
 figcaption{padding:6px 2px;font-size:12px;color:var(--dim)}
 .note{border-left:2px solid var(--brass);padding:8px 12px;background:#111a22;font-size:13px;color:#c9d3dd;margin:18px 0}
 a{color:#a9c8e0}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1400px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><h1>Courts and Justice — four directions, one game state</h1>
-<p>${esc(record.engine)} at ${widths.join(", ")} px wide. Each column is the same career, the same quarter and the same revision (${esc(record.target.revision.slice(0, 8))}), captured from the shipped game with one CSS overlay applied. Nothing under <code>src/</code> differs between the columns. This page names the directions; the blinded studio (<a href="index.html">index.html</a>) does not, and is the page to answer.</p></header>
+<header><h1>Courts and Justice — ${record.variants.length - 1} directions, one game state</h1>
+<p>${esc(record.engine)} at ${record.widths.join(", ")} px wide. Each column is the same career, the same quarter and the same revision (${esc(record.target.revision.slice(0, 8))}), captured from the shipped game with one CSS overlay applied. Nothing under <code>src/</code> differs between the columns. This page names the directions; the blinded studio (<a href="index.html">index.html</a>) does not, and is the page to answer.</p></header>
 <main>
-<div class="note">Open <a href="index.html">the comparison studio</a> to choose. It shows two captures at a time without saying which is the shipped build, and exports one file of your verdicts.</div>
+<div class="note">Open <a href="index.html">the comparison studio</a> to choose. It shows two captures at a time without saying which is the shipped build, and exports one file of your verdicts. Stress fixtures — crowded dockets, long names, vacancies, a large bench, a divided court — are at the foot of this page.</div>
 ${rows.length ? `<table><thead><tr><th>measure</th>${record.variants.map(v => `<th>${esc(v)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.label)}</td>${record.variants.map(v => `<td>${esc(r.get(v))}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
-${record.screens.map(s => `<section class="screen"><h2>${esc(s)}</h2><div class="grid">${record.variants.map(v => cell(v, s)).join("")}</div><p style="font-size:13px;color:#8d99a6;margin:8px 0 0">${esc(record.variants.map(v => v + ": " + (INTENT[v] || "")).join("  ·  "))}</p></section>`).join("")}
+${critique ? `<h2 style="font-size:15px;color:var(--brass);letter-spacing:.06em;text-transform:uppercase">Local vision models — median score per criterion (identity / hierarchy / immersion / artwork / usability)</h2>
+<p style="color:var(--dim);font-size:13px;max-width:92ch;margin:0 0 8px">${esc(critique.models.join(" and "))}, one capture at a time, five-point scales, two named faults each. Descriptive, not a preference: the models have no stake in this game. ${esc(critique.summary.map(s => s.variant).length)} directions, ${critique.calls.length} calls, ${critique.calls.filter(c => c.answer.ok).length} answered.</p>
+<table><thead><tr><th>direction</th><th>median score</th><th>answered</th><th>most named faults</th></tr></thead><tbody>${critiqueRows}</tbody></table>` : ""}
+${screens.map(s2 => `<section class="screen"><h2>${esc(s2)}</h2><div class="grid">${record.variants.map(v => cell(v, s2)).join("")}</div><p style="font-size:13px;color:#8d99a6;margin:8px 0 0">${esc(record.variants.map(v => v + ": " + (INTENT[v] || "")).join("  ·  "))}</p></section>`).join("")}
+${stress.length ? `<section class="screen"><h2>Stress fixtures — courts-federal at 1440</h2>${stress.map(sc => `<p style="font-size:13px;color:#c9d3dd;margin:16px 0 6px"><b>${esc(sc)}</b> — ${esc(SCENARIO_NOTE[sc] || "")}</p><div class="grid">${record.variants.map(v => { const r = record.runs.find(x => x.variant === v && x.screen === "courts-federal" && x.scenario === sc && x.width === 1440); return r ? shot(v, r) : ""; }).join("")}</div>`).join("")}</section>` : ""}
 </main></body></html>`;
   fs.writeFileSync(path.join(out, "compare.html"), html);
 
   const result = {
     schema: "republic.courts.gallery/1",
     at: new Date().toISOString(),
-    record: path.relative(ROOT, path.resolve(ROOT, arg("record") || "QA/screenshots/courts-visual/courts-visual.json")).split(path.sep).join("/"),
+    record: path.relative(ROOT, recordPath).split(path.sep).join("/"),
     revision: record.target.revision,
     studio: built,
     studioSha: sha(fs.readFileSync(path.join(out, "index.html"))),
-    compare: "QA/screenshots/courts-visual/gallery/compare.html",
+    compare: path.relative(ROOT, path.join(out, "compare.html")).split(path.sep).join("/"),
     compareSha: sha(fs.readFileSync(path.join(out, "compare.html"))),
     directions: record.variants.map(v => ({ variant: v, intent: INTENT[v] || null })),
+    scenarios: record.scenarios || null,
+    critique: critique ? { models: critique.models, calls: critique.calls.length, summary: critique.summary } : null,
     blinded: leaked.length === 0,
   };
   fs.writeFileSync(path.join(out, "gallery.json"), JSON.stringify(result, null, 1) + "\n");

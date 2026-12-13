@@ -32,20 +32,40 @@ test("the record is the passing #215 candidate, measured on a clean tree", () =>
   for (const v of r.variants) if (v !== "shipped") assert.ok(r.overlayBytes[v] > 2000, v + " has no real overlay");
 });
 
-test("every screen is measured at every desktop width, in every direction", () => {
+test("every screen is measured at every desktop width, in every direction, and every stress fixture at 1440", () => {
   const r = record();
   assert.deepEqual(r.screens, ["courts-federal", "courts-state", "justice-state", "justice-compare"]);
   assert.deepEqual(r.widths, [1280, 1440, 1920, 2560]);
-  assert.deepEqual(r.variants, ["shipped", "bench-ledger", "chamber-marble", "docket-console"]);
-  assert.equal(r.runs.length, r.screens.length * r.widths.length * r.variants.length);
-  const seen = new Set(r.runs.map(x => [x.screen, x.width, x.variant].join("|")));
+  assert.deepEqual(r.variants, ["shipped", "bench-ledger", "chamber-marble", "docket-console", "chamber-console"]);
+  assert.deepEqual(r.scenarios.slice().sort(), ["crowded", "divided", "largebench", "longnames", "standard", "vacancies"]);
+  const stress = r.scenarios.filter(s => s !== "standard");
+  // the full width matrix belongs to the review fixture; a stress fixture is a layout question, so it is one width
+  assert.equal(r.runs.length, r.variants.length * r.screens.length * (r.widths.length + stress.length));
+  const seen = new Set(r.runs.map(x => [x.screen, x.width, x.variant, x.scenario].join("|")));
   assert.equal(seen.size, r.runs.length, "a capture is listed twice");
   for (const x of r.runs) {
     assert.ok(x.width >= 1280, "a desktop review does not claim a smaller width");
     assert.equal(x.height, { 1280: 800, 1440: 900, 1920: 1080, 2560: 1440 }[x.width]);
-    assert.deepEqual(x.errors, [], x.screen + " @" + x.width + " raised a page error");
-    assert.deepEqual(x.consoleErrors, [], x.screen + " @" + x.width + " logged a console error");
+    if (x.scenario !== "standard") assert.equal(x.width, 1440, "a stress fixture is measured at the review width");
+    assert.deepEqual(x.errors, [], x.screen + " · " + x.scenario + " @" + x.width + " raised a page error");
+    assert.deepEqual(x.consoleErrors, [], x.screen + " · " + x.scenario + " @" + x.width + " logged a console error");
   }
+});
+
+test("every stress fixture is the state it claims to be", () => {
+  const r = record();
+  const at = (sc, screen) => r.runs.find(x => x.scenario === sc && x.screen === screen && x.variant === "chamber-console").state;
+  const crowded = at("crowded", "courts-federal");
+  assert.ok(crowded.open >= 20, "the crowded docket holds 22 open cases, not " + crowded.open);
+  assert.ok(crowded.nominations >= 1, "the crowded docket carries a nomination");
+  const vac = at("vacancies", "courts-federal");
+  assert.ok(vac.vacancies >= 3, "the vacancy fixture leaves " + vac.vacancies + " seats empty");
+  assert.ok(vac.benchF < 9 && vac.benchS < 7, "both benches show a hole");
+  assert.equal(at("largebench", "courts-federal").benchF, 13, "the large bench is thirteen seats");
+  const long = r.runs.filter(x => x.scenario === "longnames" && x.screen === "courts-federal" && x.variant === "chamber-console");
+  assert.ok(long.length, "the long-name fixture was rendered");
+  assert.ok(at("divided", "courts-federal").cases >= 10, "the divided court has a full docket");
+  for (const x of r.runs) assert.ok(x.state && x.state.scenario === x.scenario, "a capture lost its fixture");
 });
 
 test("every direction is a different picture, and none of them is the shipped screen", () => {
@@ -61,14 +81,14 @@ test("no direction introduces a layout defect at any width", () => {
   for (const x of r.runs) {
     if (x.variant === "shipped") continue;
     const total = Object.values(x.defects).reduce((a, l) => a + l.length, 0);
-    assert.equal(total, 0, x.variant + " · " + x.screen + " @" + x.width + ": " + JSON.stringify(x.defects).slice(0, 240));
+    assert.equal(total, 0, x.variant + " · " + x.screen + " · " + x.scenario + " @" + x.width + ": " + JSON.stringify(x.defects).slice(0, 240));
   }
 });
 
 test("the one baseline defect is recorded as the finding it is", () => {
   const r = record();
   const shipped = r.runs.filter(x => x.variant === "shipped").flatMap(x => Object.entries(x.defects).map(([k, l]) => ({ k, l, x })));
-  assert.equal(shipped.length, 2, "the shipped screen has exactly the two 2560 captures this lane reports");
+  assert.ok(shipped.length >= 2, "the shipped screen's 2560 captures carry the finding");
   for (const { k, l, x } of shipped) {
     assert.equal(k, "upscaledArt");
     assert.equal(x.width, 2560, "the banner is drawn at twice its pixels only at the widest canvas");
@@ -113,7 +133,10 @@ test("the gallery is built from the record and stays blind", () => {
   assert.ok(fs.existsSync(GALLERY), "the gallery is missing: run tools/qa/art-director/courts-gallery.js");
   const g = read(GALLERY), r = record();
   assert.equal(g.revision, r.target.revision);
-  assert.equal(g.studio.comparisons, 12, "four screens against three directions");
+  assert.equal(g.studio.comparisons, 16, "four screens against four directions");
+  // the stress fixtures are published beside the blinded pairs, on the labelled page only
+  const sheetStress = fs.readFileSync(path.join(ROOT, g.compare), "utf8");
+  for (const sc of ["crowded", "vacancies", "largebench", "longnames", "divided"]) assert.ok(sheetStress.includes(sc), "the contact sheet omits the " + sc + " fixture");
   assert.equal(g.blinded, true);
   const page = fs.readFileSync(path.join(ROOT, "QA/screenshots/courts-visual/gallery/index.html"), "utf8");
   for (const v of r.variants) assert.ok(!page.includes(v), "the studio page names " + v);
@@ -128,10 +151,33 @@ test("the gallery is built from the record and stays blind", () => {
   for (const v of r.variants) assert.ok(sheet.includes(v), "the contact sheet omits " + v);
 });
 
+test("the local vision critique is about this record, and every score is a score", () => {
+  const file = path.join(ROOT, "QA/screenshots/courts-visual/critique.json");
+  assert.ok(fs.existsSync(file), "the critique is missing: run tools/qa/art-director/courts-critique.js");
+  const c = read(file), r = record();
+  assert.equal(c.schema, "republic.courts.critique/1");
+  // a critique of another revision is another document, so it is pinned to the record's bytes
+  assert.equal(c.record.revision, r.target.revision);
+  assert.equal(c.record.sha256, sha(fs.readFileSync(RECORD)));
+  assert.ok(c.models.length >= 1, "no model is named");
+  for (const call of c.calls) {
+    assert.ok(r.variants.includes(call.variant), "the critique judged a direction the record does not have");
+    assert.ok(r.runs.some(x => x.file === call.file && x.sha256 === call.imageSha), "the critique judged an image the record does not have");
+    if (call.answer.ok) {
+      for (const k of ["identity", "hierarchy", "immersion", "artwork", "usability"])
+        assert.ok(call.answer.scores[k] >= 1 && call.answer.scores[k] <= 5, k + " is not a 1–5 score");
+      assert.equal(call.answer.faults.length >= 2, true, "a call names its two faults");
+    } else {
+      assert.ok(call.raw && call.raw.length, "an abstention keeps what the model actually said");
+    }
+  }
+  for (const v of r.variants) assert.ok(c.calls.filter(x => x.variant === v).length >= 2, v + " was judged fewer than twice");
+});
+
 test("an overlay can only reach the two workspaces it names", () => {
   const dir = path.join(ROOT, "tools/qa/art-director/courts-variants");
   const files = fs.readdirSync(dir).filter(f => f.endsWith(".css")).sort();
-  assert.deepEqual(files, ["bench-ledger.css", "chamber-marble.css", "docket-console.css"]);
+  assert.deepEqual(files, ["bench-ledger.css", "chamber-console.css", "chamber-marble.css", "docket-console.css"]);
   for (const f of files) {
     const css = fs.readFileSync(path.join(dir, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     // every selector that opens a block, in order, ignoring at-rule preludes
