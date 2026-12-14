@@ -57,7 +57,7 @@ for (const name of SYMBOLS) {
   const truth = declFile(name);
   if (truth.ambiguous) { symbolRows.push({ name, skipped: truth.hits.length ? "defined in several files" : "not declared" }); continue; }
   const want = truth.hits[0];
-  const g = grepRank(name), i = locate(gitIndex.index, name, 3).map(r => r.file), d = search(map, name, 3).map(r => r.file);
+  const g = grepRank(name), i = locate(gitIndex.index, name, 3).map(r => r.file), d = search(map, name, 3, { keepAll: true }).map(r => r.file);
   symbolRows.push({ name, want, grep: g, intel: i, depmap: d, grepTop1: g[0] === want, intelTop1: i[0] === want, depmapTop1: d[0] === want, grepTop3: g.includes(want), intelTop3: i.includes(want), depmapTop3: d.includes(want) });
 }
 const taskRows = [];
@@ -72,7 +72,7 @@ const avg = (rows, k) => +(rows.reduce((n, r) => n + r[k], 0) / Math.max(1, rows
 
 const timings = {
   buildMs: { depmap: +buildMs.toFixed(1), intel: intelBuildMs },
-  queryMs: { grep: timeIt(() => SYMBOLS.forEach(n => grepRank(n))), intel: timeIt(() => SYMBOLS.forEach(n => locate(gitIndex.index, n, 3))), depmap: timeIt(() => SYMBOLS.forEach(n => search(map, n, 3))) },
+  queryMs: { grep: timeIt(() => SYMBOLS.forEach(n => grepRank(n))), intel: timeIt(() => SYMBOLS.forEach(n => locate(gitIndex.index, n, 3))), depmap: timeIt(() => SYMBOLS.forEach(n => search(map, n, 3, { keepAll: true }))) },
   perQueryMs: null,
 };
 timings.perQueryMs = { grep: +(timings.queryMs.grep / SYMBOLS.length).toFixed(3), intel: +(timings.queryMs.intel / SYMBOLS.length).toFixed(3), depmap: +(timings.queryMs.depmap / SYMBOLS.length).toFixed(3) };

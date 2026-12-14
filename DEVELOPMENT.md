@@ -1,3 +1,44 @@
+## Dec 14 DEVELOPMENT TOOLKIT PHASE 2: INDEPENDENT ACCURACY, SCOPE-AWARE CALLERS, A REAL CORPUS AND ONE WORK QUEUE (`freebuff/toolkit-resource-replay-1214`, from `f26cc9467`)
+
+Development-only; no `src/` change, save shape, package, dependency or CI policy. Details and limits:
+`docs/dev-toolkit/phase2.md`; research: `docs/research/dev-toolkit-phase2.md`; raw evidence: `docs/dev-toolkit/bench-*`,
+`corpus.*`.
+
+**Briefing accuracy, measured on other authors' tasks.** The phase-1 task set was written by the author of the tool, so
+it could not show a gain. The new set has 24 tasks whose text is another author's commit subject and whose expected
+files are the `src/` files that commit changed; the test re-verifies every SHA. Paired result: depmap recall@4 37.5%
+(before this phase 32.6%), text search 29.9%, `intel.js` 26.4%; top-1 12.5% against 16.7%, the difference being one
+bookkeeping commit whose subject names no module. Query clean-up drops English process words and stems plurals/past
+tense only; a symbol query keeps every term. Caller expansion now fills the lower briefing slots with the files that
+call the best match, marked `— calls <file>`.
+
+**Scope-aware callers.** `tools/dev/scope.js` builds block and function scopes, parameters (including destructuring),
+`const`/`let`, hoisted `var` and `catch` bindings, and `build(root, {scoped:true})` drops a call site shadowed by a local
+binding. On 12 sampled symbols the lexical map counted 1,223 call sites; 159 (13%) were local. `add` kept 25 of its 178
+callers, because `beliefs.js` declares `add` locally and called it 153 times. Tree-wide cross-file references fall from
+49,023 to 38,936; symbol ranking is identical; index 597 → 889 ms, +41 MB heap on a shared machine. The default map is
+unchanged.
+
+**A corpus of real gameplay failures.** Five defects that happened in this repository, each on the revision that had it,
+with the revision that fixed it, a committed sequence, a stable signature and a negative control: federal statute counted
+as state law (`e496023aa`, 4 → 2 steps), capped evidence weight (`e496023aa`, 4 → 2), twelve-quarter check missing
+(`cf181b79b`, 1 → 0, control at another lane's fix), governor approval against a fixed anchor (`f96da5f1f^`, 3 → 3) and a
+save load re-deriving the district (`9639505b0^`, 4 → 4). 5 of 5 reproduce and are clean on the control; 3 reduce. The
+synthetic injection is excluded from the rate.
+
+**One bounded queue.** `tools/qa/lab/scheduler.js` and `queue-cli.js` extend the existing resource governor for tests,
+browser automation, Ollama and ComfyUI: an image job runs alone, one browser job, local model work never beside image
+work, a worker budget from measured CPU/RAM/GPU state (the owner's portrait job still wins), an atomic journal after
+each job, duplicate suppression by key and input hash, one recovery after an interruption and no retry after a second,
+priority with queue order, deferred work when the budget stays paused, and a class cap that falls on failure and rises
+on success. Measured with 24 jobs: 24 duplicate submissions executed 8, a repeated plan executed 0, a 24-job plan at
+budget 4 never exceeded 4 concurrent jobs (fixed width 8 reached 8, in less wall time — this is a safety trade, not a
+speed-up). No resident process, no service start, no dependency.
+
+**Toolkit defects corrected while measuring** (each with a regression test): caller expansion that never added a file;
+Windows shell argument splitting on `C:\Program Files\...`; `record` wrongly listed as a process word; paused work
+dropped instead of deferred; a second interruption retried forever; priority tie-breaking overtaking an earlier job.
+
 ## Dec 14 DEVELOPMENT TOOLKIT: A REAL DEPENDENCY MAP AND A WORKING REPLAY (`freebuff/toolkit-intelligence-replay-1214`, from #243 `8172feb76`)
 
 Development-only tools; no player-facing code, save shape, package, dependency or CI policy changed. Details and limits:
