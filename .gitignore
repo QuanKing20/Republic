@@ -18,3 +18,8 @@ QA/screenshots/game-survey/bench/ref/
 # The owner review gallery is built by `npm.cmd run art:review`: the page embeds copies of the pictures it shows, so the
 # folder is regenerated output rather than evidence. The records it reads stay committed.
 QA/screenshots/artwork-lab/gallery/
+
+# The art-study record and its frames are evidence. The 2x band cuts and the damaged-copy bench are rebuilt from that
+# record by `art_study.py bands` and `report`, so they are regenerated output and stay out of the repository.
+QA/screenshots/art-study/bands/*-2x.png
+QA/screenshots/art-study/bench/

@@ -696,9 +696,9 @@ function studySection(galleryAbs, base, study) {
   }
 
   // ---- the guidance matrix
-  const guides = by("guide");
+  const guides = frames.filter((f) => f.stage === "guide" || f.stage === "guide2");
   if (guides.length) {
-    const base0 = guides[0].layoutBaseline;
+    const base0 = (study.layoutBaseline && study.layoutBaseline.mean) || guides[0].layoutBaseline;
     L.push(`<h3 style="margin:22px 0 8px">Reference guidance: keeping the look and dropping the content</h3>
       <div class="sub">The failure being fixed: at weight 0.6 a plain style adapter copied the reference's <i>room</i>, not just
       its brushwork. Three measurements judge each setting. <b>content copy</b> is DINOv3 similarity to the reference minus the
@@ -707,7 +707,7 @@ function studySection(galleryAbs, base, study) {
       <b>style</b> is similarity to the approved set, which must not fall.</div>
       <table><tr><th>setting</th><th>adapter</th><th class="n">weight</th><th class="n">control</th>
       <th class="n">style to approved</th><th class="n">content copy</th><th class="n">layout to reference</th><th>note</th></tr>
-      ${guides.map((f) => `<tr><td>${esc(f.tag)}</td><td>${esc((f.config && f.config.node) || "")}</td>
+      ${guides.map((f) => `<tr><td>${esc(f.tag)}${f.stage === "guide" ? " <span class='badge warn'>matrix 1</span>" : ""}</td><td>${esc((f.config && f.config.node) || "none")}</td>
         <td class="n">${num(f.config && f.config.weight, 2)}</td><td class="n">${num(f.control)}</td>
         <td class="n">${num(f.dinov3 && f.dinov3.styleToReferences)}</td>
         <td class="n">${num(f.dinov3 && f.dinov3.contentCopy)}</td>
