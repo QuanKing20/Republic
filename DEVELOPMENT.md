@@ -1,3 +1,75 @@
+## Dec 14 DEVELOPMENT TOOLKIT PHASE 2: INDEPENDENT ACCURACY, SCOPE-AWARE CALLERS, A REAL CORPUS AND ONE WORK QUEUE (`freebuff/toolkit-resource-replay-1214`, from `f26cc9467`)
+
+Development-only; no `src/` change, save shape, package, dependency or CI policy. Details and limits:
+`docs/dev-toolkit/phase2.md`; research: `docs/research/dev-toolkit-phase2.md`; raw evidence: `docs/dev-toolkit/bench-*`,
+`corpus.*`.
+
+**Briefing accuracy, measured on other authors' tasks.** The phase-1 task set was written by the author of the tool, so
+it could not show a gain. The new set has 24 tasks whose text is another author's commit subject and whose expected
+files are the `src/` files that commit changed; the test re-verifies every SHA. Paired result: depmap recall@4 37.5%
+(before this phase 32.6%), text search 29.9%, `intel.js` 26.4%; top-1 12.5% against 16.7%, the difference being one
+bookkeeping commit whose subject names no module. Query clean-up drops English process words and stems plurals/past
+tense only; a symbol query keeps every term. Caller expansion now fills the lower briefing slots with the files that
+call the best match, marked `— calls <file>`.
+
+**Scope-aware callers.** `tools/dev/scope.js` builds block and function scopes, parameters (including destructuring),
+`const`/`let`, hoisted `var` and `catch` bindings, and `build(root, {scoped:true})` drops a call site shadowed by a local
+binding. On 12 sampled symbols the lexical map counted 1,223 call sites; 159 (13%) were local. `add` kept 25 of its 178
+callers, because `beliefs.js` declares `add` locally and called it 153 times. Tree-wide cross-file references fall from
+49,023 to 38,936; symbol ranking is identical; index 597 → 889 ms, +41 MB heap on a shared machine. The default map is
+unchanged.
+
+**A corpus of real gameplay failures.** Five defects that happened in this repository, each on the revision that had it,
+with the revision that fixed it, a committed sequence, a stable signature and a negative control: federal statute counted
+as state law (`e496023aa`, 4 → 2 steps), capped evidence weight (`e496023aa`, 4 → 2), twelve-quarter check missing
+(`cf181b79b`, 1 → 0, control at another lane's fix), governor approval against a fixed anchor (`f96da5f1f^`, 3 → 3) and a
+save load re-deriving the district (`9639505b0^`, 4 → 4). 5 of 5 reproduce and are clean on the control; 3 reduce. The
+synthetic injection is excluded from the rate.
+
+**One bounded queue.** `tools/qa/lab/scheduler.js` and `queue-cli.js` extend the existing resource governor for tests,
+browser automation, Ollama and ComfyUI: an image job runs alone, one browser job, local model work never beside image
+work, a worker budget from measured CPU/RAM/GPU state (the owner's portrait job still wins), an atomic journal after
+each job, duplicate suppression by key and input hash, one recovery after an interruption and no retry after a second,
+priority with queue order, deferred work when the budget stays paused, and a class cap that falls on failure and rises
+on success. Measured with 24 jobs: 24 duplicate submissions executed 8, a repeated plan executed 0, a 24-job plan at
+budget 4 never exceeded 4 concurrent jobs (fixed width 8 reached 8, in less wall time — this is a safety trade, not a
+speed-up). No resident process, no service start, no dependency.
+
+**Toolkit defects corrected while measuring** (each with a regression test): caller expansion that never added a file;
+Windows shell argument splitting on `C:\Program Files\...`; `record` wrongly listed as a process word; paused work
+dropped instead of deferred; a second interruption retried forever; priority tie-breaking overtaking an earlier job.
+
+## Dec 14 DEVELOPMENT TOOLKIT: A REAL DEPENDENCY MAP AND A WORKING REPLAY (`freebuff/toolkit-intelligence-replay-1214`, from #243 `8172feb76`)
+
+Development-only tools; no player-facing code, save shape, package, dependency or CI policy changed. Details and limits:
+`docs/dev-toolkit/second-tranche.md`, `docs/research/dev-toolkit.md`.
+
+**Repository intelligence.** `tools/dev/depmap.js` maps 61 source files: load order from `index.html`, definitions with
+lines, call sites (a declaration is not a call), callers, cross-file references in load order, reverse-dependency
+impact, duplicate names across files (27) and possible tests per symbol. `tools/dev/brief.js` turns a task into a bounded
+briefing with the files to read, their callers, dependencies, tests, flags and the project rule that binds them.
+Measured on the same tree (`docs/dev-toolkit/bench-intel.md`): 15 sampled symbols resolve to their declaring file at
+rank 1 (100%, same as #243's locator; text search 46.7%); 8 author-written task briefs 37.5% top-1 and 56% expected-file
+coverage against 37.5% / 38% for the locator. Index 412 ms, 0.14 ms per query, ~6 MB retained heap. Two ranking defects
+found while measuring: locals counted as global definitions (symbol top-1 93.3% -> 100%) and single-term matches beating
+files that answer more of the request (task top-1 25% -> 37.5%).
+
+**Automatic debugging.** `tools/dev/replay.js` boots the game's own scripts from its own `index.html` in an isolated
+context, one fresh context per run, and reduces a failure to a stable signature; `replay-capture.js` records revision,
+Node version, source hash, boot time and stability; `materialize()` replays an older revision's sources; the minimiser
+from #243 is wired to real gameplay steps. Three historical defects reproduced on the sources that had them and pass on
+the control: the federal statute counted as a competing state law (`e496023aa`, 4 -> 2 steps), the evidence weight capped
+at four competitors (`e496023aa`, 4 -> 2), and the twelve-quarter check promised but never made (`cf181b79b`, 1 -> 0,
+control at the fix commit on another lane). A synthetic fault injection proves the crash path (`ERR:Error:...`, 4 -> 3
+steps). `tests/dev-toolkit-intel.test.js` (7) and `tests/dev-toolkit-replay.test.js` (8) cover the scanner traps, the
+map, deterministic replay, defect and negative control, capture stability and minimisation; all 15 fail on `8172feb76`
+because the modules do not exist there.
+
+**Not claimed.** No independent benchmark, no measurement of developer time saved, no corpus of captured failures, so
+the registry's "90% replay success" and "30% less discovery time" exit criteria are not met. Minimisation is
+single-deletion under the observed oracle, not globally minimal. Tree-sitter was researched, not installed: adding a
+parser would be a dependency change, which the lane forbids.
+
 ## Dec 14 WHAT A LAW CAN BE CREDITED WITH, AND WHAT THE RECORD SAYS WHEN IT CANNOT (`freebuff/desktop-experience-233`, PR #237)
 
 **The defect.** The previous cycle gave every state law the player did not carry a measured six-quarter record. In

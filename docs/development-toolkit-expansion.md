@@ -24,3 +24,27 @@ Targets are proposed pilot criteria; no achieved improvement is implied. Record 
 
 ## Coordination
 Existing assignments stay in force until verified handoff. Work handles #242 security correction; #237 gameplay and #241 artwork remain with their respective writers; Claude owns political experiment disposition. ChatGPT owns this isolated foundation branch only. After those checkpoints, coordinator may assign disjoint workstreams and integrate only after exact-head checks and independent technical review. Do not launch heavy simultaneous local workloads or repeat GPU qualification. Keep scope, evidence and accepted/rejected results in the existing ledgers.
+
+## Second tranche (measured, 2026-12-14)
+
+Freebuff lane `freebuff/toolkit-intelligence-replay-1214` from the frozen #243 head `8172feb76`. T1 and T2 only, as
+assigned. Results, exact numbers and limits: `docs/dev-toolkit/second-tranche.md`; research and the Tree-sitter decision:
+`docs/research/dev-toolkit.md`; raw evidence: `docs/dev-toolkit/`. The registry exit criteria above are **not** claimed
+as met: there is no corpus of captured failures and no human timing study, so "90% replay success" and "30% less
+discovery time" remain open.
+
+## Third tranche (measured, 2026-12-14)
+
+Freebuff lane `freebuff/toolkit-resource-replay-1214` from the frozen `f26cc9467`. T1, T2 and T5, as assigned.
+- T1: briefing accuracy is now measured on 24 tasks taken from other authors' commits (task text = subject, expected files
+  = the files that commit changed): depmap recall@4 37.5% vs 32.6% before this phase; scope-aware callers remove 159 of
+  1,223 sampled call sites that were calls to a local binding (cross-file references −20.6%).
+- T2: the corpus holds five real defects, each reproduced with a stable signature on the revision that had it, minimised
+  and clean on the control (5 of 5; the synthetic injection is excluded). Five cases are a corpus, not a rate, so the 90%
+  criterion stays open.
+- T5: `tools/qa/lab/scheduler.js` extends the resource governor into one queue for tests, browser, Ollama and ComfyUI
+  with a journal, duplicate suppression, one recovery after an interruption, priority and an adaptive cap. No resident
+  service, no dependency; measured concurrency is bounded and duplicates are not executed twice.
+
+Details and limits: `docs/dev-toolkit/phase2.md`; research: `docs/research/dev-toolkit-phase2.md`; raw evidence:
+`docs/dev-toolkit/bench-*` and `corpus.*`. "30% less discovery time" and "90% replay success" remain unclaimed.
