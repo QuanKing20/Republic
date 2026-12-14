@@ -53,3 +53,17 @@ Paired counterfactual on the 523 baseline races: moderate flips 14 (3 of 17 pres
 **Reading.** Career reach is unchanged: nobody is barred, and a defeat is still recovered by a special election. The change bites where it should: low-approval, promise-breaking careers lose more often and strong records gain. Even strong leaves some presidential wins at the approval floor (fundamentals and a hostile tide still dominate, as intended). Not done: a record term for NPC rivals (changes every world), and per-state favorability for presidential runs.
 
 **Recommendation.** Moderate (`ELX=1`) is the best-supported first adoption; strong is kept for owner review. Neither is enabled in the default build pending independent acceptance. Tools: `tools/qa/political/races.js --elx=N`, `strategies.js --elx=N`; `ELX=N node tools/qa/gui/career-interface.js` (six careers accepted with `ELX=1`).
+
+## NPC candidate records (branch claude/npc-records, based on frozen #231 d58e928b)
+
+**Question.** NPC candidates carry no record term (only the player's "Public record", "Legislative record" and "Interest groups"); incumbents have `mdVuln` (≤ ±1.5 pts).
+
+**What the world already records for NPCs.** Laws carried (`G.al.ev`, kind "law", sponsor ids; about 36 laws in 80 quarters across all chambers), a scandal flag `sc` (cleared at the next election), promises kept or broken to colleagues (`kept`, `wb`), and voting tallies (`vs`; not-voting rate: median 0, 90th percentile 5.6%). Only some NPC races use the contest engine at all (home state, federal and governor); other chambers use a lighter model.
+
+**Experiment.** `NPR` switch (not saved): 1 adds a "Candidates’ records" term (laws carried, faded; promises; scandal unless already counted for an incumbent; weighted by office as TWS); 2 flips the sign of each person's record by hash (negative control). `node tools/qa/political/npc-records.js --npr=N`.
+
+**Result (development seeds 900–903, holdout 1200–1203, OH/TX/CA, idle/climber/legislator bots; 214 and 211 NPC races).** Mean absolute record gap between rivals 0.02–0.06 points; only 4 and 1 races had a gap of 0.5 or more. Outcomes were identical for NPR 0, 1 and 2 (same incumbent re-election 93% / 81%, same correlation of share with the gap, 0.09 / 0.07). The term is **inert**, not harmful, and so is **not recommended**: existing NPC data cannot carry a record.
+
+**What would be needed.** A persisted per-official ledger (approval drawn from the real state or national model during tenure, scandals with dates and outcomes, laws carried and vetoes, attendance) so NPC records have variance. That changes saved state (optional field plus migration) and every world seed, so it needs the owner's go-ahead.
+
+**Low-approval victories (pooled 1,021 recorded player races).** Wins at approval ≤ 10: 7 of 11. Players at approval ≤ 15 won 75% of presidential and governor races versus 36% / 26% at 15–30 approval: the sample is small (n=4–8) and the approval reflects the lower office held, not the office sought; fundamentals (lean, tide, ideology fit, name recognition) outweigh it. The moderate `ELX` candidate in #231 is the measured remedy; no further change is recommended without per-official records.
