@@ -251,6 +251,15 @@
         "?? tests/career-coverage.test.js",
         "?? tools/qa/career/"
       ]
+    },
+    {
+      "at": "2026-12-14T21:09:26.642Z",
+      "branch": "claude/election-balance-review-1214",
+      "head": "1b742c0c841af392fa9f410bef1b52518fe1efc6",
+      "owner": "election-balance-1214",
+      "remote": "8ad493e65f2bad2ec1846f92d6875fc8ebb6aa87",
+      "note": "Findings and proposals published: safe-seat win rate realistic, player primary challenges missing (id 0 hash), #253 grows full-sim inventory 109 to 133; no production change",
+      "dirty": []
     }
   ]
 }
