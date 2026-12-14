@@ -208,3 +208,17 @@ function hxLine(m){const h=hxOf(m,false);if(!h||G.n.q-h.q0<4)return"";const bits
  const L=Math.round(((typeof npcLaws=="function"?npcLaws()[m.id]:0)||0)*10)/10;if(L>=.5)bits.push("carried recent legislation");
  if(m.wb)bits.push(`broke their word ${m.wb===1?"once":m.wb+" times"}`);if(h.s.length)bits.push(`an ethics probe opened in ${qlab(h.s[h.s.length-1])}`);
  return bits.join("; ")+"."}
+
+// ---- Distinct personal behaviour (experiment switch PRS, not saved: 0 off, 1 on). The traits every official already has (ambition, loyalty,
+// integrity, ideology) and a fixed personal habit, `hn(id)`, now show up in conduct that the record keeps: how often they miss a roll call,
+// how often a Nay becomes Present, and who backs them. Averages are unchanged; nobody is fixed by one trait, because each rate mixes the habit
+// with a trait and each endorsement source mixes two traits. No random numbers: all draws are hashes of id and quarter.
+const prsOn=()=>typeof PRS!="undefined"&&PRS===1;
+// absence: a personal habit times ambition (campaigning, travelling); a close vote still brings everyone in (the caller's rate)
+function prsAbs(m){if(!prsOn())return 1;return(.3+1.4*hn(m.id,555))*(.6+.8*(m.amb==null?.5:m.amb))}
+// Present instead of Nay: more common for moderates, who are least at ease with a flat no
+function prsPres(m){if(!prsOn())return 1;return .4+1.2*(1-Math.min(1,Math.abs(m.ideo||0)))*(.5+hn(m.id,556))}
+// endorsements as points: the party establishment (loyalty, and the weight of a leadership or chair role) and independent validators
+// (integrity, and a record of working across the aisle: the break rate in the ledger). Each source is bounded; the sum is +/-2.
+function prsEnd(c){if(!prsOn()||!c||c.P)return 0;const est=(((c.loy==null?.5:c.loy)-.5)*2)*.8+prsRole(c),h=c.hx,ind=(((c.int==null?.5:c.int)-.5)*2)*.7+(h&&h.vn>8?cl((h.pb/h.vn-.1)*6,-.4,.6):0);return+cl(est+ind,-2,2).toFixed(2)}
+function prsRole(c){try{const ch=chOf(c);if(!ch)return 0;const ld=G.ld&&G.ld[ch];if(ld&&(ld.lead==c.id||ld.min==c.id))return .6;for(const k of G.cm[ch]||[])if(k.chair==c.id||k.rank==c.id)return .3}catch(e){}return 0}
