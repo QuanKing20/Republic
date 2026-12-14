@@ -1,0 +1,110 @@
+{
+ "schema": "republic.art.studio-transfer/1",
+ "at": "2026-12-14T20:10:36.777Z",
+ "head": "76c56944dd78235bb72b9c1b3fecf0edea47263b",
+ "base": "d78580497c30850e91e179094b1da7bf7d6345a6",
+ "baseSource": "frozen head of PR #250 (#63 handoff)",
+ "code": {
+  "name": "studio.patch",
+  "bytes": 264898,
+  "sha256": "d7932e78689b6887e7afcef04472906aaab4c8ff6ff6ce034e2e731f776c84ec",
+  "files": [
+   {
+    "path": ".github/workflows/visual-studio.yml",
+    "blob": "af82f248476c8b5c4fa29cf9ffa789debefe3364",
+    "bytes": 2401,
+    "sha256": "edf82daad96f1856caa7842384af98284a259b047eec73ea281400b13bdd5e76"
+   },
+   {
+    "path": "tests/ingame-faults.test.js",
+    "blob": "ec757dcecb16526a5d748468baaaccaf88444b48",
+    "bytes": 12098,
+    "sha256": "1014fef56eb2bd2595137fad11b7c2789ca19fd2b0ad76722f8d60d31517b1e6"
+   },
+   {
+    "path": "tests/visual-studio.test.js",
+    "blob": "7fc5925f3b2dc9730f2671fdb6395036e05eac0e",
+    "bytes": 24775,
+    "sha256": "0b5c1e8f28ed92e13f4ceedf027ddd2d7f1c37c7c97bc579daf91e65ac5dc03f"
+   },
+   {
+    "path": "tools/gpu/art_faults.py",
+    "blob": "c2a270960d288ee6afebcb1b8fcb5906a68cdbe6",
+    "bytes": 12024,
+    "sha256": "9907341ad11b8e58019a232d5cde99ac922d49caf9577a6f9dc822f566152ad8"
+   },
+   {
+    "path": "tools/gpu/ingame_faults.py",
+    "blob": "30f03009dfc9d2f6a388b6bc133f7eff5b232317",
+    "bytes": 30297,
+    "sha256": "74fa7f1bd097e39a44e862178f948d2d3791622a1eeeed752a1f4db1493563e3"
+   },
+   {
+    "path": "tools/qa/art-director/artwork-lab-gallery.js",
+    "blob": "486bceb1354ed6857d010a5bb6ba49ae3cb7b931",
+    "bytes": 110036,
+    "sha256": "7ee31943199682918a986556809b9314cc415f4084d439c4fcde7306b746045b"
+   },
+   {
+    "path": "tools/qa/art-director/ingame-art.js",
+    "blob": "702822646835098bdf4c160d82a1c4808f441d8a",
+    "bytes": 22155,
+    "sha256": "f3d4ff2851f77ee8639bb5e72dd22a459b58347918aeda03a2a351c1d8046623"
+   },
+   {
+    "path": "tools/qa/art-director/paper-tone.js",
+    "blob": "2ef7eea5e3c280f74690b8ec515b2b79ef233074",
+    "bytes": 2063,
+    "sha256": "756ca61e29e3488b9aabd66c9e9e2d0e172fec7a9e0fcbec7c1bc02477de7a98"
+   },
+   {
+    "path": "tools/qa/art-director/studio-transfer.js",
+    "blob": "7756fb86e988a0ec3bc676c3dc1d5506ec265228",
+    "bytes": 8186,
+    "sha256": "511c4e5c516d43d0b52d0e24e4c10a03876c14799b20ffa720a754eb10092eb9"
+   },
+   {
+    "path": "tools/qa/art-director/visual-studio.js",
+    "blob": "a88fe3017fdcf6cbcf333ea5f93834661f84d90b",
+    "bytes": 34589,
+    "sha256": "63ff03251d50edb519fa5d66112fe77536d2f1a3b3d7fa5b0d69009a7a78923f"
+   }
+  ],
+  "check": {
+   "base": "d78580497c30850e91e179094b1da7bf7d6345a6",
+   "patch": "C:\\Users\\dquan\\Projects\\Republic-worktrees\\studio3\\QA\\screenshots\\art-next\\studio-transfer\\studio.patch",
+   "applied": true,
+   "identical": [
+    ".github/workflows/visual-studio.yml",
+    "tests/ingame-faults.test.js",
+    "tests/visual-studio.test.js",
+    "tools/gpu/art_faults.py",
+    "tools/gpu/ingame_faults.py",
+    "tools/qa/art-director/artwork-lab-gallery.js",
+    "tools/qa/art-director/ingame-art.js",
+    "tools/qa/art-director/paper-tone.js",
+    "tools/qa/art-director/studio-transfer.js",
+    "tools/qa/art-director/visual-studio.js"
+   ],
+   "differ": [],
+   "otherChanged": [],
+   "why": null,
+   "ok": true
+  }
+ },
+ "records": {
+  "included": false,
+  "note": "run with --records to add the captures and the approved-painting record; the page states what is missing without them"
+ },
+ "imports": {
+  "node": "22 or later for the studio tests",
+  "python": "Pillow and numpy for the fault report"
+ },
+ "commands": [
+  "node --test tests/visual-studio.test.js",
+  "node --test tests/ingame-faults.test.js",
+  "node tools/qa/art-director/ingame-art.js --screens=all --dpr=1",
+  "python tools/gpu/ingame_faults.py --scale 1"
+ ],
+ "note": "The patch is generated against the base and checked on it in a temporary worktree. Nothing is written to the other branch."
+}
