@@ -1,8 +1,8 @@
 # Desktop consolidation and playtest readiness (Freebuff lane, 2026-12-13)
 
-Base: PR **#237** at `d3eab075` on `freebuff/desktop-experience-233`. Consolidated source revision
-**`1c311c5bb`**; evidence re-measured at **`310625249`**; documentation at **`9c8a048cf`**.
-`SAVE_VER` stays 11; every added field was already optional.
+Base: PR **#237** at `d3eab075` on `freebuff/desktop-experience-233`. Behavioural source
+**`1c311c5bb`**; visible-outcome panel **`c4b821938`**; pinned evidence re-measured at
+**`310625249`**. `SAVE_VER` stays 11; every added field was already optional.
 
 No merge, release, spending, mobile or artwork work. The experimental electoral weighting stays
 off (`ELX=0`). #236's NPC record experiment is not integrated.
@@ -85,16 +85,17 @@ card are unchanged. Their tests still pass in the full suite.
 |---|---|
 | Focused regression (a11y, office command, recovery, ownership) | 41/41 |
 | Story/energy/experience regression | 58/58 |
-| Full suite (`node --test tests/*.test.js`) | **1,565 / 1,565**, 0 fail |
+| Full suite (`node --test tests/*.test.js`) | **1,566 / 1,566**, 0 fail |
 | `audit-m16` | 0 errors, 0 defects, 0 overflow |
 | 200-quarter endurance | **pass** (bounded store, byte-identical reload) |
 | Desktop acceptance (1920×1080 and 2560×1440) | **128 / 128** checks, 0 failures |
 | Six-career interface (`ELX=0`) | **`accepted:true`** (CA 4/4/4, OH 1/1/1) |
-| Offline package acceptance | **PASS 8/8**, Chromium restart identical (1,453,025 characters) |
-| Playable ZIP | 588 files, 14,613,749 bytes, `sha256 abc686b9b00cac94ee491c41e97c7ed58c962b85ff05a5b26cd6ce9c63220123` |
+| Offline package acceptance | **PASS 8/8**, Chromium restart identical |
+| Playable ZIP | 588 files, 14,613,890 bytes, `sha256 c2eb0382f263ffc1a1f5801f5d04e66968c4b01a5034edde6338d28f7545acab` |
 | Save recovery, old package → new package | **pass**: upgrade round-trip identical (1,108,836 characters), restart, damaged import retained, quota rejected with prior save intact, broadcast focus through all 6 reports |
 | Exact-blob evidence tests | 32/32 after re-measuring `evidence.json`, `resilience.json`, `gov.json` |
 | Experience audit | 8 careers, 336 quarters, 0 errors, 0 unstated expiries |
+| Visible outcomes | `.office-recent` read at 1440px in Chromium: the closed Water Bond vote and its real roll-call outcome are shown; 0 page errors |
 
 ## 7. Playable build and owner launcher
 

@@ -10,17 +10,20 @@ so the claim → verify → checkpoint → release sequence ran in its disposabl
 (12/12). `git fetch --unshallow` is the prerequisite. It is cooperative and changes no permission.
 
 The 37 story expiries now name the file and the world's own default result instead of "You let it pass",
-and a file closed by events states its outcome. The 25× `<state>: <bill title>` headline repeat is gone:
-state law signings rotate four forms by lawbook id, and plant milestones rotate three. Eight careers over
-336 quarters keep 0 errors and 0 unstated expiries. Annual reviews and distinct retirements remain by design.
+and a file closed by events states its outcome. The investigation also found that a closed decision
+left the desk and its outcome was never rendered again: the Office **Recently** panel now shows the
+latest closed decisions with the real result, read at 1440px in Chromium. The 25×
+`<state>: <bill title>` headline repeat is gone: state law signings rotate four forms by lawbook id,
+and plant milestones rotate three. Eight careers over 336 quarters keep 0 errors and 0 unstated
+expires. Annual reviews and distinct retirements remain by design.
 
-**Gates at `310625249`.** Full suite **1,565/1,565**; six-career interface `accepted:true` (CA 4/4/4, OH
+**Gates at `c4b821938`.** Full suite **1,566/1,566**; six-career interface `accepted:true` (CA 4/4/4, OH
 1/1/1); desktop **128/128** at 1920×1080 and 2560×1440; `audit-m16` 0 errors, 0 defects, 0 overflow;
-200-quarter endurance pass; offline package **PASS 8/8** with a Chromium restart (1,453,025 characters
-identical); save recovery from the old package to the new one pass (upgrade, restart, damaged import,
-quota, broadcast focus); exact-blob evidence 32/32. Playable ZIP: 588 files, 14,613,749 bytes,
-`sha256 abc686b9b00cac94ee491c41e97c7ed58c962b85ff05a5b26cd6ce9c63220123`. `Play Republic.cmd` builds and
-opens the spoiler-free package. `ELX` stays 0; #236 was not integrated. Evidence:
+200-quarter endurance pass; offline package **PASS 8/8** with a Chromium restart; save recovery from
+the old package to the new one pass (upgrade, restart, damaged import, quota, broadcast focus);
+exact-blob evidence 32/32. Playable ZIP: 588 files, 14,613,890 bytes,
+`sha256 c2eb0382f263ffc1a1f5801f5d04e66968c4b01a5034edde6338d28f7545acab`. `Play Republic.cmd` builds
+and opens the spoiler-free package. `ELX` stays 0; #236 was not integrated. Evidence:
 `docs/desktop-consolidation-234/`.
 
 ## Dec 13 INDEPENDENT #230 REVIEW, NEBRASKA BUDGET FIX AND 200-QUARTER ENDURANCE (`freebuff/desktop-integration-230`)
