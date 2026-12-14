@@ -248,6 +248,23 @@ The findings:
 * **The vector diagrams** breach banding, flatness, identicalShare and upscaleNearest. That is the material, not a defect:
   the row says `vectorOnly`, and the L-style sheets are not changed.
 
+## 9f. What we did not add, and why
+
+Every detector in `art_faults.py` is numpy and Pillow: no model, no GPU, milliseconds per frame. That is the efficient
+choice, and it is the reason a fault can be checked on every frame instead of on a sample. The rest, with the cost that
+kept it out or brought it in:
+
+| option | cost | decision |
+|---|---|---|
+| ONNX Runtime or DirectML for the IQA models | another runtime and model download, and a second numeric path to keep in step | not added; the IQA set runs only on the 75-case holdout, not on every frame |
+| a quantised or few-step checkpoint | faster frames, but a different look, so the house envelope and every approved painting would need re-calibration | not added; it would break the family this lane is told to preserve |
+| a larger checkpoint | 8 GB of VRAM on this laptop, and the second server already shares the card | not added |
+| the full IQA set on the direction stage | minutes per frame for a question about layout | dropped; layout, luminance and control answer it |
+| re-measuring cached holdout rows | minutes of model time per run | measured once, detectors re-read on every run |
+| a browser-injected pixel probe for paper tone | incoherent numbers in the prototype, and a second source of truth | deleted; the WCAG arithmetic in `paper-tone.js` is exact |
+| the assets database for a second server | a locked SQLite file and a refused start | `--disable-assets`; the API does not use it |
+| a repaint for every fault | about 30 s per frame and it did not clear the fault | the deterministic correction is tried first and answered all three cases |
+
 ### What this cycle does not fix
 
 * An absolute `oversharp` bound does not separate added sharpening from new brushwork. Fresh paintings read over the
