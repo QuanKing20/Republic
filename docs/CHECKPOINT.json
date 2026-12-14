@@ -234,6 +234,15 @@
       "remote": "769a8270e11557633796c87f3c7007ddabaf0025",
       "note": "Toolkit integrated onto #246; hosted evidence test fixed with a committed provenance record, strict git re-read and a 24-request commit-API check; sick simulation schedule replaced by the measured per-case profile and six shards (model 987 s -> 670 s); mutation 6/6 killed after three missing assertions; memory profile; full suite 1655 pass / 0 fail / 1 skipped; secret scan 852 files 0 findings.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-14T20:44:40.574Z",
+      "branch": "freebuff/desktop-toolkit-integration-1214",
+      "head": "7759153bb4eca28a60a78b3736e57563f82fd813",
+      "owner": "desktop-toolkit-integration",
+      "remote": "7759153bb4eca28a60a78b3736e57563f82fd813",
+      "note": "Final: hosted tests pass on 7759153bb (four shards and the test gate; evidence step printed record: ok and api 24/24); six-shard simulation measured 1,066 s end to end against 1,208 s for four on the same profile and 1,181 s on #246; measured follow-up posted to #63 and #65; PR #250 body updated; no merge.",
+      "dirty": []
     }
   ]
 }
