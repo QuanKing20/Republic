@@ -91,6 +91,25 @@ jobs:
           node tools/qa/package-acceptance.js --os-extract --browsers=msedge,chromium --out=qa-report/desktop
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           node -e "const r=require('./qa-report/desktop/report.json'); console.log(r.zip.sha256,r.browser_msedge,r.browser_chromium); if(!r.browser_msedge||!r.browser_chromium||r.verdict!=='PASS')process.exit(1)"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9dccaf9804889ff7435fab5d28c3b77e0018c1d8
+          persist-credentials: false
+          path: previous-release
+      - name: Offline upgrade, relocation, real storage pressure and live election
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node previous-release/tools/package.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $prior = 'previous-release/dist/Republic.zip'
+          if ((Get-FileHash $prior).Hash -ne '7d4ee6f4bb2a1f7dd109d4ed1527e10255431769825b021a342af81376f04c4f') { throw 'Previous release mismatch' }
+          Expand-Archive $prior 'Prior desktop'
+          Expand-Archive dist/Republic.zip 'New desktop ü'
+          foreach ($channel in 'msedge','chromium') {
+            node tools/qa/desktop-recovery.js 'Prior desktop/Republic' 'New desktop ü/Republic' $channel
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
