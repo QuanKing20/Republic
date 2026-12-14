@@ -5,7 +5,7 @@ name: visual-studio
 # workflow runs exactly those, at the exact head of the branch, so a claim about the studio does not depend on a laptop.
 on:
   push:
-    branches: ["freebuff/studio-*", main]
+    branches: ["freebuff/studio-*", "freebuff/desktop-*", main]
   pull_request:
   workflow_dispatch:
 permissions:

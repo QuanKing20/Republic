@@ -124,6 +124,7 @@
  "corrections": [
   "artRegion measures the box the picture is drawn in, not the card around it, and screenshots that box: a card also holds a portrait and its text, so a card reading describes the interface, not the paint.",
   "A plate is scrolled into view with scrollIntoView, so a picture inside the scene frame is reached. The one-shot window.scrollBy never reached it and reported a 132.8 px clip on the chamber plan that does not exist.",
-  "Lazy images are settled with a bounded decode wait before measuring, and a zero-size box is reported as unmeasured instead of throwing."
+  "Lazy images are settled with a bounded decode wait before measuring, and a zero-size box is reported as unmeasured instead of throwing.",
+  "The studio workflow's push filter also names freebuff/desktop-*: a workflow file that is new in a branch does not run on that branch's pull request until it lands on the default branch, so this lane's own pushes run the same studio and fault jobs."
  ]
 }
