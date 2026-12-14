@@ -10,6 +10,23 @@ with it. #253 was based on `10baa5e5`, an earlier #250 commit, so its copy of `t
 have reverted the measured shard-count test to a hard-coded six, and its `DEVELOPMENT.md`/`docs/dev-toolkit/phase3.md`
 would have restored pre-measurement text. Those files are kept from #250 as published.
 
+**Runtime profile of actual gameplay** (`docs/dev-toolkit/runtime-profile.md`, instruments in `tools/dev/`). 240
+quarters (60 years), seed 9001: in Chromium the heap stays flat (23.4 MB after a forced collection), a quarter costs
+7-18 ms, every screen builds in 2-12.5 ms, and the once-per-advance autosave costs 80 ms at 50 quarters and 149 ms at
+200. Nothing about play gets slower with age; what grows is the saved world, and every collection that could leak is
+already trimmed (inbox 60, news 70, digest 40, obligations 80, history 60 per state, memories 100 per person). The
+pool is 43% of a 60-year save and is bounded per person by design (one id for life, never deleted). Three candidate
+changes were measured and rejected: a cheaper packer match chain (8% faster, 38% larger, no faster load), trimming
+retired officials' records (2-7%, shortens a visible record), and removing the layout `snap()` forces (it is the cost
+of keeping scroll and focus). Shipping instead: `tests/runtime-budget.test.js`, a deterministic guard on state size,
+pools and every self-trimming queue at 15 years.
+
+**Targeted mutation testing of the critical systems.** Seven new mutants in `src/contest.js` (a vote share outside
+0.5-99.5%, a Democrat who never wins), `src/congress.js` (suspension on a simple majority, suspension without a
+quorum, the suspension path opened to bills at 50%) and the save format (`src/pack.js` checksum, `src/sim.js` shape
+check). The first run killed 5 of 7: nothing asserted that a leading Democrat wins or that a share is clamped, so
+`tests/election-integrity.test.js` was added; the rerun kills 7 of 7. `node tools/dev/mutations.js --group=systems`.
+
 ## Dec 14 TOOLKIT INTEGRATION AND CI ACCELERATION (`freebuff/desktop-toolkit-integration-1214`, from #246 `137ccd6c`)
 
 Development-only; no `src/` change, save shape, package, dependency or merge. Details: `docs/dev-toolkit/phase3.md`;
