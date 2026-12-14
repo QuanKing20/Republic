@@ -1,8 +1,16 @@
 "use strict";
 // "Legislative record": the career record voters and rivals cite when you run for a higher seat (recordPts, src/office.js).
 const test=require("node:test"),assert=require("node:assert/strict"),{newGame}=require("./harness");
+// The record term belongs to the experiment switch: the default build must not read it (independent
+// acceptance found it moved the macro balance gate to 19.2% when it was always on).
 const probe=(acc,yrs,q)=>JSON.parse(newGame("OH","D",3).run(`JSON.stringify((()=>{G.yrs=${yrs};G.me.acc=${JSON.stringify(acc)}.map(a=>({q:G.n.q-a,t:"L",iss:["edu"]}));
- const e=pollEx();return{pts:+recordPts().toFixed(2),terms:e.map(t=>t[0])}})())`));
+ ELX=1;const e=pollEx();ELX=0;return{pts:+recordPts().toFixed(2),terms:e.map(t=>t[0])}})())`));
+test("the default build does not read the legislative record in an election",()=>{
+ const g=newGame("OH","D",3);
+ assert.ok(!g.run("pollEx().map(t=>t[0])").includes("Legislative record"),"ELX 0 = shipped rules");
+ g.run("G.me.acc=[{q:G.n.q-1,t:'L',iss:['edu']}];G.yrs=6");
+ assert.ok(!g.run("pollEx('pres').map(t=>t[0])").includes("Legislative record"),"a strong record changes no default term");
+});
 test("a new member carries no record penalty, a long career with nothing to show for it does, and a delivered record is rewarded",()=>{
  assert.equal(probe([],0).pts,0);
  assert.ok(probe([],12).pts<-.5,"twelve empty years: "+probe([],12).pts);

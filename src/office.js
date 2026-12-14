@@ -292,14 +292,28 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
 // when you do nothing, the item resolves by default (and sometimes that has a cost)
 // a decision about an election ends with that election, and a prompt to win office back ends when office is held again (CLAUDE.md audit 4: decision items must not outlive their cause)
 function staleInbox(){for(const it of G.inbox){if(it.st!="open")continue;const gone=it.yr&&NEXTY()>it.yr?"That election has passed.":it.k=="run"&&G.off>=0?"You hold office again.":"";if(gone){it.st="expired";it.end=G.n.q;it.res=gone}}}
-function expireInbox(){staleInbox();for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)continue;it.st="expired";it.end=G.n.q;
+// When you do nothing the item still resolves, and the resolution is the truth of what the office
+// did by default. Each kind states its own outcome; "passed without action" is used only when the
+// chamber really acted without you. Decisions the player could have taken are also written to the
+// digest, so the desk never loses an item silently.
+function expireInbox(){staleInbox();const said=[];
+ for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)continue;it.st="expired";it.end=G.n.q;
+  const b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null,bt=b?`“${b.t}”`:"the bill";
   if(it.k=="ask"){const m=who(it.mid);if(m)remember(m,"slight",-1,`you never answered their request (${it.t})`,0);if(it.ob){const ob=(G.ob||[]).find(x=>x.id==it.ob);if(ob&&ob.st=="open")ob.st="lapsed"}it.res="You never answered; they noticed."}
-  else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);if(c&&(G.sal[c.iss]||0)>1)pub("silence",-.5,`${c.nm} wrote about ${CATS[c.iss]} and heard nothing`);it.res="Left unanswered."}
-  else if(it.k=="grp"||it.k=="ecn"){G.grp[it.g].rel=cl(G.grp[it.g].rel-1,-100,100);it.res="Left unanswered."}
+  else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);if(c&&(G.sal[c.iss]||0)>1)pub("silence",-.5,`${c.nm} wrote about ${CATS[c.iss]} and heard nothing`);it.res=c?`You did not answer ${c.nm} of ${c.town}; the letter went unanswered.`:"Left unanswered."}
+  else if(it.k=="grp"||it.k=="ecn"){G.grp[it.g].rel=cl(G.grp[it.g].rel-1,-100,100);it.res=`You left the ${GNAME(it.g)} unanswered; they read it as a snub.`}
   else if(it.k=="sx"){sxExpire(it);it.res=it.res||"Left unanswered."}
   else if(it.k=="camp"){if(it.sub=="atk"&&G.camp){const s=cs(G.camp,G.me);s.fav=cl(s.fav-4,-60,60)}it.res="Left unanswered."}
   else if(it.k=="hear"){it.res="Your staff chose the witnesses."}
-  else if(it.k=="sto")storyAct(it,"auto");else if(it.k=="exec"){it.st="open";exAct(it,"auto",1);if(it.st=="open"){it.st="expired";it.res="Passed without action."}}else it.res="Passed without action."}}
+  else if(it.k=="vote"){it.res=b?`You left the vote on ${bt} to your own judgment; the roll call records it as you would have voted.`:"You left the vote to your own judgment; the roll call records it."}
+  else if(it.k=="obj"){it.res=b?`You filed no objection to ${bt}; the chair goes ahead and the markup stays on the calendar.`:"You filed no objection; the chair goes ahead."}
+  else if(it.k=="floor"){it.res=b?`You let ${bt} ride; the floor vote is held on the schedule you left it with.`:"You let it ride; the vote is held on schedule."}
+  else if(it.k=="fail"){it.res=b?`You did not act on ${bt}. It stays dead, and the failure stays on your record.`:"You did not act, and the failure stays on your record."}
+  else if(it.k=="carry"){it.res=b?`You did not take up carrying ${bt}; it stays with its sponsor.`:"You left the bill with its sponsor."}
+  else if(it.k=="sign"){it.res=b?`You did not decide on ${bt} in time; it is signed or vetoed under the ordinary rule, and the record shows it as yours.`:"You did not decide in time; the ordinary rule decides."}
+  else if(it.k=="sto")storyAct(it,"auto");else if(it.k=="exec"){it.st="open";exAct(it,"auto",1);if(it.st=="open"){it.st="expired";it.res="The deadline passed; the ordinary rule governs."}}else it.res="The deadline passed and the quarter moved on.";
+  if((it.opts||[]).length>1&&it.res)said.push(it.res)}
+ if(said.length)digest(said.slice(0,2).join(" "))}
 // ---- generators: each quarter a few things happen that are actually worth your attention
 function chambersMine(){const c=pch();return c?[c]:[]}
 function genAsk(){const c=pch();if(!c||G.off>=1&&G.off<=2||G.inbox.filter(i=>i.k=="ask"&&i.st=="open").length>=2)return;const M=members(c).filter(m=>!m.P);if(!M.length)return;
@@ -321,8 +335,14 @@ function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open
   inf:[`Unemployment is ${f1(h.u)}% and the roads and bridges are falling apart.`,`The bridge on my route has been down to one lane for two years.`,`There is a pothole on my street that has bent two of my wheels.`]},
   T=L[c.iss][Math.floor(hn(c.id,G.n.q+c.iss.length)*3)%3],Q=["What are you going to do about it?","Will you do anything about it?","I voted for you. What is the plan?"][Math.floor(hn(c.id+7,G.n.q)*3)%3];
  post("con",{key:"c"+c.id,cid:c.id,t:`Letter from ${c.nm} of ${c.town}`,body:`${c.nm}, a ${c.job}, writes about ${CATS[c.iss]}: “${T} ${Q}”`,why:"Constituents remember whether you answered. A pledge is a promise you can be held to; a case you take on is a favor that costs you nothing but attention.",dl:3,opts:[{id:"pledge",l:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
+// What an interest group says when a bill reaches the calendar: the same position, told three ways, so the
+// tenth appearance is not the first paragraph again. The wording is a pure function of the bill, the group
+// and their current relationship (no random numbers, nothing saved).
+function grpBody(g,nm,b,x){const relW=G.grp[g].rel>=20?"strong":G.grp[g].rel<=-20?"poor":"neutral",ph=Math.floor(hn(b.id*7+g.length,5)*3)%3,bd=`${x.gs[g]>0?"support":"oppose"} “${b.t}”`,rs=x.bad[g]||"what the bill does";
+ return ph==0?`The ${nm} is ${x.gs[g]>0?"for":"against"} “${b.t}”; it points to ${rs}. It rates its relationship with you ${relW}, and it will count the vote.`:ph==1?`Position from the ${nm} on “${b.t}”: ${x.gs[g]>0?"for":"against"}. Reason given: ${rs}. On you: ${relW}. A yes or no on this bill will be remembered.`:`The ${nm} wants you to ${bd}, citing ${rs}. Your standing with the group is ${relW}; its lobbyists will be in the gallery for the roll call.`}
 function genGrp(){const c=pch();if(!c||G.inbox.some(i=>i.k=="grp"&&i.st=="open"))return;const bs=G.bills.filter(b=>b.ch==c&&(b.st=="committee"||b.st=="calendar")&&!G.dl.some(d=>d.bill==b.id&&d.grp)&&!G.inbox.some(i=>i.bill==b.id&&i.k=="grp"));
- for(const b of bs){const x=bx(bv(b,b.ver[b.ch]||b.p));for(const[g,nm]of GROUPS){if(Math.abs(x.gs[g])>=.7&&rnd()<.6){post("grp",{key:"g"+g+b.id,g,side:x.gs[g]>0?1:-1,bill:b.id,t:`The ${nm}’s position on “${b.t}”`,body:`Their position: ${x.gs[g]>0?"for":"against"} “${b.t}”, because of ${x.bad[g]||"what it does"}. Relationship with them: ${G.grp[g].rel>=20?"strong":G.grp[g].rel<=-20?"poor":"neutral"}.`,why:"Groups endorse and fund candidates they trust. A public pledge wins their backing and binds you to the vote.",dl:2,opts:[{id:"pledge",l:`Pledge to ${x.gs[g]>0?"support":"oppose"} it`},{id:"hear",l:"Hear them out, no promise"},{id:"ign",l:"Ignore"}]});return}}}}
+   for(const b of bs){const x=bx(bv(b,b.ver[b.ch]||b.p));for(const[g,nm]of GROUPS){if(Math.abs(x.gs[g])>=.7&&rnd()<.6){
+  post("grp",{key:"g"+g+b.id,g,side:x.gs[g]>0?1:-1,bill:b.id,t:`The ${nm}’s position on “${b.t}”`,body:grpBody(g,nm,b,x),why:"Groups endorse and fund candidates they trust. A public pledge wins their backing and binds you to the vote.",dl:2,opts:[{id:"pledge",l:`Pledge to ${x.gs[g]>0?"support":"oppose"} it`},{id:"hear",l:"Hear them out, no promise"},{id:"ign",l:"Ignore"}]});return}}}}
 // reintroduce a failed bill (BL-033). Returns the result line that closes the prompt, or null when the schedule has no room (the prompt stays open and nothing is filed).
 // An identical bill that is already live in that chamber is refused with its name, whoever sponsors it; an amended text is a new bill and is welcome.
 function refile(b){const opts=introOpts();if(!opts.includes(b.org)){msg="You no longer sit in that chamber.";return"You no longer sit in that chamber, so the bill could not be reintroduced."}
@@ -373,7 +393,9 @@ function milestone(k,t){if(G.ms.some(x=>x.k==k))return;G.ms.push({k,q:dt(),t});a
 function pledgesDue(){for(const d of G.dl){if(d.st!="open"||d.k!="pledge"||!d.cid)continue;
   const hit=G.bills.concat(G.done).some(b=>b.sp.id==0&&!b.req&&(b.qn||0)>=d.q-1&&(b.p||[]).some(p=>(p.k||p.area)==d.iss||(d.iss=="hou"&&["housing","rentcap","reg"].includes(p.t))||(d.iss=="wel"&&["mw","credit","program","exempt"].includes(p.t)))&&(b.hist||[]).some(e=>/markup|passage|law/.test(e.ev)));
   const c=G.con.find(x=>x.id==d.cid);if(hit){closeDeal(d,true);if(c)c.mood+=1.5}else if(G.n.q>=d.due){closeDeal(d,false,"no bill on the issue reached markup in time");if(c)c.mood-=2}}
- for(const d of G.dl)if(d.st=="open"&&d.bill){const b=G.bills.find(x=>x.id==d.bill);if(!b&&G.done.some(x=>x.id==d.bill)||G.arch.some(x=>x.id==d.bill))d.st="void"}}
+ // A promise that needed a recorded vote cannot be judged after the bill leaves the docket without one. "void" says that;
+ // it used to drop the promise silently, and an archived bill voided live promises it had nothing to do with.
+ for(const d of G.dl)if(d.st=="open"&&d.bill){const b=G.bills.find(x=>x.id==d.bill);if(!b&&(G.done.some(x=>x.id==d.bill)||G.arch.some(x=>x.id==d.bill))){d.st="void";d.end=G.n.q;d.why=d.why||"The bill was decided without the recorded vote this promise needed, so it could not be kept or broken."}}}
 // Interest groups answer what the player enacts, twice: when it passes (by the stance each group holds on the text) and six quarters later (by whether the thing they care about actually got better or worse).
 // Labor and business judge by unemployment, tenants by housing costs. A group that backed a law that failed its own test turns on the sponsor; one that opposed a law that worked says so.
 const GCON={lab:["du",.6],cha:["du",.6],ten:["dh",.25]};
@@ -469,7 +491,12 @@ function recordPts(){const acc=G.me.acc||[];let L=0;for(const a of acc)if(a&&a.q
 // peers in that office typically have (APM), so the average player is unchanged and only better or worse performance moves the result.
 const APM={ush:38,uss:26,gov:25,pres:23,seat:43,ss:38},APS=[[0,0],[1,{seat:.13,ss:.14,ush:.16,gov:.2,uss:.2,pres:.25}],[2,{seat:.2,ss:.22,ush:.25,gov:.33,uss:.33,pres:.4}]];
 function perfEx(k){const m=typeof ELX!="undefined"?ELX:0;if(!m)return 0;const sl=APS[m][1][k];if(sl==null)return 0;return (sl-1/9)*cl(appr()-(APM[k]||38),-30,30)}
-function pollEx(k){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0),lf=typeof ELX!="undefined"&&ELX?[0,1.5,2.5][ELX]:1;return[["Public record",s1*((appr()-50)/9+perfEx(k))],["Legislative record",s1*+(recordPts()*lf).toFixed(2)],["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
+// Independent acceptance (Freebuff, 2026-12-13): the record term on its own moved the mandatory
+// macro balance gate to 19.2% of quarters with falling output (limit 19%), because it changes who
+// wins office and therefore which laws reach the economy. It is therefore part of the experiment
+// switch (ELX 1 or 2), not of the default build. ELX 0 = the rules shipped before #231.
+function pollEx(k){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0),m=typeof ELX!="undefined"?ELX:0,lf=m?[0,1.5,2.5][m]:0,rp=lf?+(recordPts()*lf).toFixed(2):0;
+ return[["Public record",s1*((appr()-50)/9+perfEx(k))],...(lf?[["Legislative record",s1*rp]]:[]),["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
 // ---- NPC careers: ambitious legislators move up when a higher seat flips to their party
 // ---- calendar and attention
 function calendar(){const e=[],q=G.n.q;

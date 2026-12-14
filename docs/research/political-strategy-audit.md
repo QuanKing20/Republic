@@ -53,3 +53,12 @@ Paired counterfactual on the 523 baseline races: moderate flips 14 (3 of 17 pres
 **Reading.** Career reach is unchanged: nobody is barred, and a defeat is still recovered by a special election. The change bites where it should: low-approval, promise-breaking careers lose more often and strong records gain. Even strong leaves some presidential wins at the approval floor (fundamentals and a hostile tide still dominate, as intended). Not done: a record term for NPC rivals (changes every world), and per-state favorability for presidential runs.
 
 **Recommendation.** Moderate (`ELX=1`) is the best-supported first adoption; strong is kept for owner review. Neither is enabled in the default build pending independent acceptance. Tools: `tools/qa/political/races.js --elx=N`, `strategies.js --elx=N`; `ELX=N node tools/qa/gui/career-interface.js` (six careers accepted with `ELX=1`).
+
+## Independent acceptance on the desktop candidate (Freebuff, 2026-12-13)
+
+Revisions: base `a8b20bd8` (#233), cherry-picks `3dc4c667`, `197b67b6`, `79f09b53`.
+
+- Credibility guard rail (`credOf`, `cosWill`, conversation `ask`): passes every gate; no random numbers, no saved field.
+- Legislative-record election term: **not adopted in the default build.** With the term always on, the mandatory macro balance test failed at 19.2% of quarters with falling real output (160 of 832; limit 19%, historical norm about 13%) while the six-career interface gate still returned `accepted:true`. The term changes who wins office, and therefore which laws reach the economy.
+- Decision: `ELX 0` is the default and reproduces the shipped rules; the record term and the approval-vs-peers term are available under `ELX 1` (moderate) and `ELX 2` (strong) for owner review. `tests/record-term.test.js` now asserts both the default absence and the switched-on presence.
+- Evidence: `docs/desktop-experience-233/README.md`.

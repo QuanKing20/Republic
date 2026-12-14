@@ -121,6 +121,57 @@ test("a citizen who has not filed is told the window is open, not that the cycle
   assert.match(h, /filing stays open/i, "the window and its remaining time are stated");
 });
 
+test("the History screen shows why a promise was kept, broken or left unresolved", () => {
+  const g = newGame("OH", "D", 14);
+  g.run("render=function(){};G.dl=[]");
+  g.run(`G.dl.push({id:1,q:G.n.q,st:"kept",by:"me",k:"vote",t:"back the Water Bond Act",end:G.n.q},{id:2,q:G.n.q,st:"void",by:"me",k:"vote",t:"oppose the School Bill",why:"The bill was decided without the recorded vote this promise needed, so it could not be kept or broken."})`);
+  const h = g.run("vRec()");
+  assert.match(h, /Your word/);
+  assert.match(h, /Kept/);
+  assert.match(h, /Unresolved/);
+  assert.match(h, /without the recorded vote/, "the reason is shown, not guessed");
+});
+
+test("an interest group's position is told in more than one way", () => {
+  const g = newGame("OH", "D", 3);
+  const bodies = g.run("(()=>{const gk=GROUPS[0][0],x={gs:{},bad:{}};x.gs[gk]=.8;x.bad[gk]='a deficit';\n    return [11,12,13,14,15,16].map(id=>grpBody(gk,GROUPS[0][1],{id,t:'Water Bond Act'},x))})()");
+  assert.equal(new Set(bodies).size >= 2, true, "at least two different accounts: " + JSON.stringify(bodies));
+  for (const b of bodies) { assert.ok(b.includes("Water Bond Act")); assert.ok(b.includes("deficit")); }
+});
+
+test("court filings are not reported with one headline", () => {
+  const g = newGame("OH", "D", 3);
+  g.run("render=function(){};G.news=[]");
+  const heads = g.run("(()=>{const h=[];for(let i=0;i<3;i++){ctOpen({t:'Test Bill '+i,P:[{t:'sp',d:44,o:1}],lv:'S',src:'law',refs:[]});h.push(G.news[0].h)}return h})()");
+  assert.equal(new Set(heads).size, 3, "three filings, three headlines: " + JSON.stringify(heads));
+  heads.forEach((h, i) => assert.ok(h.includes("Test Bill " + i), "each headline names its bill"));
+});
+
+test("an unanswered vote states what happened instead of 'passed without action'", () => {
+  const g = newGame("OH", "D", 3);
+  g.run("render=function(){};G.off=0;G.me.cit=0;G.me.held=1");
+  g.run(`G.bills.push({id:77771,t:"Water Bond Act",st:"floor",ch:"SH",sp:{id:1,p:"R"},p:[],ver:{},rc:[],cmt:{}})`);
+  g.run(`post("vote",{key:"vt77771",bill:77771,t:"Close vote next quarter: Water Bond Act",body:"The count is close.",why:"Your vote may decide it.",dl:0,opts:[{id:"y",l:"Vote Yea"},{id:"n",l:"Vote Nay"}]})`);
+  g.run("G.n.q=G.inbox.find(i=>i.key=='vt77771').due;expireInbox()");
+  const it = g.run("G.inbox.find(i=>i.key=='vt77771')");
+  assert.equal(it.st, "expired");
+  assert.match(it.res, /roll call records it/);
+  assert.doesNotMatch(it.res, /Passed without action/);
+  assert.ok(g.run("G.dig.some(d=>/left the vote/.test(d.t))"), "the digest keeps the decision visible");
+});
+
+test("an unanswered constituent letter names the person who wrote, and is not a silent drop", () => {
+  const g = newGame("OH", "D", 3);
+  g.run("render=function(){};G.off=0");
+  const nm = g.run("G.con[0].nm"), id = g.run("G.con[0].id");
+  g.run(`post("con",{key:"c${id}",cid:${id},t:"Letter from a constituent",body:"Please help.",why:"They vote.",dl:0,opts:[{id:"help",l:"Take the case"},{id:"no",l:"Decline"}]})`);
+  g.run(`G.n.q=G.inbox.find(i=>i.key=='c${id}').due;expireInbox()`);
+  const it = g.run(`G.inbox.find(i=>i.key=='c${id}')`);
+  assert.equal(it.st, "expired");
+  assert.ok(it.res.includes(nm), "the resolution names the writer: " + it.res);
+  assert.match(it.res, /unanswered/);
+});
+
 test("the Elections screen does not print an empty bordered card for a citizen", () => {
   const g = newGame("OH", "D", 8);
   g.run("render=function(){};G.me.cit=1;G.me.held=0;G.off=-1;syncSeat()");
