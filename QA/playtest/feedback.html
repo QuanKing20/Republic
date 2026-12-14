@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Republic — internal playtest feedback</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="top">
+  <div class="kicker">Republic · internal playtest · do not distribute</div>
+  <h1>What did you find?</h1>
+  <p class="dim">Eighteen statements in six areas, a few fixed facts about the session, and the one problem you would fix first. This page works offline and sends nothing.</p>
+</header>
+
+<div class="notice">
+  <p><strong>This page collects no private data.</strong> It reads nothing from your browser: no name, no e-mail, no account, no screen size, no location. The only free text is what you type, and it is left out of the export unless you tick the box below.</p>
+  <p><strong>Keep it spoiler-free.</strong> Do not name story outcomes, endings or hidden facts in a note. Name the screen and the thing you saw.</p>
+</div>
+
+<div class="panel" id="consentPanel">
+  <h2>Before you start</h2>
+  <label class="check"><input type="checkbox" id="consent">
+    <span>I agree to hand this file back for internal review. I understand it is a review of the game, not a publication, and that it is not shared outside the project.</span></label>
+  <label class="check"><input type="checkbox" id="includeNotes">
+    <span>Include the notes I typed in the export. Leave this off to hand back the scores only.</span></label>
+  <p class="dim">You can stop at any time. Your answers stay in this browser until you export or clear them.</p>
+</div>
+
+<div class="panel">
+  <h2>This session</h2>
+  <p class="dim">Pick from the lists. Nothing is detected.</p>
+  <div class="facts" id="facts"></div>
+</div>
+
+<div id="areas"></div>
+
+<div class="panel">
+  <h2>The one problem to fix first</h2>
+  <div class="facts">
+    <label>Area
+      <select id="bigArea"><option value="">choose</option></select>
+    </label>
+    <label>How bad
+      <select id="bigSeverity">
+        <option value="">choose</option>
+      </select>
+    </label>
+  </div>
+  <p class="dim" style="margin-top:10px">One line, no names of people in your life, no story outcomes.</p>
+  <textarea id="bigNote" maxlength="300" placeholder="On the Elections screen the whole column below the banner is empty until the primary."></textarea>
+</div>
+
+<div class="panel">
+  <h2>Notes by area</h2>
+  <p class="dim">Optional. A note is most useful when it names the screen and what you expected.</p>
+  <div id="notes"></div>
+</div>
+
+<div class="panel">
+  <h2>Your answers</h2>
+  <p class="status" id="status">Not started.</p>
+  <div class="row-actions" style="margin:10px 0">
+    <button id="markUnseen" type="button">Mark every unanswered statement "Not seen"</button>
+    <button id="clear" type="button">Clear this page</button>
+    <button id="preview" type="button">Show the export</button>
+  </div>
+  <pre class="out" id="out" hidden></pre>
+</div>
+
+<footer class="sticky">
+  <div class="inner">
+    <span class="status" id="gate">Export is locked until you agree to the consent statement.</span>
+    <span class="spacer"></span>
+    <button id="saveDraft" type="button">Save a draft</button>
+    <button id="export" class="primary" type="button" disabled>Export the file</button>
+  </div>
+</footer>
+
+<script src="model.js"></script>
+<script src="feedback.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Republic — owner artwork review</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="top">
+  <div class="kicker">Republic · owner review · internal</div>
+  <h1>Seven pictures in the game</h1>
+  <p class="dim">Before and after at 1440 wide, the after copy at high density, and the numbers the studio measured. Say keep, hold or new for each one. The page sends nothing and writes one small file.</p>
+</header>
+
+<div class="notice">
+  <p><strong>What changed and why.</strong> A painted banner used to be enlarged 1.42 times into a wide column. It now draws at its own width and the part you see went up. Portraits were framed 1:1.2 from a 4:5 file and lost the top and bottom of each face; the frames now match the file.</p>
+  <p>The full set with every measurement is in <a href="../screenshots/art-desktop-polish/index.html">the studio gallery</a>. These seven are the ones a player meets first.</p>
+</div>
+
+<div class="panel">
+  <h2>How to read the row</h2>
+  <p class="dim">Left: the screen before. Middle: the screen now. Right: the same picture at high density, where a small painting is stretched by the display. "Shown" is the share of the picture on screen; "scale" above 1.0 means the browser enlarged it. Contrast is the heading against what sits under it.</p>
+</div>
+
+<div id="rows"></div>
+
+<div class="panel">
+  <h2>Your file</h2>
+  <p class="status" id="status">No verdict yet.</p>
+  <div class="row-actions" style="margin-top:10px">
+    <button id="preview" type="button">Show the export</button>
+    <button id="clear" type="button">Clear this page</button>
+  </div>
+  <pre class="out" id="out" hidden></pre>
+</div>
+
+<footer class="sticky">
+  <div class="inner">
+    <label class="check" style="margin:0"><input type="checkbox" id="consent">
+      <span>I reviewed these myself.</span></label>
+    <span class="spacer"></span>
+    <button id="export" class="primary" type="button" disabled>Export the review</button>
+  </div>
+</footer>
+
+<script src="model.js"></script>
+<script src="art-review.js"></script>
+</body>
+</html>
