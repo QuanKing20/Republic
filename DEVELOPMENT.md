@@ -1,3 +1,10 @@
+## Dec 14 ELECTION BALANCE REVIEW: THE 99% SAFE-SEAT WIN RATE (`claude/election-balance-review-1214`, from #253 `18b70015`)
+
+Findings and proposals only; no `src/`, weight, save, package, spending or mobile change; ELX and REPX stay off. Note: `docs/research/election-balance-review.md`.
+- The Safe-seat general election is realistic (incumbents 204 of 204, mean share 70%, SD 6.5; real state legislative incumbents lose 3.9% of generals). The missing challenge is the **primary**: 0 of 77 incumbent contests had a primary challenger (real: 21-27%). Cause: the player's challenge chance is `hn(0, yr+9) < .1 + ...` and the player's id is always 0, so every game gets the same years (2044, 2048, 2054, ...) and the record never matters. Proposals 1-6 in the note; none implemented.
+- Integration risk found in #253 + #250: the full-simulation plan is `Object.keys(STRATEGIES)`, so the four new ladder bots make 133 cases against the 109 in `tools/ci/simulation-times-1214.json`; the calibrated profile would be ignored. No test catches it.
+- New: `tools/qa/career/primary-probe.js` (bounded, about 45 s), data in `qa/election-balance-1214/`.
+
 ## Dec 14 CAREER COVERAGE AND WIN-RATE AUDIT (`claude/career-coverage-audit-1214`, from #250 `10baa5e5`)
 
 One `src/` line (post-defeat campaign fix from #251, with a regression test that fails without it); no weight, save, package, spending or mobile change. Full note and numbers: `docs/research/career-coverage-audit.md`.
