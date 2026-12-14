@@ -37,3 +37,16 @@ jobs:
           & $python -I -c "import torch,torchvision; print(torch.__version__, torchvision.__version__,torch.version.cuda); assert torch.version.cuda=='13.0'"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           & $python -I tools/gpu/smoke_art.py
+      - name: Windows launcher, isolated rollback and negative controls
+        shell: pwsh
+        run: |
+          & .\tools\gpu\Qualify.ps1 -SelfTest
+      - name: DINOv3 architecture and original fixture replay (CPU, random weights)
+        shell: pwsh
+        run: |
+          $env:HF_HUB_OFFLINE = "1"
+          & .\.venv-gpu-candidate\Scripts\python.exe -I -B tools/gpu/dino_probe.py
+      - name: Repeat SDXL text, VAE tiling and image conditioning on CPU with synthetic weights
+        shell: pwsh
+        run: |
+          & .\.venv-gpu-candidate\Scripts\python.exe -I -B tools/gpu/smoke_sdxl.py
