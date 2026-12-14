@@ -147,4 +147,15 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Independent holdout | **Added** `tests/career-holdout.test.js`: five held-back careers (seeds 301–305), one-office invariant with a live negative control, non-negative funds, election records complete, replay determinism |
 | Career matrix | 30 natural careers × 120 quarters, 0 crashes, 0 exceptions; offices and ladder blockers measured; inbox peaks at 8 open and 0 stale; 160-quarter profile no limit broken (autosave is 80% of the wait and grows) |
 | Six-career contract | Unchanged; `accepted:true` (CA 4/4/4, OH 1/1/1) |
-| Open | 200-quarter profile; more states in the holdout; polls are measured, not tuned |
+| Open | More states in the holdout; polls are measured, not tuned |
+
+## Independent #230 review and desktop integration (2026-12-13, `freebuff/desktop-integration-230`)
+| Item | State |
+|---|---|
+| #230 corrections accepted on #229's `cdfa8183` | Nebraska's 49-member confirmations, tied-chamber leadership, obligation-save guards, co-sponsor cap, sponsor wording, accessible names, exact manual-save restore, exact hiring charges, package-name and line-ending checks. Ten independent tests in `tests/desktop-audit-integration.test.js` |
+| Review branch's hosted shard-3 failure | **Fixed.** The branch changed `src/sim.js` without regenerating the hash-pinned `QA/screenshots/save-integrity/gov.json`; evidence regenerated, `rejects: []`, `maxDiff: 0` |
+| Nebraska state budget | **Fixed.** `bTally()` voted in the empty `SS` chamber, so no Nebraska budget could pass; it now uses `chs()` (one chamber in Nebraska, both elsewhere and federally) |
+| 200-quarter endurance | **Added** `tests/career-endurance-200.test.js` with bounded bills/archive/news/people/save size and a byte-identical reload; measurement in `docs/desktop-audit-230/` |
+| Performance investigation | No late-game slowdown (tick p50 37.3 → 17.7 ms across 200 quarters); `procTick` 31.5% and election quarters 80–90 ms p95 are the measured costs; save grows with the people pool (~5.9 MB text, ~1.45 MB packed) and is bounded by the endurance gate |
+| Gates | Full suite 1526/1526; six careers `accepted:true` (CA 4/4/4, OH 1/1/1); desktop 64/64; audit-m16 0 defects/0 overflow; package PASS 6/6, `sha256 7d4ee6f4bb2a…` |
+| Open | Owner visual review of the ZIP; merge authorization; no #231 gameplay change was integrated |

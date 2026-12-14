@@ -1,3 +1,35 @@
+## Dec 13 INDEPENDENT #230 REVIEW, NEBRASKA BUDGET FIX AND 200-QUARTER ENDURANCE (`freebuff/desktop-integration-230`)
+
+ChatGPT Work's #230 (`18ef015d`, based on `e6448746`) was reviewed on the latest #229 successor `cdfa8183`.
+Every correction was reproduced before acceptance: Nebraska confirms in its 49-member legislature; a tied chamber
+keeps its organized leadership's party on the consensus nominee; 14 malformed optional obligation ledgers cannot
+replace a career; the four-signature cap and the sponsor/supporter wording hold; accessible names match visible
+labels; manual slot 1 restores exactly; fractional hiring charges are exact; ZIP names, browser selection and
+LF/CRLF builds are guarded. Ten independent tests are in `tests/desktop-audit-integration.test.js`.
+
+**Why #230's hosted run was red.** Shard 3 failed because the branch changed `src/sim.js` without regenerating
+the hash-pinned `QA/screenshots/save-integrity/gov.json`. The evidence was regenerated on the integrated tree
+(`rejects: []`, `maxDiff: 0`); nothing in the guard was loosened.
+
+**New defect found and fixed.** A second Nebraska defect sat next to the first: `bTally()` still voted the
+state budget in `[lowerOf, upperOf]`, and Nebraska's `SS` has 0 members, so every Nebraska budget failed or
+shut down. `bTally()` now votes in `chs()`, which is Nebraska's one chamber, both chambers elsewhere, and both
+federal chambers. The Nebraska confirmation and budget paths are both covered.
+
+**200 quarters.** `tests/career-endurance-200.test.js` plays a real 50-year career and holds live bills,
+finished bills, the archive, news, the people pool, save size and a byte-identical reload to explicit bounds.
+`tools/career-bench.js` now records stored size and pool at every horizon and can measure that reload. Measured:
+tick p50 37.3 → 23.7 → 17.7 ms at q20/q100/q200 (no late-game slowdown); `procTick` 31.5% of tick, elections
+38 ms each, `worldTick` 14%, `sxTick` 8.9%; save text 2.2 → 5.9 MB and pool 303 → 2,824 people, all capped by
+the new gate. Splits and limits are in `docs/desktop-audit-230/`.
+
+**Gates on `b569785e`.** Full suite **1526/1526** pass, 0 fail, 0 skipped; six mandatory careers
+**`accepted:true`** (CA 4/4/4, OH 1/1/1); desktop acceptance 64/64 at 1920x1080; `audit-m16` 0 defects and 0
+overflow; package acceptance PASS 6/6 with an offline Chromium restart (1,451,192 characters identical). The
+playable ZIP is 588 files, 14,607,768 bytes, `sha256 7d4ee6f4bb2a1f7dd109d4ed1527e10255431769825b021a342af81376f04c4f`.
+`SAVE_VER` stays 11; no asset, portrait or artwork file changed; #231's gameplay changes were not integrated.
+Evidence: `docs/desktop-audit-230/`.
+
 ## Dec 13 DESKTOP SUCCESSOR: #228 obligations accepted, Courts defect corrected (`freebuff/desktop-successor-228`)
 
 Claude's recovery candidate #228 (`be99989c`) was replayed independently on #227 (`d3a74d64`). Its co-sponsorship

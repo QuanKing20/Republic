@@ -120,6 +120,10 @@ async function career(browser, scenario, probe = null) {
       const night = page.locator(".night"),
         moment = page.locator(".mm");
       if (await night.count()) {
+        // The broadcast advances on its own every 1.5 s, so a click can race a re-render and
+        // land on a button that has already been replaced by the result. Stop the timer before
+        // touching the night's own controls; the election and its buttons are unchanged.
+        await page.evaluate(() => { try { if (typeof ENT !== "undefined" && ENT) { clearInterval(ENT); ENT = null; } } catch (e) { } });
         await click(
           night.getByRole("button", { name: "Skip to results" }),
           "election result",
