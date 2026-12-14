@@ -29,6 +29,7 @@ import argparse
 import base64
 import importlib.util
 import json
+import os
 import shutil
 import sys
 import time
@@ -43,7 +44,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "QA" / "screenshots" / "art-study"
 SCHEMA = "republic.art.study/1"
-COMFY = "http://127.0.0.1:8188"
+# The endpoint is read from the environment so a second server (a different port, its own database) can be used when
+# the usual one is held by a process that will not exit. The default is unchanged.
+COMFY = os.environ.get("REPUBLIC_COMFY", "http://127.0.0.1:8188")
 COMFY_OUT = Path("D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI/output")
 
 _spec = importlib.util.spec_from_file_location("art_refine", HERE / "art_refine.py")

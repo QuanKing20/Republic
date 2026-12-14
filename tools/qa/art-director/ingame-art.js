@@ -47,7 +47,132 @@ function stats(img, rect) {
   return { r: r / n, g: g / n, b: b / n, lum: +mean.toFixed(4), sd: +Math.sqrt(Math.max(0, s2 / n - mean * mean)).toFixed(4), n };
 }
 
+// ------------------------------------------------------------------------------------------------- screen capture mode
+//
+//   node tools/qa/art-director/ingame-art.js --screens=all
+//
+// The candidate mode above judges one painting inside one banner. This mode records the art region of every real
+// screen, so the fault detectors in tools/gpu/art_faults.py can be read on the artwork where the game shows it and not
+// only on a file in a folder. Nothing is swapped here: these are the shipped pictures, the shipped portraits and the
+// shipped vector diagrams, measured in place. Each row names the selector that matched, so a reader can see what was
+// measured and a screen that no longer matches is reported instead of silently missing.
+// Only regions that hold artwork are listed. A text panel measured with a paint detector says nothing about the art, so
+// the Executive and Court rows take the painted hero the screen actually shows and fall back to the vector diagram.
+const SCREENS = [
+  { id: "office", tab: "Office", kind: "painting", role: "legislator", sel: [".office-head", ".editorial-hero"] },
+  { id: "people-portrait", tab: "People", kind: "portrait", role: "legislator", sel: ["img.pt.pf", "img.pt"], pick: "largest" },
+  { id: "elections-portrait", tab: "Elections", kind: "portrait", role: "legislator", sel: ["img.pt.pf", "img.pt"], pick: "largest" },
+  { id: "press-portrait", tab: "News", kind: "portrait", role: "legislator", sel: [".press-lead-portrait img.pt", ".press-lead-portrait", "img.pt"], pick: "largest" },
+  { id: "legislature", tab: "Legislature", kind: "vector", role: "legislator", sel: [".chamber-plan", ".hemi"] },
+  { id: "courts", tab: "Courts", kind: "painting", role: "president", sel: [".xhero", ".court-strip", ".court-facade"] },
+  { id: "executive", tab: "Executive", kind: "painting", role: "president", sel: [".xhero"] },
+];
+// The Court and Executive screens need the office that owns those powers, so the page is booted once per role.
+async function openGame(browser, role) {
+  const page = await browser.newPage({ viewport: { width: WIDTH, height: 900 } });
+  await page.goto(URL);
+  await page.waitForFunction(() => typeof newGame === "function" && typeof render === "function");
+  await page.evaluate((r) => {
+    newGame({ st: "OH", pt: "D", sd: 21, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" });
+    G.intro = 0; G.plat = ["edu", "hlt"]; G.foc = null;
+    for (let i = 0; i < 20; i++) tick(1);
+    G.en = null; PRO = null; HLP = 0; MNU = 0;
+    try {
+      if (r === "president") { G.off = 2; syncSeat(); setExec("pres", G.me); G.bud = Math.max(G.bud || 0, (typeof OFFB !== "undefined" && OFFB[2]) || 0); }
+      else { G.off = 0; syncSeat(); }
+    } catch (e) { /* reported by the screens that need the role */ }
+    render();
+  }, role);
+  return page;
+}
+
+async function captureScreens(specArg) {
+  const wanted = specArg === "all" ? SCREENS.map((s) => s.id) : specArg.split(",").map((s) => s.trim()).filter(Boolean);
+  const list = SCREENS.filter((s) => wanted.includes(s.id));
+  if (!list.length) { console.error("no known screen matched " + specArg); process.exit(2); }
+  const out = path.resolve(ROOT, arg("screens-out", "QA/screenshots/art-next/ingame-screens"));
+  fs.mkdirSync(out, { recursive: true });
+  const browser = await chromium.launch({ args: ["--allow-file-access-from-files"] });
+  const errors = [];
+  const report = { schema: "republic.art.ingame-screens/1", at: new Date().toISOString(), width: WIDTH, url: URL, rows: [], errors };
+  const pages = {};
+  for (const role of [...new Set(list.map((s) => s.role))]) {
+    const page = await openGame(browser, role);
+    page.on("pageerror", (e) => errors.push(role + ": " + e.message.slice(0, 160)));
+    pages[role] = page;
+  }
+  for (const s of list) {
+    const page = pages[s.role];
+    await page.evaluate((t) => { try { tab = t; render(); } catch (e) { } }, s.tab);
+    await page.waitForTimeout(350);
+    const found = await page.evaluate((spec) => {
+      const vis = (el) => {
+        const r = el.getBoundingClientRect();
+        const st = getComputedStyle(el);
+        return r.width > 8 && r.height > 8 && st.visibility !== "hidden" && st.display !== "none" && +st.opacity > 0.05;
+      };
+      // The union of the first N visible boxes: a portrait grid is judged as the region it fills, not as one face.
+      const box = (els, lim) => {
+        const b = els.filter(vis).map((el) => el.getBoundingClientRect()).slice(0, lim);
+        if (!b.length) return null;
+        const x = Math.min(...b.map((r) => r.x)), y = Math.min(...b.map((r) => r.y));
+        const x2 = Math.max(...b.map((r) => r.x + r.width)), y2 = Math.max(...b.map((r) => r.y + r.height));
+        return { x, y, w: x2 - x, h: y2 - y, n: b.length };
+      };
+      for (const q of spec.sel) {
+        let els = [...document.querySelectorAll(q)];
+        if (spec.pick === "largest") {
+          // The largest rendered portrait on the screen: a face at the size the game shows it, not a 40-pixel avatar.
+          const big = els.filter(vis).sort((a, b) => {
+            const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+            return rb.width * rb.height - ra.width * ra.height;
+          })[0];
+          if (!big) continue;
+          els = [big];
+        }
+        const lim = spec.cluster || 1;
+        if (!box(els, lim)) continue;
+        const before = box(els, lim);
+        if (before.y < 0 || before.y + before.h > innerHeight) window.scrollBy(0, before.y - 40);
+        const after = box(els, lim);
+        if (!after || after.w < 9 || after.h < 9) continue;
+        const x = Math.max(0, after.x), y = Math.max(0, after.y);
+        const srcs = [...document.querySelectorAll(spec.sel[0])].filter((el) => el.tagName === "IMG" && el.naturalWidth > 0)
+          .slice(0, 12).map((el) => el.getAttribute("src"));
+        return { selector: q, count: spec.pick === "largest" ? document.querySelectorAll(spec.sel[0]).length : els.length,
+          portraits: srcs, rect: { x: Math.round(x), y: Math.round(y),
+          w: Math.round(Math.min(after.w, innerWidth - x)), h: Math.round(Math.min(after.h, innerHeight - y)) } };
+      }
+      return null;
+    }, s).catch(() => null);
+    // The kind follows the selector that actually matched, not the one the table hoped for: a fallback from a painted
+    // hero to a vector strip must not be reported as a painting.
+    const PAINTED = [".office-head", ".editorial-hero", ".xhero", ".scene-paint"];
+    const kind = s.kind === "portrait" ? "portrait" : found && PAINTED.includes(found.selector) ? "painting" : "vector";
+    const row = { screen: s.id, tab: s.tab, kind, role: s.role, found: !!found,
+      selector: found ? found.selector : null, count: found ? found.count : 0,
+      rect: found ? found.rect : null, portraits: found ? found.portraits : [] };
+    if (found) {
+      const shot = path.join(out, s.id + ".png");
+      await page.screenshot({ path: shot, clip: { x: found.rect.x, y: found.rect.y, width: found.rect.w, height: found.rect.h } });
+      row.shot = path.relative(ROOT, shot).split(path.sep).join("/");
+      const full = path.join(out, s.id + "-full.png");
+      await page.screenshot({ path: full });
+      row.full = path.relative(ROOT, full).split(path.sep).join("/");
+    }
+    console.log(JSON.stringify({ screen: s.id, found: row.found, selector: row.selector, rect: row.rect, kind: s.kind }));
+    report.rows.push(row);
+  }
+  fs.writeFileSync(path.join(out, "screens.json"), JSON.stringify(report, null, 1));
+  await browser.close();
+  const missing = report.rows.filter((r) => !r.shot).map((r) => r.screen);
+  console.log(JSON.stringify({ ok: missing.length === 0, captured: report.rows.filter((r) => r.shot).length, missing }, null, 1));
+  process.exit(missing.length ? 1 : 0);
+}
+
 (async () => {
+  const screensArg = arg("screens", "");
+  if (screensArg) return captureScreens(screensArg);
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => /\.(png|webp|jpg)$/i.test(f)).sort() : [];
   if (!files.length) { console.error("no candidates in " + DIR); process.exit(2); }
   fs.mkdirSync(OUT, { recursive: true });

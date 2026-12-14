@@ -1,16 +1,1391 @@
 {
  "schema": "republic.art.prefs/1",
  "source": "simulation",
- "votes": 53,
+ "votes": 128,
  "counts": {
-  "agree-keep": 19,
-  "preference-keep": 0,
-  "objective-no": 9,
-  "preference-no": 18,
-  "unsure": 7,
+  "agree-keep": 22,
+  "preference-keep": 5,
+  "objective-no": 58,
+  "preference-no": 30,
+  "unsure": 13,
   "missing": 0
  },
  "rows": [
+  {
+   "id": "cast025a-banding",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 2.7,
+    "house": 56.2,
+    "merit": 30.4,
+    "semantics": 42.5,
+    "clipMargin": 0.1181
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [
+    "banding",
+    "flatness",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast025a-bloom",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 11.0,
+    "house": 24.8,
+    "merit": 29.4,
+    "semantics": 25.0,
+    "clipMargin": 0.1104
+   },
+   "fails": [
+    "technical",
+    "house"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast025a-clean",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 15.5,
+    "house": 51.0,
+    "merit": 42.8,
+    "semantics": 22.5,
+    "clipMargin": 0.1077
+   },
+   "fails": [
+    "technical",
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast025a-desat40",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 18.2,
+    "house": 41.5,
+    "merit": 50.0,
+    "semantics": 35.0,
+    "clipMargin": 0.1174
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast025a-halvesize",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 10.3,
+    "house": 53.0,
+    "merit": 33.0,
+    "semantics": 25.0,
+    "clipMargin": 0.1117
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast025a-jpeg55",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 1.7,
+    "house": 53.9,
+    "merit": 43.3,
+    "semantics": 15.0,
+    "clipMargin": 0.1009
+   },
+   "fails": [
+    "technical",
+    "semantics"
+   ],
+   "faults": [
+    "blockiness"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast025a-letterbox",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 6.9,
+    "house": 75.8,
+    "merit": 42.8,
+    "semantics": 22.5,
+    "clipMargin": 0.1077
+   },
+   "fails": [
+    "technical",
+    "semantics"
+   ],
+   "faults": [
+    "clipLow",
+    "letterbox"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast025a-motionblur",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 0.0,
+    "house": 70.7,
+    "merit": 25.8,
+    "semantics": 20.0,
+    "clipMargin": 0.1069
+   },
+   "fails": [
+    "technical",
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast025a-nearest",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 26.8,
+    "house": 53.0,
+    "merit": 30.9,
+    "semantics": 25.0,
+    "clipMargin": 0.1123
+   },
+   "fails": [],
+   "faults": [
+    "blockiness",
+    "upscaleNearest"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast025a-noise",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 30.2,
+    "house": 87.7,
+    "merit": 48.0,
+    "semantics": 52.5,
+    "clipMargin": 0.1234
+   },
+   "fails": [],
+   "faults": [
+    "cornerEnergy",
+    "halo",
+    "noise",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast025a-oversat",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 16.1,
+    "house": 50.0,
+    "merit": 38.2,
+    "semantics": 25.0,
+    "clipMargin": 0.112
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast025a-oversharp",
+   "vote": "keep",
+   "kind": "preference-keep",
+   "axes": {
+    "technical": 63.9,
+    "house": 73.7,
+    "merit": 44.4,
+    "semantics": 77.5,
+    "clipMargin": 0.1328
+   },
+   "fails": [],
+   "faults": [
+    "clipLow",
+    "halo",
+    "noise",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast025a-patch",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 35.4,
+    "house": 73.2,
+    "merit": 6.7,
+    "semantics": 10.0,
+    "clipMargin": 0.0973
+   },
+   "fails": [
+    "semantics",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast025a-vignette",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 12.7,
+    "house": 54.2,
+    "merit": 47.7,
+    "semantics": 20.0,
+    "clipMargin": 0.106
+   },
+   "fails": [
+    "technical",
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast025a-warmcast",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 16.2,
+    "house": 50.0,
+    "merit": 39.2,
+    "semantics": 25.0,
+    "clipMargin": 0.1111
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast089e-banding",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 19.9,
+    "house": 64.5,
+    "merit": 4.6,
+    "semantics": 80.0,
+    "clipMargin": 0.1357
+   },
+   "fails": [
+    "technical",
+    "merit"
+   ],
+   "faults": [
+    "banding",
+    "flatness",
+    "halo",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast089e-bloom",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 47.1,
+    "house": 35.5,
+    "merit": 27.5,
+    "semantics": 77.5,
+    "clipMargin": 0.1319
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast089e-clean",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 49.1,
+    "house": 78.8,
+    "merit": 42.8,
+    "semantics": 77.5,
+    "clipMargin": 0.1318
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast089e-desat40",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 48.1,
+    "house": 53.7,
+    "merit": 37.6,
+    "semantics": 77.5,
+    "clipMargin": 0.1316
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast089e-halvesize",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 24.0,
+    "house": 63.4,
+    "merit": 13.9,
+    "semantics": 77.5,
+    "clipMargin": 0.1323
+   },
+   "fails": [
+    "technical",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast089e-jpeg55",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 16.8,
+    "house": 62.9,
+    "merit": 37.6,
+    "semantics": 25.0,
+    "clipMargin": 0.112
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [
+    "blockiness"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast089e-letterbox",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 49.7,
+    "house": 89.2,
+    "merit": 42.8,
+    "semantics": 77.5,
+    "clipMargin": 0.1318
+   },
+   "fails": [],
+   "faults": [
+    "clipLow",
+    "letterbox"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast089e-motionblur",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 0.0,
+    "house": 73.2,
+    "merit": 3.1,
+    "semantics": 70.0,
+    "clipMargin": 0.129
+   },
+   "fails": [
+    "technical",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast089e-nearest",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 28.9,
+    "house": 68.3,
+    "merit": 4.2,
+    "semantics": 77.5,
+    "clipMargin": 0.1348
+   },
+   "fails": [
+    "merit"
+   ],
+   "faults": [
+    "blockiness",
+    "oversharp",
+    "upscaleNearest"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast089e-noise",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 31.3,
+    "house": 88.7,
+    "merit": 48.5,
+    "semantics": 77.5,
+    "clipMargin": 0.1325
+   },
+   "fails": [],
+   "faults": [
+    "cornerEnergy",
+    "halo",
+    "noise",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast089e-oversat",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 48.1,
+    "house": 50.0,
+    "merit": 37.6,
+    "semantics": 62.5,
+    "clipMargin": 0.1277
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast089e-oversharp",
+   "vote": "keep",
+   "kind": "preference-keep",
+   "axes": {
+    "technical": 90.0,
+    "house": 88.7,
+    "merit": 25.8,
+    "semantics": 77.5,
+    "clipMargin": 0.1341
+   },
+   "fails": [],
+   "faults": [
+    "clipHigh",
+    "clipLow",
+    "halo",
+    "noise",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast089e-patch",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 50.7,
+    "house": 84.0,
+    "merit": 12.9,
+    "semantics": 22.5,
+    "clipMargin": 0.109
+   },
+   "fails": [
+    "semantics",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast089e-vignette",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 47.0,
+    "house": 85.1,
+    "merit": 44.4,
+    "semantics": 70.0,
+    "clipMargin": 0.1294
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast089e-warmcast",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 45.3,
+    "house": 50.0,
+    "merit": 40.2,
+    "semantics": 77.5,
+    "clipMargin": 0.1334
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast135e-banding",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 35.7,
+    "house": 31.2,
+    "merit": 4.1,
+    "semantics": 60.0,
+    "clipMargin": 0.1272
+   },
+   "fails": [
+    "merit"
+   ],
+   "faults": [
+    "banding",
+    "flatness",
+    "halo",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast135e-bloom",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 58.7,
+    "house": 9.8,
+    "merit": 23.2,
+    "semantics": 62.5,
+    "clipMargin": 0.1277
+   },
+   "fails": [
+    "house",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast135e-clean",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 64.3,
+    "house": 43.5,
+    "merit": 40.2,
+    "semantics": 65.0,
+    "clipMargin": 0.1281
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast135e-desat40",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 58.6,
+    "house": 30.9,
+    "merit": 40.2,
+    "semantics": 52.5,
+    "clipMargin": 0.124
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast135e-halvesize",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 9.6,
+    "house": 27.8,
+    "merit": 17.6,
+    "semantics": 70.0,
+    "clipMargin": 0.1288
+   },
+   "fails": [
+    "technical",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast135e-jpeg55",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 7.2,
+    "house": 31.4,
+    "merit": 14.5,
+    "semantics": 77.5,
+    "clipMargin": 0.1314
+   },
+   "fails": [
+    "technical",
+    "merit"
+   ],
+   "faults": [
+    "blockiness"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast135e-letterbox",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 57.4,
+    "house": 70.7,
+    "merit": 44.9,
+    "semantics": 65.0,
+    "clipMargin": 0.1281
+   },
+   "fails": [],
+   "faults": [
+    "clipLow",
+    "letterbox"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast135e-motionblur",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 0.0,
+    "house": 29.1,
+    "merit": 3.1,
+    "semantics": 52.5,
+    "clipMargin": 0.1222
+   },
+   "fails": [
+    "technical",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast135e-nearest",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 26.8,
+    "house": 29.7,
+    "merit": 5.7,
+    "semantics": 80.0,
+    "clipMargin": 0.1358
+   },
+   "fails": [
+    "merit"
+   ],
+   "faults": [
+    "blockiness",
+    "oversharp",
+    "upscaleNearest"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast135e-noise",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 31.6,
+    "house": 72.2,
+    "merit": 42.8,
+    "semantics": 80.0,
+    "clipMargin": 0.1377
+   },
+   "fails": [],
+   "faults": [
+    "cornerEnergy",
+    "halo",
+    "noise",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast135e-oversat",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 65.3,
+    "house": 81.0,
+    "merit": 45.9,
+    "semantics": 27.5,
+    "clipMargin": 0.1126
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast135e-oversharp",
+   "vote": "keep",
+   "kind": "preference-keep",
+   "axes": {
+    "technical": 95.9,
+    "house": 60.3,
+    "merit": 53.6,
+    "semantics": 90.0,
+    "clipMargin": 0.1433
+   },
+   "fails": [],
+   "faults": [
+    "clipHigh",
+    "clipLow",
+    "halo",
+    "noise",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast135e-patch",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 73.9,
+    "house": 47.4,
+    "merit": 10.3,
+    "semantics": 27.5,
+    "clipMargin": 0.113
+   },
+   "fails": [
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast135e-vignette",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 59.1,
+    "house": 58.2,
+    "merit": 38.2,
+    "semantics": 52.5,
+    "clipMargin": 0.125
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast135e-warmcast",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 62.5,
+    "house": 51.6,
+    "merit": 37.7,
+    "semantics": 52.5,
+    "clipMargin": 0.1218
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast214a-banding",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 25.4,
+    "house": 30.9,
+    "merit": 18.6,
+    "semantics": 80.0,
+    "clipMargin": 0.1372
+   },
+   "fails": [
+    "merit"
+   ],
+   "faults": [
+    "banding",
+    "flatness",
+    "halo",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast214a-bloom",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 48.3,
+    "house": 2.6,
+    "merit": 31.4,
+    "semantics": 52.5,
+    "clipMargin": 0.125
+   },
+   "fails": [
+    "house"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast214a-clean",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 49.1,
+    "house": 30.9,
+    "merit": 35.5,
+    "semantics": 77.5,
+    "clipMargin": 0.1315
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast214a-desat40",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 45.4,
+    "house": 15.4,
+    "merit": 43.8,
+    "semantics": 60.0,
+    "clipMargin": 0.1269
+   },
+   "fails": [
+    "house"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast214a-halvesize",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 8.3,
+    "house": 30.4,
+    "merit": 30.9,
+    "semantics": 77.5,
+    "clipMargin": 0.1342
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast214a-jpeg55",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 6.5,
+    "house": 31.2,
+    "merit": 16.5,
+    "semantics": 77.5,
+    "clipMargin": 0.1354
+   },
+   "fails": [
+    "technical",
+    "merit"
+   ],
+   "faults": [
+    "blockiness"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast214a-letterbox",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 46.4,
+    "house": 40.8,
+    "merit": 40.2,
+    "semantics": 77.5,
+    "clipMargin": 0.1315
+   },
+   "fails": [],
+   "faults": [
+    "clipLow",
+    "letterbox"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast214a-motionblur",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 0.0,
+    "house": 27.9,
+    "merit": 23.2,
+    "semantics": 25.0,
+    "clipMargin": 0.1121
+   },
+   "fails": [
+    "technical",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast214a-nearest",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 24.1,
+    "house": 10.9,
+    "merit": 28.9,
+    "semantics": 72.5,
+    "clipMargin": 0.1301
+   },
+   "fails": [
+    "technical",
+    "house"
+   ],
+   "faults": [
+    "blockiness",
+    "oversharp",
+    "upscaleNearest"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast214a-noise",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 30.9,
+    "house": 53.1,
+    "merit": 72.2,
+    "semantics": 92.5,
+    "clipMargin": 0.1447
+   },
+   "fails": [],
+   "faults": [
+    "cornerEnergy",
+    "halo",
+    "noise",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast214a-oversat",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 47.4,
+    "house": 42.8,
+    "merit": 19.6,
+    "semantics": 60.0,
+    "clipMargin": 0.1272
+   },
+   "fails": [
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast214a-oversharp",
+   "vote": "keep",
+   "kind": "preference-keep",
+   "axes": {
+    "technical": 94.9,
+    "house": 40.2,
+    "merit": 37.6,
+    "semantics": 92.5,
+    "clipMargin": 0.1478
+   },
+   "fails": [],
+   "faults": [
+    "clipHigh",
+    "clipLow",
+    "halo",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast214a-patch",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 66.3,
+    "house": 32.5,
+    "merit": 1.1,
+    "semantics": 5.0,
+    "clipMargin": 0.078
+   },
+   "fails": [
+    "semantics",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast214a-vignette",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 50.8,
+    "house": 38.1,
+    "merit": 41.8,
+    "semantics": 77.5,
+    "clipMargin": 0.1322
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast214a-warmcast",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 51.5,
+    "house": 33.0,
+    "merit": 33.0,
+    "semantics": 52.5,
+    "clipMargin": 0.124
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cast263e-banding",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 21.0,
+    "house": 35.0,
+    "merit": 3.1,
+    "semantics": 20.0,
+    "clipMargin": 0.1037
+   },
+   "fails": [
+    "technical",
+    "semantics",
+    "merit"
+   ],
+   "faults": [
+    "banding",
+    "flatness",
+    "halo",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast263e-bloom",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 49.2,
+    "house": 11.3,
+    "merit": 21.2,
+    "semantics": 5.0,
+    "clipMargin": 0.0841
+   },
+   "fails": [
+    "house",
+    "semantics",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast263e-clean",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 53.1,
+    "house": 34.5,
+    "merit": 34.5,
+    "semantics": 5.0,
+    "clipMargin": 0.0841
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast263e-desat40",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 46.7,
+    "house": 26.3,
+    "merit": 29.4,
+    "semantics": 5.0,
+    "clipMargin": 0.0842
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast263e-halvesize",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 5.1,
+    "house": 33.0,
+    "merit": 8.2,
+    "semantics": 5.0,
+    "clipMargin": 0.0869
+   },
+   "fails": [
+    "technical",
+    "semantics",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast263e-jpeg55",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 10.0,
+    "house": 43.9,
+    "merit": 27.4,
+    "semantics": 5.0,
+    "clipMargin": 0.0881
+   },
+   "fails": [
+    "technical",
+    "semantics"
+   ],
+   "faults": [
+    "blockiness"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast263e-letterbox",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 48.1,
+    "house": 49.5,
+    "merit": 35.9,
+    "semantics": 5.0,
+    "clipMargin": 0.0841
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [
+    "clipLow",
+    "letterbox"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast263e-motionblur",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 0.0,
+    "house": 36.6,
+    "merit": 2.6,
+    "semantics": 2.5,
+    "clipMargin": 0.0769
+   },
+   "fails": [
+    "technical",
+    "semantics",
+    "merit"
+   ],
+   "faults": [
+    "flatness"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast263e-nearest",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 24.7,
+    "house": 18.6,
+    "merit": 8.2,
+    "semantics": 10.0,
+    "clipMargin": 0.0957
+   },
+   "fails": [
+    "technical",
+    "house",
+    "semantics",
+    "merit"
+   ],
+   "faults": [
+    "blockiness",
+    "oversharp",
+    "upscaleNearest"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast263e-noise",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 31.6,
+    "house": 68.5,
+    "merit": 58.2,
+    "semantics": 20.0,
+    "clipMargin": 0.1049
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [
+    "clipLow",
+    "cornerEnergy",
+    "halo",
+    "noise",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast263e-oversat",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 52.2,
+    "house": 68.0,
+    "merit": 35.0,
+    "semantics": 5.0,
+    "clipMargin": 0.0879
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast263e-oversharp",
+   "vote": "keep",
+   "kind": "preference-keep",
+   "axes": {
+    "technical": 93.1,
+    "house": 39.7,
+    "merit": 41.8,
+    "semantics": 45.0,
+    "clipMargin": 0.12
+   },
+   "fails": [],
+   "faults": [
+    "clipHigh",
+    "clipLow",
+    "halo",
+    "oversharp"
+   ],
+   "defective": true
+  },
+  {
+   "id": "cast263e-patch",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 51.5,
+    "house": 38.6,
+    "merit": 31.4,
+    "semantics": 5.0,
+    "clipMargin": 0.0892
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast263e-vignette",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 55.3,
+    "house": 39.1,
+    "merit": 35.0,
+    "semantics": 5.0,
+    "clipMargin": 0.0866
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cast263e-warmcast",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 50.2,
+    "house": 60.8,
+    "merit": 35.6,
+    "semantics": 5.0,
+    "clipMargin": 0.0864
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
   {
    "id": "cn-citizen-office-canny-055",
    "vote": "no",
@@ -104,8 +1479,8 @@
   },
   {
    "id": "guide-citizen-office-ms-060",
-   "vote": "unsure",
-   "kind": "unsure",
+   "vote": "keep",
+   "kind": "agree-keep",
    "axes": {
     "technical": 89.4,
     "house": 74.2,
@@ -230,8 +1605,8 @@
   },
   {
    "id": "guide2-citizen-office-g2-none",
-   "vote": "no",
-   "kind": "preference-no",
+   "vote": "unsure",
+   "kind": "unsure",
    "axes": {
     "technical": 33.3,
     "house": 86.6,
@@ -314,8 +1689,8 @@
   },
   {
    "id": "guide2-legislative-office-g2-none",
-   "vote": "no",
-   "kind": "preference-no",
+   "vote": "unsure",
+   "kind": "unsure",
    "axes": {
     "technical": 32.0,
     "house": 87.7,
@@ -356,8 +1731,8 @@
   },
   {
    "id": "hires-citizen-office-detail",
-   "vote": "unsure",
-   "kind": "unsure",
+   "vote": "keep",
+   "kind": "agree-keep",
    "axes": {
     "technical": 60.1,
     "house": 85.1,
@@ -472,8 +1847,8 @@
   },
   {
    "id": "hires-legislative-office-detail",
-   "vote": "unsure",
-   "kind": "unsure",
+   "vote": "no",
+   "kind": "preference-no",
    "axes": {
     "technical": 54.8,
     "house": 77.8,
@@ -542,8 +1917,8 @@
   },
   {
    "id": "hires-president-office-door",
-   "vote": "unsure",
-   "kind": "unsure",
+   "vote": "no",
+   "kind": "objective-no",
    "axes": {
     "technical": 30.2,
     "house": 54.1,
@@ -572,8 +1947,8 @@
   },
   {
    "id": "pal-citizen-office-g2-none",
-   "vote": "no",
-   "kind": "preference-no",
+   "vote": "unsure",
+   "kind": "unsure",
    "axes": {
     "technical": 31.6,
     "house": 90.7,
@@ -656,8 +2031,8 @@
   },
   {
    "id": "up-citizen-office-lanczos",
-   "vote": "no",
-   "kind": "objective-no",
+   "vote": "unsure",
+   "kind": "unsure",
    "axes": {
     "technical": 10.3,
     "house": 68.5,
@@ -673,8 +2048,8 @@
   },
   {
    "id": "up-citizen-office-sdxl",
-   "vote": "unsure",
-   "kind": "unsure",
+   "vote": "no",
+   "kind": "preference-no",
    "axes": {
     "technical": 30.9,
     "house": 64.0,
@@ -763,8 +2138,8 @@
   },
   {
    "id": "up-president-office-sdxl",
-   "vote": "unsure",
-   "kind": "unsure",
+   "vote": "no",
+   "kind": "preference-no",
    "axes": {
     "technical": 28.5,
     "house": 56.5,
@@ -778,45 +2153,45 @@
  ],
  "profile": {
   "technical": {
-   "keep": 72.5,
-   "unsure": 55.6,
-   "no": 30.3,
-   "separation": 42.2
+   "keep": 75.2,
+   "unsure": 29.4,
+   "no": 33.3,
+   "separation": 41.9
   },
   "house": {
-   "keep": 79.6,
-   "unsure": 66.7,
-   "no": 74.3,
-   "separation": 5.3
+   "keep": 76.1,
+   "unsure": 58.6,
+   "no": 54.7,
+   "separation": 21.4
   },
   "semantics": {
-   "keep": 63.2,
-   "unsure": 56.1,
-   "no": 53.3,
-   "separation": 9.9
+   "keep": 63.3,
+   "unsure": 45.9,
+   "no": 48.2,
+   "separation": 15.1
   },
   "merit": {
-   "keep": 64.2,
-   "unsure": 44.1,
-   "no": 54.3,
-   "separation": 9.9
+   "keep": 58.2,
+   "unsure": 39.2,
+   "no": 36.3,
+   "separation": 21.9
   }
  },
  "fit": {
   "trained": true,
-  "n": 46,
+  "n": 115,
   "loocv": {
-   "correct": 38,
-   "of": 46
+   "correct": 96,
+   "of": 115
   },
   "weights": {
-   "technical": 1.579,
-   "house": 0.196,
-   "semantics": 0.302,
-   "merit": 0.348,
-   "faults": 0.0
+   "technical": 2.261,
+   "house": 1.065,
+   "semantics": 0.543,
+   "merit": 1.07,
+   "faults": 0.161
   },
-  "bias": -1.644,
+  "bias": -3.721,
   "note": "weights are per axis on a 0-1 scale; a positive weight means the owner tends to keep frames that score higher on that axis. Leave-one-out accuracy is the honest test on this many votes."
  },
  "note": "an objective rejection is a vote the measurements also explain. A preference rejection is a vote they do not, and it is not a defect: it is the owner's taste and the gallery keeps it as such."

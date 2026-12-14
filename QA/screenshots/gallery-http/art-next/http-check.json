@@ -1,7 +1,7 @@
 {
  "schema": "republic.art.lab.gallery.http/1",
- "at": "2026-12-14T08:46:39.442Z",
- "revision": "de7d2efcac3881576df86aa28563a16a0b4f4ae1",
+ "at": "2026-12-14T17:30:59.637Z",
+ "revision": "391d5f75883eaa8c2eae9e3ffc03f9f8ca383352",
  "url": "http://127.0.0.1:8019/",
  "widths": [
   "1440x900",
@@ -12,8 +12,8 @@
  "shots": {
   "index-1440": {
    "file": "QA/screenshots/gallery-http/art-next/index-1440.png",
-   "sha256": "8659e9c477796a1a8cd3f9ee369a1c52edd24b92ea523a10d30558aff6d89ebf",
-   "bytes": 23750984
+   "sha256": "74493c595f2c143dc255c5f45643e0248410599bdbdf335b2fd6854b5aad8e8d",
+   "bytes": 47370425
   },
   "judgment-1440": {
    "file": "QA/screenshots/gallery-http/art-next/judgment-1440.png",
@@ -22,18 +22,18 @@
   },
   "index-1180": {
    "file": "QA/screenshots/gallery-http/art-next/index-1180.png",
-   "sha256": "9bb5a13a2f638e7d11055c7cc0c49b6a3f143e736739849c7755e36a7ece95f8",
-   "bytes": 28883943
+   "sha256": "1105f5e6b4afb34b646dada5e7d283e94ea5b1ce7e85e8c8a8a48d142950c06c",
+   "bytes": 43680258
   },
   "index-1024": {
    "file": "QA/screenshots/gallery-http/art-next/index-1024.png",
-   "sha256": "5a59b2651af4481f1073584b7cffd5aff9a184c91d3dc28c3fa82740b8953925",
-   "bytes": 22256508
+   "sha256": "b358423371b68b9f1c5475902845a617f15902f4741ff0a2061758b1fb4a63c7",
+   "bytes": 33898926
   }
  },
  "problems": [],
  "w1440": {
-  "images": 102,
+  "images": 156,
   "broken": 0,
   "failedRequests": 0,
   "scrollWidth": 1440,
@@ -64,7 +64,7 @@
   "How to read this"
  ],
  "w1180": {
-  "images": 102,
+  "images": 156,
   "broken": 0,
   "failedRequests": 0,
   "scrollWidth": 1180,
@@ -72,7 +72,7 @@
   "wideElements": []
  },
  "w1024": {
-  "images": 102,
+  "images": 156,
   "broken": 0,
   "failedRequests": 0,
   "scrollWidth": 1024,

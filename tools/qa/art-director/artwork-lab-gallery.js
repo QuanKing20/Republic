@@ -48,6 +48,7 @@ const JUDGE = "QA/screenshots/art-judgment/judgment.json";
 const NEXT = "QA/screenshots/art-next/next.json";
 const PAPER = require("./paper-tone.js");
 const INGAME = "QA/screenshots/art-next/ingame/ingame.json";
+const INGAME_FAULTS = "QA/screenshots/art-next/ingame-faults.json";
 const PREFS = "QA/screenshots/art-next/prefs.json";
 // The exact revision the page was built from, so the review can be tied to the code that made the pictures.
 const REVISION = (() => { try { return require("child_process").execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim(); } catch (e) { return null; } })();
@@ -270,8 +271,9 @@ function loadSources(base) {
   const judge = readJSON(path.join(base, JUDGE));
   const next = readJSON(path.join(base, NEXT));
   const ingame = readJSON(path.join(base, INGAME));
+  const ingameFaults = readJSON(path.join(base, INGAME_FAULTS));
   const prefs = readJSON(path.join(base, PREFS));
-  return { courts, laws, art, refine, study, judge, next, ingame, prefs };
+  return { courts, laws, art, refine, study, judge, next, ingame, ingameFaults, prefs };
 }
 
 // ------------------------------------------------------------------------------------------------------------ courts
@@ -1013,10 +1015,18 @@ function nextSection(galleryAbs, base, next) {
       <td class="n"><span class="badge ${v.v2 ? "bad" : "ok"}">${esc(v.v2)}</span></td>
       <td class="n">5</td></tr>`).join("")}</table>`);
     if (hold.faults) {
+      // Portraits and scenes are calibrated apart. One envelope over both set the over-sharp bound at 13.4, a value no
+      // portrait reaches, so a sharpened portrait could not breach it. The table names the class of every bound.
+      const classes = (hold.faults.bounds || {}).classes || null;
+      const rowsFor = (label, b) => Object.entries(b || {}).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td>
+        <td>${esc(label)}</td><td class="n">${esc(v)}</td>
+        <td class="n">${esc(Math.round((hold.faults.flagRate[k] || 0) * hold.cases))}</td></tr>`).join("");
       L.push(`<h3 style="margin:20px 0 8px">What the fault detectors treat as out of bounds</h3>
-      <table><tr><th>detector</th><th class="n">bound (99th pct of approved)</th><th class="n">cases flagged</th></tr>
-      ${Object.entries(hold.faults.bounds || {}).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td class="n">${esc(v)}</td>
-      <td class="n">${esc(Math.round((hold.faults.flagRate[k] || 0) * hold.cases))}</td></tr>`).join("")}</table>`);
+      <div class="sub">Each material class gets its own envelope: the 99th percentile of the approved paintings of the
+      same class, with a breach at a further quarter above it. The second-to-last column is the bound, the last is how
+      many of the ${esc(hold.cases)} held-out cases it flagged.</div>
+      <table><tr><th>detector</th><th>class</th><th class="n">bound</th><th class="n">cases flagged</th></tr>
+      ${classes ? Object.entries(classes).map(([c, b]) => rowsFor(c, b)).join("") : rowsFor("all", hold.faults.bounds)}</table>`);
     }
   }
   if ((dirs.rows || []).length) {
@@ -1039,15 +1049,64 @@ function nextSection(galleryAbs, base, next) {
         ${prefButtons(r.id, "direction")}</div></section>`;
     }).join("")}</div>`);
   }
-  if ((next.retry || {}).rows && next.retry.rows.length) {
-    L.push(`<h3 style="margin:22px 0 8px">Bounded retries: kept only when the measurement improves</h3>
-    <table><tr><th>case</th><th>fault</th><th>correction</th><th class="n">try 1 control</th><th class="n">try 1 faults</th><th class="n">try 2 control</th><th class="n">try 2 faults</th></tr>
-    ${next.retry.rows.map((r) => {
-      const a = r.attempts[0] || {}, b = r.attempts[1] || {};
-      return `<tr><td><code>${esc(r.case)}</code></td><td>${esc(r.fault || "—")}</td><td>${esc(r.correction || "—")}</td>
-      <td class="n">${esc(num(a.control))}</td><td class="n">${esc((a.faults || []).join(", ") || "—")}</td>
-      <td class="n">${esc(num(b.control))}</td><td class="n">${esc((b.faults || []).join(", ") || "—")}</td></tr>`;
+  // The before-and-after: the first set named a view and a light, the second names a different building, a camera height
+  // and a lens, and reads it first. The pair is shown side by side so a reader can judge the change, not read about it.
+  const dirsB = next.directionsB || {};
+  if ((dirsB.rows || []).length) {
+    const cmp = next.directionsCompare || {};
+    const scenes = [...new Set(dirsB.rows.map((r) => r.scene))];
+    L.push(`<h3 style="margin:22px 0 8px">Before and after: the second composition set</h3>
+    <div class="sub">Same brief, same seeds per slot, stronger composition words. <b>Similarity</b> is the mean edge-grid
+    agreement between the six frames of a scene: lower is more distinct. The pass rule is fixed at
+    <code>${esc(num(dirsB.distinctLayout, 2))}</code> or lower. Across the two sets a slot changed by
+    <code>${esc(num(cmp.layoutMean, 3))}</code> on average, so the new words did move the picture.</div>
+    <table><tr><th>scene</th><th class="n">first set</th><th class="n">second set</th><th class="n">pass rule</th><th>verdict</th></tr>
+    ${scenes.map((sc) => {
+      const a = ((next.directions || {}).diversity || {})[sc] || {};
+      const b = (dirsB.diversity || {})[sc] || {};
+      return `<tr><td>${esc(sc)}</td><td class="n">${esc(num(a.layoutMean, 3))}</td><td class="n">${esc(num(b.layoutMean, 3))}</td>
+      <td class="n">${esc(num(dirsB.distinctLayout, 2))}</td>
+      <td><span class="badge ${b.distinct ? "ok" : "bad"}">${b.distinct ? "distinct" : "too alike"}</span></td></tr>`;
     }).join("")}</table>`);
+    const pairs = dirsB.rows.map((r) => {
+      const before = (next.directions || {}).rows || [];
+      const old = before.find((o) => o.id === r.id);
+      const after = pageAsset(base, r.file);
+      const was = old ? pageAsset(base, old.file) : null;
+      return `<section class="card" style="grid-column:1/-1"><div class="shot" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        ${was ? `<a href="${esc(was)}"><img loading="lazy" src="${esc(was)}" alt="first set ${esc(r.id)}"></a>` : ""}
+        ${after ? `<a href="${esc(after)}"><img loading="lazy" src="${esc(after)}" alt="second set ${esc(r.id)}"></a>` : ""}</div>
+        <div class="body"><div class="head"><h3>${esc(r.direction)}</h3><span class="badge">${esc(r.scene)}</span>
+        <span class="badge">before: control ${esc(num(old && old.control))}</span><span class="badge">after: control ${esc(num(r.control))}</span></div>
+        <div class="meas">left: first set. right: second set.</div></div></section>`;
+    });
+    L.push(`<div class="grid" style="margin-top:12px">${pairs.join("")}</div>`);
+  }
+  if ((next.retry || {}).rows && next.retry.rows.length) {
+    const floor = (next.controlFloor || {}).q05;
+    L.push(`<h3 style="margin:22px 0 8px">Bounded correction and regeneration: kept only when the measurement improves</h3>
+    <div class="sub">Two levers, cheapest first. A deterministic pixel correction for every fired fault, then at most two
+    repaints. A fix is accepted only when the fired fault clears, it adds no new fault, and the craft control stays above
+    <code>${esc(num(floor))}</code>, the fifth percentile of the approved house. A rejected fix is kept with its numbers.</div>
+    <table><tr><th>case</th><th>fired</th><th>correction clears</th><th class="n">before</th><th class="n">after</th><th>verdict</th></tr>
+    ${next.retry.rows.map((r) => {
+      const c = r.correction || {};
+      return `<tr><td><code>${esc(r.case)}</code></td><td>${esc((r.fired || []).join(", ") || "—")}</td>
+      <td>${esc((c.cleared || []).join(", ") || "—")}${(c.added || []).length ? ` <span class="badge bad" style="white-space:normal">adds ${esc(c.added.join(", "))}</span>` : ""}</td>
+      <td class="n">${esc(num(r.before && r.before.control))}</td><td class="n">${esc(num(c.control))}</td>
+      <td><span class="prefpill ${r.verdict === "corrected" || r.verdict === "repainted" ? "approve" : "reject"}">${esc(r.verdict || "—")}</span></td></tr>`;
+    }).join("")}</table>`);
+    const shots = next.retry.rows.filter((r) => (r.correction || {}).file);
+    if (shots.length) {
+      L.push(`<div class="grid" style="margin-top:12px">${shots.map((r) => {
+        const before = pageAsset(base, r.source), after = pageAsset(base, r.correction.file);
+        return `<section class="card" style="grid-column:1/-1"><div class="shot" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          ${before ? `<a href="${esc(before)}"><img loading="lazy" src="${esc(before)}" alt="before ${esc(r.case)}"></a>` : ""}
+          ${after ? `<a href="${esc(after)}"><img loading="lazy" src="${esc(after)}" alt="after ${esc(r.case)}"></a>` : ""}</div>
+          <div class="body"><div class="head"><h3>${esc(r.case)}</h3><span class="prefpill ${r.verdict === "corrected" ? "approve" : "reject"}">${esc(r.verdict)}</span></div>
+          <div class="meas">left: the candidate. right: the correction, ${esc(num(r.correction.control))} control.</div></div></section>`;
+      }).join("")}</div>`);
+    }
   }
   // Item 6: the light surfaces. This arithmetic is fixed, so it is computed here and not stored in a record.
   const tones = PAPER.table();
@@ -1068,7 +1127,7 @@ function nextSection(galleryAbs, base, next) {
 }
 
 /** The painting inside the real banner: caption contrast over the art, and glare against the interface. */
-function ingameSection(galleryAbs, base, ingame) {
+function ingameSection(galleryAbs, base, ingame, faults) {
   if (!ingame) return `<div class="empty"><b>No in-game measurement yet.</b> Run <code>node tools/qa/art-director/ingame-art.js --dir=QA/screenshots/art-next/directions</code>.</div>`;
   const L = [];
   const s = ingame.summary || {};
@@ -1094,6 +1153,26 @@ function ingameSection(galleryAbs, base, ingame) {
   }).join("")}</div>`);
   L.push(`<div class="sub" style="margin-top:12px">Record: <code>${esc(INGAME)}</code>. The original painting is not
   changed: this measures what a candidate would do in the same slot.</div>`);
+  // The fault detectors on the art as the game draws it, screen by screen. A region smaller than the calibration size is
+  // measured and named, but its breach is not counted as material: the fixed blur inside `oversharp` is wider on a small
+  // crop. The source portraits are judged instead, at full size.
+  if (faults && faults.summary) {
+    const s = faults.summary;
+    L.push(`<h3 style="margin:22px 0 8px">The art on real screens: fault detectors across the game</h3>
+    <div class="sub">Every art region of the real interface, measured with the same detectors and the same class bounds as
+    the paintings. ${esc(s.screens)} regions: ${Object.entries(s.byKind || {}).map(([k, v]) => `${esc(v)} ${esc(k)}`).join(", ")}.
+    Darkest <code>${esc(s.darkest)}</code>, brightest <code>${esc(s.brightest)}</code>. Bright surfaces over the
+    reporting level: ${(s.brightScreens || []).length ? esc(s.brightScreens.map((b) => b.screen).join(", ")) : "none"}.
+    Burnt-out paint (<code>clipHigh</code>): ${(s.clipHigh || []).length ? esc(s.clipHigh.map((b) => b.screen).join(", ")) : "none"}.</div>
+    <table><tr><th>screen</th><th>material</th><th class="n">short side</th><th class="n">luminance</th><th>breaches</th></tr>
+    ${(faults.rows || []).map((r) => `<tr><td>${esc(r.screen)}</td><td>${esc(r.kind)}</td>
+      <td class="n">${esc(r.short)}${r.tooSmall ? ` <span class="badge warn">small</span>` : ""}</td>
+      <td class="n">${esc(num(r.luminance, 3))}</td>
+      <td>${esc((r.material || []).join(", ") || "—")}${(r.vectorOnly || []).length ? ` <span class="badge" style="white-space:normal">vector only: ${esc(r.vectorOnly.join(", "))}</span>` : ""}</td></tr>`).join("")}</table>
+    <div class="sub">A region under ${esc(160)} px on the short side is measured but not counted: the detectors were calibrated on
+    640 to 1024 px paintings. The portraits those regions draw from are judged at full size:
+    ${Object.entries(s.sourceBreaches || {}).length ? Object.entries(s.sourceBreaches).map(([f, b]) => `<code>${esc(f)}</code> (${esc(b.join(", "))})`).join(", ") : "no source portrait breaches a bound"}.</div>`);
+  }
   return L.join("\n");
 }
 
@@ -1152,7 +1231,7 @@ function build({ base, out }) {
     `<h2 id="study">Guidance and size — copying, ControlNet, and the band</h2><div class="sec">${studySection(galleryAbs, base, src.study)}</div>`,
     `<h2 id="judge">Judgment — four axes, three instruments, one abstention</h2><div class="sec">${judgmentSection(galleryAbs, base, src.judge)}</div>`,
     `<h2 id="next">Next generation — holdouts, faults and six directions</h2><div class="sec">${nextSection(galleryAbs, base, src.next)}</div>`,
-    `<h2 id="ingame">The painting where the game puts it</h2><div class="sec">${ingameSection(galleryAbs, base, src.ingame)}</div>`,
+    `<h2 id="ingame">The painting where the game puts it</h2><div class="sec">${ingameSection(galleryAbs, base, src.ingame, src.ingameFaults)}</div>`,
     `<h2 id="prefs">Your choices, and what they mean</h2><div class="sec">${prefsSection(galleryAbs, base, src.prefs)}</div>`,
     `<h2 id="how">How to read this</h2><div class="sec">
       <div class="sub">Three kinds of work, three kinds of evidence. A gate that rejects is a statement about a threshold,

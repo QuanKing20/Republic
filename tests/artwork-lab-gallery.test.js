@@ -702,8 +702,19 @@ test("the next-generation section reports false approvals before and after the f
         faults: {}, iqa: {} }],
       diversity: { "citizen-office": { pairs: 15, layoutMean: 0.21, layoutMax: 0.44, luminanceSpread: 0.12, controlMean: 0.8 } },
     },
-    retry: { rows: [{ case: "cast025a-oversharp", fault: "halo", correction: "reduce the sharpening",
-      attempts: [{ attempt: 1, control: 0.71, faults: ["halo"] }, { attempt: 2, control: 0.66, faults: ["halo"] }] }] },
+    retry: { rows: [{ case: "cast025a-oversharp", source: shot, fired: ["oversharp"], verdict: "corrected",
+      before: { control: 0.9, faults: ["oversharp"] },
+      correction: { applied: ["oversharp"], file: shot, control: 0.71, cleared: ["oversharp"], added: [], accepted: true },
+      attempts: [{ attempt: 1, control: 0.66, faults: ["oversharp"], accepted: false }] }] },
+    controlFloor: { q05: 0.55, of: 40 },
+    directionsB: {
+      distinctLayout: 0.1,
+      rows: [{ id: "citizen-office-hall-wide", scene: "citizen-office", direction: "hall-wide", file: shot, control: 0.79,
+        faults: {}, iqa: {} }],
+      diversity: { "citizen-office": { pairs: 15, layoutMean: 0.06, layoutMax: 0.22, luminanceSpread: 0.08,
+        controlMean: 0.8, distinct: true } },
+    },
+    directionsCompare: { pairs: 24, layoutMean: 0.31 },
   }));
   const out = path.join(root, "gallery");
   build({ base: root, out });
@@ -713,8 +724,11 @@ test("the next-generation section reports false approvals before and after the f
   assert.match(html, /0\/70/, "and the number after the fault detectors");
   assert.match(html, /Six directions per priority scene/);
   assert.match(html, /hall-wide/);
-  assert.match(html, /Bounded retries/);
+  assert.match(html, /Bounded correction and regeneration/);
+  assert.match(html, /Before and after/, "the second composition set is shown against the first");
+  assert.match(html, /left: first set\. right: second set/, "each pair says which side is which");
   assert.match(html, /0\.21/, "layout diversity reaches the page");
+  assert.match(html, /0\.06/, "the second set's similarity reaches the page");
   fs.rmSync(root, { recursive: true, force: true });
 });
 

@@ -16,7 +16,7 @@ paintings, so the house defines its own envelope and a frame that leaves it is u
 """
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 # ---------------------------------------------------------------------------------------------------- pixel helpers
 
@@ -116,6 +116,30 @@ def halo(im):
     return round(float((spike >= 8.0).mean()), 4)
 
 
+def oversharp(im):
+    """A sharpening filter pushed until the edges carry contrast the paint does not have.
+
+    Ratio of fine-scale edge energy to the same energy one scale up: mean |Laplacian| of the frame divided by mean
+    |Laplacian| of the same frame after a 2-pixel Gaussian blur. The blur removes what a sharpening pass added at the
+    fine scale and keeps the edge itself, so a sharpened copy raises the numerator and barely moves the denominator.
+    A painting with genuine fine texture raises both, which is why the value is read against the house bound rather
+    than against a fixed number.
+
+    It answers a different question from `halo`: halo counts the bright or dark line a filter leaves beside an edge,
+    this measures the edge contrast the filter added. A light sharpen can raise this before it leaves a visible ridge.
+    """
+    a = gray(im)
+    if a.shape[0] < 16 or a.shape[1] < 16:
+        return 0.0
+    fine = float(_lap(a).mean())
+    soft = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.0)),
+                      dtype=np.float32)
+    coarse = float(_lap(soft).mean())
+    if coarse < 1e-4:  # no edge at any scale: nothing to sharpen, and the ratio would divide by noise
+        return 0.0
+    return round(fine / coarse, 4)
+
+
 def clipping(im):
     """Pixels pushed to the ends of the range, where the paint is gone.
 
@@ -212,6 +236,7 @@ DETECTORS = {
     "banding": banding,
     "noise": noise,
     "halo": halo,
+    "oversharp": oversharp,
     "letterbox": letterbox,
     "upscaleNearest": upscale_nearest,
     "flatness": flatness,
@@ -221,8 +246,8 @@ DETECTORS = {
 }
 
 # Detectors where the fault is "too much"; flatness is "too little" detail and is handled separately.
-HIGHER_IS_WORSE = ("blockiness", "banding", "noise", "halo", "letterbox", "upscaleNearest", "cornerEnergy",
-                   "identicalShare", "washout")
+HIGHER_IS_WORSE = ("blockiness", "banding", "noise", "halo", "oversharp", "letterbox", "upscaleNearest",
+                   "cornerEnergy", "identicalShare", "washout")
 
 
 def measure(path):

@@ -1,0 +1,151 @@
+{
+ "schema": "republic.art.ingame-screens/1",
+ "at": "2026-12-14T17:08:42.861Z",
+ "width": 1440,
+ "url": "file://C:/Users/dquan/Projects/Republic-worktrees/gvi/index.html",
+ "rows": [
+  {
+   "screen": "office",
+   "tab": "Office",
+   "kind": "painting",
+   "role": "legislator",
+   "found": true,
+   "selector": ".office-head",
+   "count": 1,
+   "rect": {
+    "x": 232,
+    "y": 116,
+    "w": 1184,
+    "h": 254
+   },
+   "portraits": [],
+   "shot": "QA/screenshots/art-next/ingame-screens/office.png",
+   "full": "QA/screenshots/art-next/ingame-screens/office-full.png"
+  },
+  {
+   "screen": "people-portrait",
+   "tab": "People",
+   "kind": "portrait",
+   "role": "legislator",
+   "found": true,
+   "selector": "img.pt.pf",
+   "count": 37,
+   "rect": {
+    "x": 244,
+    "y": 551,
+    "w": 96,
+    "h": 116
+   },
+   "portraits": [
+    "assets/portraits/cast295b.webp",
+    "assets/portraits/cast095c.webp",
+    "assets/portraits/cast263c.webp",
+    "assets/portraits/cast277c.webp",
+    "assets/portraits/cast267c.webp",
+    "assets/portraits/cast105c.webp",
+    "assets/portraits/cast136c.webp",
+    "assets/portraits/cast184b.webp",
+    "assets/portraits/cast184c.webp",
+    "assets/portraits/cast028c.webp",
+    "assets/portraits/cast269c.webp",
+    "assets/portraits/cast286c.webp"
+   ],
+   "shot": "QA/screenshots/art-next/ingame-screens/people-portrait.png",
+   "full": "QA/screenshots/art-next/ingame-screens/people-portrait-full.png"
+  },
+  {
+   "screen": "elections-portrait",
+   "tab": "Elections",
+   "kind": "portrait",
+   "role": "legislator",
+   "found": true,
+   "selector": "img.pt.pf",
+   "count": 2,
+   "rect": {
+    "x": 265,
+    "y": 139,
+    "w": 100,
+    "h": 126
+   },
+   "portraits": [
+    "assets/portraits/cast295b.webp",
+    "assets/portraits/cast295b.webp"
+   ],
+   "shot": "QA/screenshots/art-next/ingame-screens/elections-portrait.png",
+   "full": "QA/screenshots/art-next/ingame-screens/elections-portrait-full.png"
+  },
+  {
+   "screen": "press-portrait",
+   "tab": "News",
+   "kind": "portrait",
+   "role": "legislator",
+   "found": true,
+   "selector": "img.pt",
+   "count": 0,
+   "rect": {
+    "x": 224,
+    "y": 25,
+    "w": 42,
+    "h": 42
+   },
+   "portraits": [],
+   "shot": "QA/screenshots/art-next/ingame-screens/press-portrait.png",
+   "full": "QA/screenshots/art-next/ingame-screens/press-portrait-full.png"
+  },
+  {
+   "screen": "legislature",
+   "tab": "Legislature",
+   "kind": "vector",
+   "role": "legislator",
+   "found": true,
+   "selector": ".chamber-plan",
+   "count": 1,
+   "rect": {
+    "x": 250,
+    "y": 625,
+    "w": 700,
+    "h": 275
+   },
+   "portraits": [],
+   "shot": "QA/screenshots/art-next/ingame-screens/legislature.png",
+   "full": "QA/screenshots/art-next/ingame-screens/legislature-full.png"
+  },
+  {
+   "screen": "courts",
+   "tab": "Courts",
+   "kind": "vector",
+   "role": "president",
+   "found": true,
+   "selector": ".court-strip",
+   "count": 1,
+   "rect": {
+    "x": 232,
+    "y": 336,
+    "w": 1184,
+    "h": 134
+   },
+   "portraits": [],
+   "shot": "QA/screenshots/art-next/ingame-screens/courts.png",
+   "full": "QA/screenshots/art-next/ingame-screens/courts-full.png"
+  },
+  {
+   "screen": "executive",
+   "tab": "Executive",
+   "kind": "painting",
+   "role": "president",
+   "found": true,
+   "selector": ".xhero",
+   "count": 1,
+   "rect": {
+    "x": 232,
+    "y": 298,
+    "w": 1184,
+    "h": 150
+   },
+   "portraits": [],
+   "shot": "QA/screenshots/art-next/ingame-screens/executive.png",
+   "full": "QA/screenshots/art-next/ingame-screens/executive-full.png"
+  }
+ ],
+ "errors": []
+}

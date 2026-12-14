@@ -158,3 +158,42 @@ class Halo(unittest.TestCase):
         lined[31, :] = 110
         lined[32, :] = 235
         self.assertGreater(AF.halo(self._img(lined)), 0.0)
+
+
+class Oversharp(unittest.TestCase):
+    """Sharpening itself, not the fringe it leaves: fine edge energy against coarse edge energy."""
+
+    def _step(self):
+        a = np.zeros((120, 160, 3), dtype=np.uint8)
+        a[:, :80] = 40
+        a[:, 80:] = 210
+        a[30:70, 40:100] = 120
+        return Image.fromarray(a)
+
+    def _unsharp(self, im, k=1.8, sigma=2.0):
+        # The same transform art_next.py uses to make its `oversharp` decoy.
+        from PIL import ImageFilter
+        arr = np.asarray(im, dtype=np.float32)
+        blur = np.asarray(im.filter(ImageFilter.GaussianBlur(sigma)), dtype=np.float64).astype(np.float32)
+        return Image.fromarray(np.clip(arr + k * (arr - blur), 0, 255).astype(np.uint8))
+
+    def test_a_sharpened_edge_scores_above_the_same_edge_unsharpened(self):
+        clean = self._step()
+        self.assertGreater(AF.oversharp(self._unsharp(clean)), AF.oversharp(clean) * 1.2)
+
+    def test_sharpening_a_painted_frame_is_seen(self):
+        im = painted()
+        self.assertGreater(AF.oversharp(self._unsharp(im)), AF.oversharp(im) * 1.5)
+
+    def test_the_reading_is_deterministic_and_a_flat_frame_is_zero(self):
+        im = self._step()
+        self.assertEqual(AF.oversharp(im), AF.oversharp(im))
+        self.assertEqual(AF.oversharp(Image.new("RGB", (64, 64), (128, 128, 128))), 0.0)
+
+    def test_an_approved_painting_sits_below_a_sharpened_copy_of_itself(self):
+        # The end-to-end case: a real house painting, and the same painting through the decoy transform.
+        p = sorted((HERE.parent.parent / "assets" / "portraits").glob("*.webp"))
+        if not p:
+            self.skipTest("no approved paintings in this checkout")
+        im = Image.open(p[0]).convert("RGB")
+        self.assertGreater(AF.oversharp(self._unsharp(im)), AF.oversharp(im) * 1.5)
