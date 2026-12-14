@@ -81,12 +81,19 @@ test("ingest rebuilds a profile from case artifacts and refuses a different case
   assert.throws(() => ingest({ ...args, out: path.join(d, "bad.json") }), /no measured wall time/);
 });
 
-test("the workflow runs six shards and applies the calibrated profile on every branch", () => {
+test("the workflow's shard count is consistent everywhere and every branch gets the calibrated profile", () => {
+  // The count is measured (four and six were both run on a hosted runner), so the test guards consistency rather than a
+  // magic number: the matrix, the concurrency limit, both qa.js calls and the artifact rename must agree.
   const yml = fs.readFileSync(path.join(ROOT, ".github/workflows/distributed-simulation.yml"), "utf8");
-  assert.match(yml, /shard: \[1, 2, 3, 4, 5, 6\]/);
-  assert.match(yml, /max-parallel: 6/);
+  const matrix = /shard: \[([\d, ]+)\]/.exec(yml);
+  assert.ok(matrix, "the matrix lists its shards");
+  const shards = matrix[1].split(",").map(s => Number(s.trim()));
+  assert.deepEqual(shards, shards.map((_, i) => i + 1), "the matrix is 1..n");
+  const count = shards.length;
+  assert.ok(count >= 2 && count <= 8, `a measured shard count: ${count}`);
+  assert.match(yml, new RegExp("max-parallel: " + count));
   assert.doesNotMatch(yml, /GITHUB_HEAD_REF/, "no branch is excluded from the calibrated schedule");
-  assert.equal((yml.match(/--shards=6/g) || []).length, 2, "prepare and assembly use the same count");
+  assert.equal((yml.match(new RegExp("--shards=" + count, "g")) || []).length, 2, "prepare and assembly use the same count");
   assert.equal((yml.match(/--timings=tools\/ci\/simulation-times-1214\.json/g) || []).length, 2);
-  assert.match(yml, /for shard in 1 2 3 4 5 6; do/);
+  assert.match(yml, new RegExp("for shard in " + Array.from({ length: count }, (_, i) => i + 1).join(" ") + "; do"));
 });
