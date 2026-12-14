@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin-resilience/1",
- "at": "2026-12-13T15:21:15.531Z",
+ "at": "2026-12-14T04:04:13.830Z",
  "screen": "Executive",
  "candidate": "L2 behind ST.ex2",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "d2b168cd34495f20136c7c0ce43daed307419965",
+ "head": "1c311c5bb6ff95bd420b44bbcb99cb3dd1d24f37",
  "source": {
   "adapter": {
    "file": "src/exview.js",
@@ -23,7 +23,7 @@
   },
   "menu": {
    "file": "src/menu.js",
-   "gitBlob": "37d5848c784de549183ae4a60cbc6a3060b485a6"
+   "gitBlob": "bcc3a271746467a7f2c65d6b0f9722c324e36e3b"
   },
   "entry": {
    "file": "index.html",
@@ -354,7 +354,7 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 31,
+   "controls": 47,
    "boxless": 0,
    "missing": 0,
    "heading": "State of Nebraska",
@@ -489,7 +489,7 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 31,
+   "controls": 47,
    "boxless": 0,
    "missing": 0,
    "heading": "State of Nebraska",
@@ -633,51 +633,51 @@
    "laws": 1,
    "round": true,
    "at": -1,
-   "lenA": 1182871,
-   "lenB": 1182871,
+   "lenA": 1183731,
+   "lenB": 1183731,
    "around": null
   },
   "governorRound": {
    "shipped": true,
    "preview": true
   },
-  "saveBytes": 1104772
+  "saveBytes": 1105182
  },
  "shots": {
   "restored-after-failure": {
    "file": "QA/screenshots/art-executive-optin/restored-after-failure.png",
-   "sha256": "788ac1290c2e01a3ea0a00abad9b60a33abb91c2cf858755c84154014e10ba97",
-   "bytes": 390560
+   "sha256": "6ed45aba08e813bbbe1759da4b16330e466c24b3bd1b09daef2531717e5917a1",
+   "bytes": 390645
   },
   "matrix-pres-TX": {
    "file": "QA/screenshots/art-executive-optin/matrix-pres-TX.png",
-   "sha256": "6a0482acb5b2d16fae03dd62af969b50d71385b01b7bda04b0fceede8b7401c3",
-   "bytes": 399247
+   "sha256": "c3458892616b833f403bcdf04fd667877aed5b5fc0ded1dfc13389957e21b678",
+   "bytes": 399360
   },
   "matrix-gov-NE": {
    "file": "QA/screenshots/art-executive-optin/matrix-gov-NE.png",
-   "sha256": "61ddf5a4663eb7fae04fd0e857aa910d94a39403aecfc4adbd5704eeb09ed10d",
-   "bytes": 349484
+   "sha256": "8e1aa14e4341ca7e80119ea2668468ff426ad55adb994e31b70dd150de5edd54",
+   "bytes": 376357
   },
   "painted-pres-1440": {
    "file": "QA/screenshots/art-executive-optin/painted-pres-1440.png",
-   "sha256": "ef2f8483195fd1674a777d3dcec54306e3a14d62112b3d89ae03e1effeef720b",
-   "bytes": 193566
+   "sha256": "493d15cee565b93743eabe8ac791443e913dc541e6f499e72b97f596f8b09721",
+   "bytes": 193608
   },
   "painted-pres-1920": {
    "file": "QA/screenshots/art-executive-optin/painted-pres-1920.png",
-   "sha256": "6f67da3de235c123df7bd2d176f012ae91f74fc418ea6b974eff9b1f3f72d802",
-   "bytes": 217739
+   "sha256": "8e9ce5eac581ea2c74c10eda7e0160f5eee0e8dbd127854feb1ae4b8a9645690",
+   "bytes": 217834
   },
   "painted-gov-1440": {
    "file": "QA/screenshots/art-executive-optin/painted-gov-1440.png",
-   "sha256": "4bbb6bd01c7929fae8b974d63d111d800bc909e0f71a3238c1a406b34bc1220d",
-   "bytes": 182673
+   "sha256": "e3a2214c9c8ca1ca7c36b72609ebb02ec3ac0f322f276878fb7a631761addfca",
+   "bytes": 182709
   },
   "painted-gov-1920": {
    "file": "QA/screenshots/art-executive-optin/painted-gov-1920.png",
-   "sha256": "c3a5f0c655f79c40b765aa171fd8ee69d67a8d1020afd18716696bf653639964",
-   "bytes": 220993
+   "sha256": "86c0d9b50be1ac859e0f282ee581c11f85e24c0a845294fd54d3a1f201cff199",
+   "bytes": 221076
   }
  },
  "errors": [],

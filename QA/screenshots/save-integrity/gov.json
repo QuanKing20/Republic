@@ -1,7 +1,7 @@
 {
  "schema": "republic.save.gov-integrity/1",
- "at": "2026-12-14T03:33:53.225Z",
- "head": "79f09b53d5c683031853292b71932b9713394e15",
+ "at": "2026-12-14T04:03:41.310Z",
+ "head": "1c311c5bb6ff95bd420b44bbcb99cb3dd1d24f37",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
@@ -9,11 +9,11 @@
  "source": {
   "src/congress.js": {
    "file": "src/congress.js",
-   "gitBlob": "9a1d5d7a2d9daf6c3a1b2ad2ade6155c4b6d3eef"
+   "gitBlob": "109303d55db5f9c55743cd98b4492ac96e1b431c"
   },
   "src/sim.js": {
    "file": "src/sim.js",
-   "gitBlob": "6c20fc5bdafc7f87267864173afc530747544041"
+   "gitBlob": "db8477969eee74b98b8a75a15688785060f7c92a"
   },
   "src/campaign.js": {
    "file": "src/campaign.js",
