@@ -1,0 +1,33 @@
+{
+ "scenario": "lg-federal-overcount",
+ "title": "A federal statute was counted as a competing state law in the law ledger",
+ "class": "historical",
+ "revision": "e496023aa",
+ "node": "v26.14.0",
+ "platform": "win32",
+ "srcHash": "026eb1925bb81b227b84",
+ "signature": "SIG:lg-context-counts-federal(2 of 2)",
+ "stable": true,
+ "runs": 2,
+ "bootMs": 47.3,
+ "steps": 4,
+ "missing": [
+  "assets/portraits/index.js",
+  "assets/scenes/index.js"
+ ],
+ "requestedRevision": "8172feb76d607b652722d5b2d68c140b718bf4c9",
+ "replayedRevision": "e496023aa",
+ "minimised": {
+  "status": "reproduced",
+  "actions": [
+   "new-game",
+   "enact-federal-laws"
+  ],
+  "originalLength": 4,
+  "runs": 12,
+  "budgetLimited": false,
+  "minimality": "single-deletion under observed oracle",
+  "stableAfterMinimisation": true,
+  "ms": 963
+ }
+}

@@ -171,6 +171,49 @@
       "dirty": [
         "M .github/workflows/career-interface.yml"
       ]
+    },
+    {
+      "at": "2026-12-14T18:07:21.650Z",
+      "branch": "work/desktop-next-1214",
+      "head": "48b6ea344679b0b9ee3ba586069fdb77220cfed3",
+      "owner": "work-next-1214",
+      "remote": "48b6ea344679b0b9ee3ba586069fdb77220cfed3",
+      "note": "Integrate law accountability and development tools on frozen 242 with duration-weighted simulation and transfer protections",
+      "dirty": [
+        "M .github/workflows/alpha-endurance.yml",
+        " M .github/workflows/desktop-head-security.yml",
+        " M .github/workflows/distributed-simulation.yml",
+        " M .github/workflows/qa.yml",
+        " M DEVELOPMENT.md",
+        " M docs/research/law-ledger.md",
+        " M src/almanac.js",
+        " M src/help.js",
+        " M src/office.js",
+        " M tests/release-package.test.js",
+        " M tools/qa/lab/npc-law-audit.js",
+        "?? docs/dev-toolkit/",
+        "?? docs/development-toolkit-expansion.md",
+        "?? docs/research/dev-toolkit.md",
+        "?? tests/dev-toolkit-intel.test.js",
+        "?? tests/dev-toolkit-replay.test.js",
+        "?? tests/office-law-evidence.test.js",
+        "?? tests/office-law-twelve.test.js",
+        "?? tests/toolkit-foundation.test.js",
+        "?? tools/ci/simulation-times-242.json",
+        "?? tools/dev/bench-intel.js",
+        "?? tools/dev/brief.js",
+        "?? tools/dev/depmap.js",
+        "?? tools/dev/historical-repro.js",
+        "?? tools/dev/intel.js",
+        "?? tools/dev/replay-capture.js",
+        "?? tools/dev/replay-minimize.js",
+        "?? tools/dev/replay.js",
+        "?? tools/dev/replay/",
+        "?? tools/qa/lab/npc-law-score.js",
+        "?? tools/qa/lab/npc-law-why.js",
+        "?? tools/qa/qa-law-evidence.js",
+        "?? tools/qa/qa-law-twelve.js"
+      ]
     }
   ]
 }
