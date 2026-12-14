@@ -37,10 +37,13 @@ function cfV(n,l,jud){const C=members(confirmationCh(l)),r={y:0,n:0,opp:[],P:nul
 function vacate(l,a,how,why){const h=headOf(a);if(h){h.out={q:G.n.q,how};delete h.now;chron(h,`${how=="dismissed"?"Dismissed as":"Left as"} ${AGT[l][a.id]}${why?` (${why})`:""}`);if(how=="dismissed")remember(h,"slight",-9,"you dismissed them",0)}a.head=null;a.mor=Math.max(0,a.mor-8);IX=null;
  const c=chief(l);if(c.P)openNom(l,a);else npcAppoint(l,a)}
 function npcAppoint(l,a){const c=chief(l),cs3=[0,1,2].map(i=>xcand(l,a.id,i==2&&rnd()<.3?(c.p=="D"?"R":"D"):c.p)),n=cs3.sort((x,y)=>y.cmp*.6+y.int*.2-Math.abs(y.ideo-c.ideo)*.3-(x.cmp*.6+x.int*.2-Math.abs(x.ideo-c.ideo)*.3))[0],r=cfV(n,l);
- if(!r.ok){news(`${upN(l)} rejects ${nmOf2(n)} for ${AGT[l][a.id]}`,`The vote was ${r.y}–${r.n}. The ${chN(l).toLowerCase()} must name someone else; the department is run by an acting head.`);a.head=null;a.lq=G.n.q;return}
+ if(!r.ok){const blocker=r.opp.length?who(r.opp[0]):null;a.rej=(a.rej||0)+1;
+  // A post the chamber keeps refusing is a stalemate, and the player should see it as one rather than the
+  // same dry line every two quarters. The cadence is unchanged (and so is the seeded world).
+  news(`${a.rej>1?`${upN(l)} blocks another nominee for ${AGT[l][a.id]}`:`${upN(l)} rejects ${nmOf2(n)} for ${AGT[l][a.id]}`}`,`The vote was ${r.y}–${r.n}${blocker?`, with ${blocker.nm} (${blocker.p}) leading the opposition`:""}. ${a.rej>1?`This is the ${a.rej===2?"second":a.rej===3?"third":a.rej+"th"} nominee refused for the post. `:""}The ${chN(l).toLowerCase()} must name someone else; the department is run by an acting head.`);a.head=null;a.lq=G.n.q;return}
  seat(l,a,n);news(`${n.nm} confirmed as ${AGT[l][a.id]}`,`${n.nm} (${n.p}), ${n.job}, was confirmed ${r.y}–${r.n}.`)}
 const nmOf2=n=>n.nm;
-function seat(l,a,n){n.now=AGT[l][a.id];n.ag=a.id;n.lv=l;n.hi=Math.max(n.hi||0,1);pool()[n.id]=n;chron(n,`Confirmed as ${AGT[l][a.id]}`);a.head=n.id;a.mor=Math.min(100,a.mor+6);IX=null}
+function seat(l,a,n){delete a.rej;n.now=AGT[l][a.id];n.ag=a.id;n.lv=l;n.hi=Math.max(n.hi||0,1);pool()[n.id]=n;chron(n,`Confirmed as ${AGT[l][a.id]}`);a.head=n.id;a.mor=Math.min(100,a.mor+6);IX=null}
 function projOf(n){n.proj=n.cands.map(m=>{const r=cfV(m,n.l,!!n.jud);return{y:r.y,n:r.n,ok:r.ok}})}
 function openNom(l,a){const E=G.ex;if(E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote")))return;const c=chief(l),cs3=[0,1,2].map(i=>xcand(l,a.id,i==2?(c.p=="D"?"R":"D"):c.p));cs3[2].ideo=cl(cs3[2].ideo*.35,-1,1);
  const n={id:E.nid++,l,ag:a.id,cands:cs3,st:"pick",q:G.n.q};projOf(n);E.nom.push(n);cabItem(l)}
@@ -233,7 +236,7 @@ function exAddress(){const E=G.ex,q=G.n.q,l=exLv();if(!l||q%4!=0||q<1||(E.adrQ||
  post("exec",{key:"adr"+q,sub:"adr",l,t:`The annual address`,body:`It is time for your annual address to ${l=="F"?"Congress and the country":"the legislature and the state"}. You can make one issue the priority of the year. It will draw attention and pressure to it, and the press will check next year what you actually did about it.`,why:"Naming a priority costs a slot and draws public attention to the issue; members hear from their voters. A priority you neglect is held against you a year later. Choosing none keeps your options open.",opts:[...ks.map(k=>({id:"k:"+k,l:`Make ${CATS[k]} the priority of the year (1 slot)${(G.plat||[]).includes(k)?" · on your platform":""}`})),{id:"none",l:"Give a general report"}],dl:2,pri:3})}
 function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();exExpire();
  for(const l of["F","S"])for(const a of E.ag[l]){agStep(l,a);const h=headOf(a);
-  if(!h&&!E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote"))&&q-a.lq>=2){if(chief(l).P)openNom(l,a);else npcAppoint(l,a)}
+     if(!h&&!E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote"))&&q-(a.lq==null?-99:a.lq)>=2){if(chief(l).P)openNom(l,a);else npcAppoint(l,a)}
   else if(h&&a.mor<25&&rnd()<.3)exLeave(l,a,"has lost its sense of purpose")}
  E.nom=E.nom.filter(n=>n.st=="pick"||n.st=="vote"||q-n.q<8);exFx();
  if(q%4==0){E.aid.y=0;}

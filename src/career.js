@@ -73,7 +73,8 @@ function campAct(it,oid){const C=G.camp,me=G.me,done=t=>{it.st="done";it.res=t;i
   else if(oid=="town"){if(G.cap>=1){G.cap--;s.fav=cl(s.fav+3.5,-60,60);C.abs=Math.max(0,C.abs-1);done("A town hall softened the attack.")}else{s.fav=cl(s.fav-4,-60,60);done("Your schedule was full; the attack stood.")}}else{s.fav=cl(s.fav-4,-60,60);done("You ignored it; it stuck.")}}
  else if(it.sub=="eg"&&C){if(oid=="yes"){s.end=Math.min(3,s.end+.55);C.eg=(C.eg||[]).concat(it.g);G.grp[it.g].rel=cl(G.grp[it.g].rel+3,-100,100);done(`The ${GNAME(it.g)} endorsed you.`)}else done("You declined.")}
  else if(it.sub=="gaf"&&C){const opp=mainOpp(C);if(oid=="ad"&&opp){const a=Math.round(TIERS[0]*UNT(C.k,C.st)*(C.k=="pres"?totPop()*.12:1));if(G.cash>=a){G.cash-=a;buyAds(C,me,a,"nat");const r=hit(C,me,opp,.9*(1+.25*HQ().com));done(r.back?"The attack looked petty and cost you favorability.":"The ad landed.")}else done("You could not pay for an ad.")}else{s.fav=cl(s.fav+1,-60,60);done("You stayed above it; voters noticed.")}}
- else done("Noted.");render()}
+   else if(it.sub=="info")done("Noted. The exchange is part of the campaign story now; its effect shows in the next poll.");
+  else done("Noted.");render()}
 // ---- player activities (every one costs money, schedule slots, or both)
 const inC=()=>{const C=G.camp;if(!C||G.run=="none"){msg="Declare a campaign first.";render();return null}if(!inRace(C)){msg="You are no longer in the race.";render();return null}return C};
 const adAmt=(C,t,scope)=>Math.round(TIERS[t]*(C.k=="pres"?(scope&&scope!="nat"?UNT("pres",scope):totPop()*2.5*.3):UNT(C.k,C.st)));

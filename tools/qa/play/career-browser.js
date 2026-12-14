@@ -32,7 +32,9 @@ const report = { revision, refusedEndorsements: [], tag, cfg: CFG, setup: opt.wi
   page.setDefaultTimeout(4000);
   page.on("pageerror", e => report.errors.push(String(e.message).slice(0, 200)));
   page.on("console", m => { if (m.type() === "error") report.errors.push(m.text().slice(0, 200)); });
-  const shot = async n => { await page.screenshot({ path: path.join(OUT, n + ".png") }); };
+  // The screen cross-fades for 0.3 s after a navigation (`#main.fx`). A screenshot taken inside that fade
+  // captures a dimmed page and reads as a contrast defect that is not there, so settle first.
+  const shot = async n => { await page.waitForTimeout(360); await page.screenshot({ path: path.join(OUT, n + ".png") }); };
   const act = async (label, fn) => { try { const r = await fn(); if (r !== false) { report.actions.push(label); return true; } report.failures.push("unavailable: " + label); return false; } catch (e) { report.failures.push(`${label}: ${String(e.message).split("\n")[0].slice(0, 140)}`); await diagnose(label); return false; } };
   // a click that times out is a defect or a script limitation: keep what the page offered at that moment so the two can be told apart (first 6 per report)
   const diagnose = async label => { try { report.diag = report.diag || []; if (report.diag.length >= 6) return; report.diag.push(await page.evaluate(l => ({ label: l, q: G.n.q, off: G.off, tab: typeof tab !== "undefined" ? tab : null, cards: [...document.querySelectorAll(".bc")].slice(0, 6).map(c => ({ head: (c.textContent || "").trim().slice(0, 70), buttons: [...c.querySelectorAll("button")].map(b => (b.textContent || "").trim().slice(0, 28) + (b.disabled ? " [disabled]" : "") + (b.offsetParent ? "" : " [hidden]")) })), mine: G.bills.filter(b => b.sp && b.sp.id == 0).map(b => ({ id: b.id, t: b.t, ch: b.ch, st: b.st, lvl: b.lvl, sp: b.sp.nm, req: !!b.req })), pch: (() => { try { return pch() } catch (e) { return null } })(), open: [...document.querySelectorAll("details[open] > summary")].map(x => x.textContent.trim().slice(0, 40)) }), label)); } catch (e2) { } };

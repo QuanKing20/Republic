@@ -159,3 +159,13 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Performance investigation | No late-game slowdown (tick p50 37.3 → 17.7 ms across 200 quarters); `procTick` 31.5% and election quarters 80–90 ms p95 are the measured costs; save grows with the people pool (~5.9 MB text, ~1.45 MB packed) and is bounded by the endurance gate |
 | Gates | Full suite 1526/1526; six careers `accepted:true` (CA 4/4/4, OH 1/1/1); desktop 64/64; audit-m16 0 defects/0 overflow; package PASS 6/6, `sha256 7d4ee6f4bb2a…` |
 | Open | Owner visual review of the ZIP; merge authorization; no #231 gameplay change was integrated |
+
+## Player experience and gameplay immersion (2026-12-13, `freebuff/player-experience-232`)
+| Item | State |
+|---|---|
+| Empirical player-text audit | **Added** `tools/qa/experience-audit.js`: 8 careers, 336 quarters, decisions/news/asks/bill outcomes/election nights measured for repetition, missing context and unanswered items |
+| Feedback, context and repetition defects | **Fixed** ten confirmed defects (whip standing, named hearing objector, markup next step, lost-bill cost, milestone headline, letter variants, debate effect, rejected-nominee block and repeated refusal, empty Elections card, premature "not running" wording). `tests/experience.test.js` (9 tests) |
+| Measured result | Generic one-word resolutions 43 → 0; no decision lacks a "why"; no ask lacks a stake; no dead bill lacks a reason; 0 errors over 336 quarters |
+| Graphical playtests | Ohio office path 16 quarters (310 actions, 0 failures, 1 law, reached U.S. House) and citizen path 24 quarters (398 actions, 0 failures, lost 2028, county chair, seat 2030–2032); screenshots `qa/screenshots/intel/` |
+| Seed-stream discipline | A shorter confirmation retry broke four seed-sensitive tests and was reverted; presentation changed instead. No `rnd()` consumption added by any fix |
+| Open | Press-feed NPC headline repetition, interest-group paragraph, unanswered-decision pass, owner visual review |
