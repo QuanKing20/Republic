@@ -624,3 +624,60 @@ test("--serve builds the page, answers on loopback, and stops when killed", asyn
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+// ---- the owner's axis and the judgment section
+
+test("every frame carries the owner's three choice buttons, and the bar says where they are kept", () => {
+  const root = tmpRoot();
+  artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
+  const out = path.join(root, "gallery");
+  build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(html, /id="prefbar"/, "the page says the choices are kept in this browser");
+  assert.match(html, /Saved in this browser only/, "the promise is stated, not implied");
+  assert.match(html, /id="prefExport"/, "there is an export, so a choice does not die in a cache");
+  assert.match(html, /id="prefClear"/);
+  for (const v of ["keep", "unsure", "no"]) assert.match(html, new RegExp(`data-val="${v}"`), `a ${v} button exists`);
+  assert.match(html, /localStorage/, "the store is local, and the script says so");
+  assert.doesNotMatch(html, /fetch\(|XMLHttpRequest|navigator\.sendBeacon/, "the preference never leaves the machine");
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("the judgment section reports the abstention, the false approvals and the semantic limit", () => {
+  const root = tmpRoot();
+  artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
+  put(root, "QA/screenshots/art-judgment/judgment.json", JSON.stringify({
+    schema: "republic.art.judge/1",
+    revision: "dce22a0c2",
+    benchSeparation: { topiq_nr: { total: 21, of: 30, per: { blur: 5, cast: 2, contrast: 4, small: 3, jpeg: 4, desat: 3 } } },
+    semantic: { correct: 17, of: 67, nearCorrect: 64, nearOf: 67 },
+    ensemble: {
+      counts: { approve: 3, abstain: 44, reject: 6 }, falseApprovals: 0,
+      axesByFrame: { "hires-a": { technical: 62, house: 55, semantics: 30, merit: 51 } },
+      verdicts: { "hires-a": { decision: "abstain", fails: [], uncertain: ["semantics"] } },
+      byDamage: { blur: { approve: 0, abstain: 0, reject: 5, n: 5 } },
+    },
+  }));
+  const out = path.join(root, "gallery");
+  build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(html, /Judgment — four axes/);
+  assert.match(html, /abstention/);
+  assert.match(html, /false approval/i, "the failure mode is named on the page");
+  assert.match(html, /nearest wrong room/, "the easy semantic question is the one reported as passed");
+  assert.match(html, /prefpill abstain/, "the frame's verdict is drawn as a verdict, not a number");
+  assert.match(html, /21\/30/, "the separation total reaches the page");
+  assert.match(html, /dce22a0c2/, "the record's revision is printed");
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("the page pins the revision it was built from, so the evidence names the code", () => {
+  const root = tmpRoot();
+  artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
+  const out = path.join(root, "gallery");
+  const { summary } = build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(html, /data-revision="[0-9a-f]{7,40}"/, "the body carries the revision");
+  assert.match(summary.revision || "", /^[0-9a-f]{40}$/, "the summary carries the same revision");
+  fs.rmSync(root, { recursive: true, force: true });
+});

@@ -42,6 +42,10 @@ const REFINE = "QA/screenshots/art-refinement/refinement.json";
 // The second campaign: reference guidance without content copying, ControlNet, and the four weakest paintings at
 // high resolution, compared with two upscalers at the size the game draws them.
 const STUDY = "QA/screenshots/art-study/study.json";
+// The judgment lane: four axes, three instruments, and an ensemble that is allowed to say "a person should look".
+const JUDGE = "QA/screenshots/art-judgment/judgment.json";
+// The exact revision the page was built from, so the review can be tied to the code that made the pictures.
+const REVISION = (() => { try { return require("child_process").execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim(); } catch (e) { return null; } })();
 
 const arg = (n) => {
   const a = process.argv.find((x) => x.startsWith("--" + n + "="));
@@ -132,15 +136,36 @@ padding:9px 12px;font-size:13px;color:#c8d4e0}
 .legend .courts{border-left-color:#7fa9d8}.legend .laws{border-left-color:#d8b874}.legend .art{border-left-color:#7fb98a}
 footer{margin:36px 30px 0;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;overflow-wrap:anywhere}
 code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1px 4px;font-size:12.5px;overflow-wrap:anywhere;word-break:break-word}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:7px;background:var(--panel2);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.kpi b{font:600 24px/1.15 ui-serif,Georgia,serif;color:#f2ead9}
+.kpi small{font-size:12px;line-height:1.45;color:var(--dim)}
+.pref{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.pref button{font:600 11.5px/1 ui-sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:4px;
+border:1px solid #34414f;background:#131c26;color:#b9c6d3;cursor:pointer}
+.pref button:hover{border-color:#5f7b96;color:#e6eef7}
+.pref button.on{background:#1c3a26;border-color:#4d7d5b;color:#bfe6c8}
+.pref button[data-val="no"].on{background:#3a1d1a;border-color:#7d4d47;color:#f0c0b8}
+.pref button[data-val="unsure"].on{background:#3a321d;border-color:#7d6a47;color:#f0dcb8}
+#prefbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 30px 0;padding:10px 14px;border:1px solid var(--line);
+border-radius:7px;background:var(--panel2);font-size:13px;color:var(--dim)}
+#prefbar b{color:#f2ead9}
+#prefbar button{font:600 12px/1 ui-sans-serif;padding:7px 11px;border-radius:4px;border:1px solid #3a4a5b;background:#16202b;color:#cfe0f2;cursor:pointer}
+.prefpill{font:600 10.5px/1 ui-sans-serif;padding:4px 7px;border-radius:3px;border:1px solid var(--line);color:var(--dim)}
+.prefpill.approve{color:#a9d6b4;border-color:#2f4a37;background:#152318}
+.prefpill.abstain{color:#f0d39a;border-color:#5a482a;background:#2a2317}
+.prefpill.reject{color:#f0b0a8;border-color:#5a3230;background:#2a1715}
 `;
 
-function page({ title, nav, body, footer }) {
+function page({ title, nav, body, footer, revision }) {
+  // The script is the only client code on the page: three buttons per frame, a local store and an export. It runs no
+  // network call, so the review stays on this machine.
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><style>${CSS}</style></head>
-<body><header class="p"><h1>${esc(title)}</h1>
+<body data-revision="${esc(revision || "")}"><header class="p"><h1>${esc(title)}</h1>
 <div class="sub">Pending visual work in one place: the Courts directions, the Laws layouts and the artwork candidates. Every number is copied from a record. Nothing on this page chooses, approves or rejects.</div>
-</header>${nav}<main>${body}</main><footer>${footer}</footer></body></html>
+</header>${nav}<main>${body}</main><footer>${footer}</footer><script>${PREFS_JS}</script></body></html>
 `;
 }
 
@@ -155,6 +180,7 @@ function resolveImage(base, p) {
     path.resolve(path.dirname(path.resolve(base, ART)), p),
     path.resolve(path.dirname(path.resolve(base, REFINE)), p),
     path.resolve(path.dirname(path.resolve(base, STUDY)), p),
+    path.resolve(path.dirname(path.resolve(base, JUDGE)), p),
     path.resolve(p),
   ];
   for (const c of cands) if (fs.existsSync(c) && fs.statSync(c).isFile()) return c;
@@ -234,7 +260,8 @@ function loadSources(base) {
   const art = readJSON(path.join(base, ART));
   const refine = readJSON(path.join(base, REFINE));
   const study = readJSON(path.join(base, STUDY));
-  return { courts, laws, art, refine, study };
+  const judge = readJSON(path.join(base, JUDGE));
+  return { courts, laws, art, refine, study, judge };
 }
 
 // ------------------------------------------------------------------------------------------------------------ courts
@@ -585,6 +612,7 @@ function artCard(galleryAbs, base, it, isRejected, rankRow) {
       <tr><td class="n">${num(s.sharpnessVsHouse != null ? s.sharpnessVsHouse : s.sharpness, 2)}</td><td class="n">${num(s.luminance)}</td><td class="n">${num(s.spread)}</td>
       <td class="n">${pct(s.clipped)}</td><td class="n">${num(s.saturation)}</td><td class="n">${num(s.paletteAgainstHouse != null ? s.paletteAgainstHouse : s.paletteDistance)}</td>
       <td class="n">${esc(Array.isArray(s.thirds) ? num(Math.max(...s.thirds)) : num(s.thirds))}</td><td class="n">${num(s.castAgainstHouse != null ? s.castAgainstHouse : s.cast)}</td></tr></table>
+      ${prefButtons(it.id, "artwork")}
       <div class="note">Review: ${esc(r.model || "none")}${r.score != null ? " scored " + esc(r.score) + " / 5" : ""}${(r.issues || []).length ? " — " + esc(r.issues.join(", ")) : r.model ? " — no defect listed" : ""}</div>
       ${parts}
       ${it.seed != null ? `<div class="meas">seed ${esc(it.seed)}</div>` : ""}
@@ -621,6 +649,7 @@ function bandCard(galleryAbs, base, label, row, meta, tone) {
       : `<div class="empty" style="margin:0"><b>No band cut for ${esc(label)}.</b></div>`}</div>
     <div class="body">
       <div class="head"><h3>${esc(label)}</h3>${meta.badges || ""}</div>
+      ${prefButtons(meta.prefId || label, "band")}
       <table><tr><th class="n">band sharpness</th><th class="n">band spread</th><th class="n">band control</th><th class="n">full-size sharpness</th><th class="n">rubric mean</th></tr>
       <tr><td class="n">${num(row && row.at1x && row.at1x.sharpness, 6)}</td><td class="n">${num(row && row.at1x && row.at1x.spread)}</td>
       <td class="n">${num(row && row.at1x && row.at1x.control)}</td><td class="n">${num(meta.fullSharpness, 6)}</td><td class="n">${num(meta.rubric, 2)}</td></tr></table>
@@ -717,6 +746,7 @@ function studySection(galleryAbs, base, study) {
       const src = pageAsset(base, f.file);
       return `<section class="card"><div class="shot">${src ? `<a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(f.id)}"></a>` : ""}</div>
         <div class="body"><div class="head"><h3>${esc(f.tag)}</h3><span class="badge">control ${esc(num(f.control))}</span></div>
+        ${prefButtons(f.id, "guide")}
         <div class="meas">style ${esc(num(f.dinov3 && f.dinov3.styleToReferences))} · copy ${esc(num(f.dinov3 && f.dinov3.contentCopy))} · layout ${esc(num(f.layoutToReference, 3))}</div>
         <div class="note">${esc((f.config && f.config.why) || "")}</div></div></section>`;
     }).join("")}</div>`);
@@ -739,6 +769,7 @@ function studySection(galleryAbs, base, study) {
         const src = pageAsset(base, f.file);
         return `<section class="card"><div class="shot">${src ? `<a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(f.id)}"></a>` : ""}</div>
           <div class="body"><div class="head"><h3>${esc(f.tag)}</h3><span class="badge">control ${esc(num(f.control))}</span></div>
+          ${prefButtons(f.id, "controlnet")}
           <div class="note">${esc(f.why || "")}</div></div></section>`;
       }).join("")}</div>`);
   }
@@ -804,7 +835,148 @@ function studySection(galleryAbs, base, study) {
 
 const kpi = (b, s) => `<div class="kpi"><b>${esc(b)}</b><small>${esc(s)}</small></div>`;
 
+/**
+ * The owner's own axis. Three buttons and a local store: no network, no account, no score. A choice is written to
+ * localStorage by this page and exported as a JSON file by the bar at the top, so preference lives with the person who
+ * has to live with the picture, not with the model that painted it.
+ */
+const prefButtons = (id, kind) => `<div class="pref" data-id="${esc(id)}" data-kind="${esc(kind || "frame")}">
+  <button type="button" data-pref="${esc(id)}" data-val="keep">Keep</button>
+  <button type="button" data-pref="${esc(id)}" data-val="unsure">Not sure</button>
+  <button type="button" data-pref="${esc(id)}" data-val="no">No</button></div>`;
+
+const PREFS_JS = `
+(function(){
+  var KEY='republic.owner.prefs.v1';
+  function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(o){localStorage.setItem(KEY,JSON.stringify(o));paint();}
+  function paint(){
+    var o=store(), n=0;
+    document.querySelectorAll('.pref button').forEach(function(b){var on=o[b.dataset.pref]===b.dataset.val;b.classList.toggle('on',on);});
+    Object.keys(o).forEach(function(){n++;});
+    var c=document.getElementById('prefCount'); if(c) c.textContent=n;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.pref button');
+    if(b){var o=store(),id=b.dataset.pref,v=b.dataset.val;if(o[id]===v){delete o[id];}else{o[id]=v;}save(o);return;}
+    if(e.target.id==='prefExport'){
+      var o=store(),msg={schema:'republic.owner.prefs/1',at:new Date().toISOString(),revision:(document.body.dataset.revision||null),choices:o};
+      var blob=new Blob([JSON.stringify(msg,null,1)],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='owner-preference.json';a.click();
+      return;
+    }
+    if(e.target.id==='prefClear'){save({});return;}
+  });
+  paint();
+})();
+`;
+
 // ------------------------------------------------------------------------------------------------------------ build
+/**
+ * The judgment section: what each instrument can and cannot see, and what the ensemble does when it is unsure.
+ *
+ * Four axes are kept apart on purpose. Technical quality is what an image-quality model measures. The house axis is the
+ * deterministic craft control plus how alive the colour is. Semantics is whether the room is the room it should be.
+ * Merit is the aesthetic models. The owner is the fifth axis and is not a number on this page: it is the three buttons
+ * under every frame, kept in this browser and exported as a file.
+ */
+function judgmentSection(galleryAbs, base, judge) {
+  if (!judge) return `<div class="empty"><b>No judgment record yet.</b> Run <code>python tools/gpu/art_judge.py bench semantic score ensemble report</code>.</div>`;
+  const L = [];
+  const ens = judge.ensemble || {};
+  const counts = ens.counts || {};
+  const bench = judge.benchSeparation || {};
+  const out = judge.semantic || {};
+  const totalSep = Object.values(bench).reduce((a, b) => a + (b.total || 0), 0);
+  const totalOf = Object.values(bench).reduce((a, b) => a + (b.of || 0), 0);
+
+  L.push(`<div class="sub">Every instrument here is a measurement with a known blind spot, so each one is tested against
+  damage applied on purpose to an approved painting. A copy that scores <i>below</i> the painting it came from has been
+  <b>separated</b>. An instrument that separates three of five blurred copies is a weak instrument, and it is reported
+  that way.</div>`);
+
+  L.push(`<div class="kpis">
+    ${kpi(String(counts.approve || 0), "frames the ensemble would approve")}
+    ${kpi(String(counts.abstain || 0), "frames it asks a person to look at")}
+    ${kpi(String(counts.reject || 0), "frames it would reject")}
+    ${kpi(`${ens.falseApprovals == null ? "—" : ens.falseApprovals}`, "damaged copies approved (must be 0)")}
+    ${kpi(`${totalSep}/${totalOf}`, "damaged copies ranked below their own painting, all instruments")}
+    ${kpi(`${out.nearCorrect == null ? "—" : out.nearCorrect}/${out.nearOf == null ? "—" : out.nearOf}`,
+       "rooms matched against their nearest wrong room")}
+  </div>`);
+
+  const damages = ["blur", "cast", "contrast", "small", "jpeg", "desat"];
+  if (Object.keys(bench).length) {
+    L.push(`<h3 style="margin:22px 0 8px">What each instrument can see</h3>
+    <div class="sub">Five approved paintings, each damaged six ways. The number is how many of the five copies ranked
+    below the painting they were made from. <b>Three of five is a coin toss wearing a percentage.</b></div>
+    <table><tr><th>instrument</th>${damages.map((d) => `<th class="n">${esc(d)}</th>`).join("")}<th class="n">total</th></tr>
+    ${Object.entries(bench).map(([inst, v]) => `<tr><td><code>${esc(inst)}</code></td>
+      ${damages.map((d) => {
+        const n = (v.per || {})[d];
+        const of = Math.round((v.of || 30) / 6);
+        const tone = n == null ? "" : n >= 4 ? "ok" : n >= 3 ? "warn" : "bad";
+        return `<td class="n">${n == null ? "—" : `<span class="badge ${tone}">${esc(n)}/${esc(of)}</span>`}</td>`;
+      }).join("")}<td class="n">${esc(v.total)}/${esc(v.of)}</td></tr>`).join("")}</table>`);
+  }
+
+  if (ens.byDamage && Object.keys(ens.byDamage).length) {
+    L.push(`<h3 style="margin:22px 0 8px">The ensemble on damaged frames</h3>
+    <div class="sub">A damaged copy that is <b>approved</b> is a false approval. That count is the one number here that
+    must be zero. Abstaining is the ensemble saying a person should look, which is the right answer for a frame that is
+    only probably good.</div>
+    <table><tr><th>damage</th><th class="n">approve</th><th class="n">abstain</th><th class="n">reject</th><th class="n">n</th></tr>
+    ${Object.entries(ens.byDamage).map(([d, v]) => `<tr><td>${esc(d)}</td>
+      <td class="n"><span class="badge ${v.approve ? "bad" : "ok"}">${esc(v.approve)}</span></td>
+      <td class="n"><span class="badge ${v.n && v.abstain === v.n ? "ok" : "warn"}">${esc(v.abstain)}</span></td>
+      <td class="n">${esc(v.reject)}</td><td class="n">${esc(v.n)}</td></tr>`).join("")}</table>`);
+  }
+
+  const diag = judge.diagnose;
+  if (diag && diag.models) {
+    L.push(`<h3 style="margin:22px 0 8px">Why the vision reviewers failed, instrument by instrument</h3>
+    <div class="sub">One frame scored on an absolute scale, or two frames side by side. The control question is the easy
+    one: an approved painting against a blurred copy of itself. A reviewer that cannot answer the easy question is not
+    evidence about hard ones. <b>Chance is 50%.</b></div>
+    <table><tr><th>reviewer</th><th class="n">absolute</th><th class="n">pairwise</th><th class="n">single dimension</th><th class="n">agreement</th></tr>
+    ${Object.entries(diag.models).map(([m, v]) => `<tr><td>${esc(m)}</td>
+      <td class="n">${esc(v.absolute || "—")}</td><td class="n">${esc(v.pairwise || "—")}</td>
+      <td class="n">${esc(v.single || "—")}</td><td class="n">${esc(v.agreement || "—")}</td></tr>`).join("")}</table>`);
+  }
+
+  const dep = judge.depth || {};
+  if ((dep.rows || []).length) {
+    L.push(`<h3 style="margin:22px 0 8px">Depth ControlNet with a local preprocessor</h3>
+    <div class="sub">The installed Depth graph had no depth map to apply, so one was made here from a cached monocular
+    depth model and fed in as an image hint. The question is narrow: does the hint hold the approved layout without
+    dragging the approved painting's content into the new picture?</div>
+    <table><tr><th>frame</th><th class="n">control</th><th class="n">layout to source</th><th class="n">content copy</th><th class="n">style to approved</th><th class="n">hint</th></tr>
+    ${dep.rows.map((r) => `<tr><td><code>${esc(r.id || r.tag)}</code></td><td class="n">${esc(num(r.control))}</td>
+      <td class="n">${esc(num(r.layoutToSource, 3))}</td><td class="n">${esc(num(r.contentCopy))}</td>
+      <td class="n">${esc(num(r.styleToApproved))}</td><td class="n">${esc(r.note || r.hint || "—")}</td></tr>`).join("")}</table>`);
+  }
+
+  const fr = ens.axesByFrame || {};
+  const ids = Object.keys(fr);
+  if (ids.length) {
+    L.push(`<h3 style="margin:22px 0 8px">Every scored frame, by axis</h3>
+    <div class="sub">Percentile against the approved paintings, per axis. Fifty passes, twenty-five fails. The verdict
+    is the ensemble's, and it is not an approval of the art.</div>
+    <table><tr><th>frame</th><th class="n">technical</th><th class="n">house</th><th class="n">semantics</th><th class="n">merit</th><th>verdict</th></tr>
+    ${ids.map((id) => {
+      const a = fr[id], v = (ens.verdicts || {})[id] || {};
+      const cell = (x) => `<td class="n">${x == null ? "—" : `<span class="badge ${x >= 50 ? "ok" : x >= 25 ? "warn" : "bad"}">${esc(x)}</span>`}</td>`;
+      return `<tr><td><code>${esc(id)}</code></td>${cell(a.technical)}${cell(a.house)}${cell(a.semantics)}${cell(a.merit)}
+        <td><span class="prefpill ${esc(v.decision || "")}">${esc(v.decision || "—")}</span></td></tr>`;
+    }).join("")}</table>`);
+  }
+
+  L.push(`<div class="sub" style="margin-top:14px">Record: <code>${esc(JUDGE)}</code>${judge.revision ? ` at revision
+  <code>${esc(judge.revision)}</code>` : ""}. No score on this page is treated as a judgment of the art. The four axes are
+  arithmetic over measurements; the fifth is the person with the buttons.</div>`);
+  return L.join("\n");
+}
+
 function build({ base, out }) {
   const galleryAbs = path.resolve(out);
   fs.mkdirSync(galleryAbs, { recursive: true });
@@ -819,14 +991,18 @@ function build({ base, out }) {
     study: src.study ? (src.study.frames || []).length : 0,
   };
   const nav = `<nav class="top"><a href="#courts">Courts directions</a><a href="#laws">Laws layouts</a>
-    <a href="#artwork">Artwork candidates</a>    <a href="#refine">Refinement candidates</a><a href="#study">Guidance and size</a><a href="#how">How to read this</a></nav>`;
+    <a href="#artwork">Artwork candidates</a>    <a href="#refine">Refinement candidates</a><a href="#study">Guidance and size</a><a href="#judge">Judgment</a><a href="#how">How to read this</a></nav>`;
 
   const body = [
+    `<div id="prefbar"><b>Your choices</b><span>Keep, not sure or no under any frame. Saved in this browser only and never sent anywhere.</span>
+      <span><b id="prefCount">0</b> chosen</span><button id="prefExport" type="button">Export choices</button>
+      <button id="prefClear" type="button">Clear</button></div>`,
     `<h2 id="courts">Courts directions — pending review</h2><div class="sec">${courtsSection(galleryAbs, base, src.courts)}</div>`,
     `<h2 id="laws">Laws layouts — the thinnest workspace</h2><div class="sec">${lawsSection(galleryAbs, base, src.laws)}</div>`,
     `<h2 id="artwork">Artwork candidates — generated, not approved</h2><div class="sec">${artSection(galleryAbs, base, src.art)}</div>`,
     `<h2 id="refine">Refinement candidates — the three weakest paintings</h2><div class="sec">${refineSection(galleryAbs, base, src.refine)}</div>`,
     `<h2 id="study">Guidance and size — copying, ControlNet, and the band</h2><div class="sec">${studySection(galleryAbs, base, src.study)}</div>`,
+    `<h2 id="judge">Judgment — four axes, three instruments, one abstention</h2><div class="sec">${judgmentSection(galleryAbs, base, src.judge)}</div>`,
     `<h2 id="how">How to read this</h2><div class="sec">
       <div class="sub">Three kinds of work, three kinds of evidence. A gate that rejects is a statement about a threshold,
       not about taste; a candidate the machine kept is not an approved painting. The page copies numbers from
@@ -847,9 +1023,10 @@ function build({ base, out }) {
     title: "Owner review: Courts, Laws and new artwork",
     nav,
     body,
-    footer: `Built ${esc(new Date().toISOString())} by <code>tools/qa/art-director/artwork-lab-gallery.js</code>.
-      Courts ${counts.courts}, Laws ${counts.laws}, artwork ${counts.artwork} candidate(s).
-      Nothing here is merged, selected or approved.`,
+    revision: REVISION,
+    footer: `Built ${esc(new Date().toISOString())} from revision ${esc(REVISION || "unknown")} by
+      <code>tools/qa/art-director/artwork-lab-gallery.js</code>. Courts ${counts.courts}, Laws ${counts.laws}, artwork
+      ${counts.artwork} candidate(s), ${counts.study} study frame(s). Nothing here is merged, selected or approved.`,
   });
   fs.writeFileSync(path.join(galleryAbs, "index.html"), html);
   ASSETS = null;
@@ -861,6 +1038,7 @@ function build({ base, out }) {
   const summary = {
     schema: "republic.art.lab.gallery/1",
     at: new Date().toISOString(),
+    revision: REVISION,
     base: path.relative(ROOT, path.resolve(base)).split(path.sep).join("/") || ".",
     out: path.relative(ROOT, galleryAbs).split(path.sep).join("/"),
     pages: ["index.html"],
@@ -870,6 +1048,13 @@ function build({ base, out }) {
       artwork: { file: ART, found: !!src.art, candidates: counts.artwork, rejected: counts.artworkRejected },
       refine: { file: REFINE, found: !!src.refine, candidates: src.refine ? (src.refine.candidates || []).length : 0 },
       study: { file: STUDY, found: !!src.study, frames: counts.study },
+      judge: {
+        file: JUDGE,
+        found: !!src.judge,
+        revision: src.judge ? src.judge.revision || null : null,
+        frames: src.judge && src.judge.ensemble ? Object.keys(src.judge.ensemble.axesByFrame || {}).length : 0,
+        counts: src.judge && src.judge.ensemble ? src.judge.ensemble.counts || null : null,
+      },
     },
     study: src.study
       ? {

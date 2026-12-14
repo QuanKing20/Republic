@@ -1,0 +1,80 @@
+{
+ "schema": "republic.art.lab.gallery.http/1",
+ "at": "2026-12-14T07:26:23.810Z",
+ "revision": "dce22a0c2eb359ca1c284e46aaca91601e8b43b9",
+ "url": "http://127.0.0.1:8019/",
+ "widths": [
+  "1440x900",
+  "1180x900",
+  "1024x800"
+ ],
+ "builds": null,
+ "shots": {
+  "index-1440": {
+   "file": "QA/screenshots/gallery-http/art-judgment/index-1440.png",
+   "sha256": "65e233a0d9e5abbd322189127fc66657f3c67a9707089d4373952abe24beeeba",
+   "bytes": 17218383
+  },
+  "judgment-1440": {
+   "file": "QA/screenshots/gallery-http/art-judgment/judgment-1440.png",
+   "sha256": "bbf33ae7c6221eac2190c1751fc0a404507c4b03c63c8af5579d9da1a7616e78",
+   "bytes": 98226
+  },
+  "index-1180": {
+   "file": "QA/screenshots/gallery-http/art-judgment/index-1180.png",
+   "sha256": "7439f6260af53e408696ad7cc118202e20b390d0ed1c83f889e3beb320e1db09",
+   "bytes": 21200562
+  },
+  "index-1024": {
+   "file": "QA/screenshots/gallery-http/art-judgment/index-1024.png",
+   "sha256": "4a21ed46302197361fcf2fafc347f0695bc0bf99b052553e233f8a84579c365c",
+   "bytes": 16096540
+  }
+ },
+ "problems": [],
+ "w1440": {
+  "images": 72,
+  "broken": 0,
+  "failedRequests": 0,
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "wideElements": []
+ },
+ "preferences": {
+  "prefId": "scene-press-room",
+  "stored": "no",
+  "groups": 54,
+  "buttons": 162
+ },
+ "judgment": {
+  "tables": 5,
+  "verdicts": 53,
+  "overflow": false
+ },
+ "titles": [
+  "Courts directions — pending review",
+  "Laws layouts — the thinnest workspace",
+  "Artwork candidates — generated, not approved",
+  "Refinement candidates — the three weakest paintings",
+  "Guidance and size — copying, ControlNet, and the band",
+  "Judgment — four axes, three instruments, one abstention",
+  "How to read this"
+ ],
+ "w1180": {
+  "images": 72,
+  "broken": 0,
+  "failedRequests": 0,
+  "scrollWidth": 1180,
+  "innerWidth": 1180,
+  "wideElements": []
+ },
+ "w1024": {
+  "images": 72,
+  "broken": 0,
+  "failedRequests": 0,
+  "scrollWidth": 1024,
+  "innerWidth": 1024,
+  "wideElements": []
+ },
+ "ok": true
+}

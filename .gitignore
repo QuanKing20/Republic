@@ -23,3 +23,9 @@ QA/screenshots/artwork-lab/gallery/
 # record by `art_study.py bands` and `report`, so they are regenerated output and stay out of the repository.
 QA/screenshots/art-study/bands/*-2x.png
 QA/screenshots/art-study/bench/
+# The damaged-copy bench for the judgment lane is rebuilt in eighty seconds from five shipped paintings.
+QA/screenshots/art-judgment/bench/
+
+# Full-page gallery screenshots are evidence from one run of a page that is rebuilt on demand; the report and its
+# hashes are kept, the 20 MB pictures are not.
+QA/screenshots/gallery-http/*/index-*.png
