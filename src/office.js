@@ -275,7 +275,9 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
     else{remember(m,"slight",-1,"asked for a trade they could not honor",b.id);done("They could not offer anything on your bills; you declined.")}}
   else{remember(m,"slight",-1.5,`you declined their request (${it.t})`,0);if(it.ob)obSettle(it.ob,false);done("You declined. They will remember that you would not help, and it will show the next time you need them.")}}
  else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);
-  if(oid=="pledge"){mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`act on ${CATS[c.iss]} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} action on ${CATS[c.iss]}`);c.mood+=1;done(`You pledged action on ${CATS[c.iss]} within a year and a half.`)}
+  if(oid=="pledge"){const sv=it.lawId!=null?(G.snap||[]).find(x=>x.id==it.lawId):null;
+   if(sv){mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`amend the ${sv.t} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} to amend the ${sv.t}`);c.mood+=.5;done(`You promised to amend the ${sv.t} within a year and a half.`);if(typeof lgFollow=="function")return lgFollow(sv.id,"amend")}
+   else{mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`act on ${CATS[c.iss]} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} action on ${CATS[c.iss]}`);c.mood+=1;done(`You pledged action on ${CATS[c.iss]} within a year and a half.`)}}
   else if(oid=="help"){if(G.off<0){done("You hold no office, so there is no office to take the case.");msg="No office to act.";render();return}c.mood+=.5;pub("service",.4,`Your office helped ${c.nm} of ${c.town}`);done("Your office took the case.")}
   else{c.mood-=.3;done("No reply sent.")}}
  else if(it.k=="ecn"){ecnAns(it,oid,done)}
@@ -324,8 +326,20 @@ function genAsk(){const c=pch();if(!c||G.off>=1&&G.off<=2||G.inbox.filter(i=>i.k
   post("ask",{key:"tr"+b.id,mid:m.id,bill:b.id,ch:b.ch,sub:"trade",t:`${m.nm} asks you to back “${b.t}”`,body:`${m.nm} (${m.p}, ${FNAME(m.fac)}) is sponsoring “${b.t}” (${b.p.map(p=>D(p,h0(),b.lvl=="F")).join("; ")}) and is counting votes. Your own instinct: ${own>.3?"you like it":own>-.2?"you’re undecided":"you’d normally oppose it"}.`,why:`A promise to vote Yea is binding: keep it and ${m.nm} remembers; break it and word gets around. You can also ask for a trade on your own bills.`,dl:2,opts:[{id:"yes",l:"Promise your vote"},{id:"swap",l:"Agree if they back your bill"},{id:"no",l:"Decline"}]})}}
 function genOut(){if(G.me.cit&&!G.me.held)return;if(G.n.q%2||rnd()<.35||G.inbox.some(i=>i.k=="run"&&i.st=="open"))return;const h=h0();
  post("run",{key:"run",yr:calNext("seat")||NEXTY(),t:"Supporters urge you to run again",body:`${["Local party members and a few of your old constituents say","A group of former volunteers has started asking around whether","Two county chairs have quietly asked whether"][Math.floor(hn(G.n.q,13)*3)%3]} ${sn(G.home)} deserves better${["",", and whether you would carry their banner again",", and who else could win the seat"][Math.floor(hn(G.n.q,17)*3)%3]}. The next election for your seat is ${calNext("seat")||NEXTY()}. ${h.u>5.5?"Unemployment is high and voters are restless.":h.mood>0?"Voters feel good about the economy, which favors the party in power.":"The mood is sour."}`,why:"You can only return to office by winning an election. Declare early, raise money, and keep your name in the news.",dl:3,opts:[{id:"yes",l:"Announce a run for your old seat"},{id:"no",l:"Stay out of politics for now"}],pri:1})}
-function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open").length>=2)return;const h=h0();let best=null,bw=-1;for(const c of G.con){const w=rnd()*(.6+(G.sal[c.iss]||0)+(G.dl.some(d=>d.cid==c.id&&d.st=="open")?-.5:0));if(w>bw){bw=w;best=c}}
+// ---- a constituent answers the record, not only the weather
+// the player's own law on this resident's concern, with the six-quarter verdict the ledger recorded (pure read)
+function conLaw(c){if(typeof lgStory!="function")return null;const S=G.snap||[];let best=null;
+ for(const s of S){if(!s||s.id==null||!(s.iss||[]).includes(c.iss)||!(s.lg&&s.lg[6]))continue;const st=lgStory(s);if(!st||st.early)continue;if(!best||(s.q||0)>=(best.s.q||0))best={s,st}}
+ return best}
+const conDot=t=>{const x=String(t||"");return x?(/[.!?]$/.test(x)?x:x+"."):""};
+// what the resident says about the law: the measured result in their own words; a law judged failing offers an amendment
+function conLawQ(c,L){const s=L.s,st=L.st,k=st.v&&st.v.k;
+ if(k=="good")return`The ${s.t} was meant to help with ${CATS[c.iss]}. From where I sit, ${conDot((st.g||[])[0])||"it is making a difference."} I did not expect to say that.`;
+ if(k=="bad")return`The ${s.t} was supposed to fix ${CATS[c.iss]}. Instead ${conDot((st.b||[])[0])||"nothing I can see has changed."}`;
+ return`The ${s.t} passed, but I cannot tell yet whether it reached ${c.town}. People here are still asking when it will.`}
+function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open").length>=2)return;const h=h0();let best=null,bw=-1;for(const c of G.con){const w=rnd()*(.6+(G.sal[c.iss]||0)+(G.dl.some(d=>d.cid==c.id&&d.st=="open")?-.5:0))+(conLaw(c)?1.2:0);if(w>bw){bw=w;best=c}}
  const c=best;if(!c||rnd()>.5)return;
+ const CL=conLaw(c);
  // Three letters per concern, chosen by the constituent's own id and the quarter: the tenth letter about
  // welfare must not be the first one printed again.
  const L={hou:[`Rents in ${c.town} keep climbing faster than pay (statewide housing cost ratio ${f2(h.h)}).`,`My landlord raised the rent again, and the lease says it can happen every year.`,`There is nowhere in ${c.town} that a nurse or a teacher can afford to live.`],
@@ -333,8 +347,8 @@ function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open
   edu:[`The schools here are stretched thin, and good teachers keep leaving.`,`My daughter's class has ${28+Math.floor(hn(c.id,3)*10)} children and one teacher.`,`The district cut the arts and the bus routes in the same year.`],
   hlt:[`My clinic has a waiting list for basic care, and people are going without.`,`I have a treatable condition and the appointment is eight months out.`,`The nearest emergency room is 40 minutes away since the hospital cut its wing.`],
   inf:[`Unemployment is ${f1(h.u)}% and the roads and bridges are falling apart.`,`The bridge on my route has been down to one lane for two years.`,`There is a pothole on my street that has bent two of my wheels.`]},
-  T=L[c.iss][Math.floor(hn(c.id,G.n.q+c.iss.length)*3)%3],Q=["What are you going to do about it?","Will you do anything about it?","I voted for you. What is the plan?"][Math.floor(hn(c.id+7,G.n.q)*3)%3];
- post("con",{key:"c"+c.id,cid:c.id,t:`Letter from ${c.nm} of ${c.town}`,body:`${c.nm}, a ${c.job}, writes about ${CATS[c.iss]}: “${T} ${Q}”`,why:"Constituents remember whether you answered. A pledge is a promise you can be held to; a case you take on is a favor that costs you nothing but attention.",dl:3,opts:[{id:"pledge",l:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
+  T=CL?conLawQ(c,CL):L[c.iss][Math.floor(hn(c.id,G.n.q+c.iss.length)*3)%3],Q=["What are you going to do about it?","Will you do anything about it?","I voted for you. What is the plan?"][Math.floor(hn(CL?c.id:c.id+7,G.n.q)*3)%3],sv=CL&&(CL.st.v||{}).k=="bad"?CL.s:null;
+ post("con",{key:"c"+c.id,cid:c.id,lawId:sv?sv.id:null,t:`Letter from ${c.nm} of ${c.town}`,body:`${c.nm}, a ${c.job}, writes about ${CATS[c.iss]}: “${T} ${Q}”`,why:sv?`This resident is judging the measured result of your own law. A pledge to amend it opens the drafting desk with the law named, and the promise is due in six quarters; taking the case is a favor a resident remembers.`:"Constituents remember whether you answered. A pledge is a promise you can be held to; a case you take on is a favor that costs you nothing but attention.",dl:3,opts:[{id:"pledge",l:sv?`Pledge to amend the ${sv.t}`:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
 // What an interest group says when a bill reaches the calendar: the same position, told three ways, so the
 // tenth appearance is not the first paragraph again. The wording is a pure function of the bill, the group
 // and their current relationship (no random numbers, nothing saved).

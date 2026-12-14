@@ -1,3 +1,57 @@
+## Dec 14 CONSTITUENTS ANSWER THE RECORD (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** The law ledger measured what each enacted law did at 2, 6 and 12 quarters, and interest groups and
+voters reacted to it. Constituent letters did not: `genCon` read only the current economy, so a resident never
+mentioned the law the player had passed. A law judged to be failing produced no reaction from the people it was
+meant to help, and the only follow-up on the Laws screen was a button. The legislative and constituency systems
+were disconnected in the place where a player would most expect to feel the connection.
+
+**The change** (`src/office.js`, `src/help.js`, no save-shape change; `lawId` on an inbox item is optional):
+
+- `conLaw(c)` finds the player's enacted law on the resident's concern with a six-quarter ledger verdict;
+  `conLawQ(c,L)` writes the resident's words from that verdict: a working law is thanked ("The … was meant to
+  help … housing costs eased 0.6 points"), a failing law is named as a failure ("Instead housing costs climbed
+  0.4 points"), and an early, mixed or thin verdict produces "cannot tell yet" with no causal claim.
+- A failing law changes the pledge to *Pledge to amend the law*. Taking it records a six-quarter promise and opens
+  the drafting desk with `Amend the <law>:` written; the player still analyzes and files it like any other bill
+  (`lgFollow`). The Desk, the promise ledger and the drafting desk are the game's existing ones.
+- A resident whose concern has a judged law is more likely to be the next to write (a weight in the existing
+  weighted draw). The draw itself is unchanged.
+- **Seed preservation:** the new functions read `G.snap` and `lgStory` and choose words with `hn`; they draw no
+  random numbers. Existing seeds and saves play out exactly as before, and loading never re-words a letter.
+
+**Research:** `docs/research/constituency-response.md` (Grimmer/Westwood/Messing APSR 2012 on credit claiming;
+Journal of Politics 2022 on contextual benchmarks; POPVOX 2026 and ACUS 2024 on casework; Judge-Lord AJPS 2026;
+PNAS 2024 on the limits of economic voting).
+
+**Evidence, measured on real play** (`node tools/qa/lab/constituent-audit.js`, 9 careers: legislator, cautious and
+statesman strategies × seeds 3/8/12 × 40 quarters, no state edited):
+
+| | letters | distinct paragraphs | consecutive repeats | about a law | answered | errors |
+|---|---|---|---|---|---|---|
+| before (6 careers) | 22 | 22 | 0 | 0 | 19 | 0 |
+| after (9 careers) | 31 | 31 | 0 | **8 (26%)** | 28 | 0 |
+
+The eight law letters name a real enacted law ("The Housing Supply Act passed, but I cannot tell yet whether it
+reached Cedarford"), so the connection now appears in ordinary play, not only in a fixture.
+
+**Regression:** `tests/office-record-letters.test.js` (5 tests) fails 5/5 on `fd7bdd486` and passes here. It covers
+a working law, a failing law and its amendment option, the pledge opening the drafting desk, the no-verdict case,
+and the no-random-number guarantee.
+
+**Browser:** `node tools/qa/qa-record-letter.js` (controlled scenario, labelled) renders the letter and presses its
+own button: the desk shows "Pledge to amend the Tenant Relief Act", and the press lands on the Drafting desk with
+"Tenant Relief Act Amendments" and `Amend the Tenant Relief Act:` in the text area, inbox item `done`, 0 page
+errors. Captures in `qa-report/record-letter/`.
+
+**Gates on this tree:** `npm test` **1572/1572 pass, 0 fail, 0 skipped** (was 1566); `node tools/audit-m16.js`
+errors none, defects none, overflow none (a first run hit a transient Playwright font timeout); desktop acceptance
+`128/128` at 1920×1080 and 2560×1440; secret scan 775 tracked files, 0 findings; repository audit 0 high; installed
+dependency inventory writes `qa-report/dependencies/installed.json`.
+
+**Open:** the letter uses state aggregates; district-level figures would need per-district measures. Only laws the
+player sponsored have ledger snapshots, so an NPC law still produces no letter. No new mechanics were added.
+
 ## Dec 14 CHECKPOINT PUBLICATION RECOVERED (`freebuff/desktop-experience-233`)
 
 The lane had published all seven revisions and left a clean worktree, yet the checkpoint history ended at another
