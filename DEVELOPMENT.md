@@ -1,3 +1,15 @@
+## Dec 14 DESKTOP READINESS (`freebuff/desktop-readiness-1214`, from #250 `759eed2d`)
+
+Selective integration of #253 plus runtime measurement. No balance weight, save shape, artwork, spending or merge change.
+
+**Integrated from #253 (by file, not by tree).** The post-defeat campaign fix in `src/office.js` (one line), its
+regression test `tests/career-coverage.test.js`, the ladder strategies in `tools/qa/play/strategies.js`, the career
+instruments `tools/qa/career/{coverage,summarize}.js`, `docs/research/career-coverage-audit.md` and its raw data under
+`qa/career-audit-1214/`. Re-checked here: the regression fails on the unfixed `src/office.js` (1 fail of 4) and passes
+with it. #253 was based on `10baa5e5`, an earlier #250 commit, so its copy of `tests/ci-simulation-plan.test.js` would
+have reverted the measured shard-count test to a hard-coded six, and its `DEVELOPMENT.md`/`docs/dev-toolkit/phase3.md`
+would have restored pre-measurement text. Those files are kept from #250 as published.
+
 ## Dec 14 TOOLKIT INTEGRATION AND CI ACCELERATION (`freebuff/desktop-toolkit-integration-1214`, from #246 `137ccd6c`)
 
 Development-only; no `src/` change, save shape, package, dependency or merge. Details: `docs/dev-toolkit/phase3.md`;
