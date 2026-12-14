@@ -180,6 +180,17 @@ test("the Elections screen does not print an empty bordered card for a citizen",
   assert.match(g.run("ladderH()"), /Inside the/, "a sitting member still gets the card");
 });
 
+test("an expired decision's outcome is visible on the Office desk, not only stored", () => {
+  const g = newGame("OH", "D", 3);
+  g.run("render=function(){};G.off=0;G.me.cit=0;G.me.held=1");
+  g.run(`G.bills.push({id:77772,t:"Water Bond Act",st:"floor",ch:"SH",sp:{id:1,p:"R"},p:[],ver:{},rc:[],cmt:{}})`);
+  g.run(`post("vote",{key:"vt77772",bill:77772,t:"Close vote next quarter: Water Bond Act",body:"The count is close.",why:"Your vote may decide it.",dl:0,opts:[{id:"y",l:"Vote Yea"},{id:"n",l:"Vote Nay"}]})`);
+  g.run("G.n.q=G.inbox.find(i=>i.key=='vt77772').due;expireInbox()");
+  const h = g.run("officeRecentH()");
+  assert.match(h, /Water Bond Act/, "the closed decision is named: " + h);
+  assert.match(h, /roll call records it/, "its real outcome is shown, not just gone: " + h);
+});
+
 test("consecutive state laws are not all reported under the same headline grammar", () => {
   const g = fresh();
   const hs = J(g, `[1,2,3,4,5,6,7,8].map(n=>lawHeadline("Ohio","Roads Bond Act",n))`);

@@ -51,6 +51,11 @@ closed by events reads *“Harrow Mills …” closed: Aftermath: Ohio unemploym
 acted-then-expired case says the player acted and the rest of the deadline passed
 (`src/story.js`). Three regression tests cover the default, the closed file and the headline forms.
 
+**Where the player reads it.** The investigation found that a closed decision left the desk and
+its `res` text was never rendered again; only some outcomes reached the digest. The Office
+**Recently** panel now lists the latest closed decisions with their real outcome, so an expired
+story or request has a visible answer. A fourth regression test covers it (`officeRecentH`).
+
 ## 4. Remaining repetitive news grammar
 
 The largest repeat was 25 × `Ohio: <bill title>` from state law signings. It now rotates four
