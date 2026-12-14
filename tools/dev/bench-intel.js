@@ -21,11 +21,11 @@ const TASKS = [
 ];
 
 function declFile(name) {
-  const rx = new RegExp(`(?:^|[\\s;}])function\\s+${name.replace(/[$]/g, "\\$")}\\s*\\(`);
+  const declarations = /(?:^|[\s;}])function\s+([A-Za-z_$][\w$]*)\s*\(/g;
   const hits = [];
   for (const f of fs.readdirSync(path.join(ROOT, "src")).filter(x => x.endsWith(".js")).sort()) {
     const text = fs.readFileSync(path.join(ROOT, "src", f), "utf8");
-    if (rx.test(stripNoise(text))) hits.push("src/" + f);
+    if (Array.from(stripNoise(text).matchAll(declarations)).some(match => match[1] === name)) hits.push("src/" + f);
   }
   return { hits, ambiguous: hits.length !== 1 };
 }
