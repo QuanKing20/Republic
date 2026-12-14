@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-14T19:39:31.039Z | freebuff/desktop-toolkit-integration-1214 | 2e42f6d5780425eabe834ceb5931f015d22e13e7 | desktop-toolkit-integration | Toolkit integrated onto &#35;246&#59; hosted evidence test fixed with a committed provenance record&#44; strict git re-read and a 24-request commit-API check&#59; sick simulation schedule replaced by the measured per-case profile and six shards &#40;model 987 s -&#62; 670 s&#41;&#59; mutation 6/6 killed after three missing assertions&#59; memory profile&#59; full suite 1655 pass / 0 fail / 1 skipped&#59; secret scan 852 files 0 findings. | clean |
 | 2026-12-14T18:11:31.933Z | work/desktop-next-1214 | 0a455d9e9ed7f2558c5cc54a993e522701f2445a | work-next-1214 | Match declarations by literal identifier without dynamic regular expressions | 1 file&#40;s&#41; |
 | 2026-12-14T18:07:21.650Z | work/desktop-next-1214 | 48b6ea344679b0b9ee3ba586069fdb77220cfed3 | work-next-1214 | Integrate law accountability and development tools on frozen 242 with duration-weighted simulation and transfer protections | 33 file&#40;s&#41; |
 | 2026-12-14T16:53:47.367Z | work/desktop-ci-242 | 5ef44e5e282ee1b79be95dcb66f2719166728714 | work-ci-242 | Use multiline workflow mappings for exact-head career checks on Linux and Windows&#44; static checks clean | 1 file&#40;s&#41; |
