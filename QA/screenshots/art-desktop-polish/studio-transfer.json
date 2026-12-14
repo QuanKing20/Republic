@@ -119,7 +119,8 @@
  ],
  "addedInputs": [
   "QA/screenshots/art-judgment/judgment.json: the approved-painting record the fault detectors read. The code-only patch never carried it, so the detectors' own tests skipped or failed without it.",
-  "QA/screenshots/art-desktop-polish/bounds.json: faultBounds copied from the studio record next.json at 76c56944d, so the detectors keep the house envelope."
+  "QA/screenshots/art-desktop-polish/bounds.json: faultBounds copied from the studio record next.json at 76c56944d, so the detectors keep the house envelope.",
+  "tools/gpu/test_art_faults.py: the fault detector's own unit tests. The workflow's last step runs `python -m unittest discover -s tools/gpu`, which reported NO TESTS RAN and failed the job without them; with the file it runs 18 tests."
  ],
  "corrections": [
   "artRegion measures the box the picture is drawn in, not the card around it, and screenshots that box: a card also holds a portrait and its text, so a card reading describes the interface, not the paint.",
