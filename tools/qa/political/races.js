@@ -6,17 +6,19 @@ const fs = require("node:fs"), path = require("node:path");
 const { Bot } = require("../play/bot"), { STRATEGIES } = require("../play/strategies");
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith("--" + k + "=")); return a ? a.slice(k.length + 3) : d; };
 const Q = +arg("quarters", 80), NS = +arg("seeds", 4), S0 = +arg("seed0", 900), OUT = arg("out", "qa-report/political");
-const ELX = +arg("elx", 0);
+const ELX = +arg("elx", 0), NPR = +arg("npr", 0);
 const STATES = arg("states", "OH,TX,CA").split(","), STR = arg("strategies", "climber,networker,statesman,legislator,strategist").split(",");
 const races = [];
 for (const strat of STR) for (const st of STATES) for (let i = 0; i < NS; i++) {
   const sd = S0 + i, S = STRATEGIES[strat], b = new Bot({ st, pt: sd % 2 ? "D" : "R", sd, start: S.start, se: S.se || "comp", age: S.age }, { label: "races", controlled: false });
   if (b.dead) continue;
   if (ELX) b.call("elx", `ELX=${ELX}`);
+  if (NPR) b.call("npr", `NPR=${NPR}`);
+  b.call("hook", `(()=>{const o=termsOf;termsOf=function(C,x){const r=o(C,x);if(r.D&&r.R&&(r.D.P||r.R.P)){globalThis.__LT=globalThis.__LT||{};globalThis.__LT[C.k]=r.x.P.map(p=>[p[0],+p[1].toFixed(2)])}return r}})()`);
   const seen = new Set();
   for (let q = 0; q < Q && !b.dead && !b.crashed; q++) {
     try { S.quarter(b, q); } catch (e) {}
-    const r = b.call("race", `(()=>{const e=G.en;if(!e||!e.pl||!e.mine)return null;return JSON.stringify({yr:e.yr,k:e.k,w:e.w,me:G.me.nm,share:e.myShare,poll:e.myPoll,appr:appr(),acc:(G.me.acc||[]).length,nid:Math.round(G.me.nid!=null?G.me.nid:fame()),yrs:G.yrs,rb:(G.rep||{}).b||0,rk:(G.rep||{}).k||0,off:G.off})})()`);
+    const r = b.call("race", `(()=>{const e=G.en;if(!e||!e.pl||!e.mine)return null;return JSON.stringify({yr:e.yr,k:e.k,w:e.w,me:G.me.nm,share:e.myShare,poll:e.myPoll,appr:appr(),acc:(G.me.acc||[]).length,nid:Math.round(G.me.nid!=null?G.me.nid:fame()),yrs:G.yrs,rb:(G.rep||{}).b||0,rk:(G.rep||{}).k||0,off:G.off,lt:(globalThis.__LT||{})[e.k]||null})})()`);
     if (r) { const x = JSON.parse(r), key = x.yr + x.k; if (!seen.has(key)) { seen.add(key); races.push({ strat, st, sd, q, ...x, won: x.w === x.me ? 1 : 0 }); } }
     b.tick();
   }

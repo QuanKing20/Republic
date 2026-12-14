@@ -456,6 +456,13 @@ function recordPts(){const acc=G.me.acc||[];let L=0;for(const a of acc)if(a&&a.q
 // peers in that office typically have (APM), so the average player is unchanged and only better or worse performance moves the result.
 const APM={ush:38,uss:26,gov:25,pres:23,seat:43,ss:38},APS=[[0,0],[1,{seat:.13,ss:.14,ush:.16,gov:.2,uss:.2,pres:.25}],[2,{seat:.2,ss:.22,ush:.25,gov:.33,uss:.33,pres:.4}]];
 function perfEx(k){const m=typeof ELX!="undefined"?ELX:0;if(!m)return 0;const sl=APS[m][1][k];if(sl==null)return 0;return (sl-1/9)*cl(appr()-(APM[k]||38),-30,30)}
+// ---- Records of non-player candidates (experiment switch NPR, not saved: 0 off, 1 on, 2 label-shuffled negative control).
+// The same facts the world already keeps about everyone: laws they carried (almanac, faded like the player's), a scandal that is in the news,
+// and promises kept or broken to colleagues. Nothing here draws random numbers or creates people.
+let _NRC=null;
+function npcLaws(){const A=G.al&&G.al.ev;if(!A)return{};if(_NRC&&_NRC.g===G&&_NRC.n===A.length&&_NRC.q===G.n.q)return _NRC.m;const m={};for(const e of A){if(e.k!="law"||e.q==null||!e.ids)continue;const w=Math.pow(.5,Math.max(0,G.n.q-e.q)/12);for(const i of e.ids)m[i]=(m[i]||0)+w}_NRC={g:G,n:A.length,q:G.n.q,m};return m}
+function npcRec(h,inc){if(!h||h.P)return 0;const L=npcLaws()[h.id]||0;let v=cl(.45*L,0,1.5)+Math.min(.45,.15*(h.kept||0))-Math.min(1.5,.5*(h.wb||0));if(h.sc&&!inc)v-=2.5;return +v.toFixed(2)}
+function npcRecTerm(C,D,R){const m=typeof NPR!="undefined"?NPR:0;if(!m||!D||!R)return null;const f=h=>{const r=npcRec(h,C.seat===h);return m==2&&hn(h.id,77)<.5?-r:r};const d=(TWS[C.k]||.45)*(f(D)-f(R));return d?["Candidates’ records",+d.toFixed(2)]:null}
 function pollEx(k){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0),lf=typeof ELX!="undefined"&&ELX?[0,1.5,2.5][ELX]:1;return[["Public record",s1*((appr()-50)/9+perfEx(k))],["Legislative record",s1*+(recordPts()*lf).toFixed(2)],["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
 // ---- NPC careers: ambitious legislators move up when a higher seat flips to their party
 // ---- calendar and attention
