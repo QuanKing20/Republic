@@ -72,8 +72,27 @@ measured on `1696fce3` and per-case costs had moved.
 - A profile that does not cover the current case inventory is ignored with a printed notice instead of aborting the
   gate. It only decides which runner gets which case; acceptance still reads every case result.
 
-Predicted effect on the pull-request critical path: 20 min → about 13 min (11 min of shards + 2.6 min assembly).
-Not yet verified on a hosted runner; the next run of this branch is the check.
+### Measured on hosted runners
+
+Both schedules ran on this branch, with the same refreshed profile, the same 109 cases and the same acceptance:
+
+| Run | Shard jobs (start → finish) | Worst shard | Assembly | Simulation critical path |
+|---|---|---|---|---|
+| #246, four shards, stale profile | 12:29 / 14:14 / 14:16 / 17:25 | 1,025 s | 156 s | **1,181 s** |
+| six shards, refreshed profile (49377078792) | 8:16 / 9:47 / 10:45 / 14:02 / 14:50 / 15:35 | 935 s | 131 s | **1,066 s** |
+| four shards, refreshed profile (49381053509) | 13:22 / 13:41 / 14:46 / 17:53 | 1,072 s | 136 s | **1,208 s** |
+
+Six shards is 10% shorter end to end than the original four-shard run and 12% shorter than four shards with the same
+profile. The model predicted 987 s for four (measured 1,072 s, 8.6% off) and 670 s for six (measured 935 s, 40% off): at
+six jobs the per-case cost rises, so the model is optimistic exactly when more runners work at once.
+
+The plan was balanced where it could be, but the runners were not: the six-shard plan gave each shard about 1,920 s of
+recorded work, and the measured work per shard ranged 1,428–2,687 s. Per-case cost varies by up to 1.9× between hosted
+runners, so shard count buys less than a fixed-cost model says. Six shards uses about 17% more runner minutes
+(6 × ~700 s against 4 × ~900 s) for the 10–12% wall gain; on a public repository those minutes are not billed.
+
+Six shards is kept because it measured the shortest critical path. Eight would predict 514 s but not be measured here; do
+not claim it.
 
 ## 5. Resource contention, measured
 
@@ -124,8 +143,10 @@ archive bytes do not change, and that no archive entry begins with `Republic/too
 
 ## 9. Limits
 
-- The six-shard change is modelled, not yet observed: its prediction comes from recorded durations and a worker model.
-- The plan model assumes uniform per-case cost inside a run; a runner that slows under load will deviate.
+- The six-shard change is measured once (1,066 s against 1,181 s at four on #246); the plan model over-predicts at six
+  because per-case cost rises with runner load, so its numbers are a lower bound on wall time.
+- The plan model assumes uniform per-case cost; the two hosted runs show per-case cost varying up to 1.9×, so it is an
+  estimate for choosing a count, not a promise of wall time.
 - The API check in CI is 24 requests per run against the `GITHUB_TOKEN` rate limit (1,000 per hour per repository); a
   failed request is reported and does not fail the step, while a mismatch does.
 - Mutation and memory results are from this laptop, not a hosted runner.

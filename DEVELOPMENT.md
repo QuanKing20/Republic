@@ -17,9 +17,12 @@ repository, clones it with `--depth 1` and proves both paths.
 **CI measured from existing evidence.** On #246 the pull-request critical path was the full-simulation gate: shard jobs
 12:29 / 14:14 / 14:16 / 17:25 plus 2:36 assembly. The case artifacts of that run give the real per-case durations
 (109 cases, 11,524 s) and show the old profile was 27% imbalanced. A refreshed profile plus `tools/ci/plan-simulation.js`
-predict 987 s for four shards (measured 1,025 s, 3.8% off) and 670 s for six; the workflow now runs six shards and gives
-the calibrated profile to every branch instead of only one. Predicted critical path 20 min -> about 13 min, not yet
-observed on a hosted runner.
+predict 987 s for four shards and 670 s for six. Both schedules then ran here: six shards finished 1,066 s end to end
+(worst shard 935 s + 131 s assembly), four shards with the same profile 1,208 s, and the original four-shard run on the
+stale profile 1,181 s. Six shards is kept: 10-12% shorter, about 17% more runner minutes, measured once. The model is
+optimistic at six (935 s measured against 670 s predicted) because per-case cost rises with runner load, and the plan
+was balanced while the runners were not: planned work per shard was equal (~1,920 s) and measured work ranged
+1,428-2,687 s.
 
 **Contention, measured.** 24 jobs of 300 MB: fixed width 8 held about 2,726 MB at peak (2,236 ms); the scheduler at
 budget 4 held 1,363 MB (3,299 ms). The cap halves memory and costs 1.48x wall time.
