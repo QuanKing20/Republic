@@ -128,6 +128,38 @@
         " M tests/office-record-letters.test.js",
         " M tests/record-term.test.js"
       ]
+    },
+    {
+      "at": "2026-12-14T16:52:09.331Z",
+      "branch": "work/desktop-qa-242",
+      "head": "794b5207b8e876907314189b5442ddf770907d24",
+      "owner": "work-qa-242",
+      "remote": "794b5207b8e876907314189b5442ddf770907d24",
+      "note": "Refresh Executive acceptance from 794b5207 and verify all 37 pinned evidence and save checks",
+      "dirty": [
+        "M QA/screenshots/art-executive-optin/evidence.json",
+        " M QA/screenshots/art-executive-optin/gov@1440.png",
+        " M QA/screenshots/art-executive-optin/gov@1920-signature.png",
+        " M QA/screenshots/art-executive-optin/gov@1920.png",
+        " M QA/screenshots/art-executive-optin/matrix-gov-NE.png",
+        " M QA/screenshots/art-executive-optin/matrix-pres-TX.png",
+        " M QA/screenshots/art-executive-optin/obs@1440.png",
+        " M QA/screenshots/art-executive-optin/obs@1920.png",
+        " M QA/screenshots/art-executive-optin/painted-gov-1440.png",
+        " M QA/screenshots/art-executive-optin/painted-gov-1920.png",
+        " M QA/screenshots/art-executive-optin/painted-pres-1440.png",
+        " M QA/screenshots/art-executive-optin/painted-pres-1920.png",
+        " M QA/screenshots/art-executive-optin/pres@1440.png",
+        " M QA/screenshots/art-executive-optin/pres@1920.png",
+        " M QA/screenshots/art-executive-optin/production-gov@1440.png",
+        " M QA/screenshots/art-executive-optin/production-gov@1920.png",
+        " M QA/screenshots/art-executive-optin/production-obs@1440.png",
+        " M QA/screenshots/art-executive-optin/production-obs@1920.png",
+        " M QA/screenshots/art-executive-optin/production-pres@1440.png",
+        " M QA/screenshots/art-executive-optin/production-pres@1920.png",
+        " M QA/screenshots/art-executive-optin/resilience.json",
+        " M QA/screenshots/art-executive-optin/restored-after-failure.png"
+      ]
     }
   ]
 }
