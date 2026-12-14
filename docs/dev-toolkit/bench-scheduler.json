@@ -1,24 +1,24 @@
 {
- "generatedAt": "2026-12-14T18:18:12.872Z",
+ "generatedAt": "2026-12-14T19:17:34.257Z",
  "node": "v26.14.0",
  "platform": "win32",
  "cores": 16,
  "machine": {
   "totalMB": 15805,
-  "freeMBAtStart": 1103,
-  "freeMBAfterFixed8": 1301,
-  "freeMBAfterScheduler4": 1279
+  "freeMBAtStart": 4574,
+  "freeMBAfterFixed8": 4502,
+  "freeMBAfterScheduler4": 4478
  },
- "schedulerHeapKB": 1114,
+ "schedulerHeapKB": 890,
  "concurrency": {
   "jobs": 24,
   "workMs": 220,
   "fixedWidth8": {
-   "ms": 1969,
+   "ms": 883,
    "peak": 8
   },
   "budget4": {
-   "ms": 3784,
+   "ms": 1680,
    "ran": 24,
    "peak": null,
    "skipped": 0,
@@ -26,12 +26,28 @@
    "interrupted": 0
   },
   "droppingBudget": {
-   "ms": 3820,
+   "ms": 1695,
    "ran": 24,
    "peak": null,
    "skipped": 0,
    "duplicates": 0,
    "interrupted": 0
+  }
+ },
+ "contention": {
+  "jobs": 24,
+  "perJobMB": 300,
+  "fixedWidth8": {
+   "ms": 2236,
+   "peak": 8,
+   "peakMemMB": 2726,
+   "jobs": 24
+  },
+  "budget4": {
+   "ms": 3299,
+   "peak": 4,
+   "peakMemMB": 1363,
+   "jobs": 24
   }
  },
  "duplicates": {

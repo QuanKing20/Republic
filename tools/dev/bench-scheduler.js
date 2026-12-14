@@ -36,6 +36,31 @@ async function fixedWidth(jobs, width) {
   });
 }
 
+// Contention stage: every job allocates 300 MB and reports its own peak RSS, so the memory held at the same time can be
+// compared between a fixed width and the scheduler's budget. Fixed width wins on wall time by design; the question here
+// is how much memory it holds at once.
+const MEM_MB = 300;
+const memJob = id => ({ id, class: "test", cmd: process.execPath, args: ["-e",
+  `const b=Buffer.alloc(${MEM_MB}*1048576,1);const t=Date.now()+400;while(Date.now()<t){};b[0]=2;console.log(JSON.stringify({rss:process.memoryUsage().rss}))`] });
+
+function memRunner(result) {
+  return job => new Promise(resolve => {
+    result.active++; result.peak = Math.max(result.peak, result.active);
+    const c = cp.spawn(job.cmd, job.args, { stdio: ["ignore", "pipe", "ignore"], windowsHide: true });
+    let out = "";
+    c.stdout.on("data", d => out += d);
+    c.on("close", code => { result.active--; try { result.rss.push(JSON.parse(out.trim().split("\n").pop()).rss); } catch (_) {} resolve({ ok: code === 0 }); });
+  });
+}
+async function memStage(n, width, useScheduler, journal) {
+  const rec = { active: 0, peak: 0, rss: [] }, run = memRunner(rec), jobs = Array.from({ length: n }, (_, i) => memJob("m" + i));
+  const t0 = Date.now();
+  if (useScheduler) { const s = new Scheduler({ journal, gov: () => ({ workers: width, pause: false }), runner: run }); for (const j of jobs) s.add(j); await s.run(); }
+  else await new Promise(resolve => { let next = 0, done = 0; const launch = () => { while (rec.active < width && next < jobs.length) { done++; run(jobs[next++]).then(() => { if (--done === 0) resolve(); else launch(); }); } if (!jobs.length) resolve(); }; launch(); });
+  const avg = rec.rss.length ? rec.rss.reduce((a, b) => a + b, 0) / rec.rss.length : 0;
+  return { ms: Date.now() - t0, peak: rec.peak, peakMemMB: +(avg * rec.peak / 1048576).toFixed(0), jobs: rec.rss.length };
+}
+
 async function scheduled(jobs, govFactory, journal) {
   const s = new Scheduler({ journal, gov: govFactory, cwd: ROOT });
   for (const j of jobs) s.add(j);
@@ -58,6 +83,8 @@ async function scheduled(jobs, govFactory, journal) {
   const b = await scheduled(Array.from({ length: N }, (_, i) => busyJob("b" + i)), () => ({ workers: ++calls < 3 ? 4 : 2, pause: false }), j2);
 
   // duplicates: eight keys repeated three times, 24 submissions, 8 executions expected
+  const contention = { jobs: N, perJobMB: MEM_MB, fixedWidth8: await memStage(N, 8, false), budget4: await memStage(N, 4, true, path.join(dir, "mem.json")) };
+
   const j3 = path.join(dir, "c.json"), dupJobs = [];
   for (let i = 0; i < N; i++) dupJobs.push(busyJob("k" + (i % 8)));
   const dup = await scheduled(dupJobs, () => ({ workers: 4, pause: false }), j3);
@@ -76,13 +103,13 @@ async function scheduled(jobs, govFactory, journal) {
     generatedAt: new Date().toISOString(), node: process.version, platform: process.platform, cores: os.cpus().length,
     machine: { totalMB: Math.round(os.totalmem() / 1048576), freeMBAtStart: free0, freeMBAfterFixed8: free1, freeMBAfterScheduler4: free2 },
     schedulerHeapKB: Math.round((process.memoryUsage().heapUsed - h0) / 1024),
-    concurrency: { jobs: N, workMs, fixedWidth8: { ms: plain.ms, peak: plain.peak }, budget4: a, droppingBudget: b },
+    concurrency: { jobs: N, workMs, fixedWidth8: { ms: plain.ms, peak: plain.peak }, budget4: a, droppingBudget: b }, contention,
     duplicates: { submitted: N, unique: 8, firstRunExecuted: dup.ran, duplicatesJoined: dup.duplicates, secondRunExecuted: again.results.length, secondRunSkipped: again.skipped },
     recovery: { interruptedSeen: recStatus, reexecuted: recRes.results.length, journalStatus: JSON.parse(fs.readFileSync(j4, "utf8")).entries.rec.status },
     limits: [
       "Work is a fixed 220 ms spawn per job; it measures scheduling and process churn, not a real test suite.",
       "Peak concurrency for the scheduler is read from its own state; fixed width is counted by the parent loop.",
-      "RSS of children is not sampled on Windows (no /proc); no claim is made about peak RAM there.",
+      "Each job reports its own RSS; concurrent footprint is that average times the peak job count, an estimate that omits shared pages and the parent process.",
       "Wall times include Node startup (~40 ms per job) and are noisy on a shared machine.",
     ],
   };
@@ -96,6 +123,7 @@ async function scheduled(jobs, govFactory, journal) {
     `| Fixed width 8, no scheduler | ${N} | ${plain.ms} ms | ${plain.peak} |`,
     `| Scheduler, budget 4 | ${N} | ${a.ms} ms | ${a.peak == null ? "≤ 4 (budget)" : a.peak} |`,
     `| Scheduler, budget 4 → 2 | ${N} | ${b.ms} ms | ≤ 2 after the drop |`, "",
+    `Contention (${N} jobs, each allocating ${MEM_MB} MB and holding it briefly): fixed width 8 held about ${contention.fixedWidth8.peakMemMB} MB at once (peak ${contention.fixedWidth8.peak} jobs, ${contention.fixedWidth8.ms} ms); the scheduler at budget 4 held about ${contention.budget4.peakMemMB} MB (peak ${contention.budget4.peak} jobs, ${contention.budget4.ms} ms). The cap buys bounded memory, not speed.`,
     `Duplicates: ${N} submissions, ${dup.ran} executed, ${dup.duplicates} joined a running/pending job; a repeat of the whole plan executed ${again.results.length} and skipped ${again.skipped} from the journal.`,
     `Recovery: one interrupted entry seen, ${recRes.results.length} re-executed, journal status \`${summary.recovery.journalStatus}\`.`, "",
     ...summary.limits.map(l => `- ${l}`),

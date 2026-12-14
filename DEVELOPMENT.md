@@ -1,3 +1,35 @@
+## Dec 14 TOOLKIT INTEGRATION AND CI ACCELERATION (`freebuff/desktop-toolkit-integration-1214`, from #246 `137ccd6c`)
+
+Development-only; no `src/` change, save shape, package, dependency or merge. Details: `docs/dev-toolkit/phase3.md`;
+research: `docs/research/ci-shallow-checkout.md`.
+
+**Integration.** The phase-2 work commit was cherry-picked onto the #246 head, not merged: a whole-tree merge would have
+deleted #246's law-review work and its measured simulation schedule. 33 files, one conflict in the section that commit
+adds to this file.
+
+**The hosted failure is fixed without weakening it.** Run 49362840230 failed shard 1 because `actions/checkout` uses
+`fetch-depth: 1` there, so `git show fcbb53a67` had no object. The 24 historical file lists are now committed in
+`tools/dev/eval/provenance.json` with a digest. A full clone re-reads git and requires an exact match; a shallow
+checkout verifies the record and reports that it did; a strict git request names the missing commits. A CI step
+re-derives the record from 24 commit-metadata requests (no clone, no fetch). A negative control builds a two-commit
+repository, clones it with `--depth 1` and proves both paths.
+
+**CI measured from existing evidence.** On #246 the pull-request critical path was the full-simulation gate: shard jobs
+12:29 / 14:14 / 14:16 / 17:25 plus 2:36 assembly. The case artifacts of that run give the real per-case durations
+(109 cases, 11,524 s) and show the old profile was 27% imbalanced. A refreshed profile plus `tools/ci/plan-simulation.js`
+predict 987 s for four shards (measured 1,025 s, 3.8% off) and 670 s for six; the workflow now runs six shards and gives
+the calibrated profile to every branch instead of only one. Predicted critical path 20 min -> about 13 min, not yet
+observed on a hosted runner.
+
+**Contention, measured.** 24 jobs of 300 MB: fixed width 8 held about 2,726 MB at peak (2,236 ms); the scheduler at
+budget 4 held 1,363 MB (3,299 ms). The cap halves memory and costs 1.48x wall time.
+
+**Mutation and memory.** The first mutation run killed 3 of 6 mutants in the evidence module: an unguarded commit
+reference, record coverage and path shape. Three tests were added; the rerun kills 6 of 6. Memory profile (forced GC):
+depmap +5.2 MB / 214 ms, scope-aware +4.8 MB / 392 ms, repository index +3.8 MB / 262 ms, 500-job queue +0.6 MB, peak
+RSS 125 MB. Development tools stay out of the playable archive, now asserted for the new paths and for `tools/`,
+`tests/`, `docs/` and `qa-report/` entry prefixes.
+
 ## Dec 14 DEVELOPMENT TOOLKIT PHASE 2: INDEPENDENT ACCURACY, SCOPE-AWARE CALLERS, A REAL CORPUS AND ONE WORK QUEUE (`freebuff/toolkit-resource-replay-1214`, from `f26cc9467`)
 
 Development-only; no `src/` change, save shape, package, dependency or CI policy. Details and limits:

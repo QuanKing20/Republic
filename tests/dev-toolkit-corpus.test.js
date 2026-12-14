@@ -21,10 +21,13 @@ test("the corpus has at least five real defects, each naming its defect and fix 
   assert.equal(new Set(ids).size, ids.length, "scenario ids are unique");
 });
 
-test("every scenario is clean on the current tree, except one whose fix lives on another lane", () => {
+test("every scenario is clean on the current tree, including the twelve-quarter case", () => {
+  // On the phase-2 lineage the twelve-quarter fix lived on another lane, so that case named a control commit instead of
+  // HEAD. This integrated checkout carries the fix (#246), so every case must now run clean here; a control field would
+  // mean a case is being skipped on this tree, so it is an error rather than a tolerated exception.
   const elsewhere = scenarios.filter(x => x.history && x.history.control);
-  assert.equal(elsewhere.length, 1, "one case documents a control commit instead of HEAD");
-  for (const s of scenarios.filter(x => x.class !== "synthetic" && !(x.history && x.history.control))) {
+  assert.deepEqual(elsewhere.map(x => x.id), [], "no case needs another checkout: every fix is in this tree");
+  for (const s of scenarios.filter(x => x.class !== "synthetic")) {
     const r = runSequence(s, { root: ROOT });
     assert.equal(r.signature, null, `${s.id}: ${r.signature}`);
     assert.equal(r.missing.length, 0, `${s.id} boots from a complete index.html`);

@@ -20,7 +20,13 @@ node tools/dev/historical-repro.js                  # every historical defect, i
 
 node tools/qa/lab/queue-cli.js --test=<name> --browser=<script> --ollama --comfy   # one bounded queue
 node tools/qa/lab/queue-cli.js --status             # what ran, what is cached, machine budget
-node tools/dev/bench-scheduler.js                   # concurrency, duplicates and recovery, measured
+node tools/dev/bench-scheduler.js                   # concurrency, memory contention, duplicates and recovery, measured
+
+node tools/dev/eval/verify-tasks.js --all           # re-derive the task set's file lists (git or the commit API)
+node tools/dev/mutations.js                         # targeted mutants: a surviving one is a missing test
+node --expose-gc tools/dev/profile-memory.js        # retained heap of every toolkit structure
+node tools/ci/plan-simulation.js --shards=4,6       # predicted critical path of the full-simulation gate
+node tools/ci/ingest-simulation.js --from=cases --run=<id> --tree=<sha>   # refresh the timing profile
 ```
 
 ## What the dependency map contains
@@ -65,6 +71,13 @@ the `src/` files that commit changed. On it: depmap 12.5% top-1 / 37.5% recall@4
 phase, text search 8.3% / 29.9%, `intel.js` 12.5% / 26.4%. One bookkeeping commit accounts for the top-1 difference;
 see `bench-brief.md` for every case.
 
+## Evidence and CI
+
+The task set's file lists live in `eval/provenance.json` with a digest. A full clone re-reads every commit from git and
+requires an exact match; a shallow hosted checkout (one commit, so `git show <old sha>` fails) verifies the record and
+says so, and `verify-tasks.js --api` re-derives it from 24 commit-metadata requests without downloading the repository.
+Details, the CI measurement and the six-shard change: `phase3.md`.
+
 ## Work scheduler
 
 `tools/qa/lab/scheduler.js` and `queue-cli.js` coordinate tests, browser automation, Ollama and ComfyUI: one image job
@@ -102,4 +115,8 @@ each reduced, each clean on the control tree.
   scope declares it. Numbers are call-site counts, not proof that every removal is correct.
 - The corpus has five real defects. That is a corpus, not a rate over "eligible captured failures".
 - The scheduler bounds concurrency; it does not make work faster. Wall times include process startup and a shared
-  machine, and child RSS is not sampled on Windows.
+  machine. Its memory figure is each job's self-reported RSS times peak jobs, not a system measurement.
+- Mutation testing covers six hand-written mutants in one module; a killed mutant shows a test failed, not that it
+  failed for the right reason.
+- The plan model for the full-simulation gate uses recorded durations; the six-shard schedule it predicts has not yet
+  run on a hosted runner.
