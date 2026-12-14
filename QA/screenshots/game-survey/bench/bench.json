@@ -1,6 +1,6 @@
 {
  "schema": "republic.game.bench/1",
- "at": "2026-12-13T23:50:17.379Z",
+ "at": "2026-12-13T23:58:04.085Z",
  "record": {
   "file": "QA/screenshots/game-survey/game-survey.json",
   "revision": "74f42ac4cfc5b4c43760e940a3cde2254151940e",
@@ -16329,10 +16329,19 @@
  "dinov3": {
   "present": true,
   "model": "facebook/dinov3-vitb16-pretrain-lvd1689m",
-  "loadMs": 1302
+  "loadMs": 1302,
+  "checks": {
+   "decided": 24,
+   "correct": 15,
+   "wrong": 9,
+   "falsePositives": 9,
+   "controls": 36
+  },
+  "usable": false,
+  "verdict": "the arm called 9 of 36 controls; its floor does not transfer to these screens, so it is reported and does not vote"
  },
  "cost": {
-  "measuredMs": 95586,
+  "measuredMs": 94895,
   "cases": 120,
   "calls": 0
  },

@@ -220,21 +220,31 @@ function main() {
   // Measured between captures, not between descriptions: SSIM and a difference hash on the same 320 x 200 grid the
   // composition distance uses. This is a preference finding by construction: two workspaces may legitimately share a
   // skeleton, and only a person can say whether that is house style or a rut.
+  // Repetition is a statement about a population. With three or four captures in a subset (a corrections run), two
+  // workspaces that share a dark ground read as "the same composition" and the finding is an artefact of the sample.
+  // Below eight screens the pass does not run, and the report says so rather than printing a number it cannot mean.
+  const repetitionRun = screens.length >= 8;
   const pairs = [];
-  for (let i = 0; i < screens.length; i++) for (let j = i + 1; j < screens.length; j++) {
+  for (let i = 0; repetitionRun && i < screens.length; i++) for (let j = i + 1; j < screens.length; j++) {
     const A = fs.readFileSync(path.join(ROOT, screens[i].file)), B = fs.readFileSync(path.join(ROOT, screens[j].file));
     const p = P.compare(A, B);
     pairs.push({ a: screens[i].screen, b: screens[j].screen, sameFamily: screens[i].family === screens[j].family,
       ssim: p.ssim, dhash: p.dhash, histogram: p.histogram, distinct: p.ssim < 0.72 || p.dhash > 22 });
   }
   for (const s of screens) {
-    const near = pairs.filter(p => (p.a === s.screen || p.b === s.screen) && !p.distinct)
+    const near = repetitionRun ? pairs.filter(p => (p.a === s.screen || p.b === s.screen) && !p.distinct) : []
       .map(p => ({ with: p.a === s.screen ? p.b : p.a, ssim: p.ssim, dhash: p.dhash }));
     s.repetition = near;
     if (near.length) s.findings.push({ code: "repetition", kind: "preference", severity: "low",
       measurement: { readsLike: near.map(x => x.with), ssim: near[0].ssim, dhash: near[0].dhash }, threshold: "a distinct composition",
       message: "this screen reads as the same composition as " + near.map(x => x.with).join(", ") + " (SSIM " + round(near[0].ssim) + ", " + near[0].dhash + " hash bits apart)",
       standard: "composition distance, measured between captures" });
+    // The counts were taken before the pairwise pass, so they are restated here. A count that disagrees with the list it
+    // counts is worse than no count: the page prints both, and a reader would have to guess which one is right.
+    s.counts = { technical: s.findings.filter(f => f.kind === "technical").length,
+      budget: s.findings.filter(f => f.kind === "budget").length,
+      preference: s.findings.filter(f => f.kind === "preference").length };
+    s.status = s.counts.technical ? "technical" : s.counts.budget ? "budget" : "clean";
   }
 
   // ---- image styling, across the game ---------------------------------------------------------
@@ -283,7 +293,8 @@ function main() {
       technical: technical.map(s => ({ screen: s.screen, findings: s.findings.filter(f => f.kind === "technical").map(f => f.code) })),
       budget: budget.map(s => ({ screen: s.screen, findings: s.findings.filter(f => f.kind === "budget").map(f => f.code) })),
       preference: screens.filter(s => s.counts.preference).map(s => ({ screen: s.screen, findings: s.findings.filter(f => f.kind === "preference").map(f => f.code) })),
-      byCode, families,
+      byCode, families, repetition: { run: repetitionRun, screens: screens.length,
+        note: repetitionRun ? "composition distance measured between every pair of captures" : "not run: fewer than eight captures is not a population" },
       distinctPairs: distinct, pairs: pairs.length,
       meanBright95: round(screens.reduce((a, s) => a + s.measures.luminance.bright95, 0) / screens.length),
     },

@@ -13,5 +13,6 @@ Every system in Republic that imitates a real institution has a note here **befo
 | [legislative-procedure.md](legislative-procedure.md) | Roll calls, quorum, passage thresholds, cloture, veto override | Rules implemented in `src/congress.js` (M15) |
 | [electricity.md](electricity.md) | Power sector, rate making, permitting | Implemented in `src/energy.js` (M14); baseline numbers are rounded approximations |
 | [criminal-justice.md](criminal-justice.md) | Policing, courts, prisons | Implemented in `src/justice.js` (M14) |
+| [game-visual-intelligence.md](game-visual-intelligence.md) | The whole game measured: seventeen screens, a defect bench with held-out screens, two corrections and three Laws directions | Survey, bench and galleries in `QA/screenshots/game-survey/`; nothing merged |
 
 Honesty rule: a note says "verified" only for facts read from the cited source in this repository's history. Facts written from background knowledge are marked **to verify** and are checked the next time the system is touched.

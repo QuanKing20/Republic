@@ -401,8 +401,21 @@ async function main() {
     },
     failures,
     transferNote: "A control that one instrument calls is a false positive on a case whose truth is a tie; a defect no instrument names is a miss. Both are kept: an instrument that had to be tuned per screen would not transfer, and a number that hid these would not be a measurement.",
-    dinov3: dinov3For(recordSha) ? { present: true, model: dinov3For(recordSha).model, loadMs: dinov3For(recordSha).loadMs }
-      : { present: false, note: "run dinov3.py --in=bench/dinov3-in.json --out=bench/dinov3.json to add the arm" },
+    // The arm is reported with its own error rate and a verdict about transfer. It is not allowed into the rule unless
+    // it keeps the controls clean: on this bench the band cosine of a JPEG pass falls below the Courts floor on nine
+    // screens, so an absolute floor cannot separate a cast from an encoder at this band. The number is kept, the arm is
+    // not obeyed, and the sentence a person needs is written here rather than left for a reader to infer.
+    dinov3: (() => {
+      const d = dinov3For(recordSha);
+      if (!d) return { present: false, note: "run dinov3.py --in=bench/dinov3-in.json --out=bench/dinov3.json to add the arm" };
+      const s = instruments.dinov3;
+      return { present: true, model: d.model, loadMs: d.loadMs,
+        checks: { decided: s.decided, correct: s.correct, wrong: s.wrong, falsePositives: s.falsePositives, controls: s.controlCount },
+        usable: s.falsePositives === 0 && s.controlCount > 0,
+        verdict: s.falsePositives === 0
+          ? "the arm called no control; it may vote as a fourth instrument"
+          : "the arm called " + s.falsePositives + " of " + s.controlCount + " controls; its floor does not transfer to these screens, so it is reported and does not vote" };
+    })(),
     cost: { measuredMs, cases: suite.length, calls: 0 },
     decisions: { R1, R2 },
     note: "Truth comes from how each case is built. No direction, defect or preference is selected here, and no model is consulted.",

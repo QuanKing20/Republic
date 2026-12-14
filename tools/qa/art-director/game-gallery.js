@@ -192,7 +192,7 @@ function buildIndex(galleryAbs, record, defects) {
   const body = lines.join("\n");
   return page({
     title: "Game-wide visual audit",
-    nav: `<a href="index.html">Screens</a><a href="bench.html">Defect bench</a><a href="corrections.html">Corrections</a>`,
+    nav: `<a href="index.html">Screens</a><a href="bench.html">Defect bench</a><a href="fixes.html">Corrections</a><a href="../../game-lines/gallery/directions.html">Laws directions</a>`,
     body,
     footer: `Read from <code>${esc(path.basename(defects.record.file))}</code> (sha256 <code>${esc(short(defects.record.sha256))}</code>) and <code>defects.json</code>. ${esc(defects.note || "")}`,
   });
@@ -247,12 +247,12 @@ function buildBench(galleryAbs, bench) {
 
   L.push(`<h2>DINOv3</h2><div class="sec"><div class="sub">${bench.dinov3 && bench.dinov3.present ? "The CPU DINOv3 arm is present and scored as a fourth instrument." : esc((bench.dinov3 && bench.dinov3.note) || "The arm is absent; R2 says so and decides nothing with it.")}</div></div>`);
   L.push(`<div class="sub" style="margin-top:16px">${esc(bench.transferNote || "")} ${esc(bench.note || "")}</div>`);
-  return page({ title: "Defect bench", nav: `<a href="index.html">Screens</a><a href="bench.html">Defect bench</a><a href="corrections.html">Corrections</a>`, body: L.join("\n"), footer: `Read from <code>bench.json</code>; ${esc(bench.cost && bench.cost.cases)} cases measured in ${esc(bench.cost ? Math.round(bench.cost.measuredMs / 1000) + " s" : "—")}, ${esc(bench.cost && bench.cost.calls)} model calls.` });
+  return page({ title: "Defect bench", nav: `<a href="index.html">Screens</a><a href="bench.html">Defect bench</a><a href="fixes.html">Corrections</a><a href="../../game-lines/gallery/directions.html">Laws directions</a>`, body: L.join("\n"), footer: `Read from <code>bench.json</code>; ${esc(bench.cost && bench.cost.cases)} cases measured in ${esc(bench.cost ? Math.round(bench.cost.measuredMs / 1000) + " s" : "—")}, ${esc(bench.cost && bench.cost.calls)} model calls.` });
 }
 
 // ---------------------------------------------------------------------------------------------------------- corrections
 function buildCorrections(galleryAbs, corrections) {
-  const nav = `<a href="index.html">Screens</a><a href="bench.html">Defect bench</a><a href="corrections.html">Corrections</a>`;
+  const nav = `<a href="index.html">Screens</a><a href="bench.html">Defect bench</a><a href="fixes.html">Corrections</a><a href="../../game-lines/gallery/directions.html">Laws directions</a>`;
   if (!corrections) {
     return page({ title: "Corrections", nav, body: `<h2>No correction record yet</h2><div class="sec"><div class="sub">A correction is written by <code>tools/qa/art-director/game-corrections.js</code> as <code>corrections.json</code> beside the survey: the confirmed defect, the before and after capture of the same screen, and the same detectors re-run on both. When that file exists this page shows it.</div></div>`, footer: "Nothing is corrected without a measurement that says the defect was real and is now gone." });
   }

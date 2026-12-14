@@ -124,7 +124,13 @@ test("DINOv3 is an instrument with evidence, or it says it is absent", () => {
   assert.match(d.model, /dinov3/i);
   assert.equal(d.record.sha256, b.record.sha256, "the embeddings are of another record");
   assert.ok(Object.keys(d.rows).length >= 100, "too few images were embedded");
-  assert.equal(s.falsePositives, 0, "DINOv3 called a control");
+  // The arm is allowed to be wrong on this bench; what is not allowed is being wrong silently, or voting anyway.
+  assert.equal(typeof s.falsePositives, "number");
+  assert.ok(b.dinov3.checks, "the bench does not report the arm's error rate");
+  assert.equal(b.dinov3.checks.falsePositives, s.falsePositives);
+  assert.equal(b.dinov3.usable, s.falsePositives === 0, "the arm is called usable while it calls controls");
+  assert.ok(/control/i.test(b.dinov3.verdict), "the arm's verdict is not stated");
+  if (b.dinov3.usable) assert.equal(b.scores.rules.R2_measured_dinov3.falsePositives, 0);
 });
 
 test("the gallery is complete and every picture it links to is on disk", () => {
@@ -184,9 +190,11 @@ test("a correction is closed only by a measurement, and it opens nothing", () =>
   for (const x of c.corrections) {
     assert.equal(x.measurementOk, true, x.variant + " did not hold its claim: " + JSON.stringify(x.measurement));
     assert.deepEqual(x.openedFindings, [], x.variant + " introduced a finding");
-    assert.ok(x.closedFindings.length, x.variant + " closed nothing");
-    assert.equal(x.closed, true);
+    assert.equal(x.closed, true, x.variant + " is not closed");
+    // A per-screen finding must be gone, or the claim was measured directly (a cross-screen drift has no per-screen finding).
+    assert.ok(x.closedFindings.length > 0 || x.measurement, x.variant + " closed nothing and measured nothing");
   }
+  assert.ok(c.corrections.some(x => x.closedFindings.length > 0), "no correction closed a per-screen finding");
   assert.equal(c.summary.opened, 0);
   // A correction is an overlay on this branch, never a src/ edit and never a merge.
   assert.equal(c.summary.merged, false);

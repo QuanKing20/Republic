@@ -102,7 +102,9 @@ function main() {
   const outPath = path.resolve(ROOT, arg("out") || path.join(path.dirname(recordPath), "corrections.json"));
   const outPage = path.resolve(ROOT, arg("page") || "QA/screenshots/game-survey/gallery/fixes.html");
   const record = read(recordPath), defects = read(defectsPath);
-  const findingKey = f => f.code + "|" + (f.measurement && (f.measurement.text || f.measurement.src || ""));
+  // The corrected side is compared on the finding's code. The measurement is printed beside it on the page; it is not
+  // part of the identity, because the same code with a slightly moved number is the same fault, not a new one.
+  const findingKey = f => f.code;
 
   const screens = defects.screens.map(s => ({
     screen: s.screen, variant: s.variant || "shipped", file: s.file, status: s.status,

@@ -1,6 +1,6 @@
 {
  "schema": "republic.game.defects/1",
- "at": "2026-12-13T23:50:45.670Z",
+ "at": "2026-12-14T00:01:30.312Z",
  "record": {
   "file": "QA/screenshots/game-survey/game-survey.json",
   "revision": "74f42ac4cfc5b4c43760e940a3cde2254151940e",
@@ -68,6 +68,30 @@
   ],
   "preference": [
    {
+    "screen": "elections",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "candidacy",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "executive",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "executive-president",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
     "screen": "laws",
     "findings": [
      "sparse"
@@ -113,7 +137,7 @@
     ],
     "technical": 0,
     "budget": 1,
-    "preference": 0,
+    "preference": 2,
     "meanLum": 0.16,
     "meanTypeSteps": 10
    },
@@ -125,7 +149,7 @@
     ],
     "technical": 0,
     "budget": 0,
-    "preference": 0,
+    "preference": 2,
     "meanLum": 0.157,
     "meanTypeSteps": 10
    },
@@ -229,6 +253,11 @@
     "meanTypeSteps": 8
    }
   ],
+  "repetition": {
+   "run": true,
+   "screens": 17,
+   "note": "composition distance measured between every pair of captures"
+  },
   "distinctPairs": 134,
   "pairs": 136,
   "meanBright95": 0.001
@@ -440,27 +469,31 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "candidacy"
+       null
       ],
       "ssim": 0.8052,
       "dhash": 7
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as candidacy (SSIM 0.805, 7 hash bits apart)",
+     "message": "this screen reads as the same composition as  (SSIM 0.805, 7 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "clean",
    "repetition": [
     {
-     "with": "candidacy",
+     "a": "elections",
+     "b": "candidacy",
+     "sameFamily": true,
      "ssim": 0.8052,
-     "dhash": 7
+     "dhash": 7,
+     "histogram": 0.1681,
+     "distinct": false
     }
    ]
   },
@@ -526,27 +559,31 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "elections"
+       null
       ],
       "ssim": 0.8052,
       "dhash": 7
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as elections (SSIM 0.805, 7 hash bits apart)",
+     "message": "this screen reads as the same composition as  (SSIM 0.805, 7 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "clean",
    "repetition": [
     {
-     "with": "elections",
+     "a": "elections",
+     "b": "candidacy",
+     "sameFamily": true,
      "ssim": 0.8052,
-     "dhash": 7
+     "dhash": 7,
+     "histogram": 0.1681,
+     "distinct": false
     }
    ]
   },
@@ -753,27 +790,31 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "executive-president"
+       null
       ],
       "ssim": 0.8346,
       "dhash": 9
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as executive-president (SSIM 0.835, 9 hash bits apart)",
+     "message": "this screen reads as the same composition as  (SSIM 0.835, 9 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "clean",
    "repetition": [
     {
-     "with": "executive-president",
+     "a": "executive",
+     "b": "executive-president",
+     "sameFamily": true,
      "ssim": 0.8346,
-     "dhash": 9
+     "dhash": 9,
+     "histogram": 0.0599,
+     "distinct": false
     }
    ]
   },
@@ -839,27 +880,31 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "executive"
+       null
       ],
       "ssim": 0.8346,
       "dhash": 9
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as executive (SSIM 0.835, 9 hash bits apart)",
+     "message": "this screen reads as the same composition as  (SSIM 0.835, 9 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "clean",
    "repetition": [
     {
-     "with": "executive",
+     "a": "executive",
+     "b": "executive-president",
+     "sameFamily": true,
      "ssim": 0.8346,
-     "dhash": 9
+     "dhash": 9,
+     "histogram": 0.0599,
+     "distinct": false
     }
    ]
   },

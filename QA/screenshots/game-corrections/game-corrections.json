@@ -1,13 +1,13 @@
 {
  "schema": "republic.game.visual/1",
  "label": "game-corrections",
- "at": "2026-12-13T23:55:10.601Z",
+ "at": "2026-12-14T00:01:11.397Z",
  "target": {
-  "revision": "2ec19e0a3245a26ef0571006ad716546c07b3737",
+  "revision": "2dcf00e648b8096fcdf23e3b99119f0517a7e151",
   "branch": "freebuff/game-visual-intelligence",
   "dirty": false,
   "srcTree": "88e6862b1b06a36b14e49793798b06592a93b2e9",
-  "courts": "2ec19e0a",
+  "courts": "2dcf00e6",
   "note": "revision and dirty describe the tree when the run began; srcTree identifies the game code that was drawn"
  },
  "playwright": "1.65.2",
@@ -2617,7 +2617,7 @@
    "width": 1440,
    "height": 900,
    "file": "QA/screenshots/game-corrections/screens/office--01-disclosure-target@1440.png",
-   "sha256": "d21f28cb07e5c095455e90b2e1416c6bdcb4cbde2e4e6f51a5130fb6a2f2aa46",
+   "sha256": "fb6eae0d392d7b8c297e1ae0401ea89a822511b8d1ca5558bba819b803acf09f",
    "bytes": 514730,
    "full": "QA/screenshots/game-corrections/screens/office--01-disclosure-target@1440-full.png",
    "fullBytes": 775226,
@@ -5157,8 +5157,8 @@
    "width": 1440,
    "height": 900,
    "file": "QA/screenshots/game-corrections/screens/office--02-portrait-radius@1440.png",
-   "sha256": "469e39df36b55c70adcf7f6997e81b10e395774ba13d85256d767d19b077bd7e",
-   "bytes": 513820,
+   "sha256": "b87cbd05c78abbb2938f3c4a51dd02cadb9bfb3b940a25aa7ea26e36e1e1afbb",
+   "bytes": 513822,
    "full": "QA/screenshots/game-corrections/screens/office--02-portrait-radius@1440-full.png",
    "fullBytes": 774640,
    "state": {

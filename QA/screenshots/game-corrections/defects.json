@@ -1,10 +1,10 @@
 {
  "schema": "republic.game.defects/1",
- "at": "2026-12-13T23:55:15.729Z",
+ "at": "2026-12-14T00:01:16.482Z",
  "record": {
   "file": "QA/screenshots/game-corrections/game-corrections.json",
-  "revision": "2ec19e0a3245a26ef0571006ad716546c07b3737",
-  "sha256": "87546410b8a7dcdfe3c5e1802b9eff34c1cd5674ea47e3f09bdd3fecd94e8f82"
+  "revision": "2dcf00e648b8096fcdf23e3b99119f0517a7e151",
+  "sha256": "df6459060d4bb05ecd331415d5fd2c9edccf0d44801d18bad7e253439454e4ec"
  },
  "bench": null,
  "thresholds": {
@@ -68,7 +68,62 @@
     ]
    }
   ],
-  "preference": [],
+  "preference": [
+   {
+    "screen": "office",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "legislature",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "election-night",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "office",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "legislature",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "election-night",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "office",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "legislature",
+    "findings": [
+     "repetition"
+    ]
+   },
+   {
+    "screen": "election-night",
+    "findings": [
+     "repetition"
+    ]
+   }
+  ],
   "byCode": {
    "smallTarget": 2,
    "repetition": 9,
@@ -84,7 +139,7 @@
     ],
     "technical": 2,
     "budget": 0,
-    "preference": 0,
+    "preference": 3,
     "meanLum": 0.157,
     "meanTypeSteps": 13
    },
@@ -97,7 +152,7 @@
     ],
     "technical": 0,
     "budget": 0,
-    "preference": 0,
+    "preference": 3,
     "meanLum": 0.15,
     "meanTypeSteps": 11
    },
@@ -110,11 +165,16 @@
     ],
     "technical": 0,
     "budget": 3,
-    "preference": 0,
+    "preference": 3,
     "meanLum": 0.099,
     "meanTypeSteps": 10
    }
   ],
+  "repetition": {
+   "run": true,
+   "screens": 9,
+   "note": "composition distance measured between every pair of captures"
+  },
   "distinctPairs": 27,
   "pairs": 36,
   "meanBright95": 0.001
@@ -197,39 +257,51 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "office",
-       "office",
-       "office"
+       null,
+       null,
+       null
       ],
       "ssim": 0.9878,
       "dhash": 0
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as office, office, office (SSIM 0.988, 0 hash bits apart)",
+     "message": "this screen reads as the same composition as , ,  (SSIM 0.988, 0 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 1,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "technical",
    "repetition": [
     {
-     "with": "office",
+     "a": "office",
+     "b": "office",
+     "sameFamily": true,
      "ssim": 0.9878,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0.0006,
+     "distinct": false
     },
     {
-     "with": "office",
+     "a": "office",
+     "b": "office",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "office",
+     "a": "office",
+     "b": "office",
+     "sameFamily": true,
      "ssim": 0.9878,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0.0006,
+     "distinct": false
     }
    ]
   },
@@ -295,39 +367,51 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "legislature",
-       "legislature",
-       "legislature"
+       null,
+       null,
+       null
       ],
       "ssim": 1,
       "dhash": 0
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as legislature, legislature, legislature (SSIM 1, 0 hash bits apart)",
+     "message": "this screen reads as the same composition as , ,  (SSIM 1, 0 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "clean",
    "repetition": [
     {
-     "with": "legislature",
+     "a": "legislature",
+     "b": "legislature",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "legislature",
+     "a": "legislature",
+     "b": "legislature",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "legislature",
+     "a": "legislature",
+     "b": "legislature",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     }
    ]
   },
@@ -405,39 +489,51 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "election-night",
-       "election-night",
-       "election-night"
+       null,
+       null,
+       null
       ],
       "ssim": 1,
       "dhash": 0
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as election-night, election-night, election-night (SSIM 1, 0 hash bits apart)",
+     "message": "this screen reads as the same composition as , ,  (SSIM 1, 0 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 1,
-    "preference": 0
+    "preference": 1
    },
    "status": "budget",
    "repetition": [
     {
-     "with": "election-night",
+     "a": "election-night",
+     "b": "election-night",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "election-night",
+     "a": "election-night",
+     "b": "election-night",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "election-night",
+     "a": "election-night",
+     "b": "election-night",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     }
    ]
   },
@@ -449,7 +545,7 @@
    "file": "QA/screenshots/game-corrections/screens/office--01-disclosure-target@1440.png",
    "full": "QA/screenshots/game-corrections/screens/office--01-disclosure-target@1440-full.png",
    "note": "the career desk of a sitting state legislator",
-   "sha256": "d21f28cb07e5c095455e90b2e1416c6bdcb4cbde2e4e6f51a5130fb6a2f2aa46",
+   "sha256": "fb6eae0d392d7b8c297e1ae0401ea89a822511b8d1ca5558bba819b803acf09f",
    "measures": {
     "luminance": {
      "mean": 0.157,
@@ -503,39 +599,51 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "office",
-       "office",
-       "office"
+       null,
+       null,
+       null
       ],
       "ssim": 0.9878,
       "dhash": 0
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as office, office, office (SSIM 0.988, 0 hash bits apart)",
+     "message": "this screen reads as the same composition as , ,  (SSIM 0.988, 0 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "clean",
    "repetition": [
     {
-     "with": "office",
+     "a": "office",
+     "b": "office",
+     "sameFamily": true,
      "ssim": 0.9878,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0.0006,
+     "distinct": false
     },
     {
-     "with": "office",
+     "a": "office",
+     "b": "office",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "office",
+     "a": "office",
+     "b": "office",
+     "sameFamily": true,
      "ssim": 0.9878,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0.0006,
+     "distinct": false
     }
    ]
   },
@@ -601,39 +709,51 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "legislature",
-       "legislature",
-       "legislature"
+       null,
+       null,
+       null
       ],
       "ssim": 1,
       "dhash": 0
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as legislature, legislature, legislature (SSIM 1, 0 hash bits apart)",
+     "message": "this screen reads as the same composition as , ,  (SSIM 1, 0 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "clean",
    "repetition": [
     {
-     "with": "legislature",
+     "a": "legislature",
+     "b": "legislature",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "legislature",
+     "a": "legislature",
+     "b": "legislature",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "legislature",
+     "a": "legislature",
+     "b": "legislature",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     }
    ]
   },
@@ -711,39 +831,51 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "election-night",
-       "election-night",
-       "election-night"
+       null,
+       null,
+       null
       ],
       "ssim": 1,
       "dhash": 0
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as election-night, election-night, election-night (SSIM 1, 0 hash bits apart)",
+     "message": "this screen reads as the same composition as , ,  (SSIM 1, 0 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 1,
-    "preference": 0
+    "preference": 1
    },
    "status": "budget",
    "repetition": [
     {
-     "with": "election-night",
+     "a": "election-night",
+     "b": "election-night",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "election-night",
+     "a": "election-night",
+     "b": "election-night",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "election-night",
+     "a": "election-night",
+     "b": "election-night",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     }
    ]
   },
@@ -755,7 +887,7 @@
    "file": "QA/screenshots/game-corrections/screens/office--02-portrait-radius@1440.png",
    "full": "QA/screenshots/game-corrections/screens/office--02-portrait-radius@1440-full.png",
    "note": "the career desk of a sitting state legislator",
-   "sha256": "469e39df36b55c70adcf7f6997e81b10e395774ba13d85256d767d19b077bd7e",
+   "sha256": "b87cbd05c78abbb2938f3c4a51dd02cadb9bfb3b940a25aa7ea26e36e1e1afbb",
    "measures": {
     "luminance": {
      "mean": 0.1569,
@@ -824,39 +956,51 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "office",
-       "office",
-       "office"
+       null,
+       null,
+       null
       ],
       "ssim": 0.9878,
       "dhash": 0
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as office, office, office (SSIM 0.988, 0 hash bits apart)",
+     "message": "this screen reads as the same composition as , ,  (SSIM 0.988, 0 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 1,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "technical",
    "repetition": [
     {
-     "with": "office",
+     "a": "office",
+     "b": "office",
+     "sameFamily": true,
      "ssim": 0.9878,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0.0006,
+     "distinct": false
     },
     {
-     "with": "office",
+     "a": "office",
+     "b": "office",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "office",
+     "a": "office",
+     "b": "office",
+     "sameFamily": true,
      "ssim": 0.9878,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0.0006,
+     "distinct": false
     }
    ]
   },
@@ -922,39 +1066,51 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "legislature",
-       "legislature",
-       "legislature"
+       null,
+       null,
+       null
       ],
       "ssim": 1,
       "dhash": 0
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as legislature, legislature, legislature (SSIM 1, 0 hash bits apart)",
+     "message": "this screen reads as the same composition as , ,  (SSIM 1, 0 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 0,
-    "preference": 0
+    "preference": 1
    },
    "status": "clean",
    "repetition": [
     {
-     "with": "legislature",
+     "a": "legislature",
+     "b": "legislature",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "legislature",
+     "a": "legislature",
+     "b": "legislature",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "legislature",
+     "a": "legislature",
+     "b": "legislature",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     }
    ]
   },
@@ -1032,39 +1188,51 @@
      "severity": "low",
      "measurement": {
       "readsLike": [
-       "election-night",
-       "election-night",
-       "election-night"
+       null,
+       null,
+       null
       ],
       "ssim": 1,
       "dhash": 0
      },
      "threshold": "a distinct composition",
-     "message": "this screen reads as the same composition as election-night, election-night, election-night (SSIM 1, 0 hash bits apart)",
+     "message": "this screen reads as the same composition as , ,  (SSIM 1, 0 hash bits apart)",
      "standard": "composition distance, measured between captures"
     }
    ],
    "counts": {
     "technical": 0,
     "budget": 1,
-    "preference": 0
+    "preference": 1
    },
    "status": "budget",
    "repetition": [
     {
-     "with": "election-night",
+     "a": "election-night",
+     "b": "election-night",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "election-night",
+     "a": "election-night",
+     "b": "election-night",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     },
     {
-     "with": "election-night",
+     "a": "election-night",
+     "b": "election-night",
+     "sameFamily": true,
      "ssim": 1,
-     "dhash": 0
+     "dhash": 0,
+     "histogram": 0,
+     "distinct": false
     }
    ]
   }

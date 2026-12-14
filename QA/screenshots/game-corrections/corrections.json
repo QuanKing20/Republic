@@ -1,9 +1,9 @@
 {
  "schema": "republic.game.corrections/1",
- "at": "2026-12-13T23:55:15.802Z",
+ "at": "2026-12-14T00:01:16.543Z",
  "record": {
   "file": "QA/screenshots/game-corrections/game-corrections.json",
-  "revision": "2ec19e0a3245a26ef0571006ad716546c07b3737",
+  "revision": "2dcf00e648b8096fcdf23e3b99119f0517a7e151",
   "dirty": false
  },
  "defects": "QA/screenshots/game-corrections/defects.json",
@@ -15,7 +15,7 @@
    "claim": "the Office \"Hide\" control is at least 24 px tall",
    "closed": true,
    "closedFindings": [
-    "smallTarget|undefined"
+    "smallTarget"
    ],
    "openedFindings": [],
    "measurement": {
@@ -23,7 +23,7 @@
     "minHeight": 24
    },
    "measurementOk": true,
-   "note": "closed: smallTarget|undefined; opened: nothing; measurement holds"
+   "note": "closed: smallTarget; opened: nothing; measurement holds"
   },
   {
    "variant": "02-portrait-radius",
