@@ -609,7 +609,7 @@ test("--serve builds the page, answers on loopback, and stops when killed", asyn
     const body = await response.text();
     assert.match(body, /^<!doctype html>/i);
     assert.match(body, /Owner review: visual studio, Courts, Laws and new artwork/);
-    assert.match(output, new RegExp(`http://127\.0\.0\.1:${port}/`), "the URL is printed for the reviewer");
+    assert.ok(output.includes(`http://127.0.0.1:${port}/`), "the URL is printed for the reviewer");
     assert.ok(fs.existsSync(path.join(out, "index.html")), "the build ran before the server listened");
   } finally {
     child.kill();
