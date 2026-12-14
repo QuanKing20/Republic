@@ -99,12 +99,14 @@ function pkLz(src) {
   // a newer position: every usable distance is strictly less than PK_RING. The distance
   // guard runs before reading a link. Reinitialized heads isolate successive saves.
   const prev = PK_SCR.prev || (PK_SCR.prev = new Int32Array(PK_RING));
-  const h3 = p => (((src[p] << 8) ^ (src[p + 1] << 4) ^ src[p + 2]) & (PK_HASH - 1));
+  // No token is shorter than four bytes. Mix the complete minimum prefix so
+  // similar JSON keys compete for fewer unrelated entries in the bounded chain.
+  const h4 = p => Math.imul((src[p] << 24) | (src[p + 1] << 16) | (src[p + 2] << 8) | src[p + 3], 0x9e3779b1) >>> 16;
   let flagsAt = w; out[w++] = 0; let flags = 0, bit = 0, i = 0;
   while (i < n) {
     let bestLen = 0, bestDist = 0;
     if (i + PK_MIN <= n) {
-      let c = head[h3(i)], chain = 0;
+      let c = head[h4(i)], chain = 0;
       const maxLen = Math.min(PK_MAX, n - i);
       while (c >= 0 && chain++ < PK_CHAIN) {
         const dist = i - c;
@@ -124,12 +126,12 @@ function pkLz(src) {
       flags |= 1 << bit;
       // Index a long match sparsely: inserting every position costs most of the packing time and buys little.
       const step = len > 32 ? PK_STRIDE : 1;
-      for (let k = 0; k < len; k += step) { const p = i + k; if (p + 2 < n) { const h = h3(p); prev[p & (PK_RING - 1)] = head[h]; head[h] = p; } }
+      for (let k = 0; k < len; k += step) { const p = i + k; if (p + 3 < n) { const h = h4(p); prev[p & (PK_RING - 1)] = head[h]; head[h] = p; } }
       i += len;
     } else {
       grow(w + 1);
       out[w++] = src[i];
-      if (i + 2 < n) { const h = h3(i); prev[i & (PK_RING - 1)] = head[h]; head[h] = i; }
+      if (i + 3 < n) { const h = h4(i); prev[i & (PK_RING - 1)] = head[h]; head[h] = i; }
       i++;
     }
     if (++bit === 8) { out[flagsAt] = flags; flags = 0; bit = 0; flagsAt = w; grow(w + 1); out[w++] = 0; }
