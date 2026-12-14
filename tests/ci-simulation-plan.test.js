@@ -4,10 +4,11 @@
 // runner, more shards must lower the critical path without dropping a case, and a stale profile must be ignored rather
 // than block or weaken acceptance.
 const test = require("node:test"), assert = require("node:assert/strict");
-const fs = require("node:fs"), path = require("node:path"), os = require("node:os");
+const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process"), { createHash } = require("node:crypto");
 const { readProfile, assign, wall, plan } = require("../tools/ci/plan-simulation");
 const { ingest } = require("../tools/ci/ingest-simulation");
-const { profileCovers } = require("../tools/qa/lab/distributed-careers");
+const { profileCovers, balance, caseKeys, contract } = require("../tools/qa/lab/distributed-careers");
+const { plan: casePlan } = require("../tools/qa/lab/case-plan");
 const ROOT = path.resolve(__dirname, "..");
 const PROFILE = path.join(ROOT, "tools/ci/simulation-times-1214.json");
 
@@ -24,6 +25,34 @@ test("the recorded profile covers each case once and predicts the measured runne
   for (const s of shards) assert.ok(Math.abs(s.ms - shards[0].ms) / shards[0].ms < 0.01, "shards carry equal work");
   const error = Math.abs(model.criticalSec - MEASURED_4_SHARD_WALL_SEC) / MEASURED_4_SHARD_WALL_SEC;
   assert.ok(error < 0.1, `model ${model.criticalSec}s vs measured ${MEASURED_4_SHARD_WALL_SEC}s (${(error * 100).toFixed(1)}% off)`);
+});
+
+test("the full inventory is 133 cases and the older 109-case profile is partial, never enforced", t => {
+  const jobs = casePlan("full", {}), ids = caseKeys(jobs);
+  assert.equal(jobs.length, 133, "the full simulation inventory");
+  assert.equal(new Set(ids).size, 133, "every case has its own identity");
+  const profile = readProfile(ROOT, "tools/ci/simulation-times-1214.json");
+  const measured = Object.keys(profile.durations);
+  assert.equal(measured.length, 109, "the measured profile");
+  assert.ok(measured.every(id => ids.includes(id)), "no measured case is foreign to the inventory");
+  const digest = createHash("sha256").update([...ids].sort().join("\n")).digest("hex");
+  assert.equal(profileCovers(profile, digest, ids), false, "the profile does not describe all 133 cases");
+  const shards = balance(jobs, 6, profile.durations);
+  assert.deepEqual(shards.flatMap(s => caseKeys(s.cases)).sort(), [...ids].sort(), "every case appears on exactly one shard");
+  assert.ok(shards.every(s => s.cases.length > 0), "no shard is empty");
+
+  // The runner must keep the 109 measured weights and estimate only the 24 new ladder cases. It must not discard the
+  // profile, and it must never drop a case or weaken the acceptance contract.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sim-contract-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const git = (...a) => cp.execFileSync("git", a, { cwd: dir, encoding: "utf8" }).trim();
+  git("init", "--initial-branch=work/fixture"); git("config", "user.email", "fixture@example.invalid"); git("config", "user.name", "Fixture"); git("config", "commit.gpgsign", "false");
+  fs.writeFileSync(path.join(dir, "case.txt"), "fixture"); git("add", "."); git("commit", "-m", "fixture");
+  const ctx = contract(dir, jobs, 6, PROFILE, "77", "1");
+  assert.equal(ctx.proof.timing, "partial");
+  assert.equal(ctx.proof.timingCases, 109);
+  assert.equal(ctx.shards.flatMap(s => s.cases).length, 133);
+  assert.deepEqual(ctx.shards.flatMap(s => caseKeys(s.cases)).sort(), [...ids].sort());
 });
 
 test("six shards lower the predicted critical path by at least a quarter on the same work", () => {
@@ -95,5 +124,9 @@ test("the workflow's shard count is consistent everywhere and every branch gets 
   assert.doesNotMatch(yml, /GITHUB_HEAD_REF/, "no branch is excluded from the calibrated schedule");
   assert.equal((yml.match(new RegExp("--shards=" + count, "g")) || []).length, 2, "prepare and assembly use the same count");
   assert.equal((yml.match(/--timings=tools\/ci\/simulation-times-1214\.json/g) || []).length, 2);
+  const endurance = fs.readFileSync(path.join(ROOT, ".github/workflows/alpha-endurance.yml"), "utf8");
+  assert.match(endurance, /freebuff\/desktop-consolidated-1214/, "the consolidated candidate runs the endurance gate");
+  const security = fs.readFileSync(path.join(ROOT, ".github/workflows/desktop-head-security.yml"), "utf8");
+  assert.match(security, /work\/desktop-next-1214/, "the consolidated PR base runs the head security gate");
   assert.match(yml, new RegExp("for shard in " + Array.from({ length: count }, (_, i) => i + 1).join(" ") + "; do"));
 });

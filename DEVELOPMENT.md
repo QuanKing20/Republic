@@ -1,3 +1,36 @@
+## Dec 14 CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-consolidated-1214`, from #256 `1acf8d39`)
+
+One candidate for owner review. It combines the released #256 readiness work with #255's graphical delta; it does not
+merge either, and it keeps #257 and PCX out.
+
+**#255 applied by file.** Only the 18 non-screenshot paths of #255's true delta (`7759153bb..f23b1ea0d`) were taken:
+the plate keeps the approved picture's own width (`src/scenes.js`, `src/ui3.css`), the Executive band does not paint the
+same room twice, portraits follow the 4:5 source, and the Visual Studio tools, tests, fault detectors, workflow and
+evidence are present. #255's `DEVELOPMENT.md` and `docs/CHECKPOINT.*` were not taken because they would revert #256.
+`src/office.js`, the ladder strategies, career coverage, the runtime profile/budget, election-integrity tests, package
+guards and the six-shard schedule remain exactly as #256 released them. `assets/`, `index.html`, the save shape
+(`SAVE_VER` 11) and `src/contest.js` are untouched; PCX is absent.
+
+**The 133-case inventory is explicit.** #253's four ladder strategies added 24 cases to the full simulation (109 →
+133), so the committed timing profile no longer covers the plan. `tools/qa/lab/case-plan.js` is now the single case
+inventory for `qa.js` and the schedule test. The runner reuses the 109 measured case weights, estimates the 24 new
+cases from the cold-start family weight, records `timing:"partial"` and `timingCases:109` in the proof, and still
+runs every case. `tests/ci-simulation-plan.test.js` proves the 133 cases, the partial profile, one-shard membership
+and the contract in a clean temporary repository. No shard was added.
+
+**Verification on this tree.** Full suite **1,717 tests, 1,707 pass, 10 skipped, 0 fail** (exit 0, 518.6 s); the 10
+skips are the in-game fault tests, run separately with Pillow 12.3.0 and NumPy 2.2.6: **10/10**, plus **18/18**
+Python detector tests. Studio tests 42/43 (one Windows symlink skip), save compatibility 12/12 including a 200-quarter
+career, accessibility/editorial/runtime 40/40, `audit-m16` 0 errors/defects/overflow, nine real Chromium captures with
+0 defects and 0 page errors. Secret scan: 895 tracked files and full history, 0 findings, 3 recorded test fixtures.
+Repository audit: 0 high, 35 classified review items. Package: **588 files, 14,620,388 bytes**, SHA-256
+`238167538b4de461c35560bb59646adb07f07eca1a4940c82ac40ff70c0a377f`, only `Republic/`, 0 development entries.
+
+**Gates.** `visual-studio` runs on the PR/push; `integrated-qa` enables the full simulation and browser jobs;
+`desktop-head-security` now covers the `work/desktop-next-1214` base; `alpha-endurance` now covers this branch. Hosted
+CI was not awaited or polled. A person has not judged the screens as paintings; that remains #255's open item. The
+full 133-case timing profile needs a complete hosted run. Details: `docs/dev-toolkit/consolidated-1214.md`.
+
 ## Dec 14 DESKTOP READINESS (`freebuff/desktop-readiness-1214`, from #250 `759eed2d`)
 
 Selective integration of #253 plus runtime measurement. No balance weight, save shape, artwork, spending or merge change.
