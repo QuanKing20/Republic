@@ -179,3 +179,15 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Promises and recorded votes | **Tested and corrected.** 5 roll-call tests (kept/broken/open/unresolved, both directions, Present, unrecorded decision, archive cross-talk); precedence bug in `pledgesDue` fixed; History → *Your word* shows status, dates and reason |
 | Gates on `76ea7f05` | Full suite **1,554/1,554**; six careers `accepted:true` (CA 4/4/4, OH 1/1/1) at that revision; `audit-m16` 0/0/0; experience audit 0 errors |
 | Open | Owner review of `ELX 1`; human play of story expiries; newsroom pass on similar-grammar headlines |
+
+## Desktop consolidation and playtest readiness (2026-12-13, `freebuff/desktop-consolidation-234`)
+| Item | State |
+|---|---|
+| #234 save recovery and accessibility | **Integrated and tested.** Metadata-only quota failure keeps the committed save and drops the stale label; quota import stays pending with an alert; dialogs inert the page and keep focus; election-night landmarks are presentational and the winner is labelled; slot labels use the loaded game's office. The other lane's regenerated artwork captures were not taken |
+| #235 single-writer ownership | **Piloted.** `tools/branch-owner.js`, docs, checkpoint changes and 12 ownership tests are in the tree; the lane used claim → verify → checkpoint → release. Cooperative only; no force-push, no permission change |
+| Story expiries a player can read | **Fixed.** Every expired ask names its story and the world's own default result; a file closed by events names its outcome; the acted-then-expired case says so. Three regression tests |
+| Repetitive news grammar | **Improved.** The 25× `<state>: <bill title>` repeat is now four forms by lawbook id (0 remaining); plant milestones rotate three forms. Annual reviews and distinct retirements remain by design |
+| Preserved work | Promises judged by roll calls, per-kind decision outcomes, digest, group voices, headline rotation and History → *Your word* are unchanged and pass |
+| Gates at `310625249` | Full suite **1,565/1,565**; six careers `accepted:true` (CA 4/4/4, OH 1/1/1); desktop **128/128**; `audit-m16` 0/0/0; 200-quarter endurance pass; package **PASS 8/8** (`sha256 abc686b9…`); recovery old→new package pass; experience audit 0 errors |
+| Playable build | 588 files, 14,613,749 bytes; `Play Republic.cmd` at the root builds and opens it; no tests, tools, QA material or developer notes inside |
+| Open | Owner review of `ELX` and the consolidated candidate; human play of story expiries; #236 stays inert |
