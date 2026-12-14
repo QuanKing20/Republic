@@ -117,6 +117,15 @@
       "remote": "aed300d16ed8f1b96b0be8c60d24ee9fd95bc50d",
       "note": "Toolkit second tranche published: dependency map with load order, callers, cross-file references, impact, duplicates and possible tests; bounded task briefings; paired benchmark (15/15 symbols rank 1, 8 author-written task briefs 37.5% top-1 / 56% coverage, 0.14 ms/query, ~6 MB heap); replay adapter on the game's own index.html with fresh contexts and stable signatures; three historical defects reproduced on their own sources and clean on the control, each minimised; #243 minimiser wired to real gameplay steps; 15 new tests (all fail on 8172feb76); full suite 1605 pass / 0 fail / 1 skipped; secret scan 792 files 0 findings; no src, save, package or dependency change; audit-m16 not applicable (no interface change) and unavailable in this worktree (no playwright install).",
       "dirty": []
+    },
+    {
+      "at": "2026-12-14T18:38:47.434Z",
+      "branch": "freebuff/toolkit-resource-replay-1214",
+      "head": "f9568527672b11bfaa9712964d34e68c320eba54",
+      "owner": "toolkit-resource-replay",
+      "remote": "f9568527672b11bfaa9712964d34e68c320eba54",
+      "note": "Toolkit phase 2: independent briefing evaluation (24 commits by other authors; recall@4 37.5% vs 32.6% before), scope-aware callers (159 of 1,223 sampled call sites were local; add 178->25; cross-file refs -20.6%; +41 MB; ranking identical), five real defects in the replay corpus (5/5 reproduced and clean on control, 3 reduced), one bounded work queue for tests/browser/Ollama/ComfyUI (journal, duplicate suppression, one recovery, priority, adaptive cap; 24 duplicate submissions -> 8 jobs; repeated plan -> 0; concurrency bounded at the budget). Seven toolkit defects corrected with tests. 20 new tests pass; full suite 1625 pass / 0 fail / 1 skipped; secret scan 809 files, 0 findings. No src, save, package, dependency or merge.",
+      "dirty": []
     }
   ]
 }
