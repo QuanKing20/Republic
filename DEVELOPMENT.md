@@ -1,3 +1,34 @@
+## Dec 14 DEVELOPMENT TOOLKIT: A REAL DEPENDENCY MAP AND A WORKING REPLAY (`freebuff/toolkit-intelligence-replay-1214`, from #243 `8172feb76`)
+
+Development-only tools; no player-facing code, save shape, package, dependency or CI policy changed. Details and limits:
+`docs/dev-toolkit/second-tranche.md`, `docs/research/dev-toolkit.md`.
+
+**Repository intelligence.** `tools/dev/depmap.js` maps 61 source files: load order from `index.html`, definitions with
+lines, call sites (a declaration is not a call), callers, cross-file references in load order, reverse-dependency
+impact, duplicate names across files (27) and possible tests per symbol. `tools/dev/brief.js` turns a task into a bounded
+briefing with the files to read, their callers, dependencies, tests, flags and the project rule that binds them.
+Measured on the same tree (`docs/dev-toolkit/bench-intel.md`): 15 sampled symbols resolve to their declaring file at
+rank 1 (100%, same as #243's locator; text search 46.7%); 8 author-written task briefs 37.5% top-1 and 56% expected-file
+coverage against 37.5% / 38% for the locator. Index 412 ms, 0.14 ms per query, ~6 MB retained heap. Two ranking defects
+found while measuring: locals counted as global definitions (symbol top-1 93.3% -> 100%) and single-term matches beating
+files that answer more of the request (task top-1 25% -> 37.5%).
+
+**Automatic debugging.** `tools/dev/replay.js` boots the game's own scripts from its own `index.html` in an isolated
+context, one fresh context per run, and reduces a failure to a stable signature; `replay-capture.js` records revision,
+Node version, source hash, boot time and stability; `materialize()` replays an older revision's sources; the minimiser
+from #243 is wired to real gameplay steps. Three historical defects reproduced on the sources that had them and pass on
+the control: the federal statute counted as a competing state law (`e496023aa`, 4 -> 2 steps), the evidence weight capped
+at four competitors (`e496023aa`, 4 -> 2), and the twelve-quarter check promised but never made (`cf181b79b`, 1 -> 0,
+control at the fix commit on another lane). A synthetic fault injection proves the crash path (`ERR:Error:...`, 4 -> 3
+steps). `tests/dev-toolkit-intel.test.js` (7) and `tests/dev-toolkit-replay.test.js` (8) cover the scanner traps, the
+map, deterministic replay, defect and negative control, capture stability and minimisation; all 15 fail on `8172feb76`
+because the modules do not exist there.
+
+**Not claimed.** No independent benchmark, no measurement of developer time saved, no corpus of captured failures, so
+the registry's "90% replay success" and "30% less discovery time" exit criteria are not met. Minimisation is
+single-deletion under the observed oracle, not globally minimal. Tree-sitter was researched, not installed: adding a
+parser would be a dependency change, which the lane forbids.
+
 ## Dec 14 WHAT A LAW CAN BE CREDITED WITH, AND WHAT THE RECORD SAYS WHEN IT CANNOT (`freebuff/desktop-experience-233`, PR #237)
 
 **The defect.** The previous cycle gave every state law the player did not carry a measured six-quarter record. In
