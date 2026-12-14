@@ -74,6 +74,14 @@ const summary = {
 const out = path.join(ROOT, "qa-report/toolkit");
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, "bench-brief.json"), JSON.stringify(summary, null, 1) + "\n");
+// Clip before encoding so the preview never splits an entity or a Unicode code point.
+function taskPreview(subject) {
+  return Array.from(subject).slice(0, 72).map(ch => {
+    if (ch === "\r" || ch === "\n") return " ";
+    return "&<>|\\`*_[]~".includes(ch) ? `&#${ch.codePointAt(0)};` : ch;
+  }).join("");
+}
+
 const lines = [
   `# Briefing accuracy on an independent task set — ${summary.revision.slice(0, 9)} (Node ${process.version})`, "",
   `Tasks: ${summary.corpus} commits by other authors. Task text = the commit subject; expected files = the src/ files that commit changed.`, "",
@@ -83,7 +91,7 @@ const lines = [
   `Heap: depmap ~${summary.heap.depmapMB} MB, scoped adds ~${summary.heap.scopedAddsMB} MB (no forced GC).`, "",
   "## Per task", "",
   "| Task | Expected | depmap top 4 | Hit |", "|---|---|---|---|",
-  ...systems[2].rows.map(r => `| ${r.subject.replace(/\|/g, "\\|").slice(0, 72)} | ${r.expected.join(", ")} | ${r.got.join(", ")} | ${(r.recall * 100).toFixed(0)}% |`),
+  ...systems[2].rows.map(r => `| ${taskPreview(r.subject)} | ${r.expected.join(", ")} | ${r.got.join(", ")} | ${(r.recall * 100).toFixed(0)}% |`),
 ];
 fs.writeFileSync(path.join(out, "bench-brief.md"), lines.join("\n") + "\n");
 console.log(lines.slice(0, 12).join("\n"));

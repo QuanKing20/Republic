@@ -16,6 +16,13 @@ const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const tmp = (p) => fs.mkdtempSync(path.join(os.tmpdir(), p));
 
+// Check the exact served wrapper before running the same shim in the fixture realm.
+function runIsolation(ctx) {
+  const body = `(${VS.studioIsolate.toString()})(window);`;
+  assert.strictEqual(VS.isolateScript(), `<script data-studio-isolation>${body}</script>`);
+  vm.runInContext(body, ctx);
+}
+
 test("every scenario boots a real screen through the game's own functions", () => {
   const ids = VS.SCENARIOS.map((s) => s.id);
   assert.equal(new Set(ids).size, ids.length, "two scenarios share an id");
@@ -75,7 +82,7 @@ test("a scenario cannot read or overwrite the player's storage", () => {
     document: { documentElement: { dataset: {} } },
   };
   const ctx = vm.createContext({ window: win });
-  vm.runInContext(VS.isolateScript().replace(/<\/?script[^>]*>/g, ""), ctx);
+  runIsolation(ctx);
 
   // The game's own calls, made against the studio's page: every one of them must land in memory only.
   win.localStorage.setItem("rpsA", "FIXTURE");
@@ -99,7 +106,7 @@ test("the isolation shim answers every durable store, and says so", () => {
   const win = { navigator: {}, document: { documentElement: { dataset: {} } } };
   win.document.cookie = "real=1";
   const ctx = vm.createContext({ window: win });
-  vm.runInContext(VS.isolateScript().replace(/<\/?script[^>]*>/g, ""), ctx);
+  runIsolation(ctx);
 
   assert.equal(win.document.documentElement.dataset.studioStorage, "isolated",
     "the shim did not install: " + win.document.documentElement.dataset.studioStorageWhy);
@@ -127,7 +134,7 @@ test("when the shim cannot install, the scene is marked failed and does not boot
   const win = { document: { documentElement: { dataset: {} } }, navigator: {} };
   Object.defineProperty(win, "localStorage", { value: real, configurable: false, writable: false });
   const ctx = vm.createContext({ window: win });
-  vm.runInContext(VS.isolateScript().replace(/<\/?script[^>]*>/g, ""), ctx);
+  runIsolation(ctx);
 
   assert.equal(win.document.documentElement.dataset.studioStorage, "failed", "a failed shim was reported as isolated");
   assert.match(win.document.documentElement.dataset.studioStorageWhy, /localStorage/);
