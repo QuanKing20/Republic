@@ -6,7 +6,7 @@ const fs = require("node:fs"), path = require("node:path");
 const { Bot } = require("../play/bot"), { STRATEGIES } = require("../play/strategies");
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith("--" + k + "=")); return a ? a.slice(k.length + 3) : d; };
 const Q = +arg("quarters", 80), NS = +arg("seeds", 4), S0 = +arg("seed0", 900), OUT = arg("out", "qa-report/political");
-const ELX = +arg("elx", 0), NPR = +arg("npr", 0), HXS = +arg("hxs", 0);
+const ELX = +arg("elx", 0), NPR = +arg("npr", 0), HXS = +arg("hxs", 0), PRS = +arg("prs", 0);
 const STATES = arg("states", "OH,TX,CA").split(","), STR = arg("strategies", "climber,networker,statesman,legislator,strategist").split(",");
 const races = [];
 for (const strat of STR) for (const st of STATES) for (let i = 0; i < NS; i++) {
@@ -15,6 +15,7 @@ for (const strat of STR) for (const st of STATES) for (let i = 0; i < NS; i++) {
   if (ELX) b.call("elx", `ELX=${ELX}`);
   if (NPR) b.call("npr", `NPR=${NPR}`);
   if (HXS) b.call("hxs", `HXS=${HXS}`);
+  if (PRS) b.call("prs", `PRS=${PRS}`);
   b.call("hook", `(()=>{const o=termsOf;termsOf=function(C,x){const r=o(C,x);if(r.D&&r.R&&(r.D.P||r.R.P)){globalThis.__LT=globalThis.__LT||{};globalThis.__LT[C.k]=r.x.P.map(p=>[p[0],+p[1].toFixed(2)])}return r}})()`);
   const seen = new Set();
   for (let q = 0; q < Q && !b.dead && !b.crashed; q++) {
