@@ -117,6 +117,15 @@
       "remote": "ced731de56c3484fefc478844f2db1f85ff3c0a2",
       "note": "The twelve-quarter check the record promised is now made: a law with an early verdict is read once more at twelve quarters (held, reversed, faded or unclear), the sponsor answers at half weight only when the reading can be read, persistence is read from the twelve-quarter figures themselves while the weight comes from the six-quarter evidence, and an old save does not replay checks it slept through. Nine natural careers: 93 second readings, of the 12 decisive early verdicts 10 held / 1 reversed / 0 faded / 1 unclear, 13 sponsor answers, history entries 83 -> 92, 0 errors. 8 new tests fail 8/8 on cf181b79b; full suite 1594/1594; audit-m16 none; desktop acceptance exit 0; gov-integrity 0 rejects; secret scan 788 files 0; browser check qa-law-twelve exit 0 with screenshots reviewed.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-14T16:55:46.132Z",
+      "branch": "freebuff/desktop-experience-233",
+      "head": "7232be85c885b5c6869b9652f7be757cd91855a0",
+      "owner": "career-depth",
+      "remote": "ced731de56c3484fefc478844f2db1f85ff3c0a2",
+      "note": "Publish the twelve-quarter second reading for release",
+      "dirty": []
     }
   ]
 }
