@@ -10,6 +10,7 @@ const STATES = arg("states", "OH,TX,CA").split(","), STR = arg("strategies", "id
 const rows = [];
 for (const strat of STR) for (const st of STATES) for (let i = 0; i < NS; i++) {
   const sd = S0 + i, S = STRATEGIES[strat], b = new Bot({ st, pt: sd % 2 ? "D" : "R", sd, start: S.start, se: S.se || "comp", age: S.age }, { label: "audit", controlled: false });
+  if (+arg("elx", 0)) b.call("elx", `ELX=${+arg("elx", 0)}`);
   if (b.dead) continue;
   for (let q = 0; q < Q && !b.dead && !b.crashed; q++) { try { S.quarter(b, q); } catch (e) {} b.tick(); }
   const m = b.m, x = b.call("audit", `JSON.stringify({acc:(G.me.acc||[]).length,dl:G.dl.reduce((a,d)=>(a[d.st]=(a[d.st]||0)+1,a),{}),off:G.off,cash:G.cash,ap:typeof appr=="function"?appr():null,wb:G.me.wb||0,rk:(G.rep||{}).k||0,rb:(G.rep||{}).b||0})`);
