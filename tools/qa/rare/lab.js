@@ -92,12 +92,12 @@ function runEngine(spec) {
     const p0 = P.make(spec.ix * 1000 + k, "r"), root = { id: nid++, parent: -1, bot: b, q: 0, genome: [], tokens: new Set(), facts: null, visits: 0, yield: 0, handle: null, persona: p0, root: k };
     let cur = root, r = roll(root, p0, Math.min(PR.chunk, PR.warm));
     root.q = b.q; root.facts = r.prev; root.tokens = r.toks; root.genome = [{ q0: 0, q1: b.q, p: p0.id, g: p0.g }]; root.cell = S.cell(r.prev);
-    root.handle = F.save(b); all.push(root); cells.set(k + root.cell, root);
+    root.handle = F.save(b); if (spec.fp) root.fp = dig(F.fingerprint(b)); all.push(root); cells.set(k + root.cell, root);
     while (b.q < PR.warm && !b.crashed && acc.ticks < spec.budget) {
       r = roll(cur, p0, Math.min(PR.chunk, PR.warm - b.q)); if (!r.prev) break;
       const c = k + S.cell(r.prev), isNew = r.nov > 0 || !cells.has(c);
       const e = { id: nid++, parent: cur.id, bot: b, root: k, q: b.q, genome: [...cur.genome, { q0: r.q0, q1: b.q, p: p0.id, g: p0.g }], tokens: r.toks, facts: r.prev, visits: 0, yield: r.nw, handle: null, cell: S.cell(r.prev), persona: p0 };
-      if (isNew) { e.handle = F.save(b); cells.set(c, e); } else e.handle = null;
+      if (isNew) { e.handle = F.save(b); if (spec.fp) e.fp = dig(F.fingerprint(b)); cells.set(c, e); } else e.handle = null;
       all.push(e); cur = e;
     }
   }
@@ -117,14 +117,14 @@ function runEngine(spec) {
     ent.yield += res.nw * 0.5;
     if (res.nov > 0 || !old) {
       const child = { id: nid++, parent: ent.id, bot: b, root: ent.root, q: b.q, genome: [...ent.genome, { q0: res.q0, q1: b.q, p: persona.id, g: persona.g, nd }], tokens: res.toks, facts: f, visits: 0, yield: res.nw, handle: null, cell: S.cell(f), persona };
-      child.handle = F.save(b); all.push(child); cells.set(c, child); ent.yield += 1;
+      child.handle = F.save(b); if (spec.fp) child.fp = dig(F.fingerprint(b)); all.push(child); cells.set(c, child); ent.yield += 1;
       const held = all.filter(e => e.handle != null && e.bot === b);
       if (held.length > CAP) { // evict the least promising snapshot of this world (its genome stays in the archive and can still be replayed)
         const worst = held.filter(e => e.parent !== -1 && e !== child).sort((x, y) => (x.yield / (1 + x.visits)) - (y.yield / (1 + y.visits)))[0]; if (worst) { F.drop(b, worst.handle); worst.handle = null; } }
     }
   }
   for (const b of new Set(all.map(e => e.bot))) { b.finish(); acc.find(b); }
-  const archive = all.map(e => ({ id: e.id, parent: e.parent, root: e.root, q: e.q, cell: e.cell, tokens: e.tokens.size, genome: e.genome }));
+  const archive = all.map(e => ({ id: e.id, parent: e.parent, root: e.root, q: e.q, cell: e.cell, tokens: e.tokens.size, genome: e.genome, cfg: e.bot.cfg, fp: e.fp }));
   const leaves = all.filter(e => !all.some(x => x.parent === e.id));
   for (const e of leaves) acc.careers.push({ who: "engine#" + e.id, st: spec.st, q: e.q, off: e.facts.off, top: e.facts.off, laws: e.facts.laws, ap: e.facts.ap, tokens: e.tokens.size });
   return acc.out({ archive, cells: cells.size, entries: all.length, rounds, cfgs: all.filter(e => e.parent === -1).map(e => e.bot.cfg) });

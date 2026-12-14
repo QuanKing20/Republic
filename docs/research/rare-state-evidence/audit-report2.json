@@ -1,0 +1,339 @@
+{
+ "careers": 25,
+ "kinds": {
+  "persona": 15,
+  "bot": 10
+ },
+ "geneEffects": [
+  {
+   "gene": "file",
+   "top": 0.48,
+   "laws": 0.81,
+   "ap": 0.08,
+   "winRate": 0.16
+  },
+  {
+   "gene": "tax",
+   "top": 0.08,
+   "laws": 0.17,
+   "ap": -0.27,
+   "winRate": -0.31
+  },
+  {
+   "gene": "spend",
+   "top": 0.51,
+   "laws": 0.33,
+   "ap": -0.48,
+   "winRate": 0.13
+  },
+  {
+   "gene": "neg",
+   "top": -0.05,
+   "laws": -0.21,
+   "ap": -0.15,
+   "winRate": 0.35
+  },
+  {
+   "gene": "camp",
+   "top": 0.6,
+   "laws": 0.24,
+   "ap": -0.04,
+   "winRate": 0.32
+  },
+  {
+   "gene": "fund",
+   "top": -0.4,
+   "laws": 0,
+   "ap": 0.32,
+   "winRate": 0.1
+  },
+  {
+   "gene": "ambition",
+   "top": 0.26,
+   "laws": 0.34,
+   "ap": 0.69,
+   "winRate": 0.04
+  },
+  {
+   "gene": "jump",
+   "top": -0.33,
+   "laws": 0.04,
+   "ap": 0.16,
+   "winRate": -0.09
+  },
+  {
+   "gene": "yes",
+   "top": 0.06,
+   "laws": 0.1,
+   "ap": -0.62,
+   "winRate": -0.22
+  },
+  {
+   "gene": "ign",
+   "top": 0.1,
+   "laws": -0.24,
+   "ap": -0.13,
+   "winRate": 0
+  },
+  {
+   "gene": "scatter",
+   "top": -0.1,
+   "laws": -0.27,
+   "ap": 0.02,
+   "winRate": -0.22
+  },
+  {
+   "gene": "relate",
+   "top": -0.46,
+   "laws": -0.24,
+   "ap": 0.12,
+   "winRate": -0.24
+  },
+  {
+   "gene": "probe",
+   "top": -0.17,
+   "laws": 0.33,
+   "ap": 0.28,
+   "winRate": 0.29
+  },
+  {
+   "gene": "stay",
+   "top": -0.09,
+   "laws": 0.2,
+   "ap": -0.11,
+   "winRate": 0.04
+  }
+ ],
+ "bots": {
+  "grassroots": {
+   "n": 4,
+   "top": 1,
+   "laws": 1.25,
+   "approval": 19.75,
+   "winRate": 86.36
+  },
+  "strategist-citizen": {
+   "n": 4,
+   "top": 1.9,
+   "laws": 5.5,
+   "approval": 62.5,
+   "winRate": 92
+  },
+  "statesman": {
+   "n": 1,
+   "top": 4.6,
+   "laws": 4,
+   "approval": 15,
+   "winRate": 80
+  },
+  "strategist": {
+   "n": 1,
+   "top": 1,
+   "laws": 10,
+   "approval": 62,
+   "winRate": 85.71
+  }
+ },
+ "elections": {
+  "seat": {
+   "races": 124,
+   "winPct": 86.29,
+   "meanShare": 58.94,
+   "landslidePct": 12.9
+  },
+  "ush": {
+   "races": 13,
+   "winPct": 46.15,
+   "meanShare": 52.47,
+   "landslidePct": 7.69
+  },
+  "uss": {
+   "races": 3,
+   "winPct": 66.67,
+   "meanShare": 55.87,
+   "landslidePct": 0
+  },
+  "pres": {
+   "races": 1,
+   "winPct": 0,
+   "meanShare": 42.7,
+   "landslidePct": 0
+  },
+  "gov": {
+   "races": 4,
+   "winPct": 75,
+   "meanShare": 65.47,
+   "landslidePct": 0
+  }
+ },
+ "effort": {
+  "lowEffortCareers": 1,
+  "lowEffortWinPct": 50,
+  "highEffortCareers": 6,
+  "highEffortWinPct": 81.08
+ },
+ "idle": {
+  "careers": 0,
+  "winPct": null
+ },
+ "decisions": {
+  "total": 443,
+  "inert4Pct": 29.12,
+  "inert1Pct": 30.25,
+  "byKind": {
+   "ask": {
+    "n": 95,
+    "inert4": 11,
+    "inert1": 11
+   },
+   "grp": {
+    "n": 41,
+    "inert4": 0,
+    "inert1": 0
+   },
+   "sto": {
+    "n": 40,
+    "inert4": 20,
+    "inert1": 26
+   },
+   "sx.out": {
+    "n": 36,
+    "inert4": 2,
+    "inert1": 1
+   },
+   "sx.crw": {
+    "n": 28,
+    "inert4": 2,
+    "inert1": 4
+   },
+   "vote": {
+    "n": 23,
+    "inert4": 1,
+    "inert1": 1
+   },
+   "floor": {
+    "n": 21,
+    "inert4": 21,
+    "inert1": 21
+   },
+   "sx.gra": {
+    "n": 20,
+    "inert4": 0,
+    "inert1": 0
+   },
+   "exec": {
+    "n": 19,
+    "inert4": 17,
+    "inert1": 18
+   },
+   "obj": {
+    "n": 18,
+    "inert4": 18,
+    "inert1": 18
+   },
+   "sx.prj": {
+    "n": 17,
+    "inert4": 3,
+    "inert1": 4
+   },
+   "con": {
+    "n": 16,
+    "inert4": 0,
+    "inert1": 0
+   },
+   "carry": {
+    "n": 14,
+    "inert4": 3,
+    "inert1": 1
+   },
+   "hear": {
+    "n": 14,
+    "inert4": 14,
+    "inert1": 14
+   },
+   "run": {
+    "n": 13,
+    "inert4": 13,
+    "inert1": 13
+   },
+   "ecn": {
+    "n": 9,
+    "inert4": 0,
+    "inert1": 0
+   },
+   "sx.spe": {
+    "n": 5,
+    "inert4": 0,
+    "inert1": 0
+   },
+   "sx.gre": {
+    "n": 3,
+    "inert4": 1,
+    "inert1": 0
+   },
+   "sx.grf": {
+    "n": 3,
+    "inert4": 0,
+    "inert1": 0
+   },
+   "camp": {
+    "n": 3,
+    "inert4": 2,
+    "inert1": 1
+   },
+   "sx.site": {
+    "n": 2,
+    "inert4": 0,
+    "inert1": 0
+   },
+   "sx.cor": {
+    "n": 1,
+    "inert4": 0,
+    "inert1": 0
+   },
+   "sx.ind": {
+    "n": 1,
+    "inert4": 1,
+    "inert1": 1
+   },
+   "sx.grb": {
+    "n": 1,
+    "inert4": 0,
+    "inert1": 0
+   }
+  }
+ },
+ "progress": {
+  "careers": 25,
+  "neverInOffice": 0,
+  "endOutOfOffice": 1,
+  "outQuartersMean": 19.92,
+  "noLaws": 7,
+  "reachedFederal": 6,
+  "topHist": {
+   "1": 19,
+   "3": 2,
+   "4": 1,
+   "4.6": 3
+  }
+ },
+ "repetition": {
+  "meanUniqueRatio": 0.49,
+  "worst": [
+   {
+    "who": "a4301",
+    "r": 0.408
+   },
+   {
+    "who": "strategist-citizen",
+    "r": 0.433
+   },
+   {
+    "who": "strategist",
+    "r": 0.444
+   }
+  ]
+ },
+ "findings": [],
+ "crashes": []
+}

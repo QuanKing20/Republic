@@ -6,7 +6,7 @@
 const fs = require("node:fs"), path = require("node:path");
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith("--" + k + "=")); return a ? a.slice(k.length + 3) : d; };
 const load = (dir, arm) => fs.readdirSync(dir).filter(f => f.startsWith(arm + "-")).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"))).sort((a, b) => a.spec.ix - b.spec.ix);
-const ARMS = ["bots", "personas", "engine"];
+const ARMS = ["bots", "personas", "qd", "engine"];
 function catalog(calibDir, rare) {
   const cal = {}; for (const a of ARMS) { try { cal[a] = load(calibDir, a); } catch (e) { cal[a] = []; } }
   const botCareers = cal.bots.reduce((n, i) => n + i.careers.length, 0), freq = {}, universe = new Set();
@@ -36,6 +36,7 @@ function score(holdDir, cat) {
     res.ratioPooled = +(E.rarePooled / B.rarePooled).toFixed(2); res.ratioAll = +(E.allPerIsland / B.allPerIsland).toFixed(2);
     const P = res.arms.personas; if (P && P.perIsland.length === B.perIsland.length) { res.personaRatioPerIsland = +(P.rarePerIsland / B.rarePerIsland).toFixed(2); res.engineVsPersona = +(E.rarePerIsland / P.rarePerIsland).toFixed(2); res.engineVsPersonaCI = boot(E.perIsland, P.perIsland).map(x => +x.toFixed(2)); }
   }
+  for (const a of ["personas", "qd", "engine"]) { const X = res.arms[a], B2 = res.arms.bots; if (X && B2 && X.perIsland.length === B2.perIsland.length && B2.perIsland.length) res.vsBots = { ...(res.vsBots || {}), [a]: { ratio: +(X.rarePerIsland / B2.rarePerIsland).toFixed(2), ci95: boot(X.perIsland, B2.perIsland).map(x => +x.toFixed(2)), pooledRatio: +(X.rarePooled / B2.rarePooled).toFixed(2), winsIslands: X.perIsland.filter((v, i) => v > B2.perIsland[i]).length } }; }
   return res;
 }
 if (require.main === module) {
