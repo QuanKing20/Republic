@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-14T16:53:47.367Z | work/desktop-ci-242 | 5ef44e5e282ee1b79be95dcb66f2719166728714 | work-ci-242 | Use multiline workflow mappings for exact-head career checks on Linux and Windows&#44; static checks clean | 1 file&#40;s&#41; |
 | 2026-12-14T16:52:09.331Z | work/desktop-qa-242 | 794b5207b8e876907314189b5442ddf770907d24 | work-qa-242 | Refresh Executive acceptance from 794b5207 and verify all 37 pinned evidence and save checks | 22 file&#40;s&#41; |
 | 2026-12-14T16:50:10.918Z | work/desktop-qa-242 | f90dff3a525c59472ebaf6d8b9cfe8aa4ba9a2cc | work-qa-242 | Bind political test fixtures as data and name desktop resource groups&#44; counts and state graphics | 9 file&#40;s&#41; |
 | 2026-12-14T16:44:20.386Z | work/desktop-integration-e496 | 199b169dc9d47439882fe2cbb13acfa39fabb359 | work-integrate-1214 | Consolidate frozen e496023 with isolated Executive controls&#44; strict SARIF&#44; three packed upgrades and parallel desktop acceptance | 9 file&#40;s&#41; |

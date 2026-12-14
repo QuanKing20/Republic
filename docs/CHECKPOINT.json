@@ -160,6 +160,17 @@
         " M QA/screenshots/art-executive-optin/resilience.json",
         " M QA/screenshots/art-executive-optin/restored-after-failure.png"
       ]
+    },
+    {
+      "at": "2026-12-14T16:53:47.367Z",
+      "branch": "work/desktop-ci-242",
+      "head": "5ef44e5e282ee1b79be95dcb66f2719166728714",
+      "owner": "work-ci-242",
+      "remote": "5ef44e5e282ee1b79be95dcb66f2719166728714",
+      "note": "Use multiline workflow mappings for exact-head career checks on Linux and Windows, static checks clean",
+      "dirty": [
+        "M .github/workflows/career-interface.yml"
+      ]
     }
   ]
 }
