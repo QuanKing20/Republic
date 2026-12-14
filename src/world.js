@@ -10,14 +10,14 @@ function bioOf(m){const f=isF(m),first=m.nm.split(" ")[0],town=homeTown(m),v=Mat
  return`${o} ${sub} first won office in ${yr} and is ${ideoW(m.ideo)} in the ${FNAME(m.fac)}${tr.length?`, ${tr.join(" and ")}`:""}. ${CATS[m.cat]?`${sub==="She"?"Her":"His"} district cares most about ${CATS[m.cat]}.`:""}`}
 function careerOf(m){const out=[],ch=chOf(m),y0=2027+Math.floor(G.n.q/4)-(m.yrs||0);out.push([(y0-2027)*4,`First elected${m.st?" to represent "+m.st:""}`+(m.dist?`, district ${m.dist}`:"")]);
  if(ch){const ld=G.ld[ch];if(ld.lead==m.id)out.push([G.n.q-1,`${CHN[ch]} ${LEADN[ch]}`]);else if(ld.min==m.id)out.push([G.n.q-1,`${CHN[ch]} minority leader`]);for(const c of G.cm[ch||"SH"]||[]){if(c.chair==m.id)out.push([G.n.q-1,`Chairs the ${c.nm} committee`]);else if(c.rank==m.id)out.push([G.n.q-1,`Ranking member, ${c.nm}`]);else if(c.mem.includes(m.id)&&out.length<7)out.push([G.n.q-2,`Sits on ${c.nm}`])}}
- (m.car||[]).forEach(e=>out.push([e.q,e.t]));for(const s of G.sto||[])if(s.mid==m.id&&s.lines&&s.lines[0])out.push([s.q||0,s.lines[0].t]);return out.sort((a,b)=>b[0]-a[0]).slice(0,9)}
+ (m.car||[]).forEach(e=>out.push([e.q,e.t]));for(const s of G.sto||[])if(s.mid==m.id&&s.lines&&s.lines[0])out.push([s.q||0,s.lines[0].t]);if(typeof hxLine=="function"){const l=hxLine(m);if(l)out.push([G.n.q,l])}return out.sort((a,b)=>b[0]-a[0]).slice(0,9)}
 function chron(m,t){if(!m||m.P)return;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>8)m.car.shift()}
 // Voting record: rows [quarter, bill id, code, title] with code 1 Yea / 0 Nay / 2 Present / 3 Not Voting (older saves hold 0/1 only). Legislators keep their last 120 roll calls,
 // the player keeps 800 (rows carry the bill title because old bills leave the archive); every person also keeps lifetime totals m.vs=[Yeas,Nays,Present,Not Voting].
 function recVote(M,b,yes){const pm={};for(const m of M){if(!pm[m.p])pm[m.p]=[0,0];if(m.v===1)pm[m.p][0]++;else if(m.v===0)pm[m.p][1]++}
  for(const m of M){const c=m.v===0||m.v===1||m.v===2||m.v===3?m.v:yes.has(m.id)?1:0,r=m.vr=m.vr||[],vs=m.vs=m.vs||[0,0,0,0];vs[c===1?0:c===0?1:c]++;
   if(m.P){const t=pm[m.p]||[0,0],maj=t[0]>t[1]?1:t[1]>t[0]?0:-1,u=c>1||maj<0?2:c===maj?1:0;m.vu=m.vu||[0,0];if(u<2)m.vu[u?0:1]++;r.push([G.n.q,b.id,c,String(b.t).slice(0,70),u])}else r.push([G.n.q,b.id,c]);
-  const cap=m.P?800:120;if(r.length>cap)r.splice(0,r.length-cap)}}
+  const cap=m.P?800:120;if(r.length>cap)r.splice(0,r.length-cap)};if(typeof hxVote=="function")hxVote(M)}
 function billBy(id){return G.bills.find(b=>b.id==id)||G.done.find(b=>b.id==id)||(G.arch||[]).find(b=>b.id==id)}
 function recOf(m){const out=[];for(const [q,id,y,t0,u] of (m.vr||[]).slice().reverse()){const b=billBy(id);if(b)out.push({q,id,y,u,t:b.t,sp:b.sp,own:b.sp.id==m.id,law:b.st=="law",st:b.st});else if(t0)out.push({q,id,y,u,t:t0,sp:null,own:false,law:false,st:"gone"})}return out}
 // ---- Alliances, favors, whip operations, feuds
@@ -87,7 +87,7 @@ function platTick(){if(G.off<0||!G.plat||!G.plat.length||G.n.q%4!=3)return;const
  for(const c of miss)pub("platform",-.6,`You promised to focus on ${CATS[c]} and did nothing this year`);
  const names=miss.map(c=>CATS[c]),one=names.length==1,list=one?names[0]:names.slice(0,-1).join(", ")+" and "+names[names.length-1];
  post("sto",{key:"pl"+miss.join("")+G.n.q,off:G.off,tab:"Draft",t:one?`Your platform on ${list} is slipping`:`Your platform is slipping on ${list}`,body:one?`Voters expected action on ${list} this year. Opponents say your platform was only words.`:`Voters expected action on ${list} this year, and none of those promises produced ${xl?"a proposal":"a bill"}. Opponents say the platform was only words.`,why:`Platform promises are checked each year. ${xl?"Sending the legislature a proposal on":"Filing a bill on"} ${one?"the issue":"any of them"} answers the criticism.`,dl:3,opts:[{id:"go",l:xl?"Send a proposal":"Draft a bill"},{id:"ok",l:"Noted"}],pri:2})}
-function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();mdLeadTick();G.fav=G.fav||[];favPrune();obTick();G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
+function worldTick(){if(typeof hxTick=="function")hxTick();if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();mdLeadTick();G.fav=G.fav||[];favPrune();obTick();G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
  // 1) NPC bills: sponsors line up undecided colleagues; favors are promised and later repaid
  const act=G.bills.filter(b=>b.sp.id!=0&&!b.req&&(b.st=="committee"||b.st=="calendar")&&members(b.ch).length);let n=0;
  for(const b of act){if(n>=3)break;if(hn(b.id,G.n.q+11)>.38)continue;const sp=who(b.sp.id),M=members(b.ch),P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!sp||sp.P)continue;

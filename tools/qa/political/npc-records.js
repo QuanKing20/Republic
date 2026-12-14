@@ -4,13 +4,14 @@
 const fs = require("node:fs"), path = require("node:path");
 const { Bot } = require("../play/bot"), { STRATEGIES } = require("../play/strategies");
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith("--" + k + "=")); return a ? a.slice(k.length + 3) : d; };
-const Q = +arg("quarters", 80), NS = +arg("seeds", 4), S0 = +arg("seed0", 900), NPR = +arg("npr", 0), OUT = arg("out", "qa-report/political");
+const Q = +arg("quarters", 80), NS = +arg("seeds", 4), S0 = +arg("seed0", 900), NPR = +arg("npr", 0), HXS = +arg("hxs", 0), OUT = arg("out", "qa-report/political");
 const STATES = arg("states", "OH,TX,CA").split(","), STR = arg("strategies", "idle,climber").split(",");
 const rows = [];
 for (const strat of STR) for (const st of STATES) for (let i = 0; i < NS; i++) {
   const sd = S0 + i, S = STRATEGIES[strat], b = new Bot({ st, pt: sd % 2 ? "D" : "R", sd, start: S.start, se: S.se || "comp", age: S.age }, { label: "npc", controlled: false });
   if (b.dead) continue;
   if (NPR) b.call("npr", `NPR=${NPR}`);
+  if (HXS) b.call("hxs", `HXS=${HXS}`);
   b.call("hook", `(()=>{const o=resolve;globalThis.__NL=[];resolve=function(C){const r=o(C);try{const D=C.nom.D,R=C.nom.R;if(D&&R&&!D.P&&!R.P&&C.k!="pres"){const a=npcRec(D,C.seat===D),c=npcRec(R,C.seat===R);__NL.push({k:C.k,rd:a,rr:c,inc:C.seat===D?1:C.seat===R?-1:0,w:r.w,sh:r.sh==null?null:r.sh,sc:(D.sc?1:0)-(R.sc?1:0),ld:(D.yrs||0)-(R.yrs||0)})}}catch(e){}return r}})()`);
   for (let q = 0; q < Q && !b.dead && !b.crashed; q++) { try { S.quarter(b, q); } catch (e) {} b.tick(); }
   const L = b.call("log", "JSON.stringify(globalThis.__NL||[])");
