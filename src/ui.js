@@ -88,7 +88,7 @@ function dossierRibbonH(ap){
  <div class="chips dossier-resources">
  ${ribbonMetric(job?"appr":"nid",job?"Job approval":"Name recognition",rating+"%",job?"Public job rating":"Voters who know you",meter)}
  ${ribbonMetric("slots","Quarter schedule",open+" / "+mx,"Actions available",slots)}
- ${job?`<div class="dossier-group" aria-label="Office resources">
+ ${job?`<div class="dossier-group" role="group" aria-label="Office resources">
  ${ribbonMetric("bud","Office budget","$"+Math.round(G.bud||0)+"k","Public office funds")}
  ${ribbonMetric("staff","Office staff",String(G.stf||0),"Staff on payroll")}
  </div>`:`${ribbonMetric("org","Volunteers",String(Math.round((G.me.oo?.org||0)*100)/100),"Your volunteer network")}${ribbonMetric("allies","Party allies",String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length),"Support in your party")}`}

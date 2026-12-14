@@ -109,6 +109,25 @@
         " M tools/qa/sarif-summary.js",
         "?? tests/desktop-sarif.test.js"
       ]
+    },
+    {
+      "at": "2026-12-14T16:50:10.918Z",
+      "branch": "work/desktop-qa-242",
+      "head": "f90dff3a525c59472ebaf6d8b9cfe8aa4ba9a2cc",
+      "owner": "work-qa-242",
+      "remote": "f90dff3a525c59472ebaf6d8b9cfe8aa4ba9a2cc",
+      "note": "Bind political test fixtures as data and name desktop resource groups, counts and state graphics",
+      "dirty": [
+        "M src/art.js",
+        " M src/menu.js",
+        " M src/screens.js",
+        " M src/ui.js",
+        " M tests/a11y.test.js",
+        " M tests/credibility.test.js",
+        " M tests/desktop-sarif.test.js",
+        " M tests/office-record-letters.test.js",
+        " M tests/record-term.test.js"
+      ]
     }
   ]
 }

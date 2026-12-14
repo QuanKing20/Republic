@@ -43,3 +43,13 @@ test("the report-hero issue block (Economy, Energy, Courts, History) has the sam
   const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
   assert.match(css, /\.report-hero \.report-issue\{background:rgba\(8,12,19,\.78\)/);
 });
+
+test("state descriptions are named images and selectable states remain keyboard buttons",()=>{
+  const g=require("./harness").newGame("OH","D",42);
+  const paths=options=>g.run("usMap(__qaData)",options).match(/<path data-id="[^"]+"[^>]*>/g);
+  const plain=paths({}),controls=paths({click:"pickState",sel:"OH"});
+  assert.equal(plain.length,51);
+  assert.equal(controls.length,plain.length);
+  for(const tag of plain)assert.match(tag,/role="img" aria-label="[^"]+"/);
+  for(const tag of controls)assert.match(tag,/role="button" tabindex="0" aria-label="[^"]+"/);
+});

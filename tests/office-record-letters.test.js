@@ -7,7 +7,7 @@ const test = require("node:test"), assert = require("node:assert/strict"), { new
 function begin(seed = 701) { const g = newGame("OH", "D", seed); g.run("render=function(){}"); return g; }
 function closeCon(g) { g.run("G.inbox.forEach(i=>{if(i.k=='con'&&i.st=='open'){i.st='done';i.end=G.n.q}});G.dl=G.dl.filter(d=>d.k!='pledge')"); }
 function snap(g, verdict, extra) {
-  g.run(`(()=>{const c=G.con[0];c.iss="hou";c.last=undefined;G.snap=G.snap.filter(s=>s.id!=4242);G.snap.push(Object.assign({id:4242,q:G.n.q-6,t:"Tenant Relief Act",iss:["hou"],lg:{6:Object.assign({q:6,ev:{n:3,why:[]}},${JSON.stringify(verdict)})}} ,${JSON.stringify(extra || {})}))})()`);
+  g.run(`(()=>{const c=G.con[0];c.iss="hou";c.last=undefined;G.snap=G.snap.filter(s=>s.id!=4242);G.snap.push(Object.assign({id:4242,q:G.n.q-6,t:"Tenant Relief Act",iss:["hou"],lg:{6:Object.assign({q:6,ev:{n:3,why:[]}},__qaData.verdict)}} ,__qaData.extra))})()`, {verdict,extra:extra||{}});
 }
 
 test("a resident names the law that worked, with its measured result", () => {
@@ -47,12 +47,12 @@ test("pledging to amend a failing law opens the drafting desk and records the pr
   snap(g, { du: 0.6, dp: 0.7, dh: 0.5, hq: [-2, -2, 0, 0, 0] });
   g.run(`post("con",{key:"lawletter",cid:G.con[0].id,lawId:4242,t:"Letter",body:"x",why:"y",dl:3,opts:[{id:"pledge",l:"Pledge"},{id:"help",l:"Help"},{id:"ign",l:"No"}]})`);
   const id = g.run("G.inbox.find(i=>i.key=='lawletter').id");
-  g.run(`inboxAct(${id},"pledge")`);
+  g.run(`inboxAct(__qaData,"pledge")`, id);
   assert.match(g.run("G.dl.find(d=>d.k=='pledge'&&d.st=='open').t"), /^amend the Tenant Relief Act for /);
   assert.equal(g.run("tab"), "Draft");
   assert.equal(g.run("TTL"), "Tenant Relief Act Amendments");
   assert.match(g.run("TXT"), /^Amend the Tenant Relief Act: /);
-  assert.equal(g.run(`G.inbox.find(i=>i.id==${id}).st`), "done");
+  assert.equal(g.run(`G.inbox.find(i=>i.id==__qaData).st`, id), "done");
 });
 
 test("a letter about conditions is used when the law has no verdict yet", () => {

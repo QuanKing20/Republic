@@ -3,8 +3,8 @@
 const test=require("node:test"),assert=require("node:assert/strict"),{newGame}=require("./harness");
 // The record term belongs to the experiment switch: the default build must not read it (independent
 // acceptance found it moved the macro balance gate to 19.2% when it was always on).
-const probe=(acc,yrs,q)=>JSON.parse(newGame("OH","D",3).run(`JSON.stringify((()=>{G.yrs=${yrs};G.me.acc=${JSON.stringify(acc)}.map(a=>({q:G.n.q-a,t:"L",iss:["edu"]}));
- ELX=1;const e=pollEx();ELX=0;return{pts:+recordPts().toFixed(2),terms:e.map(t=>t[0])}})())`));
+const probe=(acc,yrs,q)=>JSON.parse(newGame("OH","D",3).run(`JSON.stringify((()=>{G.yrs=__qaData.yrs;G.me.acc=__qaData.acc.map(a=>({q:G.n.q-a,t:"L",iss:["edu"]}));
+ ELX=1;const e=pollEx();ELX=0;return{pts:+recordPts().toFixed(2),terms:e.map(t=>t[0])}})())`, {acc,yrs}));
 test("the default build does not read the legislative record in an election",()=>{
  const g=newGame("OH","D",3);
  assert.ok(!g.run("pollEx().map(t=>t[0])").includes("Legislative record"),"ELX 0 = shipped rules");
