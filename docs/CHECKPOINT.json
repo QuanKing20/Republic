@@ -225,6 +225,17 @@
       "dirty": [
         "M tools/dev/bench-intel.js"
       ]
+    },
+    {
+      "at": "2026-12-14T22:33:34.746Z",
+      "branch": "work/desktop-next-evidence-1214",
+      "head": "95684af6c512491b1a0c6884339bd4b14859ef80",
+      "owner": "work-next-1214",
+      "remote": "95684af6c512491b1a0c6884339bd4b14859ef80",
+      "note": "Record 246 acceptance, timing regression, package and post-freeze measurements",
+      "dirty": [
+        "?? docs/desktop-next-1214/"
+      ]
     }
   ]
 }

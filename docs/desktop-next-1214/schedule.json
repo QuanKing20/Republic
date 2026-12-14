@@ -1,0 +1,266 @@
+{
+  "quickOverlap": [
+    {
+      "type": "migrations",
+      "spec": {
+        "st": "OH",
+        "pt": "D",
+        "sd": 4
+      }
+    }
+  ],
+  "rows": [
+    {
+      "run": "49340807533",
+      "workerMinutes": 178.86,
+      "n": 4,
+      "weight": false,
+      "times": [
+        1096,
+        790,
+        970,
+        779
+      ],
+      "critical": 1096,
+      "medianRelativeTo242": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "run": "49340807533",
+      "workerMinutes": 178.86,
+      "n": 4,
+      "weight": true,
+      "times": [
+        897,
+        919,
+        900,
+        921
+      ],
+      "critical": 921,
+      "medianRelativeTo242": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "run": "49340807533",
+      "workerMinutes": 178.86,
+      "n": 5,
+      "weight": false,
+      "times": [
+        736,
+        749,
+        757,
+        752,
+        679
+      ],
+      "critical": 757,
+      "medianRelativeTo242": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "run": "49340807533",
+      "workerMinutes": 178.86,
+      "n": 5,
+      "weight": true,
+      "times": [
+        713,
+        746,
+        728,
+        737,
+        736
+      ],
+      "critical": 746,
+      "medianRelativeTo242": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "run": "49340807533",
+      "workerMinutes": 178.86,
+      "n": 6,
+      "weight": false,
+      "times": [
+        724,
+        552,
+        716,
+        541,
+        677,
+        495
+      ],
+      "critical": 724,
+      "medianRelativeTo242": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "run": "49340807533",
+      "workerMinutes": 178.86,
+      "n": 6,
+      "weight": true,
+      "times": [
+        604,
+        607,
+        598,
+        592,
+        631,
+        626
+      ],
+      "critical": 631,
+      "medianRelativeTo242": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "run": "49357142393",
+      "workerMinutes": 192.06,
+      "n": 4,
+      "weight": false,
+      "times": [
+        1088,
+        922,
+        987,
+        935
+      ],
+      "critical": 1088,
+      "medianRelativeTo242": [
+        0.902,
+        1.254,
+        0.914,
+        1.067
+      ]
+    },
+    {
+      "run": "49357142393",
+      "workerMinutes": 192.06,
+      "n": 4,
+      "weight": true,
+      "times": [
+        1242,
+        836,
+        816,
+        1025
+      ],
+      "critical": 1242,
+      "medianRelativeTo242": [
+        1.463,
+        0.973,
+        0.914,
+        1.195
+      ]
+    },
+    {
+      "run": "49357142393",
+      "workerMinutes": 192.06,
+      "n": 5,
+      "weight": false,
+      "times": [
+        724,
+        808,
+        881,
+        809,
+        775
+      ],
+      "critical": 881,
+      "medianRelativeTo242": [
+        1.006,
+        1.03,
+        1.059,
+        0.992,
+        1.08
+      ]
+    },
+    {
+      "run": "49357142393",
+      "workerMinutes": 192.06,
+      "n": 5,
+      "weight": true,
+      "times": [
+        792,
+        750,
+        821,
+        767,
+        813
+      ],
+      "critical": 821,
+      "medianRelativeTo242": [
+        1.011,
+        1.055,
+        1.131,
+        1.003,
+        1.033
+      ]
+    },
+    {
+      "run": "49357142393",
+      "workerMinutes": 192.06,
+      "n": 6,
+      "weight": false,
+      "times": [
+        709,
+        662,
+        711,
+        665,
+        683,
+        559
+      ],
+      "critical": 711,
+      "medianRelativeTo242": [
+        0.968,
+        1.253,
+        0.98,
+        1.08,
+        0.871,
+        1.065
+      ]
+    },
+    {
+      "run": "49357142393",
+      "workerMinutes": 192.06,
+      "n": 6,
+      "weight": true,
+      "times": [
+        685,
+        639,
+        651,
+        652,
+        714,
+        624
+      ],
+      "critical": 714,
+      "medianRelativeTo242": [
+        1.08,
+        1.033,
+        1.03,
+        1.048,
+        1.216,
+        1.006
+      ]
+    }
+  ]
+}

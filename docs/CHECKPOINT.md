@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-14T22:33:34.746Z | work/desktop-next-evidence-1214 | 95684af6c512491b1a0c6884339bd4b14859ef80 | work-next-1214 | Record 246 acceptance&#44; timing regression&#44; package and post-freeze measurements | 1 file&#40;s&#41; |
 | 2026-12-14T18:11:31.933Z | work/desktop-next-1214 | 0a455d9e9ed7f2558c5cc54a993e522701f2445a | work-next-1214 | Match declarations by literal identifier without dynamic regular expressions | 1 file&#40;s&#41; |
 | 2026-12-14T18:07:21.650Z | work/desktop-next-1214 | 48b6ea344679b0b9ee3ba586069fdb77220cfed3 | work-next-1214 | Integrate law accountability and development tools on frozen 242 with duration-weighted simulation and transfer protections | 33 file&#40;s&#41; |
 | 2026-12-14T16:53:47.367Z | work/desktop-ci-242 | 5ef44e5e282ee1b79be95dcb66f2719166728714 | work-ci-242 | Use multiline workflow mappings for exact-head career checks on Linux and Windows&#44; static checks clean | 1 file&#40;s&#41; |

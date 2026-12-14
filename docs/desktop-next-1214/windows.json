@@ -1,0 +1,62 @@
+{
+  "tool": "package-acceptance",
+  "platform": "win32 10.0.26100",
+  "arch": "x64",
+  "node": "v24.23.0",
+  "steps": [
+    {
+      "name": "read the zip",
+      "ok": true,
+      "ms": 22,
+      "detail": "588 entries, 14.6 MB, sha256 cb3999b95aa6"
+    },
+    {
+      "name": "structure: portable names, one top folder, nothing that must not ship, every referenced file present",
+      "ok": true,
+      "ms": 6,
+      "detail": "ok"
+    },
+    {
+      "name": "extract with Node, CRC-checking every file, into a path with a space and a non-ASCII letter",
+      "ok": true,
+      "ms": 746,
+      "detail": "588 files into C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\Republic Accept \u00fc 4ne3hi"
+    },
+    {
+      "name": "extract with the operating system's own tool and compare byte for byte",
+      "ok": true,
+      "ms": 17337,
+      "detail": "588 files identical"
+    },
+    {
+      "name": "load Playwright",
+      "ok": true,
+      "ms": 280,
+      "detail": ""
+    },
+    {
+      "name": "msedge: opens from file:// offline with no errors and no broken images",
+      "ok": true,
+      "ms": 4393,
+      "detail": "1 images, 158.0.4370.61"
+    },
+    {
+      "name": "msedge: new game, eight quarters, save, close the browser, reopen the same profile, load, identical",
+      "ok": true,
+      "ms": 3036,
+      "detail": "quarter 8, 1463416 characters identical"
+    },
+    {
+      "name": "chromium: opens from file:// offline with no errors and no broken images",
+      "ok": true,
+      "ms": 1305,
+      "detail": "1 images, 160.0.8195.19"
+    },
+    {
+      "name": "chromium: new game, eight quarters, save, close the browser, reopen the same profile, load, identical",
+      "ok": true,
+      "ms": 1489,
+      "detail": "quarter 8, 1463416 characters identical"
+    }
+  ]
+}
