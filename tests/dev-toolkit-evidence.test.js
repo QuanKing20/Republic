@@ -21,14 +21,16 @@ test("the committed record covers every case and its digest is recomputable", ()
   }
 });
 
-test("this full clone re-reads every commit from git and reports no mismatch", () => {
+test("this checkout verifies every case with the strongest path it actually has", () => {
+  // A developer clone has the 24 commits; a hosted runner holds one (fetch-depth 1). The check must re-read git where it
+  // can and say so where it cannot; what it must never do is claim history it did not read, or fail on a shallow clone.
+  const shallow = cp.execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: ROOT, encoding: "utf8" }).trim() === "true";
   const r = verify(ROOT);
   assert.deepEqual(r.mismatches, []);
   assert.equal(r.ok, true);
-  // A full clone must use the strong path, not the record.
-  assert.equal(r.mode, "git", "the strong check is used when the history is present");
-  assert.equal(r.shallow, false);
   assert.equal(r.cases, 24);
+  assert.equal(r.mode, shallow ? "record" : "git", shallow ? "a shallow checkout verifies the record" : "a full clone re-reads git");
+  assert.equal(r.shallow, shallow);
 });
 
 test("a shallow checkout verifies the record and a strict git run names the missing commits", t => {
@@ -120,10 +122,16 @@ test("an implausible path in the record is rejected", t => {
   assert.throws(() => load(d), /Implausible path/);
 });
 
-test("the evidence CLI runs the record check and exits 0", () => {
+test("the evidence CLI verifies the record everywhere and fails honestly without history", () => {
   const out = cp.execFileSync(process.execPath, ["tools/dev/eval/verify-tasks.js", "--record"], { cwd: ROOT, encoding: "utf8" });
   assert.match(out, /^record: ok/m);
+  const shallow = cp.execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: ROOT, encoding: "utf8" }).trim() === "true";
   const strict = cp.spawnSync(process.execPath, ["tools/dev/eval/verify-tasks.js", "--git"], { cwd: ROOT, encoding: "utf8" });
-  assert.equal(strict.status, 0, strict.stderr);
-  assert.match(strict.stdout, /^git: ok/m);
+  if (shallow) {
+    assert.equal(strict.status, 2, "a strict check on a shallow checkout is a clear failure, not a silent pass");
+    assert.match(strict.stderr, /Cannot verify 24 historical commit/);
+  } else {
+    assert.equal(strict.status, 0, strict.stderr);
+    assert.match(strict.stdout, /^git: ok/m);
+  }
 });
