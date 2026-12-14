@@ -21,8 +21,8 @@ and the contract in a clean temporary repository. No shard was added.
 **Verification on this tree.** Full suite **1,717 tests, 1,707 pass, 10 skipped, 0 fail** (exit 0, 518.6 s); the 10
 skips are the in-game fault tests, run separately with Pillow 12.3.0 and NumPy 2.2.6: **10/10**, plus **18/18**
 Python detector tests. Studio tests 42/43 (one Windows symlink skip), save compatibility 12/12 including a 200-quarter
-career, accessibility/editorial/runtime 40/40, `audit-m16` 0 errors/defects/overflow, nine real Chromium captures with
-0 defects and 0 page errors. Secret scan: 895 tracked files and full history, 0 findings, 3 recorded test fixtures.
+career, accessibility/editorial/runtime 40/40, `audit-m16` 0 errors/defects/overflow, twelve real Chromium captures with
+0 defects and 0 page errors (`docs/dev-toolkit/consolidated-captures.json`, revision `8ac08632`). Secret scan: 895 tracked files and full history, 0 findings, 3 recorded test fixtures.
 Repository audit: 0 high, 35 classified review items. Package: **588 files, 14,620,388 bytes**, SHA-256
 `238167538b4de461c35560bb59646adb07f07eca1a4940c82ac40ff70c0a377f`, only `Republic/`, 0 development entries.
 

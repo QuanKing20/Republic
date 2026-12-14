@@ -197,7 +197,7 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 |---|---|
 | #255 graphical delta on #256 | **Integrated by file.** Plates draw at the picture's own width, the duplicate Executive painting is gone, portraits are 4:5; Visual Studio tools, tests, fault detectors, workflow and evidence are present. No binary artwork, save shape, `src/contest.js` or PCX change |
 | 133-case simulation schedule | **Explicit and safe.** 109 measured weights are reused and 24 new ladder cases are estimated; the proof says `timing:partial`; all 133 cases run on six shards. Test builds the real inventory and the contract |
-| Gates on the code tree | Full suite **1,707/1,717 pass, 10 skipped, 0 fail**; skipped fault tests run separately **10/10**; Python detectors **18/18**; save/migrations **12/12**; `audit-m16` 0/0/0; nine Chromium captures 0 defects; secret scan full history 0 findings; package **588 files, 14,620,388 bytes**, 0 development entries |
+| Gates on the code tree | Full suite **1,707/1,717 pass, 10 skipped, 0 fail**; skipped fault tests run separately **10/10**; Python detectors **18/18**; save/migrations **12/12**; `audit-m16` 0/0/0; twelve Chromium captures 0 defects; secret scan full history 0 findings; package **588 files, 14,620,388 bytes**, 0 development entries |
 | Open | Human judgment of the paintings; a full 133-case timing profile from a hosted run; hosted exact-revision gates. No merge or release |
 
 ## Constituency response (2026-12-14)
