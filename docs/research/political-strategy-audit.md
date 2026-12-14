@@ -24,3 +24,32 @@ Measured on predeclared seeds 700-702 (before to after): laws, re-election and c
 - Cost of a failed ambitious run, and weight of the legislative record in higher-office viability: need a human-play comparison.
 - Credit denial: not reintroduced (see political-intelligence-baseline.md, rejected in #221).
 - Campaign spending asymmetry (challengers gain more per dollar; Jacobson 1978; Green and Krasno 1988 dispute) is already approximated by the log curve plus separate name-recognition terms.
+
+## Election realism: why record barely moves higher-office races (PR #231 follow-up)
+
+**Cause.** Player races carry "Public record" = (approval − 50) / 9, at most about ±5 points, the same at every office. Approval itself varies little between players (SD 10–19 points; means: House 38, Senate 26, governor 25, president 23, so most players sit near each other), and NPC rivals carry no record term at all. Partisan lean (up to ±20 in a state), national tide and incumbency are far larger. Result: approval and laws explain little of who wins a higher seat.
+
+**Literature.** Presidential and gubernatorial approval is a leading predictor of the incumbent party's vote (Abramowitz, "Forecasting the 2008 presidential election"; Brown, "Political approval and gubernatorial elections"); House incumbents' personal record matters less (Jacobson, *The Politics of Congressional Elections*). Weight should therefore rise with office. Verify exact slopes before adoption ("to verify").
+
+**Experiment (isolated; default build unchanged).** Global `ELX` (not saved): 0 = current, 1 = moderate, 2 = strong. The extra weight is (slope − 1/9) × (approval − office norm), bounded at ±30 approval points, so a player with the typical approval for the office is unchanged (mean-neutral). Slopes per approval point: seat .13/.20, state senate .14/.22, US House .16/.25, governor and Senate .20/.33, president .25/.40 (moderate/strong). The legislative-record term is scaled ×1.5 / ×2.5. Office norms (`APM`) come from the development seeds 900–903.
+
+**Evidence** (predeclared holdout seeds 1100–1103, OH/TX/CA, five strategies, 80 quarters; live runs are unpaired because the world diverges):
+
+| | baseline | moderate | strong |
+|---|---|---|---|
+| corr(share, approval) | 0.25 | 0.31 | 0.41 |
+| corr(share, laws) | 0.36 | 0.41 | 0.48 |
+| corr(share, broken promises) | −0.05 | −0.08 | −0.15 |
+| US House win % | 61 | 60 | 59 |
+| presidency win % | 42 | 19 | 25 (n=16–19, noisy) |
+| statesman race win % (approval ≈10, ≈33 broken promises) | 84 | 76 | 73 |
+| legislator / strategist win % | 93 / 97 | 91 / 98 | 88 / 98 |
+| climber top office reached (strategy audit, 9 careers) | 3.44 | 3.44 | 3.44 |
+| networker top office | 4.33 | 4.22 | 4.33 |
+| climber federal seat % | 78 | 78 | 78 |
+
+Paired counterfactual on the 523 baseline races: moderate flips 14 (3 of 17 presidential, 3 of 50 House); strong flips 27 (4 of 17 presidential, 5 of 50 House, 14 of 385 seat races).
+
+**Reading.** Career reach is unchanged: nobody is barred, and a defeat is still recovered by a special election. The change bites where it should: low-approval, promise-breaking careers lose more often and strong records gain. Even strong leaves some presidential wins at the approval floor (fundamentals and a hostile tide still dominate, as intended). Not done: a record term for NPC rivals (changes every world), and per-state favorability for presidential runs.
+
+**Recommendation.** Moderate (`ELX=1`) is the best-supported first adoption; strong is kept for owner review. Neither is enabled in the default build pending independent acceptance. Tools: `tools/qa/political/races.js --elx=N`, `strategies.js --elx=N`; `ELX=N node tools/qa/gui/career-interface.js` (six careers accepted with `ELX=1`).

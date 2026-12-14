@@ -465,7 +465,11 @@ function officeTick(){if(G.off<0)G.inbox.forEach(i=>{if(i.st=="open"&&OFFK.inclu
 // partisanship, so the term is bounded. It is deliberately not part of approval (laws already lift approval for a while): approval is
 // what voters feel now; this is the career record the press and rivals cite when you run for a higher seat.
 function recordPts(){const acc=G.me.acc||[];let L=0;for(const a of acc)if(a&&a.q!=null)L+=Math.pow(.5,Math.max(0,G.n.q-a.q)/12);const E=.15*Math.max(0,G.yrs||0);return cl(.45*(L-E),-1.5,3)}
-function pollEx(){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0);return[["Public record",s1*(appr()-50)/9],["Legislative record",s1*+recordPts().toFixed(2)],["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
+// Experiment switch (not saved): ELX 0 = current rules, 1 = moderate, 2 = strong consequences. Extra weight on approval is relative to what
+// peers in that office typically have (APM), so the average player is unchanged and only better or worse performance moves the result.
+const APM={ush:38,uss:26,gov:25,pres:23,seat:43,ss:38},APS=[[0,0],[1,{seat:.13,ss:.14,ush:.16,gov:.2,uss:.2,pres:.25}],[2,{seat:.2,ss:.22,ush:.25,gov:.33,uss:.33,pres:.4}]];
+function perfEx(k){const m=typeof ELX!="undefined"?ELX:0;if(!m)return 0;const sl=APS[m][1][k];if(sl==null)return 0;return (sl-1/9)*cl(appr()-(APM[k]||38),-30,30)}
+function pollEx(k){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0),lf=typeof ELX!="undefined"&&ELX?[0,1.5,2.5][ELX]:1;return[["Public record",s1*((appr()-50)/9+perfEx(k))],["Legislative record",s1*+(recordPts()*lf).toFixed(2)],["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
 // ---- NPC careers: ambitious legislators move up when a higher seat flips to their party
 // ---- calendar and attention
 function calendar(){const e=[],q=G.n.q;
