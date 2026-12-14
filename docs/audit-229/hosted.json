@@ -1,0 +1,635 @@
+[
+  {
+    "pr": 229,
+    "revision": "e6448746f8243bcb089adda6811e705351b60d1c",
+    "tree": "74290344537108eec5455de6068d54f6b7159ce2",
+    "ciCheckout": "fdf6a5dae34be8ec8e5478a26fe1f4e1ca1c9ede",
+    "workflows": [
+      {
+        "id": 49172564383,
+        "name": "repository-audit",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564383",
+        "jobs": [
+          {
+            "job": "inventory",
+            "id": 151266537499,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49172564384,
+        "name": "executive-design-lock",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564384",
+        "jobs": [
+          {
+            "job": "lock",
+            "id": 151266537751,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49172564404,
+        "name": "portrait-preview",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564404",
+        "jobs": [
+          {
+            "job": "preview",
+            "id": 151266537382,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49172564348,
+        "name": "career-interface",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564348",
+        "jobs": [
+          {
+            "job": "visual-atlas",
+            "id": 151266537293,
+            "result": "success"
+          },
+          {
+            "job": "real-interface",
+            "id": 151266537605,
+            "result": "success",
+            "selectedLogLines": [
+              "fdf6a5dae34be8ec8e5478a26fe1f4e1ca1c9ede",
+              "{ state: 'CA', seed: 12, mode: 0 } legislative-slice-reached Became law. 4 undefined 57056",
+              "{ state: 'CA', seed: 12, mode: 1 } legislative-slice-reached Became law. 4 undefined 58876",
+              "{ state: 'OH', seed: 8, mode: 0 } legislative-slice-reached Became law. 1 undefined 57242",
+              "{ state: 'CA', seed: 12, mode: 2 } legislative-slice-reached Became law. 4 undefined 58813",
+              "{ state: 'OH', seed: 8, mode: 1 } legislative-slice-reached Became law. 1 undefined 58175",
+              "{ state: 'OH', seed: 8, mode: 2 } legislative-slice-reached Became law. 1 undefined 59069",
+              "# tests 2",
+              "# pass 2",
+              "# fail 0",
+              "# skipped 0"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 49172564386,
+        "name": "qa",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564386",
+        "jobs": [
+          {
+            "job": "quick",
+            "id": 151266537811,
+            "result": "success"
+          },
+          {
+            "job": "distributed-benchmark",
+            "id": 151266539072,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-parallel",
+            "id": 151266539251,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-simulation",
+            "id": 151266539555,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-sequential",
+            "id": 151266539603,
+            "result": "skipped"
+          },
+          {
+            "job": "deep",
+            "id": 151266575619,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-browser",
+            "id": 151266578641,
+            "result": "skipped"
+          }
+        ]
+      },
+      {
+        "id": 49172564365,
+        "name": "deep-graphics",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564365",
+        "jobs": []
+      },
+      {
+        "id": 49172564429,
+        "name": "exhaustive-system-audit",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564429",
+        "jobs": []
+      },
+      {
+        "id": 49172564360,
+        "name": "installed-stack-verification",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564360",
+        "jobs": []
+      },
+      {
+        "id": 49172564391,
+        "name": "alpha-endurance",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564391",
+        "jobs": []
+      },
+      {
+        "id": 49172564393,
+        "name": "legislative-comparison",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564393",
+        "jobs": []
+      },
+      {
+        "id": 49172564342,
+        "name": "tests",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564342",
+        "jobs": [
+          {
+            "job": "Regression shard 1/4",
+            "id": 151266537308,
+            "result": "success"
+          },
+          {
+            "job": "Regression shard 2/4",
+            "id": 151266537583,
+            "result": "success",
+            "selectedLogLines": [
+              "fdf6a5dae34be8ec8e5478a26fe1f4e1ca1c9ede",
+              "ok 99 - five save and load cycles through the Save & load panel keep one record per person # SKIP playwright is not installed",
+              "# tests 183",
+              "# pass 182",
+              "# fail 0",
+              "# skipped 1"
+            ]
+          },
+          {
+            "job": "Regression shard 3/4",
+            "id": 151266537617,
+            "result": "success"
+          },
+          {
+            "job": "Regression shard 4/4",
+            "id": 151266537635,
+            "result": "success"
+          },
+          {
+            "job": "test",
+            "id": 151268295426,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49172564376,
+        "name": "windows-compatibility",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49172564376",
+        "jobs": [
+          {
+            "job": "windows",
+            "id": 151266537504,
+            "result": "success"
+          },
+          {
+            "job": "desktop-package",
+            "id": 151266537752,
+            "result": "success",
+            "selectedLogLines": [
+              "e6448746f8243bcb089adda6811e705351b60d1c",
+              "e6448746f8243bcb089adda6811e705351b60d1c",
+              "dist/Republic.zip 588 files",
+              "139f7e7b980beb4d8f82f019ceba77e51185e201a567bf716fb1a93c84c1dbbf *dist/Republic.zip",
+              "dist/Republic.zip 588 files",
+              "ok    msedge: opens from file:// offline with no errors and no broken images  (1 images, 158.0.4370.61)",
+              "ok    msedge: new game, eight quarters, save, close the browser, reopen the same profile, load, identical  (quarter 8, 1451192 characters identical)",
+              "ok    chromium: opens from file:// offline with no errors and no broken images  (1 images, 160.0.8195.19)",
+              "ok    chromium: new game, eight quarters, save, close the browser, reopen the same profile, load, identical  (quarter 8, 1451192 characters identical)",
+              "PASS: 9 of 9 steps passed -> D:\\a\\Republic\\Republic\\qa-report\\desktop\\report.json",
+              "139f7e7b980beb4d8f82f019ceba77e51185e201a567bf716fb1a93c84c1dbbf 158.0.4370.61 160.0.8195.19"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pr": 230,
+    "revision": "18ef015d25cfb97781b7cecbd10bdbfd72d9b6e9",
+    "tree": "5f73362000cac41fd69b78a6d4b508ffc749a164",
+    "ciCheckout": "0d5af565407117fffd8a70344e7435fa8c9c40ca",
+    "workflows": [
+      {
+        "id": 49177321709,
+        "name": "alpha-endurance",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321709",
+        "jobs": []
+      },
+      {
+        "id": 49177321664,
+        "name": "deep-graphics",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321664",
+        "jobs": []
+      },
+      {
+        "id": 49177321646,
+        "name": "installed-stack-verification",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321646",
+        "jobs": []
+      },
+      {
+        "id": 49177321757,
+        "name": "exhaustive-system-audit",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321757",
+        "jobs": []
+      },
+      {
+        "id": 49177321644,
+        "name": "legislative-comparison",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321644",
+        "jobs": []
+      },
+      {
+        "id": 49177321739,
+        "name": "repository-audit",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321739",
+        "jobs": [
+          {
+            "job": "inventory",
+            "id": 151281736344,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49177321698,
+        "name": "executive-design-lock",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321698",
+        "jobs": [
+          {
+            "job": "lock",
+            "id": 151281736492,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49177321728,
+        "name": "tests",
+        "conclusion": "failure",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321728",
+        "jobs": [
+          {
+            "job": "Regression shard 1/4",
+            "id": 151281736518,
+            "result": "success"
+          },
+          {
+            "job": "Regression shard 2/4",
+            "id": 151281736724,
+            "result": "success"
+          },
+          {
+            "job": "Regression shard 3/4",
+            "id": 151281736754,
+            "result": "failure",
+            "selectedLogLines": [
+              "0d5af565407117fffd8a70344e7435fa8c9c40ca",
+              "not ok 714 - the evidence was measured on this revision and rejected nothing",
+              "error: |-",
+              "# tests 822",
+              "# pass 821",
+              "# fail 1",
+              "# skipped 0"
+            ]
+          },
+          {
+            "job": "Regression shard 4/4",
+            "id": 151281736804,
+            "result": "success"
+          },
+          {
+            "job": "test",
+            "id": 151283453840,
+            "result": "failure"
+          }
+        ]
+      },
+      {
+        "id": 49177321701,
+        "name": "career-interface",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321701",
+        "jobs": [
+          {
+            "job": "real-interface",
+            "id": 151281736390,
+            "result": "success"
+          },
+          {
+            "job": "visual-atlas",
+            "id": 151281736691,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49177321704,
+        "name": "qa",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321704",
+        "jobs": [
+          {
+            "job": "quick",
+            "id": 151281736842,
+            "result": "success"
+          },
+          {
+            "job": "deep",
+            "id": 151281738299,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-parallel",
+            "id": 151281738356,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-sequential",
+            "id": 151281738410,
+            "result": "skipped"
+          },
+          {
+            "job": "distributed-benchmark",
+            "id": 151281738421,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-simulation",
+            "id": 151281738483,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-browser",
+            "id": 151281738794,
+            "result": "skipped"
+          }
+        ]
+      },
+      {
+        "id": 49177321693,
+        "name": "windows-compatibility",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49177321693",
+        "jobs": [
+          {
+            "job": "desktop-package",
+            "id": 151281736445,
+            "result": "success"
+          },
+          {
+            "job": "windows",
+            "id": 151281736775,
+            "result": "success"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pr": 232,
+    "revision": "9dccaf9804889ff7435fab5d28c3b77e0018c1d8",
+    "tree": "0887678e26114e6dcb768ea25bc76344d940c663",
+    "ciCheckout": "57992b40a3e9bae4f868c327f66612d02a7c90e8",
+    "workflows": [
+      {
+        "id": 49192861436,
+        "name": "career-interface",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861436",
+        "jobs": [
+          {
+            "job": "real-interface",
+            "id": 151331896592,
+            "result": "success",
+            "selectedLogLines": [
+              "57992b40a3e9bae4f868c327f66612d02a7c90e8",
+              "{ state: 'CA', seed: 12, mode: 0 } legislative-slice-reached Became law. 4 undefined 53303",
+              "{ state: 'CA', seed: 12, mode: 1 } legislative-slice-reached Became law. 4 undefined 54231",
+              "{ state: 'OH', seed: 8, mode: 0 } legislative-slice-reached Became law. 1 undefined 51187",
+              "{ state: 'CA', seed: 12, mode: 2 } legislative-slice-reached Became law. 4 undefined 52661",
+              "{ state: 'OH', seed: 8, mode: 2 } legislative-slice-reached Became law. 1 undefined 53651",
+              "{ state: 'OH', seed: 8, mode: 1 } legislative-slice-reached Became law. 1 undefined 53806",
+              "# tests 2",
+              "# pass 2",
+              "# fail 0",
+              "# skipped 0"
+            ]
+          },
+          {
+            "job": "visual-atlas",
+            "id": 151331896924,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49192861496,
+        "name": "qa",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861496",
+        "jobs": [
+          {
+            "job": "quick",
+            "id": 151331896925,
+            "result": "success"
+          },
+          {
+            "job": "integrated-browser",
+            "id": 151331898100,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-parallel",
+            "id": 151331898405,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-simulation",
+            "id": 151331898458,
+            "result": "skipped"
+          },
+          {
+            "job": "distributed-benchmark",
+            "id": 151331898498,
+            "result": "skipped"
+          },
+          {
+            "job": "integrated-sequential",
+            "id": 151331898736,
+            "result": "skipped"
+          },
+          {
+            "job": "deep",
+            "id": 151331899288,
+            "result": "skipped"
+          }
+        ]
+      },
+      {
+        "id": 49192861629,
+        "name": "windows-compatibility",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861629",
+        "jobs": [
+          {
+            "job": "windows",
+            "id": 151331897213,
+            "result": "success"
+          },
+          {
+            "job": "desktop-package",
+            "id": 151331897494,
+            "result": "success",
+            "selectedLogLines": [
+              "9dccaf9804889ff7435fab5d28c3b77e0018c1d8",
+              "9dccaf9804889ff7435fab5d28c3b77e0018c1d8",
+              "dist/Republic.zip 588 files",
+              "7d4ee6f4bb2a1f7dd109d4ed1527e10255431769825b021a342af81376f04c4f *dist/Republic.zip",
+              "dist/Republic.zip 588 files",
+              "ok    msedge: opens from file:// offline with no errors and no broken images  (1 images, 158.0.4370.61)",
+              "ok    msedge: new game, eight quarters, save, close the browser, reopen the same profile, load, identical  (quarter 8, 1451192 characters identical)",
+              "ok    chromium: opens from file:// offline with no errors and no broken images  (1 images, 160.0.8195.19)",
+              "ok    chromium: new game, eight quarters, save, close the browser, reopen the same profile, load, identical  (quarter 8, 1451192 characters identical)",
+              "PASS: 9 of 9 steps passed -> D:\\a\\Republic\\Republic\\qa-report\\desktop\\report.json",
+              "7d4ee6f4bb2a1f7dd109d4ed1527e10255431769825b021a342af81376f04c4f 158.0.4370.61 160.0.8195.19"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 49192861392,
+        "name": "tests",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861392",
+        "jobs": [
+          {
+            "job": "Regression shard 4/4",
+            "id": 151331896533,
+            "result": "success"
+          },
+          {
+            "job": "Regression shard 3/4",
+            "id": 151331896813,
+            "result": "success"
+          },
+          {
+            "job": "Regression shard 2/4",
+            "id": 151331896858,
+            "result": "success",
+            "selectedLogLines": [
+              "57992b40a3e9bae4f868c327f66612d02a7c90e8",
+              "ok 483 - five save and load cycles through the Save & load panel keep one record per person # SKIP playwright is not installed",
+              "# tests 807",
+              "# pass 806",
+              "# fail 0",
+              "# skipped 1"
+            ]
+          },
+          {
+            "job": "Regression shard 1/4",
+            "id": 151331896913,
+            "result": "success"
+          },
+          {
+            "job": "test",
+            "id": 151333674328,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49192861461,
+        "name": "installed-stack-verification",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861461",
+        "jobs": []
+      },
+      {
+        "id": 49192861380,
+        "name": "deep-graphics",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861380",
+        "jobs": []
+      },
+      {
+        "id": 49192861439,
+        "name": "alpha-endurance",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861439",
+        "jobs": []
+      },
+      {
+        "id": 49192861404,
+        "name": "exhaustive-system-audit",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861404",
+        "jobs": []
+      },
+      {
+        "id": 49192861393,
+        "name": "legislative-comparison",
+        "conclusion": "skipped",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861393",
+        "jobs": []
+      },
+      {
+        "id": 49192861627,
+        "name": "repository-audit",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861627",
+        "jobs": [
+          {
+            "job": "inventory",
+            "id": 151331897184,
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "id": 49192861521,
+        "name": "executive-design-lock",
+        "conclusion": "success",
+        "url": "https://github.com/QuanKing20/Republic/actions/runs/49192861521",
+        "jobs": [
+          {
+            "job": "lock",
+            "id": 151331896681,
+            "result": "success"
+          }
+        ]
+      }
+    ]
+  }
+]
