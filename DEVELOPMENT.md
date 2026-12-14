@@ -1,3 +1,77 @@
+## Dec 14 LAWS THE PLAYER DID NOT CARRY (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** The game measured the player's own laws at 2, 6 and 12 quarters, and made interest groups, voters,
+colleagues and constituents react to the result. Every other law the same chamber passed became a real law with
+real effects and no record at all: no measured outcome, no reaction from residents or groups, no cost or credit
+for the member who carried it, no follow-up in the press, and no change in what the state was arguing about. In
+ordinary play most laws that changed the state belonged to somebody else and left no trace a player could see.
+
+**The change** (`src/congress.js` `lawOf`, `src/office.js` `npcLawReview`/`conLaw`/`conLawQ`, `src/almanac.js`
+`lgFollow`, `src/ui.js` `npcLawsH`; save version stays 11 — `G.nlaws` is an optional list, and an older save simply
+starts collecting it):
+
+- **One record, one method.** A state law the player did not sponsor is recorded with the same fields as the
+  player's own (`G.nlaws`): what it was for, the starting economy, the industry snapshot, reserves, the five income
+  fifths, the state's pre-enactment trend and the placebo snapshot. `npcLawReview` runs the existing `lawLedger` at
+  2, 6 and 12 quarters, so the verdict uses the same difference-in-differences against the other states, the same
+  `±` normal-swing band and the same evidence grade. Federal laws stay out: a nationwide change moves the
+  comparison states too.
+- **The sponsor answers.** A clear verdict moves the carrying member's standing by 2.5 × the evidence weight (down
+  for a failure, up for a success) and is written to their career timeline and to the world history with their name,
+  so their dossier explains it. One signal with nothing contradicting it moves them at 1.1 and is described as an
+  early sign. Anything else leaves the record inconclusive.
+- **The player's own vote is judged.** If the player's recorded vote on the bill was Yea, the measured result
+  enters their public record (`pub`, weighted by evidence), interest groups judge the law as they judge the
+  player's own, and the diary names the vote. A Nay on a law that failed works in the player's favor; not voting
+  carries nothing. No flat bonus, no new currency.
+- **The issue stays alive.** A clear failure raises that issue's salience (`G.sal`), which the vote model already
+  reads as public pressure, which shapes which concerns future letters raise, and which weighs new constituency
+  mail — so a law passed by somebody else changes what the player is asked about for several quarters.
+- **Constituents answer it.** `conLaw` now looks at the player's own laws and at the laws the legislature passed;
+  `conLawQ` writes the resident's words for a law the player did not carry (a working law thanked, a failing law
+  named with "Whoever wrote it should answer for it"), and, when there is no verdict, states what the resident can
+  see and says plainly that nobody can tell whether the two are connected. The three no-verdict phrasings rotate by
+  the number of earlier letters about that law, so a career never repeats one paragraph. A failing law still offers
+  *Pledge to amend the …*, which opens the drafting desk on that law (`lgFollow` searches both records).
+- **The screen shows it.** The Laws tab lists the latest four under *Laws the legislature passed without you*, with
+  the same checkpoints (2Q/6Q/12Q), the same measured figures and the same "adjusted comparisons, not proof" note.
+- **Seed preservation:** the record, the review and all wording draw nothing from the seeded stream. Existing saves
+  and seeds replay exactly as before.
+
+**Research:** `docs/research/npc-sponsored-laws.md` (PSRM 2023 on constituents and effectiveness; JEPOP 2024 on
+productivity and accountability; Journal of Politics 2022 on effectiveness and primaries; APSR 2025 state
+legislative effectiveness scores; PLOS One 2020 on majority-party blame; PNAS 2023 on voters rewarding
+grandstanding). The rules follow the research: opinion moves only where a measured result and moderate evidence
+exist, blame attaches to the sponsor, and nothing is credited to a law the comparison cannot isolate.
+
+**Evidence, measured on real play** (9 careers: legislator, cautious and statesman strategies × seeds 3/8/12 × 40
+quarters; `tools/qa/lab/npc-law-audit.js` and `tools/qa/lab/constituent-audit.js`, no state edited):
+
+| | NPC state laws recorded | reviewed at 6 quarters | letters about some law (of 31) | letters about a law the player did not carry | errors |
+|---|---|---|---|---|---|
+| before (`a53a468c3`) | 0 | 0 | 8 (26%) | 0 | 0 |
+| after | 104 | 99 | **22 (71%)** | **21** | 0 |
+
+The 99 reviews produced 1 backfiring law, 0 working, 0 mixed and 80 inconclusive: in these careers ten laws or more
+were in force in the same window, the ledger's evidence model counts each as a possible cause, and the record says
+so instead of inventing one. 40 records carry a recorded player vote, 2 sponsors' timelines moved, 1 follow-up
+story was printed and 66 history entries were written; 0 errors in both audits. A sample from the run: *"The
+Minimum Wage Act was supposed to fix welfare, and it did not: unemployment rose 0.4 points more than the national
+trend. Whoever wrote it should answer for it. I voted for you. What is the plan?"*
+
+**Browser:** `node tools/qa/qa-npc-laws.js` — the Laws screen shows the new section and the measured card
+(`qa-report/npc-laws/laws-screen.png`), the letter names the law, *Pledge to amend the Fair Wages Act* opens the
+drafting desk with *Amend the Fair Wages Act:* written (`npc-letter.png`, `npc-draft.png`), 0 page errors.
+
+**Regression:** `tests/office-npc-laws.test.js` (8 tests) fails 8/8 on `a53a468c3` and passes here: the record of
+a carried law, the player's own bill excluded, the verdict moving the sponsor and the timeline, a Yea and a Nay
+judged by the result, a resident naming a law the player did not carry, the no-verdict wording making no causal
+claim, the pledge opening the desk, and the no-random-number guarantee.
+
+**Known limits (not hidden, not fixed here):** most six-quarter verdicts are inconclusive in busy legislatures, so
+the sponsor consequence fires rarely; federal laws are not measured this way; district-level figures are not used;
+and no human-length session was played.
+
 ## Dec 14 CONSTITUENTS ANSWER THE RECORD (`freebuff/desktop-experience-233`, PR #237)
 
 **The defect.** The law ledger measured what each enacted law did at 2, 6 and 12 quarters, and interest groups and

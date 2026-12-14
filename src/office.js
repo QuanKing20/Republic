@@ -237,7 +237,7 @@ function compromise(b,V0,M,need){let P=V0,names=[];for(let k=0;k<2;k++){const ba
 const JOBC={wel:["home-care aide","single parent of two","retired postal worker"],hou:["renter","landlord","restaurant owner"],edu:["high-school teacher","community-college student"],hlt:["night-shift nurse","retired veteran"],inf:["truck driver","small-farm owner","machinist"]};
 const TOWN=()=>pick(["Maple","River","Oak","Cedar","Lake","Fair","Green","Stone","Pine"])+pick(["ton","field","ville","port","burg","dale","ford"]);
 function issueNow(){const h=h0(),w={hou:.5+Math.max(0,h.h-4.5),wel:.5+Math.max(0,h.pov-9)*.5,edu:.7,hlt:.7,inf:.5+Math.max(0,h.u-5)*.6};for(const k in w)w[k]+=(G.sal[k]||0)*.5;let r=rnd()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w){r-=w[k];if(r<=0)return k}return"edu"}
-function initOffice(){G.me=G.me||G.leg.find(m=>m.P)||G.leg[0];Object.assign(G,{pub:G.pub||[],rep:G.rep||{k:0,b:0},inbox:G.inbox||[],dl:G.dl||[],sto:G.sto||[],dig:G.dig||[],sal:G.sal||{},did:G.did||1,iid:G.iid||1,trk:G.trk||0,arch:G.arch||[],ms:G.ms||[],lov:G.lov||{},snap:G.snap||[]});
+function initOffice(){G.me=G.me||G.leg.find(m=>m.P)||G.leg[0];Object.assign(G,{pub:G.pub||[],rep:G.rep||{k:0,b:0},inbox:G.inbox||[],dl:G.dl||[],sto:G.sto||[],dig:G.dig||[],sal:G.sal||{},did:G.did||1,iid:G.iid||1,trk:G.trk||0,arch:G.arch||[],ms:G.ms||[],lov:G.lov||{},snap:G.snap||[],nlaws:G.nlaws||[]});
  G.grp=G.grp||Object.fromEntries(GROUPS.map(g=>[g[0],{rel:0}]));
  if(!G.con){G.con=[];for(let i=0;i<10;i++){const k=issueNow();G.con.push({id:i+1,nm:pick(FN)+" "+pick(LN),job:pick(JOBC[k]),town:TOWN(),iss:k,mood:0})}}
  for(const c of CHALL)for(const m of members(c)){if(m.P)continue;if(!m.ties){const m0=m.mem;m.mem=[];dec(m);if(m0&&m0.length)m.mem=m0}
@@ -275,7 +275,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
     else{remember(m,"slight",-1,"asked for a trade they could not honor",b.id);done("They could not offer anything on your bills; you declined.")}}
   else{remember(m,"slight",-1.5,`you declined their request (${it.t})`,0);if(it.ob)obSettle(it.ob,false);done("You declined. They will remember that you would not help, and it will show the next time you need them.")}}
  else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);
-  if(oid=="pledge"){const sv=it.lawId!=null?(G.snap||[]).find(x=>x.id==it.lawId):null;
+  if(oid=="pledge"){const sv=it.lawId!=null?(G.snap||[]).concat(G.nlaws||[]).find(x=>x.id==it.lawId):null;
    if(sv){mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`amend the ${sv.t} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} to amend the ${sv.t}`);c.mood+=.5;done(`You promised to amend the ${sv.t} within a year and a half.`);if(typeof lgFollow=="function")return lgFollow(sv.id,"amend")}
    else{mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`act on ${CATS[c.iss]} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} action on ${CATS[c.iss]}`);c.mood+=1;done(`You pledged action on ${CATS[c.iss]} within a year and a half.`)}}
   else if(oid=="help"){if(G.off<0){done("You hold no office, so there is no office to take the case.");msg="No office to act.";render();return}c.mood+=.5;pub("service",.4,`Your office helped ${c.nm} of ${c.town}`);done("Your office took the case.")}
@@ -328,12 +328,27 @@ function genOut(){if(G.me.cit&&!G.me.held)return;if(G.n.q%2||rnd()<.35||G.inbox.
  post("run",{key:"run",yr:calNext("seat")||NEXTY(),t:"Supporters urge you to run again",body:`${["Local party members and a few of your old constituents say","A group of former volunteers has started asking around whether","Two county chairs have quietly asked whether"][Math.floor(hn(G.n.q,13)*3)%3]} ${sn(G.home)} deserves better${["",", and whether you would carry their banner again",", and who else could win the seat"][Math.floor(hn(G.n.q,17)*3)%3]}. The next election for your seat is ${calNext("seat")||NEXTY()}. ${h.u>5.5?"Unemployment is high and voters are restless.":h.mood>0?"Voters feel good about the economy, which favors the party in power.":"The mood is sour."}`,why:"You can only return to office by winning an election. Declare early, raise money, and keep your name in the news.",dl:3,opts:[{id:"yes",l:"Announce a run for your old seat"},{id:"no",l:"Stay out of politics for now"}],pri:1})}
 // ---- a constituent answers the record, not only the weather
 // the player's own law on this resident's concern, with the six-quarter verdict the ledger recorded (pure read)
-function conLaw(c){if(typeof lgStory!="function")return null;const S=G.snap||[];let best=null;
- for(const s of S){if(!s||s.id==null||!(s.iss||[]).includes(c.iss)||!(s.lg&&s.lg[6]))continue;const st=lgStory(s);if(!st||st.early)continue;if(!best||(s.q||0)>=(best.s.q||0))best={s,st}}
- return best}
+// the law on this resident's concern that has a six-quarter verdict: the player's own, or one the legislature passed in the
+// same state. `mine` says which, because a resident judges a law the player did not write differently. Pure: reads ledgers only.
+function conLaw(c){if(typeof lgStory!="function")return null;const scan=(S,mine)=>{let best=null;
+ for(const s of S||[]){if(!s||s.id==null||(s.state&&s.state!==G.home)||!(s.iss||[]).includes(c.iss)||!(s.lg&&s.lg[6]))continue;
+  const st=lgStory(s);if(!st||st.early)continue;if(!best||(s.q||0)>(best.s.q||0))best={s,st,mine:mine?1:0}}
+ return best};
+ const own=scan(G.snap,1),oth=scan(G.nlaws,0);if(!own)return oth;if(!oth)return own;
+ return (oth.s.q||0)>(own.s.q||0)?oth:own}
 const conDot=t=>{const x=String(t||"");return x?(/[.!?]$/.test(x)?x:x+"."):""};
 // what the resident says about the law: the measured result in their own words; a law judged failing offers an amendment
-function conLawQ(c,L){const s=L.s,st=L.st,k=st.v&&st.v.k;
+function conLawQ(c,L){const s=L.s,st=L.st,k=st.v&&st.v.k,mine=L.mine!==0;
+ if(!mine){// another member carried it: the resident judges the law, and asks the player, who did not write it
+  if(k=="good")return`The ${s.t} was not your bill, but it did what it promised: ${conDot((st.g||[])[0])||"it is making a difference."}`;
+  if(k=="bad")return`The ${s.t} was supposed to fix ${CATS[c.iss]}, and it did not: ${conDot((st.b||[])[0])||"nothing I can see has changed."} Whoever wrote it should answer for it.`;
+  // no verdict yet: the resident names the law, reports what they can see, and does not claim the law caused it.
+  // No family writes the same paragraph twice: the count of earlier letters about this law picks the phrasing.
+  const prev=(G.inbox||[]).filter(i=>i.k=="con"&&i.sid===s.id).length;
+  const hh=h0(),age=Math.max(1,G.n.q-s.q),cond=({hou:`Housing costs here are ${f2(hh.h)} times the median income`,wel:`Poverty here is ${f1(hh.pov)}%`,inf:`Unemployment here is ${f1(hh.u)}%`,hlt:`People here wait months for a routine appointment`,edu:`Class sizes here are still growing`})[c.iss]||`Nothing here looks different`;
+  return [`The ${s.t} went through ${age} quarters ago, and ${cond.toLowerCase()}. I cannot tell whether the two are connected, and nobody in this town can.`,
+   `They passed the ${s.t}. ${cond}. If that is the result, it is not enough, and if it is not, nobody has explained why.`,
+   `The ${s.t} passed ${age} quarters ago. ${cond}. People ask me what changed, and I have no answer.`][prev%3]}
  if(k=="good")return`The ${s.t} was meant to help with ${CATS[c.iss]}. From where I sit, ${conDot((st.g||[])[0])||"it is making a difference."} I did not expect to say that.`;
  if(k=="bad")return`The ${s.t} was supposed to fix ${CATS[c.iss]}. Instead ${conDot((st.b||[])[0])||"nothing I can see has changed."}`;
  return`The ${s.t} passed, but I cannot tell yet whether it reached ${c.town}. People here are still asking when it will.`}
@@ -348,7 +363,7 @@ function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open
   hlt:[`My clinic has a waiting list for basic care, and people are going without.`,`I have a treatable condition and the appointment is eight months out.`,`The nearest emergency room is 40 minutes away since the hospital cut its wing.`],
   inf:[`Unemployment is ${f1(h.u)}% and the roads and bridges are falling apart.`,`The bridge on my route has been down to one lane for two years.`,`There is a pothole on my street that has bent two of my wheels.`]},
   T=CL?conLawQ(c,CL):L[c.iss][Math.floor(hn(c.id,G.n.q+c.iss.length)*3)%3],Q=["What are you going to do about it?","Will you do anything about it?","I voted for you. What is the plan?"][Math.floor(hn(CL?c.id:c.id+7,G.n.q)*3)%3],sv=CL&&(CL.st.v||{}).k=="bad"?CL.s:null;
- post("con",{key:"c"+c.id,cid:c.id,lawId:sv?sv.id:null,t:`Letter from ${c.nm} of ${c.town}`,body:`${c.nm}, a ${c.job}, writes about ${CATS[c.iss]}: “${T} ${Q}”`,why:sv?`This resident is judging the measured result of your own law. A pledge to amend it opens the drafting desk with the law named, and the promise is due in six quarters; taking the case is a favor a resident remembers.`:"Constituents remember whether you answered. A pledge is a promise you can be held to; a case you take on is a favor that costs you nothing but attention.",dl:3,opts:[{id:"pledge",l:sv?`Pledge to amend the ${sv.t}`:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
+ post("con",{key:"c"+c.id,cid:c.id,lawId:sv?sv.id:null,sid:CL?CL.s.id:null,t:`Letter from ${c.nm} of ${c.town}`,body:`${c.nm}, a ${c.job}, writes about ${CATS[c.iss]}: “${T} ${Q}”`,why:sv?`This resident is judging ${CL.mine!==0?"the measured result of your own law":"a law another member carried, so the result is not yours, but the answer is"}. A pledge to amend it opens the drafting desk with the law named, and the promise is due in six quarters; taking the case is a favor a resident remembers.`:"Constituents remember whether you answered. A pledge is a promise you can be held to; a case you take on is a favor that costs you nothing but attention.",dl:3,opts:[{id:"pledge",l:sv?`Pledge to amend the ${sv.t}`:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
 // What an interest group says when a bill reaches the calendar: the same position, told three ways, so the
 // tenth appearance is not the first paragraph again. The wording is a pure function of the bill, the group
 // and their current relationship (no random numbers, nothing saved).
@@ -473,6 +488,35 @@ function lawReview(){trRec();for(const s of G.snap){for(const k of[2,12])if(!(s.
   const cf=lgConf(s),good=s.iss.includes("hou")?-dh:s.iss.includes("wel")?-dp:-du,w=cl(good*(s.iss.includes("hou")?4:s.iss.includes("wel")?.9:1.2),-4,4)*(.3+.7*cf.w);/* voters do reward and punish conditions, but a law they cannot be sure caused them counts for less */
   const txt=`${s.t}, ${6} quarters on: unemployment ${sg(du)} points against the national trend, poverty ${sg(dp)}, housing costs ${sg(dh)}.`;
   s.w=+w.toFixed(1);pub("review",+w.toFixed(1),cf.w>=.6?`Voters weigh your ${s.t}: ${w>=0?"conditions improved":"conditions worsened"} since it passed`:`Voters notice that conditions ${w>=0?"improved":"worsened"} since the ${s.t} passed, but cannot say why`);digest(txt);if(Math.abs(w)>1&&cf.w>=.6)news(`How is ${s.t} working?`,txt)}}
+// ---- laws the player did not carry
+// The legislature passes laws the player did not write. They get the same record as the player's own: the same
+// difference-in-differences against the other states, the same placebo bands and the same evidence grade. A clear result then
+// moves the sponsor's standing, judges the player's recorded vote on the bill, keeps a failed issue on the public's mind and puts
+// the question in the press. Nothing here draws a random number, and a verdict needs two signals plus moderate evidence.
+function npcLawReview(){
+ for(const r of G.nlaws||[]){if(!r||(r.state&&r.state!==G.home))continue;
+  for(const k of[2,12])if(!(r.lg&&r.lg[k])&&G.n.q>=r.q+k)lawLedger(r,k);
+  if(r.done||G.n.q<r.q+6)continue;r.done=1;const e=lawLedger(r,6),st=lgStory(r);if(!st||st.early)continue;
+  const kk=st.v.k;
+  if(!["good","bad","hint"].includes(kk))continue;
+  const ev=(r.lg[6].ev||{}).n||0;if(ev<2)continue;
+  // a clear verdict, or one signal the other way with nothing contradicting it: the second moves the sponsor at less than half
+  // weight and is described as an early sign, never as a result
+  const v=kk=="good"?1:kk=="bad"?-1:(st.g.length&&!st.b.length?1:st.b.length&&!st.g.length?-1:0),clear=kk!="hint";
+  if(!v)continue;
+  const cf=Math.max(.3,lgConf(r).w),sp=r.sp&&r.sp.id!=null?who(r.sp.id):null,
+   fig=`unemployment ${sg(e.du)} points against the national trend, poverty ${sg(e.dp)}, housing costs ${sg(e.dh)}`;
+  // the member who carried the law answers for it, in their standing and in the record
+  if(sp&&!sp.P){sp.ap=cl((sp.ap||50)+v*(clear?2.5:1.1)*cf,15,85);
+   if(typeof chron=="function")chron(sp,clear?`The ${r.t} ${v>0?"worked":"backfired"}`:`The ${r.t} ${v>0?"shows early signs of working":"shows early signs of trouble"}`);
+   if(typeof alog=="function")alog("state",clear?`${sn(G.home)}: the ${r.t} ${v>0?"looks to be working":"looks to be backfiring"} six quarters on. Its sponsor, ${sp.nm} (${sp.p}), ${v>0?"gains ground":"loses ground"}.`:`${sn(G.home)}: the first sign on the ${r.t} is ${v>0?"favorable":"unfavorable"} six quarters on, though the evidence is not conclusive. Its sponsor is ${sp.nm} (${sp.p}).`,{w:1,st:G.home,ids:[sp.id]})}
+  // a recorded Yea or Nay on another member's bill is judged by what the law did
+  const my=clear?(r.mine||0):0;
+  if(my){const w=+(my*v*1.2*cf).toFixed(1);if(w){pub("review",w,`Voters weigh how you ${my>0?"voted for":"voted against"} the ${r.t}: it ${v>0?"worked":"backfired"}`);digest(`Your ${my>0?"Yea":"Nay"} on the ${r.t}: it ${v>0?"worked":"backfired"} six quarters later (${fig}).`)}if(my>0&&r.gs)grpJudge(r,{du:e.du,dp:e.dp,dh:e.dh})}
+  // an issue a law visibly failed on stays on the public's mind
+  if(clear&&v<0)for(const k of r.iss||[])if(CATS[k])G.sal[k]=cl((G.sal[k]||0)+.7,0,3);
+  news(`${r.t} six quarters on`,`Its sponsor was ${sp?sp.nm+" ("+sp.p+")":"a member who has since left"}. ${fig.charAt(0).toUpperCase()+fig.slice(1)}.`);
+ }}
 function objTick(){if(G.n.q%4)return;for(const c of CHALL)for(const m of members(c)){if(m.P||!m.obj)continue;
   if(m.obj.k=="chair"&&G.cm[c]&&G.cm[c].some(x=>x.chair==m.id)){remember(m,"note",0,`became chair of a ${CHN[c]} committee`,0);m.obj={k:"policy",cat:m.cat,t:`is using the gavel to push ${CATS[m.cat]} reform`}}
   else if(m.obj.k=="higher"&&m.yrs>=12){m.obj={k:"safe",t:"has made peace with staying where they are"}}
@@ -489,7 +533,7 @@ function officeTick(){if(G.off<0)G.inbox.forEach(i=>{if(i.st=="open"&&OFFK.inclu
  const h=h0(),old=h.hist[h.hist.length-5]||h.hist[0],bump={hou:h.h-old[4],wel:(h.pov-old[3])/2,inf:h.u-old[0]};
  for(const k of Object.keys(CATS))G.sal[k]=cl((G.sal[k]||0)*.85+Math.max(0,bump[k]||0)*1.2+(k=="hou"&&h.h>6?.15:0)+(k=="wel"&&h.pov>14?.15:0)+(k=="inf"&&h.u>6.5?.2:0),0,3);
  for(const b of G.bills)if(b.sp.id==0)b.att=(b.att||0)*.6;
- objTick();pledgesDue();lawReview();expireInbox();storyTick();
+ objTick();pledgesDue();lawReview();npcLawReview();expireInbox();storyTick();
  if(G.off>=0){genAsk();wrAsk();genCon();genGrp()}else genOut()
  const gm=members("SH").filter(m=>!m.P);if(pch()&&G.cm[pch()])for(const c of G.cm[pch()])if(c.chair==0)milestone("chair"+c.id,`You became chair of the ${c.nm} Committee`);
  if(G.ld[pch()]&&G.ld[pch()].lead==0)milestone("leader","You were chosen to lead your chamber");

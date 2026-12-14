@@ -267,6 +267,14 @@ function lawOf(b,ov){if(b.cos)wrLaw(b);const f=b.lvl=="F",P=b.fin,bill={...b,p:P
  G.laws.unshift({q:dt(),t:(f?"[Federal] ":"")+b.t,fed:f?1:0});alLaw(b,f,P);
  const refs=[];if(f){const slim={...bill,p:P.map(({note,...p})=>p)},fid=G.lid;for(const id in G.S){const s=G.S[id];s.laws=s.laws||[];refs.push([id,enact(s,id==G.home?bill:slim,"[Federal] "+b.t,G.n.q,fid).id])}}else{const h=h0();h.laws=h.laws||[];refs.push([G.home,enact(h,bill,b.t,G.n.q).id])}
  const audit=(G.snap||[]).find(x=>x.id===b.id);if(audit){audit.lawRef=refs.find(([st])=>st===G.home)?.[1]??null;audit.scope=f?"F":"S";audit.state=G.home;}
+ // A state law the player did not sponsor still changes the state the player represents, so it gets the same measured
+ // record as the player's own (office.js npcLawReview). A federal law cannot be measured against other states; alLaw
+ // records it in the world history instead.
+ else if(!f){const xn=bx(bv(b,P)),hn2=h0(),vote=((b.rcl&&b.rcl.y)||[]).includes(0)?1:((b.rcl&&b.rcl.n)||[]).includes(0)?-1:0,
+  lref=refs.find(([st])=>st===G.home);
+  (G.nlaws=G.nlaws||[]).push({q:G.n.q,t:b.t,id:b.id,iss:[...xn.iss],sp:{id:b.sp.id,p:b.sp.p,nm:nmOf(b.sp.id)},ch:b.ch,gs:xn.gs,mine:vote,
+   state:G.home,scope:"S",lawRef:lref?lref[1]:null,u:hn2.u,pov:hn2.pov,h:hn2.h,nu:G.n.u,ie:indNow(),fi:fiNow(),hq:hhNow(),pt:trSlope(),o0:othersAvg(),bv:lgVals()});
+  if(G.nlaws.length>24){const i=G.nlaws.findIndex(z=>z.done);G.nlaws.splice(i>=0?i:0,1)}}
  if(typeof ctLaw=="function")ctLaw(b,refs,P,f?"F":"S");
    digest(`${f?"Federal":"State"} law enacted: ${b.t}`);
   // The law is the same event; the headline is not. Three established phrasings, chosen deterministically.

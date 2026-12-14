@@ -30,7 +30,7 @@ function run(spec) {
   const answered = letters.filter(x => x.st === "done").length;
   const ignored = letters.filter(x => x.st === "expired").length;
   // a letter is about a law when it asks for an amendment or when it quotes a judged law's result
-  const LAWQ = / was meant to help with | was supposed to fix | passed, but I cannot tell whether it reached /;
+  const LAWQ = / was meant to help with | was supposed to fix | passed, but I cannot tell yet whether it reached | was not your bill, but it did what it promised | and it did not: |I cannot tell whether the two are connected|nobody has explained why|People ask me what changed/;
   const law = letters.filter(x => x.law || LAWQ.test(x.body)).length;
   return {
     strategy: spec.strategy, st: spec.st, pt: spec.pt, sd: spec.sd, quarters: bot.m.quarters,

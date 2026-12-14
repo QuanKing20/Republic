@@ -91,7 +91,7 @@ function lgRows(s){const L=Object.assign({},s&&s.lg);if(s&&s.res&&!L[6])L[6]={du
  +(bz?`<small class="m">Businesses: ${bz} against other states.</small><br>`:"")+(s.rx&&s.rx.length?`<small class="m">Interest groups: ${esc(s.rx.join("; "))}.</small><br>`:"")+(s.w!=null?`<small class="m">Voters’ verdict at six quarters: ${s.w>=0?"conditions improved":"conditions worsened"} (approval ${sg(s.w)}).</small>`:"")
  +(st&&!st.early&&G.off>=0&&s.id!=null?`<div class="lgb"><button class="s" onclick="lgFollow(${s.id},'amend')">Draft an amendment</button> <button class="s" onclick="lgFollow(${s.id},'repeal')">Draft a repeal</button></div>`:"")}
 // follow up on a law from its ledger: open the drafting desk with the text started (the draft still has to be analyzed and filed like any other bill)
-function lgFollow(id,how){const s=(G.snap||[]).find(x=>x.id==id);if(!s)return;TTL=how=="repeal"?`Repeal of the ${s.t}`:`${s.t} Amendments`;TTLX=0;TXT=how=="repeal"?`Repeal the ${s.t}.`:`Amend the ${s.t}: `;DR=null;DRC=0;DFID=0;tab="Draft";PRO=null;render()}
+function lgFollow(id,how){const s=(G.snap||[]).concat(G.nlaws||[]).find(x=>x.id==id);if(!s)return;TTL=how=="repeal"?`Repeal of the ${s.t}`:`${s.t} Amendments`;TTLX=0;TXT=how=="repeal"?`Repeal the ${s.t}.`:`Amend the ${s.t}: `;DR=null;DRC=0;DFID=0;tab="Draft";PRO=null;render()}
 const ALSURP=.5,alSurplus=s=>s.res>ALSURP*rev(s);
 function alWant(m,s,st){const pos=posOf(m),sig=signature(m,3),mood=alMood(m,st),
  need={tax:s.res<.05*rev(s)||alSurplus(s)?.9:0,housing:s.h>6.2?.9:0,labor:s.pov>14?.5:0,edu:s.sp.edu<s.b.edu*.95?.4:0,health:s.pov>13?.3:0,spend:s.u>6?.5:0,crime:s.jx&&s.jx.O&&s.jx.O.v>s.jx.V0*1.12?.8:0};
