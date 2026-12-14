@@ -1,0 +1,5326 @@
+{
+ "schema": "republic.game.dinov3calibrated/1",
+ "model": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+ "at": "2026-12-14T03:17:02.864Z",
+ "record": {
+  "sha256": "a3c09331325fee3d91d695376687d38173b6d9d38e0f630ae672671fa30c6f3a",
+  "revision": "74f42ac4cfc5b4c43760e940a3cde2254151940e"
+ },
+ "bench": {
+  "file": "QA/screenshots/game-survey/bench/bench.json",
+  "cases": 120,
+  "controls": 36,
+  "defects": 84
+ },
+ "k": {
+  "value": 1,
+  "views": [
+   "band",
+   "whole"
+  ],
+  "rule": "both views at or above k control scales past the family ceiling"
+ },
+ "margin": 1.25,
+ "floors": {
+  "hue": 0.0169,
+  "saturation": 0.015,
+  "note": "largest control hue distortion and saturation gain across the calibration controls, times the stated margin",
+  "controlHue": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0001,
+   0.0001,
+   0.0001,
+   0.0002,
+   0.0002,
+   0.0004,
+   0.0018,
+   0.0029,
+   0.0035,
+   0.0044,
+   0.0048,
+   0.0054,
+   0.0057,
+   0.0074,
+   0.0135
+  ],
+  "controlSaturation": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0001,
+   0.0003,
+   0.0012,
+   0.0013,
+   0.0025,
+   0.0025,
+   0.0048,
+   0.005,
+   0.0057,
+   0.006,
+   0.0066,
+   0.007,
+   0.0085,
+   0.0087,
+   0.0095,
+   0.012
+  ],
+  "castCaseHue": [
+   0.0378,
+   0.0401,
+   0.0406,
+   0.0408,
+   0.0414,
+   0.0425,
+   0.0427,
+   0.0437,
+   0.0451,
+   0.0682,
+   0.0687,
+   0.1919
+  ]
+ },
+ "baselines": {
+  "note": "controls only, holdout cases excluded; a screen with fewer than four controls is pooled into its family",
+  "family": {
+   "Office": {
+    "controls": 3,
+    "band": {
+     "median": 0.0072,
+     "scale": 0.0107,
+     "ceiling": 0.0959
+    },
+    "whole": {
+     "median": 0.0003,
+     "scale": 0.005,
+     "ceiling": 0.0189
+    }
+   },
+   "Legislature": {
+    "controls": 3,
+    "band": {
+     "median": 0.0062,
+     "scale": 0.0092,
+     "ceiling": 0.0537
+    },
+    "whole": {
+     "median": 0.0003,
+     "scale": 0.005,
+     "ceiling": 0.0184
+    }
+   },
+   "Elections": {
+    "controls": 12,
+    "band": {
+     "median": 0.0076,
+     "scale": 0.0113,
+     "ceiling": 0.1889
+    },
+    "whole": {
+     "median": 0.0003,
+     "scale": 0.005,
+     "ceiling": 0.0623
+    }
+   },
+   "Executive": {
+    "controls": 3,
+    "band": {
+     "median": 0.0032,
+     "scale": 0.005,
+     "ceiling": 0.071
+    },
+    "whole": {
+     "median": 0.0005,
+     "scale": 0.005,
+     "ceiling": 0.03
+    }
+   },
+   "Stories": {
+    "controls": 3,
+    "band": {
+     "median": 0.0111,
+     "scale": 0.0165,
+     "ceiling": 0.1203
+    },
+    "whole": {
+     "median": 0.0004,
+     "scale": 0.005,
+     "ceiling": 0.0359
+    }
+   }
+  },
+  "screensPooled": [
+   "office",
+   "legislature",
+   "elections",
+   "candidacy",
+   "election-night",
+   "elections-ballot",
+   "executive",
+   "stories",
+   "news",
+   "people",
+   "energy",
+   "history"
+  ],
+  "pooledBand": {
+   "ceiling": 0.1889,
+   "scale": 0.0108
+  }
+ },
+ "cast": {
+  "read": 120,
+  "fromPixels": 0,
+  "fromRecorded": 120,
+  "missing": [],
+  "source": [
+   "recorded"
+  ],
+  "decisions": {
+   "squash": {
+    "cast": 0,
+    "embedding": 1
+   },
+   "tint": {
+    "cast": 12,
+    "embedding": 0
+   },
+   "substituteBand": {
+    "cast": 0,
+    "embedding": 11
+   }
+  },
+  "allControlsMax": {
+   "hue": 0.0135,
+   "saturation": 0.012
+  },
+  "note": "A cast is decided from the white point and the mean saturation of the pair. The damaged copies are not committed, so an archived run reads the values the perceptual instrument measured from them; a regenerated bench is read from the PNGs by this file."
+ },
+ "scores": {
+  "all": {
+   "cases": 120,
+   "decided": 24,
+   "correct": 24,
+   "wrong": 0,
+   "abstained": 96,
+   "abstainRate": 0.8,
+   "controls": 36,
+   "controlCount": 36,
+   "falsePositives": 0,
+   "fpRate": 0,
+   "defectCount": 84,
+   "misses": 60,
+   "wrongCases": [],
+   "wrongSides": [],
+   "missedCases": [
+    "dmg-blur-office",
+    "dmg-artInDocket-office",
+    "dmg-textContrast-office",
+    "dmg-flatWork-office",
+    "dmg-squash-legislature",
+    "dmg-blur-legislature",
+    "dmg-artInDocket-legislature",
+    "dmg-textContrast-legislature",
+    "dmg-flatWork-legislature",
+    "dmg-squash-elections",
+    "dmg-blur-elections",
+    "dmg-artInDocket-elections",
+    "dmg-textContrast-elections",
+    "dmg-flatWork-elections",
+    "dmg-substituteBand-elections",
+    "dmg-squash-candidacy",
+    "dmg-blur-candidacy",
+    "dmg-artInDocket-candidacy",
+    "dmg-textContrast-candidacy",
+    "dmg-flatWork-candidacy",
+    "dmg-squash-election-night",
+    "dmg-blur-election-night",
+    "dmg-artInDocket-election-night",
+    "dmg-textContrast-election-night",
+    "dmg-flatWork-election-night",
+    "dmg-squash-elections-ballot",
+    "dmg-blur-elections-ballot",
+    "dmg-artInDocket-elections-ballot",
+    "dmg-textContrast-elections-ballot",
+    "dmg-flatWork-elections-ballot",
+    "dmg-squash-executive",
+    "dmg-blur-executive",
+    "dmg-artInDocket-executive",
+    "dmg-textContrast-executive",
+    "dmg-flatWork-executive",
+    "dmg-squash-stories",
+    "dmg-blur-stories",
+    "dmg-artInDocket-stories",
+    "dmg-textContrast-stories",
+    "dmg-flatWork-stories",
+    "dmg-squash-news",
+    "dmg-blur-news",
+    "dmg-artInDocket-news",
+    "dmg-textContrast-news",
+    "dmg-flatWork-news",
+    "dmg-squash-people",
+    "dmg-blur-people",
+    "dmg-artInDocket-people",
+    "dmg-textContrast-people",
+    "dmg-flatWork-people",
+    "dmg-squash-energy",
+    "dmg-blur-energy",
+    "dmg-artInDocket-energy",
+    "dmg-textContrast-energy",
+    "dmg-flatWork-energy",
+    "dmg-squash-history",
+    "dmg-blur-history",
+    "dmg-artInDocket-history",
+    "dmg-textContrast-history",
+    "dmg-flatWork-history"
+   ],
+   "byOperation": {
+    "control:same": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "control:roundTrip": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "control:recompress": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "squash": {
+     "cases": 12,
+     "decided": 1,
+     "correct": 1,
+     "wrong": 0,
+     "missed": [
+      "dmg-squash-legislature",
+      "dmg-squash-elections",
+      "dmg-squash-candidacy",
+      "dmg-squash-election-night",
+      "dmg-squash-elections-ballot",
+      "dmg-squash-executive",
+      "dmg-squash-stories",
+      "dmg-squash-news",
+      "dmg-squash-people",
+      "dmg-squash-energy",
+      "dmg-squash-history"
+     ]
+    },
+    "blur": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-blur-office",
+      "dmg-blur-legislature",
+      "dmg-blur-elections",
+      "dmg-blur-candidacy",
+      "dmg-blur-election-night",
+      "dmg-blur-elections-ballot",
+      "dmg-blur-executive",
+      "dmg-blur-stories",
+      "dmg-blur-news",
+      "dmg-blur-people",
+      "dmg-blur-energy",
+      "dmg-blur-history"
+     ]
+    },
+    "tint": {
+     "cases": 12,
+     "decided": 12,
+     "correct": 12,
+     "wrong": 0,
+     "missed": []
+    },
+    "artInDocket": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-artInDocket-office",
+      "dmg-artInDocket-legislature",
+      "dmg-artInDocket-elections",
+      "dmg-artInDocket-candidacy",
+      "dmg-artInDocket-election-night",
+      "dmg-artInDocket-elections-ballot",
+      "dmg-artInDocket-executive",
+      "dmg-artInDocket-stories",
+      "dmg-artInDocket-news",
+      "dmg-artInDocket-people",
+      "dmg-artInDocket-energy",
+      "dmg-artInDocket-history"
+     ]
+    },
+    "textContrast": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-textContrast-office",
+      "dmg-textContrast-legislature",
+      "dmg-textContrast-elections",
+      "dmg-textContrast-candidacy",
+      "dmg-textContrast-election-night",
+      "dmg-textContrast-elections-ballot",
+      "dmg-textContrast-executive",
+      "dmg-textContrast-stories",
+      "dmg-textContrast-news",
+      "dmg-textContrast-people",
+      "dmg-textContrast-energy",
+      "dmg-textContrast-history"
+     ]
+    },
+    "flatWork": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-flatWork-office",
+      "dmg-flatWork-legislature",
+      "dmg-flatWork-elections",
+      "dmg-flatWork-candidacy",
+      "dmg-flatWork-election-night",
+      "dmg-flatWork-elections-ballot",
+      "dmg-flatWork-executive",
+      "dmg-flatWork-stories",
+      "dmg-flatWork-news",
+      "dmg-flatWork-people",
+      "dmg-flatWork-energy",
+      "dmg-flatWork-history"
+     ]
+    },
+    "substituteBand": {
+     "cases": 12,
+     "decided": 11,
+     "correct": 11,
+     "wrong": 0,
+     "missed": [
+      "dmg-substituteBand-elections"
+     ]
+    }
+   }
+  },
+  "holdout": {
+   "cases": 40,
+   "decided": 8,
+   "correct": 8,
+   "wrong": 0,
+   "abstained": 32,
+   "abstainRate": 0.8,
+   "controls": 12,
+   "controlCount": 12,
+   "falsePositives": 0,
+   "fpRate": 0,
+   "defectCount": 28,
+   "misses": 20,
+   "wrongCases": [],
+   "wrongSides": [],
+   "missedCases": [
+    "dmg-squash-news",
+    "dmg-blur-news",
+    "dmg-artInDocket-news",
+    "dmg-textContrast-news",
+    "dmg-flatWork-news",
+    "dmg-squash-people",
+    "dmg-blur-people",
+    "dmg-artInDocket-people",
+    "dmg-textContrast-people",
+    "dmg-flatWork-people",
+    "dmg-squash-energy",
+    "dmg-blur-energy",
+    "dmg-artInDocket-energy",
+    "dmg-textContrast-energy",
+    "dmg-flatWork-energy",
+    "dmg-squash-history",
+    "dmg-blur-history",
+    "dmg-artInDocket-history",
+    "dmg-textContrast-history",
+    "dmg-flatWork-history"
+   ],
+   "byOperation": {
+    "control:same": {
+     "cases": 4,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "control:roundTrip": {
+     "cases": 4,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "control:recompress": {
+     "cases": 4,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "squash": {
+     "cases": 4,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-squash-news",
+      "dmg-squash-people",
+      "dmg-squash-energy",
+      "dmg-squash-history"
+     ]
+    },
+    "blur": {
+     "cases": 4,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-blur-news",
+      "dmg-blur-people",
+      "dmg-blur-energy",
+      "dmg-blur-history"
+     ]
+    },
+    "tint": {
+     "cases": 4,
+     "decided": 4,
+     "correct": 4,
+     "wrong": 0,
+     "missed": []
+    },
+    "artInDocket": {
+     "cases": 4,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-artInDocket-news",
+      "dmg-artInDocket-people",
+      "dmg-artInDocket-energy",
+      "dmg-artInDocket-history"
+     ]
+    },
+    "textContrast": {
+     "cases": 4,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-textContrast-news",
+      "dmg-textContrast-people",
+      "dmg-textContrast-energy",
+      "dmg-textContrast-history"
+     ]
+    },
+    "flatWork": {
+     "cases": 4,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-flatWork-news",
+      "dmg-flatWork-people",
+      "dmg-flatWork-energy",
+      "dmg-flatWork-history"
+     ]
+    },
+    "substituteBand": {
+     "cases": 4,
+     "decided": 4,
+     "correct": 4,
+     "wrong": 0,
+     "missed": []
+    }
+   }
+  },
+  "calibration": {
+   "cases": 80,
+   "decided": 16,
+   "correct": 16,
+   "wrong": 0,
+   "abstained": 64,
+   "abstainRate": 0.8,
+   "controls": 24,
+   "controlCount": 24,
+   "falsePositives": 0,
+   "fpRate": 0,
+   "defectCount": 56,
+   "misses": 40,
+   "wrongCases": [],
+   "wrongSides": [],
+   "missedCases": [
+    "dmg-blur-office",
+    "dmg-artInDocket-office",
+    "dmg-textContrast-office",
+    "dmg-flatWork-office",
+    "dmg-squash-legislature",
+    "dmg-blur-legislature",
+    "dmg-artInDocket-legislature",
+    "dmg-textContrast-legislature",
+    "dmg-flatWork-legislature",
+    "dmg-squash-elections",
+    "dmg-blur-elections",
+    "dmg-artInDocket-elections",
+    "dmg-textContrast-elections",
+    "dmg-flatWork-elections",
+    "dmg-substituteBand-elections",
+    "dmg-squash-candidacy",
+    "dmg-blur-candidacy",
+    "dmg-artInDocket-candidacy",
+    "dmg-textContrast-candidacy",
+    "dmg-flatWork-candidacy",
+    "dmg-squash-election-night",
+    "dmg-blur-election-night",
+    "dmg-artInDocket-election-night",
+    "dmg-textContrast-election-night",
+    "dmg-flatWork-election-night",
+    "dmg-squash-elections-ballot",
+    "dmg-blur-elections-ballot",
+    "dmg-artInDocket-elections-ballot",
+    "dmg-textContrast-elections-ballot",
+    "dmg-flatWork-elections-ballot",
+    "dmg-squash-executive",
+    "dmg-blur-executive",
+    "dmg-artInDocket-executive",
+    "dmg-textContrast-executive",
+    "dmg-flatWork-executive",
+    "dmg-squash-stories",
+    "dmg-blur-stories",
+    "dmg-artInDocket-stories",
+    "dmg-textContrast-stories",
+    "dmg-flatWork-stories"
+   ],
+   "byOperation": {
+    "control:same": {
+     "cases": 8,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "control:roundTrip": {
+     "cases": 8,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "control:recompress": {
+     "cases": 8,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "squash": {
+     "cases": 8,
+     "decided": 1,
+     "correct": 1,
+     "wrong": 0,
+     "missed": [
+      "dmg-squash-legislature",
+      "dmg-squash-elections",
+      "dmg-squash-candidacy",
+      "dmg-squash-election-night",
+      "dmg-squash-elections-ballot",
+      "dmg-squash-executive",
+      "dmg-squash-stories"
+     ]
+    },
+    "blur": {
+     "cases": 8,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-blur-office",
+      "dmg-blur-legislature",
+      "dmg-blur-elections",
+      "dmg-blur-candidacy",
+      "dmg-blur-election-night",
+      "dmg-blur-elections-ballot",
+      "dmg-blur-executive",
+      "dmg-blur-stories"
+     ]
+    },
+    "tint": {
+     "cases": 8,
+     "decided": 8,
+     "correct": 8,
+     "wrong": 0,
+     "missed": []
+    },
+    "artInDocket": {
+     "cases": 8,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-artInDocket-office",
+      "dmg-artInDocket-legislature",
+      "dmg-artInDocket-elections",
+      "dmg-artInDocket-candidacy",
+      "dmg-artInDocket-election-night",
+      "dmg-artInDocket-elections-ballot",
+      "dmg-artInDocket-executive",
+      "dmg-artInDocket-stories"
+     ]
+    },
+    "textContrast": {
+     "cases": 8,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-textContrast-office",
+      "dmg-textContrast-legislature",
+      "dmg-textContrast-elections",
+      "dmg-textContrast-candidacy",
+      "dmg-textContrast-election-night",
+      "dmg-textContrast-elections-ballot",
+      "dmg-textContrast-executive",
+      "dmg-textContrast-stories"
+     ]
+    },
+    "flatWork": {
+     "cases": 8,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-flatWork-office",
+      "dmg-flatWork-legislature",
+      "dmg-flatWork-elections",
+      "dmg-flatWork-candidacy",
+      "dmg-flatWork-election-night",
+      "dmg-flatWork-elections-ballot",
+      "dmg-flatWork-executive",
+      "dmg-flatWork-stories"
+     ]
+    },
+    "substituteBand": {
+     "cases": 8,
+     "decided": 7,
+     "correct": 7,
+     "wrong": 0,
+     "missed": [
+      "dmg-substituteBand-elections"
+     ]
+    }
+   }
+  },
+  "loose": {
+   "cases": 120,
+   "decided": 50,
+   "correct": 50,
+   "wrong": 0,
+   "abstained": 70,
+   "abstainRate": 0.583,
+   "controls": 36,
+   "controlCount": 36,
+   "falsePositives": 0,
+   "fpRate": 0,
+   "defectCount": 84,
+   "misses": 34,
+   "wrongCases": [],
+   "wrongSides": [],
+   "missedCases": [
+    "dmg-blur-office",
+    "dmg-artInDocket-office",
+    "dmg-textContrast-office",
+    "dmg-blur-legislature",
+    "dmg-artInDocket-legislature",
+    "dmg-textContrast-legislature",
+    "dmg-blur-elections",
+    "dmg-artInDocket-elections",
+    "dmg-textContrast-elections",
+    "dmg-substituteBand-elections",
+    "dmg-blur-candidacy",
+    "dmg-artInDocket-candidacy",
+    "dmg-textContrast-candidacy",
+    "dmg-blur-election-night",
+    "dmg-artInDocket-election-night",
+    "dmg-blur-elections-ballot",
+    "dmg-artInDocket-elections-ballot",
+    "dmg-textContrast-elections-ballot",
+    "dmg-blur-executive",
+    "dmg-artInDocket-executive",
+    "dmg-textContrast-executive",
+    "dmg-blur-stories",
+    "dmg-artInDocket-stories",
+    "dmg-blur-news",
+    "dmg-artInDocket-news",
+    "dmg-textContrast-news",
+    "dmg-blur-people",
+    "dmg-artInDocket-people",
+    "dmg-textContrast-people",
+    "dmg-blur-energy",
+    "dmg-artInDocket-energy",
+    "dmg-blur-history",
+    "dmg-artInDocket-history",
+    "dmg-textContrast-history"
+   ],
+   "byOperation": {
+    "control:same": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "control:roundTrip": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "control:recompress": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": []
+    },
+    "squash": {
+     "cases": 12,
+     "decided": 12,
+     "correct": 12,
+     "wrong": 0,
+     "missed": []
+    },
+    "blur": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-blur-office",
+      "dmg-blur-legislature",
+      "dmg-blur-elections",
+      "dmg-blur-candidacy",
+      "dmg-blur-election-night",
+      "dmg-blur-elections-ballot",
+      "dmg-blur-executive",
+      "dmg-blur-stories",
+      "dmg-blur-news",
+      "dmg-blur-people",
+      "dmg-blur-energy",
+      "dmg-blur-history"
+     ]
+    },
+    "tint": {
+     "cases": 12,
+     "decided": 12,
+     "correct": 12,
+     "wrong": 0,
+     "missed": []
+    },
+    "artInDocket": {
+     "cases": 12,
+     "decided": 0,
+     "correct": 0,
+     "wrong": 0,
+     "missed": [
+      "dmg-artInDocket-office",
+      "dmg-artInDocket-legislature",
+      "dmg-artInDocket-elections",
+      "dmg-artInDocket-candidacy",
+      "dmg-artInDocket-election-night",
+      "dmg-artInDocket-elections-ballot",
+      "dmg-artInDocket-executive",
+      "dmg-artInDocket-stories",
+      "dmg-artInDocket-news",
+      "dmg-artInDocket-people",
+      "dmg-artInDocket-energy",
+      "dmg-artInDocket-history"
+     ]
+    },
+    "textContrast": {
+     "cases": 12,
+     "decided": 3,
+     "correct": 3,
+     "wrong": 0,
+     "missed": [
+      "dmg-textContrast-office",
+      "dmg-textContrast-legislature",
+      "dmg-textContrast-elections",
+      "dmg-textContrast-candidacy",
+      "dmg-textContrast-elections-ballot",
+      "dmg-textContrast-executive",
+      "dmg-textContrast-news",
+      "dmg-textContrast-people",
+      "dmg-textContrast-history"
+     ]
+    },
+    "flatWork": {
+     "cases": 12,
+     "decided": 12,
+     "correct": 12,
+     "wrong": 0,
+     "missed": []
+    },
+    "substituteBand": {
+     "cases": 12,
+     "decided": 11,
+     "correct": 11,
+     "wrong": 0,
+     "missed": [
+      "dmg-substituteBand-elections"
+     ]
+    }
+   }
+  }
+ },
+ "before": {
+  "R2_recorded": {
+   "decided": 24,
+   "correct": 15,
+   "wrong": 9,
+   "falsePositives": 9,
+   "controls": 36
+  },
+  "R2_replayed": {
+   "decided": 24,
+   "correct": 15,
+   "wrong": 9,
+   "falsePositives": 9,
+   "abstainRate": 0.8,
+   "misses": 69,
+   "controlCount": 36,
+   "defectCount": 84
+  }
+ },
+ "after": {
+  "decided": 24,
+  "correct": 24,
+  "wrong": 0,
+  "falsePositives": 0,
+  "abstainRate": 0.8,
+  "misses": 60,
+  "controlCount": 36,
+  "defectCount": 84
+ },
+ "holdoutAfter": {
+  "decided": 8,
+  "correct": 8,
+  "wrong": 0,
+  "falsePositives": 0,
+  "abstainRate": 0.8,
+  "misses": 20,
+  "controlCount": 12,
+  "defectCount": 28
+ },
+ "stillFailing": [
+  "dmg-blur-office",
+  "dmg-artInDocket-office",
+  "dmg-textContrast-office",
+  "dmg-flatWork-office",
+  "dmg-squash-legislature",
+  "dmg-blur-legislature",
+  "dmg-artInDocket-legislature",
+  "dmg-textContrast-legislature",
+  "dmg-flatWork-legislature",
+  "dmg-squash-elections",
+  "dmg-blur-elections",
+  "dmg-artInDocket-elections",
+  "dmg-textContrast-elections",
+  "dmg-flatWork-elections",
+  "dmg-substituteBand-elections",
+  "dmg-squash-candidacy",
+  "dmg-blur-candidacy",
+  "dmg-artInDocket-candidacy",
+  "dmg-textContrast-candidacy",
+  "dmg-flatWork-candidacy",
+  "dmg-squash-election-night",
+  "dmg-blur-election-night",
+  "dmg-artInDocket-election-night",
+  "dmg-textContrast-election-night",
+  "dmg-flatWork-election-night",
+  "dmg-squash-elections-ballot",
+  "dmg-blur-elections-ballot",
+  "dmg-artInDocket-elections-ballot",
+  "dmg-textContrast-elections-ballot",
+  "dmg-flatWork-elections-ballot",
+  "dmg-squash-executive",
+  "dmg-blur-executive",
+  "dmg-artInDocket-executive",
+  "dmg-textContrast-executive",
+  "dmg-flatWork-executive",
+  "dmg-squash-stories",
+  "dmg-blur-stories",
+  "dmg-artInDocket-stories",
+  "dmg-textContrast-stories",
+  "dmg-flatWork-stories",
+  "dmg-squash-news",
+  "dmg-blur-news",
+  "dmg-artInDocket-news",
+  "dmg-textContrast-news",
+  "dmg-flatWork-news",
+  "dmg-squash-people",
+  "dmg-blur-people",
+  "dmg-artInDocket-people",
+  "dmg-textContrast-people",
+  "dmg-flatWork-people",
+  "dmg-squash-energy",
+  "dmg-blur-energy",
+  "dmg-artInDocket-energy",
+  "dmg-textContrast-energy",
+  "dmg-flatWork-energy",
+  "dmg-squash-history",
+  "dmg-blur-history",
+  "dmg-artInDocket-history",
+  "dmg-textContrast-history",
+  "dmg-flatWork-history"
+ ],
+ "decisions": [
+  {
+   "id": "ctrl-same-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -8.99,
+    "whole": -3.8
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0072,
+    "whole": 0.0003
+   },
+   "z": {
+    "band": -8.32,
+    "whole": -3.74
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0001,
+     "saturation": 0.006
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0959,
+    "whole": 0.0189
+   },
+   "z": {
+    "band": -0.01,
+    "whole": -0.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0048,
+     "saturation": 0.0025
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.1682,
+    "whole": 0.0948
+   },
+   "z": {
+    "band": 6.76,
+    "whole": 15.16
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1163,
+     "saturation": 0.0689
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "dmg-blur-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0611,
+    "whole": 0.0024
+   },
+   "z": {
+    "band": -3.27,
+    "whole": -3.32
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0003,
+     "saturation": 0.0152
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0547,
+    "whole": 0.0478
+   },
+   "z": {
+    "band": -3.87,
+    "whole": 5.76
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0427,
+     "saturation": 0.1531
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0603
+   },
+   "z": {
+    "band": -8.99,
+    "whole": 8.26
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0157,
+     "saturation": 0.0029
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0802,
+    "whole": 0.0483
+   },
+   "z": {
+    "band": -1.48,
+    "whole": 5.86
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0106,
+     "saturation": 0.08
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0068
+   },
+   "z": {
+    "band": -8.99,
+    "whole": -2.44
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0287,
+     "saturation": 0.15
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-office",
+   "screen": "office",
+   "family": "Office",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.6977,
+    "whole": 0.5044
+   },
+   "z": {
+    "band": 56.37,
+    "whole": 97.08
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0028,
+     "saturation": 0.0143
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -5.85,
+    "whole": -3.7
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0062,
+    "whole": 0.0003
+   },
+   "z": {
+    "band": -5.18,
+    "whole": -3.64
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0.0048
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0537,
+    "whole": 0.0184
+   },
+   "z": {
+    "band": -0.01,
+    "whole": -0.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0054,
+     "saturation": 0.0025
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0326,
+    "whole": 0.0654
+   },
+   "z": {
+    "band": -2.31,
+    "whole": 9.38
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1158,
+     "saturation": 0.0637
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0562,
+    "whole": 0.0036
+   },
+   "z": {
+    "band": 0.26,
+    "whole": -2.98
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0003,
+     "saturation": 0.0116
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0461,
+    "whole": 0.0508
+   },
+   "z": {
+    "band": -0.84,
+    "whole": 6.46
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0451,
+     "saturation": 0.1547
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.1918
+   },
+   "z": {
+    "band": -5.85,
+    "whole": 34.66
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.013,
+     "saturation": 0.0136
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0115,
+    "whole": 0.0249
+   },
+   "z": {
+    "band": -4.6,
+    "whole": 1.28
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0118,
+     "saturation": 0.0619
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0171
+   },
+   "z": {
+    "band": -5.85,
+    "whole": -0.28
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0309,
+     "saturation": 0.1551
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-legislature",
+   "screen": "legislature",
+   "family": "Legislature",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.6464,
+    "whole": 0.2087
+   },
+   "z": {
+    "band": 64.47,
+    "whole": 38.04
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0053,
+     "saturation": 0.0031
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -16.66,
+    "whole": -12.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0079,
+    "whole": 0.0003
+   },
+   "z": {
+    "band": -15.97,
+    "whole": -12.42
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0001,
+     "saturation": 0.007
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.1259,
+    "whole": 0.0349
+   },
+   "z": {
+    "band": -5.56,
+    "whole": -5.5
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0029,
+     "saturation": 0.0012
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0662,
+    "whole": 0.0479
+   },
+   "z": {
+    "band": -10.83,
+    "whole": -2.9
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1173,
+     "saturation": 0.0572
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0549,
+    "whole": 0.0031
+   },
+   "z": {
+    "band": -11.82,
+    "whole": -11.86
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0003,
+     "saturation": 0.0178
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0323,
+    "whole": 0.0427
+   },
+   "z": {
+    "band": -13.82,
+    "whole": -3.94
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0401,
+     "saturation": 0.1549
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.1071
+   },
+   "z": {
+    "band": -16.66,
+    "whole": 8.94
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0031,
+     "saturation": 0.0164
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0494,
+    "whole": 0.0745
+   },
+   "z": {
+    "band": -12.31,
+    "whole": 2.42
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.01,
+     "saturation": 0.0605
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0111
+   },
+   "z": {
+    "band": -16.66,
+    "whole": -10.26
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0225,
+     "saturation": 0.1163
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-elections",
+   "screen": "elections",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0019,
+    "whole": 0.0001
+   },
+   "z": {
+    "band": -16.5,
+    "whole": -12.46
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0.0001
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-same-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -16.66,
+    "whole": -12.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0074,
+    "whole": 0.0003
+   },
+   "z": {
+    "band": -16.01,
+    "whole": -12.42
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0002,
+     "saturation": 0.0087
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.1187,
+    "whole": 0.04
+   },
+   "z": {
+    "band": -6.2,
+    "whole": -4.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0035,
+     "saturation": 0.0003
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0698,
+    "whole": 0.0416
+   },
+   "z": {
+    "band": -10.51,
+    "whole": -4.16
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1176,
+     "saturation": 0.0658
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0537,
+    "whole": 0.0032
+   },
+   "z": {
+    "band": -11.93,
+    "whole": -11.84
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0002,
+     "saturation": 0.0212
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.031,
+    "whole": 0.0513
+   },
+   "z": {
+    "band": -13.93,
+    "whole": -2.22
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0378,
+     "saturation": 0.1604
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0947
+   },
+   "z": {
+    "band": -16.66,
+    "whole": 6.46
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.004,
+     "saturation": 0.0152
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.049,
+    "whole": 0.0651
+   },
+   "z": {
+    "band": -12.34,
+    "whole": 0.54
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.009,
+     "saturation": 0.0624
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0125
+   },
+   "z": {
+    "band": -16.66,
+    "whole": -9.98
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0221,
+     "saturation": 0.132
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-candidacy",
+   "screen": "candidacy",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.4934,
+    "whole": 0.2375
+   },
+   "z": {
+    "band": 26.84,
+    "whole": 35.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0232,
+     "saturation": 0.0628
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -16.66,
+    "whole": -12.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.009,
+    "whole": 0.0011
+   },
+   "z": {
+    "band": -15.87,
+    "whole": -12.26
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0018,
+     "saturation": 0.0013
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.1889,
+    "whole": 0.0623
+   },
+   "z": {
+    "band": -0.01,
+    "whole": -0.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0135,
+     "saturation": 0.012
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.1814,
+    "whole": 0.1432
+   },
+   "z": {
+    "band": -0.67,
+    "whole": 16.16
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1004,
+     "saturation": 0.1143
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0655,
+    "whole": 0.0059
+   },
+   "z": {
+    "band": -10.89,
+    "whole": -11.3
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0011,
+     "saturation": 0.0053
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0741,
+    "whole": 0.0772
+   },
+   "z": {
+    "band": -10.13,
+    "whole": 2.96
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1919,
+     "saturation": 0.2433
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0769
+   },
+   "z": {
+    "band": -16.66,
+    "whole": 2.9
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.013,
+     "saturation": 0.0318
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0151,
+    "whole": 0.0265
+   },
+   "z": {
+    "band": -15.33,
+    "whole": -7.18
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0328,
+     "saturation": 0.1357
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0101
+   },
+   "z": {
+    "band": -16.66,
+    "whole": -10.46
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0749,
+     "saturation": 0.2838
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-election-night",
+   "screen": "election-night",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.4949,
+    "whole": 0.3442
+   },
+   "z": {
+    "band": 26.97,
+    "whole": 56.36
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0235,
+     "saturation": 0.0626
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -16.66,
+    "whole": -12.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0063,
+    "whole": 0.0002
+   },
+   "z": {
+    "band": -16.11,
+    "whole": -12.44
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0001,
+     "saturation": 0.0085
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.1326,
+    "whole": 0.0335
+   },
+   "z": {
+    "band": -4.97,
+    "whole": -5.78
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0044,
+     "saturation": 0.0001
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0827,
+    "whole": 0.0479
+   },
+   "z": {
+    "band": -9.37,
+    "whole": -2.9
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1172,
+     "saturation": 0.0627
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0513,
+    "whole": 0.0032
+   },
+   "z": {
+    "band": -12.14,
+    "whole": -11.84
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0002,
+     "saturation": 0.0207
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0327,
+    "whole": 0.055
+   },
+   "z": {
+    "band": -13.78,
+    "whole": -1.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0406,
+     "saturation": 0.1605
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0739
+   },
+   "z": {
+    "band": -16.66,
+    "whole": 2.3
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0064,
+     "saturation": 0.003
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0517,
+    "whole": 0.0717
+   },
+   "z": {
+    "band": -12.11,
+    "whole": 1.86
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0109,
+     "saturation": 0.0643
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0166
+   },
+   "z": {
+    "band": -16.66,
+    "whole": -9.16
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0231,
+     "saturation": 0.1299
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-elections-ballot",
+   "screen": "elections-ballot",
+   "family": "Elections",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.5225,
+    "whole": 0.3309
+   },
+   "z": {
+    "band": 29.4,
+    "whole": 53.7
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0072,
+     "saturation": 0.0147
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -14.22,
+    "whole": -6.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0032,
+    "whole": 0.0005
+   },
+   "z": {
+    "band": -13.58,
+    "whole": -5.92
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0002,
+     "saturation": 0.0066
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.071,
+    "whole": 0.03
+   },
+   "z": {
+    "band": -0.02,
+    "whole": -0.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0074,
+     "saturation": 0.005
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0605,
+    "whole": 0.0885
+   },
+   "z": {
+    "band": -2.12,
+    "whole": 11.68
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1181,
+     "saturation": 0.0652
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.039,
+    "whole": 0.0026
+   },
+   "z": {
+    "band": -6.42,
+    "whole": -5.5
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0003,
+     "saturation": 0.0172
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0625,
+    "whole": 0.0493
+   },
+   "z": {
+    "band": -1.72,
+    "whole": 3.84
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0437,
+     "saturation": 0.1339
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0506
+   },
+   "z": {
+    "band": -14.22,
+    "whole": 4.1
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.013,
+     "saturation": 0.0051
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0587,
+    "whole": 0.0708
+   },
+   "z": {
+    "band": -2.48,
+    "whole": 8.14
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0039,
+     "saturation": 0.0732
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0256
+   },
+   "z": {
+    "band": -14.22,
+    "whole": -0.9
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0245,
+     "saturation": 0.1342
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-executive",
+   "screen": "executive",
+   "family": "Executive",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.4375,
+    "whole": 0.2603
+   },
+   "z": {
+    "band": 73.28,
+    "whole": 46.04
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0106,
+     "saturation": 0.0065
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -7.32,
+    "whole": -7.2
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0111,
+    "whole": 0.0004
+   },
+   "z": {
+    "band": -6.64,
+    "whole": -7.12
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0004,
+     "saturation": 0.0095
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.1203,
+    "whole": 0.0359
+   },
+   "z": {
+    "band": -0.01,
+    "whole": -0.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0057,
+     "saturation": 0.0057
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.1278,
+    "whole": 0.0914
+   },
+   "z": {
+    "band": 0.45,
+    "whole": 11.08
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1133,
+     "saturation": 0.0787
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0665,
+    "whole": 0.0057
+   },
+   "z": {
+    "band": -3.28,
+    "whole": -6.06
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0001,
+     "saturation": 0.0239
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "family",
+   "distance": {
+    "band": 0.0911,
+    "whole": 0.0681
+   },
+   "z": {
+    "band": -1.78,
+    "whole": 6.42
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0682,
+     "saturation": 0.1833
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0785
+   },
+   "z": {
+    "band": -7.32,
+    "whole": 8.5
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0118,
+     "saturation": 0.0138
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.0211,
+    "whole": 0.0196
+   },
+   "z": {
+    "band": -6.03,
+    "whole": -3.28
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0183,
+     "saturation": 0.0916
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": false,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0,
+    "whole": 0.0245
+   },
+   "z": {
+    "band": -7.32,
+    "whole": -2.3
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0314,
+     "saturation": 0.1709
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-stories",
+   "screen": "stories",
+   "family": "Stories",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": false,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": null,
+   "intact": false,
+   "level": "family",
+   "distance": {
+    "band": 0.4687,
+    "whole": 0.2203
+   },
+   "z": {
+    "band": 21.16,
+    "whole": 36.86
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0071,
+     "saturation": 0.0067
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -17.46,
+    "whole": -12.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0062,
+    "whole": 0.0007
+   },
+   "z": {
+    "band": -16.89,
+    "whole": -12.34
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0003,
+     "saturation": 0.0081
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.1139,
+    "whole": 0.0633
+   },
+   "z": {
+    "band": -6.94,
+    "whole": 0.18
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.012,
+     "saturation": 0.0005
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.0975,
+    "whole": 0.0815
+   },
+   "z": {
+    "band": -8.45,
+    "whole": 3.82
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1134,
+     "saturation": 0.0749
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0562,
+    "whole": 0.0039
+   },
+   "z": {
+    "band": -12.27,
+    "whole": -11.7
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0002,
+     "saturation": 0.0216
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": true,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.052,
+    "whole": 0.0473
+   },
+   "z": {
+    "band": -12.66,
+    "whole": -3.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0687,
+     "saturation": 0.1937
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0.0882
+   },
+   "z": {
+    "band": -17.46,
+    "whole": 5.16
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0062,
+     "saturation": 0.0009
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.0588,
+    "whole": 0.0456
+   },
+   "z": {
+    "band": -12.03,
+    "whole": -3.36
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0146,
+     "saturation": 0.0772
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0.0136
+   },
+   "z": {
+    "band": -17.46,
+    "whole": -9.76
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0279,
+     "saturation": 0.1541
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-news",
+   "screen": "news",
+   "family": "News",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": true,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.464,
+    "whole": 0.3266
+   },
+   "z": {
+    "band": 25.41,
+    "whole": 52.84
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0114,
+     "saturation": 0.0261
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -17.46,
+    "whole": -12.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0131,
+    "whole": 0.0003
+   },
+   "z": {
+    "band": -16.25,
+    "whole": -12.42
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0.0055
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.1063,
+    "whole": 0.0482
+   },
+   "z": {
+    "band": -7.64,
+    "whole": -2.84
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.008,
+     "saturation": 0.0063
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.1138,
+    "whole": 0.0787
+   },
+   "z": {
+    "band": -6.95,
+    "whole": 3.26
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1163,
+     "saturation": 0.0627
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0757,
+    "whole": 0.0042
+   },
+   "z": {
+    "band": -10.47,
+    "whole": -11.64
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0003,
+     "saturation": 0.0133
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": true,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0881,
+    "whole": 0.0581
+   },
+   "z": {
+    "band": -9.32,
+    "whole": -0.86
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0425,
+     "saturation": 0.1657
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0.0728
+   },
+   "z": {
+    "band": -17.46,
+    "whole": 2.08
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0059,
+     "saturation": 0.0048
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.0156,
+    "whole": 0.0146
+   },
+   "z": {
+    "band": -16.02,
+    "whole": -9.56
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0126,
+     "saturation": 0.0657
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0.0143
+   },
+   "z": {
+    "band": -17.46,
+    "whole": -9.62
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0238,
+     "saturation": 0.1353
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-people",
+   "screen": "people",
+   "family": "People",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": true,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.5168,
+    "whole": 0.3736
+   },
+   "z": {
+    "band": 30.29,
+    "whole": 62.24
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0056,
+     "saturation": 0.0024
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -17.46,
+    "whole": -12.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0074,
+    "whole": 0.0004
+   },
+   "z": {
+    "band": -16.78,
+    "whole": -12.4
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0.0094
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.1028,
+    "whole": 0.0373
+   },
+   "z": {
+    "band": -7.96,
+    "whole": -5.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0059,
+     "saturation": 0.008
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.0953,
+    "whole": 0.069
+   },
+   "z": {
+    "band": -8.66,
+    "whole": 1.32
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1162,
+     "saturation": 0.0649
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.056,
+    "whole": 0.0024
+   },
+   "z": {
+    "band": -12.29,
+    "whole": -12
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0003,
+     "saturation": 0.0225
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": true,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0383,
+    "whole": 0.0382
+   },
+   "z": {
+    "band": -13.92,
+    "whole": -4.84
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0408,
+     "saturation": 0.169
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0.0679
+   },
+   "z": {
+    "band": -17.46,
+    "whole": 1.1
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0032,
+     "saturation": 0.0105
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.0329,
+    "whole": 0.0558
+   },
+   "z": {
+    "band": -14.42,
+    "whole": -1.32
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0175,
+     "saturation": 0.088
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0.0067
+   },
+   "z": {
+    "band": -17.46,
+    "whole": -11.14
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0211,
+     "saturation": 0.1248
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-energy",
+   "screen": "energy",
+   "family": "Energy",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": true,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.6707,
+    "whole": 0.3931
+   },
+   "z": {
+    "band": 44.51,
+    "whole": 66.14
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0003,
+     "saturation": 0.0022
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  },
+  {
+   "id": "ctrl-same-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "control",
+   "op": null,
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0
+   },
+   "z": {
+    "band": -17.46,
+    "whole": -12.48
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-roundTrip-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "control",
+   "op": "roundTrip",
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0105,
+    "whole": 0.0003
+   },
+   "z": {
+    "band": -16.49,
+    "whole": -12.42
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0001,
+     "saturation": 0.0062
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "ctrl-recompress-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "control",
+   "op": "recompress",
+   "truth": "tie",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.1178,
+    "whole": 0.0248
+   },
+   "z": {
+    "band": -6.58,
+    "whole": -7.52
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0048,
+     "saturation": 0.0002
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-squash-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "defect",
+   "op": "squash",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.0492,
+    "whole": 0.0444
+   },
+   "z": {
+    "band": -12.92,
+    "whole": -3.6
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.1164,
+     "saturation": 0.0566
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-blur-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "defect",
+   "op": "blur",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0697,
+    "whole": 0.0026
+   },
+   "z": {
+    "band": -11.02,
+    "whole": -11.96
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0003,
+     "saturation": 0.0159
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-tint-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "defect",
+   "op": "tint",
+   "truth": "a",
+   "holdout": true,
+   "verdict": "a",
+   "by": "cast",
+   "loose": "a",
+   "intact": true,
+   "level": "pool",
+   "distance": {
+    "band": 0.0208,
+    "whole": 0.0334
+   },
+   "z": {
+    "band": -15.54,
+    "whole": -5.8
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0414,
+     "saturation": 0.1758
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": true,
+    "verdictA": false
+   },
+   "why": "cast"
+  },
+  {
+   "id": "dmg-artInDocket-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "defect",
+   "op": "artInDocket",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0.0721
+   },
+   "z": {
+    "band": -17.46,
+    "whole": 1.94
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0019,
+     "saturation": 0.0101
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-textContrast-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "defect",
+   "op": "textContrast",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.0277,
+    "whole": 0.0488
+   },
+   "z": {
+    "band": -14.9,
+    "whole": -2.72
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0116,
+     "saturation": 0.0607
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-flatWork-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "defect",
+   "op": "flatWork",
+   "truth": "a",
+   "holdout": true,
+   "verdict": null,
+   "by": null,
+   "loose": "a",
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0,
+    "whole": 0.0173
+   },
+   "z": {
+    "band": -17.46,
+    "whole": -9.02
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0224,
+     "saturation": 0.1152
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "no view cleared its ceiling"
+  },
+  {
+   "id": "dmg-substituteBand-history",
+   "screen": "history",
+   "family": "History",
+   "kind": "defect",
+   "op": "substituteBand",
+   "truth": "a",
+   "holdout": true,
+   "verdict": "a",
+   "by": "embedding",
+   "loose": null,
+   "intact": false,
+   "level": "pool",
+   "distance": {
+    "band": 0.6558,
+    "whole": 0.4472
+   },
+   "z": {
+    "band": 43.13,
+    "whole": 76.96
+   },
+   "cast": {
+    "source": "recorded",
+    "b": {
+     "hue": 0.0128,
+     "saturation": 0.0097
+    },
+    "a": {
+     "hue": 0,
+     "saturation": 0
+    },
+    "verdictB": false,
+    "verdictA": false
+   },
+   "why": "embedding"
+  }
+ ],
+ "note": "Computed from the recorded embeddings and captures. No model was run: the embedding arm is replayed from dinov3.json, and the cast gate reads the bench PNGs. Truth comes from how each case was built."
+}

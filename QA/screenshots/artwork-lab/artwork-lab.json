@@ -1,0 +1,663 @@
+{
+ "schema": "republic.art.lab/1",
+ "at": "2026-12-14T03:38:50Z",
+ "checkpoint": {
+  "path": "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors",
+  "bytes": 6938078334,
+  "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b"
+ },
+ "policy": "hybrid",
+ "style": "formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood",
+ "thresholds": {
+  "clipped": 0.05,
+  "saturation": 0.1,
+  "luminanceLow": 0.1,
+  "luminanceHigh": 0.6,
+  "spread": 0.25,
+  "castAgainstHouse": 0.09,
+  "paletteAgainstHouse": 0.4,
+  "thirdsMin": 0.2
+ },
+ "items": [
+  {
+   "id": "portrait-governor",
+   "theme": "portrait-governor",
+   "kind": "portrait",
+   "file": "portrait-governor-a0.png",
+   "prompt": "a 52-year-old man with light skin, dark hair streaked with grey, glasses, charcoal suit, centered head and shoulders, warm lamp at his shoulder, dark studio ground, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood",
+   "seed": 781202,
+   "attempt": 0,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 12.59,
+   "gpu": {
+    "freeMiB": 1304,
+    "usedMiB": 6588,
+    "tempC": 68,
+    "util": 2
+   },
+   "scores": {
+    "sharpness": 0.001082,
+    "luminance": 0.3495,
+    "spread": 0.4321,
+    "clipped": 0.0,
+    "saturation": 0.2208,
+    "thirds": [
+     0.286,
+     0.442,
+     0.272
+    ],
+    "white": [
+     0.5412,
+     0.5373,
+     0.5529
+    ],
+    "size": [
+     1024,
+     1280
+    ],
+    "median": [
+     0.4667,
+     0.4118,
+     0.349
+    ],
+    "castAgainstHouse": 0.0367,
+    "paletteAgainstHouse": 0.2016,
+    "sharpnessVsHouse": 0.319
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 5,
+    "subject": "a 52-year-old man with light skin, dark hair streaked with grey, glasses, charcoal suit, centered head and shoulders",
+    "issues": [],
+    "seconds": 1.95,
+    "gpu": {
+     "freeMiB": 298,
+     "usedMiB": 7594,
+     "tempC": 74,
+     "util": 79
+    }
+   }
+  },
+  {
+   "id": "portrait-justice",
+   "theme": "portrait-justice",
+   "kind": "portrait",
+   "file": "portrait-justice-a0.png",
+   "prompt": "a 69-year-old woman with East Asian features, silver hair in a low bun, black robe over a collared shirt, centered head and shoulders, deep brown ground, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood",
+   "seed": 781203,
+   "attempt": 0,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 13.78,
+   "gpu": {
+    "freeMiB": 1242,
+    "usedMiB": 6650,
+    "tempC": 71,
+    "util": 8
+   },
+   "scores": {
+    "sharpness": 0.000603,
+    "luminance": 0.3976,
+    "spread": 0.5722,
+    "clipped": 0.0,
+    "saturation": 0.2482,
+    "thirds": [
+     0.313,
+     0.381,
+     0.306
+    ],
+    "white": [
+     0.6039,
+     0.5843,
+     0.5529
+    ],
+    "size": [
+     1024,
+     1280
+    ],
+    "median": [
+     0.5333,
+     0.4784,
+     0.3961
+    ],
+    "castAgainstHouse": 0.0274,
+    "paletteAgainstHouse": 0.2624,
+    "sharpnessVsHouse": 0.178
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 5,
+    "subject": "a 69-year-old woman with East Asian features, silver hair in a low bun, black robe over a collared shirt, centered head and shoulders, deep brown ground",
+    "issues": [],
+    "seconds": 2.11,
+    "gpu": {
+     "freeMiB": 298,
+     "usedMiB": 7594,
+     "tempC": 76,
+     "util": 84
+    }
+   }
+  },
+  {
+   "id": "scene-judicial-chamber",
+   "theme": "scene-judicial-chamber",
+   "kind": "scene",
+   "file": "scene-judicial-chamber-a0.png",
+   "prompt": "an empty state supreme court chamber, tall walnut bench seen from the gallery, marble columns, one shaft of late light across the floor, brass lamps, no people, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood",
+   "seed": 781204,
+   "attempt": 0,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 12.94,
+   "gpu": {
+    "freeMiB": 1222,
+    "usedMiB": 6670,
+    "tempC": 71,
+    "util": 3
+   },
+   "scores": {
+    "sharpness": 0.001327,
+    "luminance": 0.2984,
+    "spread": 0.5349,
+    "clipped": 0.0,
+    "saturation": 0.4286,
+    "thirds": [
+     0.294,
+     0.376,
+     0.33
+    ],
+    "white": [
+     0.4078,
+     0.3961,
+     0.4
+    ],
+    "size": [
+     1024,
+     819
+    ],
+    "median": [
+     0.3569,
+     0.2863,
+     0.1961
+    ],
+    "castAgainstHouse": 0.0166,
+    "paletteAgainstHouse": 0.0867,
+    "sharpnessVsHouse": 0.391
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 5,
+    "subject": "An empty state supreme court chamber, tall walnut bench seen from the gallery, marble columns, one shaft of late light across the floor, brass lamps, no people",
+    "issues": [],
+    "seconds": 2.19,
+    "gpu": {
+     "freeMiB": 293,
+     "usedMiB": 7599,
+     "tempC": 77,
+     "util": 81
+    }
+   }
+  },
+  {
+   "id": "scene-law-library",
+   "theme": "scene-law-library",
+   "kind": "scene",
+   "file": "scene-law-library-a0.png",
+   "prompt": "a legislative law library at night, long reading table with green glass lamps, shelves of statute volumes receding, one chair pushed back, rain on the tall window, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood",
+   "seed": 781205,
+   "attempt": 0,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 11.13,
+   "gpu": {
+    "freeMiB": 1284,
+    "usedMiB": 6608,
+    "tempC": 72,
+    "util": 14
+   },
+   "scores": {
+    "sharpness": 0.001777,
+    "luminance": 0.1854,
+    "spread": 0.407,
+    "clipped": 0.0,
+    "saturation": 0.4733,
+    "thirds": [
+     0.323,
+     0.319,
+     0.358
+    ],
+    "white": [
+     0.1882,
+     0.1922,
+     0.1804
+    ],
+    "size": [
+     1024,
+     819
+    ],
+    "median": [
+     0.1608,
+     0.1451,
+     0.0941
+    ],
+    "castAgainstHouse": 0.0262,
+    "paletteAgainstHouse": 0.0793,
+    "sharpnessVsHouse": 0.524
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 5,
+    "subject": "a legislative law library at night",
+    "issues": [],
+    "seconds": 1.58,
+    "gpu": {
+     "freeMiB": 293,
+     "usedMiB": 7599,
+     "tempC": 78,
+     "util": 83
+    }
+   }
+  },
+  {
+   "id": "portrait-sitting-legislator",
+   "theme": "portrait-sitting-legislator",
+   "kind": "portrait",
+   "file": "portrait-sitting-legislator-a1.png",
+   "prompt": "a 34-year-old woman with dark brown skin and short natural curls, navy blazer, centered head and shoulders, three quarter turn, dark navy studio background, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood, one clear subject, correct anatomy, hands hidden, clean background",
+   "seed": 781212,
+   "attempt": 1,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 97.84,
+   "gpu": {
+    "freeMiB": 1493,
+    "usedMiB": 6399,
+    "tempC": 67,
+    "util": 9
+   },
+   "scores": {
+    "sharpness": 0.000552,
+    "luminance": 0.255,
+    "spread": 0.4997,
+    "clipped": 0.0,
+    "saturation": 0.2787,
+    "thirds": [
+     0.328,
+     0.355,
+     0.317
+    ],
+    "white": [
+     0.5137,
+     0.498,
+     0.4706
+    ],
+    "size": [
+     1024,
+     1280
+    ],
+    "median": [
+     0.1843,
+     0.1647,
+     0.1608
+    ],
+    "castAgainstHouse": 0.0277,
+    "paletteAgainstHouse": 0.0408,
+    "sharpnessVsHouse": 0.163
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 4,
+    "subject": "a 34-year-old woman with dark brown skin and short natural curls",
+    "issues": [
+     "artefacts",
+     "anatomy"
+    ],
+    "seconds": 11.12,
+    "gpu": {
+     "freeMiB": 282,
+     "usedMiB": 7610,
+     "tempC": 74,
+     "util": 50
+    }
+   }
+  },
+  {
+   "id": "scene-press-room",
+   "theme": "scene-press-room",
+   "kind": "scene",
+   "file": "scene-press-room-a1.png",
+   "prompt": "a statehouse press room before a briefing, empty lectern with a cluster of microphones, folded chairs, faded flag at the edge, hard overhead light, no people, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood, one clear subject, correct anatomy, hands hidden, clean background",
+   "seed": 781217,
+   "attempt": 1,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 49.37,
+   "gpu": {
+    "freeMiB": 1311,
+    "usedMiB": 6581,
+    "tempC": 67,
+    "util": 1
+   },
+   "scores": {
+    "sharpness": 0.003577,
+    "luminance": 0.404,
+    "spread": 0.5235,
+    "clipped": 0.0,
+    "saturation": 0.4471,
+    "thirds": [
+     0.31,
+     0.383,
+     0.307
+    ],
+    "white": [
+     0.7059,
+     0.6902,
+     0.6706
+    ],
+    "size": [
+     1024,
+     819
+    ],
+    "median": [
+     0.5255,
+     0.3882,
+     0.2902
+    ],
+    "castAgainstHouse": 0.0067,
+    "paletteAgainstHouse": 0.2076,
+    "sharpnessVsHouse": 1.055
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image depicts a statehouse press room before a briefing, with an empty lectern, folded chairs, faded flag at the edge, and hard overhead light. However, there is a man standing at the lectern, which violates the requirement of 'no people'.",
+    "issues": [
+     "anatomy",
+     "composition"
+    ],
+    "seconds": 2.81,
+    "gpu": {
+     "freeMiB": 412,
+     "usedMiB": 7480,
+     "tempC": 74,
+     "util": 44
+    }
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "scene-press-room",
+   "theme": "scene-press-room",
+   "kind": "scene",
+   "file": "scene-press-room-a0.png",
+   "prompt": "a statehouse press room before a briefing, empty lectern with a cluster of microphones, folded chairs, faded flag at the edge, hard overhead light, no people, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood",
+   "seed": 781206,
+   "attempt": 0,
+   "kept": true,
+   "decision": "superseded",
+   "fails": [],
+   "seconds": 11.78,
+   "gpu": {
+    "freeMiB": 1244,
+    "usedMiB": 6648,
+    "tempC": 73,
+    "util": 15
+   },
+   "scores": {
+    "sharpness": 0.003597,
+    "luminance": 0.3469,
+    "spread": 0.5987,
+    "clipped": 0.0,
+    "saturation": 0.4441,
+    "thirds": [
+     0.297,
+     0.387,
+     0.316
+    ],
+    "white": [
+     0.5529,
+     0.5294,
+     0.5059
+    ],
+    "size": [
+     1024,
+     819
+    ],
+    "median": [
+     0.4392,
+     0.3412,
+     0.2392
+    ],
+    "castAgainstHouse": 0.0264,
+    "paletteAgainstHouse": 0.1459,
+    "sharpnessVsHouse": 1.061
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image depicts a statehouse press room before a briefing, with an empty lectern, folded chairs, a faded flag at the edge, and hard overhead light. However, there is a person standing at the lectern, which violates the requirement of 'no people'.",
+    "issues": [
+     "anatomy",
+     "text"
+    ],
+    "seconds": 2.83,
+    "gpu": {
+     "freeMiB": 298,
+     "usedMiB": 7594,
+     "tempC": 77,
+     "util": 75
+    }
+   }
+  },
+  {
+   "id": "portrait-sitting-legislator",
+   "theme": "portrait-sitting-legislator",
+   "kind": "portrait",
+   "file": "portrait-sitting-legislator-a0.png",
+   "prompt": "a 34-year-old woman with dark brown skin and short natural curls, navy blazer, centered head and shoulders, three quarter turn, dark navy studio background, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood",
+   "seed": 781201,
+   "attempt": 0,
+   "kept": true,
+   "decision": "superseded",
+   "fails": [],
+   "seconds": 18.12,
+   "gpu": {
+    "freeMiB": 1486,
+    "usedMiB": 6406,
+    "tempC": 65,
+    "util": 17
+   },
+   "scores": {
+    "sharpness": 0.000643,
+    "luminance": 0.3019,
+    "spread": 0.5171,
+    "clipped": 0.0,
+    "saturation": 0.2406,
+    "thirds": [
+     0.306,
+     0.378,
+     0.316
+    ],
+    "white": [
+     0.4863,
+     0.4745,
+     0.4471
+    ],
+    "size": [
+     1024,
+     1280
+    ],
+    "median": [
+     0.2941,
+     0.2627,
+     0.2196
+    ],
+    "castAgainstHouse": 0.0275,
+    "paletteAgainstHouse": 0.0515,
+    "sharpnessVsHouse": 0.19
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "a 34-year-old woman with dark brown skin and short natural curls, navy blazer, centered head and shoulders, three quarter turn, dark navy studio background",
+    "issues": [
+     "artefacts",
+     "anatomy"
+    ],
+    "seconds": 6.56,
+    "gpu": {
+     "freeMiB": 302,
+     "usedMiB": 7590,
+     "tempC": 72,
+     "util": 83
+    }
+   }
+  }
+ ],
+ "anchor": {
+  "files": 10,
+  "median": [
+   0.2314,
+   0.2039,
+   0.1961
+  ],
+  "white": [
+   0.7373,
+   0.7255,
+   0.7098
+  ],
+  "luminance": 0.2952,
+  "saturation": 0.3162,
+  "note": "medians of the approved paintings under assets/scenes; the house palette, not a target"
+ },
+ "stability": {
+  "images": 8,
+  "seconds": [
+   18.12,
+   12.59,
+   13.78,
+   12.94,
+   11.13,
+   11.78,
+   97.84,
+   49.37
+  ],
+  "peakReservedMiB": 5800,
+  "tempC": [
+   68,
+   71,
+   71,
+   72,
+   73,
+   73,
+   67,
+   71
+  ],
+  "secondsMean": 28.44,
+  "secondsMax": 97.84,
+  "tempMaxC": 73
+ },
+ "loadSeconds": 15.17,
+ "themes": 2,
+ "pairwise": {
+  "pairs": 6,
+  "minMae": 0.1469,
+  "meanMae": 0.2011,
+  "distinct": 6,
+  "rows": [
+   {
+    "a": "portrait-governor",
+    "b": "portrait-justice",
+    "mae": 0.1469
+   },
+   {
+    "a": "portrait-governor",
+    "b": "portrait-sitting-legislator",
+    "mae": 0.1927
+   },
+   {
+    "a": "portrait-justice",
+    "b": "portrait-sitting-legislator",
+    "mae": 0.2331
+   },
+   {
+    "a": "scene-judicial-chamber",
+    "b": "scene-law-library",
+    "mae": 0.1827
+   },
+   {
+    "a": "scene-judicial-chamber",
+    "b": "scene-press-room",
+    "mae": 0.1958
+   },
+   {
+    "a": "scene-law-library",
+    "b": "scene-press-room",
+    "mae": 0.2553
+   }
+  ],
+  "note": "two frames under 0.12 mean absolute difference read as the same picture"
+ },
+ "consistency": {
+  "paletteDistanceMean": 0.1464,
+  "paletteDistanceSpread": 0.2216,
+  "castMean": 0.0236,
+  "castMax": 0.0367,
+  "note": "distance from the approved paintings, per frame; the spread is what makes a set read as several screens of one game"
+ },
+ "outcomes": {
+  "attempts": 8,
+  "kept": 6,
+  "repaired": 2,
+  "rejected": 0,
+  "reviewed": 6,
+  "reviewFailed": 0
+ },
+ "comfy": {
+  "at": "2026-12-14T03:38:38Z",
+  "classes": 1134,
+  "core": {
+   "CLIPTextEncode": true,
+   "CheckpointLoaderSimple": true,
+   "EmptyLatentImage": true,
+   "KSampler": true,
+   "SaveImage": true,
+   "VAEDecode": true
+  },
+  "custom": {
+   "IPAdapter": true,
+   "IPAdapterModelLoader": true,
+   "IPAdapterApply": false
+  },
+  "workflowFiles": [],
+  "promptQueued": true,
+  "images": [
+   {
+    "filename": "republic-lab_00002_.png",
+    "subfolder": "",
+    "type": "output",
+    "metadata": {
+     "kind": "image",
+     "width": 512,
+     "height": 640
+    },
+    "id": "6ccc8e3a-bb61-4677-86a8-c8eeb86944e3"
+   }
+  ],
+  "completed": true,
+  "gpuAfter": {
+   "freeMiB": 1957,
+   "usedMiB": 5935,
+   "tempC": 67,
+   "util": 7
+  }
+ }
+}

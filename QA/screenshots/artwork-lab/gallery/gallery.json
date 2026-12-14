@@ -1,0 +1,38 @@
+{
+ "schema": "republic.art.lab.gallery/1",
+ "at": "2026-12-14T03:39:32.894Z",
+ "base": ".",
+ "out": "QA/screenshots/artwork-lab/gallery",
+ "pages": [
+  "index.html"
+ ],
+ "sources": {
+  "courts": {
+   "file": "QA/screenshots/courts-directions/comfort.json",
+   "found": true,
+   "directions": 13
+  },
+  "laws": {
+   "file": "QA/screenshots/game-lines/directions.json",
+   "found": true,
+   "directions": 4
+  },
+  "artwork": {
+   "file": "QA/screenshots/artwork-lab/artwork-lab.json",
+   "found": true,
+   "candidates": 6,
+   "rejected": 2
+  }
+ },
+ "counts": {
+  "courts": 13,
+  "laws": 4,
+  "artwork": 6,
+  "artworkRejected": 2
+ },
+ "links": {
+  "checked": 30,
+  "missing": []
+ },
+ "note": "Numbers are copied from the three records; the page measures nothing and decides nothing."
+}

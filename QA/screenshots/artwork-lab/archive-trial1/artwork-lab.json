@@ -1,0 +1,746 @@
+{
+ "schema": "republic.art.lab/1",
+ "at": "2026-12-14T03:23:24Z",
+ "checkpoint": {
+  "path": "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors",
+  "bytes": 6938078334,
+  "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b"
+ },
+ "policy": "hybrid",
+ "style": "formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements",
+ "thresholds": {
+  "clipped": 0.02,
+  "saturation": 0.06,
+  "luminanceLow": 0.06,
+  "luminanceHigh": 0.55,
+  "spread": 0.1,
+  "castAgainstHouse": 0.09,
+  "paletteAgainstHouse": 0.34,
+  "sharpness": 0.0008,
+  "thirdsMin": 0.2
+ },
+ "items": [
+  {
+   "id": "portrait-governor",
+   "theme": "portrait-governor",
+   "kind": "portrait",
+   "file": "portrait-governor-a2.png",
+   "prompt": "a 52-year-old man with light skin, dark hair streaked with grey, glasses, charcoal suit, centered head and shoulders, warm lamp at his shoulder, dark studio ground, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements, single clearly rendered subject, correct symmetrical anatomy, hands out of frame, uncluttered background, even exposure",
+   "seed": 781204,
+   "attempt": 2,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 11.45,
+   "gpu": {
+    "freeMiB": 1508,
+    "usedMiB": 6384,
+    "tempC": 71,
+    "util": 9
+   },
+   "scores": {
+    "sharpness": 0.003728,
+    "luminance": 0.2741,
+    "spread": 0.3767,
+    "clipped": 0.0,
+    "saturation": 0.2204,
+    "thirds": [
+     0.261,
+     0.448,
+     0.292
+    ],
+    "white": [
+     0.5647,
+     0.5569,
+     0.5373
+    ],
+    "size": [
+     768,
+     960
+    ],
+    "median": [
+     0.3294,
+     0.2902,
+     0.2471
+    ],
+    "castAgainstHouse": 0.0085,
+    "paletteAgainstHouse": 0.0809
+   },
+   "review": null
+  },
+  {
+   "id": "portrait-justice",
+   "theme": "portrait-justice",
+   "kind": "portrait",
+   "file": "portrait-justice-a1.png",
+   "prompt": "a 69-year-old woman with East Asian features, silver hair in a low bun, black robe over a collared shirt, centered head and shoulders, deep brown ground, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements, single clearly rendered subject, correct symmetrical anatomy, hands out of frame, uncluttered background, even exposure",
+   "seed": 781204,
+   "attempt": 1,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 9.81,
+   "gpu": {
+    "freeMiB": 1544,
+    "usedMiB": 6348,
+    "tempC": 70,
+    "util": 10
+   },
+   "scores": {
+    "sharpness": 0.003153,
+    "luminance": 0.3876,
+    "spread": 0.5826,
+    "clipped": 0.0,
+    "saturation": 0.2853,
+    "thirds": [
+     0.312,
+     0.358,
+     0.33
+    ],
+    "white": [
+     0.5529,
+     0.5529,
+     0.5569
+    ],
+    "size": [
+     768,
+     960
+    ],
+    "median": [
+     0.4549,
+     0.4039,
+     0.3294
+    ],
+    "castAgainstHouse": 0.0246,
+    "paletteAgainstHouse": 0.1895
+   },
+   "review": null
+  },
+  {
+   "id": "scene-judicial-chamber",
+   "theme": "scene-judicial-chamber",
+   "kind": "scene",
+   "file": "scene-judicial-chamber-a0.png",
+   "prompt": "an empty state supreme court chamber, tall walnut bench seen from the gallery, marble columns, one shaft of late light across the floor, brass lamps, no people, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements",
+   "seed": 781204,
+   "attempt": 0,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 9.99,
+   "gpu": {
+    "freeMiB": 1495,
+    "usedMiB": 6397,
+    "tempC": 71,
+    "util": 3
+   },
+   "scores": {
+    "sharpness": 0.003067,
+    "luminance": 0.2956,
+    "spread": 0.5524,
+    "clipped": 0.0,
+    "saturation": 0.3956,
+    "thirds": [
+     0.293,
+     0.356,
+     0.351
+    ],
+    "white": [
+     0.349,
+     0.3373,
+     0.3255
+    ],
+    "size": [
+     960,
+     768
+    ],
+    "median": [
+     0.3137,
+     0.2588,
+     0.2
+    ],
+    "castAgainstHouse": 0.0168,
+    "paletteAgainstHouse": 0.0572
+   },
+   "review": null
+  },
+  {
+   "id": "scene-law-library",
+   "theme": "scene-law-library",
+   "kind": "scene",
+   "file": "scene-law-library-a2.png",
+   "prompt": "a legislative law library at night, long reading table with green glass lamps, shelves of statute volumes receding, one chair pushed back, rain on the tall window, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements, single clearly rendered subject, correct symmetrical anatomy, hands out of frame, uncluttered background, even exposure",
+   "seed": 781207,
+   "attempt": 2,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 9.88,
+   "gpu": {
+    "freeMiB": 1524,
+    "usedMiB": 6368,
+    "tempC": 74,
+    "util": 10
+   },
+   "scores": {
+    "sharpness": 0.003519,
+    "luminance": 0.1718,
+    "spread": 0.3541,
+    "clipped": 0.0,
+    "saturation": 0.5535,
+    "thirds": [
+     0.377,
+     0.254,
+     0.369
+    ],
+    "white": [
+     0.502,
+     0.498,
+     0.4627
+    ],
+    "size": [
+     960,
+     768
+    ],
+    "median": [
+     0.1843,
+     0.1333,
+     0.0824
+    ],
+    "castAgainstHouse": 0.0311,
+    "paletteAgainstHouse": 0.0819
+   },
+   "review": null
+  },
+  {
+   "id": "scene-press-room",
+   "theme": "scene-press-room",
+   "kind": "scene",
+   "file": "scene-press-room-a0.png",
+   "prompt": "a statehouse press room before a briefing, empty lectern with a cluster of microphones, folded chairs, faded flag at the edge, hard overhead light, no people, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements",
+   "seed": 781206,
+   "attempt": 0,
+   "kept": true,
+   "decision": "keep",
+   "fails": [],
+   "seconds": 9.75,
+   "gpu": {
+    "freeMiB": 1539,
+    "usedMiB": 6353,
+    "tempC": 73,
+    "util": 1
+   },
+   "scores": {
+    "sharpness": 0.005879,
+    "luminance": 0.3557,
+    "spread": 0.6189,
+    "clipped": 0.0,
+    "saturation": 0.4429,
+    "thirds": [
+     0.304,
+     0.387,
+     0.309
+    ],
+    "white": [
+     0.5804,
+     0.5529,
+     0.5255
+    ],
+    "size": [
+     960,
+     768
+    ],
+    "median": [
+     0.4627,
+     0.349,
+     0.2314
+    ],
+    "castAgainstHouse": 0.0316,
+    "paletteAgainstHouse": 0.159
+   },
+   "review": null
+  }
+ ],
+ "rejected": [
+  {
+   "id": "portrait-sitting-legislator",
+   "theme": "portrait-sitting-legislator",
+   "kind": "portrait",
+   "file": "portrait-sitting-legislator-a0.png",
+   "prompt": "a 34-year-old woman with dark brown skin and short natural curls, navy blazer, centered head and shoulders, three quarter turn, dark navy studio background, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements",
+   "seed": 781201,
+   "attempt": 0,
+   "kept": false,
+   "decision": "repair",
+   "fails": [
+    "sharpness"
+   ],
+   "seconds": 16.03,
+   "gpu": {
+    "freeMiB": 1732,
+    "usedMiB": 6160,
+    "tempC": 59,
+    "util": 6
+   },
+   "scores": {
+    "sharpness": 0.002034,
+    "luminance": 0.3042,
+    "spread": 0.5545,
+    "clipped": 0.0,
+    "saturation": 0.2593,
+    "thirds": [
+     0.301,
+     0.384,
+     0.315
+    ],
+    "white": [
+     0.498,
+     0.4863,
+     0.4627
+    ],
+    "size": [
+     768,
+     960
+    ],
+    "median": [
+     0.2941,
+     0.2471,
+     0.2118
+    ],
+    "castAgainstHouse": 0.0208,
+    "paletteAgainstHouse": 0.0449
+   },
+   "review": null
+  },
+  {
+   "id": "portrait-sitting-legislator",
+   "theme": "portrait-sitting-legislator",
+   "kind": "portrait",
+   "file": "portrait-sitting-legislator-a1.png",
+   "prompt": "a 34-year-old woman with dark brown skin and short natural curls, navy blazer, centered head and shoulders, three quarter turn, dark navy studio background, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements, single clearly rendered subject, correct symmetrical anatomy, hands out of frame, uncluttered background, even exposure",
+   "seed": 781202,
+   "attempt": 1,
+   "kept": false,
+   "decision": "repair",
+   "fails": [
+    "sharpness"
+   ],
+   "seconds": 10.44,
+   "gpu": {
+    "freeMiB": 1568,
+    "usedMiB": 6324,
+    "tempC": 65,
+    "util": 16
+   },
+   "scores": {
+    "sharpness": 0.001931,
+    "luminance": 0.2699,
+    "spread": 0.4219,
+    "clipped": 0.0,
+    "saturation": 0.3341,
+    "thirds": [
+     0.309,
+     0.412,
+     0.28
+    ],
+    "white": [
+     0.5882,
+     0.5725,
+     0.5451
+    ],
+    "size": [
+     768,
+     960
+    ],
+    "median": [
+     0.3412,
+     0.251,
+     0.1922
+    ],
+    "castAgainstHouse": 0.0215,
+    "paletteAgainstHouse": 0.069
+   },
+   "review": null
+  },
+  {
+   "id": "portrait-sitting-legislator",
+   "theme": "portrait-sitting-legislator",
+   "kind": "portrait",
+   "file": "portrait-sitting-legislator-a2.png",
+   "prompt": "a 34-year-old woman with dark brown skin and short natural curls, navy blazer, centered head and shoulders, three quarter turn, dark navy studio background, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements, single clearly rendered subject, correct symmetrical anatomy, hands out of frame, uncluttered background, even exposure",
+   "seed": 781203,
+   "attempt": 2,
+   "kept": false,
+   "decision": "reject",
+   "fails": [
+    "sharpness"
+   ],
+   "seconds": 9.88,
+   "gpu": {
+    "freeMiB": 1548,
+    "usedMiB": 6344,
+    "tempC": 68,
+    "util": 35
+   },
+   "scores": {
+    "sharpness": 0.001485,
+    "luminance": 0.2771,
+    "spread": 0.3949,
+    "clipped": 0.0,
+    "saturation": 0.2664,
+    "thirds": [
+     0.259,
+     0.416,
+     0.324
+    ],
+    "white": [
+     0.3725,
+     0.3647,
+     0.3529
+    ],
+    "size": [
+     768,
+     960
+    ],
+    "median": [
+     0.3216,
+     0.2667,
+     0.2196
+    ],
+    "castAgainstHouse": 0.0089,
+    "paletteAgainstHouse": 0.0649
+   },
+   "review": null
+  },
+  {
+   "id": "portrait-governor",
+   "theme": "portrait-governor",
+   "kind": "portrait",
+   "file": "portrait-governor-a0.png",
+   "prompt": "a 52-year-old man with light skin, dark hair streaked with grey, glasses, charcoal suit, centered head and shoulders, warm lamp at his shoulder, dark studio ground, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements",
+   "seed": 781202,
+   "attempt": 0,
+   "kept": false,
+   "decision": "repair",
+   "fails": [
+    "sharpness"
+   ],
+   "seconds": 9.76,
+   "gpu": {
+    "freeMiB": 1528,
+    "usedMiB": 6364,
+    "tempC": 71,
+    "util": 1
+   },
+   "scores": {
+    "sharpness": 0.002817,
+    "luminance": 0.3488,
+    "spread": 0.4414,
+    "clipped": 0.0,
+    "saturation": 0.2133,
+    "thirds": [
+     0.287,
+     0.454,
+     0.259
+    ],
+    "white": [
+     0.549,
+     0.5333,
+     0.5216
+    ],
+    "size": [
+     768,
+     960
+    ],
+    "median": [
+     0.4667,
+     0.4196,
+     0.3569
+    ],
+    "castAgainstHouse": 0.0088,
+    "paletteAgainstHouse": 0.2063
+   },
+   "review": null
+  },
+  {
+   "id": "portrait-governor",
+   "theme": "portrait-governor",
+   "kind": "portrait",
+   "file": "portrait-governor-a1.png",
+   "prompt": "a 52-year-old man with light skin, dark hair streaked with grey, glasses, charcoal suit, centered head and shoulders, warm lamp at his shoulder, dark studio ground, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements, single clearly rendered subject, correct symmetrical anatomy, hands out of frame, uncluttered background, even exposure",
+   "seed": 781203,
+   "attempt": 1,
+   "kept": false,
+   "decision": "repair",
+   "fails": [
+    "sharpness"
+   ],
+   "seconds": 10.37,
+   "gpu": {
+    "freeMiB": 1548,
+    "usedMiB": 6344,
+    "tempC": 70,
+    "util": 6
+   },
+   "scores": {
+    "sharpness": 0.001993,
+    "luminance": 0.3542,
+    "spread": 0.4727,
+    "clipped": 0.0,
+    "saturation": 0.2392,
+    "thirds": [
+     0.312,
+     0.41,
+     0.279
+    ],
+    "white": [
+     0.5529,
+     0.5294,
+     0.4941
+    ],
+    "size": [
+     768,
+     960
+    ],
+    "median": [
+     0.4863,
+     0.4196,
+     0.3216
+    ],
+    "castAgainstHouse": 0.0398,
+    "paletteAgainstHouse": 0.2059
+   },
+   "review": null
+  },
+  {
+   "id": "portrait-justice",
+   "theme": "portrait-justice",
+   "kind": "portrait",
+   "file": "portrait-justice-a0.png",
+   "prompt": "a 69-year-old woman with East Asian features, silver hair in a low bun, black robe over a collared shirt, centered head and shoulders, deep brown ground, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements",
+   "seed": 781203,
+   "attempt": 0,
+   "kept": false,
+   "decision": "repair",
+   "fails": [
+    "sharpness"
+   ],
+   "seconds": 10.97,
+   "gpu": {
+    "freeMiB": 1528,
+    "usedMiB": 6364,
+    "tempC": 70,
+    "util": 0
+   },
+   "scores": {
+    "sharpness": 0.001546,
+    "luminance": 0.4054,
+    "spread": 0.5856,
+    "clipped": 0.0,
+    "saturation": 0.2443,
+    "thirds": [
+     0.315,
+     0.386,
+     0.299
+    ],
+    "white": [
+     0.6353,
+     0.6157,
+     0.5843
+    ],
+    "size": [
+     768,
+     960
+    ],
+    "median": [
+     0.5529,
+     0.4941,
+     0.4078
+    ],
+    "castAgainstHouse": 0.025,
+    "paletteAgainstHouse": 0.2784
+   },
+   "review": null
+  },
+  {
+   "id": "scene-law-library",
+   "theme": "scene-law-library",
+   "kind": "scene",
+   "file": "scene-law-library-a0.png",
+   "prompt": "a legislative law library at night, long reading table with green glass lamps, shelves of statute volumes receding, one chair pushed back, rain on the tall window, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements",
+   "seed": 781205,
+   "attempt": 0,
+   "kept": false,
+   "decision": "repair",
+   "fails": [
+    "sharpness"
+   ],
+   "seconds": 9.82,
+   "gpu": {
+    "freeMiB": 1518,
+    "usedMiB": 6374,
+    "tempC": 72,
+    "util": 34
+   },
+   "scores": {
+    "sharpness": 0.002602,
+    "luminance": 0.1695,
+    "spread": 0.3307,
+    "clipped": 0.0,
+    "saturation": 0.4863,
+    "thirds": [
+     0.323,
+     0.307,
+     0.37
+    ],
+    "white": [
+     0.2392,
+     0.2392,
+     0.2235
+    ],
+    "size": [
+     960,
+     768
+    ],
+    "median": [
+     0.1529,
+     0.1412,
+     0.0863
+    ],
+    "castAgainstHouse": 0.0248,
+    "paletteAgainstHouse": 0.0859
+   },
+   "review": null
+  },
+  {
+   "id": "scene-law-library",
+   "theme": "scene-law-library",
+   "kind": "scene",
+   "file": "scene-law-library-a1.png",
+   "prompt": "a legislative law library at night, long reading table with green glass lamps, shelves of statute volumes receding, one chair pushed back, rain on the tall window, formal editorial oil painting for a political strategy game, restrained natural palette, warm ochre light against deep navy shadow, visible but fine brush texture, realistic anatomy and perspective, quiet dignified mood, no graphic elements, single clearly rendered subject, correct symmetrical anatomy, hands out of frame, uncluttered background, even exposure",
+   "seed": 781206,
+   "attempt": 1,
+   "kept": false,
+   "decision": "repair",
+   "fails": [
+    "sharpness"
+   ],
+   "seconds": 9.73,
+   "gpu": {
+    "freeMiB": 1524,
+    "usedMiB": 6368,
+    "tempC": 73,
+    "util": 7
+   },
+   "scores": {
+    "sharpness": 0.00201,
+    "luminance": 0.1682,
+    "spread": 0.3366,
+    "clipped": 0.0,
+    "saturation": 0.4492,
+    "thirds": [
+     0.357,
+     0.303,
+     0.341
+    ],
+    "white": [
+     0.349,
+     0.3529,
+     0.3647
+    ],
+    "size": [
+     960,
+     768
+    ],
+    "median": [
+     0.1412,
+     0.1451,
+     0.098
+    ],
+    "castAgainstHouse": 0.0456,
+    "paletteAgainstHouse": 0.0841
+   },
+   "review": null
+  }
+ ],
+ "comfy": {
+  "at": "2026-12-14T03:19:35Z",
+  "classes": 1134,
+  "core": {
+   "CLIPTextEncode": true,
+   "CheckpointLoaderSimple": true,
+   "EmptyLatentImage": true,
+   "KSampler": true,
+   "SaveImage": true,
+   "VAEDecode": true
+  },
+  "custom": {
+   "IPAdapter": true,
+   "IPAdapterModelLoader": true,
+   "IPAdapterApply": false
+  },
+  "workflowFiles": [],
+  "promptQueued": true,
+  "images": [
+   {
+    "filename": "republic-lab_00001_.png",
+    "subfolder": "",
+    "type": "output",
+    "metadata": {
+     "kind": "image",
+     "width": 512,
+     "height": 640
+    },
+    "id": "290ba275-d781-4d0d-b107-f4f58c4a9590"
+   }
+  ],
+  "completed": true,
+  "gpuAfter": {
+   "freeMiB": 1700,
+   "usedMiB": 6192,
+   "tempC": 61,
+   "util": 0
+  }
+ },
+ "anchor": {
+  "files": 10,
+  "median": [
+   0.2314,
+   0.2039,
+   0.1961
+  ],
+  "white": [
+   0.7373,
+   0.7255,
+   0.7098
+  ],
+  "luminance": 0.2952,
+  "saturation": 0.3162,
+  "note": "medians of the approved paintings under assets/scenes; the house palette, not a target"
+ },
+ "stability": {
+  "images": 6,
+  "seconds": [
+   9.88,
+   11.45,
+   9.81,
+   9.99,
+   9.88,
+   9.75
+  ],
+  "peakReservedMiB": 5800,
+  "tempC": [
+   71,
+   70,
+   71,
+   72,
+   74,
+   75
+  ],
+  "secondsMean": 10.13,
+  "secondsMax": 11.45,
+  "tempMaxC": 75
+ },
+ "loadSeconds": 7.29,
+ "themes": 6
+}
