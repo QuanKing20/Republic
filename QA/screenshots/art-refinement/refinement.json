@@ -1,0 +1,1649 @@
+{
+ "schema": "republic.art.refinement/1",
+ "at": "2026-12-14T04:20:22Z",
+ "targets": [
+  {
+   "id": "governor-office",
+   "file": "assets/scenes/governor-office.webp",
+   "weakness": 0.3621,
+   "place": "the governor's private working office",
+   "props": "a heavy walnut desk, the state seal on the wall, a tall window with late light, a leather chair turned away from the desk, papers in use",
+   "briefs": [
+    {
+     "tag": "wide",
+     "light": "left",
+     "text": "wide establishing view of the governor's private working office, desk centred under a tall window, state seal behind, leather chair, papers in use, late light from a window on the left"
+    },
+    {
+     "tag": "corner",
+     "light": "left",
+     "text": "three-quarter view across the corner of the governor's working desk, stack of signed papers, brass lamp, leather chair, window light on the left, room falling into shadow behind"
+    },
+    {
+     "tag": "detail",
+     "light": "right",
+     "text": "close view of the governor's desk surface, fountain pen on a signed bill, folded flag, brass desk lamp glowing, dark office behind, warm lamp light from the right"
+    }
+   ]
+  },
+  {
+   "id": "citizen-office",
+   "file": "assets/scenes/citizen-office.webp",
+   "weakness": 0.3895,
+   "place": "a first-term legislator's small district office",
+   "props": "a cramped desk under a sash window, stacked casework folders, a folding chair for visitors, a coffee cup, a county map on the wall",
+   "briefs": [
+    {
+     "tag": "wide",
+     "light": "right",
+     "text": "wide view of a first-term legislator's small district office, cramped desk under a sash window, stacked casework folders, folding chair for visitors, county map, daylight from the right"
+    },
+    {
+     "tag": "corner",
+     "light": "right",
+     "text": "corner view of a small district office, desk edge with casework folders and a coffee cup, folding chair, whitewashed wall, afternoon daylight from the right"
+    },
+    {
+     "tag": "detail",
+     "light": "left",
+     "text": "close view of a district office desk, open casework file, pencilled notes, coffee cup ring, county map pinned above, cool window light from the left"
+    }
+   ]
+  },
+  {
+   "id": "legislative-office",
+   "file": "assets/scenes/legislative-office.webp",
+   "weakness": 0.3327,
+   "place": "an office beside the chamber floor",
+   "props": "two desks facing each other, a wall of bill binders, a coat on a hook, a standing lamp, the chamber door ajar",
+   "briefs": [
+    {
+     "tag": "wide",
+     "light": "left",
+     "text": "wide view of an office beside the chamber floor, two desks facing each other, wall of bill binders, coat on a hook, standing lamp, chamber door ajar, corridor light from the left"
+    },
+    {
+     "tag": "corner",
+     "light": "left",
+     "text": "three-quarter view of a legislative office corner, binders stacked on the desk, standing lamp lit, coat over a chair, door ajar, strong light from the left"
+    },
+    {
+     "tag": "detail",
+     "light": "right",
+     "text": "close view of a legislative desk, open bill binder with ribbon markers, reading glasses, brass lamp, dark panelled room behind, warm light from the right"
+    }
+   ]
+  }
+ ],
+ "candidates": [
+  {
+   "id": "governor-office-wide",
+   "target": "governor-office",
+   "brief": "wide",
+   "framing": "wide",
+   "light": "left",
+   "file": "governor-office-wide-a0.png",
+   "prompt": "wide establishing view of the governor's private working office, desk centred under a tall window, state seal behind, leather chair, papers in use, late light from a window on the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90210,
+   "attempt": 0,
+   "seconds": 19.89,
+   "scores": {
+    "sharpness": 0.00447,
+    "luminance": 0.3825,
+    "spread": 0.7649,
+    "clipped": 0.0035,
+    "saturation": 0.4051,
+    "thirds": [
+     0.335,
+     0.332,
+     0.334
+    ],
+    "white": [
+     0.7412,
+     0.7529,
+     0.702
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.4667,
+     0.3765,
+     0.2745
+    ],
+    "castAgainstHouse": 0.0268,
+    "paletteAgainstHouse": 0.1744,
+    "sharpnessVsHouse": 1.319,
+    "accentShare": 0.2257,
+    "hueSpread": 0.0619,
+    "depthFalloff": -0.3726,
+    "leadThird": 0.3346,
+    "focalTiles": 12,
+    "lightSkew": -0.0106
+   },
+   "control": 0.7017,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 0.93,
+    "palette": 0.564,
+    "cast": 0.7022,
+    "balance": 1.0,
+    "depth": 0.0,
+    "sharpness": 1.0,
+    "accent": 0.4172
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 4,
+    "subject": "the governor's private working office",
+    "issues": [
+     "artefacts",
+     "anatomy"
+    ],
+    "seconds": 19.32
+   },
+   "dinov3": {
+    "styleToReferences": 0.617,
+    "distinctFromWeak": 0.2976,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "text-to-image",
+   "duplicateOf": null
+  },
+  {
+   "id": "governor-office-corner",
+   "target": "governor-office",
+   "brief": "corner",
+   "framing": "corner",
+   "light": "left",
+   "file": "governor-office-corner-a0.png",
+   "prompt": "three-quarter view across the corner of the governor's working desk, stack of signed papers, brass lamp, leather chair, window light on the left, room falling into shadow behind, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90211,
+   "attempt": 0,
+   "seconds": 12.22,
+   "scores": {
+    "sharpness": 0.004631,
+    "luminance": 0.3249,
+    "spread": 0.7044,
+    "clipped": 0.0,
+    "saturation": 0.3899,
+    "thirds": [
+     0.212,
+     0.513,
+     0.276
+    ],
+    "white": [
+     0.6275,
+     0.6392,
+     0.6118
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.298,
+     0.2196,
+     0.1451
+    ],
+    "castAgainstHouse": 0.0191,
+    "paletteAgainstHouse": 0.0493,
+    "sharpnessVsHouse": 1.366,
+    "accentShare": 0.2805,
+    "hueSpread": 0.026,
+    "depthFalloff": -0.3456,
+    "leadThird": 0.2117,
+    "focalTiles": 12,
+    "lightSkew": -0.0504
+   },
+   "control": 0.7328,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.8768,
+    "cast": 0.7878,
+    "balance": 1.0,
+    "depth": 0.0,
+    "sharpness": 1.0,
+    "accent": 0.198
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 4,
+    "subject": "the governor's private working office",
+    "issues": [
+     "artefacts",
+     "anatomy"
+    ],
+    "seconds": 5.21
+   },
+   "dinov3": {
+    "styleToReferences": 0.5415,
+    "distinctFromWeak": 0.4446,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "text-to-image",
+   "duplicateOf": "governor-office-refine",
+   "mae": 0.0336
+  },
+  {
+   "id": "governor-office-detail",
+   "target": "governor-office",
+   "brief": "detail",
+   "framing": "detail",
+   "light": "right",
+   "file": "governor-office-detail-a0.png",
+   "prompt": "close view of the governor's desk surface, fountain pen on a signed bill, folded flag, brass desk lamp glowing, dark office behind, warm lamp light from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90212,
+   "attempt": 0,
+   "seconds": 11.66,
+   "scores": {
+    "sharpness": 0.010949,
+    "luminance": 0.4329,
+    "spread": 0.7255,
+    "clipped": 0.0,
+    "saturation": 0.3894,
+    "thirds": [
+     0.393,
+     0.313,
+     0.294
+    ],
+    "white": [
+     0.5333,
+     0.5098,
+     0.502
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.4784,
+     0.3529,
+     0.2157
+    ],
+    "castAgainstHouse": 0.0174,
+    "paletteAgainstHouse": 0.167,
+    "sharpnessVsHouse": 3.23,
+    "accentShare": 0.2704,
+    "hueSpread": 0.1136,
+    "depthFalloff": 0.0148,
+    "leadThird": 0.393,
+    "focalTiles": 12,
+    "lightSkew": -0.1611
+   },
+   "control": 0.7127,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.5825,
+    "cast": 0.8067,
+    "balance": 1.0,
+    "depth": 0.074,
+    "sharpness": 1.0,
+    "accent": 0.2384
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 2,
+    "subject": "The image is a close-up of a gavel and fountain pen on documents, which does not depict the required scene of a governor's private working office with a heavy walnut desk, state seal, tall window, leather chair, and papers in use. The composition is too tight and lacks the full context required.",
+    "issues": [
+     "composition",
+     "anatomy"
+    ],
+    "seconds": 6.29
+   },
+   "dinov3": {
+    "styleToReferences": 0.3818,
+    "distinctFromWeak": 0.6327,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "text-to-image",
+   "duplicateOf": null
+  },
+  {
+   "id": "citizen-office-wide",
+   "target": "citizen-office",
+   "brief": "wide",
+   "framing": "wide",
+   "light": "right",
+   "file": "citizen-office-wide-a0.png",
+   "prompt": "wide view of a first-term legislator's small district office, cramped desk under a sash window, stacked casework folders, folding chair for visitors, county map, daylight from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90213,
+   "attempt": 0,
+   "seconds": 10.05,
+   "scores": {
+    "sharpness": 0.001664,
+    "luminance": 0.3253,
+    "spread": 0.6215,
+    "clipped": 0.0,
+    "saturation": 0.3849,
+    "thirds": [
+     0.318,
+     0.36,
+     0.322
+    ],
+    "white": [
+     0.5059,
+     0.498,
+     0.4902
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.3373,
+     0.2627,
+     0.1961
+    ],
+    "castAgainstHouse": 0.0041,
+    "paletteAgainstHouse": 0.0699,
+    "sharpnessVsHouse": 0.491,
+    "accentShare": 0.1936,
+    "hueSpread": 0.0366,
+    "depthFalloff": 0.1586,
+    "leadThird": 0.3177,
+    "focalTiles": 12,
+    "lightSkew": 0.0811
+   },
+   "control": 0.8262,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.8253,
+    "cast": 0.9544,
+    "balance": 1.0,
+    "depth": 0.793,
+    "sharpness": 0.4909,
+    "accent": 0.5456
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image depicts a small, sunlit office with a wooden desk, a chair, and a window, but it lacks several required elements. There is no county map on the wall, no stacked casework folders, no coffee cup, and no folding chair for visitors. The room appears to be a general office or study rather than a first-term legislator's district office. The light source is from the window, but the direction is not clearly from the right as specified. The image is painterly and professional in style, with correct anatomy and perspective, and no invented text or distorted objects. However, the absence of required content prevents a higher score.",
+    "issues": [
+     "artefacts",
+     "composition"
+    ],
+    "seconds": 8.2
+   },
+   "dinov3": {
+    "styleToReferences": 0.5932,
+    "distinctFromWeak": 0.4865,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "text-to-image",
+   "duplicateOf": "citizen-office-refine",
+   "mae": 0.0315
+  },
+  {
+   "id": "citizen-office-corner",
+   "target": "citizen-office",
+   "brief": "corner",
+   "framing": "corner",
+   "light": "right",
+   "file": "citizen-office-corner-a0.png",
+   "prompt": "corner view of a small district office, desk edge with casework folders and a coffee cup, folding chair, whitewashed wall, afternoon daylight from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90214,
+   "attempt": 0,
+   "seconds": 9.22,
+   "scores": {
+    "sharpness": 0.001582,
+    "luminance": 0.5004,
+    "spread": 0.717,
+    "clipped": 0.0,
+    "saturation": 0.1992,
+    "thirds": [
+     0.383,
+     0.352,
+     0.266
+    ],
+    "white": [
+     0.7529,
+     0.7373,
+     0.7255
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.5333,
+     0.4941,
+     0.4471
+    ],
+    "castAgainstHouse": 0.0036,
+    "paletteAgainstHouse": 0.2819,
+    "sharpnessVsHouse": 0.467,
+    "accentShare": 0.0905,
+    "hueSpread": 0.0152,
+    "depthFalloff": -1.4021,
+    "leadThird": 0.3828,
+    "focalTiles": 12,
+    "lightSkew": -0.2982
+   },
+   "control": 0.71,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.2953,
+    "cast": 0.96,
+    "balance": 1.0,
+    "depth": 0.0,
+    "sharpness": 0.4667,
+    "accent": 0.958
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 2,
+    "subject": "The image fails to meet the required content. It lacks a first-term legislator's small district office, a cramped desk under a sash window, stacked casework folders, a folding chair for visitors, a coffee cup, and a county map on the wall. The room shown is minimalist and lacks the specific political office elements requested. The light source is from the left, not the right as specified. The chair is a modern blue chair, not a folding chair. There is no coffee cup or map. The house style is clean and modern, but it does not match the requested political office setting.",
+    "issues": [
+     "anatomy",
+     "composition"
+    ],
+    "seconds": 8.13
+   },
+   "dinov3": {
+    "styleToReferences": 0.3023,
+    "distinctFromWeak": 0.5733,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "text-to-image",
+   "duplicateOf": null
+  },
+  {
+   "id": "citizen-office-detail",
+   "target": "citizen-office",
+   "brief": "detail",
+   "framing": "detail",
+   "light": "left",
+   "file": "citizen-office-detail-a0.png",
+   "prompt": "close view of a district office desk, open casework file, pencilled notes, coffee cup ring, county map pinned above, cool window light from the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90215,
+   "attempt": 0,
+   "seconds": 10.11,
+   "scores": {
+    "sharpness": 0.003903,
+    "luminance": 0.4594,
+    "spread": 0.7322,
+    "clipped": 0.0,
+    "saturation": 0.2544,
+    "thirds": [
+     0.338,
+     0.389,
+     0.273
+    ],
+    "white": [
+     0.6627,
+     0.6667,
+     0.6627
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.4902,
+     0.4706,
+     0.3686
+    ],
+    "castAgainstHouse": 0.0201,
+    "paletteAgainstHouse": 0.2365,
+    "sharpnessVsHouse": 1.151,
+    "accentShare": 0.1012,
+    "hueSpread": 0.0502,
+    "depthFalloff": -0.5956,
+    "leadThird": 0.3381,
+    "focalTiles": 12,
+    "lightSkew": -0.0041
+   },
+   "control": 0.7626,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.4088,
+    "cast": 0.7767,
+    "balance": 1.0,
+    "depth": 0.0,
+    "sharpness": 1.0,
+    "accent": 0.9152
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image is a painterly, professional-looking still life with a coffee cup, a map, and a window view. However, it lacks the required elements of a first-term legislator's small district office: there is no cramped desk, no stacked casework folders, no folding chair for visitors, and no visible county map on the wall. The scene is too sparse and lacks the specific context of a legislative office. The light source is from the left, which is correct, but the absence of required content prevents a higher score.",
+    "issues": [
+     "crop",
+     "text"
+    ],
+    "seconds": 7.82
+   },
+   "dinov3": {
+    "styleToReferences": 0.4043,
+    "distinctFromWeak": 0.6423,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "text-to-image",
+   "duplicateOf": null
+  },
+  {
+   "id": "legislative-office-wide",
+   "target": "legislative-office",
+   "brief": "wide",
+   "framing": "wide",
+   "light": "left",
+   "file": "legislative-office-wide-a0.png",
+   "prompt": "wide view of an office beside the chamber floor, two desks facing each other, wall of bill binders, coat on a hook, standing lamp, chamber door ajar, corridor light from the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90216,
+   "attempt": 0,
+   "seconds": 9.91,
+   "scores": {
+    "sharpness": 0.003715,
+    "luminance": 0.3546,
+    "spread": 0.6699,
+    "clipped": 0.0,
+    "saturation": 0.3158,
+    "thirds": [
+     0.314,
+     0.376,
+     0.309
+    ],
+    "white": [
+     0.5412,
+     0.5255,
+     0.502
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.3804,
+     0.2902,
+     0.2118
+    ],
+    "castAgainstHouse": 0.0201,
+    "paletteAgainstHouse": 0.0998,
+    "sharpnessVsHouse": 1.096,
+    "accentShare": 0.2201,
+    "hueSpread": 0.015,
+    "depthFalloff": 0.3146,
+    "leadThird": 0.3144,
+    "focalTiles": 12,
+    "lightSkew": -0.0284
+   },
+   "control": 0.8708,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.7505,
+    "cast": 0.7767,
+    "balance": 1.0,
+    "depth": 1.0,
+    "sharpness": 1.0,
+    "accent": 0.4396
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image is a painterly interior scene with strong lighting from a window on the left, but it fails to meet the required content. There are no two desks facing each other, no wall of bill binders, and no standing lamp. The coat is on a hook, but it's hanging on a door, not a coat rack. The chamber door is ajar, but the room appears to be an empty hallway or antechamber, not an office beside a chamber floor. The required elements are missing, which is a critical flaw for this assignment.",
+    "issues": [
+     "artefacts",
+     "composition"
+    ],
+    "seconds": 8.03
+   },
+   "dinov3": {
+    "styleToReferences": 0.4793,
+    "distinctFromWeak": 0.6747,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "text-to-image",
+   "duplicateOf": null
+  },
+  {
+   "id": "legislative-office-corner",
+   "target": "legislative-office",
+   "brief": "corner",
+   "framing": "corner",
+   "light": "left",
+   "file": "legislative-office-corner-a0.png",
+   "prompt": "three-quarter view of a legislative office corner, binders stacked on the desk, standing lamp lit, coat over a chair, door ajar, strong light from the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90217,
+   "attempt": 0,
+   "seconds": 10.57,
+   "scores": {
+    "sharpness": 0.003725,
+    "luminance": 0.3437,
+    "spread": 0.6742,
+    "clipped": 0.0,
+    "saturation": 0.4284,
+    "thirds": [
+     0.304,
+     0.396,
+     0.3
+    ],
+    "white": [
+     0.5961,
+     0.6039,
+     0.6118
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.3569,
+     0.2588,
+     0.1804
+    ],
+    "castAgainstHouse": 0.0329,
+    "paletteAgainstHouse": 0.0796,
+    "sharpnessVsHouse": 1.099,
+    "accentShare": 0.3642,
+    "hueSpread": 0.0323,
+    "depthFalloff": -0.5467,
+    "leadThird": 0.3045,
+    "focalTiles": 12,
+    "lightSkew": -0.0886
+   },
+   "control": 0.6794,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.801,
+    "cast": 0.6344,
+    "balance": 1.0,
+    "depth": 0.0,
+    "sharpness": 1.0,
+    "accent": 0.0
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image is a painterly, professional-looking interior scene with strong lighting from a window on the left. It features a desk with books and papers, a standing lamp, and a window with a view of sky. However, it lacks the required elements: there is no second desk facing the first, no wall of bill binders, no coat on a hook, and no chamber door ajar. The scene is incomplete for the specified political strategy game setting.",
+    "issues": [
+     "artefacts",
+     "composition"
+    ],
+    "seconds": 7.32
+   },
+   "dinov3": {
+    "styleToReferences": 0.561,
+    "distinctFromWeak": 0.6321,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "text-to-image",
+   "duplicateOf": null
+  },
+  {
+   "id": "legislative-office-detail",
+   "target": "legislative-office",
+   "brief": "detail",
+   "framing": "detail",
+   "light": "right",
+   "file": "legislative-office-detail-a0.png",
+   "prompt": "close view of a legislative desk, open bill binder with ribbon markers, reading glasses, brass lamp, dark panelled room behind, warm light from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90218,
+   "attempt": 0,
+   "seconds": 10.37,
+   "scores": {
+    "sharpness": 0.00751,
+    "luminance": 0.3033,
+    "spread": 0.6623,
+    "clipped": 0.015,
+    "saturation": 0.3609,
+    "thirds": [
+     0.358,
+     0.341,
+     0.301
+    ],
+    "white": [
+     0.9843,
+     0.9882,
+     0.9804
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.2275,
+     0.1882,
+     0.1373
+    ],
+    "castAgainstHouse": 0.0181,
+    "paletteAgainstHouse": 0.0352,
+    "sharpnessVsHouse": 2.215,
+    "accentShare": 0.2202,
+    "hueSpread": 0.0369,
+    "depthFalloff": -0.4344,
+    "leadThird": 0.3577,
+    "focalTiles": 12,
+    "lightSkew": 0.1211
+   },
+   "control": 0.7313,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 0.7,
+    "palette": 0.912,
+    "cast": 0.7989,
+    "balance": 1.0,
+    "depth": 0.0,
+    "sharpness": 1.0,
+    "accent": 0.4392
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 0,
+    "subject": "The image is a still life painting featuring a desk with an open book, a pair of glasses, a blue folder, and a standing lamp on top of a wooden box. The background is dark and plain, with no visible office, chamber floor, two desks facing each other, wall of bill binders, coat on a hook, or ajar chamber door. The required content is entirely absent.",
+    "issues": [
+     "composition",
+     "anatomy"
+    ],
+    "seconds": 7.29
+   },
+   "dinov3": {
+    "styleToReferences": 0.4371,
+    "distinctFromWeak": 0.7648,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "text-to-image",
+   "duplicateOf": null
+  },
+  {
+   "id": "governor-office-refine",
+   "target": "governor-office",
+   "brief": "refine",
+   "framing": "corner",
+   "light": "left",
+   "file": "governor-office-refine.png",
+   "prompt": "same view of the governor's private working office, corrected perspective on the furniture, clean straight edges, no people, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90218,
+   "attempt": 1,
+   "seconds": 5.78,
+   "scores": {
+    "sharpness": 0.003677,
+    "luminance": 0.3282,
+    "spread": 0.6858,
+    "clipped": 0.0,
+    "saturation": 0.3825,
+    "thirds": [
+     0.231,
+     0.492,
+     0.278
+    ],
+    "white": [
+     0.651,
+     0.6431,
+     0.6118
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.3059,
+     0.2196,
+     0.1569
+    ],
+    "castAgainstHouse": 0.0172,
+    "paletteAgainstHouse": 0.0494,
+    "sharpnessVsHouse": 1.085,
+    "accentShare": 0.2704,
+    "hueSpread": 0.0218,
+    "depthFalloff": -0.4141,
+    "leadThird": 0.2305,
+    "focalTiles": 12,
+    "lightSkew": -0.0471
+   },
+   "control": 0.7405,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.8765,
+    "cast": 0.8089,
+    "balance": 1.0,
+    "depth": 0.0,
+    "sharpness": 1.0,
+    "accent": 0.2384
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 4,
+    "subject": "the governor's private working office",
+    "issues": [
+     "artefacts",
+     "anatomy"
+    ],
+    "seconds": 5.48
+   },
+   "dinov3": {
+    "styleToReferences": 0.5538,
+    "distinctFromWeak": 0.4035,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "img2img",
+   "from": "governor-office-corner-a0.png",
+   "strength": 0.35,
+   "duplicateOf": null
+  },
+  {
+   "id": "citizen-office-refine",
+   "target": "citizen-office",
+   "brief": "refine",
+   "framing": "wide",
+   "light": "right",
+   "file": "citizen-office-refine.png",
+   "prompt": "same view of a first-term legislator's small district office, corrected perspective on the furniture, clean straight edges, no people, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90220,
+   "attempt": 1,
+   "seconds": 5.68,
+   "scores": {
+    "sharpness": 0.001902,
+    "luminance": 0.325,
+    "spread": 0.6057,
+    "clipped": 0.0,
+    "saturation": 0.365,
+    "thirds": [
+     0.323,
+     0.356,
+     0.321
+    ],
+    "white": [
+     0.4392,
+     0.4157,
+     0.3961
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.3412,
+     0.2549,
+     0.2039
+    ],
+    "castAgainstHouse": 0.0352,
+    "paletteAgainstHouse": 0.07,
+    "sharpnessVsHouse": 0.561,
+    "accentShare": 0.1566,
+    "hueSpread": 0.0308,
+    "depthFalloff": 0.1844,
+    "leadThird": 0.3227,
+    "focalTiles": 12,
+    "lightSkew": 0.0811
+   },
+   "control": 0.8263,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.825,
+    "cast": 0.6089,
+    "balance": 1.0,
+    "depth": 0.922,
+    "sharpness": 0.5611,
+    "accent": 0.6936
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image depicts a small, sunlit office with a wooden desk, a chair, and a window, but it lacks several required elements. There is no county map on the wall, no stacked casework folders, and no coffee cup. The room appears to be a generic office rather than a first-term legislator's district office. The light source is from the window, not specifically from the right as required. The image is painterly and professional in style, with correct anatomy and perspective, but it fails to meet the required content.",
+    "issues": [
+     "artefacts",
+     "composition"
+    ],
+    "seconds": 7.87
+   },
+   "dinov3": {
+    "styleToReferences": 0.5705,
+    "distinctFromWeak": 0.5162,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "img2img",
+   "from": "citizen-office-wide-a0.png",
+   "strength": 0.35,
+   "duplicateOf": null
+  },
+  {
+   "id": "legislative-office-refine",
+   "target": "legislative-office",
+   "brief": "refine",
+   "framing": "wide",
+   "light": "left",
+   "file": "legislative-office-refine.png",
+   "prompt": "same view of an office beside the chamber floor, corrected perspective on the furniture, clean straight edges, no people, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 90223,
+   "attempt": 1,
+   "seconds": 5.89,
+   "scores": {
+    "sharpness": 0.00324,
+    "luminance": 0.3547,
+    "spread": 0.6588,
+    "clipped": 0.0,
+    "saturation": 0.3052,
+    "thirds": [
+     0.321,
+     0.378,
+     0.301
+    ],
+    "white": [
+     0.5059,
+     0.4784,
+     0.4627
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.3725,
+     0.2824,
+     0.2196
+    ],
+    "castAgainstHouse": 0.0307,
+    "paletteAgainstHouse": 0.0942,
+    "sharpnessVsHouse": 0.956,
+    "accentShare": 0.1869,
+    "hueSpread": 0.0141,
+    "depthFalloff": 0.2938,
+    "leadThird": 0.3206,
+    "focalTiles": 12,
+    "lightSkew": -0.0303
+   },
+   "control": 0.869,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.7645,
+    "cast": 0.6589,
+    "balance": 1.0,
+    "depth": 1.0,
+    "sharpness": 0.9558,
+    "accent": 0.5724
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image depicts an office-like room with two doors, a chair, and framed paintings on the walls. However, it lacks the required elements: two desks facing each other, a wall of bill binders, and a standing lamp. The coat is present on a hook, and the chamber door is ajar, but the overall composition does not match the specified scene. The lighting appears to come from the left, but the room's contents do not align with the required content.",
+    "issues": [
+     "artefacts",
+     "composition"
+    ],
+    "seconds": 7.48
+   },
+   "dinov3": {
+    "styleToReferences": 0.4797,
+    "distinctFromWeak": 0.6616,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "img2img",
+   "from": "legislative-office-wide-a0.png",
+   "strength": 0.35,
+   "duplicateOf": "legislative-office-wide",
+   "mae": 0.0303
+  },
+  {
+   "id": "governor-office-ipadapter",
+   "target": "governor-office",
+   "brief": "ipadapter",
+   "framing": "wide",
+   "light": "left",
+   "file": "governor-office-ipadapter.png",
+   "prompt": "wide establishing view of the governor's private working office, desk centred under a tall window, state seal behind, leather chair, papers in use, late light from a window on the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 70000,
+   "attempt": 0,
+   "seconds": null,
+   "scores": {
+    "sharpness": 0.014293,
+    "luminance": 0.4184,
+    "spread": 0.7587,
+    "clipped": 0.0,
+    "saturation": 0.261,
+    "thirds": [
+     0.321,
+     0.371,
+     0.308
+    ],
+    "white": [
+     0.8039,
+     0.8039,
+     0.7922
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.4235,
+     0.3608,
+     0.3059
+    ],
+    "castAgainstHouse": 0.0132,
+    "paletteAgainstHouse": 0.1566,
+    "sharpnessVsHouse": 4.216,
+    "accentShare": 0.0453,
+    "hueSpread": 0.2082,
+    "depthFalloff": 0.1281,
+    "leadThird": 0.3212,
+    "focalTiles": 12,
+    "lightSkew": 0.0609
+   },
+   "control": 0.8878,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.6085,
+    "cast": 0.8533,
+    "balance": 1.0,
+    "depth": 0.6405,
+    "sharpness": 1.0,
+    "accent": 1.0
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 4,
+    "subject": "the governor's private working office",
+    "issues": [
+     "artefacts",
+     "anatomy"
+    ],
+    "seconds": 5.52
+   },
+   "dinov3": {
+    "styleToReferences": 0.6896,
+    "distinctFromWeak": 0.2107,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "ipadapter",
+   "reference": "assets/scenes/law-library.webp",
+   "weight": 0.6,
+   "duplicateOf": null
+  },
+  {
+   "id": "citizen-office-ipadapter",
+   "target": "citizen-office",
+   "brief": "ipadapter",
+   "framing": "wide",
+   "light": "right",
+   "file": "citizen-office-ipadapter.png",
+   "prompt": "wide view of a first-term legislator's small district office, cramped desk under a sash window, stacked casework folders, folding chair for visitors, county map, daylight from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 70001,
+   "attempt": 0,
+   "seconds": null,
+   "scores": {
+    "sharpness": 0.021159,
+    "luminance": 0.4415,
+    "spread": 0.7305,
+    "clipped": 0.0,
+    "saturation": 0.2583,
+    "thirds": [
+     0.343,
+     0.357,
+     0.299
+    ],
+    "white": [
+     0.8392,
+     0.8314,
+     0.8039
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.4863,
+     0.4078,
+     0.3294
+    ],
+    "castAgainstHouse": 0.0061,
+    "paletteAgainstHouse": 0.2036,
+    "sharpnessVsHouse": 6.242,
+    "accentShare": 0.0071,
+    "hueSpread": 0.3518,
+    "depthFalloff": 0.0282,
+    "leadThird": 0.3434,
+    "focalTiles": 12,
+    "lightSkew": -0.0503
+   },
+   "control": 0.8205,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.491,
+    "cast": 0.9322,
+    "balance": 1.0,
+    "depth": 0.141,
+    "sharpness": 1.0,
+    "accent": 1.0
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image depicts a grand, wood-paneled study with bookshelves, a desk, and windows, but it lacks the specific elements required: a small district office, stacked casework folders, a folding chair for visitors, a coffee cup, and a county map on the wall. The room appears more like a formal library or lawyer\u2019s office than a legislator\u2019s cramped district office. The light source is from the right, which is correct, but the overall composition does not match the requested scene.",
+    "issues": [
+     "anatomy",
+     "composition"
+    ],
+    "seconds": 7.6
+   },
+   "dinov3": {
+    "styleToReferences": 0.7586,
+    "distinctFromWeak": 0.593,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "ipadapter",
+   "reference": "assets/scenes/law-library.webp",
+   "weight": 0.6,
+   "duplicateOf": null
+  },
+  {
+   "id": "legislative-office-ipadapter",
+   "target": "legislative-office",
+   "brief": "ipadapter",
+   "framing": "wide",
+   "light": "left",
+   "file": "legislative-office-ipadapter.png",
+   "prompt": "wide view of an office beside the chamber floor, two desks facing each other, wall of bill binders, coat on a hook, standing lamp, chamber door ajar, corridor light from the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood",
+   "seed": 70002,
+   "attempt": 0,
+   "seconds": null,
+   "scores": {
+    "sharpness": 0.016697,
+    "luminance": 0.4702,
+    "spread": 0.6963,
+    "clipped": 0.0,
+    "saturation": 0.2687,
+    "thirds": [
+     0.258,
+     0.459,
+     0.283
+    ],
+    "white": [
+     0.8235,
+     0.8078,
+     0.7961
+    ],
+    "size": [
+     1024,
+     576
+    ],
+    "median": [
+     0.5176,
+     0.4471,
+     0.3804
+    ],
+    "castAgainstHouse": 0.0037,
+    "paletteAgainstHouse": 0.2415,
+    "sharpnessVsHouse": 4.925,
+    "accentShare": 0.0313,
+    "hueSpread": 0.1774,
+    "depthFalloff": 0.1802,
+    "leadThird": 0.2583,
+    "focalTiles": 12,
+    "lightSkew": 0.0576
+   },
+   "control": 0.907,
+   "parts": {
+    "spread": 1.0,
+    "clipped": 1.0,
+    "palette": 0.3963,
+    "cast": 0.9589,
+    "balance": 1.0,
+    "depth": 0.901,
+    "sharpness": 1.0,
+    "accent": 1.0
+   },
+   "review": {
+    "model": "qwen3-vl:8b-instruct",
+    "score": 3,
+    "subject": "The image depicts an ornate, wood-paneled office with a large desk, bookshelves, and a view through a glass door. However, it fails to meet the required content.",
+    "issues": [
+     "artefacts",
+     "anatomy"
+    ],
+    "seconds": 6.32
+   },
+   "dinov3": {
+    "styleToReferences": 0.787,
+    "distinctFromWeak": 0.5631,
+    "references": [
+     "law-library.webp",
+     "archives.webp",
+     "national-atlas.webp"
+    ]
+   },
+   "method": "ipadapter",
+   "reference": "assets/scenes/law-library.webp",
+   "weight": 0.6,
+   "duplicateOf": null
+  }
+ ],
+ "refused": [],
+ "checkpoint": {
+  "path": "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors",
+  "bytes": 6938078334,
+  "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b"
+ },
+ "policy": "hybrid",
+ "varietyFloor": 0.12,
+ "bench": {
+  "cases": 12,
+  "separated": 12,
+  "rows": [
+   {
+    "reference": "law-library.webp",
+    "damage": "blur",
+    "approved": 0.8971,
+    "damaged": 0.7135,
+    "separated": true
+   },
+   {
+    "reference": "law-library.webp",
+    "damage": "cast",
+    "approved": 0.8971,
+    "damaged": 0.8844,
+    "separated": true
+   },
+   {
+    "reference": "law-library.webp",
+    "damage": "contrast",
+    "approved": 0.8971,
+    "damaged": 0.8309,
+    "separated": true
+   },
+   {
+    "reference": "law-library.webp",
+    "damage": "small",
+    "approved": 0.8971,
+    "damaged": 0.8702,
+    "separated": true
+   },
+   {
+    "reference": "judicial-chamber.webp",
+    "damage": "blur",
+    "approved": 0.9426,
+    "damaged": 0.831,
+    "separated": true
+   },
+   {
+    "reference": "judicial-chamber.webp",
+    "damage": "cast",
+    "approved": 0.9426,
+    "damaged": 0.793,
+    "separated": true
+   },
+   {
+    "reference": "judicial-chamber.webp",
+    "damage": "contrast",
+    "approved": 0.9426,
+    "damaged": 0.8457,
+    "separated": true
+   },
+   {
+    "reference": "judicial-chamber.webp",
+    "damage": "small",
+    "approved": 0.9426,
+    "damaged": 0.8831,
+    "separated": true
+   },
+   {
+    "reference": "legislative-chamber.webp",
+    "damage": "blur",
+    "approved": 0.9036,
+    "damaged": 0.8112,
+    "separated": true
+   },
+   {
+    "reference": "legislative-chamber.webp",
+    "damage": "cast",
+    "approved": 0.9036,
+    "damaged": 0.762,
+    "separated": true
+   },
+   {
+    "reference": "legislative-chamber.webp",
+    "damage": "contrast",
+    "approved": 0.9036,
+    "damaged": 0.8746,
+    "separated": true
+   },
+   {
+    "reference": "legislative-chamber.webp",
+    "damage": "small",
+    "approved": 0.9036,
+    "damaged": 0.8758,
+    "separated": true
+   }
+  ],
+  "note": "truth comes from construction: each damaged frame is the approved one damaged in one named way, so a ranker that does not separate them cannot rank this batch either"
+ },
+ "stability": {
+  "images": 12,
+  "secondsMean": 10.11,
+  "secondsMax": 19.89,
+  "peakReservedMiB": 5521,
+  "tempMaxC": 69
+ },
+ "dinov3": {
+  "model": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+  "references": [
+   "law-library.webp",
+   "archives.webp",
+   "national-atlas.webp"
+  ],
+  "note": "cosine to the mean embedding of three strong approved paintings, and 1 - cosine to the painting the candidate would replace. Reported beside the control; it is not the ranker."
+ },
+ "ranking": {
+  "order": [
+   {
+    "id": "legislative-office-ipadapter",
+    "target": "legislative-office",
+    "control": 0.907,
+    "review": 3
+   },
+   {
+    "id": "governor-office-ipadapter",
+    "target": "governor-office",
+    "control": 0.8878,
+    "review": 4
+   },
+   {
+    "id": "legislative-office-wide",
+    "target": "legislative-office",
+    "control": 0.8708,
+    "review": 3
+   },
+   {
+    "id": "legislative-office-refine",
+    "target": "legislative-office",
+    "control": 0.869,
+    "review": 3
+   },
+   {
+    "id": "citizen-office-refine",
+    "target": "citizen-office",
+    "control": 0.8263,
+    "review": 3
+   },
+   {
+    "id": "citizen-office-wide",
+    "target": "citizen-office",
+    "control": 0.8262,
+    "review": 3
+   },
+   {
+    "id": "citizen-office-ipadapter",
+    "target": "citizen-office",
+    "control": 0.8205,
+    "review": 3
+   },
+   {
+    "id": "citizen-office-detail",
+    "target": "citizen-office",
+    "control": 0.7626,
+    "review": 3
+   },
+   {
+    "id": "governor-office-refine",
+    "target": "governor-office",
+    "control": 0.7405,
+    "review": 4
+   },
+   {
+    "id": "governor-office-corner",
+    "target": "governor-office",
+    "control": 0.7328,
+    "review": 4
+   },
+   {
+    "id": "legislative-office-detail",
+    "target": "legislative-office",
+    "control": 0.7313,
+    "review": 0
+   },
+   {
+    "id": "governor-office-detail",
+    "target": "governor-office",
+    "control": 0.7127,
+    "review": 2
+   },
+   {
+    "id": "citizen-office-corner",
+    "target": "citizen-office",
+    "control": 0.71,
+    "review": 2
+   },
+   {
+    "id": "governor-office-wide",
+    "target": "governor-office",
+    "control": 0.7017,
+    "review": 4
+   },
+   {
+    "id": "legislative-office-corner",
+    "target": "legislative-office",
+    "control": 0.6794,
+    "review": 3
+   }
+  ],
+  "bestOfEachTarget": [
+   "legislative-office-ipadapter",
+   "governor-office-ipadapter",
+   "citizen-office-refine"
+  ],
+  "duplicates": [
+   {
+    "id": "governor-office-corner",
+    "of": "governor-office-refine",
+    "mae": 0.0336
+   },
+   {
+    "id": "citizen-office-wide",
+    "of": "citizen-office-refine",
+    "mae": 0.0315
+   },
+   {
+    "id": "legislative-office-refine",
+    "of": "legislative-office-wide",
+    "mae": 0.0303
+   }
+  ],
+  "varietyFloor": 0.12,
+  "note": "control is craft only; the reviewer score sits beside it and neither is an approval"
+ },
+ "methods": {
+  "text-to-image": {
+   "n": 9,
+   "controlMean": 0.7475,
+   "reviewMean": 2.67,
+   "styleMean": 0.4797
+  },
+  "img2img": {
+   "n": 3,
+   "controlMean": 0.8119,
+   "reviewMean": 3.33,
+   "styleMean": 0.5347
+  },
+  "ipadapter": {
+   "n": 3,
+   "controlMean": 0.8718,
+   "reviewMean": 3.33,
+   "styleMean": 0.7451
+  }
+ },
+ "outcomes": {
+  "candidates": 15,
+  "refused": 0,
+  "reviewed": 15,
+  "refined": 3,
+  "guided": 3,
+  "nearCopies": 3,
+  "bench": {
+   "cases": 12,
+   "separated": 12,
+   "rows": [
+    {
+     "reference": "law-library.webp",
+     "damage": "blur",
+     "approved": 0.8971,
+     "damaged": 0.7135,
+     "separated": true
+    },
+    {
+     "reference": "law-library.webp",
+     "damage": "cast",
+     "approved": 0.8971,
+     "damaged": 0.8844,
+     "separated": true
+    },
+    {
+     "reference": "law-library.webp",
+     "damage": "contrast",
+     "approved": 0.8971,
+     "damaged": 0.8309,
+     "separated": true
+    },
+    {
+     "reference": "law-library.webp",
+     "damage": "small",
+     "approved": 0.8971,
+     "damaged": 0.8702,
+     "separated": true
+    },
+    {
+     "reference": "judicial-chamber.webp",
+     "damage": "blur",
+     "approved": 0.9426,
+     "damaged": 0.831,
+     "separated": true
+    },
+    {
+     "reference": "judicial-chamber.webp",
+     "damage": "cast",
+     "approved": 0.9426,
+     "damaged": 0.793,
+     "separated": true
+    },
+    {
+     "reference": "judicial-chamber.webp",
+     "damage": "contrast",
+     "approved": 0.9426,
+     "damaged": 0.8457,
+     "separated": true
+    },
+    {
+     "reference": "judicial-chamber.webp",
+     "damage": "small",
+     "approved": 0.9426,
+     "damaged": 0.8831,
+     "separated": true
+    },
+    {
+     "reference": "legislative-chamber.webp",
+     "damage": "blur",
+     "approved": 0.9036,
+     "damaged": 0.8112,
+     "separated": true
+    },
+    {
+     "reference": "legislative-chamber.webp",
+     "damage": "cast",
+     "approved": 0.9036,
+     "damaged": 0.762,
+     "separated": true
+    },
+    {
+     "reference": "legislative-chamber.webp",
+     "damage": "contrast",
+     "approved": 0.9036,
+     "damaged": 0.8746,
+     "separated": true
+    },
+    {
+     "reference": "legislative-chamber.webp",
+     "damage": "small",
+     "approved": 0.9036,
+     "damaged": 0.8758,
+     "separated": true
+    }
+   ],
+   "note": "truth comes from construction: each damaged frame is the approved one damaged in one named way, so a ranker that does not separate them cannot rank this batch either"
+  }
+ },
+ "refusedSuperseded": [
+  {
+   "target": "governor-office",
+   "brief": "ipadapter",
+   "why": "no-output"
+  },
+  {
+   "target": "citizen-office",
+   "brief": "ipadapter",
+   "why": "no-output"
+  },
+  {
+   "target": "legislative-office",
+   "brief": "ipadapter",
+   "why": "no-output"
+  }
+ ]
+}

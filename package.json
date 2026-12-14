@@ -12,6 +12,7 @@
     "test:qa": "node --test tests/qa-diag.test.js",
     "qa:publish": "node tools/qa/qa.js quick && node tools/qa/publish.js --dir=qa-report/quick --name=quick",
     "qa:verify": "node tools/qa/qa.js verify",
+    "art:review": "node tools/qa/art-director/artwork-lab-gallery.js --serve",
     "qa:repository": "node tools/qa/repository-audit.js",
     "test:auto": "node tools/dev/run.js test --cache",
     "test:quick": "node tools/dev/run.js test --cache --suite=quick",

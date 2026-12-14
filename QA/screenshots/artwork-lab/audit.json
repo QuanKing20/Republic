@@ -1,0 +1,1144 @@
+{
+ "schema": "republic.art.audit/1",
+ "at": "2026-12-14T03:57:44.795Z",
+ "scope": {
+  "scenes": 14,
+  "sceneDir": "assets/scenes",
+  "portraitsOnDisk": 500,
+  "portraitSample": 52,
+  "portraitRule": "every 12th sheet in name order, plus the 5 lightest and 5 heaviest by file weight",
+  "portraitWidth": 256,
+  "sceneWidth": 1024,
+  "measuredBy": "C:/Users/dquan/Projects/Republic/.venv/Scripts/python.exe",
+  "note": "The brief expected 13 scene paintings; the directory holds 14. All of them are measured."
+ },
+ "method": {
+  "measure": [
+   "width and height, file bytes",
+   "mean luminance, spread (p95-p05), share of pixels at or beyond 0.985 or 0.015",
+   "mean saturation",
+   "sharpness: Laplacian variance on the luminance plane, every frame resampled to one common width first",
+   "composition balance: edge energy per third of the frame",
+   "drift: median colour distance from the set median; cast: channel-gain distance from the set white point"
+  ],
+  "setReference": {
+   "median": [
+    0.253,
+    0.229,
+    0.245
+   ],
+   "white": [
+    0.655,
+    0.631,
+    0.641
+   ],
+   "sharpness": 0.0164,
+   "spread": 0.695
+  },
+  "weakness": {
+   "weights": {
+    "resolution": 0.25,
+    "focus": 0.25,
+    "contrast": 0.2,
+    "balance": 0.15,
+    "drift": 0.1,
+    "cast": 0.05
+   },
+   "floors": {
+    "spread": 0.55,
+    "thirds": 0.4,
+    "drift": 0.4,
+    "cast": 0.09
+   },
+   "reading": "a deficit in [0,1] per term, weighted and summed; higher is weaker; it orders review, it does not judge taste"
+  },
+  "caveats": [
+   "focus and resolution are not independent for a painting narrower than the common width: it is upsampled before measuring, so it loses variance. For the four 830 px offices both terms say the same thing.",
+   "a deliberately off-centre subject scores as an imbalance: the thirds term cannot tell a composition choice from a placement error.",
+   "a heavier file can be a better painting or a noisier one; file weight is recorded but it is not in the score."
+  ]
+ },
+ "ranking": [
+  {
+   "file": "citizen-office.webp",
+   "size": "830x464",
+   "bytes": 50908,
+   "measures": {
+    "luminance": 0.198,
+    "spread": 0.414,
+    "clipped": 0,
+    "saturation": 0.251,
+    "sharpness": 0.0037,
+    "thirds": [
+     0.084,
+     0.292,
+     0.624
+    ],
+    "drift": 0.091,
+    "cast": 0.035
+   },
+   "score": 0.3895,
+   "parts": {
+    "resolution": 0.189,
+    "focus": 0.777,
+    "contrast": 0.248,
+    "balance": 0.373,
+    "drift": 0.227,
+    "cast": 0.393
+   }
+  },
+  {
+   "file": "governor-office.webp",
+   "size": "830x465",
+   "bytes": 54414,
+   "measures": {
+    "luminance": 0.187,
+    "spread": 0.467,
+    "clipped": 0,
+    "saturation": 0.313,
+    "sharpness": 0.0029,
+    "thirds": [
+     0.127,
+     0.345,
+     0.528
+    ],
+    "drift": 0.112,
+    "cast": 0.034
+   },
+   "score": 0.3621,
+   "parts": {
+    "resolution": 0.189,
+    "focus": 0.824,
+    "contrast": 0.15,
+    "balance": 0.213,
+    "drift": 0.28,
+    "cast": 0.374
+   }
+  },
+  {
+   "file": "legislative-office.webp",
+   "size": "830x464",
+   "bytes": 50536,
+   "measures": {
+    "luminance": 0.189,
+    "spread": 0.617,
+    "clipped": 0.0002,
+    "saturation": 0.273,
+    "sharpness": 0.0038,
+    "thirds": [
+     0.082,
+     0.331,
+     0.587
+    ],
+    "drift": 0.117,
+    "cast": 0.031
+   },
+   "score": 0.3327,
+   "parts": {
+    "resolution": 0.189,
+    "focus": 0.768,
+    "contrast": 0,
+    "balance": 0.312,
+    "drift": 0.293,
+    "cast": 0.345
+   }
+  },
+  {
+   "file": "president-office.webp",
+   "size": "830x465",
+   "bytes": 71378,
+   "measures": {
+    "luminance": 0.245,
+    "spread": 0.522,
+    "clipped": 0,
+    "saturation": 0.439,
+    "sharpness": 0.0042,
+    "thirds": [
+     0.134,
+     0.441,
+     0.425
+    ],
+    "drift": 0.063,
+    "cast": 0.045
+   },
+   "score": 0.295,
+   "parts": {
+    "resolution": 0.189,
+    "focus": 0.745,
+    "contrast": 0.052,
+    "balance": 0.068,
+    "drift": 0.157,
+    "cast": 0.503
+   }
+  },
+  {
+   "file": "drafting-room.webp",
+   "size": "1024x576",
+   "bytes": 92428,
+   "measures": {
+    "luminance": 0.199,
+    "spread": 0.787,
+    "clipped": 0.0033,
+    "saturation": 0.468,
+    "sharpness": 0.0062,
+    "thirds": [
+     0.173,
+     0.38,
+     0.448
+    ],
+    "drift": 0.116,
+    "cast": 0.015
+   },
+   "score": 0.2052,
+   "parts": {
+    "resolution": 0,
+    "focus": 0.624,
+    "contrast": 0,
+    "balance": 0.08,
+    "drift": 0.289,
+    "cast": 0.163
+   }
+  },
+  {
+   "file": "judicial-chamber.webp",
+   "size": "1024x576",
+   "bytes": 138198,
+   "measures": {
+    "luminance": 0.25,
+    "spread": 0.656,
+    "clipped": 0.0026,
+    "saturation": 0.314,
+    "sharpness": 0.0113,
+    "thirds": [
+     0.322,
+     0.373,
+     0.306
+    ],
+    "drift": 0.079,
+    "cast": 0.044
+   },
+   "score": 0.1231,
+   "parts": {
+    "resolution": 0,
+    "focus": 0.315,
+    "contrast": 0,
+    "balance": 0,
+    "drift": 0.199,
+    "cast": 0.492
+   }
+  },
+  {
+   "file": "power-grid.webp",
+   "size": "1024x576",
+   "bytes": 150554,
+   "measures": {
+    "luminance": 0.569,
+    "spread": 0.791,
+    "clipped": 0.0003,
+    "saturation": 0.216,
+    "sharpness": 0.0266,
+    "thirds": [
+     0.275,
+     0.385,
+     0.34
+    ],
+    "drift": 0.381,
+    "cast": 0.037
+   },
+   "score": 0.1155,
+   "parts": {
+    "resolution": 0,
+    "focus": 0,
+    "contrast": 0,
+    "balance": 0,
+    "drift": 0.951,
+    "cast": 0.408
+   }
+  },
+  {
+   "file": "campaign-hq.webp",
+   "size": "1024x576",
+   "bytes": 156992,
+   "measures": {
+    "luminance": 0.479,
+    "spread": 0.862,
+    "clipped": 0.0317,
+    "saturation": 0.393,
+    "sharpness": 0.033,
+    "thirds": [
+     0.308,
+     0.366,
+     0.326
+    ],
+    "drift": 0.224,
+    "cast": 0.031
+   },
+   "score": 0.0732,
+   "parts": {
+    "resolution": 0,
+    "focus": 0,
+    "contrast": 0,
+    "balance": 0,
+    "drift": 0.56,
+    "cast": 0.345
+   }
+  },
+  {
+   "file": "economic-office.webp",
+   "size": "1024x576",
+   "bytes": 137534,
+   "measures": {
+    "luminance": 0.477,
+    "spread": 0.928,
+    "clipped": 0.0477,
+    "saturation": 0.283,
+    "sharpness": 0.0176,
+    "thirds": [
+     0.309,
+     0.385,
+     0.306
+    ],
+    "drift": 0.202,
+    "cast": 0.025
+   },
+   "score": 0.0642,
+   "parts": {
+    "resolution": 0,
+    "focus": 0,
+    "contrast": 0,
+    "balance": 0,
+    "drift": 0.504,
+    "cast": 0.276
+   }
+  },
+  {
+   "file": "news-room.webp",
+   "size": "1024x576",
+   "bytes": 114256,
+   "measures": {
+    "luminance": 0.255,
+    "spread": 0.498,
+    "clipped": 0.0098,
+    "saturation": 0.459,
+    "sharpness": 0.0153,
+    "thirds": [
+     0.307,
+     0.355,
+     0.338
+    ],
+    "drift": 0.067,
+    "cast": 0.008
+   },
+   "score": 0.0576,
+   "parts": {
+    "resolution": 0,
+    "focus": 0.071,
+    "contrast": 0.094,
+    "balance": 0,
+    "drift": 0.168,
+    "cast": 0.083
+   }
+  },
+  {
+   "file": "national-atlas.webp",
+   "size": "1024x576",
+   "bytes": 193240,
+   "measures": {
+    "luminance": 0.462,
+    "spread": 0.873,
+    "clipped": 0.0046,
+    "saturation": 0.301,
+    "sharpness": 0.0295,
+    "thirds": [
+     0.252,
+     0.361,
+     0.387
+    ],
+    "drift": 0.111,
+    "cast": 0.041
+   },
+   "score": 0.0504,
+   "parts": {
+    "resolution": 0,
+    "focus": 0,
+    "contrast": 0,
+    "balance": 0,
+    "drift": 0.276,
+    "cast": 0.454
+   }
+  },
+  {
+   "file": "legislative-chamber.webp",
+   "size": "1024x576",
+   "bytes": 212574,
+   "measures": {
+    "luminance": 0.367,
+    "spread": 0.742,
+    "clipped": 0.017,
+    "saturation": 0.372,
+    "sharpness": 0.0243,
+    "thirds": [
+     0.347,
+     0.272,
+     0.381
+    ],
+    "drift": 0.104,
+    "cast": 0.018
+   },
+   "score": 0.0362,
+   "parts": {
+    "resolution": 0,
+    "focus": 0,
+    "contrast": 0,
+    "balance": 0,
+    "drift": 0.26,
+    "cast": 0.204
+   }
+  },
+  {
+   "file": "law-library.webp",
+   "size": "1024x576",
+   "bytes": 243190,
+   "measures": {
+    "luminance": 0.329,
+    "spread": 0.734,
+    "clipped": 0.0008,
+    "saturation": 0.277,
+    "sharpness": 0.0433,
+    "thirds": [
+     0.331,
+     0.358,
+     0.31
+    ],
+    "drift": 0.045,
+    "cast": 0.026
+   },
+   "score": 0.0258,
+   "parts": {
+    "resolution": 0,
+    "focus": 0,
+    "contrast": 0,
+    "balance": 0,
+    "drift": 0.111,
+    "cast": 0.294
+   }
+  },
+  {
+   "file": "archives.webp",
+   "size": "1024x576",
+   "bytes": 200728,
+   "measures": {
+    "luminance": 0.272,
+    "spread": 0.653,
+    "clipped": 0.0225,
+    "saturation": 0.332,
+    "sharpness": 0.0279,
+    "thirds": [
+     0.274,
+     0.364,
+     0.362
+    ],
+    "drift": 0.021,
+    "cast": 0.024
+   },
+   "score": 0.0185,
+   "parts": {
+    "resolution": 0,
+    "focus": 0,
+    "contrast": 0,
+    "balance": 0,
+    "drift": 0.051,
+    "cast": 0.267
+   }
+  }
+ ],
+ "findings": [
+  {
+   "kind": "resolution",
+   "message": "4 of 14 scene paintings are narrower than 1024 px (citizen-office.webp 830x464, governor-office.webp 830x465, legislative-office.webp 830x464, president-office.webp 830x465) and every one of them sits in the weakest 4 places.",
+   "files": [
+    "citizen-office.webp",
+    "governor-office.webp",
+    "legislative-office.webp",
+    "president-office.webp"
+   ]
+  },
+  {
+   "kind": "palette",
+   "message": "power-grid.webp carries the largest colour drift in the set (0.381 from the set median) yet ranks 7 of 14: a palette outlier that is otherwise sharp and well exposed is not the weakest painting.",
+   "files": [
+    "power-grid.webp"
+   ]
+  },
+  {
+   "kind": "strength",
+   "message": "archives.webp (0.0185) and law-library.webp (0.0258) are the two strongest by these measures; both are 1024 px, sharp and on the set's colour.",
+   "files": [
+    "archives.webp",
+    "law-library.webp"
+   ]
+  },
+  {
+   "kind": "portraits",
+   "message": "52 portrait sheets measured; 2 fall outside the portrait medians (soft under half the median sharpness, flat, or a saturation outlier): cast025a.webp (soft), cast168d.webp (soft).",
+   "files": [
+    "cast025a.webp",
+    "cast168d.webp"
+   ]
+  }
+ ],
+ "threeWeakest": [
+  {
+   "file": "citizen-office.webp",
+   "score": 0.3895,
+   "why": {
+    "resolution": 0.189,
+    "focus": 0.777,
+    "contrast": 0.248,
+    "balance": 0.373,
+    "drift": 0.227,
+    "cast": 0.393
+   }
+  },
+  {
+   "file": "governor-office.webp",
+   "score": 0.3621,
+   "why": {
+    "resolution": 0.189,
+    "focus": 0.824,
+    "contrast": 0.15,
+    "balance": 0.213,
+    "drift": 0.28,
+    "cast": 0.374
+   }
+  },
+  {
+   "file": "legislative-office.webp",
+   "score": 0.3327,
+   "why": {
+    "resolution": 0.189,
+    "focus": 0.768,
+    "contrast": 0,
+    "balance": 0.312,
+    "drift": 0.293,
+    "cast": 0.345
+   }
+  }
+ ],
+ "portraits": {
+  "sample": [
+   {
+    "file": "cast025a.webp",
+    "why": "stride",
+    "bytes": 21004,
+    "size": "640x800",
+    "luminance": 0.265,
+    "spread": 0.42,
+    "sharpness": 0.0008,
+    "saturation": 0.389,
+    "clipped": 0
+   },
+   {
+    "file": "cast031c.webp",
+    "why": "stride",
+    "bytes": 26720,
+    "size": "640x800",
+    "luminance": 0.302,
+    "spread": 0.464,
+    "sharpness": 0.0019,
+    "saturation": 0.353,
+    "clipped": 0
+   },
+   {
+    "file": "cast041e.webp",
+    "why": "stride",
+    "bytes": 31732,
+    "size": "640x800",
+    "luminance": 0.349,
+    "spread": 0.45,
+    "sharpness": 0.0025,
+    "saturation": 0.29,
+    "clipped": 0
+   },
+   {
+    "file": "cast049b.webp",
+    "why": "stride",
+    "bytes": 31052,
+    "size": "640x800",
+    "luminance": 0.304,
+    "spread": 0.406,
+    "sharpness": 0.0014,
+    "saturation": 0.376,
+    "clipped": 0
+   },
+   {
+    "file": "cast049e.webp",
+    "why": "heaviest",
+    "bytes": 34016,
+    "size": "640x800",
+    "luminance": 0.326,
+    "spread": 0.423,
+    "sharpness": 0.0022,
+    "saturation": 0.347,
+    "clipped": 0
+   },
+   {
+    "file": "cast055d.webp",
+    "why": "stride",
+    "bytes": 26600,
+    "size": "640x800",
+    "luminance": 0.312,
+    "spread": 0.468,
+    "sharpness": 0.0029,
+    "saturation": 0.345,
+    "clipped": 0
+   },
+   {
+    "file": "cast065a.webp",
+    "why": "stride",
+    "bytes": 25976,
+    "size": "640x800",
+    "luminance": 0.314,
+    "spread": 0.414,
+    "sharpness": 0.001,
+    "saturation": 0.347,
+    "clipped": 0
+   },
+   {
+    "file": "cast068c.webp",
+    "why": "stride",
+    "bytes": 25804,
+    "size": "640x800",
+    "luminance": 0.285,
+    "spread": 0.306,
+    "sharpness": 0.0016,
+    "saturation": 0.24,
+    "clipped": 0
+   },
+   {
+    "file": "cast075e.webp",
+    "why": "stride",
+    "bytes": 27330,
+    "size": "640x800",
+    "luminance": 0.318,
+    "spread": 0.404,
+    "sharpness": 0.0022,
+    "saturation": 0.21,
+    "clipped": 0
+   },
+   {
+    "file": "cast080e.webp",
+    "why": "heaviest",
+    "bytes": 35492,
+    "size": "640x800",
+    "luminance": 0.317,
+    "spread": 0.432,
+    "sharpness": 0.0024,
+    "saturation": 0.351,
+    "clipped": 0
+   },
+   {
+    "file": "cast089b.webp",
+    "why": "stride",
+    "bytes": 23856,
+    "size": "640x800",
+    "luminance": 0.268,
+    "spread": 0.337,
+    "sharpness": 0.0019,
+    "saturation": 0.409,
+    "clipped": 0
+   },
+   {
+    "file": "cast093d.webp",
+    "why": "stride",
+    "bytes": 27586,
+    "size": "640x800",
+    "luminance": 0.316,
+    "spread": 0.467,
+    "sharpness": 0.0027,
+    "saturation": 0.298,
+    "clipped": 0
+   },
+   {
+    "file": "cast101a.webp",
+    "why": "stride",
+    "bytes": 23730,
+    "size": "640x800",
+    "luminance": 0.382,
+    "spread": 0.523,
+    "sharpness": 0.0016,
+    "saturation": 0.252,
+    "clipped": 0
+   },
+   {
+    "file": "cast105c.webp",
+    "why": "stride",
+    "bytes": 19682,
+    "size": "640x800",
+    "luminance": 0.311,
+    "spread": 0.386,
+    "sharpness": 0.0023,
+    "saturation": 0.37,
+    "clipped": 0
+   },
+   {
+    "file": "cast110e.webp",
+    "why": "stride",
+    "bytes": 24732,
+    "size": "640x800",
+    "luminance": 0.228,
+    "spread": 0.305,
+    "sharpness": 0.0017,
+    "saturation": 0.275,
+    "clipped": 0
+   },
+   {
+    "file": "cast115a.webp",
+    "why": "lightest",
+    "bytes": 17658,
+    "size": "640x800",
+    "luminance": 0.347,
+    "spread": 0.437,
+    "sharpness": 0.0013,
+    "saturation": 0.198,
+    "clipped": 0
+   },
+   {
+    "file": "cast115b.webp",
+    "why": "stride",
+    "bytes": 19024,
+    "size": "640x800",
+    "luminance": 0.344,
+    "spread": 0.432,
+    "sharpness": 0.0016,
+    "saturation": 0.21,
+    "clipped": 0
+   },
+   {
+    "file": "cast118c.webp",
+    "why": "lightest",
+    "bytes": 17448,
+    "size": "640x800",
+    "luminance": 0.264,
+    "spread": 0.291,
+    "sharpness": 0.0016,
+    "saturation": 0.246,
+    "clipped": 0
+   },
+   {
+    "file": "cast118d.webp",
+    "why": "stride",
+    "bytes": 19954,
+    "size": "640x800",
+    "luminance": 0.265,
+    "spread": 0.316,
+    "sharpness": 0.002,
+    "saturation": 0.242,
+    "clipped": 0
+   },
+   {
+    "file": "cast127a.webp",
+    "why": "stride",
+    "bytes": 18880,
+    "size": "640x800",
+    "luminance": 0.36,
+    "spread": 0.46,
+    "sharpness": 0.002,
+    "saturation": 0.186,
+    "clipped": 0
+   },
+   {
+    "file": "cast131c.webp",
+    "why": "stride",
+    "bytes": 20292,
+    "size": "640x800",
+    "luminance": 0.269,
+    "spread": 0.393,
+    "sharpness": 0.0013,
+    "saturation": 0.228,
+    "clipped": 0
+   },
+   {
+    "file": "cast136e.webp",
+    "why": "stride",
+    "bytes": 20314,
+    "size": "640x800",
+    "luminance": 0.284,
+    "spread": 0.364,
+    "sharpness": 0.0025,
+    "saturation": 0.233,
+    "clipped": 0
+   },
+   {
+    "file": "cast156b.webp",
+    "why": "stride",
+    "bytes": 22422,
+    "size": "640x800",
+    "luminance": 0.28,
+    "spread": 0.327,
+    "sharpness": 0.0018,
+    "saturation": 0.303,
+    "clipped": 0
+   },
+   {
+    "file": "cast168d.webp",
+    "why": "stride",
+    "bytes": 20054,
+    "size": "640x800",
+    "luminance": 0.287,
+    "spread": 0.314,
+    "sharpness": 0.0009,
+    "saturation": 0.256,
+    "clipped": 0
+   },
+   {
+    "file": "cast175a.webp",
+    "why": "stride",
+    "bytes": 18504,
+    "size": "640x800",
+    "luminance": 0.32,
+    "spread": 0.442,
+    "sharpness": 0.0017,
+    "saturation": 0.258,
+    "clipped": 0
+   },
+   {
+    "file": "cast179c.webp",
+    "why": "stride",
+    "bytes": 26312,
+    "size": "640x800",
+    "luminance": 0.299,
+    "spread": 0.446,
+    "sharpness": 0.0024,
+    "saturation": 0.19,
+    "clipped": 0
+   },
+   {
+    "file": "cast193e.webp",
+    "why": "stride",
+    "bytes": 26028,
+    "size": "640x800",
+    "luminance": 0.393,
+    "spread": 0.564,
+    "sharpness": 0.004,
+    "saturation": 0.177,
+    "clipped": 0
+   },
+   {
+    "file": "cast196b.webp",
+    "why": "stride",
+    "bytes": 26438,
+    "size": "640x800",
+    "luminance": 0.349,
+    "spread": 0.443,
+    "sharpness": 0.0023,
+    "saturation": 0.257,
+    "clipped": 0
+   },
+   {
+    "file": "cast200d.webp",
+    "why": "stride",
+    "bytes": 26652,
+    "size": "640x800",
+    "luminance": 0.339,
+    "spread": 0.438,
+    "sharpness": 0.002,
+    "saturation": 0.206,
+    "clipped": 0
+   },
+   {
+    "file": "cast214a.webp",
+    "why": "stride",
+    "bytes": 20210,
+    "size": "640x800",
+    "luminance": 0.341,
+    "spread": 0.454,
+    "sharpness": 0.0024,
+    "saturation": 0.156,
+    "clipped": 0
+   },
+   {
+    "file": "cast216c.webp",
+    "why": "stride",
+    "bytes": 22222,
+    "size": "640x800",
+    "luminance": 0.341,
+    "spread": 0.481,
+    "sharpness": 0.002,
+    "saturation": 0.262,
+    "clipped": 0
+   },
+   {
+    "file": "cast230e.webp",
+    "why": "stride",
+    "bytes": 27832,
+    "size": "640x800",
+    "luminance": 0.346,
+    "spread": 0.417,
+    "sharpness": 0.0029,
+    "saturation": 0.213,
+    "clipped": 0
+   },
+   {
+    "file": "cast238b.webp",
+    "why": "stride",
+    "bytes": 23144,
+    "size": "640x800",
+    "luminance": 0.354,
+    "spread": 0.432,
+    "sharpness": 0.0029,
+    "saturation": 0.197,
+    "clipped": 0
+   },
+   {
+    "file": "cast242d.webp",
+    "why": "stride",
+    "bytes": 24150,
+    "size": "640x800",
+    "luminance": 0.333,
+    "spread": 0.489,
+    "sharpness": 0.002,
+    "saturation": 0.192,
+    "clipped": 0
+   },
+   {
+    "file": "cast253a.webp",
+    "why": "stride",
+    "bytes": 24146,
+    "size": "640x800",
+    "luminance": 0.269,
+    "spread": 0.476,
+    "sharpness": 0.0021,
+    "saturation": 0.226,
+    "clipped": 0
+   },
+   {
+    "file": "cast256c.webp",
+    "why": "stride",
+    "bytes": 23368,
+    "size": "640x800",
+    "luminance": 0.329,
+    "spread": 0.452,
+    "sharpness": 0.0017,
+    "saturation": 0.215,
+    "clipped": 0
+   },
+   {
+    "file": "cast259e.webp",
+    "why": "stride",
+    "bytes": 23954,
+    "size": "640x800",
+    "luminance": 0.301,
+    "spread": 0.481,
+    "sharpness": 0.0019,
+    "saturation": 0.323,
+    "clipped": 0
+   },
+   {
+    "file": "cast263b.webp",
+    "why": "stride",
+    "bytes": 20350,
+    "size": "640x800",
+    "luminance": 0.306,
+    "spread": 0.553,
+    "sharpness": 0.0019,
+    "saturation": 0.23,
+    "clipped": 0
+   },
+   {
+    "file": "cast267d.webp",
+    "why": "stride",
+    "bytes": 23936,
+    "size": "640x800",
+    "luminance": 0.3,
+    "spread": 0.376,
+    "sharpness": 0.001,
+    "saturation": 0.264,
+    "clipped": 0
+   },
+   {
+    "file": "cast269a.webp",
+    "why": "lightest",
+    "bytes": 17474,
+    "size": "640x800",
+    "luminance": 0.255,
+    "spread": 0.374,
+    "sharpness": 0.0011,
+    "saturation": 0.312,
+    "clipped": 0
+   },
+   {
+    "file": "cast269c.webp",
+    "why": "lightest",
+    "bytes": 17642,
+    "size": "640x800",
+    "luminance": 0.256,
+    "spread": 0.384,
+    "sharpness": 0.0012,
+    "saturation": 0.318,
+    "clipped": 0
+   },
+   {
+    "file": "cast275a.webp",
+    "why": "stride",
+    "bytes": 21896,
+    "size": "640x800",
+    "luminance": 0.369,
+    "spread": 0.521,
+    "sharpness": 0.0019,
+    "saturation": 0.226,
+    "clipped": 0
+   },
+   {
+    "file": "cast278c.webp",
+    "why": "stride",
+    "bytes": 20776,
+    "size": "640x800",
+    "luminance": 0.371,
+    "spread": 0.415,
+    "sharpness": 0.0025,
+    "saturation": 0.226,
+    "clipped": 0
+   },
+   {
+    "file": "cast282e.webp",
+    "why": "stride",
+    "bytes": 26874,
+    "size": "640x800",
+    "luminance": 0.335,
+    "spread": 0.384,
+    "sharpness": 0.0018,
+    "saturation": 0.233,
+    "clipped": 0
+   },
+   {
+    "file": "cast292b.webp",
+    "why": "stride",
+    "bytes": 22726,
+    "size": "640x800",
+    "luminance": 0.348,
+    "spread": 0.455,
+    "sharpness": 0.0027,
+    "saturation": 0.184,
+    "clipped": 0
+   },
+   {
+    "file": "cast297d.webp",
+    "why": "stride",
+    "bytes": 22664,
+    "size": "640x800",
+    "luminance": 0.317,
+    "spread": 0.402,
+    "sharpness": 0.0032,
+    "saturation": 0.303,
+    "clipped": 0
+   },
+   {
+    "file": "cast299a.webp",
+    "why": "lightest",
+    "bytes": 17758,
+    "size": "640x800",
+    "luminance": 0.325,
+    "spread": 0.427,
+    "sharpness": 0.0018,
+    "saturation": 0.238,
+    "clipped": 0
+   },
+   {
+    "file": "new09a.webp",
+    "why": "stride",
+    "bytes": 29558,
+    "size": "640x800",
+    "luminance": 0.284,
+    "spread": 0.439,
+    "sharpness": 0.0011,
+    "saturation": 0.336,
+    "clipped": 0
+   },
+   {
+    "file": "new22c.webp",
+    "why": "heaviest",
+    "bytes": 32984,
+    "size": "640x800",
+    "luminance": 0.347,
+    "spread": 0.433,
+    "sharpness": 0.0021,
+    "saturation": 0.229,
+    "clipped": 0
+   },
+   {
+    "file": "new22d.webp",
+    "why": "heaviest",
+    "bytes": 32924,
+    "size": "640x800",
+    "luminance": 0.347,
+    "spread": 0.445,
+    "sharpness": 0.0021,
+    "saturation": 0.237,
+    "clipped": 0
+   },
+   {
+    "file": "new22e.webp",
+    "why": "heaviest",
+    "bytes": 36030,
+    "size": "640x800",
+    "luminance": 0.349,
+    "spread": 0.422,
+    "sharpness": 0.0026,
+    "saturation": 0.226,
+    "clipped": 0
+   },
+   {
+    "file": "new23c.webp",
+    "why": "stride",
+    "bytes": 26544,
+    "size": "640x800",
+    "luminance": 0.284,
+    "spread": 0.413,
+    "sharpness": 0.0015,
+    "saturation": 0.283,
+    "clipped": 0
+   }
+  ],
+  "medians": {
+   "sharpness": 0.0019,
+   "spread": 0.432,
+   "saturation": 0.244
+  },
+  "outliers": [
+   {
+    "file": "cast025a.webp",
+    "why": "stride",
+    "bytes": 21004,
+    "size": "640x800",
+    "luminance": 0.265,
+    "spread": 0.42,
+    "sharpness": 0.0008,
+    "saturation": 0.389,
+    "clipped": 0,
+    "outlier": "soft"
+   },
+   {
+    "file": "cast168d.webp",
+    "why": "stride",
+    "bytes": 20054,
+    "size": "640x800",
+    "luminance": 0.287,
+    "spread": 0.314,
+    "sharpness": 0.0009,
+    "saturation": 0.256,
+    "clipped": 0,
+    "outlier": "soft"
+   }
+  ],
+  "note": "Portrait sheets are 256 px crops and are ranked only against each other, never against a scene."
+ },
+ "cannotJudge": [
+  "whether a plain interior is a weak painting: a room with one lamp, a bare wall and a chair measures flat and balanced, and that is a design decision",
+  "whether the subject is right for the screen: nothing here knows what a legislature, a courtroom or a press room should contain",
+  "anatomy, hands, faces and invented text; only an eye or a vision model can see those",
+  "whether the painting reads as the same game as its neighbours when both are on screen at once, which needs the composed page, not the asset",
+  "whether a heavier file is a better painting: file weight measures detail and noise as one number"
+ ],
+ "note": "The numbers come from one measurement pass over the files on disk. Nothing is generated, nothing is edited, no asset is replaced."
+}

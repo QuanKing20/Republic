@@ -61,7 +61,7 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
 <body><header class="p"><h1>Owner review: Courts, Laws and new artwork</h1>
 <div class="sub">Pending visual work in one place: the Courts directions, the Laws layouts and the artwork candidates. Every number is copied from a record. Nothing on this page chooses, approves or rejects.</div>
 </header><nav class="top"><a href="#courts">Courts directions</a><a href="#laws">Laws layouts</a>
-    <a href="#artwork">Artwork candidates</a><a href="#how">How to read this</a></nav><main><h2 id="courts">Courts directions — pending review</h2><div class="sec"><div class="strip">
+    <a href="#artwork">Artwork candidates</a><a href="#refine">Refinement candidates</a><a href="#how">How to read this</a></nav><main><h2 id="courts">Courts directions — pending review</h2><div class="sec"><div class="strip">
     <div class="kpi"><b>13</b><small>directions</small></div><div class="kpi"><b>12</b><small>pass the gate</small></div>
     <div class="kpi"><b>1</b><small>rejected by the gate</small></div><div class="kpi"><b>0.339</b><small>mean pair SSIM</small></div>
     <div class="kpi"><b>91</b><small>pairs judged distinct</small></div>
@@ -349,102 +349,140 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
     <div class="art" style="border-left-color:var(--warn)"><b>REPAIR</b> — the machine found a weakness and generated the candidate again. The row shows the attempt that survived.</div>
     <div class="art" style="border-left-color:var(--bad)"><b>REJECT</b> — the machine could not repair it in the allowed attempts. It stays here with its reason.</div>
   </div>
-<div class="grid">
-<section class="card dropped">
-    <div class="shot"><a href="../portrait-governor-a0.png"><img loading="lazy" src="../portrait-governor-a0.png" alt="portrait-governor candidate portrait-governor"></a></div>
-    <div class="body">
-      <div class="head"><h3>portrait-governor</h3><span class="badge ok">keep</span>
-        <span class="badge">portrait</span>
-        
-        <span class="badge">portrait-governor</span>
-      </div>
-      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
-      <tr><td class="n">0.32</td><td class="n">0.349</td><td class="n">0.432</td>
-      <td class="n">0.00 %</td><td class="n">0.221</td><td class="n">0.202</td>
-      <td class="n">0.442</td><td class="n">0.037</td></tr></table>
-      <div class="note">Review: qwen3-vl:8b-instruct scored 5 / 5 — no defect listed</div>
-      <div class="meas">seed 781202</div>
-      <details><summary>prompt</summary><p>a 52-year-old man with light skin, dark hair streaked with grey, glasses, charcoal suit, centered head and shoulders, warm lamp at his shoulder, dark studio ground, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
-    </div></section>
-<section class="card dropped">
-    <div class="shot"><a href="../portrait-justice-a0.png"><img loading="lazy" src="../portrait-justice-a0.png" alt="portrait-justice candidate portrait-justice"></a></div>
-    <div class="body">
-      <div class="head"><h3>portrait-justice</h3><span class="badge ok">keep</span>
-        <span class="badge">portrait</span>
-        
-        <span class="badge">portrait-justice</span>
-      </div>
-      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
-      <tr><td class="n">0.18</td><td class="n">0.398</td><td class="n">0.572</td>
-      <td class="n">0.00 %</td><td class="n">0.248</td><td class="n">0.262</td>
-      <td class="n">0.381</td><td class="n">0.027</td></tr></table>
-      <div class="note">Review: qwen3-vl:8b-instruct scored 5 / 5 — no defect listed</div>
-      <div class="meas">seed 781203</div>
-      <details><summary>prompt</summary><p>a 69-year-old woman with East Asian features, silver hair in a low bun, black robe over a collared shirt, centered head and shoulders, deep brown ground, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
-    </div></section>
-<section class="card dropped">
-    <div class="shot"><a href="../scene-judicial-chamber-a0.png"><img loading="lazy" src="../scene-judicial-chamber-a0.png" alt="scene-judicial-chamber candidate scene-judicial-chamber"></a></div>
-    <div class="body">
-      <div class="head"><h3>scene-judicial-chamber</h3><span class="badge ok">keep</span>
-        <span class="badge">scene</span>
-        
-        <span class="badge">scene-judicial-chamber</span>
-      </div>
-      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
-      <tr><td class="n">0.39</td><td class="n">0.298</td><td class="n">0.535</td>
-      <td class="n">0.00 %</td><td class="n">0.429</td><td class="n">0.087</td>
-      <td class="n">0.376</td><td class="n">0.017</td></tr></table>
-      <div class="note">Review: qwen3-vl:8b-instruct scored 5 / 5 — no defect listed</div>
-      <div class="meas">seed 781204</div>
-      <details><summary>prompt</summary><p>an empty state supreme court chamber, tall walnut bench seen from the gallery, marble columns, one shaft of late light across the floor, brass lamps, no people, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
-    </div></section>
-<section class="card dropped">
-    <div class="shot"><a href="../scene-law-library-a0.png"><img loading="lazy" src="../scene-law-library-a0.png" alt="scene-law-library candidate scene-law-library"></a></div>
-    <div class="body">
-      <div class="head"><h3>scene-law-library</h3><span class="badge ok">keep</span>
-        <span class="badge">scene</span>
-        
-        <span class="badge">scene-law-library</span>
-      </div>
-      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
-      <tr><td class="n">0.52</td><td class="n">0.185</td><td class="n">0.407</td>
-      <td class="n">0.00 %</td><td class="n">0.473</td><td class="n">0.079</td>
-      <td class="n">0.358</td><td class="n">0.026</td></tr></table>
-      <div class="note">Review: qwen3-vl:8b-instruct scored 5 / 5 — no defect listed</div>
-      <div class="meas">seed 781205</div>
-      <details><summary>prompt</summary><p>a legislative law library at night, long reading table with green glass lamps, shelves of statute volumes receding, one chair pushed back, rain on the tall window, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
-    </div></section>
-<section class="card dropped">
-    <div class="shot"><a href="../portrait-sitting-legislator-a1.png"><img loading="lazy" src="../portrait-sitting-legislator-a1.png" alt="portrait-sitting-legislator candidate portrait-sitting-legislator"></a></div>
-    <div class="body">
-      <div class="head"><h3>portrait-sitting-legislator</h3><span class="badge ok">keep</span>
-        <span class="badge">portrait</span>
-        <span class="badge warn">attempt 1</span>
-        <span class="badge">portrait-sitting-legislator</span>
-      </div>
-      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
-      <tr><td class="n">0.16</td><td class="n">0.255</td><td class="n">0.500</td>
-      <td class="n">0.00 %</td><td class="n">0.279</td><td class="n">0.041</td>
-      <td class="n">0.355</td><td class="n">0.028</td></tr></table>
-      <div class="note">Review: qwen3-vl:8b-instruct scored 4 / 5 — artefacts, anatomy</div>
-      <div class="meas">seed 781212</div>
-      <details><summary>prompt</summary><p>a 34-year-old woman with dark brown skin and short natural curls, navy blazer, centered head and shoulders, three quarter turn, dark navy studio background, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood, one clear subject, correct anatomy, hands hidden, clean background</p></details>
-    </div></section>
+<div class="sub" style="margin-top:6px"><b>Order.</b> The order below is a <b>control</b>, not an approval: it
+    averages six measurements the record already holds — far the palette sits from the approved paintings, the colour
+    cast, the contrast spread, the clipped share, the composition balance of the leading third, and the sharpness ratio
+    against the house set. Each is scaled so a frame sitting exactly on the record's own floor scores 0.5. The reviewer's
+    score is printed beside each card and kept out of the order, because a model score that also ranks its own work
+    proves nothing.</div>
+<div class="sub">Variety: at most one candidate per direction is shown first, and a frame closer than <code>0.12</code> mean
+       absolute difference to one already shown is moved down rather than offered as a second choice.</div>
+<h3 style="margin:18px 0 8px">Best of each direction</h3><div class="grid">
 <section class="card dropped">
     <div class="shot"><a href="../scene-press-room-a1.png"><img loading="lazy" src="../scene-press-room-a1.png" alt="scene-press-room candidate scene-press-room"></a></div>
     <div class="body">
-      <div class="head"><h3>scene-press-room</h3><span class="badge ok">keep</span>
+      <div class="head"><h3>scene-press-room</h3><span class="badge info">rank 1</span>
+    <span class="badge info">control 0.81</span><span class="badge ok">keep</span>
         <span class="badge">scene</span>
         <span class="badge warn">attempt 1</span>
         <span class="badge">scene-press-room</span>
+        
+        
+        
       </div>
       <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
       <tr><td class="n">1.05</td><td class="n">0.404</td><td class="n">0.523</td>
       <td class="n">0.00 %</td><td class="n">0.447</td><td class="n">0.208</td>
       <td class="n">0.383</td><td class="n">0.007</td></tr></table>
       <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — anatomy, composition</div>
+      <div class="meas">palette 0.74 · cast 0.96 · contrast 1.00 · clipping 1.00 · composition 0.61 · sharpness 0.53</div>
       <div class="meas">seed 781217</div>
       <details><summary>prompt</summary><p>a statehouse press room before a briefing, empty lectern with a cluster of microphones, folded chairs, faded flag at the edge, hard overhead light, no people, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood, one clear subject, correct anatomy, hands hidden, clean background</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../scene-judicial-chamber-a0.png"><img loading="lazy" src="../scene-judicial-chamber-a0.png" alt="scene-judicial-chamber candidate scene-judicial-chamber"></a></div>
+    <div class="body">
+      <div class="head"><h3>scene-judicial-chamber</h3><span class="badge info">rank 2</span>
+    <span class="badge info">control 0.77</span><span class="badge ok">keep</span>
+        <span class="badge">scene</span>
+        
+        <span class="badge">scene-judicial-chamber</span>
+        
+        
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">0.39</td><td class="n">0.298</td><td class="n">0.535</td>
+      <td class="n">0.00 %</td><td class="n">0.429</td><td class="n">0.087</td>
+      <td class="n">0.376</td><td class="n">0.017</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 5 / 5 — no defect listed</div>
+      <div class="meas">palette 0.89 · cast 0.91 · contrast 1.00 · clipping 1.00 · composition 0.61 · sharpness 0.20</div>
+      <div class="meas">seed 781204</div>
+      <details><summary>prompt</summary><p>an empty state supreme court chamber, tall walnut bench seen from the gallery, marble columns, one shaft of late light across the floor, brass lamps, no people, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../portrait-sitting-legislator-a1.png"><img loading="lazy" src="../portrait-sitting-legislator-a1.png" alt="portrait-sitting-legislator candidate portrait-sitting-legislator"></a></div>
+    <div class="body">
+      <div class="head"><h3>portrait-sitting-legislator</h3><span class="badge info">rank 3</span>
+    <span class="badge info">control 0.75</span><span class="badge ok">keep</span>
+        <span class="badge">portrait</span>
+        <span class="badge warn">attempt 1</span>
+        <span class="badge">portrait-sitting-legislator</span>
+        
+        
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">0.16</td><td class="n">0.255</td><td class="n">0.500</td>
+      <td class="n">0.00 %</td><td class="n">0.279</td><td class="n">0.041</td>
+      <td class="n">0.355</td><td class="n">0.028</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 4 / 5 — artefacts, anatomy</div>
+      <div class="meas">palette 0.95 · cast 0.85 · contrast 1.00 · clipping 1.00 · composition 0.60 · sharpness 0.08</div>
+      <div class="meas">seed 781212</div>
+      <details><summary>prompt</summary><p>a 34-year-old woman with dark brown skin and short natural curls, navy blazer, centered head and shoulders, three quarter turn, dark navy studio background, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood, one clear subject, correct anatomy, hands hidden, clean background</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../scene-law-library-a0.png"><img loading="lazy" src="../scene-law-library-a0.png" alt="scene-law-library candidate scene-law-library"></a></div>
+    <div class="body">
+      <div class="head"><h3>scene-law-library</h3><span class="badge info">rank 4</span>
+    <span class="badge info">control 0.74</span><span class="badge ok">keep</span>
+        <span class="badge">scene</span>
+        
+        <span class="badge">scene-law-library</span>
+        
+        
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">0.52</td><td class="n">0.185</td><td class="n">0.407</td>
+      <td class="n">0.00 %</td><td class="n">0.473</td><td class="n">0.079</td>
+      <td class="n">0.358</td><td class="n">0.026</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 5 / 5 — no defect listed</div>
+      <div class="meas">palette 0.90 · cast 0.85 · contrast 0.81 · clipping 1.00 · composition 0.60 · sharpness 0.26</div>
+      <div class="meas">seed 781205</div>
+      <details><summary>prompt</summary><p>a legislative law library at night, long reading table with green glass lamps, shelves of statute volumes receding, one chair pushed back, rain on the tall window, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../portrait-justice-a0.png"><img loading="lazy" src="../portrait-justice-a0.png" alt="portrait-justice candidate portrait-justice"></a></div>
+    <div class="body">
+      <div class="head"><h3>portrait-justice</h3><span class="badge info">rank 5</span>
+    <span class="badge info">control 0.70</span><span class="badge ok">keep</span>
+        <span class="badge">portrait</span>
+        
+        <span class="badge">portrait-justice</span>
+        
+        
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">0.18</td><td class="n">0.398</td><td class="n">0.572</td>
+      <td class="n">0.00 %</td><td class="n">0.248</td><td class="n">0.262</td>
+      <td class="n">0.381</td><td class="n">0.027</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 5 / 5 — no defect listed</div>
+      <div class="meas">palette 0.67 · cast 0.85 · contrast 1.00 · clipping 1.00 · composition 0.61 · sharpness 0.09</div>
+      <div class="meas">seed 781203</div>
+      <details><summary>prompt</summary><p>a 69-year-old woman with East Asian features, silver hair in a low bun, black robe over a collared shirt, centered head and shoulders, deep brown ground, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../portrait-governor-a0.png"><img loading="lazy" src="../portrait-governor-a0.png" alt="portrait-governor candidate portrait-governor"></a></div>
+    <div class="body">
+      <div class="head"><h3>portrait-governor</h3><span class="badge info">rank 6</span>
+    <span class="badge info">control 0.70</span><span class="badge ok">keep</span>
+        <span class="badge">portrait</span>
+        
+        <span class="badge">portrait-governor</span>
+        
+        
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">0.32</td><td class="n">0.349</td><td class="n">0.432</td>
+      <td class="n">0.00 %</td><td class="n">0.221</td><td class="n">0.202</td>
+      <td class="n">0.442</td><td class="n">0.037</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 5 / 5 — no defect listed</div>
+      <div class="meas">palette 0.75 · cast 0.80 · contrast 0.86 · clipping 1.00 · composition 0.65 · sharpness 0.16</div>
+      <div class="meas">seed 781202</div>
+      <details><summary>prompt</summary><p>a 52-year-old man with light skin, dark hair streaked with grey, glasses, charcoal suit, centered head and shoulders, warm lamp at his shoulder, dark studio ground, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
     </div></section>
 </div>
 <h3 style="margin:22px 0 8px">Attempts the machine rejected</h3><div class="grid">
@@ -455,12 +493,16 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <span class="badge">scene</span>
         
         <span class="badge">scene-press-room</span>
+        
+        
+        
       </div>
       <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
       <tr><td class="n">1.06</td><td class="n">0.347</td><td class="n">0.599</td>
       <td class="n">0.00 %</td><td class="n">0.444</td><td class="n">0.146</td>
       <td class="n">0.387</td><td class="n">0.026</td></tr></table>
       <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — anatomy, text</div>
+      
       <div class="meas">seed 781206</div>
       <details><summary>prompt</summary><p>a statehouse press room before a briefing, empty lectern with a cluster of microphones, folded chairs, faded flag at the edge, hard overhead light, no people, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
     </div></section>
@@ -471,14 +513,330 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         <span class="badge">portrait</span>
         
         <span class="badge">portrait-sitting-legislator</span>
+        
+        
+        
       </div>
       <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
       <tr><td class="n">0.19</td><td class="n">0.302</td><td class="n">0.517</td>
       <td class="n">0.00 %</td><td class="n">0.241</td><td class="n">0.051</td>
       <td class="n">0.378</td><td class="n">0.028</td></tr></table>
       <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — artefacts, anatomy</div>
+      
       <div class="meas">seed 781201</div>
       <details><summary>prompt</summary><p>a 34-year-old woman with dark brown skin and short natural curls, navy blazer, centered head and shoulders, three quarter turn, dark navy studio background, formal editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, realistic anatomy, dignified mood</p></details>
+    </div></section>
+</div></div>
+<h2 id="refine">Refinement candidates — the three weakest paintings</h2><div class="sec"><div class="strip"><div class="kpi"><b>15</b><small>candidates</small></div><div class="kpi"><b>3</b><small>weak paintings targeted</small></div>
+    <div class="kpi"><b>12 / 12</b><small>control separations</small></div>
+    <div class="kpi"><b>3</b><small>near-copies demoted</small></div></div>
+<div class="sub">The four paintings under 1024 px hold the four weakest places in the asset audit; the three worst were
+targeted. Candidates are ordered by the craft control, which is a measurement; the reviewer's verdict sits beside each one.
+Reference-guided frames copy the approved painting's look, and sometimes its content: a district office can come back as a
+library office. Look at that before you like it. <b>Control separations:</b> 12 of 12
+damaged copies ranked below their own approved painting.</div>
+<table><tr><th>method</th><th class="n">n</th><th class="n">control mean</th><th class="n">reviewer mean</th><th class="n">style to references</th></tr>
+      <tr><td>text-to-image</td><td class="n">9</td><td class="n">0.748</td><td class="n">2.67</td><td class="n">0.480</td></tr><tr><td>img2img</td><td class="n">3</td><td class="n">0.812</td><td class="n">3.33</td><td class="n">0.535</td></tr><tr><td>ipadapter</td><td class="n">3</td><td class="n">0.872</td><td class="n">3.33</td><td class="n">0.745</td></tr></table>
+<div class="grid">
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/legislative-office-ipadapter.png"><img loading="lazy" src="../../art-refinement/legislative-office-ipadapter.png" alt="legislative-office candidate legislative-office-ipadapter"></a></div>
+    <div class="body">
+      <div class="head"><h3>legislative-office</h3><span class="badge ok">keep</span>
+        <span class="badge">ipadapter</span>
+        
+        <span class="badge">legislative-office-ipadapter</span>
+        <span class="badge">control 0.907</span>
+        <span class="badge">ipadapter</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">4.92</td><td class="n">0.470</td><td class="n">0.696</td>
+      <td class="n">0.00 %</td><td class="n">0.269</td><td class="n">0.241</td>
+      <td class="n">0.459</td><td class="n">0.004</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — artefacts, anatomy</div>
+      
+      <div class="meas">seed 70002</div>
+      <details><summary>prompt</summary><p>wide view of an office beside the chamber floor, two desks facing each other, wall of bill binders, coat on a hook, standing lamp, chamber door ajar, corridor light from the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/governor-office-ipadapter.png"><img loading="lazy" src="../../art-refinement/governor-office-ipadapter.png" alt="governor-office candidate governor-office-ipadapter"></a></div>
+    <div class="body">
+      <div class="head"><h3>governor-office</h3><span class="badge ok">keep</span>
+        <span class="badge">ipadapter</span>
+        
+        <span class="badge">governor-office-ipadapter</span>
+        <span class="badge">control 0.888</span>
+        <span class="badge">ipadapter</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">4.22</td><td class="n">0.418</td><td class="n">0.759</td>
+      <td class="n">0.00 %</td><td class="n">0.261</td><td class="n">0.157</td>
+      <td class="n">0.371</td><td class="n">0.013</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 4 / 5 — artefacts, anatomy</div>
+      
+      <div class="meas">seed 70000</div>
+      <details><summary>prompt</summary><p>wide establishing view of the governor's private working office, desk centred under a tall window, state seal behind, leather chair, papers in use, late light from a window on the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/legislative-office-wide-a0.png"><img loading="lazy" src="../../art-refinement/legislative-office-wide-a0.png" alt="legislative-office candidate legislative-office-wide"></a></div>
+    <div class="body">
+      <div class="head"><h3>legislative-office</h3><span class="badge ok">keep</span>
+        <span class="badge">text-to-image</span>
+        
+        <span class="badge">legislative-office-wide</span>
+        <span class="badge">control 0.871</span>
+        <span class="badge">text-to-image</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">1.10</td><td class="n">0.355</td><td class="n">0.670</td>
+      <td class="n">0.00 %</td><td class="n">0.316</td><td class="n">0.100</td>
+      <td class="n">0.376</td><td class="n">0.020</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — artefacts, composition</div>
+      
+      <div class="meas">seed 90216</div>
+      <details><summary>prompt</summary><p>wide view of an office beside the chamber floor, two desks facing each other, wall of bill binders, coat on a hook, standing lamp, chamber door ajar, corridor light from the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card flagged">
+    <div class="shot"><a href="../../art-refinement/legislative-office-refine.png"><img loading="lazy" src="../../art-refinement/legislative-office-refine.png" alt="legislative-office candidate legislative-office-refine"></a></div>
+    <div class="body">
+      <div class="head"><h3>legislative-office</h3><span class="badge bad">near-copy</span>
+        <span class="badge">img2img</span>
+        <span class="badge warn">attempt 1</span>
+        <span class="badge">legislative-office-refine</span>
+        <span class="badge">control 0.869</span>
+        <span class="badge">img2img</span>
+        <span class="badge warn">near-copy of legislative-office-wide</span>
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">0.96</td><td class="n">0.355</td><td class="n">0.659</td>
+      <td class="n">0.00 %</td><td class="n">0.305</td><td class="n">0.094</td>
+      <td class="n">0.378</td><td class="n">0.031</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — artefacts, composition</div>
+      
+      <div class="meas">seed 90223</div>
+      <details><summary>prompt</summary><p>same view of an office beside the chamber floor, corrected perspective on the furniture, clean straight edges, no people, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/citizen-office-refine.png"><img loading="lazy" src="../../art-refinement/citizen-office-refine.png" alt="citizen-office candidate citizen-office-refine"></a></div>
+    <div class="body">
+      <div class="head"><h3>citizen-office</h3><span class="badge ok">keep</span>
+        <span class="badge">img2img</span>
+        <span class="badge warn">attempt 1</span>
+        <span class="badge">citizen-office-refine</span>
+        <span class="badge">control 0.826</span>
+        <span class="badge">img2img</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">0.56</td><td class="n">0.325</td><td class="n">0.606</td>
+      <td class="n">0.00 %</td><td class="n">0.365</td><td class="n">0.070</td>
+      <td class="n">0.356</td><td class="n">0.035</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — artefacts, composition</div>
+      
+      <div class="meas">seed 90220</div>
+      <details><summary>prompt</summary><p>same view of a first-term legislator's small district office, corrected perspective on the furniture, clean straight edges, no people, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card flagged">
+    <div class="shot"><a href="../../art-refinement/citizen-office-wide-a0.png"><img loading="lazy" src="../../art-refinement/citizen-office-wide-a0.png" alt="citizen-office candidate citizen-office-wide"></a></div>
+    <div class="body">
+      <div class="head"><h3>citizen-office</h3><span class="badge bad">near-copy</span>
+        <span class="badge">text-to-image</span>
+        
+        <span class="badge">citizen-office-wide</span>
+        <span class="badge">control 0.826</span>
+        <span class="badge">text-to-image</span>
+        <span class="badge warn">near-copy of citizen-office-refine</span>
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">0.49</td><td class="n">0.325</td><td class="n">0.622</td>
+      <td class="n">0.00 %</td><td class="n">0.385</td><td class="n">0.070</td>
+      <td class="n">0.360</td><td class="n">0.004</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — artefacts, composition</div>
+      
+      <div class="meas">seed 90213</div>
+      <details><summary>prompt</summary><p>wide view of a first-term legislator's small district office, cramped desk under a sash window, stacked casework folders, folding chair for visitors, county map, daylight from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/citizen-office-ipadapter.png"><img loading="lazy" src="../../art-refinement/citizen-office-ipadapter.png" alt="citizen-office candidate citizen-office-ipadapter"></a></div>
+    <div class="body">
+      <div class="head"><h3>citizen-office</h3><span class="badge ok">keep</span>
+        <span class="badge">ipadapter</span>
+        
+        <span class="badge">citizen-office-ipadapter</span>
+        <span class="badge">control 0.821</span>
+        <span class="badge">ipadapter</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">6.24</td><td class="n">0.442</td><td class="n">0.731</td>
+      <td class="n">0.00 %</td><td class="n">0.258</td><td class="n">0.204</td>
+      <td class="n">0.357</td><td class="n">0.006</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — anatomy, composition</div>
+      
+      <div class="meas">seed 70001</div>
+      <details><summary>prompt</summary><p>wide view of a first-term legislator's small district office, cramped desk under a sash window, stacked casework folders, folding chair for visitors, county map, daylight from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/citizen-office-detail-a0.png"><img loading="lazy" src="../../art-refinement/citizen-office-detail-a0.png" alt="citizen-office candidate citizen-office-detail"></a></div>
+    <div class="body">
+      <div class="head"><h3>citizen-office</h3><span class="badge ok">keep</span>
+        <span class="badge">text-to-image</span>
+        
+        <span class="badge">citizen-office-detail</span>
+        <span class="badge">control 0.763</span>
+        <span class="badge">text-to-image</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">1.15</td><td class="n">0.459</td><td class="n">0.732</td>
+      <td class="n">0.00 %</td><td class="n">0.254</td><td class="n">0.236</td>
+      <td class="n">0.389</td><td class="n">0.020</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — crop, text</div>
+      
+      <div class="meas">seed 90215</div>
+      <details><summary>prompt</summary><p>close view of a district office desk, open casework file, pencilled notes, coffee cup ring, county map pinned above, cool window light from the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/governor-office-refine.png"><img loading="lazy" src="../../art-refinement/governor-office-refine.png" alt="governor-office candidate governor-office-refine"></a></div>
+    <div class="body">
+      <div class="head"><h3>governor-office</h3><span class="badge ok">keep</span>
+        <span class="badge">img2img</span>
+        <span class="badge warn">attempt 1</span>
+        <span class="badge">governor-office-refine</span>
+        <span class="badge">control 0.741</span>
+        <span class="badge">img2img</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">1.08</td><td class="n">0.328</td><td class="n">0.686</td>
+      <td class="n">0.00 %</td><td class="n">0.383</td><td class="n">0.049</td>
+      <td class="n">0.492</td><td class="n">0.017</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 4 / 5 — artefacts, anatomy</div>
+      
+      <div class="meas">seed 90218</div>
+      <details><summary>prompt</summary><p>same view of the governor's private working office, corrected perspective on the furniture, clean straight edges, no people, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card flagged">
+    <div class="shot"><a href="../../art-refinement/governor-office-corner-a0.png"><img loading="lazy" src="../../art-refinement/governor-office-corner-a0.png" alt="governor-office candidate governor-office-corner"></a></div>
+    <div class="body">
+      <div class="head"><h3>governor-office</h3><span class="badge bad">near-copy</span>
+        <span class="badge">text-to-image</span>
+        
+        <span class="badge">governor-office-corner</span>
+        <span class="badge">control 0.733</span>
+        <span class="badge">text-to-image</span>
+        <span class="badge warn">near-copy of governor-office-refine</span>
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">1.37</td><td class="n">0.325</td><td class="n">0.704</td>
+      <td class="n">0.00 %</td><td class="n">0.390</td><td class="n">0.049</td>
+      <td class="n">0.513</td><td class="n">0.019</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 4 / 5 — artefacts, anatomy</div>
+      
+      <div class="meas">seed 90211</div>
+      <details><summary>prompt</summary><p>three-quarter view across the corner of the governor's working desk, stack of signed papers, brass lamp, leather chair, window light on the left, room falling into shadow behind, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/legislative-office-detail-a0.png"><img loading="lazy" src="../../art-refinement/legislative-office-detail-a0.png" alt="legislative-office candidate legislative-office-detail"></a></div>
+    <div class="body">
+      <div class="head"><h3>legislative-office</h3><span class="badge ok">keep</span>
+        <span class="badge">text-to-image</span>
+        
+        <span class="badge">legislative-office-detail</span>
+        <span class="badge">control 0.731</span>
+        <span class="badge">text-to-image</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">2.21</td><td class="n">0.303</td><td class="n">0.662</td>
+      <td class="n">1.5 %</td><td class="n">0.361</td><td class="n">0.035</td>
+      <td class="n">0.358</td><td class="n">0.018</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 0 / 5 — composition, anatomy</div>
+      
+      <div class="meas">seed 90218</div>
+      <details><summary>prompt</summary><p>close view of a legislative desk, open bill binder with ribbon markers, reading glasses, brass lamp, dark panelled room behind, warm light from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/governor-office-detail-a0.png"><img loading="lazy" src="../../art-refinement/governor-office-detail-a0.png" alt="governor-office candidate governor-office-detail"></a></div>
+    <div class="body">
+      <div class="head"><h3>governor-office</h3><span class="badge ok">keep</span>
+        <span class="badge">text-to-image</span>
+        
+        <span class="badge">governor-office-detail</span>
+        <span class="badge">control 0.713</span>
+        <span class="badge">text-to-image</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">3.23</td><td class="n">0.433</td><td class="n">0.726</td>
+      <td class="n">0.00 %</td><td class="n">0.389</td><td class="n">0.167</td>
+      <td class="n">0.393</td><td class="n">0.017</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 2 / 5 — composition, anatomy</div>
+      
+      <div class="meas">seed 90212</div>
+      <details><summary>prompt</summary><p>close view of the governor's desk surface, fountain pen on a signed bill, folded flag, brass desk lamp glowing, dark office behind, warm lamp light from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/citizen-office-corner-a0.png"><img loading="lazy" src="../../art-refinement/citizen-office-corner-a0.png" alt="citizen-office candidate citizen-office-corner"></a></div>
+    <div class="body">
+      <div class="head"><h3>citizen-office</h3><span class="badge ok">keep</span>
+        <span class="badge">text-to-image</span>
+        
+        <span class="badge">citizen-office-corner</span>
+        <span class="badge">control 0.710</span>
+        <span class="badge">text-to-image</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">0.47</td><td class="n">0.500</td><td class="n">0.717</td>
+      <td class="n">0.00 %</td><td class="n">0.199</td><td class="n">0.282</td>
+      <td class="n">0.383</td><td class="n">0.004</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 2 / 5 — anatomy, composition</div>
+      
+      <div class="meas">seed 90214</div>
+      <details><summary>prompt</summary><p>corner view of a small district office, desk edge with casework folders and a coffee cup, folding chair, whitewashed wall, afternoon daylight from the right, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/governor-office-wide-a0.png"><img loading="lazy" src="../../art-refinement/governor-office-wide-a0.png" alt="governor-office candidate governor-office-wide"></a></div>
+    <div class="body">
+      <div class="head"><h3>governor-office</h3><span class="badge ok">keep</span>
+        <span class="badge">text-to-image</span>
+        
+        <span class="badge">governor-office-wide</span>
+        <span class="badge">control 0.702</span>
+        <span class="badge">text-to-image</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">1.32</td><td class="n">0.383</td><td class="n">0.765</td>
+      <td class="n">0.35 %</td><td class="n">0.405</td><td class="n">0.174</td>
+      <td class="n">0.335</td><td class="n">0.027</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 4 / 5 — artefacts, anatomy</div>
+      
+      <div class="meas">seed 90210</div>
+      <details><summary>prompt</summary><p>wide establishing view of the governor's private working office, desk centred under a tall window, state seal behind, leather chair, papers in use, late light from a window on the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
+    </div></section>
+<section class="card dropped">
+    <div class="shot"><a href="../../art-refinement/legislative-office-corner-a0.png"><img loading="lazy" src="../../art-refinement/legislative-office-corner-a0.png" alt="legislative-office candidate legislative-office-corner"></a></div>
+    <div class="body">
+      <div class="head"><h3>legislative-office</h3><span class="badge ok">keep</span>
+        <span class="badge">text-to-image</span>
+        
+        <span class="badge">legislative-office-corner</span>
+        <span class="badge">control 0.679</span>
+        <span class="badge">text-to-image</span>
+        
+      </div>
+      <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
+      <tr><td class="n">1.10</td><td class="n">0.344</td><td class="n">0.674</td>
+      <td class="n">0.00 %</td><td class="n">0.428</td><td class="n">0.080</td>
+      <td class="n">0.396</td><td class="n">0.033</td></tr></table>
+      <div class="note">Review: qwen3-vl:8b-instruct scored 3 / 5 — artefacts, composition</div>
+      
+      <div class="meas">seed 90217</div>
+      <details><summary>prompt</summary><p>three-quarter view of a legislative office corner, binders stacked on the desk, standing lamp lit, coat over a chair, door ajar, strong light from the left, editorial oil painting, restrained natural palette, warm ochre light, deep navy shadow, fine brush texture, believable perspective, quiet dignified mood</p></details>
     </div></section>
 </div></div>
 <h2 id="how">How to read this</h2><div class="sec">
@@ -494,6 +852,6 @@ code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1
         repairing or rejecting each one.</div>
       </div>
       <div class="sub" style="margin-top:12px">Sources: <code>QA/screenshots/courts-directions/comfort.json</code>, <code>QA/screenshots/game-lines/directions.json</code>,
-      <code>QA/screenshots/artwork-lab/artwork-lab.json</code>.</div></div></main><footer>Built 2026-12-14T03:39:32.890Z by <code>tools/qa/art-director/artwork-lab-gallery.js</code>.
+      <code>QA/screenshots/artwork-lab/artwork-lab.json</code>.</div></div></main><footer>Built 2026-12-14T04:21:19.953Z by <code>tools/qa/art-director/artwork-lab-gallery.js</code>.
       Courts 13, Laws 4, artwork 6 candidate(s).
       Nothing here is merged, selected or approved.</footer></body></html>

@@ -1,7 +1,10 @@
 "use strict";
 // OWNER-REVIEW GALLERY — one page for the visual work that is waiting on a person.
 //
-//   node tools/qa/art-director/artwork-lab-gallery.js [--dir=<source root>] [--out=<gallery dir>]
+//   node tools/qa/art-director/artwork-lab-gallery.js [--dir=<source root>] [--out=<gallery dir>] [--serve[=port]]
+//
+// `--serve` builds the page and then serves this folder on 127.0.0.1 (port 8017 unless given), which is the one command
+// a reviewer needs: `npm run art:review`.
 //
 // `--fixture=<dir>` is the same as `--dir` and exists for the tests: it reads a temporary tree that holds the three records
 // and a handful of one-pixel images, so a test never touches a real capture.
@@ -24,6 +27,7 @@
 // shows a broken image is worse than a page that refuses to build.
 
 const fs = require("fs");
+const http = require("http");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
@@ -31,10 +35,19 @@ const ROOT = path.join(__dirname, "..", "..", "..");
 const COURTS = "QA/screenshots/courts-directions/comfort.json";
 const LAWS = "QA/screenshots/game-lines/directions.json";
 const ART = "QA/screenshots/artwork-lab/artwork-lab.json";
+// The refinement campaign over the three weakest paintings. Same record shape family, one extra file, so the
+// owner gets every pending visual decision on one page and one command.
+const REFINE = "QA/screenshots/art-refinement/refinement.json";
 
 const arg = (n) => {
   const a = process.argv.find((x) => x.startsWith("--" + n + "="));
   return a ? a.slice(n.length + 3) : null;
+};
+
+/** Present with or without a value: `--serve` and `--serve=8017` both count. */
+const flag = (n) => {
+  const a = process.argv.find((x) => x === "--" + n || x.startsWith("--" + n + "="));
+  return a ? (a.includes("=") ? a.slice(a.indexOf("=") + 1) : "") : null;
 };
 
 const esc = (s) =>
@@ -135,6 +148,7 @@ function resolveImage(base, p) {
     path.resolve(base, p),
     path.resolve(ROOT, p),
     path.resolve(path.dirname(path.resolve(base, ART)), p),
+    path.resolve(path.dirname(path.resolve(base, REFINE)), p),
     path.resolve(p),
   ];
   for (const c of cands) if (fs.existsSync(c) && fs.statSync(c).isFile()) return c;
@@ -156,7 +170,8 @@ function loadSources(base) {
   const courts = readJSON(path.join(base, COURTS));
   const laws = readJSON(path.join(base, LAWS));
   const art = readJSON(path.join(base, ART));
-  return { courts, laws, art };
+  const refine = readJSON(path.join(base, REFINE));
+  return { courts, laws, art, refine };
 }
 
 // ------------------------------------------------------------------------------------------------------------ courts
@@ -316,10 +331,28 @@ function artSection(galleryAbs, base, art) {
     <div class="art" style="border-left-color:var(--warn)"><b>REPAIR</b> — the machine found a weakness and generated the candidate again. The row shows the attempt that survived.</div>
     <div class="art" style="border-left-color:var(--bad)"><b>REJECT</b> — the machine could not repair it in the allowed attempts. It stays here with its reason.</div>
   </div>`);
+  const ranked = rankArtwork(art);
+  L.push(`<div class="sub" style="margin-top:6px"><b>Order.</b> The order below is a <b>control</b>, not an approval: it
+    averages six measurements the record already holds — far the palette sits from the approved paintings, the colour
+    cast, the contrast spread, the clipped share, the composition balance of the leading third, and the sharpness ratio
+    against the house set. Each is scaled so a frame sitting exactly on the record's own floor scores 0.5. The reviewer's
+    score is printed beside each card and kept out of the order, because a model score that also ranks its own work
+    proves nothing.</div>`);
+  L.push(`<div class="sub">Variety: ${ranked.ranVariety
+    ? `at most one candidate per direction is shown first, and a frame closer than <code>${NEAR_IDENTICAL}</code> mean
+       absolute difference to one already shown is moved down rather than offered as a second choice.`
+    : `this record has no <code>pairwise</code> block, so the variety pass did not run and every candidate is ranked.`}</div>`);
   if (!items.length) L.push(`<div class="empty"><b>The record exists but holds no candidate.</b></div>`);
-  L.push(`<div class="grid">`);
-  for (const it of items) L.push(artCard(galleryAbs, base, it));
-  L.push(`</div>`);
+  if (ranked.top.length) {
+    L.push(`<h3 style="margin:18px 0 8px">Best of each direction</h3><div class="grid">`);
+    for (const r of ranked.top) L.push(artCard(galleryAbs, base, r.item, false, r));
+    L.push(`</div>`);
+  }
+  if (ranked.rest.length) {
+    L.push(`<h3 style="margin:22px 0 8px">More candidates — ranked, shown for variety</h3><div class="grid">`);
+    for (const r of ranked.rest) L.push(artCard(galleryAbs, base, r.item, false, r));
+    L.push(`</div>`);
+  }
   if (rejected.length) {
     L.push(`<h3 style="margin:22px 0 8px">Attempts the machine rejected</h3><div class="grid">`);
     for (const it of rejected) L.push(artCard(galleryAbs, base, it, true));
@@ -328,26 +361,172 @@ function artSection(galleryAbs, base, art) {
   return L.join("\n");
 }
 
-function artCard(galleryAbs, base, it, isRejected) {
+// ------------------------------------------------------------------------------------------ ranking and variety
+// The two frames below this difference read as the same picture. The number is the record's own stated floor, used by
+// art_lab.py when it reports the pairwise block; the page does not invent a different one.
+const NEAR_IDENTICAL = 0.12;
+
+// Fallbacks for a record written before a threshold existed. They are the lane's stated floors, repeated here so the page
+// can rank an older record without pretending a threshold was measured when it was not.
+const DEFAULT_THRESHOLDS = {
+  clipped: 0.05,
+  spread: 0.25,
+  castAgainstHouse: 0.09,
+  paletteAgainstHouse: 0.4,
+  thirdsMin: 0.2,
+};
+
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+/** A "lower is better" measurement: 0 scores 1, the floor scores 0.5, twice the floor scores 0. */
+const below = (v, floor) => (v == null || !isFinite(v) ? null : clamp01(1 - 0.5 * (v / floor)));
+
+/** A "higher is better" measurement: the floor scores 0.5, twice the floor scores 1. */
+const above = (v, floor) => (v == null || !isFinite(v) ? null : clamp01(v / (2 * floor)));
+
+/**
+ * The independent control score of one candidate, from numbers already in the record.
+ *
+ * Six parts, equal weight, each in 0..1 with 0.5 at the record's floor:
+ *   palette      distance from the approved paintings        below(floor paletteAgainstHouse)
+ *   cast         channel gain away from the house white point below(floor castAgainstHouse)
+ *   contrast     light-to-dark spread                        above(floor spread)
+ *   clipping     share of pure black or white                below(floor clipped)
+ *   composition  the leading third's share of edge energy   0.5 at thirdsMin, 1.0 when one third carries everything
+ *   sharpness    ratio to the house set's 5th percentile     ratio 1.0 scores 0.5, ratio 2.0 scores 1.0
+ *
+ * A part the record does not hold is left out of the average and the count of used parts is reported, so a thin record
+ * cannot look like a strong one.
+ */
+function controlScore(item, thresholds) {
+  const s = item.scores || {};
+  const th = { ...DEFAULT_THRESHOLDS, ...(thresholds || {}) };
+  const lead = Array.isArray(s.thirds) ? Math.max(...s.thirds) : s.thirds;
+  const parts = {
+    palette: below(s.paletteAgainstHouse != null ? s.paletteAgainstHouse : s.paletteDistance, th.paletteAgainstHouse),
+    cast: below(s.castAgainstHouse != null ? s.castAgainstHouse : s.cast, th.castAgainstHouse),
+    contrast: above(s.spread, th.spread),
+    clipping: below(s.clipped, th.clipped),
+    composition:
+      lead == null ? null : clamp01(0.5 + 0.5 * (lead - th.thirdsMin) / Math.max(1e-6, 1 - th.thirdsMin)),
+    sharpness: s.sharpnessVsHouse == null ? null : clamp01(s.sharpnessVsHouse / 2),
+  };
+  const used = Object.values(parts).filter((v) => v != null);
+  const score = used.length ? used.reduce((a, b) => a + b, 0) / used.length : null;
+  return { score, parts, used: used.length };
+}
+
+/**
+ * Rank every kept candidate, then apply the variety rules: the best of each direction first, and nothing that is a
+ * near-copy of a candidate already shown. Everything demoted is still on the page, in rank order, so variety does not
+ * hide work.
+ */
+function rankArtwork(art) {
+  const thresholds = { ...DEFAULT_THRESHOLDS, ...((art && art.thresholds) || {}) };
+  const items = (art && art.items) || [];
+  const scored = items
+    .map((item) => ({ item, ...controlScore(item, thresholds) }))
+    .sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score))
+    .map((r, i) => ({ ...r, rank: i + 1 }));
+
+  const rows = (art && art.pairwise && art.pairwise.rows) || null;
+  const ranVariety = !!(rows && rows.length);
+  const maeBetween = (a, b) => {
+    for (const p of rows || []) {
+      if ((p.a === a && p.b === b) || (p.a === b && p.b === a)) return p.mae;
+    }
+    return null;
+  };
+
+  const top = [];
+  const rest = [];
+  const seenTheme = new Set();
+  for (const r of scored) {
+    const key = r.item.theme || r.item.id;
+    if (seenTheme.has(key)) {
+      rest.push(r);
+      continue;
+    }
+    const twin = ranVariety
+      ? top.find((t) => {
+          const m = maeBetween(t.item.theme || t.item.id, key) ?? maeBetween(t.item.id, r.item.id);
+          return m != null && m < NEAR_IDENTICAL;
+        })
+      : null;
+    if (twin) {
+      rest.push({ ...r, nearOf: twin.item.id });
+      continue;
+    }
+    seenTheme.add(key);
+    top.push(r);
+  }
+  return { scored, top, rest, ranVariety, thresholds };
+}
+
+function refineSection(galleryAbs, base, refine) {
+  if (!refine) {
+    return notCaptured(
+      "Refinement candidates",
+      REFINE,
+      "Run C:/Users/dquan/Projects/Republic/.venv/Scripts/python.exe tools/gpu/art_refine.py cycle, then ipadapter, dinov3, review and report."
+    );
+  }
+  const items = (refine.candidates || [])
+    .map((c) => ({
+      id: c.id, theme: c.target, kind: c.method, method: c.method, file: c.file, prompt: c.prompt, seed: c.seed,
+      attempt: c.attempt, decision: c.duplicateOf ? "near-copy" : "keep", scores: c.scores, review: c.review,
+      control: c.control, duplicateOf: c.duplicateOf,
+    }))
+    .sort((a, b) => (b.control || 0) - (a.control || 0));
+  const bench = refine.bench || {};
+  const L = [];
+  L.push(`<div class="strip">${kpi(items.length, "candidates")}${kpi(3, "weak paintings targeted")}
+    ${kpi(bench.cases ? bench.separated + " / " + bench.cases : "—", "control separations")}
+    ${kpi((refine.outcomes && refine.outcomes.nearCopies) || 0, "near-copies demoted")}</div>`);
+  L.push(`<div class="sub">The four paintings under 1024 px hold the four weakest places in the asset audit; the three worst were
+targeted. Candidates are ordered by the craft control, which is a measurement; the reviewer's verdict sits beside each one.
+Reference-guided frames copy the approved painting's look, and sometimes its content: a district office can come back as a
+library office. Look at that before you like it. <b>Control separations:</b> ${esc(bench.separated)} of ${esc(bench.cases)}
+damaged copies ranked below their own approved painting.</div>`);
+  if (refine.methods) {
+    L.push(`<table><tr><th>method</th><th class="n">n</th><th class="n">control mean</th><th class="n">reviewer mean</th><th class="n">style to references</th></tr>
+      ${Object.entries(refine.methods).map(([m, v]) => `<tr><td>${esc(m)}</td><td class="n">${esc(v.n)}</td><td class="n">${esc(num(v.controlMean))}</td><td class="n">${esc(num(v.reviewMean, 2))}</td><td class="n">${esc(num(v.styleMean))}</td></tr>`).join("")}</table>`);
+  }
+  L.push(`<div class="grid">`);
+  for (const it of items) L.push(artCard(galleryAbs, base, it));
+  L.push(`</div>`);
+  return L.join("\n");
+}
+
+function artCard(galleryAbs, base, it, isRejected, rankRow) {
   const img = resolveImage(base, it.file);
   const src = img ? rel(galleryAbs, img) : it.file;
   const s = it.scores || {};
   const r = it.review || {};
   const cls = it.decision === "keep" && !isRejected ? "dropped" : "flagged";
   const badge = it.decision === "keep" ? "ok" : it.decision === "repair" ? "warn" : "bad";
+  const rank = rankRow ? `<span class="badge info">rank ${esc(rankRow.rank)}</span>
+    <span class="badge info">control ${esc(num(rankRow.score, 2))}</span>` : "";
+  const parts = rankRow && rankRow.parts
+    ? `<div class="meas">${Object.entries(rankRow.parts).map(([k, v]) => k + " " + (v == null ? "—" : Number(v).toFixed(2))).join(" · ")}${rankRow.used < 6 ? " · " + rankRow.used + " of 6 parts measured" : ""}${rankRow.nearOf ? " · near-copy of " + rankRow.nearOf : ""}</div>`
+    : "";
   return `<section class="card ${cls}">
     <div class="shot"><a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(it.theme)} candidate ${esc(it.id)}"></a></div>
     <div class="body">
-      <div class="head"><h3>${esc(it.theme || it.id)}</h3><span class="badge ${badge}">${esc(it.decision || "unscored")}</span>
+      <div class="head"><h3>${esc(it.theme || it.id)}</h3>${rank}<span class="badge ${badge}">${esc(it.decision || "unscored")}</span>
         <span class="badge">${esc(it.kind || "—")}</span>
         ${it.attempt > 0 ? `<span class="badge warn">attempt ${esc(it.attempt)}</span>` : ""}
         <span class="badge">${esc(it.id)}</span>
+        ${it.control != null ? `<span class="badge">control ${esc(num(it.control))}</span>` : ""}
+        ${it.method ? `<span class="badge">${esc(it.method)}</span>` : ""}
+        ${it.duplicateOf ? `<span class="badge warn">near-copy of ${esc(it.duplicateOf)}</span>` : ""}
       </div>
       <table><tr><th class="n">sharpness / house</th><th class="n">lum</th><th class="n">spread</th><th class="n">clipped</th><th class="n">sat</th><th class="n">palette Δ</th><th class="n">lead third</th><th class="n">cast</th></tr>
       <tr><td class="n">${num(s.sharpnessVsHouse != null ? s.sharpnessVsHouse : s.sharpness, 2)}</td><td class="n">${num(s.luminance)}</td><td class="n">${num(s.spread)}</td>
       <td class="n">${pct(s.clipped)}</td><td class="n">${num(s.saturation)}</td><td class="n">${num(s.paletteAgainstHouse != null ? s.paletteAgainstHouse : s.paletteDistance)}</td>
       <td class="n">${esc(Array.isArray(s.thirds) ? num(Math.max(...s.thirds)) : num(s.thirds))}</td><td class="n">${num(s.castAgainstHouse != null ? s.castAgainstHouse : s.cast)}</td></tr></table>
       <div class="note">Review: ${esc(r.model || "none")}${r.score != null ? " scored " + esc(r.score) + " / 5" : ""}${(r.issues || []).length ? " — " + esc(r.issues.join(", ")) : r.model ? " — no defect listed" : ""}</div>
+      ${parts}
       ${it.seed != null ? `<div class="meas">seed ${esc(it.seed)}</div>` : ""}
       <details><summary>prompt</summary><p>${esc(it.prompt)}</p></details>
     </div></section>`;
@@ -367,12 +546,13 @@ function build({ base, out }) {
     artworkRejected: src.art ? (src.art.rejected || []).length : 0,
   };
   const nav = `<nav class="top"><a href="#courts">Courts directions</a><a href="#laws">Laws layouts</a>
-    <a href="#artwork">Artwork candidates</a><a href="#how">How to read this</a></nav>`;
+    <a href="#artwork">Artwork candidates</a><a href="#refine">Refinement candidates</a><a href="#how">How to read this</a></nav>`;
 
   const body = [
     `<h2 id="courts">Courts directions — pending review</h2><div class="sec">${courtsSection(galleryAbs, base, src.courts)}</div>`,
     `<h2 id="laws">Laws layouts — the thinnest workspace</h2><div class="sec">${lawsSection(galleryAbs, base, src.laws)}</div>`,
     `<h2 id="artwork">Artwork candidates — generated, not approved</h2><div class="sec">${artSection(galleryAbs, base, src.art)}</div>`,
+    `<h2 id="refine">Refinement candidates — the three weakest paintings</h2><div class="sec">${refineSection(galleryAbs, base, src.refine)}</div>`,
     `<h2 id="how">How to read this</h2><div class="sec">
       <div class="sub">Three kinds of work, three kinds of evidence. A gate that rejects is a statement about a threshold,
       not about taste; a candidate the machine kept is not an approved painting. The page copies numbers from
@@ -415,13 +595,26 @@ function build({ base, out }) {
     out: path.relative(ROOT, galleryAbs).split(path.sep).join("/"),
     pages: ["index.html"],
     sources: {
+      refine: { file: REFINE, found: !!src.refine, candidates: src.refine ? (src.refine.candidates || []).length : 0 },
       courts: { file: COURTS, found: !!src.courts, directions: counts.courts },
       laws: { file: LAWS, found: !!src.laws, directions: counts.laws },
       artwork: { file: ART, found: !!src.art, candidates: counts.artwork, rejected: counts.artworkRejected },
     },
     counts,
     links: { checked, missing },
-    note: "Numbers are copied from the three records; the page measures nothing and decides nothing.",
+    ranking: src.art
+      ? (() => {
+          const r = rankArtwork(src.art);
+          return {
+            control: "mean of palette, cast, contrast, clipping, composition and sharpness, each 0.5 at the record floor",
+            variety: r.ranVariety ? `one per direction, near-identical under ${NEAR_IDENTICAL} demoted` : "not run: no pairwise block",
+            nearIdenticalFloor: NEAR_IDENTICAL,
+            top: r.top.map((x) => ({ id: x.item.id, theme: x.item.theme, rank: x.rank, score: x.score == null ? null : Number(x.score.toFixed(4)) })),
+            rest: r.rest.map((x) => ({ id: x.item.id, theme: x.item.theme, rank: x.rank, score: x.score == null ? null : Number(x.score.toFixed(4)), nearOf: x.nearOf || null })),
+          };
+        })()
+      : null,
+    note: "Numbers are copied from the three records; the page measures nothing and decides nothing. The artwork order is a control computed from those numbers, not an approval.",
   };
   fs.writeFileSync(path.join(galleryAbs, "gallery.json"), JSON.stringify(summary, null, 1) + "\n");
   return { galleryAbs, summary, missing };
@@ -438,6 +631,7 @@ function main() {
         sources: summary.sources,
         counts: summary.counts,
         links: summary.links,
+        ranking: summary.ranking,
       },
       null,
       1
@@ -446,10 +640,71 @@ function main() {
   if (missing.length) {
     console.error("broken links: " + missing.join("; "));
     process.exitCode = 1;
+    return;
   }
+  const serveFlag = flag("serve");
+  if (serveFlag != null) serve(galleryAbs, Number(serveFlag) || 8017);
 }
 
-module.exports = { build, resolveImage, rel, esc, num, pct, COURTS, LAWS, ART, ROOT };
+// ------------------------------------------------------------------------------------------------------------ server
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".svg": "image/svg+xml",
+  ".css": "text/css; charset=utf-8",
+};
+
+/**
+ * Serve the gallery folder on the loopback interface only. One command, one page, no upload and no network exposure:
+ * the owner reviews locally, and the images stay on this machine.
+ */
+function serve(dir, port = 8017) {
+  const root = path.resolve(dir);
+  const server = http.createServer((req, res) => {
+    const url = decodeURIComponent((req.url || "/").split("?")[0]);
+    const wanted = url === "/" ? "index.html" : url.replace(/^\/+/, "");
+    const file = path.resolve(root, wanted);
+    // A path that climbs out of the gallery folder is refused, not followed.
+    if (!file.startsWith(root + path.sep) && file !== root) {
+      res.writeHead(403).end("forbidden");
+      return;
+    }
+    fs.readFile(file, (err, body) => {
+      if (err) {
+        res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("not found");
+        return;
+      }
+      res.writeHead(200, { "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
+      res.end(body);
+    });
+  });
+  server.listen(port, "127.0.0.1", () => {
+    console.log(`ART REVIEW: http://127.0.0.1:${port}/  (${root})`);
+    console.log("Press Ctrl+C to stop.");
+  });
+  return server;
+}
+
+module.exports = {
+  build,
+  serve,
+  controlScore,
+  rankArtwork,
+  resolveImage,
+  rel,
+  esc,
+  num,
+  pct,
+  NEAR_IDENTICAL,
+  COURTS,
+  LAWS,
+  ART,
+  ROOT,
+};
 if (require.main === module) {
   try {
     main();

@@ -6,7 +6,7 @@ const assert = require("node:assert");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { spawnSync } = require("child_process");
+const { spawn, spawnSync } = require("child_process");
 
 const { build } = require("../tools/qa/art-director/artwork-lab-gallery.js");
 
@@ -188,4 +188,174 @@ test("a picture named by a record but missing on disk fails the build", () => {
   assert.match(run.stderr, /broken links: .*not-written\.png/);
 
   fs.rmSync(root, { recursive: true, force: true });
+});
+
+// ------------------------------------------------------------------------------------------------ ranking and variety
+function artRecordWith(root, { items, pairwise }) {
+  put(
+    root,
+    "QA/screenshots/artwork-lab/artwork-lab.json",
+    JSON.stringify({
+      schema: "republic.art.lab/1",
+      thresholds: { clipped: 0.05, spread: 0.25, castAgainstHouse: 0.09, paletteAgainstHouse: 0.4, thirdsMin: 0.2 },
+      items,
+      rejected: [],
+      ...(pairwise ? { pairwise: { pairs: pairwise.length, rows: pairwise } } : {}),
+    })
+  );
+}
+
+const candidate = (id, theme, file, scores, review) => ({
+  id,
+  theme,
+  kind: "scene",
+  file,
+  prompt: id + " prompt",
+  seed: 1,
+  attempt: 0,
+  kept: true,
+  decision: "keep",
+  scores,
+  review,
+});
+
+const goodScores = { paletteAgainstHouse: 0.05, castAgainstHouse: 0.01, spread: 0.5, clipped: 0, thirds: [0.5, 0.3, 0.2], sharpnessVsHouse: 1.7 };
+const weakScores = { paletteAgainstHouse: 0.36, castAgainstHouse: 0.08, spread: 0.26, clipped: 0.045, thirds: [0.21, 0.4, 0.39], sharpnessVsHouse: 0.1 };
+
+test("candidates are ordered by the control, not by the reviewer's score", () => {
+  const root = tmpRoot();
+  const files = [png(root, "QA/screenshots/artwork-lab/a.png"), png(root, "QA/screenshots/artwork-lab/b.png")];
+  artRecordWith(root, {
+    items: [
+      candidate("weak", "weak theme", files[1], weakScores, { model: "qwen3-vl:8b-instruct", score: 5, issues: [] }),
+      candidate("strong", "strong theme", files[0], goodScores, { model: "qwen3-vl:8b-instruct", score: 2, issues: ["anatomy"] }),
+    ],
+  });
+  const out = path.join(root, "gallery");
+  const { summary } = build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+
+  assert.equal(summary.ranking.top[0].id, "strong", "the frame with better numbers ranks first despite the lower review score");
+  assert.ok(summary.ranking.top[0].score > summary.ranking.top[1].score);
+  assert.match(html, /rank 1/);
+  assert.match(html, /control 0\.\d\d/);
+  assert.match(html, /a control<\/b>|control, not an approval|control<\/b>, not an approval/i);
+  assert.match(html, /Review: qwen3-vl:8b-instruct scored 5/, "the reviewer score stays visible beside the card");
+  assert.equal(summary.ranking.top.length, 2, "two directions, so both are offered");
+
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("a frame at the record's floor scores 0.5 on the parts that use that floor", () => {
+  const { controlScore } = require("../tools/qa/art-director/artwork-lab-gallery.js");
+  const atFloor = controlScore(
+    { scores: { paletteAgainstHouse: 0.4, castAgainstHouse: 0.09, spread: 0.25, clipped: 0.05, thirds: [0.2, 0.2, 0.2], sharpnessVsHouse: 1 } },
+    { clipped: 0.05, spread: 0.25, castAgainstHouse: 0.09, paletteAgainstHouse: 0.4, thirdsMin: 0.2 }
+  );
+  assert.deepEqual(Object.keys(atFloor.parts).sort(), ["cast", "clipping", "composition", "contrast", "palette", "sharpness"]);
+  for (const [k, v] of Object.entries(atFloor.parts)) assert.ok(Math.abs(v - 0.5) < 1e-9, `${k} sits at 0.5 on the floor`);
+  assert.ok(Math.abs(atFloor.score - 0.5) < 1e-9);
+});
+
+test("the variety pass keeps one candidate per direction and demotes a near-copy", () => {
+  const root = tmpRoot();
+  const files = [
+    png(root, "QA/screenshots/artwork-lab/a.png"),
+    png(root, "QA/screenshots/artwork-lab/b.png"),
+    png(root, "QA/screenshots/artwork-lab/c.png"),
+  ];
+  artRecordWith(root, {
+    items: [
+      candidate("court-1", "court", files[0], goodScores, { model: "qwen3-vl:8b-instruct", score: 4, issues: [] }),
+      candidate("court-2", "court", files[1], goodScores, { model: "qwen3-vl:8b-instruct", score: 4, issues: [] }),
+      candidate("press", "press", files[2], goodScores, { model: "qwen3-vl:8b-instruct", score: 4, issues: [] }),
+    ],
+    // press is a near-copy of court-1: a second choice that is really the same choice.
+    pairwise: [{ a: "court-1", b: "press", mae: 0.03 }, { a: "court-1", b: "court-2", mae: 0.4 }],
+  });
+  const out = path.join(root, "gallery");
+  const { summary } = build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+
+  assert.deepEqual(summary.ranking.top.map((x) => x.id), ["court-1"], "one candidate per direction is shown first");
+  assert.deepEqual(summary.ranking.rest.map((x) => x.id).sort(), ["court-2", "press"]);
+  assert.match(html, /Best of each direction/);
+  assert.match(html, /More candidates/);
+  assert.match(html, /at most one candidate per direction/);
+  assert.match(html, /near-copy of court-1/);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("without a pairwise block every candidate is ranked and the page says the variety pass did not run", () => {
+  const root = tmpRoot();
+  const files = [png(root, "QA/screenshots/artwork-lab/a.png"), png(root, "QA/screenshots/artwork-lab/b.png")];
+  artRecordWith(root, {
+    items: [
+      candidate("p1", "portrait one", files[0], goodScores, { model: "qwen3-vl:8b-instruct", score: 4, issues: [] }),
+      candidate("p2", "portrait two", files[1], weakScores, { model: "qwen3-vl:8b-instruct", score: 3, issues: [] }),
+    ],
+  });
+  const out = path.join(root, "gallery");
+  const { summary } = build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.equal(summary.ranking.top.length, 2);
+  assert.match(summary.ranking.variety, /not run/);
+  assert.match(html, /did not run/);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+// ------------------------------------------------------------------------------------------------------- launcher
+const net = require("net");
+
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const s = net.createServer();
+    s.on("error", reject);
+    s.listen(0, "127.0.0.1", () => {
+      const port = s.address().port;
+      s.close(() => resolve(port));
+    });
+  });
+}
+
+test("--serve builds the page, answers on loopback, and stops when killed", async () => {
+  const root = tmpRoot();
+  courtsRecord(root, [png(root, "QA/screenshots/courts-directions/shipped/a.png"), png(root, "QA/screenshots/courts-directions/caseboard/b.png"), png(root, "QA/screenshots/courts-directions/bench-ledger/c.png")]);
+  const out = path.join(root, "gallery");
+  const port = await freePort();
+  const child = spawn(process.execPath, [BUILDER, `--dir=${root}`, `--out=${out}`, `--serve=${port}`], {
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  let output = "";
+  child.stdout.on("data", (d) => (output += d.toString()));
+
+  try {
+    let response = null;
+    for (let i = 0; i < 60 && !response; i++) {
+      await new Promise((r) => setTimeout(r, 150));
+      try {
+        response = await fetch(`http://127.0.0.1:${port}/`);
+      } catch (e) {
+        response = null;
+      }
+    }
+    assert.ok(response, "the server answered within nine seconds");
+    assert.equal(response.status, 200);
+    const body = await response.text();
+    assert.match(body, /^<!doctype html>/i);
+    assert.match(body, /Owner review: Courts, Laws and new artwork/);
+    assert.match(output, new RegExp(`http://127\.0\.0\.1:${port}/`), "the URL is printed for the reviewer");
+    assert.ok(fs.existsSync(path.join(out, "index.html")), "the build ran before the server listened");
+  } finally {
+    child.kill();
+    const stopped = await new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(false), 5000);
+      child.on("exit", () => {
+        clearTimeout(timer);
+        resolve(true);
+      });
+    });
+    assert.ok(stopped, "the server process stopped when killed");
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
