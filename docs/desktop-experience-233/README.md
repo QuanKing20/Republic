@@ -127,4 +127,6 @@ commit. The base run and the experiment runs are in the table above.
   with the story screen open.
 - The remaining headline repetition is mostly distinct events with similar grammar; a full
   newsroom rewrite is out of scope here.
-- No owner visual review of the new History card.
+- Owner review of the new History card is still pending; the Freebuff lane read it graphically (screenshot above).
+
+**Graphical check.** A 12-quarter Chromium career (`OH`, Democrat, seed 8, from office) ran with 238 actions, 0 failures and 0 page errors. The History screen was read at full size: *Your word* renders as a card with the promise text, status, dates and the explanatory line; the row reads "vote for Minimum Wage Act  Kept Q3 2028 → Q1 2030". Screenshot: `qa/screenshots/intel/exp233/09-history.png`.
