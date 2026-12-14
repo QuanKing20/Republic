@@ -1204,3 +1204,9 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - **Immersion from existing systems.** History → *Your word* lists the last six promises with status (Kept/Broken/Open/Unresolved), dates and reason, tying each vote promise to the roll call that judged it. No new saved state.
 - **Gates on `76ea7f05`.** Full suite **1,554/1,554** pass, 0 fail; six-career contract **`accepted:true`** (CA 4/4/4, OH 1/1/1) at that revision; `audit-m16` 0 errors, 0 defects, 0 overflow; experience audit 8 careers / 336 quarters, 0 errors, generic resolutions 0, decisions without a why 0, asks without a stake 0, dead bills without a reason 0.
 - **Open.** Owner review of `ELX 1`; human play of the story screen's expiries; a newsroom pass for the remaining similar-grammar headlines ("@: @" is one line per law, not a repeat). No merge, release or spending.
+
+## Desktop integration from #242
+
+Use docs/development-toolkit-expansion.md for the roadmap and docs/dev-toolkit/README.md for the advisory index and deterministic replay. Only replay reviewed, trusted game source and named scenarios. A VM context is not a security boundary. Historical captures require a full clone and a commit ID. Capture provenance includes the ordered scripts and both catalogs. Historical report files from #245 describe their original inputs.
+
+The desktop-next-1214 lane schedules the unchanged 109 jobs from measured #242 durations. Only durations are reused across commits. All four workers and the assembly must agree on the case digest, seed and timing profile. The existing execution contract checks revision, attempt, runtime, scope and every job result. Retire or remeasure the timing profile if the full case inventory changes. Do not use toolkit rankings to skip acceptance.

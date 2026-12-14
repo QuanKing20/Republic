@@ -100,7 +100,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'integrated') ||
       (vars.REPUBLIC_SEQUENTIAL_QA == 'true' &&
       (github.event_name == 'push' || (github.event_name == 'pull_request' &&
-      (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure'))))
+      (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-next-1214' || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure'))))
     runs-on: ubuntu-latest
     # Exact candidate previously timed out at 92/109 jobs after 45 minutes.
     timeout-minutes: 75
@@ -129,18 +129,21 @@ jobs:
     if: >-
       vars.REPUBLIC_SEQUENTIAL_QA != 'true' &&
       (github.event_name == 'push' || (github.event_name == 'pull_request' &&
-      (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure')))
+      (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-next-1214' || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure')))
     uses: ./.github/workflows/distributed-simulation.yml
     with:
       node-version: '22.23.5'
       integrated-report: true
 
   integrated-simulation:
+    permissions:
+      actions: read
+      contents: read
     # Keep the existing check name and require success from the selected route.
     if: >-
       ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.mode == 'integrated') ||
       github.event_name == 'push' || (github.event_name == 'pull_request' &&
-      (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure'))) }}
+      (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-next-1214' || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure'))) }}
     needs: [integrated-parallel, integrated-sequential]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -158,6 +161,23 @@ jobs:
             test "$PARALLEL_RESULT/$SEQUENTIAL_RESULT" = success/skipped
           fi
 
+      - name: Record timing metadata for the two QA runs
+        if: always() && github.head_ref == 'work/desktop-next-1214'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for id in 49340807533 "$GITHUB_RUN_ID"; do
+            api="repos/$GITHUB_REPOSITORY/actions/runs/$id"
+            if gh api "$api" --jq '{id,head_sha,created_at,run_started_at,run_attempt}' > "$RUNNER_TEMP/run.json" &&
+               gh api "$api/jobs?per_page=100" --jq '[.jobs[] | {id,name,created_at,started_at,completed_at,conclusion}]' > "$RUNNER_TEMP/jobs.json"; then
+              jq -cn --slurpfile run "$RUNNER_TEMP/run.json" --slurpfile jobs "$RUNNER_TEMP/jobs.json" '{timingRun:$run[0],jobs:$jobs[0]}'
+            else
+              echo "::warning::Timing metadata unavailable for run $id"
+            fi
+          done
+
   distributed-benchmark:
     # An isolated timing run does not satisfy the integrated acceptance check.
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'distributed'
@@ -169,7 +189,7 @@ jobs:
       node-version: '22.23.5'
 
   integrated-browser:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure'))
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-next-1214' || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

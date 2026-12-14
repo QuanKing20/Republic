@@ -36,6 +36,11 @@ test("a PATH without archive utilities produces a repeatable real ZIP with UTF-8
     return fs.readFileSync(path.join(root,"dist/Republic.zip"));
   }
   const zip = build();
+  // Developer-only input must have zero effect on either archive membership or bytes.
+  for (const rel of ["tools/dev/replay.js","tools/ci/simulation-times-242.json","node_modules/dev-only/index.js","package.json","tests/toolkit.test.js"]) {
+    fs.mkdirSync(path.dirname(path.join(root,rel)),{recursive:true});
+    fs.writeFileSync(path.join(root,rel),'{"description":"development only"}');
+  }
   assert.deepEqual(zip, build());
   assert.equal(zip.readUInt32LE(), 0x04034b50);
   const entries = readZip(zip);
