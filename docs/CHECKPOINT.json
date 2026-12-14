@@ -75,6 +75,21 @@
       "remote": "47a82e1a943171df989b3b31839e6c7b1c16aea2",
       "note": "Constituency response to the law ledger implemented and measured: letters name the player's own law at its six-quarter verdict, a failing law offers a pledge that opens the amendment desk, 5 new tests fail 5/5 before the change, full suite 1572/1572, audit-m16 clean, desktop 128/128, secret scan 0, and 9 natural careers show 8 law letters of 31 with no repeats.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-14T07:01:04.839Z",
+      "branch": "freebuff/desktop-experience-233",
+      "head": "545ee3becb33d52fff91b30b6b0ee5536ba973ec",
+      "owner": "npc-laws",
+      "remote": "0a272991bbcc67ea76136c7014797811fe527ee3",
+      "note": "Laws the player did not carry are recorded and measured on the player's own ledger method: 104 such laws in 9 natural careers, 99 reviewed, a clear verdict moves the sponsor and their timeline, the player's recorded vote is judged by the result, a failure keeps the issue salient, 22 of 31 letters name a law against 8 before with 3 rotating non-causal phrasings, 8 new tests fail 8/8 on a53a468c3, full suite 1580/1580, audit-m16 clean, desktop acceptance exit 0, gov-integrity 0 rejects, secret scan 0, repository audit 0 high.",
+      "dirty": [
+        "M .visual/polish-doctor/evidence-noem.json",
+        " M .visual/polish-doctor/out/polish.json",
+        " M .visual/polish-doctor/out/polish.md",
+        " M .visual/polish-negative/polish.json",
+        " M .visual/polish-negative/polish.md"
+      ]
     }
   ]
 }
