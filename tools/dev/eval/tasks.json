@@ -1,0 +1,287 @@
+{
+ "note": "Independent evaluation set: task text is the commit subject written by that change's author, expected files are the src/ files the same commit changed. Not authored by the toolkit author.",
+ "harvestedAt": "2026-12-14T18:03:16.161Z",
+ "head": "f26cc94675864a94b85f7cdcb094dc1c8be4aa82",
+ "rule": "no merges; 1-3 src files; at most 14 files total; files still present at HEAD; subject 22-160 chars; duplicates removed",
+ "cases": [
+  {
+   "id": "h1",
+   "sha": "fcbb53a67446236fbb6638583306e3e9917aad8e",
+   "subject": "Constituents answer the record: letters name the player's law and offer a real amendment",
+   "author": "Freebuff",
+   "expected": [
+    "src/help.js",
+    "src/office.js"
+   ],
+   "changed": 8,
+   "body": "A resident now writes about the six-quarter verdict of the player's own law (working, failing or not yet tellable) and a failing law offers a pledge that opens the drafting desk with the amendment written. Wording is pure (hn), draws no random numbers and adds only an optional lawId. Research note, 5 regression tests, a natural-career audit tool and a browser check are included; measured 8 of 31 letters naming a law in 9 careers."
+  },
+  {
+   "id": "h2",
+   "sha": "c4b821938427070c50e58be70b8ceb3e9ca4f9f9",
+   "subject": "Show closed decisions on the Office desk and record the visible-evidence finding",
+   "author": "Freebuff",
+   "expected": [
+    "src/screens.js"
+   ],
+   "changed": 3,
+   "body": "An expired item left the desk and its outcome was never rendered again. The Recently panel now lists the latest closed decisions with the real result, so an unanswered story or request has a visible answer. Adds a regression test and the graphical check."
+  },
+  {
+   "id": "h3",
+   "sha": "1c311c5bb6ff95bd420b44bbcb99cb3dd1d24f37",
+   "subject": "Name the outcome when a story expires and vary repeated law headlines",
+   "author": "Freebuff",
+   "expected": [
+    "src/almanac.js",
+    "src/energy.js",
+    "src/story.js"
+   ],
+   "changed": 5,
+   "body": "A story deadline now states the file and the world's own default result instead of 'You let it pass', a file closed by events names its outcome, state law signings rotate four headline forms by lawbook id, and project milestones rotate three forms. Adds an owner launcher for the packaged build and three regression tests."
+  },
+  {
+   "id": "h4",
+   "sha": "79f09b53d5c683031853292b71932b9713394e15",
+   "subject": "Election-consequence experiment switch (ELX) with holdout evidence",
+   "author": "Claude",
+   "expected": [
+    "src/contest.js",
+    "src/office.js"
+   ],
+   "changed": 7,
+   "body": "Default build unchanged. Office-weighted, mean-neutral approval weight (moderate, strong) and audit options. Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01XVx4KVo6yhjkvW49uRtav6"
+  },
+  {
+   "id": "h5",
+   "sha": "3dc4c667fe7a9a088ca3be48037af05e84e5bcd5",
+   "subject": "Political strategy audit tool and credibility guard rail (promise record weighs on commitments and co-sponsor asks)",
+   "author": "Claude",
+   "expected": [
+    "src/alliance.js",
+    "src/office.js"
+   ],
+   "changed": 5,
+   "body": "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01XVx4KVo6yhjkvW49uRtav6 (cherry picked from commit f833a72d1b802210a2f192d16bc932108db37193)"
+  },
+  {
+   "id": "h6",
+   "sha": "5b6de4d3323b40d79492595e76e19aecbae1e984",
+   "subject": "Make the campaign screens tell the truth after a lost primary",
+   "author": "Freebuff",
+   "expected": [
+    "src/candidacy.js",
+    "src/career.js"
+   ],
+   "changed": 9,
+   "body": "A lost primary left the campaign object alive until November, so the Elections tab still said \"On the ballot\", offered a withdrawal, and let the office grid record a sit-out decision. Payroll kept charging staff the interface refused to release. Both are now honest: the race-over card names the nominee, offers no false action, and staff can be released while hiring stays closed. The career benchmark also read a general-election or three-way poll as the player's party share; it now records mine/ind/res so the audit can measure poll error instead of inventing 30 contradictions. The federal QA play prefixed drafts with \"Federal.\" and filed nothing; it files plain text now. Five held-back careers and eight screen tests guard the changes. 🤖 Generated with Codebuff"
+  },
+  {
+   "id": "h7",
+   "sha": "ad4809af611b1f3d30e84171e1d29322c837b0f5",
+   "subject": "Diagnostic: #201 plus justice baselines only",
+   "author": "Claude",
+   "expected": [
+    "src/justice.js"
+   ],
+   "changed": 1,
+   "body": "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01XVx4KVo6yhjkvW49uRtav6"
+  },
+  {
+   "id": "h8",
+   "sha": "284ddfff2af35bb57d69c0b3e061187fc7664302",
+   "subject": "Guard both career imports, preserve drafts and narrow offline build outputs",
+   "author": "QuanKing20",
+   "expected": [
+    "src/menu.js",
+    "src/sim.js"
+   ],
+   "changed": 6,
+   "body": ""
+  },
+  {
+   "id": "h9",
+   "sha": "df36477be0d03e956f6dda7a55325c5cbac37021",
+   "subject": "Close G1–3 and L1–4 with six citizen careers, deal and law gates, and recoverable layouts",
+   "author": "QuanKing20",
+   "expected": [
+    "src/legview.js"
+   ],
+   "changed": 7,
+   "body": ""
+  },
+  {
+   "id": "h10",
+   "sha": "1c54322ac27be62b3261152ac5b01064e40fa86f",
+   "subject": "Respect explicit seat votes, improve signature contrast and desktop reflow, exercise meetings",
+   "author": "QuanKing20",
+   "expected": [
+    "src/legview.js"
+   ],
+   "changed": 4,
+   "body": ""
+  },
+  {
+   "id": "h11",
+   "sha": "f0e7f3d1a4a1173730ad00dc1485f6f39c5928ef",
+   "subject": "Give a confirmed nominee one record again after a load",
+   "author": "Freebuff",
+   "expected": [
+    "src/sim.js"
+   ],
+   "changed": 2,
+   "body": "JSON wrote a confirmed nominee once in the pool and again in the nomination that named them, so a loaded game kept a frozen copy while later bookkeeping went to the pool record: G.ex.nom…out/now/car/mem split after one reload and the save described one person twice. loadText now points every nominee record at the pool record. A candidate who was never confirmed is left alone. Tests in tests/nominee-save.test.js (before: 2 fail)."
+  },
+  {
+   "id": "h12",
+   "sha": "9639505b04a826f23a2a6118e51a0273e86bef0b",
+   "subject": "Keep a saved game's district exactly as it was stored",
+   "author": "Freebuff",
+   "expected": [
+    "src/campaign.js",
+    "src/congress.js",
+    "src/sim.js"
+   ],
+   "changed": 12,
+   "body": "Loading a save re-derived a district record that carried no office level (an office changed outside syncSeat, an older save, a tool fixture), which rewrote me.dl/me.ar/me.dst and set the district's statewide flag. driftDist() draws one random number per non-statewide seat, so the reloaded career drew a different number each election and"
+  },
+  {
+   "id": "h13",
+   "sha": "7f9e9e066d33efccc05ee426657621cc2a57ddb1",
+   "subject": "Register the preview modules with the test harness",
+   "author": "Freebuff",
+   "expected": [
+    "src/exdesk.js",
+    "src/exview.js"
+   ],
+   "changed": 5,
+   "body": "The repository's static check requires every script index.html loads to be loaded by tests/harness.js ORDER, so the two new modules are listed there and return early when there is no window. Evidence"
+  },
+  {
+   "id": "h14",
+   "sha": "caacff49e6c3c1da8796933af6f04e7e28f9ca04",
+   "subject": "Keep People trust information on the dossier button",
+   "author": "Codex",
+   "expected": [
+    "src/screens.js"
+   ],
+   "changed": 2,
+   "body": ""
+  },
+  {
+   "id": "h15",
+   "sha": "26b00355e0554d3c9f0adb7af3dccfe536b86bc3",
+   "subject": "Saves: keep the player and the higher-office seat sharing every career object after loading",
+   "author": "Claude",
+   "expected": [
+    "src/sim.js"
+   ],
+   "changed": 4,
+   "body": "seatPlayer() builds the seat with {...me}, so the chronicle, accomplishments and other player-owned objects are one object in the player and the seat. JSON splits them, and relinkSeatCareer() restored only six fields, so after a load"
+  },
+  {
+   "id": "h16",
+   "sha": "8712d1dbfe7292c8e01d8366241d97a26a10303c",
+   "subject": "Combine securely reconciled visual sprint with career progression; omit tracked node_modules",
+   "author": "QuanKing20",
+   "expected": [
+    "src/candidacy.js",
+    "src/menu.js",
+    "src/screens.js"
+   ],
+   "changed": 14,
+   "body": "Preserve campaign live-status display and career outlook, retain both development logs. No scanner, workflow, artwork or save implementation changes. Full combined acceptance pending."
+  },
+  {
+   "id": "h17",
+   "sha": "dba39ed2117e25489f271e0538acac900ff67b88",
+   "subject": "Apply career progression patches 5–7/7; staged patch import",
+   "author": "QuanKing20",
+   "expected": [
+    "src/contest.js"
+   ],
+   "changed": 4,
+   "body": ""
+  },
+  {
+   "id": "h18",
+   "sha": "315721680fc9b38336278ebdf55ecab59a2616f4",
+   "subject": "Apply career progression patches 2–4/7 (intermediate, not release)",
+   "author": "QuanKing20",
+   "expected": [
+    "src/candidacy.js",
+    "src/contest.js",
+    "src/help.js"
+   ],
+   "changed": 4,
+   "body": ""
+  },
+  {
+   "id": "h19",
+   "sha": "2e2658bfc2d530102d60e27b961f30ac161c041a",
+   "subject": "Apply career progression patch 1/7 to accepted staging (intermediate, not release)",
+   "author": "QuanKing20",
+   "expected": [
+    "src/career.js",
+    "src/contest.js"
+   ],
+   "changed": 7,
+   "body": ""
+  },
+  {
+   "id": "h20",
+   "sha": "966030850394ea6dd32ec29e780a7428c130b0c8",
+   "subject": "Fix missed filing opportunities in career QA and clarify ballot access",
+   "author": "Freebuff",
+   "expected": [
+    "src/candidacy.js"
+   ],
+   "changed": 6,
+   "body": ""
+  },
+  {
+   "id": "h21",
+   "sha": "a811cbeb4507477eb4c117fc4fdde83275156b0e",
+   "subject": "Give the bar's shortened event line an accessible label and the tabs a non-colour cue",
+   "author": "Freebuff",
+   "expected": [
+    "src/ui.js"
+   ],
+   "changed": 4,
+   "body": "Desktop alpha acceptance at 1920x1080 and 2560x1440 (90 checks, real controls) found the compact next-event line ellipsized at 720 px with its full wording only in data-t, and the tab sets distinguished by text colour"
+  },
+  {
+   "id": "h22",
+   "sha": "cb01a94f7102589b12b7bd6d3382aab74c894db4",
+   "subject": "Fix the visual defects the objective audit measured on a3e304c",
+   "author": "Freebuff",
+   "expected": [
+    "src/ui.js"
+   ],
+   "changed": 5,
+   "body": "Dossier figures collided with their own meters, the guide glyph and the rail count badge painted outside their plates, the Elections banner caption read 3.2:1 over the painting at 200% zoom, and the compact dossier name was clipped"
+  },
+  {
+   "id": "h23",
+   "sha": "8514a14d3ef293c82f7a242d908e7d8522f80c3e",
+   "subject": "Keep People portraits visible alongside coalition details",
+   "author": "Codex",
+   "expected": [
+    "src/screens.js"
+   ],
+   "changed": 3,
+   "body": ""
+  },
+  {
+   "id": "h24",
+   "sha": "38d308ee875a408dbda12e014ca11d75dc41f9d4",
+   "subject": "Limit compact Office header to returning officials",
+   "author": "Codex",
+   "expected": [
+    "src/screens.js"
+   ],
+   "changed": 2,
+   "body": ""
+  }
+ ]
+}

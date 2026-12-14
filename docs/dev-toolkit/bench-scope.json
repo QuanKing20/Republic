@@ -1,0 +1,156 @@
+{
+ "generatedAt": "2026-12-14T18:14:36.452Z",
+ "node": "v26.14.0",
+ "platform": "win32",
+ "revision": "f26cc94675864a94b85f7cdcb094dc1c8be4aa82",
+ "corpus": {
+  "files": 61,
+  "definitions": 4137,
+  "blocks": 61
+ },
+ "attribution": {
+  "sampledSymbols": 12,
+  "callsPlain": 1223,
+  "callsScoped": 1064,
+  "droppedCalls": 159,
+  "localCallSitesInRepository": 1289,
+  "crossFileRefsPlain": 49023,
+  "crossFileRefsScoped": 38936,
+  "symbolsLosingEveryCaller": [],
+  "rows": [
+   {
+    "name": "who",
+    "declaredIn": "src/congress.js",
+    "callsPlain": 227,
+    "callsScoped": 227,
+    "dropped": 0,
+    "filesPlain": 27,
+    "filesScoped": 27,
+    "filesNoLongerListed": []
+   },
+   {
+    "name": "add",
+    "declaredIn": "src/almanac.js",
+    "callsPlain": 178,
+    "callsScoped": 25,
+    "dropped": 153,
+    "filesPlain": 11,
+    "filesScoped": 1,
+    "filesNoLongerListed": [
+     "src/congress.js",
+     "src/alliance.js",
+     "src/pface.js",
+     "src/beliefs.js",
+     "src/campaign.js",
+     "src/career.js",
+     "src/courts.js",
+     "src/screens.js",
+     "src/hq.js",
+     "src/almanac.js"
+    ]
+   },
+   {
+    "name": "esc",
+    "declaredIn": "src/util.js",
+    "callsPlain": 400,
+    "callsScoped": 400,
+    "dropped": 0,
+    "filesPlain": 13,
+    "filesScoped": 13,
+    "filesNoLongerListed": []
+   },
+   {
+    "name": "sn",
+    "declaredIn": "src/ui.js",
+    "callsPlain": 180,
+    "callsScoped": 180,
+    "dropped": 0,
+    "filesPlain": 27,
+    "filesScoped": 27,
+    "filesNoLongerListed": []
+   },
+   {
+    "name": "remember",
+    "declaredIn": "src/office.js",
+    "callsPlain": 187,
+    "callsScoped": 187,
+    "dropped": 0,
+    "filesPlain": 15,
+    "filesScoped": 15,
+    "filesNoLongerListed": []
+   },
+   {
+    "name": "lgConf",
+    "declaredIn": "src/office.js",
+    "callsPlain": 5,
+    "callsScoped": 5,
+    "dropped": 0,
+    "filesPlain": 2,
+    "filesScoped": 2,
+    "filesNoLongerListed": []
+   },
+   {
+    "name": "saveText",
+    "declaredIn": "src/sim.js",
+    "callsPlain": 5,
+    "callsScoped": 5,
+    "dropped": 0,
+    "filesPlain": 2,
+    "filesScoped": 2,
+    "filesNoLongerListed": []
+   },
+   {
+    "name": "tick",
+    "declaredIn": "src/sim.js",
+    "callsPlain": 2,
+    "callsScoped": 2,
+    "dropped": 0,
+    "filesPlain": 1,
+    "filesScoped": 1,
+    "filesNoLongerListed": []
+   },
+   {
+    "name": "distSync",
+    "declaredIn": "src/congress.js",
+    "callsPlain": 1,
+    "callsScoped": 1,
+    "dropped": 0,
+    "filesPlain": 1,
+    "filesScoped": 1,
+    "filesNoLongerListed": []
+   },
+   {
+    "name": "seatIn",
+    "declaredIn": "src/campaign.js",
+    "callsPlain": 4,
+    "callsScoped": 4,
+    "dropped": 0,
+    "filesPlain": 3,
+    "filesScoped": 3,
+    "filesNoLongerListed": []
+   },
+   {
+    "name": "mk",
+    "declaredIn": "src/almanac.js",
+    "callsPlain": 34,
+    "callsScoped": 28,
+    "dropped": 6,
+    "filesPlain": 9,
+    "filesScoped": 7,
+    "filesNoLongerListed": [
+     "src/energy.js",
+     "src/almanac.js"
+    ]
+   }
+  ]
+ },
+ "timings": {
+  "plainMapMs": 597.2,
+  "scopedMapMs": 888.8,
+  "overheadPct": 48.8
+ },
+ "heap": {
+  "scopedAddsMB": 41.3
+ },
+ "rankingUnchanged": true
+}
