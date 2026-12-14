@@ -447,9 +447,14 @@ function trNoise(){const T=G.tr||[];if(T.length<6)return null;const sd=f=>{const
 // what else was going on: how much of the law was in force, which other laws took effect in the same window, whether a national swing hit
 // Exact enacted record; legacy saves may match only an unambiguous title and enactment quarter.
 function policyLaw(s,h){if(s.state&&s.state!==G.home)return null;const ls=h.laws||[];if(s.lawRef!=null)return ls.find(l=>l.id===s.lawRef)||null;const matches=ls.filter(l=>l.q===s.q&&String(l.title).replace(/^\[Federal\]\s*/,"")===s.t);return matches.length===1?matches[0]:null}
-function lgContext(s,k){const h=h0(),L=policyLaw(s,h),c={matched:!!L,impl:null,court:0,ov:[],shock:null};
+function lgContext(s,k){const h=h0(),L=policyLaw(s,h),c={matched:!!L,impl:null,court:0,ov:[],ovn:0,own:0,bundle:0,shock:null};
  if(L){const it=L.items.filter(x=>x.p&&x.p.t!="repeal");if(it.length){c.impl=+(it.filter(x=>(x.start==null?L.q:x.start)<=s.q+k&&x.st!="void"&&x.st!="enj").length/it.length).toFixed(2);c.court=it.filter(x=>x.st=="enj"||x.st=="void").length}}
- c.ov=(h.laws||[]).filter(l=>l!==L&&l.st!="repealed"&&l.q>=s.q-1&&l.q<=s.q+k).map(l=>l.title.replace(/^\[Federal\]\s*/,(l.fed?"Federal: ":""))).slice(0,4);
+ // Competing laws: another law of this state that took effect in the same window. A federal statute binds the comparison
+ // states too, so it moves both sides of the comparison and cannot explain this state's difference from them; counting it
+ // would penalise every law for a national policy. `ovn` is the whole window (`ov` names the first four for the record).
+ const comp=(h.laws||[]).filter(l=>l!==L&&l.st!="repealed"&&l.q>=s.q-1&&l.q<=s.q+k&&!l.fed&&!/^\[Federal\]/.test(l.title||""));
+ c.ovn=comp.length;c.ov=comp.map(l=>l.title).slice(0,4);
+ c.own=L?(L.items||[]).filter(x=>x.p).length:0;c.bundle=comp.reduce((a,l)=>a+((l.items||[]).length),0);
  const sw=G.n.u-s.nu;if(Math.abs(sw)>=1.2)c.shock=+sw.toFixed(1);return c}
 // Placebo bands. Every measure is the home state's change since enactment against the pack (unemployment: the national trend; others: the average of the other states). To know how big a
 // change is by chance alone, the same figure is computed for each of the other states, which passed no such law: twice the spread of those placebo changes is the band. A change inside
@@ -464,7 +469,8 @@ function lawLedger(s,k){const h=h0(),nat=G.n,o=othersAvg(),sl=s.pt,nz=trNoise(),
  // measures: unemployment against the national trend; poverty and housing costs against the other states; each net of the state's own pre-enactment drift
  const raw={u:R?R.u.v:(h.u-s.u)-(nat.u-s.nu),p:R?R.p.v:s.o0?(h.pov-s.pov)-(o.p-s.o0.p):h.pov-s.pov,h:R?R.h.v:s.o0?(h.h-s.h)-(o.h-s.o0.h):h.h-s.h},adj=m=>raw[m]-(sl?sl[m]*k:0),e={q:k,du:r2(adj("u")),dp:r2(adj("p")),dh:r2(adj("h")),raw:{u:r2(raw.u),p:r2(raw.p),h:r2(raw.h)}};
  if(R)e.bd={u:r2(R.u.b),p:r2(R.p.b),h:r2(R.h.b),r:r2(R.r.b),c:[0,1,2,3,4].map(c=>r2(R["c"+c].b))};else if(nz)e.bd={u:r2(1.5*nz.u*Math.sqrt(k)),p:r2(1.5*nz.p*Math.sqrt(k)),h:r2(1.5*nz.h*Math.sqrt(k))};
- const cx=lgContext(s,k);e.cx=cx;let sc=3;const why=[];if(cx.impl!=null&&cx.impl<1){sc--;why.push(`only ${Math.round(cx.impl*100)}% of its provisions were in force by then`)}if(cx.court){sc--;why.push("a court has blocked part of it")}if(cx.ov.length){sc-=cx.ov.length>=3?2:1;why.push(`${cx.ov.length} other law${cx.ov.length>1?"s":""} took effect in the same period (${cx.ov.slice(0,3).join(", ")})`)}if(cx.shock){sc--;why.push(`a national swing of ${Math.abs(cx.shock)} points in unemployment hit during this period`)}if(!pre){sc--;why.push("there is no record of the state’s trend before the law")}if(!R&&!nz){sc--;why.push("too little history to tell normal swings from effects")}if(k<6){sc--;why.push("it is early")}
+ const cx=lgContext(s,k);e.cx=cx;let sc=3;const why=[];if(cx.impl!=null&&cx.impl<1){sc--;why.push(`only ${Math.round(cx.impl*100)}% of its provisions were in force by then`)}if(cx.court){sc--;why.push("a court has blocked part of it")}
+ const ovn=cx.ovn!=null?cx.ovn:(cx.ov||[]).length;if(ovn){sc-=ovn>=3?2:1;const nm=cx.ov&&cx.ov.length?cx.ov.slice(0,3).join(", ")+(ovn>cx.ov.length?", …":""):"";why.push(`${ovn} other law${ovn>1?"s":""} took effect in the same period${nm?` (${nm})`:""}`);const sh=cx.own+cx.bundle;if(sh>0&&cx.own/sh<.34)why.push(`this law is about ${Math.round(100*cx.own/sh)}% of the measures that took effect in that period`)}if(cx.shock){sc--;why.push(`a national swing of ${Math.abs(cx.shock)} points in unemployment hit during this period`)}if(!pre){sc--;why.push("there is no record of the state’s trend before the law")}if(!R&&!nz){sc--;why.push("too little history to tell normal swings from effects")}if(k<6){sc--;why.push("it is early")}
  if(!R){sc=Math.min(sc,1);why.push("no baseline estimate was recorded for this law, so ordinary swings between states cannot be told from its effects")}
  if(cx.matched===false){sc=0;why.push("no enacted law could be matched to this entry")}
  if(s.scope==="F"||policyLaw(s,h)?.fed){sc=Math.min(sc,1);why.push("a nationwide law affects the comparison states too; these comparisons cannot isolate its national effect")}
@@ -474,7 +480,7 @@ function lawLedger(s,k){const h=h0(),nat=G.n,o=othersAvg(),sl=s.pt,nz=trNoise(),
  if(s.ie)e.se=sideFx(s);(s.lg=s.lg||{})[k]=e;if(k>=6)lgRemember(s,k);return e}
 // the colleagues who voted for the law remember how it turned out (through remember(), so the vote model sees it): a law that worked is credit, one that backfired is blame; a verdict that changes at twelve quarters is felt again at half strength
 // how far a measured outcome may be pinned on this law (0-1): the evidence score of the latest ledger entry (overlapping laws, implementation, court action, national shocks, missing trend history), shared among laws that took effect in the same window
-function lgConf(s){const L=s&&s.lg;if(!L)return{n:0,w:0};const k=[12,6,2].find(x=>L[x]);if(!k)return{n:0,w:0};const e=L[k],n=e.ev?e.ev.n:0,ov=e.cx&&e.cx.ov?e.cx.ov.length:0;return{n,w:+([0,.25,.6,1][Math.min(3,n)]/(1+ov*.5)).toFixed(2)}}
+function lgConf(s){const L=s&&s.lg;if(!L)return{n:0,w:0};const k=[12,6,2].find(x=>L[x]);if(!k)return{n:0,w:0};const e=L[k],n=e.ev?e.ev.n:0,ov=e.cx?(e.cx.ovn!=null?e.cx.ovn:(e.cx.ov?e.cx.ov.length:0)):0;return{n,w:+([0,.25,.6,1][Math.min(3,n)]/(1+ov*.5)).toFixed(2)}}
 // colleagues who voted for the law remember how it turned out, in proportion to how far the ledger can pin the outcome on the law; with thin evidence the verdict is "inconclusive" and nothing is remembered
 function lgRemember(s,k){const st=lgStory(s);if(!st||st.early||st.thin||!s.vy||!s.vy.length)return;const c=st.v.k=='good'?1:st.v.k=='bad'?-1:0;if(!c||s.vc===c)return;const f=lgConf(s);if(f.n<2)return;const w=(s.vc?c*.75:c*1.5)*Math.max(.4,f.w);s.vc=c;const t=c>0?`voted for ${s.t}, and it worked`:`voted for ${s.t}, and it backfired`;for(const id of s.vy){const m=who(id);if(m&&!m.P)remember(m,c>0?'help':'slight',w,t,s.id||0)}}
 function sideFx(s0){if(!s0.ie)return[];const n=indNow(),out=[];IND.forEach((r,i)=>{if(r[0]=="gov"||s0.ie.h[i]<.02)return;const pc=100*(((n.h[i]-s0.ie.h[i])-(n.o[i]-s0.ie.o[i]))/s0.ie.h[i]);if(Math.abs(pc)>=4)out.push([r[1],+pc.toFixed(1)])});
@@ -497,15 +503,24 @@ function npcLawReview(){
  for(const r of G.nlaws||[]){if(!r||(r.state&&r.state!==G.home))continue;
   for(const k of[2,12])if(!(r.lg&&r.lg[k])&&G.n.q>=r.q+k)lawLedger(r,k);
   if(r.done||G.n.q<r.q+6)continue;r.done=1;const e=lawLedger(r,6),st=lgStory(r);if(!st||st.early)continue;
-  const kk=st.v.k;
-  if(!["good","bad","hint"].includes(kk))continue;
-  const ev=(r.lg[6].ev||{}).n||0;if(ev<2)continue;
-  // a clear verdict, or one signal the other way with nothing contradicting it: the second moves the sponsor at less than half
+  const kk=st.v.k,sp=r.sp&&r.sp.id!=null?who(r.sp.id):null,nm=sp?`${sp.nm} (${sp.p})`:"a member who has since left",
+   ev=(e.ev||{}).n||0,
+   v=kk=="good"?1:kk=="bad"?-1:(st.g.length&&!st.b.length?1:st.b.length&&!st.g.length?-1:0),clear=kk!="hint";
+  // Every reviewed law leaves a record, and a law the evidence cannot support leaves an inconclusive one. The reason is
+  // the number of state measures the record cannot separate it from, or nothing moving beyond the normal swing, or the
+  // measures going both ways. The direction of a first sign is named only when a baseline exists. No standing moves,
+  // the issue is not blamed, and the player's recorded vote is not judged: "no verdict" is a fact about the record.
+  if(ev<2||!v){const cx=e.cx||{},ovn=cx.ovn!=null?cx.ovn:(cx.ov||[]).length,
+   broad=ovn?`${ovn} other state law${ovn>1?"s":""} took effect in the same period, so the record cannot separate this law from ${ovn>1?"them":"it"}`:"too little history to tell normal swings from effects",
+   dir=ev>=1&&v?Math.sign(v):0,
+   why=dir?`the first sign is ${dir>0?"favorable":"unfavorable"}, but ${broad}`:kk=="mixed"?"the measures went in both directions":kk=="flat"?"no measure moved beyond the normal swing of the other states":broad;
+   if(sp&&!sp.P)remember(sp,"note",0,`the record could not show what their ${r.t} did`,r.id||0);
+   if(typeof alog=="function")alog("state",`${sn(G.home)}: six quarters on, the record cannot yet say what the ${r.t} did: ${why}. Its sponsor is ${nm}.`,{w:1,st:G.home,ids:sp&&!sp.P?[sp.id]:[]});
+   news(`${r.t} six quarters on`,kk=="flat"?`No measure moved beyond the normal swing of the other states. Its sponsor was ${nm}.`:`Conditions were measured against the other states, but ${why}. Nothing here shows the law failed; it shows that the record cannot yet say. Its sponsor is ${nm}.`);
+   digest(`The ${r.t}: six quarters on, ${why}. No verdict.`);continue}
+  // a clear verdict, or one signal with nothing contradicting it: the second moves the sponsor at less than half
   // weight and is described as an early sign, never as a result
-  const v=kk=="good"?1:kk=="bad"?-1:(st.g.length&&!st.b.length?1:st.b.length&&!st.g.length?-1:0),clear=kk!="hint";
-  if(!v)continue;
-  const cf=Math.max(.3,lgConf(r).w),sp=r.sp&&r.sp.id!=null?who(r.sp.id):null,
-   fig=`unemployment ${sg(e.du)} points against the national trend, poverty ${sg(e.dp)}, housing costs ${sg(e.dh)}`;
+  const cf=Math.max(.3,lgConf(r).w),fig=`unemployment ${sg(e.du)} points against the national trend, poverty ${sg(e.dp)}, housing costs ${sg(e.dh)}`;
   // the member who carried the law answers for it, in their standing and in the record
   if(sp&&!sp.P){sp.ap=cl((sp.ap||50)+v*(clear?2.5:1.1)*cf,15,85);
    if(typeof chron=="function")chron(sp,clear?`The ${r.t} ${v>0?"worked":"backfired"}`:`The ${r.t} ${v>0?"shows early signs of working":"shows early signs of trouble"}`);

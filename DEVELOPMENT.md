@@ -1,3 +1,68 @@
+## Dec 14 WHAT A LAW CAN BE CREDITED WITH, AND WHAT THE RECORD SAYS WHEN IT CANNOT (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** The previous cycle gave every state law the player did not carry a measured six-quarter record. In
+nine natural careers 76 of 99 reviewed laws then said nothing at all: no verdict, no consequence, no press, no line
+in the sponsor's dossier. The player could read "Inconclusive" and learn nothing about why, and the member who
+carried the law answered for nothing.
+
+**The investigation.** `tools/qa/lab/npc-law-why.js` replays nine careers and records, for each reviewed law, the
+verdict, the evidence score and every reason the ledger gave. In 96 of 99 windows **four to nine other state laws
+took effect in the same period**, and the evidence grade loses two of its three points at three or more
+("4 other laws took effect in the same period"). A legislature that enacts about one law a quarter therefore made the
+deduction a constant: it distinguished nothing, and the review returned before it could say anything. A second
+error counted **federal** statutes as competing state laws, though a federal statute binds the comparison states too
+and cancels in the comparison. `tools/qa/lab/npc-law-score.js` measured that error: it accounted for 22 laws graded
+thin that were not crowded by their own state's laws.
+
+**The change** (`src/office.js` `lgContext`/`lawLedger`/`lgConf`/`npcLawReview`, `src/help.js`; no save change, no
+new randomness):
+
+- **Federal statutes are not competing state laws.** They move both sides of the difference-in-differences, so they
+  cannot explain this state's difference from the others; counting them charged every state law for a national
+  policy. Only state laws enacted in the window are counted.
+- **The whole window is counted.** `cx.ovn` is the full count (the record names four); `lgConf` shares credit over
+  the whole window rather than the four it can name. The ledger also reports the law's share of the window's
+  provisions ("this law is about 11% of the measures that took effect in that period"), because that share, not the
+  count alone, is what makes one law unattributable.
+- **The evidence grade is not relaxed.** Three or more competing state laws still mean thin evidence: the measured
+  change belongs to the bundle and the model cannot split it. Nothing here turns a crowded window into proof.
+- **A review that cannot support a consequence is written down.** `npcLawReview` now records it instead of
+  returning, whether the verdict is thin (64), one unsettled signal (12), flat (9) or mixed (1): the world history
+  names the law, its sponsor and the measures it cannot be separated from; the press carries one line that says
+  plainly that nothing shows the law failed; the sponsor's dossier keeps a note; the diary records it. No standing
+  change, no blame on the issue, and **no judgement of the player's recorded vote**: "no verdict" is a fact about
+  the record, not a claim about the law.
+- **The note is information, not a favour:** it carries weight 0, so it cannot move a relationship.
+
+**Measured** (nine natural careers: legislator, cautious, statesman x seeds 3, 8, 12 x 40 quarters; identical
+seeds, base `e496023aa` against the candidate; `qa-report/npc-6q-base.txt`, `npc-6q-candidate.txt`). The verdict is
+read from the **six-quarter** entry the review actually read; the older audit read the twelve-quarter entry, which
+is a different reading, and that is corrected here.
+
+| | base `e496023aa` | candidate |
+|---|---|---|
+| reviewed laws | 99 | 99 |
+| working / backfiring / mixed | 1 / 1 / 0 | 6 / 7 / 1 |
+| one signal / no visible effect / inconclusive | 12 / 9 / 76 | 12 / 9 / 64 |
+| reviews without a consequence that leave a durable record | 0 | 86 (84 history entries, 82 sponsor notes) |
+| sponsors moved / judgements of the player's vote | 2 / 0 | 15 / 6 |
+| follow-up stories / history entries | 1 / 66 | 6 / 82 |
+| letters naming a law | 21 of 31 | 25 of 33 |
+
+The two runs diverge after the first inconclusive record (104 against 105 laws, 31 against 33 letters) because a
+record changes what colleagues and voters do; every figure above is counted inside its own run.
+
+**Tests.** `tests/office-law-evidence.test.js` (6): a federal law is not counted as a competing state law; the
+whole window is counted and named; an inconclusive review writes the record with no standing change, no blame and no
+judgement of the vote; a flat review says "no measure moved" without blame; a first signal with no usable evidence is
+named as a first signal and moves nothing; the path draws no random numbers. Five of the six fail on `e496023aa` (the
+sixth is the seed guard, which must pass everywhere). `tests/lawreact.test.js`
+still passes its placebo: an inert law is rarely decisive.
+
+**What is still not possible.** A measured bundle cannot be split between the laws that made it up, and the audit
+shows why the honest answer is often "no verdict": the median reviewed law holds 11% of its window's provisions. The
+next improvement is a design change, not a threshold: a comparison that varies one law against the others across
+quarters, or a per-provision measure where the model can identify it.
 ## Dec 14 LAWS THE PLAYER DID NOT CARRY (`freebuff/desktop-experience-233`, PR #237)
 
 **The defect.** The game measured the player's own laws at 2, 6 and 12 quarters, and made interest groups, voters,
