@@ -69,7 +69,7 @@ def kernels():
     )
 
 
-def run(mode, out, checkpoint):
+def run(mode, out, checkpoint, progress=None):
     if mode == "versions":
         return inventory()
     if mode == "kernels":
@@ -98,18 +98,33 @@ def run(mode, out, checkpoint):
             if (out / f"{name}-4.png").exists()
         }
     if mode in ("primary", "candidate", "tiled"):
-        from qualify_art import render
+        from qualify_art import Progress, render
 
-        return render(checkpoint, mode, out)
+        return render(checkpoint, mode, out, Progress(progress))
+    if mode == "probe":
+        # Diagnostic only: one small image, so the phase timings of a policy are cheap to compare.
+        from qualify_art import PROBE, Progress, render
+
+        return render(checkpoint, "probe", out, Progress(progress), profile=PROBE)
     raise ValueError()
 
 
 if __name__ == "__main__":
     try:
         result = json.dumps(
-            run(sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])), allow_nan=False
+            run(
+                sys.argv[1],
+                Path(sys.argv[2]),
+                Path(sys.argv[3]),
+                sys.argv[4] if len(sys.argv) > 4 else None,
+            ),
+            allow_nan=False,
         )
     except Exception as ex:
+        # The code goes to the report; the traceback goes to the stage log, which stays on this machine.
+        import traceback
+
+        traceback.print_exc()
         code = "oom" if "out of memory" in str(ex).lower() else "failed"
         if isinstance(ex, ImportError):
             code = "dependency"

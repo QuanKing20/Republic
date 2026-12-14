@@ -188,6 +188,71 @@ class Controls(unittest.TestCase):
                 q.worker(None, "dino", Path(tmp)), {"error": "missing-python"}
             )
 
+    def test_stage_selection(self):
+        self.assertTrue(q.selected("art-tiled", set()))
+        self.assertTrue(q.selected("art-tiled", {"art"}))
+        self.assertTrue(q.selected("art-tiled", {"art-tiled"}))
+        self.assertFalse(q.selected("art-tiled", {"vision"}))
+        self.assertFalse(q.selected("vision:qwen3-vl:4b-instruct", {"art"}))
+        self.assertTrue(q.selected("vision:qwen3-vl:4b-instruct", {"vision"}))
+
+    def test_stale_stage_holds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            d = fixture()
+            d["stages"] = {
+                "art-primary": {"state": "done", "sources": {"qualify_art.py": "0" * 64}}
+            }
+            q.save(d, out)
+            self.assertEqual(d["staleStages"], ["art-primary"])
+            self.assertEqual(d["progress"]["done"], 1)
+            self.assertTrue(
+                any("--refresh" in a for a in q.evaluate(d)["actions"]), q.evaluate(d)
+            )
+            d["stages"]["art-primary"]["sources"] = q.fingerprint("art-primary")
+            q.save(d, out)
+            self.assertEqual(d["staleStages"], [])
+            self.assertEqual(q.evaluate(d)["status"], "VISUAL_REVIEW_REQUIRED")
+
+    def test_timeout_keeps_last_event(self):
+        class Stub:
+            def __init__(self):
+                self.killed = False
+                self.calls = 0
+
+            def communicate(self, timeout=None):
+                self.calls += 1
+                if self.calls == 1:
+                    raise q.subprocess.TimeoutExpired("x", timeout)
+                return b"", b""
+
+            def kill(self):
+                self.killed = True
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            stub = Stub()
+            with patch.object(q.subprocess, "Popen", return_value=stub):
+                r = q.worker(Path(sys.executable), "primary", out, timeout=1)
+            self.assertTrue(stub.killed)
+            self.assertEqual(r["error"], "timeout")
+            self.assertIn("log", r)
+            self.assertIn("last", r)
+
+    def test_progress_lines(self):
+        from qualify_art import Progress
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "s.jsonl"
+            pr = Progress(p)
+            pr.write("load_start")
+            pr.write("image_done", i=2, s=1.5)
+            rows = [json.loads(x) for x in p.read_text().splitlines()]
+            self.assertEqual([r["e"] for r in rows], ["load_start", "image_done"])
+            self.assertEqual(rows[1]["i"], 2)
+            self.assertLessEqual(rows[0]["t"], rows[1]["t"])
+            self.assertIsNone(Progress(None).write("x").get("path"))
+
     def test_idle(self):
         with patch.object(
             q, "local", return_value={"queue_pending": [1], "queue_running": []}

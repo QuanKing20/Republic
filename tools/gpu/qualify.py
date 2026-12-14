@@ -12,6 +12,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import threading
 import time
 import uuid
 from datetime import datetime, timezone
@@ -34,6 +35,21 @@ MODELS = {
 }
 ROLES = ("primary", "comfy", "candidate")
 ALERTS = ("dependabot", "code-scanning", "secret-scanning")
+ART = ("primary", "candidate", "tiled")
+# Which sources a stage's evidence depends on. A stage recorded under another hash is kept and marked stale; it is
+# re-run only when asked, so a resumed run does not repeat a test it already passed.
+DEPS = {
+    "versions": ("qualify_worker.py",),
+    "install": ("requirements-gpu.txt",),
+    "smoke": ("qualify_worker.py", "smoke_art.py", "qualify_art.py"),
+    "kernels": ("qualify_worker.py",),
+    "dino": ("qualify_worker.py", "dino_probe.py"),
+    "compare": ("qualify_worker.py", "qualify_art.py"),
+    "vision": ("qualify.py",),
+    "comfyNodes": ("qualify.py",),
+}
+for _mode in ART:
+    DEPS["art-" + _mode] = ("qualify_worker.py", "qualify_art.py", "sdxl-config.json")
 ROOT = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "RepublicQualification"
 HOME = Path(os.environ.get("REPUBLIC_HOME", r"D:\Documents\Republic"))
 LOCKFILE = HERE / "requirements-gpu.txt"
@@ -171,7 +187,31 @@ def vision(name, out):
         return {"error": "local-vision"}
 
 
-def worker(exe, mode, out, checkpoint=None):
+def paths(out, tag):
+    """A stage keeps its own log and event file. A killed stage must still say where it stopped."""
+    d = out / "stages"
+    d.mkdir(exist_ok=True)
+    name = tag.replace(":", "-")
+    return d / (name + ".log"), d / (name + ".jsonl")
+
+
+def read_events(path, cursor=0):
+    rows = []
+    try:
+        with path.open("r", encoding="utf8") as f:
+            for n, line in enumerate(f):
+                if n < cursor:
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:
+                    pass
+        return rows, cursor + len(rows)
+    except OSError:
+        return [], cursor
+
+
+def worker(exe, mode, out, checkpoint=None, timeout=1800, tag=None, quiet=False, policy=None):
     if not exe or not exe.is_file():
         return {"error": "missing-python"}
     env = {
@@ -186,32 +226,81 @@ def worker(exe, mode, out, checkpoint=None):
         TRANSFORMERS_OFFLINE="1",
         TORCH_FORCE_WEIGHTS_ONLY_LOAD="1",
         DO_NOT_TRACK="1",
+        PYTHONUNBUFFERED="1",
     )
+    if policy:
+        env["REPUBLIC_SDXL_POLICY"] = policy
+    log, events = paths(out, tag or mode)
+    cursor = [0]
+    stop = threading.Event()
+
+    def watch():
+        while not stop.wait(3):
+            rows, cursor[0] = read_events(events, cursor[0])
+            for row in rows:
+                if quiet:
+                    continue
+                print(
+                    "  "
+                    + (tag or mode)
+                    + " "
+                    + row["e"]
+                    + " "
+                    + str(row["t"])
+                    + "s"
+                    + (
+                        " " + str(row["i"]) + "/" + str(row.get("of", ""))
+                        if "i" in row and "seed" not in row
+                        else ""
+                    ),
+                    flush=True,
+                )
+
+    start = time.monotonic()
+    watchdog = threading.Thread(target=watch, daemon=True)
+    watchdog.start()
+    with log.open("ab") as err:
+        try:
+            p = subprocess.Popen(
+                [
+                    str(exe),
+                    "-I",
+                    "-B",
+                    str(HERE / "qualify_worker.py"),
+                    mode,
+                    str(out),
+                    str(checkpoint),
+                    str(events),
+                ],
+                cwd=out,
+                env=env,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=err,
+            )
+        except (OSError, ValueError):
+            stop.set()
+            return {"error": "worker"}
+        try:
+            stdout, _ = p.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            stdout, _ = p.communicate()
+            stop.set()
+            rows, _ = read_events(events)
+            return dict(
+                error="timeout",
+                elapsed=round(time.monotonic() - start, 1),
+                last=rows[-1] if rows else None,
+                log=str(log.relative_to(out)),
+            )
+        finally:
+            stop.set()
     try:
-        p = subprocess.run(
-            [
-                str(exe),
-                "-I",
-                "-B",
-                str(HERE / "qualify_worker.py"),
-                mode,
-                str(out),
-                str(checkpoint),
-            ],
-            cwd=out,
-            env=env,
-            timeout=1800,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            check=True,
-        )
-        line = p.stdout.splitlines()[-1]
+        line = stdout.splitlines()[-1]
         if line.startswith(b"REPUBLIC_RESULT "):
             return json.loads(line[16:])
-    except subprocess.TimeoutExpired:
-        return {"error": "timeout"}
-    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+    except (ValueError, IndexError):
         pass
     return {"error": "worker"}
 
@@ -437,6 +526,13 @@ def evaluate(data):
 
     phase("DINO comparison", compare)
 
+    if data.get("staleStages") and not data.get("staleAccepted"):
+        actions.append(
+            "Stages recorded under earlier sources: "
+            + ", ".join(data["staleStages"])
+            + ". Re-run them with --refresh."
+        )
+
     def art():
         a = data["art"]
         for role in ["primary", "candidate"]:
@@ -520,6 +616,11 @@ def reconcile(data):
         p = data.get(role, {}).get("versions", {}).get("packages", {})
         if not p:
             notes.append(role + " inventory unavailable.")
+    for tag in data.get("staleStages") or []:
+        notes.append(
+            tag
+            + " was measured on an earlier source revision and is reused; it is not repeated here."
+        )
         for key, v in [
             ("filelock", "4.2.4"),
             ("setuptools", "78.1.0"),
@@ -585,9 +686,41 @@ def experiment(data):
         return {"decision": "unmeasured"}
 
 
+def fingerprint(tag):
+    return {
+        name: hashtext(HERE / name)
+        for name in DEPS.get(tag, ("qualify.py",))
+        if (HERE / name).is_file()
+    }
+
+
+def selected(tag, only):
+    """--only accepts a stage, a family (art, vision) or a dotted prefix. Empty means all."""
+    if not only:
+        return True
+    family = tag.split(":")[0]
+    if family.startswith("art-"):
+        family = "art"
+    return tag in only or family in only
+
+
 def save(data, out):
-    data["tiling"] = experiment(data)
+    stages = data.get("stages") or {}
+    for tag, meta in stages.items():
+        meta["stale"] = bool(meta.get("sources")) and meta["sources"] != fingerprint(tag)
+    data["staleStages"] = sorted(t for t, m in stages.items() if m.get("stale"))
+    data["progress"] = {
+        "done": sum(
+            1 for m in stages.values() if m.get("state") in ("done", "kept", "reused")
+        ),
+        "total": len(stages),
+        "stages": {
+            t: stages[t].get("state")
+            for t in sorted(stages, key=lambda x: ("art" not in x, x))
+        },
+    }
     data["assessment"] = evaluate(data)
+    data["tiling"] = experiment(data)
     data["securityReview"] = reconcile(data)
     tmp = out / "partial"
     tmp.write_text(json.dumps(data, indent=2, allow_nan=False), encoding="utf8")
@@ -597,22 +730,86 @@ def save(data, out):
 def run(args):
     if os.name != "nt" or sys.version_info[:2] != (3, 12) or sys.maxsize < 2**32:
         raise ValueError()
-    run = uuid.uuid4().hex
-    out = ROOT / run
-    out.mkdir(parents=True, exist_ok=False)
-    (out / "owner").write_text(run + LOCK)
-    print("Results:", out, flush=True)
-    data = dict(
-        schema=1,
-        run=run,
-        started=datetime.now(timezone.utc).isoformat(),
-        lock=hashtext(LOCKFILE),
-        base=BASE,
-        sources={p.name: hashtext(p) for p in HERE.glob("*.py")},
-        art={},
-        vision={},
-        installed=False,
-    )
+    if args.resume:
+        if not re.fullmatch("[0-9a-f]{32}", args.resume):
+            raise ValueError()
+        out = ROOT / args.resume
+        if (out / "owner").read_text() != args.resume + LOCK:
+            raise ValueError()
+        run = args.resume
+        data = json.loads((out / "report.json").read_text(encoding="utf-8-sig"))
+        data.setdefault("resumed", []).append(datetime.now(timezone.utc).isoformat())
+        print("Resuming:", out, flush=True)
+    else:
+        run = uuid.uuid4().hex
+        out = ROOT / run
+        out.mkdir(parents=True, exist_ok=False)
+        (out / "owner").write_text(run + LOCK)
+        print("Results:", out, flush=True)
+        data = dict(
+            schema=1,
+            run=run,
+            started=datetime.now(timezone.utc).isoformat(),
+            lock=hashtext(LOCKFILE),
+            base=BASE,
+            sources={p.name: hashtext(p) for p in HERE.glob("*.py")},
+            art={},
+            vision={},
+            installed=False,
+        )
+    data.setdefault("art", {})
+    data.setdefault("vision", {})
+    if args.policy:
+        data["artPolicy"] = args.policy
+    if args.accept_stale:
+        data["staleAccepted"] = datetime.now(timezone.utc).isoformat()
+    data["sourcesNow"] = {p.name: hashtext(p) for p in HERE.glob("*.py")}
+    stages = data.setdefault("stages", {})
+    only = {s.strip() for s in (args.only or "").split(",") if s.strip()}
+    refresh = {s.strip() for s in (args.refresh or "").split(",") if s.strip()}
+    timed = []
+
+    def record(tag, call):
+        """Run one stage, keep its log path, and write the report before moving on."""
+        meta = stages.setdefault(tag, {})
+        print(tag, "start", flush=True)
+        started = time.monotonic()
+        row = call()
+        log, events = paths(out, tag)
+        meta.update(
+            sources=fingerprint(tag),
+            elapsed=round(time.monotonic() - started, 1),
+            state="error" if isinstance(row, dict) and "error" in row else "done",
+            log=str(log.relative_to(out)) if log.exists() else None,
+            progress=str(events.relative_to(out)) if events.exists() else None,
+        )
+        if isinstance(row, dict) and "error" in row:
+            meta["error"] = row["error"]
+            if row.get("last"):
+                meta["last"] = row["last"]
+            if row.get("elapsed"):
+                meta["elapsed"] = row["elapsed"]
+        print(tag, meta["state"], str(meta["elapsed"]) + "s", flush=True)
+        save(data, out)
+        return row
+
+    def keep(tag, present):
+        if not selected(tag, only):
+            # Outside --only the stage is neither run nor claimed: it is listed as reused, so the table still shows it.
+            meta = stages.setdefault(tag, {})
+            if meta.get("state") not in ("done", "kept"):
+                meta["state"] = "reused" if present is not None else "not-run"
+            return True
+        if tag.split(":")[0] in refresh or tag in refresh:
+            return False
+        if args.resume and isinstance(present, dict) and "error" not in present:
+            stages.setdefault(tag, {"state": "kept", "sources": fingerprint(tag)})
+            stages[tag]["state"] = "kept"
+            print(tag, "kept", flush=True)
+            save(data, out)
+            return True
+        return False
+
     save(data, out)
     try:
         driver = subprocess.check_output(
@@ -625,8 +822,8 @@ def run(args):
             data["driver"] = driver
     except (OSError, subprocess.SubprocessError):
         pass
-    if args.github:
-        data["alerts"] = collect_alerts()
+    if args.github and not keep("alerts", data.get("alerts")):
+        data["alerts"] = record("alerts", collect_alerts)
     portable = [
         HOME / "ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable",
         HOME / "ComfyUI_windows_portable",
@@ -646,32 +843,56 @@ def run(args):
         ),
     )
     for role, exe in exes.items():
-        data[role] = {"versions": worker(exe, "versions", out)}
-    save(data, out)
-    print("Installing hash-pinned wheels in a fresh private directory...", flush=True)
-    try:
-        exes["candidate"] = install(out)
-    except Exception:
-        data["error"] = "install-or-pip-check"
-        save(data, out)
-        return data
-    data["installed"] = True
-    data["candidate"] = {"versions": worker(exes["candidate"], "versions", out)}
-    data["smoke"] = worker(exes["candidate"], "smoke", out)
-    try:
-        nodes = local(8188, "/object_info")
-        data["comfyNodes"] = all(
-            k in nodes
-            for k in (
-                "CheckpointLoaderSimple",
-                "KSampler",
-                "CLIPTextEncode",
-                "VAEDecode",
-                "EmptyLatentImage",
-            )
+        if keep("versions:" + role, data.get(role, {}).get("versions")):
+            continue
+        data.setdefault(role, {})["versions"] = record(
+            "versions:" + role,
+            lambda exe=exe: worker(exe, "versions", out, timeout=args.timeout),
         )
-    except Exception:
-        data["comfyNodes"] = False
+    exes["candidate"] = out / "candidate" / "Scripts/python.exe"
+    if not keep("install", {"exe": str(exes["candidate"])} if data.get("installed") and exes["candidate"].is_file() else None):
+        print("Installing hash-pinned wheels in a fresh private directory...", flush=True)
+        try:
+            exes["candidate"] = Path(
+                record("install", lambda: {"exe": str(install(out))})["exe"]
+            )
+            data["installed"] = True
+        except Exception:
+            data["error"] = "install-or-pip-check"
+            save(data, out)
+            return data
+    data["installed"] = True
+    if not keep("versions:candidate", data.get("candidate", {}).get("versions")):
+        data["candidate"] = data.get("candidate") or {}
+        data["candidate"]["versions"] = record(
+            "versions:candidate",
+            lambda: worker(exes["candidate"], "versions", out, timeout=args.timeout),
+        )
+    if not keep("smoke", data.get("smoke")):
+        data["smoke"] = record(
+            "smoke", lambda: worker(exes["candidate"], "smoke", out, timeout=args.timeout)
+        )
+    if not keep("comfyNodes", {"ok": True} if data.get("comfyNodes") else None):
+
+        def nodes():
+            try:
+                info = local(8188, "/object_info")
+                return {
+                    "ok": all(
+                        k in info
+                        for k in (
+                            "CheckpointLoaderSimple",
+                            "KSampler",
+                            "CLIPTextEncode",
+                            "VAEDecode",
+                            "EmptyLatentImage",
+                        )
+                    )
+                }
+            except Exception:
+                return {"ok": False}
+
+        data["comfyNodes"] = record("comfyNodes", nodes)["ok"]
     save(data, out)
     if not ready():
         data["error"] = "busy-or-no-telemetry"
@@ -679,11 +900,16 @@ def run(args):
         return data
     for role, exe in exes.items():
         for task in ["kernels", "dino"]:
-            print(role, task, flush=True)
-            row = worker(exe, task, out) if ready() else {"error": "busy"}
-            data[role][task] = row
-            save(data, out)
-            if "error" in row:
+            tag = role + ":" + task
+            data.setdefault(role, {})
+            if keep(tag, data[role].get(task)):
+                continue
+            data[role][task] = (
+                record(tag, lambda: worker(exe, task, out, timeout=args.timeout))
+                if ready()
+                else {"error": "busy"}
+            )
+            if "error" in data[role][task]:
                 break
     candidates = [
         p
@@ -698,26 +924,56 @@ def run(args):
         and cp.suffix.lower() == ".safetensors"
         and sdxl_candidate(cp)
     ):
+        data["checkpoint"] = str(cp.name)
         try:
-            config_files(out)
-            for mode in ["primary", "candidate", "tiled"]:
+            if not (out / "config" / "model_index.json").is_file():
+                record("config", lambda: {"ok": config_files(out) is None})
+            for mode in ART:
                 role = "candidate" if mode == "tiled" else mode
-                if "ms" not in data[role]["kernels"]:
+                tag = "art-" + mode
+                if not selected(tag, only):
                     continue
-                print("SDXL", mode, flush=True)
-                data["art"][mode] = (
-                    worker(exes[role], mode, out, cp) if ready() else {"error": "busy"}
+                if keep(tag, data["art"].get(mode)):
+                    continue
+                if "ms" not in (data.get(role, {}).get("kernels") or {}):
+                    print(tag, "skipped: no kernel evidence", flush=True)
+                    continue
+                if not ready():
+                    data["art"][mode] = {"error": "busy"}
+                    save(data, out)
+                    continue
+                data["art"][mode] = record(
+                    tag,
+                    lambda: worker(
+                        exes[role],
+                        mode,
+                        out,
+                        cp,
+                        timeout=args.art_timeout,
+                        tag=tag,
+                        policy=args.policy,
+                    ),
                 )
-                save(data, out)
-            data["art"]["compare"] = worker(exes["candidate"], "compare", out)
+            if selected("compare", only) and not keep("compare", data["art"].get("compare")):
+                data["art"]["compare"] = record(
+                    "compare",
+                    lambda: worker(
+                        exes["candidate"], "compare", out, timeout=args.timeout
+                    ),
+                )
         except Exception:
             data["art"]["error"] = "sdxl-setup"
-    else:
+            save(data, out)
+    elif not data["art"] or "checkpoint" not in data:
         data["art"]["error"] = "supply-one-trusted-sdxl-base"
-    for name in MODELS:
-        print(name, flush=True)
-        data["vision"][name] = vision(name, out)
         save(data, out)
+    for name in MODELS:
+        if keep("vision:" + name, data["vision"].get(name)):
+            continue
+        data["vision"][name] = record(
+            "vision:" + name, lambda name=name: vision(name, out)
+        )
+    save(data, out)
     return data
 
 
@@ -725,7 +981,12 @@ def main():
     parser = argparse.ArgumentParser()
     for k in ("rollback", "analyze", "primary", "comfy", "checkpoint"):
         parser.add_argument("--" + k)
+    for k in ("resume", "only", "refresh", "policy"):
+        parser.add_argument("--" + k)
+    parser.add_argument("--timeout", type=int, default=1800)
+    parser.add_argument("--art-timeout", type=int, default=3600)
     parser.add_argument("--github", action="store_true")
+    parser.add_argument("--accept-stale", action="store_true")
     a = parser.parse_args()
     if a.rollback:
         rollback(a.rollback)
@@ -749,6 +1010,10 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception:
+        # The message goes to this console only. The report contract never carries exception text.
+        import traceback
+
+        traceback.print_exc()
         print(
             "HOLD. Check Python 3.12 x64, report format, available storage and run ID."
         )
