@@ -1,5 +1,6 @@
 "use strict";
 // Strategy audit: do different play styles face real tradeoffs, or does one style dominate every outcome?
+//   --betray=1 is a CONTROLLED scenario: every open commitment the player made is broken at the end of each quarter (a habitual betrayer); --repx=N, --agy=N switch the experiments.
 //   node tools/qa/political/strategies.js [--quarters=80] [--seeds=3] [--seed0=500] [--states=OH,TX,CA] [--strategies=a,b] [--out=qa-report/political]
 // Per strategy: highest office reached, re-election, laws, deals kept/broken, cash, approval. Uncontrolled bots only (see tools/qa/play/strategies.js).
 const fs = require("node:fs"), path = require("node:path");
@@ -11,9 +12,10 @@ const rows = [];
 for (const strat of STR) for (const st of STATES) for (let i = 0; i < NS; i++) {
   const sd = S0 + i, S = STRATEGIES[strat], b = new Bot({ st, pt: sd % 2 ? "D" : "R", sd, start: S.start, se: S.se || "comp", age: S.age }, { label: "audit", controlled: false });
   if (+arg("elx", 0)) b.call("elx", `ELX=${+arg("elx", 0)}`);
+  if (+arg("repx", 0)) b.call("repx", `REPX=${+arg("repx", 0)}`);
   if (+arg("agy", 0)) b.call("agy", `AGY=${+arg("agy", 0)}`);
   if (b.dead) continue;
-  for (let q = 0; q < Q && !b.dead && !b.crashed; q++) { try { S.quarter(b, q); } catch (e) {} b.tick(); }
+  for (let q = 0; q < Q && !b.dead && !b.crashed; q++) { try { S.quarter(b, q); } catch (e) {} if (+arg("betray", 0)) b.call("betray", `G.dl.filter(d=>d.st=="open"&&d.by=="me").forEach(d=>closeDeal(d,false,"controlled scenario"))`); b.tick(); }
   const m = b.m, x = b.call("audit", `JSON.stringify({acc:(G.me.acc||[]).length,dl:G.dl.reduce((a,d)=>(a[d.st]=(a[d.st]||0)+1,a),{}),off:G.off,cash:G.cash,ap:typeof appr=="function"?appr():null,wb:G.me.wb||0,rk:(G.rep||{}).k||0,rb:(G.rep||{}).b||0})`);
   const o = x ? JSON.parse(x) : {}, el = (m.elections || []);
   rows.push({ strat, st, sd, top: Math.max(-1, ...(m.office || []).map(z => z.off), o.off ?? -1), el: el.length, won: el.filter(e => e.won).length, laws: o.acc || 0, kept: o.rk || 0, broken: o.rb || 0, cash: o.cash || 0, ap: o.ap, crashed: b.crashed ? 1 : 0 });
