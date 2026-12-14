@@ -14,3 +14,7 @@ QA/screenshots/courts-directions/bench/ref/
 # The survey bench: crops are rebuilt from the record and the case table; the record and the JSONs are committed.
 QA/screenshots/game-survey/bench/img/
 QA/screenshots/game-survey/bench/ref/
+
+# The owner review gallery is built by `npm.cmd run art:review`: the page embeds copies of the pictures it shows, so the
+# folder is regenerated output rather than evidence. The records it reads stay committed.
+QA/screenshots/artwork-lab/gallery/

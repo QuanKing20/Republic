@@ -26,6 +26,7 @@
 // href is resolved against the gallery folder; a link to a file that is not there fails the build, because a page that
 // shows a broken image is worse than a page that refuses to build.
 
+const crypto = require("crypto");
 const fs = require("fs");
 const http = require("http");
 const path = require("path");
@@ -38,6 +39,9 @@ const ART = "QA/screenshots/artwork-lab/artwork-lab.json";
 // The refinement campaign over the three weakest paintings. Same record shape family, one extra file, so the
 // owner gets every pending visual decision on one page and one command.
 const REFINE = "QA/screenshots/art-refinement/refinement.json";
+// The second campaign: reference guidance without content copying, ControlNet, and the four weakest paintings at
+// high resolution, compared with two upscalers at the size the game draws them.
+const STUDY = "QA/screenshots/art-study/study.json";
 
 const arg = (n) => {
   const a = process.argv.find((x) => x.startsWith("--" + n + "="));
@@ -80,9 +84,9 @@ header.p{border-bottom:1px solid var(--line);padding:22px 30px 16px;background:l
 h1{margin:0 0 4px;font:600 22px/1.25 ui-serif,Georgia,serif;letter-spacing:.01em;color:#f0e6d2}
 h2{margin:34px 30px 10px;font:600 18px/1.3 ui-serif,Georgia,serif;color:#efe6d6;scroll-margin-top:64px}
 h3{margin:0 0 6px;font:600 14px/1.35 ui-sans-serif,system-ui;letter-spacing:.02em;color:#e8dfcf}
-main{padding:0 30px 60px}
+main{padding:0 30px 60px;min-width:0}
 .sec{padding:0 0 4px}
-.sub{color:var(--dim);font-size:13.5px;max-width:108ch}
+.sub{color:var(--dim);font-size:13.5px;max-width:min(108ch,100%);overflow-wrap:anywhere}
 a{color:#cfe0f2;text-decoration:none;border-bottom:1px solid #33465a}
 a:hover{border-bottom-color:#7fa9d8}
 nav.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:9px 30px;
@@ -93,11 +97,11 @@ nav.top a.on{border-color:#4a5f77;background:#182432;color:#f0e6d2}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:10px 12px}
 .kpi b{display:block;font:600 21px/1.2 ui-sans-serif;color:#f2ead9}
 .kpi small{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:16px;padding:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
 .card .shot{background:#070a0d;border-bottom:1px solid var(--line)}
 .card .shot img{display:block;width:100%;height:auto}
-.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .head h3{margin:0;font-size:15.5px;color:#f1e7d5}
 .badge{font:600 10.5px/1 ui-sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:4px 6px;
@@ -108,16 +112,17 @@ border:1px solid var(--line);color:var(--dim);white-space:nowrap}
 .badge.info{color:#bcd6ef;border-color:#2c4257;background:#16222c}
 .badge.ref{color:#d8c3ee;border-color:#463a58;background:#211a2b}
 .note{color:var(--dim);font-size:13px;margin:0}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table{border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;font-size:13px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
 th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.meas{color:#a9b7c6;font-size:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-word}
+.meas{color:#a9b7c6;font-size:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-word;overflow-wrap:anywhere}
 .empty{background:var(--panel2);border:1px dashed var(--line);border-radius:8px;padding:16px 18px;margin:14px 0}
+.empty{overflow-wrap:anywhere}
 .empty b{color:#f0d39a}
 details{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
 details summary{cursor:pointer;color:var(--dim);font-size:12.5px}
-details p{margin:8px 0 0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#b9c6d3;word-break:break-word}
+details p{margin:8px 0 0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#b9c6d3;word-break:break-word;overflow-wrap:anywhere}
 .flagged{box-shadow:inset 3px 0 0 var(--warn)}
 .rejected{box-shadow:inset 3px 0 0 var(--bad)}
 .dropped{box-shadow:inset 3px 0 0 var(--ok)}
@@ -125,8 +130,8 @@ details p{margin:8px 0 0;font-family:ui-monospace,SFMono-Regular,Consolas,monosp
 .legend div{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:6px;
 padding:9px 12px;font-size:13px;color:#c8d4e0}
 .legend .courts{border-left-color:#7fa9d8}.legend .laws{border-left-color:#d8b874}.legend .art{border-left-color:#7fb98a}
-footer{margin:36px 30px 0;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px}
-code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1px 4px;font-size:12.5px}
+footer{margin:36px 30px 0;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;overflow-wrap:anywhere}
+code{background:#0a1016;border:1px solid var(--line);border-radius:3px;padding:1px 4px;font-size:12.5px;overflow-wrap:anywhere;word-break:break-word}
 `;
 
 function page({ title, nav, body, footer }) {
@@ -149,15 +154,72 @@ function resolveImage(base, p) {
     path.resolve(ROOT, p),
     path.resolve(path.dirname(path.resolve(base, ART)), p),
     path.resolve(path.dirname(path.resolve(base, REFINE)), p),
+    path.resolve(path.dirname(path.resolve(base, STUDY)), p),
     path.resolve(p),
   ];
   for (const c of cands) if (fs.existsSync(c) && fs.statSync(c).isFile()) return c;
   return null;
 }
 
-/** A relative link from the gallery folder to an absolute path. */
+/** A relative link from the gallery folder to an absolute path. Kept for callers that resolve inside the folder. */
 function rel(galleryAbs, abs) {
   return path.relative(galleryAbs, abs).split(path.sep).join("/");
+}
+
+/**
+ * Every picture the page shows is copied into `<gallery>/assets/` and named by the digest of its own bytes.
+ *
+ * The page is served from the gallery folder alone (`--serve` refuses a path that climbs out of it), so a link like
+ * `../../art-refinement/x.png` is a broken image in the review, however well it resolves on disk. Copying the bytes in
+ * makes the folder self-contained: one folder, one server, no traversal, and no other repository file reachable.
+ */
+function assetStore(galleryAbs) {
+  const dir = path.join(galleryAbs, "assets");
+  fs.mkdirSync(dir, { recursive: true });
+  return {
+    dir,
+    put(abs) {
+      if (!abs) return null;
+      try {
+        if (!fs.statSync(abs).isFile()) return null;
+      } catch (e) {
+        return null;
+      }
+      const body = fs.readFileSync(abs);
+      const ext = (path.extname(abs) || ".png").toLowerCase();
+      const name = crypto.createHash("sha256").update(body).digest("hex").slice(0, 16) + ext;
+      const dest = path.join(dir, name);
+      if (!fs.existsSync(dest)) fs.writeFileSync(dest, body);
+      return "assets/" + name;
+    },
+  };
+}
+
+// The store for the page being built. Sections call pageAsset(); nothing writes outside the gallery folder.
+let ASSETS = null;
+
+/** Resolve a recorded path, copy it beside the page, and return the name the served page can load. */
+function pageAsset(base, p) {
+  const abs = resolveImage(base, p);
+  if (!abs || !ASSETS) return null;
+  return ASSETS.put(abs);
+}
+
+/**
+ * Every local link must resolve on disk AND stay inside the gallery folder. A link to a file outside the folder loads
+ * in a browser opened on the file system and fails over the server, which is the defect this check exists to catch.
+ */
+function checkLinks(galleryAbs, html) {
+  const root = path.resolve(galleryAbs), missing = [], outside = [];
+  let checked = 0;
+  for (const m of new Set([...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((x) => x[1]))) {
+    if (/^(https?:|#|data:|mailto:)/.test(m)) continue;
+    checked++;
+    const abs = path.resolve(root, decodeURIComponent(m));
+    if (!abs.startsWith(root + path.sep)) { outside.push(m); continue; }
+    if (!fs.existsSync(abs)) missing.push(m);
+  }
+  return { checked, missing, outside };
 }
 
 function notCaptured(kind, file, how) {
@@ -171,7 +233,8 @@ function loadSources(base) {
   const laws = readJSON(path.join(base, LAWS));
   const art = readJSON(path.join(base, ART));
   const refine = readJSON(path.join(base, REFINE));
-  return { courts, laws, art, refine };
+  const study = readJSON(path.join(base, STUDY));
+  return { courts, laws, art, refine, study };
 }
 
 // ------------------------------------------------------------------------------------------------------------ courts
@@ -216,8 +279,7 @@ function courtsSection(galleryAbs, base, courts) {
 }
 
 function courtsCard(galleryAbs, base, d, isRef, isRejected) {
-  const img = resolveImage(base, d.file);
-  const src = img ? rel(galleryAbs, img) : d.file;
+  const src = pageAsset(base, d.file) || d.file;
   return `<section class="card ${isRef ? "" : isRejected ? "rejected" : ""}">
     <div class="shot"><a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(d.variant)} archive page"></a></div>
     <div class="body">
@@ -279,9 +341,8 @@ function lawPairs(screen, alts) {
 }
 
 function lawsCard(galleryAbs, base, d, isRef) {
-  const img = resolveImage(base, d.file);
-  const src = img ? rel(galleryAbs, img) : d.file;
-  const full = resolveImage(base, d.full);
+  const src = pageAsset(base, d.file) || d.file;
+  const full = pageAsset(base, d.full);
   const counts = d.counts || {};
   return `<section class="card ${isRef ? "" : "dropped"}">
     <div class="shot"><a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(d.variant)} law workspace"></a></div>
@@ -289,7 +350,7 @@ function lawsCard(galleryAbs, base, d, isRef) {
       <div class="head"><h3>${esc(d.variant)}</h3>
         ${isRef ? `<span class="badge ref">shipped</span>` : `<span class="badge info">alternative</span>`}
         ${d.competitive === false ? `<span class="badge bad">not competitive</span>` : ""}
-        ${full ? `<a href="${esc(rel(galleryAbs, full))}">whole plate</a>` : ""}
+        ${full ? `<a href="${esc(full)}">whole plate</a>` : ""}
       </div>
       <table><tr><th class="n">mean lum</th><th class="n">near-white</th><th class="n">dark ground</th><th class="n">chars</th><th class="n">type steps</th></tr>
       <tr><td class="n">${num(d.luminance && d.luminance.mean)}</td><td class="n">${pct(d.luminance && d.luminance.bright95)}</td>
@@ -499,8 +560,7 @@ damaged copies ranked below their own approved painting.</div>`);
 }
 
 function artCard(galleryAbs, base, it, isRejected, rankRow) {
-  const img = resolveImage(base, it.file);
-  const src = img ? rel(galleryAbs, img) : it.file;
+  const src = pageAsset(base, it.file) || it.file;
   const s = it.scores || {};
   const r = it.review || {};
   const cls = it.decision === "keep" && !isRejected ? "dropped" : "flagged";
@@ -532,6 +592,216 @@ function artCard(galleryAbs, base, it, isRejected, rankRow) {
     </div></section>`;
 }
 
+// ---------------------------------------------------------------------------------------------- study: guidance and size
+const REVIEW_DIMS = ["semantic", "anatomy", "composition", "lighting", "hierarchy", "context", "craft"];
+
+/** The mean of the seven named dimensions, or null. A single number, but never the only one on the card. */
+function rubricMean(r) {
+  if (!r || r.error) return null;
+  const v = REVIEW_DIMS.map((d) => r[d]).filter((x) => typeof x === "number");
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+}
+
+function dims(r) {
+  if (!r) return "";
+  if (r.error) return `<span class="badge warn">review ${esc(r.error)}</span>`;
+  return REVIEW_DIMS.map((d) => `<span class="badge ${typeof r[d] === "number" && r[d] <= 2 ? "bad" : "ok"}">${esc(d.slice(0, 4))} ${esc(dash(r[d]))}</span>`).join(" ");
+}
+
+/**
+ * One frame, cut to the artwork band and drawn at that size. The comparison the owner actually needs is not "which
+ * picture is prettier at 1920 px", it is "which one holds up in the strip the game draws".
+ */
+function bandCard(galleryAbs, base, label, row, meta, tone) {
+  // A missing cut keeps the recorded path, so the link check at the end of the build fails instead of the page
+  // drawing a hole where a comparison should be.
+  const src = (row && row.img1x ? pageAsset(base, row.img1x) : null) || (row && row.img1x ? row.img1x : null);
+  return `<section class="card ${tone || ""}" style="grid-column:1/-1">
+    <div class="shot">${src ? `<a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(label)} at the artwork band"></a>`
+      : `<div class="empty" style="margin:0"><b>No band cut for ${esc(label)}.</b></div>`}</div>
+    <div class="body">
+      <div class="head"><h3>${esc(label)}</h3>${meta.badges || ""}</div>
+      <table><tr><th class="n">band sharpness</th><th class="n">band spread</th><th class="n">band control</th><th class="n">full-size sharpness</th><th class="n">rubric mean</th></tr>
+      <tr><td class="n">${num(row && row.at1x && row.at1x.sharpness, 6)}</td><td class="n">${num(row && row.at1x && row.at1x.spread)}</td>
+      <td class="n">${num(row && row.at1x && row.at1x.control)}</td><td class="n">${num(meta.fullSharpness, 6)}</td><td class="n">${num(meta.rubric, 2)}</td></tr></table>
+      ${meta.note ? `<div class="note">${meta.note}</div>` : ""}
+      ${meta.dims || ""}
+    </div></section>`;
+}
+
+/**
+ * The study section: what stopped the reference from copying itself into the picture, whether ControlNet earned its
+ * place, and what four weaker paintings look like beside two upscalers at the size the game draws them.
+ */
+function studySection(galleryAbs, base, study) {
+  if (!study) {
+    return notCaptured("Reference-guided and high-resolution study", STUDY,
+      "Run python tools/gpu/art_study.py guide, then controlnet, hires, upscale, bands, embed, rubric and report.");
+  }
+  const frames = (study.frames || []).filter((f) => resolveImage(base, f.file));
+  const by = (stage) => frames.filter((f) => f.stage === stage);
+  const bands = (study.bands && study.bands.rows) || {};
+  const ag = study.agreement || {};
+  const rc = study.rankerCheck || {};
+  const out = study.outcomes || {};
+  const L = [];
+  L.push(`<div class="strip">
+    ${kpi(frames.length, "frames")}${kpi(by("hires").length, "high-resolution")}
+    ${kpi(by("guide").length, "reference-guided")}${kpi(by("controlnet").length, "ControlNet")}
+    ${kpi(`${dash(out.retriesUsed)} / ${dash(out.retryBudget)}`, "retries used")}
+    ${kpi(rc.cases ? `${rc.separated} / ${rc.cases}` : "—", "ranker separates damage")}
+    ${kpi(ag.control ? `${ag.control.separated} / ${ag.control.cases}` : "—", "control agrees with known truth")}
+  </div>`);
+  L.push(`<div class="sub">The ranker was checked again at this size: four high-resolution frames, each damaged four known
+    ways, and it must keep the clean frame above its own damaged copy. The reviewer check is separate: three approved
+    paintings and four damaged copies of each, with the truth fixed before any model runs. Both tables are below.
+    Nothing here is an approval.</div>`);
+
+  // ---- before and after, at the size the game draws it
+  const scenes = study.scenes || [];
+  if (scenes.length && Object.keys(bands).length) {
+    L.push(`<h3 style="margin:22px 0 4px">Before and after, at the artwork band</h3>
+      <div class="sub" style="margin-bottom:10px">Each picture is cut and drawn at <b>${esc((study.bands.band || [1200, 282]).join(" × "))} CSS px</b>,
+      the box <code>.command-office</code> gives the painting: full width, ${esc((study.bands.band || [1200, 282])[1])} px high, cut from the right edge.
+      The top frame of each pair is the painting that ships today; the bottom is the best-scoring replacement by the craft control.</div>`);
+    for (const s of scenes) {
+      const shipped = bands["shipped-" + s.id];
+      const mine = by("hires").filter((f) => f.scene === s.id && !(f.fails || []).length);
+      const best = mine.slice().sort((a, b) => (b.control || 0) - (a.control || 0))[0];
+      const row = best ? bands[best.id] : null;
+      const shippedSharp = shipped && shipped.at1x ? shipped.at1x.sharpness : null;
+      const bestSharp = row && row.at1x ? row.at1x.sharpness : null;
+      L.push(`<div class="grid">${bandCard(galleryAbs, base, `${s.id}: the painting that ships today`, shipped, {
+        badges: `<span class="badge ref">shipped</span><span class="badge">${esc((shipped && shipped.size || []).join(" × "))} source</span>`,
+        fullSharpness: null, rubric: null,
+        note: "Measured through the same band cut as the candidates, so the comparison is about what the player sees.",
+      }, "")}`);
+      if (best) {
+        L.push(bandCard(galleryAbs, base, `${s.id}: ${best.id} (${best.method})`, row, {
+          badges: `<span class="badge ok">candidate</span><span class="badge">control ${esc(num(best.control))}</span>` +
+            `<span class="badge">${esc(best.method)}</span>` +
+            (bestSharp != null && shippedSharp != null
+              ? `<span class="badge ${bestSharp > shippedSharp ? "ok" : "warn"}">band detail ${shippedSharp ? (bestSharp / shippedSharp).toFixed(1) : "—"}× the shipped painting</span>` : ""),
+          fullSharpness: best.scores && best.scores.sharpness, rubric: rubricMean(best.review),
+          note: `Prompt: <code>${esc((best.prompt || "").slice(0, 120))}…</code>`,
+          dims: dims(best.review),
+        }, "dropped"));
+      }
+      L.push(`</div>`);
+      const altN = mine.length;
+      const distinct = (study.variety && study.variety[s.id] && study.variety[s.id].distinct) || 0;
+      L.push(`<div class="note" style="margin:2px 0 18px">${esc(String(altN))} usable high-resolution alternatives for ${esc(s.id)};
+        ${esc(String(distinct))} of ${esc(String(Math.max(0, (altN * (altN - 1)) / 2)))} pairs clear the near-copy floor.</div>`);
+    }
+  }
+
+  // ---- the guidance matrix
+  const guides = by("guide");
+  if (guides.length) {
+    const base0 = guides[0].layoutBaseline;
+    L.push(`<h3 style="margin:22px 0 8px">Reference guidance: keeping the look and dropping the content</h3>
+      <div class="sub">The failure being fixed: at weight 0.6 a plain style adapter copied the reference's <i>room</i>, not just
+      its brushwork. Three measurements judge each setting. <b>content copy</b> is DINOv3 similarity to the reference minus the
+      similarity two approved paintings already share (above 0 is a copy); <b>layout to reference</b> is how closely the
+      light-and-mass arrangement matches the reference's, against a baseline of ${esc(num(base0, 3))} between approved paintings;
+      <b>style</b> is similarity to the approved set, which must not fall.</div>
+      <table><tr><th>setting</th><th>adapter</th><th class="n">weight</th><th class="n">control</th>
+      <th class="n">style to approved</th><th class="n">content copy</th><th class="n">layout to reference</th><th>note</th></tr>
+      ${guides.map((f) => `<tr><td>${esc(f.tag)}</td><td>${esc((f.config && f.config.node) || "")}</td>
+        <td class="n">${num(f.config && f.config.weight, 2)}</td><td class="n">${num(f.control)}</td>
+        <td class="n">${num(f.dinov3 && f.dinov3.styleToReferences)}</td>
+        <td class="n">${num(f.dinov3 && f.dinov3.contentCopy)}</td>
+        <td class="n">${num(f.layoutToReference, 3)}</td><td class="note">${esc((f.config && f.config.why) || "")}</td></tr>`).join("")}
+      </table>`);
+    L.push(`<div class="grid" style="margin-top:12px">${guides.map((f) => {
+      const src = pageAsset(base, f.file);
+      return `<section class="card"><div class="shot">${src ? `<a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(f.id)}"></a>` : ""}</div>
+        <div class="body"><div class="head"><h3>${esc(f.tag)}</h3><span class="badge">control ${esc(num(f.control))}</span></div>
+        <div class="meas">style ${esc(num(f.dinov3 && f.dinov3.styleToReferences))} · copy ${esc(num(f.dinov3 && f.dinov3.contentCopy))} · layout ${esc(num(f.layoutToReference, 3))}</div>
+        <div class="note">${esc((f.config && f.config.why) || "")}</div></div></section>`;
+    }).join("")}</div>`);
+  }
+
+  // ---- ControlNet
+  const cns = by("controlnet");
+  if (cns.length) {
+    L.push(`<h3 style="margin:22px 0 8px">ControlNet: give it the composition instead of asking for it</h3>
+      <div class="sub">Free and already installed: <code>controlnet-canny-sdxl-1.0</code> and <code>controlnet-depth-sdxl-1.0</code>.
+      Canny is tested here with the shipped painting's own edges as the structure, so the room is fixed and only the paint is
+      new. What it costs is any change of composition — that is the trade, and <b>layout to source</b> shows it.</div>
+      <table><tr><th>setting</th><th class="n">strength</th><th class="n">control</th><th class="n">style to approved</th>
+      <th class="n">content copy</th><th class="n">layout to source</th><th class="n">layout to reference</th><th class="n">rubric</th></tr>
+      ${cns.map((f) => `<tr><td>${esc(f.tag)}</td><td class="n">${num(f.strength, 2)}</td><td class="n">${num(f.control)}</td>
+        <td class="n">${num(f.dinov3 && f.dinov3.styleToReferences)}</td><td class="n">${num(f.dinov3 && f.dinov3.contentCopy)}</td>
+        <td class="n">${num(f.layoutToSource, 3)}</td><td class="n">${num(f.layoutToReference, 3)}</td>
+        <td class="n">${num(rubricMean(f.review), 2)}</td></tr>`).join("")}</table>
+      <div class="grid" style="margin-top:12px">${cns.map((f) => {
+        const src = pageAsset(base, f.file);
+        return `<section class="card"><div class="shot">${src ? `<a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(f.id)}"></a>` : ""}</div>
+          <div class="body"><div class="head"><h3>${esc(f.tag)}</h3><span class="badge">control ${esc(num(f.control))}</span></div>
+          <div class="note">${esc(f.why || "")}</div></div></section>`;
+      }).join("")}</div>`);
+  }
+
+  // ---- the size comparison
+  const ups = by("upscale");
+  if (ups.length) {
+    const scenesU = [...new Set(ups.map((f) => f.scene))];
+    L.push(`<h3 style="margin:22px 0 8px">Bigger: generated, upscaled, or both</h3>
+      <div class="sub">Same four rooms, three ways to put more pixels behind the band. <b>Lanczos</b> is a conventional resize and
+      invents nothing. <b>SDXL img2img</b> at 0.42 repaints the Lanczos frame and can invent the wrong thing. <b>Generated</b> is a
+      direct 1344 × 768 render. All are cut to the band and measured there, because that is where the difference is visible.</div>
+      <table><tr><th>scene</th><th>way</th><th class="n">band sharpness</th><th class="n">band control</th><th class="n">full control</th>
+      <th class="n">layout kept</th><th class="n">rubric</th></tr>
+      ${scenesU.map((sid) => {
+        const rows = [];
+        const shipped = bands["shipped-" + sid];
+        if (shipped) rows.push({ label: "shipped (830 px)", b: shipped, c: null });
+        for (const f of ups.filter((x) => x.scene === sid)) rows.push({ label: f.method, b: bands[f.id], c: f });
+        for (const f of by("hires").filter((x) => x.scene === sid && !(x.fails || []).length).slice(0, 1)) rows.push({ label: "generated 1344", b: bands[f.id], c: f });
+        return rows.map((r) => `<tr><td>${esc(sid)}</td><td>${esc(r.label)}</td>
+          <td class="n">${num(r.b && r.b.at1x && r.b.at1x.sharpness, 6)}</td>
+          <td class="n">${num(r.b && r.b.at1x && r.b.at1x.control)}</td><td class="n">${num(r.c && r.c.control)}</td>
+          <td class="n">${num(r.c && r.c.layoutToSource, 3)}</td><td class="n">${num(rubricMean(r.c && r.c.review), 2)}</td></tr>`).join("");
+      }).join("")}</table>`);
+  }
+
+  // ---- methods, variety, reviewer agreement
+  if (study.methods && Object.keys(study.methods).length) {
+    L.push(`<h3 style="margin:22px 0 8px">What each method was worth</h3>
+      <table><tr><th>method</th><th class="n">frames</th><th class="n">control</th><th class="n">style to approved</th>
+      <th class="n">content copy</th><th class="n">rubric mean</th><th class="n">sharpness</th></tr>
+      ${Object.entries(study.methods).map(([m, v]) => `<tr><td>${esc(m)}</td><td class="n">${esc(dash(v.n))}</td>
+        <td class="n">${num(v.controlMean)}</td><td class="n">${num(v.styleMean)}</td><td class="n">${num(v.contentCopyMean)}</td>
+        <td class="n">${num(v.rubricMean, 2)}</td><td class="n">${num(v.sharpnessMean, 6)}</td></tr>`).join("")}</table>`);
+  }
+  if (ag.control) {
+    const modelKeys = ["control"].concat((ag.models || []).filter((m) => ag[m]));
+    L.push(`<h3 style="margin:22px 0 8px">Do the automated reviewers agree with a known control?</h3>
+      <div class="sub">Fifteen frames: three approved paintings and, for each, a blurred copy, a colour-cast copy, a half-contrast copy
+      and a downscaled copy. The truth is fixed by construction, so agreement can be counted. Twelve cases; a reviewer that
+      separates them has earned its score, and one that does not is reporting taste, not quality.</div>
+      <table><tr><th>instrument</th><th class="n">cases ordered correctly</th><th class="n">mean gap</th><th class="n">thinnest gap</th></tr>
+      ${modelKeys.map((k) => `<tr><td>${esc(k)}</td><td class="n">${esc(dash(ag[k].separated))} / ${esc(dash(ag[k].cases))}</td>
+        <td class="n">${num(ag[k].meanGap, 3)}</td><td class="n">${num(ag[k].thinnestGap, 3)}</td></tr>`).join("")}</table>`);
+    if (ag.betweenReviewers) {
+      L.push(`<div class="note" style="margin-top:6px">Two reviewers against each other, over the same fifteen frames: Spearman
+        ${esc(num(ag.betweenReviewers.spearman, 3))} over ${esc(dash(ag.betweenReviewers.n))} frames.
+        Control against reviewer: ${(ag.models || []).map((m) => `${esc(m)} ${esc(num((ag.controlVsReviewer || {})[m] && ag.controlVsReviewer[m].spearman, 3))}`).join(" · ")}.</div>`);
+    }
+  }
+  if (study.variety) {
+    L.push(`<h3 style="margin:22px 0 8px">Are the four alternatives really four?</h3>
+      <table><tr><th>scene</th><th class="n">alternatives</th><th class="n">pairs above the floor</th><th class="n">of pairs</th><th class="n">smallest difference</th></tr>
+      ${Object.entries(study.variety).map(([s, v]) => `<tr><td>${esc(s)}</td><td class="n">${esc(dash(v.n))}</td>
+        <td class="n">${esc(dash(v.distinct))}</td><td class="n">${esc(dash(v.pairs))}</td><td class="n">${num(v.minMae, 3)}</td></tr>`).join("")}</table>
+      <div class="note">Floor ${esc(num(study.variety[Object.keys(study.variety)[0]] && study.variety[Object.keys(study.variety)[0]].floor, 2))}:
+      below it, two frames read as the same picture. The framing families (wide, corner, detail, doorway) are there to keep the
+      batch from converging, not to decorate it.</div>`);
+  }
+  return L.join("\n");
+}
+
 const kpi = (b, s) => `<div class="kpi"><b>${esc(b)}</b><small>${esc(s)}</small></div>`;
 
 // ------------------------------------------------------------------------------------------------------------ build
@@ -539,20 +809,24 @@ function build({ base, out }) {
   const galleryAbs = path.resolve(out);
   fs.mkdirSync(galleryAbs, { recursive: true });
   const src = loadSources(base);
+  // The page can load only what sits in this folder, so every picture is copied in before the markup is written.
+  ASSETS = assetStore(galleryAbs);
   const counts = {
     courts: src.courts ? (src.courts.directions || []).filter((d) => d.variant !== "shipped").length : 0,
     laws: src.laws && (src.laws.screens || [])[0] ? ((src.laws.screens[0].directions || []).length) : 0,
     artwork: src.art ? (src.art.items || []).length : 0,
     artworkRejected: src.art ? (src.art.rejected || []).length : 0,
+    study: src.study ? (src.study.frames || []).length : 0,
   };
   const nav = `<nav class="top"><a href="#courts">Courts directions</a><a href="#laws">Laws layouts</a>
-    <a href="#artwork">Artwork candidates</a><a href="#refine">Refinement candidates</a><a href="#how">How to read this</a></nav>`;
+    <a href="#artwork">Artwork candidates</a>    <a href="#refine">Refinement candidates</a><a href="#study">Guidance and size</a><a href="#how">How to read this</a></nav>`;
 
   const body = [
     `<h2 id="courts">Courts directions — pending review</h2><div class="sec">${courtsSection(galleryAbs, base, src.courts)}</div>`,
     `<h2 id="laws">Laws layouts — the thinnest workspace</h2><div class="sec">${lawsSection(galleryAbs, base, src.laws)}</div>`,
     `<h2 id="artwork">Artwork candidates — generated, not approved</h2><div class="sec">${artSection(galleryAbs, base, src.art)}</div>`,
     `<h2 id="refine">Refinement candidates — the three weakest paintings</h2><div class="sec">${refineSection(galleryAbs, base, src.refine)}</div>`,
+    `<h2 id="study">Guidance and size — copying, ControlNet, and the band</h2><div class="sec">${studySection(galleryAbs, base, src.study)}</div>`,
     `<h2 id="how">How to read this</h2><div class="sec">
       <div class="sub">Three kinds of work, three kinds of evidence. A gate that rejects is a statement about a threshold,
       not about taste; a candidate the machine kept is not an approved painting. The page copies numbers from
@@ -566,7 +840,7 @@ function build({ base, out }) {
         repairing or rejecting each one.</div>
       </div>
       <div class="sub" style="margin-top:12px">Sources: <code>${esc(COURTS)}</code>, <code>${esc(LAWS)}</code>,
-      <code>${esc(ART)}</code>.</div></div>`,
+      <code>${esc(ART)}</code>, <code>${esc(REFINE)}</code>, <code>${esc(STUDY)}</code>.</div></div>`,
   ].join("\n");
 
   const html = page({
@@ -578,15 +852,11 @@ function build({ base, out }) {
       Nothing here is merged, selected or approved.`,
   });
   fs.writeFileSync(path.join(galleryAbs, "index.html"), html);
+  ASSETS = null;
 
-  // Every link the page carries must resolve on disk.
-  let checked = 0;
-  const missing = [];
-  for (const m of new Set([...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((x) => x[1]))) {
-    if (/^(https?:|#|data:|mailto:)/.test(m)) continue;
-    checked++;
-    if (!fs.existsSync(path.resolve(galleryAbs, m))) missing.push(m);
-  }
+  // Every link the page carries must resolve on disk, inside this folder: the server refuses to climb out of it.
+  const links = checkLinks(galleryAbs, html);
+  const checked = links.checked, missing = links.missing, outside = links.outside;
 
   const summary = {
     schema: "republic.art.lab.gallery/1",
@@ -595,13 +865,30 @@ function build({ base, out }) {
     out: path.relative(ROOT, galleryAbs).split(path.sep).join("/"),
     pages: ["index.html"],
     sources: {
-      refine: { file: REFINE, found: !!src.refine, candidates: src.refine ? (src.refine.candidates || []).length : 0 },
       courts: { file: COURTS, found: !!src.courts, directions: counts.courts },
       laws: { file: LAWS, found: !!src.laws, directions: counts.laws },
       artwork: { file: ART, found: !!src.art, candidates: counts.artwork, rejected: counts.artworkRejected },
+      refine: { file: REFINE, found: !!src.refine, candidates: src.refine ? (src.refine.candidates || []).length : 0 },
+      study: { file: STUDY, found: !!src.study, frames: counts.study },
     },
+    study: src.study
+      ? {
+          frames: counts.study,
+          outcomes: src.study.outcomes || null,
+          retries: src.study.retries || null,
+          rankerCheck: src.study.rankerCheck
+            ? { separated: src.study.rankerCheck.separated, cases: src.study.rankerCheck.cases }
+            : null,
+          agreement: src.study.agreement
+            ? Object.fromEntries(Object.entries(src.study.agreement).filter(([k]) => k !== "rows"))
+            : null,
+          bands: src.study.bands
+            ? { band: src.study.bands.band, dpr: src.study.bands.dpr, cuts: Object.keys(src.study.bands.rows || {}).length }
+            : null,
+        }
+      : null,
     counts,
-    links: { checked, missing },
+    links: { checked, missing, outside },
     ranking: src.art
       ? (() => {
           const r = rankArtwork(src.art);
@@ -617,13 +904,13 @@ function build({ base, out }) {
     note: "Numbers are copied from the three records; the page measures nothing and decides nothing. The artwork order is a control computed from those numbers, not an approval.",
   };
   fs.writeFileSync(path.join(galleryAbs, "gallery.json"), JSON.stringify(summary, null, 1) + "\n");
-  return { galleryAbs, summary, missing };
+  return { galleryAbs, summary, missing, outside };
 }
 
 function main() {
   const base = path.resolve(arg("dir") || arg("fixture") || ROOT);
   const out = arg("out") || path.join(base, "QA/screenshots/artwork-lab/gallery");
-  const { galleryAbs, summary, missing } = build({ base, out: path.resolve(out) });
+  const { galleryAbs, summary, missing, outside } = build({ base, out: path.resolve(out) });
   console.log(
     JSON.stringify(
       {
@@ -637,6 +924,11 @@ function main() {
       1
     )
   );
+  if (outside.length) {
+    console.error("links outside the gallery folder: " + outside.join("; "));
+    process.exitCode = 1;
+    return;
+  }
   if (missing.length) {
     console.error("broken links: " + missing.join("; "));
     process.exitCode = 1;
@@ -692,6 +984,9 @@ function serve(dir, port = 8017) {
 module.exports = {
   build,
   serve,
+  checkLinks,
+  assetStore,
+  pageAsset,
   controlScore,
   rankArtwork,
   resolveImage,
@@ -703,6 +998,10 @@ module.exports = {
   COURTS,
   LAWS,
   ART,
+  REFINE,
+  STUDY,
+  rubricMean,
+  REVIEW_DIMS,
   ROOT,
 };
 if (require.main === module) {

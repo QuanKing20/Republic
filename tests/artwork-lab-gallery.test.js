@@ -8,7 +8,7 @@ const os = require("os");
 const path = require("path");
 const { spawn, spawnSync } = require("child_process");
 
-const { build } = require("../tools/qa/art-director/artwork-lab-gallery.js");
+const { build, serve, checkLinks } = require("../tools/qa/art-director/artwork-lab-gallery.js");
 
 const BUILDER = path.join(__dirname, "..", "tools", "qa", "art-director", "artwork-lab-gallery.js");
 const PNG = Buffer.from(
@@ -137,9 +137,15 @@ test("all three sources render one page with the three sections and no broken li
   assert.match(html, /attempt 1/, "a repaired candidate says which attempt survived");
   assert.match(html, /press room/, "a rejected attempt stays on the page");
 
-  assert.deepEqual(summary.counts, { courts: 2, laws: 2, artwork: 2, artworkRejected: 1 });
+  assert.deepEqual(summary.counts, { courts: 2, laws: 2, artwork: 2, artworkRejected: 1, study: 0 });
   assert.equal(summary.links.missing.length, 0);
-  assert.ok(summary.links.checked >= 8, "the link check looked at every image");
+  // The fixture repeats one picture file, and a copy is named by the digest of its bytes, so those eight <img> tags
+  // share one copy. The count is therefore the number of distinct links, and every one of them must exist in the folder.
+  assert.ok(summary.links.checked >= 1, "the link check looked at the page's images");
+  assert.deepEqual(summary.links.outside, [], "no link leaves the gallery folder");
+  const shown = [...new Set([...html.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]))];
+  assert.ok(shown.length >= 1);
+  for (const src of shown) assert.ok(fs.existsSync(path.join(out, src)), "every image sits beside the page: " + src);
   assert.equal(JSON.parse(fs.readFileSync(path.join(out, "gallery.json"), "utf8")).sources.artwork.found, true);
 
   fs.rmSync(root, { recursive: true, force: true });
@@ -304,6 +310,88 @@ test("without a pairwise block every candidate is ranked and the page says the v
   fs.rmSync(root, { recursive: true, force: true });
 });
 
+// ----------------------------------------------------------------------------------------------- guidance study
+function studyRecord(root, { frames, bands, agreement, variety, methods }) {
+  put(
+    root,
+    "QA/screenshots/art-study/study.json",
+    JSON.stringify({
+      schema: "republic.art.study/1",
+      scenes: [{ id: "citizen-office" }],
+      frames,
+      bands: { band: [1200, 282], dpr: 2, rows: bands },
+      methods: methods || { "text-to-image-1344": { n: 1, controlMean: 0.83, styleMean: 0.61, contentCopyMean: -0.02, rubricMean: 3.6, sharpnessMean: 0.004 } },
+      variety: variety || { "citizen-office": { n: 1, pairs: 0, distinct: 0, floor: 0.12, minMae: null } },
+      rankerCheck: { separated: 4, cases: 4 },
+      agreement: agreement || {
+        models: ["qwen3-vl:8b-instruct"],
+        control: { separated: 12, cases: 12, meanGap: 0.14, thinnestGap: 0.013 },
+        "qwen3-vl:8b-instruct": { separated: 8, cases: 12, meanGap: 1.2, thinnestGap: -0.5 },
+      },
+      retries: { budget: 8, used: 2 },
+      outcomes: { frames: frames.length, hires: 1, guide: 1, controlnet: 0, upscale: 1, retriesUsed: 2, retryBudget: 8 },
+    })
+  );
+}
+
+const studyFrame = (root, id, stage, extra) =>
+  ({ id, stage, scene: "citizen-office", tag: "wide", file: path.relative(root, png(root, `QA/screenshots/art-study/${id}.png`)),
+    method: "text-to-image-1344", prompt: "a district office, wide view", control: 0.83, fails: [],
+    scores: { sharpness: 0.004 }, review: { semantic: 4, anatomy: 5, composition: 4, lighting: 5, hierarchy: 4, context: 4, craft: 3 },
+    dinov3: { styleToReferences: 0.61, contentCopy: -0.02 }, ...extra });
+
+test("the guidance study shows a before-and-after at the band and the reviewer agreement test", () => {
+  const root = tmpRoot();
+  const hires = studyFrame(root, "hires-citizen-office-wide", "hires");
+  const guide = studyFrame(root, "guide-citizen-office-precise-045", "guide", {
+    config: { node: "IPAdapterPreciseStyleTransfer", weight: 0.45, why: "precise style transfer" }, layoutToReference: 0.42, layoutBaseline: 0.36,
+  });
+  const up = studyFrame(root, "up-citizen-office-lanczos", "upscale", { method: "lanczos-1344" });
+  const bands = {
+    "shipped-citizen-office": { at1x: { sharpness: 0.0012, spread: 0.4, control: 0.6 }, img1x: path.relative(root, png(root, "QA/screenshots/art-study/bands/shipped-1x.png")), size: [830, 465] },
+    [hires.id]: { at1x: { sharpness: 0.0021, spread: 0.45, control: 0.8 }, img1x: path.relative(root, png(root, "QA/screenshots/art-study/bands/hires-1x.png")) },
+    [up.id]: { at1x: { sharpness: 0.0014, spread: 0.41, control: 0.65 }, img1x: path.relative(root, png(root, "QA/screenshots/art-study/bands/up-1x.png")) },
+  };
+  studyRecord(root, { frames: [hires, guide, up], bands });
+  const out = path.join(root, "gallery");
+  const { summary, missing } = build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+
+  assert.deepEqual(missing, [], "every band cut resolves on disk");
+  assert.equal(summary.study.frames, 3);
+  assert.match(html, /Before and after, at the artwork band/);
+  assert.match(html, /the painting that ships today/);
+  assert.match(html, /band detail 1\.8× the shipped painting/, "the band comparison is stated as a ratio, not a feeling");
+  assert.match(html, /Reference guidance: keeping the look and dropping the content/);
+  assert.match(html, /Do the automated reviewers agree with a known control/);
+  assert.match(html, /12 \/ 12/, "the control's own agreement is shown beside the reviewers'");
+  assert.match(html, /8 \/ 12/, "the reviewer's disagreement is shown, not hidden");
+  assert.match(html, /Bigger: generated, upscaled, or both/);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("a band cut that is not on disk fails the build instead of showing an empty frame", () => {
+  const root = tmpRoot();
+  const hires = studyFrame(root, "hires-citizen-office-wide", "hires");
+  const bands = {
+    "shipped-citizen-office": { at1x: { sharpness: 0.001, spread: 0.4, control: 0.6 }, img1x: "QA/screenshots/art-study/bands/not-there-1x.png" },
+    [hires.id]: { at1x: { sharpness: 0.002, spread: 0.4, control: 0.8 }, img1x: path.relative(root, png(root, "QA/screenshots/art-study/bands/hires-1x.png")) },
+  };
+  studyRecord(root, { frames: [hires], bands });
+  const out = path.join(root, "gallery");
+  const { missing } = build({ base: root, out });
+  assert.ok(missing.length > 0, "the missing band is caught, not drawn as a hole");
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("the rubric mean is the seven named dimensions and never an unreviewed frame", () => {
+  const { rubricMean } = require("../tools/qa/art-director/artwork-lab-gallery.js");
+  assert.equal(rubricMean({ semantic: 4, anatomy: 3, composition: 5, lighting: 4, hierarchy: 3, context: 4, craft: 5 }), 4);
+  assert.equal(rubricMean({ semantic: 2, anatomy: 2, composition: 2, lighting: 2, hierarchy: 2, context: 2, craft: 2 }), 2);
+  assert.equal(rubricMean({ model: "qwen3-vl:8b-instruct", error: "unparsable" }), null);
+  assert.equal(rubricMean(null), null);
+});
+
 // ------------------------------------------------------------------------------------------------------- launcher
 const net = require("net");
 
@@ -317,6 +405,183 @@ function freePort() {
     });
   });
 }
+
+// ------------------------------------------------------------------------- asset routing over the real server
+// The owner gallery used to emit `src="../../art-refinement/x.png"`. A browser opened on the file system loaded it; the
+// review server, which serves the gallery folder and refuses every path that climbs out of it, answered 403 and the
+// owner saw broken pictures. These tests hold the page to the server: every picture is copied inside the folder, every
+// request answers 200, and every image decodes.
+
+// Distinct pictures on purpose: the gallery names its copies by the digest of their bytes, so a fixture made of one
+// repeated file would collapse into one copy and the count of loaded pictures would prove nothing.
+const zlib = require("zlib");
+const CRC = (() => {
+  const t = new Int32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c; }
+  return (buf) => { let c = -1; for (const b of buf) c = t[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+})();
+function chunk(type, data) {
+  const head = Buffer.alloc(4); head.writeUInt32BE(data.length);
+  const body = Buffer.concat([Buffer.from(type, "latin1"), data]);
+  const crc = Buffer.alloc(4); crc.writeUInt32BE(CRC(body));
+  return Buffer.concat([head, body, crc]);
+}
+/** A valid 1x1 PNG in a chosen colour, so every record can own a different picture. */
+function pngColour(r, g, b) {
+  const ihdr = Buffer.from([0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0, 0, 0]);
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk("IHDR", ihdr),
+    chunk("IDAT", zlib.deflateSync(Buffer.from([0, r, g, b]))),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
+/** Width and height from a PNG header, so a 200 with an empty body cannot pass as a picture. */
+function pngSize(body) {
+  assert.equal(body.slice(1, 4).toString("latin1"), "PNG", "not a PNG");
+  return { width: body.readUInt32BE(16), height: body.readUInt32BE(20) };
+}
+
+function fullGallery() {
+  const root = tmpRoot();
+  let n = 0;
+  const distinct = (rel) => put(root, rel, pngColour((n++ * 37) % 256, (n * 61) % 256, (n * 97) % 256));
+  courtsRecord(root, [
+    distinct("QA/screenshots/courts-directions/shipped/a.png"),
+    distinct("QA/screenshots/courts-directions/caseboard/b.png"),
+    distinct("QA/screenshots/courts-directions/bench-ledger/c.png"),
+  ]);
+  lawsRecord(root, [distinct("QA/screenshots/game-lines/screens/laws.png"), distinct("QA/screenshots/game-lines/screens/laws--01.png")]);
+  artRecord(root, [
+    distinct("QA/screenshots/artwork-lab/primary-1.png"),
+    distinct("QA/screenshots/artwork-lab/primary-2.png"),
+    distinct("QA/screenshots/artwork-lab/primary-3.png"),
+  ]);
+  return { root, out: path.join(root, "gallery") };
+}
+
+function listen(dir) {
+  const server = serve(dir, 0);
+  return new Promise((resolve, reject) => {
+    server.once("error", reject);
+    if (server.listening) resolve({ server, port: server.address().port });
+    else server.once("listening", () => resolve({ server, port: server.address().port }));
+  });
+}
+
+const close = (server) => new Promise((resolve) => server.close(resolve));
+
+const pictures = (html) => [...html.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+
+test("every picture is copied beside the page: no link leaves the served folder", () => {
+  const { root, out } = fullGallery();
+  const { summary, missing, outside } = build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  const srcs = [...new Set(pictures(html))];
+
+  assert.ok(srcs.length >= 5, "the fixture page shows every record's picture");
+  assert.deepEqual(outside, [], "no link points outside the gallery folder");
+  assert.deepEqual(missing, [], "no link is dangling");
+  for (const src of srcs) {
+    assert.match(src, /^assets\/[a-f0-9]{16}\.png$/, "a picture is named inside the folder: " + src);
+    assert.ok(fs.existsSync(path.join(out, src)), "the copy on disk exists: " + src);
+  }
+  // The originals stay where the records found them: the gallery copies, it never moves or edits evidence.
+  assert.ok(fs.existsSync(path.join(root, "QA/screenshots/courts-directions/shipped/a.png")), "the source picture is untouched");
+  assert.equal(summary.links.outside.length, 0);
+  assert.ok(summary.links.checked >= srcs.length, "the link check counted every image");
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("a link outside the gallery folder is a failure even when the file exists", () => {
+  const root = tmpRoot();
+  const out = path.join(root, "gallery");
+  fs.mkdirSync(out, { recursive: true });
+  png(root, "QA/screenshots/art-refinement/outside.png");
+  const html = '<img src="../QA/screenshots/art-refinement/outside.png"><img src="assets/real.png">';
+  png(out, "assets/real.png");
+
+  const links = checkLinks(out, html);
+  assert.deepEqual(links.missing, [], "both files exist on disk");
+  assert.deepEqual(links.outside, ["../QA/screenshots/art-refinement/outside.png"], "the escaping link is named");
+  assert.equal(links.checked, 2);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("the server answers 200 for every picture and every picture has real pixels", async () => {
+  const { root, out } = fullGallery();
+  build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  const srcs = pictures(html);
+  const { server, port } = await listen(out);
+  try {
+    const page = await fetch(`http://127.0.0.1:${port}/`);
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /Owner review: Courts, Laws and new artwork/);
+    for (const src of srcs) {
+      const response = await fetch(`http://127.0.0.1:${port}/${src}`);
+      assert.equal(response.status, 200, "the server serves " + src);
+      const size = pngSize(Buffer.from(await response.arrayBuffer()));
+      assert.ok(size.width > 0 && size.height > 0, "the picture has pixels: " + src);
+    }
+    // The server is not a file browser: nothing outside the folder is reachable.
+    const escape = await fetch(`http://127.0.0.1:${port}/../QA/screenshots/courts-directions/shipped/a.png`);
+    assert.ok([403, 404].includes(escape.status), "a path that climbs out is refused, got " + escape.status);
+  } finally {
+    await close(server);
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// Playwright is installed by the career-interface and qa workflows; elsewhere this test skips rather than fails, and
+// the plain-server test above still proves the routing. This one adds what only a browser can see: decoding, and the
+// page's real width against the window.
+let pw = null;
+try { pw = require("playwright"); } catch (e) { }
+
+test("in a browser, every preview decodes over the server and the page never scrolls sideways", { skip: pw ? false : "playwright is not installed" }, async () => {
+  const { root, out } = fullGallery();
+  build({ base: root, out });
+  const { server, port } = await listen(out);
+  const browser = await pw.chromium.launch({ headless: true, args: ["--no-sandbox"] });
+  try {
+    const seen = [];
+    for (const width of [1440, 360]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const status = [];
+      page.on("response", (r) => { if (/\.png$/i.test(new URL(r.url()).pathname)) status.push({ url: r.url(), code: r.status() }); });
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
+      await page.evaluate(async () => {
+        [...document.images].forEach((i) => { i.loading = "eager"; });
+        for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 20)); }
+        window.scrollTo(0, 0);
+        await Promise.allSettled([...document.images].map((i) => i.decode().catch(() => { })));
+      });
+      const images = await page.evaluate(() => [...document.images].map((i) => ({ src: i.getAttribute("src"), width: i.naturalWidth, complete: i.complete })));
+      const layout = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, inner: innerWidth }));
+
+      assert.ok(images.length >= 7, "the page shows the pictures at " + width + " px");
+      for (const i of images) {
+        assert.equal(i.complete, true, `${i.src} finished loading at ${width} px`);
+        assert.ok(i.width > 0, `${i.src} decoded real pixels at ${width} px`);
+      }
+      for (const s of status) assert.equal(s.code, 200, `${s.url} answered ${s.code} at ${width} px`);
+      assert.equal(layout.scrollWidth, layout.inner, `no horizontal overflow at ${width} px (${layout.scrollWidth} > ${layout.inner})`);
+      assert.deepEqual(errors, []);
+      seen.push({ width, images: images.length, requests: status.length });
+      await page.close();
+    }
+    assert.deepEqual(seen.map((s) => s.width), [1440, 360]);
+    assert.ok(seen.every((s) => s.requests >= s.images), "every picture was requested over HTTP");
+  } finally {
+    await browser.close();
+    await close(server);
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test("--serve builds the page, answers on loopback, and stops when killed", async () => {
   const root = tmpRoot();
