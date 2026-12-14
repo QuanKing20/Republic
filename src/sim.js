@@ -105,7 +105,11 @@ const saveStored=()=>{const t=saveText();try{return t.length>=SAVE_PACK_AT?(pack
 const slotRaw=k=>localStorage.getItem("rps"+k);
 // plain JSON text of a slot, or null when the slot is empty or its packed data is damaged (callers check slotRaw first)
 function slotText(k){const raw=slotRaw(k);return raw==null?null:unpackText(raw)}
-function sv(k,q){if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserWrite(k,q);try{localStorage.setItem("rps"+k,saveStored());if(k==="A"){SVWARN=0;SVFAIL=""}try{localStorage.setItem("rpm"+k,JSON.stringify(metaOf()))}catch(e){}if(!q){msg="Saved to slot "+k+".";render()}return true}catch(e){const full=e&&/quota|storage/i.test((e.name||"")+(e.message||""));const reason=full?"Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your game.":"Saving is unavailable in this view.";if(k==="A")SVFAIL=reason;if(!q||!SVWARN){SVWARN=1;msg=reason;render()}return false}}
+function sv(k,q){if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserWrite(k,q);try{localStorage.setItem("rps"+k,saveStored());if(k==="A"){SVWARN=0;SVFAIL=""}try{localStorage.setItem("rpm"+k,JSON.stringify(metaOf()))}catch(e){
+ // The slot committed, but its previous label now describes another save.
+ // Drop only the derived index. slotMeta can read the committed payload.
+ try{localStorage.removeItem("rpm"+k)}catch(ignore){}
+}if(!q){msg="Saved to slot "+k+".";render()}return true}catch(e){const full=e&&/quota|storage/i.test((e.name||"")+(e.message||""));const reason=full?"Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your game.":"Saving is unavailable in this view.";if(k==="A")SVFAIL=reason;if(!q||!SVWARN){SVWARN=1;msg=reason;render()}return false}}
 function ld(k){if(typeof SB!=="undefined"&&SB.enabled){MN.on=1;return mnLoad(k)}const raw=slotRaw(k);if(raw==null)msg="That slot is empty.";else{const t=unpackText(raw);if(t==null)msg="That save could not be read; your current game is untouched.";else if(loadText(t))msg="Loaded slot "+k+"."}render()}
 function exportSave(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([saveText()],{type:"application/json"}));a.download=`republic-${G.home}-${dt().replace(" ","-")}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
 // Both file pickers use the same replacement decision. Ignore reads after navigation or a newer selection.

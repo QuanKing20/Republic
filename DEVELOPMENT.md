@@ -1,3 +1,284 @@
+## Dec 14 THE TWELVE-QUARTER CHECK THE RECORD PROMISED IS NOW MADE (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** Every ledger row of a law younger than twelve quarters said "checked again at 12 quarters", and nothing
+ever checked again. The six-quarter review moved a sponsor, an issue and the press, then the same law was never read
+again: the twelve-quarter figures were recorded and displayed, but no consequence, no confirmation and no correction
+ever followed from them. A law whose early result did not survive had no political cost, and one that held was never
+credited a second time.
+
+**The change** (`src/office.js` `lgTwelve`/`lgConf6`/`npcLawTwelve`, `lawReview`; `src/almanac.js` `lgStory.raw`;
+no new randomness, no save version change — `done12` is an optional field of the record):
+
+- **Every law with an early verdict is read again at twelve quarters**, once (`npcLawTwelve`). Only a verdict the
+  six-quarter review actually acted on can be confirmed, so a review that ended without a consequence is not reopened.
+- **Four honest outcomes:** *held* (the twelve-quarter figures agree and the sponsor gains again at half the six-quarter
+  weight), *reversed* (they point the other way and the sponsor loses at half weight), *faded* (the measured difference
+  went back inside the normal swing: no standing change and the record says the result did not hold), and *unclear*
+  (the measures went both ways: no standing change, nothing confirmed or denied).
+- **What is read, and what is weighed.** Persistence is read from the twelve-quarter figures themselves, before the
+  evidence gate (`lgStory.raw`); the weight of any second consequence comes from the evidence of the six-quarter claim
+  being checked (`lgConf6`). This was a correction during the work: the first version read the second verdict through
+  the twelve-quarter evidence gate, and because a longer window always holds more competing laws, it declared 11 of 12
+  early results "not held" — a claim about failure that the figures did not support. Persistence is a fact about the
+  measurement; it does not re-attribute the cause.
+- **The player's own law gets the same second reading in the diary** ("Twelve quarters on, the X Act still looks to be
+  working"), without a second approval move: approval was already moved by the six-quarter judgement.
+- **An old save does not replay checks it slept through:** a record whose twelve-quarter date is more than eight
+  quarters past is marked as checked without inventing a record.
+
+**Measured** (nine natural careers, legislator/cautious/statesman x seeds 3, 8, 12 x 40 quarters;
+`qa-report/npc-6q-twelve.txt`): 93 second readings ran. Of the 12 laws whose six-quarter verdict was decisive, 10 held,
+1 reversed, 0 faded, 1 was unclear; 13 sponsors answered a second reading (including the six-quarter moves, 15 in
+total); history entries 83 -> 92 and the press carries a second line for each confirmable result. 0 errors.
+
+**Tests.** `tests/office-law-twelve.test.js` (8): a held result, a reversal, a fade, an unclear reading, a crowded
+second window that does **not** deny a well-measured early result, a review without a consequence that is not reopened,
+an old save that does not replay, the player's own diary line, and no random numbers. All 8 fail on `cf181b79b`.
+Browser: `tools/qa/qa-law-twelve.js` exit 0 with the twelve-quarter row in the Laws tab, the sponsor's timeline entry
+and the second press line, and two screenshots reviewed.
+
+**Limit:** a reversal or a fade is still measured against other states, so it is a statement about the figures, not a
+proof that the law turned. The wording never says the law failed when the figures only say the difference went away.
+## Dec 14 WHAT A LAW CAN BE CREDITED WITH, AND WHAT THE RECORD SAYS WHEN IT CANNOT (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** The previous cycle gave every state law the player did not carry a measured six-quarter record. In
+nine natural careers 76 of 99 reviewed laws then said nothing at all: no verdict, no consequence, no press, no line
+in the sponsor's dossier. The player could read "Inconclusive" and learn nothing about why, and the member who
+carried the law answered for nothing.
+
+**The investigation.** `tools/qa/lab/npc-law-why.js` replays nine careers and records, for each reviewed law, the
+verdict, the evidence score and every reason the ledger gave. In 96 of 99 windows **four to nine other state laws
+took effect in the same period**, and the evidence grade loses two of its three points at three or more
+("4 other laws took effect in the same period"). A legislature that enacts about one law a quarter therefore made the
+deduction a constant: it distinguished nothing, and the review returned before it could say anything. A second
+error counted **federal** statutes as competing state laws, though a federal statute binds the comparison states too
+and cancels in the comparison. `tools/qa/lab/npc-law-score.js` measured that error: it accounted for 22 laws graded
+thin that were not crowded by their own state's laws.
+
+**The change** (`src/office.js` `lgContext`/`lawLedger`/`lgConf`/`npcLawReview`, `src/help.js`; no save change, no
+new randomness):
+
+- **Federal statutes are not competing state laws.** They move both sides of the difference-in-differences, so they
+  cannot explain this state's difference from the others; counting them charged every state law for a national
+  policy. Only state laws enacted in the window are counted.
+- **The whole window is counted.** `cx.ovn` is the full count (the record names four); `lgConf` shares credit over
+  the whole window rather than the four it can name. The ledger also reports the law's share of the window's
+  provisions ("this law is about 11% of the measures that took effect in that period"), because that share, not the
+  count alone, is what makes one law unattributable.
+- **The evidence grade is not relaxed.** Three or more competing state laws still mean thin evidence: the measured
+  change belongs to the bundle and the model cannot split it. Nothing here turns a crowded window into proof.
+- **A review that cannot support a consequence is written down.** `npcLawReview` now records it instead of
+  returning, whether the verdict is thin (64), one unsettled signal (12), flat (9) or mixed (1): the world history
+  names the law, its sponsor and the measures it cannot be separated from; the press carries one line that says
+  plainly that nothing shows the law failed; the sponsor's dossier keeps a note; the diary records it. No standing
+  change, no blame on the issue, and **no judgement of the player's recorded vote**: "no verdict" is a fact about
+  the record, not a claim about the law.
+- **The note is information, not a favour:** it carries weight 0, so it cannot move a relationship.
+
+**Measured** (nine natural careers: legislator, cautious, statesman x seeds 3, 8, 12 x 40 quarters; identical
+seeds, base `e496023aa` against the candidate; `qa-report/npc-6q-base.txt`, `npc-6q-candidate.txt`). The verdict is
+read from the **six-quarter** entry the review actually read; the older audit read the twelve-quarter entry, which
+is a different reading, and that is corrected here.
+
+| | base `e496023aa` | candidate |
+|---|---|---|
+| reviewed laws | 99 | 99 |
+| working / backfiring / mixed | 1 / 1 / 0 | 6 / 7 / 1 |
+| one signal / no visible effect / inconclusive | 12 / 9 / 76 | 12 / 9 / 64 |
+| reviews without a consequence that leave a durable record | 0 | 86 (84 history entries, 82 sponsor notes) |
+| sponsors moved / judgements of the player's vote | 2 / 0 | 15 / 6 |
+| follow-up stories / history entries | 1 / 66 | 6 / 82 |
+| letters naming a law | 21 of 31 | 25 of 33 |
+
+The two runs diverge after the first inconclusive record (104 against 105 laws, 31 against 33 letters) because a
+record changes what colleagues and voters do; every figure above is counted inside its own run.
+
+**Tests.** `tests/office-law-evidence.test.js` (6): a federal law is not counted as a competing state law; the
+whole window is counted and named; an inconclusive review writes the record with no standing change, no blame and no
+judgement of the vote; a flat review says "no measure moved" without blame; a first signal with no usable evidence is
+named as a first signal and moves nothing; the path draws no random numbers. Five of the six fail on `e496023aa` (the
+sixth is the seed guard, which must pass everywhere). `tests/lawreact.test.js`
+still passes its placebo: an inert law is rarely decisive.
+
+**What is still not possible.** A measured bundle cannot be split between the laws that made it up, and the audit
+shows why the honest answer is often "no verdict": the median reviewed law holds 11% of its window's provisions. The
+next improvement is a design change, not a threshold: a comparison that varies one law against the others across
+quarters, or a per-provision measure where the model can identify it.
+## Dec 14 LAWS THE PLAYER DID NOT CARRY (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** The game measured the player's own laws at 2, 6 and 12 quarters, and made interest groups, voters,
+colleagues and constituents react to the result. Every other law the same chamber passed became a real law with
+real effects and no record at all: no measured outcome, no reaction from residents or groups, no cost or credit
+for the member who carried it, no follow-up in the press, and no change in what the state was arguing about. In
+ordinary play most laws that changed the state belonged to somebody else and left no trace a player could see.
+
+**The change** (`src/congress.js` `lawOf`, `src/office.js` `npcLawReview`/`conLaw`/`conLawQ`, `src/almanac.js`
+`lgFollow`, `src/ui.js` `npcLawsH`; save version stays 11 — `G.nlaws` is an optional list, and an older save simply
+starts collecting it):
+
+- **One record, one method.** A state law the player did not sponsor is recorded with the same fields as the
+  player's own (`G.nlaws`): what it was for, the starting economy, the industry snapshot, reserves, the five income
+  fifths, the state's pre-enactment trend and the placebo snapshot. `npcLawReview` runs the existing `lawLedger` at
+  2, 6 and 12 quarters, so the verdict uses the same difference-in-differences against the other states, the same
+  `±` normal-swing band and the same evidence grade. Federal laws stay out: a nationwide change moves the
+  comparison states too.
+- **The sponsor answers.** A clear verdict moves the carrying member's standing by 2.5 × the evidence weight (down
+  for a failure, up for a success) and is written to their career timeline and to the world history with their name,
+  so their dossier explains it. One signal with nothing contradicting it moves them at 1.1 and is described as an
+  early sign. Anything else leaves the record inconclusive.
+- **The player's own vote is judged.** If the player's recorded vote on the bill was Yea, the measured result
+  enters their public record (`pub`, weighted by evidence), interest groups judge the law as they judge the
+  player's own, and the diary names the vote. A Nay on a law that failed works in the player's favor; not voting
+  carries nothing. No flat bonus, no new currency.
+- **The issue stays alive.** A clear failure raises that issue's salience (`G.sal`), which the vote model already
+  reads as public pressure, which shapes which concerns future letters raise, and which weighs new constituency
+  mail — so a law passed by somebody else changes what the player is asked about for several quarters.
+- **Constituents answer it.** `conLaw` now looks at the player's own laws and at the laws the legislature passed;
+  `conLawQ` writes the resident's words for a law the player did not carry (a working law thanked, a failing law
+  named with "Whoever wrote it should answer for it"), and, when there is no verdict, states what the resident can
+  see and says plainly that nobody can tell whether the two are connected. The three no-verdict phrasings rotate by
+  the number of earlier letters about that law, so a career never repeats one paragraph. A failing law still offers
+  *Pledge to amend the …*, which opens the drafting desk on that law (`lgFollow` searches both records).
+- **The screen shows it.** The Laws tab lists the latest four under *Laws the legislature passed without you*, with
+  the same checkpoints (2Q/6Q/12Q), the same measured figures and the same "adjusted comparisons, not proof" note.
+- **Seed preservation:** the record, the review and all wording draw nothing from the seeded stream. Existing saves
+  and seeds replay exactly as before.
+
+**Research:** `docs/research/npc-sponsored-laws.md` (PSRM 2023 on constituents and effectiveness; JEPOP 2024 on
+productivity and accountability; Journal of Politics 2022 on effectiveness and primaries; APSR 2025 state
+legislative effectiveness scores; PLOS One 2020 on majority-party blame; PNAS 2023 on voters rewarding
+grandstanding). The rules follow the research: opinion moves only where a measured result and moderate evidence
+exist, blame attaches to the sponsor, and nothing is credited to a law the comparison cannot isolate.
+
+**Evidence, measured on real play** (9 careers: legislator, cautious and statesman strategies × seeds 3/8/12 × 40
+quarters; `tools/qa/lab/npc-law-audit.js` and `tools/qa/lab/constituent-audit.js`, no state edited):
+
+| | NPC state laws recorded | reviewed at 6 quarters | letters about some law (of 31) | letters about a law the player did not carry | errors |
+|---|---|---|---|---|---|
+| before (`a53a468c3`) | 0 | 0 | 8 (26%) | 0 | 0 |
+| after | 104 | 99 | **22 (71%)** | **21** | 0 |
+
+The 99 reviews produced 1 backfiring law, 0 working, 0 mixed and 80 inconclusive: in these careers ten laws or more
+were in force in the same window, the ledger's evidence model counts each as a possible cause, and the record says
+so instead of inventing one. 40 records carry a recorded player vote, 2 sponsors' timelines moved, 1 follow-up
+story was printed and 66 history entries were written; 0 errors in both audits. A sample from the run: *"The
+Minimum Wage Act was supposed to fix welfare, and it did not: unemployment rose 0.4 points more than the national
+trend. Whoever wrote it should answer for it. I voted for you. What is the plan?"*
+
+**Browser:** `node tools/qa/qa-npc-laws.js` — the Laws screen shows the new section and the measured card
+(`qa-report/npc-laws/laws-screen.png`), the letter names the law, *Pledge to amend the Fair Wages Act* opens the
+drafting desk with *Amend the Fair Wages Act:* written (`npc-letter.png`, `npc-draft.png`), 0 page errors.
+
+**Regression:** `tests/office-npc-laws.test.js` (8 tests) fails 8/8 on `a53a468c3` and passes here: the record of
+a carried law, the player's own bill excluded, the verdict moving the sponsor and the timeline, a Yea and a Nay
+judged by the result, a resident naming a law the player did not carry, the no-verdict wording making no causal
+claim, the pledge opening the desk, and the no-random-number guarantee.
+
+**Known limits (not hidden, not fixed here):** most six-quarter verdicts are inconclusive in busy legislatures, so
+the sponsor consequence fires rarely; federal laws are not measured this way; district-level figures are not used;
+and no human-length session was played.
+
+## Dec 14 CONSTITUENTS ANSWER THE RECORD (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** The law ledger measured what each enacted law did at 2, 6 and 12 quarters, and interest groups and
+voters reacted to it. Constituent letters did not: `genCon` read only the current economy, so a resident never
+mentioned the law the player had passed. A law judged to be failing produced no reaction from the people it was
+meant to help, and the only follow-up on the Laws screen was a button. The legislative and constituency systems
+were disconnected in the place where a player would most expect to feel the connection.
+
+**The change** (`src/office.js`, `src/help.js`, no save-shape change; `lawId` on an inbox item is optional):
+
+- `conLaw(c)` finds the player's enacted law on the resident's concern with a six-quarter ledger verdict;
+  `conLawQ(c,L)` writes the resident's words from that verdict: a working law is thanked ("The … was meant to
+  help … housing costs eased 0.6 points"), a failing law is named as a failure ("Instead housing costs climbed
+  0.4 points"), and an early, mixed or thin verdict produces "cannot tell yet" with no causal claim.
+- A failing law changes the pledge to *Pledge to amend the law*. Taking it records a six-quarter promise and opens
+  the drafting desk with `Amend the <law>:` written; the player still analyzes and files it like any other bill
+  (`lgFollow`). The Desk, the promise ledger and the drafting desk are the game's existing ones.
+- A resident whose concern has a judged law is more likely to be the next to write (a weight in the existing
+  weighted draw). The draw itself is unchanged.
+- **Seed preservation:** the new functions read `G.snap` and `lgStory` and choose words with `hn`; they draw no
+  random numbers. Existing seeds and saves play out exactly as before, and loading never re-words a letter.
+
+**Research:** `docs/research/constituency-response.md` (Grimmer/Westwood/Messing APSR 2012 on credit claiming;
+Journal of Politics 2022 on contextual benchmarks; POPVOX 2026 and ACUS 2024 on casework; Judge-Lord AJPS 2026;
+PNAS 2024 on the limits of economic voting).
+
+**Evidence, measured on real play** (`node tools/qa/lab/constituent-audit.js`, 9 careers: legislator, cautious and
+statesman strategies × seeds 3/8/12 × 40 quarters, no state edited):
+
+| | letters | distinct paragraphs | consecutive repeats | about a law | answered | errors |
+|---|---|---|---|---|---|---|
+| before (6 careers) | 22 | 22 | 0 | 0 | 19 | 0 |
+| after (9 careers) | 31 | 31 | 0 | **8 (26%)** | 28 | 0 |
+
+The eight law letters name a real enacted law ("The Housing Supply Act passed, but I cannot tell yet whether it
+reached Cedarford"), so the connection now appears in ordinary play, not only in a fixture.
+
+**Regression:** `tests/office-record-letters.test.js` (5 tests) fails 5/5 on `fd7bdd486` and passes here. It covers
+a working law, a failing law and its amendment option, the pledge opening the drafting desk, the no-verdict case,
+and the no-random-number guarantee.
+
+**Browser:** `node tools/qa/qa-record-letter.js` (controlled scenario, labelled) renders the letter and presses its
+own button: the desk shows "Pledge to amend the Tenant Relief Act", and the press lands on the Drafting desk with
+"Tenant Relief Act Amendments" and `Amend the Tenant Relief Act:` in the text area, inbox item `done`, 0 page
+errors. Captures in `qa-report/record-letter/`.
+
+**Gates on this tree:** `npm test` **1572/1572 pass, 0 fail, 0 skipped** (was 1566); `node tools/audit-m16.js`
+errors none, defects none, overflow none (a first run hit a transient Playwright font timeout); desktop acceptance
+`128/128` at 1920×1080 and 2560×1440; secret scan 775 tracked files, 0 findings; repository audit 0 high; installed
+dependency inventory writes `qa-report/dependencies/installed.json`.
+
+**Open:** the letter uses state aggregates; district-level figures would need per-district measures. Only laws the
+player sponsored have ledger snapshots, so an NPC law still produces no letter. No new mechanics were added.
+
+## Dec 14 CHECKPOINT PUBLICATION RECOVERED (`freebuff/desktop-experience-233`)
+
+The lane had published all seven revisions and left a clean worktree, yet the checkpoint history ended at another
+lane's row and neither ledger carried an entry: recovery started from `f6b75f5c3` with nothing to resume from.
+Cause, in order: `--claim` was refused because the clone was shallow; the refusal was written down as a finding
+and the retry after `git fetch --unshallow` never happened; the lane then published with a plain `git push`,
+which the protocol cannot see and which creates no claim, receipt or row. The local branch name also differed
+from the PR branch, so `--push` would have created a second remote branch instead of updating the PR.
+
+Corrected: `--status` now names this branch's own checkpoint and counts the commits that row does not cover
+(`tools/checkpoint.js`), with a fixture test for all three states — recorded, unrecorded, no row for the branch
+(`tests/checkpoint.test.js`). The worktree is on the published branch name; claim, verify, checkpoint and release
+run against it. The case and the four rules that follow from it are written down in `docs/branch-owner.md`.
+
+**Gates on `f6b75f5c3`, re-run here.** Full suite **1,566/1,566**, 0 fail, 0 skipped. No game code changed by
+the recovery, so the measured gates of `c4b821938` stand (six careers `accepted:true` CA 4/4/4, OH 1/1/1;
+desktop 128/128; `audit-m16` 0/0/0; 200-quarter endurance; package **PASS 8/8**, `sha256 c2eb0382…`; recovery
+old → new package). Published revision and evidence: PR #237, `docs/desktop-consolidation-234/`.
+
+## Dec 13 DESKTOP CONSOLIDATION AND PLAYTEST READINESS (`freebuff/desktop-consolidation-234`)
+
+Continues #237 at `d3eab075`. Source revision `1c311c5bb`; pinned evidence re-measured at `310625249`.
+#234's accepted corrections are integrated from source, not from its regenerated captures: a metadata-only
+quota failure keeps the committed save and drops the stale label, a quota refusal keeps the pending import
+with an alert, dialogs inert the page and keep focus through the last election report, the winner is a
+labelled landmark, and slot labels read the loaded game's office. #235's single-writer checkpoint guard was
+evaluated: it correctly refused this shallow workspace ("Ownership requires full branch history"),
+so the claim → verify → checkpoint → release sequence ran in its disposable full-history fixtures
+(12/12). `git fetch --unshallow` is the prerequisite. It is cooperative and changes no permission.
+
+The 37 story expiries now name the file and the world's own default result instead of "You let it pass",
+and a file closed by events states its outcome. The investigation also found that a closed decision
+left the desk and its outcome was never rendered again: the Office **Recently** panel now shows the
+latest closed decisions with the real result, read at 1440px in Chromium. The 25×
+`<state>: <bill title>` headline repeat is gone: state law signings rotate four forms by lawbook id,
+and plant milestones rotate three. Eight careers over 336 quarters keep 0 errors and 0 unstated
+expires. Annual reviews and distinct retirements remain by design.
+
+**Gates at `c4b821938`.** Full suite **1,566/1,566**; six-career interface `accepted:true` (CA 4/4/4, OH
+1/1/1); desktop **128/128** at 1920×1080 and 2560×1440; `audit-m16` 0 errors, 0 defects, 0 overflow;
+200-quarter endurance pass; offline package **PASS 8/8** with a Chromium restart; save recovery from
+the old package to the new one pass (upgrade, restart, damaged import, quota, broadcast focus);
+exact-blob evidence 32/32. Playable ZIP: 588 files, 14,613,890 bytes,
+`sha256 c2eb0382f263ffc1a1f5801f5d04e66968c4b01a5034edde6338d28f7545acab`. `Play Republic.cmd` builds
+and opens the spoiler-free package. `ELX` stays 0; #236 was not integrated. Evidence:
+`docs/desktop-consolidation-234/`.
+
 ## Dec 13 INDEPENDENT #230 REVIEW, NEBRASKA BUDGET FIX AND 200-QUARTER ENDURANCE (`freebuff/desktop-integration-230`)
 
 ChatGPT Work's #230 (`18ef015d`, based on `e6448746`) was reviewed on the latest #229 successor `cdfa8183`.
@@ -1019,3 +1300,13 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - **Elections screen.** A citizen with no chamber seat no longer gets an empty bordered card (`ladderH`), and a player who has not filed is told the filing window and its remaining quarters instead of "You are not running this cycle".
 - **Measured.** Generic one-word resolutions 43 → 0 (3.5% → 0 of 1,235 decisions); decisions without a "why" 0; asks without a stake 0; dead bills without a reason 0; 0 errors over 336 quarters. Graphical careers in Chromium from `file://`: Ohio office path 16 quarters (310 actions, 0 failures, 1 law, state House → U.S. House) and citizen path 24 quarters (398 actions, 0 failures, lost 2028, county chair, seat in 2030 and 2032). Screenshots `qa/screenshots/intel/exp-office-2/` and `exp-citizen/`. The earlier dim captures were the 0.3 s `.view.fx` fade; the helper now waits 360 ms.
 - **Open.** Press-feed template repetition (25 identical NPC headlines per 336 quarters), the interest-group position paragraph, a pass on the 63 unanswered decisions, and an owner visual review. No spending, merge, release or mobile work.
+
+## Desktop experience integration and immersion (Freebuff, 2026-12-13, `freebuff/desktop-experience-233`)
+- Base: #233 at `a8b20bd8` (on verified #232 `9dccaf98`). Branch `freebuff/desktop-experience-233`; code commit `76ea7f05`. `SAVE_VER` stays 11 (optional fields only). No artwork, portrait, mobile, spending, merge or release work; `claude/political-strategy` untouched. Evidence: `docs/desktop-experience-233/README.md`.
+- **#231 evaluated, then partly adopted.** Credibility guard rail (promise record weighs on firm commitments and co-sponsor asks) integrated: no random numbers, no saved field, all gates pass. The legislative-record election term was **not adopted**: with it always on, the mandatory macro balance test failed at 19.2% of quarters with falling real output (160 of 832; limit 19%, norm ≈13%) while the six-career interface gate still returned `accepted:true`. The term changes who wins office and therefore which laws reach the economy. It now lives behind the unsaved `ELX` experiment switch (default 0 = shipped rules), with tests for both states and the measurement recorded in `docs/research/political-strategy-audit.md`.
+- **63 unanswered decisions resolved as feedback, not silence.** The audit now records each expiry's kind and stated outcome: 37 story asks and 5 story files close by design; 21 were choices the player could miss. Every kind now states its own true default (a missed vote is "recorded by the roll call", a missed objection "the chair goes ahead"), "Passed without action" is gone where the chamber did act, and decisions appear in the advance-time digest. Final audit: 63 expired, **0 with no stated outcome**.
+- **News and group voices.** Deterministic rotation for court filings, injunctions, rulings, federal and state law passage, governor budgets, ethics probes and White House attacks; governors speak at most once per eight quarters. Interest-group positions have three accounts that name the bill and say what the group will do at the roll call. The repeatedly printed phrases "Lawsuit challenges", "Judge allows", "upholds", "Federal law:", "Ethics probe" and "unveils a budget" no longer lead the audit's repetition list.
+- **Promises through recorded floor votes.** `tests/promise-votes.test.js` (5 tests) drives real roll calls: Yea keeps, Nay breaks, Not Voting leaves open, Present satisfies neither, a bill decided without a recorded vote leaves it unresolved with the reason. Found and fixed a precedence bug in `pledgesDue` that voided live promises whenever any bill was archived, and voided promises had no reason.
+- **Immersion from existing systems.** History → *Your word* lists the last six promises with status (Kept/Broken/Open/Unresolved), dates and reason, tying each vote promise to the roll call that judged it. No new saved state.
+- **Gates on `76ea7f05`.** Full suite **1,554/1,554** pass, 0 fail; six-career contract **`accepted:true`** (CA 4/4/4, OH 1/1/1) at that revision; `audit-m16` 0 errors, 0 defects, 0 overflow; experience audit 8 careers / 336 quarters, 0 errors, generic resolutions 0, decisions without a why 0, asks without a stake 0, dead bills without a reason 0.
+- **Open.** Owner review of `ELX 1`; human play of the story screen's expiries; a newsroom pass for the remaining similar-grammar headlines ("@: @" is one line per law, not a repeat). No merge, release or spending.

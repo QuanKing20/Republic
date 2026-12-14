@@ -120,6 +120,12 @@ function measure(run) {
   const resolved = resolutions.filter(x => x.st === "done");
   const expired = resolutions.filter(x => x.st === "expired");
   m.resolved = resolved.length; m.expired = expired.length;
+  // Which kinds expired, and what the player was told. A default answer is a design choice; a silent
+  // or misleading one is a defect, so the kind and the stated resolution are both recorded.
+  m.expiredKinds = {};
+  for (const x of expired) m.expiredKinds[x.k] = (m.expiredKinds[x.k] || 0) + 1;
+  m.expiredExamples = expired.slice(0, 8).map(x => ({ k: x.k, t: x.t, res: x.res }));
+  m.expiredUnstated = expired.filter(x => !String(x.res || "").trim() || /^passed without action\.?$/i.test(String(x.res))).length;
   m.genericResolutions = resolved.filter(x => x.generic).length;
   m.genericExamples = resolved.filter(x => x.generic).slice(0, 6).map(x => ({ k: x.k, t: x.t, res: x.res }));
 
@@ -171,6 +177,8 @@ const out = {
     nights: runs.reduce((a, r) => a + r.m.nights.length, 0),
     nightsWithoutConsequence: runs.reduce((a, r) => a + r.m.nightsWithoutConsequence, 0),
     errors: failed.reduce((a, r) => a + r.errors.length, 0),
+    expiredKinds: runs.reduce((a, r) => { for (const [k, n] of Object.entries(r.m.expiredKinds || {})) a[k] = (a[k] || 0) + n; return a; }, {}),
+    expiredUnstated: runs.reduce((a, r) => a + (r.m.expiredUnstated || 0), 0),
   },
   failures: failed.map(r => ({ career: r.m.career, errors: r.errors.map(e => ({ where: e.key, actual: e.actual })) })),
 };
@@ -189,7 +197,8 @@ for (const c of out.careers) {
   if (c.repeatNews.length) console.log("  repeated headlines: " + c.repeatNews.map(x => `${x.n}x ${x.text.slice(0, 60)}`).join(" | "));
   if (c.decisionsWithoutWhy) console.log(`  decisions with no context: ${c.decisionsWithoutWhy}`);
   if (c.genericResolutions) console.log(`  generic resolutions: ${c.genericResolutions}/${c.resolved} ${JSON.stringify(c.genericExamples.slice(0, 3))}`);
-  if (c.expired) console.log(`  expired unanswered: ${c.expired}`);
+  if (c.expired) console.log(`  expired unanswered: ${c.expired} ${JSON.stringify(c.expiredKinds)}`);
+  if (c.expiredUnstated) console.log(`  expired with no stated outcome: ${c.expiredUnstated} ${JSON.stringify(c.expiredExamples.slice(0, 3))}`);
   if (c.asksWithoutStake) console.log(`  briefings with no stake: ${c.asksWithoutStake}`);
   if (c.billsDeadWithoutReason) console.log(`  lost bills with no reason: ${c.billsDeadWithoutReason} ${JSON.stringify(c.billsDeadExamples)}`);
   if (c.nightsWithoutConsequence) console.log(`  nights with no consequence: ${c.nightsWithoutConsequence}`);

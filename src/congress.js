@@ -267,8 +267,19 @@ function lawOf(b,ov){if(b.cos)wrLaw(b);const f=b.lvl=="F",P=b.fin,bill={...b,p:P
  G.laws.unshift({q:dt(),t:(f?"[Federal] ":"")+b.t,fed:f?1:0});alLaw(b,f,P);
  const refs=[];if(f){const slim={...bill,p:P.map(({note,...p})=>p)},fid=G.lid;for(const id in G.S){const s=G.S[id];s.laws=s.laws||[];refs.push([id,enact(s,id==G.home?bill:slim,"[Federal] "+b.t,G.n.q,fid).id])}}else{const h=h0();h.laws=h.laws||[];refs.push([G.home,enact(h,bill,b.t,G.n.q).id])}
  const audit=(G.snap||[]).find(x=>x.id===b.id);if(audit){audit.lawRef=refs.find(([st])=>st===G.home)?.[1]??null;audit.scope=f?"F":"S";audit.state=G.home;}
+ // A state law the player did not sponsor still changes the state the player represents, so it gets the same measured
+ // record as the player's own (office.js npcLawReview). A federal law cannot be measured against other states; alLaw
+ // records it in the world history instead.
+ else if(!f){const xn=bx(bv(b,P)),hn2=h0(),vote=((b.rcl&&b.rcl.y)||[]).includes(0)?1:((b.rcl&&b.rcl.n)||[]).includes(0)?-1:0,
+  lref=refs.find(([st])=>st===G.home);
+  (G.nlaws=G.nlaws||[]).push({q:G.n.q,t:b.t,id:b.id,iss:[...xn.iss],sp:{id:b.sp.id,p:b.sp.p,nm:nmOf(b.sp.id)},ch:b.ch,gs:xn.gs,mine:vote,
+   state:G.home,scope:"S",lawRef:lref?lref[1]:null,u:hn2.u,pov:hn2.pov,h:hn2.h,nu:G.n.u,ie:indNow(),fi:fiNow(),hq:hhNow(),pt:trSlope(),o0:othersAvg(),bv:lgVals()});
+  if(G.nlaws.length>24){const i=G.nlaws.findIndex(z=>z.done);G.nlaws.splice(i>=0?i:0,1)}}
  if(typeof ctLaw=="function")ctLaw(b,refs,P,f?"F":"S");
- digest(`${f?"Federal":"State"} law enacted: ${b.t}`);news(`${f?"Federal law":"State law"}: ${b.t}`,`Sponsor ${nmOf(b.sp.id)} (${b.sp.p}). ${P.map(p=>D(p,h0(),f)).join("; ")}. ${b.hist.filter(e=>/passage|cloture|conference|reconciliation/.test(e.ev)).map(e=>e.t).join(" ")}`)}
+   digest(`${f?"Federal":"State"} law enacted: ${b.t}`);
+  // The law is the same event; the headline is not. Three established phrasings, chosen deterministically.
+  const lh=f?[`Federal law: ${b.t}`,`Congress sends “${b.t}” to the president`,`“${b.t}” clears Congress`][b.id%3]:[`State law: ${b.t}`,`${sn(G.home)} enacts “${b.t}”`,`“${b.t}” becomes law in ${sn(G.home)}`][b.id%3];
+  news(lh,`Sponsor ${nmOf(b.sp.id)} (${b.sp.p}). ${P.map(p=>D(p,h0(),f)).join("; ")}. ${b.hist.filter(e=>/passage|cloture|conference|reconciliation/.test(e.ev)).map(e=>e.t).join(" ")}`)}
 // Preserve law records needed by an unresolved court proceeding, including queued challenges.
 function pruneOtherStateLaws(){
  const refs=new Map(),keep=x=>{for(const [sid,lid] of x.refs||[]){if(!refs.has(sid))refs.set(sid,new Set());refs.get(sid).add(lid)}};
@@ -340,7 +351,7 @@ function syncSeat(){seatSH();abandonBills();const c=pch();for(const ch of ["SS",
  if(c&&c!="SH"&&!members(c).some(m=>m.P)){const me=G.me,pool=members(c).filter(m=>c=="SS"||m.st==G.home).sort((a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl));if(pool[0])seatPlayer(c,pool[0])}
  const pm=c&&members(c).find(m=>m.P);if(pm){const me=G.me;Object.assign(pm,{p:me.p,ideo:me.ideo,loy:me.loy,int:me.int,amb:me.amb,nm:me.nm,yrs:me.yrs})}IX=null;refreshDist();CHALL.forEach(organize)}
 function introOpts(){const o=G.off;return o==0?["SH"]:o==3?["SS"]:o==4?["USH"]:o==5?["USS"]:o==1?chs(false):o==2?chs(true):[]}
-const OFFN=()=>({0:G.home=="NE"?"State Senator":"State Representative",3:"State Senator",4:"U.S. Representative",5:"U.S. Senator",1:"Governor",2:"President"})[G.off]||(G.me&&G.me.cit&&!G.me.held?(G.me.cit==2?"Community organizer":"Private citizen"):"Former official");
+const OFFN=(g=G)=>({0:g.home=="NE"?"State Senator":"State Representative",3:"State Senator",4:"U.S. Representative",5:"U.S. Senator",1:"Governor",2:"President"})[g.off]||(g.me&&g.me.cit&&!g.me.held?(g.me.cit==2?"Community organizer":"Private citizen"):"Former official");
 function whip(b,ch){ch=ch||b.ch||introOpts()[0]||"SH";const M=members(ch),yes=M.filter(m=>!m.P&&vote(m,b)>0).length+(pch()==ch?1:0);return{yy:yes,tot:M.length}}
 // ---- elections for the other chambers and player career moves
 const clsOf=yr=>((yr-2028)/2%3+3)%3,NEXTY=()=>{let y=2027+Math.floor(G.n.q/4);if(G.n.q%4>=3)y++;while(y%2!=0&&!calOdd(G.home,y))y++;return y};

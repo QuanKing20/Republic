@@ -4,8 +4,9 @@
 // docs/CHECKPOINT.json + docs/CHECKPOINT.md, then commits that record (and, with --all, every tracked change)
 // so an accidental editor or browser-session closure cannot lose the work.
 //
-//   node tools/checkpoint.js --note="what is done"            record + commit the record
-//   node tools/checkpoint.js --note="..." --all --push       also commit tracked changes and push the branch
+//   node tools/checkpoint.js --owner=lane-session --note="what is done"            record + commit the record
+//   node tools/checkpoint.js --owner=lane-session --note="..." --all --push       also commit tracked changes and push the branch
+//   node tools/checkpoint.js --claim=lane-session         reserve before writing (see docs/branch-owner.md)
 //   node tools/checkpoint.js --status                        branch, HEAD, dirty files, recent checkpoints
 //   node tools/checkpoint.js --recover                       read-only recovery map: worktrees, branches, steps
 //
@@ -19,18 +20,32 @@ function args(argv) {
   const o = { files: [] };
   for (const a of argv) {
     const m = /^--([^=]+)(?:=(.*))?$/.exec(a);
-    if (!m) continue;
+    if (!m || !["claim","release","new","owner","verify","note","files","all","push","recover","status"].includes(m[1]))
+      throw Error("Unknown checkpoint option");
+    if (["release","new","verify","all","push","recover","status"].includes(m[1]) && m[2]!==undefined)
+      throw Error("Boolean options take no value");
     if (m[1] === "files") o.files.push(...String(m[2] || "").split(",").map(s => s.trim()).filter(Boolean));
     else o[m[1]] = m[2] === undefined ? true : m[2];
   }
   return o;
 }
-const read = () => { try { const d = JSON.parse(fs.readFileSync(JSONF, "utf8")); return Array.isArray(d.checkpoints) ? d.checkpoints : []; } catch (e) { return []; } };
+const read = () => {
+  if (!fs.existsSync(JSONF)) return [];
+  const d=JSON.parse(fs.readFileSync(JSONF, "utf8"));
+  if (d.format!==1 || !Array.isArray(d.checkpoints) || !d.checkpoints.every(c=>c&&typeof c.note==="string"&&Array.isArray(c.dirty)&&typeof c.head==="string"&&typeof c.branch==="string")) throw Error("Invalid checkpoint history");
+  return d.checkpoints;
+};
+// Encode Markdown syntax in every interpolated cell, including old records.
+// Keep the original strings in JSON for recovery.
+const cell = value => Array.from(String(value), c =>
+  /[a-zA-Z0-9 .:/_-]/.test(c) ? c : "&#" + c.codePointAt(0) + ";"
+).join("");
 const write = list => {
   fs.mkdirSync(path.dirname(JSONF), { recursive: true });
   fs.writeFileSync(JSONF, JSON.stringify({ format: 1, checkpoints: list }, null, 2) + "\n");
-  const rows = list.slice(-40).reverse().map(c => `| ${c.at} | \`${c.branch}\` | \`${c.head}\` | ${String(c.note).replace(/\|/g, "\\|")} | ${c.dirty.length ? c.dirty.length + " file(s)" : "clean"} |`);
-  fs.writeFileSync(MDF, `# Session checkpoints\n\nWritten by \`node tools/checkpoint.js --note="…"\`. A checkpoint names the branch, the exact commit and the dirty files at that moment, then commits this record. It is safe to resume from the newest row. This file is not a substitute for a commit of the work itself: use \`--all\` to include tracked changes.\n\n| When (UTC) | Branch | HEAD | Note | Worktree |\n| --- | --- | --- | --- | --- |\n${rows.join("\n")}\n`);
+  const rows = list.slice(-40).reverse().map(c => "| " +
+    [c.at,c.branch,c.head,c.owner||"legacy",c.note,c.dirty.length ? c.dirty.length+" file(s)" : "clean"].map(cell).join(" | ")+" |");
+  fs.writeFileSync(MDF, `# Session checkpoints\n\nWritten by \`node tools/checkpoint.js --owner=lane-session --note="…"\`. A checkpoint names the branch, the exact commit and the dirty files at that moment, then commits this record. Verify the branch owner and remote tip before resuming. This file is not a substitute for a commit of the work itself: use \`--all\` to include tracked changes.\n\n| When (UTC) | Branch | HEAD | Writer | Note | Worktree |\n| --- | --- | --- | --- | --- | --- |\n${rows.join("\n")}\n`);
 };
 function status() {
   const branch = tryGit("rev-parse", "--abbrev-ref", "HEAD") || "(detached)", head = tryGit("rev-parse", "--short", "HEAD");
@@ -38,6 +53,14 @@ function status() {
   const last = list[list.length - 1];
   console.log(`branch: ${branch}\nHEAD: ${head}\ndirty: ${dirty.length ? dirty.length + " file(s)\n  " + dirty.join("\n  ") : "none"}`);
   console.log(last ? `last checkpoint: ${last.at} ${last.head} ${last.note}` : "last checkpoint: none yet (run with --note=...)");
+  // The branch's own row matters: a checkpoint written by another lane says nothing about this work. Work
+  // committed after its row, and not only the checkpoint record itself, is work no checkpoint covers yet.
+  const mine = [...list].reverse().find(c => c.branch === branch);
+  if (!mine) console.log(`this branch: no checkpoint recorded for ${branch} — claim it, then record one with --owner=… --note="…"`);
+  else {
+    const n = Number(tryGit("rev-list", "--count", `${mine.head}..HEAD`, "--", ".", ":(exclude)docs/CHECKPOINT.json", ":(exclude)docs/CHECKPOINT.md")) || 0;
+    console.log(`this branch: checkpoint ${mine.at} at ${mine.head}; ${n ? n + " unrecorded commit(s) since — record one" : "every commit recorded"}`);
+  }
   return 0;
 }
 function recover() {
@@ -55,30 +78,26 @@ function recover() {
   return 0;
 }
 function checkpoint(o) {
-  const note = String(o.note || "").trim();
-  if (!note) { console.error("A checkpoint needs --note=\"what is done\"."); return 2; }
-  const branch = tryGit("rev-parse", "--abbrev-ref", "HEAD") || "(detached)";
-  if (branch === "(detached)") { console.error("Refusing to checkpoint a detached HEAD: switch to the working branch first."); return 2; }
-  const dirty = tryGit("status", "--porcelain").split("\n").filter(Boolean);
-  const list = read(), entry = { at: new Date().toISOString(), branch, head: tryGit("rev-parse", "--short", "HEAD"), note, dirty };
+  const note = typeof o.note==="string"?o.note.trim():"";
+  if (!o.claim && !o.release && !o.verify && !note) { console.error("A checkpoint needs --note=\"what is done\"."); return 2; }
+  return require("./branch-owner").guarded(o,({branch,head},receipt)=>{
+  if (/[\r\n]/.test(note)) throw Error("Use a single-line checkpoint note");
+  const dirty = git("status","--porcelain").split("\n").filter(Boolean);
+  const list = read(), entry = { at: new Date().toISOString(), branch, head, owner:receipt.owner, remote:receipt.tip, note, dirty };
   list.push(entry); write(list.slice(-200));
   git("add", "--", path.relative(ROOT, JSONF), path.relative(ROOT, MDF));
   if (o.all) git("add", "-u");
-  if (o.files.length) git("add", "--", ...o.files);
-  const staged = tryGit("diff", "--cached", "--name-only");
+  if (o.files.length) git("--literal-pathspecs","add", "--", ...o.files);
+  const staged = git("diff", "--cached", "--name-only");
   if (!staged) { console.log("Nothing to commit: the checkpoint record is unchanged."); return 0; }
   git("commit", "-m", `checkpoint: ${note}`, "-m", `Branch ${branch} at ${entry.head}; ${dirty.length} dirty file(s) recorded in docs/CHECKPOINT.json.`);
-  const sha = tryGit("rev-parse", "--short", "HEAD");
+  const sha = git("rev-parse", "HEAD");
   console.log(`checkpoint ${sha} on ${branch}: ${note}`);
-  if (o.push) {
-    const up = tryGit("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}");
-    if (up) git("push", "origin", branch); else git("push", "-u", "origin", branch);
-    console.log(`pushed ${branch} to origin`);
-  }
   return 0;
+  });
 }
 if (require.main === module) {
-  const o = args(process.argv.slice(2));
-  process.exit(o.status ? status() : o.recover ? recover() : checkpoint(o));
+  try { const o = args(process.argv.slice(2)); process.exitCode=o.status ? status() : o.recover ? recover() : checkpoint(o); }
+  catch(e){console.error(e.message);process.exitCode=2}
 }
 module.exports = { args, status, recover, read };

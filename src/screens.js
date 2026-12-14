@@ -436,6 +436,9 @@ function officeRecentH(){
  const now=G.n.q,rows=[],seen=new Set(),qi=lab=>{const m=String(lab).match(/Q([1-4])\s+(\d{4})/);return m?(+m[2]-2027)*4+(+m[1]-1):null};
  const add=(q,t,hi)=>{const k=String(t);if(!k||seen.has(k))return;const i=qi(q);if(i!=null&&now-i>8)return;seen.add(k);rows.push({q,t,hi})};
  (G.ms||[]).slice(-3).reverse().forEach(m=>add(m.q,m.t,1));
+ // A closed decision leaves the desk; its outcome must not leave with it. Show what the office
+ // actually did by default, so an unanswered story or request has a visible answer.
+ (G.inbox||[]).filter(i=>i.st!="open"&&i.res).sort((a,b)=>(b.end||0)-(a.end||0)).slice(0,3).forEach(i=>add(qlab(i.end!=null?i.end:i.q),`${i.t} — ${i.res}`,0));
  (G.dig||[]).slice(0,8).forEach(x=>{if(!/(you|your|yours)/i.test(String(x.t))&&!String(x.t).includes(officeMeNm()))return;add(x.q,x.t,0)});
  const L=rows.slice(0,4);
  return L.length?`<section class="c office-recent"><h3>Recently</h3>${L.map(x=>`<div class="n"><small class="m">${esc(x.q)}</small> ${x.hi?"★ ":""}${esc(x.t)}</div>`).join("")}</section>`:""}
