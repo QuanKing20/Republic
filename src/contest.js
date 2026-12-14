@@ -34,6 +34,30 @@ function willRun(hd,k,yr,st){if(!hd||hd.P)return true;const amb=hd.amb==null?.5:
 function recruitSeat(me,yr){const M=G.leg.filter(m=>!m.P);if(!M.length)return null;const p=me.p,dl=me.dl==null?0:me.dl,
  rank=m=>{const open=!willRun(m,"seat",yr,G.home),own=m.p==p;return open?(own?0:1):(own?2:3)};
  return M.slice().sort((a,b)=>rank(a)-rank(b)||Math.abs(a.dl-dl)-Math.abs(b.dl-dl)||a.id-b.id)[0]}
+// ---- Experiment PCX (not saved, off by default): a record-driven primary challenge for the player when they are the incumbent.
+// PCX 0 = the shipped rule (hn(id, yr+9), the same years in every game). PCX 1 = the chance is built from named terms, the draw is fixed per
+// game and year (hn of a game key), so a better record can only remove a challenge that a worse record would have drawn. State legislative
+// contests only (docs/research/primary-challenge-pilot.md). Pure except for what the caller does with the result: no rnd(), no G writes.
+const pcxOn=k=>typeof PCX!="undefined"&&PCX&&(k=="seat"||k=="ss");
+function pcxKey(){const me=G.me,d=me.dst||{},s=String(d.nm||"")+String(me.nm||"")+G.home+Math.round((d.dl||0)*1e4)+"/"+(d.no||0)+"/"+Math.round((d.inc||0)*100);let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%99991;return h}
+function pcxTerms(C,hd,yr){const T=[],add=(l,v)=>{if(Math.abs(v)>=.0005)T.push([l,+v.toFixed(4)])};
+ add("Base rate",.15);
+ add("Public approval",cl((43-appr())*.004,-.08,.1));
+ add("Bills that passed or failed",cl(-(G.trk||0)*.012,-.06,.06));
+ add("Laws enacted",-.03*cl(recordPts(),-1.5,3));
+ {let bad=0,good=0;for(const x of G.snap||[]){if(G.n.q-x.q>16||typeof lgStory!="function")continue;const kk=((lgStory(x)||{}).v||{}).k;if(kk=="bad")bad++;else if(kk=="good")good++}add("Laws that backfired or worked",cl(bad*.03,0,.09)-cl(good*.015,0,.045))}
+ {const c=typeof credOf=="function"?credOf():{k:0,b:0};add("Broken or kept promises",cl(c.b*.035,0,.12)-cl(c.k*.01,0,.04))}
+ {const v=hd.vu||[0,0],n=v[0]+v[1];if(n>=10)add("Votes against the party",.2*cl(v[1]/n-.2,-.2,.4))}
+ {const co=CHALL.flatMap(members).filter(m=>!m.P&&m.p==hd.p);if(co.length){const f=co.filter(m=>m.rel<-15).length/co.length,a=co.filter(m=>m.rel>15).length/co.length;add("Party standing",.12*cl(f-a,-.5,.5))}}
+ {const mis=Math.abs((hd.ideo||0)+C.dl/40*.6);add("Out of step with the district",cl((mis-.35)*.12,0,.08))}
+ add("Standing with interest groups",-.012*cl(Object.values(G.grp||{}).reduce((a,g)=>a+g.rel/100*1.4,0),-3.5,3.5));
+ if(hd.sc)add("Ethics scandal",.25);
+ add("Long tenure",cl(.01*((G.yrs||0)-10),0,.05));
+ const p=cl(T.reduce((a,t)=>a+t[1],0),.03,.55),u=hn(pcxKey()+7,yr*7+3);
+ return{p:+p.toFixed(3),u:+u.toFixed(3),hit:u<p,terms:T}}
+// A strategic challenger (Jacobson and Kernell): the weaker the incumbent looks, the better the person who files. Quality is set from the same chance.
+function pcxChallenger(C,hd,yr,p){const r=pcxTerms(C,hd,yr);C.pcx=r;if(!r.hit)return null;const f=freshFor(C.ch,C.dl,p),ql=cl(.3+1.4*(r.p-.15)+.3*(hn(pcxKey()+11,yr+5)-.5),.1,.95);
+ f.yrs=Math.round(ql*ql*9);f.hi=ql>.55?1:0;f.q=+(.25+.6*ql).toFixed(2);f.amb=+(.45+.4*ql).toFixed(2);f.cash=Math.round(25+50*ql);r.ql=+ql.toFixed(2);return f}
 // ---- building a contest
 function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k,yr,st:G.home,dl:h.lean,ch:null,seat:null,hop:{D:[],R:[]},nom:{D:null,R:null},ind:null,ph:"prim",cs:{},sa:{},log:[],rev:0,abs:0,res:null,prim:null,player:!o.npc,qs:0};
  const cl2=(a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl);
@@ -49,7 +73,7 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
   const need=(k=="gov"||k=="pres")?(L.length?0:2):(L.length?0:1);
   if(k=="gov"||k=="pres"){for(const x of hopefuls(k,p,3)){if(L.length>=(L.includes(me)||p!=me.p?3:3))break;if(!L.includes(x)&&!(hd&&hd.P&&x===hd))L.push(x)}}
   else{for(let i=0;i<need;i++){const ex=p!=(hd&&hd.p)||!hd?mdChallenger(C.ch,p,hd&&hd.P?me:hd):null;if(ex){ex.w.cq=Y0();L.push(ex.w);continue}const cb=comebacks(p,C.ch,C.st);const c=cb.length&&rnd()<.3?(cb[0].q=.45+cb[0].amb*.4,cb[0]):freshFor(C.ch,C.dl,p);L.push(c)}
-   if(L.length==1&&hd&&L[0]===hd&&hn(hd.id,yr+9)<(.1+(hd.sc?.3:0)+Math.abs(hd.ideo)*.1))L.push(freshFor(C.ch,C.dl,p))}
+   if(L.length==1&&hd&&L[0]===hd){if(hd.P&&pcxOn(k)){const x=pcxChallenger(C,hd,yr,p);if(x)L.push(x)}else if(hn(hd.id,yr+9)<(.1+(hd.sc?.3:0)+Math.abs(hd.ideo)*.1))L.push(freshFor(C.ch,C.dl,p))}}
   // An open seat draws a field: a first-time candidate is not simply handed the party's nomination because the seat is
   // vacant. One credible rival joins the player's own primary (and only that: a sitting incumbent is not given a primary
   // opponent just to make the race look busy).
