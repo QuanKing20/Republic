@@ -1,5 +1,6 @@
 name: security-proof-233
 on:
+  workflow_dispatch:
   push:
     branches: [work/security-proof-233]
 permissions:
