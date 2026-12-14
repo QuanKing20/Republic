@@ -53,6 +53,14 @@ function status() {
   const last = list[list.length - 1];
   console.log(`branch: ${branch}\nHEAD: ${head}\ndirty: ${dirty.length ? dirty.length + " file(s)\n  " + dirty.join("\n  ") : "none"}`);
   console.log(last ? `last checkpoint: ${last.at} ${last.head} ${last.note}` : "last checkpoint: none yet (run with --note=...)");
+  // The branch's own row matters: a checkpoint written by another lane says nothing about this work. Work
+  // committed after its row, and not only the checkpoint record itself, is work no checkpoint covers yet.
+  const mine = [...list].reverse().find(c => c.branch === branch);
+  if (!mine) console.log(`this branch: no checkpoint recorded for ${branch} — claim it, then record one with --owner=… --note="…"`);
+  else {
+    const n = Number(tryGit("rev-list", "--count", `${mine.head}..HEAD`, "--", ".", ":(exclude)docs/CHECKPOINT.json", ":(exclude)docs/CHECKPOINT.md")) || 0;
+    console.log(`this branch: checkpoint ${mine.at} at ${mine.head}; ${n ? n + " unrecorded commit(s) since — record one" : "every commit recorded"}`);
+  }
   return 0;
 }
 function recover() {

@@ -1,3 +1,22 @@
+## Dec 14 CHECKPOINT PUBLICATION RECOVERED (`freebuff/desktop-experience-233`)
+
+The lane had published all seven revisions and left a clean worktree, yet the checkpoint history ended at another
+lane's row and neither ledger carried an entry: recovery started from `f6b75f5c3` with nothing to resume from.
+Cause, in order: `--claim` was refused because the clone was shallow; the refusal was written down as a finding
+and the retry after `git fetch --unshallow` never happened; the lane then published with a plain `git push`,
+which the protocol cannot see and which creates no claim, receipt or row. The local branch name also differed
+from the PR branch, so `--push` would have created a second remote branch instead of updating the PR.
+
+Corrected: `--status` now names this branch's own checkpoint and counts the commits that row does not cover
+(`tools/checkpoint.js`), with a fixture test for all three states — recorded, unrecorded, no row for the branch
+(`tests/checkpoint.test.js`). The worktree is on the published branch name; claim, verify, checkpoint and release
+run against it. The case and the four rules that follow from it are written down in `docs/branch-owner.md`.
+
+**Gates on `f6b75f5c3`, re-run here.** Full suite **1,566/1,566**, 0 fail, 0 skipped. No game code changed by
+the recovery, so the measured gates of `c4b821938` stand (six careers `accepted:true` CA 4/4/4, OH 1/1/1;
+desktop 128/128; `audit-m16` 0/0/0; 200-quarter endurance; package **PASS 8/8**, `sha256 c2eb0382…`; recovery
+old → new package). Published revision and evidence: PR #237, `docs/desktop-consolidation-234/`.
+
 ## Dec 13 DESKTOP CONSOLIDATION AND PLAYTEST READINESS (`freebuff/desktop-consolidation-234`)
 
 Continues #237 at `d3eab075`. Source revision `1c311c5bb`; pinned evidence re-measured at `310625249`.

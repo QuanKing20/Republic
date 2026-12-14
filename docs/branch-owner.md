@@ -38,4 +38,29 @@ git log -10 --oneline --first-parent
 
 Fetch and compare the two histories, report both SHAs on #65 and move outstanding changes to a newly named independent branch for review. A stale lock after a crash requires checking for a live writer first. Never delete another writer's receipt, reset their work or force-push. A manual push also changes the remote SHA and invalidates the receipt.
 
+## Recorded failure: revisions published, checkpoint never claimed (2026-12-13)
+
+A lane finished its assignment and pushed every revision to the PR branch, yet the checkpoint history ended at
+another branch's row and no ledger comment was posted. What the worktree showed:
+
+- `HEAD` and the origin PR branch were the same commit (`f6b75f5c3`), working tree clean, nothing unpushed;
+- the local branch name differed from the published branch name, so `--push` would have created a second remote
+  branch instead of updating the PR;
+- the last checkpoint row belonged to `freebuff/desktop-integration-230`, and `--status` printed it as if it were
+  this lane's own.
+
+Cause: the guard refused `--claim` because the clone was shallow. The lane wrote that refusal down as a finding and
+never retried it after `git fetch --unshallow`; it then published with a plain `git push`, which Git allows and the
+protocol cannot see. A plain push leaves no claim, no receipt and no row, so the next session had no record to
+resume from.
+
+Corrections, all present in the tool:
+
+1. `--status` now names this branch's own checkpoint and counts the commits it does not cover, so published but
+   unrecorded work is visible in one command.
+2. Switch the worktree to the published branch name before claiming, so `--push` updates the PR branch.
+3. Retry a refused claim after the prerequisite is met (`git fetch --unshallow`); a refusal is a stop-and-fix, not
+   a final answer.
+4. Record the work revision on #63 and #65 at the same time as the checkpoint, not later.
+
 This is a cooperative checkpoint protocol. It cannot prevent a direct Git push, a web edit or another process with access to the same worktree and session label. Existing tools must adopt it. It does not change GitHub permissions or install hooks globally. For connector-only work use a new unique branch, publish its owner and base on #65 and require a matching expected SHA with force disabled for every update.
