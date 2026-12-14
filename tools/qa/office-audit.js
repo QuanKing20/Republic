@@ -27,7 +27,7 @@ async function state(p) {
     const html = v ? v.innerHTML : "";
     let h = 5381; for (let i = 0; i < g.length; i++) h = ((h * 33) ^ g.charCodeAt(i)) >>> 0;
     let hv = 0; for (let i = 0; i < html.length; i += 5) hv = ((hv * 33) ^ html.charCodeAt(i)) >>> 0;
-    return { tab, screen: v ? v.getAttribute("data-screen") : "", g: g.length + ":" + h, ui: html.length + ":" + hv, drawer: document.querySelectorAll("aside.drawer").length, night: !!document.querySelector(".night"), toast: (document.querySelector(".toast") || {}).textContent || "" };
+    return { tab, screen: v ? v.getAttribute("data-screen") : "", g: g.length + ":" + h, ui: html.length + ":" + hv, drawer: document.querySelectorAll("div.drawer").length, night: !!document.querySelector(".night"), toast: (document.querySelector(".toast") || {}).textContent || "" };
   });
 }
 async function reset(p) {

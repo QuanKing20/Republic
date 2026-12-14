@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin-resilience/1",
- "at": "2026-12-13T15:21:15.531Z",
+ "at": "2026-12-14T03:26:56.823Z",
  "screen": "Executive",
  "candidate": "L2 behind ST.ex2",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "d2b168cd34495f20136c7c0ce43daed307419965",
+ "head": "1e87f5e782a7680466873da35caaf1abfbdee105",
  "source": {
   "adapter": {
    "file": "src/exview.js",
@@ -23,7 +23,7 @@
   },
   "menu": {
    "file": "src/menu.js",
-   "gitBlob": "37d5848c784de549183ae4a60cbc6a3060b485a6"
+   "gitBlob": "bcc3a271746467a7f2c65d6b0f9722c324e36e3b"
   },
   "entry": {
    "file": "index.html",
@@ -354,7 +354,7 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 31,
+   "controls": 47,
    "boxless": 0,
    "missing": 0,
    "heading": "State of Nebraska",
@@ -489,7 +489,7 @@
    "observer": false,
    "dir": "L2",
    "overflowX": 0,
-   "controls": 31,
+   "controls": 47,
    "boxless": 0,
    "missing": 0,
    "heading": "State of Nebraska",
@@ -570,7 +570,7 @@
    "samples": 44,
    "skipped": 0,
    "why": [],
-   "min": 5.27,
+   "min": 5.26,
    "below": []
   },
   "pres@1920": {
@@ -578,7 +578,7 @@
    "samples": 44,
    "skipped": 0,
    "why": [],
-   "min": 5.27,
+   "min": 5.25,
    "below": []
   },
   "gov@1440": {
@@ -633,51 +633,51 @@
    "laws": 1,
    "round": true,
    "at": -1,
-   "lenA": 1182871,
-   "lenB": 1182871,
+   "lenA": 1183127,
+   "lenB": 1183127,
    "around": null
   },
   "governorRound": {
    "shipped": true,
    "preview": true
   },
-  "saveBytes": 1104772
+  "saveBytes": 1104982
  },
  "shots": {
   "restored-after-failure": {
    "file": "QA/screenshots/art-executive-optin/restored-after-failure.png",
-   "sha256": "788ac1290c2e01a3ea0a00abad9b60a33abb91c2cf858755c84154014e10ba97",
-   "bytes": 390560
+   "sha256": "fc90fbc9593671b16bccd18963efbcf1b1a508c41db7cc47a5183b6ac631b6c9",
+   "bytes": 417949
   },
   "matrix-pres-TX": {
    "file": "QA/screenshots/art-executive-optin/matrix-pres-TX.png",
-   "sha256": "6a0482acb5b2d16fae03dd62af969b50d71385b01b7bda04b0fceede8b7401c3",
-   "bytes": 399247
+   "sha256": "c7566fc5ce8902beafacfa85039a8c45119d5bb3c2323cfcf6ba772be6ada39c",
+   "bytes": 393291
   },
   "matrix-gov-NE": {
    "file": "QA/screenshots/art-executive-optin/matrix-gov-NE.png",
-   "sha256": "61ddf5a4663eb7fae04fd0e857aa910d94a39403aecfc4adbd5704eeb09ed10d",
-   "bytes": 349484
+   "sha256": "aab132d5d54335f3ed51f71b20a26a881f214f3a679572ee4272a884db165dcd",
+   "bytes": 384124
   },
   "painted-pres-1440": {
    "file": "QA/screenshots/art-executive-optin/painted-pres-1440.png",
-   "sha256": "ef2f8483195fd1674a777d3dcec54306e3a14d62112b3d89ae03e1effeef720b",
-   "bytes": 193566
+   "sha256": "08a38d5ce460f1c609766bcf72fca1415d65f07993ca1aa64faadb6230257423",
+   "bytes": 248309
   },
   "painted-pres-1920": {
    "file": "QA/screenshots/art-executive-optin/painted-pres-1920.png",
-   "sha256": "6f67da3de235c123df7bd2d176f012ae91f74fc418ea6b974eff9b1f3f72d802",
-   "bytes": 217739
+   "sha256": "f5f44a6c9d0bdc2ac4720a9d71153428a176674f527f25c063adbfa7253b619d",
+   "bytes": 252852
   },
   "painted-gov-1440": {
    "file": "QA/screenshots/art-executive-optin/painted-gov-1440.png",
-   "sha256": "4bbb6bd01c7929fae8b974d63d111d800bc909e0f71a3238c1a406b34bc1220d",
-   "bytes": 182673
+   "sha256": "efa11f50874a74a3b9668fa7fc91ac7c31dd2c8498e47f9f6ebfa61c1be1df0a",
+   "bytes": 228499
   },
   "painted-gov-1920": {
    "file": "QA/screenshots/art-executive-optin/painted-gov-1920.png",
-   "sha256": "c3a5f0c655f79c40b765aa171fd8ee69d67a8d1020afd18716696bf653639964",
-   "bytes": 220993
+   "sha256": "efefc6bc50f6a91300276cc171d02512319a6a8f5fbb8ab3273c829b488e1bc8",
+   "bytes": 277306
   }
  },
  "errors": [],

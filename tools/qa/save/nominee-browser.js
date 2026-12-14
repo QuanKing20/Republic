@@ -92,7 +92,7 @@ async function run(opts) {
         duplicates: state.duplicates, savedStable: saved === first.text,
       });
       // close the drawer before the next cycle so the rail button is clickable again
-      await page.click('aside.drawer button[aria-label="Close"]');
+      await page.click('div.drawer button[aria-label="Close"]');
     }
     report.people = await page.evaluate(() => Object.keys(G.pool).length);
     report.ok = errors.length === 0 && report.cycles.every(c => c.sameText && c.sameQuarter && c.viewRendered && c.execShared && c.judgeShared && c.duplicates.length === 0);
