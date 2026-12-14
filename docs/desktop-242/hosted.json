@@ -1,0 +1,430 @@
+{
+  "head": "d15ff9bb758416e823128858797572bf47aa859d",
+  "tree": "1696fce331658a85b19a69d41ee9bb2094845738",
+  "base": "a8b20bd849adca5ef5168f3d2ec34b20da808515",
+  "testCommit": "c07601d4231c36357613ec18e47962dc07656687",
+  "zip": "651ac64c39077b0c631ade74e2ebf2a954f9853edac3b48f175d6e29751e5aa0",
+  "runs": [
+    {
+      "name": "installed-stack-verification",
+      "id": 49340807228,
+      "status": "completed",
+      "conclusion": "skipped",
+      "jobs": [],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340807228"
+    },
+    {
+      "name": "exhaustive-system-audit",
+      "id": 49340807487,
+      "status": "completed",
+      "conclusion": "skipped",
+      "jobs": [],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340807487"
+    },
+    {
+      "name": "legislative-comparison",
+      "id": 49340807149,
+      "status": "completed",
+      "conclusion": "skipped",
+      "jobs": [],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340807149"
+    },
+    {
+      "name": "deep-graphics",
+      "id": 49340807043,
+      "status": "completed",
+      "conclusion": "skipped",
+      "jobs": [],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340807043"
+    },
+    {
+      "name": "qa",
+      "id": 49340807533,
+      "status": "in_progress",
+      "conclusion": null,
+      "jobs": [
+        {
+          "name": "quick",
+          "id": 151835508940,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "c07601d4231c36357613ec18e47962dc07656687",
+            "QA quick: 0 findings (0 new, 0 known)     [384.3s]",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340807533/artifacts/16785096646"
+          ]
+        },
+        {
+          "name": "integrated-parallel / simulation-cases (3)",
+          "id": 151835509293,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "integrated-browser",
+          "id": 151835509309,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "c07601d4231c36357613ec18e47962dc07656687",
+            "0 graphical findings",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340807533/artifacts/16783037938"
+          ]
+        },
+        {
+          "name": "integrated-parallel / simulation-cases (1)",
+          "id": 151835509415,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "integrated-parallel / simulation-cases (4)",
+          "id": 151835509612,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "integrated-parallel / simulation-cases (2)",
+          "id": 151835509684,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "deep",
+          "id": 151835510961,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "integrated-sequential",
+          "id": 151835591611,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "distributed-benchmark",
+          "id": 151835597313,
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340807533"
+    },
+    {
+      "name": "alpha-endurance",
+      "id": 49340806983,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "active-career",
+          "id": 151835240070,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "Long career: OH/D/8, \"strategist-citizen\", 160 quarters (natural play, autosave after every quarter)",
+            "Reload at quarter 160: 0 stored fields differ at load; nothing a player can see differs over 8 quarters",
+            "{\"quarters\":160,\"loadFailures\":0,\"errors\":0,\"reloadVisible\":null,\"final\":{\"q\":160,\"office\":\"State Representative\",\"kb\":5810,\"packed\":1009,\"saveMs\":54,\"loadMs\":181,\"loaded\":true,\"quarterMs\":615,\"heapMB\":92.1,\"top\":[[\"pool\",2109658],[\"S\",1764201],[\"USH\",362782],[\"al\",354571],[\"done\",249588],[\"arch\",196081]],\"alive\":667,\"pool\":2207,\"al\":0,\"hist\":0,\"bills\":16,\"done\":60,\"sx\":20,\"inbox\":31,\"dig\":40}}",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340806983/artifacts/16784276963"
+          ]
+        },
+        {
+          "name": "browser-endurance (TX, R, 8, 160)",
+          "id": 151835240762,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "Player-facing profile: 160 quarters, TX R, seed 8, new game 142 ms",
+            "A quarter (tick + autosave + render): p50 214.8 ms, p95 283.7 ms, worst 322 ms. Median parts: tick 30.8 ms, autosave 174.2 ms, render 8.9 ms (shares of total time: tick 18%, autosave 78%, render 5%).",
+            "Storage: peak 1474141 code units (2948282 estimated UTF-16 bytes); packed growth 390 Ki code units per 100 quarters; exact autosave restores 9/9.",
+            "No limit broken.",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340806983/artifacts/16784331999"
+          ]
+        },
+        {
+          "name": "browser-endurance (OH, D, 42, 200)",
+          "id": 151835240805,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "Player-facing profile: 200 quarters, OH D, seed 42, new game 137 ms",
+            "A quarter (tick + autosave + render): p50 203.1 ms, p95 248.2 ms, worst 297.7 ms. Median parts: tick 23.5 ms, autosave 168.7 ms, render 9.2 ms (shares of total time: tick 15%, autosave 80%, render 5%).",
+            "Storage: peak 1466559 code units (2933118 estimated UTF-16 bytes); packed growth 304 Ki code units per 100 quarters; exact autosave restores 11/11.",
+            "No limit broken.",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340806983/artifacts/16783306835"
+          ]
+        }
+      ],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340806983"
+    },
+    {
+      "name": "desktop-head-security",
+      "id": 49340806992,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "counts",
+          "id": 151835240367,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "code-scanning open=0",
+            "##[warning]secret-scanning visibility unavailable",
+            "##[warning]dependabot visibility unavailable"
+          ]
+        },
+        {
+          "name": "scan (d15ff9bb758416e823128858797572bf47aa859d)",
+          "id": 151835240484,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "# tests 11",
+            "# pass 11",
+            "# fail 0",
+            "# skipped 0",
+            "{\"trackedFilesScanned\":785,\"treeFindings\":0,\"historyScanned\":false,\"historyFindings\":\"not scanned\",\"historyExcused\":0}",
+            "{\"trackedFilesScanned\":785,\"treeFindings\":0,\"historyScanned\":true,\"historyFindings\":0,\"historyExcused\":3}"
+          ]
+        },
+        {
+          "name": "analyze (javascript-typescript) d15ff9bb758416e823128858797572bf47aa859d",
+          "id": 151835240598,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "CODEQL SUMMARY runs=1 results=0 rules=0"
+          ]
+        },
+        {
+          "name": "analyze (python) d15ff9bb758416e823128858797572bf47aa859d",
+          "id": 151835241050,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "CODEQL SUMMARY runs=1 results=0 rules=0"
+          ]
+        }
+      ],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340806992"
+    },
+    {
+      "name": "executive-design-lock",
+      "id": 49340807037,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "lock",
+          "id": 151835240639,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "c07601d4231c36357613ec18e47962dc07656687",
+            "# tests 5",
+            "# pass 5",
+            "# fail 0",
+            "# skipped 0",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340807037/artifacts/16785430404"
+          ]
+        }
+      ],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340807037"
+    },
+    {
+      "name": "portrait-preview",
+      "id": 49340807314,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "preview",
+          "id": 151835243256,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "c07601d4231c36357613ec18e47962dc07656687",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340807314/artifacts/16782997014"
+          ]
+        }
+      ],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340807314"
+    },
+    {
+      "name": "repository-audit",
+      "id": 49340806855,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "inventory",
+          "id": 151835243131,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340806855/artifacts/16783326597"
+          ]
+        }
+      ],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340806855"
+    },
+    {
+      "name": "career-interface",
+      "id": 49340806997,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "visual-atlas",
+          "id": 151835240644,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340806997/artifacts/16785125712"
+          ]
+        },
+        {
+          "name": "real-interface",
+          "id": 151835241148,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "{\"revision\":\"d15ff9bb758416e823128858797572bf47aa859d\",\"browser\":\"160.0.8195.19\",\"accepted\":true,\"cases\":[{\"state\":\"CA\",\"seed\":12,\"mode\":0,\"status\":\"legislative-slice-reached\",\"ms\":57373,\"agreements\":4},{\"state\":\"CA\",\"seed\":12,\"mode\":1,\"status\":\"legislative-slice-reached\",\"ms\":58679,\"agreements\":4},{\"state\":\"CA\",\"seed\":12,\"mode\":2,\"status\":\"legislative-slice-reached\",\"ms\":57938,\"agreements\":4},{\"state\":\"OH\",\"seed\":8,\"mode\":0,\"status\":\"legislative-slice-reached\",\"ms\":55834,\"agreements\":1},{\"state\":\"OH\",\"seed\":8,\"mode\":1,\"status\":\"legislative-slice-reached\",\"ms\":58455,\"agreements\":1},{\"state\":\"OH\",\"seed\":8,\"mode\":2,\"status\":\"legislative-slice-reached\",\"ms\":57992,\"agreements\":1}]}",
+            "# tests 2",
+            "# pass 2",
+            "# fail 0",
+            "# skipped 0",
+            "desktop acceptance · 1920x1080 + 2560x1440 · 128/128 checks pass · 0 failures",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340806997/artifacts/16785021311"
+          ]
+        }
+      ],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340806997"
+    },
+    {
+      "name": "tests",
+      "id": 49340807058,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Regression shard 2/4",
+          "id": 151835240965,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "c07601d4231c36357613ec18e47962dc07656687",
+            "# tests 775",
+            "# pass 775",
+            "# fail 0",
+            "# skipped 0"
+          ]
+        },
+        {
+          "name": "Regression shard 4/4",
+          "id": 151835240999,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "c07601d4231c36357613ec18e47962dc07656687",
+            "ok 62 - five save and load cycles through the Save & load panel keep one record per person # SKIP playwright is not installed",
+            "# tests 263",
+            "# pass 262",
+            "# fail 0",
+            "# skipped 1"
+          ]
+        },
+        {
+          "name": "Regression shard 3/4",
+          "id": 151835241210,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "c07601d4231c36357613ec18e47962dc07656687",
+            "# tests 247",
+            "# pass 247",
+            "# fail 0",
+            "# skipped 0"
+          ]
+        },
+        {
+          "name": "Regression shard 1/4",
+          "id": 151835241283,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "c07601d4231c36357613ec18e47962dc07656687",
+            "# tests 298",
+            "# pass 298",
+            "# fail 0",
+            "# skipped 0"
+          ]
+        },
+        {
+          "name": "test",
+          "id": 151839720357,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": []
+        }
+      ],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340807058"
+    },
+    {
+      "name": "windows-compatibility",
+      "id": 49340807006,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "windows",
+          "id": 151835239474,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "c07601d4231c36357613ec18e47962dc07656687",
+            "# tests 5",
+            "# pass 5",
+            "# fail 0",
+            "# skipped 0",
+            "QA quick: 0 findings (0 new, 0 known)     [429.5s]",
+            "WINDOWS_LAUNCHER workers=4 seconds=430.6022162 exit=0",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340807006/artifacts/16785680730"
+          ]
+        },
+        {
+          "name": "desktop-package",
+          "id": 151835239863,
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "d15ff9bb758416e823128858797572bf47aa859d",
+            "651ac64c39077b0c631ade74e2ebf2a954f9853edac3b48f175d6e29751e5aa0 *dist/Republic.zip",
+            "PASS: 9 of 9 steps passed -> D:\\a\\Republic\\Republic\\qa-report\\desktop\\report.json",
+            "651ac64c39077b0c631ade74e2ebf2a954f9853edac3b48f175d6e29751e5aa0 158.0.4370.61 160.0.8195.19",
+            "{\"channel\":\"msedge\",\"browser\":[\"Chrome/158.0.0.0\",\"Edg/158.0.0.0\"],\"upgrade\":{\"quarter\":3,\"characters\":1108493,\"identical\":true},\"restart\":true,\"damagedImportRetained\":true,\"quota\":{\"rejected\":true,\"prior\":true,\"live\":true,\"alert\":true,\"exported\":true,\"recovered\":true},\"broadcast\":{\"q\":7,\"frames\":[{\"step\":1,\"pct\":12,\"focused\":true},{\"step\":2,\"pct\":30,\"focused\":true},{\"step\":3,\"pct\":50,\"focused\":true},{\"step\":4,\"pct\":72,\"focused\":true},{\"step\":5,\"pct\":90,\"focused\":true},{\"step\":6,\"pct\":100,\"focused\":true}],\"manualMatches\":true,\"focus\":true},\"packed\":[{\"k\":\"1\",\"q\":120,\"stored\":841657,\"characters\":4696581},{\"k\":\"2\",\"q\":160,\"stored\":905951,\"characters\":5201302},{\"k\":\"3\",\"q\":200,\"stored\":972781,\"characters\":5669226}],\"packedRestart\":true}",
+            "{\"channel\":\"chromium\",\"browser\":[\"Chrome/160.0.8195.19\"],\"upgrade\":{\"quarter\":3,\"characters\":1108493,\"identical\":true},\"restart\":true,\"damagedImportRetained\":true,\"quota\":{\"rejected\":true,\"prior\":true,\"live\":true,\"alert\":true,\"exported\":true,\"recovered\":true},\"broadcast\":{\"q\":7,\"frames\":[{\"step\":1,\"pct\":12,\"focused\":true},{\"step\":2,\"pct\":30,\"focused\":true},{\"step\":3,\"pct\":50,\"focused\":true},{\"step\":4,\"pct\":72,\"focused\":true},{\"step\":5,\"pct\":90,\"focused\":true},{\"step\":6,\"pct\":100,\"focused\":true}],\"manualMatches\":true,\"focus\":true},\"packed\":[{\"k\":\"1\",\"q\":120,\"stored\":841657,\"characters\":4696581},{\"k\":\"2\",\"q\":160,\"stored\":905951,\"characters\":5201302},{\"k\":\"3\",\"q\":200,\"stored\":972781,\"characters\":5669226}],\"packedRestart\":true}",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340807006/artifacts/16784796420",
+            "Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/49340807006/artifacts/16784457013"
+          ]
+        }
+      ],
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49340807006"
+    }
+  ]
+}

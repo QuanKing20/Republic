@@ -1,0 +1,1635 @@
+{
+  "candidate": "d15ff9bb758416e823128858797572bf47aa859d",
+  "rows": [
+    {
+      "number": 242,
+      "title": "[Desktop] Consolidate frozen #237 with recovery, security and packed career acceptance",
+      "draft": true,
+      "head": "d15ff9bb758416e823128858797572bf47aa859d",
+      "common": "d15ff9bb758416e823128858797572bf47aa859d",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 241,
+      "title": "Next generation: independent art holdout, fault detectors, six directions per room",
+      "draft": false,
+      "head": "391d5f75883eaa8c2eae9e3ffc03f9f8ca383352",
+      "common": "c73cde1e2a3ac2284d4fab1498f1b845867e702c",
+      "ancestor": false,
+      "net_paths": 1365,
+      "different": 1365,
+      "runtime": 0,
+      "examples": [
+        ".gitattributes",
+        ".gitignore",
+        "DEVELOPMENT.md",
+        "QA/screenshots/art-judgment/depth-citizen-office-depth-050-gen.png"
+      ]
+    },
+    {
+      "number": 240,
+      "title": "NPC agency audit and character-weighted memory experiment (off by default)",
+      "draft": true,
+      "head": "51bba70d0f8bed6cc8bf78a0d8866a7fd52d6c86",
+      "common": "e6448746f8243bcb089adda6811e705351b60d1c",
+      "ancestor": false,
+      "net_paths": 18,
+      "different": 17,
+      "runtime": 4,
+      "examples": [
+        "src/alliance.js",
+        "src/contest.js",
+        "src/office.js",
+        "src/world.js"
+      ]
+    },
+    {
+      "number": 239,
+      "title": "Distinct NPC conduct experiment (PRS, off by default)",
+      "draft": true,
+      "head": "416515b7f8eb3981dda715d10365c562ec39e408",
+      "common": "e6448746f8243bcb089adda6811e705351b60d1c",
+      "ancestor": false,
+      "net_paths": 16,
+      "different": 14,
+      "runtime": 4,
+      "examples": [
+        "src/alliance.js",
+        "src/contest.js",
+        "src/office.js",
+        "src/world.js"
+      ]
+    },
+    {
+      "number": 238,
+      "title": "Per-official history ledger and macro-gate analysis (experiment)",
+      "draft": true,
+      "head": "46df6f477e776bf257a280cc3cf33228ded3ac2b",
+      "common": "e6448746f8243bcb089adda6811e705351b60d1c",
+      "ancestor": false,
+      "net_paths": 15,
+      "different": 13,
+      "runtime": 4,
+      "examples": [
+        "src/alliance.js",
+        "src/contest.js",
+        "src/office.js",
+        "src/world.js"
+      ]
+    },
+    {
+      "number": 237,
+      "title": "[Desktop] Experience integration: #231 evaluated, promises judged by roll calls, news diversity",
+      "draft": false,
+      "head": "ced731de56c3484fefc478844f2db1f85ff3c0a2",
+      "common": "e496023aa9db06eb41ad70542201b7758d649736",
+      "ancestor": false,
+      "net_paths": 60,
+      "different": 60,
+      "runtime": 2,
+      "examples": [
+        "src/help.js",
+        "src/office.js"
+      ]
+    },
+    {
+      "number": 236,
+      "title": "NPC record experiment (inert; not for adoption)",
+      "draft": true,
+      "head": "2c6acf70f3231f9162a7676c81e2306496f290f5",
+      "common": "e6448746f8243bcb089adda6811e705351b60d1c",
+      "ancestor": false,
+      "net_paths": 12,
+      "different": 10,
+      "runtime": 3,
+      "examples": [
+        "src/alliance.js",
+        "src/contest.js",
+        "src/office.js"
+      ]
+    },
+    {
+      "number": 235,
+      "title": "[Coordination] Single-writer checkpoints, handoff, and CodeQL text corrections",
+      "draft": true,
+      "head": "c0df41d1e7f81ed4aaf45e6501495f1c638992b7",
+      "common": "a8b20bd849adca5ef5168f3d2ec34b20da808515",
+      "ancestor": false,
+      "net_paths": 47,
+      "different": 15,
+      "runtime": 3,
+      "examples": [
+        "src/congress.js",
+        "src/menu.js",
+        "src/ui.js"
+      ]
+    },
+    {
+      "number": 234,
+      "title": "[Desktop] Save recovery, live election accessibility and exact-head security verification on #233",
+      "draft": true,
+      "head": "c556512574e4dd3c2aea8d52df0aae704299edb4",
+      "common": "a8b20bd849adca5ef5168f3d2ec34b20da808515",
+      "ancestor": false,
+      "net_paths": 41,
+      "different": 13,
+      "runtime": 3,
+      "examples": [
+        "src/congress.js",
+        "src/menu.js",
+        "src/ui.js"
+      ]
+    },
+    {
+      "number": 233,
+      "title": "Player experience: explain outcomes, remove empty and contradictory screens",
+      "draft": false,
+      "head": "a8b20bd849adca5ef5168f3d2ec34b20da808515",
+      "common": "a8b20bd849adca5ef5168f3d2ec34b20da808515",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 232,
+      "title": "[Desktop audit integration] Verified #230 corrections on #229, Nebraska budget chamber and 200-quarter endurance",
+      "draft": false,
+      "head": "9dccaf9804889ff7435fab5d28c3b77e0018c1d8",
+      "common": "9dccaf9804889ff7435fab5d28c3b77e0018c1d8",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 231,
+      "title": "Political strategy audit and credibility guard rail (draft, on #229)",
+      "draft": true,
+      "head": "d58e928b22f1b59ede61feae557e051e9a91588a",
+      "common": "e6448746f8243bcb089adda6811e705351b60d1c",
+      "ancestor": false,
+      "net_paths": 10,
+      "different": 6,
+      "runtime": 2,
+      "examples": [
+        "src/alliance.js",
+        "src/office.js"
+      ]
+    },
+    {
+      "number": 229,
+      "title": "[Desktop successor] Accepted #228 obligations, Courts corrections and durable checkpoints",
+      "draft": true,
+      "head": "cdfa8183c22e6272993386def1009780dca27607",
+      "common": "cdfa8183c22e6272993386def1009780dca27607",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 228,
+      "title": "Co-sponsorship obligations on the #223 tree (draft recovery candidate)",
+      "draft": true,
+      "head": "473fec5d24ad5c7380219cda2bc50cedbbf1a80b",
+      "common": "37c3186b734736bfd1c904406ceefb6140f56f4f",
+      "ancestor": false,
+      "net_paths": 7,
+      "different": 5,
+      "runtime": 3,
+      "examples": [
+        "src/alliance.js",
+        "src/office.js",
+        "src/world.js"
+      ]
+    },
+    {
+      "number": 227,
+      "title": "[Desktop] Integration closure: desktop sweep, six careers and the verified Windows ZIP",
+      "draft": true,
+      "head": "d3a74d64ac741e4bf9cf41ed10519d45667d35ac",
+      "common": "d3a74d64ac741e4bf9cf41ed10519d45667d35ac",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 226,
+      "title": "Local AI qualification on #222 \u00b7 hardware and migration hold",
+      "draft": true,
+      "head": "be109f6c4eb8c07f183ed1d50d92fe1a7a094264",
+      "common": "44290682ccc82a391f35aafb104a05752198f446",
+      "ancestor": false,
+      "net_paths": 32,
+      "different": 28,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/art-coherence-preview.yml",
+        ".github/workflows/gpu-dependency-check.yml",
+        ".github/workflows/windows-compatibility.yml",
+        ".gitignore"
+      ]
+    },
+    {
+      "number": 225,
+      "title": "[Political intelligence] Carry #221's measurement tooling only; the gameplay delta fails the six-career gate",
+      "draft": true,
+      "head": "37c3186b734736bfd1c904406ceefb6140f56f4f",
+      "common": "37c3186b734736bfd1c904406ceefb6140f56f4f",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 224,
+      "title": "Co-sponsorship obligations and coalition durability (draft, on #221)",
+      "draft": true,
+      "head": "61afb8b4a875a1ba43d2782842ade974682e071a",
+      "common": "f933a28c250175a2d8c5ee59f637806b294396a9",
+      "ancestor": false,
+      "net_paths": 10,
+      "different": 9,
+      "runtime": 4,
+      "examples": [
+        "src/alliance.js",
+        "src/congress.js",
+        "src/office.js",
+        "src/world.js"
+      ]
+    },
+    {
+      "number": 223,
+      "title": "[Desktop tooling] Consolidate verified political acceptance (#219) and native Windows packaging (#220) on #216",
+      "draft": true,
+      "head": "b01b24f73536130d77ecc3d0721439c0e75cad25",
+      "common": "b01b24f73536130d77ecc3d0721439c0e75cad25",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 222,
+      "title": "Security qualification of the optional Windows artwork stack from #220",
+      "draft": true,
+      "head": "8cab1f6979619a428f01e4ad0b299aab14ac2fbc",
+      "common": "44290682ccc82a391f35aafb104a05752198f446",
+      "ancestor": false,
+      "net_paths": 22,
+      "different": 18,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/art-coherence-preview.yml",
+        ".github/workflows/gpu-dependency-check.yml",
+        ".github/workflows/windows-compatibility.yml",
+        ".gitignore"
+      ]
+    },
+    {
+      "number": 218,
+      "title": "[QA] Courts and Justice: four interface directions on the passing #215 candidate",
+      "draft": true,
+      "head": "e207022cb785d29ddbc2d0fb910c4a8bbc9d66a1",
+      "common": "c73cde1e2a3ac2284d4fab1498f1b845867e702c",
+      "ancestor": false,
+      "net_paths": 926,
+      "different": 926,
+      "runtime": 0,
+      "examples": [
+        ".gitignore",
+        "QA/screenshots/courts-directions/archive-dossier/courts-federal-crowded@1440.png",
+        "QA/screenshots/courts-directions/archive-dossier/courts-federal-longnames@1440.png",
+        "QA/screenshots/courts-directions/archive-dossier/courts-federal@1440.png"
+      ]
+    },
+    {
+      "number": 216,
+      "title": "[Review] Consolidated successor: accepted #204 + #205 guards + #215 Courts/baselines, #206 excluded",
+      "draft": true,
+      "head": "44290682ccc82a391f35aafb104a05752198f446",
+      "common": "44290682ccc82a391f35aafb104a05752198f446",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 215,
+      "title": "[Desktop] Criminal-justice FBI/BJS state baselines (draft)",
+      "draft": true,
+      "head": "c73cde1e2a3ac2284d4fab1498f1b845867e702c",
+      "common": "c73cde1e2a3ac2284d4fab1498f1b845867e702c",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 206,
+      "title": "[Desktop] Courts and Justice successor: real state courts, selection, FBI/BJS baselines (draft)",
+      "draft": true,
+      "head": "8374b033f94a0f30090fe6ebba296facc02d3238",
+      "common": "7bcdea6c06f2eafc04cd1d395e71b2c377547e8b",
+      "ancestor": false,
+      "net_paths": 46,
+      "different": 32,
+      "runtime": 5,
+      "examples": [
+        "src/courts.js",
+        "src/exec.js",
+        "src/govui.js",
+        "src/screens.js"
+      ]
+    },
+    {
+      "number": 205,
+      "title": "[Desktop \u2022 draft] Guard career imports and constrain offline packaging after #204",
+      "draft": true,
+      "head": "82aab164c07a024e449bc9411fe2687df0cf29af",
+      "common": "82aab164c07a024e449bc9411fe2687df0cf29af",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 204,
+      "title": "[Desktop] Consolidated candidate: Legislature closure + Executive L2 + district and nominee save integrity",
+      "draft": true,
+      "head": "7bcdea6c06f2eafc04cd1d395e71b2c377547e8b",
+      "common": "7bcdea6c06f2eafc04cd1d395e71b2c377547e8b",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 203,
+      "title": "[QA] Save acceptance on Chromium, Firefox and WebKit: #198, #200 and the frozen #204, on localStorage and IndexedDB",
+      "draft": true,
+      "head": "a13f9365971f23e6113588a43a39ea0e893f0b03",
+      "common": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
+      "ancestor": false,
+      "net_paths": 10,
+      "different": 10,
+      "runtime": 0,
+      "examples": [
+        "QA/screenshots/save-integrity/cross-browser-save-consolidated-204-q400.json",
+        "QA/screenshots/save-integrity/cross-browser-save-consolidated-204.json",
+        "QA/screenshots/save-integrity/cross-browser-save-legislature-200.json",
+        "QA/screenshots/save-integrity/cross-browser-save-nominee-198.json"
+      ]
+    },
+    {
+      "number": 202,
+      "title": "Courts: nominee age fix and federal retirement calibration (draft)",
+      "draft": true,
+      "head": "6e42b330f18b0823afb811a428adf89ededa28de",
+      "common": "b90b55359e16e3ef2119ff2852b2c88d9a2747e1",
+      "ancestor": false,
+      "net_paths": 16,
+      "different": 16,
+      "runtime": 1,
+      "examples": [
+        "src/courts.js"
+      ]
+    },
+    {
+      "number": 201,
+      "title": "Courts/Justice port onto #192 with Executive design lock (draft)",
+      "draft": true,
+      "head": "648c64ab2f867ebab7c6cd82946247e67cb61c1b",
+      "common": "648c64ab2f867ebab7c6cd82946247e67cb61c1b",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 200,
+      "title": "[Desktop] Require citizen-to-law careers on all three Legislature layouts and close #197 findings",
+      "draft": true,
+      "head": "df36477be0d03e956f6dda7a55325c5cbac37021",
+      "common": "df36477be0d03e956f6dda7a55325c5cbac37021",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 199,
+      "title": "Measure controls against the readable region, not the window",
+      "draft": true,
+      "head": "a4399feb2bdd877b3f8ca1da684c7bfa4b254238",
+      "common": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
+      "ancestor": false,
+      "net_paths": 13,
+      "different": 13,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/career-interface.yml",
+        "QA/screenshots/visibility-review-2026-12-12.json",
+        "docs/BACKLOG.md",
+        "docs/VISUAL-CHANGELOG.md"
+      ]
+    },
+    {
+      "number": 198,
+      "title": "Nominee save determinism: one record for a confirmed nominee after a load",
+      "draft": true,
+      "head": "0e8b30e388b011296a6295183abc36a255558890",
+      "common": "0e8b30e388b011296a6295183abc36a255558890",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 197,
+      "title": "[Desktop] Opt-in Division Floor and Order Paper on combined #192",
+      "draft": true,
+      "head": "1c54322ac27be62b3261152ac5b01064e40fa86f",
+      "common": "1c54322ac27be62b3261152ac5b01064e40fa86f",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 196,
+      "title": "Executive preview polish: decisions on the first screen (review only)",
+      "draft": false,
+      "head": "d5d9b6aa348703aae8871448e6e808739ded7c56",
+      "common": "d5d9b6aa348703aae8871448e6e808739ded7c56",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 195,
+      "title": "Legislature: fit the seating at 1440, and give the page only the seat's pen",
+      "draft": true,
+      "head": "304bf807f26a50b7c86bbe9f525ff7a1d0686d71",
+      "common": "4f1dd0e6e5331a8e6a0977c252a90793ee282807",
+      "ancestor": false,
+      "net_paths": 304,
+      "different": 295,
+      "runtime": 13,
+      "examples": [
+        "index.html",
+        "src/art.js",
+        "src/econui.js",
+        "src/energyui.js"
+      ]
+    },
+    {
+      "number": 194,
+      "title": "Read the Executive contracts with one line ending, so a Windows checkout passes",
+      "draft": true,
+      "head": "e3eea6bf975016c4fd0c89f2b461a0cfbc00e7dd",
+      "common": "4f1dd0e6e5331a8e6a0977c252a90793ee282807",
+      "ancestor": false,
+      "net_paths": 269,
+      "different": 260,
+      "runtime": 13,
+      "examples": [
+        "index.html",
+        "src/art.js",
+        "src/econui.js",
+        "src/energyui.js"
+      ]
+    },
+    {
+      "number": 193,
+      "title": "Legislature M1/M2 polish: the agenda on the first screen, a finished order paper",
+      "draft": false,
+      "head": "b8009971be4504b0b65f541a7a1515ab74b67c5a",
+      "common": "4f1dd0e6e5331a8e6a0977c252a90793ee282807",
+      "ancestor": false,
+      "net_paths": 304,
+      "different": 295,
+      "runtime": 13,
+      "examples": [
+        "index.html",
+        "src/art.js",
+        "src/econui.js",
+        "src/energyui.js"
+      ]
+    },
+    {
+      "number": 192,
+      "title": "Integration candidate: Executive preview (opt-in) + district save correction (review only)",
+      "draft": true,
+      "head": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
+      "common": "b52bbe90d6b3d31d4e8c14c1f6e71797a108bad0",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 191,
+      "title": "Keep a saved game's district exactly as it was stored (BL-047)",
+      "draft": false,
+      "head": "511fb2d27a28021f26514e36086cfe1897b39957",
+      "common": "511fb2d27a28021f26514e36086cfe1897b39957",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 190,
+      "title": "Executive desk (preview): the accepted L2 direction behind an opt-in setting",
+      "draft": false,
+      "head": "a8cf33f5dbaeea789342bb10623b00970fd1d991",
+      "common": "a8cf33f5dbaeea789342bb10623b00970fd1d991",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 189,
+      "title": "Legislature institutional pilot: a division floor and an order paper",
+      "draft": false,
+      "head": "1ebde8320d69b0f9a232e5fb174948ad8271f074",
+      "common": "4f1dd0e6e5331a8e6a0977c252a90793ee282807",
+      "ancestor": false,
+      "net_paths": 269,
+      "different": 260,
+      "runtime": 13,
+      "examples": [
+        "index.html",
+        "src/art.js",
+        "src/econui.js",
+        "src/energyui.js"
+      ]
+    },
+    {
+      "number": 188,
+      "title": "Prevent stale revision evidence and benchmark leakage",
+      "draft": true,
+      "head": "3aa0ce613dc74396330e834d716732b2741ef96f",
+      "common": "f933a28c250175a2d8c5ee59f637806b294396a9",
+      "ancestor": false,
+      "net_paths": 5,
+      "different": 4,
+      "runtime": 0,
+      "examples": [
+        "tests/institutional-design.test.js",
+        "tests/institutional-evidence-integrity.test.js",
+        "tools/qa/institutional-design/README.md",
+        "tools/qa/institutional-design/evidence-integrity.js"
+      ]
+    },
+    {
+      "number": 187,
+      "title": "Institutional design foundation: 15 workspace briefs and evidence contract",
+      "draft": true,
+      "head": "9b0a034a258c187abe722738efbcfd57f75bc302",
+      "common": "f933a28c250175a2d8c5ee59f637806b294396a9",
+      "ancestor": false,
+      "net_paths": 3,
+      "different": 2,
+      "runtime": 0,
+      "examples": [
+        "tests/institutional-design.test.js",
+        "tools/qa/institutional-design/README.md"
+      ]
+    },
+    {
+      "number": 186,
+      "title": "Repair grouped typography regression fixture",
+      "draft": true,
+      "head": "8ad42dc54f9d00885eafcbf8895209885b3eb8c7",
+      "common": "c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac",
+      "ancestor": false,
+      "net_paths": 109,
+      "different": 107,
+      "runtime": 11,
+      "examples": [
+        "src/econui.js",
+        "src/hq.js",
+        "src/polling.js",
+        "src/scenes.js"
+      ]
+    },
+    {
+      "number": 185,
+      "title": "Recover interrupted agent assignments from durable local checkpoints",
+      "draft": true,
+      "head": "95dcb0421d1146e41297fe9f077713c58a08092d",
+      "common": "c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac",
+      "ancestor": false,
+      "net_paths": 80,
+      "different": 78,
+      "runtime": 14,
+      "examples": [
+        "src/campaign.js",
+        "src/candidacy.js",
+        "src/career.js",
+        "src/contest.js"
+      ]
+    },
+    {
+      "number": 184,
+      "title": "Art critic pilot: independent screening with reverse-order calibration (DO NOT MERGE)",
+      "draft": false,
+      "head": "0e4967f5c81d9a282218ad7d4dae221b71e93510",
+      "common": "c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac",
+      "ancestor": false,
+      "net_paths": 275,
+      "different": 273,
+      "runtime": 11,
+      "examples": [
+        "src/econui.js",
+        "src/hq.js",
+        "src/polling.js",
+        "src/scenes.js"
+      ]
+    },
+    {
+      "number": 183,
+      "title": "Art Director: repair preference evaluation integrity before further galleries",
+      "draft": true,
+      "head": "649229232bd470d71a3a5c505aba55a64cf653d1",
+      "common": "c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac",
+      "ancestor": false,
+      "net_paths": 56,
+      "different": 54,
+      "runtime": 11,
+      "examples": [
+        "src/econui.js",
+        "src/hq.js",
+        "src/polling.js",
+        "src/scenes.js"
+      ]
+    },
+    {
+      "number": 182,
+      "title": "CI recovery: Freebuff 2 isolated Courts/Justice checkpoint (DO NOT MERGE)",
+      "draft": true,
+      "head": "eaba5bb1b0712277b78b0c16c4c2db9f100441d5",
+      "common": "4f1dd0e6e5331a8e6a0977c252a90793ee282807",
+      "ancestor": false,
+      "net_paths": 111,
+      "different": 103,
+      "runtime": 9,
+      "examples": [
+        "src/art.js",
+        "src/courts.js",
+        "src/econui.js",
+        "src/energyui.js"
+      ]
+    },
+    {
+      "number": 181,
+      "title": "CI recovery: Freebuff 1 isolated production checkpoint (DO NOT MERGE)",
+      "draft": true,
+      "head": "8cb41169fa3bb423eb9b19ce9fc25141bdf724cd",
+      "common": "4f1dd0e6e5331a8e6a0977c252a90793ee282807",
+      "ancestor": false,
+      "net_paths": 231,
+      "different": 222,
+      "runtime": 13,
+      "examples": [
+        "index.html",
+        "src/art.js",
+        "src/econui.js",
+        "src/energyui.js"
+      ]
+    },
+    {
+      "number": 180,
+      "title": "Round 3: Courts and Justice \u2014 verified evidence, filed convictions and state-bench fixes",
+      "draft": true,
+      "head": "eaba5bb1b0712277b78b0c16c4c2db9f100441d5",
+      "common": "4f1dd0e6e5331a8e6a0977c252a90793ee282807",
+      "ancestor": false,
+      "net_paths": 111,
+      "different": 103,
+      "runtime": 9,
+      "examples": [
+        "src/art.js",
+        "src/courts.js",
+        "src/econui.js",
+        "src/energyui.js"
+      ]
+    },
+    {
+      "number": 179,
+      "title": "Kilo: recovered Justice workspace prototypes",
+      "draft": true,
+      "head": "db12cb5c03f998533cceb6495c601868466798a0",
+      "common": "4f1dd0e6e5331a8e6a0977c252a90793ee282807",
+      "ancestor": false,
+      "net_paths": 46,
+      "different": 46,
+      "runtime": 8,
+      "examples": [
+        "src/art.js",
+        "src/econui.js",
+        "src/energyui.js",
+        "src/govui.js"
+      ]
+    },
+    {
+      "number": 178,
+      "title": "OpenCode: recovered Courts workspace prototypes",
+      "draft": true,
+      "head": "f343f6c827960bfcbaacc2a0113a5097d6d8593d",
+      "common": "4f1dd0e6e5331a8e6a0977c252a90793ee282807",
+      "ancestor": false,
+      "net_paths": 50,
+      "different": 50,
+      "runtime": 9,
+      "examples": [
+        "src/art.js",
+        "src/econui.js",
+        "src/energyui.js",
+        "src/govui.js"
+      ]
+    },
+    {
+      "number": 177,
+      "title": "Round 2 visual QA: combined per-line detection and damage-band localisation",
+      "draft": true,
+      "head": "8006dcde4495f7e9a38b3747a35b03aa3e54b7a7",
+      "common": "c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac",
+      "ancestor": false,
+      "net_paths": 94,
+      "different": 92,
+      "runtime": 14,
+      "examples": [
+        "src/campaign.js",
+        "src/candidacy.js",
+        "src/career.js",
+        "src/contest.js"
+      ]
+    },
+    {
+      "number": 176,
+      "title": "Restore the Art Director on staging, with the owner's blind comparison studio and a whole-catalog artwork examination",
+      "draft": false,
+      "head": "225c26d237b83fd32ebb2f1d33e4f0fb28b38dd2",
+      "common": "c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac",
+      "ancestor": false,
+      "net_paths": 56,
+      "different": 54,
+      "runtime": 11,
+      "examples": [
+        "src/econui.js",
+        "src/hq.js",
+        "src/polling.js",
+        "src/scenes.js"
+      ]
+    },
+    {
+      "number": 173,
+      "title": "Design intelligence: measure what the screens claim, and fix the three PT-005 defects it found",
+      "draft": false,
+      "head": "2ff2887e254172bc4a8b61c7415073e0b1aa3abb",
+      "common": "c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac",
+      "ancestor": false,
+      "net_paths": 30,
+      "different": 28,
+      "runtime": 8,
+      "examples": [
+        "src/hq.js",
+        "src/polling.js",
+        "src/screens.js",
+        "src/stories.js"
+      ]
+    },
+    {
+      "number": 172,
+      "title": "Keep the Office badge visible at desktop zoom",
+      "draft": true,
+      "head": "fb7e34cfe169d55b9f483f8d4b0e12750a6faf06",
+      "common": "c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac",
+      "ancestor": false,
+      "net_paths": 16,
+      "different": 14,
+      "runtime": 1,
+      "examples": [
+        "src/style.css"
+      ]
+    },
+    {
+      "number": 170,
+      "title": "Cache verified Ubuntu font packages for Chromium CI",
+      "draft": true,
+      "head": "2e843dc0dcb8aaca677f69dbf77849812efad367",
+      "common": "d463265e3240e67f61cb42f8816567c323e99fd5",
+      "ancestor": false,
+      "net_paths": 3,
+      "different": 3,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/integration-gate.yml",
+        "tools/ci/install-playwright-linux.sh",
+        "tools/ci/playwright-noble-chromium-fonts.sha256"
+      ]
+    },
+    {
+      "number": 165,
+      "title": "Verify dependency-scoped reuse of staging QA evidence",
+      "draft": true,
+      "head": "e59b9cdde64df202c7f2a25494f1921c7fe19247",
+      "common": "c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac",
+      "ancestor": false,
+      "net_paths": 8,
+      "different": 6,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/next-acceptance-validation.yml",
+        "tests/helpers/make-zip.js",
+        "tests/qa-package-acceptance.test.js",
+        "tests/staging-acceptance-reuse.test.js"
+      ]
+    },
+    {
+      "number": 151,
+      "title": "Reconcile #149 visual measurement and reading-target fixes onto #148 (no scanner allowlist change)",
+      "draft": true,
+      "head": "794f8bcf48420e67da222985746f55bb0ef5b627",
+      "common": "966030850394ea6dd32ec29e780a7428c130b0c8",
+      "ancestor": false,
+      "net_paths": 15,
+      "different": 12,
+      "runtime": 5,
+      "examples": [
+        "src/candidacy.js",
+        "src/menu.js",
+        "src/screens.js",
+        "src/ui3.css"
+      ]
+    },
+    {
+      "number": 150,
+      "title": "Claude 2: exact-revision evidence hardening, fail-closed shard assembly, risk classes, evidence report",
+      "draft": true,
+      "head": "d637c127611b458f7947044396f7bde56f77a1f4",
+      "common": "966030850394ea6dd32ec29e780a7428c130b0c8",
+      "ancestor": false,
+      "net_paths": 22,
+      "different": 22,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/shard-bench.yml",
+        "docs/CI-EVIDENCE.md",
+        "docs/VISUAL-QA.md",
+        "tests/assemble-shards.test.js"
+      ]
+    },
+    {
+      "number": 149,
+      "title": "Scrolled-panel measurement, the 7:1 reading target, and scanner reconciliation",
+      "draft": false,
+      "head": "a5486ee6a5656989814feb0129508dcba87e3af5",
+      "common": "9e59e1e487462ec20b6be9ea12caa0c1de54801d",
+      "ancestor": false,
+      "net_paths": 61,
+      "different": 60,
+      "runtime": 5,
+      "examples": [
+        "src/candidacy.js",
+        "src/menu.js",
+        "src/screens.js",
+        "src/ui3.css"
+      ]
+    },
+    {
+      "number": 148,
+      "title": "Reconcile the desktop visual sprint onto the combined candidate",
+      "draft": true,
+      "head": "579f62de2a22887121f323f79a0e8b5155da16c4",
+      "common": "966030850394ea6dd32ec29e780a7428c130b0c8",
+      "ancestor": false,
+      "net_paths": 14,
+      "different": 11,
+      "runtime": 5,
+      "examples": [
+        "src/candidacy.js",
+        "src/menu.js",
+        "src/screens.js",
+        "src/ui3.css"
+      ]
+    },
+    {
+      "number": 147,
+      "title": "Desktop visual quality sprint: career phases, long content, three resolutions",
+      "draft": false,
+      "head": "5d38e5653ea53f16f7ca58812e0ec7ff7304f3b6",
+      "common": "9e59e1e487462ec20b6be9ea12caa0c1de54801d",
+      "ancestor": false,
+      "net_paths": 48,
+      "different": 47,
+      "runtime": 5,
+      "examples": [
+        "src/candidacy.js",
+        "src/menu.js",
+        "src/screens.js",
+        "src/ui3.css"
+      ]
+    },
+    {
+      "number": 146,
+      "title": "QA: semantic interaction contracts, mutation proof, visual approval, mandatory browser gate (issue #53)",
+      "draft": true,
+      "head": "c85cb3f1aca09254cded44f3a92b1a94d29ae8ce",
+      "common": "30a28586a2a80f7d85b810d2a752355454d7844b",
+      "ancestor": false,
+      "net_paths": 42,
+      "different": 42,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/qa-contracts.yml",
+        "docs/BACKLOG.md",
+        "docs/QA-LAB.md",
+        "tests/qa-contracts.test.js"
+      ]
+    },
+    {
+      "number": 144,
+      "title": "Independently verify Freebuff desktop revision and Stories decision clearance",
+      "draft": true,
+      "head": "91f7303160d74085990b3ee7e4c01c533df5f8f7",
+      "common": "67240abd2971ce456d756acb3076a8af7ba3c000",
+      "ancestor": false,
+      "net_paths": 348,
+      "different": 345,
+      "runtime": 16,
+      "examples": [
+        "assets/scenes/candidate-provenance.json",
+        "assets/scenes/house-office.webp",
+        "assets/scenes/index.js",
+        "assets/scenes/senate-office.webp"
+      ]
+    },
+    {
+      "number": 142,
+      "title": "Run local vision campaign and recovery checks in standard CI",
+      "draft": true,
+      "head": "6b2a7bb4de3739230e809001dbe4676e2a2568ac",
+      "common": "235ed5f962f15ad4ad229bb23d7b581ed62959e8",
+      "ancestor": false,
+      "net_paths": 1,
+      "different": 1,
+      "runtime": 0,
+      "examples": [
+        "tests/local-vision-playtest.test.js"
+      ]
+    },
+    {
+      "number": 138,
+      "title": "Allow owner-only read-only artwork refresh without manual workflow dispatch",
+      "draft": true,
+      "head": "d99f5d27fcdcd7cada4f7d94ab9ecd89fb8d3654",
+      "common": "b90b55359e16e3ef2119ff2852b2c88d9a2747e1",
+      "ancestor": false,
+      "net_paths": 7,
+      "different": 7,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/kaggle-report-bridge.yml",
+        "docs/research/kaggle-report-bridge.md",
+        "tools/cloud/kaggle_collect_local.py",
+        "tools/cloud/kaggle_failures.py"
+      ]
+    },
+    {
+      "number": 136,
+      "title": "Keep the painted Energy grid readable on narrow screens",
+      "draft": true,
+      "head": "148c5e41e0630c26b13ad7eef4a83e1b36d37fa2",
+      "common": "f9c755426884055f927bdcc6c7608719cc7e9ace",
+      "ancestor": false,
+      "net_paths": 3,
+      "different": 3,
+      "runtime": 2,
+      "examples": [
+        "src/energyui.js",
+        "src/interface.css"
+      ]
+    },
+    {
+      "number": 134,
+      "title": "Apply the shared interface system to the painted Republic build",
+      "draft": true,
+      "head": "d361c64c29588cbe3afbbb799d5d80b2bca3501f",
+      "common": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "ancestor": false,
+      "net_paths": 89,
+      "different": 87,
+      "runtime": 15,
+      "examples": [
+        "index.html",
+        "src/candidacy.js",
+        "src/econui.js",
+        "src/govui.js"
+      ]
+    },
+    {
+      "number": 132,
+      "title": "Restore the cinematic Office and surface career actions",
+      "draft": true,
+      "head": "37604662f65113d80c6ee315365701a4f619e3eb",
+      "common": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "ancestor": false,
+      "net_paths": 79,
+      "different": 77,
+      "runtime": 12,
+      "examples": [
+        "src/candidacy.js",
+        "src/econui.js",
+        "src/govui.js",
+        "src/help.js"
+      ]
+    },
+    {
+      "number": 128,
+      "title": "Office completion: role-honest briefing, painted room, real keyboard operation",
+      "draft": true,
+      "head": "0a29091c261cb36bd0a9d09a86648f6528bdc3df",
+      "common": "67240abd2971ce456d756acb3076a8af7ba3c000",
+      "ancestor": false,
+      "net_paths": 73,
+      "different": 73,
+      "runtime": 4,
+      "examples": [
+        "src/menu.js",
+        "src/screens.js",
+        "src/ui.js",
+        "src/ui3.css"
+      ]
+    },
+    {
+      "number": 124,
+      "title": "Player-directed interface clarity: distinct controls, neutral surfaces, semantic workspace accents",
+      "draft": true,
+      "head": "5beb23ca7f1dc0579f393d094a4adaa745b8e8d4",
+      "common": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "ancestor": false,
+      "net_paths": 5,
+      "different": 5,
+      "runtime": 5,
+      "examples": [
+        "src/candidacy.js",
+        "src/govui.js",
+        "src/hq.js",
+        "src/ui.js"
+      ]
+    },
+    {
+      "number": 123,
+      "title": "Correct South Carolina and South Dakota election calendars with version compatibility",
+      "draft": false,
+      "head": "aeca4a474bbe6d62b7adab235a1a5aeda4f1e2a8",
+      "common": "f26f11d5c15cc21a66f9fe6f852aa69da8e81024",
+      "ancestor": false,
+      "net_paths": 1,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 120,
+      "title": "Offload matched SDXL portrait experiments to free Kaggle dual GPUs",
+      "draft": true,
+      "head": "f3bf20e96587f203609a4856b7e2aa25bb3ef4e0",
+      "common": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "ancestor": false,
+      "net_paths": 11,
+      "different": 11,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/installed-gpu-probe-selftest.yml",
+        ".github/workflows/kaggle-gpu-pilot-selftest.yml",
+        ".github/workflows/portrait-identity-pilot-selftest.yml",
+        "docs/research/installed-gpu-comparison.md"
+      ]
+    },
+    {
+      "number": 119,
+      "title": "Pilot stable five-age SDXL portrait identities using matched anchor guidance",
+      "draft": true,
+      "head": "af9609f4ec31108b01ce2f536d60f450fa67c49d",
+      "common": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "ancestor": false,
+      "net_paths": 8,
+      "different": 8,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/installed-gpu-probe-selftest.yml",
+        ".github/workflows/portrait-identity-pilot-selftest.yml",
+        "docs/research/installed-gpu-comparison.md",
+        "docs/research/sdxl-identity-pilot.md"
+      ]
+    },
+    {
+      "number": 118,
+      "title": "Reconcile full benchmark collection with deployed Freebuff monitoring",
+      "draft": true,
+      "head": "8d4090c5aa29952fb4e844f9be24309bdbcd2871",
+      "common": "e6ed39b8d40308a44e8da593768fe099214c0723",
+      "ancestor": false,
+      "net_paths": 7,
+      "different": 7,
+      "runtime": 0,
+      "examples": [
+        "tests/local-agent-monitor.test.js",
+        "tests/local-agent.test.js",
+        "tools/qa/local-agent-monitor.js",
+        "tools/qa/local-agent-v2.js"
+      ]
+    },
+    {
+      "number": 111,
+      "title": "Collect GPU, portrait and retrieval benchmark evidence through the existing local monitor",
+      "draft": true,
+      "head": "e3887f71f0e5ce03a08ab72faa2f73391d4ac49f",
+      "common": "e6ed39b8d40308a44e8da593768fe099214c0723",
+      "ancestor": false,
+      "net_paths": 6,
+      "different": 6,
+      "runtime": 0,
+      "examples": [
+        "tests/local-agent-monitor.test.js",
+        "tests/local-agent.test.js",
+        "tools/qa/local-agent-monitor.js",
+        "tools/qa/local-agent-v2.js"
+      ]
+    },
+    {
+      "number": 110,
+      "title": "Claude 2 QA lane: provenance, dependency exposure review, exact tool locks, cross-browser storage",
+      "draft": false,
+      "head": "87e02740e3726a298b2486607ccf96e9132cb32a",
+      "common": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "ancestor": false,
+      "net_paths": 491,
+      "different": 458,
+      "runtime": 12,
+      "examples": [
+        "src/almanac.js",
+        "src/campaign.js",
+        "src/career.js",
+        "src/congress.js"
+      ]
+    },
+    {
+      "number": 109,
+      "title": "Upgrade existing Republic knowledge index and compare local retrieval models",
+      "draft": true,
+      "head": "aacbe22b2f486ccc8e5e261b79f2e050aec569ca",
+      "common": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "ancestor": false,
+      "net_paths": 2,
+      "different": 2,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/knowledge-index-selftest.yml",
+        "tools/qa/republic-knowledge.py"
+      ]
+    },
+    {
+      "number": 107,
+      "title": "Correct GPU verification and compare installed CUDA environments without upgrades",
+      "draft": true,
+      "head": "86859c6bdaf7b8eacaa0a0a06aa9f223036e5e6b",
+      "common": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "ancestor": false,
+      "net_paths": 5,
+      "different": 5,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/installed-gpu-probe-selftest.yml",
+        "docs/research/installed-gpu-comparison.md",
+        "tools/gpu/benchmark_sdxl.py",
+        "tools/gpu/compare_installed.py"
+      ]
+    },
+    {
+      "number": 104,
+      "title": "Parallel review and repair coordination for both Claudes and Freebuff",
+      "draft": true,
+      "head": "bee9c177a9d32b5a14b22e04f0e2817b3c784138",
+      "common": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "ancestor": false,
+      "net_paths": 3,
+      "different": 3,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/parallel-review-packets.yml",
+        "docs/research/parallel-review-repair.md",
+        "tools/qa/parallel-review-queue.js"
+      ]
+    },
+    {
+      "number": 94,
+      "title": "Independently verify Freebuff's legislative intelligence checkpoint",
+      "draft": true,
+      "head": "c863bdb42c45dc991f4370e2da747f0c75311e30",
+      "common": "c863bdb42c45dc991f4370e2da747f0c75311e30",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 91,
+      "title": "Retest graphics accessibility and real stored-save endurance",
+      "draft": true,
+      "head": "75e05067e229787437c95eddd297e3a3e5d1dfff",
+      "common": "75e05067e229787437c95eddd297e3a3e5d1dfff",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 90,
+      "title": "Dedicated deep graphics QA laboratory",
+      "draft": true,
+      "head": "3be00b1f7807945c73b32ad7cdd065a3f366a566",
+      "common": "3be00b1f7807945c73b32ad7cdd065a3f366a566",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 89,
+      "title": "Alpha endurance and nested political dossiers",
+      "draft": true,
+      "head": "e80ad456676b9550e596a2f375f7fb05eeb0665c",
+      "common": "e80ad456676b9550e596a2f375f7fb05eeb0665c",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 87,
+      "title": "Raster-driven visual refinement and rendering diagnostics",
+      "draft": true,
+      "head": "be5a7c6aa12f21c806d69d5a474e94c33aab8d49",
+      "common": "be5a7c6aa12f21c806d69d5a474e94c33aab8d49",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 86,
+      "title": "Graphics cohesion: situation room, legislative counsel, judicial bench and press",
+      "draft": true,
+      "head": "33642ae6bc92477f09d99b99837139a69ccb4f64",
+      "common": "33642ae6bc92477f09d99b99837139a69ccb4f64",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 84,
+      "title": "Artwork autopilot: machine-reviewed scene candidates",
+      "draft": true,
+      "head": "30fe410066f7d593431cad1fa94e5cfbb041460f",
+      "common": "30fe410066f7d593431cad1fa94e5cfbb041460f",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 82,
+      "title": "Living World phase 1: cinematic election broadcast",
+      "draft": true,
+      "head": "d266f4b9f70a0a6c94502607521357b1bf5c6967",
+      "common": "d266f4b9f70a0a6c94502607521357b1bf5c6967",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 81,
+      "title": "Local agent v1: zero-extra-cost diagnostics bridge",
+      "draft": true,
+      "head": "394665b126046a62f56dea9484db9d57ef3b5765",
+      "common": "e6ed39b8d40308a44e8da593768fe099214c0723",
+      "ancestor": false,
+      "net_paths": 6,
+      "different": 6,
+      "runtime": 0,
+      "examples": [
+        "tests/local-agent-monitor.test.js",
+        "tests/local-agent.test.js",
+        "tools/qa/local-agent-monitor.js",
+        "tools/qa/local-agent-v2.js"
+      ]
+    },
+    {
+      "number": 80,
+      "title": "Cinematic menu and material depth: title, settings, archive and interface",
+      "draft": true,
+      "head": "7409abf78e09f878d892f9829b6aa25e29973948",
+      "common": "7409abf78e09f878d892f9829b6aa25e29973948",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 79,
+      "title": "Editorial visual overhaul: chamber seats, atlas, charts and dark press",
+      "draft": true,
+      "head": "e41ca2441f35b404c4462fca49bc3930b95662ea",
+      "common": "e41ca2441f35b404c4462fca49bc3930b95662ea",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 78,
+      "title": "Policy follow-through: enacted outcomes, two-stage political stories and career verification",
+      "draft": true,
+      "head": "402ee23bdef827e605688716b284cfb4219b1484",
+      "common": "402ee23bdef827e605688716b284cfb4219b1484",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 77,
+      "title": "Career continuity: persistent story context, relationship integrity and real UI career evidence",
+      "draft": true,
+      "head": "72f4bf345753e426f73b0a472bbddfd6ceebbe19",
+      "common": "72f4bf345753e426f73b0a472bbddfd6ceebbe19",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 76,
+      "title": "Career experience: strategic campaign desk, contextual reputation and truthful press",
+      "draft": true,
+      "head": "acea9695c3b7b459f8c46eddee90520f6076e5ed",
+      "common": "acea9695c3b7b459f8c46eddee90520f6076e5ed",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 74,
+      "title": "People directory: filter as you type, and make the filter actually hide cards",
+      "draft": true,
+      "head": "249feebd61066072e26b5eb5a29a444b7c4ebea0",
+      "common": "e3d88ff71dddbf5228406aaafd88432114d42745",
+      "ancestor": false,
+      "net_paths": 3,
+      "different": 3,
+      "runtime": 2,
+      "examples": [
+        "src/screens.js",
+        "src/ui3.css"
+      ]
+    },
+    {
+      "number": 73,
+      "title": "Integrate citizen campaign and election improvements with painted alpha",
+      "draft": true,
+      "head": "e3d88ff71dddbf5228406aaafd88432114d42745",
+      "common": "e3d88ff71dddbf5228406aaafd88432114d42745",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 72,
+      "title": "Development tooling: plan test workers from the machine, coordinate the GPU, stop duplicate runs",
+      "draft": true,
+      "head": "873a2b9ec11184258a2c232ff6b3fbadedf0880f",
+      "common": "b90b55359e16e3ef2119ff2852b2c88d9a2747e1",
+      "ancestor": false,
+      "net_paths": 91,
+      "different": 77,
+      "runtime": 15,
+      "examples": [
+        "index.html",
+        "src/art.js",
+        "src/campaign.js",
+        "src/candidacy.js"
+      ]
+    },
+    {
+      "number": 71,
+      "title": "Next sprint: worker-backed saves, private experience, reference art and visual QA",
+      "draft": true,
+      "head": "cffeac986fdd1825a0aa92a8ae4340236ba29111",
+      "common": "cffeac986fdd1825a0aa92a8ae4340236ba29111",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 67,
+      "title": "Integrated alpha: painted UI, QA, performance and opt-in durable saves",
+      "draft": true,
+      "head": "f933a28c250175a2d8c5ee59f637806b294396a9",
+      "common": "f933a28c250175a2d8c5ee59f637806b294396a9",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 64,
+      "title": "Mature gameplay art and autonomous visual examination",
+      "draft": true,
+      "head": "f93496bbaed0dda85ac227aa2c5c78ae083e0afd",
+      "common": "f93496bbaed0dda85ac227aa2c5c78ae083e0afd",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 62,
+      "title": "Integration candidate: planner, distributed QA, GUI diagnostics and mentorship repair",
+      "draft": true,
+      "head": "29dce2b4d298bfbad1fc95d31974cff2443d0450",
+      "common": "29dce2b4d298bfbad1fc95d31974cff2443d0450",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 60,
+      "title": "Experiment: distribute full QA career matrix without reducing coverage",
+      "draft": true,
+      "head": "cdaa51c2c33690f292ec8484eefe523d7c8fe3a1",
+      "common": "b90b55359e16e3ef2119ff2852b2c88d9a2747e1",
+      "ancestor": false,
+      "net_paths": 4,
+      "different": 2,
+      "runtime": 0,
+      "examples": [
+        ".github/workflows/qa-parallel-experiment.yml",
+        "tools/qa/qa.js"
+      ]
+    },
+    {
+      "number": 58,
+      "title": "Harden portrait browser QA against false passes",
+      "draft": true,
+      "head": "ff5fd2902fb90314f11374d714702a31b1aa2c09",
+      "common": "ff5fd2902fb90314f11374d714702a31b1aa2c09",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 57,
+      "title": "Career hub main menu and setup world preview (issue #55)",
+      "draft": true,
+      "head": "5bcfea6eb79de9a32f609646b7a116c7c705dd2f",
+      "common": "d87e6b3bebb7b7ee8cf9a5b8586bcc3076bc8c50",
+      "ancestor": false,
+      "net_paths": 50,
+      "different": 50,
+      "runtime": 17,
+      "examples": [
+        "index.html",
+        "src/alliance.js",
+        "src/almanac.js",
+        "src/campaign.js"
+      ]
+    },
+    {
+      "number": 56,
+      "title": "Owner directive: design-first improvements and efficient AI development",
+      "draft": false,
+      "head": "2456d9c1a1588a532b320a1b4427dc2fa380254d",
+      "common": "b90b55359e16e3ef2119ff2852b2c88d9a2747e1",
+      "ancestor": false,
+      "net_paths": 3,
+      "different": 3,
+      "runtime": 0,
+      "examples": [
+        "docs/AI-EFFICIENCY.md",
+        "docs/OWNER-DIRECTIVE.md",
+        "docs/ROADMAP.md"
+      ]
+    },
+    {
+      "number": 54,
+      "title": "QA lab round 8-9: planner advisor, hybrid scorecard, long-career tooling, audit fixes",
+      "draft": false,
+      "head": "30a28586a2a80f7d85b810d2a752355454d7844b",
+      "common": "30a28586a2a80f7d85b810d2a752355454d7844b",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 52,
+      "title": "Portrait-first character creation \u2014 choose a face, then build a political identity",
+      "draft": true,
+      "head": "d87e6b3bebb7b7ee8cf9a5b8586bcc3076bc8c50",
+      "common": "d87e6b3bebb7b7ee8cf9a5b8586bcc3076bc8c50",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    },
+    {
+      "number": 51,
+      "title": "Long careers: IndexedDB saves, committee integrity, reputation network, narrow layout (BL-038..043)",
+      "draft": false,
+      "head": "6a0f04bd9ddd2edd381508fadb0599f69cc8cbf1",
+      "common": "b90b55359e16e3ef2119ff2852b2c88d9a2747e1",
+      "ancestor": false,
+      "net_paths": 26,
+      "different": 26,
+      "runtime": 16,
+      "examples": [
+        "index.html",
+        "src/alliance.js",
+        "src/almanac.js",
+        "src/campaign.js"
+      ]
+    },
+    {
+      "number": 50,
+      "title": "Provisional painted portrait catalog: 100 identities, five age stages",
+      "draft": true,
+      "head": "1448e0c0e36e6540df13a26754bf1298f57e47ad",
+      "common": "1448e0c0e36e6540df13a26754bf1298f57e47ad",
+      "ancestor": true,
+      "net_paths": 0,
+      "different": 0,
+      "runtime": 0,
+      "examples": []
+    }
+  ]
+}
