@@ -19,10 +19,24 @@ function summarize(sarifs) {
   }
   out.byRule = [...rules.values()].sort((a, b) => b.locations.length - a.locations.length); return out;
 }
+function requireClean(files) {
+  if (!files.length) throw Error("No SARIF reports");
+  for (const file of files) {
+    if (!Array.isArray(file.runs) || !file.runs.length) throw Error("Missing SARIF runs");
+    for (const run of file.runs) {
+      if (run.tool?.driver?.name !== "CodeQL" || !Array.isArray(run.results))
+        throw Error("Incomplete CodeQL report");
+      if (run.invocations?.some(i => i.executionSuccessful === false))
+        throw Error("CodeQL invocation failed");
+      if (run.results.length) throw Error("Review CodeQL findings before acceptance");
+    }
+  }
+}
 if (require.main === module) {
-  const dir = process.argv[2], max = +((process.argv.find(a => a.startsWith("--max=")) || "--max=8").slice(6)), r = summarize(load(dir));
+  const dir = process.argv[2], max = +((process.argv.find(a => a.startsWith("--max=")) || "--max=8").slice(6)), files = load(dir), r = summarize(files);
   if(!r.runs)throw Error("No CodeQL SARIF runs were found; security result is unavailable");
   console.log(`CODEQL SUMMARY runs=${r.runs} results=${r.results} rules=${r.byRule.length}`);
   for (const e of r.byRule) console.log(`CODEQL RULE ${e.rule} level=${e.level} sev=${e.severity} n=${e.locations.length} :: ${e.name} :: ${e.locations.slice(0, max).join(" ")}`);
+  if (process.argv.includes("--require-clean")) requireClean(files);
 }
-module.exports = { load, summarize };
+module.exports = { load, summarize, requireClean };

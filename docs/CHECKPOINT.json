@@ -90,6 +90,25 @@
         " M .visual/polish-negative/polish.json",
         " M .visual/polish-negative/polish.md"
       ]
+    },
+    {
+      "at": "2026-12-14T16:44:20.386Z",
+      "branch": "work/desktop-integration-e496",
+      "head": "199b169dc9d47439882fe2cbb13acfa39fabb359",
+      "owner": "work-integrate-1214",
+      "remote": "199b169dc9d47439882fe2cbb13acfa39fabb359",
+      "note": "Consolidate frozen e496023 with isolated Executive controls, strict SARIF, three packed upgrades and parallel desktop acceptance",
+      "dirty": [
+        "M .github/workflows/alpha-endurance.yml",
+        " M .github/workflows/career-interface.yml",
+        " M .github/workflows/desktop-head-security.yml",
+        " M .github/workflows/qa.yml",
+        " M .github/workflows/windows-compatibility.yml",
+        " M tests/executive-polish.test.js",
+        " M tools/qa/desktop-recovery.js",
+        " M tools/qa/sarif-summary.js",
+        "?? tests/desktop-sarif.test.js"
+      ]
     }
   ]
 }

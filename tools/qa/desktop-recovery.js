@@ -119,6 +119,51 @@ async function verify(oldDir,newDir,channel){
     await button("Skip to results").click();
     assert.equal(await p.locator(".broadcast-result h3").innerText(),result);
     report.broadcast={q:night.q,frames,manualMatches:true,focus:true};
+    // Exercise long saves through file transfer and the normal slot picker.
+    // Keep the recovered autosave alongside all three manual slots.
+    const auto=await p.evaluate(()=>slotRaw("A"));
+    assert.ok(auto);
+    await ctx.close();await open(oldURL);await start();
+    const careers=[];
+    for(const q of [120,160,200]){
+      await p.evaluate(end=>{
+        while(G.n.q<end){
+          const before=G.n.q;tick(1);
+          if(G.n.q!==before+1)throw Error("stalled career");
+          if(G.en)G.en.seen=1;G.mm=[];
+        }
+        render();
+      },q);
+      await button("Save and load").click();
+      const file=await exportFile("career-"+q+".json");
+      await p.keyboard.press("Escape");
+      careers.push({file,q,k:String(careers.length+1),text:fs.readFileSync(file,"utf8")});
+    }
+    report.packed=[];
+    for(const {file,q,k,text} of careers){
+      await ctx.close();await open(url);
+      await p.getByRole("button",{name:/^Load career/i}).click();
+      await p.locator("#imp").setInputFiles(file);
+      await button("Save and load").waitFor();
+      assert.equal(await p.evaluate(t=>saveText()===t,text),true,"import changed Q"+q);
+      await button("Save and load").click();
+      await p.locator("#sl").selectOption(k);await button("Save").click();
+      const size=await p.evaluate(k=>{
+        if(!isPacked(slotRaw(k))||slotText(k)!==saveText())throw Error("slot mismatch "+k);
+        return slotRaw(k).length;
+      },k);
+      report.packed.push({k,q,stored:size,characters:text.length});
+    }
+    for(const {q,k,text} of careers){
+      await ctx.close();await open(url);
+      assert.ok(await p.evaluate(a=>slotRaw("A")===a,auto));
+      await p.getByRole("button",{name:/^Load career/i}).click();
+      await p.locator('button[onclick="mnLoad(\''+k+'\')"]').click();
+      await button("Save and load").waitFor();
+      assert.ok(await p.evaluate(({k,q,text})=>G.n.q===q&&isPacked(slotRaw(k))&&
+        slotText(k)===text&&saveText()===text,{k,q,text}),"restart changed slot "+k);
+    }
+    report.packedRestart=true;
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify(report));
   }finally{if(ctx)await ctx.close();fs.rmSync(tmp,{recursive:true,force:true})}

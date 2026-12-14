@@ -197,8 +197,10 @@ test("the design carries the repairs, not only the measurements", () => {
   assert.doesNotMatch(desk, /G\.[A-Za-z_$][\w$]*\s*=(?!=)/, "the desk writes game state");
 });
 
-test("the comparison can fail: pointing it at one side twice is rejected", () => {
-  const out = path.join(ROOT, ".visual", "polish-negative");
+test("the comparison can fail: pointing it at one side twice is rejected", t => {
+  const dir = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "republic-polish-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const out = path.join(dir, "polish-negative");
   const r = spawnSync(process.execPath, [path.join(ROOT, "tools/qa/art-director/executive-polish.js")], {
     cwd: ROOT,
     env: Object.assign({}, process.env, {
@@ -216,7 +218,7 @@ test("the comparison can fail: pointing it at one side twice is rejected", () =>
   // it, and the comparison has to refuse it. This is a doctored copy in a scratch directory, never the evidence.
   const doc = json(DIR + "/evidence.json");
   for (const w of WIDTHS) Object.assign(doc.roles.em[w], { emBannerTop: null, emBannerInFold: false, emBannerText: "", emPanelTop: null, emPanelInFold: false, emPanelBeforeDecisions: false, emPanelAfterLastSection: true, recordText: "" });
-  const scratch = path.join(ROOT, ".visual", "polish-doctor");
+  const scratch = path.join(dir, "polish-doctor");
   fs.mkdirSync(scratch, { recursive: true });
   fs.writeFileSync(path.join(scratch, "evidence-noem.json"), JSON.stringify(doc));
   const r2 = spawnSync(process.execPath, [path.join(ROOT, "tools/qa/art-director/executive-polish.js")], {
