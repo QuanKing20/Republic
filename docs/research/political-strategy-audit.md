@@ -105,3 +105,48 @@ Paired counterfactual on the 523 baseline races: moderate flips 14 (3 of 17 pres
 **Strategic result (holdout seeds 1600–1602, nine careers per strategy).** Null: legislator laws 12.0 / 11.9 / 12.1 for `AGY` 0 / 1 / 2 with about 26 broken promises each; re-election 86% in every arm; strategist 97 / 97 / 90% (nine careers, single seeds); climbers and statesmen reach the same offices. Breaking promises stays nearly free for the bots because a broken promise is remembered by one partner (plus the audience rumour) among hundreds of voters, and a majority party carries the bill regardless. Making betrayal matter strategically would need reputation that travels (the audience of a deal already spreads rumour; its reach and decay are the lever to measure), not a larger per-person coefficient. **Not recommended for adoption.**
 
 **Moderate electoral model on the #237 candidate (`0a272991`).** Falling-output share over 96 idle careers (seeds 3000–3095): `ELX=0` 15.2%, `ELX=1` 15.0%, both inside 8–19%; the requirement is unchanged. (Idle careers rarely exercise the player's election term, so this confirms the economy is untouched, not that the electoral effects are tested.)
+
+## Reputation that travels (experiment `REPX`, branch claude/project-thread-36drf7 on #240)
+
+**Question.** #240 found that a broken promise is remembered by one partner, so betrayal costs the bots almost nothing. Does reputation that spreads through political ties (committee, caucus, state delegation, party in the chamber) make trust and betrayal matter for strategy?
+
+**Design (`rpHeard`, `rpTerm` in `office.js`; switch `REPX`, not saved, no random numbers, no new people, nothing stored).** Only first-hand memories travel (betrayal, kept word, help, switched vote, endorsement; the rumours `promiseAudience` already spreads are not re-counted). Bad news weighs 1.5, good news 0.6. A member hears the summed testimony of the other members of each group they belong to, divided by the square root of the group size, with tie weights committee .6, caucus .8, delegation .8, chamber party .5. Character decides the weight (principled members punish broken faith, transactional ones value favors). The vote explanation names the reason ("colleagues they trust say you do not keep your word"). `REPX` 1 = on, 2 = twice as strong, 3 = **placebo**: same total testimony with each chamber's signals shuffled among members, so the ties are meaningless. Cost: the map is rebuilt at most once per quarter and after a promise changes, about 2 ms for 534 members.
+
+**Mechanism check** (`tests/reputation.test.js`, 5 tests). Betraying every fifth member puts the median colleague at -0.8 before character; one betrayal reaches only the victim's circle (3 to under half of the chamber) and never the victim; the placebo keeps the total and breaks the pattern.
+
+**Natural bots** (unseen seeds 1700-1705, OH/TX/CA, five strategies, 80 quarters, 90 careers and about 805 races per arm; paired by career):
+
+| arm | win % | laws | top office | federal % |
+|---|---|---|---|---|
+| off | 78.9 | 6.70 | 2.34 | 52 |
+| `REPX=1` | 79.4 | 6.62 | 2.27 | 53 |
+| `REPX=2` | 78.3 | 6.78 | 2.19 | 50 |
+| placebo | 79.1 | 6.61 | 2.26 | 52 |
+
+Paired change in laws: -0.08 ± 0.35 (1), +0.08 ± 0.38 (2), -0.09 ± 0.14 (placebo). **Null.** Reason (`tools/qa/political/reputation.js`): the bots break about 14-28 promises but also keep 14-34, so by the end of a career members have heard roughly nothing net (median heard 0.00 to -0.02, flips 0.2-0.4% of votes). The mechanism is not weak; the bots' records are balanced, which is the intended behaviour of a record-based reputation.
+
+**Controlled habitual betrayer** (`strategies.js --betray=1`: every open commitment is broken at quarter end, about 70 broken and none kept; legislator, strategist, networker; 54 careers per arm). This is a deliberate stress scenario, not natural play.
+
+| arm | win % | laws | legislator laws |
+|---|---|---|---|
+| off | 61.9 | 3.65 | 3.1 |
+| `REPX=1` | 63.4 | 3.43 | 2.9 |
+| `REPX=2` | 62.5 | 2.33 | 2.1 |
+| placebo | 62.9 | 3.59 | 2.6 |
+
+Existing rules already punish this player hard (legislator laws 13.1 for the natural bot against 3.1; re-election 91% against 52%), through direct memory and the global word term. `REPX=1` adds nothing measurable (laws -0.22 ± 0.33). `REPX=2` cuts laws by 1.31 ± 0.39 (about 3.4 standard errors; placebo -0.06 ± 0.34) with no change in re-election, so it makes a habitual betrayer's bills fail more often but cannot be seen in natural play.
+
+**Decision.** Not adopted. `REPX=1` is rejected (no effect on any measured outcome); `REPX=2` is a candidate only for human-play evaluation, because its single measurable effect (fewer laws for someone who breaks nearly every promise) lies outside what the bots do. Strategic diversity is unchanged: strategy ranking by laws and top office is identical across arms.
+
+## Consolidation of the experiments (#231, #236, #238, #239, #240, this branch)
+
+| experiment | switch | what it measures | result | disposition |
+|---|---|---|---|---|
+| moderate electoral model (#231) | `ELX=1` | player record weighs more at higher office | corr(share, approval) .25 to .31; economy gate 15.0% vs 15.2%; career reach unchanged | **Only adoption candidate**; frozen for Freebuff 1 acceptance |
+| NPC candidate records (#236) | `NPR` | laws, promises, scandal of rivals | inert: NPC records barely differ | **Reject** (superseded by `HXS` if ever needed) |
+| per-official history (#238) | `HXS` | ledger of tenure, conduct, votes | works and is readable; changes no outcomes | Keep as data layer only if NPC behaviour is later made to vary; otherwise remove |
+| distinct conduct (#239) | `PRS` | attendance, Present votes, endorsements by trait | negligible; the earlier -4 point win-rate drop was noise (placebo 78.4 vs 78.3 baseline) | **Reject** as an outcome change; the placebo method is the lasting contribution |
+| character-weighted memory (#240) | `AGY` | member weighs the ledger by integrity | flips 3.3% to 5.2% / 10.9% of votes on a broken promise; no career effect | **Reject** for strategy; explanation text is useful if folded into the base rule later |
+| travelling reputation (this) | `REPX` | testimony through ties | null in natural play; laws -1.3 only for a habitual betrayer at 2x | **Reject at 1**; 2 awaits human play |
+
+Common cause of the nulls: lean, tide, incumbency and a sponsor's own party majority decide nearly every vote and race, and the bots' deal record is balanced. Further NPC-intelligence work should test with a human-like or adversarial player (close votes, thin majorities, a real betrayal) rather than add more terms. Removing `HXS`/`PRS`/`NPR` from the tree is proposed to the owner; this branch does not delete them because #231 pins evidence on the current files.

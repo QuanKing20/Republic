@@ -74,7 +74,7 @@ function V(m,b,out){const x=bx(b),sp=b.sp;_v=0;_o=out||null;
  add("ideo",.5*(1-1.1*Math.abs(m.ideo-b.i)),"how close the bill is to their overall ideology");
  if(_o){const bt=beliefTerm(m,x.pv);if(bt[0])add("beliefs",bt[0],()=>`their position on ${POL[bt[1]][1].toLowerCase()} (${stLab(bt[1],posOf(m)[bt[1]]).toLowerCase()})`)}
  else{const value=beliefValue(m,x.pv);if(value)add("beliefs",value,null)}
- if(sp.id==0){add("sponsor",agyK(m)*m.rel+(m.p==sp.p?.3*m.loy:-.1*m.loy),m.rel<-10?agyWhy(m,-1)||"their strained relationship with you":m.rel>10?agyWhy(m,1)||"their trust in you":"party ties to you");const w=word();if(w<.45)add("word",(w-.5)*.8,"your record of broken commitments")}
+ if(sp.id==0){add("sponsor",agyK(m)*m.rel+(m.p==sp.p?.3*m.loy:-.1*m.loy),m.rel<-10?agyWhy(m,-1)||"their strained relationship with you":m.rel>10?agyWhy(m,1)||"their trust in you":"party ties to you");const w=word();if(w<.45)add("word",(w-.5)*.8,"your record of broken commitments");const rp=rpTerm(m);if(rp)add("reputation",rp[0],rp[1])}
  else add("sponsor",(m.p==sp.p?.25:-.25)*(.5+m.loy/2)*(m.aff=="I"?.35:1),m.p==sp.p?"loyalty to the sponsor’s party":"party opposition");
  if(m.id==sp.id)add("author",1,"authorship");
  if(b.cos&&b.cos.length)cosTerm(m,b,sp,add);
@@ -468,6 +468,27 @@ function npcRecTerm(C,D,R){const m=typeof NPR!="undefined"&&NPR?NPR:typeof hxOn=
 // a transactional one (low integrity) is moved by what you do for them and shrugs off a broken promise sooner. Both read the same ledger (rel).
 function agyK(m){const a=typeof AGY!="undefined"?AGY:0;if(!a)return .005;const i=m.int==null?.5:m.int,f=a==2?2:1;return f*((m.rel||0)<0?.008*(.4+1.2*i):.006*(1.4-.8*i))}
 function agyWhy(m,sg){const a=typeof AGY!="undefined"?AGY:0;if(!a)return"";const i=m.int==null?.5:m.int;return sg<0?(i>.6?"they do not forgive broken faith easily":i<.35?"they remember what you owe them":"their strained relationship with you"):(i>.6?"they value your record of keeping your word":i<.35?"they remember what you have done for them":"their trust in you")}
+// ---- Reputation that travels (experiment switch REPX, not saved: 0 off, 1 on, 2 twice as strong, 3 placebo = same size, colleagues' ties shuffled).
+// A member who was betrayed or helped by you tells the people they sit with: committee mates, caucus members, their state delegation and their party in the
+// chamber. What a member has heard is the testimony of those contacts (bad news travels farther than good, 1.5 to 0.6), weighted by how close the tie is
+// and by character: a principled member (high integrity) weighs broken faith more, a transactional one weighs favors more. Only first-hand memories travel
+// (not the rumours promiseAudience already spread), so nothing is counted twice. No random numbers, no new people, nothing stored.
+const RPK={betray:1,kept:1,help:1,sw:1,end:1};
+let _RP=null;
+function rpHeard(m){const a=typeof REPX!="undefined"?REPX:0;if(!a||!G.cm)return 0;
+ const key=G.n.q+"|"+(G.rep?G.rep.k+"/"+G.rep.b:"")+"|"+(G.dl?G.dl.length:0)+"|"+a;
+ if(!_RP||_RP.g!==G||_RP.key!==key){const s={},h={},ids={};
+  for(const c of CHALL){const M=members(c).filter(x=>!x.P);ids[c]=M;for(const x of M){let d=0;for(const e of x.mem||[])if(RPK[e.k])d+=wt(e);d/=100;if(d)s[x.id]=cl(d<0?1.5*d:.6*d,-1,1)}}
+  if(a==3){for(const c of CHALL){const M=ids[c].slice().sort((p,q)=>p.id-q.id),R=ids[c].slice().sort((p,q)=>hn(p.id,4242)-hn(q.id,4242)),t={};M.forEach((x,i)=>{t[x.id]=s[R[i].id]||0});M.forEach(x=>{if(t[x.id])s[x.id]=t[x.id];else delete s[x.id]})}}
+  const grp=(list,w)=>{const n=list.length;if(n<2)return;let T=0;for(const id of list)T+=s[id]||0;if(!T)return;const f=w/Math.sqrt(n-1);for(const id of list)h[id]=(h[id]||0)+f*(T-(s[id]||0))};
+  for(const c of CHALL){for(const k of G.cm[c]||[])if(Array.isArray(k.mem))grp(k.mem,.6);
+   const by={},pa={};for(const x of ids[c]){const k=(FEDQ(c)?x.st:"")+x.p;(by[k]=by[k]||[]).push(x.id);(pa[x.p]=pa[x.p]||[]).push(x.id)}
+   for(const k in by)grp(by[k],.8);for(const k in pa)grp(pa[k],.5)}
+  for(const c of G.cau||[])grp(c.mem.filter(id=>id),.8);
+  _RP={g:G,key,h}}
+ return _RP.h[m.id]||0}
+function rpTerm(m){const a=typeof REPX!="undefined"?REPX:0;if(!a)return null;const h=cl(rpHeard(m),-1.5,1.5);if(Math.abs(h)<.01)return null;const i=m.int==null?.5:m.int,K=a==2?1.1:.55;
+ return h<0?[K*h*(.6+.8*i),i>.6?"colleagues they trust say you do not keep your word":"what they have heard from colleagues about your word"]:[K*h*(1.2-.5*i),i<.35?"colleagues say you take care of those who help you":"colleagues they trust speak well of you"]}
 function pollEx(k){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0),lf=typeof RTM!="undefined"&&RTM===0?0:typeof ELX!="undefined"&&ELX?[0,1.5,2.5][ELX]:1;return[["Public record",s1*((appr()-50)/9+perfEx(k))],["Legislative record",s1*+(recordPts()*lf).toFixed(2)],["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
 // ---- NPC careers: ambitious legislators move up when a higher seat flips to their party
 // ---- calendar and attention
