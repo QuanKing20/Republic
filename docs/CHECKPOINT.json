@@ -57,6 +57,15 @@
         "?? .review-profile200.json",
         "?? QA/screenshots/desktop-230/"
       ]
+    },
+    {
+      "at": "2026-12-14T05:19:22.010Z",
+      "branch": "freebuff/desktop-experience-233",
+      "head": "bfed5113df3d224245b017b4e1c01343623cbdff",
+      "owner": "desktop-playtest-1214",
+      "remote": "a7ca1eccbb8d07712d353bd05ed2221712b4c596",
+      "note": "Recovered the lane's checkpoint: work revision f6b75f5c3 verified (full suite 1566/1566, checkpoint and ownership 10/10) and --status now reports commits this branch's own row does not cover; no game code changed, no merge, release, spending or mobile work.",
+      "dirty": []
     }
   ]
 }
