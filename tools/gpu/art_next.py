@@ -491,8 +491,25 @@ def holdout():
         if len(f) >= 1:
             v2 = {"decision": "reject" if len(f) >= 2 else "abstain", "fails": v1["fails"], "uncertain": v1["uncertain"],
                   "missing": v1["missing"], "states": v1["states"], "blockedBy": sorted(f)}
+        # The source pair: the same frame and the approved painting it was made from. A filter is a change between the two,
+        # and that change is readable even when the absolute value sits inside the house envelope.
+        good = clean_of.get(r["source"])
+        r["pair"] = _pair_deltas(ROOT / good["file"], ROOT / r["file"]) if good and r["kind"] != "clean" else None
+        blocked = set(f)
+        if (r["pair"] or {}).get("added"):
+            # Named apart from the absolute detector, so a reader can tell which of the two refused the frame.
+            blocked.add("oversharpPair")
+        v3 = dict(v1)
+        if blocked:
+            # The strictest of the two answers. A fault list can only make a verdict worse, never better: the frame the axes
+            # already rejected must not be softened to an abstention because the pair gate is the only fault that fired.
+            rank = {"reject": 0, "abstain": 1, "approve": 2}
+            decision = min([v1["decision"], "reject" if len(blocked) >= 2 else "abstain"], key=lambda d: rank.get(d, 3))
+            v3 = {"decision": decision, "fails": v1["fails"], "uncertain": v1["uncertain"],
+                  "missing": v1["missing"], "states": v1["states"], "blockedBy": sorted(blocked)}
         r["v1"] = v1["decision"]
         r["v2"] = v2["decision"]
+        r["v3"] = v3["decision"]
 
     truth_bad = [r for r in rows if r["kind"] != "clean"]
     summary = {
@@ -507,6 +524,10 @@ def holdout():
         "ensemble": {
             "v1": {"approved": sum(1 for r in truth_bad if r["v1"] == "approve"), "of": len(truth_bad)},
             "v2": {"approved": sum(1 for r in truth_bad if r["v2"] == "approve"), "of": len(truth_bad)},
+            "v3": {"approved": sum(1 for r in truth_bad if r["v3"] == "approve"), "of": len(truth_bad)},
+            "pairFlagged": sum(1 for r in truth_bad if (r.get("pair") or {}).get("added")),
+            "pairFlaggedMissedByV2": sum(1 for r in truth_bad if (r.get("pair") or {}).get("added")
+                                                          and r["v2"] == "approve"),
             "cleanKept": {"v1": sum(1 for r in rows if r["kind"] == "clean" and r["v1"] == "approve"),
                           "v2": sum(1 for r in rows if r["kind"] == "clean" and r["v2"] == "approve"),
                           "of": len(pool)},
@@ -515,10 +536,15 @@ def holdout():
     }
     for fam in sorted({r["family"] for r in truth_bad}):
         sel = [r for r in truth_bad if r["family"] == fam]
-        summary["ensemble"]["byFamily"][fam] = {k: sum(1 for r in sel if r[k] == "approve") for k in ("v1", "v2")}
+        summary["ensemble"]["byFamily"][fam] = {k: sum(1 for r in sel if r[k] == "approve") for k in ("v1", "v2", "v3")}
+    rec["pairGate"] = {"tolerance": PAIR_SHARP, "minSide": PAIR_MIN_SIDE,
+                       "method": ("the same measurement on the frame and on the approved painting it was made from. A "
+                                  "rise above the tolerance is a filter or added high-frequency detail, never a repair, "
+                                  "whatever the absolute level is. Read on frames at or above the minimum side only.")}
     rec["holdout"] = {"summary": summary, "rows": rows}
     note(rec, "holdout", cases=len(rows), seconds=round(time.perf_counter() - t0, 1),
-         falseApprovalsV1=summary["ensemble"]["v1"]["approved"], falseApprovalsV2=summary["ensemble"]["v2"]["approved"])
+         falseApprovalsV1=summary["ensemble"]["v1"]["approved"], falseApprovalsV2=summary["ensemble"]["v2"]["approved"],
+         falseApprovalsV3=summary["ensemble"]["v3"]["approved"], pairFlagged=summary["ensemble"]["pairFlagged"])
     save(rec)
     print(json.dumps({"holdout": "done", **summary["ensemble"], "cases": len(rows),
                       "decoyAnyFault": summary["decoy"], "realismAnyFault": summary["realism"]}, indent=1))
@@ -593,6 +619,54 @@ DIRECTIONS_B = [
      "neg": "low ceiling, domestic room, close-up, warm brown, empty, eye level portrait"},
 ]
 
+# The third set is asked for geometry, not for lighting. Each line names a camera position and a built shape that the first
+# two sets never used: a corridor that ends in an apse, a view down from a balcony, a room seen through a doorway, a wall
+# in raking view, a ceiling, an alcove. The negatives forbid the motifs the earlier sets leaned on (the straight-on
+# symmetrical hall, the centred desk, the one-point perspective), so a frame that only changes its light cannot satisfy
+# the direction. Nothing here names a colour grade.
+DIRECTIONS_C = [
+    {"id": "apse-corridor", "line": "a long narrow corridor ending in a half-round apse with one arched door, pale stone "
+                                     "pilasters on both sides, a tiled floor leading the eye to the door, flat overcast "
+                                     "daylight from above, no furniture in the corridor",
+     "neg": "symmetrical hall, one point perspective, centred desk, warm lamp, night, close-up"},
+    {"id": "balcony-down", "line": "seen from a high balcony looking down into the room below, a heavy carved railing and "
+                                    "a brass handrail in the foreground, the desk and its papers seen from above at an "
+                                    "angle, the floor filling most of the frame, cool daylight from the left",
+     "neg": "eye level, straight-on view, horizon, centred composition, ceiling, night"},
+    {"id": "doorway-frame", "line": "seen from a dark adjoining room through a tall open doorway, the lit office visible "
+                                     "as a framed picture inside the dark doorway, a door edge and a curtain in black "
+                                     "silhouette in the foreground, strong contrast between the two rooms",
+     "neg": "wide open room, no foreground, flat lighting, symmetrical, close-up portrait, night exterior"},
+    {"id": "lateral-wall", "line": "a raking view along one long side wall, four tall windows receding to the left, the "
+                                    "desk and a single chair at the right edge of the frame, no central axis and no "
+                                    "vanishing point in the middle, grey morning light",
+     "neg": "frontal wall, symmetrical composition, centred desk, one point perspective, warm interior, night"},
+    {"id": "skylight-above", "line": "from low beside the desk looking up into a glass skylight, stone ribs and a cornice "
+                                      "converging overhead, the top edge of the desk and a lamp at the bottom of the "
+                                      "frame, bright cold sky above and dark wood below",
+     "neg": "eye level, horizon, floor, symmetrical hall, warm lamp, close-up face"},
+    {"id": "library-alcove", "line": "a narrow alcove between two tall bookcases, one wooden chair and a reading lamp, "
+                                      "the walls close on both sides and the ceiling low, a warm pool of light on the "
+                                      "chair and deep shadow at the back",
+     "neg": "wide hall, long vista, columns, symmetrical, bright white wall, panoramic"},
+]
+
+# variant -> (preset list, frame folder, base seed, record key). The seed is fixed per set, so a rerun reproduces a frame.
+SETS = {"a": (DIRECTIONS, "directions", 55000, "directions"),
+        "b": (DIRECTIONS_B, "directions-b", 66000, "directionsB"),
+        "c": (DIRECTIONS_C, "directions-c", 77000, "directionsC")}
+
+
+# The house look, pinned in words. The third set leads its prompt with geometry, and a prompt that leads with a built shape
+# drifts away from the palette the approved paintings share: the first run of the set came back as a pale stone corridor,
+# 0.391 mean luminance against 0.338 for the second set. The style clause goes first and the direction second, so a frame
+# can change its composition without leaving the family this lane is told to preserve.
+STYLE_PIN = ("editorial oil painting, restrained natural palette, warm ochre key light, deep navy shadow, "
+             "fine visible brush texture, dark interior ground")
+
+# The 99th percentile of the approved scenes' mean luminance, measured with `ingame_faults.surface_levels`. A generated
+# frame above it is brighter than the house already is, which is the over-bright case the owner asked to reduce.
+HOUSE_LUMINANCE = 0.3673
 
 # A scene counts as visually distinct when its six frames share less than this mean layout. The value is fixed here,
 # before the run, and applies to every scene, so a weak scene cannot pass by a rule written after its numbers were seen.
@@ -611,10 +685,8 @@ def directions(variant="a", start=True):
         return 2
     if not ensure_comfy(rec, start=start):
         return 3
-    presets = DIRECTIONS if variant == "a" else DIRECTIONS_B
-    frames = OUT / ("directions" if variant == "a" else "directions-b")
-    base_seed = 55000 if variant == "a" else 66000
-    key = "directions" if variant == "a" else "directionsB"
+    presets, folder, base_seed, key = SETS[variant]
+    frames = OUT / folder
     ST.comfy_free()
     rows = []
     for si, scene in enumerate(scenes):
@@ -625,8 +697,11 @@ def directions(variant="a", start=True):
             dst.parent.mkdir(parents=True, exist_ok=True)
             if not dst.exists():
                 prompt = ST.compose_prompt(base_text + ". " + d["line"])
-                if variant != "a":
+                if variant == "b":
                     prompt = ST.compose_prompt(d["line"] + ". " + base_text)
+                elif variant == "c":
+                    # style first, then the built shape, then the room: composition changes, the family does not
+                    prompt = ST.compose_prompt(STYLE_PIN + ". " + d["line"] + ". " + base_text)
                 # Each direction carries its own negative prompt as well as its own line, so the six differ in what is
                 # asked for rather than in the seed. The seed is fixed per scene and direction, so a rerun reproduces a frame.
                 g = base_graph(prompt, base_seed + si * 10 + i, negative=ST.NEG + ", " + d["neg"])
@@ -668,19 +743,26 @@ def directions(variant="a", start=True):
         div[scene["id"]] = {"pairs": len(sims), "layoutMean": round(float(np.mean(sims)), 3) if sims else None,
                             "layoutMax": round(float(np.max(sims)), 3) if sims else None,
                             "luminanceSpread": round(float(np.mean(pal)), 3) if pal else None,
+                            "luminanceMean": round(float(np.mean([r["measures"].get("luminance", 0) for r in sel])), 3) if sel else None,
+                            "brightFrames": [r["id"] for r in sel if (r["measures"].get("luminance") or 0) > HOUSE_LUMINANCE],
+                            "houseLuminance": HOUSE_LUMINANCE,
                             "controlMean": round(float(np.mean([r["control"] for r in sel])), 3) if sel else None,
                             "distinct": bool(sims) and float(np.mean(sims)) <= DISTINCT_LAYOUT}
-    rec[key] = {"presets": presets, "rows": rows, "diversity": div, "distinctLayout": DISTINCT_LAYOUT}
-    # How far the second set moved: the same direction id across the two runs must differ, or the new words did nothing.
-    if variant != "a" and (rec.get("directions") or {}).get("rows"):
-        old = {r["id"]: r for r in rec["directions"]["rows"]}
+    rec[key] = {"presets": presets, "rows": rows, "diversity": div, "distinctLayout": DISTINCT_LAYOUT,
+                "stylePin": STYLE_PIN if variant == "c" else None, "houseLuminance": HOUSE_LUMINANCE,
+                "brightFrames": [r["id"] for r in rows if (r["measures"].get("luminance") or 0) > HOUSE_LUMINANCE]}
+    # How far the set moved: the same direction id across two runs must differ, or the new words did nothing. Each set is
+    # compared with the set before it, so the chain a -> b -> c is measured, not only the first step.
+    prev = {"b": ("directions", "directionsCompare"), "c": ("directionsB", "directionsCompareC")}.get(variant)
+    if prev and (rec.get(prev[0]) or {}).get("rows"):
+        old = {r["id"]: r for r in rec[prev[0]]["rows"]}
         moved = [ST.layout_sim(np.asarray(old[r["id"]]["layout"]), np.asarray(r["layout"])) for r in rows if r["id"] in old]
-        rec["directionsCompare"] = {"pairs": len(moved),
-                                    "layoutMean": round(float(np.mean(moved)), 3) if moved else None,
-                                    "layoutMax": round(float(np.max(moved)), 3) if moved else None,
-                                    "note": ("similarity between a direction frame of the first set and the same direction "
-                                             "in the second set. Lower is a bigger change.")}
-    note(rec, "directions" if variant == "a" else "directionsB", frames=len(rows), scenes=len(scenes), variant=variant)
+        rec[prev[1]] = {"against": prev[0], "pairs": len(moved),
+                        "layoutMean": round(float(np.mean(moved)), 3) if moved else None,
+                        "layoutMax": round(float(np.max(moved)), 3) if moved else None,
+                        "note": ("similarity between a direction frame of " + prev[0] + " and the same direction in "
+                                 + key + ". Lower is a bigger change.")}
+    note(rec, key, frames=len(rows), scenes=len(scenes), variant=variant)
     save(rec)
     print(json.dumps({"directions": "done", "variant": variant, "frames": len(rows), "diversity": div}, indent=1))
     return 0
@@ -726,6 +808,28 @@ def _correction(im, fault):
     else:
         return None
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
+# A sharpening filter is a difference between two copies of one painting, not a level either copy reaches. The house
+# envelope already holds paintings whose brushwork measures high, so an absolute bound cannot separate honest detail from
+# a filter that was applied afterwards. The pair can: the clean frame against the same frame after the filter. Two identical
+# files read exactly 0, which is why the tolerance is small. It is stated here, before the run, and the same value applies
+# to every case: the measured sharpened decoys of the previous pass read +2.46, +2.75 and +3.15, and each was corrected back
+# under it. The pair is only read at or above 160 px on the short side; below that the fixed 2-pixel blur inside the
+# detector is a wider share of the picture than the paint is.
+PAIR_SHARP = {"oversharp": 0.30, "halo": 0.010}
+PAIR_MIN_SIDE = 160
+
+
+def _pair_deltas(clean, frame):
+    """How far one frame moved from its own clean source on the two sharpening readings."""
+    a, b = AF.measure(clean), AF.measure(frame)
+    with Image.open(clean) as im:
+        side = min(im.size)
+    out = {"short": side, "oversharp": round(float(b["oversharp"]) - float(a["oversharp"]), 4),
+           "halo": round(float(b["halo"]) - float(a["halo"]), 4)}
+    out["added"] = sorted(k for k, tol in PAIR_SHARP.items() if out[k] > tol) if side >= PAIR_MIN_SIDE else []
+    return out
 
 
 def _rel(path):
@@ -814,11 +918,16 @@ def retry(start=True):
             score, left = _judge(dst, bounds, cls)
             cleared = [f for f in faults if f not in left]
             added = [f for f in left if f not in faults]
-            ok = bool(cleared) and not added and score >= floor
+            # The pair gate: a correction that clears the fault by adding sharpening is refused, not accepted. This is the
+            # same reading the holdout approval uses, so the two paths cannot disagree about what "fixed" means.
+            pair = _pair_deltas(ROOT / src, dst) if src else None
+            sharpened = (pair or {}).get("added") or []
+            ok = bool(cleared) and not added and score >= floor and not sharpened
             entry["correction"] = {"applied": applied, "file": _rel(dst), "control": score, "faultsLeft": left,
-                                   "cleared": cleared, "added": added, "accepted": ok}
+                                   "cleared": cleared, "added": added, "paired": pair, "sharpened": sharpened,
+                                   "accepted": ok}
             print(json.dumps({"retry": r["id"], "lever": "correction", "cleared": cleared, "control": score,
-                              "accepted": ok}), flush=True)
+                              "paired": pair, "accepted": ok}), flush=True)
             if ok:
                 entry["verdict"] = "corrected"
         # The second lever is always tried, so the record holds both answers for the same frame: a cheap deterministic
@@ -842,9 +951,11 @@ def retry(start=True):
                         dst.parent.mkdir(parents=True, exist_ok=True)
                         shutil.copyfile(got, dst)
                         score, left = _judge(dst, bounds, cls)
+                        # A repaint is a new painting, not an edit of the old one: there is no pair to read, and the
+                        # absolute bounds judge it. The record says that instead of showing a delta of zero.
                         ok = (fault not in left) and score >= floor
                         entry["attempts"].append({"attempt": attempt, "file": _rel(dst), "control": score,
-                                                  "faults": left, "accepted": ok})
+                                                  "faults": left, "paired": None, "accepted": ok})
                         print(json.dumps({"retry": r["id"], "lever": "repaint", "attempt": attempt,
                                           "cleared": fault not in left, "control": score, "accepted": ok}), flush=True)
                         rec["retry"] = {"rows": out + [entry], "note": RETRY_NOTE}
@@ -872,15 +983,16 @@ def retry(start=True):
 
 
 RETRY_NOTE = ("two levers, cheapest first: a deterministic pixel correction for every fired fault, then at most two "
-              "repaints. A case is accepted only when the fired fault clears and the craft control does not fall. "
-              "A rejected fix is kept in the record with its numbers.")
+              "repaints. A case is accepted only when the fired fault clears, the craft control does not fall, and the "
+              "source pair shows no added sharpening. A rejected fix is kept in the record with its numbers.")
 
 
 def summary():
     rec = load()
     out = {"holdout": (rec.get("holdout") or {}).get("summary"), "directions": (rec.get("directions") or {}).get("diversity"),
            "directionsB": (rec.get("directionsB") or {}).get("diversity"),
-           "directionsCompare": rec.get("directionsCompare"), "comfy": rec.get("comfy"),
+           "directionsCompare": rec.get("directionsCompare"), "directionsC": (rec.get("directionsC") or {}).get("diversity"),
+           "directionsCompareC": rec.get("directionsCompareC"), "pairGate": rec.get("pairGate"), "comfy": rec.get("comfy"),
            "retry": [{"case": r["case"], "verdict": r.get("verdict"),
                       "before": r.get("before"), "correction": r.get("correction"),
                       "attempts": [(a.get("control"), a.get("faults"), a.get("accepted")) for a in r["attempts"]]}
@@ -893,8 +1005,8 @@ def summary():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=("holdout", "directions", "retry", "summary"))
-    ap.add_argument("--variant", default="a", choices=("a", "b"),
-                    help="directions: 'a' is the first composition set, 'b' the stronger one")
+    ap.add_argument("--variant", default="a", choices=("a", "b", "c"),
+                    help="directions: 'a' is the first composition set, 'b' the stronger one, 'c' the geometry-led set")
     ap.add_argument("--no-start", action="store_true", help="never launch ComfyUI; stop if it does not answer")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)

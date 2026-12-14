@@ -23,8 +23,8 @@ function tmp() {
   return fs.mkdtempSync(path.join(os.tmpdir(), "ingame-faults-"));
 }
 
-function solid(file, rgb) {
-  const py = `from PIL import Image;Image.new("RGB",(96,64),tuple(${JSON.stringify(rgb)})).save(r"${file}")`;
+function solid(file, rgb, w = 96, h = 64) {
+  const py = `from PIL import Image;Image.new("RGB",(${w},${h}),tuple(${JSON.stringify(rgb)})).save(r"${file}")`;
   const r = spawnSync(PYTHON, ["-c", py], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr || "could not make " + file);
 }
@@ -38,7 +38,9 @@ function fixture() {
   const shots = path.join(dir, "shots");
   fs.mkdirSync(shots, { recursive: true });
   solid(path.join(shots, "bright.png"), [255, 255, 255]);
-  solid(path.join(shots, "grey.png"), [110, 110, 110]);
+  // The vector region is larger than the small-region threshold on purpose: this fixture is about the material class, and
+  // a separate case covers the size calibration.
+  solid(path.join(shots, "grey.png"), [110, 110, 110], 240, 200);
   fs.writeFileSync(
     path.join(dir, "screens.json"),
     JSON.stringify({
@@ -83,6 +85,26 @@ test("the report names the brightest and the darkest screen, and separates vecto
   assert.deepEqual(vector.material, [], "a flatness breach on vector art is not a material fault");
   assert.deepEqual(vector.vectorOnly, ["flatness"]);
 });
+
+const JUDGE = path.join(__dirname, "..", "QA", "screenshots", "art-judgment", "judgment.json");
+
+test("a region the game draws small is judged against approved paintings of that size, not excused",
+  { skip: HAVE_PIL && fs.existsSync(JUDGE) ? false : "needs Pillow and the approved-painting record" }, () => {
+    const { dir, shots } = fixture();
+    const r = run(dir, shots);
+    assert.equal(r.code, 0, r.stderr);
+    const row = r.out.rows.find((x) => x.screen === "office");
+    assert.equal(row.short, 64);
+    assert.equal(row.small, true, "a 64 px region was not marked small");
+    assert.equal(row.calibrated, true, "a 64 px region was not calibrated");
+    assert.match(row.boundsFrom, /resized to 64 px/, "the size-matched bound was not used: " + row.boundsFrom);
+    assert.equal(row.margin, 1.25, "a small region must pass the approval margin");
+    const table = r.out.summary.sizeBounds["64"];
+    assert.ok(table && table.portrait && table.scene, "the record has no per-class bound at this size");
+    // A white surface is brighter than any approved painting, which is the over-bright case the report must name.
+    assert.equal(row.surfaceBreach, true);
+    assert.ok(row.surfaceLevel > 0 && row.surfaceLevel < 1, "the approved surface level is not a luminance");
+  });
 
 test("a capture that is listed but missing stops the report instead of scoring a zero", opts, () => {
   const { dir, shots } = fixture();

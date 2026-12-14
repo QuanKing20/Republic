@@ -518,7 +518,7 @@ test("the server answers 200 for every picture and every picture has real pixels
   try {
     const page = await fetch(`http://127.0.0.1:${port}/`);
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /Owner review: Courts, Laws and new artwork/);
+    assert.match(await page.text(), /Owner review: visual studio, Courts, Laws and new artwork/);
     for (const src of srcs) {
       const response = await fetch(`http://127.0.0.1:${port}/${src}`);
       assert.equal(response.status, 200, "the server serves " + src);
@@ -608,7 +608,7 @@ test("--serve builds the page, answers on loopback, and stops when killed", asyn
     assert.equal(response.status, 200);
     const body = await response.text();
     assert.match(body, /^<!doctype html>/i);
-    assert.match(body, /Owner review: Courts, Laws and new artwork/);
+    assert.match(body, /Owner review: visual studio, Courts, Laws and new artwork/);
     assert.match(output, new RegExp(`http://127\.0\.0\.1:${port}/`), "the URL is printed for the reviewer");
     assert.ok(fs.existsSync(path.join(out, "index.html")), "the build ran before the server listened");
   } finally {

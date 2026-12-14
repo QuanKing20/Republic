@@ -40,13 +40,101 @@ _spec.loader.exec_module(AF)
 
 SCREENS = ROOT / "QA" / "screenshots" / "art-next" / "ingame-screens" / "screens.json"
 RECORD = ROOT / "QA" / "screenshots" / "art-next" / "next.json"
+JUDGE = ROOT / "QA" / "screenshots" / "art-judgment" / "judgment.json"
 OUT = ROOT / "QA" / "screenshots" / "art-next" / "ingame-faults.json"
 
 # The detectors were calibrated on paintings 640 to 1024 px on the short side. A region shown at 96 px is a different
 # measurement: the fixed 2 px blur inside `oversharp` is relatively much wider on a small crop, so the ratio rises for
-# reasons that have nothing to do with paint. Below this short side the region is measured and shown, but its breach is
-# not counted as material, and the source portrait it draws from is judged instead.
+# reasons that have nothing to do with paint. Below this short side the region is judged against the approved paintings
+# **resized to the same size** — a small painting, not a large one — so the comparison is like for like and the region
+# still counts as material. The source portrait it draws from is listed as well.
 MIN_SIDE = 160
+# Below this short side a size-matched envelope stops being a measurement: at 42 px the 2-pixel blur inside the detectors
+# is wider than the features they look for, and the crop has been resampled so hard that a "breach" would describe the
+# browser, not the paint. Such a region is shown with its readings and named as not counted.
+MIN_CALIBRATED = 64
+# The margin a small region must pass, the same one the approval path uses (1.25). A reading that would survive approval
+# must not fire here, or the in-game report would have the laxer rule.
+SMALL_MARGIN = 1.25
+
+# The class of a painting, from where it lives. The same rule `art_next.py` uses, kept here so this tool needs no model.
+def art_class(p):
+    return "portrait" if "/portraits/" in str(p).replace("\\", "/").lower() else "scene"
+
+
+def approved_paths():
+    """The approved paintings, read from the judgment record.
+
+    No torch, no CLIP: only the file names are needed, and a missing record is reported as a missing reference rather than
+    silently switching the whole report to the full-size bounds.
+    """
+    if not JUDGE.is_file():
+        return []
+    try:
+        rec = json.loads(JUDGE.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return []
+    out = []
+    for a in rec.get("approved") or []:
+        p = ROOT / str(a.get("file") or "")
+        if a.get("file") and p.is_file():
+            out.append(p)
+    return out
+
+
+def measure_image(im):
+    """Every detector on a picture already in memory.
+
+    `art_faults.measure` takes a path and opens the file, which would mean writing 97 resized copies to disk for every
+    region size. The detectors themselves take an image, so they are called here directly.
+    """
+    out = {name: float(fn(im)) for name, fn in AF.DETECTORS.items()}
+    out["clipHigh"], out["clipLow"] = AF.clipping(im)
+    return out
+
+
+def resized_bounds(paths, short, cache=None):
+    """The house envelope for the approved paintings shrunk to the size the game shows.
+
+    Each approved painting is resized to the region's short side and measured, and the 99th percentile of that class at
+    that size becomes the bound. That is the honest fix for a scale-dependent detector: not a wider margin, but the same
+    question asked of a picture at the same size. Results are cached per size, because one sweep shows several regions of
+    the same size.
+    """
+    cache = {} if cache is None else cache
+    if short in cache:
+        return cache[short]
+    vals = {}
+    for p in paths:
+        try:
+            im = Image.open(p).convert("RGB")
+        except Exception:
+            continue
+        w, h = im.size
+        if min(w, h) <= short:
+            continue  # already at or below the size shown; enlarging it would invent detail, not measure it
+        scale = short / min(w, h)
+        small = im.resize((max(8, round(w * scale)), max(8, round(h * scale))), Image.LANCZOS)
+        for k, v in measure_image(small).items():
+            vals.setdefault(art_class(p), {}).setdefault(k, []).append(v)
+    table = {c: AF.bounds(v, q=0.99) for c, v in vals.items()}
+    cache[short] = table
+    return table
+
+
+def surface_levels(paths):
+    """The 99th percentile of the approved paintings' mean luminance, per class.
+
+    A surface brighter than the brightest approved painting of its own kind is a brightness defect the house itself does
+    not have, which is a different statement from "this is over the reporting level".
+    """
+    vals = {}
+    for p in paths:
+        try:
+            vals.setdefault(art_class(p), []).append(luminance(p))
+        except Exception:
+            continue
+    return {c: round(float(np.percentile(v, 99)), 4) for c, v in vals.items() if v}
 
 # Mean relative luminance at which a region reads as a white background rather than a lit surface. WCAG relative
 # luminance runs 0 (black) to 1 (white); 0.30 is roughly the sRGB value 0.58, the point where dark ink on it needs the
@@ -96,6 +184,9 @@ def rel(p):
 
 def run(screens, record, out, margin=1.0):
     screens, record, out = Path(screens), Path(record), Path(out)
+    cal = approved_paths()
+    levels = surface_levels(cal)
+    size_cache = {}
     if not screens.is_file():
         stop(f"no screen capture record at {screens}; run ingame-art.js --screens=all first")
     if not record.is_file():
@@ -125,13 +216,46 @@ def run(screens, record, out, margin=1.0):
             missing.append({"screen": r.get("screen"), "why": f"file gone: {shot}"})
             continue
         kind = r.get("kind") or "unknown"
-        bound = bound_for(kind)
-        got = evaluate(path, bound, margin=margin)
-        values, breaches = got["values"], got["breaches"]
         with Image.open(path) as im:
             short = min(im.size)
         small = short < MIN_SIDE
-        hard = {} if small else {k: v for k, v in breaches.items() if k in MATERIAL}
+        cls = "portrait" if kind == "portrait" else "scene"
+        # A small region is judged against approved paintings at its own size, and must pass the same margin the approval
+        # path uses. A region too small to calibrate is shown with its readings and is not counted.
+        calibrated = bool(cal) and short >= MIN_CALIBRATED
+        if small and calibrated:
+            bound = resized_bounds(cal, short, size_cache).get(cls) or bound_for(kind)
+            bounds_from = f"approved paintings resized to {short} px"
+            use_margin = max(margin, SMALL_MARGIN)
+        else:
+            bound = bound_for(kind)
+            bounds_from = ("approved paintings at full size" if not small else
+                           f"{short} px is below the {MIN_CALIBRATED} px calibration floor: class bound, not counted")
+            use_margin = margin
+        got = evaluate(path, bound, margin=use_margin)
+        values, breaches = got["values"], got["breaches"]
+        # Only painted material that could be measured counts. A vector diagram has no paint in it, so its readings stay in
+        # `vectorOnly`: a flat grey plan is not a flat painting, and a diagram is not a banded sky.
+        counted = kind in ("painting", "portrait") and (not small or calibrated)
+        hard = {k: v for k, v in breaches.items() if k in MATERIAL} if counted else {}
+        # A painted surface brighter than any approved painting of its class is the over-bright case this report exists to
+        # name. Vector art is exempt: a white diagram is a diagram.
+        level = levels.get(cls)
+        surface = bool(level is not None and values["luminance"] > level)
+        if surface and counted and "brightSurface" not in hard:
+            hard["brightSurface"] = round(float(values["luminance"]) - float(level), 4)
+        # How far over the bound, so a marginal reading is not read as a gross one. `flatness` is inverted: less detail
+        # than the house is the fault, so its severity is bound over value.
+        over = {}
+        for k in hard:
+            if k == "brightSurface":
+                over[k] = round(float(values["luminance"]) / float(level), 2) if level else None
+                continue
+            b = bound.get(k)
+            if not b:
+                continue
+            v = float(values.get(k, 0.0))
+            over[k] = round((b / v) if (k == "flatness" and v > 0) else (v / b), 2)
         # The paintings a small region is drawn from are at full size, so they can be judged by the bounds directly.
         sources = []
         for s in (r.get("portraits") or [])[:3]:
@@ -147,12 +271,13 @@ def run(screens, record, out, margin=1.0):
                      "count": r.get("count"), "shot": shot, "full": r.get("full"),
                      "rect": r.get("rect"), "portraits": r.get("portraits") or [],
                      "luminance": values["luminance"], "bright": values["luminance"] > BRIGHT,
-                     "short": short, "tooSmall": small, "sources": sources,
+                     "short": short, "small": small, "calibrated": calibrated, "counted": counted, "sources": sources,
+                     "boundsFrom": bounds_from, "margin": use_margin, "surfaceLevel": level, "surfaceBreach": surface,
                      "values": {k: round(v, 4) for k, v in values.items()},
                      "breaches": breaches,
                      # A bound from painted work applied to vector art measures the material, not a defect.
                      "vectorOnly": sorted(breaches) if kind == "vector" else [],
-                     "material": sorted(hard)})
+                     "material": sorted(hard), "over": over})
     if missing:
         print(json.dumps({"missing": missing}, indent=1))
         raise SystemExit(2)
@@ -173,8 +298,17 @@ def run(screens, record, out, margin=1.0):
         "flatness": [{"screen": r["screen"], "kind": r["kind"], "value": r["values"].get("flatness")}
                      for r in rows if "flatness" in r["breaches"]],
         "paintedBreaches": painted_breaches,
-        "tooSmall": [{"screen": r["screen"], "short": r["short"], "note": "region measured, not counted as material"}
-                    for r in rows if r["tooSmall"]],
+        "surfaceLevel": levels,
+        "surfaceMethod": ("99th percentile of the approved paintings' mean relative luminance, per class. A painted region "
+                          "above it is brighter than the house already is; vector art is exempt."),
+        "brightSurfaces": [{"screen": r["screen"], "kind": r["kind"], "luminance": r["luminance"],
+                            "level": r["surfaceLevel"]} for r in rows if r["surfaceBreach"]],
+        "smallRegions": [{"screen": r["screen"], "short": r["short"], "boundsFrom": r["boundsFrom"],
+                          "calibrated": r["calibrated"], "counted": r["counted"], "margin": r["margin"]}
+                         for r in rows if r["small"]],
+        "uncalibrated": [{"screen": r["screen"], "short": r["short"],
+                          "why": f"below the {MIN_CALIBRATED} px calibration floor"} for r in rows if r["small"] and not r["calibrated"]],
+        "sizeBounds": {str(k): {c: v for c, v in t.items()} for k, t in size_cache.items()},
         "sourceBreaches": {s["file"]: s["breaches"] for r in rows for s in r["sources"]
                            if s.get("breaches")},
         "worst": max(rows, key=lambda r: len(r["material"]))["screen"] if rows else None,

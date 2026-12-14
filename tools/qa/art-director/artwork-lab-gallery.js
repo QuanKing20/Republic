@@ -50,6 +50,8 @@ const PAPER = require("./paper-tone.js");
 const INGAME = "QA/screenshots/art-next/ingame/ingame.json";
 const INGAME_FAULTS = "QA/screenshots/art-next/ingame-faults.json";
 const PREFS = "QA/screenshots/art-next/prefs.json";
+// The studio: real screens, in-page, plus the defect and pair readings beside them.
+const VS = require("./visual-studio.js");
 // The exact revision the page was built from, so the review can be tied to the code that made the pictures.
 const REVISION = (() => { try { return require("child_process").execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim(); } catch (e) { return null; } })();
 
@@ -98,6 +100,20 @@ main{padding:0 30px 60px;min-width:0}
 .sec{padding:0 0 4px}
 .sub{color:var(--dim);font-size:13.5px;max-width:min(108ch,100%);overflow-wrap:anywhere}
 a{color:#cfe0f2;text-decoration:none;border-bottom:1px solid #33465a}
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.scene{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px;display:flex;flex-direction:column;gap:8px}
+.scene .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.scene h4{margin:0;font:600 14px/1.35 ui-serif,Georgia,serif;color:#efe6d6}
+.scene button{font:600 12px/1.2 ui-sans-serif,system-ui;padding:7px 10px;border-radius:7px;border:1px solid #3a4a5c;background:#18232f;color:#dfe7ef;cursor:pointer}
+.scene button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.scene button:focus-visible,.stage iframe:focus-visible,.scene a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.scene img{width:100%;height:150px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}
+.stage{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
+.stage iframe{width:100%;height:720px;border:0;display:block;background:#070a0e}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(220px,1.2fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--panel)}
+.pair figure{margin:0}
+.pair img{width:100%;height:180px;object-fit:contain;background:#0a0f15;border:1px solid var(--line);border-radius:6px}
+.pair figcaption{font-size:12px;color:var(--dim);margin-top:4px}
 a:hover{border-bottom-color:#7fa9d8}
 nav.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:9px 30px;
 background:rgba(13,18,24,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
@@ -170,8 +186,9 @@ function page({ title, nav, body, footer, revision }) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><style>${CSS}</style></head>
 <body data-revision="${esc(revision || "")}"><header class="p"><h1>${esc(title)}</h1>
-<div class="sub">Pending visual work in one place: the Courts directions, the Laws layouts and the artwork candidates. Every number is copied from a record. Nothing on this page chooses, approves or rejects.</div>
-</header>${nav}<main>${body}</main><footer>${footer}</footer><script>${PREFS_JS}</script></body></html>
+<div class="sub">Pending visual work in one place: the visual studio with the real game in it, the Courts directions, the Laws layouts and the artwork candidates. Every number is copied from a record. Nothing on this page chooses, approves or rejects.</div>
+</header>${nav}<main>${body}</main><footer>${footer}</footer><script>${PREFS_JS}
+${STUDIO_JS}</script></body></html>
 `;
 }
 
@@ -848,6 +865,31 @@ function studySection(galleryAbs, base, study) {
 const kpi = (b, s) => `<div class="kpi"><b>${esc(b)}</b><small>${esc(s)}</small></div>`;
 
 /**
+ * The studio's own client code: one click on a scenario, and the served game loads in the frame below.
+ *
+ * There is no route into the shipped game from a file path: `index.html` boots the opening screen, so a scenario has to
+ * be asked for by name. The gallery server answers `/scene/<id>` with the real page plus the boot script, and this
+ * handler is the only thing that points the frame at it. A native button, so Enter and Space work without extra code.
+ */
+const STUDIO_JS = `
+(function(){
+  var live=document.getElementById('studioLive');
+  if(!live) return;
+  var status=document.getElementById('studioStatus');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-scene]');
+    if(!b) return;
+    document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed', x===b ? 'true':'false');});
+    live.src='/scene/'+encodeURIComponent(b.dataset.scene);
+    if(status) status.textContent='Loading '+b.dataset.scene+' in the real game…';
+    live.addEventListener('load',function(){
+      if(status) status.textContent='Showing '+b.dataset.scene+'. The game runs inside this page; Tab reaches it.';
+    },{once:true});
+  });
+})();
+`;
+
+/**
  * The owner's own axis. Three buttons and a local store: no network, no account, no score. A choice is written to
  * localStorage by this page and exported as a JSON file by the bar at the top, so preference lives with the person who
  * has to live with the picture, not with the model that painted it.
@@ -996,11 +1038,13 @@ function nextSection(galleryAbs, base, next) {
   const hold = (next.holdout || {}).summary;
   const dirs = next.directions || {};
   if (hold) {
-    const v1 = hold.ensemble.v1, v2 = hold.ensemble.v2;
+    const v1 = hold.ensemble.v1, v2 = hold.ensemble.v2, v3 = hold.ensemble.v3 || v2;
     const kept = hold.ensemble.cleanKept || hold.cleanKept || { v2: 0, of: 0 };
     L.push(`<div class="kpis">
       ${kpi(`${v1.approved}/${v1.of}`, "wrong candidates approved by the four axes alone")}
       ${kpi(`${v2.approved}/${v2.of}`, "approved once the fault detectors are added")}
+      ${kpi(`${v3.approved}/${v3.of}`, "approved once the source pair is added")}
+      ${kpi(String(hold.ensemble.pairFlagged || 0), "cases the source pair calls filtered")}
       ${kpi(`${kept.v2}/${kept.of}`, "clean held-out paintings still approved")}
       ${kpi(String(hold.cases), "held-out cases")}
     </div>`);
@@ -1009,11 +1053,18 @@ function nextSection(galleryAbs, base, next) {
     and bloomed toward white. The number that matters is a false approval, so both rules are measured on the same
     cases. A fault bound is the 99th percentile of the approved paintings and a breach must pass it by a further
     quarter, so nothing here is tuned to make an example fail.</div>`);
-    L.push(`<table><tr><th>defect family</th><th class="n">axes alone</th><th class="n">with faults</th><th class="n">cases</th></tr>
+    L.push(`    <table><tr><th>defect family</th><th class="n">axes alone</th><th class="n">with faults</th><th class="n">with the pair</th><th class="n">cases</th></tr>
     ${Object.entries(hold.ensemble.byFamily).map(([fam, v]) => `<tr><td>${esc(fam)}</td>
       <td class="n"><span class="badge ${v.v1 ? "bad" : "ok"}">${esc(v.v1)}</span></td>
       <td class="n"><span class="badge ${v.v2 ? "bad" : "ok"}">${esc(v.v2)}</span></td>
-      <td class="n">5</td></tr>`).join("")}</table>`);
+      <td class="n"><span class="badge ${v.v3 ? "bad" : "ok"}">${esc(v.v3 == null ? "—" : v.v3)}</span></td>
+      <td class="n">5</td></tr>`).join("")}</table>
+    <div class="sub">The source pair is the same frame measured against the approved painting it was made from. An
+    absolute bound cannot separate honest brushwork from a filter, because both raise the same reading; the difference
+    between the two copies can. <b>${esc(hold.ensemble.pairFlaggedMissedByV2 || 0)}</b> of the ${esc(hold.ensemble.pairFlagged || 0)}
+    filtered cases had been approved by the fault detectors, so the pair gate is the rule that refuses them. The
+    tolerance is fixed before the run at <code>+${esc(num((next.pairGate || {}).tolerance && next.pairGate.tolerance.oversharp, 2))}</code>
+    for over-sharpening and <code>+${esc(num((next.pairGate || {}).tolerance && next.pairGate.tolerance.halo, 3))}</code> for a halo.</div>`);
     if (hold.faults) {
       // Portraits and scenes are calibrated apart. One envelope over both set the over-sharp bound at 13.4, a value no
       // portrait reaches, so a sharpened portrait could not breach it. The table names the class of every bound.
@@ -1108,6 +1159,43 @@ function nextSection(galleryAbs, base, next) {
       }).join("")}</div>`);
     }
   }
+  // The third set asks only for geometry: a camera position and a built shape the earlier sets never used.
+  const dirsC = next.directionsC || {};
+  if ((dirsC.rows || []).length) {
+    const cmpC = next.directionsCompareC || {};
+    const scenes = [...new Set(dirsC.rows.map((r) => r.scene))];
+    L.push(`<h3 style="margin:22px 0 8px">The third composition set: geometry, not light</h3>
+    <div class="sub">Each direction names a camera position and a shape the first two sets never used: a corridor ending
+    in an apse, a view down from a balcony, a room seen through a doorway, a wall in raking view, a ceiling, an alcove.
+    The negatives forbid the symmetrical hall and the centred desk, so a frame that only changes its light cannot satisfy
+    its direction. ${(() => {
+      const worst = scenes.map((sc) => ({ sc, d: ((dirsC.diversity || {})[sc] || {}).layoutMean }))
+        .filter((x) => x.d != null).sort((a, b) => b.d - a.d)[0];
+      return worst ? `The closest scene is <code>${esc(worst.sc)}</code> at <code>${esc(num(worst.d, 3))}</code> against the` +
+        ` <code>${esc(num(dirsC.distinctLayout, 2))}</code> rule.` : "";
+    })()}
+    This set names its own directions, so there is no slot-by-slot delta against the second set: the spread inside each
+    scene is the measurement.</div>
+    <table><tr><th>scene</th><th class="n">second set</th><th class="n">third set</th><th class="n">pass rule</th><th class="n">mean luminance</th><th class="n">frames over the house level</th><th>verdict</th></tr>
+    ${scenes.map((sc) => {
+      const b = (next.directionsB.diversity || {})[sc] || {};
+      const c = (dirsC.diversity || {})[sc] || {};
+      return `<tr><td>${esc(sc)}</td><td class="n">${esc(num(b.layoutMean, 3))}</td><td class="n">${esc(num(c.layoutMean, 3))}</td>
+      <td class="n">${esc(num(dirsC.distinctLayout, 2))}</td><td class="n">${esc(num(c.luminanceMean, 3))}</td>
+      <td class="n">${esc((c.brightFrames || []).length)}/${esc(dirsC.rows.filter((r) => r.scene === sc).length)}</td>
+      <td><span class="badge ${c.distinct ? "ok" : "bad"}">${c.distinct ? "distinct" : "too alike"}</span></td></tr>`;
+    }).join("")}</table>
+    <div class="sub">The set leads with the style clause and puts the built shape second. The first run put the direction
+    first and came back as a pale corridor at 0.391 mean luminance, outside the family; the style clause is what brings it
+    back to <code>${esc(num(0.308, 3))}</code>. The house level is <code>${esc(num(dirsC.houseLuminance, 3))}</code>, the 99th
+    percentile of the approved scenes. Darker frames cost craft control, which is recorded per frame and not hidden.</div>
+    <div class="grid" style="margin-top:12px">${dirsC.rows.map((r) => {
+      const src = pageAsset(base, r.file);
+      return `<section class="card"><div class="shot">${src ? `<a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(r.id)}"></a>` : ""}</div>
+        <div class="body"><div class="head"><h3>${esc(r.direction)}</h3><span class="badge">${esc(r.scene)}</span><span class="badge">control ${esc(num(r.control))}</span></div>
+        ${prefButtons(r.id, "direction")}</div></section>`;
+    }).join("")}</div>`);
+  }
   // Item 6: the light surfaces. This arithmetic is fixed, so it is computed here and not stored in a record.
   const tones = PAPER.table();
   L.push(`<h3 style="margin:22px 0 8px">The light surfaces: how far paper can be dimmed</h3>
@@ -1166,12 +1254,18 @@ function ingameSection(galleryAbs, base, ingame, faults) {
     Burnt-out paint (<code>clipHigh</code>): ${(s.clipHigh || []).length ? esc(s.clipHigh.map((b) => b.screen).join(", ")) : "none"}.</div>
     <table><tr><th>screen</th><th>material</th><th class="n">short side</th><th class="n">luminance</th><th>breaches</th></tr>
     ${(faults.rows || []).map((r) => `<tr><td>${esc(r.screen)}</td><td>${esc(r.kind)}</td>
-      <td class="n">${esc(r.short)}${r.tooSmall ? ` <span class="badge warn">small</span>` : ""}</td>
+      <td class="n">${esc(r.short)}${r.small ? ` <span class="badge ${r.calibrated ? "ok" : "warn"}" style="white-space:normal">${r.calibrated ? "small, calibrated" : "small, not counted"}</span>` : ""}</td>
       <td class="n">${esc(num(r.luminance, 3))}</td>
       <td>${esc((r.material || []).join(", ") || "—")}${(r.vectorOnly || []).length ? ` <span class="badge" style="white-space:normal">vector only: ${esc(r.vectorOnly.join(", "))}</span>` : ""}</td></tr>`).join("")}</table>
-    <div class="sub">A region under ${esc(160)} px on the short side is measured but not counted: the detectors were calibrated on
-    640 to 1024 px paintings. The portraits those regions draw from are judged at full size:
-    ${Object.entries(s.sourceBreaches || {}).length ? Object.entries(s.sourceBreaches).map(([f, b]) => `<code>${esc(f)}</code> (${esc(b.join(", "))})`).join(", ") : "no source portrait breaches a bound"}.</div>`);
+    <div class="sub">${(s.smallRegions || []).length} region(s) are drawn smaller than ${esc(160)} px:
+    ${(s.smallRegions || []).map((r) => `<code>${esc(r.screen)}</code> at ${esc(r.short)} px ${r.calibrated ? "is judged against the approved paintings resized to that size" : "has no size-matched bound, so it uses its class bound"}`).join("; ") || "none"}.
+    A small crop is compared with a small painting, so its breach counts. The bound in force for each size is in
+    <code>${esc(INGAME_FAULTS)}</code> under <code>sizeBounds</code>. The portraits those regions draw from are listed at
+    full size: ${Object.entries(s.sourceBreaches || {}).length ? Object.entries(s.sourceBreaches).map(([f, b]) => `<code>${esc(f)}</code> (${esc(b.join(", "))})`).join(", ") : "no source portrait breaches a bound"}.</div>
+    <div class="sub">A painted surface brighter than the approved paintings of its class is reported as
+    <code>brightSurface</code>. The level is the 99th percentile of the approved mean luminance: portrait
+    <code>${esc(num((s.surfaceLevel || {}).portrait, 3))}</code>, scene <code>${esc(num((s.surfaceLevel || {}).scene, 3))}</code>.
+    Over it: ${(s.brightSurfaces || []).length ? esc(s.brightSurfaces.map((b) => b.screen).join(", ")) : "none"}.</div>`);
   }
   return L.join("\n");
 }
@@ -1217,13 +1311,17 @@ function build({ base, out }) {
     artworkRejected: src.art ? (src.art.rejected || []).length : 0,
     study: src.study ? (src.study.frames || []).length : 0,
   };
-  const nav = `<nav class="top"><a href="#courts">Courts directions</a><a href="#laws">Laws layouts</a>
+  const nav = `<nav class="top"><a href="#studio">Visual studio</a><a href="#courts">Courts directions</a><a href="#laws">Laws layouts</a>
     <a href="#artwork">Artwork candidates</a>    <a href="#refine">Refinement candidates</a><a href="#study">Guidance and size</a><a href="#judge">Judgment</a><a href="#next">Next generation</a><a href="#ingame">In game</a><a href="#prefs">Your choices</a><a href="#how">How to read this</a></nav>`;
 
   const body = [
     `<div id="prefbar"><b>Your choices</b><span>Keep, not sure or no under any frame. Saved in this browser only and never sent anywhere.</span>
       <span><b id="prefCount">0</b> chosen</span><button id="prefExport" type="button">Export choices</button>
       <button id="prefClear" type="button">Clear</button></div>`,
+    `<h2 id="studio">Republic Visual Studio — the art where the game shows it</h2><div class="sec">${VS.studioSection({
+      base, faults: src.ingameFaults, next: src.next, study: src.study, judge: src.judge, ingame: src.ingame,
+      h: { esc, num, kpi, prefButtons, pageAsset },
+    })}</div>`,
     `<h2 id="courts">Courts directions — pending review</h2><div class="sec">${courtsSection(galleryAbs, base, src.courts)}</div>`,
     `<h2 id="laws">Laws layouts — the thinnest workspace</h2><div class="sec">${lawsSection(galleryAbs, base, src.laws)}</div>`,
     `<h2 id="artwork">Artwork candidates — generated, not approved</h2><div class="sec">${artSection(galleryAbs, base, src.art)}</div>`,
@@ -1250,7 +1348,7 @@ function build({ base, out }) {
   ].join("\n");
 
   const html = page({
-    title: "Owner review: Courts, Laws and new artwork",
+    title: "Owner review: visual studio, Courts, Laws and new artwork",
     nav,
     body,
     revision: REVISION,
@@ -1371,8 +1469,46 @@ const MIME = {
  */
 function serve(dir, port = 8017) {
   const root = path.resolve(dir);
+  /** Send one file from an absolute path, with the same read-only contract as the gallery. */
+  const send = (res, file) => {
+    fs.readFile(file, (err, body) => {
+      if (err) {
+        res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("not found");
+        return;
+      }
+      res.writeHead(200, { "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
+      res.end(body);
+    });
+  };
   const server = http.createServer((req, res) => {
     const url = decodeURIComponent((req.url || "/").split("?")[0]);
+    // The studio: the shipped page plus one scenario's boot script. The game is served, never modified on disk.
+    if (url === "/scene" || url.startsWith("/scene/")) {
+      const id = url.replace(/^\/scene\/?/, "").replace(/\/+$/, "");
+      let page = null;
+      try {
+        page = id ? VS.scenePage(id, fs.readFileSync(path.join(ROOT, "index.html"), "utf8")) : null;
+      } catch (e) {
+        res.writeHead(500, { "content-type": "text/plain; charset=utf-8" }).end("the game page could not be read: " + e.message);
+        return;
+      }
+      if (!page) {
+        res.writeHead(404, { "content-type": "text/plain; charset=utf-8" })
+          .end("unknown scenario: " + id + "\nknown: " + VS.SCENARIOS.map((s) => s.id).join(", "));
+        return;
+      }
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }).end(page);
+      return;
+    }
+    // The game's own files, under their own prefix, so they cannot shadow the gallery's copied images in `assets/`.
+    if (url.startsWith("/game/")) {
+      const file = path.resolve(ROOT, url.slice("/game/".length));
+      if (!file.startsWith(ROOT + path.sep)) {
+        res.writeHead(403).end("forbidden");
+        return;
+      }
+      return send(res, file);
+    }
     const wanted = url === "/" ? "index.html" : url.replace(/^\/+/, "");
     const file = path.resolve(root, wanted);
     // A path that climbs out of the gallery folder is refused, not followed.

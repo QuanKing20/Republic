@@ -248,6 +248,73 @@ The findings:
 * **The vector diagrams** breach banding, flatness, identicalShare and upscaleNearest. That is the material, not a defect:
   the row says `vectorOnly`, and the L-style sheets are not changed.
 
+## 9g. The studio, the source pair, and the regions the game draws small (2026-12-14)
+
+Three gaps were left open by the cycle above, and this pass closes them.
+
+**The art had no door.** The gallery showed a painting next to a number; the game shows it under a caption, behind a
+scrim, in a 96-pixel grid. `tools/qa/art-director/visual-studio.js` adds nine representative screens to the gallery. The
+gallery server answers `/scene/<id>` with the shipped `index.html`, a `<base href="/game/">` and one boot script, and
+maps `/game/` to the repository root read-only. The boot is the same sequence `ingame-art.js` and `game-survey.js` use,
+so the screen a reviewer opens is the screen the tools measured. Two additions, and nothing else: a test strips them and
+asserts the shipped markup comes back byte-identical, so the studio cannot change the game it shows.
+
+In a real browser at 1440 and 1280 px, the frame loads Office and then Courts, each with its scene marker set, about 27
+KB of app markup, the right tab and a painted hero. No page error, no horizontal overflow, and the keyboard path works:
+Tab to the button, Enter loads the screen. The status line is `role="status"`, so a screen that fails to boot is
+announced rather than drawn blank.
+
+**A sharpening filter was invisible when the paint was busy.** An absolute `oversharp` value cannot separate added
+sharpening from honest brushwork: both raise the same reading, and the scene bound has to be loose enough for a detailed
+room. The pair can. `art_next.py` now measures the same detector on a frame and on the approved painting it came from,
+with a tolerance fixed before the run (`+0.30` over-sharpening, `+0.010` halo, read at 160 px or larger). Of the 70
+damaged and decoy frames, 23 read as filtered. None of those 23 had been approved by the fault detectors, so this is not
+a rescue of a known failure; it is the rule that keeps a *new* one from passing, and it is now the rule the retry stage
+uses to refuse a correction that clears a fault by adding sharpening. The verdict is the stricter of the four axes and
+the fault list, so a pair-only fault cannot soften a rejection into an abstention. False approvals stay at 0 of 70 in all
+three rules; clean held-out paintings are still not approved (0 of 5), and that limit has not moved.
+
+**Small regions were excused, not judged.** A 96-pixel portrait crop was marked `tooSmall` because the fixed 2-pixel
+blur inside the detectors is a wider share of a small picture than of a large one. Excusing it was honest and useless.
+The fix is not a wider margin: `ingame_faults.py` now resizes the 97 approved paintings to the region's short side and
+takes the same 99th-percentile envelope at that size, per material class, and requires the approval margin (1.25) so an
+in-game reading cannot fire on something the approval path would pass. Below 64 px the envelope stops meaning anything,
+so a 42 px region is shown with its readings and named as not counted, with the reason in the record.
+
+With that rule the numbers change in both directions, which is the point:
+
+| region | short side | before | now |
+|---|---|---|---|
+| People portrait grid | 96 px | `oversharp` 6.36 against a 3.02 full-size bound; excused as too small | no material fault against a 7.18 size-matched bound |
+| Elections portrait grid | 100 px | excused | no material fault at 1.25 margin |
+| Press lead portrait | 42 px | excused | below the 64 px floor: reported, not counted |
+| Executive hero | 150 px | class bound only | `upscaleNearest` at 1.31 times its size-matched bound |
+
+The 96 px "breach" was a scale artefact and the report said so only indirectly. The one remaining reading is marginal and
+is printed with its ratio (`×1.31`), not as a bare fault name, because a 31 % overshoot on a 1184 x 150 px downscaled
+banner is a thing to look at, not a defect to fix.
+
+**A third composition set was asked for geometry only.** `directions --variant c` names six camera positions and built
+shapes the first two sets never used — an apse at the end of a corridor, a balcony looking down, a doorway framing the lit
+room, a wall in raking view, a ceiling, an alcove — and forbids the symmetrical hall and the centred desk in the negative
+prompt. All four priority scenes pass the rule of 0.10 fixed before the run: governor's office 0.019, citizen's 0.019,
+legislative 0.049, president's 0.009, against 0.099, 0.060, 0.064 and 0.097 for the second set. The third set names its own
+directions, so it has no slot-by-slot delta against the second set; the within-scene spread is the measurement.
+
+**The first run of that set broke the family, and the fix is in the prompt order.** With the direction line first, the
+frames came back as a pale photographic stone corridor: mean luminance 0.391 against 0.338 for the second set, and no
+visible brush texture. A composition instruction that leads the prompt wins over the house look. The set now leads with
+the style clause (`editorial oil painting, restrained natural palette, warm ochre key light, deep navy shadow, fine
+visible brush texture, dark interior ground`) and puts the built shape second. The rerun measures 0.308 mean luminance —
+darker than either earlier set — with 2 of 24 frames above the house level of 0.3673, and the same geometry: 0.019, 0.019,
+0.049, 0.009. The cost is craft control, which fell from 0.75–0.82 to 0.71–0.76: a darker, less busy corridor scores lower
+on the house control than a lit room. That is the price of the family look, it is recorded per frame, and no frame here is
+approved or placed in the game.
+
+**Over-bright surfaces** now have a house level rather than a reporting line: the 99th percentile of the approved mean
+relative luminance, portrait `0.2219` and scene `0.3673`. A painted region above its own level is `brightSurface`. No
+captured screen reaches it; the brightest region is a portrait grid at `0.1106`.
+
 ## 9f. What we did not add, and why
 
 Every detector in `art_faults.py` is numpy and Pillow: no model, no GPU, milliseconds per frame. That is the efficient
@@ -267,13 +334,19 @@ kept it out or brought it in:
 
 ### What this cycle does not fix
 
-* An absolute `oversharp` bound does not separate added sharpening from new brushwork. Fresh paintings read over the
-  portrait bound. The pair — a candidate against the frame it was made from — is the reliable reading (2.46 to 3.15 above
-  for the three cases), and it is available only when a source frame exists.
+* An absolute `oversharp` bound still cannot separate added sharpening from new brushwork, and a fresh painting has no
+  source frame, so the pair gate does not apply to a new painting. For those the absolute class bound is the only rule.
+* The third set's frames have been looked at one by one and measured, not judged as paintings by a person against the
+  approved house; no frame is approved or placed in the game.
+* The retina case is untested. The screen sweep runs at 1440 px with a 1x browser; at 2x the portrait grid is 192 px, and
+  a size-matched envelope for that size has not been built. The 64 to 160 px band is calibrated; the band above it is the
+  existing full-size one.
 * The governor's office passes at 0.099 against a rule of 0.10. It is distinct enough by the rule and the closest to it.
 * The portrait holdout is still a weak test of the axes, which are calibrated on rooms.
-* The in-game portrait regions are too small to judge with these bounds. A small-size calibration is the next work.
-* The gallery's new sections are checked for content and page errors, not judged by a person.
+* The studio's scenario fixtures advance the career with twenty quarter ticks. A screen that only appears later in a
+  career is not among the nine, and adding one means a new fixture, not a new page.
+* The gallery's new sections are checked for content, for page errors and in a browser for layout. The before-and-after
+  pairs and the third composition set have been seen only in their frames, not judged by a person as art.
 
 ## How to run it, and how to look at it
 
@@ -281,16 +354,19 @@ kept it out or brought it in:
 python tools/gpu/art_next.py holdout             # 75 held-out cases, class envelopes, ensemble comparison
 python tools/gpu/art_next.py directions          # 24 frames: first composition set
 python tools/gpu/art_next.py directions --variant b   # 24 frames: second set, stronger composition
+python tools/gpu/art_next.py directions --variant c   # 24 frames: third set, geometry instead of light
 python tools/gpu/art_next.py retry               # correction, then up to two repaints
 python tools/gpu/art_next.py summary
 node tools/qa/art-director/ingame-art.js --screens=all
 python tools/gpu/ingame_faults.py
 npm run art:review                               # gallery at http://127.0.0.1:8017
-node --test tests/artwork-lab-gallery.test.js tests/ingame-faults.test.js tests/paper-tone.test.js
+#   /scene/<id>  the real game, booted on one scenario (Office, Courts, Press, ...)
+node --test tests/artwork-lab-gallery.test.js tests/visual-studio.test.js tests/ingame-faults.test.js tests/paper-tone.test.js
 ```
 
 If ComfyUI is on another port, set `REPUBLIC_COMFY=http://127.0.0.1:8189` for the GPU stages. The stages start the
 portable install themselves when it is down, and stop with a record when it is hung.
 
-The gallery is the owner's surface: `#next` for these results with before-and-after pairs, `#ingame` for the banner and
-the screen sweep, `#prefs` for the preference review with the exact commands to open it and to export choices.
+The gallery is the owner's surface: `#studio` for the nine screens with the game running inside the page, `#next` for
+these results with before-and-after pairs, `#ingame` for the banner and the screen sweep, `#prefs` for the preference
+review with the exact commands to open it and to export choices.
