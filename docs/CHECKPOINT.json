@@ -260,6 +260,15 @@
       "remote": "8ad493e65f2bad2ec1846f92d6875fc8ebb6aa87",
       "note": "Findings and proposals published: safe-seat win rate realistic, player primary challenges missing (id 0 hash), #253 grows full-sim inventory 109 to 133; no production change",
       "dirty": []
+    },
+    {
+      "at": "2026-12-14T21:47:41.436Z",
+      "branch": "claude/primary-challenge-pilot-1214",
+      "head": "4a6d2cc851ddccad41d4403b8692abe57c190d53",
+      "owner": "primary-challenge-1214",
+      "remote": "e4732764289519cbe9ddda00debf04b68f4ae0e4",
+      "note": "Experimental record-driven primary challenge (PCX, off by default): holdout 144 careers, challenge years vary, incumbent primary loss 4.6%, no safe-seat general losses; full suite 1669/1669; no production change",
+      "dirty": []
     }
   ]
 }
