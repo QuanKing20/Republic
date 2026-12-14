@@ -73,7 +73,7 @@ function ballots(M,bb,b){const yes=new Set(),L={y:[],n:[],p:[],nv:[]},V=[];
  // attendance: ordinary absences are rare, and leaders get everyone to the floor when the count is close; a few members vote Present instead of Nay
  const ya=V.filter(x=>x[1]==1).length,close=Math.abs(2*ya-V.length)<=Math.max(4,V.length*.06),rate=close?.008:.03;
  for(const [m,v0] of V){let v=v0;
-  if(!m.P){if(hn(m.id*1.37,b.id*5+G.n.q)<rate*(typeof prsAbs=="function"?prsAbs(m):1))v=3;else if(v==0&&hn(m.id*.71,b.id*7+G.n.q)<.012*(typeof prsPres=="function"?prsPres(m):1))v=2}
+  if(!m.P){if(hn(m.id*1.37,b.id*5+G.n.q)<rate)v=3;else if(v==0&&hn(m.id*.71,b.id*7+G.n.q)<.012)v=2}
   m.v=v;if(v==1){yes.add(m.id);L.y.push(m.id)}else if(v==2)L.p.push(m.id);else if(v==3)L.nv.push(m.id);else L.n.push(m.id)}
  b._bl=L;return yes}
 function notable(b){return b.sp.id==0||b.lvl=="F"&&b.req}

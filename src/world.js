@@ -222,3 +222,14 @@ function prsPres(m){if(!prsOn())return 1;return .4+1.2*(1-Math.min(1,Math.abs(m.
 // (integrity, and a record of working across the aisle: the break rate in the ledger). Each source is bounded; the sum is +/-2.
 function prsEnd(c){if(!prsOn()||!c||c.P)return 0;const est=(((c.loy==null?.5:c.loy)-.5)*2)*.8+prsRole(c),h=c.hx,ind=(((c.int==null?.5:c.int)-.5)*2)*.7+(h&&h.vn>8?cl((h.pb/h.vn-.1)*6,-.4,.6):0);return+cl(est+ind,-2,2).toFixed(2)}
 function prsRole(c){try{const ch=chOf(c);if(!ch)return 0;const ld=G.ld&&G.ld[ch];if(ld&&(ld.lead==c.id||ld.min==c.id))return .6;for(const k of G.cm[ch]||[])if(k.chair==c.id||k.rank==c.id)return .3}catch(e){}return 0}
+
+// Personal attendance and Present votes are applied after the chamber's ballots are cast, using the same hashes as the flat rates in
+// ballots() (congress.js is left untouched): an official whose personal rate is lower than the flat rate is brought back, one whose rate is
+// higher is marked absent. The flat rate is the neutral case, so with PRS off nothing changes.
+const _ballotsFlat=ballots;
+ballots=function(M,bb,b){const yes=_ballotsFlat(M,bb,b);if(!prsOn()||!b._bl)return yes;const L=b._bl,n=M.length,close=Math.abs(2*yes.size-n)<=Math.max(4,n*.06),rate=close?.008:.03,drop=(a,id)=>{const i=a.indexOf(id);if(i>=0)a.splice(i,1)};
+ for(const m of M){if(m.P)continue;const u=hn(m.id*1.37,b.id*5+G.n.q),u2=hn(m.id*.71,b.id*7+G.n.q),f=prsAbs(m),g=prsPres(m);
+  if(m.v===3&&u>=rate*f){const v=vote(m,bb)>0?1:0;drop(L.nv,m.id);m.v=v;if(v){yes.add(m.id);L.y.push(m.id)}else L.n.push(m.id)}
+  else if(m.v!==3&&u<rate*f){drop(L.y,m.id);drop(L.n,m.id);drop(L.p,m.id);yes.delete(m.id);L.nv.push(m.id);m.v=3}
+  if(m.v===2&&u2>=.012*g){drop(L.p,m.id);m.v=0;L.n.push(m.id)}else if(m.v===0&&u>=rate*f&&u2<.012*g){drop(L.n,m.id);m.v=2;L.p.push(m.id)}}
+ return yes};

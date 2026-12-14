@@ -24,3 +24,8 @@ test("deterministic: the same seed gives the same personal rates and consumes no
  assert.equal(a.run("G.USH.slice(0,30).map(prsAbs).join()"),b.run("G.USH.slice(0,30).map(prsAbs).join()"));
  const x=a.run("rnd()");a.run("G.USH.map(prsAbs);G.USH.map(prsEnd)");assert.equal(newGame("OH","D",7).run("rnd()"),x);
 });
+test("the personal rate sets how often a habitual absentee is out against a habitual attender, using the same hash as the flat rate",()=>{
+ const g=newGame("OH","D",5);g.run("PRS=1");
+ const r=JSON.parse(g.run(`JSON.stringify((()=>{const M=G.USH.filter(x=>!x.P).sort((a,b)=>prsAbs(a)-prsAbs(b));const lo=M[5],hi=M[M.length-6],cnt=m=>{let c=0;for(let b=1;b<=4000;b++)if(hn(m.id*1.37,b*5+3)<.03*prsAbs(m))c++;return c/4000};return{fl:prsAbs(lo),fh:prsAbs(hi),rl:cnt(lo),rh:cnt(hi)}})())`));
+ assert.ok(r.fh/r.fl>3,"habit spread "+r.fl+" to "+r.fh);assert.ok(r.rh>2.5*r.rl,"rates "+r.rl+" vs "+r.rh);
+});
