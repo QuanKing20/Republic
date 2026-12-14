@@ -1,3 +1,22 @@
+## Dec 14 DESKTOP FINAL POLISH (`freebuff/desktop-final-polish-1214`, from `6856d2a7`)
+
+Fixes the five weaknesses the playtest review found, with no new artwork and no merge. The Executive band under the
+banner was about 1,100 × 145 px of empty plate because #255 hid its second copy of the same painting with CSS; the
+choice now lives in `bandPaintH` (`src/scenes.js`), so a legislator keeps a painted band and a governor gets an 81-83 px
+desk strip with the counts as chips. Press had two stacked tab rows and an edition card on the newsroom window: one row
+now carries the three mastheads, Poll Watch and the quarter, and the card runs under the title (15.3:1). People opens
+on the approved `archives` painting instead of the same room as Office. Elections moves its cycle card under the
+candidate's name and frames the plate at 66% 40%, so the window stays whole (14.8:1). The relationship bar draws at
+22 px and writes its largest share inside itself, with percentages in the legend, one sentence of meaning, and a name
+for screen readers (6.19:1).
+
+Measured at 1440 × 900, ratio 1: the Executive and Office plates draw at scale 1.000 instead of 1.424, shown 0.248 →
+0.353 and 0.381 → 0.561; People and Press show the whole picture (1.000); every heading stays above 10:1; render median
+2-7 ms. Full suite **1,717 tests, 1,714 pass, 0 fail, 3 skipped**; 17 real Chromium captures at ratios 1 and 2 with 0
+page errors; art faults **7 before and 7 after** at 1× and 9 at 2×, the same fault on the same screen, so nothing was
+added. Details and the before/after table: `docs/desktop-final-polish-1214/README.md`. The internal playtest kit ships
+as a separate patch: `docs/playtest-kit/playtest-kit.patch`.
+
 ## Dec 14 CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-consolidated-1214`, from #256 `1acf8d39`)
 
 One candidate for owner review. It combines the released #256 readiness work with #255's graphical delta; it does not
