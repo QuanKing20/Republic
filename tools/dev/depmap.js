@@ -81,7 +81,7 @@ function parseFile(file, text) {
   for (const m of code.matchAll(RE_ID)) {
     const name = m[0];
     if (RESERVED.has(name) || name.length < 3) continue;
-    refs.push({ name, line: lineAt(lines, m.index) });
+    refs.push({ name, line: lineAt(lines, m.index), off: m.index });
   }
   for (const g of code.matchAll(/\bG\.([A-Za-z_$][\w$]*)/g)) globals.push(g[1]);
   return { file, defs, calls, refs, globals: [...new Set(globals)], bytes: text.length };
@@ -99,7 +99,15 @@ function build(root, opts = {}) {
   const names = fs.existsSync(srcDir) ? fs.readdirSync(srcDir).filter(f => f.endsWith(".js")).sort() : [];
   const files = [], bySymbol = new Map(), dupes = [], allDefs = [];
   for (const f of names) {
-    const rec = parseFile("src/" + f, fs.readFileSync(path.join(srcDir, f), "utf8"));
+    const text = fs.readFileSync(path.join(srcDir, f), "utf8");
+    const rec = parseFile("src/" + f, text);
+    // Scope-aware mode: a call shadowed by a local binding is not a caller of the global symbol, and a reference to a
+    // local name is not a cross-file dependency. Lazy require avoids a module cycle (scope.js reads stripNoise here).
+    if (opts.scoped) {
+      const { analyze } = require("./scope"), sc = analyze(text);
+      rec.calls = sc.calls; rec.localCalls = sc.localCalls;
+      rec.refs = rec.refs.filter(r => !sc.localAt(r.name, r.off));
+    }
     files.push(rec);
     for (const d of rec.defs) {
       allDefs.push({ ...d, file: rec.file });
@@ -152,13 +160,34 @@ function build(root, opts = {}) {
   return { root, order, files, defs: allDefs, bySymbol, dupes, tests: testRecs, defOf, callers, testsFor, fileDeps, callersOfFile, impact, orderIndex };
 }
 
-function search(map, query, limit = 12) {
-  const terms = [...new Set(String(query).toLowerCase().match(/[a-z0-9_$]{2,}/g) || [])];
+// Task text is English, not code: words such as "keep", "record" or "intermediate" carry no module meaning and a plural
+// (`letters`) or a past tense (`saved`) must still meet `letter` / `save` in a definition name. Symbol queries are single
+// identifiers, so cleaning cannot change the 100% symbol result.
+const STOP = new Set(("the and for with from into onto that this these those when after before while only also just not its it his her their your our all any each every more most less least than then now new use used uses using make makes made give gives given keep keeps kept add adds added fix fixes fixed correct respect apply applied import imports close exercise register combine ensure allow avoid include remove change changes update improve restore preserve accepted release intermediate staged patch patches init fixme todo").split(" "));
+function stemOf(word) {
+  let w = word;
+  if (w.length > 4 && /ies$/.test(w)) w = w.slice(0, -3) + "y";
+  else if (w.length > 4 && /(?:ss|sh|ch|x|z)es$/.test(w)) w = w.slice(0, -2);
+  else if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1);
+  if (w.length > 5 && /ing$/.test(w)) w = w.slice(0, -3);
+  else if (w.length > 4 && /ed$/.test(w)) w = w.slice(0, -2);
+  return w.length >= 3 ? w : word;
+}
+function queryTerms(query) {
+  return [...new Set((String(query).toLowerCase().match(/[a-z0-9_$]{2,}/g) || []).filter(t => !STOP.has(t)).map(t => stemOf(t)))].filter(t => t.length >= 3);
+}
+
+function search(map, query, limit = 12, opts = {}) {
+  const raw = [...new Set(String(query).toLowerCase().match(/[a-z0-9_$]{2,}/g) || [])];
+  // A task written only with process words must still answer instead of throwing: fall back to the raw words.
+  const cleaned = opts.keepAll ? raw : queryTerms(query);
+  const terms = cleaned.length ? cleaned : raw;
   if (!terms.length) throw new Error("provide a symbol or subsystem name");
   if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error("invalid limit");
   const N = map.files.length, df = new Map();
   for (const t of terms) { let c = 0; for (const d of map.defs) if (d.name.toLowerCase().includes(t)) c++; df.set(t, Math.max(c, 1)); }
-  const score = (value) => terms.reduce((n, t) => n + (String(value).toLowerCase() === t ? 20 : String(value).toLowerCase().includes(t) ? 3 : 0) / Math.log(2 + df.get(t)), 0);
+  // A stem matches a definition that starts with it (`saved` -> `sav` meets `saveText`), an exact name still wins.
+  const score = (value) => terms.reduce((n, t) => { const v = String(value).toLowerCase(); return n + (v === t ? 20 : v.includes(t) || (t.length >= 4 && v.startsWith(t)) ? 3 : 0) / Math.log(2 + df.get(t)); }, 0);
   const out = new Map();
   // Only promoted definitions rank: a local `const mem` inside a one-line function is not evidence that the file owns
   // the concept, and including thousands of locals buried the real owner under the file that mentions it most.
@@ -170,8 +199,23 @@ function search(map, query, limit = 12) {
     const covered = terms.filter(t => names.includes(t)).length;
     f.covered = covered; f.score += score(base) * 2; f.score *= 1 + 0.6 * Math.max(0, covered - 1); f.order = map.orderIndex(f.file);
   }
-  return [...out.values()].filter(f => f.score > 0).sort((a, b) => b.score - a.score || a.order - b.order).slice(0, limit)
-    .map(f => ({ file: f.file, order: f.order, score: +f.score.toFixed(2), covered: f.covered, hits: f.hits.sort((a, b) => (a.kind === "value") - (b.kind === "value") || a.line - b.line).slice(0, 14), tests: [...new Set(f.hits.flatMap(h => map.testsFor(h.name)))].slice(0, 8) }));
+  const ranked = [...out.values()].filter(f => f.score > 0).sort((a, b) => b.score - a.score || a.order - b.order);
+  // Caller expansion for a briefing, never for a symbol lookup: a change usually lands in the module and in the files
+  // that call it. Added files are marked `via` so the briefing can say why they are there.
+  let ordered = ranked;
+  if (opts.expand && ranked.length) {
+    // Callers of the best match take the lower briefing slots: a change usually lands in the module and in the files
+    // that call it. Widening to the top two matches was measured and made the result worse, so only the first is used.
+    const top = ranked[0], picked = new Set([top.file]), extra = [];
+    for (const c of map.callersOfFile(top.file)) {
+      if (extra.length >= Math.max(0, limit - 1)) break;
+      if (picked.has(c.file)) continue;
+      picked.add(c.file); extra.push({ file: c.file, order: map.orderIndex(c.file), score: 0, covered: 0, hits: [], tests: [], via: top.file, calls: c.calls });
+    }
+    ordered = [top, ...extra, ...ranked.slice(1).filter(f => !picked.has(f.file))];
+  }
+  return ordered.slice(0, limit)
+    .map(f => ({ file: f.file, order: f.order, score: +f.score.toFixed(2), covered: f.covered, via: f.via, hits: f.hits.sort((a, b) => (a.kind === "value") - (b.kind === "value") || a.line - b.line).slice(0, 14), tests: [...new Set(f.hits.flatMap(h => map.testsFor(h.name)))].slice(0, 8) }));
 }
 
 if (require.main === module) {

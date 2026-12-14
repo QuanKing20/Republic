@@ -285,7 +285,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
   if(oid=="pledge"){mkDeal({k:"pledge",by:"me",mid:0,bill:b.id,side:side>0?1:0,grp:g,t:`${side>0?"support":"oppose"} ${b.t} (pledge to the ${GNAME(g)})`});G.grp[g].rel=cl(G.grp[g].rel+6,-100,100);done("You made a public pledge.")}
   else if(oid=="hear"){G.grp[g].rel=cl(G.grp[g].rel+1,-100,100);done("You heard them out without committing.")}
   else{G.grp[g].rel=cl(G.grp[g].rel-2,-100,100);done("You didn’t engage.")}}
- else if(it.k=="run"){if(oid=="yes"){G.run="seat";done("You announced your candidacy.");digest("You announced a comeback campaign.")}else done("You stayed out of it.")}
+ else if(it.k=="run"){if(oid=="yes"){G.run="seat";done("You announced your candidacy.");digest("You announced a comeback campaign.")}else{done("You stayed out of it.");/* declining has to take the player out of the race: the campaign opened automatically after the defeat would otherwise go on */if(G.run!="none"&&!(G.camp&&!G.camp.dead&&G.camp.ph=="gen"&&inRace(G.camp)))setRun("none")}}
  else if(it.k=="sto"){storyAct(it,oid)}
  else if(it.k=="camp"){campAct(it,oid)}
  else if(it.k=="exec"){exAct(it,oid,0)}

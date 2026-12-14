@@ -60,6 +60,11 @@ function balance(jobs, count, durations = {}) {
   }
   return shards;
 }
+/** a timing profile is usable only when it describes this exact case inventory */
+function profileCovers(file,caseDigest,ids) {
+  return !!file && file.caseDigest === caseDigest && file.seed === SEED && Array.isArray(ids) && ids.length > 0 &&
+    names(Object.keys(file.durations ?? {})) === names(ids);
+}
 function contract(root,jobs,count,timesFile,run,attempt) {
   const git = (...args) => execFileSync("git",args,{cwd:root,encoding:"utf8"}).trim();
   if (git("status","--porcelain","--untracked-files=all")) throw Error("Distributed simulation requires a clean checkout");
@@ -68,10 +73,12 @@ function contract(root,jobs,count,timesFile,run,attempt) {
   if (process.env.GITHUB_ACTIONS === "true" && commit !== process.env.GITHUB_SHA) throw Error("Checkout differs from workflow revision");
   const caseDigest = sha(names(jobs.map(key)));
   let durations = {};
+  // The timing profile only chooses which runner gets which case. A profile for another plan is ignored, with a notice,
+  // so a changed case list cannot block the gate or silently change what counts as a pass: acceptance never reads it.
   if (timesFile) {
     const file = JSON.parse(fs.readFileSync(timesFile,"utf8"));
-    if (file.caseDigest !== caseDigest || file.seed !== SEED || names(Object.keys(file.durations ?? {})) !== names(jobs.map(key))) throw Error("Timing profile must cover the exact full case inventory");
-    durations = file.durations;
+    if (profileCovers(file, caseDigest, jobs.map(key))) durations = file.durations;
+    else console.log("[timings] " + path.basename(timesFile) + " does not cover this case inventory; scheduling with cold-start weights until it is rebuilt");
   }
   const shards = balance(jobs,count,durations);
   const proof = {schema:1,commit,tree,node:process.version,run,attempt,seed:SEED,caseDigest,count,
@@ -130,4 +137,4 @@ function assemble(ctx,src,dest) {
   return evidence;
 }
 
-module.exports = {SEED,balance,contract,fresh,writeProof,assemble,careerRecords};
+module.exports = {SEED,balance,contract,profileCovers,fresh,writeProof,assemble,careerRecords};
