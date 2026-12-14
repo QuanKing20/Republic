@@ -234,6 +234,23 @@
       "remote": "769a8270e11557633796c87f3c7007ddabaf0025",
       "note": "Toolkit integrated onto #246; hosted evidence test fixed with a committed provenance record, strict git re-read and a 24-request commit-API check; sick simulation schedule replaced by the measured per-case profile and six shards (model 987 s -> 670 s); mutation 6/6 killed after three missing assertions; memory profile; full suite 1655 pass / 0 fail / 1 skipped; secret scan 852 files 0 findings.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-14T20:49:14.860Z",
+      "branch": "claude/career-coverage-audit-1214",
+      "head": "72efef9617b253cf38ccccf9cd66548a42ef7525",
+      "owner": "career-audit-1214",
+      "remote": "72efef9617b253cf38ccccf9cd66548a42ef7525",
+      "note": "Career coverage audit: ladder strategies reach every office by natural play, balanced win-rate study on 644 careers, post-defeat campaign fix with regression test; full suite 1660/1660",
+      "dirty": [
+        "M DEVELOPMENT.md",
+        " M src/office.js",
+        " M tools/qa/play/strategies.js",
+        "?? docs/research/career-coverage-audit.md",
+        "?? qa/career-audit-1214/",
+        "?? tests/career-coverage.test.js",
+        "?? tools/qa/career/"
+      ]
     }
   ]
 }

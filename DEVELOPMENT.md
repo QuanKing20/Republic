@@ -1,3 +1,10 @@
+## Dec 14 CAREER COVERAGE AND WIN-RATE AUDIT (`claude/career-coverage-audit-1214`, from #250 `10baa5e5`)
+
+One `src/` line (post-defeat campaign fix from #251, with a regression test that fails without it); no weight, save, package, spending or mobile change. Full note and numbers: `docs/research/career-coverage-audit.md`.
+- State Senate gap is a bot limit: no climbing code, `strategist` returns while the automatic re-election campaign runs, `climber` never collects petition signatures, `statesman` needs viability 0.65. New natural strategies `ascender`, `ascender-house`, `ascender-gov` and the no-campaign control `coaster` reach every office.
+- 264 balanced careers (state crossed with party) and 380 legacy-design careers: incumbents win 82%, higher offices 44-57%, doing nothing 56%, a defeat costs 27 points in the next seat race. The legacy seed rule ties party to state; use `tools/qa/career/coverage.js` (balanced by default).
+- Known open: a Safe-seat State House career is 99% won (design choice); time out of office after a defeat is not measured.
+
 ## Dec 14 TOOLKIT INTEGRATION AND CI ACCELERATION (`freebuff/desktop-toolkit-integration-1214`, from #246 `137ccd6c`)
 
 Development-only; no `src/` change, save shape, package, dependency or merge. Details: `docs/dev-toolkit/phase3.md`;
