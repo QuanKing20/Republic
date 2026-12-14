@@ -1,3 +1,7 @@
+## Dec 14 CAMPAIGN LIFECYCLE REVIEW (`claude/campaign-edge-review-1214`, from #259 `6856d2a7`)
+
+The prompt "Supporters urge you to run again" now goes through `setRun` (`runAnswer` in `src/office.js`). Fixed: accepting it while holding a nomination for another office replaced the live campaign with a new State House primary; accepting after the filing deadline opened a campaign the Elections tab refuses; a stale "no" could sit an officeholder out of re-election; declining as a nominee said "You stayed out of it." A prompt left open past the deadline now expires. Tests: `tests/campaign-lifecycle.test.js` (7 of 8 fail on the old handler). PCX stays off and absent. Its 25.6% contested-primary loss is a pooled figure (interval 17.7-35.4%; legislator arm 17.6%), and loss falls as challenger quality rises, so tuning challenger strength is the wrong lever. Recommendations: `docs/research/campaign-lifecycle-review-1214.md`.
+
 ## Dec 14 CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-consolidated-1214`, from #256 `1acf8d39`)
 
 One candidate for owner review. It combines the released #256 readiness work with #255's graphical delta; it does not
