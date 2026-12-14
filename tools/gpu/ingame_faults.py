@@ -144,6 +144,25 @@ BRIGHT = 0.30
 # The detectors where an absolute level means something on any material, so a breach is reported for every kind.
 MATERIAL = ("clipHigh", "clipLow", "washout", "oversharp", "banding", "blockiness", "letterbox", "upscaleNearest")
 
+# Diagnosis and correction in one language: the op named here is the one `art_next._correction` applies for that fault, so
+# the studio does not tell a reviewer to "fix sharpness" while the retry stage does something else. A fault that no pixel op
+# can clear says so, instead of naming a lever that would make the picture worse.
+FAULT_FIX = {
+    "oversharp": "soften: 0.45 frame + 0.55 gaussian 0.8",
+    "halo": "soften: 0.45 frame + 0.55 gaussian 0.8",
+    "washout": "grade down: x * (1 - 0.35 x^2)",
+    "bloom": "grade down: x * (1 - 0.35 x^2)",
+    "oversat": "desaturate to 0.62 of the colour distance",
+    "flatness": "local contrast: unsharp r1.6 / 150% / threshold 2",
+    "banding": "dither: +-1.2 levels, fixed seed",
+    "blockiness": "median 3x3",
+    "upscaleNearest": "median 3x3",
+    "clipHigh": "no pixel op: repaint with a gentler exposure",
+    "clipLow": "no pixel op: repaint with a lift in the shadows",
+    "letterbox": "no pixel op: the frame is cropped; repaint at the target aspect",
+    "brightSurface": "no pixel op: repaint darker, or move it out of the text",
+}
+
 
 def luminance(path):
     """Mean WCAG relative luminance of the region, computed on linear light rather than on sRGB bytes."""
@@ -182,7 +201,17 @@ def rel(p):
         return str(p)
 
 
-def run(screens, record, out, margin=1.0):
+def run(screens, record, out, margin=1.0, scale=1.0):
+    """Measure every captured art region.
+
+    `scale` is the device pixel ratio of the capture. A retina grid draws a 96 CSS px portrait at 192 pixels, and the
+    detectors in that file are looking at pixels: judged at 192 px the region would be compared with a full-size painting,
+    which is the same scale artefact the small-region envelope exists to remove. The size that decides the envelope is the
+    size the player sees, so the class envelope is read at `short / scale` and the pixel size is kept for the record.
+    """
+    scale = float(scale or 1.0)
+    if not (scale > 0):
+        stop(f"--scale must be a positive device pixel ratio, not {scale}")
     screens, record, out = Path(screens), Path(record), Path(out)
     cal = approved_paths()
     levels = surface_levels(cal)
@@ -218,19 +247,21 @@ def run(screens, record, out, margin=1.0):
         kind = r.get("kind") or "unknown"
         with Image.open(path) as im:
             short = min(im.size)
-        small = short < MIN_SIDE
+        # The size the player sees, not the number of pixels the screen used to draw it.
+        css_short = max(1, int(round(short / scale)))
+        small = css_short < MIN_SIDE
         cls = "portrait" if kind == "portrait" else "scene"
         # A small region is judged against approved paintings at its own size, and must pass the same margin the approval
         # path uses. A region too small to calibrate is shown with its readings and is not counted.
-        calibrated = bool(cal) and short >= MIN_CALIBRATED
+        calibrated = bool(cal) and css_short >= MIN_CALIBRATED
         if small and calibrated:
-            bound = resized_bounds(cal, short, size_cache).get(cls) or bound_for(kind)
-            bounds_from = f"approved paintings resized to {short} px"
+            bound = resized_bounds(cal, css_short, size_cache).get(cls) or bound_for(kind)
+            bounds_from = f"approved paintings resized to {css_short} px"
             use_margin = max(margin, SMALL_MARGIN)
         else:
             bound = bound_for(kind)
             bounds_from = ("approved paintings at full size" if not small else
-                           f"{short} px is below the {MIN_CALIBRATED} px calibration floor: class bound, not counted")
+                           f"{css_short} px is below the {MIN_CALIBRATED} px calibration floor: class bound, not counted")
             use_margin = margin
         got = evaluate(path, bound, margin=use_margin)
         values, breaches = got["values"], got["breaches"]
@@ -271,13 +302,17 @@ def run(screens, record, out, margin=1.0):
                      "count": r.get("count"), "shot": shot, "full": r.get("full"),
                      "rect": r.get("rect"), "portraits": r.get("portraits") or [],
                      "luminance": values["luminance"], "bright": values["luminance"] > BRIGHT,
-                     "short": short, "small": small, "calibrated": calibrated, "counted": counted, "sources": sources,
+                     "short": short, "scale": scale, "cssShort": css_short,
+                     "small": small, "calibrated": calibrated, "counted": counted, "sources": sources,
                      "boundsFrom": bounds_from, "margin": use_margin, "surfaceLevel": level, "surfaceBreach": surface,
                      "values": {k: round(v, 4) for k, v in values.items()},
                      "breaches": breaches,
                      # A bound from painted work applied to vector art measures the material, not a defect.
                      "vectorOnly": sorted(breaches) if kind == "vector" else [],
-                     "material": sorted(hard), "over": over})
+                     "material": sorted(hard), "over": over,
+                     # What to do about each fault, in the retry stage's own words. A fault that no pixel op can clear is
+                     # named as a repaint, so the report never asks for a correction that would damage the picture.
+                     "advice": [{"fault": k, "fix": FAULT_FIX.get(k, "review: no known correction")} for k in sorted(hard)]})
     if missing:
         print(json.dumps({"missing": missing}, indent=1))
         raise SystemExit(2)
@@ -303,7 +338,8 @@ def run(screens, record, out, margin=1.0):
                           "above it is brighter than the house already is; vector art is exempt."),
         "brightSurfaces": [{"screen": r["screen"], "kind": r["kind"], "luminance": r["luminance"],
                             "level": r["surfaceLevel"]} for r in rows if r["surfaceBreach"]],
-        "smallRegions": [{"screen": r["screen"], "short": r["short"], "boundsFrom": r["boundsFrom"],
+        "smallRegions": [{"screen": r["screen"], "short": r["short"], "cssShort": r["cssShort"],
+                          "scale": r["scale"], "boundsFrom": r["boundsFrom"],
                           "calibrated": r["calibrated"], "counted": r["counted"], "margin": r["margin"]}
                          for r in rows if r["small"]],
         "uncalibrated": [{"screen": r["screen"], "short": r["short"],
@@ -313,8 +349,13 @@ def run(screens, record, out, margin=1.0):
                            if s.get("breaches")},
         "worst": max(rows, key=lambda r: len(r["material"]))["screen"] if rows else None,
     }
+    advice = {}
+    for r in rows:
+        for a in r["advice"]:
+            advice[a["fault"]] = advice.get(a["fault"], 0) + 1
+    summary["advice"] = dict(sorted(advice.items()))
     rec = {"schema": "republic.art.ingame-faults/1", "screens": rel(screens), "boundsFrom": rel(record),
-           "summary": summary, "rows": rows}
+           "scale": scale, "summary": summary, "rows": rows}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rec, indent=1), encoding="utf-8")
     print(json.dumps({"wrote": rel(out), **summary}, indent=1))
@@ -327,8 +368,10 @@ def main():
     ap.add_argument("--record", default=str(RECORD))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--margin", type=float, default=1.0)
+    ap.add_argument("--scale", type=float, default=1.0,
+                    help="device pixel ratio of the capture; the envelope is read at the CSS size")
     a = ap.parse_args()
-    run(a.screens, a.record, a.out, margin=a.margin)
+    run(a.screens, a.record, a.out, margin=a.margin, scale=a.scale)
     return 0
 
 

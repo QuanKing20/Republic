@@ -315,6 +315,58 @@ approved or placed in the game.
 relative luminance, portrait `0.2219` and scene `0.3673`. A painted region above its own level is `brightSurface`. No
 captured screen reaches it; the brightest region is a portrait grid at `0.1106`.
 
+## 9h. Hardening the studio: late careers, a memory-only save, an allowlisted server (2026-12-14)
+
+**Coverage.** The studio opened nine screens, all in the first terms of a legislative career. A painted hero in the
+President's office, the lawbook after two terms, the grid, the archive at the end of a long game — those are the screens a
+review of the opening hour never reaches. It now opens seventeen: ten first-term and seven late. Each late fixture is
+advanced eleven to forty-four quarters before the screen is drawn, and a test refuses a scenario grouped as late that is
+not late. All seventeen were booted in a browser: every one draws its tab, 1.4 to 9.2 KB of app text, no page error.
+
+**The scenario could have overwritten a career.** A scenario calls `newGame` and ticks a quarter, and a tick autosaves to
+slot `A`. The first version served the real origin, so opening the studio was a write to the owner's save. `scenePage`
+now injects a memory-only `localStorage` and `sessionStorage` and removes `indexedDB` before the first game script; the
+shim is one function, serialised into the page, and the test runs that same function against a store holding a career.
+Measured in Chromium: with `rpsA` and `rpm1` written on the gallery page, every one of the seventeen frames reads
+`dataset.studioStorage = "isolated"`, `localStorage.getItem("rpsA")` inside a frame is `null`, and both keys are unchanged
+afterwards. The studio's own votes stay in `republic.owner.prefs.v1`, which is not a save key and which the game never
+reads.
+
+**The server was a file server for the whole repository.** `/game/` mapped to the repository root with a prefix test, so
+a request could read a save, a record, a tool or the git directory. It now answers a short list — `index.html`,
+`src/*.js|.css`, `assets/portraits/**`, `assets/scenes/**` — after decoding the request once, splitting it into plain
+names and refusing `..`, `.`, a backslash, a colon, a control byte or a leading-dot name, then checking the **real** path
+against the root. A symbolic link inside a permitted folder is refused when it resolves outside; the test that creates one
+is skipped on this Windows machine (`EPERM` on `symlink`) and runs on the hosted Linux runner. A live loopback server test
+asserts 200, 400, 403, 404 and 405, and the gallery folder is still the only browsable directory.
+
+**A header found a real bug.** Adding `x-content-type-options: nosniff` made the browser enforce types, and the MIME
+table had no `.js` entry: every game script was `application/octet-stream` and was refused, so the first run of the new
+server booted nothing and reported `newGame is not defined`. The type is now `text/javascript` and the server test requires
+it. The earlier boot evidence was not wrong — without `nosniff` the browser sniffed the same bytes and ran them — but the
+server was relying on sniffing to work.
+
+**Accuracy, without a new painting.** Two changes, no GPU time. `ingame_faults.py --scale 2` judges a retina capture at
+its CSS size: a 192 px portrait on a 2x screen is compared with the approved paintings resized to 96 px, not with a
+full-size painting, and both sizes are recorded. Every material fault now carries the correction the retry stage would
+apply, in the retry stage's words; a fault no pixel op can clear says "repaint" instead of naming a lever that would
+damage the frame. The committed sweep is otherwise unchanged: one `upscaleNearest` on the 150 px executive hero, no bright
+surfaces, the same calibrated small regions.
+
+**Usability.** Before and after is one frame with a wipe: a native range control moves the edge between the damaged and
+the corrected frame, operable with the arrow keys, with the pair reading beside it. The three choice buttons now carry
+`aria-pressed`, a live line counts the choices, and <kbd>1</kbd>, <kbd>2</kbd> and <kbd>3</kbd> vote on a focused card and
+clear the vote on a second press. Measured in Chromium: `--wipe` moved 60 to 55, `1` set `aria-pressed="true"`, the line
+read "1 chosen here.", and a second `1` cleared it. At 1440 and 1280 px there is no horizontal overflow.
+
+**Hosted.** `.github/workflows/visual-studio.yml` runs the studio, gallery and paper-tone tests, builds the gallery, and in
+a second job installs Pillow and numpy, runs the in-game fault tests and the 92 detector unit tests. It triggers on
+`freebuff/studio-*` pushes and on pull requests, so a studio claim can be checked on its exact head.
+
+**Preserved.** No approved painting, no stylesheet and no file under `assets/` is touched, and no frame was painted, so the
+L-style look and the four-scene composition spread (0.019 / 0.019 / 0.049 / 0.009 against the 0.10 rule) are exactly as
+they were.
+
 ## 9f. What we did not add, and why
 
 Every detector in `art_faults.py` is numpy and Pillow: no model, no GPU, milliseconds per frame. That is the efficient

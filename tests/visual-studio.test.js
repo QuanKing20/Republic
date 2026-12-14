@@ -1,20 +1,27 @@
 "use strict";
-// Visual studio tests. No browser, no GPU: the boot script, the served page and the section markup, on fixtures.
+// Visual studio tests. No GPU: the boot script, the served page, the storage shim, the allowlist and the server, on
+// fixtures and on the real repository files.
 
 const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
+const http = require("http");
+const vm = require("vm");
 const VS = require("../tools/qa/art-director/visual-studio.js");
+const GALLERY = require("../tools/qa/art-director/artwork-lab-gallery.js");
 
 const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const tmp = (p) => fs.mkdtempSync(path.join(os.tmpdir(), p));
 
 test("every scenario boots a real screen through the game's own functions", () => {
   const ids = VS.SCENARIOS.map((s) => s.id);
   assert.equal(new Set(ids).size, ids.length, "two scenarios share an id");
   for (const s of VS.SCENARIOS) {
     assert.ok(s.label && s.tab && s.purpose, s.id + " is missing a label, tab or purpose");
+    assert.ok(VS.STAGES.some((g) => g.id === s.stage), s.id + " has no career stage");
     const src = VS.sceneScript(s.id);
     assert.match(src, /newGame\(/, s.id + " does not start a real game");
     assert.ok(src.includes('tab = "' + s.tab + '"'), s.id + " does not open its tab");
@@ -24,22 +31,194 @@ test("every scenario boots a real screen through the game's own functions", () =
   assert.equal(VS.sceneScript("no-such-screen"), null);
 });
 
-test("the served page is the shipped page plus a base and one boot script, and nothing else", () => {
+test("advanced careers and rare screens are covered, not only the opening terms", () => {
+  const late = VS.SCENARIOS.filter((s) => s.stage === "late");
+  assert.ok(late.length >= 6, "only " + late.length + " late-career screens");
+  const tabs = new Set(VS.SCENARIOS.map((s) => s.tab));
+  for (const tab of ["Executive", "Courts", "Laws", "Justice", "Economy", "Energy", "History"]) {
+    assert.ok(tabs.has(tab), "no scenario opens the " + tab + " screen");
+  }
+  // A late scenario must actually be late: a fixture advanced nine quarters is an early-career screen with a new tab.
+  for (const s of late) assert.ok(s.quarter >= 11, s.id + " is grouped as late at quarter " + s.quarter);
+  assert.ok(Math.max(...VS.SCENARIOS.map((s) => s.quarter)) >= 40, "no scenario reaches the end of a long career");
+});
+
+test("the served page is the shipped page plus a base, a storage shim and one boot script, and nothing else", () => {
   const page = VS.scenePage("office", HTML);
   assert.match(page, /<base href="\/game\/">/);
+  assert.match(page, /<script data-studio-isolation>/);
   assert.match(page, /<script data-studio-scene="office">/);
   assert.ok(page.includes("newGame("));
-  // Strip the two additions: the shipped markup must be byte-identical, so the studio cannot change the game it shows.
+  // The shim must be in the head: every game script is at the end of the body, so a head script cannot be overtaken.
+  assert.ok(page.indexOf("data-studio-isolation") < page.indexOf("src/util.js"), "the shim runs after game code");
+  // Strip the three additions: the shipped markup must be byte-identical, so the studio cannot change the game it shows.
   const stripped = page
     .replace(/<base href="\/game\/">/, "")
+    .replace(/<script data-studio-isolation>[\s\S]*?<\/script>/, "")
     .replace(/<script data-studio-scene="office">[\s\S]*?<\/script>/, "");
   assert.equal(stripped, HTML);
+});
+
+test("a scenario cannot read or overwrite the player's storage", () => {
+  // A stand-in for the browser: a real store with one saved career, and a document for the flag.
+  const saved = new Map([["rpsA", "CAREER"], ["rpsSet", "{\"toast\":1}"]]);
+  let writes = 0;
+  const win = {
+    localStorage: {
+      getItem: (k) => (saved.has(String(k)) ? saved.get(String(k)) : null),
+      setItem: (k, v) => { writes++; saved.set(String(k), String(v)); },
+      removeItem: (k) => { writes++; saved.delete(String(k)); },
+      clear: () => { writes++; saved.clear(); },
+      key: () => null,
+      length: 0,
+    },
+    document: { documentElement: { dataset: {} } },
+  };
+  const ctx = vm.createContext({ window: win });
+  vm.runInContext(VS.isolateScript().replace(/<\/?script[^>]*>/g, ""), ctx);
+
+  // The game's own calls, made against the studio's page: every one of them must land in memory only.
+  win.localStorage.setItem("rpsA", "FIXTURE");
+  win.localStorage.setItem("rpmA", "{}");
+  win.localStorage.removeItem("rpsSet");
+  const seen = win.localStorage.getItem("rpsA");
+  win.localStorage.clear();
+
+  assert.equal(writes, 0, "the scenario wrote to the player's storage");
+  assert.equal(saved.get("rpsA"), "CAREER", "the saved career was changed");
+  assert.equal(saved.get("rpsSet"), "{\"toast\":1}");
+  assert.equal(seen, "FIXTURE", "the scenario could not read back its own write");
+  assert.equal(win.localStorage.length, 0, "clear did not empty the studio's own store");
+  assert.equal(win.localStorage.getItem("rpsSet"), null, "the studio inherited the player's settings");
+  assert.strictEqual(win.indexedDB, undefined, "IndexedDB is still reachable from a scenario");
+  assert.equal(win.document.documentElement.dataset.studioStorage, "isolated");
+  assert.equal(typeof win.sessionStorage.setItem, "function", "sessionStorage is not shimmed");
 });
 
 test("an unknown scenario and a page with no body are refused, not served blank", () => {
   assert.equal(VS.scenePage("nope", HTML), null);
   assert.throws(() => VS.scenePage("office", "<html><head></head></html>"), /no head or body/);
 });
+
+// ------------------------------------------------------------------------------------------------------------- allowlist
+
+test("the game allowlist is a short list of page, code, style and painted pictures", () => {
+  const allowed = (p) => VS.gameFile(ROOT, p).status;
+  assert.equal(allowed("index.html"), 200);
+  assert.equal(allowed("src/main.js"), 200);
+  assert.equal(allowed("src/style.css"), 200);
+  assert.equal(allowed("assets/portraits/index.js"), 200);
+  assert.equal(allowed("assets/scenes/index.js"), 200);
+  assert.equal(allowed("src/save-worker.js"), 200);
+  // Everything else in the repository has no route: a save, a record, a tool, the git directory, the environment file.
+  for (const p of ["package.json", "QA/screenshots/art-next/next.json", "tools/gpu/art_next.py", ".env",
+    ".git/config", "assets/portraits_wip/index.js", "README.md"]) {
+    const got = VS.gameFile(ROOT, p);
+    assert.notEqual(got.status, 200, p + " is served");
+    assert.ok(got.status === 400 || got.status === 403, p + " answered " + got.status);
+  }
+  // A permitted folder still refuses a file type the game does not load.
+  assert.equal(VS.gameFile(ROOT, "src/main.json").status, 403);
+});
+
+test("traversal and encoded traversal are refused, not normalised into a file", () => {
+  const bad = [
+    "../package.json", "../../etc/passwd", "src/../index.html", "assets/portraits/../../package.json",
+    "src/%2e%2e/index.html", "%2e%2e%2fpackage.json", "..%5cpackage.json", "src\\main.js",
+    "C:/Windows/win.ini", "/etc/passwd", "./src/main.js", "src/main.js%00.png",
+    "%E0%A4%A", "", ".env",
+  ];
+  for (const p of bad) {
+    const got = VS.gameFile(ROOT, p);
+    assert.notEqual(got.status, 200, JSON.stringify(p) + " was served from " + got.file);
+    assert.ok(got.status === 400 || got.status === 403 || got.status === 404, JSON.stringify(p) + " answered " + got.status);
+  }
+  assert.deepEqual(VS.names("src/main.js"), ["src", "main.js"]);
+  assert.equal(VS.names(".."), null);
+});
+
+test("a symbolic link inside a permitted folder cannot point outside it", (t) => {
+  const root = tmp("studio-root-");
+  fs.mkdirSync(path.join(root, "src"), { recursive: true });
+  fs.mkdirSync(path.join(root, "assets", "portraits"), { recursive: true });
+  fs.writeFileSync(path.join(root, "index.html"), "<html></html>");
+  fs.writeFileSync(path.join(root, "src", "main.js"), "/* game */");
+  const secret = path.join(tmp("studio-secret-"), "career.json");
+  fs.writeFileSync(secret, "{\"career\":\"private\"}");
+  const link = path.join(root, "src", "leak.js");
+  try {
+    fs.symlinkSync(secret, link, "file");
+  } catch (e) {
+    t.skip("this machine does not let a test create a symbolic link: " + e.code);
+    return;
+  }
+  const got = VS.gameFile(root, "src/leak.js");
+  assert.equal(got.status, 403, "a symlinked file was served: " + JSON.stringify(got));
+  assert.match(got.why, /outside the root/);
+  // A link that stays inside the permitted folders is still a permitted file.
+  fs.symlinkSync(path.join(root, "src", "main.js"), path.join(root, "assets", "portraits", "same.js"));
+  assert.equal(VS.gameFile(root, "assets/portraits/same.js").status, 200);
+  // A directory is not on the allowlist, and the check is on the real path, not on the link name.
+  assert.equal(VS.gameFile(root, "src").status, 403);
+});
+
+// --------------------------------------------------------------------------------------------------------------- server
+
+function request(port, urlPath, method = "GET") {
+  return new Promise((resolve, reject) => {
+    const req = http.request({ host: "127.0.0.1", port, path: urlPath, method }, (res) => {
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", (c) => (body += c));
+      res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, body }));
+    });
+    req.on("error", reject);
+    req.end();
+  });
+}
+
+test("the loopback server answers the studio, the gallery and the game, and refuses everything else", async (t) => {
+  const dir = tmp("studio-gallery-");
+  fs.writeFileSync(path.join(dir, "index.html"), "<!doctype html><title>gallery</title>");
+  fs.writeFileSync(path.join(dir, "gallery.json"), "{}");
+  const server = GALLERY.serve(dir, 0);
+  t.after(() => server.close());
+  if (!server.listening) await new Promise((r) => server.once("listening", r));
+  const port = server.address().port;
+
+  const gallery = await request(port, "/");
+  assert.equal(gallery.status, 200);
+  assert.match(gallery.body, /gallery/);
+  assert.equal((await request(port, "/gallery.json")).status, 200);
+
+  const scene = await request(port, "/scene/office");
+  assert.equal(scene.status, 200);
+  assert.match(scene.body, /data-studio-isolation/);
+  assert.match(scene.body, /data-studio-scene="office"/);
+  assert.equal((await request(port, "/scene/late-night-special")).status, 404);
+
+  const game = await request(port, "/game/src/main.js");
+  assert.equal(game.status, 200, "the game's own script is not served");
+  // A script typed as octet-stream is refused by the browser's strict MIME check, and the screen stays blank.
+  assert.match(game.headers["content-type"], /^text\/javascript/);
+  assert.equal(game.headers["x-content-type-options"], "nosniff");
+
+  // The refusals. Each one is a decision, and each one names its reason.
+  assert.equal((await request(port, "/game/package.json")).status, 403);
+  assert.equal((await request(port, "/game/src/../index.html")).status, 400);
+  assert.equal((await request(port, "/game/%2e%2e/%2e%2e/package.json")).status, 400);
+  assert.equal((await request(port, "/game/.git/config")).status, 400);
+  assert.equal((await request(port, "/../package.json")).status, 400);
+  const post = await request(port, "/game/index.html", "POST");
+  assert.equal(post.status, 405);
+  assert.equal(post.headers.allow, "GET, HEAD");
+
+  const head = await request(port, "/game/index.html", "HEAD");
+  assert.equal(head.status, 200);
+  assert.equal(head.body, "", "HEAD returned a body");
+});
+
+// --------------------------------------------------------------------------------------------------------------- section
 
 const h = {
   esc: (s) => String(s == null ? "" : s),
@@ -52,13 +231,15 @@ const h = {
 
 const record = {
   faults: {
-    summary: { screens: 1 },
+    summary: { screens: 2 },
     rows: [{
       screen: "office", kind: "painting", selector: ".office-head", short: 254, luminance: 0.11,
       surfaceLevel: 0.3673, surfaceBreach: false, material: [], boundsFrom: "approved paintings at full size",
     }, {
-      screen: "people-portrait", kind: "portrait", selector: "img.pt.pf", short: 96, luminance: 0.19,
-      surfaceLevel: 0.2219, surfaceBreach: false, material: ["oversharp"], boundsFrom: "approved paintings resized to 96 px",
+      screen: "people-portrait", kind: "portrait", selector: "img.pt.pf", short: 192, cssShort: 96, scale: 2,
+      luminance: 0.19, surfaceLevel: 0.2219, surfaceBreach: false, material: ["oversharp", "clipHigh"],
+      over: { oversharp: 1.8, clipHigh: 2.1 }, advice: [{ fault: "oversharp", fix: "soften: 0.45 frame + 0.55 gaussian 0.8" }],
+      boundsFrom: "approved paintings resized to 96 px",
     }],
   },
   next: {
@@ -66,7 +247,7 @@ const record = {
       rows: [{
         case: "cast025a-oversharp", verdict: "corrected", source: "holdout/cast025a/decoy/oversharp.png",
         correction: { file: "retry/cast025a-oversharp-corrected.png", control: 0.684, cleared: ["oversharp"], added: [],
-          paired: { oversharp: -0.2, halo: -0.01, added: [] } },
+          applied: ["oversharp"], paired: { oversharp: -0.2, halo: -0.01, added: [] } },
       }],
     },
   },
@@ -75,18 +256,29 @@ const record = {
   ingame: { width: 1440, summary: { candidates: 3, minRatio: 4.9, captionFails: 0 } },
 };
 
-test("the studio section draws the launcher, the inspection table and the pair reading", () => {
-  const html = VS.studioSection({ base: ROOT, ...record, h });
+// The same helpers, with a picture available: the pair is drawn only when both frames are on disk, and this test is about\n// the markup a reviewer gets when they are.
+const hWithPictures = { ...h, pageAsset: (base, p) => (p ? "picture.png" : null) };
+
+test("the studio section draws both career stages, the inspection table, the wipe and the choices", () => {
+  const html = VS.studioSection({ base: ROOT, ...record, h: hWithPictures });
   assert.ok(html.includes('data-scene="office"'), "no scenario button");
+  assert.ok(html.includes('data-scene="history"'), "the late-career screens are not in the launcher");
+  assert.ok(html.includes("Advanced career and rare states"), "the late stage has no heading");
   assert.ok(html.includes('aria-controls="studioLive"'), "the button does not name the frame it loads");
   assert.ok(html.includes('<iframe id="studioLive"'), "no live screen");
   assert.ok(html.includes('id="studioStatus"') && html.includes('aria-live="polite"'), "the status line is not announced");
   assert.ok(html.includes("approved paintings resized to 96 px"), "the size-calibrated bound is not shown");
-  assert.ok(html.includes("oversharp"), "the material fault is not shown");
-  assert.ok(html.includes("<figcaption>before</figcaption>") && html.includes("<figcaption>after</figcaption>"),
-    "the before and after frames are not labelled");
+  assert.ok(html.includes("×2 = 96 CSS px"), "the retina scale is not shown");
+  assert.ok(html.includes("oversharp ×1.80"), "the material fault and its severity are not shown");
+  assert.ok(html.includes("soften: 0.45 frame"), "the targeted correction is not shown");
+  // Before and after are one frame with a wipe, not two pictures the eye has to align.
+  assert.ok(html.includes('data-side="before"') && html.includes('data-side="after"'), "the two sides are not labelled");
+  assert.ok(html.includes("data-wipe") && html.includes('type="range"'), "there is no wipe control");
+  assert.ok(html.includes('aria-label="How much of the corrected frame to show, in percent"'), "the wipe has no name");
   assert.ok(html.includes("pair oversharp -0.2"), "the pair reading is missing");
   assert.ok(html.includes('data-id="guide-citizen-office-adv-060"'), "the scored frame has no choice buttons");
+  assert.ok(html.includes('id="studioChosen"'), "the choice count is not announced");
+  assert.ok(html.includes("<kbd>1</kbd>"), "the keyboard vote is not explained");
 });
 
 test("the section contains no absolute file link, so the copied folder stays self-contained", () => {
@@ -95,5 +287,5 @@ test("the section contains no absolute file link, so the copied folder stays sel
     assert.ok(!m[1].startsWith("/"), "absolute link " + m[1] + " would leave the served folder");
     assert.ok(!/^[a-z]+:\/\//i.test(m[1]), "external link " + m[1]);
   }
-  assert.ok(html.includes('data-scene='), "the launcher disappeared");
+  assert.ok(html.includes("data-scene="), "the launcher disappeared");
 });

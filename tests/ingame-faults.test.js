@@ -55,10 +55,10 @@ function fixture() {
   return { dir, shots };
 }
 
-function run(dir, shots) {
+function run(dir, shots, extra = []) {
   const out = path.join(dir, "out.json");
   const r = spawnSync(PYTHON, [SCRIPT, "--screens", path.join(dir, "screens.json"),
-    "--record", path.join(dir, "next.json"), "--out", out], { encoding: "utf8", cwd: path.join(__dirname, "..") });
+    "--record", path.join(dir, "next.json"), "--out", out, ...extra], { encoding: "utf8", cwd: path.join(__dirname, "..") });
   return { code: r.status, stdout: r.stdout, stderr: r.stderr, out: fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, "utf8")) : null };
 }
 
@@ -105,6 +105,37 @@ test("a region the game draws small is judged against approved paintings of that
     assert.equal(row.surfaceBreach, true);
     assert.ok(row.surfaceLevel > 0 && row.surfaceLevel < 1, "the approved surface level is not a luminance");
   });
+
+test("a retina capture is judged at its CSS size, not at its pixel size",
+  { skip: HAVE_PIL && fs.existsSync(JUDGE) ? false : "needs Pillow and the approved-painting record" }, () => {
+    // A 96 CSS px portrait drawn on a 2x screen is 192 pixels of file. Judged at 192 px it would be compared with a
+    // full-size painting, which is the scale error the size-matched envelope exists to remove.
+    const { dir, shots } = fixture();
+    solid(path.join(shots, "bright.png"), [255, 255, 255], 192, 192);
+    const r = run(dir, shots, ["--scale=2"]);
+    assert.equal(r.code, 0, r.stderr);
+    const row = r.out.rows.find((x) => x.screen === "office");
+    assert.equal(row.short, 192, "the pixel size is not recorded");
+    assert.equal(row.scale, 2);
+    assert.equal(row.cssShort, 96, "the CSS size is not the size the player sees");
+    assert.equal(row.small, true);
+    assert.equal(row.calibrated, true);
+    assert.match(row.boundsFrom, /resized to 96 px/, row.boundsFrom);
+    assert.ok(r.out.summary.sizeBounds["96"], "no envelope at the CSS size");
+    assert.equal(r.out.summary.sizeBounds["192"], undefined, "the envelope was read at the pixel size");
+  });
+
+test("every fault carries the correction the retry stage applies, or says a repaint is needed", opts, () => {
+  const { dir, shots } = fixture();
+  const r = run(dir, shots);
+  assert.equal(r.code, 0, r.stderr);
+  const row = r.out.rows.find((x) => x.screen === "office");
+  const fix = (f) => (row.advice.find((a) => a.fault === f) || {}).fix || "";
+  // A clipped highlight has no pixel op that is honest, so the report asks for a repaint instead of naming a lever.
+  assert.match(fix("clipHigh"), /repaint/, "a clipped highlight has no advice");
+  assert.deepEqual(row.advice.map((a) => a.fault), row.material, "advice and faults disagree");
+  assert.ok(r.out.summary.advice.clipHigh >= 1, "the summary counts no advice");
+});
 
 test("a capture that is listed but missing stops the report instead of scoring a zero", opts, () => {
   const { dir, shots } = fixture();

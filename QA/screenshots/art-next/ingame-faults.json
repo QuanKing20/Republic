@@ -2,6 +2,7 @@
  "schema": "republic.art.ingame-faults/1",
  "screens": "QA/screenshots/art-next/ingame-screens/screens.json",
  "boundsFrom": "QA/screenshots/art-next/next.json",
+ "scale": 1.0,
  "summary": {
   "screens": 7,
   "byKind": {
@@ -85,6 +86,8 @@
    {
     "screen": "people-portrait",
     "short": 96,
+    "cssShort": 96,
+    "scale": 1.0,
     "boundsFrom": "approved paintings resized to 96 px",
     "calibrated": true,
     "counted": true,
@@ -93,6 +96,8 @@
    {
     "screen": "elections-portrait",
     "short": 100,
+    "cssShort": 100,
+    "scale": 1.0,
     "boundsFrom": "approved paintings resized to 100 px",
     "calibrated": true,
     "counted": true,
@@ -101,6 +106,8 @@
    {
     "screen": "press-portrait",
     "short": 42,
+    "cssShort": 42,
+    "scale": 1.0,
     "boundsFrom": "42 px is below the 64 px calibration floor: class bound, not counted",
     "calibrated": false,
     "counted": false,
@@ -109,6 +116,8 @@
    {
     "screen": "courts",
     "short": 134,
+    "cssShort": 134,
+    "scale": 1.0,
     "boundsFrom": "approved paintings resized to 134 px",
     "calibrated": true,
     "counted": false,
@@ -117,6 +126,8 @@
    {
     "screen": "executive",
     "short": 150,
+    "cssShort": 150,
+    "scale": 1.0,
     "boundsFrom": "approved paintings resized to 150 px",
     "calibrated": true,
     "counted": true,
@@ -265,7 +276,10 @@
     "banding"
    ]
   },
-  "worst": "executive"
+  "worst": "executive",
+  "advice": {
+   "upscaleNearest": 1
+  }
  },
  "rows": [
   {
@@ -286,6 +300,8 @@
    "luminance": 0.0565,
    "bright": false,
    "short": 254,
+   "scale": 1.0,
+   "cssShort": 254,
    "small": false,
    "calibrated": true,
    "counted": true,
@@ -320,7 +336,8 @@
    },
    "vectorOnly": [],
    "material": [],
-   "over": {}
+   "over": {},
+   "advice": []
   },
   {
    "screen": "people-portrait",
@@ -353,6 +370,8 @@
    "luminance": 0.1106,
    "bright": false,
    "short": 96,
+   "scale": 1.0,
+   "cssShort": 96,
    "small": true,
    "calibrated": true,
    "counted": true,
@@ -401,7 +420,8 @@
    "breaches": {},
    "vectorOnly": [],
    "material": [],
-   "over": {}
+   "over": {},
+   "advice": []
   },
   {
    "screen": "elections-portrait",
@@ -424,6 +444,8 @@
    "luminance": 0.0849,
    "bright": false,
    "short": 100,
+   "scale": 1.0,
+   "cssShort": 100,
    "small": true,
    "calibrated": true,
    "counted": true,
@@ -468,7 +490,8 @@
    "breaches": {},
    "vectorOnly": [],
    "material": [],
-   "over": {}
+   "over": {},
+   "advice": []
   },
   {
    "screen": "press-portrait",
@@ -488,6 +511,8 @@
    "luminance": 0.0972,
    "bright": false,
    "short": 42,
+   "scale": 1.0,
+   "cssShort": 42,
    "small": true,
    "calibrated": false,
    "counted": false,
@@ -546,7 +571,8 @@
    },
    "vectorOnly": [],
    "material": [],
-   "over": {}
+   "over": {},
+   "advice": []
   },
   {
    "screen": "legislature",
@@ -566,6 +592,8 @@
    "luminance": 0.0226,
    "bright": false,
    "short": 275,
+   "scale": 1.0,
+   "cssShort": 275,
    "small": false,
    "calibrated": true,
    "counted": false,
@@ -623,7 +651,8 @@
     "upscaleNearest"
    ],
    "material": [],
-   "over": {}
+   "over": {},
+   "advice": []
   },
   {
    "screen": "courts",
@@ -643,6 +672,8 @@
    "luminance": 0.0216,
    "bright": false,
    "short": 134,
+   "scale": 1.0,
+   "cssShort": 134,
    "small": true,
    "calibrated": true,
    "counted": false,
@@ -700,7 +731,8 @@
     "upscaleNearest"
    ],
    "material": [],
-   "over": {}
+   "over": {},
+   "advice": []
   },
   {
    "screen": "executive",
@@ -720,6 +752,8 @@
    "luminance": 0.0847,
    "bright": false,
    "short": 150,
+   "scale": 1.0,
+   "cssShort": 150,
    "small": true,
    "calibrated": true,
    "counted": true,
@@ -770,7 +804,13 @@
    ],
    "over": {
     "upscaleNearest": 1.31
-   }
+   },
+   "advice": [
+    {
+     "fault": "upscaleNearest",
+     "fix": "median 3x3"
+    }
+   ]
   }
  ]
 }

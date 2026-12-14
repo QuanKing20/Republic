@@ -110,7 +110,18 @@ a{color:#cfe0f2;text-decoration:none;border-bottom:1px solid #33465a}
 .scene img{width:100%;height:150px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}
 .stage{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
 .stage iframe{width:100%;height:720px;border:0;display:block;background:#070a0e}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(220px,1.2fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--panel)}
+.pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--panel)}
+.compare{position:relative;display:grid;background:#0a0f15;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.compare img{grid-area:1/1;width:100%;height:210px;object-fit:contain;display:block}
+.compare .cmp-after{clip-path:inset(0 0 0 calc(var(--wipe) * 1%))}
+.cmp-tag{position:absolute;top:6px;font:600 10.5px/1 ui-sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfd9e3;background:rgba(8,12,17,.74);border:1px solid var(--line);border-radius:3px;padding:3px 5px}
+.cmp-tag.left{left:6px}.cmp-tag.right{right:6px}
+.cmp-ctl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.compare input[type=range]{position:absolute;left:10px;right:10px;bottom:10px;width:calc(100% - 20px);accent-color:var(--gold)}
+.compare input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card[tabindex="0"]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pref button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+kbd{font:600 11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:3px;padding:2px 4px;background:#111922}
 .pair figure{margin:0}
 .pair img{width:100%;height:180px;object-fit:contain;background:#0a0f15;border:1px solid var(--line);border-radius:6px}
 .pair figcaption{font-size:12px;color:var(--dim);margin-top:4px}
@@ -886,6 +897,13 @@ const STUDIO_JS = `
       if(status) status.textContent='Showing '+b.dataset.scene+'. The game runs inside this page; Tab reaches it.';
     },{once:true});
   });
+  // The before-and-after wipe: one control per pair, native range, so the arrow keys move the edge and the picture moves
+  // with the cursor. Nothing is fetched and nothing is measured by the page.
+  document.addEventListener('input',function(e){
+    var r=e.target.closest('[data-wipe]'); if(!r) return;
+    var box=r.closest('[data-compare]'); if(!box) return;
+    box.style.setProperty('--wipe',String(Number(r.value)||0));
+  });
 })();
 `;
 
@@ -901,18 +919,34 @@ const prefButtons = (id, kind) => `<div class="pref" data-id="${esc(id)}" data-k
 
 const PREFS_JS = `
 (function(){
+  // The studio's own key, in the studio's own store: republic.owner.prefs.v1 is not a game save key (rps*) and the game
+  // never reads it. Scenario frames serve their own memory-only storage, so this page is the only writer here.
   var KEY='republic.owner.prefs.v1';
   function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
-  function save(o){localStorage.setItem(KEY,JSON.stringify(o));paint();}
+  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}paint();}
   function paint(){
-    var o=store(), n=0;
-    document.querySelectorAll('.pref button').forEach(function(b){var on=o[b.dataset.pref]===b.dataset.val;b.classList.toggle('on',on);});
-    Object.keys(o).forEach(function(){n++;});
-    var c=document.getElementById('prefCount'); if(c) c.textContent=n;
+    var o=store();
+    document.querySelectorAll('.pref button').forEach(function(b){
+      var on=o[b.dataset.pref]===b.dataset.val;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var n=Object.keys(o).length, c=document.getElementById('prefCount'); if(c) c.textContent=n;
+    var s=document.getElementById('studioChosen');
+    if(s) s.textContent=n?n+' chosen here.':'Nothing chosen yet.';
   }
+  function set(id,v){var o=store();if(o[id]===v){delete o[id];}else{o[id]=v;}save(o);}
+  // 1, 2 and 3 on a focused card: a vote without reaching for the mouse, and the same key clears it.
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    var k={'1':'keep','2':'unsure','3':'no'}[e.key]; if(!k) return;
+    var card=e.target.closest('[data-id]'); if(!card) return;
+    if(!card.querySelector('.pref')) return;
+    e.preventDefault(); set(card.dataset.id,k);
+  });
   document.addEventListener('click',function(e){
     var b=e.target.closest('.pref button');
-    if(b){var o=store(),id=b.dataset.pref,v=b.dataset.val;if(o[id]===v){delete o[id];}else{o[id]=v;}save(o);return;}
+    if(b){set(b.dataset.pref,b.dataset.val);return;}
     if(e.target.id==='prefExport'){
       var o=store(),msg={schema:'republic.owner.prefs/1',at:new Date().toISOString(),revision:(document.body.dataset.revision||null),choices:o};
       var blob=new Blob([JSON.stringify(msg,null,1)],{type:'application/json'});
@@ -1455,6 +1489,13 @@ function main() {
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  // A game script served as octet-stream is refused by the browser's strict MIME check, and the screen stays blank. The
+  // type is part of what makes the served page the shipped page.
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".ico": "image/x-icon",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
@@ -1466,64 +1507,70 @@ const MIME = {
 /**
  * Serve the gallery folder on the loopback interface only. One command, one page, no upload and no network exposure:
  * the owner reviews locally, and the images stay on this machine.
+ *
+ * Three routes, three ranges, and no other answer. The gallery folder is the only directory that may be browsed. The game
+ * is reachable only through `/game/`, and only for the files a page needs to draw: its page, its scripts and styles, and
+ * the portrait and scene manifests and pictures. Every other path in the repository has no route, so a request for a save,
+ * a screenshot, a tool or the git directory cannot become a file read. The checks live in `visual-studio.js` and are
+ * tested there; this function only turns their answer into a status code.
  */
 function serve(dir, port = 8017) {
   const root = path.resolve(dir);
   /** Send one file from an absolute path, with the same read-only contract as the gallery. */
-  const send = (res, file) => {
+  const send = (req, res, file, extra = {}) => {
     fs.readFile(file, (err, body) => {
       if (err) {
         res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("not found");
         return;
       }
-      res.writeHead(200, { "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
-      res.end(body);
+      res.writeHead(200, {
+        "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream",
+        "x-content-type-options": "nosniff",
+        ...extra,
+      });
+      res.end(req.method === "HEAD" ? undefined : body);
     });
   };
+  /** A refused or missing path, named, so the reason is visible and not a generic error page. */
+  const deny = (res, got) => {
+    res.writeHead(got.status, { "content-type": "text/plain; charset=utf-8" }).end(String(got.why) + "\n");
+  };
   const server = http.createServer((req, res) => {
-    const url = decodeURIComponent((req.url || "/").split("?")[0]);
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.writeHead(405, { allow: "GET, HEAD", "content-type": "text/plain; charset=utf-8" }).end("the studio is read-only\n");
+      return;
+    }
+    const url = (req.url || "/").split("?")[0];
     // The studio: the shipped page plus one scenario's boot script. The game is served, never modified on disk.
     if (url === "/scene" || url.startsWith("/scene/")) {
       const id = url.replace(/^\/scene\/?/, "").replace(/\/+$/, "");
       let page = null;
-      try {
-        page = id ? VS.scenePage(id, fs.readFileSync(path.join(ROOT, "index.html"), "utf8")) : null;
-      } catch (e) {
-        res.writeHead(500, { "content-type": "text/plain; charset=utf-8" }).end("the game page could not be read: " + e.message);
-        return;
+      if (/^[a-z0-9-]{1,32}$/.test(id)) {
+        try {
+          page = VS.scenePage(id, fs.readFileSync(path.join(ROOT, "index.html"), "utf8"));
+        } catch (e) {
+          res.writeHead(500, { "content-type": "text/plain; charset=utf-8" }).end("the game page could not be read: " + e.message);
+          return;
+        }
       }
       if (!page) {
         res.writeHead(404, { "content-type": "text/plain; charset=utf-8" })
           .end("unknown scenario: " + id + "\nknown: " + VS.SCENARIOS.map((s) => s.id).join(", "));
         return;
       }
-      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }).end(page);
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
+      res.end(req.method === "HEAD" ? undefined : page);
       return;
     }
     // The game's own files, under their own prefix, so they cannot shadow the gallery's copied images in `assets/`.
     if (url.startsWith("/game/")) {
-      const file = path.resolve(ROOT, url.slice("/game/".length));
-      if (!file.startsWith(ROOT + path.sep)) {
-        res.writeHead(403).end("forbidden");
-        return;
-      }
-      return send(res, file);
+      const got = VS.gameFile(ROOT, url.slice("/game/".length));
+      if (got.status !== 200) return deny(res, got);
+      return send(req, res, got.file, { "cache-control": "no-store" });
     }
-    const wanted = url === "/" ? "index.html" : url.replace(/^\/+/, "");
-    const file = path.resolve(root, wanted);
-    // A path that climbs out of the gallery folder is refused, not followed.
-    if (!file.startsWith(root + path.sep) && file !== root) {
-      res.writeHead(403).end("forbidden");
-      return;
-    }
-    fs.readFile(file, (err, body) => {
-      if (err) {
-        res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("not found");
-        return;
-      }
-      res.writeHead(200, { "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
-      res.end(body);
-    });
+    const got = VS.galleryFile(root, url);
+    if (got.status !== 200) return deny(res, got);
+    return send(req, res, got.file);
   });
   server.listen(port, "127.0.0.1", () => {
     console.log(`ART REVIEW: http://127.0.0.1:${port}/  (${root})`);
