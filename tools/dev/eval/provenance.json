@@ -1,0 +1,282 @@
+{
+ "note": "Recorded file lists for the independent task set, read from git show --name-only at the revision each case names. The test re-reads git when those objects exist and falls back to this record on a shallow checkout; tools/dev/eval/verify-tasks.js re-derives it from the GitHub commit API when a token is available.",
+ "head": "f26cc94675864a94b85f7cdcb094dc1c8be4aa82",
+ "recordedAt": "2026-12-14T19:11:15.836Z",
+ "command": "git show --name-only --format= <sha>",
+ "cases": [
+  {
+   "id": "h1",
+   "sha": "fcbb53a67446236fbb6638583306e3e9917aad8e",
+   "changed": [
+    "DEVELOPMENT.md",
+    "docs/COMPLETION.md",
+    "docs/research/constituency-response.md",
+    "src/help.js",
+    "src/office.js",
+    "tests/office-record-letters.test.js",
+    "tools/qa/lab/constituent-audit.js",
+    "tools/qa/qa-record-letter.js"
+   ]
+  },
+  {
+   "id": "h2",
+   "sha": "c4b821938427070c50e58be70b8ceb3e9ca4f9f9",
+   "changed": [
+    "docs/desktop-consolidation-234/README.md",
+    "src/screens.js",
+    "tests/experience.test.js"
+   ]
+  },
+  {
+   "id": "h3",
+   "sha": "1c311c5bb6ff95bd420b44bbcb99cb3dd1d24f37",
+   "changed": [
+    "Play Republic.cmd",
+    "src/almanac.js",
+    "src/energy.js",
+    "src/story.js",
+    "tests/experience.test.js"
+   ]
+  },
+  {
+   "id": "h4",
+   "sha": "79f09b53d5c683031853292b71932b9713394e15",
+   "changed": [
+    "docs/research/political-strategy-audit.md",
+    "src/contest.js",
+    "src/office.js",
+    "tests/election-consequence.test.js",
+    "tools/qa/gui/career-interface.js",
+    "tools/qa/political/races.js",
+    "tools/qa/political/strategies.js"
+   ]
+  },
+  {
+   "id": "h5",
+   "sha": "3dc4c667fe7a9a088ca3be48037af05e84e5bcd5",
+   "changed": [
+    "docs/research/political-strategy-audit.md",
+    "src/alliance.js",
+    "src/office.js",
+    "tests/credibility.test.js",
+    "tools/qa/political/strategies.js"
+   ]
+  },
+  {
+   "id": "h6",
+   "sha": "5b6de4d3323b40d79492595e76e19aecbae1e984",
+   "changed": [
+    "DEVELOPMENT.md",
+    "docs/COMPLETION.md",
+    "docs/desktop-gameplay-audit/README.md",
+    "src/candidacy.js",
+    "src/career.js",
+    "tests/career-holdout.test.js",
+    "tests/election-lost-primary.test.js",
+    "tools/career-bench.js",
+    "tools/qa/play/strategies.js"
+   ]
+  },
+  {
+   "id": "h7",
+   "sha": "ad4809af611b1f3d30e84171e1d29322c837b0f5",
+   "changed": [
+    "src/justice.js"
+   ]
+  },
+  {
+   "id": "h8",
+   "sha": "284ddfff2af35bb57d69c0b3e061187fc7664302",
+   "changed": [
+    "src/menu.js",
+    "src/sim.js",
+    "tests/release-import.test.js",
+    "tests/release-package.test.js",
+    "tools/package.js",
+    "tools/qa/package-acceptance.js"
+   ]
+  },
+  {
+   "id": "h9",
+   "sha": "df36477be0d03e956f6dda7a55325c5cbac37021",
+   "changed": [
+    "src/legview.js",
+    "src/lg-paper.css",
+    "tests/career-gate.test.js",
+    "tools/qa/gui/career-gate.js",
+    "tools/qa/gui/career-interface.js",
+    "tools/qa/gui/legislature-combined.js",
+    "tools/qa/gui/legislature-timing.js"
+   ]
+  },
+  {
+   "id": "h10",
+   "sha": "1c54322ac27be62b3261152ac5b01064e40fa86f",
+   "changed": [
+    "QA/screenshots/legislature-combined/report.json",
+    "src/legview.js",
+    "src/lg-paper.css",
+    "tools/qa/gui/legislature-combined.js"
+   ]
+  },
+  {
+   "id": "h11",
+   "sha": "f0e7f3d1a4a1173730ad00dc1485f6f39c5928ef",
+   "changed": [
+    "src/sim.js",
+    "tests/nominee-save.test.js"
+   ]
+  },
+  {
+   "id": "h12",
+   "sha": "9639505b04a826f23a2a6118e51a0273e86bef0b",
+   "changed": [
+    "DEVELOPMENT.md",
+    "QA/screenshots/save-integrity/gov.json",
+    "QA/screenshots/save-integrity/governor-office.png",
+    "docs/BACKLOG.md",
+    "src/campaign.js",
+    "src/congress.js",
+    "src/sim.js",
+    "tests/m12.test.js",
+    "tests/save-gov-integrity.test.js",
+    "tools/qa/diag/roots.js",
+    "tools/qa/save/gov-integrity.js",
+    "tools/qa/save/old-save.js"
+   ]
+  },
+  {
+   "id": "h13",
+   "sha": "7f9e9e066d33efccc05ee426657621cc2a57ddb1",
+   "changed": [
+    "DEVELOPMENT.md",
+    "QA/screenshots/art-executive-optin/evidence.json",
+    "src/exdesk.js",
+    "src/exview.js",
+    "tests/harness.js"
+   ]
+  },
+  {
+   "id": "h14",
+   "sha": "caacff49e6c3c1da8796933af6f04e7e28f9ca04",
+   "changed": [
+    "src/screens.js",
+    "tests/people-coalition.test.js"
+   ]
+  },
+  {
+   "id": "h15",
+   "sha": "26b00355e0554d3c9f0adb7af3dccfe536b86bc3",
+   "changed": [
+    "DEVELOPMENT.md",
+    "src/sim.js",
+    "tests/leadership-reload.test.js",
+    "tests/seat-alias.test.js"
+   ]
+  },
+  {
+   "id": "h16",
+   "sha": "8712d1dbfe7292c8e01d8366241d97a26a10303c",
+   "changed": [
+    "DEVELOPMENT.md",
+    "docs/VISUAL-CHANGELOG.md",
+    "docs/VISUAL-SPRINT.md",
+    "src/candidacy.js",
+    "src/menu.js",
+    "src/screens.js",
+    "src/ui3.css",
+    "src/ui4.css",
+    "tests/sprint-visual.test.js",
+    "tools/qa/probe-desktop-acceptance.js",
+    "tools/qa/probe-visual-sprint.js",
+    "tools/qa/visual-audit.js",
+    "tools/qa/visual/collect.js",
+    "tools/qa/visual/scenarios-career.js"
+   ]
+  },
+  {
+   "id": "h17",
+   "sha": "dba39ed2117e25489f271e0538acac900ff67b88",
+   "changed": [
+    "DEVELOPMENT.md",
+    "docs/research/career-progression.md",
+    "src/contest.js",
+    "tests/career-progression.test.js"
+   ]
+  },
+  {
+   "id": "h18",
+   "sha": "315721680fc9b38336278ebdf55ecab59a2616f4",
+   "changed": [
+    "src/candidacy.js",
+    "src/contest.js",
+    "src/help.js",
+    "tests/career-progression.test.js"
+   ]
+  },
+  {
+   "id": "h19",
+   "sha": "2e2658bfc2d530102d60e27b961f30ac161c041a",
+   "changed": [
+    "docs/research/career-progression.md",
+    "qa-review/patches/strategist-climb-guard.patch",
+    "src/career.js",
+    "src/contest.js",
+    "tests/career-dual-office.test.js",
+    "tests/career-progression.test.js",
+    "tools/career-bench.js"
+   ]
+  },
+  {
+   "id": "h20",
+   "sha": "966030850394ea6dd32ec29e780a7428c130b0c8",
+   "changed": [
+    "src/candidacy.js",
+    "tests/primary.test.js",
+    "tests/qa-advisor.test.js",
+    "tools/qa/lab/advisor.js",
+    "tools/qa/lab/funnel.js",
+    "tools/qa/play/strategies.js"
+   ]
+  },
+  {
+   "id": "h21",
+   "sha": "a811cbeb4507477eb4c117fc4fdde83275156b0e",
+   "changed": [
+    "src/ui.js",
+    "src/ui3.css",
+    "tests/visual-intelligence.test.js",
+    "tools/qa/probe-desktop-acceptance.js"
+   ]
+  },
+  {
+   "id": "h22",
+   "sha": "cb01a94f7102589b12b7bd6d3382aab74c894db4",
+   "changed": [
+    "DEVELOPMENT.md",
+    "src/style.css",
+    "src/ui.js",
+    "src/ui3.css",
+    "tests/visual-intelligence.test.js"
+   ]
+  },
+  {
+   "id": "h23",
+   "sha": "8514a14d3ef293c82f7a242d908e7d8522f80c3e",
+   "changed": [
+    "src/screens.js",
+    "src/ui4.css",
+    "tests/people-coalition.test.js"
+   ]
+  },
+  {
+   "id": "h24",
+   "sha": "38d308ee875a408dbda12e014ca11d75dc41f9d4",
+   "changed": [
+    "src/screens.js",
+    "src/ui3.css"
+   ]
+  }
+ ],
+ "digest": "1c567c109d3e185292efd355886627bb5b8ea111d66c57176e9f8ca4a7b878df"
+}

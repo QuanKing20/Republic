@@ -1,3 +1,187 @@
+## Dec 14 ELECTION BALANCE REVIEW: THE 99% SAFE-SEAT WIN RATE (`claude/election-balance-review-1214`, from #253 `18b70015`)
+
+Findings and proposals only; no `src/`, weight, save, package, spending or mobile change; ELX and REPX stay off. Note: `docs/research/election-balance-review.md`.
+- The Safe-seat general election is realistic (incumbents 204 of 204, mean share 70%, SD 6.5; real state legislative incumbents lose 3.9% of generals). The missing challenge is the **primary**: 0 of 77 incumbent contests had a primary challenger (real: 21-27%). Cause: the player's challenge chance is `hn(0, yr+9) < .1 + ...` and the player's id is always 0, so every game gets the same years (2044, 2048, 2054, ...) and the record never matters. Proposals 1-6 in the note; none implemented.
+- Integration risk found in #253 + #250: the full-simulation plan is `Object.keys(STRATEGIES)`, so the four new ladder bots make 133 cases against the 109 in `tools/ci/simulation-times-1214.json`; the calibrated profile would be ignored. No test catches it.
+- New: `tools/qa/career/primary-probe.js` (bounded, about 45 s), data in `qa/election-balance-1214/`.
+
+## Dec 14 CAREER COVERAGE AND WIN-RATE AUDIT (`claude/career-coverage-audit-1214`, from #250 `10baa5e5`)
+
+One `src/` line (post-defeat campaign fix from #251, with a regression test that fails without it); no weight, save, package, spending or mobile change. Full note and numbers: `docs/research/career-coverage-audit.md`.
+- State Senate gap is a bot limit: no climbing code, `strategist` returns while the automatic re-election campaign runs, `climber` never collects petition signatures, `statesman` needs viability 0.65. New natural strategies `ascender`, `ascender-house`, `ascender-gov` and the no-campaign control `coaster` reach every office.
+- 264 balanced careers (state crossed with party) and 380 legacy-design careers: incumbents win 82%, higher offices 44-57%, doing nothing 56%, a defeat costs 27 points in the next seat race. The legacy seed rule ties party to state; use `tools/qa/career/coverage.js` (balanced by default).
+- Known open: a Safe-seat State House career is 99% won (design choice); time out of office after a defeat is not measured.
+
+## Dec 14 TOOLKIT INTEGRATION AND CI ACCELERATION (`freebuff/desktop-toolkit-integration-1214`, from #246 `137ccd6c`)
+
+Development-only; no `src/` change, save shape, package, dependency or merge. Details: `docs/dev-toolkit/phase3.md`;
+research: `docs/research/ci-shallow-checkout.md`.
+
+**Integration.** The phase-2 work commit was cherry-picked onto the #246 head, not merged: a whole-tree merge would have
+deleted #246's law-review work and its measured simulation schedule. 33 files, one conflict in the section that commit
+adds to this file.
+
+**The hosted failure is fixed without weakening it.** Run 49362840230 failed shard 1 because `actions/checkout` uses
+`fetch-depth: 1` there, so `git show fcbb53a67` had no object. The 24 historical file lists are now committed in
+`tools/dev/eval/provenance.json` with a digest. A full clone re-reads git and requires an exact match; a shallow
+checkout verifies the record and reports that it did; a strict git request names the missing commits. A CI step
+re-derives the record from 24 commit-metadata requests (no clone, no fetch). A negative control builds a two-commit
+repository, clones it with `--depth 1` and proves both paths.
+
+**CI measured from existing evidence.** On #246 the pull-request critical path was the full-simulation gate: shard jobs
+12:29 / 14:14 / 14:16 / 17:25 plus 2:36 assembly. The case artifacts of that run give the real per-case durations
+(109 cases, 11,524 s) and show the old profile was 27% imbalanced. A refreshed profile plus `tools/ci/plan-simulation.js`
+predict 987 s for four shards (measured 1,025 s, 3.8% off) and 670 s for six; the workflow now runs six shards and gives
+the calibrated profile to every branch instead of only one. Predicted critical path 20 min -> about 13 min, not yet
+observed on a hosted runner.
+
+**Contention, measured.** 24 jobs of 300 MB: fixed width 8 held about 2,726 MB at peak (2,236 ms); the scheduler at
+budget 4 held 1,363 MB (3,299 ms). The cap halves memory and costs 1.48x wall time.
+
+**Mutation and memory.** The first mutation run killed 3 of 6 mutants in the evidence module: an unguarded commit
+reference, record coverage and path shape. Three tests were added; the rerun kills 6 of 6. Memory profile (forced GC):
+depmap +5.2 MB / 214 ms, scope-aware +4.8 MB / 392 ms, repository index +3.8 MB / 262 ms, 500-job queue +0.6 MB, peak
+RSS 125 MB. Development tools stay out of the playable archive, now asserted for the new paths and for `tools/`,
+`tests/`, `docs/` and `qa-report/` entry prefixes.
+
+## Dec 14 DEVELOPMENT TOOLKIT PHASE 2: INDEPENDENT ACCURACY, SCOPE-AWARE CALLERS, A REAL CORPUS AND ONE WORK QUEUE (`freebuff/toolkit-resource-replay-1214`, from `f26cc9467`)
+
+Development-only; no `src/` change, save shape, package, dependency or CI policy. Details and limits:
+`docs/dev-toolkit/phase2.md`; research: `docs/research/dev-toolkit-phase2.md`; raw evidence: `docs/dev-toolkit/bench-*`,
+`corpus.*`.
+
+**Briefing accuracy, measured on other authors' tasks.** The phase-1 task set was written by the author of the tool, so
+it could not show a gain. The new set has 24 tasks whose text is another author's commit subject and whose expected
+files are the `src/` files that commit changed; the test re-verifies every SHA. Paired result: depmap recall@4 37.5%
+(before this phase 32.6%), text search 29.9%, `intel.js` 26.4%; top-1 12.5% against 16.7%, the difference being one
+bookkeeping commit whose subject names no module. Query clean-up drops English process words and stems plurals/past
+tense only; a symbol query keeps every term. Caller expansion now fills the lower briefing slots with the files that
+call the best match, marked `— calls <file>`.
+
+**Scope-aware callers.** `tools/dev/scope.js` builds block and function scopes, parameters (including destructuring),
+`const`/`let`, hoisted `var` and `catch` bindings, and `build(root, {scoped:true})` drops a call site shadowed by a local
+binding. On 12 sampled symbols the lexical map counted 1,223 call sites; 159 (13%) were local. `add` kept 25 of its 178
+callers, because `beliefs.js` declares `add` locally and called it 153 times. Tree-wide cross-file references fall from
+49,023 to 38,936; symbol ranking is identical; index 597 → 889 ms, +41 MB heap on a shared machine. The default map is
+unchanged.
+
+**A corpus of real gameplay failures.** Five defects that happened in this repository, each on the revision that had it,
+with the revision that fixed it, a committed sequence, a stable signature and a negative control: federal statute counted
+as state law (`e496023aa`, 4 → 2 steps), capped evidence weight (`e496023aa`, 4 → 2), twelve-quarter check missing
+(`cf181b79b`, 1 → 0, control at another lane's fix), governor approval against a fixed anchor (`f96da5f1f^`, 3 → 3) and a
+save load re-deriving the district (`9639505b0^`, 4 → 4). 5 of 5 reproduce and are clean on the control; 3 reduce. The
+synthetic injection is excluded from the rate.
+
+**One bounded queue.** `tools/qa/lab/scheduler.js` and `queue-cli.js` extend the existing resource governor for tests,
+browser automation, Ollama and ComfyUI: an image job runs alone, one browser job, local model work never beside image
+work, a worker budget from measured CPU/RAM/GPU state (the owner's portrait job still wins), an atomic journal after
+each job, duplicate suppression by key and input hash, one recovery after an interruption and no retry after a second,
+priority with queue order, deferred work when the budget stays paused, and a class cap that falls on failure and rises
+on success. Measured with 24 jobs: 24 duplicate submissions executed 8, a repeated plan executed 0, a 24-job plan at
+budget 4 never exceeded 4 concurrent jobs (fixed width 8 reached 8, in less wall time — this is a safety trade, not a
+speed-up). No resident process, no service start, no dependency.
+
+**Toolkit defects corrected while measuring** (each with a regression test): caller expansion that never added a file;
+Windows shell argument splitting on `C:\Program Files\...`; `record` wrongly listed as a process word; paused work
+dropped instead of deferred; a second interruption retried forever; priority tie-breaking overtaking an earlier job.
+
+## Dec 14 DEVELOPMENT TOOLKIT: A REAL DEPENDENCY MAP AND A WORKING REPLAY (`freebuff/toolkit-intelligence-replay-1214`, from #243 `8172feb76`)
+
+Development-only tools; no player-facing code, save shape, package, dependency or CI policy changed. Details and limits:
+`docs/dev-toolkit/second-tranche.md`, `docs/research/dev-toolkit.md`.
+
+**Repository intelligence.** `tools/dev/depmap.js` maps 61 source files: load order from `index.html`, definitions with
+lines, call sites (a declaration is not a call), callers, cross-file references in load order, reverse-dependency
+impact, duplicate names across files (27) and possible tests per symbol. `tools/dev/brief.js` turns a task into a bounded
+briefing with the files to read, their callers, dependencies, tests, flags and the project rule that binds them.
+Measured on the same tree (`docs/dev-toolkit/bench-intel.md`): 15 sampled symbols resolve to their declaring file at
+rank 1 (100%, same as #243's locator; text search 46.7%); 8 author-written task briefs 37.5% top-1 and 56% expected-file
+coverage against 37.5% / 38% for the locator. Index 412 ms, 0.14 ms per query, ~6 MB retained heap. Two ranking defects
+found while measuring: locals counted as global definitions (symbol top-1 93.3% -> 100%) and single-term matches beating
+files that answer more of the request (task top-1 25% -> 37.5%).
+
+**Automatic debugging.** `tools/dev/replay.js` boots the game's own scripts from its own `index.html` in an isolated
+context, one fresh context per run, and reduces a failure to a stable signature; `replay-capture.js` records revision,
+Node version, source hash, boot time and stability; `materialize()` replays an older revision's sources; the minimiser
+from #243 is wired to real gameplay steps. Three historical defects reproduced on the sources that had them and pass on
+the control: the federal statute counted as a competing state law (`e496023aa`, 4 -> 2 steps), the evidence weight capped
+at four competitors (`e496023aa`, 4 -> 2), and the twelve-quarter check promised but never made (`cf181b79b`, 1 -> 0,
+control at the fix commit on another lane). A synthetic fault injection proves the crash path (`ERR:Error:...`, 4 -> 3
+steps). `tests/dev-toolkit-intel.test.js` (7) and `tests/dev-toolkit-replay.test.js` (8) cover the scanner traps, the
+map, deterministic replay, defect and negative control, capture stability and minimisation; all 15 fail on `8172feb76`
+because the modules do not exist there.
+
+**Not claimed.** No independent benchmark, no measurement of developer time saved, no corpus of captured failures, so
+the registry's "90% replay success" and "30% less discovery time" exit criteria are not met. Minimisation is
+single-deletion under the observed oracle, not globally minimal. Tree-sitter was researched, not installed: adding a
+parser would be a dependency change, which the lane forbids.
+
+## Dec 14 WHAT A LAW CAN BE CREDITED WITH, AND WHAT THE RECORD SAYS WHEN IT CANNOT (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** The previous cycle gave every state law the player did not carry a measured six-quarter record. In
+nine natural careers 76 of 99 reviewed laws then said nothing at all: no verdict, no consequence, no press, no line
+in the sponsor's dossier. The player could read "Inconclusive" and learn nothing about why, and the member who
+carried the law answered for nothing.
+
+**The investigation.** `tools/qa/lab/npc-law-why.js` replays nine careers and records, for each reviewed law, the
+verdict, the evidence score and every reason the ledger gave. In 96 of 99 windows **four to nine other state laws
+took effect in the same period**, and the evidence grade loses two of its three points at three or more
+("4 other laws took effect in the same period"). A legislature that enacts about one law a quarter therefore made the
+deduction a constant: it distinguished nothing, and the review returned before it could say anything. A second
+error counted **federal** statutes as competing state laws, though a federal statute binds the comparison states too
+and cancels in the comparison. `tools/qa/lab/npc-law-score.js` measured that error: it accounted for 22 laws graded
+thin that were not crowded by their own state's laws.
+
+**The change** (`src/office.js` `lgContext`/`lawLedger`/`lgConf`/`npcLawReview`, `src/help.js`; no save change, no
+new randomness):
+
+- **Federal statutes are not competing state laws.** They move both sides of the difference-in-differences, so they
+  cannot explain this state's difference from the others; counting them charged every state law for a national
+  policy. Only state laws enacted in the window are counted.
+- **The whole window is counted.** `cx.ovn` is the full count (the record names four); `lgConf` shares credit over
+  the whole window rather than the four it can name. The ledger also reports the law's share of the window's
+  provisions ("this law is about 11% of the measures that took effect in that period"), because that share, not the
+  count alone, is what makes one law unattributable.
+- **The evidence grade is not relaxed.** Three or more competing state laws still mean thin evidence: the measured
+  change belongs to the bundle and the model cannot split it. Nothing here turns a crowded window into proof.
+- **A review that cannot support a consequence is written down.** `npcLawReview` now records it instead of
+  returning, whether the verdict is thin (64), one unsettled signal (12), flat (9) or mixed (1): the world history
+  names the law, its sponsor and the measures it cannot be separated from; the press carries one line that says
+  plainly that nothing shows the law failed; the sponsor's dossier keeps a note; the diary records it. No standing
+  change, no blame on the issue, and **no judgement of the player's recorded vote**: "no verdict" is a fact about
+  the record, not a claim about the law.
+- **The note is information, not a favour:** it carries weight 0, so it cannot move a relationship.
+
+**Measured** (nine natural careers: legislator, cautious, statesman x seeds 3, 8, 12 x 40 quarters; identical
+seeds, base `e496023aa` against the candidate; `qa-report/npc-6q-base.txt`, `npc-6q-candidate.txt`). The verdict is
+read from the **six-quarter** entry the review actually read; the older audit read the twelve-quarter entry, which
+is a different reading, and that is corrected here.
+
+| | base `e496023aa` | candidate |
+|---|---|---|
+| reviewed laws | 99 | 99 |
+| working / backfiring / mixed | 1 / 1 / 0 | 6 / 7 / 1 |
+| one signal / no visible effect / inconclusive | 12 / 9 / 76 | 12 / 9 / 64 |
+| reviews without a consequence that leave a durable record | 0 | 86 (84 history entries, 82 sponsor notes) |
+| sponsors moved / judgements of the player's vote | 2 / 0 | 15 / 6 |
+| follow-up stories / history entries | 1 / 66 | 6 / 82 |
+| letters naming a law | 21 of 31 | 25 of 33 |
+
+The two runs diverge after the first inconclusive record (104 against 105 laws, 31 against 33 letters) because a
+record changes what colleagues and voters do; every figure above is counted inside its own run.
+
+**Tests.** `tests/office-law-evidence.test.js` (6): a federal law is not counted as a competing state law; the
+whole window is counted and named; an inconclusive review writes the record with no standing change, no blame and no
+judgement of the vote; a flat review says "no measure moved" without blame; a first signal with no usable evidence is
+named as a first signal and moves nothing; the path draws no random numbers. Five of the six fail on `e496023aa` (the
+sixth is the seed guard, which must pass everywhere). `tests/lawreact.test.js`
+still passes its placebo: an inert law is rarely decisive.
+
+**What is still not possible.** A measured bundle cannot be split between the laws that made it up, and the audit
+shows why the honest answer is often "no verdict": the median reviewed law holds 11% of its window's provisions. The
+next improvement is a design change, not a threshold: a comparison that varies one law against the others across
+quarters, or a per-provision measure where the model can identify it.
+
 ## Dec 14 LAWS THE PLAYER DID NOT CARRY (`freebuff/desktop-experience-233`, PR #237)
 
 **The defect.** The game measured the player's own laws at 2, 6 and 12 quarters, and made interest groups, voters,

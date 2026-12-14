@@ -1,0 +1,2151 @@
+{
+ "generatedAt": "2026-12-14T18:14:14.841Z",
+ "node": "v26.14.0",
+ "platform": "win32",
+ "revision": "f26cc94675864a94b85f7cdcb094dc1c8be4aa82",
+ "corpus": 24,
+ "source": "commit subjects + files changed by the same commit (not authored by the toolkit author)",
+ "systems": [
+  {
+   "label": "text search",
+   "n": 24,
+   "top1": 0.083,
+   "recallAt4": 0.299,
+   "complete": 0.299,
+   "rows": [
+    {
+     "id": "h1",
+     "subject": "Constituents answer the record: letters name the player's law and offer a real amendment",
+     "expected": [
+      "src/help.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/office.js",
+      "src/stories.js",
+      "src/exdesk.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h2",
+     "subject": "Show closed decisions on the Office desk and record the visible-evidence finding",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/help.js",
+      "src/screens.js",
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h3",
+     "subject": "Name the outcome when a story expires and vary repeated law headlines",
+     "expected": [
+      "src/almanac.js",
+      "src/energy.js",
+      "src/story.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/office.js",
+      "src/stories.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h4",
+     "subject": "Election-consequence experiment switch (ELX) with holdout evidence",
+     "expected": [
+      "src/contest.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/stories.js",
+      "src/office.js",
+      "src/encyc.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h5",
+     "subject": "Political strategy audit tool and credibility guard rail (promise record weighs on commitments and co-sponsor asks)",
+     "expected": [
+      "src/alliance.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/screens.js",
+      "src/stories.js",
+      "src/help.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h6",
+     "subject": "Make the campaign screens tell the truth after a lost primary",
+     "expected": [
+      "src/candidacy.js",
+      "src/career.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/office.js",
+      "src/stories.js",
+      "src/exdesk.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h7",
+     "subject": "Diagnostic: #201 plus justice baselines only",
+     "expected": [
+      "src/justice.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/stories.js",
+      "src/mapdata.js",
+      "src/justui.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h8",
+     "subject": "Guard both career imports, preserve drafts and narrow offline build outputs",
+     "expected": [
+      "src/menu.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/stories.js",
+      "src/office.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h9",
+     "subject": "Close G1–3 and L1–4 with six citizen careers, deal and law gates, and recoverable layouts",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/office.js",
+      "src/stories.js",
+      "src/mapdata.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h10",
+     "subject": "Respect explicit seat votes, improve signature contrast and desktop reflow, exercise meetings",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/screens.js",
+      "src/stories.js",
+      "src/candidacy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h11",
+     "subject": "Give a confirmed nominee one record again after a load",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/exec.js",
+      "src/stories.js",
+      "src/help.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h12",
+     "subject": "Keep a saved game's district exactly as it was stored",
+     "expected": [
+      "src/campaign.js",
+      "src/congress.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/exdesk.js",
+      "src/office.js",
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h13",
+     "subject": "Register the preview modules with the test harness",
+     "expected": [
+      "src/exdesk.js",
+      "src/exview.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/office.js",
+      "src/stories.js",
+      "src/exdesk.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h14",
+     "subject": "Keep People trust information on the dossier button",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/screens.js",
+      "src/exdesk.js",
+      "src/help.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h15",
+     "subject": "Saves: keep the player and the higher-office seat sharing every career object after loading",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/office.js",
+      "src/stories.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h16",
+     "subject": "Combine securely reconciled visual sprint with career progression; omit tracked node_modules",
+     "expected": [
+      "src/candidacy.js",
+      "src/menu.js",
+      "src/screens.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/office.js",
+      "src/stories.js",
+      "src/menu.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.3333333333333333,
+     "complete": false
+    },
+    {
+     "id": "h17",
+     "subject": "Apply career progression patches 5–7/7; staged patch import",
+     "expected": [
+      "src/contest.js"
+     ],
+     "got": [
+      "src/menu.js",
+      "src/save-browser.js",
+      "src/sim.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h18",
+     "subject": "Apply career progression patches 2–4/7 (intermediate, not release)",
+     "expected": [
+      "src/candidacy.js",
+      "src/contest.js",
+      "src/help.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/help.js",
+      "src/screens.js",
+      "src/exdesk.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.3333333333333333,
+     "complete": false
+    },
+    {
+     "id": "h19",
+     "subject": "Apply career progression patch 1/7 to accepted staging (intermediate, not release)",
+     "expected": [
+      "src/career.js",
+      "src/contest.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/office.js",
+      "src/help.js",
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h20",
+     "subject": "Fix missed filing opportunities in career QA and clarify ballot access",
+     "expected": [
+      "src/candidacy.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/stories.js",
+      "src/office.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h21",
+     "subject": "Give the bar's shortened event line an accessible label and the tabs a non-colour cue",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/office.js",
+      "src/stories.js",
+      "src/exdesk.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h22",
+     "subject": "Fix the visual defects the objective audit measured on a3e304c",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/help.js",
+      "src/stories.js",
+      "src/exdesk.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h23",
+     "subject": "Keep People portraits visible alongside coalition details",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/help.js",
+      "src/encyc.js",
+      "src/screens.js",
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h24",
+     "subject": "Limit compact Office header to returning officials",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/help.js",
+      "src/office.js",
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    }
+   ]
+  },
+  {
+   "label": "intel.js",
+   "n": 24,
+   "top1": 0.125,
+   "recallAt4": 0.264,
+   "complete": 0.264,
+   "rows": [
+    {
+     "id": "h1",
+     "subject": "Constituents answer the record: letters name the player's law and offer a real amendment",
+     "expected": [
+      "src/help.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/congress.js",
+      "src/almanac.js",
+      "src/almanac.js",
+      "src/policy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h2",
+     "subject": "Show closed decisions on the Office desk and record the visible-evidence finding",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/exdesk.js",
+      "src/exdesk.js",
+      "src/exdesk.js",
+      "src/exdesk.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h3",
+     "subject": "Name the outcome when a story expires and vary repeated law headlines",
+     "expected": [
+      "src/almanac.js",
+      "src/energy.js",
+      "src/story.js"
+     ],
+     "got": [
+      "src/almanac.js",
+      "src/almanac.js",
+      "src/congress.js",
+      "src/policy.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 0.3333333333333333,
+     "complete": false
+    },
+    {
+     "id": "h4",
+     "subject": "Election-consequence experiment switch (ELX) with holdout evidence",
+     "expected": [
+      "src/contest.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/candidacy.js",
+      "src/career.js",
+      "src/career.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h5",
+     "subject": "Political strategy audit tool and credibility guard rail (promise record weighs on commitments and co-sponsor asks)",
+     "expected": [
+      "src/alliance.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/exdesk.js",
+      "src/exdesk.js",
+      "src/exdesk.js",
+      "src/legview.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h6",
+     "subject": "Make the campaign screens tell the truth after a lost primary",
+     "expected": [
+      "src/candidacy.js",
+      "src/career.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/campaign.js",
+      "src/screens.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h7",
+     "subject": "Diagnostic: #201 plus justice baselines only",
+     "expected": [
+      "src/justice.js"
+     ],
+     "got": [
+      "src/justice.js",
+      "src/justice.js",
+      "src/justice.js",
+      "src/justice.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h8",
+     "subject": "Guard both career imports, preserve drafts and narrow offline build outputs",
+     "expected": [
+      "src/menu.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/save-browser.js",
+      "src/career.js",
+      "src/alliance.js",
+      "src/alliance.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h9",
+     "subject": "Close G1–3 and L1–4 with six citizen careers, deal and law gates, and recoverable layouts",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/almanac.js",
+      "src/almanac.js",
+      "src/justice.js",
+      "src/office.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h10",
+     "subject": "Respect explicit seat votes, improve signature contrast and desktop reflow, exercise meetings",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/beliefs.js",
+      "src/exec.js",
+      "src/hq.js",
+      "src/sim.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h11",
+     "subject": "Give a confirmed nominee one record again after a load",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/exview.js",
+      "src/stories.js",
+      "src/campaign.js",
+      "src/save-browser.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h12",
+     "subject": "Keep a saved game's district exactly as it was stored",
+     "expected": [
+      "src/campaign.js",
+      "src/congress.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/crew.js",
+      "src/menu.js",
+      "src/pface.js",
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h13",
+     "subject": "Register the preview modules with the test harness",
+     "expected": [
+      "src/exdesk.js",
+      "src/exview.js"
+     ],
+     "got": [
+      "src/campaign.js",
+      "src/career.js",
+      "src/career.js",
+      "src/career.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h14",
+     "subject": "Keep People trust information on the dossier button",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/congress.js",
+      "src/congress.js",
+      "src/justice.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h15",
+     "subject": "Saves: keep the player and the higher-office seat sharing every career object after loading",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/congress.js",
+      "src/congress.js",
+      "src/congress.js",
+      "src/exec.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h16",
+     "subject": "Combine securely reconciled visual sprint with career progression; omit tracked node_modules",
+     "expected": [
+      "src/candidacy.js",
+      "src/menu.js",
+      "src/screens.js"
+     ],
+     "got": [
+      "src/save-browser.js",
+      "src/office.js",
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h17",
+     "subject": "Apply career progression patches 5–7/7; staged patch import",
+     "expected": [
+      "src/contest.js"
+     ],
+     "got": [
+      "src/save-browser.js",
+      "src/career.js",
+      "src/menu.js",
+      "src/pack.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h18",
+     "subject": "Apply career progression patches 2–4/7 (intermediate, not release)",
+     "expected": [
+      "src/candidacy.js",
+      "src/contest.js",
+      "src/help.js"
+     ],
+     "got": [
+      "src/exdesk.js",
+      "src/save-browser.js",
+      "src/career.js",
+      "src/career.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h19",
+     "subject": "Apply career progression patch 1/7 to accepted staging (intermediate, not release)",
+     "expected": [
+      "src/career.js",
+      "src/contest.js"
+     ],
+     "got": [
+      "src/save-browser.js",
+      "src/career.js",
+      "src/career.js",
+      "src/career.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h20",
+     "subject": "Fix missed filing opportunities in career QA and clarify ballot access",
+     "expected": [
+      "src/candidacy.js"
+     ],
+     "got": [
+      "src/candidacy.js",
+      "src/career.js",
+      "src/grassroots.js",
+      "src/grassroots.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h21",
+     "subject": "Give the bar's shortened event line an accessible label and the tabs a non-colour cue",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/alliance.js",
+      "src/alliance.js",
+      "src/career.js",
+      "src/congress.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h22",
+     "subject": "Fix the visual defects the objective audit measured on a3e304c",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/congress.js",
+      "src/justice.js",
+      "src/congress.js",
+      "src/alliance.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h23",
+     "subject": "Keep People portraits visible alongside coalition details",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/congress.js",
+      "src/congress.js",
+      "src/screens.js",
+      "src/energy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h24",
+     "subject": "Limit compact Office header to returning officials",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/exview.js",
+      "src/menu.js",
+      "src/office.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    }
+   ]
+  },
+  {
+   "label": "depmap before phase 2",
+   "n": 24,
+   "top1": 0.167,
+   "recallAt4": 0.326,
+   "complete": 0.326,
+   "rows": [
+    {
+     "id": "h1",
+     "subject": "Constituents answer the record: letters name the player's law and offer a real amendment",
+     "expected": [
+      "src/help.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/congress.js",
+      "src/exdesk.js",
+      "src/legview.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h2",
+     "subject": "Show closed decisions on the Office desk and record the visible-evidence finding",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/screens.js",
+      "src/exdesk.js",
+      "src/congress.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h3",
+     "subject": "Name the outcome when a story expires and vary repeated law headlines",
+     "expected": [
+      "src/almanac.js",
+      "src/energy.js",
+      "src/story.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/story.js",
+      "src/screens.js",
+      "src/congress.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.3333333333333333,
+     "complete": false
+    },
+    {
+     "id": "h4",
+     "subject": "Election-consequence experiment switch (ELX) with holdout evidence",
+     "expected": [
+      "src/contest.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/career.js",
+      "src/candidacy.js",
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h5",
+     "subject": "Political strategy audit tool and credibility guard rail (promise record weighs on commitments and co-sponsor asks)",
+     "expected": [
+      "src/alliance.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/legview.js",
+      "src/office.js",
+      "src/exdesk.js",
+      "src/career.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h6",
+     "subject": "Make the campaign screens tell the truth after a lost primary",
+     "expected": [
+      "src/candidacy.js",
+      "src/career.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/congress.js",
+      "src/story.js",
+      "src/contest.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h7",
+     "subject": "Diagnostic: #201 plus justice baselines only",
+     "expected": [
+      "src/justice.js"
+     ],
+     "got": [],
+     "empty": true,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h8",
+     "subject": "Guard both career imports, preserve drafts and narrow offline build outputs",
+     "expected": [
+      "src/menu.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/sim.js",
+      "src/congress.js",
+      "src/contest.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h9",
+     "subject": "Close G1–3 and L1–4 with six citizen careers, deal and law gates, and recoverable layouts",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/policy.js",
+      "src/courts.js",
+      "src/menu.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h10",
+     "subject": "Respect explicit seat votes, improve signature contrast and desktop reflow, exercise meetings",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/beliefs.js",
+      "src/exec.js",
+      "src/congress.js",
+      "src/candidacy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h11",
+     "subject": "Give a confirmed nominee one record again after a load",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/exdesk.js",
+      "src/campaign.js",
+      "src/legview.js",
+      "src/office.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h12",
+     "subject": "Keep a saved game's district exactly as it was stored",
+     "expected": [
+      "src/campaign.js",
+      "src/congress.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/menu.js",
+      "src/screens.js",
+      "src/crew.js",
+      "src/exec.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h13",
+     "subject": "Register the preview modules with the test harness",
+     "expected": [
+      "src/exdesk.js",
+      "src/exview.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/office.js",
+      "src/contest.js",
+      "src/campaign.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h14",
+     "subject": "Keep People trust information on the dossier button",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/office.js",
+      "src/career.js",
+      "src/ui.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h15",
+     "subject": "Saves: keep the player and the higher-office seat sharing every career object after loading",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/congress.js",
+      "src/office.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h16",
+     "subject": "Combine securely reconciled visual sprint with career progression; omit tracked node_modules",
+     "expected": [
+      "src/candidacy.js",
+      "src/menu.js",
+      "src/screens.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h17",
+     "subject": "Apply career progression patches 5–7/7; staged patch import",
+     "expected": [
+      "src/contest.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/sim.js",
+      "src/menu.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h18",
+     "subject": "Apply career progression patches 2–4/7 (intermediate, not release)",
+     "expected": [
+      "src/candidacy.js",
+      "src/contest.js",
+      "src/help.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/menu.js",
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h19",
+     "subject": "Apply career progression patch 1/7 to accepted staging (intermediate, not release)",
+     "expected": [
+      "src/career.js",
+      "src/contest.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/menu.js",
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h20",
+     "subject": "Fix missed filing opportunities in career QA and clarify ballot access",
+     "expected": [
+      "src/candidacy.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/office.js",
+      "src/congress.js",
+      "src/candidacy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h21",
+     "subject": "Give the bar's shortened event line an accessible label and the tabs a non-colour cue",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/screens.js",
+      "src/office.js",
+      "src/candidacy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h22",
+     "subject": "Fix the visual defects the objective audit measured on a3e304c",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/career.js",
+      "src/congress.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h23",
+     "subject": "Keep People portraits visible alongside coalition details",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/look.js",
+      "src/menu.js",
+      "src/energy.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h24",
+     "subject": "Limit compact Office header to returning officials",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/office.js",
+      "src/exview.js",
+      "src/storyui.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    }
+   ]
+  },
+  {
+   "label": "depmap",
+   "n": 24,
+   "top1": 0.125,
+   "recallAt4": 0.375,
+   "complete": 0.375,
+   "rows": [
+    {
+     "id": "h1",
+     "subject": "Constituents answer the record: letters name the player's law and offer a real amendment",
+     "expected": [
+      "src/help.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/exdesk.js",
+      "src/legview.js",
+      "src/policy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h2",
+     "subject": "Show closed decisions on the Office desk and record the visible-evidence finding",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/exdesk.js",
+      "src/screens.js",
+      "src/main.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h3",
+     "subject": "Name the outcome when a story expires and vary repeated law headlines",
+     "expected": [
+      "src/almanac.js",
+      "src/energy.js",
+      "src/story.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/story.js",
+      "src/almanac.js",
+      "src/policy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.6666666666666666,
+     "complete": false
+    },
+    {
+     "id": "h4",
+     "subject": "Election-consequence experiment switch (ELX) with holdout evidence",
+     "expected": [
+      "src/contest.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/career.js",
+      "src/candidacy.js",
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h5",
+     "subject": "Political strategy audit tool and credibility guard rail (promise record weighs on commitments and co-sponsor asks)",
+     "expected": [
+      "src/alliance.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/legview.js",
+      "src/exdesk.js",
+      "src/office.js",
+      "src/career.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h6",
+     "subject": "Make the campaign screens tell the truth after a lost primary",
+     "expected": [
+      "src/candidacy.js",
+      "src/career.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/congress.js",
+      "src/contest.js",
+      "src/menu.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h7",
+     "subject": "Diagnostic: #201 plus justice baselines only",
+     "expected": [
+      "src/justice.js"
+     ],
+     "got": [],
+     "empty": true,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h8",
+     "subject": "Guard both career imports, preserve drafts and narrow offline build outputs",
+     "expected": [
+      "src/menu.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/drafting.js",
+      "src/congress.js",
+      "src/politics.js",
+      "src/contest.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h9",
+     "subject": "Close G1–3 and L1–4 with six citizen careers, deal and law gates, and recoverable layouts",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/policy.js",
+      "src/drafting.js",
+      "src/almanac.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h10",
+     "subject": "Respect explicit seat votes, improve signature contrast and desktop reflow, exercise meetings",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/beliefs.js",
+      "src/exec.js",
+      "src/office.js",
+      "src/congress.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h11",
+     "subject": "Give a confirmed nominee one record again after a load",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/exdesk.js",
+      "src/campaign.js",
+      "src/legview.js",
+      "src/office.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h12",
+     "subject": "Keep a saved game's district exactly as it was stored",
+     "expected": [
+      "src/campaign.js",
+      "src/congress.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/save-browser.js",
+      "src/office.js",
+      "src/menu.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.3333333333333333,
+     "complete": false
+    },
+    {
+     "id": "h13",
+     "subject": "Register the preview modules with the test harness",
+     "expected": [
+      "src/exdesk.js",
+      "src/exview.js"
+     ],
+     "got": [
+      "src/contest.js",
+      "src/career.js",
+      "src/campaign.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h14",
+     "subject": "Keep People trust information on the dossier button",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/ui.js",
+      "src/energy.js",
+      "src/energyui.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h15",
+     "subject": "Saves: keep the player and the higher-office seat sharing every career object after loading",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/sim.js",
+      "src/save-browser.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h16",
+     "subject": "Combine securely reconciled visual sprint with career progression; omit tracked node_modules",
+     "expected": [
+      "src/candidacy.js",
+      "src/menu.js",
+      "src/screens.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h17",
+     "subject": "Apply career progression patches 5–7/7; staged patch import",
+     "expected": [
+      "src/contest.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h18",
+     "subject": "Apply career progression patches 2–4/7 (intermediate, not release)",
+     "expected": [
+      "src/candidacy.js",
+      "src/contest.js",
+      "src/help.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h19",
+     "subject": "Apply career progression patch 1/7 to accepted staging (intermediate, not release)",
+     "expected": [
+      "src/career.js",
+      "src/contest.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/world.js",
+      "src/contest.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h20",
+     "subject": "Fix missed filing opportunities in career QA and clarify ballot access",
+     "expected": [
+      "src/candidacy.js"
+     ],
+     "got": [
+      "src/congress.js",
+      "src/candidacy.js",
+      "src/polling.js",
+      "src/office.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h21",
+     "subject": "Give the bar's shortened event line an accessible label and the tabs a non-colour cue",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/career.js",
+      "src/legview.js",
+      "src/art.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h22",
+     "subject": "Fix the visual defects the objective audit measured on a3e304c",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h23",
+     "subject": "Keep People portraits visible alongside coalition details",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/art.js",
+      "src/candidacy.js",
+      "src/look.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h24",
+     "subject": "Limit compact Office header to returning officials",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/office.js",
+      "src/hq.js",
+      "src/exview.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    }
+   ]
+  },
+  {
+   "label": "depmap scoped",
+   "n": 24,
+   "top1": 0.125,
+   "recallAt4": 0.375,
+   "complete": 0.375,
+   "rows": [
+    {
+     "id": "h1",
+     "subject": "Constituents answer the record: letters name the player's law and offer a real amendment",
+     "expected": [
+      "src/help.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/exdesk.js",
+      "src/legview.js",
+      "src/policy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h2",
+     "subject": "Show closed decisions on the Office desk and record the visible-evidence finding",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/exdesk.js",
+      "src/screens.js",
+      "src/main.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h3",
+     "subject": "Name the outcome when a story expires and vary repeated law headlines",
+     "expected": [
+      "src/almanac.js",
+      "src/energy.js",
+      "src/story.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/story.js",
+      "src/almanac.js",
+      "src/policy.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.6666666666666666,
+     "complete": false
+    },
+    {
+     "id": "h4",
+     "subject": "Election-consequence experiment switch (ELX) with holdout evidence",
+     "expected": [
+      "src/contest.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/career.js",
+      "src/candidacy.js",
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h5",
+     "subject": "Political strategy audit tool and credibility guard rail (promise record weighs on commitments and co-sponsor asks)",
+     "expected": [
+      "src/alliance.js",
+      "src/office.js"
+     ],
+     "got": [
+      "src/legview.js",
+      "src/exdesk.js",
+      "src/office.js",
+      "src/career.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h6",
+     "subject": "Make the campaign screens tell the truth after a lost primary",
+     "expected": [
+      "src/candidacy.js",
+      "src/career.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/congress.js",
+      "src/contest.js",
+      "src/menu.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h7",
+     "subject": "Diagnostic: #201 plus justice baselines only",
+     "expected": [
+      "src/justice.js"
+     ],
+     "got": [],
+     "empty": true,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h8",
+     "subject": "Guard both career imports, preserve drafts and narrow offline build outputs",
+     "expected": [
+      "src/menu.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/drafting.js",
+      "src/congress.js",
+      "src/politics.js",
+      "src/contest.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h9",
+     "subject": "Close G1–3 and L1–4 with six citizen careers, deal and law gates, and recoverable layouts",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/office.js",
+      "src/policy.js",
+      "src/drafting.js",
+      "src/almanac.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h10",
+     "subject": "Respect explicit seat votes, improve signature contrast and desktop reflow, exercise meetings",
+     "expected": [
+      "src/legview.js"
+     ],
+     "got": [
+      "src/beliefs.js",
+      "src/exec.js",
+      "src/office.js",
+      "src/congress.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h11",
+     "subject": "Give a confirmed nominee one record again after a load",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/exdesk.js",
+      "src/campaign.js",
+      "src/legview.js",
+      "src/office.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h12",
+     "subject": "Keep a saved game's district exactly as it was stored",
+     "expected": [
+      "src/campaign.js",
+      "src/congress.js",
+      "src/sim.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/save-browser.js",
+      "src/office.js",
+      "src/menu.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.3333333333333333,
+     "complete": false
+    },
+    {
+     "id": "h13",
+     "subject": "Register the preview modules with the test harness",
+     "expected": [
+      "src/exdesk.js",
+      "src/exview.js"
+     ],
+     "got": [
+      "src/contest.js",
+      "src/career.js",
+      "src/campaign.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h14",
+     "subject": "Keep People trust information on the dossier button",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/ui.js",
+      "src/energy.js",
+      "src/energyui.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h15",
+     "subject": "Saves: keep the player and the higher-office seat sharing every career object after loading",
+     "expected": [
+      "src/sim.js"
+     ],
+     "got": [
+      "src/career.js",
+      "src/sim.js",
+      "src/save-browser.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h16",
+     "subject": "Combine securely reconciled visual sprint with career progression; omit tracked node_modules",
+     "expected": [
+      "src/candidacy.js",
+      "src/menu.js",
+      "src/screens.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h17",
+     "subject": "Apply career progression patches 5–7/7; staged patch import",
+     "expected": [
+      "src/contest.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h18",
+     "subject": "Apply career progression patches 2–4/7 (intermediate, not release)",
+     "expected": [
+      "src/candidacy.js",
+      "src/contest.js",
+      "src/help.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/world.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h19",
+     "subject": "Apply career progression patch 1/7 to accepted staging (intermediate, not release)",
+     "expected": [
+      "src/career.js",
+      "src/contest.js"
+     ],
+     "got": [
+      "src/sim.js",
+      "src/world.js",
+      "src/contest.js",
+      "src/screens.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0.5,
+     "complete": false
+    },
+    {
+     "id": "h20",
+     "subject": "Fix missed filing opportunities in career QA and clarify ballot access",
+     "expected": [
+      "src/candidacy.js"
+     ],
+     "got": [
+      "src/congress.js",
+      "src/candidacy.js",
+      "src/polling.js",
+      "src/office.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h21",
+     "subject": "Give the bar's shortened event line an accessible label and the tabs a non-colour cue",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/career.js",
+      "src/legview.js",
+      "src/art.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h22",
+     "subject": "Fix the visual defects the objective audit measured on a3e304c",
+     "expected": [
+      "src/ui.js"
+     ],
+     "got": [
+      "src/stories.js"
+     ],
+     "empty": false,
+     "top1": false,
+     "recall": 0,
+     "complete": false
+    },
+    {
+     "id": "h23",
+     "subject": "Keep People portraits visible alongside coalition details",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/art.js",
+      "src/candidacy.js",
+      "src/look.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    },
+    {
+     "id": "h24",
+     "subject": "Limit compact Office header to returning officials",
+     "expected": [
+      "src/screens.js"
+     ],
+     "got": [
+      "src/screens.js",
+      "src/office.js",
+      "src/hq.js",
+      "src/exview.js"
+     ],
+     "empty": false,
+     "top1": true,
+     "recall": 1,
+     "complete": true
+    }
+   ]
+  }
+ ],
+ "timings": {
+  "mapMs": 453.3,
+  "scopedMapMs": 789.5,
+  "briefAllTasksMs": 60.5,
+  "scopedBriefAllTasksMs": 36.2,
+  "grep6TasksMs": 396.2,
+  "intelAllTasksMs": 42.4
+ },
+ "heap": {
+  "depmapMB": 11.5,
+  "scopedAddsMB": 47
+ },
+ "limits": [
+  "Commit subjects are also written to describe a change, so some name a file or symbol: this set measures realistic task descriptions, not the hardest possible wording.",
+  "The expected set is the files that commit changed, which can include a file that merely had to change with the main one.",
+  "24 cases; no human timing study, so 'less discovery time' is not measured."
+ ]
+}
