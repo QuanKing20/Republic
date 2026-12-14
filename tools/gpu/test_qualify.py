@@ -70,6 +70,7 @@ def fixture():
             ],
         )
         data["art"]["compare"][role] = dict(mae=[0] * 4, repeat=0)
+    data["art"]["compare"]["tiled_vs_candidate"] = dict(mae=[0] * 4, repeat=0)
     return data
 
 
@@ -78,7 +79,7 @@ class Controls(unittest.TestCase):
         d = fixture()
         self.assertEqual(
             q.evaluate(d),
-            dict(status="VISUAL_REVIEW_REQUIRED", actions=[], migration=False),
+            dict(status="VISUAL_REVIEW_REQUIRED", actions=[], review=[], migration=False),
         )
         self.assertEqual(q.experiment(d)["decision"], "leave tiling off")
         for img in d["art"]["tiled"]["images"]:
@@ -109,7 +110,7 @@ class Controls(unittest.TestCase):
             ("art.primary.checkpoint", "0" * 64),
             ("art.candidate.images", []),
             ("art.compare.candidate.repeat", 0.09),
-            ("art.compare.candidate.mae", [0.12] * 4),
+            ("art.compare.tiled_vs_candidate.mae", [0.12] * 4),
             ("vision", {}),
             ("comfyNodes", False),
         ]:
@@ -129,6 +130,19 @@ class Controls(unittest.TestCase):
             d["art"]["candidate"]["images"][0][k] = v
             with self.subTest(key=k):
                 self.assertEqual(q.evaluate(d)["status"], "HOLD")
+
+    def test_cross_runtime_drift_is_reviewed_not_failed(self):
+        # Different CUDA builds change the sampling trajectory. The pairs still need human review,
+        # but pixel difference alone is not a qualification failure.
+        d = fixture()
+        d["art"]["compare"]["candidate"]["mae"] = [0.2] * 4
+        r = q.evaluate(d)
+        self.assertEqual(r["status"], "VISUAL_REVIEW_REQUIRED")
+        self.assertEqual(r["actions"], [])
+        self.assertEqual(len(r["review"]), 1)
+        self.assertIn("candidate", r["review"][0])
+        d["art"]["compare"]["candidate"]["repeat"] = 0.2
+        self.assertEqual(q.evaluate(d)["status"], "HOLD")
 
     def test_lock(self):
         self.assertEqual(q.hashtext(q.LOCKFILE), q.LOCK)
@@ -187,6 +201,46 @@ class Controls(unittest.TestCase):
             self.assertEqual(
                 q.worker(None, "dino", Path(tmp)), {"error": "missing-python"}
             )
+
+    def test_resume_plan(self):
+        d = fixture()
+        self.assertEqual(q.pending(d), [])
+        self.assertEqual(q.completed(d), (15, 15))
+        d["candidate"]["dino"] = {"error": "timeout", "seconds": 900}
+        self.assertEqual(q.pending(d), ["candidate:dino"])
+        self.assertEqual(q.completed(d), (14, 15))
+        d["art"].pop("tiled")
+        d["art"].pop("compare")
+        self.assertEqual(set(d["art"]), {"primary", "candidate"})
+        self.assertEqual(q.pending(d, {"art:tiled"}), ["art:tiled"])
+        self.assertEqual(q.pending(d, {"vision:qwen3-vl:4b-instruct"}), [])
+
+    def test_partial_and_failed_stages_are_not_reused(self):
+        d = fixture()
+        d["art"]["primary"]["images"] = d["art"]["primary"]["images"][:3]
+        d["primary"]["kernels"] = {"error": "busy"}
+        d["vision"] = {}
+        self.assertEqual(
+            q.pending(d),
+            [
+                "primary:kernels",
+                "art:primary",
+                "vision:qwen3-vl:4b-instruct",
+                "vision:qwen3-vl:8b-instruct",
+            ],
+        )
+
+    def test_worker_timeout_keeps_its_log(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = q.worker(Path(sys.executable), "versions", Path(tmp), timeout=0)
+            self.assertEqual(r["error"], "timeout")
+            self.assertTrue((Path(tmp) / "stages" / "versions.log").is_file())
+
+    def test_streaming_loader_guard(self):
+        # Without low_cpu_mem_usage the 6.9 GB checkpoint plus copies exhausts 16 GB of RAM and the
+        # first denoising step stalls until the stage timeout (run 8948: three 30-minute timeouts).
+        src = (q.HERE / "qualify_art.py").read_text(encoding="utf-8")
+        self.assertIn("low_cpu_mem_usage=True", src)
 
     def test_idle(self):
         with patch.object(

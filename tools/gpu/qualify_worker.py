@@ -92,11 +92,15 @@ def run(mode, out, checkpoint):
     if mode == "compare":
         from qualify_art import differences
 
-        return {
+        rows = {
             name: differences(out, "primary", name)
             for name in ("primary", "candidate", "tiled")
             if (out / f"{name}-4.png").exists()
         }
+        # Candidate and tiled share one interpreter, so this pair can be expected to match closely.
+        if (out / "candidate-4.png").exists() and (out / "tiled-4.png").exists():
+            rows["tiled_vs_candidate"] = differences(out, "candidate", "tiled")
+        return rows
     if mode in ("primary", "candidate", "tiled"):
         from qualify_art import render
 

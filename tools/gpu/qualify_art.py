@@ -1,7 +1,9 @@
 """Fixed inputs from 86859c6b. Local safetensors only. No server or custom workflow execution."""
 
+import gc
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 
@@ -68,6 +70,11 @@ def enable_tiles(pipe):
     pipe.vae.enable_tiling()
 
 
+def progress(mode, *parts):
+    if os.environ.get("REPUBLIC_PROGRESS") == "1":
+        print(mode, *parts, flush=True)
+
+
 def render(checkpoint, mode, out):
     import numpy as np
     import torch
@@ -81,17 +88,41 @@ def render(checkpoint, mode, out):
     config = out / "config"
     if not (config / "model_index.json").is_file():
         return {"error": "sdxl-config"}
-    pipe = StableDiffusionXLPipeline.from_single_file(
-        str(checkpoint),
-        config=str(config),
-        torch_dtype=torch.float16,
-        local_files_only=True,
-        use_safetensors=True,
-        add_watermarker=False,
-    )
-    img = StableDiffusionXLImg2ImgPipeline.from_pipe(pipe)
-    if mode == "tiled":
-        enable_tiles(pipe)
+    progress(mode, "loading checkpoint")
+
+    def load(cls):
+        # low_cpu_mem_usage streams one component at a time. Without it the 6.9 GB checkpoint plus its
+        # converted copies peak above 10 GB of RAM on a 16 GB laptop and the machine pages for minutes.
+        # One pipeline at a time: two pipelines sharing modules with accelerate hooks stall the first
+        # denoising step until the stage timeout. Measured on the RTX 5070 Laptop (8 GB): each stall is
+        # >30 min, each fresh load is about 2 s, and a 20-step image completes in 15-30 s.
+        common = dict(
+            config=str(config),
+            torch_dtype=torch.float16,
+            local_files_only=True,
+            use_safetensors=True,
+            add_watermarker=False,
+        )
+        try:
+            pipe = cls.from_single_file(str(checkpoint), low_cpu_mem_usage=True, **common)
+        except TypeError:  # older diffusers without the streaming loader
+            pipe = cls.from_single_file(str(checkpoint), **common)
+        # diffusers 0.43 moved slicing from the pipeline to the VAE object.
+        if hasattr(pipe.vae, "enable_slicing"):
+            pipe.vae.enable_slicing()
+        if mode == "tiled":
+            enable_tiles(pipe)
+        pipe.enable_model_cpu_offload()
+        return pipe
+
+    def release(pipe):
+        pipe.remove_all_hooks()
+        del pipe
+        gc.collect()
+        torch.cuda.empty_cache()
+
+    pipe = load(StableDiffusionXLPipeline)
+    progress(mode, "model loaded")
     if torch.cuda.mem_get_info()[0] < 5 * 1024**3:
         return {"error": "busy"}
     fixture = (
@@ -111,14 +142,15 @@ def render(checkpoint, mode, out):
         (781201, CASES[0][1] + ", " + STYLE),
         (781202, STYLE),
     ]
-    pipe.enable_model_cpu_offload()
     rows = []
     for i, (seed, prompt) in enumerate(cases):
         if i == 4:
-            pipe.remove_all_hooks()
-            img.enable_model_cpu_offload()
+            # Image-to-image gets its own pipeline, built after the base one is gone.
+            release(pipe)
+            pipe = load(StableDiffusionXLImg2ImgPipeline)
+            progress(mode, "image2image pipeline loaded")
         runner, options = (
-            (img, dict(image=fixture, strength=0.65))
+            (pipe, dict(image=fixture, strength=0.65))
             if i == 4
             else (pipe, dict(width=WIDTH, height=HEIGHT))
         )
@@ -137,6 +169,7 @@ def render(checkpoint, mode, out):
             ).images[0]
         torch.cuda.synchronize()
         elapsed = time.perf_counter() - start
+        progress(mode, "image", i + 1, "of", len(cases), round(elapsed, 1), "s")
         if not np.isfinite(pixels).all() or pixels.shape != (HEIGHT, WIDTH, 3):
             return {"error": "pixels"}
         if not i:

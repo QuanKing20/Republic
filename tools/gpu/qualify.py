@@ -171,7 +171,87 @@ def vision(name, out):
         return {"error": "local-vision"}
 
 
-def worker(exe, mode, out, checkpoint=None):
+ART_TIMEOUT = 900
+
+
+def valid(data, *path):
+    item = data
+    for key in path:
+        if not isinstance(item, dict) or key not in item:
+            return False
+        item = item[key]
+    return bool(item) and not (isinstance(item, dict) and "error" in item)
+
+
+def art_ok(data, mode):
+    art = data.get("art")
+    return (
+        isinstance(art, dict)
+        and valid(art, mode)
+        and len((art.get(mode) or {}).get("images") or []) == 4
+    )
+
+
+def pending(data, only=()):
+    """Stage units still to run. `valid` data is reused, never measured twice."""
+
+    def want(stage):
+        return not only or stage in only
+
+    todo = []
+    for role in ROLES:
+        for task in ("kernels", "dino"):
+            if want(role + ":" + task) and not valid(data, role, task):
+                todo.append(role + ":" + task)
+    if want("versions") and not valid(data, "candidate", "versions"):
+        todo.append("versions")
+    if want("smoke") and (data.get("smoke") or {}).get("complete") is not True:
+        todo.append("smoke")
+    if want("comfyNodes") and data.get("comfyNodes") is not True:
+        todo.append("comfyNodes")
+    for mode in ("primary", "candidate", "tiled"):
+        if want("art:" + mode) and not art_ok(data, mode):
+            todo.append("art:" + mode)
+    if want("compare") and not valid(data, "art", "compare"):
+        todo.append("compare")
+    for name in MODELS:
+        if want("vision:" + name) and not valid(data, "vision", name):
+            todo.append("vision:" + name)
+    return todo
+
+
+def completed(data):
+    units = []
+    for role in ROLES:
+        units += [valid(data, role, "kernels"), valid(data, role, "dino")]
+    units += [
+        valid(data, "candidate", "versions"),
+        (data.get("smoke") or {}).get("complete") is True,
+        data.get("comfyNodes") is True,
+    ]
+    units += [art_ok(data, m) for m in ("primary", "candidate", "tiled")]
+    units.append(valid(data, "art", "compare"))
+    units += [valid(data, "vision", m) for m in MODELS]
+    return sum(map(bool, units)), len(units)
+
+
+def tail(path, limit=262_144):
+    try:
+        with path.open("rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - limit))
+            return f.read().decode("utf-8", "replace")
+    except OSError:
+        return ""
+
+
+def worker(exe, mode, out, checkpoint=None, timeout=1800, tag=None):
+    """One GPU workload in its own process, with a durable log and a heartbeat.
+
+    The heartbeat distinguishes slow work from a stalled process: a line every 30 s, a per-stage log
+    under stages/, and a shorter timeout for SDXL modes (measured at 30 s per image on this laptop).
+    """
+    tag = tag or mode
     if not exe or not exe.is_file():
         return {"error": "missing-python"}
     env = {
@@ -186,33 +266,72 @@ def worker(exe, mode, out, checkpoint=None):
         TRANSFORMERS_OFFLINE="1",
         TORCH_FORCE_WEIGHTS_ONLY_LOAD="1",
         DO_NOT_TRACK="1",
+        REPUBLIC_PROGRESS="1",
     )
+    stages = out / "stages"
+    stages.mkdir(exist_ok=True)
+    log = stages / (tag.replace(":", "_") + ".log")  # ':' is not valid in a Windows file name
+    result = None
+    start = time.perf_counter()
+    print("START", tag, flush=True)
     try:
-        p = subprocess.run(
-            [
-                str(exe),
-                "-I",
-                "-B",
-                str(HERE / "qualify_worker.py"),
-                mode,
-                str(out),
-                str(checkpoint),
-            ],
-            cwd=out,
-            env=env,
-            timeout=1800,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            check=True,
+        with log.open("a", encoding="utf-8", errors="replace") as f:
+            f.write("\n=== " + tag + " " + datetime.now(timezone.utc).isoformat() + " ===\n")
+            f.flush()
+            p = subprocess.Popen(
+                [
+                    str(exe),
+                    "-I",
+                    "-B",
+                    str(HERE / "qualify_worker.py"),
+                    mode,
+                    str(out),
+                    str(checkpoint),
+                ],
+                cwd=out,
+                env=env,
+                stdin=subprocess.DEVNULL,
+                stdout=f,
+                stderr=subprocess.STDOUT,
+            )
+            next_tick = 15
+            while p.poll() is None:
+                elapsed = time.perf_counter() - start
+                if elapsed > timeout:
+                    p.kill()
+                    p.wait()
+                    print(
+                        "TIMEOUT "
+                        + tag
+                        + " after "
+                        + str(int(elapsed))
+                        + " s; read stages/"
+                        + tag.replace(":", "_")
+                        + ".log",
+                        flush=True,
+                    )
+                    return {"error": "timeout", "seconds": round(elapsed, 1)}
+                if elapsed >= next_tick:
+                    print("RUNNING " + tag + " " + str(int(elapsed)) + " s", flush=True)
+                    next_tick += 30
+                time.sleep(1)
+        line = next(
+            (
+                x
+                for x in reversed(tail(log).splitlines())
+                if x.startswith("REPUBLIC_RESULT ")
+            ),
+            "",
         )
-        line = p.stdout.splitlines()[-1]
-        if line.startswith(b"REPUBLIC_RESULT "):
-            return json.loads(line[16:])
-    except subprocess.TimeoutExpired:
-        return {"error": "timeout"}
-    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
-        pass
+        if line:
+            result = json.loads(line[16:])
+    except (OSError, ValueError, subprocess.SubprocessError):
+        result = None
+    if isinstance(result, dict):
+        result["seconds"] = round(time.perf_counter() - start, 1)
+        print("DONE " + tag + " " + str(result["seconds"]) + " s", flush=True)
+        return result
+    print("FAILED " + tag + "; read stages/" + tag.replace(":", "_") + ".log", flush=True)
     return {"error": "worker"}
 
 
@@ -227,6 +346,8 @@ def config_files(out):
             raise ValueError()
         p = out / "config" / name
         p.parent.mkdir(exist_ok=True, parents=True)
+        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == expected:
+            continue
         url = f"https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/{CONFIG}/{name}"
         with urlopen(url, timeout=45) as r:
             data = r.read(2_000_000)
@@ -295,6 +416,7 @@ def discover(explicit, paths):
 def evaluate(data):
     """Recompute acceptance from measurements, ignoring saved verdicts."""
     actions = []
+    review = []
 
     if data.get("error") == "busy-or-no-telemetry":
         actions.append(
@@ -463,10 +585,26 @@ def evaluate(data):
                 )
             diff = a["compare"][role]
             require(
-                0 <= diff["repeat"] <= 0.005
-                and len(diff["mae"]) == 4
-                and all(0 <= x <= 0.08 for x in diff["mae"]),
-                role + " image drift. Review matched pairs.",
+                0 <= diff["repeat"] <= 0.005,
+                role + " repeat failed. Same seed must give the same image.",
+            )
+            # A different CUDA and PyTorch build changes the sampling trajectory, so the candidate
+            # cannot be pixel-identical to primary. That is a difference to look at, not a failure;
+            # the same-runtime pair below is the objective check.
+            if role != "primary" and (
+                len(diff["mae"]) != 4 or any(x > 0.08 for x in diff["mae"])
+            ):
+                review.append(
+                    role
+                    + " images differ from primary. Compare the matched PNGs for anatomy and style."
+                )
+        same = a["compare"].get("tiled_vs_candidate")
+        if same is not None:
+            require(
+                len(same["mae"]) == 4
+                and all(0 <= x <= 0.02 for x in same["mae"])
+                and 0 <= same["repeat"] <= 0.005,
+                "Tiling changed the same-runtime image. Inspect seams or leave tiling off.",
             )
         require(
             all(
@@ -500,6 +638,7 @@ def evaluate(data):
     return dict(
         status="HOLD" if actions else "VISUAL_REVIEW_REQUIRED",
         actions=list(dict.fromkeys(actions)),
+        review=list(dict.fromkeys(review)),
         migration=False,
     )
 
@@ -585,10 +724,20 @@ def experiment(data):
         return {"decision": "unmeasured"}
 
 
+def record(data, out, tag, row):
+    """Keep the per-stage seconds so the owner can see where the time went."""
+    if isinstance(row, dict) and type(row.get("seconds")) in (int, float):
+        data.setdefault("timings", {})[tag] = row["seconds"]
+    save(data, out)
+    return row
+
+
 def save(data, out):
     data["tiling"] = experiment(data)
     data["assessment"] = evaluate(data)
     data["securityReview"] = reconcile(data)
+    done, total = completed(data)
+    data["progress"] = {"done": done, "total": total}
     tmp = out / "partial"
     tmp.write_text(json.dumps(data, indent=2, allow_nan=False), encoding="utf8")
     tmp.replace(out / "report.json")
@@ -597,36 +746,54 @@ def save(data, out):
 def run(args):
     if os.name != "nt" or sys.version_info[:2] != (3, 12) or sys.maxsize < 2**32:
         raise ValueError()
-    run = uuid.uuid4().hex
-    out = ROOT / run
-    out.mkdir(parents=True, exist_ok=False)
-    (out / "owner").write_text(run + LOCK)
-    print("Results:", out, flush=True)
-    data = dict(
-        schema=1,
-        run=run,
-        started=datetime.now(timezone.utc).isoformat(),
-        lock=hashtext(LOCKFILE),
-        base=BASE,
-        sources={p.name: hashtext(p) for p in HERE.glob("*.py")},
-        art={},
-        vision={},
-        installed=False,
-    )
-    save(data, out)
-    try:
-        driver = subprocess.check_output(
-            ["nvidia-smi.exe", "--query-gpu=driver_version", "--format=csv,noheader"],
-            text=True,
-            timeout=10,
-            stderr=subprocess.DEVNULL,
-        ).strip()
-        if re.fullmatch(r"[0-9.]{3,16}", driver):
-            data["driver"] = driver
-    except (OSError, subprocess.SubprocessError):
-        pass
-    if args.github:
-        data["alerts"] = collect_alerts()
+    only = {x.strip() for x in (getattr(args, "only", "") or "").split(",") if x.strip()}
+    if args.resume:
+        out = ROOT / args.resume
+        if (
+            not re.fullmatch("[0-9a-f]{32}", args.resume)
+            or not out.is_dir()
+            or (out / "owner").read_text() != args.resume + LOCK
+            or not (out / "candidate/Scripts/python.exe").is_file()
+        ):
+            raise ValueError()
+        data = json.loads((out / "report.json").read_text(encoding="utf-8-sig"))
+        keep = out / "report.before-resume.json"
+        if not keep.exists():
+            keep.write_text(json.dumps(data, indent=2, allow_nan=False), encoding="utf8")
+        data.setdefault("resumed", []).append(datetime.now(timezone.utc).isoformat())
+        data["sourcesNow"] = {p.name: hashtext(p) for p in HERE.glob("*.py")}
+        print("Resuming", args.resume, "at", out, flush=True)
+    else:
+        tag = uuid.uuid4().hex
+        out = ROOT / tag
+        out.mkdir(parents=True, exist_ok=False)
+        (out / "owner").write_text(tag + LOCK)
+        print("Results:", out, flush=True)
+        data = dict(
+            schema=1,
+            run=tag,
+            started=datetime.now(timezone.utc).isoformat(),
+            lock=hashtext(LOCKFILE),
+            base=BASE,
+            sources={p.name: hashtext(p) for p in HERE.glob("*.py")},
+            art={},
+            vision={},
+            installed=False,
+        )
+        save(data, out)
+        try:
+            driver = subprocess.check_output(
+                ["nvidia-smi.exe", "--query-gpu=driver_version", "--format=csv,noheader"],
+                text=True,
+                timeout=10,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+            if re.fullmatch(r"[0-9.]{3,16}", driver):
+                data["driver"] = driver
+        except (OSError, subprocess.SubprocessError):
+            pass
+        if args.github:
+            data["alerts"] = collect_alerts()
     portable = [
         HOME / "ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable",
         HOME / "ComfyUI_windows_portable",
@@ -645,87 +812,132 @@ def run(args):
             + [r / ".venv/Scripts/python.exe" for r in roots],
         ),
     )
-    for role, exe in exes.items():
-        data[role] = {"versions": worker(exe, "versions", out)}
-    save(data, out)
-    print("Installing hash-pinned wheels in a fresh private directory...", flush=True)
-    try:
-        exes["candidate"] = install(out)
-    except Exception:
-        data["error"] = "install-or-pip-check"
+    if args.resume:
+        exes["candidate"] = out / "candidate/Scripts/python.exe"
+        data.setdefault("installed", True)
+    else:
+        for role, exe in exes.items():
+            data[role] = {"versions": worker(exe, "versions", out, tag=role + ":versions")}
         save(data, out)
-        return data
-    data["installed"] = True
-    data["candidate"] = {"versions": worker(exes["candidate"], "versions", out)}
-    data["smoke"] = worker(exes["candidate"], "smoke", out)
-    try:
-        nodes = local(8188, "/object_info")
-        data["comfyNodes"] = all(
-            k in nodes
-            for k in (
-                "CheckpointLoaderSimple",
-                "KSampler",
-                "CLIPTextEncode",
-                "VAEDecode",
-                "EmptyLatentImage",
-            )
+        print("Installing hash-pinned wheels in a fresh private directory...", flush=True)
+        try:
+            exes["candidate"] = install(out)
+        except Exception:
+            data["error"] = "install-or-pip-check"
+            save(data, out)
+            return data
+        data["installed"] = True
+        data["candidate"] = {
+            "versions": worker(exes["candidate"], "versions", out, tag="versions")
+        }
+    if not valid(data, "candidate", "versions") and (not only or "versions" in only):
+        data.setdefault("candidate", {})["versions"] = worker(
+            exes["candidate"], "versions", out, tag="versions"
         )
-    except Exception:
-        data["comfyNodes"] = False
-    save(data, out)
-    if not ready():
+        record(data, out, "versions", data["candidate"]["versions"])
+    if (data.get("smoke") or {}).get("complete") is not True and (
+        not only or "smoke" in only
+    ):
+        data["smoke"] = worker(exes["candidate"], "smoke", out, tag="smoke")
+        record(data, out, "smoke", data["smoke"])
+    if data.get("comfyNodes") is not True and (not only or "comfyNodes" in only):
+        try:
+            nodes = local(8188, "/object_info")
+            data["comfyNodes"] = all(
+                k in nodes
+                for k in (
+                    "CheckpointLoaderSimple",
+                    "KSampler",
+                    "CLIPTextEncode",
+                    "VAEDecode",
+                    "EmptyLatentImage",
+                )
+            )
+        except Exception:
+            data["comfyNodes"] = False
+        save(data, out)
+    todo = pending(data, only)
+    if getattr(args, "force", False):
+        for stage in sorted(only):
+            if stage not in todo:
+                todo.append(stage)
+    print("Stages to run:", ", ".join(todo) or "none", flush=True)
+    if todo and not ready():
         data["error"] = "busy-or-no-telemetry"
         save(data, out)
+        print("NO IDLE GPU. Free VRAM, utilization and temperature must pass preflight.", flush=True)
         return data
-    for role, exe in exes.items():
-        for task in ["kernels", "dino"]:
-            print(role, task, flush=True)
-            row = worker(exe, task, out) if ready() else {"error": "busy"}
-            data[role][task] = row
-            save(data, out)
+    for role in ROLES:
+        for task in ("kernels", "dino"):
+            stage_tag = role + ":" + task
+            if stage_tag not in todo:
+                continue
+            if task == "dino" and not valid(data, role, "kernels"):
+                continue
+            row = worker(exes[role], task, out, tag=stage_tag) if ready() else {"error": "busy"}
+            data.setdefault(role, {})[task] = row
+            record(data, out, stage_tag, row)
             if "error" in row:
                 break
-    candidates = [
-        p
-        for root in roots
-        for p in checkpoints(root)
-        if re.search(r"sd_?xl.*base", p.stem, re.I) and sdxl_candidate(p)
-    ]
-    cp = discover(args.checkpoint, candidates)
-    if (
-        cp
-        and cp.is_file()
-        and cp.suffix.lower() == ".safetensors"
-        and sdxl_candidate(cp)
-    ):
-        try:
-            config_files(out)
-            for mode in ["primary", "candidate", "tiled"]:
-                role = "candidate" if mode == "tiled" else mode
-                if "ms" not in data[role]["kernels"]:
-                    continue
-                print("SDXL", mode, flush=True)
-                data["art"][mode] = (
-                    worker(exes[role], mode, out, cp) if ready() else {"error": "busy"}
-                )
+    if any(t.startswith("art:") or t == "compare" for t in todo):
+        candidates = [
+            p
+            for root in roots
+            for p in checkpoints(root)
+            if re.search(r"sd_?xl.*base", p.stem, re.I) and sdxl_candidate(p)
+        ]
+        cp = discover(args.checkpoint, candidates)
+        if (
+            cp
+            and cp.is_file()
+            and cp.suffix.lower() == ".safetensors"
+            and sdxl_candidate(cp)
+        ):
+            data.setdefault("art", {}).pop("error", None)
+            try:
+                config_files(out)
+            except Exception:
+                data["art"]["error"] = "sdxl-setup"
                 save(data, out)
-            data["art"]["compare"] = worker(exes["candidate"], "compare", out)
-        except Exception:
-            data["art"]["error"] = "sdxl-setup"
-    else:
-        data["art"]["error"] = "supply-one-trusted-sdxl-base"
+            else:
+                for mode in ("primary", "candidate", "tiled"):
+                    stage_tag = "art:" + mode
+                    if stage_tag not in todo:
+                        continue
+                    role = "candidate" if mode == "tiled" else mode
+                    if not valid(data, role, "kernels"):
+                        continue
+                    row = (
+                        worker(exes[role], mode, out, cp, timeout=ART_TIMEOUT, tag=stage_tag)
+                        if ready()
+                        else {"error": "busy"}
+                    )
+                    data["art"][mode] = row
+                    record(data, out, stage_tag, row)
+                if "compare" in todo or any(t.startswith("art:") for t in todo):
+                    row = worker(exes["candidate"], "compare", out, tag="compare")
+                    data["art"]["compare"] = row
+                    record(data, out, "compare", row)
+        else:
+            data.setdefault("art", {})["error"] = "supply-one-trusted-sdxl-base"
+            save(data, out)
     for name in MODELS:
-        print(name, flush=True)
-        data["vision"][name] = vision(name, out)
+        stage_tag = "vision:" + name
+        if stage_tag not in todo:
+            continue
+        data.setdefault("vision", {})[name] = vision(name, out)
         save(data, out)
+    done, total = completed(data)
+    print("Progress " + str(done) + "/" + str(total) + " stage units. Results:", out, flush=True)
     return data
 
 
 def main():
     parser = argparse.ArgumentParser()
-    for k in ("rollback", "analyze", "primary", "comfy", "checkpoint"):
+    for k in ("rollback", "analyze", "primary", "comfy", "checkpoint", "resume", "only"):
         parser.add_argument("--" + k)
     parser.add_argument("--github", action="store_true")
+    parser.add_argument("--force", action="store_true")
     a = parser.parse_args()
     if a.rollback:
         rollback(a.rollback)
