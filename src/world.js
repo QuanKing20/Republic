@@ -213,14 +213,16 @@ function hxLine(m){const h=hxOf(m,false);if(!h||G.n.q-h.q0<4)return"";const bits
 // integrity, ideology) and a fixed personal habit, `hn(id)`, now show up in conduct that the record keeps: how often they miss a roll call,
 // how often a Nay becomes Present, and who backs them. Averages are unchanged; nobody is fixed by one trait, because each rate mixes the habit
 // with a trait and each endorsement source mixes two traits. No random numbers: all draws are hashes of id and quarter.
-const prsOn=()=>typeof PRS!="undefined"&&PRS===1;
+const prsOn=()=>typeof PRS!="undefined"&&(PRS===1||PRS===2);
+// PRS=2 is a placebo for paired experiments: the same distributions drawn with different hashes, so the world is perturbed exactly as much but no systematic effect is intended
+const prsSalt=()=>typeof PRS!="undefined"&&PRS===2?1000:0;
 // absence: a personal habit times ambition (campaigning, travelling); a close vote still brings everyone in (the caller's rate)
-function prsAbs(m){if(!prsOn())return 1;return(.3+1.4*hn(m.id,555))*(.6+.8*(m.amb==null?.5:m.amb))}
+function prsAbs(m){if(!prsOn())return 1;return(.3+1.4*hn(m.id,555+prsSalt()))*(.6+.8*(prsSalt()?hn(m.id,557):m.amb==null?.5:m.amb))}
 // Present instead of Nay: more common for moderates, who are least at ease with a flat no
-function prsPres(m){if(!prsOn())return 1;return .4+1.2*(1-Math.min(1,Math.abs(m.ideo||0)))*(.5+hn(m.id,556))}
+function prsPres(m){if(!prsOn())return 1;return .4+1.2*(1-Math.min(1,Math.abs(m.ideo||0)))*(.5+hn(m.id,556+prsSalt()))}
 // endorsements as points: the party establishment (loyalty, and the weight of a leadership or chair role) and independent validators
 // (integrity, and a record of working across the aisle: the break rate in the ledger). Each source is bounded; the sum is +/-2.
-function prsEnd(c){if(!prsOn()||!c||c.P)return 0;const est=(((c.loy==null?.5:c.loy)-.5)*2)*.8+prsRole(c),h=c.hx,ind=(((c.int==null?.5:c.int)-.5)*2)*.7+(h&&h.vn>8?cl((h.pb/h.vn-.1)*6,-.4,.6):0);return+cl(est+ind,-2,2).toFixed(2)}
+function prsEnd(c){if(!prsOn()||!c||c.P)return 0;const pl=prsSalt()?hn(c.id,601):c.loy==null?.5:c.loy,pi=prsSalt()?hn(c.id,602):c.int==null?.5:c.int,est=((pl-.5)*2)*.8+(prsSalt()?0:prsRole(c)),h=c.hx,ind=((pi-.5)*2)*.7+(h&&h.vn>8?cl((h.pb/h.vn-.1)*6,-.4,.6):0);return+cl(est+ind,-2,2).toFixed(2)}
 function prsRole(c){try{const ch=chOf(c);if(!ch)return 0;const ld=G.ld&&G.ld[ch];if(ld&&(ld.lead==c.id||ld.min==c.id))return .6;for(const k of G.cm[ch]||[])if(k.chair==c.id||k.rank==c.id)return .3}catch(e){}return 0}
 
 // Personal attendance and Present votes are applied after the chamber's ballots are cast, using the same hashes as the flat rates in
