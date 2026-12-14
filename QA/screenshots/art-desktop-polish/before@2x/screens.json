@@ -1,0 +1,461 @@
+{
+ "schema": "republic.art.ingame-screens/2",
+ "at": "2026-12-14T21:08:21.963Z",
+ "width": 1440,
+ "dpr": 2,
+ "url": "http://127.0.0.1:55773",
+ "studio": "visual-studio.js",
+ "rows": [
+  {
+   "screen": "office",
+   "tab": "Office",
+   "stage": "early",
+   "expected": "painting",
+   "kind": "painting",
+   "found": true,
+   "selector": ".office-head>img.scene-paint",
+   "count": 1,
+   "rect": {
+    "x": 233,
+    "y": 117,
+    "w": 1182,
+    "h": 252
+   },
+   "clipped": false,
+   "element": {
+    "tag": "img",
+    "natural": [
+     830,
+     464
+    ],
+    "displayed": [
+     1182,
+     252
+    ],
+    "fit": "cover",
+    "shown": 0.381,
+    "scale": 1.424,
+    "shortScale": 0.543,
+    "stretch": 0
+   },
+   "overflow": {
+    "right": -25,
+    "bottom": -531
+   },
+   "portraits": [
+    "assets/scenes/legislative-office.webp"
+   ],
+   "scene": "office",
+   "error": null,
+   "shot": "QA/screenshots/art-desktop-polish/before@2x/office.png"
+  },
+  {
+   "screen": "legislature",
+   "tab": "Legislature",
+   "stage": "early",
+   "expected": "vector",
+   "kind": "vector",
+   "found": true,
+   "selector": ".chamber-plan",
+   "count": 1,
+   "rect": {
+    "x": 250,
+    "y": 258,
+    "w": 700,
+    "h": 403
+   },
+   "clipped": false,
+   "element": null,
+   "overflow": {
+    "right": -490,
+    "bottom": -239.2
+   },
+   "portraits": [],
+   "scene": "legislature",
+   "error": null,
+   "shot": "QA/screenshots/art-desktop-polish/before@2x/legislature.png"
+  },
+  {
+   "screen": "draft",
+   "tab": "Draft",
+   "stage": "early",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "draft",
+   "error": null
+  },
+  {
+   "screen": "people",
+   "tab": "People",
+   "stage": "early",
+   "expected": "portrait",
+   "kind": "portrait",
+   "found": true,
+   "selector": "img.pt.pf",
+   "count": 37,
+   "rect": {
+    "x": 244,
+    "y": 401,
+    "w": 96,
+    "h": 116
+   },
+   "clipped": false,
+   "element": {
+    "tag": "img",
+    "natural": [
+     640,
+     800
+    ],
+    "displayed": [
+     96,
+     116
+    ],
+    "fit": "cover",
+    "shown": 0.967,
+    "scale": 0.15,
+    "shortScale": 0.15,
+    "stretch": 0
+   },
+   "overflow": {
+    "right": -1100,
+    "bottom": -383.1
+   },
+   "portraits": [
+    "assets/portraits/cast295b.webp",
+    "assets/portraits/cast214c.webp",
+    "assets/portraits/cast263c.webp",
+    "assets/portraits/cast095c.webp",
+    "assets/portraits/cast277c.webp",
+    "assets/portraits/cast267c.webp",
+    "assets/portraits/cast105c.webp",
+    "assets/portraits/cast175c.webp",
+    "assets/portraits/cast106c.webp",
+    "assets/portraits/cast028c.webp",
+    "assets/portraits/cast269c.webp",
+    "assets/portraits/cast286c.webp"
+   ],
+   "scene": "people",
+   "error": null,
+   "shot": "QA/screenshots/art-desktop-polish/before@2x/people.png"
+  },
+  {
+   "screen": "elections",
+   "tab": "Elections",
+   "stage": "early",
+   "expected": "portrait",
+   "kind": "portrait",
+   "found": true,
+   "selector": "img.pt.pf",
+   "count": 3,
+   "rect": {
+    "x": 265,
+    "y": 143,
+    "w": 100,
+    "h": 126
+   },
+   "clipped": false,
+   "element": {
+    "tag": "img",
+    "natural": [
+     640,
+     800
+    ],
+    "displayed": [
+     100,
+     126
+    ],
+    "fit": "cover",
+    "shown": 0.992,
+    "scale": 0.158,
+    "shortScale": 0.156,
+    "stretch": 0
+   },
+   "overflow": {
+    "right": -1075,
+    "bottom": -631
+   },
+   "portraits": [
+    "assets/portraits/cast295b.webp",
+    "assets/portraits/cast295b.webp",
+    "assets/portraits/cast237b.webp"
+   ],
+   "scene": "elections",
+   "error": null,
+   "shot": "QA/screenshots/art-desktop-polish/before@2x/elections.png"
+  },
+  {
+   "screen": "candidacy",
+   "tab": "Elections",
+   "stage": "early",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "candidacy",
+   "error": null
+  },
+  {
+   "screen": "election-night",
+   "tab": "Elections",
+   "stage": "early",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "election-night",
+   "error": null
+  },
+  {
+   "screen": "stories",
+   "tab": "Stories",
+   "stage": "early",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "stories",
+   "error": null
+  },
+  {
+   "screen": "press",
+   "tab": "News",
+   "stage": "early",
+   "expected": "portrait",
+   "kind": "portrait",
+   "found": true,
+   "selector": ".press-lead-portrait img.pt",
+   "count": 1,
+   "rect": {
+    "x": 271,
+    "y": 761,
+    "w": 104,
+    "h": 125
+   },
+   "clipped": false,
+   "element": {
+    "tag": "img",
+    "natural": [
+     640,
+     800
+    ],
+    "displayed": [
+     104,
+     125
+    ],
+    "fit": "cover",
+    "shown": 0.962,
+    "scale": 0.163,
+    "shortScale": 0.163,
+    "stretch": 0
+   },
+   "overflow": {
+    "right": -1065,
+    "bottom": -14.4
+   },
+   "portraits": [
+    "assets/portraits/cast295b.webp"
+   ],
+   "scene": "press",
+   "error": null,
+   "shot": "QA/screenshots/art-desktop-polish/before@2x/press.png"
+  },
+  {
+   "screen": "state",
+   "tab": "State",
+   "stage": "early",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "state",
+   "error": null
+  },
+  {
+   "screen": "executive",
+   "tab": "Executive",
+   "stage": "late",
+   "expected": "painting",
+   "kind": "painting",
+   "found": true,
+   "selector": "header.scene>img.scene-paint",
+   "count": 1,
+   "rect": {
+    "x": 233,
+    "y": 121,
+    "w": 1182,
+    "h": 164
+   },
+   "clipped": false,
+   "element": {
+    "tag": "img",
+    "natural": [
+     830,
+     465
+    ],
+    "displayed": [
+     1182,
+     164
+    ],
+    "fit": "cover",
+    "shown": 0.248,
+    "scale": 1.424,
+    "shortScale": 0.353,
+    "stretch": 0
+   },
+   "overflow": {
+    "right": -25,
+    "bottom": -615.1
+   },
+   "portraits": [
+    "assets/scenes/governor-office.webp"
+   ],
+   "scene": "executive",
+   "error": null,
+   "shot": "QA/screenshots/art-desktop-polish/before@2x/executive.png"
+  },
+  {
+   "screen": "courts",
+   "tab": "Courts",
+   "stage": "late",
+   "expected": "vector",
+   "kind": "vector",
+   "found": true,
+   "selector": ".court-strip",
+   "count": 1,
+   "rect": {
+    "x": 232,
+    "y": 340,
+    "w": 1184,
+    "h": 134
+   },
+   "clipped": false,
+   "element": null,
+   "overflow": {
+    "right": -24,
+    "bottom": -426.3
+   },
+   "portraits": [],
+   "scene": "courts",
+   "error": null,
+   "shot": "QA/screenshots/art-desktop-polish/before@2x/courts.png"
+  },
+  {
+   "screen": "justice",
+   "tab": "Justice",
+   "stage": "late",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "justice",
+   "error": null
+  },
+  {
+   "screen": "laws",
+   "tab": "Laws",
+   "stage": "late",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "laws",
+   "error": null
+  },
+  {
+   "screen": "economy",
+   "tab": "Economy",
+   "stage": "late",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "economy",
+   "error": null
+  },
+  {
+   "screen": "energy",
+   "tab": "Energy",
+   "stage": "late",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "energy",
+   "error": null
+  },
+  {
+   "screen": "history",
+   "tab": "History",
+   "stage": "late",
+   "expected": "none",
+   "kind": null,
+   "found": false,
+   "selector": null,
+   "count": 0,
+   "rect": null,
+   "clipped": null,
+   "element": null,
+   "overflow": null,
+   "portraits": [],
+   "scene": "history",
+   "error": null
+  }
+ ],
+ "errors": []
+}

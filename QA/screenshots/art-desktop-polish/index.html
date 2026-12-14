@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Desktop visual polish — before and after</title>
+<style>body{margin:0;padding:28px;background:#0d121a;color:#dde2e8;font:15px/1.5 "Segoe UI",system-ui,sans-serif}main{max-width:1180px;margin:0 auto}
+h1{font:600 28px/1.15 Georgia,serif;color:#f3ead2;margin:0 0 6px}h2{font:600 19px/1.2 Georgia,serif;color:#e6c878;margin:26px 0 10px}h2 small{font:400 13px "Segoe UI",sans-serif;color:#8a96a8}
+p.lead{color:#b9c5d2;margin:0 0 18px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #2a3647;padding:8px 10px;text-align:left;vertical-align:top}thead th{color:#e6c878;font:600 11px "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+th small{display:block;font:400 11px "Segoe UI",sans-serif;color:#8a96a8}td small{color:#8a96a8}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0}figure img{width:100%;display:block;border:1px solid #2a3647;border-radius:6px;background:#0b1018}figcaption{font-size:12px;color:#8a96a8;margin-top:4px}
+.pair.wide img{max-height:520px;object-fit:cover;object-position:top}</style></head><body><main>
+<h1>Desktop visual polish</h1>
+<p class="lead">The same five screens, before and after a game-side change. Left is the revision this lane started from; right is the change. All captures are the studio's own <code>/scene/&lt;id&gt;</code> page at 1440&times;900, device ratio 1, art regions at their own size. Every figure is read from the rendered screen, not from a stylesheet.</p>
+<table><thead><tr><th>Screen</th><th>Before</th><th>After</th><th>Rendered sharpness<br><small>mean neighbour difference</small></th><th>Heading contrast<br><small>estimate from pixels</small></th><th>Render<br><small>median of five</small></th><th>JS heap</th></tr></thead><tbody>
+<tr><th scope="row">Executive<small>the room hero</small></th>
+<td>1182&times;164 from 830&times;465 &middot; &times;1.424<br><small>banding, letterbox</small></td>
+<td>830&times;164 from 830&times;465 &middot; &times;1<br><small>banding, letterbox</small></td>
+<td>2.465 vs 2.297 (+7%)</td>
+<td>15.11 : 1 &rarr; 15.11 : 1</td>
+<td>3.3 ms <small>(-0.10 ms)</small></td>
+<td>16.54 MB <small>(+2.43 MB)</small></td></tr>
+<tr><th scope="row">Office<small>the office head</small></th>
+<td>1182&times;252 from 830&times;464 &middot; &times;1.424<br><small>no fault</small></td>
+<td>830&times;261 from 830&times;464 &middot; &times;1<br><small>no fault</small></td>
+<td>5.825 vs 5.141 (+13%)</td>
+<td>14.83 : 1 &rarr; 14.86 : 1</td>
+<td>3.3 ms <small>(-0.60 ms)</small></td>
+<td>11.24 MB <small>(+0.01 MB)</small></td></tr>
+<tr><th scope="row">People<small>the portrait column</small></th>
+<td>96&times;116 from 640&times;800 &middot; &times;0.15<br><small>no fault</small></td>
+<td>96&times;120 from 640&times;800 &middot; &times;0.15<br><small>no fault</small></td>
+<td>4.726 vs 4.777 (-1%)</td>
+<td>15.11 : 1 &rarr; 15.25 : 1</td>
+<td>6.4 ms <small>(+0.00 ms)</small></td>
+<td>20.66 MB <small>(+0.12 MB)</small></td></tr>
+<tr><th scope="row">Elections<small>the candidate portrait</small></th>
+<td>100&times;126 from 640&times;800 &middot; &times;0.158<br><small>no fault</small></td>
+<td>100&times;126 from 640&times;800 &middot; &times;0.158<br><small>no fault</small></td>
+<td>2.75 vs 2.778 (-1%)</td>
+<td>10.82 : 1 &rarr; 10.53 : 1</td>
+<td>5.4 ms <small>(-0.20 ms)</small></td>
+<td>36.47 MB <small>(+0.40 MB)</small></td></tr>
+<tr><th scope="row">Press<small>the lead portrait</small></th>
+<td>104&times;125 from 640&times;800 &middot; &times;0.163<br><small>no fault</small></td>
+<td>104&times;130 from 640&times;800 &middot; &times;0.163<br><small>no fault</small></td>
+<td>3.996 vs 4.112 (-3%)</td>
+<td>12.34 : 1 &rarr; 12.55 : 1</td>
+<td>2.1 ms <small>(-0.10 ms)</small></td>
+<td>53.26 MB <small>(-0.22 MB)</small></td></tr>
+</tbody></table>
+<section>
+<h2>Executive <small>the room hero</small></h2>
+<div class="pair">
+<figure><img src="before/executive.png" alt="Executive before" loading="lazy"><figcaption>Executive before</figcaption></figure>
+<figure><img src="after/executive.png" alt="Executive after" loading="lazy"><figcaption>Executive after</figcaption></figure>
+</div>
+<div class="pair wide">
+<figure><img src="before/executive-full.png" alt="Executive screen before" loading="lazy"><figcaption>Executive screen before</figcaption></figure>
+<figure><img src="after/executive-full.png" alt="Executive screen after" loading="lazy"><figcaption>Executive screen after</figcaption></figure>
+</div></section>
+<section>
+<h2>Office <small>the office head</small></h2>
+<div class="pair">
+<figure><img src="before/office.png" alt="Office before" loading="lazy"><figcaption>Office before</figcaption></figure>
+<figure><img src="after/office.png" alt="Office after" loading="lazy"><figcaption>Office after</figcaption></figure>
+</div>
+<div class="pair wide">
+<figure><img src="before/office-full.png" alt="Office screen before" loading="lazy"><figcaption>Office screen before</figcaption></figure>
+<figure><img src="after/office-full.png" alt="Office screen after" loading="lazy"><figcaption>Office screen after</figcaption></figure>
+</div></section>
+<section>
+<h2>People <small>the portrait column</small></h2>
+<div class="pair">
+<figure><img src="before/people.png" alt="People before" loading="lazy"><figcaption>People before</figcaption></figure>
+<figure><img src="after/people.png" alt="People after" loading="lazy"><figcaption>People after</figcaption></figure>
+</div>
+<div class="pair wide">
+<figure><img src="before/people-full.png" alt="People screen before" loading="lazy"><figcaption>People screen before</figcaption></figure>
+<figure><img src="after/people-full.png" alt="People screen after" loading="lazy"><figcaption>People screen after</figcaption></figure>
+</div></section>
+<section>
+<h2>Elections <small>the candidate portrait</small></h2>
+<div class="pair">
+<figure><img src="before/elections.png" alt="Elections before" loading="lazy"><figcaption>Elections before</figcaption></figure>
+<figure><img src="after/elections.png" alt="Elections after" loading="lazy"><figcaption>Elections after</figcaption></figure>
+</div>
+<div class="pair wide">
+<figure><img src="before/elections-full.png" alt="Elections screen before" loading="lazy"><figcaption>Elections screen before</figcaption></figure>
+<figure><img src="after/elections-full.png" alt="Elections screen after" loading="lazy"><figcaption>Elections screen after</figcaption></figure>
+</div></section>
+<section>
+<h2>Press <small>the lead portrait</small></h2>
+<div class="pair">
+<figure><img src="before/press.png" alt="Press before" loading="lazy"><figcaption>Press before</figcaption></figure>
+<figure><img src="after/press.png" alt="Press after" loading="lazy"><figcaption>Press after</figcaption></figure>
+</div>
+<div class="pair wide">
+<figure><img src="before/press-full.png" alt="Press screen before" loading="lazy"><figcaption>Press screen before</figcaption></figure>
+<figure><img src="after/press-full.png" alt="Press screen after" loading="lazy"><figcaption>Press screen after</figcaption></figure>
+</div></section>
+</main></body></html>
