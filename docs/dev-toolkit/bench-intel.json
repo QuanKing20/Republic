@@ -1,0 +1,608 @@
+{
+ "generatedAt": "2026-12-14T17:29:48.360Z",
+ "node": "v26.14.0",
+ "platform": "win32",
+ "revision": "8172feb76d607b652722d5b2d68c140b718bf4c9",
+ "corpus": {
+  "sourceFiles": 61,
+  "definitions": 4137,
+  "tests": 200,
+  "duplicateFunctionNames": 27
+ },
+ "symbols": {
+  "tested": 15,
+  "skipped": [
+   {
+    "name": "chs",
+    "skipped": "not declared"
+   }
+  ],
+  "top1": {
+   "grep": 46.7,
+   "intel": 100,
+   "depmap": 100
+  },
+  "top3": {
+   "grep": 86.7,
+   "intel": 100,
+   "depmap": 100
+  }
+ },
+ "tasks": {
+  "tested": 8,
+  "authorWritten": true,
+  "coverage": {
+   "grep": 0.75,
+   "intel": 0.38,
+   "depmap": 0.56
+  },
+  "top1": {
+   "grep": 37.5,
+   "intel": 37.5,
+   "depmap": 37.5
+  }
+ },
+ "timings": {
+  "buildMs": {
+   "depmap": 337.1,
+   "intel": 397.89
+  },
+  "queryMs": {
+   "grep": 603.84,
+   "intel": 9.23,
+   "depmap": 4.62
+  },
+  "perQueryMs": {
+   "grep": 37.74,
+   "intel": 0.577,
+   "depmap": 0.289
+  }
+ },
+ "heap": {
+  "depmapRetainedMB": 8.6,
+  "intelRetainedMB": 33.71440887451172
+ },
+ "rows": {
+  "symbolRows": [
+   {
+    "name": "lgContext",
+    "want": "src/office.js",
+    "grep": [
+     "src/office.js"
+    ],
+    "intel": [
+     "src/office.js"
+    ],
+    "depmap": [
+     "src/office.js"
+    ],
+    "grepTop1": true,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "lgConf",
+    "want": "src/office.js",
+    "grep": [
+     "src/office.js",
+     "src/mind.js"
+    ],
+    "intel": [
+     "src/office.js"
+    ],
+    "depmap": [
+     "src/office.js"
+    ],
+    "grepTop1": true,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "lawLedger",
+    "want": "src/office.js",
+    "grep": [
+     "src/office.js",
+     "src/almanac.js"
+    ],
+    "intel": [
+     "src/office.js"
+    ],
+    "depmap": [
+     "src/office.js"
+    ],
+    "grepTop1": true,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "exAct",
+    "want": "src/exec.js",
+    "grep": [
+     "src/help.js",
+     "src/office.js",
+     "src/pack.js"
+    ],
+    "intel": [
+     "src/exec.js"
+    ],
+    "depmap": [
+     "src/exec.js"
+    ],
+    "grepTop1": false,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": false,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "ctSet",
+    "want": "src/courts.js",
+    "grep": [
+     "src/courts.js"
+    ],
+    "intel": [
+     "src/courts.js"
+    ],
+    "depmap": [
+     "src/courts.js"
+    ],
+    "grepTop1": true,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "enTick",
+    "want": "src/energy.js",
+    "grep": [
+     "src/energy.js",
+     "src/story.js"
+    ],
+    "intel": [
+     "src/energy.js"
+    ],
+    "depmap": [
+     "src/energy.js"
+    ],
+    "grepTop1": true,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "distBuild",
+    "want": "src/politics.js",
+    "grep": [
+     "src/congress.js",
+     "src/politics.js",
+     "src/campaign.js"
+    ],
+    "intel": [
+     "src/politics.js"
+    ],
+    "depmap": [
+     "src/politics.js"
+    ],
+    "grepTop1": false,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "loadText",
+    "want": "src/sim.js",
+    "grep": [
+     "src/menu.js",
+     "src/sim.js",
+     "src/save-browser.js"
+    ],
+    "intel": [
+     "src/sim.js"
+    ],
+    "depmap": [
+     "src/sim.js"
+    ],
+    "grepTop1": false,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "newGame",
+    "want": "src/sim.js",
+    "grep": [
+     "src/menu.js",
+     "src/sim.js"
+    ],
+    "intel": [
+     "src/sim.js"
+    ],
+    "depmap": [
+     "src/sim.js"
+    ],
+    "grepTop1": false,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "portraitSvg",
+    "want": "src/look.js",
+    "grep": [
+     "src/art.js",
+     "src/look.js",
+     "src/pface.js"
+    ],
+    "intel": [
+     "src/look.js"
+    ],
+    "depmap": [
+     "src/look.js"
+    ],
+    "grepTop1": false,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "sxPerson",
+    "want": "src/story.js",
+    "grep": [
+     "src/story.js",
+     "src/crew.js",
+     "src/stories.js"
+    ],
+    "intel": [
+     "src/story.js"
+    ],
+    "depmap": [
+     "src/story.js"
+    ],
+    "grepTop1": true,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "bTally",
+    "want": "src/exec.js",
+    "grep": [
+     "src/exdesk.js",
+     "src/exec.js",
+     "src/govui.js"
+    ],
+    "intel": [
+     "src/exec.js"
+    ],
+    "depmap": [
+     "src/exec.js"
+    ],
+    "grepTop1": false,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "chs",
+    "skipped": "not declared"
+   },
+   {
+    "name": "remember",
+    "want": "src/office.js",
+    "grep": [
+     "src/stories.js",
+     "src/office.js",
+     "src/alliance.js"
+    ],
+    "intel": [
+     "src/office.js",
+     "src/mind.js",
+     "src/office.js"
+    ],
+    "depmap": [
+     "src/office.js",
+     "src/mind.js",
+     "src/save-browser.js"
+    ],
+    "grepTop1": false,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "parse",
+    "want": "src/parser.js",
+    "grep": [
+     "src/parser.js",
+     "src/sim.js",
+     "src/menu.js"
+    ],
+    "intel": [
+     "src/parser.js",
+     "src/parser.js",
+     "src/policy.js"
+    ],
+    "depmap": [
+     "src/parser.js",
+     "src/sim.js"
+    ],
+    "grepTop1": true,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": true,
+    "intelTop3": true,
+    "depmapTop3": true
+   },
+   {
+    "name": "mem",
+    "want": "src/politics.js",
+    "grep": [
+     "src/stories.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "intel": [
+     "src/politics.js",
+     "src/screens.js",
+     "src/congress.js"
+    ],
+    "depmap": [
+     "src/politics.js",
+     "src/screens.js",
+     "src/office.js"
+    ],
+    "grepTop1": false,
+    "intelTop1": true,
+    "depmapTop1": true,
+    "grepTop3": false,
+    "intelTop3": true,
+    "depmapTop3": true
+   }
+  ],
+  "taskRows": [
+   {
+    "q": "twelve quarter law ledger second reading",
+    "want": [
+     "src/office.js"
+    ],
+    "grep": [
+     "src/office.js",
+     "src/help.js",
+     "src/almanac.js"
+    ],
+    "intel": [
+     "src/almanac.js",
+     "src/almanac.js",
+     "src/exdesk.js"
+    ],
+    "depmap": [
+     "src/office.js",
+     "src/exdesk.js",
+     "src/policy.js"
+    ],
+    "grepHit": 1,
+    "intelHit": 0,
+    "depmapHit": 1,
+    "depmapTop1": true,
+    "intelTop1": false
+   },
+   {
+    "q": "inconclusive law review record sponsor",
+    "want": [
+     "src/office.js",
+     "src/almanac.js"
+    ],
+    "grep": [
+     "src/office.js",
+     "src/almanac.js",
+     "src/help.js"
+    ],
+    "intel": [
+     "src/almanac.js",
+     "src/almanac.js",
+     "src/exdesk.js"
+    ],
+    "depmap": [
+     "src/legview.js",
+     "src/office.js",
+     "src/exdesk.js"
+    ],
+    "grepHit": 1,
+    "intelHit": 0.5,
+    "depmapHit": 0.5,
+    "depmapTop1": false,
+    "intelTop1": false
+   },
+   {
+    "q": "energy plant permit capacity price",
+    "want": [
+     "src/energy.js"
+    ],
+    "grep": [
+     "src/energyui.js",
+     "src/energy.js",
+     "src/help.js"
+    ],
+    "intel": [
+     "src/energy.js",
+     "src/energyui.js",
+     "src/energy.js"
+    ],
+    "depmap": [
+     "src/energyui.js"
+    ],
+    "grepHit": 1,
+    "intelHit": 1,
+    "depmapHit": 0,
+    "depmapTop1": false,
+    "intelTop1": true
+   },
+   {
+    "q": "transactional save load migration",
+    "want": [
+     "src/sim.js"
+    ],
+    "grep": [
+     "src/menu.js",
+     "src/sim.js",
+     "src/save-browser.js"
+    ],
+    "intel": [
+     "src/save-browser.js",
+     "src/drafting.js",
+     "src/menu.js"
+    ],
+    "depmap": [
+     "src/save-browser.js",
+     "src/sim.js",
+     "src/menu.js"
+    ],
+    "grepHit": 1,
+    "intelHit": 0,
+    "depmapHit": 1,
+    "depmapTop1": false,
+    "intelTop1": false
+   },
+   {
+    "q": "campaign spending election night",
+    "want": [
+     "src/career.js",
+     "src/contest.js"
+    ],
+    "grep": [
+     "src/help.js",
+     "src/candidacy.js",
+     "src/hq.js"
+    ],
+    "intel": [
+     "src/career.js",
+     "src/screens.js",
+     "src/career.js"
+    ],
+    "depmap": [
+     "src/screens.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "grepHit": 0,
+    "intelHit": 0.5,
+    "depmapHit": 0.5,
+    "depmapTop1": false,
+    "intelTop1": true
+   },
+   {
+    "q": "court injunction appeal precedent",
+    "want": [
+     "src/courts.js"
+    ],
+    "grep": [
+     "src/govui.js",
+     "src/courts.js",
+     "src/help.js"
+    ],
+    "intel": [
+     "src/almanac.js",
+     "src/govui.js",
+     "src/govui.js"
+    ],
+    "depmap": [
+     "src/govui.js",
+     "src/screens.js",
+     "src/almanac.js"
+    ],
+    "grepHit": 1,
+    "intelHit": 0,
+    "depmapHit": 0,
+    "depmapTop1": false,
+    "intelTop1": false
+   },
+   {
+    "q": "portrait paint face features",
+    "want": [
+     "src/paint.js",
+     "src/pface.js"
+    ],
+    "grep": [
+     "src/menu.js",
+     "src/exdesk.js",
+     "src/look.js"
+    ],
+    "intel": [
+     "src/art.js",
+     "src/econui.js",
+     "src/exdesk.js"
+    ],
+    "depmap": [
+     "src/paint.js",
+     "src/art.js",
+     "src/exdesk.js"
+    ],
+    "grepHit": 0,
+    "intelHit": 0,
+    "depmapHit": 0.5,
+    "depmapTop1": true,
+    "intelTop1": false
+   },
+   {
+    "q": "chamber vote tally quorum",
+    "want": [
+     "src/congress.js"
+    ],
+    "grep": [
+     "src/congress.js",
+     "src/screens.js",
+     "src/help.js"
+    ],
+    "intel": [
+     "src/congress.js",
+     "src/congress.js",
+     "src/office.js"
+    ],
+    "depmap": [
+     "src/congress.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "grepHit": 1,
+    "intelHit": 1,
+    "depmapHit": 1,
+    "depmapTop1": true,
+    "intelTop1": true
+   }
+  ]
+ },
+ "limitations": [
+  "Author-written 8-task set: it is the same person who chose the expected files, so task accuracy is a sanity check, not an independent benchmark.",
+  "Symbol ground truth is the single declaring file; a name declared twice is skipped rather than guessed.",
+  "Heap is read without a forced GC and is approximate; the process is not restarted between systems.",
+  "The depmap does not resolve shadowed locals or dynamic property access; intel.js is purely lexical."
+ ]
+}

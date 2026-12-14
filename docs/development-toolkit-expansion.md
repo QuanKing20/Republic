@@ -24,3 +24,11 @@ Targets are proposed pilot criteria; no achieved improvement is implied. Record 
 
 ## Coordination
 Existing assignments stay in force until verified handoff. Work handles #242 security correction; #237 gameplay and #241 artwork remain with their respective writers; Claude owns political experiment disposition. ChatGPT owns this isolated foundation branch only. After those checkpoints, coordinator may assign disjoint workstreams and integrate only after exact-head checks and independent technical review. Do not launch heavy simultaneous local workloads or repeat GPU qualification. Keep scope, evidence and accepted/rejected results in the existing ledgers.
+
+## Second tranche (measured, 2026-12-14)
+
+Freebuff lane `freebuff/toolkit-intelligence-replay-1214` from the frozen #243 head `8172feb76`. T1 and T2 only, as
+assigned. Results, exact numbers and limits: `docs/dev-toolkit/second-tranche.md`; research and the Tree-sitter decision:
+`docs/research/dev-toolkit.md`; raw evidence: `docs/dev-toolkit/`. The registry exit criteria above are **not** claimed
+as met: there is no corpus of captured failures and no human timing study, so "90% replay success" and "30% less
+discovery time" remain open.
