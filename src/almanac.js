@@ -102,6 +102,9 @@ function alWant(m,s,st){const pos=posOf(m),sig=signature(m,3),mood=alMood(m,st),
  if(key=="tax"&&alSurplus(s)&&Math.abs(pos[a])<1.2)side=1;
  // a pragmatist with a real crime problem acts on it, whatever the label
  if(key=="crime"&&need.crime>.5&&Math.abs(pos[a])<1.2)side=1;return{a,key,side}}
+// One law signing, four headline forms. The lawbook id picks the form, so consecutive laws from the
+// same governor do not print the same line; no random draw and nothing saved.
+function lawHeadline(me,t,n){return[`${me}: ${t}`,`${me} enacts ${t}`,`${t} becomes law in ${me}`,`New law in ${me}: ${t}`][(n||0)%4]}
 function alAgenda(st,m,s){const A=alInit(),L=alLeg(st,1),sp=who(L.sp),div=L.p!=m.p,pty=L.p=="D"?"Democratic":"Republican",me=sn(st);
  // in divided government the opposing Speaker often moves a bill of their own that the governor must sign, veto or live with
  const own=div&&sp&&hn(m.id,G.n.q+9)<.5,pr=own?sp:m,W=alWant(pr,s,st),key=W.key,side=W.side,a=W.a;
@@ -125,7 +128,7 @@ function alAgenda(st,m,s){const A=alInit(),L=alLeg(st,1),sp=who(L.sp),div=L.p!=m
  const old=alActive(st).find(e=>e.a==key&&e.sd!=side);if(old){if(old.lid)repealLaw(s,old.lid);old.st="repealed";old.rq=G.n.q;alog("state",`${me}: the legislature repeals the ${old.t} to make way for the ${T.t}.`,{w:1,st,ids:[pr.id]})}
  const law=enact(s,{t:T.t,p:P,dl:0},T.t,G.n.q);lawE.lid=law.id;lawE.r=own&&pr.p!=m.p&&Y>=N*2/3?"override":"signed";lawE.t=T.t;lawE.x=T.x;alNote(st,lawE);
  const t=`${pr.p==m.p?gov+" signs":Y>=N*2/3&&own?"Speaker "+pr.nm+"’s":gov+" signs"} the ${T.t} in ${me}, ${Y}–${N-Y}; it ${T.x}.`;
- rec("law",`${T.t} — ${POL[a][1]}`);alog("state",own&&pr.p!=m.p?`${me}: the ${T.t} ${sg}, ${Y}–${N-Y}; it ${T.x}.`:t,{w:(key=="crime"||ALT[key])&&s.pop>10?2:1,st,ids:own?[m.id,pr.id]:[m.id]});news(`${me}: ${T.t}`,t);chron(m,`Signed the ${T.t}`);if(own)chron(pr,`Carried the ${T.t}`);
+ rec("law",`${T.t} — ${POL[a][1]}`);alog("state",own&&pr.p!=m.p?`${me}: the ${T.t} ${sg}, ${Y}–${N-Y}; it ${T.x}.`:t,{w:(key=="crime"||ALT[key])&&s.pop>10?2:1,st,ids:own?[m.id,pr.id]:[m.id]});news(lawHeadline(me,T.t,A.lid),t);chron(m,`Signed the ${T.t}`);if(own)chron(pr,`Carried the ${T.t}`);
  m.rec=m.rec||[];m.rec.push([a,side]);if(m.rec.length>12)m.rec.shift()}
 // legislatures are re-elected every two years and swing with the national mood, the governor's record and their own margin
 // Each state's legislature is decided when its lower house is on the ballot (calendar.js: every two years in most states, every four in AL LA MD MS ND, odd years in NJ VA); careers

@@ -180,6 +180,35 @@ test("the Elections screen does not print an empty bordered card for a citizen",
   assert.match(g.run("ladderH()"), /Inside the/, "a sitting member still gets the card");
 });
 
+test("consecutive state laws are not all reported under the same headline grammar", () => {
+  const g = fresh();
+  const hs = J(g, `[1,2,3,4,5,6,7,8].map(n=>lawHeadline("Ohio","Roads Bond Act",n))`);
+  assert.equal(new Set(hs).size, 4, "four forms, not one repeated line: " + JSON.stringify(hs));
+  for (const h of hs) assert.ok(h.includes("Roads Bond Act"), "every form names the law: " + h);
+});
+
+test("an unanswered story states its own default outcome, not just that time passed", () => {
+  const g = fresh();
+  const r = J(g, `(()=>{G.sx.st=[];G.sx.cl={};G.inbox=[];
+    const s=STY.clo.mk("OH",1);s.t=s.t||STY.clo.title(s);sxAsk(s);
+    const it=G.inbox.find(i=>i.k=="sx"&&i.sid==s.id);it.due=G.n.q;expireInbox();
+    return{res:it.res,t:s.t,auto:STY.clo.auto(s)}})()`);
+  assert.ok(r.res.includes(r.t), "the resolution names the story: " + r.res);
+  assert.ok(r.res.includes(r.auto), "and states what the world did: " + r.res);
+  assert.notEqual(r.res, "You let it pass.", "the old generic line said nothing");
+});
+
+test("a story that ends because events moved on names its file and outcome", () => {
+  const g = fresh();
+  const r = J(g, `(()=>{G.sx.st=[];G.sx.cl={};G.inbox=[];
+    const s=STY.clo.mk("OH",2);s.t=s.t||STY.clo.title(s);sxAsk(s);
+    const it=G.inbox.find(i=>i.k=="sx"&&i.sid==s.id);sxEnd(s,"The company announced its decision.");
+    return{res:it.res,t:s.t}})()`);
+  assert.ok(r.res.includes(r.t), "the closed item names the story: " + r.res);
+  assert.ok(r.res.includes("The company announced its decision."), "and gives the outcome: " + r.res);
+  assert.doesNotMatch(r.res, /^Overtaken by events\.$/);
+});
+
 test("moving on from a lost bill states the cost instead of 'Noted'", () => {
   const g = fresh();
   const id = g.run(`(()=>{post("fail",{key:"ftest",t:"“Roads Act” failed",body:"The chamber rejected it.",why:"A failed bill can be reintroduced with what you learned.",dl:3,opts:[{id:"refile",l:"Reintroduce it (1 slot)"},{id:"ok",l:"Move on"}]});return G.inbox[G.inbox.length-1].id})()`);

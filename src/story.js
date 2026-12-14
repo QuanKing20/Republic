@@ -53,7 +53,7 @@ function sxMake(k,sc,cast,d,why,slant){const X=G.sx,s={id:X.sid++,k,q:G.n.q,t0:G
 function sxLog(s,t,you){s.log.push({q:G.n.q,d:dt(),t,y:you?1:0})}
 function sxStage(s,n){s.stg=n;s.t0=G.n.q;s.pend=0}
 function sxEnd(s,t){if(!s.open)return;s.open=0;s.end=G.n.q;if(t)sxLog(s,t);const X=G.sx;X.hist.unshift({id:s.id,k:s.k,q:s.q,end:G.n.q,sc:s.sc,t:s.t,out:t||"",you:s.act.length,actors:sxCastKeys(s.cast)});if(s.t&&s.sc)alog("crisis",`${sn(s.sc)}: ${s.t}${t?" — "+t:""}`,{w:s.act.length?2:1,st:s.sc,ids:s.act.length?[0]:[]});if(X.hist.length>40)X.hist.pop();
- const it=G.inbox.find(i=>i.k=="sx"&&i.sid==s.id&&i.st=="open");if(it){it.st="expired";it.res="Overtaken by events."}}
+ const it=G.inbox.find(i=>i.k=="sx"&&i.sid==s.id&&i.st=="open");if(it){it.st="expired";it.res=s.t?`“${s.t}” closed: ${t||"the story ended."}`:(t||"Overtaken by events.")}}
 // the three outlets report each development in their own way; interest depends on theme, region and their investigative priorities
 function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;news(h,d);
  for(const o of["led","her","dis"]){const w=(OUTX[o].w[s.k]||1)*(o=="her"?1+Math.max(0,lean)/60:o=="dis"?1+Math.max(0,-lean)/60:1)*(s.sc==G.home?1.3:1);if(hn(s.id*7+G.n.q,o.length+s.stg)>.42*w+.25&&o!="led")continue;
@@ -92,7 +92,7 @@ function sxOther(sid,oid){return sxRng(()=>{const s=G.sx.st.find(x=>x.id==sid);i
  if(oid=="call"){if(!sxSlot())return render();remember(g,"help",3,"you called to offer support",0);s.oth=1;sxLog(s,`You called Gov. ${g.nm}: “Washington is watching.”`,1);s.act.push({q:G.n.q,d:dt(),t:"Called the governor",r:""});msg=`${g.nm} took your call.`}
  else{pub("press",.15,`You spoke up about ${sn(s.sc)}`);remember(g,"note",1,"you commented on their state’s crisis",0);s.oth=1;sxLog(s,"You commented publicly.",1);s.act.push({q:G.n.q,d:dt(),t:"Commented publicly",r:""})}render()})}
 function sxInbox(it,oid,done){if(oid=="go"){it.st="open";tab="Stories";SXV=it.sid;return render()}const r=sxDo(it.sid,oid),st=G.sx.st.find(x=>x.id==it.sid);if(!r&&it.st=="open")return;/* the item stays open while the story still has decisions waiting */if(it.st=="open"&&!(st&&st.open&&st.pend))done(r||"Done.")}
-function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)return;if(s.pend){s.pend=0;if(s.acted){it.res="You handled it.";return}s.ign++;const T=STY[s.k];const r=T.auto?T.auto(s):"";if(s.k!="out")sxLog(s,"You let the moment pass"+(r?": "+r:"."),1);it.res="You let it pass."}}
+function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)return;if(s.pend){s.pend=0;if(s.acted){it.res=`You acted on “${s.t||"the story"}”, then let the rest of the deadline pass.`;return}s.ign++;const T=STY[s.k];const r=T.auto?T.auto(s):"";if(s.k!="out")sxLog(s,"You let the moment pass"+(r?": "+r:"."),1);it.res=`You let the moment pass${s.t?` on “${s.t}”`: ""}. ${r||"The matter went forward without you."}`}}
 // ---- the quarterly tick
 function sxTick(){sxInit();return sxRng(sxTick0)}
 function sxTick0(){const X=G.sx;X.halt=null;if(typeof pfAssign=="function")pfAssign();const q=G.n.q;
