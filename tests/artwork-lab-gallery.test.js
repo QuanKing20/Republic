@@ -681,3 +681,99 @@ test("the page pins the revision it was built from, so the evidence names the co
   assert.match(summary.revision || "", /^[0-9a-f]{40}$/, "the summary carries the same revision");
   fs.rmSync(root, { recursive: true, force: true });
 });
+
+// ---- the next lane: holdouts, faults, directions, in-game banners, owner preference
+
+test("the next-generation section reports false approvals before and after the fault detectors", () => {
+  const root = tmpRoot();
+  artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
+  const shot = path.relative(root, png(root, "QA/screenshots/art-next/directions/citizen-office-hall-wide.png"));
+  put(root, "QA/screenshots/art-next/next.json", JSON.stringify({
+    schema: "republic.art.next/1",
+    holdout: { summary: {
+      pool: 5, cases: 75,
+      clean: { n: 5, anyFault: 0 }, realism: { n: 40, anyFault: 12 }, decoy: { n: 30, anyFault: 18 },
+      faults: { bounds: { blockiness: 1.6, letterbox: 0.02 }, flagRate: { blockiness: 0.1, letterbox: 0.06 } },
+      ensemble: { v1: { approved: 13, of: 70 }, v2: { approved: 0, of: 70 }, cleanKept: { v1: 5, v2: 5, of: 5 },
+        byFamily: { jpeg55: { v1: 4, v2: 0 }, bloom: { v1: 3, v2: 0 } } },
+    } },
+    directions: {
+      rows: [{ id: "citizen-office-hall-wide", scene: "citizen-office", direction: "hall-wide", file: shot, control: 0.82,
+        faults: {}, iqa: {} }],
+      diversity: { "citizen-office": { pairs: 15, layoutMean: 0.21, layoutMax: 0.44, luminanceSpread: 0.12, controlMean: 0.8 } },
+    },
+    retry: { rows: [{ case: "cast025a-oversharp", fault: "halo", correction: "reduce the sharpening",
+      attempts: [{ attempt: 1, control: 0.71, faults: ["halo"] }, { attempt: 2, control: 0.66, faults: ["halo"] }] }] },
+  }));
+  const out = path.join(root, "gallery");
+  build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(html, /Next generation/);
+  assert.match(html, /13\/70/, "the false approvals of the four axes alone are stated");
+  assert.match(html, /0\/70/, "and the number after the fault detectors");
+  assert.match(html, /Six directions per priority scene/);
+  assert.match(html, /hall-wide/);
+  assert.match(html, /Bounded retries/);
+  assert.match(html, /0\.21/, "layout diversity reaches the page");
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("the in-game section shows the banner as the game draws it, with a caption contrast verdict", () => {
+  const root = tmpRoot();
+  artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
+  const shot = path.relative(root, png(root, "QA/screenshots/art-next/ingame/x-office.png"));
+  put(root, "QA/screenshots/art-next/ingame/ingame.json", JSON.stringify({
+    schema: "republic.art.ingame/1", screen: "Office", width: 1440,
+    summary: { candidates: 1, captionFails: 1, minRatio: 2.4, broken: 0 },
+    rows: [{ file: "QA/screenshots/art-next/directions/x.png", shot, minRatio: 2.4, minNeed: 4.5, glare: 3.1, verdict: "caption-fails",
+      picture: { lum: 0.42 } }],
+  }));
+  const out = path.join(root, "gallery");
+  build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(html, /The painting where the game puts it/);
+  assert.match(html, /2\.40/, "the measured ratio is printed");
+  assert.match(html, /caption-fails/);
+  // The banner is copied beside the page and named by its bytes, so the assertion is on the drawn figure, not the file.
+  assert.match(html, /caption 2\.40:1/, "the banner screenshot is drawn with its ratio");
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("the preference section states how to open the review and export, and labels a simulation as one", () => {
+  const root = tmpRoot();
+  artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
+  const out = path.join(root, "gallery");
+  build({ base: root, out });
+  let html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(html, /npm run art:review/, "the exact command to open the gallery");
+  assert.match(html, /127\.0\.0\.1:8017/, "the exact address");
+  assert.match(html, /Export choices/);
+  assert.match(html, /art_prefs\.py --file=/, "the command that reads the export");
+
+  put(root, "QA/screenshots/art-next/prefs.json", JSON.stringify({
+    schema: "republic.art.prefs/1", source: "simulation", votes: 46,
+    counts: { "agree-keep": 20, "preference-no": 5, "objective-no": 18, unsure: 3, missing: 0 },
+    profile: { technical: { keep: 70.1, no: 44.8, separation: 25.3 } },
+    fit: { trained: true, loocv: { correct: 38, of: 46 }, weights: { technical: 1.5 } },
+  }));
+  build({ base: root, out });
+  html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(html, /This is a simulation/);
+  assert.match(html, /38\/46/);
+  assert.match(html, /taste, not a defect/);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("the next section states how far the paper can be dimmed and where AA breaks", () => {
+  const root = tmpRoot();
+  artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
+  put(root, "QA/screenshots/art-next/next.json", JSON.stringify({ schema: "republic.art.next/1" }));
+  const out = path.join(root, "gallery");
+  build({ base: root, out });
+  const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(html, /how far paper can be dimmed/);
+  assert.match(html, /4\.67:1/, "the safe tone is stated");
+  assert.match(html, /4\.49:1/, "and the tone that fails");
+  assert.match(html, /tests\/paper-tone\.test\.js/);
+  fs.rmSync(root, { recursive: true, force: true });
+});

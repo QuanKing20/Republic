@@ -1,2 +1,9 @@
 *.cmd text eol=crlf
 *.bat text eol=crlf
+
+# Evidence files are byte-hashed by the tests, so their line endings must be the bytes that were hashed on a Linux
+# runner: force LF for the review records and the pages built from them, whatever the local checkout policy is.
+QA/screenshots/**/*.json text eol=lf
+QA/screenshots/**/*.html text eol=lf
+QA/screenshots/**/*.css text eol=lf
+QA/screenshots/**/*.md text eol=lf

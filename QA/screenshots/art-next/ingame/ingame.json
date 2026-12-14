@@ -1,0 +1,1374 @@
+{
+ "schema": "republic.art.ingame/1",
+ "at": "2026-12-14T08:46:17.325Z",
+ "screen": "Office",
+ "width": 1440,
+ "url": "file://C:/Users/dquan/Projects/Republic-worktrees/gvi/index.html",
+ "original": {
+  "src": "assets/scenes/citizen-office.webp",
+  "hero": "office-head has-art office-head-comeback"
+ },
+ "banner": {
+  "w": 1184,
+  "h": 219
+ },
+ "rows": [
+  {
+   "file": "QA/screenshots/art-next/directions/citizen-office-crowded-work.png",
+   "shot": "QA/screenshots/art-next/ingame/citizen-office-crowded-work-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 6.92,
+     "need": 4.5,
+     "behindLum": 0.0221,
+     "behindSd": 0.0134
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 11.74,
+     "need": 3,
+     "behindLum": 0.0243,
+     "behindSd": 0.0114
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 11.74,
+     "need": 4.5,
+     "behindLum": 0.0235,
+     "behindSd": 0.0112
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 10.79,
+     "need": 4.5,
+     "behindLum": 0.0203,
+     "behindSd": 0.0076
+    }
+   ],
+   "picture": {
+    "r": 75.97883885597926,
+    "g": 73.02727770578798,
+    "b": 69.0400160434407,
+    "lum": 0.1127,
+    "sd": 0.1505,
+    "n": 259296
+   },
+   "minRatio": 6.92,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 112700,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/citizen-office-desk-low.png",
+   "shot": "QA/screenshots/art-next/ingame/citizen-office-desk-low-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.04,
+     "need": 4.5,
+     "behindLum": 0.0209,
+     "behindSd": 0.0077
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.3,
+     "need": 3,
+     "behindLum": 0.0156,
+     "behindSd": 0.0079
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.16,
+     "need": 4.5,
+     "behindLum": 0.0156,
+     "behindSd": 0.0126
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 11.26,
+     "need": 4.5,
+     "behindLum": 0.0174,
+     "behindSd": 0.0093
+    }
+   ],
+   "picture": {
+    "r": 63.06793008762187,
+    "g": 55.88793888066148,
+    "b": 49.98379843884981,
+    "lum": 0.0732,
+    "sd": 0.1197,
+    "n": 259296
+   },
+   "minRatio": 7.04,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 73200,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/citizen-office-hall-wide.png",
+   "shot": "QA/screenshots/art-next/ingame/citizen-office-hall-wide-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.63,
+     "need": 4.5,
+     "behindLum": 0.0154,
+     "behindSd": 0.0134
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.47,
+     "need": 3,
+     "behindLum": 0.0148,
+     "behindSd": 0.0085
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.94,
+     "need": 4.5,
+     "behindLum": 0.0119,
+     "behindSd": 0.0111
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 12.97,
+     "need": 4.5,
+     "behindLum": 0.0085,
+     "behindSd": 0.0026
+    }
+   ],
+   "picture": {
+    "r": 53.105767154140445,
+    "g": 47.2186458718993,
+    "b": 43.31732460199926,
+    "lum": 0.0517,
+    "sd": 0.0947,
+    "n": 259296
+   },
+   "minRatio": 7.63,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 51700,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/citizen-office-night-lamp.png",
+   "shot": "QA/screenshots/art-next/ingame/citizen-office-night-lamp-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.65,
+     "need": 4.5,
+     "behindLum": 0.0152,
+     "behindSd": 0.0084
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.34,
+     "need": 3,
+     "behindLum": 0.0154,
+     "behindSd": 0.009
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.36,
+     "need": 4.5,
+     "behindLum": 0.0146,
+     "behindSd": 0.009
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 12.14,
+     "need": 4.5,
+     "behindLum": 0.0125,
+     "behindSd": 0.0057
+    }
+   ],
+   "picture": {
+    "r": 47.106785295569544,
+    "g": 44.10646519807479,
+    "b": 36.68217789707516,
+    "lum": 0.0391,
+    "sd": 0.0692,
+    "n": 259296
+   },
+   "minRatio": 7.65,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 39100,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/citizen-office-vaulted-public.png",
+   "shot": "QA/screenshots/art-next/ingame/citizen-office-vaulted-public-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.78,
+     "need": 4.5,
+     "behindLum": 0.0141,
+     "behindSd": 0.0045
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.4,
+     "need": 3,
+     "behindLum": 0.0151,
+     "behindSd": 0.0057
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.32,
+     "need": 4.5,
+     "behindLum": 0.0148,
+     "behindSd": 0.0056
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 11.43,
+     "need": 4.5,
+     "behindLum": 0.0164,
+     "behindSd": 0.0025
+    }
+   ],
+   "picture": {
+    "r": 58.636967018388255,
+    "g": 55.884417808219176,
+    "b": 52.809029063309886,
+    "lum": 0.0596,
+    "sd": 0.0894,
+    "n": 259296
+   },
+   "minRatio": 7.78,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 59600,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/citizen-office-window-left.png",
+   "shot": "QA/screenshots/art-next/ingame/citizen-office-window-left-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 6.81,
+     "need": 4.5,
+     "behindLum": 0.0233,
+     "behindSd": 0.0168
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 12.4,
+     "need": 3,
+     "behindLum": 0.0204,
+     "behindSd": 0.0185
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.28,
+     "need": 4.5,
+     "behindLum": 0.015,
+     "behindSd": 0.0097
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 12.71,
+     "need": 4.5,
+     "behindLum": 0.0097,
+     "behindSd": 0.0023
+    }
+   ],
+   "picture": {
+    "r": 71.04956883253116,
+    "g": 64.20940932370726,
+    "b": 57.54955726274219,
+    "lum": 0.0897,
+    "sd": 0.1363,
+    "n": 259296
+   },
+   "minRatio": 6.81,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 89700,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/governor-office-crowded-work.png",
+   "shot": "QA/screenshots/art-next/ingame/governor-office-crowded-work-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 8.31,
+     "need": 4.5,
+     "behindLum": 0.01,
+     "behindSd": 0.0039
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 14.84,
+     "need": 3,
+     "behindLum": 0.0088,
+     "behindSd": 0.0039
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 14.17,
+     "need": 4.5,
+     "behindLum": 0.0109,
+     "behindSd": 0.0065
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 13.02,
+     "need": 4.5,
+     "behindLum": 0.0083,
+     "behindSd": 0.0014
+    }
+   ],
+   "picture": {
+    "r": 56.963115512773044,
+    "g": 49.76683018635073,
+    "b": 44.27261893743058,
+    "lum": 0.0545,
+    "sd": 0.0856,
+    "n": 259296
+   },
+   "minRatio": 8.31,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 54500,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/governor-office-desk-low.png",
+   "shot": "QA/screenshots/art-next/ingame/governor-office-desk-low-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 8.26,
+     "need": 4.5,
+     "behindLum": 0.0104,
+     "behindSd": 0.0036
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 14.21,
+     "need": 3,
+     "behindLum": 0.0114,
+     "behindSd": 0.0039
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.72,
+     "need": 4.5,
+     "behindLum": 0.0129,
+     "behindSd": 0.0033
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 12.26,
+     "need": 4.5,
+     "behindLum": 0.0119,
+     "behindSd": 0.0008
+    }
+   ],
+   "picture": {
+    "r": 59.6549040478835,
+    "g": 54.65360437492287,
+    "b": 48.67984465630013,
+    "lum": 0.0636,
+    "sd": 0.0956,
+    "n": 259296
+   },
+   "minRatio": 8.26,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 63600,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/governor-office-hall-wide.png",
+   "shot": "QA/screenshots/art-next/ingame/governor-office-hall-wide-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 6.95,
+     "need": 4.5,
+     "behindLum": 0.0218,
+     "behindSd": 0.0167
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 12.95,
+     "need": 3,
+     "behindLum": 0.0174,
+     "behindSd": 0.0123
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.32,
+     "need": 4.5,
+     "behindLum": 0.0148,
+     "behindSd": 0.0091
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 11.73,
+     "need": 4.5,
+     "behindLum": 0.0147,
+     "behindSd": 0.005
+    }
+   ],
+   "picture": {
+    "r": 61.7684113908429,
+    "g": 55.818250185116625,
+    "b": 51.426844224361346,
+    "lum": 0.0703,
+    "sd": 0.1239,
+    "n": 259296
+   },
+   "minRatio": 6.95,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 70300,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/governor-office-night-lamp.png",
+   "shot": "QA/screenshots/art-next/ingame/governor-office-night-lamp-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 8.23,
+     "need": 4.5,
+     "behindLum": 0.0106,
+     "behindSd": 0.0028
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 14.52,
+     "need": 3,
+     "behindLum": 0.0101,
+     "behindSd": 0.0029
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 14.31,
+     "need": 4.5,
+     "behindLum": 0.0103,
+     "behindSd": 0.0043
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 12.82,
+     "need": 4.5,
+     "behindLum": 0.0092,
+     "behindSd": 0.0021
+    }
+   ],
+   "picture": {
+    "r": 48.23511353819573,
+    "g": 43.62452563865235,
+    "b": 37.91976737010984,
+    "lum": 0.0432,
+    "sd": 0.0773,
+    "n": 259296
+   },
+   "minRatio": 8.23,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 43200,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/governor-office-vaulted-public.png",
+   "shot": "QA/screenshots/art-next/ingame/governor-office-vaulted-public-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.64,
+     "need": 4.5,
+     "behindLum": 0.0153,
+     "behindSd": 0.006
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.38,
+     "need": 3,
+     "behindLum": 0.0152,
+     "behindSd": 0.0066
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.1,
+     "need": 4.5,
+     "behindLum": 0.0159,
+     "behindSd": 0.0059
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 10.3,
+     "need": 4.5,
+     "behindLum": 0.0237,
+     "behindSd": 0.0039
+    }
+   ],
+   "picture": {
+    "r": 60.23521380970011,
+    "g": 56.40599546464272,
+    "b": 52.87126295816364,
+    "lum": 0.063,
+    "sd": 0.0966,
+    "n": 259296
+   },
+   "minRatio": 7.64,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 63000,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/governor-office-window-left.png",
+   "shot": "QA/screenshots/art-next/ingame/governor-office-window-left-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.83,
+     "need": 4.5,
+     "behindLum": 0.0137,
+     "behindSd": 0.0099
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 14.35,
+     "need": 3,
+     "behindLum": 0.0108,
+     "behindSd": 0.0114
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 15.06,
+     "need": 4.5,
+     "behindLum": 0.0073,
+     "behindSd": 0.0015
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 13.22,
+     "need": 4.5,
+     "behindLum": 0.0074,
+     "behindSd": 0.0015
+    }
+   ],
+   "picture": {
+    "r": 46.84096168085894,
+    "g": 41.92991793163026,
+    "b": 38.99588886832038,
+    "lum": 0.0452,
+    "sd": 0.0947,
+    "n": 259296
+   },
+   "minRatio": 7.83,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 45200,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/legislative-office-crowded-work.png",
+   "shot": "QA/screenshots/art-next/ingame/legislative-office-crowded-work-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.25,
+     "need": 4.5,
+     "behindLum": 0.0188,
+     "behindSd": 0.0086
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.36,
+     "need": 3,
+     "behindLum": 0.0153,
+     "behindSd": 0.005
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.38,
+     "need": 4.5,
+     "behindLum": 0.0145,
+     "behindSd": 0.004
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 11.03,
+     "need": 4.5,
+     "behindLum": 0.0188,
+     "behindSd": 0.0062
+    }
+   ],
+   "picture": {
+    "r": 61.904101875848454,
+    "g": 58.106102678020484,
+    "b": 52.2545045045045,
+    "lum": 0.0648,
+    "sd": 0.0896,
+    "n": 259296
+   },
+   "minRatio": 7.25,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 64800,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/legislative-office-desk-low.png",
+   "shot": "QA/screenshots/art-next/ingame/legislative-office-desk-low-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.89,
+     "need": 4.5,
+     "behindLum": 0.0132,
+     "behindSd": 0.002
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.68,
+     "need": 3,
+     "behindLum": 0.0138,
+     "behindSd": 0.0027
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.28,
+     "need": 4.5,
+     "behindLum": 0.015,
+     "behindSd": 0.0053
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 11.66,
+     "need": 4.5,
+     "behindLum": 0.0151,
+     "behindSd": 0.0022
+    }
+   ],
+   "picture": {
+    "r": 60.06278538812786,
+    "g": 53.79247655189436,
+    "b": 45.057243459212636,
+    "lum": 0.0593,
+    "sd": 0.0933,
+    "n": 259296
+   },
+   "minRatio": 7.89,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 59300,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/legislative-office-hall-wide.png",
+   "shot": "QA/screenshots/art-next/ingame/legislative-office-hall-wide-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.35,
+     "need": 4.5,
+     "behindLum": 0.0179,
+     "behindSd": 0.0086
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 12.7,
+     "need": 3,
+     "behindLum": 0.0187,
+     "behindSd": 0.0099
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 12.29,
+     "need": 4.5,
+     "behindLum": 0.0202,
+     "behindSd": 0.0102
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 11.99,
+     "need": 4.5,
+     "behindLum": 0.0133,
+     "behindSd": 0.0035
+    }
+   ],
+   "picture": {
+    "r": 61.22912424410712,
+    "g": 53.67280636801185,
+    "b": 44.063275175860795,
+    "lum": 0.0514,
+    "sd": 0.0742,
+    "n": 259296
+   },
+   "minRatio": 7.35,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 51400,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/legislative-office-night-lamp.png",
+   "shot": "QA/screenshots/art-next/ingame/legislative-office-night-lamp-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.84,
+     "need": 4.5,
+     "behindLum": 0.0136,
+     "behindSd": 0.0049
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.51,
+     "need": 3,
+     "behindLum": 0.0146,
+     "behindSd": 0.0042
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.44,
+     "need": 4.5,
+     "behindLum": 0.0142,
+     "behindSd": 0.0069
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 11.48,
+     "need": 4.5,
+     "behindLum": 0.0161,
+     "behindSd": 0.0088
+    }
+   ],
+   "picture": {
+    "r": 54.26283475256078,
+    "g": 59.06765241268666,
+    "b": 48.01976505615204,
+    "lum": 0.0666,
+    "sd": 0.1186,
+    "n": 259296
+   },
+   "minRatio": 7.84,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 66600,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/legislative-office-vaulted-public.png",
+   "shot": "QA/screenshots/art-next/ingame/legislative-office-vaulted-public-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.27,
+     "need": 4.5,
+     "behindLum": 0.0186,
+     "behindSd": 0.0112
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 12.76,
+     "need": 3,
+     "behindLum": 0.0184,
+     "behindSd": 0.0089
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 12.65,
+     "need": 4.5,
+     "behindLum": 0.0182,
+     "behindSd": 0.0065
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 11.26,
+     "need": 4.5,
+     "behindLum": 0.0174,
+     "behindSd": 0.0061
+    }
+   ],
+   "picture": {
+    "r": 66.56320190053067,
+    "g": 62.10497269529804,
+    "b": 55.717161082315194,
+    "lum": 0.0711,
+    "sd": 0.0969,
+    "n": 259296
+   },
+   "minRatio": 7.27,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 71100,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/legislative-office-window-left.png",
+   "shot": "QA/screenshots/art-next/ingame/legislative-office-window-left-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.98,
+     "need": 4.5,
+     "behindLum": 0.0125,
+     "behindSd": 0.005
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 14.12,
+     "need": 3,
+     "behindLum": 0.0118,
+     "behindSd": 0.0054
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 14.46,
+     "need": 4.5,
+     "behindLum": 0.0097,
+     "behindSd": 0.0035
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 12.82,
+     "need": 4.5,
+     "behindLum": 0.0092,
+     "behindSd": 0.0006
+    }
+   ],
+   "picture": {
+    "r": 56.17693678267308,
+    "g": 51.49954492163396,
+    "b": 46.16756139701345,
+    "lum": 0.0651,
+    "sd": 0.1114,
+    "n": 259296
+   },
+   "minRatio": 7.98,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 65100,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/president-office-crowded-work.png",
+   "shot": "QA/screenshots/art-next/ingame/president-office-crowded-work-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.98,
+     "need": 4.5,
+     "behindLum": 0.0125,
+     "behindSd": 0.006
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.83,
+     "need": 3,
+     "behindLum": 0.0131,
+     "behindSd": 0.0059
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 14.19,
+     "need": 4.5,
+     "behindLum": 0.0108,
+     "behindSd": 0.0043
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 12.67,
+     "need": 4.5,
+     "behindLum": 0.0099,
+     "behindSd": 0.002
+    }
+   ],
+   "picture": {
+    "r": 61.166041898062446,
+    "g": 54.65368922004196,
+    "b": 49.09312137479946,
+    "lum": 0.0592,
+    "sd": 0.0805,
+    "n": 259296
+   },
+   "minRatio": 7.98,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 59200,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/president-office-desk-low.png",
+   "shot": "QA/screenshots/art-next/ingame/president-office-desk-low-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.04,
+     "need": 4.5,
+     "behindLum": 0.0209,
+     "behindSd": 0.0173
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 14.26,
+     "need": 3,
+     "behindLum": 0.0112,
+     "behindSd": 0.0059
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 14.34,
+     "need": 4.5,
+     "behindLum": 0.0102,
+     "behindSd": 0.0048
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 12.73,
+     "need": 4.5,
+     "behindLum": 0.0096,
+     "behindSd": 0.003
+    }
+   ],
+   "picture": {
+    "r": 62.32632589781562,
+    "g": 56.86630723188942,
+    "b": 52.527775206713564,
+    "lum": 0.0781,
+    "sd": 0.1376,
+    "n": 259296
+   },
+   "minRatio": 7.04,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 78100,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/president-office-hall-wide.png",
+   "shot": "QA/screenshots/art-next/ingame/president-office-hall-wide-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.7,
+     "need": 4.5,
+     "behindLum": 0.0148,
+     "behindSd": 0.007
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.59,
+     "need": 3,
+     "behindLum": 0.0142,
+     "behindSd": 0.0065
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 13.92,
+     "need": 4.5,
+     "behindLum": 0.012,
+     "behindSd": 0.0065
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 12.48,
+     "need": 4.5,
+     "behindLum": 0.0108,
+     "behindSd": 0.0039
+    }
+   ],
+   "picture": {
+    "r": 66.67344656300136,
+    "g": 63.692197334320625,
+    "b": 62.17028415401703,
+    "lum": 0.0964,
+    "sd": 0.1653,
+    "n": 259296
+   },
+   "minRatio": 7.7,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 96400,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/president-office-night-lamp.png",
+   "shot": "QA/screenshots/art-next/ingame/president-office-night-lamp-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 8.47,
+     "need": 4.5,
+     "behindLum": 0.0089,
+     "behindSd": 0.0019
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 14.69,
+     "need": 3,
+     "behindLum": 0.0094,
+     "behindSd": 0.0022
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 14.75,
+     "need": 4.5,
+     "behindLum": 0.0085,
+     "behindSd": 0.0018
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 13.06,
+     "need": 4.5,
+     "behindLum": 0.0081,
+     "behindSd": 0.0006
+    }
+   ],
+   "picture": {
+    "r": 42.486062260891025,
+    "g": 40.57709336048377,
+    "b": 36.73291913488831,
+    "lum": 0.0322,
+    "sd": 0.0556,
+    "n": 259296
+   },
+   "minRatio": 8.47,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 32200,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/president-office-vaulted-public.png",
+   "shot": "QA/screenshots/art-next/ingame/president-office-vaulted-public-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.29,
+     "need": 4.5,
+     "behindLum": 0.0184,
+     "behindSd": 0.0083
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 12.7,
+     "need": 3,
+     "behindLum": 0.0187,
+     "behindSd": 0.0102
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 12.6,
+     "need": 4.5,
+     "behindLum": 0.0185,
+     "behindSd": 0.0105
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 10.31,
+     "need": 4.5,
+     "behindLum": 0.0236,
+     "behindSd": 0.0075
+    }
+   ],
+   "picture": {
+    "r": 62.26718884980871,
+    "g": 60.50860792299149,
+    "b": 60.25004627915587,
+    "lum": 0.0713,
+    "sd": 0.0948,
+    "n": 259296
+   },
+   "minRatio": 7.29,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 71300,
+   "verdict": "ok"
+  },
+  {
+   "file": "QA/screenshots/art-next/directions/president-office-window-left.png",
+   "shot": "QA/screenshots/art-next/ingame/president-office-window-left-office.png",
+   "complete": true,
+   "natural": [
+    1344,
+    768
+   ],
+   "caption": [
+    {
+     "text": "Your political journey · Q2 2029",
+     "size": 11.5,
+     "ratio": 7.27,
+     "need": 4.5,
+     "behindLum": 0.0186,
+     "behindSd": 0.0118
+    },
+    {
+     "text": "Dana Whitfield",
+     "size": 43.2,
+     "ratio": 13.01,
+     "need": 3,
+     "behindLum": 0.0171,
+     "behindSd": 0.012
+    },
+    {
+     "text": "Former official · Ohio D Democrat",
+     "size": 15,
+     "ratio": 12.98,
+     "need": 4.5,
+     "behindLum": 0.0165,
+     "behindSd": 0.0123
+    },
+    {
+     "text": "D Democrat",
+     "size": 12,
+     "ratio": 10.16,
+     "need": 4.5,
+     "behindLum": 0.0247,
+     "behindSd": 0.014
+    }
+   ],
+   "picture": {
+    "r": 54.095269498951005,
+    "g": 51.04663010613353,
+    "b": 49.25439651980748,
+    "lum": 0.0643,
+    "sd": 0.1219,
+    "n": 259296
+   },
+   "minRatio": 7.27,
+   "minNeed": 4.5,
+   "panel": "rgba(0, 0, 0, 0)",
+   "glare": 64300,
+   "verdict": "ok"
+  }
+ ],
+ "errors": [],
+ "worst": {
+  "file": "QA/screenshots/art-next/directions/citizen-office-window-left.png",
+  "shot": "QA/screenshots/art-next/ingame/worst-office.png"
+ },
+ "summary": {
+  "candidates": 24,
+  "broken": 0,
+  "captionFails": 0,
+  "noCaption": 0,
+  "minRatio": 6.81,
+  "brightest": "QA/screenshots/art-next/directions/citizen-office-crowded-work.png"
+ }
+}

@@ -169,6 +169,35 @@ function rng(seed) {
 }
 const permutations = (n, seed) => { const r = rng(seed), out = []; for (let i = 0; i < n; i++) out.push(r() < 0.5 ? ["a", "b"] : ["b", "a"]); return out; };
 
+// --- published copies --------------------------------------------------------------------------------------------
+// The full crops are rebuilt output and are not committed. A committed page that links them shows a hole on every
+// fresh checkout, so the page shows a 720 px copy written beside it, and this is what writes the copy. The bytes of
+// the copy are never measured: the measurements in bench.json are of the full crop, and the record says which.
+async function publishCrops(browser, record, suite) {
+  const dir = path.join(path.dirname(RECORD), "gallery", "bench");
+  fs.mkdirSync(dir, { recursive: true });
+  const page = await browser.newPage({ viewport: { width: 720, height: 480 } });
+  let written = 0, bytes = 0;
+  for (const c of suite) {
+    for (const side of ["a", "b"]) {
+      const src = path.join(ROOT, c.sides[side].file);
+      const jpg = await page.evaluate(async ({ url }) => {
+        const i = new Image(); i.src = url; await i.decode();
+        const w = 720, h = Math.round(i.naturalHeight * (w / i.naturalWidth));
+        const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        const ctx = cv.getContext("2d"); ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(i, 0, 0, w, h);
+        return cv.toDataURL("image/jpeg", 0.78);
+      }, { url: "data:image/jpeg;base64," + fs.readFileSync(src).toString("base64") });
+      const buf = Buffer.from(jpg.split(",")[1], "base64");
+      fs.writeFileSync(path.join(dir, c.id + "-" + side + ".jpg"), buf);
+      written++; bytes += buf.length;
+    }
+  }
+  await page.close();
+  return { written, bytes, dir: path.relative(ROOT, dir).split(path.sep).join("/") };
+}
+
 // --- image building ----------------------------------------------------------------------------------------------
 // The capture is a full-page PNG. A browser shows an image document shrunk to fit, so the first screen is drawn on a
 // canvas from the PNG's own pixels and fitted into 1440 × 900 by containment: 1440 arrives 1:1, 2560 is scaled down.
@@ -474,6 +503,11 @@ async function main() {
   const timeoutMs = Number(arg("timeout") || 420000);
   const only = arg("cases") ? arg("cases").split(",") : null;
   const resummarize = Boolean(arg("resummarize"));
+  // `--images=1` rebuilds the crops from the record and the case table, without asking a model a single question, and
+  // checks each rebuilt crop against the bytes the saved case table recorded. The crops are rebuilt output and stay out
+  // of the repository, so this is the command that puts them back on a fresh checkout, and the check is what makes the
+  // rebuild evidence rather than a lookalike.
+  const imagesOnly = Boolean(arg("images"));
   // `--resume=1 --phase=after` keeps the calls already on disk (images included) and finishes the arm that was cut,
   // which is the difference between a lost hour and a lost run.
   const resume = Boolean(arg("resume"));
@@ -493,7 +527,28 @@ async function main() {
   } else {
     const { chromium } = require("playwright");
     const browser = await chromium.launch();
-    try { suite = await buildImages(browser, record, cases); } finally { await browser.close(); }
+    let published = null;
+    try {
+      suite = await buildImages(browser, record, cases);
+      if (imagesOnly && Boolean(arg("publish"))) published = await publishCrops(browser, record, suite);
+    } finally { await browser.close(); }
+    if (published) console.log(JSON.stringify({ published }));
+    if (imagesOnly) {
+      const saved = path.join(OUT, "calls.json");
+      const prev = fs.existsSync(saved) ? JSON.parse(fs.readFileSync(saved, "utf8")) : null;
+      if (!prev) throw new Error("no saved case table to check the rebuilt crops against");
+      const bad = [];
+      for (const c of suite) {
+        const was = prev.cases.find(x => x.id === c.id);
+        for (const side of ["a", "b"]) {
+          if (!was) { bad.push(c.id + ":" + side + " no case"); continue; }
+          if (was.sides[side].sha256 !== c.sides[side].sha256) bad.push(c.id + ":" + side + " jpg");
+          if (was.sides[side].pngSha256 !== c.sides[side].pngSha256) bad.push(c.id + ":" + side + " png");
+        }
+      }
+      console.log(JSON.stringify({ images: suite.length * 2, mismatched: bad.length, first: bad.slice(0, 6) }));
+      process.exit(bad.length ? 1 : 0);
+    }
   }
   measurements(suite, sha(fs.readFileSync(RECORD)));
 

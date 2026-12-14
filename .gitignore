@@ -29,3 +29,8 @@ QA/screenshots/art-judgment/bench/
 # Full-page gallery screenshots are evidence from one run of a page that is rebuilt on demand; the report and its
 # hashes are kept, the 20 MB pictures are not.
 QA/screenshots/gallery-http/*/index-*.png
+
+# The held-out cases are generated from five approved portraits by the committed code, so they are rebuilt, not stored.
+QA/screenshots/art-next/holdout/
+# Section screenshots taken during a visual check.
+QA/screenshots/art-next/sections/

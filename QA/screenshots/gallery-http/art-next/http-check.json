@@ -1,0 +1,83 @@
+{
+ "schema": "republic.art.lab.gallery.http/1",
+ "at": "2026-12-14T08:46:39.442Z",
+ "revision": "de7d2efcac3881576df86aa28563a16a0b4f4ae1",
+ "url": "http://127.0.0.1:8019/",
+ "widths": [
+  "1440x900",
+  "1180x900",
+  "1024x800"
+ ],
+ "builds": null,
+ "shots": {
+  "index-1440": {
+   "file": "QA/screenshots/gallery-http/art-next/index-1440.png",
+   "sha256": "8659e9c477796a1a8cd3f9ee369a1c52edd24b92ea523a10d30558aff6d89ebf",
+   "bytes": 23750984
+  },
+  "judgment-1440": {
+   "file": "QA/screenshots/gallery-http/art-next/judgment-1440.png",
+   "sha256": "29fffa71d95774b930cf7ae52cab6eb8bc72169df54b7b4dfa37d286a0dd6818",
+   "bytes": 99193
+  },
+  "index-1180": {
+   "file": "QA/screenshots/gallery-http/art-next/index-1180.png",
+   "sha256": "9bb5a13a2f638e7d11055c7cc0c49b6a3f143e736739849c7755e36a7ece95f8",
+   "bytes": 28883943
+  },
+  "index-1024": {
+   "file": "QA/screenshots/gallery-http/art-next/index-1024.png",
+   "sha256": "5a59b2651af4481f1073584b7cffd5aff9a184c91d3dc28c3fa82740b8953925",
+   "bytes": 22256508
+  }
+ },
+ "problems": [],
+ "w1440": {
+  "images": 102,
+  "broken": 0,
+  "failedRequests": 0,
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "wideElements": []
+ },
+ "preferences": {
+  "prefId": "scene-press-room",
+  "stored": "no",
+  "groups": 78,
+  "buttons": 234
+ },
+ "judgment": {
+  "tables": 5,
+  "verdicts": 53,
+  "overflow": false
+ },
+ "titles": [
+  "Courts directions — pending review",
+  "Laws layouts — the thinnest workspace",
+  "Artwork candidates — generated, not approved",
+  "Refinement candidates — the three weakest paintings",
+  "Guidance and size — copying, ControlNet, and the band",
+  "Judgment — four axes, three instruments, one abstention",
+  "Next generation — holdouts, faults and six directions",
+  "The painting where the game puts it",
+  "Your choices, and what they mean",
+  "How to read this"
+ ],
+ "w1180": {
+  "images": 102,
+  "broken": 0,
+  "failedRequests": 0,
+  "scrollWidth": 1180,
+  "innerWidth": 1180,
+  "wideElements": []
+ },
+ "w1024": {
+  "images": 102,
+  "broken": 0,
+  "failedRequests": 0,
+  "scrollWidth": 1024,
+  "innerWidth": 1024,
+  "wideElements": []
+ },
+ "ok": true
+}

@@ -44,6 +44,11 @@ const REFINE = "QA/screenshots/art-refinement/refinement.json";
 const STUDY = "QA/screenshots/art-study/study.json";
 // The judgment lane: four axes, three instruments, and an ensemble that is allowed to say "a person should look".
 const JUDGE = "QA/screenshots/art-judgment/judgment.json";
+// The next lane: holdout bench, fault detectors, six directions per scene, bounded retries, in-game banners.
+const NEXT = "QA/screenshots/art-next/next.json";
+const PAPER = require("./paper-tone.js");
+const INGAME = "QA/screenshots/art-next/ingame/ingame.json";
+const PREFS = "QA/screenshots/art-next/prefs.json";
 // The exact revision the page was built from, so the review can be tied to the code that made the pictures.
 const REVISION = (() => { try { return require("child_process").execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim(); } catch (e) { return null; } })();
 
@@ -181,6 +186,8 @@ function resolveImage(base, p) {
     path.resolve(path.dirname(path.resolve(base, REFINE)), p),
     path.resolve(path.dirname(path.resolve(base, STUDY)), p),
     path.resolve(path.dirname(path.resolve(base, JUDGE)), p),
+    path.resolve(path.dirname(path.resolve(base, NEXT)), p),
+    path.resolve(path.dirname(path.resolve(base, INGAME)), p),
     path.resolve(p),
   ];
   for (const c of cands) if (fs.existsSync(c) && fs.statSync(c).isFile()) return c;
@@ -261,7 +268,10 @@ function loadSources(base) {
   const refine = readJSON(path.join(base, REFINE));
   const study = readJSON(path.join(base, STUDY));
   const judge = readJSON(path.join(base, JUDGE));
-  return { courts, laws, art, refine, study, judge };
+  const next = readJSON(path.join(base, NEXT));
+  const ingame = readJSON(path.join(base, INGAME));
+  const prefs = readJSON(path.join(base, PREFS));
+  return { courts, laws, art, refine, study, judge, next, ingame, prefs };
 }
 
 // ------------------------------------------------------------------------------------------------------------ courts
@@ -977,6 +987,144 @@ function judgmentSection(galleryAbs, base, judge) {
   return L.join("\n");
 }
 
+/** Holdout bench, fault detectors, six directions and bounded retries: what the next lane measured. */
+function nextSection(galleryAbs, base, next) {
+  if (!next) return `<div class="empty"><b>No next-generation record yet.</b> Run <code>python tools/gpu/art_next.py holdout</code>.</div>`;
+  const L = [];
+  const hold = (next.holdout || {}).summary;
+  const dirs = next.directions || {};
+  if (hold) {
+    const v1 = hold.ensemble.v1, v2 = hold.ensemble.v2;
+    const kept = hold.ensemble.cleanKept || hold.cleanKept || { v2: 0, of: 0 };
+    L.push(`<div class="kpis">
+      ${kpi(`${v1.approved}/${v1.of}`, "wrong candidates approved by the four axes alone")}
+      ${kpi(`${v2.approved}/${v2.of}`, "approved once the fault detectors are added")}
+      ${kpi(`${kept.v2}/${kept.of}`, "clean held-out paintings still approved")}
+      ${kpi(String(hold.cases), "held-out cases")}
+    </div>`);
+    L.push(`<div class="sub">Five approved portraits the ensemble was never calibrated on, each damaged eight realistic
+    ways and faked six ways: sharpened, garish, letterboxed, nearest-enlarged, patched with another painting's content,
+    and bloomed toward white. The number that matters is a false approval, so both rules are measured on the same
+    cases. A fault bound is the 99th percentile of the approved paintings and a breach must pass it by a further
+    quarter, so nothing here is tuned to make an example fail.</div>`);
+    L.push(`<table><tr><th>defect family</th><th class="n">axes alone</th><th class="n">with faults</th><th class="n">cases</th></tr>
+    ${Object.entries(hold.ensemble.byFamily).map(([fam, v]) => `<tr><td>${esc(fam)}</td>
+      <td class="n"><span class="badge ${v.v1 ? "bad" : "ok"}">${esc(v.v1)}</span></td>
+      <td class="n"><span class="badge ${v.v2 ? "bad" : "ok"}">${esc(v.v2)}</span></td>
+      <td class="n">5</td></tr>`).join("")}</table>`);
+    if (hold.faults) {
+      L.push(`<h3 style="margin:20px 0 8px">What the fault detectors treat as out of bounds</h3>
+      <table><tr><th>detector</th><th class="n">bound (99th pct of approved)</th><th class="n">cases flagged</th></tr>
+      ${Object.entries(hold.faults.bounds || {}).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td class="n">${esc(v)}</td>
+      <td class="n">${esc(Math.round((hold.faults.flagRate[k] || 0) * hold.cases))}</td></tr>`).join("")}</table>`);
+    }
+  }
+  if ((dirs.rows || []).length) {
+    L.push(`<h3 style="margin:22px 0 8px">Six directions per priority scene</h3>
+    <div class="sub">The directions differ in composition, architecture, lighting and perspective, and the prompt says
+    so. <b>Layout similarity</b> is the mean edge-grid agreement between the six frames of one scene: lower means they
+    are not the same picture with a different seed.</div>`);
+    const scenes = [...new Set(dirs.rows.map((r) => r.scene))];
+    L.push(`<table><tr><th>scene</th><th class="n">frames</th><th class="n">mean control</th><th class="n">layout similarity</th><th class="n">highest pair</th><th class="n">luminance spread</th></tr>
+    ${scenes.map((sc) => {
+      const d = (dirs.diversity || {})[sc] || {};
+      return `<tr><td>${esc(sc)}</td><td class="n">${esc(dirs.rows.filter((r) => r.scene === sc).length)}</td>
+      <td class="n">${esc(num(d.controlMean))}</td><td class="n">${esc(num(d.layoutMean, 3))}</td>
+      <td class="n">${esc(num(d.layoutMax, 3))}</td><td class="n">${esc(num(d.luminanceSpread, 3))}</td></tr>`;
+    }).join("")}</table>`);
+    L.push(`<div class="grid" style="margin-top:12px">${dirs.rows.map((r) => {
+      const src = pageAsset(base, r.file);
+      return `<section class="card"><div class="shot">${src ? `<a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(r.id)}"></a>` : ""}</div>
+        <div class="body"><div class="head"><h3>${esc(r.direction)}</h3><span class="badge">${esc(r.scene)}</span><span class="badge">control ${esc(num(r.control))}</span></div>
+        ${prefButtons(r.id, "direction")}</div></section>`;
+    }).join("")}</div>`);
+  }
+  if ((next.retry || {}).rows && next.retry.rows.length) {
+    L.push(`<h3 style="margin:22px 0 8px">Bounded retries: kept only when the measurement improves</h3>
+    <table><tr><th>case</th><th>fault</th><th>correction</th><th class="n">try 1 control</th><th class="n">try 1 faults</th><th class="n">try 2 control</th><th class="n">try 2 faults</th></tr>
+    ${next.retry.rows.map((r) => {
+      const a = r.attempts[0] || {}, b = r.attempts[1] || {};
+      return `<tr><td><code>${esc(r.case)}</code></td><td>${esc(r.fault || "—")}</td><td>${esc(r.correction || "—")}</td>
+      <td class="n">${esc(num(a.control))}</td><td class="n">${esc((a.faults || []).join(", ") || "—")}</td>
+      <td class="n">${esc(num(b.control))}</td><td class="n">${esc((b.faults || []).join(", ") || "—")}</td></tr>`;
+    }).join("")}</table>`);
+  }
+  // Item 6: the light surfaces. This arithmetic is fixed, so it is computed here and not stored in a record.
+  const tones = PAPER.table();
+  L.push(`<h3 style="margin:22px 0 8px">The light surfaces: how far paper can be dimmed</h3>
+  <table><tr><th>tone</th><th>paper and what it is</th><th class="n">dark ink</th><th class="n">muted ink</th><th>WCAG AA</th></tr>
+  ${tones.map((t) => `<tr><td><code>${esc(t.id)}</code></td>
+    <td><code>${esc(t.paper)}</code> <span class="sub">${esc(t.note)}</span></td>
+    <td class="n">${t.body}:1</td><td class="n">${t.muted}:1</td>
+    <td><span class="badge ${t.bodyPass && t.mutedPass ? "ok" : "bad"}">${t.bodyPass && t.mutedPass ? "passes" : "fails"}</span></td></tr>`).join("")}
+  </table>
+  <div class="sub">A near-white panel is the brightest thing on a dark screen and the eye re-adapts every time it looks at
+  one. The binding constraint is not the body ink (12.5:1) but the muted ink at 5.16:1: dim the paper to
+  <code>#e6dcc6</code> and it still passes at 4.67:1, dim it one step further and it fails at 4.49:1. That is the limit,
+  and <code>tests/paper-tone.test.js</code> holds it. No stylesheet is changed by this lane.</div>`);
+  L.push(`<div class="sub" style="margin-top:12px">Record: <code>${esc(NEXT)}</code>. Every frame here is new work; no
+  approved painting, portrait or L-style design is replaced.</div>`);
+  return L.join("\n");
+}
+
+/** The painting inside the real banner: caption contrast over the art, and glare against the interface. */
+function ingameSection(galleryAbs, base, ingame) {
+  if (!ingame) return `<div class="empty"><b>No in-game measurement yet.</b> Run <code>node tools/qa/art-director/ingame-art.js --dir=QA/screenshots/art-next/directions</code>.</div>`;
+  const L = [];
+  const s = ingame.summary || {};
+  L.push(`<div class="kpis">
+    ${kpi(String(s.candidates || 0), "candidates shown in the real banner")}
+    ${kpi(String(s.captionFails || 0), "captions below their contrast floor")}
+    ${kpi(num(s.minRatio, 2), "worst caption contrast")}
+    ${kpi(String(s.broken || 0), "pictures that did not paint")}
+  </div>`);
+  L.push(`<div class="sub">Measured from a screenshot of the real <code>.editorial-hero</code> at ${esc(ingame.width)} px,
+  with the caption glyphs hidden and the scrim left in place, so the sampled pixels are exactly what the ink sits on.
+  The floor is 4.5:1 for body text and 3:1 for large text. Glare is the picture's mean luminance against the panel.</div>`);
+  L.push(`<table><tr><th>candidate</th><th class="n">caption contrast</th><th class="n">needs</th><th class="n">picture luminance</th><th class="n">glare</th><th>verdict</th></tr>
+  ${(ingame.rows || []).map((r) => `<tr><td><code>${esc(r.file.split("/").pop())}</code></td>
+    <td class="n"><span class="badge ${r.minRatio != null && r.minRatio < (r.minNeed || 4.5) ? "bad" : "ok"}">${esc(num(r.minRatio, 2))}</span></td>
+    <td class="n">${esc(r.minNeed)}</td><td class="n">${esc(num(r.picture && r.picture.lum, 3))}</td>
+    <td class="n">${esc(num(r.glare, 2))}</td><td><span class="prefpill ${r.verdict === "ok" ? "approve" : "reject"}">${esc(r.verdict)}</span></td></tr>`).join("")}</table>`);
+  L.push(`<div class="grid" style="margin-top:12px">${(ingame.rows || []).slice(0, 6).map((r) => {
+    const src = pageAsset(base, r.shot);
+    return `<section class="card" style="grid-column:1/-1"><div class="shot">${src ? `<a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="banner with ${esc(r.file)}"></a>` : ""}</div>
+      <div class="body"><div class="head"><h3>${esc(r.file.split("/").pop())}</h3><span class="badge ${r.minRatio != null && r.minRatio < (r.minNeed || 4.5) ? "bad" : "ok"}">caption ${esc(num(r.minRatio, 2))}:1</span></div>
+      <div class="meas">the banner as the game draws it, ${esc(ingame.screen)} screen, ${esc(ingame.width)} px</div></div></section>`;
+  }).join("")}</div>`);
+  L.push(`<div class="sub" style="margin-top:12px">Record: <code>${esc(INGAME)}</code>. The original painting is not
+  changed: this measures what a candidate would do in the same slot.</div>`);
+  return L.join("\n");
+}
+
+/** The owner's votes joined to the measurements, and the exact steps to open the gallery and export them. */
+function prefsSection(galleryAbs, base, prefs) {
+  const L = [];
+  L.push(`<div class="sub"><b>How to open this review and export your choices.</b> In the project folder run
+  <code>npm run art:review</code>, then open <code>http://127.0.0.1:8017/</code> in a browser on this machine. Every frame
+  has three buttons: <b>Keep</b>, <b>Not sure</b>, <b>No</b>. Press <b>Export choices</b> to download
+  <code>owner-preference.json</code>; it stays local. To learn from it, run
+  <code>python tools/gpu/art_prefs.py --file=&lt;path to owner-preference.json&gt;</code>. Nothing is sent anywhere.</div>`);
+  if (!prefs) {
+    L.push(`<div class="empty"><b>No preference file has been read yet.</b> The buttons above record your choices in this
+    browser; export them when you are ready. A simulation (<code>--simulate</code>) shows the machinery and is always
+    labelled as one.</div>`);
+    return L.join("\n");
+  }
+  if (prefs.source === "simulation") L.push(`<div class="note"><b>This is a simulation</b>, not the owner's data: the votes were generated from the axes to test the learner. It says nothing about what you like.</div>`);
+  L.push(`<div class="kpis">
+    ${kpi(String(prefs.votes), prefs.source === "simulation" ? "simulated votes" : "your votes")}
+    ${kpi(String(prefs.counts["objective-no"] || 0), "rejections the measurements also explain")}
+    ${kpi(String(prefs.counts["preference-no"] || 0), "rejections only you explain (taste, not a defect)")}
+    ${kpi(prefs.fit && prefs.fit.trained ? `${prefs.fit.loocv.correct}/${prefs.fit.loocv.of}` : "—", "leave-one-out agreement of the learned ordering")}
+  </div>`);
+  L.push(`<table><tr><th>axis</th><th class="n">mean on keep</th><th class="n">mean on no</th><th class="n">keep minus no</th></tr>
+  ${Object.entries(prefs.profile || {}).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${esc(num(v.keep, 1))}</td><td class="n">${esc(num(v.no, 1))}</td><td class="n">${esc(num(v.separation, 1))}</td></tr>`).join("")}</table>`);
+  L.push(`<div class="sub">The fit orders candidates; it never approves one. Approval still needs every axis to pass, and
+  a defect is never outvoted by taste. Record: <code>${esc(PREFS)}</code>${prefs.source ? `, source <code>${esc(prefs.source)}</code>` : ""}.</div>`);
+  return L.join("\n");
+}
+
 function build({ base, out }) {
   const galleryAbs = path.resolve(out);
   fs.mkdirSync(galleryAbs, { recursive: true });
@@ -991,7 +1139,7 @@ function build({ base, out }) {
     study: src.study ? (src.study.frames || []).length : 0,
   };
   const nav = `<nav class="top"><a href="#courts">Courts directions</a><a href="#laws">Laws layouts</a>
-    <a href="#artwork">Artwork candidates</a>    <a href="#refine">Refinement candidates</a><a href="#study">Guidance and size</a><a href="#judge">Judgment</a><a href="#how">How to read this</a></nav>`;
+    <a href="#artwork">Artwork candidates</a>    <a href="#refine">Refinement candidates</a><a href="#study">Guidance and size</a><a href="#judge">Judgment</a><a href="#next">Next generation</a><a href="#ingame">In game</a><a href="#prefs">Your choices</a><a href="#how">How to read this</a></nav>`;
 
   const body = [
     `<div id="prefbar"><b>Your choices</b><span>Keep, not sure or no under any frame. Saved in this browser only and never sent anywhere.</span>
@@ -1003,6 +1151,9 @@ function build({ base, out }) {
     `<h2 id="refine">Refinement candidates — the three weakest paintings</h2><div class="sec">${refineSection(galleryAbs, base, src.refine)}</div>`,
     `<h2 id="study">Guidance and size — copying, ControlNet, and the band</h2><div class="sec">${studySection(galleryAbs, base, src.study)}</div>`,
     `<h2 id="judge">Judgment — four axes, three instruments, one abstention</h2><div class="sec">${judgmentSection(galleryAbs, base, src.judge)}</div>`,
+    `<h2 id="next">Next generation — holdouts, faults and six directions</h2><div class="sec">${nextSection(galleryAbs, base, src.next)}</div>`,
+    `<h2 id="ingame">The painting where the game puts it</h2><div class="sec">${ingameSection(galleryAbs, base, src.ingame)}</div>`,
+    `<h2 id="prefs">Your choices, and what they mean</h2><div class="sec">${prefsSection(galleryAbs, base, src.prefs)}</div>`,
     `<h2 id="how">How to read this</h2><div class="sec">
       <div class="sub">Three kinds of work, three kinds of evidence. A gate that rejects is a statement about a threshold,
       not about taste; a candidate the machine kept is not an approved painting. The page copies numbers from

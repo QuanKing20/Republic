@@ -1,0 +1,823 @@
+{
+ "schema": "republic.art.prefs/1",
+ "source": "simulation",
+ "votes": 53,
+ "counts": {
+  "agree-keep": 19,
+  "preference-keep": 0,
+  "objective-no": 9,
+  "preference-no": 18,
+  "unsure": 7,
+  "missing": 0
+ },
+ "rows": [
+  {
+   "id": "cn-citizen-office-canny-055",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 29.2,
+    "house": 73.7,
+    "semantics": 39.3,
+    "merit": 13.4
+   },
+   "fails": [
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cn-citizen-office-canny-055-style",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 57.1,
+    "house": 79.9,
+    "semantics": 50.0,
+    "merit": 66.5
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "cn-citizen-office-canny-075",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 30.4,
+    "house": 73.7,
+    "semantics": 50.0,
+    "merit": 15.0
+   },
+   "fails": [
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "cn-citizen-office-canny-gen-060",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 15.5,
+    "house": 58.2,
+    "semantics": 50.0,
+    "merit": 18.1
+   },
+   "fails": [
+    "technical",
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "guide-citizen-office-adv-040",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 82.1,
+    "house": 74.2,
+    "semantics": 50.0,
+    "merit": 56.2
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide-citizen-office-adv-060",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 87.6,
+    "house": 73.2,
+    "semantics": 64.3,
+    "merit": 65.5
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide-citizen-office-ms-060",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 89.4,
+    "house": 74.2,
+    "semantics": 64.3,
+    "merit": 54.1
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide-citizen-office-multi-045",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 88.7,
+    "house": 71.7,
+    "semantics": 50.0,
+    "merit": 79.9
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide-citizen-office-precise-045",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 88.7,
+    "house": 74.2,
+    "semantics": 50.0,
+    "merit": 79.4
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide-citizen-office-precise-070",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 92.4,
+    "house": 67.0,
+    "semantics": 78.6,
+    "merit": 84.5
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide-citizen-office-stylecomp-050",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 90.7,
+    "house": 74.8,
+    "semantics": 64.3,
+    "merit": 59.8
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-citizen-office-g2-adv-025",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 34.7,
+    "house": 87.2,
+    "semantics": 64.3,
+    "merit": 67.5
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-citizen-office-g2-early-070",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 63.4,
+    "house": 62.8,
+    "semantics": 50.0,
+    "merit": 67.6
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-citizen-office-g2-ms-030",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 73.2,
+    "house": 89.2,
+    "semantics": 78.6,
+    "merit": 57.2
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-citizen-office-g2-multi-030",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 76.6,
+    "house": 82.5,
+    "semantics": 42.9,
+    "merit": 72.7
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-citizen-office-g2-none",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 33.3,
+    "house": 86.6,
+    "semantics": 50.0,
+    "merit": 58.2
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-citizen-office-g2-precise-type-035",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 67.0,
+    "house": 79.9,
+    "semantics": 64.3,
+    "merit": 53.1
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-legislative-office-g2-adv-025",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 48.8,
+    "house": 79.9,
+    "semantics": 42.9,
+    "merit": 66.0
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-legislative-office-g2-early-070",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 71.0,
+    "house": 77.8,
+    "semantics": 78.6,
+    "merit": 65.0
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-legislative-office-g2-ms-030",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 31.3,
+    "house": 81.4,
+    "semantics": 50.0,
+    "merit": 44.4
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-legislative-office-g2-multi-030",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 38.5,
+    "house": 69.6,
+    "semantics": 50.0,
+    "merit": 78.3
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-legislative-office-g2-none",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 32.0,
+    "house": 87.7,
+    "semantics": 50.0,
+    "merit": 71.7
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "guide2-legislative-office-g2-precise-type-035",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 38.8,
+    "house": 74.2,
+    "semantics": 50.0,
+    "merit": 83.0
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-citizen-office-corner",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 95.2,
+    "house": 55.4,
+    "semantics": 50.0,
+    "merit": 49.5
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-citizen-office-detail",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 60.1,
+    "house": 85.1,
+    "semantics": 35.7,
+    "merit": 48.5
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-citizen-office-door",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 31.6,
+    "house": 70.1,
+    "semantics": 21.4,
+    "merit": 38.1
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "hires-citizen-office-wide",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 37.3,
+    "house": 94.3,
+    "semantics": 50.0,
+    "merit": 68.0
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-governor-office-corner",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 33.3,
+    "house": 75.8,
+    "semantics": 21.4,
+    "merit": 50.5
+   },
+   "fails": [
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "hires-governor-office-detail",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 65.7,
+    "house": 95.3,
+    "semantics": 50.0,
+    "merit": 54.1
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-governor-office-door",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 31.3,
+    "house": 73.2,
+    "semantics": 64.3,
+    "merit": 25.8
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-governor-office-wide",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 63.9,
+    "house": 92.2,
+    "semantics": 100.0,
+    "merit": 69.6
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-legislative-office-corner",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 33.3,
+    "house": 57.2,
+    "semantics": 42.9,
+    "merit": 75.3
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-legislative-office-detail",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 54.8,
+    "house": 77.8,
+    "semantics": 35.7,
+    "merit": 52.1
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-legislative-office-door",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 31.6,
+    "house": 51.1,
+    "semantics": 50.0,
+    "merit": 45.4
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-legislative-office-wide",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 30.9,
+    "house": 75.2,
+    "semantics": 35.7,
+    "merit": 34.0
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-president-office-corner",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 53.9,
+    "house": 77.3,
+    "semantics": 100.0,
+    "merit": 35.6
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-president-office-detail",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 37.5,
+    "house": 84.0,
+    "semantics": 57.1,
+    "merit": 52.6
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "hires-president-office-door",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 30.2,
+    "house": 54.1,
+    "semantics": 78.6,
+    "merit": 11.6
+   },
+   "fails": [
+    "merit"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "hires-president-office-wide",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 88.0,
+    "house": 92.8,
+    "semantics": 100.0,
+    "merit": 38.1
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "pal-citizen-office-g2-none",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 31.6,
+    "house": 90.7,
+    "semantics": 50.0,
+    "merit": 72.2
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "pal-citizen-office-wide",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 34.7,
+    "house": 60.9,
+    "semantics": 50.0,
+    "merit": 62.9
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "pal-governor-office-detail",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 63.9,
+    "house": 91.8,
+    "semantics": 50.0,
+    "merit": 53.1
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "pal-legislative-office-g2-none",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 32.0,
+    "house": 82.0,
+    "semantics": 50.0,
+    "merit": 76.8
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "pal-legislative-office-wide",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 30.9,
+    "house": 54.6,
+    "semantics": 42.9,
+    "merit": 51.5
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "pal-president-office-wide",
+   "vote": "keep",
+   "kind": "agree-keep",
+   "axes": {
+    "technical": 70.5,
+    "house": 79.4,
+    "semantics": 85.7,
+    "merit": 47.9
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "up-citizen-office-lanczos",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 10.3,
+    "house": 68.5,
+    "semantics": 21.4,
+    "merit": 61.9
+   },
+   "fails": [
+    "technical",
+    "semantics"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "up-citizen-office-sdxl",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 30.9,
+    "house": 64.0,
+    "semantics": 42.9,
+    "merit": 46.4
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "up-governor-office-lanczos",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 19.6,
+    "house": 77.8,
+    "semantics": 100.0,
+    "merit": 79.7
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "up-governor-office-sdxl",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 30.9,
+    "house": 75.2,
+    "semantics": 85.7,
+    "merit": 66.5
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "up-legislative-office-lanczos",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 15.5,
+    "house": 76.3,
+    "semantics": 42.9,
+    "merit": 56.2
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "up-legislative-office-sdxl",
+   "vote": "no",
+   "kind": "preference-no",
+   "axes": {
+    "technical": 30.9,
+    "house": 71.7,
+    "semantics": 50.0,
+    "merit": 86.1
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  },
+  {
+   "id": "up-president-office-lanczos",
+   "vote": "no",
+   "kind": "objective-no",
+   "axes": {
+    "technical": 14.8,
+    "house": 72.2,
+    "semantics": 100.0,
+    "merit": 59.8
+   },
+   "fails": [
+    "technical"
+   ],
+   "faults": [],
+   "defective": true
+  },
+  {
+   "id": "up-president-office-sdxl",
+   "vote": "unsure",
+   "kind": "unsure",
+   "axes": {
+    "technical": 28.5,
+    "house": 56.5,
+    "semantics": 85.7,
+    "merit": 46.4
+   },
+   "fails": [],
+   "faults": [],
+   "defective": false
+  }
+ ],
+ "profile": {
+  "technical": {
+   "keep": 72.5,
+   "unsure": 55.6,
+   "no": 30.3,
+   "separation": 42.2
+  },
+  "house": {
+   "keep": 79.6,
+   "unsure": 66.7,
+   "no": 74.3,
+   "separation": 5.3
+  },
+  "semantics": {
+   "keep": 63.2,
+   "unsure": 56.1,
+   "no": 53.3,
+   "separation": 9.9
+  },
+  "merit": {
+   "keep": 64.2,
+   "unsure": 44.1,
+   "no": 54.3,
+   "separation": 9.9
+  }
+ },
+ "fit": {
+  "trained": true,
+  "n": 46,
+  "loocv": {
+   "correct": 38,
+   "of": 46
+  },
+  "weights": {
+   "technical": 1.579,
+   "house": 0.196,
+   "semantics": 0.302,
+   "merit": 0.348,
+   "faults": 0.0
+  },
+  "bias": -1.644,
+  "note": "weights are per axis on a 0-1 scale; a positive weight means the owner tends to keep frames that score higher on that axis. Leave-one-out accuracy is the honest test on this many votes."
+ },
+ "note": "an objective rejection is a vote the measurements also explain. A preference rejection is a vote they do not, and it is not a defect: it is the owner's taste and the gallery keeps it as such."
+}

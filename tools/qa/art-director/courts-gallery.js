@@ -229,6 +229,15 @@ ${stress.length ? `<section class="screen"><h2>Stress fixtures — courts-federa
   // ---- 3. the bench, page by page: what each case asked, and what each instrument answered
   if (bench) {
     const rel = f => "../" + path.relative(path.dirname(recordPath), path.join(ROOT, f)).split(path.sep).join("/");
+    // A published copy is a 720 px JPEG written beside this page by `courts-bench.js --publish=1`. The full crop is
+    // rebuilt from the record and stays out of the repository, so a page that linked it would show a hole on every
+    // fresh checkout. The copy is what the page shows; the caption says so and the full crop is one command away.
+    // Relative to the page that carries it: the bench page sits in <gallery>/, so its copies are bench/<id>-<side>.jpg.
+    const pub = (c, side) => {
+      const f = path.join(out, "bench", c.id + "-" + side + ".jpg");
+      return fs.existsSync(f) ? "bench/" + c.id + "-" + side + ".jpg" : null;
+    };
+    const shown = (c, side) => pub(c, side) || rel(c.sides[side].file);
     const sideName = v => (v === "a" ? "A" : v === "b" ? "B" : "no call");
     const rules = (r, cc) => (bench.decisions[r].find(d => d.case === cc.id) || {}).verdict || null;
     const cases = bench.suite.cases.map(c => {
@@ -239,8 +248,8 @@ ${stress.length ? `<section class="screen"><h2>Stress fixtures — courts-federa
 <h2>${esc(c.id)} <span class="tag">${esc(c.kind)} · ${esc(c.family)}</span></h2>
 <p class="why">${esc(c.note)}</p>
 <div class="pair">
-<figure><a href="${esc(rel(c.sides.a.file))}"><img loading="lazy" src="${esc(rel(c.sides.a.file))}" alt="A"></a><figcaption>A — ${esc(c.kind === "defect" ? "the approved capture" : "the screen")} · ${esc(String(c.widths[0]))} px</figcaption></figure>
-<figure><a href="${esc(rel(c.sides.b.file))}"><img loading="lazy" src="${esc(rel(c.sides.b.file))}" alt="B"></a><figcaption>B — ${esc(c.kind === "defect" ? "the same capture, damaged: " + (c.op || "") : "the same screen")} · ${esc(String(c.widths[1]))} px</figcaption></figure>
+<figure><a href="${esc(shown(c, "a"))}"><img loading="lazy" src="${esc(shown(c, "a"))}" alt="A"></a><figcaption>A — ${esc(c.kind === "defect" ? "the approved capture" : "the screen")} · ${esc(String(c.widths[0]))} px${pub(c, "a") ? " · shown at 720 px" : ""}</figcaption></figure>
+<figure><a href="${esc(shown(c, "b"))}"><img loading="lazy" src="${esc(shown(c, "b"))}" alt="B"></a><figcaption>B — ${esc(c.kind === "defect" ? "the same capture, damaged: " + (c.op || "") : "the same screen")} · ${esc(String(c.widths[1]))} px${pub(c, "b") ? " · shown at 720 px" : ""}</figcaption></figure>
 </div>
 <table><tbody>
 <tr><td>truth</td><td>${esc(truth)}</td><td></td></tr>
