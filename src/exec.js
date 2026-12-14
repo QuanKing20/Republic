@@ -30,12 +30,14 @@ function xcand(l,id,p){const c=chief(l),m=Object.assign(nmem(c.dl||0,p),{cmp:cl(
 function nomV(m,n,l,jud){const c=chief(l),P=[["Ideology fit",.5-Math.abs(m.ideo-n.ideo)*1.5],["Nominee’s party",m.p==n.p?.6:-.5],[`The ${chN(l).toLowerCase()}’s party`,m.p==c.p?.4:-.3],["Competence",(n.cmp-.5)*1.4],["Ethics record",(n.int-.5)*1.2-(n.sc?.8:0)]];
  if(jud)P.push(["Judicial philosophy",-Math.abs(m.ideo-n.ph)*.9+.3]);if(c.P)P.push(["Your standing with them",cl(m.rel/60,-1,1)]);P.push(["Local politics",(hn(m.id,n.id)-.5)*.6]);
  return{x:P.reduce((a,t)=>a+t[1],0),P}}
-function cfV(n,l,jud){const C=members(upperOf(l)),r={y:0,n:0,opp:[],P:null};for(const m of C){let v;if(m.P)v=n.pv==null?(nomV({...m,ideo:G.me.ideo,p:G.me.p,rel:0,id:9999},n,l,jud).x>0?1:-1):n.pv?1:-1;else{const z=nomV(m,n,l,jud);v=z.x}
+// Nebraska uses its single elected chamber for confirmations. Budget handling is independent.
+const confirmationCh=l=>l==="S"&&G.home==="NE"?"SH":upperOf(l);
+function cfV(n,l,jud){const C=members(confirmationCh(l)),r={y:0,n:0,opp:[],P:null};for(const m of C){let v;if(m.P)v=n.pv==null?(nomV({...m,ideo:G.me.ideo,p:G.me.p,rel:0,id:9999},n,l,jud).x>0?1:-1):n.pv?1:-1;else{const z=nomV(m,n,l,jud);v=z.x}
   if(v>0)r.y++;else{r.n++;if(!m.P&&r.opp.length<3)r.opp.push(m.id)}}r.ok=r.y>C.length/2;r.tot=C.length;return r}
 function vacate(l,a,how,why){const h=headOf(a);if(h){h.out={q:G.n.q,how};delete h.now;chron(h,`${how=="dismissed"?"Dismissed as":"Left as"} ${AGT[l][a.id]}${why?` (${why})`:""}`);if(how=="dismissed")remember(h,"slight",-9,"you dismissed them",0)}a.head=null;a.mor=Math.max(0,a.mor-8);IX=null;
  const c=chief(l);if(c.P)openNom(l,a);else npcAppoint(l,a)}
 function npcAppoint(l,a){const c=chief(l),cs3=[0,1,2].map(i=>xcand(l,a.id,i==2&&rnd()<.3?(c.p=="D"?"R":"D"):c.p)),n=cs3.sort((x,y)=>y.cmp*.6+y.int*.2-Math.abs(y.ideo-c.ideo)*.3-(x.cmp*.6+x.int*.2-Math.abs(x.ideo-c.ideo)*.3))[0],r=cfV(n,l);
- if(!r.ok){news(`${upperOf(l)=="USS"?"Senate":"State Senate"} rejects ${nmOf2(n)} for ${AGT[l][a.id]}`,`The vote was ${r.y}–${r.n}. The ${chN(l).toLowerCase()} must name someone else; the department is run by an acting head.`);a.head=null;a.lq=G.n.q;return}
+ if(!r.ok){news(`${upN(l)} rejects ${nmOf2(n)} for ${AGT[l][a.id]}`,`The vote was ${r.y}–${r.n}. The ${chN(l).toLowerCase()} must name someone else; the department is run by an acting head.`);a.head=null;a.lq=G.n.q;return}
  seat(l,a,n);news(`${n.nm} confirmed as ${AGT[l][a.id]}`,`${n.nm} (${n.p}), ${n.job}, was confirmed ${r.y}–${r.n}.`)}
 const nmOf2=n=>n.nm;
 function seat(l,a,n){n.now=AGT[l][a.id];n.ag=a.id;n.lv=l;n.hi=Math.max(n.hi||0,1);pool()[n.id]=n;chron(n,`Confirmed as ${AGT[l][a.id]}`);a.head=n.id;a.mor=Math.min(100,a.mor+6);IX=null}
@@ -44,7 +46,7 @@ function openNom(l,a){const E=G.ex;if(E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="
  const n={id:E.nid++,l,ag:a.id,cands:cs3,st:"pick",q:G.n.q};projOf(n);E.nom.push(n);cabItem(l)}
 function cabItem(l){const k=G.ex.nom.filter(n=>n.l==l&&n.st=="pick"&&!n.jud);if(!k.length)return;
  post("exec",{key:"cab"+l+G.n.q,sub:"cab",t:k.length>1?`${k.length} cabinet posts need nominees`:`Name your ${AGT[l][k[0].ag]}`,body:`${k.map(n=>AGT[l][n.ag]).join(", ")} ${k.length>1?"are":"is"} without a confirmed head and run by acting officials. Each nominee needs confirmation by the ${upN(l)}.`,why:"Staff can recommend nominees most likely to be confirmed. Choosing yourself lets you pick loyalists, specialists or bipartisan names, and the Executive desk shows how each would fare.",opts:[{id:"auto",l:"Let staff recommend and nominate"},{id:"go",l:"Choose them myself"}],tab:"Executive",dl:2,pri:5})}
-const nLab=n=>n.jud?`the ${CTN(n.l)}`:AGT[n.l][n.ag],upN=l=>upperOf(l)=="USS"?"Senate":"State Senate";
+const nLab=n=>n.jud?`the ${CTN(n.l)}`:AGT[n.l][n.ag],upN=l=>confirmationCh(l)==="SH"?"Nebraska Legislature":upperOf(l)=="USS"?"Senate":"State Senate";
 function nFill(n,m){if(n.jud)ctSeat(n,m);else{const a=agOf(n.l,n.ag);seat(n.l,a,m)}}
 function nFail(n,m,r){const a=n.jud?null:agOf(n.l,n.ag);if(a)a.lq=G.n.q;else{const v=G.ct.vac.find(x=>x.lv==n.l&&x.i==n.seat);if(v)v.q=G.n.q}news(`${m.nm} rejected for ${nLab(n)}`,`The ${upN(n.l)} voted ${r.n}–${r.y} against. Opponents: ${r.opp.map(i=>nmOf(i)).join(", ")||"a broad coalition"}.`);pub("nom",n.jud?-1:-.5,`Your nominee for ${nLab(n)} was rejected`)}
 function appoint(nid,idx){const E=G.ex,n=E.nom.find(x=>x.id==nid);if(!n||n.st!="pick")return"";const l=n.l,c=chief(l);
@@ -196,7 +198,8 @@ function bsup(m,req,l){const c=chief(l),P=[],steps=BAREA.map(k=>req[k]),net=step
  const pe=m.cat&&req[m.cat]!=null?(req[m.cat]>0?.5*Math.min(req[m.cat],2):req[m.cat]<0?.7*req[m.cat]:0):0;P.push(["Their pet issue",pe]);
  P.push(["Deficit worries",left?0:-.22*Math.max(0,net-1)]);if(c.P)P.push(["Your standing with them",cl(m.rel/55,-1,1)]);P.push(["Local politics",(hn(m.id,G.n.q)-.5)*.5]);
  return{x:P.reduce((a,t)=>a+t[1],0),P}}
-function bTally(){const B=G.ex.bud,l=B.l,r={ch:{},ok:true,hold:[]};for(const ch of[lowerOf(l),upperOf(l)]){const M=members(ch).filter(m=>!m.P),z=M.map(m=>[m,bsup(m,B.req,l).x]);const y=z.filter(x=>x[1]>0).length+(G.off>=0&&pch()==ch?1:0);r.ch[ch]={y,n:M.length-y,tot:M.length,ok:y>M.length/2};if(!r.ch[ch].ok)r.ok=false;
+// Nebraska has one chamber. A state budget is voted in the chambers the state actually has; the federal budget uses both.
+function bTally(){const B=G.ex.bud,l=B.l,r={ch:{},ok:true,hold:[]};for(const ch of chs(l==="F")){const M=members(ch).filter(m=>!m.P),z=M.map(m=>[m,bsup(m,B.req,l).x]);const y=z.filter(x=>x[1]>0).length+(G.off>=0&&pch()==ch?1:0);r.ch[ch]={y,n:M.length-y,tot:M.length,ok:y>M.length/2};if(!r.ch[ch].ok)r.ok=false;
   r.hold.push(...z.filter(x=>x[1]<=0&&x[1]>-1.3).sort((a,b)=>(b[0].yrs+(G.ld[ch].lead==b[0].id?9:0))-(a[0].yrs+(G.ld[ch].lead==a[0].id?9:0))).slice(0,3).map(x=>[x[0].id,x[1],ch]))}
  r.hold=r.hold.sort((a,b)=>b[1]-a[1]).slice(0,4);return B.tally=r}
 function bSet(k,d){const B=G.ex.bud;if(!B||B.st=="done")return;if(!exCan(B.l,"Setting the budget"))return;B.req[k]=cl(B.req[k]+d,-3,4);bTally();render()}

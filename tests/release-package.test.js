@@ -42,3 +42,23 @@ test("a PATH without archive utilities produces a repeatable real ZIP with UTF-8
   assert.deepEqual(entries.map(e => e.name), ["Republic/HOW_TO_PLAY.txt","Republic/index.html","Republic/src/é.js"]);
   for (const e of entries) assert.deepEqual(entryData(zip,e), fs.readFileSync(path.join(root,"dist",e.name)));
 });
+
+test("LF and CRLF source checkouts produce the same Windows distribution without changing source bytes", t => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"zip-eol-"));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  for(const dir of ["tools","src","assets"])fs.mkdirSync(path.join(root,dir));
+  const script=path.join(root,"tools/package.js");
+  fs.copyFileSync(path.join(__dirname,"../tools/package.js"),script);
+  const image=Buffer.from([255,10,13,10,0]);
+  fs.writeFileSync(path.join(root,"assets/image.webp"),image);
+  function build(eol){
+    const source="const name = 'é';"+eol;
+    fs.writeFileSync(path.join(root,"index.html"),"offline"+eol);
+    fs.writeFileSync(path.join(root,"src/main.js"),source);
+    cp.execFileSync(process.execPath,[script]);
+    assert.equal(fs.readFileSync(path.join(root,"src/main.js"),"utf8"),source);
+    assert.deepEqual(fs.readFileSync(path.join(root,"dist/Republic/assets/image.webp")),image);
+    return fs.readFileSync(path.join(root,"dist/Republic.zip"));
+  }
+  assert.deepEqual(build("\n"),build("\r\n"));
+});

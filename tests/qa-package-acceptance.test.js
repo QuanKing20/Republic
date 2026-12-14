@@ -37,7 +37,14 @@ test("the structure check reports each kind of bad package, and each report is s
 test("the command line exits 1 for a package that references a missing file and 0 for a good one (no browser needed)", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pkgacc-test-")), run = (files, name) => { const z = path.join(dir, name + ".zip"); fs.writeFileSync(z, makeZip(files)); return cp.spawnSync(process.execPath, [path.join(__dirname, "../tools/qa/package-acceptance.js"), "--zip=" + z, "--browsers=", "--out=" + path.join(dir, name)], { encoding: "utf8" }); };
   const ok = run(GOOD, "good"), bad = run({ ...GOOD, "Republic/index.html": INDEX + '<link href="src/gone.css">' }, "bad");
-  assert.equal(ok.status, 0, ok.stdout + ok.stderr); assert.match(ok.stdout, /PASS: 3 of 3 steps passed/);
+  assert.equal(ok.status, 0, ok.stdout + ok.stderr); assert.match(ok.stdout, /STRUCTURE_ONLY: 3 of 3 steps passed/);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "good", "report.json"), "utf8")).verdict, "STRUCTURE_ONLY");
   assert.equal(bad.status, 1, bad.stdout); assert.match(bad.stdout, /FAIL {2}structure.*src\/gone\.css/);
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "bad", "report.json"), "utf8")).verdict, "FAIL");
+});
+
+test("reject ambiguous or nonportable ZIP names before extraction",()=>{
+  const base=Object.keys(GOOD).map(name=>({name}));
+  for(const leaf of ["src/a.js","SRC/A.JS","src/a.js.","src//x.js","src/./x.js","src/COM1.js","src/x:y.js"])
+    assert.ok(PA.structure([...base,{name:"Republic/"+leaf}],INDEX).length,leaf);
 });

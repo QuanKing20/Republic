@@ -36,6 +36,27 @@
       "dirty": [
         "?? QA/screenshots/alpha-verify/"
       ]
+    },
+    {
+      "at": "2026-12-14T01:36:22.221Z",
+      "branch": "freebuff/desktop-integration-230",
+      "head": "c474031c",
+      "note": "Independent #230 review integrated on #229 cdfa8183: Nebraska confirmations and budget use the 49-member legislature, tied chambers follow organized leadership, obligation saves are guarded, cap/wording/accessibility/save/hiring/package corrections verified; six-career gate race removed. Full suite 1526/1526, six careers accepted:true, desktop 64/64, audit-m16 0 defects/0 overflow, package PASS 6/6 sha 7d4ee6f4; 200-quarter endurance gate added. No merge, release, spending or GPU/artwork work.",
+      "dirty": [
+        "?? .review-audit16.log",
+        "?? .review-career-interface.log",
+        "?? .review-career-interface2.log",
+        "?? .review-career-interface3.log",
+        "?? .review-desktop.log",
+        "?? .review-endurance.log",
+        "?? .review-full.log",
+        "?? .review-gov.log",
+        "?? .review-perf200.err",
+        "?? .review-perf200.json",
+        "?? .review-profile200.err",
+        "?? .review-profile200.json",
+        "?? QA/screenshots/desktop-230/"
+      ]
     }
   ]
 }

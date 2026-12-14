@@ -349,7 +349,7 @@ function officeExecDeskH(){
  const l=exLv();if(!l||!G.ex)return"";
  const A=ags(l),vac=A.filter(a=>!headOf(a)),N=(G.ex&&G.ex.nom)||[],pick=N.find(n=>n.l===l&&n.st==="pick");
  if(pick){
-  const jd=!!pick.jud,tot=(members(upperOf(l))||[]).length,need=Math.floor(tot/2)+1,
+  const jd=!!pick.jud,tot=(members(confirmationCh(l))||[]).length,need=Math.floor(tot/2)+1,
    rows=pick.cands.map((m,i)=>{let o=null;try{o=(pick.proj||[])[i]||cfV(m,l,jd)}catch(e){}
    const line=jd?`${m.job} · ${ph(m.ph)} · ${METH[m.me]}`:`${m.job} · ${m.yrs} years in public life · ${m.cmp>.68?"highly capable":m.cmp<.45?"thin résumé":"capable"} · ${m.int>.65?"clean record":m.int<.4?"ethics questions":"ordinary record"}`;
    // Whose agenda this would be is the decision itself, so the sheet names it from the
@@ -359,7 +359,7 @@ function officeExecDeskH(){
   return`<section class="c office-desk office-decide" aria-label="A nomination awaiting your choice"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>${jd?`A seat on the ${CTN(l)} is yours to fill`:`Name your ${AGT[l][pick.ag]}`}</h2><p class="office-desk-note">The ${upN(l)} has ${tot} members and it takes ${need} votes to confirm. Outlook is today’s arithmetic, not a promise.</p></div><span class="office-count" aria-label="1 decision waiting">1</span></header>${rows}<p class="m office-work-foot">A defeat here costs a quarter and some standing, and the post stays with an acting head until someone is confirmed.</p></section>`;
  }
  if(vac.length){const a=vac[0];
-  const tot=(members(upperOf(l))||[]).length;
+  const tot=(members(confirmationCh(l))||[]).length;
   return`<section class="c office-desk office-decide" aria-label="A vacancy awaiting a nominee"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>${esc(agNm(l,a.id))} has no confirmed head</h2><p class="office-desk-note">Performance is ${Math.round(a.perf)}/100 with ${Math.round(a.stf)}% of the staff it needs. Vetting three names and sending one to the ${upN(l)} (${tot} members, ${Math.floor(tot/2)+1} votes to confirm) is the work of filling this post.</p></div><span class="office-count" aria-label="1 decision waiting">1</span></header><div class="office-act-row"><button onclick="officeNameHead('${l}','${a.id}')">Vet three candidates</button><button class="s" onclick="tab='Executive';render()">See the department</button></div></section>`;}
  const jv=((G.ct&&G.ct.vac)||[]).filter(v=>v.lv===l);
  if(jv.length)return`<section class="c office-desk office-decide" aria-label="A court vacancy"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>The ${CTN(l)} sits one justice short</h2><p class="office-desk-note">A justice serves for decades and shapes every ruling that reaches the bench. Name someone the ${upN(l)} can confirm.</p></div><span class="office-count" aria-label="1 decision waiting">1</span></header><div class="office-act-row"><button onclick="officeCourtNom('${l}',${jv[0].i})">Ask staff for a shortlist</button></div></section>`;
@@ -394,7 +394,7 @@ function officePeopleH(){
  add(rv||byRel[byRel.length-1],rv?"is working against you":"the colleague who trusts you least");
  const mem=m=>{const e=(m.mem||[]).slice().reverse().find(x=>x&&x.t);return e?e.t:""};
  return`<section class="c office-people" aria-label="Relationships that matter"><header class="office-sec-head"><div><small class="command-kicker">Relationships</small><h3>The people who matter</h3></div><button class="s" onclick="tab='People';render()">Everyone</button></header>
-  ${rows.map(({m,why})=>`<div class="office-person">${portrait(m,34,"office-person-face")}<div class="office-person-body"><b><button class="lnk" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}">${esc(role(m)||"Member")} · ${esc(m.nm)}</button></b> <span class="office-person-party">${PB(m.p)}</span><p>${esc(why)}. ${esc(relLbl(m))}${mem(m)?` — ${esc(mem(m))}`:""}</p></div></div>`).join("")}
+  ${rows.map(({m,why})=>`<div class="office-person">${portrait(m,34,"office-person-face")}<div class="office-person-body"><b><button class="lnk" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(role(m)||"Member")} · ${esc(m.nm)}">${esc(role(m)||"Member")} · ${esc(m.nm)}</button></b> <span class="office-person-party">${PB(m.p)}</span><p>${esc(why)}. ${esc(relLbl(m))}${mem(m)?` — ${esc(mem(m))}`:""}</p></div></div>`).join("")}
   <p class="m office-work-foot">Trust is built in the Chamber and remembered. A leader who will not schedule a bill cannot be argued with from the Office.</p></section>`}
 // Constituent casework is real state: every letter is a named resident with a mood.
 // This panel counts what the office has actually done, never an invented approval bonus.
