@@ -33,7 +33,9 @@ function ctOpen(x,ord){const C=CT(),lv=x.lv=="F"?"F":"S",c={id:C.cid++,lv,src:x.
  c.claim=c.provs.slice().sort((a,b)=>b.m-a.m)[0].cl;if(x.claim&&x.own)c.claim=x.claim;c.sal=cl(.2+Math.max(...c.provs.map(p=>p.m))*.8+(x.src=="order"?.15:0),.1,1);
  const f=x.src=="order"&&ord?G.grp:null,gnm=pickGroup(x,ord);c.pl=x.pl=="state"?"State of "+G.home:x.pl=="fed"?"United States":gnm;c.df=x.src=="order"?(x.pl=="fed"?`State of ${x.pk||G.home}`:`${lv=="F"?"United States":"State of "+G.home}`):`${lv=="F"?"United States":"State of "+G.home}`;
  c.nm=`${c.pl} v. ${c.df}`;c.sub=x.t;c.judge=mkJudge(lv,0);const s=storyOpen({id:G.iid++,k:"case",cid:c.id,q:G.n.q,st:"open",lines:[{q:dt(),t:`${c.pl} sues over “${x.t}”, arguing ${CLAIM[c.claim][1]}.`}]});c.sid=s.id;C.cs.push(c);
- news(`Lawsuit challenges ${x.t}`,`${c.nm}: the plaintiff argues it involves ${CLAIM[c.claim][1]}. A preliminary hearing is set for next quarter.`);ctDefence(c);return c}
+ // Three ways to report the same filing: a court docket that says "lawsuit challenges" every time reads like a template.
+ const lh=[`Lawsuit challenges ${x.t}`,`Suit filed over ${x.t}`,`Court test for ${x.t}`][c.id%3];
+ news(lh,`${c.nm}: the plaintiff argues it involves ${CLAIM[c.claim][1]}. A preliminary hearing is set for next quarter.`);ctDefence(c);return c}
 const PGRP={tax:["tpa","cha"],mw:["cha","rea"],reg:["rea","cha","tpa"],rentcap:["rea"],sp:["tpa"],housing:["tpa","rea"],grant:["tpa"],program:["tpa","sen"]};
 function pickGroup(x,ord){const g=ord&&ord.g&&ord.g.filter(a=>a[1]<0)[0];if(g)return GNAME(g[0]);const P=x.P||[],o=[];for(const p of P)(PGRP[p.t]||[]).forEach(k=>o.push(k));const k=o.length?pick(o):pick(GROUPS)[0];return GNAME(k)}
 function mkJudge(lv,lvl){const m={nm:"Judge "+pick(FN)+" "+pick(LN),ph:cl(h0().lean/80*-1*(lv=="S"?1:0)+gs()*.4,-.9,.9),me:pick(["text","purp","prec","def"]),rs:cl(.45+gs()*.2,0,1),pr:cl(.5+gs()*.2,0,1),fd:cl(.5+gs()*.2,0,1),ed:cl(.5+gs()*.2,0,1),id:-1-Math.floor(rnd()*9999)};return m}
@@ -51,11 +53,15 @@ function mkJudgeFor(c,i){const m=mkJudge(c.lv,1);m.id=-(c.id*10+i+1000);m.nm="Ju
 function ctRule(c,tier,bar){const J=panel(c,tier),vt=c.provs.map(pv=>{const v=J.map(j=>{const r=score(j,c,pv,c.arg);return{j,s:r.s,T:r.T}});const y=v.filter(x=>x.s>bar).length;return{pv,v,y,n:v.length-y,inv:y>v.length/2}});return{J,vt}}
 function ctAdv(c){const C=CT(),q=G.n.q,L=ln=>c.lines.push({q:dt(),t:ln});c.lines=c.lines||[];const s=G.sto.find(x=>x.id==c.sid),add=t=>{if(s)s.lines.push({q:dt(),t})};
  if(c.st=="inj"){const r=ctRule(c,0,.45),inv=r.vt.filter(x=>x.inv).map(x=>x.pv.i);c.hist.push({tier:0,k:"Preliminary injunction",inv,vt:r.vt.map(x=>({d:x.pv.desc,y:x.y,n:x.n}))});ctSet(c,inv,"enj");c.inv=inv;
-  const t=inv.length?`${c.judge.nm} suspends ${inv.length==c.provs.length?"the measure":inv.length+" provision"+(inv.length>1?"s":"")} pending trial.`:`${c.judge.nm} refuses to suspend the measure while the case proceeds.`;add(t);news(inv.length?`Judge blocks ${c.sub}`:`Judge allows ${c.sub} to take effect`,t);c.st="trial";c.due=q+2;return}
+  const t=inv.length?`${c.judge.nm} suspends ${inv.length==c.provs.length?"the measure":inv.length+" provision"+(inv.length>1?"s":"")} pending trial.`:`${c.judge.nm} refuses to suspend the measure while the case proceeds.`;add(t);
+  const ih=inv.length?[`Judge blocks ${c.sub}`,`${c.judge.nm} pauses ${c.sub}`,`Court halts ${c.sub}`][c.id%3]:[`Judge allows ${c.sub} to take effect`,`${c.judge.nm} lets ${c.sub} stand for now`,`${c.sub} survives its first court test`][c.id%3];
+  news(ih,t);c.st="trial";c.due=q+2;return}
  if(c.st=="trial"||c.st=="appeal"||c.st=="sc"){const tier=c.st=="trial"?0:c.st=="appeal"?1:2,prev=c.inv.slice(),r=ctRule(c,tier,0),tie=tier==2&&r.vt.some(x=>x.y==x.n),inv=tie?prev:r.vt.filter(x=>x.inv).map(x=>x.pv.i);
   c.hist.push({tier,k:["Trial ruling","Appeals ruling","Supreme Court ruling"][tier],inv,vt:r.vt.map(x=>({d:x.pv.desc,y:x.y,n:x.n,j:tier==2?x.v.map(z=>({id:z.j.id,nm:z.j.nm,s:z.s,T:z.T,inv:z.s>0})):null}))});ctSet(c,c.provs.map(p=>p.i).filter(i=>!inv.includes(i)),"act");ctSet(c,inv,"void");c.inv=inv;
   const nm=tier==0?c.judge.nm:tier==1?"The appeals panel":CTN(c.lv),all=inv.length==c.provs.length,none=!inv.length,txt=none?`${nm} upholds ${c.sub} in full.`:all?`${nm} strikes down ${c.sub}.`:`${nm} strikes ${inv.length} of ${c.provs.length} provisions of ${c.sub} and leaves the rest in force: ${inv.map(i=>c.provs[i].desc).join("; ")}.`;
-  add(txt);news(none?`${nm} upholds ${c.sub}`:all?`${nm} strikes down ${c.sub}`:`${nm} partly strikes ${c.sub}`,txt+(tier==2?` The vote on the lead provision was ${r.vt[0].y}–${r.vt[0].n}.`:""));
+  add(txt);
+  const rh=none?[`${nm} upholds ${c.sub}`,`${nm} leaves ${c.sub} in force`,`${nm} backs ${c.sub}`][c.id%3]:all?[`${nm} strikes down ${c.sub}`,`${nm} voids ${c.sub}`,`${c.sub} is struck down`][c.id%3]:[`${nm} partly strikes ${c.sub}`,`${nm} trims ${c.sub}`,`${c.sub} survives in part`][c.id%3];
+  news(rh,txt+(tier==2?` The vote on the lead provision was ${r.vt[0].y}–${r.vt[0].n}.`:""));
   if(tier>=1)C.pr.push({claim:c.claim,lv:c.lv,dir:inv.length?"struck":"upheld",t:c.sub,q,tier,v:r.vt[0]?`${r.vt[0].y}–${r.vt[0].n}`:""});
   if(tier==2||c.st=="appeal"&&!(c.sal>.5||tie||JSON.stringify(inv)!=JSON.stringify(prev)&&rnd()<.8)){return ctClose(c,inv)}
   if(c.st=="trial"){const appeal=inv.length?rnd()<.92:rnd()<.5;if(!appeal||c.nodef)return ctClose(c,inv);c.st="appeal";c.due=q+2;ctDefence(c,1);return}

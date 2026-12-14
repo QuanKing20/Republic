@@ -19,7 +19,7 @@ const { chromium } = require("playwright"), path = require("path");
     await next.click({ timeout: 1500 }).catch(() => {}); await p.waitForTimeout(280);
   }
   await p.waitForTimeout(300); await p.click("text=Got it").catch(() => {});
-  const st = () => p.evaluate(() => { const a = document.querySelector("aside.drawer"); return a ? { role: a.getAttribute("role"), modal: a.getAttribute("aria-modal"), inside: a.contains(document.activeElement) } : null; });
+  const st = () => p.evaluate(() => { const a = document.querySelector("div.drawer"); return a ? { role: a.getAttribute("role"), modal: a.getAttribute("aria-modal"), inside: a.contains(document.activeElement) } : null; });
   // opened with the mouse from the rail: focus must return to that button
   await p.click('button.nv[aria-label="Save and load"]'); await p.waitForTimeout(250);
   let s = await st(); ok(s && s.role === "dialog" && s.modal === "true", "save and load is a modal dialog"); ok(s && s.inside, "focus moved into the dialog");

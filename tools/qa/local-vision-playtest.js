@@ -332,7 +332,7 @@ async function observe(page){
   // Election night covers the whole application; drawers also block the background.
   // Do not present controls behind an active blocking layer, even offscreen ones.
   const visibleLayer=e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);return b.width>0&&b.height>0&&s.display!=="none"&&s.visibility!=="hidden"};
-  const layer=[...document.querySelectorAll(".night")].filter(visibleLayer).at(-1)||[...document.querySelectorAll("[aria-modal=true],dialog[open],aside.drawer")].filter(visibleLayer).at(-1)||null;
+  const layer=[...document.querySelectorAll(".night")].filter(visibleLayer).at(-1)||[...document.querySelectorAll("[aria-modal=true],dialog[open],div.drawer")].filter(visibleLayer).at(-1)||null;
   const scope=layer?(layer.matches(".night")?"election-night":"dialog"):"game";
   const candidates=[...document.querySelectorAll("button, a[href], input:not([type=hidden]):not([type=file]):not([type=password]), textarea, select, summary, [role=button], [role=tab], [role=checkbox], [role=radio], [role=option], svg [onclick]")].filter(e=>{
    const b=e.getBoundingClientRect(),s=getComputedStyle(e);
@@ -451,7 +451,7 @@ async function executeRecordedAction(page,a){
     else if(a.kind==="hover")await loc.hover();
     else if(a.kind==="scroll"){
      // Scroll the visible game panel, not an arbitrary mouse position.
-     const panel=page.locator("aside.drawer,main.view,#stp,.pane").filter({visible:true});
+     const panel=page.locator("div.drawer,main.view,#stp,.pane").filter({visible:true});
      let target=null;for(const el of await panel.all()){if(await el.evaluate(e=>e.scrollHeight>e.clientHeight+8&&getComputedStyle(e).overflowY!=="visible")){target=el;break}}
      if(target)await target.hover();
      await page.mouse.wheel(0,a.value==="down"?540:-540);

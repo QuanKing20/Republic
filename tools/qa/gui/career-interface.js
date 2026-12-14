@@ -73,6 +73,7 @@ async function career(browser, scenario, probe = null) {
     sources: false,
   });
   const page = await context.newPage();
+  if (process.env.ELX) await page.addInitScript(`window.ELX=${+process.env.ELX}`);
   page.setDefaultTimeout(5000);
   page.on("pageerror", (e) => report.errors.push(e.message));
   const read = () =>

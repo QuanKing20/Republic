@@ -7,7 +7,7 @@ test("every drawer is announced as a modal dialog with a name and a labelled clo
   const m = g.run("G.leg.find(m=>!m.P).id");
   for (const [js, name] of [[`PRO=${m}`, "Profile"], ["HLP=1", "How to Play"], ["MNU=1", "Game menu"]]) {
     const h = open(js);
-    assert.match(h, /<aside class="drawer[^"]*" role="dialog" aria-modal="true" aria-label="/, name + " lacks dialog semantics: " + h.slice(0, 160));
+    assert.match(h, /<div class="drawer[^"]*" role="dialog" aria-modal="true" aria-label="/, name + " lacks dialog semantics: " + h.slice(0, 160));
     assert.ok(h.includes(`aria-label="${name}"`), name);
     assert.match(h, /<button class="x" onclick="closeDw\(\)" aria-label="Close">/);
   }
@@ -42,4 +42,14 @@ test("the banner folio sits on a dark scrim so it reads over any scene", () => {
 test("the report-hero issue block (Economy, Energy, Courts, History) has the same dark scrim", () => {
   const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
   assert.match(css, /\.report-hero \.report-issue\{background:rgba\(8,12,19,\.78\)/);
+});
+
+test("state descriptions are named images and selectable states remain keyboard buttons",()=>{
+  const g=require("./harness").newGame("OH","D",42);
+  const paths=options=>g.run("usMap(__qaData)",options).match(/<path data-id="[^"]+"[^>]*>/g);
+  const plain=paths({}),controls=paths({click:"pickState",sel:"OH"});
+  assert.equal(plain.length,51);
+  assert.equal(controls.length,plain.length);
+  for(const tag of plain)assert.match(tag,/role="img" aria-label="[^"]+"/);
+  for(const tag of controls)assert.match(tag,/role="button" tabindex="0" aria-label="[^"]+"/);
 });

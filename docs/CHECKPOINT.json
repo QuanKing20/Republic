@@ -57,6 +57,120 @@
         "?? .review-profile200.json",
         "?? QA/screenshots/desktop-230/"
       ]
+    },
+    {
+      "at": "2026-12-14T05:19:22.010Z",
+      "branch": "freebuff/desktop-experience-233",
+      "head": "bfed5113df3d224245b017b4e1c01343623cbdff",
+      "owner": "desktop-playtest-1214",
+      "remote": "a7ca1eccbb8d07712d353bd05ed2221712b4c596",
+      "note": "Recovered the lane's checkpoint: work revision f6b75f5c3 verified (full suite 1566/1566, checkpoint and ownership 10/10) and --status now reports commits this branch's own row does not cover; no game code changed, no merge, release, spending or mobile work.",
+      "dirty": []
+    },
+    {
+      "at": "2026-12-14T06:00:19.263Z",
+      "branch": "freebuff/desktop-experience-233",
+      "head": "fcbb53a67446236fbb6638583306e3e9917aad8e",
+      "owner": "depth-immersion-1214",
+      "remote": "47a82e1a943171df989b3b31839e6c7b1c16aea2",
+      "note": "Constituency response to the law ledger implemented and measured: letters name the player's own law at its six-quarter verdict, a failing law offers a pledge that opens the amendment desk, 5 new tests fail 5/5 before the change, full suite 1572/1572, audit-m16 clean, desktop 128/128, secret scan 0, and 9 natural careers show 8 law letters of 31 with no repeats.",
+      "dirty": []
+    },
+    {
+      "at": "2026-12-14T07:01:04.839Z",
+      "branch": "freebuff/desktop-experience-233",
+      "head": "545ee3becb33d52fff91b30b6b0ee5536ba973ec",
+      "owner": "npc-laws",
+      "remote": "0a272991bbcc67ea76136c7014797811fe527ee3",
+      "note": "Laws the player did not carry are recorded and measured on the player's own ledger method: 104 such laws in 9 natural careers, 99 reviewed, a clear verdict moves the sponsor and their timeline, the player's recorded vote is judged by the result, a failure keeps the issue salient, 22 of 31 letters name a law against 8 before with 3 rotating non-causal phrasings, 8 new tests fail 8/8 on a53a468c3, full suite 1580/1580, audit-m16 clean, desktop acceptance exit 0, gov-integrity 0 rejects, secret scan 0, repository audit 0 high.",
+      "dirty": [
+        "M .visual/polish-doctor/evidence-noem.json",
+        " M .visual/polish-doctor/out/polish.json",
+        " M .visual/polish-doctor/out/polish.md",
+        " M .visual/polish-negative/polish.json",
+        " M .visual/polish-negative/polish.md"
+      ]
+    },
+    {
+      "at": "2026-12-14T16:44:20.386Z",
+      "branch": "work/desktop-integration-e496",
+      "head": "199b169dc9d47439882fe2cbb13acfa39fabb359",
+      "owner": "work-integrate-1214",
+      "remote": "199b169dc9d47439882fe2cbb13acfa39fabb359",
+      "note": "Consolidate frozen e496023 with isolated Executive controls, strict SARIF, three packed upgrades and parallel desktop acceptance",
+      "dirty": [
+        "M .github/workflows/alpha-endurance.yml",
+        " M .github/workflows/career-interface.yml",
+        " M .github/workflows/desktop-head-security.yml",
+        " M .github/workflows/qa.yml",
+        " M .github/workflows/windows-compatibility.yml",
+        " M tests/executive-polish.test.js",
+        " M tools/qa/desktop-recovery.js",
+        " M tools/qa/sarif-summary.js",
+        "?? tests/desktop-sarif.test.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T16:50:10.918Z",
+      "branch": "work/desktop-qa-242",
+      "head": "f90dff3a525c59472ebaf6d8b9cfe8aa4ba9a2cc",
+      "owner": "work-qa-242",
+      "remote": "f90dff3a525c59472ebaf6d8b9cfe8aa4ba9a2cc",
+      "note": "Bind political test fixtures as data and name desktop resource groups, counts and state graphics",
+      "dirty": [
+        "M src/art.js",
+        " M src/menu.js",
+        " M src/screens.js",
+        " M src/ui.js",
+        " M tests/a11y.test.js",
+        " M tests/credibility.test.js",
+        " M tests/desktop-sarif.test.js",
+        " M tests/office-record-letters.test.js",
+        " M tests/record-term.test.js"
+      ]
+    },
+    {
+      "at": "2026-12-14T16:52:09.331Z",
+      "branch": "work/desktop-qa-242",
+      "head": "794b5207b8e876907314189b5442ddf770907d24",
+      "owner": "work-qa-242",
+      "remote": "794b5207b8e876907314189b5442ddf770907d24",
+      "note": "Refresh Executive acceptance from 794b5207 and verify all 37 pinned evidence and save checks",
+      "dirty": [
+        "M QA/screenshots/art-executive-optin/evidence.json",
+        " M QA/screenshots/art-executive-optin/gov@1440.png",
+        " M QA/screenshots/art-executive-optin/gov@1920-signature.png",
+        " M QA/screenshots/art-executive-optin/gov@1920.png",
+        " M QA/screenshots/art-executive-optin/matrix-gov-NE.png",
+        " M QA/screenshots/art-executive-optin/matrix-pres-TX.png",
+        " M QA/screenshots/art-executive-optin/obs@1440.png",
+        " M QA/screenshots/art-executive-optin/obs@1920.png",
+        " M QA/screenshots/art-executive-optin/painted-gov-1440.png",
+        " M QA/screenshots/art-executive-optin/painted-gov-1920.png",
+        " M QA/screenshots/art-executive-optin/painted-pres-1440.png",
+        " M QA/screenshots/art-executive-optin/painted-pres-1920.png",
+        " M QA/screenshots/art-executive-optin/pres@1440.png",
+        " M QA/screenshots/art-executive-optin/pres@1920.png",
+        " M QA/screenshots/art-executive-optin/production-gov@1440.png",
+        " M QA/screenshots/art-executive-optin/production-gov@1920.png",
+        " M QA/screenshots/art-executive-optin/production-obs@1440.png",
+        " M QA/screenshots/art-executive-optin/production-obs@1920.png",
+        " M QA/screenshots/art-executive-optin/production-pres@1440.png",
+        " M QA/screenshots/art-executive-optin/production-pres@1920.png",
+        " M QA/screenshots/art-executive-optin/resilience.json",
+        " M QA/screenshots/art-executive-optin/restored-after-failure.png"
+      ]
+    },
+    {
+      "at": "2026-12-14T16:53:47.367Z",
+      "branch": "work/desktop-ci-242",
+      "head": "5ef44e5e282ee1b79be95dcb66f2719166728714",
+      "owner": "work-ci-242",
+      "remote": "5ef44e5e282ee1b79be95dcb66f2719166728714",
+      "note": "Use multiline workflow mappings for exact-head career checks on Linux and Windows, static checks clean",
+      "dirty": [
+        "M .github/workflows/career-interface.yml"
+      ]
     }
   ]
 }

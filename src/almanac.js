@@ -91,7 +91,7 @@ function lgRows(s){const L=Object.assign({},s&&s.lg);if(s&&s.res&&!L[6])L[6]={du
  +(bz?`<small class="m">Businesses: ${bz} against other states.</small><br>`:"")+(s.rx&&s.rx.length?`<small class="m">Interest groups: ${esc(s.rx.join("; "))}.</small><br>`:"")+(s.w!=null?`<small class="m">Voters’ verdict at six quarters: ${s.w>=0?"conditions improved":"conditions worsened"} (approval ${sg(s.w)}).</small>`:"")
  +(st&&!st.early&&G.off>=0&&s.id!=null?`<div class="lgb"><button class="s" onclick="lgFollow(${s.id},'amend')">Draft an amendment</button> <button class="s" onclick="lgFollow(${s.id},'repeal')">Draft a repeal</button></div>`:"")}
 // follow up on a law from its ledger: open the drafting desk with the text started (the draft still has to be analyzed and filed like any other bill)
-function lgFollow(id,how){const s=(G.snap||[]).find(x=>x.id==id);if(!s)return;TTL=how=="repeal"?`Repeal of the ${s.t}`:`${s.t} Amendments`;TTLX=0;TXT=how=="repeal"?`Repeal the ${s.t}.`:`Amend the ${s.t}: `;DR=null;DRC=0;DFID=0;tab="Draft";PRO=null;render()}
+function lgFollow(id,how){const s=(G.snap||[]).concat(G.nlaws||[]).find(x=>x.id==id);if(!s)return;TTL=how=="repeal"?`Repeal of the ${s.t}`:`${s.t} Amendments`;TTLX=0;TXT=how=="repeal"?`Repeal the ${s.t}.`:`Amend the ${s.t}: `;DR=null;DRC=0;DFID=0;tab="Draft";PRO=null;render()}
 const ALSURP=.5,alSurplus=s=>s.res>ALSURP*rev(s);
 function alWant(m,s,st){const pos=posOf(m),sig=signature(m,3),mood=alMood(m,st),
  need={tax:s.res<.05*rev(s)||alSurplus(s)?.9:0,housing:s.h>6.2?.9:0,labor:s.pov>14?.5:0,edu:s.sp.edu<s.b.edu*.95?.4:0,health:s.pov>13?.3:0,spend:s.u>6?.5:0,crime:s.jx&&s.jx.O&&s.jx.O.v>s.jx.V0*1.12?.8:0};
@@ -102,6 +102,9 @@ function alWant(m,s,st){const pos=posOf(m),sig=signature(m,3),mood=alMood(m,st),
  if(key=="tax"&&alSurplus(s)&&Math.abs(pos[a])<1.2)side=1;
  // a pragmatist with a real crime problem acts on it, whatever the label
  if(key=="crime"&&need.crime>.5&&Math.abs(pos[a])<1.2)side=1;return{a,key,side}}
+// One law signing, four headline forms. The lawbook id picks the form, so consecutive laws from the
+// same governor do not print the same line; no random draw and nothing saved.
+function lawHeadline(me,t,n){return[`${me}: ${t}`,`${me} enacts ${t}`,`${t} becomes law in ${me}`,`New law in ${me}: ${t}`][(n||0)%4]}
 function alAgenda(st,m,s){const A=alInit(),L=alLeg(st,1),sp=who(L.sp),div=L.p!=m.p,pty=L.p=="D"?"Democratic":"Republican",me=sn(st);
  // in divided government the opposing Speaker often moves a bill of their own that the governor must sign, veto or live with
  const own=div&&sp&&hn(m.id,G.n.q+9)<.5,pr=own?sp:m,W=alWant(pr,s,st),key=W.key,side=W.side,a=W.a;
@@ -125,7 +128,7 @@ function alAgenda(st,m,s){const A=alInit(),L=alLeg(st,1),sp=who(L.sp),div=L.p!=m
  const old=alActive(st).find(e=>e.a==key&&e.sd!=side);if(old){if(old.lid)repealLaw(s,old.lid);old.st="repealed";old.rq=G.n.q;alog("state",`${me}: the legislature repeals the ${old.t} to make way for the ${T.t}.`,{w:1,st,ids:[pr.id]})}
  const law=enact(s,{t:T.t,p:P,dl:0},T.t,G.n.q);lawE.lid=law.id;lawE.r=own&&pr.p!=m.p&&Y>=N*2/3?"override":"signed";lawE.t=T.t;lawE.x=T.x;alNote(st,lawE);
  const t=`${pr.p==m.p?gov+" signs":Y>=N*2/3&&own?"Speaker "+pr.nm+"’s":gov+" signs"} the ${T.t} in ${me}, ${Y}–${N-Y}; it ${T.x}.`;
- rec("law",`${T.t} — ${POL[a][1]}`);alog("state",own&&pr.p!=m.p?`${me}: the ${T.t} ${sg}, ${Y}–${N-Y}; it ${T.x}.`:t,{w:(key=="crime"||ALT[key])&&s.pop>10?2:1,st,ids:own?[m.id,pr.id]:[m.id]});news(`${me}: ${T.t}`,t);chron(m,`Signed the ${T.t}`);if(own)chron(pr,`Carried the ${T.t}`);
+ rec("law",`${T.t} — ${POL[a][1]}`);alog("state",own&&pr.p!=m.p?`${me}: the ${T.t} ${sg}, ${Y}–${N-Y}; it ${T.x}.`:t,{w:(key=="crime"||ALT[key])&&s.pop>10?2:1,st,ids:own?[m.id,pr.id]:[m.id]});news(lawHeadline(me,T.t,A.lid),t);chron(m,`Signed the ${T.t}`);if(own)chron(pr,`Carried the ${T.t}`);
  m.rec=m.rec||[];m.rec.push([a,side]);if(m.rec.length>12)m.rec.shift()}
 // legislatures are re-elected every two years and swing with the national mood, the governor's record and their own margin
 // Each state's legislature is decided when its lower house is on the ballot (calendar.js: every two years in most states, every four in AL LA MD MS ND, odd years in NJ VA); careers
@@ -248,12 +251,16 @@ function vRec(){const me=G.me,rec=recOf(me),vs=me.vs||[0,0,0,0],tot=vs[0]+vs[1]+
  const tile=(v,l)=>`<div><span class="vrtile-v">${v}</span><small>${l}</small></div>`,off=typeof OFFN=="function"?OFFN():"Legislator";
  const rv=vrList();
  const lw=laws.length?laws.map(a=>{const s=snap(a),r=s&&s.res,ln=r?`Six quarters on: unemployment ${sg(r.du)} points against the national trend, poverty ${sg(r.dp)}, housing costs ${sg(r.dh)}.${s.rx&&s.rx.length?" "+esc(s.rx.join("; "))+".":""}${s.se&&s.se.length?" Side effects: "+esc(s.se.map(x=>x[0].toLowerCase()+" jobs "+(x[1]>0?"up ":"down ")+Math.abs(Math.round(x[1]))+"% against other states").join("; "))+".":""}`:s?`Voters will weigh its effects around ${qlab(s.q+6)}.`:"";return`<div class="n"><b>${esc(a.t)}</b> <small class="m">${qlab(a.q)} · ${CHN[a.ch]||""}</small>${ln&&!(s&&s.lg&&s.lg[6])?`<br><small class="m">${ln}</small>`:""}${lgRows(s)}</div>`}).join(""):"<p class='m'>No bill of yours has become law yet. Bills move when the chair likes them, the leader schedules them and the votes are there.</p>";
- const all=CHALL.flatMap(members).filter(m=>!m.P),ally=all.filter(m=>m.rel>15).sort((a,b)=>b.rel-a.rel).slice(0,4),foe=all.filter(m=>m.rel<-15).sort((a,b)=>a.rel-b.rel).slice(0,4);
+   // Promises are shown with the record that judged them: a vote promise is settled by the roll call on
+  // the bill, so the player can see why it was kept, broken or left unresolved.
+  const wr=(()=>{const ds=(G.dl||[]).filter(d=>d.by=="me"&&d.t).slice(-6).reverse();if(!ds.length)return"";
+   return`<div class="c"><h3>${ic("quill",14)} Your word</h3><p class="m" style="margin:0 0 6px">A vote promise is judged by the recorded roll call on the bill, not by what you meant.</p>${ds.map(d=>{const st=d.st=="kept"?"Kept":d.st=="broken"?"Broken":d.st=="open"?"Open":"Unresolved",tone=d.st=="kept"?"up":d.st=="broken"?"dn":"m";return`<div class="n"><b>${esc(d.t)}</b> <small class="${tone}">${st}</small> <small class="m">${esc(qlab(d.q))}${d.end!=null?` → ${esc(qlab(d.end))}`:""}</small>${d.why?`<br><small class="m">${esc(d.why)}</small>`:""}</div>`}).join("")}</div>`})();
+  const all=CHALL.flatMap(members).filter(m=>!m.P),ally=all.filter(m=>m.rel>15).sort((a,b)=>b.rel-a.rel).slice(0,4),foe=all.filter(m=>m.rel<-15).sort((a,b)=>a.rel-b.rel).slice(0,4);
  const pl=m=>`<button class="k s" onclick="openPro(${m.id})" style="display:flex;gap:9px;align-items:center;margin:3px 6px 3px 0">${portrait(m,34)}<span style="text-align:left"><b>${esc(m.nm)}</b><br><small class="m">${m.p} · ${m.rel>0?"+":""}${Math.round(m.rel)}</small></span></button>`;
  const ms=[...(G.ms||[]).map(x=>[x.q,x.t]),...(me.car||[]).map(x=>[qlab(x.q),x.t])].slice(-14).reverse();
  return`<div class="c"><h3>${ic("quill",14)} ${esc(me.nm)}: your record</h3><p class="m" style="margin:0 0 8px">${esc(off)} · ${Math.floor(G.yrs||0)} year${Math.floor(G.yrs||0)==1?"":"s"} in public life · ${mine.length} bill${mine.length==1?"":"s"} introduced.</p>
  <div class="vrtiles">${tile(laws.length,"laws enacted")}${tile(tot,"roll calls")}${tile(att==null?"–":att+"%","attendance")}${tile(un==null?"–":un+"%","with your party")}${tile(k.k+" / "+k.b,"promises kept / broken")}</div></div>
  <div class="cols"><div><div class="c"><h3>Voting record</h3><p class="m" style="margin:0 0 6px">Yeas ${vs[0]}, Nays ${vs[1]}, Present ${vs[2]}, Not Voting ${vs[3]}. The most recent roll calls first.</p>${rec.length?`<div class="row" style="gap:8px;margin-bottom:6px;flex-wrap:wrap"><input id="vq" type="search" placeholder="Search by bill title" value="${esc(VQ)}" oninput="vrSet()" style="flex:1 1 200px;min-width:0" aria-label="Search your votes"><select id="vt" onchange="vrSet()" aria-label="Filter your votes">${VTS.map(x=>`<option value="${x[0]}" ${VT==x[0]?"selected":""}>${x[1]}</option>`).join("")}</select></div>`:""}<div id="vrl">${rv}</div></div>
- <div class="c"><h3>Laws you sponsored</h3>${lw}</div></div>
+   <div class="c"><h3>Laws you sponsored</h3>${lw}</div>${wr}</div>
  <div><div class="c"><h3>Allies and rivals</h3><p class="m" style="margin:0 0 4px">People who would help you, and people who would not. Open a name to see why.</p><b class="m">Allies</b><div style="display:flex;flex-wrap:wrap">${ally.map(pl).join("")||"<small class='m'>None yet. Talk to colleagues about their bills.</small>"}</div><b class="m">Rivals</b><div style="display:flex;flex-wrap:wrap">${foe.map(pl).join("")||"<small class='m'>No one holds a grudge yet.</small>"}</div></div>
  <div class="c"><h3>Career timeline</h3>${ms.length?`<ol class="career-timeline">${ms.map(x=>`<li><time>${esc(String(x[0]))}</time><p>${esc(x[1])}</p></li>`).join("")}</ol>`:"<p class='m'>Your career is just beginning.</p>"}</div></div></div>`}

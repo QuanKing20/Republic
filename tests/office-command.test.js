@@ -164,8 +164,9 @@ test("the rail badge and the desk show the same number", () => {
   g.run("tab='Office';render()");
   const h = g.el("app").innerHTML, W = g.run("officeWork().total");
   assert.ok(W >= 1, "work is waiting");
-  assert.ok(h.includes('class="nb">' + W + "<"), "the Office tab badge matches the desk total");
-  assert.ok(!h.includes('class="nb">' + (W + 1) + "<"), "no second count");
+  const badges=Array.from(h.matchAll(/<span class="nb" aria-hidden="true">(\d+)<\/span>/g),m=>Number(m[1]));
+  assert.deepEqual(badges,[W],"one visible Office badge matches the desk total");
+  assert.ok(h.includes('aria-label="Office" aria-description="'+W+' open items"'),"assistive count matches the desk total");
 });
 
 test("the shell shows no office money to someone who holds no office", () => {
