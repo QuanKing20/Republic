@@ -422,3 +422,42 @@ portable install themselves when it is down, and stop with a record when it is h
 The gallery is the owner's surface: `#studio` for the nine screens with the game running inside the page, `#next` for
 these results with before-and-after pairs, `#ingame` for the banner and the screen sweep, `#prefs` for the preference
 review with the exact commands to open it and to export choices.
+
+## 9i. Reviewing the picture where the game draws it (2026-12-14, phase 3)
+
+A painting bench answers one question: is this file better than the paintings we approved? The interface asks a different
+one: what does the player see? Three faults in this pass were invisible to every pixel detector and only the DOM could
+report them.
+
+- **The art region is not the picture.** The review card showed the full screen capture, stretched to the card and cropped
+  to 150 px by `object-fit: cover`. The card showed a face at 400 px that the game draws at 96 px, so the blur the review
+  exists to find was the one thing it could not show. Measured: the same file renders at 96, 100 and 104 px on the screens,
+  and at card width when the CSS stretches it. The card now shows the region at its own size and offers 1:1 pixels.
+- **A screen can be measured at the wrong place.** The Press screen was recorded at a 42 px sidebar thumbnail, because its
+  lead portrait is drawn from the person the lead story names and the fixture's story named nobody. The fixture now prints
+  a story that names the player; the region is the 104 px lead portrait. The same check showed the Courts screen carries a
+  vector facade and no painted hero, so the studio no longer describes it as a painted screen.
+- **A frame can cut most of a picture.** The share of each picture its frame displays is now recorded: the office hero 38%,
+  the governor's band 23%, the portrait grid 97-99%. A threshold above the house's own narrowest band would call the
+  approved design a defect, so the floor sits below it at 20%, and the share itself is shown for every screen.
+
+Two thresholds had to be calibrated against the house before they meant anything. The palette distance flagged two
+portraits at 1.12 and 1.15 times the class level; a tight crop of an approved portrait sits at that distance by itself,
+because a face fills the frame where the painting had background. The fault now needs 1.5 times the level. The aspect
+check flagged the office and executive bands, because a `cover` box has a different aspect from its source by design; the
+fault now fires only under `fill`, where the browser is asked to distort.
+
+The first runs called five of the seven regions faulty. Six of those findings were thresholds describing the approved
+design rather than the screen: two crops of the house's own bands, two stretch checks on a `cover` box, and two palette
+distances that a tight crop of an approved portrait produces by itself. A detector that fires on the approved design is
+worse than no detector, because it teaches the owner to ignore the column.
+
+The isolation claim also needed a second layer. The shim is code in the page it protects, and a shim that quietly fails
+leaves the real store reachable, so the page now reports `isolated` only after reading each replacement back, refuses to
+boot otherwise, and the frame carries `sandbox="allow-scripts"` with the same policy as a header on the response. The
+opaque origin cannot reach the page's storage, cookies or objects even if the shim is gone.
+
+Limits. The detectors are calibrated at device scale 1, so the retina record is a second measurement of the same screens
+and not a better one; the 1x record stays the measurement of record. The style distance compares a region with its class,
+not with the painting it was cut from, so it answers "is this the house's palette" and not "is this the right painting".
+No person has judged these screens as paintings, and the L-style look is unchanged because no approved file was touched.

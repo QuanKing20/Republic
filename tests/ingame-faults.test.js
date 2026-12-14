@@ -145,6 +145,69 @@ test("a capture that is listed but missing stops the report instead of scoring a
   assert.match(r.stdout + r.stderr, /grey\.png/);
 });
 
+// A record shaped like the studio's: the expected material, the region as the page draws it, and a screen with no art.
+function screensV2(dir, shots) {
+  const rows = [
+    { screen: "press-portrait", tab: "News", kind: "portrait", expected: "portrait", selector: ".press-lead-portrait img.pt",
+      shot: "shots/grey.png", element: { natural: [1024, 1536], displayed: [96, 96], fit: "cover", shown: 0.15, shortScale: 1.6 },
+      clipped: true },
+    { screen: "courts", tab: "Courts", kind: "vector", expected: "painting", selector: ".court-strip",
+      shot: "shots/bright.png", element: null, clipped: false },
+    { screen: "laws", tab: "Laws", expected: "none", kind: null, shot: null,
+      element: null, clipped: null, error: null },
+  ];
+  fs.writeFileSync(path.join(dir, "screens.json"), JSON.stringify({ schema: "republic.art.ingame-screens/2", dpr: 1, rows }));
+}
+
+test("display faults are read from the rendered page: cropped, enlarged, clipped and misplaced",
+  { skip: HAVE_PIL && fs.existsSync(JUDGE) ? false : "needs Pillow and the approved-painting record" }, () => {
+    const { dir, shots } = fixture();
+    screensV2(dir, shots);
+    const r = run(dir, shots);
+    assert.equal(r.code, 0, r.stderr);
+    const press = r.out.rows.find((x) => x.screen === "press-portrait");
+    assert.ok(press.material.includes("upscaled"), "a 96 px frame drawn from a larger face was not reported: " + press.material);
+    assert.ok(press.material.includes("cropped"), "a frame showing 15% of the picture was not reported");
+    assert.ok(press.material.includes("clipped"), "a region past the viewport edge was not reported");
+    assert.equal(press.element.fit, "cover");
+    assert.ok(press.shown > 0 && press.shown < 1, "the shown share is not recorded");
+    // The expected material is the painting; the screen gave the vector strip.
+    const courts = r.out.rows.find((x) => x.screen === "courts");
+    assert.ok(courts.material.includes("misplaced"), "a fallback region was accepted as the painted hero");
+    assert.match(courts.advice.find((a) => a.fault === "misplaced").fix, /restore it or fix the selector/);
+    // The house palette is measured, so a reviewer can see how far a screen sits from it.
+    assert.ok(typeof press.style.distance === "number" && press.style.level > 0, "no style distance: " + JSON.stringify(press.style));
+  });
+
+test("a screen with no artwork is inventoried, not reported as a missing capture",
+  { skip: HAVE_PIL && fs.existsSync(JUDGE) ? false : "needs Pillow and the approved-painting record" }, () => {
+    const { dir, shots } = fixture();
+    screensV2(dir, shots);
+    const r = run(dir, shots);
+    assert.equal(r.code, 0, r.stderr);
+    assert.deepEqual(r.out.summary.noArt.map((x) => x.screen), ["laws"]);
+    assert.equal(r.out.summary.capturedScreens, 3, "the inventory does not cover every screen");
+    const laws = r.out.summary.inventory.find((x) => x.screen === "laws");
+    assert.equal(laws.art, null);
+    assert.equal(laws.priority, 0);
+    assert.match(laws.note, /no artwork/);
+    assert.ok(laws.rank >= 1, "an inventoried screen has no rank");
+    // Worst first: the courts screen has the misplaced fault and can hold no pixel fault, so the press screen leads.
+    assert.equal(r.out.summary.inventory[0].screen, "press-portrait");
+    assert.deepEqual(r.out.summary.weakest, r.out.summary.inventory.slice(0, 3).map((x) => x.screen));
+  });
+
+test("a screen that should carry art and has none still stops the report", opts, () => {
+  const { dir, shots } = fixture();
+  screensV2(dir, shots);
+  const record = JSON.parse(fs.readFileSync(path.join(dir, "screens.json"), "utf8"));
+  delete record.rows[1].shot;
+  fs.writeFileSync(path.join(dir, "screens.json"), JSON.stringify(record));
+  const r = run(dir, shots);
+  assert.equal(r.code, 2, "a painted screen with no capture must exit 2, got " + r.code);
+  assert.match(r.stdout + r.stderr, /courts/);
+});
+
 test("no house bounds is an error, not an empty pass", opts, () => {
   const { dir, shots } = fixture();
   fs.writeFileSync(path.join(dir, "next.json"), JSON.stringify({ schema: "republic.art.next/1" }));

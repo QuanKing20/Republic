@@ -95,6 +95,57 @@ test("a scenario cannot read or overwrite the player's storage", () => {
   assert.equal(typeof win.sessionStorage.setItem, "function", "sessionStorage is not shimmed");
 });
 
+test("the isolation shim answers every durable store, and says so", () => {
+  const win = { navigator: {}, document: { documentElement: { dataset: {} } } };
+  win.document.cookie = "real=1";
+  const ctx = vm.createContext({ window: win });
+  vm.runInContext(VS.isolateScript().replace(/<\/?script[^>]*>/g, ""), ctx);
+
+  assert.equal(win.document.documentElement.dataset.studioStorage, "isolated",
+    "the shim did not install: " + win.document.documentElement.dataset.studioStorageWhy);
+  // A cookie is a durable store on the same origin and outlives the tab.
+  win.document.cookie = "leak=1";
+  assert.equal(win.document.cookie, "", "a scenario could write a cookie");
+  // The other durable stores the game does not use are removed, not left reachable.
+  assert.equal(win.caches, undefined, "CacheStorage is reachable from a scenario");
+  assert.equal(win.navigator.storage, undefined, "the origin-private file system is reachable");
+  assert.deepEqual(win.__studioStorage.ok, { localStorage: true, sessionStorage: true, indexedDB: true,
+    caches: true, cookie: true, storage: true });
+  // A Storage method called on the shim cannot reach the real store: the shim is not a Storage object, so the browser's
+  // own brand check refuses it. The stand-in below keeps the same check, so the test proves the shim is not one.
+  class Storage {
+    setItem() { if (!(this instanceof Storage)) throw new TypeError("Illegal invocation"); }
+  }
+  const scoped = vm.createContext({ window: win, Storage });
+  assert.throws(() => vm.runInContext("Storage.prototype.setItem.call(window.localStorage, 'rpsA', 'X')", scoped),
+    /Illegal invocation/);
+});
+
+test("when the shim cannot install, the scene is marked failed and does not boot", () => {
+  // A window that refuses both ways: the property cannot be redefined and cannot be assigned.
+  const real = { getItem: () => "CAREER", setItem: () => { }, removeItem: () => { }, clear: () => { }, key: () => null, length: 1 };
+  const win = { document: { documentElement: { dataset: {} } }, navigator: {} };
+  Object.defineProperty(win, "localStorage", { value: real, configurable: false, writable: false });
+  const ctx = vm.createContext({ window: win });
+  vm.runInContext(VS.isolateScript().replace(/<\/?script[^>]*>/g, ""), ctx);
+
+  assert.equal(win.document.documentElement.dataset.studioStorage, "failed", "a failed shim was reported as isolated");
+  assert.match(win.document.documentElement.dataset.studioStorageWhy, /localStorage/);
+  // The boot script refuses to start, so no fixture can be written over the career that is still reachable.
+  const script = VS.sceneScript("office");
+  const guard = script.indexOf('dataset.studioStorage !== "isolated"');
+  assert.ok(guard > 0 && guard < script.indexOf("newGame("), "the boot script starts before it checks isolation");
+  assert.match(script, /The scenario did not start/);
+});
+
+test("the live frame is sandboxed, so the storage shim is the second layer and not the only one", () => {
+  const html = VS.studioSection({ base: ROOT, ...record, h });
+  assert.ok(/<iframe id="studioLive"[^>]*sandbox="allow-scripts"/.test(html), "the frame is not sandboxed");
+  // The served page carries the same policy as a header, so opening a scenario in its own tab is sandboxed too.
+  const src = fs.readFileSync(path.join(ROOT, "tools", "qa", "art-director", "artwork-lab-gallery.js"), "utf8");
+  assert.match(src, /"content-security-policy": "sandbox allow-scripts"/);
+});
+
 test("an unknown scenario and a page with no body are refused, not served blank", () => {
   assert.equal(VS.scenePage("nope", HTML), null);
   assert.throws(() => VS.scenePage("office", "<html><head></head></html>"), /no head or body/);
@@ -224,19 +275,22 @@ const h = {
   esc: (s) => String(s == null ? "" : s),
   num: (v, d = 3) => (v == null || !isFinite(v) ? "—" : Number(v).toFixed(d)),
   kpi: (b, s) => `<div class="kpi"><b>${b}</b><small>${s}</small></div>`,
-  prefButtons: (id) => `<div class="pref" data-id="${id}"><button type="button" data-val="keep">Keep</button></div>`,
+  prefButtons: (id, kind) => `<div class="pref" data-id="${id}" data-kind="${kind || "frame"}">
+    <button type="button" data-val="keep">Keep</button></div>`,
   // Every picture is absent in this fixture: the section must still render its text and its cards.
   pageAsset: () => null,
 };
 
 const record = {
   faults: {
-    summary: { screens: 2 },
+    summary: { screens: 2, inventory: [] },
     rows: [{
       screen: "office", kind: "painting", selector: ".office-head", short: 254, luminance: 0.11,
+      shot: "office.png", full: "office.png",
       surfaceLevel: 0.3673, surfaceBreach: false, material: [], boundsFrom: "approved paintings at full size",
     }, {
       screen: "people-portrait", kind: "portrait", selector: "img.pt.pf", short: 192, cssShort: 96, scale: 2,
+      shot: "people.png", full: "people.png",
       luminance: 0.19, surfaceLevel: 0.2219, surfaceBreach: false, material: ["oversharp", "clipHigh"],
       over: { oversharp: 1.8, clipHigh: 2.1 }, advice: [{ fault: "oversharp", fix: "soften: 0.45 frame + 0.55 gaussian 0.8" }],
       boundsFrom: "approved paintings resized to 96 px",
@@ -279,6 +333,84 @@ test("the studio section draws both career stages, the inspection table, the wip
   assert.ok(html.includes('data-id="guide-citizen-office-adv-060"'), "the scored frame has no choice buttons");
   assert.ok(html.includes('id="studioChosen"'), "the choice count is not announced");
   assert.ok(html.includes("<kbd>1</kbd>"), "the keyboard vote is not explained");
+  // Every screen can be judged, so the review covers the screens and not only the study frames.
+  assert.ok(html.includes('data-kind="screen"'), "a screen has no Keep / Not sure / No");
+  assert.ok(html.includes('id="studioScreens"'), "the screens judged are not counted");
+  // A capture is shown at its own size, with an enlargement that says it is one.
+  assert.ok(html.includes("data-zoom"), "the capture cannot be enlarged for inspection");
+  assert.ok(html.includes("shown at 254 px of picture"), "the capture size is not stated");
+});
+
+test("the weakness inventory lists every screen, worst first, with the next step", () => {
+  const faults = {
+    summary: { inventory: [
+      { rank: 1, screen: "executive", stage: "late", art: "painting", priority: 2.4, faults: ["upscaled"],
+        advice: ["no pixel op: the picture is drawn larger than its pixels; supply it at the drawn size"] },
+      { rank: 2, screen: "laws", stage: "late", art: null, priority: 0, faults: [], advice: [],
+        note: "no artwork on this screen" },
+    ] },
+    rows: [],
+  };
+  const html = VS.studioSection({ base: ROOT, faults, next: {}, study: {}, judge: {}, ingame: null, h });
+  assert.ok(html.includes("Visual weakness inventory"), "no inventory heading");
+  assert.ok(html.includes("<code>executive</code>") && html.includes("<code>laws</code>"), "a screen is missing");
+  assert.ok(html.includes("upscaled"), "the weakness is not named");
+  assert.ok(html.includes("supply it at the drawn size"), "the next step is not named");
+  assert.ok(html.includes("no artwork on this screen"), "the screen with no art is not stated");
+  assert.ok(html.indexOf("<code>executive</code>") < html.indexOf("<code>laws</code>"), "the order is not by priority");
+});
+
+test("development tools, the studio and its records stay out of the playable package", () => {
+  const PA = require("../tools/qa/package-acceptance.js");
+  for (const name of ["Republic/tools/qa/art-director/visual-studio.js", "Republic/tools/qa/art-director/ingame-art.js",
+    "Republic/tools/gpu/ingame_faults.py", "Republic/tests/visual-studio.test.js",
+    "Republic/QA/screenshots/art-next/ingame-faults.json", "Republic/docs/studio-review.md",
+    "Republic/.github/workflows/visual-studio.yml"]) {
+    assert.ok(PA.NEVER_SHIP.test(name), name + " would ship in the playable package");
+  }
+  // The build copies three roots, so a file outside them cannot enter the archive by accident.
+  const src = fs.readFileSync(path.join(ROOT, "tools", "package.js"), "utf8");
+  const copied = [...src.matchAll(/path\.join\(root, "([a-zA-Z_.]+)"\)/g)].map((m) => m[1]);
+  assert.ok(copied.includes("index.html") && copied.includes("src"), "the build copies nothing: " + copied);
+  for (const root of copied) assert.ok(["index.html", "src", "assets", "dist"].includes(root),
+    "the package reads " + root + ", so a development tool could enter it");
+});
+
+test("the committed records cover every screen, at both device scales", (t) => {
+  const one = path.join(ROOT, "QA", "screenshots", "art-next", "ingame-faults.json");
+  const two = path.join(ROOT, "QA", "screenshots", "art-next", "ingame-faults@2x.json");
+  if (!fs.existsSync(one)) { t.skip("no committed fault record"); return; }
+  const rec = JSON.parse(fs.readFileSync(one, "utf8"));
+  assert.equal(rec.scale, 1);
+  assert.equal(rec.summary.capturedScreens, VS.SCENARIOS.length, "the inventory does not cover every screen");
+  assert.equal(rec.summary.inventory.length, VS.SCENARIOS.length);
+  // Worst first, and a rank for each entry.
+  for (let i = 1; i < rec.summary.inventory.length; i++) {
+    assert.ok(rec.summary.inventory[i - 1].priority >= rec.summary.inventory[i].priority, "the inventory is not sorted");
+  }
+  assert.deepEqual(rec.summary.inventory.map((x) => x.rank).slice(0, 3), [1, 2, 3]);
+  for (const row of rec.rows) {
+    assert.ok(VS.byId(row.screen), row.screen + " is not a studio scenario");
+    for (const a of row.advice) assert.ok(a.fix && a.fix.length > 4, row.screen + " has advice with no fix");
+  }
+  // Every scenario that names a region must find it in the record, so a renamed capture cannot leave a card blank.
+  for (const s of VS.SCENARIOS) {
+    if (!s.region) continue;
+    assert.ok(rec.rows.some((r) => r.screen === s.region),
+      s.id + " points at region " + s.region + ", which the record does not have");
+  }
+  if (fs.existsSync(two)) {
+    const hi = JSON.parse(fs.readFileSync(two, "utf8"));
+    assert.equal(hi.scale, 2, "the retina record does not say its device ratio");
+    assert.equal(hi.summary.capturedScreens, rec.summary.capturedScreens);
+    // The envelope is read at the CSS size on both records, so a retina capture is judged as the player sees it.
+    for (const a of rec.rows) {
+      const b = hi.rows.find((x) => x.screen === a.screen);
+      if (!b) continue;
+      assert.equal(b.cssShort, a.cssShort, a.screen + " is judged at another size on the retina record");
+      assert.equal(b.short, a.short * 2, a.screen + " was not captured at twice the pixels");
+    }
+  }
 });
 
 test("the section contains no absolute file link, so the copied folder stays self-contained", () => {

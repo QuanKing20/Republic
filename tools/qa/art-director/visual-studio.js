@@ -52,6 +52,15 @@ const CANDIDACY = `
   if (typeof cdAsk === "function") cdAsk("seat"); else if (typeof cdSel === "function") cdSel("seat");
 `;
 
+// A lead story that names a member. The Press screen draws its large portrait from the person the lead story names; without
+// one, the screen shows no lead portrait at all and the largest face left is a 42 px thumbnail. This is a story the game
+// itself can print, not a new art path.
+const PRESS = `
+  G.news = [{ h: G.me.nm + " calls for a vote on the " + G.home + " highway bill",
+    b: "The member said " + sn(G.home) + " cannot wait another quarter for the deck to reopen. (D)", q: G.n.q },
+    ...(G.news || [])].slice(0, 24);
+`;
+
 // A bill on the floor: the draft screen with committee work in progress, if the drafting module is present.
 const DRAFT = `
   if (typeof DF === "object" && DF) { DF.id = DF.id || "hb"; }
@@ -74,23 +83,25 @@ const SCENARIOS = [
   { id: "draft", stage: "early", label: "Draft — a bill on the floor", tab: "Draft", role: "legislator", quarter: 9, prep: DRAFT,
     region: null, purpose: "The drafting workspace: the thinnest reading surface in the game, with no artwork at all." },
   { id: "people", stage: "early", label: "People — the cast", tab: "People", role: "legislator", quarter: 9,
-    region: "people-portrait", purpose: "The portrait grid at the size the player sees it, before any campaign." },
+    region: "people", purpose: "The portrait grid at the size the player sees it, before any campaign." },
   { id: "elections", stage: "early", label: "Elections — before a filing", tab: "Elections", role: "legislator", quarter: 9,
-    region: "elections-portrait", purpose: "The portrait grid under the election tools, with a seat open." },
+    region: "elections", purpose: "The portrait grid under the election tools, with a seat open." },
   { id: "candidacy", stage: "early", label: "Elections — the declaration card", tab: "Elections", role: "legislator", quarter: 9,
-    prep: CANDIDACY, region: "elections-portrait", purpose: "The decision to run, with the ladder open over the grid." },
+    prep: CANDIDACY, region: "elections", purpose: "The decision to run, with the ladder open over the grid." },
   { id: "election-night", stage: "early", label: "Election night — the count", tab: "Elections", role: "legislator", quarter: 9,
-    prep: NIGHT, region: "elections-portrait", purpose: "A count in progress. Dense numbers over dark panels." },
+    prep: NIGHT, region: "elections", purpose: "A count in progress. Dense numbers over dark panels." },
   { id: "stories", stage: "early", label: "Stories — a file that needs a decision", tab: "Stories", role: "legislator", quarter: 9,
     prep: DECISION, region: null, purpose: "A story file with a portrait and four options. The densest reading screen." },
-  { id: "press", stage: "early", label: "Press — the lead story", tab: "News", role: "legislator", quarter: 9, region: "press-portrait",
-    purpose: "The largest portrait crop in the interface, beside body text." },
+  { id: "press", stage: "early", label: "Press — the lead story", tab: "News", role: "legislator", quarter: 9,
+    prep: PRESS, region: "press", purpose: "The largest portrait crop in the interface, beside body text." },
   { id: "state", stage: "early", label: "Nation — the map", tab: "State", role: "legislator", quarter: 12, region: null,
     purpose: "The national map, drawn as vector shapes. It shares the house palette and none of its paint." },
   { id: "executive", stage: "late", label: "Executive — the governor's desk", tab: "Executive", role: "governor", quarter: 11,
     region: "executive", purpose: "The governor's powers, under the painted command hero." },
+  // Measured, not assumed: this screen carries a vector facade and the docket strip, and no painted hero. The inventory
+  // says so rather than expecting paint that is not drawn.
   { id: "courts", stage: "late", label: "Courts — a case on the docket", tab: "Courts", role: "president", quarter: 13,
-    region: "courts", purpose: "The court facade and the docket, the darkest painted screen in the game." },
+    region: "courts", purpose: "The docket and the vector facade, on the darkest screen in the game." },
   { id: "justice", stage: "late", label: "Justice — the department at work", tab: "Justice", role: "president", quarter: 26,
     region: null, purpose: "Investigations and appointments. A late screen, with a long record behind it." },
   { id: "laws", stage: "late", label: "Laws — the code after two terms", tab: "Laws", role: "president", quarter: 34,
@@ -142,15 +153,37 @@ function studioIsolate(win) {
     };
   }
   var local = memory(), session = memory();
-  function put(name, value) {
-    try { Object.defineProperty(win, name, { value: value, configurable: true, writable: false }); }
-    catch (e) { try { win[name] = value; } catch (e2) { /* both ways refused: the page keeps the real store */ } }
+  // Replace one global and prove the replacement took: a store that silently stays real is the failure this shim exists
+  // to prevent, so the read-back is the answer, not the absence of an exception.
+  function put(target, name, value) {
+    try { Object.defineProperty(target, name, { value: value, configurable: true, writable: false }); }
+    catch (e) { try { target[name] = value; } catch (e2) { /* both ways refused */ } }
+    try { return target[name] === value; } catch (e) { return false; }
   }
-  put("localStorage", local);
-  put("sessionStorage", session);
-  put("indexedDB", undefined);
-  try { win.__studioStorage = { local: local, session: session }; } catch (e) { /* a read-only global is not fatal */ }
-  try { win.document.documentElement.dataset.studioStorage = "isolated"; } catch (e) { /* set before the document exists */ }
+  var ok = {
+    localStorage: put(win, "localStorage", local),
+    sessionStorage: put(win, "sessionStorage", session),
+    indexedDB: put(win, "indexedDB", undefined),
+    caches: put(win, "caches", undefined),
+  };
+  // A cookie is a durable store on the same origin and survives the tab, so it is replaced on the document as well.
+  try {
+    var doc = win.document;
+    Object.defineProperty(doc, "cookie", { configurable: true, get: function () { return ""; }, set: function () { } });
+    ok.cookie = doc.cookie === "";
+  } catch (e) { ok.cookie = false; }
+  // The origin-private file system is another durable store; the game does not use it, so it is removed with IndexedDB.
+  try { ok.storage = put(win.navigator, "storage", undefined); } catch (e) { ok.storage = false; }
+  // The three stores the game actually reads decide the flag. The sandboxed frame is the second layer behind it.
+  var core = ok.localStorage && ok.sessionStorage && ok.indexedDB;
+  try { win.__studioStorage = { local: local, session: session, ok: ok }; } catch (e) { /* a read-only global is not fatal */ }
+  try {
+    win.document.documentElement.dataset.studioStorage = core ? "isolated" : "failed";
+    if (!core) {
+      win.document.documentElement.dataset.studioStorageWhy = Object.keys(ok)
+        .filter(function (k) { return !ok[k]; }).join(",") + " could not be replaced";
+    }
+  } catch (e) { /* set before the document exists */ }
   return local;
 }
 
@@ -175,6 +208,13 @@ function sceneScript(id) {
   const setup = ROLE_SETUP[s.role] || ROLE_SETUP.legislator;
   return `(function(){
   function start(){
+    // Fail closed. A scenario starts a career and ticks it, and a tick autosaves. If the shim above did not take, the
+    // page is on the real store and booting would write a fixture over a saved career, so it does not boot.
+    if (document.documentElement.dataset.studioStorage !== "isolated") {
+      document.documentElement.dataset.studioError = "storage isolation is not in force: " +
+        (document.documentElement.dataset.studioStorageWhy || "the shim did not install") + ". The scenario did not start.";
+      return;
+    }
     try {
       newGame({ st: "OH", pt: "D", sd: 21, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" });
       G.intro = 0; G.plat = ["edu", "hlt"]; G.foc = null;
@@ -305,6 +345,7 @@ function studioSection(o) {
 
   const measured = rows.length;
   const faulty = rows.filter((r) => (r.material || []).length).length;
+  const inventory = ((faults || {}).summary || {}).inventory || [];
   const retry = ((next || {}).retry || {});
   const fixed = (retry.rows || []).filter((r) => r.verdict === "corrected" || r.verdict === "repainted");
   const scored = ((study || {}).frames || []).filter((f) => (((judge || {}).ensemble || {}).axesByFrame || {})[f.id]);
@@ -316,12 +357,14 @@ function studioSection(o) {
     ${kpi(String(measured), "art regions measured in place")}
     ${kpi(String(faulty), "regions with a material fault")}
     ${kpi(String(fixed.length), "frames a correction kept")}
-    ${kpi(String(scored.length), "scored frames you can vote on")}
+    ${kpi(String(inventory.length || scored.length), inventory.length ? "screens in the weakness inventory" : "scored frames you can vote on")}
   </div>`);
   L.push(`<div class="sub">Each card boots the shipped game through its own functions and opens it on the right screen. The
   boot is the same sequence the measuring tools use, so the screen you look at is the screen the numbers describe. The
-  studio runs on this machine only: the server answers a short list of game files and nothing else, and the scenario runs
-  against <b>its own storage</b>, so a scenario can never read or overwrite a saved career.</div>`);
+  studio runs on this machine only: the server answers a short list of game files and nothing else. Each scenario runs in
+  a <b>sandboxed frame with an opaque origin</b>, and inside it against its own memory store, so it cannot read or
+  overwrite a saved career even if one of the two layers were to fail. If the store cannot be replaced the scenario
+  <b>does not boot</b>.</div>`);
 
   // ------------------------------------------------ launcher, grouped by career stage
   for (const stage of STAGES) {
@@ -331,10 +374,14 @@ function studioSection(o) {
     L.push('<div class="scenes">');
     for (const s of list) {
       const row = s.region ? byScreen.get(s.region) : null;
-      const shot = row ? pageAsset(base, row.full) : null;
+      // The art region is what is judged, so it is what the card shows. The whole screen is one link away: a card is not
+      // the place to read a layout, and the region is not the place to see the caption around it.
+      const shot = row ? pageAsset(base, row.shot || row.full) : null;
+      const whole = row ? pageAsset(base, row.full) : null;
       const bad = row ? (row.material || []) : [];
       const shotText = shot
-        ? `<a href="${esc(shot)}" tabindex="-1"><img loading="lazy" src="${esc(shot)}" alt="The ${esc(s.label)} screen as the game draws it"></a>`
+        ? `<div class="shot" data-shot><a href="${esc(shot)}" tabindex="-1"><img loading="lazy" src="${esc(shot)}"
+            alt="The art region on the ${esc(s.label)} screen, as the game draws it"></a></div>`
         : s.region
           ? `<div class="empty">No capture yet for this screen. Run <code>ingame-art.js --screens=all</code>.</div>`
           : `<div class="empty">No artwork on this screen: the studio still boots it, so the layout can be read where the art is not.</div>`;
@@ -343,14 +390,19 @@ function studioSection(o) {
           <button type="button" data-scene="${esc(s.id)}" aria-controls="studioLive" aria-pressed="false">Open in the studio</button></div>
         <div class="sub">${esc(s.purpose)}</div>
         ${shotText}
-        <div class="meas">${row ? `art region <code>${esc(row.selector || row.screen)}</code>, ${esc(kindLabel(row.kind))}, ${esc(row.short)} px short side.` : "no art region on this screen"}
-          ${bad.length ? ` <span class="badge bad" style="white-space:normal">${esc(severity(row))}</span>` : row ? ` <span class="badge ok">no material fault</span>` : ""}</div>
+        <div class="meas">${row ? `art region <code>${esc(row.selector || row.screen)}</code>, ${esc(kindLabel(row.kind))}, shown at ${esc(row.short)} px of picture.` : "no art region on this screen"}
+          ${row && shot ? `<button type="button" class="zoom" data-zoom aria-pressed="false" title="shown fitted to the card">1:1 pixels</button>` : ""}
+          ${whole ? `<a href="${esc(whole)}">whole screen</a>` : ""}</div>
+        <div class="meas">${bad.length ? `<span class="badge bad" style="white-space:normal">${esc(severity(row))}</span>` : row ? `<span class="badge ok">no material fault</span>` : ""}</div>
+        ${prefButtons(s.id, "screen")}
       </section>`);
     }
     L.push("</div>");
   }
+  // `sandbox="allow-scripts"` gives the frame an opaque origin: the scenario cannot read this page's storage, cookies or
+  // same-origin objects even if the shim inside it failed. It still runs scripts, so the game draws.
   L.push(`<div class="stage"><iframe id="studioLive" title="The real game, playing the chosen scenario" loading="lazy"
-    referrerpolicy="no-referrer"></iframe>
+    sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
     <p id="studioStatus" role="status" aria-live="polite" class="meas">Nothing loaded. Choose a screen above; the game runs inside this page.</p></div>`);
 
   // ------------------------------------------------ inspection
@@ -361,14 +413,34 @@ function studioSection(o) {
     against the approved paintings <b>resized to that size</b>, so a small crop is compared with a small painting and not
     with a large one. <code>surface</code> is the mean relative luminance of the region; the level in brackets is the 99th
     percentile of the approved paintings of the same class, so a region over it is brighter than the house already is.
-    ${scaled ? `A retina capture (×${esc(Math.max(...rows.map((r) => r.scale || 1)))}) is judged at its CSS size, not at its pixel size.` : ""}</div>
-    <table><tr><th>screen</th><th>material</th><th class="n">short side</th><th>bound set</th><th class="n">surface (level)</th><th>material faults</th><th>targeted fix</th></tr>
+    ${scaled ? `A retina capture (×${esc(Math.max(...rows.map((r) => r.scale || 1)))}) is judged at its CSS size, not at its pixel size.` : ""}
+    <b>shown</b> is the share of the picture the frame displays, and <b>palette</b> is the distance between the region's
+    colours and the approved paintings of its class, against the distance the approved paintings already have. The house's
+    own bands cut to 23–38%, so a narrow band is a fact about the design, not a fault.</div>
+    <table><tr><th>screen</th><th>material</th><th class="n">short side</th><th>bound set</th><th class="n">surface (level)</th><th class="n">shown</th><th class="n">palette (level)</th><th>material faults</th><th>targeted fix</th></tr>
     ${rows.map((r) => `<tr><td><code>${esc(r.screen)}</code></td><td>${esc(kindLabel(r.kind))}</td>
       <td class="n">${esc(r.short)}${r.scale && r.scale > 1 ? ` <span class="badge">×${esc(r.scale)} = ${esc(r.cssShort)} CSS px</span>` : ""}${r.small ? ` <span class="badge">small</span>` : ""}</td>
       <td>${esc(r.boundsFrom || (r.small ? "resized approved" : "approved, full size"))}</td>
       <td class="n"><span class="badge ${r.surfaceBreach ? "bad" : "ok"}">${esc(num(r.luminance, 3))} (${esc(num(r.surfaceLevel, 3))})</span></td>
+      <td class="n">${esc(r.shown == null ? "—" : Math.round(Number(r.shown) * 100) + "%")}</td>
+      <td class="n">${esc(num((r.style || {}).distance, 3))} (${esc(num((r.style || {}).level, 3))})</td>
       <td>${esc(severity(r) || "—")}</td>
       <td>${esc(adviceText(r) || "—")}</td></tr>`).join("")}</table>`);
+  }
+
+  // ------------------------------------------------ the weakness inventory, all screens
+  if (inventory.length) {
+    L.push(`<h3 style="margin:26px 0 8px">Visual weakness inventory — every screen, worst first</h3>
+    <div class="sub">All ${esc(inventory.length)} screens the studio offers, scored by how far each fault is past its bound.
+    A screen with no artwork is listed as such, so the list is complete rather than flattering. The advice is the retry
+    stage's own correction, or the word <b>repaint</b> when no pixel operation is honest.</div>
+    <table><tr><th class="n">rank</th><th>screen</th><th>stage</th><th>art</th><th class="n">priority</th><th>weakness</th><th>next step</th></tr>
+    ${inventory.map((x) => `<tr><td class="n">${esc(x.rank)}</td>
+      <td><code>${esc(x.screen)}</code></td><td>${esc(x.stage || "—")}</td>
+      <td>${esc(x.art ? kindLabel(x.art) : "none")}</td>
+      <td class="n">${esc(num(x.priority, 2))}</td>
+      <td>${esc((x.faults || []).join(", ") || x.note || "—")}</td>
+      <td>${esc((x.advice || []).join("; ") || "—")}</td></tr>`).join("")}</table>`);
   }
 
   // ------------------------------------------------ before and after
@@ -413,7 +485,8 @@ function studioSection(o) {
     <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd>; press the same key again to clear it. A vote is kept in this browser and
     exported as <code>owner-preference.json</code>; <code>art_prefs.py</code> joins it to the axes and separates a
     rejection the measurements also explain from one they do not. The order is a measurement. Your choice is not.
-    <span id="studioChosen" role="status" aria-live="polite">Nothing chosen yet.</span></div>
+    <span id="studioChosen" role="status" aria-live="polite">Nothing chosen yet.</span>
+    <span id="studioScreens" role="status">No screen judged yet.</span></div>
     <div class="grid">${top.map((f) => {
       const img = pageAsset(base, f.file);
       const a = axes[f.id] || {};

@@ -107,7 +107,15 @@ a{color:#cfe0f2;text-decoration:none;border-bottom:1px solid #33465a}
 .scene button{font:600 12px/1.2 ui-sans-serif,system-ui;padding:7px 10px;border-radius:7px;border:1px solid #3a4a5c;background:#18232f;color:#dfe7ef;cursor:pointer}
 .scene button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .scene button:focus-visible,.stage iframe:focus-visible,.scene a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.scene img{width:100%;height:150px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}
+/* A capture is shown at the size the game draws it and is never enlarged by the card: a 96 px portrait blown up to 400 px
+   hides the blur the review is looking for, and a 1184 px band squeezed into a card hides its detail. The picture shrinks to
+   the card when it is larger and stays at its own size when it is smaller; the 1:1 button shows it at its own pixels. */
+.scene .shot{background:#0a0f15;border:1px solid var(--line);border-radius:6px;overflow:auto;max-height:340px;padding:6px}
+.scene .shot img{display:block;width:auto;max-width:100%;height:auto;margin:0}
+.scene .shot.zoom2 img{max-width:none;image-rendering:pixelated}
+.zoom{font:600 11px/1 ui-sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:4px;
+border:1px solid #34414f;background:#131c26;color:#b9c6d3;cursor:pointer}
+.zoom[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .stage{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
 .stage iframe{width:100%;height:720px;border:0;display:block;background:#070a0e}
 .pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--panel)}
@@ -190,13 +198,31 @@ border-radius:7px;background:var(--panel2);font-size:13px;color:var(--dim)}
 .prefpill.reject{color:#f0b0a8;border-color:#5a3230;background:#2a1715}
 `;
 
-function page({ title, nav, body, footer, revision }) {
+/**
+ * A digest of the records the studio copies its numbers from. A verdict exported by the page carries it, so the review
+ * names the exact evidence it was made against and a later record cannot be mistaken for the one that was judged.
+ */
+function evidenceDigest(base, extra = []) {
+  const files = [INGAME_FAULTS, NEXT, "QA/screenshots/art-next/ingame-screens/screens.json", ...extra];
+  const h = crypto.createHash("sha256");
+  const seen = [];
+  for (const rel of files) {
+    const p = path.resolve(base, rel);
+    if (!fs.existsSync(p)) continue;
+    h.update(rel + "\n");
+    h.update(fs.readFileSync(p));
+    seen.push(rel);
+  }
+  return { sha256: seen.length ? h.digest("hex").slice(0, 16) : null, files: seen };
+}
+
+function page({ title, nav, body, footer, revision, evidence }) {
   // The script is the only client code on the page: three buttons per frame, a local store and an export. It runs no
   // network call, so the review stays on this machine.
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><style>${CSS}</style></head>
-<body data-revision="${esc(revision || "")}"><header class="p"><h1>${esc(title)}</h1>
+<body data-revision="${esc(revision || "")}" data-evidence="${esc(evidence || "")}"><header class="p"><h1>${esc(title)}</h1>
 <div class="sub">Pending visual work in one place: the visual studio with the real game in it, the Courts directions, the Laws layouts and the artwork candidates. Every number is copied from a record. Nothing on this page chooses, approves or rejects.</div>
 </header>${nav}<main>${body}</main><footer>${footer}</footer><script>${PREFS_JS}
 ${STUDIO_JS}</script></body></html>
@@ -897,6 +923,17 @@ const STUDIO_JS = `
       if(status) status.textContent='Showing '+b.dataset.scene+'. The game runs inside this page; Tab reaches it.';
     },{once:true});
   });
+  // A capture is shown at its own size. The 2x button enlarges it by repeating pixels, so an enlargement is labelled as
+  // one and the reviewer never mistakes a smooth rescale for the picture the game draws.
+  document.addEventListener('click',function(e){
+    var z=e.target.closest('[data-zoom]'); if(!z) return;
+    var card=z.closest('.scene'); if(!card) return;
+    var shot=card.querySelector('[data-shot]'); if(!shot) return;
+    var on=z.getAttribute('aria-pressed')!=='true';
+    z.setAttribute('aria-pressed',on?'true':'false');
+    shot.classList.toggle('zoom2',on);
+    z.title=on?'shown at its own pixels':'shown fitted to the card';
+  });
   // The before-and-after wipe: one control per pair, native range, so the arrow keys move the edge and the picture moves
   // with the cursor. Nothing is fetched and nothing is measured by the page.
   document.addEventListener('input',function(e){
@@ -934,6 +971,10 @@ const PREFS_JS = `
     var n=Object.keys(o).length, c=document.getElementById('prefCount'); if(c) c.textContent=n;
     var s=document.getElementById('studioChosen');
     if(s) s.textContent=n?n+' chosen here.':'Nothing chosen yet.';
+    var cards=document.querySelectorAll('.scene'), judged=0;
+    cards.forEach(function(c){if(o[c.dataset.card]) judged++;});
+    var t=document.getElementById('studioScreens');
+    if(t) t.textContent=judged+' of '+cards.length+' screens judged.';
   }
   function set(id,v){var o=store();if(o[id]===v){delete o[id];}else{o[id]=v;}save(o);}
   // 1, 2 and 3 on a focused card: a vote without reaching for the mouse, and the same key clears it.
@@ -948,7 +989,11 @@ const PREFS_JS = `
     var b=e.target.closest('.pref button');
     if(b){set(b.dataset.pref,b.dataset.val);return;}
     if(e.target.id==='prefExport'){
-      var o=store(),msg={schema:'republic.owner.prefs/1',at:new Date().toISOString(),revision:(document.body.dataset.revision||null),choices:o};
+      var o=store(),kinds={},counts={};
+      document.querySelectorAll('.pref[data-id]').forEach(function(p){kinds[p.dataset.id]=p.dataset.kind||'frame';});
+      Object.keys(o).forEach(function(id){var k=kinds[id]||'frame';counts[k]=(counts[k]||0)+1;});
+      var msg={schema:'republic.owner.prefs/1',at:new Date().toISOString(),revision:(document.body.dataset.revision||null),
+        evidence:(document.body.dataset.evidence||null),kinds:kinds,counts:counts,choices:o};
       var blob=new Blob([JSON.stringify(msg,null,1)],{type:'application/json'});
       var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='owner-preference.json';a.click();
       return;
@@ -1334,6 +1379,7 @@ function prefsSection(galleryAbs, base, prefs) {
 
 function build({ base, out }) {
   const galleryAbs = path.resolve(out);
+  const evidence = evidenceDigest(base);
   fs.mkdirSync(galleryAbs, { recursive: true });
   const src = loadSources(base);
   // The page can load only what sits in this folder, so every picture is copied in before the markup is written.
@@ -1386,6 +1432,7 @@ function build({ base, out }) {
     nav,
     body,
     revision: REVISION,
+    evidence: evidence.sha256,
     footer: `Built ${esc(new Date().toISOString())} from revision ${esc(REVISION || "unknown")} by
       <code>tools/qa/art-director/artwork-lab-gallery.js</code>. Courts ${counts.courts}, Laws ${counts.laws}, artwork
       ${counts.artwork} candidate(s), ${counts.study} study frame(s). Nothing here is merged, selected or approved.`,
@@ -1435,6 +1482,7 @@ function build({ base, out }) {
         }
       : null,
     counts,
+    evidence,
     links: { checked, missing, outside },
     ranking: src.art
       ? (() => {
@@ -1558,7 +1606,10 @@ function serve(dir, port = 8017) {
           .end("unknown scenario: " + id + "\nknown: " + VS.SCENARIOS.map((s) => s.id).join(", "));
         return;
       }
-      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
+      // The page itself carries the sandbox, so a scenario opened directly in a tab also has an opaque origin and cannot
+      // reach this origin's storage. The parent frame sets the same attribute; two layers, one policy.
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store",
+        "x-content-type-options": "nosniff", "content-security-policy": "sandbox allow-scripts" });
       res.end(req.method === "HEAD" ? undefined : page);
       return;
     }
@@ -1582,6 +1633,7 @@ function serve(dir, port = 8017) {
 module.exports = {
   build,
   serve,
+  evidenceDigest,
   checkLinks,
   assetStore,
   pageAsset,
