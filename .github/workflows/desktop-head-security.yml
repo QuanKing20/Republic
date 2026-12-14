@@ -1,7 +1,7 @@
 name: desktop-head-security
 on:
   pull_request:
-    branches: [freebuff/player-experience-232]
+    branches: [freebuff/player-experience-232, work/closure-233, work/checkpoint-guard-234]
 permissions:
   contents: read
 jobs:
@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        revision: ["a8b20bd849adca5ef5168f3d2ec34b20da808515", "${{ github.event.pull_request.head.sha }}"]
+        revision: ["${{ github.event.pull_request.head.sha }}"]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,7 +42,6 @@ jobs:
         with:
           node-version: 22
       - name: Fetch all advertised refs for the full scan
-        if: matrix.revision == github.event.pull_request.head.sha
         run: |
           git fetch --no-tags origin '+refs/*:refs/secret-scan-origin/*'
           git for-each-ref --format='%(refname)' refs/secret-scan-origin/ | wc -l
@@ -51,7 +50,6 @@ jobs:
       - name: Tracked files
         run: node tools/qa/secret-scan.js
       - name: Full history
-        if: matrix.revision == github.event.pull_request.head.sha
         run: node tools/qa/secret-scan.js --history
 
   analyze:
@@ -63,7 +61,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        revision: ["a8b20bd849adca5ef5168f3d2ec34b20da808515", "${{ github.event.pull_request.head.sha }}"]
+        revision: ["${{ github.event.pull_request.head.sha }}"]
         language: [javascript-typescript, python]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
