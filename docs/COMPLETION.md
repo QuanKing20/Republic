@@ -169,3 +169,13 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Graphical playtests | Ohio office path 16 quarters (310 actions, 0 failures, 1 law, reached U.S. House) and citizen path 24 quarters (398 actions, 0 failures, lost 2028, county chair, seat 2030–2032); screenshots `qa/screenshots/intel/` |
 | Seed-stream discipline | A shorter confirmation retry broke four seed-sensitive tests and was reverted; presentation changed instead. No `rnd()` consumption added by any fix |
 | Open | Press-feed NPC headline repetition, interest-group paragraph, unanswered-decision pass, owner visual review |
+
+## Desktop experience integration and immersion (2026-12-13, `freebuff/desktop-experience-233`)
+| Item | State |
+|---|---|
+| #231 independent evaluation | **Done.** Credibility guard rail adopted (passes every gate). Legislative-record election term **not adopted**: 19.2% of quarters with falling real output against a 19% limit, while the six-career interface gate still accepted it. Kept behind the unsaved `ELX` switch (default 0 = shipped rules); tests for both states; evidence `docs/desktop-experience-233/` |
+| Unanswered decisions | **Fixed as feedback.** 63 expiries over 336 quarters classified: 42 by design (story asks and files), 21 missable choices. Every kind now states its true default, the misleading "Passed without action" is gone where the chamber acted, and decisions appear in the digest; 0 expiries with no stated outcome |
+| News and group repetition | **Improved.** Deterministic rotation for court, law, budget, ethics and White House-attack headlines; governor statements at most once per eight quarters; three interest-group accounts that name the bill |
+| Promises and recorded votes | **Tested and corrected.** 5 roll-call tests (kept/broken/open/unresolved, both directions, Present, unrecorded decision, archive cross-talk); precedence bug in `pledgesDue` fixed; History → *Your word* shows status, dates and reason |
+| Gates on `76ea7f05` | Full suite **1,554/1,554**; six careers `accepted:true` (CA 4/4/4, OH 1/1/1) at that revision; `audit-m16` 0/0/0; experience audit 0 errors |
+| Open | Owner review of `ELX 1`; human play of story expiries; newsroom pass on similar-grammar headlines |
