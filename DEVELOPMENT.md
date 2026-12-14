@@ -1,3 +1,26 @@
+## Dec 14 CONSOLIDATED REGRESSION REPAIR (`freebuff/consolidated-regression-1214`, from #259 `6856d2a7`)
+
+Test-infrastructure repair only. No runtime source, save shape, package input, PCX, or ChatGPT Work file changed.
+
+**The hosted failure.** `tests/ci-simulation-plan.test.js:51` built a clean temporary Git repository and called the
+production `contract()`. On a hosted runner the process inherited the outer workflow's `GITHUB_SHA`, so the
+revision check compared the fixture commit with the PR commit and failed with `Checkout differs from workflow
+revision`. The production check was correct; the test environment was not. The failure was reproduced locally with
+`GITHUB_ACTIONS=true` and the workflow SHA before the fix.
+
+**Repair.** The test now reads the fixture commit and tree, runs `contract()` with a scoped environment that names
+that fixture revision, restores the environment in `finally`, and asserts the proof names the fixture. Negative
+controls prove the same check still rejects a wrong revision and a dirty checkout. The check is not skipped,
+suppressed, or made optional.
+
+**Verification.** Focused file under hosted variables **7/7**; full suite **1,717 tests, 1,705 pass, 12 skipped, 0
+fail** (198.1 s); the 10 Pillow fault tests **10/10** and gallery/nominee browser tests **24/24** pass separately;
+focused package/save/shard/integration set **61/61**; integration evidence **25/25**; package **588 entries,
+14,620,388 bytes**, SHA-256 `238167538b4de461c35560bb59646adb07f07eca1a4940c82ac40ff70c0a377f`, 0 development
+entries, 3/3 structure steps. The package is byte-identical to #259. The 133-case inventory and six-shard schedule
+are preserved. The 109-case timing profile stays partial because the only 133-case hosted run was still in progress
+with no simulation artifacts; no workload was repeated. Details: `docs/dev-toolkit/consolidated-regression-1214.md`.
+
 ## Dec 14 CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-consolidated-1214`, from #256 `1acf8d39`)
 
 One candidate for owner review. It combines the released #256 readiness work with #255's graphical delta; it does not

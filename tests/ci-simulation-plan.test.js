@@ -48,7 +48,28 @@ test("the full inventory is 133 cases and the older 109-case profile is partial,
   const git = (...a) => cp.execFileSync("git", a, { cwd: dir, encoding: "utf8" }).trim();
   git("init", "--initial-branch=work/fixture"); git("config", "user.email", "fixture@example.invalid"); git("config", "user.name", "Fixture"); git("config", "commit.gpgsign", "false");
   fs.writeFileSync(path.join(dir, "case.txt"), "fixture"); git("add", "."); git("commit", "-m", "fixture");
-  const ctx = contract(dir, jobs, 6, PROFILE, "77", "1");
+  const commit = git("rev-parse", "HEAD"), tree = git("rev-parse", "HEAD^{tree}");
+  // The fixture repository is not the workflow checkout, so the inherited Actions revision does not describe it.
+  // Run the contract as a hosted checkout of this exact fixture, then prove the same check still rejects a wrong
+  // revision and a dirty tree.
+  const hosted = (sha, fn) => {
+    const saved = { GITHUB_ACTIONS: process.env.GITHUB_ACTIONS, GITHUB_SHA: process.env.GITHUB_SHA };
+    process.env.GITHUB_ACTIONS = "true"; process.env.GITHUB_SHA = sha;
+    try { return fn(); } finally {
+      for (const [k, v] of Object.entries(saved)) {
+        if (v === undefined) delete process.env[k]; else process.env[k] = v;
+      }
+    }
+  };
+  const ctx = hosted(commit, () => contract(dir, jobs, 6, PROFILE, "77", "1"));
+  assert.equal(ctx.proof.commit, commit, "the proof names the fixture revision");
+  assert.equal(ctx.proof.tree, tree, "the proof names the fixture tree");
+  assert.throws(() => hosted("0".repeat(40), () => contract(dir, jobs, 6, PROFILE, "77", "1")),
+    /Checkout differs from workflow revision/, "a different workflow revision must fail");
+  fs.writeFileSync(path.join(dir, "case.txt"), "dirty");
+  assert.throws(() => hosted(commit, () => contract(dir, jobs, 6, PROFILE, "77", "1")), /clean checkout/,
+    "a dirty checkout must fail");
+  fs.writeFileSync(path.join(dir, "case.txt"), "fixture");
   assert.equal(ctx.proof.timing, "partial");
   assert.equal(ctx.proof.timingCases, 109);
   assert.equal(ctx.shards.flatMap(s => s.cases).length, 133);
