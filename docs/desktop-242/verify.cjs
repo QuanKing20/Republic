@@ -78,12 +78,28 @@ function verify(r){
     one("browser-endurance ("+p+")",/^No limit broken\./);
   const career=JSON.parse(one("active-career",/^\{"quarters":/));
   assert.equal(career.quarters,160);assert.equal(career.loadFailures,0);assert.equal(career.errors,0);
+  const assembly="integrated-parallel / simulation-assembly";
+  one(assembly,/^resuming: 109 of 109 jobs already done by this exact source$/);
+  const proof=require("./distributed-proof.json"),simulation=require("./simulation.json");
+  const assembled=JSON.parse(one(assembly,/^DISTRIBUTED_EVIDENCE /).slice("DISTRIBUTED_EVIDENCE ".length));
+  assert.equal(proof.commit,r.testCommit);assert.equal(proof.tree,r.tree);
+  assert.equal(proof.run,String(required.qa));assert.equal(proof.attempt,"1");
+  assert.equal(proof.count,4);assert.equal(proof.cases,109);assert.equal(assembled.cases,109);
+  assert.equal(Object.keys(proof.durations).length,109);
+  assert.equal(proof.caseDigest,assembled.caseDigest);assert.equal(proof.seed,20261204);
+  assert.equal(proof.caseDigest,"195dc8a2f62164c95edd58475a572310f5ed9e47b191a9663db8d960410c5af8");
+  assert.deepEqual(assembled.summary,simulation.summary);
+  assert.equal(assembled.summary.new,0);assert.equal(assembled.summary.known,3);
+  assert.equal(simulation.findings.length,3);
+  assert.ok(simulation.findings.every(f=>f.known.id==="BL-019"&&f.sev==="low"));
   return {head,pass,skip,jobs:jobs.size};
 }
 if(require.main===module){
   const data=JSON.parse(fs.readFileSync(path.join(__dirname,"hosted.json")));
   console.log(verify(data));
   const controls=[
+    (x,j)=>j("integrated-parallel / simulation-assembly").lines=[],
+    (x,j)=>j("integrated-parallel / simulation-assembly").lines=j("integrated-parallel / simulation-assembly").lines.map(l=>l.replace('"cases":109','"cases":108')),
     x=>x.head="0".repeat(40),x=>x.tree="0".repeat(40),x=>x.zip="0".repeat(64),
     x=>x.runs=x.runs.filter(w=>w.name!=="qa"),
     x=>x.runs.find(w=>w.name==="tests").jobs.pop(),

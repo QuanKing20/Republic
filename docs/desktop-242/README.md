@@ -1,6 +1,6 @@
 # Republic desktop integration · PR #242
 
-**Internal build only.** No merge, production change or public distribution. See the [job receipt](hosted.json) and [backlog disposition](backlog.md).
+**Pass for internal desktop play at d15ff9bb.** All 27 executed jobs passed across nine workflows. Four conditionally skipped workflows are outside this verdict. No merge, production change or public distribution. See the [job receipt](hosted.json) and [backlog disposition](backlog.md).
 
 ## Play the tested package
 
@@ -59,6 +59,19 @@ The PR kept four disjoint regression shards covering 197 files and invoked the e
 
 From this evidence checkout run `python docs/desktop-242/package-check.py path/to/Republic.zip` and `node docs/desktop-242/verify.cjs`. The first reads Git objects without changing the candidate. The second checks the recorded jobs and exercises negative controls. They can recheck an unchanged bundle without paying the time cost of repeating a browser matrix. They cannot authenticate arbitrary log files or approve another SHA. Start with the pinned evidence commit and compare run IDs in GitHub. Run `python docs/desktop-242/inventory.py` with the pinned PR objects locally available to cross-check the saved path counts.
 
-## Results at the review checkpoint
+## Final results
 
-All 197 regression files were assigned exactly once. Across four jobs, 1,582 tests passed, zero failed and one skipped because Playwright was absent. The career workflow separately executed that five-cycle browser test. Linux and Windows quick checks reported zero findings and the integrated browser reported zero graphical findings. [Full simulation](https://github.com/QuanKing20/Republic/actions/runs/49340807533) was still running at this checkpoint. The verifier intentionally rejects an unfinished receipt.
+All 197 regression files were assigned exactly once. Across four jobs, 1,582 tests passed, zero failed and one skipped because Playwright was absent. The career workflow separately executed that five-cycle browser test. Linux and Windows quick checks reported zero findings and the integrated browser reported zero graphical findings. [Full simulation](https://github.com/QuanKing20/Republic/actions/runs/49340807533) assembled all 109 cases from verified matching shards, then finished fuzz, soak, property tests and an exact planner rewind. This covered 104 careers, 4,160 quarters, 18 strategies and six states. Controlled scenarios and synthetic save downgrades supplement natural play. No claim is made about every historical save.
+
+
+The [downloaded assembly](https://github.com/QuanKing20/Republic/actions/runs/49340807533/artifacts/16786457010) matched its logged SHA-256. The [distributed proof](distributed-proof.json) covers four shards with 109 distinct duration entries. Assembly reused 109/109 case results instead of simulating them twice. The summed job durations represent 178.86 worker-minutes, not elapsed time saved. The [report extract](simulation.json) records zero new findings and three known low-severity balance observations under BL-019.
+
+| Strategy | Wins | Finding |
+|---|---:|---|
+| Legislator | 29/30 | QA-918259 |
+| Organizer | 19/20 | QA-c43bfa |
+| Planner | 10/10 | QA-0eab89 |
+
+Before changing difficulty, predeclare more elections stratified by competitiveness, incumbency, primary versus general contest and party control. Compare each strategy with a matched baseline, separating uncontested seats and filing failures. Keep the current gate and seeds unchanged. The sample does not establish that all elections are easy.
+
+The downloaded hosted Windows inner ZIP matched the independently built Linux ZIP byte for byte. The receipt verifier rejected fourteen altered or incomplete records, including a missing simulation case and a changed career seed. This is additional consistency evidence. It does not replace independent release review, private alert inspection or the target branch integration gate.

@@ -1,0 +1,142 @@
+{
+  "coverage": [
+    "104 careers, 4160 simulated quarters (1040 game years) across 18 strategies and 6 states",
+    "43 diagnostic checks run on each of 104 careers, repeatedly (every 4 quarters; render and save checks every 20)",
+    "static checks over 69 source files, determinism replays, synthetic save-migration loads",
+    "Across 80 natural careers, the obstacle between a player and the next office was: WINDOW 45.1%, VIABILITY 20.2%, FILING_FEE 14.7%, SIGNATURES 12.5%, NONE 7.5%.",
+    "Dominant bottleneck: WINDOW (waiting for the election / filing window), 45.1% of all rung-quarters.",
+    "property tests: career-sound \u00d720, save-roundtrip \u00d720, parser-accounts \u00d720, parser-decimal-forms \u00d720, esc-safe \u00d720; 1 saved regression case(s) replayed",
+    "planner rewind self-test: exact"
+  ],
+  "summary": {
+    "total": 3,
+    "new": 0,
+    "known": 3,
+    "bySeverity": {
+      "low": 3
+    },
+    "bySystem": {
+      "balance": 3
+    }
+  },
+  "findings": [
+    {
+      "check": "obs.easy-legislator",
+      "key": "obs.easy-legislator",
+      "system": "balance",
+      "sev": "low",
+      "title": "Elections are almost never lost with the \"legislator\" strategy",
+      "expect": "A career with no risk of losing has no tension.",
+      "actual": "29 of 30 races won (97%).",
+      "src": [],
+      "fix": "",
+      "cfg": null,
+      "q": null,
+      "label": "observation",
+      "extra": {
+        "observation": true
+      },
+      "count": 1,
+      "examples": [
+        {
+          "cfg": null,
+          "q": null,
+          "actual": "29 of 30 races won (97%).",
+          "label": "observation"
+        }
+      ],
+      "root": null,
+      "id": "QA-918259",
+      "repro": "node tools/qa/qa.js full --only-balance",
+      "known": {
+        "id": "BL-019",
+        "status": "open",
+        "note": ""
+      }
+    },
+    {
+      "check": "obs.easy-organizer",
+      "key": "obs.easy-organizer",
+      "system": "balance",
+      "sev": "low",
+      "title": "Elections are almost never lost with the \"organizer\" strategy",
+      "expect": "A career with no risk of losing has no tension.",
+      "actual": "19 of 20 races won (95%).",
+      "src": [],
+      "fix": "",
+      "cfg": null,
+      "q": null,
+      "label": "observation",
+      "extra": {
+        "observation": true
+      },
+      "count": 1,
+      "examples": [
+        {
+          "cfg": null,
+          "q": null,
+          "actual": "19 of 20 races won (95%).",
+          "label": "observation"
+        }
+      ],
+      "root": null,
+      "id": "QA-c43bfa",
+      "repro": "node tools/qa/qa.js full --only-balance",
+      "known": {
+        "id": "BL-019",
+        "status": "open",
+        "note": ""
+      }
+    },
+    {
+      "check": "obs.easy-planner",
+      "key": "obs.easy-planner",
+      "system": "balance",
+      "sev": "low",
+      "title": "Elections are almost never lost with the \"planner\" strategy",
+      "expect": "A career with no risk of losing has no tension.",
+      "actual": "10 of 10 races won (100%).",
+      "src": [],
+      "fix": "",
+      "cfg": null,
+      "q": null,
+      "label": "observation",
+      "extra": {
+        "observation": true
+      },
+      "count": 1,
+      "examples": [
+        {
+          "cfg": null,
+          "q": null,
+          "actual": "10 of 10 races won (100%).",
+          "label": "observation"
+        }
+      ],
+      "root": null,
+      "id": "QA-0eab89",
+      "repro": "node tools/qa/qa.js full --only-balance",
+      "known": {
+        "id": "BL-019",
+        "status": "open",
+        "note": ""
+      }
+    }
+  ],
+  "limits": [
+    "Career cases were executed in separate runners on the same commit and Node version; report duration is assembly time, not end-to-end CI time.",
+    "Graphical checks were not run in this mode (use --gui or run full).",
+    "Controlled scenarios (governor, president, congress, comeback) edit state once to reach rare situations; their findings are labeled and need natural-play confirmation.",
+    "Careers are scripted by simple strategies, not people: unfun or confusing gameplay is invisible to them.",
+    "Migration tests use synthetic downgrades of current saves; real archived old saves are not available.",
+    "The headless game has no layout engine: visual and layout checks only happen in the graphical stage."
+  ],
+  "timings": {
+    "static checks": 1.2,
+    "careers and scenarios": 0,
+    "existing tools (fuzz, soak)": 20.2,
+    "property tests": 67.2
+  },
+  "sim242OuterZipSHA256": "11cd868b261f774e699aba74e9bc2381489c0552781643e75c69c42422dd3e8b",
+  "host242OuterZipSHA256": "e5819b1108e16a4715d887f86dba5245f6ca836ad27849418d5f9c211b3d6c37"
+}
