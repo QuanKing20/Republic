@@ -37,7 +37,7 @@ test("a PATH without archive utilities produces a repeatable real ZIP with UTF-8
   }
   const zip = build();
   // Developer-only input must have zero effect on either archive membership or bytes.
-  for (const rel of ["tools/dev/replay.js","tools/ci/simulation-times-242.json","node_modules/dev-only/index.js","package.json","tests/toolkit.test.js"]) {
+  for (const rel of ["tools/dev/replay.js","tools/dev/eval/tasks.json","tools/dev/eval/provenance.json","tools/dev/scope.js","tools/qa/lab/scheduler.js","tools/ci/simulation-times-242.json","node_modules/dev-only/index.js","package.json","tests/toolkit.test.js"]) {
     fs.mkdirSync(path.dirname(path.join(root,rel)),{recursive:true});
     fs.writeFileSync(path.join(root,rel),'{"description":"development only"}');
   }
@@ -45,6 +45,8 @@ test("a PATH without archive utilities produces a repeatable real ZIP with UTF-8
   assert.equal(zip.readUInt32LE(), 0x04034b50);
   const entries = readZip(zip);
   assert.deepEqual(entries.map(e => e.name), ["Republic/HOW_TO_PLAY.txt","Republic/index.html","Republic/src/é.js"]);
+  // No development material can reach a player: the archive holds the game and its readme only.
+  assert.deepEqual(entries.filter(e => /^Republic\/(?:tools|tests|docs|qa-report)\//.test(e.name)), []);
   for (const e of entries) assert.deepEqual(entryData(zip,e), fs.readFileSync(path.join(root,"dist",e.name)));
 });
 
