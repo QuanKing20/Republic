@@ -309,9 +309,9 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 .scene .cap{background:linear-gradient(90deg,#0c151ef2,#0c151e9e 45%,#0c151e15)}
 .xhero{min-height:110px;isolation:isolate}.xhero>.scene-paint{z-index:-1}.xhero:has(>.scene-paint.is-ready){min-height:150px}
 .office-context .xhero{min-height:0}.office-context .xhero>.scene-paint{display:none}
-/* One room, one picture. When the screen already shows a painted banner, the desk band under it does not paint the same
-   file a second time (verified: the Executive screen carried two `governor-office` plates). The band keeps its title. */
-.shell main.view>.scene:has(>.scene-paint.is-ready)~.xhero>.scene-paint{display:none}
+/* One room, one picture. The band asks `bandPaintH` (scenes.js) for its room, and that helper returns nothing when the
+   banner above it already paints the same file, so the band never shows a second copy and never shows an empty canvas:
+   it becomes the compact desk strip below. (Verified: the Executive screen carried two `governor-office` plates.) */
 @media(max-width:700px){.scene .cap{background:linear-gradient(90deg,#0c151ee8,#0c151e9e)}}
 
 /* Cinematic art belongs to the scene, not a duplicated wallpaper behind every card. */
@@ -344,6 +344,54 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .wz .stp-i.on{color:#f1dfbd}
 @media(max-width:700px){.mn:has(>.menu-paint.is-ready):before{background:#101923c7}}
 
+
+/* ---- Desk band: a strip, not a second canvas ------------------------------------------------------------ */
+/* The Executive band under the banner used to be ~1,100 x 145 px of empty dark plate when its room was suppressed,
+   which reads as missing art. It is now a 60-80 px strip: a gold rule, the kicker and title on the left, the desk's
+   counts on the right. The painted band stays at 150 px whenever a different room is available (`bandPaintH`). */
+.xhero{background:linear-gradient(105deg,#0f1923,#16222d 62%,#1b2731)}
+.xhero:not(:has(>.scene-paint.is-ready)){min-height:0}
+.xhero:not(:has(>.scene-paint.is-ready)):after{display:none}
+.xhero:not(:has(>.scene-paint.is-ready)) .ht{position:static;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:12px 18px 12px 20px;border-left:3px solid #b79c69;text-shadow:none}
+.xhero:not(:has(>.scene-paint.is-ready)) .ht small{letter-spacing:.14em}
+.xhero:not(:has(>.scene-paint.is-ready)) .ht h2{font-size:clamp(20px,1.9vw,26px);margin:1px 0 0}
+.xhero .ht .m{display:flex;align-items:center;justify-content:flex-end;gap:2px 16px;flex-wrap:wrap;max-width:62%;text-align:right}
+.xhero .ht .m span{position:relative;padding-left:13px}
+.xhero .ht .m span:before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:#c9a24e;opacity:.8}
+.xhero .ht .m span:first-child{padding-left:0}
+.xhero .ht .m span:first-child:before{display:none}
+
+/* ---- Press: one row of navigation, front matter on the paper side --------------------------------------- */
+/* Two stacked rows of tabs, with the right 40 % of both empty, read as a settings panel. The mastheads are the papers
+   themselves, so they share one row with the report; the edition date closes the row. */
+.view .tabs.press-tabs{align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:12px;padding:5px 6px;border:1px solid #2b3a49;border-bottom-color:#3c4d5f;border-radius:6px;background:#111b25}
+.view .tabs.press-tabs button{border-color:transparent;background:transparent;color:#b8c5d2}
+.view .tabs.press-tabs button:hover{background:#1b2836;color:#eef2f7;border-color:#3c5065}
+.view .tabs.press-tabs button.on{background:#22303d;border-color:#4a5f74;color:#f1e7d3;box-shadow:inset 0 -2px 0 #d3b578}
+.view .press-tabs-sep{align-self:stretch;width:1px;margin:2px 6px;background:#33424f}
+.view .press-tabs-meta{margin-left:auto;padding:0 6px;font:500 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#93a2b3}
+@media(max-width:980px){.view .press-tabs-meta{display:none}}
+/* The "CURRENT EDITION" card sat on the newsroom window, the busiest part of the plate. It now runs under the title on
+   the paper's own tone, so the painting keeps its right side and the card reads as front matter rather than a cut. */
+.shell .editorial-hero[data-k="press"] .cap{grid-template-columns:minmax(0,1fr);align-items:start;row-gap:9px}
+.shell .editorial-hero[data-k="press"] .hero-folio{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-self:start;width:fit-content;gap:3px 14px;min-width:0;max-width:none;border-left:0;border-top:2px solid #b79c69;padding:5px 12px;background:rgba(9,15,23,.86);border-radius:0 0 3px 3px}
+.shell .editorial-hero[data-k="press"] .hero-folio strong{font-size:clamp(18px,1.7vw,22px)}
+
+/* ---- Elections: the cycle card off the window ----------------------------------------------------------- */
+/* The folio cut the brightest area of the campaign plate (the window and the screens). It moves under the candidate's
+   name on the caption column, so the plate keeps its full right side and the plate crop can show the room, not just the desk. */
+.shell .editorial-hero[data-k="hq"] .cap{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.shell .editorial-hero[data-k="hq"] .hero-folio{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-self:start;width:fit-content;gap:3px 14px;min-width:0;max-width:none;margin-top:2px;padding:4px 10px;border-left:0;border-radius:3px}
+.shell .editorial-hero[data-k="hq"] .hero-folio strong{font-size:clamp(18px,1.7vw,22px)}
+.shell .editorial-hero[data-k="hq"]>.scene-paint{object-position:66% 40%}
+
+/* ---- People: the relationship bar says what it contains ------------------------------------------------- */
+/* A chamber of 98 neutral colleagues filled the bar with one grey block, which reads as progress or as a failed load.
+   The largest share is written inside the bar, the legend carries percentages, and one line says what the bar means. */
+.people-summary .relationship-distribution{position:relative;height:22px;border-radius:4px;box-shadow:inset 0 0 0 1px #0b1118}
+.people-summary .relationship-bar-read{position:absolute;top:0;right:10px;bottom:0;display:flex;align-items:center;font:700 12px/1 var(--sans);letter-spacing:.01em;color:#0b1118;white-space:nowrap;pointer-events:none}
+.relationship-labels small{font-size:11px;color:#a9b7c8;margin-left:2px}
+.relationship-bar-note{margin:7px 0 0;font-size:12px;line-height:1.4;color:#c6d1dd}
 
 /* Dossier ribbon: one institutional surface; no replacement of painted gameplay art. */
 .shell .dossier-ribbon{display:flex;gap:16px;align-items:center;padding:10px 20px;border-bottom:1px solid #77674d;background:linear-gradient(105deg,#14202b,#101923 58%,#151e27);backdrop-filter:none;box-shadow:0 3px 12px #0003}
