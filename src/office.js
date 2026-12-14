@@ -74,7 +74,7 @@ function V(m,b,out){const x=bx(b),sp=b.sp;_v=0;_o=out||null;
  add("ideo",.5*(1-1.1*Math.abs(m.ideo-b.i)),"how close the bill is to their overall ideology");
  if(_o){const bt=beliefTerm(m,x.pv);if(bt[0])add("beliefs",bt[0],()=>`their position on ${POL[bt[1]][1].toLowerCase()} (${stLab(bt[1],posOf(m)[bt[1]]).toLowerCase()})`)}
  else{const value=beliefValue(m,x.pv);if(value)add("beliefs",value,null)}
- if(sp.id==0){add("sponsor",.005*m.rel+(m.p==sp.p?.3*m.loy:-.1*m.loy),m.rel<-10?"their strained relationship with you":m.rel>10?"their trust in you":"party ties to you");const w=word();if(w<.45)add("word",(w-.5)*.8,"your record of broken commitments")}
+ if(sp.id==0){add("sponsor",agyK(m)*m.rel+(m.p==sp.p?.3*m.loy:-.1*m.loy),m.rel<-10?agyWhy(m,-1)||"their strained relationship with you":m.rel>10?agyWhy(m,1)||"their trust in you":"party ties to you");const w=word();if(w<.45)add("word",(w-.5)*.8,"your record of broken commitments")}
  else add("sponsor",(m.p==sp.p?.25:-.25)*(.5+m.loy/2)*(m.aff=="I"?.35:1),m.p==sp.p?"loyalty to the sponsor’s party":"party opposition");
  if(m.id==sp.id)add("author",1,"authorship");
  if(b.cos&&b.cos.length)cosTerm(m,b,sp,add);
@@ -463,6 +463,11 @@ let _NRC=null;
 function npcLaws(){const A=G.al&&G.al.ev;if(!A)return{};if(_NRC&&_NRC.g===G&&_NRC.n===A.length&&_NRC.q===G.n.q)return _NRC.m;const m={};for(const e of A){if(e.k!="law"||e.q==null||!e.ids)continue;const w=Math.pow(.5,Math.max(0,G.n.q-e.q)/12);for(const i of e.ids)m[i]=(m[i]||0)+w}_NRC={g:G,n:A.length,q:G.n.q,m};return m}
 function npcRec(h,inc){if(!h||h.P)return 0;if(typeof hxOn=="function"&&hxOn()){const r=hxRec(h,inc);if(r!=null)return r}const L=npcLaws()[h.id]||0;let v=cl(.45*L,0,1.5)+Math.min(.45,.15*(h.kept||0))-Math.min(1.5,.5*(h.wb||0));if(h.sc&&!inc)v-=2.5;return +v.toFixed(2)}
 function npcRecTerm(C,D,R){const m=typeof NPR!="undefined"&&NPR?NPR:typeof hxOn=="function"&&hxOn()?1:0;if(!m||!D||!R)return null;const f=h=>{const r=npcRec(h,C.seat===h);return m==2&&hn(h.id,77)<.5?-r:r};const d=(TWS[C.k]||.45)*(f(D)-f(R));return d?["Candidates’ records",+d.toFixed(2)]:null}
+// ---- How a member weighs what you have done to them (experiment switch AGY, not saved: 0 = the flat .005 per point, 1 = by character, 2 = by character, twice as strong).
+// Character is the integrity the member already has: a principled member (high integrity) is hard to win with favors and does not forgive broken faith;
+// a transactional one (low integrity) is moved by what you do for them and shrugs off a broken promise sooner. Both read the same ledger (rel).
+function agyK(m){const a=typeof AGY!="undefined"?AGY:0;if(!a)return .005;const i=m.int==null?.5:m.int,f=a==2?2:1;return f*((m.rel||0)<0?.008*(.4+1.2*i):.006*(1.4-.8*i))}
+function agyWhy(m,sg){const a=typeof AGY!="undefined"?AGY:0;if(!a)return"";const i=m.int==null?.5:m.int;return sg<0?(i>.6?"they do not forgive broken faith easily":i<.35?"they remember what you owe them":"their strained relationship with you"):(i>.6?"they value your record of keeping your word":i<.35?"they remember what you have done for them":"their trust in you")}
 function pollEx(k){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0),lf=typeof RTM!="undefined"&&RTM===0?0:typeof ELX!="undefined"&&ELX?[0,1.5,2.5][ELX]:1;return[["Public record",s1*((appr()-50)/9+perfEx(k))],["Legislative record",s1*+(recordPts()*lf).toFixed(2)],["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
 // ---- NPC careers: ambitious legislators move up when a higher seat flips to their party
 // ---- calendar and attention
