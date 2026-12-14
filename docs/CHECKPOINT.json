@@ -252,6 +252,15 @@
       "remote": "5465f0062395b913232abcfa10d7145b47f5d303",
       "note": "Desktop readiness: #253 career coverage integrated by file and its campaign fix re-verified (fails without it); runtime profile of 60 years in Node and Chromium (flat CPU, flat heap, autosave 149 ms at 50 years, screens 2-12.5 ms); three performance candidates measured and rejected; 13/13 mutants killed after two missing election assertions were added; package 588 files with no development entry; full suite 1662 pass 0 fail 1 skipped.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-14T22:56:00.001Z",
+      "branch": "freebuff/desktop-consolidated-1214",
+      "head": "4a2ace7cd1b773dd975ae378e1ec18a296d65778",
+      "owner": "desktop-consolidated-1214",
+      "remote": "f46b6c5815051bbf05bdc67217b9b6fefb695cc0",
+      "note": "Consolidated #255's visual delta onto #256: 4 source/style files, Visual Studio tools/tests/workflow/evidence; 133-case schedule reuses 109 measured weights and estimates 24 with proof timing=partial; full suite 1717/1707 pass/10 skip, fault tests 10/10, audit-m16 clean, 12 captures 0 defects, package 588 sha 23816753, secret history 0; no merge/release/PCX.",
+      "dirty": []
     }
   ]
 }
