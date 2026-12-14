@@ -22,7 +22,9 @@ function signatureOf(map, file) {
 }
 
 function briefing(root, task, { maxChars = 2400, files = 4 } = {}) {
-  const map = build(root), hits = search(map, task, files);
+  // Caller expansion fills the bounded list with the files that call the best matches: a change usually lands in the
+  // module and in its consumers. A file added this way is marked `via` in the briefing.
+  const map = build(root), hits = search(map, task, files, { expand: true });
   const git = args => { try { return require("node:child_process").execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch { return null; } };
   const revision = (git(["rev-parse", "HEAD"]) || "unknown\n").trim();
   const dirty = !!(git(["status", "--porcelain"]) || "").trim();
@@ -33,8 +35,8 @@ function briefing(root, task, { maxChars = 2400, files = 4 } = {}) {
     // Per-symbol call sites: exact, unlike a file-level count, which also picks up same-named locals elsewhere.
     const callers = [];
     for (const hit of h.hits.slice(0, 4)) { const sites = map.callers(hit.name, { limit: 60 }).filter(s => s.file !== h.file); if (sites.length) callers.push(`${hit.name} <- ` + [...new Set(sites.map(s => s.file))].slice(0, 3).join(", ")); }
-    lines.push(`\n${i + 1}. ${h.file} (load order ${h.order})`);
-    lines.push(`   defines ${h.hits.slice(0, 6).map(x => `${x.name}:${x.line}`).join(" ")}`);
+    lines.push(`\n${i + 1}. ${h.file} (load order ${h.order})${h.via ? ` — calls ${h.via}` : ""}`);
+    if (!h.via) lines.push(`   defines ${h.hits.slice(0, 6).map(x => `${x.name}:${x.line}`).join(" ")}`);
     if (callers.length) lines.push(`   used by: ${callers.join("; ")}`);
     if (deps.after.length) lines.push(`   reads symbols from ${deps.after.slice(0, 5).join(", ")}`);
     if (h.tests.length) lines.push(`   tests that name these symbols: ${h.tests.slice(0, 4).join(", ")}`);

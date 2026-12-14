@@ -1,0 +1,56 @@
+{
+ "generatedAt": "2026-12-14T18:18:12.872Z",
+ "node": "v26.14.0",
+ "platform": "win32",
+ "cores": 16,
+ "machine": {
+  "totalMB": 15805,
+  "freeMBAtStart": 1103,
+  "freeMBAfterFixed8": 1301,
+  "freeMBAfterScheduler4": 1279
+ },
+ "schedulerHeapKB": 1114,
+ "concurrency": {
+  "jobs": 24,
+  "workMs": 220,
+  "fixedWidth8": {
+   "ms": 1969,
+   "peak": 8
+  },
+  "budget4": {
+   "ms": 3784,
+   "ran": 24,
+   "peak": null,
+   "skipped": 0,
+   "duplicates": 0,
+   "interrupted": 0
+  },
+  "droppingBudget": {
+   "ms": 3820,
+   "ran": 24,
+   "peak": null,
+   "skipped": 0,
+   "duplicates": 0,
+   "interrupted": 0
+  }
+ },
+ "duplicates": {
+  "submitted": 24,
+  "unique": 8,
+  "firstRunExecuted": 8,
+  "duplicatesJoined": 16,
+  "secondRunExecuted": 0,
+  "secondRunSkipped": 24
+ },
+ "recovery": {
+  "interruptedSeen": 1,
+  "reexecuted": 1,
+  "journalStatus": "done"
+ },
+ "limits": [
+  "Work is a fixed 220 ms spawn per job; it measures scheduling and process churn, not a real test suite.",
+  "Peak concurrency for the scheduler is read from its own state; fixed width is counted by the parent loop.",
+  "RSS of children is not sampled on Windows (no /proc); no claim is made about peak RAM there.",
+  "Wall times include Node startup (~40 ms per job) and are noisy on a shared machine."
+ ]
+}

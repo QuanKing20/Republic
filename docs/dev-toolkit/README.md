@@ -10,10 +10,17 @@ node tools/dev/depmap.js --map                      # sizes, duplicates, per-fil
 node tools/dev/depmap.js "law ledger"               # ranked files with line numbers and possible tests
 node tools/dev/brief.js "twelve quarter second reading"   # bounded task briefing (default 2400 chars)
 node tools/dev/bench-intel.js                       # paired discovery benchmark against #243 and text search
+node tools/dev/bench-brief.js                       # briefing accuracy on 24 tasks from other authors' commits
+node tools/dev/bench-scope.js                       # scope-aware callers vs the lexical map
+node tools/dev/eval/harvest-tasks.js                # rebuild eval/tasks.json from history (only on a frozen head)
 
 node tools/dev/replay-capture.js injected-budget-crash --minimize
 node tools/dev/replay-capture.js lg-federal-overcount --rev=e496023aa --minimize   # replay old sources
-node tools/dev/historical-repro.js                  # every historical defect + its negative control
+node tools/dev/historical-repro.js                  # every historical defect, its control, and the corpus rate
+
+node tools/qa/lab/queue-cli.js --test=<name> --browser=<script> --ollama --comfy   # one bounded queue
+node tools/qa/lab/queue-cli.js --status             # what ran, what is cached, machine budget
+node tools/dev/bench-scheduler.js                   # concurrency, duplicates and recovery, measured
 ```
 
 ## What the dependency map contains
@@ -43,6 +50,30 @@ node tools/dev/historical-repro.js                  # every historical defect + 
 Scenarios are committed modules (`tools/dev/replay/scenarios.js`), never JSON from a user's machine, so no arbitrary
 code is executed from captured data.
 
+## Scope-aware callers
+
+`build(root, {scoped: true})` (or `tools/dev/scope.js` directly) resolves block and function bindings, so a call
+shadowed by a local `const`, parameter, catch binding or arrow parameter is not reported as a caller of the global
+symbol. The default map is unchanged. Measured on 12 symbols: 159 of 1,223 call sites are local; `add` keeps 25 of its
+178 lexical callers. Index cost 461 → 797 ms, +36 MB heap; symbol ranking identical. Details:
+`bench-scope.md`.
+
+## Independent task evaluation
+
+`tools/dev/eval/tasks.json` holds 24 tasks whose text is another author's commit subject and whose expected files are
+the `src/` files that commit changed. On it: depmap 12.5% top-1 / 37.5% recall@4, versus 16.7% / 32.6% before this
+phase, text search 8.3% / 29.9%, `intel.js` 12.5% / 26.4%. One bookkeeping commit accounts for the top-1 difference;
+see `bench-brief.md` for every case.
+
+## Work scheduler
+
+`tools/qa/lab/scheduler.js` and `queue-cli.js` coordinate tests, browser automation, Ollama and ComfyUI: one image job
+at a time and alone, one browser job, local model work never beside image work, a journal after every job, duplicate
+suppression, one recovery of interrupted work, priority and an adaptive per-class cap. It reuses
+`tools/qa/lab/resources.js` and starts no service. Measured: 24 duplicate submissions → 8 jobs; a repeated plan → 0
+executions; a 24-job plan at budget 4 never exceeds 4 concurrent jobs (fixed width 8: 8, in less wall time — the
+scheduler trades speed for a bounded machine). Details: `bench-scheduler.md`.
+
 ## Measured at `8172feb76` (Node 26.14.0, Windows)
 
 See `bench-intel.md` and `historical-repro.md` in this folder:
@@ -65,3 +96,10 @@ each reduced, each clean on the control tree.
   signature can reduce to zero steps because it describes the build, not the actions.
 - The benchmark runs text search and both maps in one process without forced GC; heap numbers are approximate.
 - `materialize` needs git history. In a shallow clone an old revision is simply unavailable, and the tool says so.
+- The independent task set is 24 commits by other authors, not a random sample of user tasks; bookkeeping commits are
+  unwinnable for a lexical tool and stay in the table. It can show a gain cannot be manufactured by choosing the cases.
+- Scope analysis does not model `with`, `eval`, object properties or dynamic calls; a name is local when any enclosing
+  scope declares it. Numbers are call-site counts, not proof that every removal is correct.
+- The corpus has five real defects. That is a corpus, not a rate over "eligible captured failures".
+- The scheduler bounds concurrency; it does not make work faster. Wall times include process startup and a shared
+  machine, and child RSS is not sampled on Windows.
