@@ -458,7 +458,14 @@ function officeTick(){if(G.off<0)G.inbox.forEach(i=>{if(i.st=="open"&&OFFK.inclu
  const gm=members("SH").filter(m=>!m.P);if(pch()&&G.cm[pch()])for(const c of G.cm[pch()])if(c.chair==0)milestone("chair"+c.id,`You became chair of the ${c.nm} Committee`);
  if(G.ld[pch()]&&G.ld[pch()].lead==0)milestone("leader","You were chosen to lead your chamber");
  if(G.rep.k>=5)milestone("word5","Five promises kept: colleagues call you a person of your word")}
-function pollEx(){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0);return[["Public record",s1*(appr()-50)/9],["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
+// What you have delivered, measured against what a member of your standing could be expected to deliver. Each enacted law counts fully when
+// new and half after twelve quarters, so a record has to be kept up; the expectation grows with years in office (about one law every
+// six and a half years, set so that candidates for a higher seat, who arrive with few laws, start near zero). A new member carries no penalty; a long career with nothing to show for it does. Voters and party leaders
+// reward effective legislators (Volden and Wiseman, Legislative Effectiveness in the U.S. Congress), but the effect is modest next to
+// partisanship, so the term is bounded. It is deliberately not part of approval (laws already lift approval for a while): approval is
+// what voters feel now; this is the career record the press and rivals cite when you run for a higher seat.
+function recordPts(){const acc=G.me.acc||[];let L=0;for(const a of acc)if(a&&a.q!=null)L+=Math.pow(.5,Math.max(0,G.n.q-a.q)/12);const E=.15*Math.max(0,G.yrs||0);return cl(.45*(L-E),-1.5,3)}
+function pollEx(){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0);return[["Public record",s1*(appr()-50)/9],["Legislative record",s1*+recordPts().toFixed(2)],["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
 // ---- NPC careers: ambitious legislators move up when a higher seat flips to their party
 // ---- calendar and attention
 function calendar(){const e=[],q=G.n.q;
