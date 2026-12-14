@@ -1,0 +1,59 @@
+{
+ "generatedAt": "2026-12-14T19:15:57.007Z",
+ "node": "v26.14.0",
+ "platform": "win32",
+ "cores": 16,
+ "totalMB": 15805,
+ "baseline": {
+  "heapMB": 4.2,
+  "rssMB": 35
+ },
+ "peak": {
+  "heapMB": 18.5,
+  "rssMB": 124,
+  "highWaterRSSMB": 125
+ },
+ "rows": [
+  {
+   "label": "dependency map (default)",
+   "retainedMB": 5.2,
+   "ms": 214,
+   "rssMB": 66
+  },
+  {
+   "label": "dependency map (scope-aware)",
+   "retainedMB": 4.8,
+   "ms": 392,
+   "rssMB": 97
+  },
+  {
+   "label": "24 briefings on the default map",
+   "retainedMB": 0.1,
+   "ms": 39,
+   "rssMB": 115
+  },
+  {
+   "label": "repository index (intel.js)",
+   "retainedMB": 3.8,
+   "ms": 262,
+   "rssMB": 122
+  },
+  {
+   "label": "24 locator queries",
+   "retainedMB": 0,
+   "ms": 65,
+   "rssMB": 123
+  },
+  {
+   "label": "scheduler queue of 500 jobs",
+   "retainedMB": 0.6,
+   "ms": 11,
+   "rssMB": 124
+  }
+ ],
+ "limits": [
+  "Retained heap is measured after a forced collection in one process; numbers move with the Node version and the sampled files.",
+  "The queue is built but never run, so its runners and child processes are not included.",
+  "Peak RSS includes the whole Node process, not only the tool's structures."
+ ]
+}
