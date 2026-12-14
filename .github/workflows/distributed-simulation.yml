@@ -20,9 +20,9 @@ jobs:
       fail-fast: false
       # Six shards: the measured plan model (tools/ci/plan-simulation.js) predicts 670 s against 987 s for four on the
       # recorded per-case durations, at the same total work. Runner minutes are unchanged; the critical path is not.
-      max-parallel: 6
+      max-parallel: 4
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: {persist-credentials: false}
@@ -35,7 +35,7 @@ jobs:
         run: |
           # The calibrated profile applies to every branch. If it no longer covers the case inventory the runner says
           # so and uses cold-start weights; acceptance is unaffected.
-          node tools/qa/qa.js full --timings=tools/ci/simulation-times-1214.json --distributed=prepare --shards=6 --shard="$SHARD" --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/distributed/shard
+          node tools/qa/qa.js full --timings=tools/ci/simulation-times-1214.json --distributed=prepare --shards=4 --shard="$SHARD" --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/distributed/shard
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: simulation-${{ github.run_attempt }}-shard-${{ matrix.shard }}
@@ -62,10 +62,10 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          for shard in 1 2 3 4 5 6; do
+          for shard in 1 2 3 4; do
             mv "qa-report/distributed/input/simulation-${GITHUB_RUN_ATTEMPT}-shard-${shard}" "qa-report/distributed/input/shard-${shard}"
           done
-          node tools/qa/qa.js full --timings=tools/ci/simulation-times-1214.json --distributed=assemble --shards=6 --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --from=qa-report/distributed/input --out=qa-report/distributed/assembled 2>&1 | tee qa-report/distributed/console.log
+          node tools/qa/qa.js full --timings=tools/ci/simulation-times-1214.json --distributed=assemble --shards=4 --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --from=qa-report/distributed/input --out=qa-report/distributed/assembled 2>&1 | tee qa-report/distributed/console.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
