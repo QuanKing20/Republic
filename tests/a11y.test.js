@@ -7,7 +7,7 @@ test("every drawer is announced as a modal dialog with a name and a labelled clo
   const m = g.run("G.leg.find(m=>!m.P).id");
   for (const [js, name] of [[`PRO=${m}`, "Profile"], ["HLP=1", "How to Play"], ["MNU=1", "Game menu"]]) {
     const h = open(js);
-    assert.match(h, /<aside class="drawer[^"]*" role="dialog" aria-modal="true" aria-label="/, name + " lacks dialog semantics: " + h.slice(0, 160));
+    assert.match(h, /<div class="drawer[^"]*" role="dialog" aria-modal="true" aria-label="/, name + " lacks dialog semantics: " + h.slice(0, 160));
     assert.ok(h.includes(`aria-label="${name}"`), name);
     assert.match(h, /<button class="x" onclick="closeDw\(\)" aria-label="Close">/);
   }

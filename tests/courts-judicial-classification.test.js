@@ -10,7 +10,12 @@ const FIXTURE = `render=function(){};G.intro=0;G.plat=['edu','hlt'];G.inbox=[];
 const stage = (seed = 91) => { const g = newGame("OH", "D", seed); g.run(FIXTURE); return g; };
 const js = (g, code) => JSON.parse(g.run(`JSON.stringify(${code})`));
 const bands = h => Object.fromEntries([...h.matchAll(/<div class="judicial-band (lib|mid|con)"><span>[^<]+<\/span><strong>(\d+)<\/strong>/g)].map(m => [m[1], +m[2]]));
-const heading = h => ((h.match(/<div class="judicial-alignment-heading">([\s\S]*?)<\/div>/) || [])[1] || "").replace(/<[^>]+>/g, "");
+// Extract text nodes from the expected heading fixture. Never render the result.
+const heading = h => {
+  const match = h.match(/<div class="judicial-alignment-heading">([\s\S]*?)<\/div>/);
+  assert.ok(match, "the judicial alignment heading must exist");
+  return Array.from(match[1].matchAll(/>([^<>]+)</g), m => m[1]).join("");
+};
 const setPh = (g, lv, phs) => g.run(`(function(){const L=sitting('${lv}'),P=${JSON.stringify(phs)};L.forEach((m,i)=>m.ph=P[i])})()`);
 
 test("ph() and phBand() agree at every boundary, including exactly ±.2", () => {
