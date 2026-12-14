@@ -36,7 +36,13 @@ const READ = `(()=>{const N=G.nlaws||[],nj=N.filter(r=>r.lg&&r.lg[6]);
   votePubs:G.pub.filter(p=>p.k=="review"&&/voted for the|voted against the/.test(p.t||"")).length,
   news:N.filter(r=>(G.news||[]).some(x=>x.h===r.t+" six quarters on")).length,
   archive:(G.al&&G.al.ev||[]).filter(e=>/looks to be (working|backfiring)/.test(e.t||"")).length,
-  sal:+( (G.sal.wel||0)+(G.sal.hou||0)+(G.sal.edu||0)+(G.sal.hlt||0)+(G.sal.inf||0) ).toFixed(2),
+  sal:+((G.sal.wel||0)+(G.sal.hou||0)+(G.sal.edu||0)+(G.sal.hlt||0)+(G.sal.inf||0)).toFixed(2),
+  twelve:N.filter(r=>r.done12).length,
+  held:(G.al&&G.al.ev||[]).filter(e=>/twelve quarters on, the .* still looks to be/.test(e.t||"")).length,
+  reversed:(G.al&&G.al.ev||[]).filter(e=>/twelve quarters on, the .* turned the other way/.test(e.t||"")).length,
+  faded:(G.al&&G.al.ev||[]).filter(e=>/has faded into the normal swing/.test(e.t||"")).length,
+  unclear:(G.al&&G.al.ev||[]).filter(e=>/went in both directions, so the early result/.test(e.t||"")).length,
+  twelveCar:N.filter(r=>{const m=r.sp&&r.sp.id!=null?who(r.sp.id):null;return m&&(m.car||[]).some(c=>/at twelve quarters$/.test(String(c.t||"")))}).length,
   samples:npcL.slice(0,2).map(letter)})})()`;
 
 function run(spec) {
@@ -69,7 +75,7 @@ else {
   console.log(H.map((h, i) => line(h, W[i])).join(" "));
   for (const r of rows) console.log([line(r.strategy, 14), line(r.sd, 5), line(r.laws, 6), line(r.reviewed, 9), line(r.good, 5), line(r.bad, 5), line(r.mixed, 6), line(r.hint, 5), line(r.flat, 5), line(r.thin, 5),
     line(r.unprovenHist, 9), line(r.letters, 8), line(r.npcLetters, 15), line(r.votesKept, 11), line(r.sponsorMoves, 14), line(r.news, 6), line(r.errors.length, 30)].join(" "));
-  const t = rows.reduce((a, r) => { for (const k of ["laws", "reviewed", "good", "bad", "mixed", "hint", "flat", "thin", "good12", "unproven", "unprovenHist", "unprovenNote", "letters", "npcLetters", "votesKept", "sponsorMoves", "votePubs", "news", "archive", "errors"]) a[k] = (a[k] || 0) + (k === "errors" ? r.errors.length : (r[k] || 0)); return a; }, {});
-  console.log(`\ntotal: ${t.laws} laws without the player, ${t.reviewed} reviewed -> ${t.good} working / ${t.bad} backfiring / ${t.mixed} mixed / ${t.hint} one signal / ${t.flat} no visible effect / ${t.thin} inconclusive; of the ${t.thin + t.flat + t.hint + t.mixed} reviews without a consequence ${t.unprovenHist} left a history entry and ${t.unprovenNote} a sponsor note (the press line is in a rolling buffer and may have been replaced); ${t.npcLetters} of ${t.letters} letters about them, ${t.votesKept} with a recorded vote, ${t.sponsorMoves} sponsors moved, ${t.votePubs} vote judgements, ${t.archive} history entries, ${t.errors} errors`);
+  const t = rows.reduce((a, r) => { for (const k of ["laws", "reviewed", "good", "bad", "mixed", "hint", "flat", "thin", "good12", "unproven", "unprovenHist", "unprovenNote", "letters", "npcLetters", "votesKept", "sponsorMoves", "votePubs", "news", "archive", "twelve", "held", "reversed", "faded", "unclear", "twelveCar", "errors"]) a[k] = (a[k] || 0) + (k === "errors" ? r.errors.length : (r[k] || 0)); return a; }, {});
+  console.log(`\ntotal: ${t.laws} laws without the player, ${t.reviewed} reviewed -> ${t.good} working / ${t.bad} backfiring / ${t.mixed} mixed / ${t.hint} one signal / ${t.flat} no visible effect / ${t.thin} inconclusive; of the ${t.thin + t.flat + t.hint + t.mixed} reviews without a consequence ${t.unprovenHist} left a history entry and ${t.unprovenNote} a sponsor note (the press line is in a rolling buffer and may have been replaced); ${t.npcLetters} of ${t.letters} letters about them, ${t.votesKept} with a recorded vote, ${t.sponsorMoves} sponsors moved, ${t.votePubs} vote judgements, ${t.archive} history entries; twelve-quarter checks ${t.twelve}, ${t.held} held / ${t.reversed} reversed / ${t.faded} faded / ${t.unclear} unclear, ${t.twelveCar} sponsors answered them; ${t.errors} errors`);
   if (rows.some(r => (r.samples || []).length)) { console.log("\nsamples:"); for (const s of rows.flatMap(r => r.samples || []).slice(0, 3)) console.log("- " + s.title + "\n  " + s.body); }
 }

@@ -18,6 +18,18 @@ After a law passes, many things change at once: the national economy, the state'
 ## Calibration (regression-tested)
 `tests/lawreact.test.js` runs a placebo: an inert law is enacted in ten different worlds and judged 13 quarters later; at most 3 of 10 may receive a decisive verdict and at least 5 must read "no visible effect", while a synthetic three-point rise in unemployment with higher poverty must be detected. Measured before the placebo bands: 14 of 24 null laws read "backfiring"; after the bands and the two-signal rule: 3 of 24 decisive (12 %), 16 of 24 flat.
 
+## The second reading at twelve quarters (2026-12-14)
+
+The record promised a second check and made none. `npcLawTwelve` now reads every law with an early verdict once more at
+twelve quarters. The design principle: **persistence is read from the figures, the weight of the second consequence
+comes from the evidence of the first claim.** Reading the second verdict through the twelve-quarter evidence gate was
+tried first and rejected, because the longer window always holds more competing laws: it declared 11 of 12 early
+results "not held", which the figures did not support. A crowded window cannot confirm a *cause*, but it can observe
+that a measured difference is still there. Four outcomes (held, reversed, faded, unclear) are each written to the
+sponsor's timeline, the dossier, the world history, the press and the diary, and only held and reversed move standing,
+at half weight. Measured on nine natural careers: 93 second readings, of the 12 decisive early verdicts 10 held, 1
+reversed, 0 faded, 1 unclear. A result that fades is never described as a failure.
+
 ## Known limits
 - Comparison states are not matched to the home state (no synthetic control); large structural differences widen the band rather than being modeled.
 - The placebo spread uses the other states' *current* unmodified paths, which include NPC governors' own laws; this makes the band honest but conservative.

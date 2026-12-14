@@ -1,3 +1,44 @@
+## Dec 14 THE TWELVE-QUARTER CHECK THE RECORD PROMISED IS NOW MADE (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** Every ledger row of a law younger than twelve quarters said "checked again at 12 quarters", and nothing
+ever checked again. The six-quarter review moved a sponsor, an issue and the press, then the same law was never read
+again: the twelve-quarter figures were recorded and displayed, but no consequence, no confirmation and no correction
+ever followed from them. A law whose early result did not survive had no political cost, and one that held was never
+credited a second time.
+
+**The change** (`src/office.js` `lgTwelve`/`lgConf6`/`npcLawTwelve`, `lawReview`; `src/almanac.js` `lgStory.raw`;
+no new randomness, no save version change — `done12` is an optional field of the record):
+
+- **Every law with an early verdict is read again at twelve quarters**, once (`npcLawTwelve`). Only a verdict the
+  six-quarter review actually acted on can be confirmed, so a review that ended without a consequence is not reopened.
+- **Four honest outcomes:** *held* (the twelve-quarter figures agree and the sponsor gains again at half the six-quarter
+  weight), *reversed* (they point the other way and the sponsor loses at half weight), *faded* (the measured difference
+  went back inside the normal swing: no standing change and the record says the result did not hold), and *unclear*
+  (the measures went both ways: no standing change, nothing confirmed or denied).
+- **What is read, and what is weighed.** Persistence is read from the twelve-quarter figures themselves, before the
+  evidence gate (`lgStory.raw`); the weight of any second consequence comes from the evidence of the six-quarter claim
+  being checked (`lgConf6`). This was a correction during the work: the first version read the second verdict through
+  the twelve-quarter evidence gate, and because a longer window always holds more competing laws, it declared 11 of 12
+  early results "not held" — a claim about failure that the figures did not support. Persistence is a fact about the
+  measurement; it does not re-attribute the cause.
+- **The player's own law gets the same second reading in the diary** ("Twelve quarters on, the X Act still looks to be
+  working"), without a second approval move: approval was already moved by the six-quarter judgement.
+- **An old save does not replay checks it slept through:** a record whose twelve-quarter date is more than eight
+  quarters past is marked as checked without inventing a record.
+
+**Measured** (nine natural careers, legislator/cautious/statesman x seeds 3, 8, 12 x 40 quarters;
+`qa-report/npc-6q-twelve.txt`): 93 second readings ran. Of the 12 laws whose six-quarter verdict was decisive, 10 held,
+1 reversed, 0 faded, 1 was unclear; 13 sponsors answered a second reading (including the six-quarter moves, 15 in
+total); history entries 83 -> 92 and the press carries a second line for each confirmable result. 0 errors.
+
+**Tests.** `tests/office-law-twelve.test.js` (8): a held result, a reversal, a fade, an unclear reading, a crowded
+second window that does **not** deny a well-measured early result, a review without a consequence that is not reopened,
+an old save that does not replay, the player's own diary line, and no random numbers. All 8 fail on `cf181b79b`.
+Browser: `tools/qa/qa-law-twelve.js` exit 0 with the twelve-quarter row in the Laws tab, the sponsor's timeline entry
+and the second press line, and two screenshots reviewed.
+
+**Limit:** a reversal or a fade is still measured against other states, so it is a statement about the figures, not a
+proof that the law turned. The wording never says the law failed when the figures only say the difference went away.
 ## Dec 14 WHAT A LAW CAN BE CREDITED WITH, AND WHAT THE RECORD SAYS WHEN IT CANNOT (`freebuff/desktop-experience-233`, PR #237)
 
 **The defect.** The previous cycle gave every state law the player did not carry a measured six-quarter record. In
