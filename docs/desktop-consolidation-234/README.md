@@ -1,8 +1,8 @@
 # Desktop consolidation and playtest readiness (Freebuff lane, 2026-12-13)
 
 Base: PR **#237** at `d3eab075` on `freebuff/desktop-experience-233`. Consolidated source revision
-**`1c311c5bb`**; evidence re-measured at **`310625249`**. `SAVE_VER` stays 11; every added field was
-already optional.
+**`1c311c5bb`**; evidence re-measured at **`310625249`**; documentation at **`9c8a048cf`**.
+`SAVE_VER` stays 11; every added field was already optional.
 
 No merge, release, spending, mobile or artwork work. The experimental electoral weighting stays
 off (`ELX=0`). #236's NPC record experiment is not integrated.
@@ -32,10 +32,15 @@ Focused tests: `tests/a11y.test.js`, `tests/office-command.test.js`,
 ## 2. #235 single-writer pilot
 
 `tools/branch-owner.js`, `docs/branch-owner.md`, the checkpoint changes and
-`tests/branch-owner.test.js` are integrated. The pilot used the documented claim → verify →
-checkpoint → release sequence on this lane. Results are in the gate log below. The protocol is
-cooperative: it refuses a second writer, a moved remote, a staged tree, malformed history and a
-missing receipt, and it never force-pushes. It changes no GitHub permission.
+`tests/branch-owner.test.js` are integrated. The pilot on the real lane found a true property of
+the guard: this workspace is a **shallow clone**, and the guard refuses to claim a branch without
+full first-parent history ("Ownership requires full branch history"). That is the documented
+requirement, and it fails closed. The claim → verify → checkpoint → release sequence was therefore
+exercised in the guard's own disposable full-history fixtures, including a simultaneous two-clone
+race, handoff, malformed history, staged data, detached HEAD, stale remote and unknown session:
+12/12 pass. `git fetch --unshallow` is the prerequisite for using it on this machine. The protocol
+is cooperative: it refuses a second writer, a moved remote, a staged tree and a missing receipt,
+and it never force-pushes. It changes no GitHub permission.
 
 ## 3. Story expiries a player can read
 

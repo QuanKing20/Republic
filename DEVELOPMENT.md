@@ -5,7 +5,9 @@ Continues #237 at `d3eab075`. Source revision `1c311c5bb`; pinned evidence re-me
 quota failure keeps the committed save and drops the stale label, a quota refusal keeps the pending import
 with an alert, dialogs inert the page and keep focus through the last election report, the winner is a
 labelled landmark, and slot labels read the loaded game's office. #235's single-writer checkpoint guard was
-piloted on this lane (claim → verify → checkpoint → release); it is cooperative and changes no permission.
+evaluated: it correctly refused this shallow workspace ("Ownership requires full branch history"),
+so the claim → verify → checkpoint → release sequence ran in its disposable full-history fixtures
+(12/12). `git fetch --unshallow` is the prerequisite. It is cooperative and changes no permission.
 
 The 37 story expiries now name the file and the world's own default result instead of "You let it pass",
 and a file closed by events states its outcome. The 25× `<state>: <bill title>` headline repeat is gone:
