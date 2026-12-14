@@ -22,7 +22,9 @@ function one(job) {
     // how many offices the player holds at once (chambers by their seated flag plus the two executives). A career must
     // never hold two; the holdout gate reads this from a snapshot instead of trusting the election path.
     const held = bot.call("held", `(()=>{const c=["SH","SS","USH","USS"].filter(ch=>members(ch).some(m=>m.P)).length;return c+(G.gov&&G.gov.P?1:0)+(G.prs&&G.prs.P?1:0)})()`);
-    snaps[q] = { top, topName: RNAME[top], now: m.office.length ? m.office[m.office.length - 1].name : "?", first, held, cash: Math.round(st.cash || 0), elections: m.elections.length, won: won.length, lost: lost.length,
+    // Long-career cost: the stored game is what a player saves and reloads, so its size and the people pool are measured at every horizon.
+    const store = bot.call("store", `(()=>{const t=saveText();return {kb:Math.round(t.length/1024),people:Object.keys(pool()).length,bills:G.bills.length,done:G.done.length,arch:(G.arch||[]).length,news:G.news.length}})()`);
+    snaps[q] = { top, topName: RNAME[top], now: m.office.length ? m.office[m.office.length - 1].name : "?", first, held, cash: Math.round(st.cash || 0), store, elections: m.elections.length, won: won.length, lost: lost.length,
       wonOffices: won.map(e => e.office), lostOffices: lost.map(e => e.office), age: st.age, bills: { ...m.bills }, funnel: JSON.parse(JSON.stringify(m.funnel || {})), ladder: JSON.parse(JSON.stringify(m.ladder || {})), errors: bot.errors.length, errs: bot.errors.slice(0, 2).map(e => e.actual) };
   };
   // per-race record: the player's terms in the last quarter before each election, joined with the result (so losses can be explained by term)
@@ -44,8 +46,10 @@ function one(job) {
     if (job.races && bot.m.elections.length > nE) { const e = bot.m.elections[bot.m.elections.length - 1], w = last[e.office + e.yr]; races.push({ office: e.office, yr: e.yr, won: e.won, q: e.q, pre: w || null, res: bot.call("enShare", "G.en&&G.en.myShare!=null?+G.en.myShare.toFixed(1):null") }); }
     if (HORIZONS.includes(i + 1)) snap(i + 1);
   }
+  // Endurance: the stored career must still save and reload identically at the last quarter, and the round trip must stay quick.
+  const roundTrip = job.saveAt ? bot.call("rt", `(()=>{const t=saveText(),t0=Date.now(),ok=loadText(t);return {ok:!!ok,same:saveText()===t,ms:Date.now()-t0,kb:Math.round(t.length/1024)}})()`) : null;
   bot.finish(); if (!snaps[job.q]) snap(job.q);
-  return { job, ms: Date.now() - t0, crashed: !!bot.crashed, snaps, races, errors: bot.errors.slice(0, 3).map(e => e.actual) };
+  return { job, ms: Date.now() - t0, crashed: !!bot.crashed, snaps, races, roundTrip, errors: bot.errors.slice(0, 3).map(e => e.actual) };
 }
 
 function run(opt) {
