@@ -1,3 +1,11 @@
+## Dec 14 PRIMARY CHALLENGE PILOT: EXPERIMENT `PCX` (`claude/primary-challenge-pilot-1214`, from `abdd31c1`)
+
+Experimental, **off by default**; no production election weight, save shape, package, spending or mobile change; ELX and REPX stay off. Note and results: `docs/research/primary-challenge-pilot.md`; data `qa/primary-challenge-1214/`.
+- Why: the shipped challenge chance for the player is `hn(0, yr+9)`: every career is challenged in the same years (60 of 60 challenges in 554 cycles fell in 2044) and the record never enters.
+- New: `PCX` switch and `pcxTerms`/`pcxChallenger` in `src/contest.js` (player incumbent, State House and Senate only; chance from named bounded terms; draw fixed per game and year, independent of the record; challenger quality follows the chance; the primary itself is the unchanged `pScore`). Tools `tools/qa/career/pcx-study.js`, `pcx-summarize.js`. Test `tests/primary-challenge-pilot.test.js` (9).
+- Holdout (seeds 12000-12011, 144 careers, parameters frozen): contested nominations 10.8% to 17.9%, years spread over 2028-2044, incumbent primary loss 0.0% to 4.6% (real 3.5-4.7%), no safe-seat general losses, careful careers challenged less (strategist 7-11%, legislator 25-27%). Known limits (careful careers below real rates; passive careers up to 8.7% primary loss; no district or institutional cause) are in the note.
+- To activate (owner decision): set `PCX=1`, re-baseline seed-pinned tests, show `C.pcx.terms` on the candidacy screen, re-run the macro balance gate.
+
 ## Dec 14 ELECTION BALANCE REVIEW: THE 99% SAFE-SEAT WIN RATE (`claude/election-balance-review-1214`, from #253 `18b70015`)
 
 Findings and proposals only; no `src/`, weight, save, package, spending or mobile change; ELX and REPX stay off. Note: `docs/research/election-balance-review.md`.
