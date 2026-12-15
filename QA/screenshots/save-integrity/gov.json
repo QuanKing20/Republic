@@ -1,7 +1,7 @@
 {
  "schema": "republic.save.gov-integrity/1",
- "at": "2026-12-14T06:50:08.685Z",
- "head": "0a272991bbcc67ea76136c7014797811fe527ee3",
+ "at": "2026-12-15T21:59:00.832Z",
+ "head": "443b1d93b918c69cabab82aff11a82ac11db76e0",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
@@ -21,7 +21,7 @@
   },
   "tests/harness.js": {
    "file": "tests/harness.js",
-   "gitBlob": "01e0f15b7d22958431d93c6a5e0bedda81fcaf2f"
+   "gitBlob": "35e6727dc05e4c498b122ce414b3fe3a194900e3"
   }
  },
  "promotion": [

@@ -31,6 +31,12 @@ Priority order: core political career first. "Evidence" names the test or playte
 | Campaigns and elections | In progress | Played through in the four-year career (win and loss runs) | Text audit; balance of one-slot campaigning |
 | Executive government, courts, economy, justice, energy, stories and almanac | Not touched this milestone | See earlier milestones | Research notes for baselines; text audit; playtest |
 
+## Visual review tracks (isolated comparison previews)
+
+| Track | Status | Done (with evidence) | Open acceptance items |
+| --- | --- | --- | --- |
+| Chamber integration foundation V5 (CHAMBER 03) | **Internal review package; not production-complete** | Isolated `freebuff/chamber-integration-foundation-1215` from V4 #286: #284 security closure + #285 carry fix integrated, save-integrity evidence refreshed, shared foundation scoped without altering Opening C (reference lock), released Chamber 01 (#287) Office A/B and Chamber 02 (#289) Elections D/E / Press C/D / Poll C/D transferred through adapters, proto `!important` conflict fixed. Browser 4 sizes/120 captures/50 axe 0 violations; contrast 52 screens 0 failures; 34 focused tests pass; extracted ZIP `dist/Republic-Chamber-Foundation-1215.zip` (31,500,938 bytes, SHA-256 `09393b0c…`) verified 735 hashes/118 images (`docs/chamber-1215/README.md`, `DEVELOPMENT.md`) | Hosted CI not awaited; independent review and explicit owner A/B, D/E, C/D choices outstanding; #288 People/Courts not in scope; no production merge or security clearance |
+
 M16 additional fixes: header no longer labels independents as Democrat or Republican; Energy tab shows the inherited grid before the first quarter (computed on a copy, game state untouched); voting record has search and filters (title, Yea/Nay/Present/Not Voting, against party, own bills, became law). Interaction audit (found and fixed: the 30-year stress test broke committee chairs; Energy map crashed before the first quarter; two narrow-screen overflows): `tools/audit-m16.js` (all tabs, three sizes, repeated clicks), results in `qa/screenshots/m16/audit/audit.txt`.
 
 Status changes are recorded in DEVELOPMENT.md with the date.
