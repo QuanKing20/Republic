@@ -1,0 +1,102 @@
+{
+ "schema": "republic-chamber01-checks",
+ "results": [
+  {
+   "mode": "a",
+   "role": "gov",
+   "statePure": true,
+   "hOverflow": 0,
+   "mainOverflow": 0,
+   "firstActionVisible": true,
+   "renderMs": 7,
+   "nodes": 232,
+   "advanced": true,
+   "contrast": {
+    "min": 8.98,
+    "n": 77,
+    "bad": []
+   }
+  },
+  {
+   "mode": "a",
+   "role": "leg",
+   "statePure": true,
+   "hOverflow": 0,
+   "mainOverflow": 0,
+   "firstActionVisible": true,
+   "renderMs": 5.6,
+   "nodes": 200,
+   "advanced": true,
+   "contrast": {
+    "min": 8.98,
+    "n": 63,
+    "bad": []
+   }
+  },
+  {
+   "mode": "b",
+   "role": "gov",
+   "statePure": true,
+   "hOverflow": 0,
+   "mainOverflow": 0,
+   "firstActionVisible": true,
+   "renderMs": 6.6,
+   "nodes": 232,
+   "advanced": true,
+   "contrast": {
+    "min": 8.98,
+    "n": 77,
+    "bad": []
+   }
+  },
+  {
+   "mode": "b",
+   "role": "leg",
+   "statePure": true,
+   "hOverflow": 0,
+   "mainOverflow": 0,
+   "firstActionVisible": true,
+   "renderMs": 6.5,
+   "nodes": 200,
+   "advanced": true,
+   "contrast": {
+    "min": 8.98,
+    "n": 63,
+    "bad": []
+   }
+  },
+  {
+   "mode": "original",
+   "role": "gov",
+   "statePure": true,
+   "hOverflow": 0,
+   "mainOverflow": 0,
+   "firstActionVisible": true,
+   "renderMs": 7.4,
+   "nodes": 232,
+   "advanced": true,
+   "contrast": {
+    "min": 6.5,
+    "n": 72,
+    "bad": []
+   }
+  },
+  {
+   "mode": "original",
+   "role": "leg",
+   "statePure": true,
+   "hOverflow": 0,
+   "mainOverflow": 0,
+   "firstActionVisible": true,
+   "renderMs": 6,
+   "nodes": 200,
+   "advanced": true,
+   "contrast": {
+    "min": 6.5,
+    "n": 60,
+    "bad": []
+   }
+  }
+ ],
+ "errors": []
+}
