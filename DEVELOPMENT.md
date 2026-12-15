@@ -1,3 +1,29 @@
+## Dec 15 GRAPHICS RECOVERY 05 — ELECTIONS REFINEMENT (`freebuff/graphics-elections-refine-1215`, from `b6bdc2410`)
+
+Isolated review refinement of the #270 Elections candidates, based on exact released #270 `b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa`.
+No merge, no final design selection, no Work integration-branch edit, no gameplay/save/asset change; `SAVE_VER` stays 11
+and the default `ST.el = 0` view is untouched. Scope: `src/elections.js`, `src/elections.css`, focused tests and QA tooling.
+
+A/B/C now use compact single-identity headers (one candidate name line, no second header portrait; h1 24/25/22 px),
+lead with polling, opponents and the campaign console, fold the campaign brief into **Suggested priorities**, and remove
+A's KPI cards, B's at-a-glance register and the old boxed action cards. All shipped controls and handlers remain. B's
+ballot paper is dimmed to archival parchment (`#c7b89c → #b7a789`, average luminance 0.7512 → 0.4402). The context map
+is an on-demand `<details>` fold that injects the real 52-path map only when opened.
+
+Evidence: 43 real browser screenshots from `tools/qa/elections-refine-review.js` (before from exact `b6bdc241` via
+`git archive`; after this working tree) at 1280×720, 1440×900, 1920×1080 and 2560×1600 plus open/confirm states;
+gallery and live previews at `QA/screenshots/graphics-elections-refine/gallery.html` (`node tools/qa/elections-preview.js`
+→ `http://127.0.0.1:8020/`); `evidence.json`. At 1440×900 polling, opponents, ballot status and all 15 campaign action
+buttons are fully visible above the fold in A/B/C (before: 0% actions, 0/15 buttons); all three also fully visible at
+1920×1080 and 2560×1600; at 1280×720 polling and opponents are full and actions are partly visible. 0 contrast,
+clipping, overflow, a11y, scene-art or runtime failures; keyboard Enter raised funds; petition/office/declare/cancel
+flows pass; original-build `SAVE_VER 11` save loads unchanged into A/B/C; lazy map loads 52 paths on open. Performance
+improved: B median 5.2 → 3.8 ms (+13.0% baseline overhead → −15.6%), C 5.0 → 3.8 ms (+8.7% → −15.6%), A 4.8 → 3.4 ms;
+view nodes −34%/−34%/−27%, view HTML −82%/−82%/−81%, heap after GC −0.5% to −0.9%. Focused tests 6/6. Independent #267
+compatibility in a disposable worktree against `bb75ba218` patch: 20/20 focused tests, campaign browser suite 80/80,
+refined A/B/C smoke clean. Transferable patch `docs/dev-toolkit/elections-refine-1215.patch` applies cleanly to
+`b6bdc241`. Details: `docs/research/graphics-elections-refine-1215.md`.
+
 ## Dec 15 GRAPHICS RECOVERY 01 — ELECTIONS RECONSTRUCTION (`freebuff/graphics-elections-reset-1215`, from `145e968aa`)
 
 Isolated review lane for the failed Elections graphical acceptance. The default Elections banner no longer calls

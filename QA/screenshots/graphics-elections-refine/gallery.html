@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elections refinement — before and after evidence</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0d151d;color:#efe7d6;font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+a{color:#f0ce8c}
+a:focus-visible,:focus-visible{outline:2px solid #f0ce8c;outline-offset:2px}
+header.top{padding:28px clamp(16px,4vw,48px) 18px;border-bottom:1px solid #2a3d4c;background:linear-gradient(130deg,#111d28,#0d151d)}
+h1{font:600 clamp(24px,3vw,36px)/1.15 Georgia,serif;margin:0 0 8px;color:#f7f0e2}
+h2{font:600 23px/1.2 Georgia,serif;margin:30px 0 10px;color:#f5eddc}
+h3{font:600 19px/1.25 Georgia,serif;margin:26px 0 10px;color:#f1e6cf}
+h4{font:600 14px/1.3 system-ui,sans-serif;margin:18px 0 6px;color:#e6d4b0}
+p.lede{max-width:92ch;margin:0;color:#cfd7dd}
+.note{color:#c4ced6;font-size:13px;max-width:95ch}
+main{padding:8px clamp(16px,4vw,48px) 56px;max-width:1700px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.card{border:1px solid #2a3d4c;border-radius:8px;background:#111d28;padding:12px 14px}
+.card b{display:block;font-size:22px;color:#f7e7bf;font-family:Georgia,serif}
+.card small{color:#c4ced6}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.live figure{margin:0}
+iframe{width:100%;height:560px;border:1px solid #3a5363;border-radius:6px;background:#0b131a}
+figure{margin:14px 0}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.imgs img{width:100%;height:auto;display:block;border:1px solid #304656;border-radius:5px}
+figure>a img{max-width:100%;height:auto;display:block;border:1px solid #304656;border-radius:5px}
+figcaption{font-size:12.5px;color:#c4ced6;margin-top:5px}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:13px}
+caption{text-align:left;color:#cfd7dd;font-weight:600;padding:0 0 5px}
+th,td{border:1px solid #2a3d4c;padding:5px 8px;vertical-align:top;text-align:left}
+thead th{background:#162532;color:#f1e6cf}
+tbody th{background:#111d28;font-weight:600;color:#e8dcc4}
+.tablewrap{overflow-x:auto}
+@media(max-width:800px){.imgs{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="top"><h1>Elections refinement — before and after evidence</h1>
+<p class="lede">GRAPHICS RECOVERY 05 review candidates A, B and C, refined over <code>b6bdc241</code> on <code>freebuff/graphics-elections-refine-1215</code>. This is evidence for owner review only: no final design is selected, and Work's integration branch was not changed.</p>
+<p class="note">Captured 2026-12-15T18:21:25.462Z · Chromium headless DPR 1 · same deterministic active campaign state · before extracted from b6bdc24106ea with <code>git archive</code> · after from the working tree. PNGs are 1:1 viewport captures.</p></header>
+<main>
+<section><h2>Summary</h2>
+<div class="cards">
+<div class="card"><b>43</b><small>viewport captures (before + after)</small></div>
+<div class="card"><b>0</b><small>above-fold failures at 1440×900</small></div>
+<div class="card"><b>0</b><small>contrast failures</small></div>
+<div class="card"><b>0</b><small>clipped / overflow failures</small></div>
+<div class="card"><b>Pass</b><small>SAVE_VER 11 compatibility</small></div>
+<div class="card"><b>#bfb093</b><small>B paper after (was #eae0cb)</small></div>
+</div>
+<p class="note">Every after screenshot passed computed-style contrast, clipping, accessibility, scene-art, horizontal-overflow and runtime-error checks. Open-state controls, real declaration confirmation, keyboard activation, on-demand map loading and save compatibility are included below.</p>
+</section>
+<section><h2>Live previews</h2>
+<p class="note">Served by <code>node tools/qa/elections-preview.js</code> (open the printed local URL and click a design). Same handlers and deterministic seed as the captures.</p>
+<div class="live">
+<figure><iframe title="Live preview of design A" src="/preview/A?state=active"></iframe><figcaption>Design A — live preview</figcaption></figure>
+<figure><iframe title="Live preview of design B" src="/preview/B?state=active"></iframe><figcaption>Design B — live preview</figcaption></figure>
+<figure><iframe title="Live preview of design C" src="/preview/C?state=active"></iframe><figcaption>Design C — live preview</figcaption></figure>
+</div></section>
+<section><h2>Before / after at 1440×900</h2>
+<figure class="pair"><div class="imgs"><a href="before-A-active-1440x900.png"><img src="before-A-active-1440x900.png" alt="Before refinement, design A at 1440 by 900"></a><a href="after-A-active-1440x900.png"><img src="after-A-active-1440x900.png" alt="After refinement, design A at 1440 by 900"></a></div><figcaption>Design A · 1440×900 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-B-active-1440x900.png"><img src="before-B-active-1440x900.png" alt="Before refinement, design B at 1440 by 900"></a><a href="after-B-active-1440x900.png"><img src="after-B-active-1440x900.png" alt="After refinement, design B at 1440 by 900"></a></div><figcaption>Design B · 1440×900 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-C-active-1440x900.png"><img src="before-C-active-1440x900.png" alt="Before refinement, design C at 1440 by 900"></a><a href="after-C-active-1440x900.png"><img src="after-C-active-1440x900.png" alt="After refinement, design C at 1440 by 900"></a></div><figcaption>Design C · 1440×900 · before (left) / after (right)</figcaption></figure>
+</section>
+<section><h2>Checks and measurements</h2>
+<table><caption>Verification gates (after captures)</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr><th scope="row">Contrast failures</th><td></td><td>0</td></tr>
+    <tr><th scope="row">Clipped / overflowing elements</th><td></td><td>0</td></tr>
+    <tr><th scope="row">Horizontal overflow</th><td></td><td>0</td></tr>
+    <tr><th scope="row">Accessibility failures (h1, names, alt)</th><td></td><td>0</td></tr>
+    <tr><th scope="row">Scene art in Elections</th><td></td><td>0</td></tr>
+    <tr><th scope="row">Above-fold failures at 1440×900</th><td></td><td>0</td></tr>
+    <tr><th scope="row">On-demand map failures</th><td></td><td>0</td></tr>
+    <tr><th scope="row">Keyboard failures</th><td></td><td>0</td></tr>
+    <tr><th scope="row">Filing interaction failures</th><td></td><td>0</td></tr>
+    <tr><th scope="row">Save compatibility (SAVE_VER 11)</th><td></td><td>Pass (A:true, B:true, C:true)</td></tr>
+    <tr><th scope="row">Runtime page errors</th><td></td><td>0</td></tr>
+  </tbody></table>
+<table><caption>Full render() (500 interleaved samples per presentation) and initial DOM</caption><thead><tr><th scope="col">Design</th><th scope="col">Median before</th><th scope="col">Median after</th><th scope="col">Change</th><th scope="col">Overhead vs baseline before</th><th scope="col">Overhead vs baseline after</th><th scope="col">View nodes before → after</th><th scope="col">View HTML chars before → after</th></tr></thead><tbody><tr><th scope="row">A</th><td>4.800 ms</td><td>3.400 ms</td><td>-29.2%</td><td>+4.3%</td><td>-24.4%</td><td>552 → 362 (-34.4%)</td><td>95092 → 16896 (-82.2%)</td></tr>
+<tr><th scope="row">B</th><td>5.200 ms</td><td>3.800 ms</td><td>-26.9%</td><td>+13%</td><td>-15.6%</td><td>578 → 380 (-34.3%)</td><td>95634 → 17454 (-81.7%)</td></tr>
+<tr><th scope="row">C</th><td>5.000 ms</td><td>3.800 ms</td><td>-24%</td><td>+8.7%</td><td>-15.6%</td><td>576 → 419 (-27.3%)</td><td>95075 → 18441 (-80.6%)</td></tr></tbody></table>
+<table><caption>Design B ballot paper brightness (computed style average of gradient stops)</caption><thead><tr><th scope="col">State</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
+    <tr><th scope="row">Active campaign paper</th><td>#eae0cb · 234,224,203 · luminance 0.7512</td><td>#bfb093 · 191,176,147 · luminance 0.4402</td></tr>
+    <tr><th scope="row">Open candidacy paper</th><td>#eae0cb · luminance 0.7512</td><td>#bfb093 · luminance 0.4402</td></tr>
+  </tbody></table>
+<table><caption>Before-refinement observations (b6bdc241)</caption><thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead><tbody>
+    <tr><th scope="row">Design B ballot paper average</th><td>#eae0cb (luminance 0.7512)</td></tr>
+    <tr><th scope="row">Map SVG nodes in initial view</th><td>A: 552 nodes, map=1 · B: 578 nodes, map=1 · C: 576 nodes, map=1</td></tr>
+    <tr><th scope="row">Actions visible at 1440×900</th><td>A: 0% (0/15 buttons fully visible) · B: 0% (0/15 buttons fully visible) · C: 0% (0/15 buttons fully visible)</td></tr>
+  </tbody></table>
+<h3>All four resolutions (before → after)</h3>
+<div class="tablewrap"><table><caption>Above-fold visibility and identity metrics at all four resolutions (before → after)</caption><thead><tr><th scope="col">Design</th><th scope="col">Viewport</th><th scope="col">Polling</th><th scope="col">Opponents</th><th scope="col">Campaign actions</th><th scope="col">Action buttons fully visible</th><th scope="col">Header height</th><th scope="col">View nodes</th></tr></thead><tbody><tr><th scope="row">A</th><td>1280x720</td><td>0% → 100%</td><td>0% → 100%</td><td>0% → 63%</td><td>0/15 → 10/15</td><td>160.3 → 94.5 px</td><td>552 → 362</td></tr>
+<tr><th scope="row">B</th><td>1280x720</td><td>0% → 100%</td><td>0% → 100%</td><td>0% → 62%</td><td>0/15 → 7/15</td><td>281 → 89.9 px</td><td>578 → 380</td></tr>
+<tr><th scope="row">C</th><td>1280x720</td><td>0% → 100%</td><td>0% → 100%</td><td>0% → 41%</td><td>0/15 → 4/15</td><td>183.1 → 103.9 px</td><td>576 → 419</td></tr>
+<tr><th scope="row">A</th><td>1440x900</td><td>15% → 100%</td><td>5% → 100%</td><td>0% → 100%</td><td>0/15 → 15/15</td><td>161.9 → 94.5 px</td><td>552 → 362</td></tr>
+<tr><th scope="row">B</th><td>1440x900</td><td>0% → 100%</td><td>0% → 100%</td><td>0% → 100%</td><td>0/15 → 15/15</td><td>281.3 → 89.9 px</td><td>578 → 380</td></tr>
+<tr><th scope="row">C</th><td>1440x900</td><td>53% → 100%</td><td>0% → 100%</td><td>0% → 100%</td><td>0/15 → 15/15</td><td>183.1 → 103.9 px</td><td>576 → 419</td></tr>
+<tr><th scope="row">A</th><td>1920x1080</td><td>100% → 100%</td><td>100% → 100%</td><td>0% → 100%</td><td>0/15 → 15/15</td><td>139 → 94.5 px</td><td>552 → 362</td></tr>
+<tr><th scope="row">B</th><td>1920x1080</td><td>80% → 100%</td><td>0% → 100%</td><td>0% → 100%</td><td>0/15 → 15/15</td><td>281.3 → 89.9 px</td><td>578 → 380</td></tr>
+<tr><th scope="row">C</th><td>1920x1080</td><td>100% → 100%</td><td>0% → 100%</td><td>8% → 100%</td><td>0/15 → 15/15</td><td>183.1 → 103.9 px</td><td>576 → 419</td></tr>
+<tr><th scope="row">A</th><td>2560x1600</td><td>100% → 100%</td><td>100% → 100%</td><td>21% → 100%</td><td>0/15 → 15/15</td><td>184.3 → 124.9 px</td><td>552 → 362</td></tr>
+<tr><th scope="row">B</th><td>2560x1600</td><td>100% → 100%</td><td>40% → 100%</td><td>0% → 100%</td><td>0/15 → 15/15</td><td>373.3 → 119.1 px</td><td>578 → 380</td></tr>
+<tr><th scope="row">C</th><td>2560x1600</td><td>100% → 100%</td><td>0% → 100%</td><td>22% → 100%</td><td>0/15 → 15/15</td><td>243 → 137.5 px</td><td>576 → 419</td></tr></tbody></table></div>
+<p class="note">The 1280×720 action console is intentionally not fully visible in any design (the viewport is 180 px shorter than 900); polling, opponents and the start of the campaign actions remain visible and all panels are fully visible at 1440×900 and above. At 1920×1080 and 2560×1600 the content is centered to the same reading width.</p>
+</section>
+<section><h2>Full-resolution before / after comparisons</h2>
+<section><h3>Design A — before / after</h3><figure class="pair"><div class="imgs"><a href="before-A-active-1280x720.png"><img loading="lazy" src="before-A-active-1280x720.png" alt="Before refinement, design A at 1280 by 720"></a><a href="after-A-active-1280x720.png"><img loading="lazy" src="after-A-active-1280x720.png" alt="After refinement, design A at 1280 by 720"></a></div><figcaption>Design A · 1280×720 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-A-active-1440x900.png"><img loading="lazy" src="before-A-active-1440x900.png" alt="Before refinement, design A at 1440 by 900"></a><a href="after-A-active-1440x900.png"><img loading="lazy" src="after-A-active-1440x900.png" alt="After refinement, design A at 1440 by 900"></a></div><figcaption>Design A · 1440×900 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-A-active-1920x1080.png"><img loading="lazy" src="before-A-active-1920x1080.png" alt="Before refinement, design A at 1920 by 1080"></a><a href="after-A-active-1920x1080.png"><img loading="lazy" src="after-A-active-1920x1080.png" alt="After refinement, design A at 1920 by 1080"></a></div><figcaption>Design A · 1920×1080 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-A-active-2560x1600.png"><img loading="lazy" src="before-A-active-2560x1600.png" alt="Before refinement, design A at 2560 by 1600"></a><a href="after-A-active-2560x1600.png"><img loading="lazy" src="after-A-active-2560x1600.png" alt="After refinement, design A at 2560 by 1600"></a></div><figcaption>Design A · 2560×1600 · before (left) / after (right)</figcaption></figure><h4>Measured at 1440×900</h4><table><caption>Design A refined metrics</caption><thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
+      <tr><th scope="row">Header height</th><td>161.9 px</td><td>94.5 px</td></tr>
+      <tr><th scope="row">View h1 size</th><td>34 px</td><td>24 px</td></tr>
+      <tr><th scope="row">Candidate name in header</th><td>2</td><td>1</td></tr>
+      <tr><th scope="row">Header portraits</th><td>2</td><td>0</td></tr>
+      <tr><th scope="row">Repetitive KPI / register / action cards</th><td>12</td><td>0</td></tr>
+      <tr><th scope="row">Elections view DOM nodes</th><td>552</td><td>362</td></tr>
+      <tr><th scope="row">Formatted view HTML</th><td>95092 chars</td><td>16896 chars</td></tr>
+      <tr><th scope="row">Polling visible above fold</th><td>15%</td><td>100%</td></tr>
+      <tr><th scope="row">Opponents visible above fold</th><td>5%</td><td>100%</td></tr>
+      <tr><th scope="row">Campaign actions visible above fold</th><td>0%</td><td>100%</td></tr>
+      <tr><th scope="row">Action buttons fully visible above fold</th><td>0/15</td><td>15/15</td></tr>
+      <tr><th scope="row">Ballot status fully visible above fold</th><td>Yes</td><td>Yes</td></tr>
+    </tbody></table></section>
+<section><h3>Design B — before / after</h3><figure class="pair"><div class="imgs"><a href="before-B-active-1280x720.png"><img loading="lazy" src="before-B-active-1280x720.png" alt="Before refinement, design B at 1280 by 720"></a><a href="after-B-active-1280x720.png"><img loading="lazy" src="after-B-active-1280x720.png" alt="After refinement, design B at 1280 by 720"></a></div><figcaption>Design B · 1280×720 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-B-active-1440x900.png"><img loading="lazy" src="before-B-active-1440x900.png" alt="Before refinement, design B at 1440 by 900"></a><a href="after-B-active-1440x900.png"><img loading="lazy" src="after-B-active-1440x900.png" alt="After refinement, design B at 1440 by 900"></a></div><figcaption>Design B · 1440×900 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-B-active-1920x1080.png"><img loading="lazy" src="before-B-active-1920x1080.png" alt="Before refinement, design B at 1920 by 1080"></a><a href="after-B-active-1920x1080.png"><img loading="lazy" src="after-B-active-1920x1080.png" alt="After refinement, design B at 1920 by 1080"></a></div><figcaption>Design B · 1920×1080 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-B-active-2560x1600.png"><img loading="lazy" src="before-B-active-2560x1600.png" alt="Before refinement, design B at 2560 by 1600"></a><a href="after-B-active-2560x1600.png"><img loading="lazy" src="after-B-active-2560x1600.png" alt="After refinement, design B at 2560 by 1600"></a></div><figcaption>Design B · 2560×1600 · before (left) / after (right)</figcaption></figure><h4>Measured at 1440×900</h4><table><caption>Design B refined metrics</caption><thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
+      <tr><th scope="row">Header height</th><td>281.3 px</td><td>89.9 px</td></tr>
+      <tr><th scope="row">View h1 size</th><td>36 px</td><td>25 px</td></tr>
+      <tr><th scope="row">Candidate name in header</th><td>2</td><td>1</td></tr>
+      <tr><th scope="row">Header portraits</th><td>2</td><td>0</td></tr>
+      <tr><th scope="row">Repetitive KPI / register / action cards</th><td>1</td><td>0</td></tr>
+      <tr><th scope="row">Elections view DOM nodes</th><td>578</td><td>380</td></tr>
+      <tr><th scope="row">Formatted view HTML</th><td>95634 chars</td><td>17454 chars</td></tr>
+      <tr><th scope="row">Polling visible above fold</th><td>0%</td><td>100%</td></tr>
+      <tr><th scope="row">Opponents visible above fold</th><td>0%</td><td>100%</td></tr>
+      <tr><th scope="row">Campaign actions visible above fold</th><td>0%</td><td>100%</td></tr>
+      <tr><th scope="row">Action buttons fully visible above fold</th><td>0/15</td><td>15/15</td></tr>
+      <tr><th scope="row">Ballot status fully visible above fold</th><td>No</td><td>Yes</td></tr>
+    </tbody></table></section>
+<section><h3>Design C — before / after</h3><figure class="pair"><div class="imgs"><a href="before-C-active-1280x720.png"><img loading="lazy" src="before-C-active-1280x720.png" alt="Before refinement, design C at 1280 by 720"></a><a href="after-C-active-1280x720.png"><img loading="lazy" src="after-C-active-1280x720.png" alt="After refinement, design C at 1280 by 720"></a></div><figcaption>Design C · 1280×720 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-C-active-1440x900.png"><img loading="lazy" src="before-C-active-1440x900.png" alt="Before refinement, design C at 1440 by 900"></a><a href="after-C-active-1440x900.png"><img loading="lazy" src="after-C-active-1440x900.png" alt="After refinement, design C at 1440 by 900"></a></div><figcaption>Design C · 1440×900 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-C-active-1920x1080.png"><img loading="lazy" src="before-C-active-1920x1080.png" alt="Before refinement, design C at 1920 by 1080"></a><a href="after-C-active-1920x1080.png"><img loading="lazy" src="after-C-active-1920x1080.png" alt="After refinement, design C at 1920 by 1080"></a></div><figcaption>Design C · 1920×1080 · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-C-active-2560x1600.png"><img loading="lazy" src="before-C-active-2560x1600.png" alt="Before refinement, design C at 2560 by 1600"></a><a href="after-C-active-2560x1600.png"><img loading="lazy" src="after-C-active-2560x1600.png" alt="After refinement, design C at 2560 by 1600"></a></div><figcaption>Design C · 2560×1600 · before (left) / after (right)</figcaption></figure><h4>Measured at 1440×900</h4><table><caption>Design C refined metrics</caption><thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
+      <tr><th scope="row">Header height</th><td>183.1 px</td><td>103.9 px</td></tr>
+      <tr><th scope="row">View h1 size</th><td>32 px</td><td>22 px</td></tr>
+      <tr><th scope="row">Candidate name in header</th><td>2</td><td>1</td></tr>
+      <tr><th scope="row">Header portraits</th><td>0</td><td>0</td></tr>
+      <tr><th scope="row">Repetitive KPI / register / action cards</th><td>0</td><td>0</td></tr>
+      <tr><th scope="row">Elections view DOM nodes</th><td>576</td><td>419</td></tr>
+      <tr><th scope="row">Formatted view HTML</th><td>95075 chars</td><td>18441 chars</td></tr>
+      <tr><th scope="row">Polling visible above fold</th><td>53%</td><td>100%</td></tr>
+      <tr><th scope="row">Opponents visible above fold</th><td>0%</td><td>100%</td></tr>
+      <tr><th scope="row">Campaign actions visible above fold</th><td>0%</td><td>100%</td></tr>
+      <tr><th scope="row">Action buttons fully visible above fold</th><td>0/15</td><td>15/15</td></tr>
+      <tr><th scope="row">Ballot status fully visible above fold</th><td>Yes</td><td>Yes</td></tr>
+    </tbody></table></section>
+</section>
+<section><h2>Supporting states</h2>
+<h3>Open candidacy — 1440×900</h3>
+<figure class="pair"><div class="imgs"><a href="before-A-open-1440x900.png"><img loading="lazy" src="before-A-open-1440x900.png" alt="Before refinement, design A open candidacy state at 1440 by 900"></a><a href="after-A-open-1440x900.png"><img loading="lazy" src="after-A-open-1440x900.png" alt="After refinement, design A open candidacy state at 1440 by 900"></a></div><figcaption>Design A · open candidacy · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-B-open-1440x900.png"><img loading="lazy" src="before-B-open-1440x900.png" alt="Before refinement, design B open candidacy state at 1440 by 900"></a><a href="after-B-open-1440x900.png"><img loading="lazy" src="after-B-open-1440x900.png" alt="After refinement, design B open candidacy state at 1440 by 900"></a></div><figcaption>Design B · open candidacy · before (left) / after (right)</figcaption></figure>
+<figure class="pair"><div class="imgs"><a href="before-C-open-1440x900.png"><img loading="lazy" src="before-C-open-1440x900.png" alt="Before refinement, design C open candidacy state at 1440 by 900"></a><a href="after-C-open-1440x900.png"><img loading="lazy" src="after-C-open-1440x900.png" alt="After refinement, design C open candidacy state at 1440 by 900"></a></div><figcaption>Design C · open candidacy · before (left) / after (right)</figcaption></figure>
+<h3>Declaration confirmation — after</h3>
+<figure><a href="after-A-confirm-1440x900.png"><img loading="lazy" src="after-A-confirm-1440x900.png" alt="After refinement, design A declaration confirmation at 1440 by 900"></a><figcaption>Design A · real declaration confirmation dialog</figcaption></figure>
+<figure><a href="after-B-confirm-1440x900.png"><img loading="lazy" src="after-B-confirm-1440x900.png" alt="After refinement, design B declaration confirmation at 1440 by 900"></a><figcaption>Design B · real declaration confirmation dialog</figcaption></figure>
+<figure><a href="after-C-confirm-1440x900.png"><img loading="lazy" src="after-C-confirm-1440x900.png" alt="After refinement, design C declaration confirmation at 1440 by 900"></a><figcaption>Design C · real declaration confirmation dialog</figcaption></figure>
+</section>
+<section><h2>Evidence files</h2>
+<p class="note"><a href="evidence.json">evidence.json</a> · <a href="campaign267-compat.json">#267 compatibility</a> · <a href="../../../docs/research/graphics-elections-refine-1215.md">lane report</a> · <a href="../../../docs/dev-toolkit/elections-refine-1215.patch">transferable patch</a></p>
+<p class="note">Review note: A stays the compact campaign dashboard, B the dimmed editorial ballot, C the dense operations console. The owner chooses; this branch only refines them.</p>
+</section>
+</main></body></html>

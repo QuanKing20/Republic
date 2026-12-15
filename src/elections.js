@@ -1,13 +1,13 @@
 "use strict";
-// GRAPHICS RECOVERY 01 — Elections reconstruction (isolated review candidates A/B/C).
+// GRAPHICS RECOVERY 01/05 — Elections reconstruction and refinement (isolated review candidates A/B/C).
 // Three presentations of the real Elections screen. Every number comes from the live game state, and every
 // control calls the shipped handler (fund, adBuy, fieldBuy, appear, outreach, prepDebate, askEnd, hqHire,
 // balDrive, cdAsk, cdFile, cdOpen, openPro...). No campaign rules, save shape or artwork file are changed.
 // Baseline (ST.el === 0) keeps the existing renderer; only its mismatched campaign-hq banner art is removed.
 const EL_META = {
-  A: { name: "A · Political management", tag: "No decorative art. A typographic masthead, a at-a-glance register and a calm two-column campaign desk." },
-  B: { name: "B · Editorial dossier", tag: "Restrained editorial sheets and brass rules, in the approved L materials: walnut board, serif headings and parchment where a document belongs." },
-  C: { name: "C · Campaign operations", tag: "A data-led operations room: live metrics, the environment map, deployment console, staff and coalition ledgers." }
+  A: { name: "A · Political management", tag: "No decorative art. A compact race desk with a calm two-column workspace." },
+  B: { name: "B · Editorial dossier", tag: "Restrained editorial sheets and brass rules, in the approved L materials: walnut board, serif headings and dimmed parchment where a document belongs." },
+  C: { name: "C · Campaign operations", tag: "A data-led operations room: live metrics, polling and opponents side by side, deployment console, staff and coalition ledgers." }
 };
 function elVariant() {
   if (typeof window !== "undefined" && window.__EL_FORCE_VARIANT__) {
@@ -31,6 +31,7 @@ function elMoney(k) { return typeof hqMoney === "function" ? hqMoney(k) : "$" + 
 function elOfficeName(k) { try { return officeFor(k).t; } catch (e) { return k === "seat" ? "State legislative seat" : (typeof KN !== "undefined" && KN[k]) || k; } }
 function elLive(C) { return !!(C && !C.dead && typeof inRace === "function" && inRace(C)); }
 function elOver(C) { return !!(C && !C.dead && typeof inRace === "function" && !inRace(C)); }
+function elPartyName() { const p = G.me.p; return p === "D" ? "Democrat" : p === "R" ? "Republican" : p === "I" ? "Independent" : "Citizen"; }
 function electionsBannerH() {
   const me = G.me;
   return `<header class="scene elections-masthead" data-k="elections"><div class="cap"><div class="el-mast-portrait">${portrait(me, 104, "priority")}</div><div class="scene-heading"><small>Elections · ${NEXTY()} cycle</small><h2>${esc(me.nm)} · ${esc(OFF())}</h2><p>Candidacy, campaign, polling and the count for ${esc(sn(G.home))}.</p></div><div class="hero-folio"><small>Election cycle</small><strong>${NEXTY()}</strong><span>${filingOpen() ? "Filing open" : "Filing closed"}</span></div></div></header>`;
@@ -122,7 +123,7 @@ function elFilingH(v, nx) {
       return `<section class="el-panel el-filing el-ballot-card" data-filing="over"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Ballot status</span><h2>Not on the November ballot</h2></div><span class="el-chip el-muted">Closed</span></header><p class="el-lede"><b>You lost the ${PN(me.p)} primary for ${esc(elOfficeName(k))}.</b>${nom ? ` ${esc(nom.nm)} is the ${PN(me.p)} nominee.` : ""} You are not on the ballot, so the campaign tools are closed.</p><p class="el-note">${G.off >= 0 ? `You keep your ${esc(OFFN())} seat.` : "You hold no office."} Your record and relationships carry into the next campaign.${nxo ? ` This office is next on the ballot in ${nxo}.` : ""}</p><div class="el-act-row"><button type="button" class="s" onclick="cdOpen()">Explore another office</button></div></section>`;
     }
     const bal = (() => { const r = balRoute(k); return r && r.route === "fee" && r.fee ? `Filing fee paid: ${elMoney(r.fee)}` : r && r.route === "petition" ? "Qualified by petition" : "Filing complete"; })();
-    return `<section id="filing" class="el-panel el-filing el-ballot-card" data-filing="filed"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Ballot status</span><h2>On the ballot</h2></div><span class="el-chip el-ok">Filed</span></header><p class="el-lede"><b>${esc(OFC[k].t)}</b> · ${esc(elDay(C.yr))}. You filed for the ${C.yr} election. ${C.dead ? "The race is over; your record and relationships carry forward." : "Filing is behind you; the campaign below decides the result."}</p><div class="el-facts el-facts-3"><div class="el-fact"><span>Office</span><b>${esc(elOfficeName(k))}</b></div><div class="el-fact"><span>Election</span><b>${esc(elDay(C.yr))}</b></div><div class="el-fact"><span>Qualification</span><b>${esc(bal)}</b></div></div><div class="el-act-row"><button type="button" class="s" onclick="cdOpen()">Exploring another office</button>${C && !C.dead ? `<button type="button" class="s" onclick="cdAsk('none')">Withdraw from the race</button>` : ""}</div>${C && !C.dead ? `<p class="el-note">Setting aside your filed campaign for the ${esc(kn(k))} ends this race; petition signatures and any filing fee are not returned.</p>` : ""}${elSitOutConfirm(v)}</section>`;
+    return `<section id="filing" class="el-panel el-filing el-ballot-card" data-filing="filed"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Ballot status</span><h2>On the ballot</h2></div><span class="el-chip el-ok">Filed</span></header><p class="el-ballot-line"><b>${esc(elOfficeName(k))}</b> · ${esc(elDay(C.yr))} · ${esc(bal)}</p>${C.dead ? `<p class="el-note">The race is over; your record and relationships carry forward.</p>` : ""}<div class="el-act-row"><button type="button" class="s" onclick="cdOpen()">Exploring another office</button>${C && !C.dead ? `<button type="button" class="s" onclick="cdAsk('none')">Withdraw from the race</button>` : ""}</div>${C && !C.dead ? `<p class="el-note el-ballot-note">Setting aside your filed campaign for the ${esc(kn(k))} ends this race; petition signatures and any filing fee are not returned.</p>` : ""}${elSitOutConfirm(v)}</section>`;
   }
   const sel = CD.sel && OFC[CD.sel] ? CD.sel : G.run && G.run !== "none" && OFC[G.run] ? G.run : "seat";
   const pet = typeof grPetitionH === "function" ? grPetitionH() : "";
@@ -131,16 +132,15 @@ function elFilingH(v, nx) {
 // ---------------------------------------------------------------------------------------------------- shared campaign modules
 function elHeadA(C, poll) {
   const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C);
-  const title = live ? `${me.nm} for ${elOfficeName(C.k)}` : `${nx} Elections`;
-  return `<header class="el-head el-head-a"><div class="el-head-id"><div class="el-head-portrait">${portrait(me, 86, "priority")}</div><div><div class="el-overline">Elections · ${nx} cycle · ${esc(sn(G.home))}</div><h1>${esc(title)}</h1><p class="el-sub">${esc(me.nm)} · ${esc(OFF())} · ${esc(dt())}</p></div></div><div class="el-head-side"><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span><span class="el-head-folio">${esc(st.detail)}</span></div></header>`;
+  return `<header class="el-head el-head-a"><div class="el-head-main"><div class="el-overline">Elections · ${nx} cycle · ${esc(sn(G.home))}</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())}</p></div><div class="el-head-side"><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span><span class="el-head-folio">${esc(st.detail)}</span></div></header>`;
 }
 function elHeadB(C, poll) {
   const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C);
-  return `<header class="el-head el-head-b"><div class="el-b-topline"><span>The ballot</span><span>${nx} cycle · ${esc(sn(G.home))}</span></div><div class="el-b-titlerow"><div><div class="el-overline">Elections</div><h1>${live ? `${esc(me.nm)} for ${esc(elOfficeName(C.k))}` : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${esc(OFF())} · ${esc(sn(G.home))} · ${esc(dt())}</p></div><div class="el-b-seal">${portrait(me, 92, "priority")}</div></div><div class="el-b-folio"><div><span>Election cycle</span><b>${nx}</b></div><div><span>Status</span><b>${esc(st.label)}</b></div><div><span>Filing</span><b>${filingOpen() ? "Open" : "Closed"}</b></div><div><span>Schedule</span><b>${G.cap} of ${slotMax()} slots</b></div></div></header>`;
+  return `<header class="el-head el-head-b"><div class="el-b-titleblock"><div class="el-overline">The ballot · Elections</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())} · ${esc(sn(G.home))}</p></div><div class="el-b-folio"><div><span>Cycle</span><b>${nx}</b></div><div><span>Status</span><b>${esc(st.label)}</b></div><div><span>Filing</span><b>${filingOpen() ? "Open" : "Closed"}</b></div><div><span>Schedule</span><b>${G.cap} of ${slotMax()} slots</b></div></div></header>`;
 }
 function elHeadC(C, poll) {
   const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C), payroll = live ? hqPayroll(C) : 0;
-  return `<header class="el-head el-head-c"><div class="el-c-headline"><div><div class="el-overline">Campaign operations · ${nx} cycle</div><h1>${live ? `${esc(me.nm)} · ${esc(elOfficeName(C.k))}` : `${nx} election control`}</h1><p class="el-sub">${esc(me.nm)} · ${esc(OFF())} · ${esc(sn(G.home))} · ${esc(dt())}</p></div><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span></div><dl class="el-c-metrics"><div><dt>Cycle</dt><dd>${nx}</dd></div><div><dt>Filing</dt><dd>${filingOpen() ? "Open" : "Closed"}</dd></div><div><dt>Schedule</dt><dd>${G.cap}/${slotMax()}</dd></div><div><dt>Campaign funds</dt><dd>${elMoney(G.cash)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live ? elMoney(payroll) : "—"}</dd></div><div><dt>Polling</dt><dd>${poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : "—"}</dd></div></dl></header>`;
+  return `<header class="el-head el-head-c"><div class="el-c-headline"><div><div class="el-overline">Campaign operations · ${nx} cycle · ${esc(sn(G.home))}</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())}</p></div><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span></div><dl class="el-c-metrics"><div><dt>Cycle</dt><dd>${nx}</dd></div><div><dt>Filing</dt><dd>${filingOpen() ? "Open" : "Closed"}</dd></div><div><dt>Schedule</dt><dd>${G.cap}/${slotMax()}</dd></div><div><dt>Campaign funds</dt><dd>${elMoney(G.cash)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live ? elMoney(payroll) : "—"}</dd></div><div><dt>Polling</dt><dd>${poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : "—"}</dd></div></dl></header>`;
 }
 function elNavH(v, live) {
   const links = [];
@@ -164,12 +164,12 @@ function elPollH(v, C) {
   else { big = f1(d.sh) + "%"; unit = ""; label = C.ind ? "Three-way decided-voter model estimate" : pr ? "If you win the nomination: polling against the likely opponent" : "Polling estimate"; sub = C.ind ? "Three-way model · not a published poll" : `±${f1(d.moe)} points · two-party vote`; meter = cl(d.sh, 0, 100); }
   const win = C.k === "pres" ? d.gp.ev >= 270 : C.ind ? d.sh >= 100 * Math.max(...Object.entries(d.p.V).filter(([k]) => k !== (pe ? "I" : me.p)).map(([, x]) => x)) : d.sh >= 50;
   let extra = "";
-  if (!C.ind && d.hist.length > 1) extra += lineChart([{ n: "Polling", c: "#e1c17f", d: d.hist }], { min: 30, max: 70, h: 118, labels: d.hist.map(x => qlab(x[0])), title: "Polling trend" });
+  if (!C.ind && d.hist.filter(x => Number.isFinite(x[1])).length > 1) { const chartH = lineChart([{ n: "Polling", c: "#e1c17f", d: d.hist }], { min: 30, max: 70, h: 118, labels: d.hist.map(x => qlab(x[0])), title: "Polling trend" }); if (chartH && !/class="(onept|m viz-empty)"/.test(chartH)) extra += chartH; }
   if (C.prim && C.prim[me.p]) extra += `<div class="el-primary-result"><h3 class="el-subhead">${PN(me.p)} primary result</h3>${C.prim[me.p].rounds.map(r => `<div class="el-result-row"><small>${esc(r.n)}</small><span>${r.res.map(x => `${esc((who(x.id) || { nm: "?" }).nm)} ${f1(x.sh)}%`).join(" · ")}${r.drop ? ` <small>(${esc((who(r.drop[0]) || { nm: "" }).nm)} withdraws)</small>` : ""}</span></div>`).join("")}</div>`;
   if (C.k === "pres" && d.gp) extra += `<div class="el-battlegrounds"><h3 class="el-subhead">Battleground states</h3>${d.gp.close.map(x => `<div class="el-bg-row"><span><b>${esc(sn(x[0]))}</b> <small>${f1(C.ind ? x[1] : me.p === "D" ? x[1] : 100 - x[1])}% · ${G.S[x[0]] ? ev(G.S[x[0]]) : 3} EV</small></span><span class="el-bg-act"><button type="button" class="s" onclick="adBuy('rec',1,'${x[0]}')">Ads $${adAmt(C, 1, x[0])}k</button> <button type="button" class="s" onclick="adBuy('att',0,'${x[0]}')">Attack $${adAmt(C, 0, x[0])}k</button></span></div>`).join("")}</div>`;
   const whyo = C.ind ? ` See Poll Watch for all candidates and undecided voters. ${esc(why((C.k === "pres" ? shareOf(C, { st: G.home, dl: G.S[G.home].lean, poll: 1 }) : d.p).P, me.p === "D" ? 1 : -1))}` : "";
   const note = C.ind ? "" : (mv ? `Since last quarter: ${mv}.` : "Little has moved since last quarter.");
-  return `<section id="polling" class="el-panel el-poll ${elVClass(v)}" aria-labelledby="el-poll-title">${elPanelOpen(v, "el-poll", C.k === "pres" ? "National race" : "Polling", C.k === "pres" ? "National race" : "The polling picture", `<span class="el-live-dot ${win ? "is-up" : "is-down"}">${win ? "Ahead" : "Behind"}</span>`)}<div class="el-poll-top"><div><span class="el-kicker">${esc(label)}</span><div class="el-poll-figure"><b>${esc(big)}</b>${unit ? `<span>${esc(unit)}</span>` : ""}</div><small>${esc(sub)}</small></div><div class="el-poll-meter" role="img" aria-label="${esc(label)}: ${esc(big)}"><span style="width:${meter.toFixed(1)}%"></span><i style="left:50%"></i></div></div><p class="el-note">${note}${mv ? "" : ""}${whyo}</p><p class="el-note"><small>Polls carry a margin of error and cannot see everything: turnout and late deciders only show on election night.</small></p>${extra}</section>`;
+  return `<section id="polling" class="el-panel el-poll ${elVClass(v)}" aria-labelledby="el-poll-title">${elPanelOpen(v, "el-poll", "The numbers", C.k === "pres" ? "National race" : "Polling", `<span class="el-live-dot ${win ? "is-up" : "is-down"}">${win ? "Ahead" : "Behind"}</span>`)}<div class="el-poll-top"><div><span class="el-kicker">${esc(label)}</span><div class="el-poll-figure"><b>${esc(big)}</b>${unit ? `<span>${esc(unit)}</span>` : ""}</div><small>${esc(sub)}</small></div><div class="el-poll-meter" role="img" aria-label="${esc(label)}: ${esc(big)}"><span style="width:${meter.toFixed(1)}%"></span><i style="left:50%"></i></div></div><p class="el-note el-poll-note">${note}${whyo ? " " + whyo : ""} Polls carry a margin of error and cannot see turnout or late deciders.</p>${extra}</section>`;
 }
 function elOppData(C, c, pst, pr) {
   const s = cs(C, c), w = weak(C, c), known = C.rev > 0 || (typeof HQ === "function" && HQ().pol) || c.P, st = strengths(C, c);
@@ -183,36 +183,43 @@ function elOpponentsH(v, C) {
   const title = pr && !pe ? "Your rivals for the nomination" : "Your opponents";
   const body = riv.length ? riv.map(c => {
     const d = elOppData(C, c, pst, pr);
-    return `<button type="button" class="el-opp ${v === "B" ? "el-opp-row" : v === "C" ? "el-opp-matrix" : "el-opp-card"}" onclick="openPro(${c.id})"><span class="el-opp-face">${portrait(c, v === "B" ? 62 : 56)}</span><span class="el-opp-main"><span class="el-opp-name">${pb2(c.p)} ${esc(c.nm)}${C.seat === c ? ` <small>incumbent</small>` : ""}</span><small>${esc([c.job, c.st && c.st !== G.home ? c.st : "", (c.hi || 0) >= 2 ? "statewide figure" : (c.yrs || 0) > 0 ? `${c.yrs} year${c.yrs === 1 ? "" : "s"} in office` : "political newcomer"].filter(Boolean).join(" · "))}</small><small>${esc(d.style)}${d.st.length ? ` · strengths: ${esc(d.st.join(", "))}` : ""}</small><small>${d.known ? (d.w[1] ? `Weak point: ${esc(d.w[1])}` : "No obvious weakness.") : "Weak point: unknown (hold town halls or hire a pollster)."}${d.standing ? ` · ${esc(d.standing)}` : ""}</small></span>${d.standing ? `<span class="el-opp-standing"><b>${esc(d.standing)}</b><small>primary</small></span>` : ""}</button>`;
+    const weakTxt = d.known ? (d.w[1] ? `Weak point: ${esc(d.w[1])}` : "No obvious weakness.") : "Weak point unknown — hold town halls or hire a pollster.";
+    return `<button type="button" class="el-opp ${v === "B" ? "el-opp-row" : v === "C" ? "el-opp-matrix" : "el-opp-card"}" onclick="openPro(${c.id})"><span class="el-opp-face">${portrait(c, v === "B" ? 48 : 46)}</span><span class="el-opp-main"><span class="el-opp-name">${pb2(c.p)} ${esc(c.nm)}${C.seat === c ? ` <small>incumbent</small>` : ""}</span><small>${esc([c.job, c.st && c.st !== G.home ? c.st : "", (c.hi || 0) >= 2 ? "statewide figure" : (c.yrs || 0) > 0 ? `${c.yrs} year${c.yrs === 1 ? "" : "s"} in office` : "political newcomer"].filter(Boolean).join(" · "))}</small><small>${esc(d.style)}${d.st.length ? ` · strengths: ${esc(d.st.join(", "))}` : ""} · ${weakTxt}</small></span>${d.standing ? `<span class="el-opp-standing"><b>${esc(d.standing)}</b><small>primary</small></span>` : ""}</button>`;
   }).join("") : `<p class="el-empty">No named opponent yet; the field settles after the primary.</p>`;
-  return `<section id="opponents" class="el-panel el-opponents ${elVClass(v)}" aria-labelledby="el-opp-title">${elPanelOpen(v, "el-opp", "The field", title, riv.length ? `${riv.length} named` : "No rivals named", "ok")}<div class="el-opp-list">${body}</div></section>`;
+  return `<section id="opponents" class="el-panel el-opponents ${elVClass(v)}" aria-labelledby="el-opp-title">${elPanelOpen(v, "el-opp", "The field", title, riv.length ? `${riv.length} named` : "No rivals named")}<div class="el-opp-list">${body}</div></section>`;
 }
 function elActionBlocks(C) {
   const me = G.me, s = cs(C, me), opp = mainOpp(C), A = t => `$${adAmt(C, t, "nat")}k`;
-  const oppName = opp ? esc(opp.nm.split(" ")[1] || opp.nm) : "your opponent";
+  const oppName = opp ? (opp.nm.split(" ")[1] || opp.nm) : "your opponent";
   return [
-    { id: "fund", group: "Money", title: "Fundraise", copy: "A slot of calls and dinners.", buttons: `<button type="button" onclick="fund()">Raise money</button>`, meta: `1 slot` },
-    { id: "rec", group: "Persuasion", title: "Record ads", copy: "Build favorability on your record.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('rec',${t})">${A(t)}</button>`).join(""), meta: "Exposure fades each quarter" },
-    { id: "att", group: "Persuasion", title: "Contrast ads", copy: `Hit ${oppName}’s weak point; backfires if there is none.`, buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('att',${t})">${A(t)}</button>`).join(""), meta: "Target the opponent" },
-    { id: "field", group: "Field", title: "Field organization", copy: "Canvassers and phone banks; turnout.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="fieldBuy(${t})">${A(t)}</button>`).join(""), meta: "Ground game fades unless kept up" },
-    { id: "appear", group: "Schedule", title: "Appearances", copy: "A day on the trail (1 slot).", buttons: ["u", "s", "r"].map(b => `<button type="button" class="s" onclick="appear('${b}')">${b === "u" ? "City" : b === "s" ? "Suburbs" : "Rural"} <span class="el-cov">${Math.round(s.pr[b] * 100)}%</span></button>`).join(""), meta: "Current coverage" },
-    { id: "halls", group: "Schedule", title: "Town halls", copy: "Listen to voters (1 slot): standing, and what they care about.", buttons: `<button type="button" class="s" onclick="outreach()">Hold town halls</button>`, meta: "Direct voter contact" },
-    { id: "debate", group: "Schedule", title: "Debate preparation", copy: `${s.prep}/2 sessions done (1 slot each).`, buttons: `<button type="button" class="s" onclick="prepDebate()">Prepare</button>`, meta: "Debates: Q3" }
+    { id: "fund", group: "Money", title: "Fundraise", copy: "Calls and dinners · 1 slot.", buttons: `<button type="button" onclick="fund()">Raise money</button>`, meta: "1 slot" },
+    { id: "rec", group: "Persuasion", title: "Record ads", copy: "Builds favorability; fades each quarter.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('rec',${t})">${A(t)}</button>`).join(""), meta: "Fades each quarter" },
+    { id: "att", group: "Persuasion", title: "Contrast ads", copy: `Hits ${oppName}’s weak point; backfires if none.`, buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('att',${t})">${A(t)}</button>`).join(""), meta: "Target the opponent" },
+    { id: "field", group: "Field", title: "Field organization", copy: "Canvassers and phone banks; fades.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="fieldBuy(${t})">${A(t)}</button>`).join(""), meta: "Fades unless kept up" },
+    { id: "appear", group: "Schedule", title: "Appearances", copy: "A day on trail (1 slot); coverage shown.", buttons: ["u", "s", "r"].map(b => `<button type="button" class="s" onclick="appear('${b}')">${b === "u" ? "City" : b === "s" ? "Suburbs" : "Rural"} <span class="el-cov">${Math.round(s.pr[b] * 100)}%</span></button>`).join(""), meta: "Current coverage" },
+    { id: "halls", group: "Schedule", title: "Town halls", copy: "1 slot: standing and concerns.", buttons: `<button type="button" class="s" onclick="outreach()">Hold town halls</button>`, meta: "Direct voter contact" },
+    { id: "debate", group: "Schedule", title: "Debate preparation", copy: `${s.prep}/2 done; 1 slot each. Q3 debate.`, buttons: `<button type="button" class="s" onclick="prepDebate()">Prepare</button>`, meta: "Debates: Q3" }
   ];
 }
 function elActionsH(v, C) {
-  const s = cs(C, G.me), tr = theme(), blocks = elActionBlocks(C);
+  const tr = theme(), blocks = elActionBlocks(C);
   const trKind = tr.kind === "delivered" ? "you delivered it" : tr.kind === "tried" ? "you only tried" : "nothing behind it";
-  const intro = `<p class="el-lede">Money buys exposure that fades each quarter; time in the field builds lasting standing but takes you away from your office${C.abs ? ` (${C.abs} campaign day${C.abs > 1 ? "s" : ""} so far)` : ""}. Your message: <b>${esc(tr.t)}</b> <small>(${trKind})</small>.</p>`;
+  const intro = `<p class="el-note el-action-note">Money fades; field builds standing; trail days take you from your office${C.abs ? ` (${C.abs} day${C.abs > 1 ? "s" : ""} so far)` : ""}. Message: <b>${esc(tr.t)}</b> <small>(${trKind})</small>.</p>`;
   const meta = `$${Math.round(G.cash)}k in hand · ${G.cap} slot${G.cap == 1 ? "" : "s"} left`;
   if (v === "C") {
     const groups = ["Money", "Persuasion", "Field", "Schedule"];
     return `<section id="campaign" class="el-panel el-c-ops el-actions el-v-c" aria-labelledby="campaign-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Deployment console</span><h2 id="campaign-title">Campaign operations</h2></div><span class="el-ph-meta">${esc(meta)}</span></header>${intro}<div class="el-ops-groups">${groups.map(g => `<div class="el-ops-group"><h3 class="el-subhead">${g}</h3><div class="el-ops-rows">${blocks.filter(b => b.group === g).map(b => `<div class="el-op-row"><div class="el-op-copy"><b>${esc(b.title)}</b><small>${esc(b.copy)}</small></div><div class="el-op-ctl">${b.buttons}</div><small class="el-op-meta">${esc(b.meta)}</small></div>`).join("")}</div></div>`).join("")}</div></section>`;
   }
   if (v === "B") {
-    return `<section id="campaign" class="el-panel el-actions el-v-b" aria-labelledby="campaign-title">${elPanelOpen(v, "campaign", "Campaign desk", "Order of business", esc(meta), "ok")}${intro}<div class="el-ledger">${blocks.map(b => `<div class="el-ledger-row"><div class="el-ledger-copy"><b>${esc(b.title)}</b><small>${esc(b.copy)}</small></div><div class="el-ledger-ctl">${b.buttons}</div><small class="el-ledger-meta">${esc(b.meta)}</small></div>`).join("")}</div></section>`;
+    return `<section id="campaign" class="el-panel el-actions el-v-b" aria-labelledby="campaign-title">${elPanelOpen(v, "campaign", "Campaign desk", "Order of business", esc(meta))}${intro}<div class="el-ledger">${blocks.map(b => `<div class="el-ledger-row"><div class="el-ledger-copy"><b>${esc(b.title)}</b><small>${esc(b.copy)}</small></div><div class="el-ledger-ctl">${b.buttons}</div><small class="el-ledger-meta">${esc(b.meta)}</small></div>`).join("")}</div></section>`;
   }
-  return `<section id="campaign" class="el-panel el-actions el-v-a" aria-labelledby="campaign-title">${elPanelOpen(v, "campaign", "Campaign desk", "Campaign activities", esc(meta), "ok")}${intro}<div class="el-act-grid">${blocks.map(b => `<article class="el-act-card"><div class="el-act-head"><h3>${esc(b.title)}</h3><small>${esc(b.meta)}</small></div><p>${esc(b.copy)}</p><div class="el-act-row">${b.buttons}</div></article>`).join("")}</div></section>`;
+  return `<section id="campaign" class="el-panel el-actions el-v-a" aria-labelledby="campaign-title">${elPanelOpen(v, "campaign", "Campaign desk", "Campaign actions", esc(meta))}${intro}<div class="el-act-grid">${blocks.map(b => `<div class="el-act-item"><div class="el-act-line"><b>${esc(b.title)}</b><span class="el-act-row">${b.buttons}</span></div><small>${esc(b.copy)}</small></div>`).join("")}</div></section>`;
+}
+function elBriefFoldH(v, C, pwhy) {
+  const brief = typeof campaignBriefH === "function" ? campaignBriefH(C, pwhy) : "";
+  if (!brief) return "";
+  const q = G.n.q, primary = C.ph === "prim" && C.ind !== G.me, limit = primary ? (C.yr - 2027) * 4 + 1 : (C.yr - 2027) * 4 + 3, left = Math.max(0, limit - q);
+  return `<details class="el-fold el-brief-fold"><summary><span class="el-fold-title">Suggested priorities</span><small>Campaign strategy · ${left} quarter${left === 1 ? "" : "s"} to the ${primary ? "primary" : "general election"} · suggestions, not guarantees</small></summary><div class="el-fold-body el-brief">${brief}</div></details>`;
 }
 function elStaffH(v, C) {
   const payroll = hqPayroll(C), funds = G.cash;
@@ -248,37 +255,30 @@ function elMapH(v, C) {
   }
   return `<section class="el-map-panel ${elVClass(v)}" aria-labelledby="el-map-title"><h3 class="el-subhead" id="el-map-title">${esc(title)}</h3>${map}<p class="el-note">${esc(caption)}</p></section>`;
 }
+// The map sits far down the page. Render its SVG only when the reader opens it, so every ordinary re-render
+// skips ~180 nodes and the full state-path markup while keeping the same map one click away.
+function elMapFoldH(v) {
+  const title = G.P ? `${G.P.yr} Electoral College` : "Where the votes are";
+  return `<details class="el-fold el-map-fold" ontoggle="elMapFoldOpen(this,'${v}')"><summary><span class="el-fold-title">Map</span><small>${esc(title)} · load on demand</small></summary><div class="el-fold-body" data-el-map="${v}"></div></details>`;
+}
+function elMapFoldOpen(el, v) {
+  if (!el || !el.open) return;
+  const body = el.querySelector(".el-fold-body");
+  if (body && !body.getAttribute("data-loaded")) { body.innerHTML = elMapH(v, G.camp); body.setAttribute("data-loaded", "1"); }
+}
 function elContextH(v, C) {
   const ap = (G.apH || []).slice(-24), ladder = typeof chamberLadder === "function" ? chamberLadder() : "";
   const log = C && C.log && C.log.length ? `<div class="el-log"><h3 class="el-subhead">Campaign log</h3>${C.log.slice(0, 8).map(l => `<div class="el-log-row"><small>${esc(qlab(l.q))}</small><span>${esc(l.t)}</span></div>`).join("")}</div>` : "";
   const events = (G.E || []).map(e => `<div class="el-event"><h3 class="el-subhead">${esc(e[0])}</h3><p class="el-note">${esc(e[1])}</p></div>`).join("");
   const appr = ap.length > 1 ? `<div class="el-approval"><h3 class="el-subhead">${ic("chart", 14)} Your approval <small>${typeof hp === "function" ? hp("appr") : ""}</small></h3>${lineChart([{ n: "Approval", c: "#d9bb81", d: ap }], { min: 0, max: 100, area: 1, labels: ap.map((_, i) => qlab(G.n.q - ap.length + 1 + i)), title: "Approval over time" })}</div>` : "";
-  return `<section id="context" class="el-panel el-context ${elVClass(v)}" aria-labelledby="el-context-title">${elPanelOpen(v, "el-context", "Standing context", "The wider race", "", "")}${ladder ? `<div class="el-ladder">${ladder}</div>` : ""}${elMapH(v, C)}${appr}${events}${log}</section>`;
+  return `<section id="context" class="el-panel el-context ${elVClass(v)}" aria-labelledby="el-context-title">${elPanelOpen(v, "el-context", "Standing context", "The wider race", "", "")}${ladder ? `<div class="el-ladder">${ladder}</div>` : ""}${elMapFoldH(v)}${appr}${events}${log}</section>`;
 }
 function elContextNoCampH(v) {
   const ladder = typeof chamberLadder === "function" ? chamberLadder() : "";
   const ap = (G.apH || []).slice(-24);
-  return `<section id="context" class="el-panel el-context ${elVClass(v)}" aria-labelledby="el-context-title">${elPanelOpen(v, "el-context", "Standing context", "The wider race", "", "")}${ladder ? `<div class="el-ladder">${ladder}</div>` : ""}${elMapH(v, G.camp)}${ap.length > 1 ? `<div class="el-approval"><h3 class="el-subhead">Your approval</h3>${lineChart([{ n: "Approval", c: "#d9bb81", d: ap }], { min: 0, max: 100, area: 1, labels: ap.map((_, i) => qlab(G.n.q - ap.length + 1 + i)), title: "Approval over time" })}</div>` : ""}${(G.E || []).map(e => `<div class="el-event"><h3 class="el-subhead">${esc(e[0])}</h3><p class="el-note">${esc(e[1])}</p></div>`).join("")}</section>`;
+  return `<section id="context" class="el-panel el-context ${elVClass(v)}" aria-labelledby="el-context-title">${elPanelOpen(v, "el-context", "Standing context", "The wider race", "", "")}${ladder ? `<div class="el-ladder">${ladder}</div>` : ""}${elMapFoldH(v)}${ap.length > 1 ? `<div class="el-approval"><h3 class="el-subhead">Your approval</h3>${lineChart([{ n: "Approval", c: "#d9bb81", d: ap }], { min: 0, max: 100, area: 1, labels: ap.map((_, i) => qlab(G.n.q - ap.length + 1 + i)), title: "Approval over time" })}</div>` : ""}${(G.E || []).map(e => `<div class="el-event"><h3 class="el-subhead">${esc(e[0])}</h3><p class="el-note">${esc(e[1])}</p></div>`).join("")}</section>`;
 }
 function elOfficialTop() { const h = typeof officialH === "function" ? officialH() : ""; return h ? `<div class="el-official">${h}</div>` : ""; }
-function elKpiA(C, poll) {
-  const st = elStatus(C, NEXTY()), live = elLive(C), me = G.me, payroll = live ? hqPayroll(C) : 0;
-  const rec = live ? Math.round(cs(C, me).nid) : Math.round(pwNid());
-  const items = [
-    ["Race", st.label, live ? st.detail : (C && !C.dead && CD.open ? "Building a candidacy" : (C && !C.dead ? "Ballot status" : "Choose a path below"))],
-    ["Campaign funds", elMoney(G.cash), live ? `Payroll ${elMoney(payroll)} / quarter` : "Campaign cash on hand"],
-    [live ? (C.k === "pres" ? "Electoral estimate" : "Polling estimate") : "Recognition", live && poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : `${rec}%`, live && poll ? (C.k === "pres" ? `${poll.gp.tossups} in toss-up states` : `±${f1(poll.moe)} points · two-party vote`) : "Name recognition"],
-    ["Schedule", `${G.cap} / ${slotMax()}`, "slots available this quarter"],
-    ["Approval", `${appr()}%`, typeof pwJob === "function" && pwJob() ? "Job approval" : "Public standing"]
-  ];
-  return `<section class="el-kpis" aria-label="Elections at a glance">${items.map(x => `<div class="el-kpi"><span>${esc(x[0])}</span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div>`).join("")}</section>`;
-}
-function elSnapshotB(C, poll) {
-  const st = elStatus(C, NEXTY()), live = elLive(C), rows = [["Status", st.label], ["Cycle", String(NEXTY())], ["Schedule", `${G.cap} of ${slotMax()} slots`], ["Campaign funds", elMoney(G.cash)]];
-  if (live) rows.push(["Quarterly payroll", elMoney(hqPayroll(C))], ["Polling", poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : "—"], ["Name recognition", `${Math.round(cs(C, G.me).nid)}%`]);
-  rows.push(["Approval", `${appr()}%`]);
-  return `<section class="el-b-register" aria-label="Campaign register"><div class="el-b-register-head"><span class="el-kicker">At a glance</span><span>${esc(dt())}</span></div><dl>${rows.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl></section>`;
-}
 function elFinanceC(C) {
   const live = elLive(C), payroll = live ? hqPayroll(C) : 0, funds = G.cash, runway = payroll > 0 ? Math.floor(funds / payroll) : null;
   return `<section class="el-panel el-c-finance el-v-c" aria-labelledby="el-finance-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Resource picture</span><h2 id="el-finance-title">Finances</h2></div></header><dl class="el-c-fin"><div><dt>Cash on hand</dt><dd>${elMoney(funds)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live ? elMoney(payroll) : "—"}</dd></div><div><dt>Payroll runway</dt><dd>${runway == null ? "No staff cost" : runway + " quarter" + (runway === 1 ? "" : "s")}</dd></div><div><dt>Schedule slots</dt><dd>${G.cap} / ${slotMax()}</dd></div></dl><p class="el-note">${live ? "Staff and advertising draw on campaign funds. A paid ad buy costs from " + `$${adAmt(C, 0, "nat")}k.` : "Fundraising builds the campaign account before filing."}</p></section>`;
@@ -286,25 +286,24 @@ function elFinanceC(C) {
 // ---------------------------------------------------------------------------------------------------- three compositions
 function elDesignA() {
   const C = G.camp, me = G.me, nx = NEXTY(), live = elLive(C), poll = elPollData(C), openEdit = CD.open;
-  const filingInMain = !live || openEdit;
+  const filingInMain = !live || openEdit, pwhy = live && C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null;
   return `<div class="elw el-a el-v-a">
    ${elHeadA(C, poll)}
-   ${elKpiA(C, poll)}
    ${elNavH("A", live)}
    <div class="el-a-grid">
     <main class="el-a-main">
      ${elOfficialTop()}
      ${filingInMain ? elFilingH("A", nx) : ""}
-     ${live ? (() => { const pwhy = C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null; return `<div class="el-brief">${campaignBriefH(C, pwhy)}</div>`; })() : ""}
-     ${live ? elPrimaryBlock(C) : ""}
      ${live ? elPollH("A", C) : ""}
      ${live ? elActionsH("A", C) : ""}
+     ${live ? elPrimaryBlock(C) : ""}
+     ${live ? elBriefFoldH("A", C, pwhy) : ""}
      ${live ? elEndorseH("A", C) : ""}
      ${live ? elStaffH("A", C) : ""}
     </main>
     <aside class="el-a-aside" aria-label="Race brief">
-     ${live && !openEdit ? elFilingH("A", nx) : ""}
      ${live ? elOpponentsH("A", C) : ""}
+     ${live && !openEdit ? elFilingH("A", nx) : ""}
      ${elRecordH("A")}
      ${live ? elContextH("A", C) : elContextNoCampH("A")}
     </aside>
@@ -313,7 +312,7 @@ function elDesignA() {
 }
 function elDesignB() {
   const C = G.camp, me = G.me, nx = NEXTY(), live = elLive(C), poll = elPollData(C), openEdit = CD.open;
-  const filingInMain = !live || openEdit;
+  const filingInMain = !live || openEdit, pwhy = live && C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null;
   return `<div class="elw el-b el-v-b">
    <div class="el-b-board">
     ${elHeadB(C, poll)}
@@ -322,17 +321,15 @@ function elDesignB() {
      <main class="el-b-reading">
       ${elOfficialTop()}
       ${filingInMain ? elFilingH("B", nx) : ""}
-      ${live ? (() => { const pwhy = C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null; return `<div class="el-b-section el-b-brief"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Campaign desk</span><h2>Strategy brief</h2></div></header><div class="el-brief">${campaignBriefH(C, pwhy)}</div></div>`; })() : ""}
+      ${live ? `<div class="el-b-spread">${elPollH("B", C)}${elOpponentsH("B", C)}</div>` : ""}
       ${live ? elPrimaryBlock(C) : ""}
-      ${live ? elPollH("B", C) : ""}
-      ${live ? elOpponentsH("B", C) : ""}
       ${live ? elActionsH("B", C) : ""}
+      ${live ? elBriefFoldH("B", C, pwhy) : ""}
       ${live ? elEndorseH("B", C) : ""}
       ${live ? elStaffH("B", C) : ""}
      </main>
-     <aside class="el-b-rail" aria-label="Campaign register">
+     <aside class="el-b-rail" aria-label="Ballot and record">
       ${live && !openEdit ? elFilingH("B", nx) : ""}
-      ${elSnapshotB(C, poll)}
       ${elRecordH("B")}
       ${live ? elContextH("B", C) : elContextNoCampH("B")}
      </aside>
@@ -342,7 +339,7 @@ function elDesignB() {
 }
 function elDesignC() {
   const C = G.camp, me = G.me, nx = NEXTY(), live = elLive(C), poll = elPollData(C), openEdit = CD.open;
-  const filingInMain = !live || openEdit;
+  const filingInMain = !live || openEdit, pwhy = live && C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null;
   return `<div class="elw el-c el-v-c">
    ${elHeadC(C, poll)}
    ${elNavH("C", live)}
@@ -350,11 +347,10 @@ function elDesignC() {
     <main class="el-c-main">
      ${elOfficialTop()}
      ${filingInMain ? elFilingH("C", nx) : ""}
-     ${live ? (() => { const pwhy = C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null; return `<div class="el-c-brief">${campaignBriefH(C, pwhy)}</div>`; })() : ""}
-     ${live ? elPrimaryBlock(C) : ""}
-     ${live ? elPollH("C", C) : ""}
+     ${live ? `<div class="el-c-duo">${elPollH("C", C)}${elOpponentsH("C", C)}</div>` : ""}
      ${live ? elActionsH("C", C) : ""}
-     ${live ? elOpponentsH("C", C) : ""}
+     ${live ? elPrimaryBlock(C) : ""}
+     ${live ? elBriefFoldH("C", C, pwhy) : ""}
      ${live ? elContextH("C", C) : elContextNoCampH("C")}
     </main>
     <aside class="el-c-rail" aria-label="Operations rail">

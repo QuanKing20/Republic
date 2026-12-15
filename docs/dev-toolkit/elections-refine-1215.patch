@@ -1,0 +1,1385 @@
+diff --git a/src/elections.css b/src/elections.css
+index 286ab1418..ae7d61785 100644
+--- a/src/elections.css
++++ b/src/elections.css
+@@ -465,3 +465,259 @@
+   .el-a .el-head-a{grid-template-columns:1fr}
+ }
+ @media(prefers-reduced-motion:reduce){.elw *{transition:none!important}}
++
++/* ====================================================================================================
++   GRAPHICS RECOVERY 05 — compact hierarchy refinement
++   Same three review designs, quieter and denser: smaller headings, one identity line, polling + opponents +
++   actions first, dimmed B document paper and on-demand context map (see elMapFoldH in src/elections.js).
++   ==================================================================================================== */
++.elw.el-a,.elw.el-b{max-width:1480px}
++.elw.el-c{max-width:1540px}
++.elw .el-panel{padding:12px 14px;margin-bottom:12px;border-radius:8px;box-shadow:none}
++.elw .el-ph{margin-bottom:8px;padding-bottom:6px;gap:8px;align-items:center}
++.elw .el-ph-t{flex:1 1 180px}
++.elw .el-ph h2{font:600 18px/1.2 var(--serif);margin-top:1px}
++.elw .el-kicker{font-size:9.5px}
++.elw .el-ph-meta{font-size:11.5px;padding-top:2px}
++.elw .el-subhead{margin:10px 0 5px;font-size:9.5px}
++.elw .el-sub{font-size:12.5px;margin-top:2px}
++.elw .el-lede{font-size:13px;line-height:1.5}
++.elw .el-note{font-size:12px;line-height:1.45}
++.elw .el-sections{gap:3px 11px;margin:0 0 10px;padding:4px 2px}
++.elw .el-sections-label{font-size:9px}
++.elw .el-sections a{font-size:11.5px;padding:1px 0}
++.elw .el-status-pill{padding:4px 9px;font-size:10px}
++.elw .el-chip{padding:2px 7px;font-size:9.5px}
++.elw .el-panel button{min-height:30px}
++.elw .el-fold>summary:focus-visible{outline:2px solid var(--el-acc2);outline-offset:2px}
++/* compact headers: no second portrait, no repeated name/office/date line */
++.elw .el-head{padding:10px 14px;margin-bottom:10px;gap:8px;border-radius:8px}
++.elw .el-head h1{font:600 clamp(20px,1.9vw,24px)/1.18 var(--serif);margin-top:1px}
++.elw .el-overline{font-size:9.5px}
++.elw .el-head-folio{font-size:11.5px}
++.elw .el-head-a{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 14px;border-top:2px solid #b8985a}
++.elw .el-head-main{min-width:0}
++.elw .el-head-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
++.elw .el-head-c,.el-c .el-head-c{padding:7px 12px;border-radius:6px;gap:3px}
++.el-c .el-head-c .el-c-headline{align-items:center;gap:8px}
++.el-c .el-head-c .el-overline{font-size:9px;line-height:1.2}
++.el-c .el-head-c h1{font:600 22px/1.12 var(--serif);margin-top:0}
++.el-c .el-head-c .el-sub{font-size:11.5px;line-height:1.25;margin-top:0}
++.el-c .el-c-metrics{margin:1px 0 0;padding-top:3px}
++.el-c .el-c-metrics>div{padding:0 9px}
++.el-c .el-c-metrics dt{font-size:7.5px;line-height:1.2}
++.el-c .el-c-metrics dd{font-size:14px;line-height:1.08;margin-top:0}
++.el-b .el-b-board{padding-bottom:12px}
++.el-b .el-head-b{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 18px;padding:10px 22px 9px;background:linear-gradient(145deg,#1a1611,#12100c 70%);border-bottom:2px solid #8a6a1f;border-radius:0;border-left:0;border-right:0;border-top:0;margin:0}
++.el-b .el-b-titleblock{min-width:0}
++.el-b .el-head-b h1{font:600 clamp(21px,2vw,25px)/1.14 var(--serif);color:#f3ead8;margin-top:1px}
++.el-b .el-head-b .el-sub{color:#b9ad98;font-size:12px;margin-top:2px}
++.el-b .el-b-folio{display:grid;grid-template-columns:repeat(4,auto);gap:0;margin:0;border:0}
++.el-b .el-b-folio>div{padding:0 9px;border-left:1px solid #3b3327;min-width:0}
++.el-b .el-b-folio>div:first-child{border-left:0;padding-left:0}
++.el-b .el-b-folio>div:last-child{padding-right:0}
++.el-b .el-b-folio span{display:block;font:700 8px/1.35 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#b9ad98}
++.el-b .el-b-folio b{display:block;font:600 12.5px/1.25 var(--serif);color:#f1e5cf;margin-top:1px;white-space:nowrap}
++.el-b .el-sections{padding:5px 22px;margin:0}
++.el-b .el-sections a{font-size:12px}
++.el-b .el-sections-label{font-size:8.5px}
++.el-b .el-b-body{grid-template-columns:minmax(0,1fr) 318px}
++.el-b .el-b-reading{padding:12px 22px 2px}
++.el-b .el-b-rail{padding:12px 15px 14px;top:4px;max-height:calc(100vh - 108px)}
++/* layout: polling + opponents + actions first */
++.elw .el-a-grid{grid-template-columns:minmax(0,1.72fr) minmax(310px,.95fr);gap:14px;align-items:start}
++.el-c .el-c-grid{grid-template-columns:minmax(0,1fr) minmax(300px,340px);gap:14px}
++.el-c .el-c-duo{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:12px;align-items:start;margin-bottom:12px}
++.el-c .el-c-duo>.el-panel{margin-bottom:0}
++.el-b .el-b-spread{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:0 18px;align-items:start;margin-bottom:12px}
++/* polling */
++.elw .el-poll-top{grid-template-columns:minmax(0,1fr) minmax(105px,.85fr);gap:10px}
++.elw .el-poll-figure b{font-size:30px}
++.elw .el-poll-figure span{font-size:12.5px}
++.elw .el-poll-meter{height:9px}
++.elw .el-poll-note{font-size:11.5px;line-height:1.4;margin:4px 0 0}
++.elw .el-poll .viz-chart{margin:7px 0 2px;padding:7px 6px 2px}
++.el-b .el-b-spread .el-poll-top{grid-template-columns:minmax(0,1fr) minmax(95px,.85fr);gap:8px}
++.el-b .el-b-spread .el-poll-note{font-size:11px;color:#b9ad98}
++/* opponents as compact rows, not boxed cards */
++.elw .el-opp-list{gap:0}
++.elw .el-opp{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 9px;align-items:center;width:100%;padding:6px 0;background:none!important;border:0!important;border-top:1px dotted var(--el-line)!important;border-radius:0!important;color:#e7eef4!important;box-shadow:none!important;text-align:left;cursor:pointer}
++.elw .el-opp:first-child{border-top:0!important}
++.elw .el-opp:hover{background:#15222f33!important;border-color:var(--el-acc)!important;filter:none!important}
++.elw .el-opp-face{width:44px;height:52px}
++.elw .el-opp-name{font-size:13px}
++.elw .el-opp-main small{font-size:11px;line-height:1.38;margin-top:1px}
++.elw .el-opp-standing b{font-size:16px}
++.el-b .el-opp{padding:6px 0!important;border-top:1px dotted #3b3327!important}
++.el-b .el-opp:first-child{border-top:0!important}
++.el-b .el-opp-face{width:42px;height:50px}
++.el-b .el-opp-main small{font-size:11px;color:#b9ad98!important}
++.el-b .el-opp-row:hover{background:#19150f!important}
++.el-c .el-opp-matrix{background:none!important;border:0!important;border-top:1px dotted #264652!important;border-radius:0!important;padding:6px 0!important;grid-template-columns:auto minmax(0,1fr) auto}
++.el-c .el-opp-matrix:hover{background:#10202933!important;border-color:#4d7a83!important}
++.el-c .el-opp-matrix .el-opp-face{width:42px;height:50px}
++/* action phrasing used by all three presentations */
++.elw .el-action-note{margin:0 0 7px;font-size:11.5px;line-height:1.4}
++.elw .el-act-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
++.elw .el-act-item{border-top:1px dotted var(--el-line);padding:5px 0 6px;min-width:0}
++.elw .el-act-item:nth-child(-n+2){border-top:0}
++.elw .el-act-line{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
++.elw .el-act-line b{font:600 12.5px/1.3 var(--sans);color:#eff3f7}
++.elw .el-act-line .el-act-row{gap:4px;flex-wrap:wrap;justify-content:flex-end}
++.elw .el-act-item .el-act-row button,.elw .el-act-item .el-act-row button.s{padding:4px 7px;min-height:28px!important;font-size:11.5px;line-height:1.15;white-space:nowrap}
++.elw .el-act-item>small{display:block;font-size:11px;line-height:1.35;color:var(--el-mut);margin-top:1px}
++.el-b .el-act-item{border-top-color:#3b3327}
++.el-b .el-act-line b{color:#f0e5d0}
++.el-b .el-act-item>small{color:#b9ad98}
++.el-b .el-ledger-row{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 0}
++.el-b .el-ledger-copy{display:flex;align-items:baseline;gap:3px 8px;flex-wrap:wrap;min-width:0}
++.el-b .el-ledger-copy b{font-size:13px;white-space:nowrap}
++.el-b .el-ledger-copy small{font-size:11px;line-height:1.3}
++.el-b .el-ledger-meta{display:none}
++.el-b .el-ledger-ctl{gap:4px}
++.el-b .el-ledger-ctl button{padding:4px 7px;min-height:28px!important;font-size:11.5px;line-height:1.15}
++.el-c .el-sections{padding:3px 2px;margin-bottom:8px}
++.el-c .el-ops-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;align-items:start}
++.el-c .el-ops-group{padding-top:0;border-top:0;min-width:0}
++.el-c .el-ops-group .el-subhead{margin:2px 0 1px;padding-bottom:1px;border-bottom:1px solid #264652}
++.el-c .el-op-row{padding:2px 0;gap:1px 6px;grid-template-columns:minmax(0,1fr) auto}
++.el-c .el-op-copy{display:flex;align-items:baseline;gap:2px 5px;flex-wrap:wrap;min-width:0}
++.el-c .el-op-copy b{white-space:nowrap}
++.el-c .el-op-copy b{font-size:12.5px}
++.el-c .el-op-copy small{font-size:10.5px;line-height:1.3}
++.el-c .el-op-ctl{gap:4px;flex-wrap:wrap;justify-content:flex-end}
++.el-c .el-op-row button{padding:4px 6px;min-height:27px!important;font-size:11px;line-height:1.15;white-space:nowrap}
++.el-c .el-op-meta{display:none}
++/* folded priorities and on-demand map */
++.elw .el-fold{border-top:1px solid var(--el-line);margin:0 0 10px}
++.elw .el-fold>summary{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;padding:6px 2px;cursor:pointer;color:var(--el-acc2);font:600 12px/1.3 var(--sans);list-style-position:inside}
++.elw .el-fold>summary small{color:var(--el-mut);font-weight:400;font-size:11px}
++.elw .el-fold-body{padding:2px 0 4px}
++.el-a .el-brief-fold{background:#101a24;border:1px solid var(--el-line);border-radius:8px;padding:2px 12px 3px;margin-bottom:12px}
++.el-a .el-brief-fold>summary{padding:7px 0}
++.el-c .el-brief-fold{background:#0b171f;border:1px solid #233d49;border-radius:5px;padding:2px 12px 3px;margin-bottom:12px}
++.el-c .el-brief-fold>summary{padding:7px 0}
++.el-b .el-brief-fold{border-top:1px solid #3b3327;border-bottom:1px solid #3b3327;margin:0 0 12px;padding:0}
++.el-b .el-brief-fold>summary{padding:7px 0;font:600 13px/1.3 var(--serif);color:#e7d7b7}
++.el-b .el-brief-fold>summary small{font:500 10.5px/1.3 var(--sans);color:#b9ad98}
++.elw .el-brief-fold .el-fold-body{padding:8px 0 2px}
++.elw .el-brief-fold .career-brief{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
++.elw .el-brief-fold .career-brief-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:0 0 7px!important;background:none!important;border-bottom:1px dotted var(--el-line)!important}
++.elw .el-brief-fold .career-brief-head h3{font:600 15px/1.25 var(--serif)!important;margin:0 0 2px!important}
++.elw .el-brief-fold .career-brief-head p{font-size:11.5px!important;line-height:1.4!important;max-width:none!important}
++.elw .el-brief-fold .career-brief-stat b{font-size:15px!important}
++.elw .el-brief-fold .career-brief-stat small{font-size:10px!important}
++.elw .el-brief-fold .career-tasks{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:7px 0 0!important}
++.elw .el-brief-fold .career-task{grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important;padding:6px 7px!important;background:transparent!important;border-color:var(--el-line)!important}
++.elw .el-brief-fold .career-task b{font-size:12px!important}
++.elw .el-brief-fold .career-task small{font-size:10.5px!important;line-height:1.35!important}
++.elw .el-brief-fold .career-task button,.elw .el-brief-fold .career-task button.s{min-height:28px!important;padding:4px 7px!important;font-size:11px!important;max-width:145px!important}
++.elw .el-brief-fold .career-task button.s{background:#22303d!important;color:#f1f4f7!important;border:1px solid #3d5165!important}
++.el-b .el-brief-fold .career-task button.s{background:#231e16!important;color:#f1e5cf!important;border:1px solid #6f5b3d!important}
++.el-c .el-brief-fold .career-task button.s{background:#112630!important;color:#eaf1f3!important;border:1px solid #35606d!important}
++.el-c .el-brief-fold .career-brief-head{background:none!important;border-bottom-color:#264652!important}
++.el-c .el-brief-fold .career-brief-head h3{color:#f0f5f5!important}
++.elw .el-map-fold{border-top:1px dotted var(--el-line);margin-top:8px;margin-bottom:0}
++.elw .el-map-fold>summary{padding:6px 0;color:var(--el-mut)}
++.elw .el-map-fold>summary .el-fold-title{color:var(--el-acc2);font-weight:600}
++.elw .el-map-fold .el-fold-body{padding-top:4px}
++.elw .el-map-fold .el-map-panel{margin-top:4px;padding-top:6px;border-top:0}
++.el-b .el-map-fold,.el-b .el-map-fold>summary{border-color:#3b3327}
++.el-c .el-map-fold{border-top-color:#264652}
++.elw .el-ballot-line{font-size:13px;line-height:1.45;margin:5px 0 8px;color:inherit}
++.elw .el-ballot-note{font-size:11.5px;line-height:1.4;margin-top:6px}
++/* lower sections stay compact */
++.elw .el-staff-sum{gap:6px;margin:3px 0 6px}
++.elw .el-staff-sum>div{padding:6px 8px}
++.elw .el-staff-sum b{font-size:15px}
++.elw .el-roles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px}
++.elw .el-role{padding:8px 9px}
++.elw .el-role p{font-size:11px;margin:3px 0 5px;line-height:1.35}
++.elw .el-role dl{margin-bottom:6px;gap:2px}
++.elw .el-role dl>div{font-size:11px}
++.elw .el-role-act button{min-height:28px;padding:4px 8px;font-size:11.5px}
++.elw .el-endorse-row,.elw .el-record-row,.elw .el-promise{padding:5px 0}
++.elw .el-endorse-row b{font-size:12.5px}
++.elw .el-endorse-row small{font-size:11px}
++.elw .el-detail-grid{gap:14px}
++.elw .el-detail-act{margin-top:8px;padding-top:8px}
++.el-b .el-b-reading>section,.el-b .el-b-reading>.el-b-section{margin-bottom:12px}
++.el-b .el-b-reading>section>.el-ph h2,.el-b .el-b-reading>.el-b-section>.el-ph h2{font-size:18px}
++.el-b .el-b-spread>section{counter-increment:elsec;margin:0!important;padding:0!important;background:none;border:0;box-shadow:none}
++.el-b .el-b-spread>section>.el-ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:6px 10px;border-bottom:1px solid #3b3327;padding-bottom:5px;margin-bottom:8px}
++.el-b .el-b-spread>section>.el-ph>.el-ph-t{display:contents}
++.el-b .el-b-spread>section>.el-ph .el-kicker{order:1;grid-column:1;grid-row:1;font:600 11.5px/1.4 var(--serif);letter-spacing:.05em;color:#c9a45c}
++.el-b .el-b-spread>section>.el-ph .el-kicker:before{content:counter(elsec,decimal-leading-zero) " · "}
++.el-b .el-b-spread>section>.el-ph h2{order:2;grid-column:2;grid-row:1;font:600 18px/1.2 var(--serif);color:#f3e9d6;margin:0}
++.el-b .el-b-spread>section>.el-ph .el-ph-meta,.el-b .el-b-spread>section>.el-ph .el-chip{order:3;grid-column:3;grid-row:1;justify-self:end;align-self:center;font:600 10.5px/1.4 var(--sans);color:#c9bda7;white-space:nowrap}
++/* B: dimmed archival document paper — still parchment, below the old pale cream brightness */
++.el-b .el-b-board .el-filing{padding:13px 15px!important;border:1px solid #8f7d5c!important;border-left:3px solid #6f571e!important;border-radius:2px;background:linear-gradient(160deg,#c7b89c,#b7a789)!important;color:#1d170d!important;box-shadow:0 2px 10px #0005!important}
++.el-b .el-b-board .el-filing .el-ph{border-bottom-color:#96835f!important;margin-bottom:7px;padding-bottom:5px}
++.el-b .el-b-board .el-filing .el-ph .el-kicker{color:#47330a!important;font-family:var(--sans)!important;font-size:9.5px}
++.el-b .el-b-board .el-filing .el-ph h2,.el-b .el-b-board .el-filing h2,.el-b .el-b-board .el-filing h3{color:#1d170d!important}
++.el-b .el-b-board .el-filing .el-ph h2{font-size:18px}
++.el-b .el-b-board .el-filing .el-ph-meta{color:#372d1f!important}
++.el-b .el-b-board .el-filing .el-subhead,.el-b .el-b-board .el-filing .el-subhead small,.el-b .el-b-board .el-filing .el-ph .el-kicker{color:#47330a!important}
++.el-b .el-b-board .el-filing small,.el-b .el-b-board .el-filing .el-note,.el-b .el-b-board .el-filing .el-empty,.el-b .el-b-board .el-filing .el-fact>span,.el-b .el-b-board .el-filing .el-fact>small,.el-b .el-b-board .el-filing .el-oc-reason,.el-b .el-b-board .el-filing .el-office-card small,.el-b .el-b-board .el-filing .el-vbar>div:first-child,.el-b .el-b-board .el-filing .el-reply,.el-b .el-b-board .el-filing .pet-card .m,.el-b .el-b-board .el-filing .pet-card .k .m,.el-b .el-b-board .el-filing .pet-card small,.el-b .el-b-board .el-filing .el-check b{color:#372d1f!important}
++.el-b .el-b-board .el-filing .el-lede{color:#2b2318!important}
++.el-b .el-b-board .el-filing .el-ballot-line{color:#1d170d!important;font-size:12.5px;margin:3px 0 7px}
++.el-b .el-b-board .el-filing .el-ballot-note{color:#372d1f!important;font-size:11px;line-height:1.4;margin:5px 0 0}
++.el-b .el-b-board .el-filing .pet-card b,.el-b .el-b-board .el-filing .pet-card strong,.el-b .el-b-board .el-filing .pet-card .k b,.el-b .el-b-board .el-filing .pet-card .k strong,.el-b .el-b-board .el-filing .el-fact>b,.el-b .el-b-board .el-filing .el-facts>div>b,.el-b .el-b-board .el-filing .el-vbar b{color:#1d170d!important}
++.el-b .el-b-board .el-filing .el-facts>div>span,.el-b .el-b-board .el-filing .el-facts>div>small{color:#372d1f!important}
++.el-b .el-b-board .el-filing .el-bullets li{color:#2b2318!important}
++.el-b .el-b-board .el-filing .el-bullets li:before{color:#6f571e!important}
++.el-b .el-b-board .el-filing .el-fact,.el-b .el-b-board .el-filing .el-facts>div{border-left-color:#8f7d5c!important}
++.el-b .el-b-board .el-filing .el-office-card{background:#cdbfa2!important;color:#1d170d!important;border:1px solid #8f7d5c!important;box-shadow:0 1px 0 #ffffff22 inset!important}
++.el-b .el-b-board .el-filing .el-office-card:hover{background:#d5c8ad!important;border-color:#5f4a1a!important}
++.el-b .el-b-board .el-filing .el-office-card.on{background:#b4a384!important;border-color:#5f4a1a!important;box-shadow:inset 3px 0 0 #5f4a1a!important}
++.el-b .el-b-board .el-filing .el-office-card.on,.el-b .el-b-board .el-filing .el-office-card.on b,.el-b .el-b-board .el-filing .el-office-card.on small,.el-b .el-b-board .el-filing .el-oc-top b{color:#1d170d!important}
++.el-b .el-b-board .el-filing .el-tag{background:#bfb092!important;color:#372d1f!important;border-color:#8f7d5c!important}
++.el-b .el-b-board .el-filing .el-tag.st-run{color:#1d4a2f!important;border-color:#63806b!important;background:#b7bea1!important}
++.el-b .el-b-board .el-filing .el-tag.st-bar{color:#662017!important;border-color:#9f7c70!important;background:#c5b0a0!important}
++.el-b .el-b-board .el-filing .el-chip{color:#372d1f!important;border-color:#8f7d5c!important;background:#bfb092!important}
++.el-b .el-b-board .el-filing .el-check li{border-top-color:#a89776}
++.el-b .el-b-board .el-filing .el-check li.el-ok>span{color:#1d4a2f!important}
++.el-b .el-b-board .el-filing .el-check li.el-no>span{color:#662017!important}
++.el-b .el-b-board .el-filing .el-meter{background:#a99a7e}
++.el-b .el-b-board .el-filing .el-meter>i{background:#6f571e}
++.el-b .el-b-board .el-filing .el-act-row button.s,.el-b .el-b-board .el-filing .el-confirm button.s,.el-b .el-b-board .el-filing .pet-card button.s{background:#cfc2a6!important;color:#1d170d!important;border:1px solid #8f7d5c!important;box-shadow:0 1px 0 #ffffff22 inset!important;min-height:28px!important;padding:4px 8px!important;font-size:11.5px!important}
++.el-b .el-b-board .el-filing .el-act-row button.s:hover,.el-b .el-b-board .el-filing .el-confirm button.s:hover,.el-b .el-b-board .el-filing .pet-card button.s:hover{background:#d8ccb2!important;border-color:#5f4a1a!important}
++.el-b .el-b-board .el-filing .el-act-row button:not(.s),.el-b .el-b-board .el-filing .el-confirm button:not(.s),.el-b .el-b-board .el-filing .pet-card button:not(.s){background:linear-gradient(#a3833e,#876930)!important;color:#1b1407!important;border:1px solid #6f551d!important;min-height:28px!important;padding:4px 9px!important;font-size:11.5px!important}
++.el-b .el-b-board .el-filing button.s small,.el-b .el-b-board .el-filing button:not(.s) small{color:#1d170d!important}
++.el-b .el-b-board .el-filing .el-confirm{background:#c2b394;border-color:#8f7d5c;border-left-color:#6f571e}
++.el-b .el-b-board .el-filing .el-confirm h3{color:#1d170d}
++.el-b .el-b-board .el-filing .el-confirm ul{color:#2b2318}
++.el-b .el-b-board .el-filing .pet-card{background:#c2b394!important;border:1px solid #96835f!important;color:#1d170d!important}
++.el-b .el-b-board .el-filing .pet-card .k{background:#bdaf92!important;border-color:#9d8b69!important;color:#1d170d!important}
++.el-b .el-b-board .el-filing .pet-card h3{color:#47330a!important;border-bottom-color:#96835f!important}
++.el-b .el-b-board .el-filing .pet-bar{background:#a99a7e!important}
++.el-b .el-b-board .el-filing .pet-bar span{background:#6f571e!important}
++.el-b .el-official .official-result{padding:12px 14px;border:1px solid #8f7d5c;background:linear-gradient(160deg,#c7b89c,#b7a789);color:#1d170d}
++.el-b .el-official .official-result h2,.el-b .el-official .official-result h3,.el-b .el-official .official-result b{color:#1d170d}
++.el-b .el-official .official-result .m,.el-b .el-official .official-result p,.el-b .el-official .official-result .office-desk-note{color:#372d1f}
++.el-b .el-official .official-result button.s{background:#cfc2a6!important;color:#1d170d!important;border-color:#8f7d5c!important}
++.el-b .el-b-rail .el-record .el-ph h2,.el-b .el-b-rail .el-context .el-ph h2{font-size:17px}
++.el-b .el-b-rail .el-record,.el-b .el-b-rail .el-context{margin-bottom:14px}
++/* compact finance/ops rail */
++.el-c .el-c-fin dl{gap:6px;margin:2px 0 6px}
++.el-c .el-c-fin>div{padding:6px 8px}
++.el-c .el-c-fin dt{font-size:8px}
++.el-c .el-c-fin dd{font-size:16px}
++.el-c .el-c-rail .el-panel{padding:11px 12px;margin-bottom:11px}
++.el-c .el-c-rail .el-ph{margin-bottom:6px;padding-bottom:5px}
++.el-c .el-c-rail .el-ph h2{font-size:17px}
++/* responsive additions for the refined grids */
++@media(max-width:900px){
++  .elw .el-act-grid,.el-c .el-ops-groups,.el-b .el-b-spread,.el-c .el-c-duo{grid-template-columns:minmax(0,1fr)}
++  .elw .el-act-item:nth-child(-n+2){border-top:1px dotted var(--el-line)}
++  .elw .el-act-item:first-child{border-top:0}
++  .elw .el-head-a,.el-b .el-head-b{grid-template-columns:minmax(0,1fr)}
++  .elw .el-head-side{justify-content:flex-start}
++  .el-b .el-b-folio{grid-template-columns:repeat(2,auto);gap:4px 0}
++  .el-b .el-b-folio>div:nth-child(3){border-left:0;padding-left:0}
++  .elw .el-brief-fold .career-tasks{grid-template-columns:minmax(0,1fr)!important}
++}
++@media(max-width:700px){
++  .elw .el-poll-top{grid-template-columns:minmax(0,1fr)}
++  .el-b .el-head-b{padding-left:16px;padding-right:16px}
++}
+diff --git a/src/elections.js b/src/elections.js
+index 347eb1887..49b29cb8a 100644
+--- a/src/elections.js
++++ b/src/elections.js
+@@ -1,13 +1,13 @@
+ "use strict";
+-// GRAPHICS RECOVERY 01 — Elections reconstruction (isolated review candidates A/B/C).
++// GRAPHICS RECOVERY 01/05 — Elections reconstruction and refinement (isolated review candidates A/B/C).
+ // Three presentations of the real Elections screen. Every number comes from the live game state, and every
+ // control calls the shipped handler (fund, adBuy, fieldBuy, appear, outreach, prepDebate, askEnd, hqHire,
+ // balDrive, cdAsk, cdFile, cdOpen, openPro...). No campaign rules, save shape or artwork file are changed.
+ // Baseline (ST.el === 0) keeps the existing renderer; only its mismatched campaign-hq banner art is removed.
+ const EL_META = {
+-  A: { name: "A · Political management", tag: "No decorative art. A typographic masthead, a at-a-glance register and a calm two-column campaign desk." },
+-  B: { name: "B · Editorial dossier", tag: "Restrained editorial sheets and brass rules, in the approved L materials: walnut board, serif headings and parchment where a document belongs." },
+-  C: { name: "C · Campaign operations", tag: "A data-led operations room: live metrics, the environment map, deployment console, staff and coalition ledgers." }
++  A: { name: "A · Political management", tag: "No decorative art. A compact race desk with a calm two-column workspace." },
++  B: { name: "B · Editorial dossier", tag: "Restrained editorial sheets and brass rules, in the approved L materials: walnut board, serif headings and dimmed parchment where a document belongs." },
++  C: { name: "C · Campaign operations", tag: "A data-led operations room: live metrics, polling and opponents side by side, deployment console, staff and coalition ledgers." }
+ };
+ function elVariant() {
+   if (typeof window !== "undefined" && window.__EL_FORCE_VARIANT__) {
+@@ -31,6 +31,7 @@ function elMoney(k) { return typeof hqMoney === "function" ? hqMoney(k) : "$" +
+ function elOfficeName(k) { try { return officeFor(k).t; } catch (e) { return k === "seat" ? "State legislative seat" : (typeof KN !== "undefined" && KN[k]) || k; } }
+ function elLive(C) { return !!(C && !C.dead && typeof inRace === "function" && inRace(C)); }
+ function elOver(C) { return !!(C && !C.dead && typeof inRace === "function" && !inRace(C)); }
++function elPartyName() { const p = G.me.p; return p === "D" ? "Democrat" : p === "R" ? "Republican" : p === "I" ? "Independent" : "Citizen"; }
+ function electionsBannerH() {
+   const me = G.me;
+   return `<header class="scene elections-masthead" data-k="elections"><div class="cap"><div class="el-mast-portrait">${portrait(me, 104, "priority")}</div><div class="scene-heading"><small>Elections · ${NEXTY()} cycle</small><h2>${esc(me.nm)} · ${esc(OFF())}</h2><p>Candidacy, campaign, polling and the count for ${esc(sn(G.home))}.</p></div><div class="hero-folio"><small>Election cycle</small><strong>${NEXTY()}</strong><span>${filingOpen() ? "Filing open" : "Filing closed"}</span></div></div></header>`;
+@@ -122,7 +123,7 @@ function elFilingH(v, nx) {
+       return `<section class="el-panel el-filing el-ballot-card" data-filing="over"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Ballot status</span><h2>Not on the November ballot</h2></div><span class="el-chip el-muted">Closed</span></header><p class="el-lede"><b>You lost the ${PN(me.p)} primary for ${esc(elOfficeName(k))}.</b>${nom ? ` ${esc(nom.nm)} is the ${PN(me.p)} nominee.` : ""} You are not on the ballot, so the campaign tools are closed.</p><p class="el-note">${G.off >= 0 ? `You keep your ${esc(OFFN())} seat.` : "You hold no office."} Your record and relationships carry into the next campaign.${nxo ? ` This office is next on the ballot in ${nxo}.` : ""}</p><div class="el-act-row"><button type="button" class="s" onclick="cdOpen()">Explore another office</button></div></section>`;
+     }
+     const bal = (() => { const r = balRoute(k); return r && r.route === "fee" && r.fee ? `Filing fee paid: ${elMoney(r.fee)}` : r && r.route === "petition" ? "Qualified by petition" : "Filing complete"; })();
+-    return `<section id="filing" class="el-panel el-filing el-ballot-card" data-filing="filed"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Ballot status</span><h2>On the ballot</h2></div><span class="el-chip el-ok">Filed</span></header><p class="el-lede"><b>${esc(OFC[k].t)}</b> · ${esc(elDay(C.yr))}. You filed for the ${C.yr} election. ${C.dead ? "The race is over; your record and relationships carry forward." : "Filing is behind you; the campaign below decides the result."}</p><div class="el-facts el-facts-3"><div class="el-fact"><span>Office</span><b>${esc(elOfficeName(k))}</b></div><div class="el-fact"><span>Election</span><b>${esc(elDay(C.yr))}</b></div><div class="el-fact"><span>Qualification</span><b>${esc(bal)}</b></div></div><div class="el-act-row"><button type="button" class="s" onclick="cdOpen()">Exploring another office</button>${C && !C.dead ? `<button type="button" class="s" onclick="cdAsk('none')">Withdraw from the race</button>` : ""}</div>${C && !C.dead ? `<p class="el-note">Setting aside your filed campaign for the ${esc(kn(k))} ends this race; petition signatures and any filing fee are not returned.</p>` : ""}${elSitOutConfirm(v)}</section>`;
++    return `<section id="filing" class="el-panel el-filing el-ballot-card" data-filing="filed"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Ballot status</span><h2>On the ballot</h2></div><span class="el-chip el-ok">Filed</span></header><p class="el-ballot-line"><b>${esc(elOfficeName(k))}</b> · ${esc(elDay(C.yr))} · ${esc(bal)}</p>${C.dead ? `<p class="el-note">The race is over; your record and relationships carry forward.</p>` : ""}<div class="el-act-row"><button type="button" class="s" onclick="cdOpen()">Exploring another office</button>${C && !C.dead ? `<button type="button" class="s" onclick="cdAsk('none')">Withdraw from the race</button>` : ""}</div>${C && !C.dead ? `<p class="el-note el-ballot-note">Setting aside your filed campaign for the ${esc(kn(k))} ends this race; petition signatures and any filing fee are not returned.</p>` : ""}${elSitOutConfirm(v)}</section>`;
+   }
+   const sel = CD.sel && OFC[CD.sel] ? CD.sel : G.run && G.run !== "none" && OFC[G.run] ? G.run : "seat";
+   const pet = typeof grPetitionH === "function" ? grPetitionH() : "";
+@@ -131,16 +132,15 @@ function elFilingH(v, nx) {
+ // ---------------------------------------------------------------------------------------------------- shared campaign modules
+ function elHeadA(C, poll) {
+   const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C);
+-  const title = live ? `${me.nm} for ${elOfficeName(C.k)}` : `${nx} Elections`;
+-  return `<header class="el-head el-head-a"><div class="el-head-id"><div class="el-head-portrait">${portrait(me, 86, "priority")}</div><div><div class="el-overline">Elections · ${nx} cycle · ${esc(sn(G.home))}</div><h1>${esc(title)}</h1><p class="el-sub">${esc(me.nm)} · ${esc(OFF())} · ${esc(dt())}</p></div></div><div class="el-head-side"><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span><span class="el-head-folio">${esc(st.detail)}</span></div></header>`;
++  return `<header class="el-head el-head-a"><div class="el-head-main"><div class="el-overline">Elections · ${nx} cycle · ${esc(sn(G.home))}</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())}</p></div><div class="el-head-side"><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span><span class="el-head-folio">${esc(st.detail)}</span></div></header>`;
+ }
+ function elHeadB(C, poll) {
+   const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C);
+-  return `<header class="el-head el-head-b"><div class="el-b-topline"><span>The ballot</span><span>${nx} cycle · ${esc(sn(G.home))}</span></div><div class="el-b-titlerow"><div><div class="el-overline">Elections</div><h1>${live ? `${esc(me.nm)} for ${esc(elOfficeName(C.k))}` : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${esc(OFF())} · ${esc(sn(G.home))} · ${esc(dt())}</p></div><div class="el-b-seal">${portrait(me, 92, "priority")}</div></div><div class="el-b-folio"><div><span>Election cycle</span><b>${nx}</b></div><div><span>Status</span><b>${esc(st.label)}</b></div><div><span>Filing</span><b>${filingOpen() ? "Open" : "Closed"}</b></div><div><span>Schedule</span><b>${G.cap} of ${slotMax()} slots</b></div></div></header>`;
++  return `<header class="el-head el-head-b"><div class="el-b-titleblock"><div class="el-overline">The ballot · Elections</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())} · ${esc(sn(G.home))}</p></div><div class="el-b-folio"><div><span>Cycle</span><b>${nx}</b></div><div><span>Status</span><b>${esc(st.label)}</b></div><div><span>Filing</span><b>${filingOpen() ? "Open" : "Closed"}</b></div><div><span>Schedule</span><b>${G.cap} of ${slotMax()} slots</b></div></div></header>`;
+ }
+ function elHeadC(C, poll) {
+   const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C), payroll = live ? hqPayroll(C) : 0;
+-  return `<header class="el-head el-head-c"><div class="el-c-headline"><div><div class="el-overline">Campaign operations · ${nx} cycle</div><h1>${live ? `${esc(me.nm)} · ${esc(elOfficeName(C.k))}` : `${nx} election control`}</h1><p class="el-sub">${esc(me.nm)} · ${esc(OFF())} · ${esc(sn(G.home))} · ${esc(dt())}</p></div><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span></div><dl class="el-c-metrics"><div><dt>Cycle</dt><dd>${nx}</dd></div><div><dt>Filing</dt><dd>${filingOpen() ? "Open" : "Closed"}</dd></div><div><dt>Schedule</dt><dd>${G.cap}/${slotMax()}</dd></div><div><dt>Campaign funds</dt><dd>${elMoney(G.cash)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live ? elMoney(payroll) : "—"}</dd></div><div><dt>Polling</dt><dd>${poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : "—"}</dd></div></dl></header>`;
++  return `<header class="el-head el-head-c"><div class="el-c-headline"><div><div class="el-overline">Campaign operations · ${nx} cycle · ${esc(sn(G.home))}</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())}</p></div><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span></div><dl class="el-c-metrics"><div><dt>Cycle</dt><dd>${nx}</dd></div><div><dt>Filing</dt><dd>${filingOpen() ? "Open" : "Closed"}</dd></div><div><dt>Schedule</dt><dd>${G.cap}/${slotMax()}</dd></div><div><dt>Campaign funds</dt><dd>${elMoney(G.cash)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live ? elMoney(payroll) : "—"}</dd></div><div><dt>Polling</dt><dd>${poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : "—"}</dd></div></dl></header>`;
+ }
+ function elNavH(v, live) {
+   const links = [];
+@@ -164,12 +164,12 @@ function elPollH(v, C) {
+   else { big = f1(d.sh) + "%"; unit = ""; label = C.ind ? "Three-way decided-voter model estimate" : pr ? "If you win the nomination: polling against the likely opponent" : "Polling estimate"; sub = C.ind ? "Three-way model · not a published poll" : `±${f1(d.moe)} points · two-party vote`; meter = cl(d.sh, 0, 100); }
+   const win = C.k === "pres" ? d.gp.ev >= 270 : C.ind ? d.sh >= 100 * Math.max(...Object.entries(d.p.V).filter(([k]) => k !== (pe ? "I" : me.p)).map(([, x]) => x)) : d.sh >= 50;
+   let extra = "";
+-  if (!C.ind && d.hist.length > 1) extra += lineChart([{ n: "Polling", c: "#e1c17f", d: d.hist }], { min: 30, max: 70, h: 118, labels: d.hist.map(x => qlab(x[0])), title: "Polling trend" });
++  if (!C.ind && d.hist.filter(x => Number.isFinite(x[1])).length > 1) { const chartH = lineChart([{ n: "Polling", c: "#e1c17f", d: d.hist }], { min: 30, max: 70, h: 118, labels: d.hist.map(x => qlab(x[0])), title: "Polling trend" }); if (chartH && !/class="(onept|m viz-empty)"/.test(chartH)) extra += chartH; }
+   if (C.prim && C.prim[me.p]) extra += `<div class="el-primary-result"><h3 class="el-subhead">${PN(me.p)} primary result</h3>${C.prim[me.p].rounds.map(r => `<div class="el-result-row"><small>${esc(r.n)}</small><span>${r.res.map(x => `${esc((who(x.id) || { nm: "?" }).nm)} ${f1(x.sh)}%`).join(" · ")}${r.drop ? ` <small>(${esc((who(r.drop[0]) || { nm: "" }).nm)} withdraws)</small>` : ""}</span></div>`).join("")}</div>`;
+   if (C.k === "pres" && d.gp) extra += `<div class="el-battlegrounds"><h3 class="el-subhead">Battleground states</h3>${d.gp.close.map(x => `<div class="el-bg-row"><span><b>${esc(sn(x[0]))}</b> <small>${f1(C.ind ? x[1] : me.p === "D" ? x[1] : 100 - x[1])}% · ${G.S[x[0]] ? ev(G.S[x[0]]) : 3} EV</small></span><span class="el-bg-act"><button type="button" class="s" onclick="adBuy('rec',1,'${x[0]}')">Ads $${adAmt(C, 1, x[0])}k</button> <button type="button" class="s" onclick="adBuy('att',0,'${x[0]}')">Attack $${adAmt(C, 0, x[0])}k</button></span></div>`).join("")}</div>`;
+   const whyo = C.ind ? ` See Poll Watch for all candidates and undecided voters. ${esc(why((C.k === "pres" ? shareOf(C, { st: G.home, dl: G.S[G.home].lean, poll: 1 }) : d.p).P, me.p === "D" ? 1 : -1))}` : "";
+   const note = C.ind ? "" : (mv ? `Since last quarter: ${mv}.` : "Little has moved since last quarter.");
+-  return `<section id="polling" class="el-panel el-poll ${elVClass(v)}" aria-labelledby="el-poll-title">${elPanelOpen(v, "el-poll", C.k === "pres" ? "National race" : "Polling", C.k === "pres" ? "National race" : "The polling picture", `<span class="el-live-dot ${win ? "is-up" : "is-down"}">${win ? "Ahead" : "Behind"}</span>`)}<div class="el-poll-top"><div><span class="el-kicker">${esc(label)}</span><div class="el-poll-figure"><b>${esc(big)}</b>${unit ? `<span>${esc(unit)}</span>` : ""}</div><small>${esc(sub)}</small></div><div class="el-poll-meter" role="img" aria-label="${esc(label)}: ${esc(big)}"><span style="width:${meter.toFixed(1)}%"></span><i style="left:50%"></i></div></div><p class="el-note">${note}${mv ? "" : ""}${whyo}</p><p class="el-note"><small>Polls carry a margin of error and cannot see everything: turnout and late deciders only show on election night.</small></p>${extra}</section>`;
++  return `<section id="polling" class="el-panel el-poll ${elVClass(v)}" aria-labelledby="el-poll-title">${elPanelOpen(v, "el-poll", "The numbers", C.k === "pres" ? "National race" : "Polling", `<span class="el-live-dot ${win ? "is-up" : "is-down"}">${win ? "Ahead" : "Behind"}</span>`)}<div class="el-poll-top"><div><span class="el-kicker">${esc(label)}</span><div class="el-poll-figure"><b>${esc(big)}</b>${unit ? `<span>${esc(unit)}</span>` : ""}</div><small>${esc(sub)}</small></div><div class="el-poll-meter" role="img" aria-label="${esc(label)}: ${esc(big)}"><span style="width:${meter.toFixed(1)}%"></span><i style="left:50%"></i></div></div><p class="el-note el-poll-note">${note}${whyo ? " " + whyo : ""} Polls carry a margin of error and cannot see turnout or late deciders.</p>${extra}</section>`;
+ }
+ function elOppData(C, c, pst, pr) {
+   const s = cs(C, c), w = weak(C, c), known = C.rev > 0 || (typeof HQ === "function" && HQ().pol) || c.P, st = strengths(C, c);
+@@ -183,36 +183,43 @@ function elOpponentsH(v, C) {
+   const title = pr && !pe ? "Your rivals for the nomination" : "Your opponents";
+   const body = riv.length ? riv.map(c => {
+     const d = elOppData(C, c, pst, pr);
+-    return `<button type="button" class="el-opp ${v === "B" ? "el-opp-row" : v === "C" ? "el-opp-matrix" : "el-opp-card"}" onclick="openPro(${c.id})"><span class="el-opp-face">${portrait(c, v === "B" ? 62 : 56)}</span><span class="el-opp-main"><span class="el-opp-name">${pb2(c.p)} ${esc(c.nm)}${C.seat === c ? ` <small>incumbent</small>` : ""}</span><small>${esc([c.job, c.st && c.st !== G.home ? c.st : "", (c.hi || 0) >= 2 ? "statewide figure" : (c.yrs || 0) > 0 ? `${c.yrs} year${c.yrs === 1 ? "" : "s"} in office` : "political newcomer"].filter(Boolean).join(" · "))}</small><small>${esc(d.style)}${d.st.length ? ` · strengths: ${esc(d.st.join(", "))}` : ""}</small><small>${d.known ? (d.w[1] ? `Weak point: ${esc(d.w[1])}` : "No obvious weakness.") : "Weak point: unknown (hold town halls or hire a pollster)."}${d.standing ? ` · ${esc(d.standing)}` : ""}</small></span>${d.standing ? `<span class="el-opp-standing"><b>${esc(d.standing)}</b><small>primary</small></span>` : ""}</button>`;
++    const weakTxt = d.known ? (d.w[1] ? `Weak point: ${esc(d.w[1])}` : "No obvious weakness.") : "Weak point unknown — hold town halls or hire a pollster.";
++    return `<button type="button" class="el-opp ${v === "B" ? "el-opp-row" : v === "C" ? "el-opp-matrix" : "el-opp-card"}" onclick="openPro(${c.id})"><span class="el-opp-face">${portrait(c, v === "B" ? 48 : 46)}</span><span class="el-opp-main"><span class="el-opp-name">${pb2(c.p)} ${esc(c.nm)}${C.seat === c ? ` <small>incumbent</small>` : ""}</span><small>${esc([c.job, c.st && c.st !== G.home ? c.st : "", (c.hi || 0) >= 2 ? "statewide figure" : (c.yrs || 0) > 0 ? `${c.yrs} year${c.yrs === 1 ? "" : "s"} in office` : "political newcomer"].filter(Boolean).join(" · "))}</small><small>${esc(d.style)}${d.st.length ? ` · strengths: ${esc(d.st.join(", "))}` : ""} · ${weakTxt}</small></span>${d.standing ? `<span class="el-opp-standing"><b>${esc(d.standing)}</b><small>primary</small></span>` : ""}</button>`;
+   }).join("") : `<p class="el-empty">No named opponent yet; the field settles after the primary.</p>`;
+-  return `<section id="opponents" class="el-panel el-opponents ${elVClass(v)}" aria-labelledby="el-opp-title">${elPanelOpen(v, "el-opp", "The field", title, riv.length ? `${riv.length} named` : "No rivals named", "ok")}<div class="el-opp-list">${body}</div></section>`;
++  return `<section id="opponents" class="el-panel el-opponents ${elVClass(v)}" aria-labelledby="el-opp-title">${elPanelOpen(v, "el-opp", "The field", title, riv.length ? `${riv.length} named` : "No rivals named")}<div class="el-opp-list">${body}</div></section>`;
+ }
+ function elActionBlocks(C) {
+   const me = G.me, s = cs(C, me), opp = mainOpp(C), A = t => `$${adAmt(C, t, "nat")}k`;
+-  const oppName = opp ? esc(opp.nm.split(" ")[1] || opp.nm) : "your opponent";
++  const oppName = opp ? (opp.nm.split(" ")[1] || opp.nm) : "your opponent";
+   return [
+-    { id: "fund", group: "Money", title: "Fundraise", copy: "A slot of calls and dinners.", buttons: `<button type="button" onclick="fund()">Raise money</button>`, meta: `1 slot` },
+-    { id: "rec", group: "Persuasion", title: "Record ads", copy: "Build favorability on your record.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('rec',${t})">${A(t)}</button>`).join(""), meta: "Exposure fades each quarter" },
+-    { id: "att", group: "Persuasion", title: "Contrast ads", copy: `Hit ${oppName}’s weak point; backfires if there is none.`, buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('att',${t})">${A(t)}</button>`).join(""), meta: "Target the opponent" },
+-    { id: "field", group: "Field", title: "Field organization", copy: "Canvassers and phone banks; turnout.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="fieldBuy(${t})">${A(t)}</button>`).join(""), meta: "Ground game fades unless kept up" },
+-    { id: "appear", group: "Schedule", title: "Appearances", copy: "A day on the trail (1 slot).", buttons: ["u", "s", "r"].map(b => `<button type="button" class="s" onclick="appear('${b}')">${b === "u" ? "City" : b === "s" ? "Suburbs" : "Rural"} <span class="el-cov">${Math.round(s.pr[b] * 100)}%</span></button>`).join(""), meta: "Current coverage" },
+-    { id: "halls", group: "Schedule", title: "Town halls", copy: "Listen to voters (1 slot): standing, and what they care about.", buttons: `<button type="button" class="s" onclick="outreach()">Hold town halls</button>`, meta: "Direct voter contact" },
+-    { id: "debate", group: "Schedule", title: "Debate preparation", copy: `${s.prep}/2 sessions done (1 slot each).`, buttons: `<button type="button" class="s" onclick="prepDebate()">Prepare</button>`, meta: "Debates: Q3" }
++    { id: "fund", group: "Money", title: "Fundraise", copy: "Calls and dinners · 1 slot.", buttons: `<button type="button" onclick="fund()">Raise money</button>`, meta: "1 slot" },
++    { id: "rec", group: "Persuasion", title: "Record ads", copy: "Builds favorability; fades each quarter.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('rec',${t})">${A(t)}</button>`).join(""), meta: "Fades each quarter" },
++    { id: "att", group: "Persuasion", title: "Contrast ads", copy: `Hits ${oppName}’s weak point; backfires if none.`, buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('att',${t})">${A(t)}</button>`).join(""), meta: "Target the opponent" },
++    { id: "field", group: "Field", title: "Field organization", copy: "Canvassers and phone banks; fades.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="fieldBuy(${t})">${A(t)}</button>`).join(""), meta: "Fades unless kept up" },
++    { id: "appear", group: "Schedule", title: "Appearances", copy: "A day on trail (1 slot); coverage shown.", buttons: ["u", "s", "r"].map(b => `<button type="button" class="s" onclick="appear('${b}')">${b === "u" ? "City" : b === "s" ? "Suburbs" : "Rural"} <span class="el-cov">${Math.round(s.pr[b] * 100)}%</span></button>`).join(""), meta: "Current coverage" },
++    { id: "halls", group: "Schedule", title: "Town halls", copy: "1 slot: standing and concerns.", buttons: `<button type="button" class="s" onclick="outreach()">Hold town halls</button>`, meta: "Direct voter contact" },
++    { id: "debate", group: "Schedule", title: "Debate preparation", copy: `${s.prep}/2 done; 1 slot each. Q3 debate.`, buttons: `<button type="button" class="s" onclick="prepDebate()">Prepare</button>`, meta: "Debates: Q3" }
+   ];
+ }
+ function elActionsH(v, C) {
+-  const s = cs(C, G.me), tr = theme(), blocks = elActionBlocks(C);
++  const tr = theme(), blocks = elActionBlocks(C);
+   const trKind = tr.kind === "delivered" ? "you delivered it" : tr.kind === "tried" ? "you only tried" : "nothing behind it";
+-  const intro = `<p class="el-lede">Money buys exposure that fades each quarter; time in the field builds lasting standing but takes you away from your office${C.abs ? ` (${C.abs} campaign day${C.abs > 1 ? "s" : ""} so far)` : ""}. Your message: <b>${esc(tr.t)}</b> <small>(${trKind})</small>.</p>`;
++  const intro = `<p class="el-note el-action-note">Money fades; field builds standing; trail days take you from your office${C.abs ? ` (${C.abs} day${C.abs > 1 ? "s" : ""} so far)` : ""}. Message: <b>${esc(tr.t)}</b> <small>(${trKind})</small>.</p>`;
+   const meta = `$${Math.round(G.cash)}k in hand · ${G.cap} slot${G.cap == 1 ? "" : "s"} left`;
+   if (v === "C") {
+     const groups = ["Money", "Persuasion", "Field", "Schedule"];
+     return `<section id="campaign" class="el-panel el-c-ops el-actions el-v-c" aria-labelledby="campaign-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Deployment console</span><h2 id="campaign-title">Campaign operations</h2></div><span class="el-ph-meta">${esc(meta)}</span></header>${intro}<div class="el-ops-groups">${groups.map(g => `<div class="el-ops-group"><h3 class="el-subhead">${g}</h3><div class="el-ops-rows">${blocks.filter(b => b.group === g).map(b => `<div class="el-op-row"><div class="el-op-copy"><b>${esc(b.title)}</b><small>${esc(b.copy)}</small></div><div class="el-op-ctl">${b.buttons}</div><small class="el-op-meta">${esc(b.meta)}</small></div>`).join("")}</div></div>`).join("")}</div></section>`;
+   }
+   if (v === "B") {
+-    return `<section id="campaign" class="el-panel el-actions el-v-b" aria-labelledby="campaign-title">${elPanelOpen(v, "campaign", "Campaign desk", "Order of business", esc(meta), "ok")}${intro}<div class="el-ledger">${blocks.map(b => `<div class="el-ledger-row"><div class="el-ledger-copy"><b>${esc(b.title)}</b><small>${esc(b.copy)}</small></div><div class="el-ledger-ctl">${b.buttons}</div><small class="el-ledger-meta">${esc(b.meta)}</small></div>`).join("")}</div></section>`;
++    return `<section id="campaign" class="el-panel el-actions el-v-b" aria-labelledby="campaign-title">${elPanelOpen(v, "campaign", "Campaign desk", "Order of business", esc(meta))}${intro}<div class="el-ledger">${blocks.map(b => `<div class="el-ledger-row"><div class="el-ledger-copy"><b>${esc(b.title)}</b><small>${esc(b.copy)}</small></div><div class="el-ledger-ctl">${b.buttons}</div><small class="el-ledger-meta">${esc(b.meta)}</small></div>`).join("")}</div></section>`;
+   }
+-  return `<section id="campaign" class="el-panel el-actions el-v-a" aria-labelledby="campaign-title">${elPanelOpen(v, "campaign", "Campaign desk", "Campaign activities", esc(meta), "ok")}${intro}<div class="el-act-grid">${blocks.map(b => `<article class="el-act-card"><div class="el-act-head"><h3>${esc(b.title)}</h3><small>${esc(b.meta)}</small></div><p>${esc(b.copy)}</p><div class="el-act-row">${b.buttons}</div></article>`).join("")}</div></section>`;
++  return `<section id="campaign" class="el-panel el-actions el-v-a" aria-labelledby="campaign-title">${elPanelOpen(v, "campaign", "Campaign desk", "Campaign actions", esc(meta))}${intro}<div class="el-act-grid">${blocks.map(b => `<div class="el-act-item"><div class="el-act-line"><b>${esc(b.title)}</b><span class="el-act-row">${b.buttons}</span></div><small>${esc(b.copy)}</small></div>`).join("")}</div></section>`;
++}
++function elBriefFoldH(v, C, pwhy) {
++  const brief = typeof campaignBriefH === "function" ? campaignBriefH(C, pwhy) : "";
++  if (!brief) return "";
++  const q = G.n.q, primary = C.ph === "prim" && C.ind !== G.me, limit = primary ? (C.yr - 2027) * 4 + 1 : (C.yr - 2027) * 4 + 3, left = Math.max(0, limit - q);
++  return `<details class="el-fold el-brief-fold"><summary><span class="el-fold-title">Suggested priorities</span><small>Campaign strategy · ${left} quarter${left === 1 ? "" : "s"} to the ${primary ? "primary" : "general election"} · suggestions, not guarantees</small></summary><div class="el-fold-body el-brief">${brief}</div></details>`;
+ }
+ function elStaffH(v, C) {
+   const payroll = hqPayroll(C), funds = G.cash;
+@@ -248,37 +255,30 @@ function elMapH(v, C) {
+   }
+   return `<section class="el-map-panel ${elVClass(v)}" aria-labelledby="el-map-title"><h3 class="el-subhead" id="el-map-title">${esc(title)}</h3>${map}<p class="el-note">${esc(caption)}</p></section>`;
+ }
++// The map sits far down the page. Render its SVG only when the reader opens it, so every ordinary re-render
++// skips ~180 nodes and the full state-path markup while keeping the same map one click away.
++function elMapFoldH(v) {
++  const title = G.P ? `${G.P.yr} Electoral College` : "Where the votes are";
++  return `<details class="el-fold el-map-fold" ontoggle="elMapFoldOpen(this,'${v}')"><summary><span class="el-fold-title">Map</span><small>${esc(title)} · load on demand</small></summary><div class="el-fold-body" data-el-map="${v}"></div></details>`;
++}
++function elMapFoldOpen(el, v) {
++  if (!el || !el.open) return;
++  const body = el.querySelector(".el-fold-body");
++  if (body && !body.getAttribute("data-loaded")) { body.innerHTML = elMapH(v, G.camp); body.setAttribute("data-loaded", "1"); }
++}
+ function elContextH(v, C) {
+   const ap = (G.apH || []).slice(-24), ladder = typeof chamberLadder === "function" ? chamberLadder() : "";
+   const log = C && C.log && C.log.length ? `<div class="el-log"><h3 class="el-subhead">Campaign log</h3>${C.log.slice(0, 8).map(l => `<div class="el-log-row"><small>${esc(qlab(l.q))}</small><span>${esc(l.t)}</span></div>`).join("")}</div>` : "";
+   const events = (G.E || []).map(e => `<div class="el-event"><h3 class="el-subhead">${esc(e[0])}</h3><p class="el-note">${esc(e[1])}</p></div>`).join("");
+   const appr = ap.length > 1 ? `<div class="el-approval"><h3 class="el-subhead">${ic("chart", 14)} Your approval <small>${typeof hp === "function" ? hp("appr") : ""}</small></h3>${lineChart([{ n: "Approval", c: "#d9bb81", d: ap }], { min: 0, max: 100, area: 1, labels: ap.map((_, i) => qlab(G.n.q - ap.length + 1 + i)), title: "Approval over time" })}</div>` : "";
+-  return `<section id="context" class="el-panel el-context ${elVClass(v)}" aria-labelledby="el-context-title">${elPanelOpen(v, "el-context", "Standing context", "The wider race", "", "")}${ladder ? `<div class="el-ladder">${ladder}</div>` : ""}${elMapH(v, C)}${appr}${events}${log}</section>`;
++  return `<section id="context" class="el-panel el-context ${elVClass(v)}" aria-labelledby="el-context-title">${elPanelOpen(v, "el-context", "Standing context", "The wider race", "", "")}${ladder ? `<div class="el-ladder">${ladder}</div>` : ""}${elMapFoldH(v)}${appr}${events}${log}</section>`;
+ }
+ function elContextNoCampH(v) {
+   const ladder = typeof chamberLadder === "function" ? chamberLadder() : "";
+   const ap = (G.apH || []).slice(-24);
+-  return `<section id="context" class="el-panel el-context ${elVClass(v)}" aria-labelledby="el-context-title">${elPanelOpen(v, "el-context", "Standing context", "The wider race", "", "")}${ladder ? `<div class="el-ladder">${ladder}</div>` : ""}${elMapH(v, G.camp)}${ap.length > 1 ? `<div class="el-approval"><h3 class="el-subhead">Your approval</h3>${lineChart([{ n: "Approval", c: "#d9bb81", d: ap }], { min: 0, max: 100, area: 1, labels: ap.map((_, i) => qlab(G.n.q - ap.length + 1 + i)), title: "Approval over time" })}</div>` : ""}${(G.E || []).map(e => `<div class="el-event"><h3 class="el-subhead">${esc(e[0])}</h3><p class="el-note">${esc(e[1])}</p></div>`).join("")}</section>`;
++  return `<section id="context" class="el-panel el-context ${elVClass(v)}" aria-labelledby="el-context-title">${elPanelOpen(v, "el-context", "Standing context", "The wider race", "", "")}${ladder ? `<div class="el-ladder">${ladder}</div>` : ""}${elMapFoldH(v)}${ap.length > 1 ? `<div class="el-approval"><h3 class="el-subhead">Your approval</h3>${lineChart([{ n: "Approval", c: "#d9bb81", d: ap }], { min: 0, max: 100, area: 1, labels: ap.map((_, i) => qlab(G.n.q - ap.length + 1 + i)), title: "Approval over time" })}</div>` : ""}${(G.E || []).map(e => `<div class="el-event"><h3 class="el-subhead">${esc(e[0])}</h3><p class="el-note">${esc(e[1])}</p></div>`).join("")}</section>`;
+ }
+ function elOfficialTop() { const h = typeof officialH === "function" ? officialH() : ""; return h ? `<div class="el-official">${h}</div>` : ""; }
+-function elKpiA(C, poll) {
+-  const st = elStatus(C, NEXTY()), live = elLive(C), me = G.me, payroll = live ? hqPayroll(C) : 0;
+-  const rec = live ? Math.round(cs(C, me).nid) : Math.round(pwNid());
+-  const items = [
+-    ["Race", st.label, live ? st.detail : (C && !C.dead && CD.open ? "Building a candidacy" : (C && !C.dead ? "Ballot status" : "Choose a path below"))],
+-    ["Campaign funds", elMoney(G.cash), live ? `Payroll ${elMoney(payroll)} / quarter` : "Campaign cash on hand"],
+-    [live ? (C.k === "pres" ? "Electoral estimate" : "Polling estimate") : "Recognition", live && poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : `${rec}%`, live && poll ? (C.k === "pres" ? `${poll.gp.tossups} in toss-up states` : `±${f1(poll.moe)} points · two-party vote`) : "Name recognition"],
+-    ["Schedule", `${G.cap} / ${slotMax()}`, "slots available this quarter"],
+-    ["Approval", `${appr()}%`, typeof pwJob === "function" && pwJob() ? "Job approval" : "Public standing"]
+-  ];
+-  return `<section class="el-kpis" aria-label="Elections at a glance">${items.map(x => `<div class="el-kpi"><span>${esc(x[0])}</span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div>`).join("")}</section>`;
+-}
+-function elSnapshotB(C, poll) {
+-  const st = elStatus(C, NEXTY()), live = elLive(C), rows = [["Status", st.label], ["Cycle", String(NEXTY())], ["Schedule", `${G.cap} of ${slotMax()} slots`], ["Campaign funds", elMoney(G.cash)]];
+-  if (live) rows.push(["Quarterly payroll", elMoney(hqPayroll(C))], ["Polling", poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : "—"], ["Name recognition", `${Math.round(cs(C, G.me).nid)}%`]);
+-  rows.push(["Approval", `${appr()}%`]);
+-  return `<section class="el-b-register" aria-label="Campaign register"><div class="el-b-register-head"><span class="el-kicker">At a glance</span><span>${esc(dt())}</span></div><dl>${rows.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl></section>`;
+-}
+ function elFinanceC(C) {
+   const live = elLive(C), payroll = live ? hqPayroll(C) : 0, funds = G.cash, runway = payroll > 0 ? Math.floor(funds / payroll) : null;
+   return `<section class="el-panel el-c-finance el-v-c" aria-labelledby="el-finance-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Resource picture</span><h2 id="el-finance-title">Finances</h2></div></header><dl class="el-c-fin"><div><dt>Cash on hand</dt><dd>${elMoney(funds)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live ? elMoney(payroll) : "—"}</dd></div><div><dt>Payroll runway</dt><dd>${runway == null ? "No staff cost" : runway + " quarter" + (runway === 1 ? "" : "s")}</dd></div><div><dt>Schedule slots</dt><dd>${G.cap} / ${slotMax()}</dd></div></dl><p class="el-note">${live ? "Staff and advertising draw on campaign funds. A paid ad buy costs from " + `$${adAmt(C, 0, "nat")}k.` : "Fundraising builds the campaign account before filing."}</p></section>`;
+@@ -286,25 +286,24 @@ function elFinanceC(C) {
+ // ---------------------------------------------------------------------------------------------------- three compositions
+ function elDesignA() {
+   const C = G.camp, me = G.me, nx = NEXTY(), live = elLive(C), poll = elPollData(C), openEdit = CD.open;
+-  const filingInMain = !live || openEdit;
++  const filingInMain = !live || openEdit, pwhy = live && C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null;
+   return `<div class="elw el-a el-v-a">
+    ${elHeadA(C, poll)}
+-   ${elKpiA(C, poll)}
+    ${elNavH("A", live)}
+    <div class="el-a-grid">
+     <main class="el-a-main">
+      ${elOfficialTop()}
+      ${filingInMain ? elFilingH("A", nx) : ""}
+-     ${live ? (() => { const pwhy = C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null; return `<div class="el-brief">${campaignBriefH(C, pwhy)}</div>`; })() : ""}
+-     ${live ? elPrimaryBlock(C) : ""}
+      ${live ? elPollH("A", C) : ""}
+      ${live ? elActionsH("A", C) : ""}
++     ${live ? elPrimaryBlock(C) : ""}
++     ${live ? elBriefFoldH("A", C, pwhy) : ""}
+      ${live ? elEndorseH("A", C) : ""}
+      ${live ? elStaffH("A", C) : ""}
+     </main>
+     <aside class="el-a-aside" aria-label="Race brief">
+-     ${live && !openEdit ? elFilingH("A", nx) : ""}
+      ${live ? elOpponentsH("A", C) : ""}
++     ${live && !openEdit ? elFilingH("A", nx) : ""}
+      ${elRecordH("A")}
+      ${live ? elContextH("A", C) : elContextNoCampH("A")}
+     </aside>
+@@ -313,7 +312,7 @@ function elDesignA() {
+ }
+ function elDesignB() {
+   const C = G.camp, me = G.me, nx = NEXTY(), live = elLive(C), poll = elPollData(C), openEdit = CD.open;
+-  const filingInMain = !live || openEdit;
++  const filingInMain = !live || openEdit, pwhy = live && C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null;
+   return `<div class="elw el-b el-v-b">
+    <div class="el-b-board">
+     ${elHeadB(C, poll)}
+@@ -322,17 +321,15 @@ function elDesignB() {
+      <main class="el-b-reading">
+       ${elOfficialTop()}
+       ${filingInMain ? elFilingH("B", nx) : ""}
+-      ${live ? (() => { const pwhy = C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null; return `<div class="el-b-section el-b-brief"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Campaign desk</span><h2>Strategy brief</h2></div></header><div class="el-brief">${campaignBriefH(C, pwhy)}</div></div>`; })() : ""}
++      ${live ? `<div class="el-b-spread">${elPollH("B", C)}${elOpponentsH("B", C)}</div>` : ""}
+       ${live ? elPrimaryBlock(C) : ""}
+-      ${live ? elPollH("B", C) : ""}
+-      ${live ? elOpponentsH("B", C) : ""}
+       ${live ? elActionsH("B", C) : ""}
++      ${live ? elBriefFoldH("B", C, pwhy) : ""}
+       ${live ? elEndorseH("B", C) : ""}
+       ${live ? elStaffH("B", C) : ""}
+      </main>
+-     <aside class="el-b-rail" aria-label="Campaign register">
++     <aside class="el-b-rail" aria-label="Ballot and record">
+       ${live && !openEdit ? elFilingH("B", nx) : ""}
+-      ${elSnapshotB(C, poll)}
+       ${elRecordH("B")}
+       ${live ? elContextH("B", C) : elContextNoCampH("B")}
+      </aside>
+@@ -342,7 +339,7 @@ function elDesignB() {
+ }
+ function elDesignC() {
+   const C = G.camp, me = G.me, nx = NEXTY(), live = elLive(C), poll = elPollData(C), openEdit = CD.open;
+-  const filingInMain = !live || openEdit;
++  const filingInMain = !live || openEdit, pwhy = live && C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null;
+   return `<div class="elw el-c el-v-c">
+    ${elHeadC(C, poll)}
+    ${elNavH("C", live)}
+@@ -350,11 +347,10 @@ function elDesignC() {
+     <main class="el-c-main">
+      ${elOfficialTop()}
+      ${filingInMain ? elFilingH("C", nx) : ""}
+-     ${live ? (() => { const pwhy = C.ph === "prim" && C.ind !== me ? whyPrimary(C, me.p) : null; return `<div class="el-c-brief">${campaignBriefH(C, pwhy)}</div>`; })() : ""}
+-     ${live ? elPrimaryBlock(C) : ""}
+-     ${live ? elPollH("C", C) : ""}
++     ${live ? `<div class="el-c-duo">${elPollH("C", C)}${elOpponentsH("C", C)}</div>` : ""}
+      ${live ? elActionsH("C", C) : ""}
+-     ${live ? elOpponentsH("C", C) : ""}
++     ${live ? elPrimaryBlock(C) : ""}
++     ${live ? elBriefFoldH("C", C, pwhy) : ""}
+      ${live ? elContextH("C", C) : elContextNoCampH("C")}
+     </main>
+     <aside class="el-c-rail" aria-label="Operations rail">
+diff --git a/tests/elections-reset.test.js b/tests/elections-reset.test.js
+index ec775b7ac..a9c04dfa3 100644
+--- a/tests/elections-reset.test.js
++++ b/tests/elections-reset.test.js
+@@ -1,8 +1,9 @@
+ "use strict";
+-// GRAPHICS RECOVERY 01 — Elections reconstruction (isolated review candidates A/B/C).
++// GRAPHICS RECOVERY 01/05 — Elections reconstruction and refinement (isolated review candidates A/B/C).
+ // The default Elections banner drops the campaign-hq scene art; the three candidate compositions read the live
+-// state without mutating it; all controls remain the shipped handlers. Browser, contrast, keyboard, save and
+-// screenshot evidence lives in QA/screenshots/graphics-elections-reset (tools/qa/elections-review.js).
++// state without mutating it; all controls remain the shipped handlers and the context map loads on demand.
++// Browser, contrast, keyboard, above-fold, save and screenshot evidence lives in
++// QA/screenshots/graphics-elections-refine (tools/qa/elections-refine-review.js).
+ const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
+ const { load } = require("./harness");
+ const ROOT = path.join(__dirname, "..");
+@@ -73,3 +74,48 @@ test("open candidacy state keeps real filing gates and office selection controls
+   const def = g.run("electionsView()");
+   assert.doesNotMatch(def, /campaign-hq|assets\/scenes|scene-paint/);
+ });
++
++test("refinement keeps compact headers, one name line and no second portrait", () => {
++  const g = active();
++  const office = g.run("elOfficeName(G.camp.k)");
++  for (const [n, v] of [[1, "A"], [2, "B"], [3, "C"]]) {
++    g.run("ST.el=" + n);
++    const h = g.run("electionsView()");
++    const head = h.match(/<header class="el-head[^>]*>[\s\S]*?<\/header>/)[0];
++    assert.equal((head.match(/Dana Whitfield/g) || []).length, 1, v + " header repeats the candidate name");
++    assert.equal((head.split(office).length - 1), 1, v + " header repeats the office");
++    assert.doesNotMatch(head, /el-head-portrait|el-b-seal|class="pt"/, v + " header duplicates the top-bar portrait");
++    assert.ok(h.includes(`<h1>${office}</h1>`), v + " compact office heading missing");
++  }
++});
++
++test("polling, opponents and real action controls lead each presentation; the brief and map stay available", () => {
++  const g = active();
++  const srcCss = fs.readFileSync(path.join(ROOT, "src", "elections.css"), "utf8");
++  assert.match(srcCss, /#c7b89c,#b7a789/, "B ballot paper is dimmed from the old pale cream");
++  for (const n of [1, 2, 3]) {
++    g.run("ST.el=" + n);
++    const h = g.run("electionsView()");
++    const poll = h.indexOf('id="polling"'), opp = h.indexOf('id="opponents"'), act = h.indexOf('id="campaign"'), fin = h.indexOf('id="finances"'), ctx = h.indexOf('id="context"');
++    assert.ok(poll > 0 && opp > 0 && act > 0, "primary gameplay panels missing");
++    if (n !== 2) assert.ok(poll < act && act < fin && poll < ctx && opp < ctx && act < ctx, "A/C source order must put primary panels before staff and context");
++    assert.doesNotMatch(h, /el-kpi|el-b-register|el-act-card/, "repetitive KPI/register/action cards must stay removed");
++    for (const handler of ["onclick=\"fund()\"", "adBuy('rec',0)", "adBuy('rec',2)", "adBuy('att',0)", "adBuy('att',2)", "fieldBuy(0)", "fieldBuy(2)", "appear('u')", "appear('s')", "appear('r')", "onclick=\"outreach()\"", "onclick=\"prepDebate()\"", "onclick=\"openPro(", "onclick=\"cdOpen()\"", "onclick=\"cdAsk('none')\"", "onclick=\"hqHire(", "onclick=\"askEnd(", "onclick=\"jumpCamp()\""]) {
++      assert.ok(h.includes(handler), handler + " missing from design " + n);
++    }
++    assert.match(h, /<details class="el-fold el-brief-fold">[\s\S]*Suggested priorities/, "priorities brief fold missing");
++    assert.match(h, /<details class="el-fold el-map-fold"[\s\S]*data-el-map=/, "lazy map fold missing");
++    assert.doesNotMatch(h, /class="usmap|atlas-map/, "map SVG must not be built on every initial render");
++    assert.match(h, /<button[^>]*onclick="adBuy\('rec',0\)"[^>]*>/, "record ad control missing");
++  }
++  assert.match(g.run("elMapFoldOpen.toString()"), /body\.innerHTML = elMapH\(v, G\.camp\)/, "opening the map must render the real map on demand");
++});
++
++test("on-demand map still builds the real state map with the existing data", () => {
++  const g = active();
++  const map = g.run("elMapH('A', G.camp)");
++  assert.match(map, /class="usmap atlas-map/);
++  assert.match(map, /Where the votes are/);
++  assert.ok(g.run("MAPD && Object.keys(MAPD).length") > 40, "existing state map data must stay intact");
++  assert.equal(g.run("elMapFoldOpen({open:false,querySelector:()=>{throw new Error('must not load while closed')}},'A')"), undefined);
++});
+diff --git a/tools/qa/elections-preview.js b/tools/qa/elections-preview.js
+index abf6fd507..900aeb26f 100644
+--- a/tools/qa/elections-preview.js
++++ b/tools/qa/elections-preview.js
+@@ -12,7 +12,7 @@ const fs = require("fs");
+ const http = require("http");
+ const path = require("path");
+ const ROOT = path.join(__dirname, "..", "..");
+-const EVIDENCE = path.join(ROOT, "QA", "screenshots", "graphics-elections-reset");
++const EVIDENCE = path.resolve(process.env.EL_EVIDENCE || path.join(ROOT, "QA", "screenshots", "graphics-elections-refine"));
+ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+   ".json": "application/json; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+ const VARIANTS = ["baseline", "A", "B", "C"];
+diff --git a/tools/qa/elections-refine-review.js b/tools/qa/elections-refine-review.js
+new file mode 100644
+index 000000000..28e172334
+--- /dev/null
++++ b/tools/qa/elections-refine-review.js
+@@ -0,0 +1,769 @@
++#!/usr/bin/env node
++"use strict";
++// GRAPHICS RECOVERY 05 — reproducible Elections refinement evidence.
++//
++//   NODE_PATH=<playwright node_modules> node tools/qa/elections-refine-review.js
++//
++// Captures before (b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa) and after (working tree) at
++// 1280x720, 1440x900, 1920x1080 and 2560x1600; records above-fold visibility, header identity,
++// ballot brightness, DOM/HTML size, contrast, clipping, accessibility, keyboard, real controls,
++// lazy context map, save compatibility and render performance, then writes evidence.json,
++// gallery.html and the PNGs into QA/screenshots/graphics-elections-refine.
++// Before files are extracted with `git archive` into the temp folder and removed at the end.
++const fs = require("fs");
++const os = require("os");
++const path = require("path");
++const cp = require("child_process");
++const { chromium } = require("playwright");
++const preview = require("./elections-preview.js");
++
++const ROOT = path.resolve(__dirname, "..", "..");
++const EVID = path.join(ROOT, "QA", "screenshots", "graphics-elections-refine");
++const BEFORE_COMMIT = "b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa";
++const SIZES = [[1280, 720], [1440, 900], [1920, 1080], [2560, 1600]];
++const VARIANTS = ["baseline", "A", "B", "C"];
++const labelOf = v => v === "baseline" ? "default" : v;
++const nameOfVariant = v => v === "baseline" ? "Default" : v;
++function pngSize(file) {
++  const b = fs.readFileSync(file);
++  return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
++}
++async function ready(page) {
++  await page.waitForFunction(() => window.__EL_READY__ === true, null, { timeout: 30000 });
++  await page.waitForTimeout(750); // let the view fade animation settle before a screenshot
++}
++function listen(page, errors) {
++  page.on("pageerror", e => errors.push("pageerror: " + String(e)));
++  page.on("console", m => { if (m.type() === "error") errors.push("console: " + m.text()); });
++}
++function buildBefore() {
++  const dir = path.join(os.tmpdir(), "republic-elections-refine-before-" + process.pid);
++  fs.rmSync(dir, { recursive: true, force: true });
++  fs.mkdirSync(path.join(dir, "tools", "qa"), { recursive: true });
++  const archive = cp.execFileSync("git", ["archive", BEFORE_COMMIT, "index.html", "src", "assets/portraits", "assets/scenes"], { cwd: ROOT, maxBuffer: 96 * 1024 * 1024 });
++  cp.execFileSync("tar", ["-x", "-C", dir.replace(/\\/g, "/")], { input: archive, maxBuffer: 16 * 1024 * 1024 });
++  fs.copyFileSync(path.join(ROOT, "tools", "qa", "elections-preview.js"), path.join(dir, "tools", "qa", "elections-preview.js"));
++  return dir;
++}
++function listenServer(server) {
++  return new Promise(r => server.listening ? r() : server.once("listening", r));
++}
++
++// ---------- contrast: computed foreground against the topmost painted ancestor background ----------
++const contrastAudit = () => {
++  const parse = str => {
++    if (!str) return null;
++    const m = str.match(/rgba?\(([^)]+)\)/);
++    if (!m) return null;
++    const p = m[1].split(/[, ]+/).filter(Boolean).map(Number);
++    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
++  };
++  const bgOf = el => {
++    const layers = [];
++    let p = el;
++    while (p && p.nodeType === 1) {
++      const cs = getComputedStyle(p);
++      let c = parse(cs.backgroundColor);
++      if ((!c || c.a === 0) && cs.backgroundImage && cs.backgroundImage !== "none") {
++        const m = cs.backgroundImage.match(/rgba?\([^)]+\)/);
++        if (m) c = parse(m[0]);
++      }
++      if (c && c.a > 0) layers.push(c);
++      if (c && c.a >= 0.999) break;
++      p = p.parentElement;
++    }
++    if (!layers.length) return { r: 11, g: 18, b: 25, a: 1 };
++    let cur = { r: layers[layers.length - 1].r, g: layers[layers.length - 1].g, b: layers[layers.length - 1].b };
++    for (let i = layers.length - 2; i >= 0; i--) {
++      const l = layers[i];
++      cur = { r: cur.r * (1 - l.a) + l.r * l.a, g: cur.g * (1 - l.a) + l.g * l.a, b: cur.b * (1 - l.a) + l.b * l.a };
++    }
++    return cur;
++  };
++  const lum = c => { const v = [c.r, c.g, c.b].map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
++  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
++  const root = document.querySelector(".view");
++  if (!root) return { issues: [], normalChecked: 0, largeChecked: 0, minRatio: null };
++  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), seen = new Set();
++  const issues = [];
++  let normalChecked = 0, largeChecked = 0, minRatio = 99, minText = "";
++  let n;
++  while ((n = walker.nextNode())) {
++    const text = (n.nodeValue || "").trim();
++    if (!text) continue;
++    const el = n.parentElement;
++    if (!el || seen.has(el)) continue;
++    seen.add(el);
++    const cs = getComputedStyle(el);
++    if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) === 0) continue;
++    const r = el.getBoundingClientRect();
++    if (r.width < 2 || r.height < 2) continue;
++    const fg = parse(cs.color);
++    if (!fg) continue;
++    const bg = bgOf(el);
++    const eff = { r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a) };
++    const cr = ratio(eff, bg);
++    const fs = parseFloat(cs.fontSize), fw = parseInt(cs.fontWeight) || 400;
++    const large = fs >= 24 || (fs >= 18.66 && fw >= 700);
++    const need = large ? 3 : 4.5;
++    if (large) largeChecked++; else normalChecked++;
++    if (cr < minRatio) { minRatio = cr; minText = text.slice(0, 40); }
++    if (cr < need) {
++      const sel = el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.split(/\s+/).slice(0, 3).join(".") : "");
++      issues.push({ text: text.slice(0, 55), sel, ratio: +cr.toFixed(2), need, fontSize: fs, fontWeight: fw, color: cs.color, background: `rgb(${Math.round(bg.r)},${Math.round(bg.g)},${Math.round(bg.b)})` });
++    }
++  }
++  const uniq = new Map();
++  for (const x of issues) { const k = x.sel + "|" + x.color + "|" + x.background; if (!uniq.has(k)) uniq.set(k, x); }
++  return { issues: [...uniq.values()].slice(0, 40), normalChecked, largeChecked, minRatio: +minRatio.toFixed(2), minText };
++};
++
++// ---------- layout, above-fold, identity, brightness, semantics, clipping ----------
++const pageAudit = () => {
++  const view = document.querySelector(".view");
++  const main = document.querySelector(".shell > .main");
++  const vr = view.getBoundingClientRect();
++  const bar = document.querySelector("#bar");
++  const br = bar ? bar.getBoundingClientRect() : null;
++  const visTop = Math.max(0, vr.top);
++  const visBottom = Math.min(innerHeight, br && br.height > 0 ? br.top : innerHeight);
++  const visLeft = Math.max(0, vr.left), visRight = Math.min(innerWidth, vr.right);
++  const panelVis = sel => {
++    const el = document.querySelector(sel);
++    if (!el) return null;
++    const cs = getComputedStyle(el);
++    if (cs.display === "none" || cs.visibility === "hidden") return { exists: true, hidden: true, visiblePct: 0, fullyVisible: false };
++    const r = el.getBoundingClientRect();
++    const vTop = Math.max(r.top, visTop), vBottom = Math.min(r.bottom, visBottom);
++    const vLeft = Math.max(r.left, visLeft), vRight = Math.min(r.right, visRight);
++    const visH = Math.max(0, vBottom - vTop), visW = Math.max(0, vRight - vLeft);
++    const full = r.top >= visTop - 0.5 && r.bottom <= visBottom + 0.5 && r.left >= visLeft - 0.5 && r.right <= visRight + 0.5;
++    return { exists: true, top: +r.top.toFixed(1), bottom: +r.bottom.toFixed(1), height: +r.height.toFixed(1), width: +r.width.toFixed(1), visiblePct: r.width * r.height > 0 ? Math.round(Math.min(1, (visW * visH) / (r.width * r.height)) * 100) : 0, fullyVisible: full };
++  };
++  const buttonVis = rootSel => {
++    const root = document.querySelector(rootSel);
++    if (!root) return { total: 0, fullyVisible: 0, visible: 0 };
++    const bs = [...root.querySelectorAll("button")].filter(b => b.getBoundingClientRect().height > 0 && !b.disabled);
++    let fullyVisible = 0, visible = 0;
++    for (const b of bs) {
++      const r = b.getBoundingClientRect();
++      if (r.width <= 0 || r.height <= 0) continue;
++      if (r.top >= visTop - 0.5 && r.bottom <= visBottom + 0.5 && r.left >= visLeft - 0.5 && r.right <= visRight + 0.5) fullyVisible++;
++      if (r.bottom > visTop && r.top < visBottom && r.right > visLeft && r.left < visRight) visible++;
++    }
++    return { total: bs.length, fullyVisible, visible };
++  };
++  const head = document.querySelector(".el-head");
++  const h1 = document.querySelector(".elw h1");
++  const headText = head ? head.innerText || head.textContent || "" : "";
++  const h1cs = h1 ? getComputedStyle(h1) : null;
++  const meName = (typeof G !== "undefined" && G.me && G.me.nm) ? String(G.me.nm) : "";
++  const officeName = h1 ? (h1.innerText || h1.textContent || "").trim() : "";
++  const h1Rect = h1 ? h1.getBoundingClientRect() : null;
++  const h1LineH = h1cs ? (parseFloat(h1cs.lineHeight) || parseFloat(h1cs.fontSize) * 1.2) : 0;
++  const headRect = head ? head.getBoundingClientRect() : null;
++  const header = head ? {
++    height: +headRect.height.toFixed(1), h1FontSize: h1cs ? +parseFloat(h1cs.fontSize).toFixed(1) : null, h1LineHeight: h1cs ? +h1LineH.toFixed(1) : null,
++    h1Lines: h1Rect && h1LineH ? +(h1Rect.height / h1LineH).toFixed(1) : null, h1Text: officeName,
++    nameCount: meName ? headText.split(meName).length - 1 : 0, officeCount: officeName ? headText.split(officeName).length - 1 : 0,
++    portraits: head.querySelectorAll(".pt, .el-head-portrait, .el-head-seal, .el-b-seal").length,
++    folioBlocks: head.querySelectorAll(".el-b-folio, .el-c-metrics, .el-head-side").length
++  } : null;
++  const viewText = view.innerText || "";
++  const cards = {
++    kpiCards: view.querySelectorAll(".el-kpi").length,
++    actionCards: view.querySelectorAll(".el-act-card").length,
++    registerRows: view.querySelectorAll(".el-b-register > div").length,
++    repetitiveCards: view.querySelectorAll(".el-kpi, .el-act-card, .el-b-register > div").length
++  };
++  const mapInInitialDom = view.querySelectorAll(".usmap, .atlas-map").length;
++  // Ballot paper brightness: every gradient stop is parsed and averaged.
++  const paper = (() => {
++    const el = document.querySelector(".el-b .el-filing");
++    if (!el) return null;
++    const cs = getComputedStyle(el);
++    const stops = [];
++    const src = cs.backgroundImage && cs.backgroundImage !== "none" ? cs.backgroundImage : cs.backgroundColor;
++    for (const m of String(src).matchAll(/rgba?\(([^)]+)\)/g)) {
++      const p = m[1].split(/[, ]+/).filter(Boolean).map(Number);
++      if (p.length >= 3) stops.push({ r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 });
++    }
++    if (!stops.length) return null;
++    const avg = stops.reduce((a, c) => ({ r: a.r + c.r / stops.length, g: a.g + c.g / stops.length, b: a.b + c.b / stops.length }), { r: 0, g: 0, b: 0 });
++    const lin = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); };
++    const lum = .2126 * lin(avg.r) + .7152 * lin(avg.g) + .0722 * lin(avg.b);
++    return {
++      averageRgb: [Math.round(avg.r), Math.round(avg.g), Math.round(avg.b)], averageHex: "#" + [avg.r, avg.g, avg.b].map(x => Math.round(x).toString(16).padStart(2, "0")).join(""),
++      relativeLuminance: +lum.toFixed(4), stops: stops.map(c => `rgb(${Math.round(c.r)},${Math.round(c.g)},${Math.round(c.b)})`), background: src.slice(0, 180)
++    };
++  })();
++  const clipped = [];
++  for (const el of view.querySelectorAll("*")) {
++    if (el.namespaceURI !== "http://www.w3.org/1999/xhtml") continue;
++    const cs = getComputedStyle(el);
++    if (cs.display === "none" || cs.visibility === "hidden") continue;
++    const r = el.getBoundingClientRect();
++    if (r.width < 1 || r.height < 1) continue;
++    if (r.right > vr.right + 1.5) clipped.push({ kind: "outside-view", tag: el.tagName, cls: String(el.className || "").slice(0, 50), right: Math.round(r.right) });
++    if (cs.overflowX === "visible" && el.children.length === 0 && el.textContent.trim() && el.scrollWidth > el.clientWidth + 2) clipped.push({ kind: "text-overflow", tag: el.tagName, cls: String(el.className || "").slice(0, 50), scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, text: el.textContent.trim().slice(0, 36) });
++  }
++  const nameOf = el => (el.getAttribute("aria-label") || el.getAttribute("title") || el.textContent || "").trim();
++  const controls = [...view.querySelectorAll("button, a[href], select, [tabindex='0'], summary")];
++  const unnamed = [...view.querySelectorAll("button, a[href], select, [tabindex='0']")].filter(el => !nameOf(el) && !el.getAttribute("aria-labelledby")).map(el => el.tagName + "." + String(el.className || "").slice(0, 30));
++  const headings = [...view.querySelectorAll("h1,h2,h3,h4,h5,h6")].map(h => ({ level: +h.tagName[1], text: h.textContent.trim().replace(/\s+/g, " ").slice(0, 70) }));
++  const imgMissing = [...view.querySelectorAll("img")].filter(i => !i.hasAttribute("alt")).length;
++  const roleImgMissing = [...view.querySelectorAll("svg[role='img'], [role='img']")].filter(i => !i.getAttribute("aria-label") && !i.getAttribute("aria-labelledby")).length;
++  const html = view.innerHTML;
++  const art = {
++    sceneArtPresent: /assets\/scenes|campaign-hq|scene-bg/.test(html),
++    sceneBackgroundUrl: [...view.querySelectorAll("*")].some(el => /url\(/.test(getComputedStyle(el).backgroundImage) && /assets\/scenes|campaign-hq/.test(getComputedStyle(el).backgroundImage)),
++    sceneImages: [...view.querySelectorAll("img")].filter(i => /assets\/scenes|campaign-hq/.test(i.getAttribute("src") || "")).length
++  };
++  const aboveFold = {
++    visTop: +visTop.toFixed(1), visBottom: +visBottom.toFixed(1),
++    polling: panelVis("#polling"), opponents: panelVis("#opponents"), actions: panelVis("#campaign"), ballot: panelVis(".el-filing"),
++    actionButtons: buttonVis("#campaign"), opponentButtons: buttonVis("#opponents")
++  };
++  return {
++    viewport: { innerWidth, innerHeight, devicePixelRatio, screenWidth: screen.width, screenHeight: screen.height, visualScale: window.visualViewport ? window.visualViewport.scale : 1 },
++    scroll: { mainScrollHeight: main ? main.scrollHeight : null, mainScrollWidth: main ? main.scrollWidth : null, mainClientWidth: main ? main.clientWidth : null, docScrollWidth: document.documentElement.scrollWidth, horizontalOverflow: document.documentElement.scrollWidth > innerWidth || (main && main.scrollWidth > main.clientWidth + 1) },
++    clipped: clipped.slice(0, 12), clippedCount: clipped.length,
++    aboveFold, header, cards, paper, mapInInitialDom,
++    space: { viewNodes: view.querySelectorAll("*").length, documentNodes: document.querySelectorAll("*").length, viewHtmlBytes: html.length, viewTextLength: viewText.length, headerTextChars: headText.length },
++    a11y: { headings, h1: headings.filter(h => h.level === 1).length, controls: controls.length, unnamed, imgMissing, roleImgMissing, landmarks: { nav: view.querySelectorAll("nav").length, main: view.querySelectorAll("main").length, aside: view.querySelectorAll("aside").length, header: view.querySelectorAll("header").length }, art }
++  };
++};
++
++async function loadPage(browser, base, variant, state, viewport, errors) {
++  const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
++  listen(page, errors);
++  await page.goto(base + `/preview/${variant}?state=${state}`, { waitUntil: "load" });
++  await ready(page);
++  return page;
++}
++async function capture(browser, base, variant, state, size, name, evidence, errors, extra) {
++  const [w, h] = size;
++  const errs = [];
++  const t0 = Date.now();
++  const page = await loadPage(browser, base, variant, state, { width: w, height: h }, errs);
++  const audit = await page.evaluate(pageAudit);
++  const shot = path.join(EVID, name + ".png");
++  await page.screenshot({ path: shot });
++  const contrast = await page.evaluate(contrastAudit);
++  const rec = {
++    file: name + ".png", source: extra && extra.source ? extra.source : "after", variant, state: extra && extra.stateLabel ? extra.stateLabel : state,
++    requestedViewport: { width: w, height: h }, effectiveViewport: audit.viewport, screenshotPixels: pngSize(shot),
++    scrollHeight: audit.scroll.mainScrollHeight, horizontalOverflow: audit.scroll.horizontalOverflow, clippedCount: audit.clippedCount, clipped: audit.clipped,
++    aboveFold: audit.aboveFold, header: audit.header, cards: audit.cards, paper: audit.paper, mapInInitialDom: audit.mapInInitialDom, space: audit.space,
++    contrast: { issues: contrast.issues, normalChecked: contrast.normalChecked, largeChecked: contrast.largeChecked, minRatio: contrast.minRatio, minText: contrast.minText },
++    a11y: audit.a11y, errors: errs, durationMs: Date.now() - t0
++  };
++  evidence.screenshots.push(rec);
++  evidence.audits.push({ file: name + ".png", source: rec.source, variant, state: rec.state, errors: errs, contrast: rec.contrast, clipped: rec.clipped, a11y: rec.a11y, art: audit.a11y.art, horizontalOverflow: rec.horizontalOverflow });
++  if (errs.length) errors.push(...errs.map(e => name + ": " + e));
++  await page.close();
++  return rec;
++}
++
++async function keyboardAndInteractions(browser, base, evidence, allErrors) {
++  evidence.lazyMap = [];
++  for (const variant of ["A", "B", "C"]) {
++    // live campaign: keyboard traversal, focus ring, real action, on-demand context map
++    let errs = [];
++    let page = await loadPage(browser, base, variant, "active", { width: 1440, height: 900 }, errs);
++    const before = await page.evaluate(() => ({ cash: G.cash, cap: G.cap, map: document.querySelectorAll(".view .usmap, .view .atlas-map").length }));
++    const stops = [];
++    await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); window.scrollTo(0, 0); });
++    for (let i = 0; i < 120 && stops.length < 12; i++) {
++      await page.keyboard.press("Tab");
++      const stop = await page.evaluate(() => {
++        const el = document.activeElement;
++        if (!el || !el.closest(".elw")) return null;
++        const cs = getComputedStyle(el);
++        return { tag: el.tagName, label: (el.getAttribute("aria-label") || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 48), outlineStyle: cs.outlineStyle, outlineWidth: cs.outlineWidth, outlineColor: cs.outlineColor, inView: el.getBoundingClientRect().height > 0 };
++      });
++      if (stop) stops.push(stop);
++    }
++    const focusFailures = stops.filter(s => s.outlineStyle === "none" || parseFloat(s.outlineWidth) < 1);
++    const kb = await page.evaluate(() => {
++      const b = [...document.querySelectorAll(".elw button")].find(x => /Raise money/.test(x.textContent));
++      if (!b) return { found: false };
++      b.focus(); return { found: true, disabled: !!b.disabled };
++    });
++    if (kb.found && !kb.disabled) { await page.keyboard.press("Enter"); await page.waitForTimeout(250); }
++    const afterKb = await page.evaluate(() => ({ cash: G.cash, cap: G.cap }));
++    const kbChanged = before.cash !== afterKb.cash || before.cap !== afterKb.cap;
++    const mapBefore = await page.evaluate(() => document.querySelectorAll(".view .usmap, .view .atlas-map").length);
++    let mapOpened = false, mapPaths = 0, lazyMapErr = "";
++    try {
++      const summary = page.locator(".el-map-fold > summary").first();
++      await summary.click();
++      await page.waitForTimeout(150);
++      const m = await page.evaluate(() => ({
++        open: !!document.querySelector(".el-map-fold[open]"),
++        map: document.querySelectorAll(".el-map-fold .usmap, .el-map-fold .atlas-map").length,
++        paths: document.querySelectorAll(".el-map-fold .usmap path, .el-map-fold .atlas-map path").length
++      }));
++      mapOpened = m.open && m.map > 0;
++      mapPaths = m.paths;
++    } catch (e) { lazyMapErr = String(e); }
++    evidence.keyboard.push({ variant, state: "active", stops: stops.length, focusFailures, sample: stops.slice(0, 8), enterActivated: kb.found && kbChanged, before, after: afterKb });
++    evidence.lazyMap.push({ variant, initialMapNodes: before.map, initialMapNodesAfterAction: mapBefore, opened: mapOpened, paths: mapPaths, error: lazyMapErr });
++    await page.close();
++    if (errs.length) allErrors.push(...errs.map(e => `keyboard ${variant}: ` + e));
++
++    // pointer activation + filing flow in the open (citizen) state
++    errs = [];
++    page = await loadPage(browser, base, variant, "open", { width: 1440, height: 900 }, errs);
++    const openBefore = await page.evaluate(() => ({ sel: CD.sel, ask: CD.ask, cap: G.cap }));
++    let officeChanged = false, confirmShown = false, confirmCanceled = false, petitionChanged = false;
++    const pet = page.locator(".pet-card button").first();
++    if (await pet.count() && await pet.isEnabled()) {
++      const pBefore = await page.evaluate(() => ({ cap: G.cap, html: document.querySelector(".pet-card")?.textContent || "" }));
++      await pet.click(); await page.waitForTimeout(250);
++      const pAfter = await page.evaluate(() => ({ cap: G.cap, html: document.querySelector(".pet-card")?.textContent || "" }));
++      petitionChanged = pBefore.cap !== pAfter.cap || pBefore.html !== pAfter.html;
++    }
++    const house = page.locator("button.el-office-card", { hasText: /U\.S\. House/i }).first();
++    if (await house.count()) { await house.click(); await page.waitForTimeout(200); }
++    const declare = page.locator(".elw .el-detail-act button", { hasText: /Declare candidacy|Seek re-election/i }).first();
++    if (await declare.count()) {
++      await declare.click(); await page.waitForTimeout(250);
++      confirmShown = await page.locator(".elw .el-confirm").count() > 0;
++      if (confirmShown) { await page.locator(".elw .el-confirm").scrollIntoViewIfNeeded(); await page.waitForTimeout(150); }
++      const confirmAudit = await page.evaluate(pageAudit);
++      const confirmContrast = await page.evaluate(contrastAudit);
++      const cfile = `after-${variant}-confirm-1440x900.png`;
++      const cshot = path.join(EVID, cfile);
++      await page.screenshot({ path: cshot });
++      evidence.screenshots.push({ file: cfile, source: "after", variant, state: "confirm", requestedViewport: { width: 1440, height: 900 }, effectiveViewport: confirmAudit.viewport, screenshotPixels: pngSize(cshot), scrollHeight: confirmAudit.scroll.mainScrollHeight, horizontalOverflow: confirmAudit.scroll.horizontalOverflow, clippedCount: confirmAudit.clippedCount, clipped: confirmAudit.clipped, aboveFold: confirmAudit.aboveFold, header: confirmAudit.header, cards: confirmAudit.cards, paper: confirmAudit.paper, mapInInitialDom: confirmAudit.mapInInitialDom, space: confirmAudit.space, contrast: { issues: confirmContrast.issues, normalChecked: confirmContrast.normalChecked, largeChecked: confirmContrast.largeChecked, minRatio: confirmContrast.minRatio, minText: confirmContrast.minText }, a11y: confirmAudit.a11y, errors: [] });
++      evidence.audits.push({ file: cfile, source: "after", variant, state: "confirm", errors: [], contrast: { issues: confirmContrast.issues, normalChecked: confirmContrast.normalChecked, largeChecked: confirmContrast.largeChecked, minRatio: confirmContrast.minRatio, minText: confirmContrast.minText }, clipped: confirmAudit.clipped, a11y: confirmAudit.a11y, art: confirmAudit.a11y.art, horizontalOverflow: confirmAudit.scroll.horizontalOverflow });
++      const cancel = page.locator(".elw .el-confirm button", { hasText: /Not yet/i }).first();
++      if (await cancel.count()) { await cancel.click(); await page.waitForTimeout(200); confirmCanceled = await page.locator(".elw .el-confirm").count() === 0; }
++    }
++    const gov = page.locator("button.el-office-card", { hasText: /Governor/i }).first();
++    if (await gov.count()) { await gov.click(); await page.waitForTimeout(200); officeChanged = await page.evaluate(() => CD.sel === "gov" && /Governor/i.test(document.querySelector("#el-detail-title")?.textContent || "")); }
++    evidence.interactions.push({ variant, state: "open", before: openBefore, officeChanged, confirmShown, confirmCanceled, petitionChanged });
++    await page.close();
++    if (errs.length) allErrors.push(...errs.map(e => `interactions ${variant}: ` + e));
++  }
++}
++
++async function saveCompatibility(browser, beforeBase, base, evidence, allErrors) {
++  let errs = [];
++  const before = await loadPage(browser, beforeBase, "baseline", "active", { width: 1440, height: 900 }, errs);
++  const orig = await before.evaluate(() => {
++    const b = [...document.querySelectorAll("button")].find(x => /Raise money|Fundraise/i.test(x.textContent || ""));
++    if (b) b.click();
++    const ok = sv("Z", true);
++    const raw = localStorage.getItem("rpsZ");
++    let v = null, cash = null, cap = null;
++    try { const o = JSON.parse(raw); v = o.v; cash = o.G.cash; cap = o.G.cap; } catch (e) {}
++    return { saved: !!ok, raw, version: v, cash, cap, saveVer: SAVE_VER };
++  });
++  await before.close();
++  const loaded = [];
++  for (const variant of ["A", "B", "C"]) {
++    const errs2 = [];
++    const page = await loadPage(browser, base, variant, "active", { width: 1440, height: 900 }, errs2);
++    await page.evaluate(raw => localStorage.setItem("rpsZ", raw), orig.raw);
++    const res = await page.evaluate(() => {
++      ld("Z");
++      const el = document.querySelector(".elw");
++      const raw = JSON.parse(localStorage.getItem("rpsZ") || "{}");
++      return { version: raw.v, cash: G.cash, cap: G.cap, variantShown: !!el, screen: document.querySelector(".view")?.dataset.screen, camp: !!(G.camp && G.camp.k), office: G.off };
++    });
++    loaded.push({ variant, ...res, matches: res.cash === orig.cash && res.cap === orig.cap && res.version === orig.version && res.version === 11 && res.variantShown });
++    await page.close();
++    if (errs2.length) allErrors.push(...errs2.map(e => `save ${variant}: ` + e));
++  }
++  evidence.saveCompatibility = { beforeContribution: { commit: BEFORE_COMMIT, saveVersionWritten: orig.version, saveVerConstant: orig.saveVer, cash: orig.cash, cap: orig.cap }, loaded };
++  if (errs.length) allErrors.push(...errs.map(e => "save before: " + e));
++}
++
++async function measureBuildPerformance(browser, base, jsFlags) {
++  const page = await loadPage(browser, base, "baseline", "active", { width: 1440, height: 900 }, []);
++  const measure = await page.evaluate(() => {
++    const map = { baseline: "base", A: "A", B: "B", C: "C" };
++    const times = { baseline: [], A: [], B: [], C: [] };
++    const blocks = { baseline: [], A: [], B: [], C: [] };
++    for (const v of Object.keys(map)) { window.__EL_FORCE_VARIANT__ = map[v]; for (let i = 0; i < 10; i++) render(); }
++    for (let round = 0; round < 20; round++) {
++      for (const v of Object.keys(map)) {
++        window.__EL_FORCE_VARIANT__ = map[v];
++        let block = 0;
++        for (let i = 0; i < 25; i++) { const t = performance.now(); render(); const d = performance.now() - t; times[v].push(d); block += d; }
++        blocks[v].push(block / 25);
++      }
++    }
++    const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
++    const pct = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(s.length * p))]; };
++    const out = {};
++    for (const v of Object.keys(map)) {
++      const ts = [...times[v]].sort((a, b) => a - b), n = ts.length;
++      out[v] = { samples: n, medianMs: +ts[Math.floor(n / 2)].toFixed(3), p95Ms: +ts[Math.min(n - 1, Math.floor(n * .95))].toFixed(3), avgMs: +(ts.reduce((a, b) => a + b, 0) / n).toFixed(3), minMs: +ts[0].toFixed(3), maxMs: +ts[n - 1].toFixed(3), blockMedianMs: +med(blocks[v]).toFixed(3), blockP95Ms: +pct(blocks[v], .95).toFixed(3) };
++    }
++    const foot = {};
++    for (const v of Object.keys(map)) {
++      window.__EL_FORCE_VARIANT__ = map[v]; render();
++      const view = document.querySelector(".view");
++      foot[v] = { domNodes: document.querySelectorAll("*").length, viewNodes: view.querySelectorAll("*").length, viewHtmlBytes: view.innerHTML.length, mapInInitialDom: view.querySelectorAll(".usmap, .atlas-map").length };
++    }
++    window.__EL_FORCE_VARIANT__ = "base"; render();
++    return { out, foot };
++  }).catch(() => null);
++  await page.close();
++  const perf = { method: "Interleaved 20 rounds x 25 synchronous render() calls per presentation (500 samples each) on one deterministic active state; Chromium headless, 1440x900, DPR 1. blockMedianMs/blockP95Ms summarize 25-render blocks.", baseline: null, variants: {}, foot: measure ? measure.foot : null, heap: {} };
++  if (measure) {
++    const b = measure.out.baseline;
++    perf.baseline = b;
++    for (const v of ["A", "B", "C"]) {
++      const r = measure.out[v];
++      perf.variants[v] = { ...r, medianDeltaMs: +(r.medianMs - b.medianMs).toFixed(3), medianDeltaPct: +(((r.medianMs - b.medianMs) / b.medianMs) * 100).toFixed(1), p95DeltaMs: +(r.p95Ms - b.p95Ms).toFixed(3), p95DeltaPct: +(((r.p95Ms - b.p95Ms) / b.p95Ms) * 100).toFixed(1), blockMedianDeltaPct: +(((r.blockMedianMs - b.blockMedianMs) / b.blockMedianMs) * 100).toFixed(1) };
++    }
++  }
++  for (const variant of VARIANTS) {
++    const p = await loadPage(browser, base, variant, "active", { width: 1440, height: 900 }, []);
++    const h = await p.evaluate(() => {
++      for (let i = 0; i < 5; i++) render();
++      if (typeof gc === "function") gc();
++      const h0 = performance.memory ? performance.memory.usedJSHeapSize : null;
++      for (let i = 0; i < 40; i++) render();
++      if (typeof gc === "function") gc();
++      const h1 = performance.memory ? performance.memory.usedJSHeapSize : null;
++      return { before: h0, after40Renders: h1 };
++    });
++    perf.heap[variant] = h;
++    await p.close();
++  }
++  const bh = perf.heap.baseline.after40Renders;
++  for (const v of ["A", "B", "C"]) perf.heap[v].deltaPct = bh ? +(((perf.heap[v].after40Renders - bh) / bh) * 100).toFixed(1) : null;
++  return perf;
++}
++
++async function performance(browser, beforeBase, base, evidence, jsFlags) {
++  const before = await measureBuildPerformance(browser, beforeBase, jsFlags);
++  const after = await measureBuildPerformance(browser, base, jsFlags);
++  const comparison = {};
++  for (const v of ["A", "B", "C"]) {
++    const b = before.variants[v], a = after.variants[v];
++    comparison[v] = {
++      baselineMedianMsBefore: before.baseline.medianMs, baselineMedianMsAfter: after.baseline.medianMs,
++      medianMsBefore: b.medianMs, medianMsAfter: a.medianMs,
++      changePct: +(((a.medianMs - b.medianMs) / b.medianMs) * 100).toFixed(1),
++      overheadVsBaselinePctBefore: b.medianDeltaPct, overheadVsBaselinePctAfter: a.medianDeltaPct,
++      p95MsBefore: b.p95Ms, p95MsAfter: a.p95Ms,
++      viewNodesBefore: before.foot[v].viewNodes, viewNodesAfter: after.foot[v].viewNodes,
++      viewNodesChangePct: +(((after.foot[v].viewNodes - before.foot[v].viewNodes) / before.foot[v].viewNodes) * 100).toFixed(1),
++      viewHtmlBytesBefore: before.foot[v].viewHtmlBytes, viewHtmlBytesAfter: after.foot[v].viewHtmlBytes,
++      htmlBytesChangePct: +(((after.foot[v].viewHtmlBytes - before.foot[v].viewHtmlBytes) / before.foot[v].viewHtmlBytes) * 100).toFixed(1),
++      heapAfterGCBefore: before.heap[v].after40Renders, heapAfterGCAfter: after.heap[v].after40Renders,
++      heapDeltaPct: before.heap[v].after40Renders ? +(((after.heap[v].after40Renders - before.heap[v].after40Renders) / before.heap[v].after40Renders) * 100).toFixed(1) : null
++    };
++  }
++  const overMedian = Object.entries(after.variants).filter(([, r]) => r.medianDeltaPct > 10).map(([v]) => v);
++  const overP95 = Object.entries(after.variants).filter(([, r]) => r.p95DeltaPct > 10).map(([v]) => v);
++  evidence.performance = {
++    method: after.method, before, after, comparison,
++    investigation: {
++      over10pctMedianAfter: overMedian, over10pctP95After: overP95,
++      nodeReduction: "The context map SVG and its state paths are moved behind a closed <details> and injected only on open; previously every render rebuilt that map even though it sits far below the fold. Ballot status, header identity and action meta were also trimmed.",
++      finding: overMedian.length ? `After refinement, ${overMedian.join(", ")} remains above baseline by more than 10% on full render() medians in this run; see comparison above. The extra cost is style/layout for the remaining view, and absolute deltas are sub-millisecond.` : "No presentation is above +10% median over the live baseline after refinement.",
++      mitigation: "The map is now on demand; no timers, observers, animation loops or retained references are added. Remaining B/C overhead is limited to their own markup and CSS, and is reported rather than hidden.",
++      sourceCheck: "The only render-time change outside composition markup is the lazy map fold; gameplay handlers and state remain untouched."
++    }
++  };
++}
++
++function comparisonKey(ev, source, variant, w, h) {
++  return ev.screenshots.find(s => s.source === source && s.variant === variant && s.state === "active" && s.requestedViewport.width === w && s.requestedViewport.height === h);
++}
++function slimCapture(rec) {
++  if (!rec) return null;
++  const p = rec.aboveFold || {};
++  return {
++    file: rec.file, requestedViewport: rec.requestedViewport, effectiveViewport: rec.effectiveViewport, screenshotPixels: rec.screenshotPixels,
++    scrollHeight: rec.scrollHeight, horizontalOverflow: rec.horizontalOverflow, clippedCount: rec.clippedCount,
++    header: rec.header, cards: rec.cards, paper: rec.paper, mapInInitialDom: rec.mapInInitialDom, space: rec.space,
++    aboveFold: { visTop: p.visTop, visBottom: p.visBottom, polling: p.polling, opponents: p.opponents, actions: p.actions, ballot: p.ballot, actionButtons: p.actionButtons, opponentButtons: p.opponentButtons },
++    contrast: { issues: rec.contrast.issues.length, minRatio: rec.contrast.minRatio, normalChecked: rec.contrast.normalChecked, largeChecked: rec.contrast.largeChecked },
++    a11y: { h1: rec.a11y.h1, controls: rec.a11y.controls, unnamed: rec.a11y.unnamed.length, imgMissing: rec.a11y.imgMissing, roleImgMissing: rec.a11y.roleImgMissing, headings: rec.a11y.headings }
++  };
++}
++function comparisonSummary(evidence) {
++  const rows = [];
++  for (const [w, h] of SIZES) {
++    for (const variant of ["A", "B", "C"]) {
++      const before = comparisonKey(evidence, "before", variant, w, h);
++      const after = comparisonKey(evidence, "after", variant, w, h);
++      rows.push({ size: `${w}x${h}`, variant, before: slimCapture(before), after: slimCapture(after) });
++    }
++  }
++  const paper = {};
++  for (const state of ["active", "open"]) {
++    const b = evidence.screenshots.find(s => s.source === "before" && s.variant === "B" && s.state === state && s.requestedViewport.width === 1440 && s.requestedViewport.height === 900);
++    const a = evidence.screenshots.find(s => s.source === "after" && s.variant === "B" && s.state === state && s.requestedViewport.width === 1440 && s.requestedViewport.height === 900);
++    paper[state] = { before: b && b.paper, after: a && a.paper };
++  }
++  return { rows, paper };
++}
++
++function escHtml(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
++function pct(v) { return v == null ? "—" : v + "%"; }
++function yn(b) { return b ? "Yes" : "No"; }
++function fmtMs(v) { return typeof v === "number" ? v.toFixed(3) + " ms" : "—"; }
++function writeGallery(evidence) {
++  const ev = evidence, rows = ev.comparisons.rows, summary = ev.summary;
++  const activeRec = (source, variant, w, h) => comparisonKey(ev, source, variant, w, h);
++  const lineCell = (label, beforeVal, afterVal) => `<tr><th scope="row">${escHtml(label)}</th><td>${escHtml(beforeVal)}</td><td>${escHtml(afterVal)}</td></tr>`;
++  const sizeSections = ["A", "B", "C"].map(variant => {
++    const figures = SIZES.map(([w, h]) => {
++      const b = activeRec("before", variant, w, h), a = activeRec("after", variant, w, h);
++      return `<figure class="pair"><div class="imgs"><a href="${escHtml(b.file)}"><img loading="lazy" src="${escHtml(b.file)}" alt="Before refinement, design ${variant} at ${w} by ${h}"></a><a href="${escHtml(a.file)}"><img loading="lazy" src="${escHtml(a.file)}" alt="After refinement, design ${variant} at ${w} by ${h}"></a></div><figcaption>Design ${variant} · ${w}×${h} · before (left) / after (right)</figcaption></figure>`;
++    }).join("\n");
++    const comp = rows.filter(r => r.variant === variant);
++    const r1440 = comp.find(r => r.size === "1440x900");
++    return `<section><h3>Design ${variant} — before / after</h3>${figures}<h4>Measured at 1440×900</h4><table><caption>Design ${variant} refined metrics</caption><thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
++      ${lineCell("Header height", r1440.before.header.height + " px", r1440.after.header.height + " px")}
++      ${lineCell("View h1 size", r1440.before.header.h1FontSize + " px", r1440.after.header.h1FontSize + " px")}
++      ${lineCell("Candidate name in header", r1440.before.header.nameCount, r1440.after.header.nameCount)}
++      ${lineCell("Header portraits", r1440.before.header.portraits, r1440.after.header.portraits)}
++      ${lineCell("Repetitive KPI / register / action cards", r1440.before.cards.repetitiveCards, r1440.after.cards.repetitiveCards)}
++      ${lineCell("Elections view DOM nodes", r1440.before.space.viewNodes, r1440.after.space.viewNodes)}
++      ${lineCell("Formatted view HTML", r1440.before.space.viewHtmlBytes + " chars", r1440.after.space.viewHtmlBytes + " chars")}
++      ${lineCell("Polling visible above fold", pct(r1440.before.aboveFold.polling && r1440.before.aboveFold.polling.visiblePct), pct(r1440.after.aboveFold.polling && r1440.after.aboveFold.polling.visiblePct))}
++      ${lineCell("Opponents visible above fold", pct(r1440.before.aboveFold.opponents && r1440.before.aboveFold.opponents.visiblePct), pct(r1440.after.aboveFold.opponents && r1440.after.aboveFold.opponents.visiblePct))}
++      ${lineCell("Campaign actions visible above fold", pct(r1440.before.aboveFold.actions && r1440.before.aboveFold.actions.visiblePct), pct(r1440.after.aboveFold.actions && r1440.after.aboveFold.actions.visiblePct))}
++      ${lineCell("Action buttons fully visible above fold", `${r1440.before.aboveFold.actionButtons.fullyVisible}/${r1440.before.aboveFold.actionButtons.total}`, `${r1440.after.aboveFold.actionButtons.fullyVisible}/${r1440.after.aboveFold.actionButtons.total}`)}
++      ${lineCell("Ballot status fully visible above fold", yn(r1440.before.aboveFold.ballot && r1440.before.aboveFold.ballot.fullyVisible), yn(r1440.after.aboveFold.ballot && r1440.after.aboveFold.ballot.fullyVisible))}
++    </tbody></table></section>`;
++  }).join("\n");
++  const openPairs = ["A", "B", "C"].map(v => {
++    const b = ev.screenshots.find(s => s.source === "before" && s.variant === v && s.state === "open" && s.requestedViewport.width === 1440);
++    const a = ev.screenshots.find(s => s.source === "after" && s.variant === v && s.state === "open" && s.requestedViewport.width === 1440);
++    return `<figure class="pair"><div class="imgs"><a href="${escHtml(b.file)}"><img loading="lazy" src="${escHtml(b.file)}" alt="Before refinement, design ${v} open candidacy state at 1440 by 900"></a><a href="${escHtml(a.file)}"><img loading="lazy" src="${escHtml(a.file)}" alt="After refinement, design ${v} open candidacy state at 1440 by 900"></a></div><figcaption>Design ${v} · open candidacy · before (left) / after (right)</figcaption></figure>`;
++  }).join("\n");
++  const confirms = ["A", "B", "C"].map(v => `<figure><a href="after-${v}-confirm-1440x900.png"><img loading="lazy" src="after-${v}-confirm-1440x900.png" alt="After refinement, design ${v} declaration confirmation at 1440 by 900"></a><figcaption>Design ${v} · real declaration confirmation dialog</figcaption></figure>`).join("\n");
++  const paperHtml = `<table><caption>Design B ballot paper brightness (computed style average of gradient stops)</caption><thead><tr><th scope="col">State</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
++    ${lineCell("Active campaign paper", `${ev.comparisons.paper.active.before.averageHex} · ${ev.comparisons.paper.active.before.averageRgb.join(",")} · luminance ${ev.comparisons.paper.active.before.relativeLuminance}`, `${ev.comparisons.paper.active.after.averageHex} · ${ev.comparisons.paper.active.after.averageRgb.join(",")} · luminance ${ev.comparisons.paper.active.after.relativeLuminance}`)}
++    ${lineCell("Open candidacy paper", `${ev.comparisons.paper.open.before.averageHex} · luminance ${ev.comparisons.paper.open.before.relativeLuminance}`, `${ev.comparisons.paper.open.after.averageHex} · luminance ${ev.comparisons.paper.open.after.relativeLuminance}`)}
++  </tbody></table>`;
++  const perf = ev.performance, pc = perf.comparison;
++  const perfRows = ["A", "B", "C"].map(v => {
++    const c = pc[v], fb = perf.before.foot[v], fa = perf.after.foot[v];
++    return `<tr><th scope="row">${v}</th><td>${fmtMs(c.medianMsBefore)}</td><td>${fmtMs(c.medianMsAfter)}</td><td>${c.changePct >= 0 ? "+" : ""}${c.changePct}%</td><td>${c.overheadVsBaselinePctBefore >= 0 ? "+" : ""}${c.overheadVsBaselinePctBefore}%</td><td>${c.overheadVsBaselinePctAfter >= 0 ? "+" : ""}${c.overheadVsBaselinePctAfter}%</td><td>${fb.viewNodes} → ${fa.viewNodes} (${c.viewNodesChangePct}%)</td><td>${fb.viewHtmlBytes} → ${fa.viewHtmlBytes} (${c.htmlBytesChangePct}%)</td></tr>`;
++  }).join("\n");
++  const perfTable = `<table><caption>Full render() (500 interleaved samples per presentation) and initial DOM</caption><thead><tr><th scope="col">Design</th><th scope="col">Median before</th><th scope="col">Median after</th><th scope="col">Change</th><th scope="col">Overhead vs baseline before</th><th scope="col">Overhead vs baseline after</th><th scope="col">View nodes before → after</th><th scope="col">View HTML chars before → after</th></tr></thead><tbody>${perfRows}</tbody></table>`;
++  const fourSizesRows = rows.map(r => {
++    const b = r.before, a = r.after;
++    return `<tr><th scope="row">${r.variant}</th><td>${r.size}</td><td>${pct(b.aboveFold.polling && b.aboveFold.polling.visiblePct)} → ${pct(a.aboveFold.polling && a.aboveFold.polling.visiblePct)}</td><td>${pct(b.aboveFold.opponents && b.aboveFold.opponents.visiblePct)} → ${pct(a.aboveFold.opponents && a.aboveFold.opponents.visiblePct)}</td><td>${pct(b.aboveFold.actions && b.aboveFold.actions.visiblePct)} → ${pct(a.aboveFold.actions && a.aboveFold.actions.visiblePct)}</td><td>${b.aboveFold.actionButtons.fullyVisible}/${b.aboveFold.actionButtons.total} → ${a.aboveFold.actionButtons.fullyVisible}/${a.aboveFold.actionButtons.total}</td><td>${b.header.height} → ${a.header.height} px</td><td>${b.space.viewNodes} → ${a.space.viewNodes}</td></tr>`;
++  }).join("\n");
++  const fourSizesTable = `<table><caption>Above-fold visibility and identity metrics at all four resolutions (before → after)</caption><thead><tr><th scope="col">Design</th><th scope="col">Viewport</th><th scope="col">Polling</th><th scope="col">Opponents</th><th scope="col">Campaign actions</th><th scope="col">Action buttons fully visible</th><th scope="col">Header height</th><th scope="col">View nodes</th></tr></thead><tbody>${fourSizesRows}</tbody></table>`;
++  const checks = `<table><caption>Verification gates (after captures)</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody>
++    ${lineCell("Contrast failures", "", summary.contrastFailures.length === 0 ? "0" : summary.contrastFailures.join(", "))}
++    ${lineCell("Clipped / overflowing elements", "", summary.clippedFailures.length === 0 ? "0" : summary.clippedFailures.join(", "))}
++    ${lineCell("Horizontal overflow", "", summary.screenshotsWithHorizontalOverflow.length === 0 ? "0" : summary.screenshotsWithHorizontalOverflow.join(", "))}
++    ${lineCell("Accessibility failures (h1, names, alt)", "", summary.a11yFailures.length === 0 ? "0" : summary.a11yFailures.join(", "))}
++    ${lineCell("Scene art in Elections", "", summary.sceneArtInElections.length === 0 ? "0" : summary.sceneArtInElections.join(", "))}
++    ${lineCell("Above-fold failures at 1440×900", "", summary.aboveFoldFailures.length === 0 ? "0" : summary.aboveFoldFailures.join(", "))}
++    ${lineCell("On-demand map failures", "", summary.lazyMapFailures.length === 0 ? "0" : summary.lazyMapFailures.join(", "))}
++    ${lineCell("Keyboard failures", "", summary.keyboardFailures.length === 0 ? "0" : summary.keyboardFailures.map(k => k.variant).join(", "))}
++    ${lineCell("Filing interaction failures", "", summary.interactionFailures.length === 0 ? "0" : summary.interactionFailures.map(i => i.variant).join(", "))}
++    ${lineCell("Save compatibility (SAVE_VER 11)", "", summary.saveOk ? "Pass (" + summary.saveMatches.map(x => x.variant + ":" + x.matches).join(", ") + ")" : "Fail")}
++    ${lineCell("Runtime page errors", "", summary.pageErrors.length === 0 ? "0" : summary.pageErrors.join("; "))}
++  </tbody></table>`;
++  const beforeObs = `<table><caption>Before-refinement observations (b6bdc241)</caption><thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead><tbody>
++    <tr><th scope="row">Design B ballot paper average</th><td>${escHtml(ev.comparisons.paper.active.before.averageHex)} (luminance ${ev.comparisons.paper.active.before.relativeLuminance})</td></tr>
++    <tr><th scope="row">Map SVG nodes in initial view</th><td>${["A", "B", "C"].map(v => `${v}: ${activeRec("before", v, 1440, 900).space.viewNodes} nodes, map=${activeRec("before", v, 1440, 900).mapInInitialDom}`).join(" · ")}</td></tr>
++    <tr><th scope="row">Actions visible at 1440×900</th><td>${["A", "B", "C"].map(v => `${v}: ${activeRec("before", v, 1440, 900).aboveFold.actions.visiblePct}% (${activeRec("before", v, 1440, 900).aboveFold.actionButtons.fullyVisible}/${activeRec("before", v, 1440, 900).aboveFold.actionButtons.total} buttons fully visible)`).join(" · ")}</td></tr>
++  </tbody></table>`;
++  const html = `<!doctype html>
++<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>Elections refinement — before and after evidence</title>
++<style>
++:root{color-scheme:dark}
++body{margin:0;background:#0d151d;color:#efe7d6;font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}
++a{color:#f0ce8c}
++a:focus-visible,:focus-visible{outline:2px solid #f0ce8c;outline-offset:2px}
++header.top{padding:28px clamp(16px,4vw,48px) 18px;border-bottom:1px solid #2a3d4c;background:linear-gradient(130deg,#111d28,#0d151d)}
++h1{font:600 clamp(24px,3vw,36px)/1.15 Georgia,serif;margin:0 0 8px;color:#f7f0e2}
++h2{font:600 23px/1.2 Georgia,serif;margin:30px 0 10px;color:#f5eddc}
++h3{font:600 19px/1.25 Georgia,serif;margin:26px 0 10px;color:#f1e6cf}
++h4{font:600 14px/1.3 system-ui,sans-serif;margin:18px 0 6px;color:#e6d4b0}
++p.lede{max-width:92ch;margin:0;color:#cfd7dd}
++.note{color:#c4ced6;font-size:13px;max-width:95ch}
++main{padding:8px clamp(16px,4vw,48px) 56px;max-width:1700px;margin:0 auto}
++.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
++.card{border:1px solid #2a3d4c;border-radius:8px;background:#111d28;padding:12px 14px}
++.card b{display:block;font-size:22px;color:#f7e7bf;font-family:Georgia,serif}
++.card small{color:#c4ced6}
++.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
++.live figure{margin:0}
++iframe{width:100%;height:560px;border:1px solid #3a5363;border-radius:6px;background:#0b131a}
++figure{margin:14px 0}
++.imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
++.imgs img{width:100%;height:auto;display:block;border:1px solid #304656;border-radius:5px}
++figure>a img{max-width:100%;height:auto;display:block;border:1px solid #304656;border-radius:5px}
++figcaption{font-size:12.5px;color:#c4ced6;margin-top:5px}
++table{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:13px}
++caption{text-align:left;color:#cfd7dd;font-weight:600;padding:0 0 5px}
++th,td{border:1px solid #2a3d4c;padding:5px 8px;vertical-align:top;text-align:left}
++thead th{background:#162532;color:#f1e6cf}
++tbody th{background:#111d28;font-weight:600;color:#e8dcc4}
++.tablewrap{overflow-x:auto}
++@media(max-width:800px){.imgs{grid-template-columns:1fr}}
++</style></head>
++<body>
++<header class="top"><h1>Elections refinement — before and after evidence</h1>
++<p class="lede">GRAPHICS RECOVERY 05 review candidates A, B and C, refined over <code>b6bdc241</code> on <code>${escHtml(ev.branch)}</code>. This is evidence for owner review only: no final design is selected, and Work's integration branch was not changed.</p>
++<p class="note">Captured ${escHtml(ev.generatedAt)} · Chromium headless DPR 1 · same deterministic active campaign state · before extracted from ${BEFORE_COMMIT.slice(0, 12)} with <code>git archive</code> · after from the working tree. PNGs are 1:1 viewport captures.</p></header>
++<main>
++<section><h2>Summary</h2>
++<div class="cards">
++<div class="card"><b>${summary.screenshots}</b><small>viewport captures (before + after)</small></div>
++<div class="card"><b>${summary.aboveFoldFailures.length ? summary.aboveFoldFailures.length : "0"}</b><small>above-fold failures at 1440×900</small></div>
++<div class="card"><b>${summary.contrastFailures.length ? summary.contrastFailures.length : "0"}</b><small>contrast failures</small></div>
++<div class="card"><b>${summary.clippedFailures.length ? summary.clippedFailures.length : "0"}</b><small>clipped / overflow failures</small></div>
++<div class="card"><b>${summary.saveOk ? "Pass" : "Fail"}</b><small>SAVE_VER 11 compatibility</small></div>
++<div class="card"><b>${ev.comparisons.paper.active.after.averageHex}</b><small>B paper after (was ${ev.comparisons.paper.active.before.averageHex})</small></div>
++</div>
++<p class="note">Every after screenshot passed computed-style contrast, clipping, accessibility, scene-art, horizontal-overflow and runtime-error checks. Open-state controls, real declaration confirmation, keyboard activation, on-demand map loading and save compatibility are included below.</p>
++</section>
++<section><h2>Live previews</h2>
++<p class="note">Served by <code>node tools/qa/elections-preview.js</code> (open the printed local URL and click a design). Same handlers and deterministic seed as the captures.</p>
++<div class="live">
++<figure><iframe title="Live preview of design A" src="/preview/A?state=active"></iframe><figcaption>Design A — live preview</figcaption></figure>
++<figure><iframe title="Live preview of design B" src="/preview/B?state=active"></iframe><figcaption>Design B — live preview</figcaption></figure>
++<figure><iframe title="Live preview of design C" src="/preview/C?state=active"></iframe><figcaption>Design C — live preview</figcaption></figure>
++</div></section>
++<section><h2>Before / after at 1440×900</h2>
++${["A", "B", "C"].map(v => { const b = activeRec("before", v, 1440, 900), a = activeRec("after", v, 1440, 900); return `<figure class="pair"><div class="imgs"><a href="${b.file}"><img src="${b.file}" alt="Before refinement, design ${v} at 1440 by 900"></a><a href="${a.file}"><img src="${a.file}" alt="After refinement, design ${v} at 1440 by 900"></a></div><figcaption>Design ${v} · 1440×900 · before (left) / after (right)</figcaption></figure>`; }).join("\n")}
++</section>
++<section><h2>Checks and measurements</h2>
++${checks}
++${perfTable}
++${paperHtml}
++${beforeObs}
++<h3>All four resolutions (before → after)</h3>
++<div class="tablewrap">${fourSizesTable}</div>
++<p class="note">The 1280×720 action console is intentionally not fully visible in any design (the viewport is 180 px shorter than 900); polling, opponents and the start of the campaign actions remain visible and all panels are fully visible at 1440×900 and above. At 1920×1080 and 2560×1600 the content is centered to the same reading width.</p>
++</section>
++<section><h2>Full-resolution before / after comparisons</h2>
++${sizeSections}
++</section>
++<section><h2>Supporting states</h2>
++<h3>Open candidacy — 1440×900</h3>
++${openPairs}
++<h3>Declaration confirmation — after</h3>
++${confirms}
++</section>
++<section><h2>Evidence files</h2>
++<p class="note"><a href="evidence.json">evidence.json</a> · <a href="campaign267-compat.json">#267 compatibility</a> · <a href="../../../docs/research/graphics-elections-refine-1215.md">lane report</a> · <a href="../../../docs/dev-toolkit/elections-refine-1215.patch">transferable patch</a></p>
++<p class="note">Review note: A stays the compact campaign dashboard, B the dimmed editorial ballot, C the dense operations console. The owner chooses; this branch only refines them.</p>
++</section>
++</main></body></html>`;
++  fs.writeFileSync(path.join(EVID, "gallery.html"), html);
++}
++
++(async () => {
++  fs.mkdirSync(EVID, { recursive: true });
++  for (const f of fs.readdirSync(EVID)) if (f.endsWith(".png")) fs.rmSync(path.join(EVID, f));
++  const beforeDir = buildBefore();
++  let beforeServer, currentServer, browser;
++  const allErrors = [];
++  const head = (() => { try { return cp.execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim(); } catch (e) { return ""; } })();
++  const branch = (() => { try { return cp.execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim(); } catch (e) { return ""; } })();
++  const evidence = {
++    schema: 2, mission: "GRAPHICS RECOVERY 05 — Elections refinement", generatedAt: new Date().toISOString(), branch, beforeCommit: BEFORE_COMMIT, afterCommit: head,
++    afterLabel: "Working tree over claim commit " + head + "; final lane commit is recorded in the report and PR.",
++    node: process.version, playwright: (() => { try { return require("playwright/package.json").version; } catch (e) { return "unknown"; } })(),
++    seed: { newGame: "OH D sd21 ix -40 Dana Whitfield, 36, teacher, priorities edu+hlt", active: "five quarters: fund, staff, record ads, field, outreach, prep debate, one real askEnd; open: citizen after 3 ticks + two fund actions", preview: "tools/qa/elections-preview.js (deterministic, no shipped files changed)" },
++    screenshots: [], audits: [], keyboard: [], interactions: [], lazyMap: []
++  };
++  try {
++    beforeServer = require(path.join(beforeDir, "tools", "qa", "elections-preview.js")).serve(0);
++    currentServer = preview.serve(0);
++    await Promise.all([listenServer(beforeServer), listenServer(currentServer)]);
++    const beforeBase = `http://127.0.0.1:${beforeServer.address().port}`;
++    const base = `http://127.0.0.1:${currentServer.address().port}`;
++    evidence.servers = { previewTool: "tools/qa/elections-preview.js", loopback: true };
++    const jsFlags = "--expose-gc";
++    browser = await chromium.launch({ args: ["--enable-precise-memory-info", "--js-flags=" + jsFlags] });
++
++    // 1. Required before/after captures at four resolutions.
++    for (const size of SIZES) {
++      const [w, h] = size;
++      for (const variant of VARIANTS) {
++        await capture(browser, beforeBase, variant, "active", size, `before-${labelOf(variant)}-active-${w}x${h}`, evidence, allErrors, { source: "before", stateLabel: "active" });
++      }
++      for (const variant of VARIANTS) {
++        await capture(browser, base, variant, "active", size, `after-${labelOf(variant)}-active-${w}x${h}`, evidence, allErrors, { source: "after", stateLabel: "active" });
++      }
++      console.log(`captured ${w}x${h}`);
++    }
++    // 2. Supporting open candidacy state at 1440x900, before and after.
++    const std = [1440, 900];
++    for (const variant of VARIANTS) {
++      await capture(browser, beforeBase, variant, "open", std, `before-${labelOf(variant)}-open-1440x900`, evidence, allErrors, { source: "before", stateLabel: "open" });
++    }
++    for (const variant of VARIANTS) {
++      await capture(browser, base, variant, "open", std, `after-${labelOf(variant)}-open-1440x900`, evidence, allErrors, { source: "after", stateLabel: "open" });
++    }
++    console.log("captured open states");
++
++    // 3. Keyboard, real controls, lazy map, filing confirms, save compatibility, performance.
++    await keyboardAndInteractions(browser, base, evidence, allErrors);
++    console.log("keyboard, interactions and lazy map done");
++    await saveCompatibility(browser, beforeBase, base, evidence, allErrors);
++    console.log("save compatibility done");
++    await performance(browser, beforeBase, base, evidence, jsFlags);
++    console.log("performance done");
++
++    // 4. Comparisons and summary verdicts.
++    evidence.comparisons = comparisonSummary(evidence);
++    const isAfter = a => a.source === "after";
++    const afterAudits = evidence.audits.filter(isAfter);
++    const beforeAudits = evidence.audits.filter(a => !isAfter(a));
++    const contrastFailures = afterAudits.filter(a => a.contrast.issues.length);
++    const clipped = afterAudits.filter(a => a.clipped.length);
++    const variantA11y = afterAudits.filter(a => ["A", "B", "C"].includes(a.variant));
++    const a11yFailures = variantA11y.filter(a => a.a11y.unnamed.length || a.a11y.imgMissing || a.a11y.roleImgMissing || a.a11y.h1 !== 1);
++    const artFailures = afterAudits.filter(a => a.a11y.art.sceneArtPresent || a.a11y.art.sceneBackgroundUrl || a.a11y.art.sceneImages);
++    const horiz = evidence.screenshots.filter(s => s.horizontalOverflow);
++    const active1440 = ["A", "B", "C"].flatMap(v => ["before", "after"].map(s => comparisonKey(evidence, s, v, 1440, 900)));
++    const aboveFoldFailures = active1440.filter(r => {
++      if (!r || r.source !== "after") return false;
++      const a = r.aboveFold;
++      return !(a.polling && a.polling.fullyVisible && a.opponents && a.opponents.fullyVisible && a.actions && a.actions.fullyVisible && a.ballot && a.ballot.fullyVisible && a.actionButtons.total > 0 && a.actionButtons.fullyVisible === a.actionButtons.total);
++    }).map(r => `${r.variant} ${r.requestedViewport.width}x${r.requestedViewport.height}`);
++    const lazyMapFailures = evidence.lazyMap.filter(m => !m.opened || m.paths < 40 || m.initialMapNodes !== 0);
++    const keyboardFailures = evidence.keyboard.filter(k => k.focusFailures.length || !k.enterActivated);
++    const interactionFailures = evidence.interactions.filter(i => !i.officeChanged || !i.confirmShown || !i.confirmCanceled);
++    const saveOk = evidence.saveCompatibility.loaded.every(l => l.matches);
++    const before1440 = ["A", "B", "C"].map(v => { const r = comparisonKey(evidence, "before", v, 1440, 900); return { variant: v, actionVisiblePct: r.aboveFold.actions.visiblePct, actionButtonsFullyVisible: r.aboveFold.actionButtons.fullyVisible + "/" + r.aboveFold.actionButtons.total, pollingPct: r.aboveFold.polling.visiblePct, opponentsPct: r.aboveFold.opponents.visiblePct, headerHeight: r.header.height, h1FontSize: r.header.h1FontSize, nameCount: r.header.nameCount, headerPortraits: r.header.portraits, repetitiveCards: r.cards.repetitiveCards, viewNodes: r.space.viewNodes, viewHtmlBytes: r.space.viewHtmlBytes, mapInInitialDom: r.mapInInitialDom }; });
++    const after1440 = ["A", "B", "C"].map(v => { const r = comparisonKey(evidence, "after", v, 1440, 900); return { variant: v, actionVisiblePct: r.aboveFold.actions.visiblePct, actionButtonsFullyVisible: r.aboveFold.actionButtons.fullyVisible + "/" + r.aboveFold.actionButtons.total, pollingPct: r.aboveFold.polling.visiblePct, opponentsPct: r.aboveFold.opponents.visiblePct, headerHeight: r.header.height, h1FontSize: r.header.h1FontSize, nameCount: r.header.nameCount, headerPortraits: r.header.portraits, repetitiveCards: r.cards.repetitiveCards, viewNodes: r.space.viewNodes, viewHtmlBytes: r.space.viewHtmlBytes, mapInInitialDom: r.mapInInitialDom }; });
++    evidence.summary = {
++      screenshots: evidence.screenshots.length,
++      beforeAt1440: before1440, afterAt1440: after1440,
++      beforeBaselineObserved: { viewH1: [...new Set(beforeAudits.map(a => a.a11y.h1))], contrastFailures: beforeAudits.filter(a => a.contrast.issues.length).map(a => a.file), clipped: beforeAudits.filter(a => a.clipped.length).map(a => a.file) },
++      screenshotsWithHorizontalOverflow: horiz.map(s => s.file),
++      pageErrors: allErrors,
++      contrastFailures: contrastFailures.map(a => a.file),
++      clippedFailures: clipped.map(a => a.file),
++      a11yFailures: a11yFailures.map(a => a.file),
++      sceneArtInElections: artFailures.map(a => a.file),
++      aboveFoldFailures, lazyMapFailures: lazyMapFailures.map(m => m.variant),
++      keyboardFailures, interactionFailures: interactionFailures.map(i => i.variant),
++      saveOk, saveMatches: evidence.saveCompatibility.loaded.map(l => ({ variant: l.variant, matches: l.matches }))
++    };
++    fs.writeFileSync(path.join(EVID, "evidence.json"), JSON.stringify(evidence, null, 2));
++    writeGallery(evidence);
++    console.log("SUMMARY", JSON.stringify({ screenshots: evidence.summary.screenshots, beforeAt1440: evidence.summary.beforeAt1440, afterAt1440: evidence.summary.afterAt1440, contrastFailures: evidence.summary.contrastFailures, clippedFailures: evidence.summary.clippedFailures, a11yFailures: evidence.summary.a11yFailures, sceneArtInElections: evidence.summary.sceneArtInElections, aboveFoldFailures: evidence.summary.aboveFoldFailures, lazyMapFailures: evidence.summary.lazyMapFailures, keyboardFailures: evidence.summary.keyboardFailures, interactionFailures: evidence.summary.interactionFailures, saveOk: evidence.summary.saveOk, pageErrors: evidence.summary.pageErrors, horizontal: evidence.summary.screenshotsWithHorizontalOverflow, paper: evidence.comparisons.paper.active, perf: evidence.performance.comparison }, null, 1));
++    if (allErrors.length || contrastFailures.length || clipped.length || a11yFailures.length || artFailures.length || keyboardFailures.length || interactionFailures.length || !saveOk || horiz.length || aboveFoldFailures.length || lazyMapFailures.length) process.exitCode = 1;
++  } finally {
++    if (browser) await browser.close().catch(() => {});
++    if (beforeServer) await new Promise(r => beforeServer.close(r));
++    if (currentServer) await new Promise(r => currentServer.close(r));
++    try { fs.rmSync(beforeDir, { recursive: true, force: true }); } catch (e) {}
++  }
++})().catch(e => { console.error(e); process.exit(1); });

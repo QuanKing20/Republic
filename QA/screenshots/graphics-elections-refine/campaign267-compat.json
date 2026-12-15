@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "mission": "GRAPHICS RECOVERY 05 — compatible with PR #267 campaign corrections",
+  "disposableWorktree": "C:/Users/dquan/AppData/Local/Temp/republic-elections-refine-compat (removed after verification)",
+  "base": "Refinement working tree (claim commit c233355b2 over b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa)",
+  "pr267Commit": "bb75ba218fd497dfd9bb4330200fe9c8b09316b9",
+  "patchApplied": {
+    "source": "docs/dev-toolkit/campaign-stability-1215.patch at bb75ba218fd497dfd9bb4330200fe9c8b09316b9",
+    "applyCheck": "pass",
+    "filesChanged": ["src/career.js", "src/office.js", "tests/campaign-lifecycle.test.js", "tools/qa/campaign-stability/campaign-stability.js"]
+  },
+  "overlapWithRefinement": [],
+  "refinementFiles": ["src/elections.js", "src/elections.css", "tests/elections-reset.test.js", "tools/qa/elections-preview.js", "tools/qa/elections-refine-review.js"],
+  "tests": {
+    "command": "node --test tests/campaign-lifecycle.test.js tests/elections-reset.test.js",
+    "campaignLifecyclePass": 14,
+    "electionsRefinePass": 6,
+    "fail": 0,
+    "total": 20
+  },
+  "browser": {
+    "command": "node tools/qa/campaign-stability/campaign-stability.js",
+    "ok": true,
+    "harnessOk": true,
+    "scenarios": 9,
+    "checksPassed": 80,
+    "checksFailed": 0,
+    "defectsReproduced": 0,
+    "pageErrors": 0,
+    "scenarioNames": [
+      "nominee-preservation-ush",
+      "nominee-seat-wording",
+      "primary-withdrawal",
+      "filing-deadline",
+      "stale-prompt-other-office",
+      "primary-other-office-accept",
+      "primary-other-office-decline",
+      "officeholder-stale-prompt",
+      "defeat-and-comeback"
+    ]
+  },
+  "refinedCandidatesSmoke": {
+    "preview": "tools/qa/elections-preview.js in the combined disposable worktree",
+    "A": { "actionChanged": true, "before": { "cash": 60, "cap": 2, "map": 0 }, "after": { "cash": 76, "cap": 1 }, "mapLoaded": 1, "mapPaths": 52 },
+    "B": { "actionChanged": true, "before": { "cash": 60, "cap": 2, "map": 0 }, "after": { "cash": 76, "cap": 1 }, "mapLoaded": 1, "mapPaths": 52 },
+    "C": { "actionChanged": true, "before": { "cash": 60, "cap": 2, "map": 0 }, "after": { "cash": 76, "cap": 1 }, "mapLoaded": 1, "mapPaths": 52 },
+    "errors": []
+  },
+  "result": "Compatible: the six #267 corrections apply cleanly to the refined tree, all 20 focused unit tests pass, the #267 browser suite passes 80/80, and refined A/B/C still render, act and load the lazy map with zero errors."
+}

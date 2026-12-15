@@ -288,6 +288,15 @@
       "remote": "9bacecf8d5c2f24dc592b1016545952fff009cda",
       "note": "Elections reconstruction: campaign-hq art removed from default banner; three working review designs A/B/C; 28 before/after captures, accessible gallery and evidence; focused tests 73/73 pass; save version and artwork preserved; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T18:29:38.394Z",
+      "branch": "freebuff/graphics-elections-refine-1215",
+      "head": "4f34fc59ee26f6cc98ee3a686357c22031839944",
+      "owner": "graphics-elections-refine-1215",
+      "remote": "c233355b24d046fe06784ecaf99d2fd84807d287",
+      "note": "Elections refinement: compact A/B/C hierarchy, dimmed B ballot, lazy map; 43 before/after captures clean; #267 compat 20/20 tests + 80/80 browser; patch verified",
+      "dirty": []
     }
   ]
 }
