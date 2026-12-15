@@ -279,6 +279,15 @@
       "remote": "abde0ac55123ba73d4ef1f703476841cbc8741e8",
       "note": "Final consolidated desktop candidate: #262 graphics integrated on #263, W1-W5 security tests closed, opt-in/design/package/save/a11y gates pass; full tracked suite 1731/1721/10 skip/0 fail; package 588 sha bbb3053c with 7/7 acceptance; kit dev-only; 133 cases and six shards preserved; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T18:40:53.687Z",
+      "branch": "freebuff/graphics-legislature-1215",
+      "head": "3b55d7511a97699ed552805c098d1ca5f0be2274",
+      "owner": "graphics-legislature-1215",
+      "remote": "a38ab9490c3910ec560ead250df9b026a78ce184",
+      "note": "Graphics Recovery 04: recovered Legislature lane and published two isolated playable alternatives A Institutional Chamber and B Floor Operations behind ST.lg 3/4; real model and shipped handlers, original/M1/M2 preserved; 8 regression tests, full suite 1739/1727 pass/12 skip/0 fail, audit-m16 clean, hash-pinned evidence refreshed; 32 real captures at four desktop sizes and six role/workflow states with gallery/evidence; no merge, no simulation/save changes, owner ZIP owned by Work integration.",
+      "dirty": []
     }
   ]
 }
