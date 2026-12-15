@@ -55,6 +55,7 @@ const nightSave = runToNight(1, "OH", "D", "ush", "strong").save;
   p.on("pageerror", e => errors.push(e.message)); p.on("console", e => { if (e.type() === "error") errors.push(e.text()); });
   p.on("request", r => { if (/^https?:/.test(r.url())) errors.push(r.url()); });
   const file = pathToFileURL(path.join(root, m.entry)).href;
+  const game = pathToFileURL(path.join(root, "Game/index.html")).href;
   await p.goto(file);
   for (const size of ["1440", "1280"]) for (const scene of scenes) {
    await p.selectOption("#size", size); await p.selectOption("#scene", scene);
@@ -86,7 +87,7 @@ const nightSave = runToNight(1, "OH", "D", "ush", "strong").save;
   await p.goto(file); await p.locator('a[data-foundation="foundation"]').click(); await p.waitForURL(/theme=foundation/);
   assert(await p.evaluate(() => Preview.theme === "foundation" && Chamber.status().theme === "foundation"), "foundation link applies foundation");
   // Opening C preserved: exactly the approved plate and unmodified tokens with the foundation theme active.
-  await p.goto(file + "?look=dusk");
+  await p.goto(game + "?look=dusk");
   const opening = await p.evaluate(() => {
    const el = document.querySelector(".op-C"), h = document.querySelector(".op-C h1");
    const read = () => { const c = getComputedStyle(el), hc = getComputedStyle(h); return { plate: /legislative-chamber\.webp/.test(c.backgroundImage), color: c.color, hColor: hc.color, hFont: hc.fontFamily, theme: document.documentElement.getAttribute("data-ch-theme") }; };
@@ -94,8 +95,8 @@ const nightSave = runToNight(1, "OH", "D", "ush", "strong").save;
    return { opC: !!el, a, clean, back, same: JSON.stringify(a.plate) === JSON.stringify(clean.plate) && a.color === clean.color && a.hColor === clean.hColor && a.hFont === clean.hFont && JSON.stringify([a.color, a.hColor, a.hFont]) === JSON.stringify([back.color, back.hColor, back.hFont]) };
   });
   assert.equal(opening.opC, true); assert.equal(opening.a.plate, true, "Opening C uses the approved legislative-chamber.webp"); assert.equal(opening.same, true, "Opening C unchanged by foundation tokens");
-  const openingCh = await p.evaluate(() => { const el = document.querySelector(".op-C"), h = document.querySelector(".op-C h1"); const read = () => { const c = getComputedStyle(el), hc = getComputedStyle(h); return { plate: /legislative-chamber\.webp/.test(c.backgroundImage), color: c.color, hColor: hc.color, hFont: hc.fontFamily }; }; const a = read(); const out = []; for (const th of ["chamber-a", "chamber-b"]) { document.documentElement.setAttribute("data-ch-theme", "foundation"); Preview.theme = th; render(); out.push({ same: JSON.stringify(read()) === JSON.stringify(a), body: document.body.classList.contains("chm"), chm: document.body.getAttribute("data-chm") }); } Preview.theme = "foundation"; render(); return out; });
-  assert(openingCh.every(x => x.same && x.body && x.chm === x.chm), "Opening C unchanged under Chamber 01 themes"); assert.equal(openingCh[0].chm, "a"); assert.equal(openingCh[1].chm, "b");
+  const openingCh = await p.evaluate(() => { const read = () => { const el = document.querySelector(".op-C"), h = document.querySelector(".op-C h1"); const c = getComputedStyle(el), hc = getComputedStyle(h); return { plate: /legislative-chamber\.webp/.test(c.backgroundImage), color: c.color, hColor: hc.color, hFont: hc.fontFamily }; }; const a = read(); const out = []; for (const th of ["chamber-a", "chamber-b"]) { document.documentElement.setAttribute("data-ch-theme", "foundation"); Preview.theme = th; render(); out.push({ same: JSON.stringify(read()) === JSON.stringify(a), body: document.body.classList.contains("chm"), chm: document.body.getAttribute("data-chm") }); } Preview.theme = "foundation"; render(); return out; });
+  assert(openingCh.every(x => x.same && x.body), "Opening C unchanged under Chamber 01 themes"); assert.equal(openingCh[0].chm, "a"); assert.equal(openingCh[1].chm, "b");
   // Live theme switch through the real Designs dialog.
   await p.keyboard.press("Alt+g");
   assert.match(await p.locator("#lanes-note").innerText(), /Shared theme:.*integrated in this preview \(PR #287\)/);
@@ -132,7 +133,7 @@ const nightSave = runToNight(1, "OH", "D", "ush", "strong").save;
    const info = await p.evaluate(() => ({ console: !!document.querySelector(".ca-el.ca-el-console"), folio: !!document.querySelector(".ca-el.ca-el-folio"), save: saveText() === window.__s0 }));
    assert.equal(info.console, mode === "D", "Elections " + mode + " console shape"); assert.equal(info.folio, mode === "E", "Elections " + mode + " folio shape"); assert.equal(info.save, true, "Elections " + mode + " save untouched");
   }
-  await p.keyboard.press("Alt+g"); await p.locator('#designs [name="elections"]').selectOption("original"); await p.click('#designs [value="apply"]'); await p.locator(".nav-btn").filter({ hasText: "News" }).click();
+  await p.keyboard.press("Alt+g"); await p.locator('#designs [name="elections"]').selectOption("original"); await p.click('#designs [value="apply"]'); await p.locator('.rail [aria-label="Press"]').click();
   for (const [mode, plate] of [["C", true], ["D", false]]) {
    await p.keyboard.press("Alt+g"); await p.locator('#designs [name="press"]').selectOption(mode); await p.click('#designs [value="apply"]');
    const info = await p.evaluate(() => ({ press: !!document.querySelector(".ca-press"), plate: !!document.querySelector(".ca-plate-img"), save: saveText() === window.__s0 }));

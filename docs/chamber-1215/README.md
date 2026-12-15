@@ -18,7 +18,7 @@
 | Input | Exact revision | Treatment in V5 |
 | --- | --- | --- |
 | V4 base (#286) | `d8ba303724e1a4ecb9200b8ad5a18474b6da8274` | Branch base, presets/groups, gallery/builder pattern |
-| Opening C (#266) | `9c2b61e0a7c558863b8dfaa62545a84e3a303156` | Byte-exact `opening.css`, `opening.js`, `legislative-chamber.webp` |
+| Opening C (#266) | `9c2b61e0a7c558863b8dfaa62545a84e3a303156` | Reference-locked: byte-exact `opening.css` and `legislative-chamber.webp`; exact #266 `opening.js` source plus only the reversible preview dispatcher (built hash `06799f3b…` recorded in `SOURCES.json`, source pin `c4eb1a9d…` verified before patching) |
 | #284 security closure | `79e732ca06a77dc5ec2020216ad8f72ecd5db10e` | Three test/tool files integrated on branch; outside ZIP payload |
 | #285 carry fix | `f0adfc9834b11cdc342d61ab4e2223da0193254e` | One-line `src/screens.js`; QA parity tools/tests |
 | Chamber 01 (#287) | `529e9109adaa7ffd057e1694889d9330bdd1f69c` | Byte-exact `chamber.css` → `src/chamber01.css`; two theme adapters |
@@ -33,7 +33,7 @@
 - **Focused tests** — `node --test tests/chamber-foundation.test.js tests/chamber-follows-office.test.js tests/courts-judicial-classification.test.js tests/desktop-security-closure.test.js tests/save-gov-integrity.test.js tests/ui-action-parity.test.js`: **34 pass, 0 fail**.
 - **Visual review** — reviewed 1440×900 Chamber 01 A/B Office captures and 1280×720 Elections D/E, Press C/D and Poll C/D captures: Chamber 01 A shows the immersive hero with Office-specific art and the B ledger; Chamber 02 D/E are portrait-led and typographic respectively; Press C and Poll C carry the explicitly labeled illustrative news-room plate; Press D and Poll D are typographic; no clipped or overlapping primary controls.
 
-The single-extraction ZIP is built from this clean release commit and verified after extraction; its path, size and SHA-256 are recorded in `DEVELOPMENT.md`, `docs/COMPLETION.md` and the #63/#65 handoff. The manifest revision is the clean commit the ZIP was built from.
+**Single-extraction ZIP:** `dist/Republic-Chamber-Foundation-1215.zip` — **31,500,938 bytes**, SHA-256 `09393b0c926ff5ff1a6d39668e21f4ea7cf04f99a236e6bff639368458dc7881`, manifest revision `a30da0c654fb332e9a03e1e5e001f1f330068288` (clean build head). Extracted to `qa-report/chamber-v5-extract` and checked with `node tools/qa/comparison-v5/verify.cjs qa-report/chamber-v5-extract`: **735 hashes, 118 images, 4 presets + foundation, Opening C lock, integrated Chamber 01/02 lanes, theme reversibility, carry click, live switches OK** (exit 0). Hosted CI has not been awaited or polled; no merge, owner acceptance, production security clearance or spending is claimed.
 
 ## Reproduction
 
@@ -49,8 +49,8 @@ LOG=docs/chamber-1215/contrast.json node tools/qa/comparison-v5/contrast.cjs dis
 node --test tests/chamber-foundation.test.js tests/chamber-follows-office.test.js tests/courts-judicial-classification.test.js tests/desktop-security-closure.test.js tests/save-gov-integrity.test.js tests/ui-action-parity.test.js
 
 # After committing the clean build head:
-python tools/qa/comparison-v5/bundle.py dist/Republic-Chamber-Foundation-<short>.zip
-python -c "import zipfile; zipfile.ZipFile('dist/Republic-Chamber-Foundation-<short>.zip').extractall('qa-report/chamber-v5-extract')"
+python tools/qa/comparison-v5/bundle.py dist/Republic-Chamber-Foundation-1215.zip
+python -c "import zipfile; zipfile.ZipFile('dist/Republic-Chamber-Foundation-1215.zip').extractall('qa-report/chamber-v5-extract')"
 node tools/qa/comparison-v5/verify.cjs qa-report/chamber-v5-extract
 ```
 
