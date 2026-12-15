@@ -106,6 +106,8 @@ The verifier writes `docs/chamber-institutional-refinement/evidence.json` and th
 
 ## Handoff
 
+Draft PR: https://github.com/QuanKing20/Republic/pull/291
+
 - Open the V3 comparison package and choose **Legislature A/B** or **Executive A/B** in Designs.
 - The refinement is on by default. Clear **Chamber refinement** or add `?refine=classic` to compare the previous A/B screens.
 - The refinement is independent of the Original, M1, and M2 designs.
