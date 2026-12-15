@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Republic • Graphics comparison V4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d161e;color:#efeade;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main{max-width:1800px;width:90%;margin:auto;padding:3vh 0}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header,footer{border-block:1px solid #3a494e;padding:16px 0}header{border-top:0}
+small{font:bold 12px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.18em;color:#e8bf81;text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}h1{font:64px/1.1 Georgia,serif;letter-spacing:-.04em}h2{font:30px Georgia,serif;margin:26px 0 12px}h3{font:22px/1.2 Georgia,serif}
+p{color:#b6c5cf;max-width:65ch}header p{margin-top:6px}a,button,select{font:inherit;color:inherit;border:1px solid #657581;background:#14212b;padding:8px 14px;text-decoration:none;cursor:pointer;border-radius:4px}
+a{white-space:nowrap}.primary{color:#182128;background:#e4c085;font-weight:700;padding:13px 24px}a:hover,button:hover{border-color:#ffdb91;filter:brightness(1.17)}
+:focus-visible{outline:3px solid #ffce89;outline-offset:3px}nav{margin:22px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}.leg-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.exec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.night-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+figure{min-width:0}.shot{display:block;padding:0;width:100%;overflow:hidden}img{display:block;width:100%;height:auto}figcaption{padding:10px 0}figcaption p{font-size:14px;margin-top:5px}
+figcaption .row{align-items:flex-start}figcaption a{padding:6px 10px;font-size:14px}
+.leg-grid figcaption{padding:10px 0}.leg-grid h3{font-size:18px}.leg-grid p{font-size:13px}
+.exec-grid figcaption{padding:10px 0}.exec-grid h3{font-size:18px}.exec-grid p{font-size:13px}
+.night-grid figcaption{padding:10px 0}.night-grid h3{font-size:18px}.night-grid p{font-size:13px}
+footer{margin-top:24px;font-size:14px;border-bottom:0;display:block}footer p{max-width:110ch;margin:6px 0}
+dialog{max-width:none;width:96vw;padding:12px;background:#0d161e;color:inherit;border:0}dialog::backdrop{background:#05090deF}dialog img{object-fit:contain;max-height:86vh;margin-top:8px}
+@media(max-width:1100px){.leg-grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.night-grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div><small>Political sandbox &nbsp; / &nbsp; Graphics comparison V4</small><h1>Republic</h1></div>
+<div><strong>One career, seven design groups</strong><p>Open Designs or press Alt+G to mix styles without leaving your career. Reload to restore the launch preset.</p></div>
+<a class="primary" href="Game/index.html?look=dusk">Play suggested dark →</a></header>
+<nav aria-label="Comparison"><h2>Compare the review screens</h2><div class="row">
+<label>Screen <select id="scene"><option value="legislature">Chamber</option><option value="executive">Executive</option><option value="elections">Elections</option><option value="night">Election night</option><option value="title">Opening</option><option value="office">Office</option><option value="press">Press</option><option value="poll">Poll Watch</option></select></label>
+<label>Desktop <select id="size"><option value="1440">1440 × 900</option><option value="1280">1280 × 720</option></select></label></div></nav>
+<p>Office, Elections, Press, Poll watch, Executive and Election night show one Ohio career. Executive uses a governed Ohio fixture with a real bill on the desk; Chamber uses a controlled Pennsylvania chamber with live bills and a recorded division. Opening is the main menu. Election night captures a real U.S. House result produced by the game simulation.</p>
+<section id="presets" class="grid" aria-label="Play a preset"></section>
+<h2>Legislature designs</h2>
+<p>Both new alternatives and the existing previews render the real chamber and keep the original available. Choose one here, or combine it with any preset in Designs.</p>
+<section id="leg-grid" class="leg-grid" aria-label="Play a Legislature design"></section>
+<h2>Executive designs</h2>
+<p>Original keeps the shipped Executive screen. A · Briefing puts decisions and the cabinet first; B · Cabinet room is a tabbed workspace with a master/detail cabinet. Both use the real state, handlers and lazy levers.</p>
+<section id="exec-grid" class="exec-grid" aria-label="Play an Executive design"></section>
+<h2>Election night designs</h2>
+<p>Original keeps the shipped night overlay unchanged. A · Broadcast adds a live count desk, vote-share trend, real state map and final result card; B · Dossier is a political results sheet with reporting ledger, electoral performance, consequences and career record. Both read the real election state, support Next report, Skip to results and Continue, and never alter a result.</p>
+<section id="night-grid" class="night-grid" aria-label="Play an Election night design"></section>
+<footer><p>Separate preview slots under <code>republic.compare08</code>, shared by all presets. Your normal saves and all earlier preview namespaces (<code>republic.compare07</code>, <code>republic.compare06</code> and <code>republic.compare05</code>) are not touched. Browser quota is shared; back up important careers first. Use Load career to import a copy, or Designs → Import previous preview save to copy a slot from an earlier preview. Export progress before moving the folder.</p>
+<p>Included: Elections refinement (#273), Legislature Original/M1/M2/A/B (#274) with render-bounding reviewed for keyboard focus, screen reader semantics and scrolling, Executive Original/A/B (#277), and Election Night Original/A/B (#281) as an exact preview-only runtime delta around the shipped <code>nightH</code>. The 1280×720 Elections comparison puts campaign actions first. #281's developer preview tooling is not included. FB2's desktop security closure (#284, 79e732ca) is released externally and fixes four inherited base test/tool findings; those fixed test/tool files are outside this package. Production security clearance requires owner integration of #284 and is not claimed here. Career holdout remains blocked; this is an internal visual review with no production merge.</p><small>Build REVISION_ID</small></footer>
+<dialog aria-label="Screenshot"><div class="row"><button id="prev" type="button">← Previous</button><span id="label"></span><button id="next" type="button">Next →</button><button id="close" type="button">Close</button></div><img alt=""></dialog>
+</main>
+<script>
+"use strict";
+const SIZES={1440:"1440 × 900",1280:"1280 × 720"};
+const SCENES={legislature:"Chamber",executive:"Executive",elections:"Elections",night:"Election night",title:"Opening",office:"Office",press:"Press",poll:"Poll Watch"};
+const PRESETS=[
+ ["dusk","Suggested dark","Chamber · Ledger · Elections C · Print · Legislature A · Executive A · Night A"],
+ ["original","Original","Reference presentation with campaign lifecycle fixes"],
+ ["ink","Civic","Civic · Ledger · Elections A · Print · Legislature A · Executive A · Night A"],
+ ["studio","Studio","Gazette · Horizontal · Elections B · Broadcast · Legislature B · Executive B · Night B"]
+];
+const LEG_ENTRIES=[["original","Original","Earlier Legislature renderer"],["M1","M1 · Division Floor","Division floor preview"],["M2","M2 · Order Paper","Order Paper preview"],["A","A · Institutional Chamber","Seating, committees and arithmetic"],["B","B · Floor Operations","Next actions, pipeline and floor count"]];
+const EXEC_ENTRIES=[["original","Original","Shipped Executive screen"],["a","A · Briefing","Decision queue, cabinet table and lazy levers"],["b","B · Cabinet room","Tabbed workspace and master/detail cabinet"]];
+const NIGHT_ENTRIES=[["original","Original","Shipped election-night overlay"],["a","A · Broadcast","Live count desk, trend chart, map and final card"],["b","B · Dossier","Reporting ledger, performance, consequences and record"]];
+const one=id=>document.getElementById(id);
+const sceneSel=one("scene"),sizeSel=one("size"),dialog=one("dialog"),presetsEl=one("presets"),legEl=one("leg-grid"),execEl=one("exec-grid"),nightEl=one("night-grid");
+let current=0,images=[];
+function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!=null)node.textContent=text;return node;}
+function shotButton(src,alt,title,description,playLabel,playHref,dataKey,dataValue){
+ const fig=el("figure");
+ const button=el("button","shot");button.type="button";
+ const img=document.createElement("img");img.src=src;img.alt=alt;img.loading="eager";button.append(img);
+ const cap=el("figcaption","row"),text=el("div");
+ text.append(el("h2",null,title),el("p",null,description));
+ const link=el("a",null,"Play →");link.href=playHref;link.setAttribute("aria-label",playLabel);link.setAttribute("data-"+dataKey,dataValue);
+ cap.append(text,link);fig.append(button,cap);
+ button.addEventListener("click",()=>openShot(img));
+ return fig;
+}
+function fillGrids(){
+ const sizeKey=Object.hasOwn(SIZES,sizeSel.value)?sizeSel.value:"1440";
+ const sceneKey=Object.hasOwn(SCENES,sceneSel.value)?sceneSel.value:"legislature";
+ const sizeText=SIZES[sizeKey],sceneText=SCENES[sceneKey];
+ presetsEl.replaceChildren();legEl.replaceChildren();execEl.replaceChildren();nightEl.replaceChildren();
+ for(const [key,title,desc] of PRESETS){
+  const fig=shotButton("Screens/"+sizeKey+"-"+key+"-"+sceneKey+".jpg",title+" · "+sceneText+" · "+sizeText,title,desc,"Play "+title,"Game/index.html?look="+encodeURIComponent(key),"look",key);
+  presetsEl.append(fig);
+ }
+ for(const [key,title,desc] of LEG_ENTRIES){
+  legEl.append(shotButton("Screens/"+sizeKey+"-leg-"+key+".jpg",title+" · Legislature · "+sizeText,title,desc,"Play "+title+" Legislature","Game/index.html?look=original&leg="+encodeURIComponent(key),"leg",key));
+ }
+ for(const [key,title,desc] of EXEC_ENTRIES){
+  execEl.append(shotButton("Screens/"+sizeKey+"-exec-"+key+".jpg",title+" · Executive · "+sizeText,title,desc,"Play "+title+" Executive","Game/index.html?look=original&executive="+encodeURIComponent(key),"exec",key));
+ }
+ for(const [key,title,desc] of NIGHT_ENTRIES){
+  const param=key==="original"?"original":key.toUpperCase();
+  nightEl.append(shotButton("Screens/"+sizeKey+"-night-"+key+".jpg",title+" · Election night · "+sizeText,title,desc,"Play "+title+" Election night","Game/index.html?look=original&night="+encodeURIComponent(param),"night",key));
+ }
+ images=[...document.querySelectorAll(".shot img")];
+}
+function show(i){
+ if(!images.length)return;
+ current=(i+images.length)%images.length;
+ const photo=images[current],dialogImg=dialog.querySelector("img");
+ dialogImg.src=photo.getAttribute("src");dialogImg.alt=photo.alt;
+ one("label").textContent=photo.alt;
+ if(!dialog.open)dialog.showModal();
+}
+function openShot(img){images=[...document.querySelectorAll(".shot img")];show(images.indexOf(img));}
+sceneSel.addEventListener("change",fillGrids);
+sizeSel.addEventListener("change",fillGrids);
+one("close").addEventListener("click",()=>dialog.close());
+one("prev").addEventListener("click",()=>show(current-1));
+one("next").addEventListener("click",()=>show(current+1));
+dialog.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(current+1);if(e.key==="ArrowLeft")show(current-1);});
+fillGrids();
+</script></body></html>
