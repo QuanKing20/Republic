@@ -122,6 +122,7 @@ test("start gallery exposes presets, five Legislature choices, three Executive c
  assert.match(s,/Career holdout remains blocked/);
  assert.match(s,/REVISION_ID/);
  assert.equal((s.match(/<dialog /g)||[]).length,1,"one lightbox dialog");
+ assert.match(s,/<dialog id="dialog" aria-label="Screenshot">/);
  assert.doesNotMatch(s,/innerHTML\s*=|insertAdjacentHTML|eval\(/,"gallery DOM is built with escaped createElement/textContent only");
 });
 test("bundle and verification scripts require one direct V4 ZIP, exact pins, Night runtime and 86 gallery images",()=>{
