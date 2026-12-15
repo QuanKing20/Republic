@@ -261,6 +261,15 @@
       "remote": "f46b6c5815051bbf05bdc67217b9b6fefb695cc0",
       "note": "Consolidated #255's visual delta onto #256: 4 source/style files, Visual Studio tools/tests/workflow/evidence; 133-case schedule reuses 109 measured weights and estimates 24 with proof timing=partial; full suite 1717/1707 pass/10 skip, fault tests 10/10, audit-m16 clean, 12 captures 0 defects, package 588 sha 23816753, secret history 0; no merge/release/PCX.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T13:28:35.543Z",
+      "branch": "freebuff/desktop-release-closure-1215",
+      "head": "3bdfa2b60333d7b193f88faa8973a7cfd4cc3546",
+      "owner": "desktop-release-closure-1215",
+      "remote": "9e8fbb267a692a23e76c062a6c66707de1461fee",
+      "note": "Release closure: integrated 4447f299 regression fix, 8fcfdfaf security correction and #260 campaign lifecycle (8/8; 7/8 fail on base); exact 133-case profile from run 49414184399 (815s six-shard model vs 1186s four); full suite 1726/1714/12/0, Pillow 10/10, Playwright 24/24, audit-m16 0/0/0, package 588 sha 24198073 with 6/6 browser acceptance, secret scan 0, saves/artwork/#261 untouched; no merge.",
+      "dirty": []
     }
   ]
 }
