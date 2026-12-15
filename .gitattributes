@@ -1,3 +1,8 @@
 *.cmd text eol=crlf
 *.bat text eol=crlf
 *.patch -text
+
+# Byte-exact pinned Chamber lane transfers (LF preserved on checkout)
+tools/qa/comparison-v5/chamber01.css -text
+tools/qa/comparison-v5/chamber-art.css -text
+tools/qa/comparison-v5/chamber-art.js -text

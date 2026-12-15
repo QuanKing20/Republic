@@ -47,8 +47,8 @@ assert sources['lanes']['theme']['status'] == 'integrated_in_preview' and source
 assert sources['chamber01Integration']['pr'] == 287 and sources['chamber01Integration']['status'] == 'integrated_in_preview'
 assert sources['chamber02Integration']['pr'] == 289 and sources['chamber02Integration']['status'] == 'integrated_in_preview'
 assert hashlib.sha256(assets['Game/src/chamber01.css']).hexdigest() == '86934cf4bb025cb690865cb400ccba365fc854c3d6606b5f6ad33037208092ba'
-assert hashlib.sha256(assets['Game/src/chamber-art.css']).hexdigest() == sources['chamber02Integration']['transferred']['src/chamber-art.css']['sha256']
-assert hashlib.sha256(assets['Game/src/chamber-art.js']).hexdigest() == sources['chamber02Integration']['transferred']['src/chamber-art.js']['sha256']
+assert hashlib.sha256(assets['Game/src/chamber-art.css']).hexdigest() == sources['lanes']['art']['files']['tools/qa/chamber-art-coherence/chamber-art.css']['transferredSha256']
+assert hashlib.sha256(assets['Game/src/chamber-art.js']).hexdigest() == sources['lanes']['art']['files']['tools/qa/chamber-art-coherence/chamber-art.js']['transferredSha256']
 assert sources['namespace']['preview'] == 'republic.compare09.'
 assert sources['namespace']['previousPreviews'] == ['republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.']
 for key, h in [('opening.css', sources['openingC']['files']['opening.css']['sha256']),
