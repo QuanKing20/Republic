@@ -1,3 +1,32 @@
+## Dec 15 GRAPHICS RECOVERY 01 — ELECTIONS RECONSTRUCTION (`freebuff/graphics-elections-reset-1215`, from `145e968aa`)
+
+Isolated review lane for the failed Elections graphical acceptance. The default Elections banner no longer calls
+`sceneH("hq", …)`: it renders a typographic campaign masthead (`electionsBannerH()` in `src/elections.js`) over a
+CSS gradient, while the `hq` scene mapping in `src/scenes.js` stays for election-night/moment art. No artwork
+file, portrait, save format or game mechanic changed; `SAVE_VER` stays 11, and `ST.el = 0` keeps the existing
+renderer apart from the cleaned banner and a 1440 task-label wrap fix.
+
+Three genuinely different, working Elections designs are selectable in Settings → Elections (preview) or
+`?el=A|B|C`: **A** premium political management (no art, registers + action cards), **B** restrained editorial
+dossier using the approved L materials (walnut board, brass rules, serif, numbered sections, parchment only for
+ballot/declaration documents), **C** campaign operations/data-led (metrics strip, deployment console, finance
+rail). All data is live and all controls call shipped handlers; rendering does not mutate state. Recommended
+direction for owner review: **B**; nothing is merged or shipped as final.
+
+Evidence: 28 real browser screenshots from `tools/qa/elections-review.js` (before from exact `145e968` via
+`git archive`; after this branch) at 1280×720, 1440×900, 1920×1080, 2560×1600 plus open/confirm states;
+accessible comparison gallery and 3 live iframe previews at `QA/screenshots/graphics-elections-reset/gallery.html`
+(`node tools/qa/elections-preview.js` → `http://127.0.0.1:8020/`); machine evidence in `evidence.json`.
+Requested viewport = effective CSS viewport (DPR 1, scale 1) at every capture. 0 page errors, 0 horizontal
+overflow, 0 clipping, 0 contrast failures (lowest after 5.99:1), named controls, 10 visible keyboard focus stops
+and Enter-activated fundraising per design, real petition/office/declare-confirm flows, and an original-build
+SAVE_VER 11 save loaded unchanged into A/B/C. Performance investigated: median render A +4.2%, B +12.5% (+0.6 ms),
+C +10.4% (+0.5 ms); block medians A +4.0%, B +10.0%, C +9.1%; heap after GC +0.2% for all three, no growth over
+40 renders, no timers/listeners/retained refs. Focused tests: new `tests/elections-reset.test.js` 3/3 plus a11y,
+desktop-design, campaign-lifecycle, citizen-budget, election/electoral, nominee-save, save-gov-integrity and
+autosave pass; `tests/harness.js` restored unchanged so save-integrity evidence stays valid. Details:
+`docs/research/graphics-elections-reset-1215.md`.
+
 ## Dec 15 FINAL CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-final-candidate-1215`, from #263 `5685250e1`)
 
 One reviewable candidate on isolated branch `freebuff/desktop-final-candidate-1215` from released #263
