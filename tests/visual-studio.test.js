@@ -67,19 +67,27 @@ test("the served page is the shipped page plus a base, a storage shim and one bo
 });
 
 test("a scenario cannot read or overwrite the player's storage", () => {
-  // A stand-in for the browser: a real store with one saved career, and a document for the flag.
+  // A stand-in for the browser: real stores with one saved career and real sentinel durable stores, plus a document
+  // for the cookie and flag. The sentinels distinguish "removed" from "never present".
   const saved = new Map([["rpsA", "CAREER"], ["rpsSet", "{\"toast\":1}"]]);
-  let writes = 0;
+  const sessionSaved = new Map([["rps1", "SESSION_CAREER"]]);
+  let writes = 0, sessionWrites = 0;
+  const store = (map, onWrite) => ({
+    getItem: (k) => (map.has(String(k)) ? map.get(String(k)) : null),
+    setItem: (k, v) => { onWrite(); map.set(String(k), String(v)); },
+    removeItem: (k) => { onWrite(); map.delete(String(k)); },
+    clear: () => { onWrite(); map.clear(); },
+    key: () => null,
+    length: map.size,
+  });
+  const sentinel = (name) => ({ durableStore: name });
   const win = {
-    localStorage: {
-      getItem: (k) => (saved.has(String(k)) ? saved.get(String(k)) : null),
-      setItem: (k, v) => { writes++; saved.set(String(k), String(v)); },
-      removeItem: (k) => { writes++; saved.delete(String(k)); },
-      clear: () => { writes++; saved.clear(); },
-      key: () => null,
-      length: 0,
-    },
-    document: { documentElement: { dataset: {} } },
+    localStorage: store(saved, () => writes++),
+    sessionStorage: store(sessionSaved, () => sessionWrites++),
+    indexedDB: sentinel("indexedDB"),
+    caches: sentinel("caches"),
+    navigator: { storage: sentinel("navigator.storage") },
+    document: { documentElement: { dataset: {} }, cookie: "real=1" },
   };
   const ctx = vm.createContext({ window: win });
   runIsolation(ctx);
@@ -90,16 +98,28 @@ test("a scenario cannot read or overwrite the player's storage", () => {
   win.localStorage.removeItem("rpsSet");
   const seen = win.localStorage.getItem("rpsA");
   win.localStorage.clear();
+  win.sessionStorage.setItem("rps2", "FIXTURE");
+  const sessionSeen = win.sessionStorage.getItem("rps2");
+  win.document.cookie = "leak=1";
 
   assert.equal(writes, 0, "the scenario wrote to the player's storage");
+  assert.equal(sessionWrites, 0, "the scenario wrote to the player's session storage");
   assert.equal(saved.get("rpsA"), "CAREER", "the saved career was changed");
   assert.equal(saved.get("rpsSet"), "{\"toast\":1}");
+  assert.equal(sessionSaved.get("rps1"), "SESSION_CAREER", "the saved session career was changed");
   assert.equal(seen, "FIXTURE", "the scenario could not read back its own write");
+  assert.equal(sessionSeen, "FIXTURE", "the scenario could not read back its own session write");
   assert.equal(win.localStorage.length, 0, "clear did not empty the studio's own store");
   assert.equal(win.localStorage.getItem("rpsSet"), null, "the studio inherited the player's settings");
   assert.strictEqual(win.indexedDB, undefined, "IndexedDB is still reachable from a scenario");
+  assert.strictEqual(win.caches, undefined, "CacheStorage is still reachable from a scenario");
+  assert.strictEqual(win.navigator.storage, undefined, "navigator.storage is still reachable from a scenario");
+  assert.equal(win.document.cookie, "", "a scenario could keep a cookie");
   assert.equal(win.document.documentElement.dataset.studioStorage, "isolated");
-  assert.equal(typeof win.sessionStorage.setItem, "function", "sessionStorage is not shimmed");
+  assert.equal(win.__studioStorage.ok.sessionStorage, true, "sessionStorage is not shimmed");
+  assert.equal(typeof win.sessionStorage.setItem, "function", "sessionStorage has no setItem");
+  assert.deepEqual(win.__studioStorage.ok, { localStorage: true, sessionStorage: true, indexedDB: true,
+    caches: true, cookie: true, storage: true }, "a durable store was reported missing or left unreplaced");
 });
 
 test("the isolation shim answers every durable store, and says so", () => {
@@ -145,12 +165,48 @@ test("when the shim cannot install, the scene is marked failed and does not boot
   assert.match(script, /The scenario did not start/);
 });
 
+test("the shim fails closed when any durable store cannot be replaced", () => {
+  const sentinel = (name) => ({ durableStore: name });
+  const cases = [
+    ["indexedDB", (win) => { Object.defineProperty(win, "indexedDB", { value: sentinel("indexedDB"), configurable: false, writable: false }); }, /indexedDB/],
+    ["caches", (win) => { Object.defineProperty(win, "caches", { value: sentinel("caches"), configurable: false, writable: false }); }, /caches/],
+    ["navigator.storage", (win) => { Object.defineProperty(win.navigator, "storage", { value: sentinel("navigator.storage"), configurable: false, writable: false }); }, /storage/],
+    ["cookie", (win) => { Object.defineProperty(win.document, "cookie", { get: () => "real=1", set: () => { }, configurable: false }); }, /cookie/],
+  ];
+  for (const [name, lock, why] of cases) {
+    const win = { navigator: {}, document: { documentElement: { dataset: {} } } };
+    lock(win);
+    const ctx = vm.createContext({ window: win });
+    runIsolation(ctx);
+    assert.equal(win.document.documentElement.dataset.studioStorage, "failed", name + " was not failed closed");
+    assert.match(win.document.documentElement.dataset.studioStorageWhy, why, name + " is not named as the failed store");
+    if (name === "indexedDB") assert.strictEqual(win.indexedDB.durableStore, "indexedDB", "the sentinel did not survive the fixture");
+    if (name === "caches") assert.strictEqual(win.caches.durableStore, "caches", "the sentinel did not survive the fixture");
+    if (name === "navigator.storage") assert.strictEqual(win.navigator.storage.durableStore, "navigator.storage");
+    if (name === "cookie") assert.equal(win.document.cookie, "real=1");
+  }
+});
+
 test("the live frame is sandboxed, so the storage shim is the second layer and not the only one", () => {
   const html = VS.studioSection({ base: ROOT, ...record, h });
-  assert.ok(/<iframe id="studioLive"[^>]*sandbox="allow-scripts"/.test(html), "the frame is not sandboxed");
+  const tag = (html.match(/<iframe\b[^>]*\bid="studioLive"[^>]*>/) || [])[0];
+  assert.ok(tag, "the live frame is missing");
+  const attrs = tag.match(/\ssandbox="([^"]*)"/g) || [];
+  assert.equal(attrs.length, 1, "the frame must carry exactly one sandbox attribute: " + tag);
+  assert.equal(attrs[0].trim(), 'sandbox="allow-scripts"', "the frame sandbox must be exactly allow-scripts: " + tag);
+  assert.doesNotMatch(tag, /allow-same-origin/, "the frame was given same-origin access");
   // The served page carries the same policy as a header, so opening a scenario in its own tab is sandboxed too.
   const src = fs.readFileSync(path.join(ROOT, "tools", "qa", "art-director", "artwork-lab-gallery.js"), "utf8");
   assert.match(src, /"content-security-policy": "sandbox allow-scripts"/);
+});
+
+test("scenePage inserts the scenario script literally, including dollar replacement patterns", () => {
+  const script = 'console.log("$& $` $\' $$");';
+  const page = VS.injectScenePage('<html><head></head><body>game</body></html>', "probe", script);
+  assert.ok(page.includes(script), "a replacement pattern in the script was expanded");
+  assert.equal((page.match(/<head>/g) || []).length, 1, "the head was duplicated by a replacement pattern");
+  assert.equal((page.match(/<\/body>/g) || []).length, 1, "the body close was duplicated by a replacement pattern");
+  assert.match(page, /<script data-studio-scene="probe">/);
 });
 
 test("an unknown scenario and a page with no body are refused, not served blank", () => {

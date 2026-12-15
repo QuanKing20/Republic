@@ -174,8 +174,9 @@ function studioIsolate(win) {
   } catch (e) { ok.cookie = false; }
   // The origin-private file system is another durable store; the game does not use it, so it is removed with IndexedDB.
   try { ok.storage = put(win.navigator, "storage", undefined); } catch (e) { ok.storage = false; }
-  // The three stores the game actually reads decide the flag. The sandboxed frame is the second layer behind it.
-  var core = ok.localStorage && ok.sessionStorage && ok.indexedDB;
+  // Every durable store the shim answers decides the flag. A failure in any one of them fails closed; the sandboxed
+  // frame is the second layer behind it.
+  var core = ok.localStorage && ok.sessionStorage && ok.indexedDB && ok.caches && ok.cookie && ok.storage;
   try { win.__studioStorage = { local: local, session: session, ok: ok }; } catch (e) { /* a read-only global is not fatal */ }
   try {
     win.document.documentElement.dataset.studioStorage = core ? "isolated" : "failed";
@@ -242,14 +243,19 @@ function sceneScript(id) {
  * shadow the other. The shim goes into the head because every game script is at the end of the body: a scenario must
  * never run a line of game code against the owner's saved career.
  */
+function injectScenePage(html, id, script) {
+  const body = String(html);
+  if (!/<head[^>]*>/i.test(body) || !/<\/body>/i.test(body)) throw new Error("index.html has no head or body to inject into");
+  // Function replacers: a script or shim containing `$&`, `$'` or `$$` must be inserted literally, not expanded.
+  return body
+    .replace(/<head([^>]*)>/i, (_, attrs) => `<head${attrs}><base href="/game/">${isolateScript()}`)
+    .replace(/<\/body>/i, () => `<script data-studio-scene="${id}">${script}</script></body>`);
+}
+
 function scenePage(id, html) {
   const script = sceneScript(id);
   if (!script) return null;
-  const body = String(html);
-  if (!/<head[^>]*>/i.test(body) || !/<\/body>/i.test(body)) throw new Error("index.html has no head or body to inject into");
-  return body
-    .replace(/<head([^>]*)>/i, `<head$1><base href="/game/">${isolateScript()}`)
-    .replace(/<\/body>/i, `<script data-studio-scene="${id}">${script}</script></body>`);
+  return injectScenePage(html, id, script);
 }
 
 // ------------------------------------------------------------------------------------------------- permitted files
@@ -507,7 +513,7 @@ function studioSection(o) {
 }
 
 module.exports = {
-  SCENARIOS, STAGES, ROLE_SETUP, sceneScript, scenePage, studioSection, byId, ROOT,
+  SCENARIOS, STAGES, ROLE_SETUP, sceneScript, scenePage, injectScenePage, studioSection, byId, ROOT,
   studioIsolate, isolateScript, gameFile, galleryFile, names, GAME_ALLOW, GALLERY_EXT,
 };
 
