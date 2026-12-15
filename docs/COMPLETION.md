@@ -192,6 +192,16 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Playable build | 588 files, 14,613,890 bytes; `Play Republic.cmd` at the root builds and opens it; no tests, tools, QA material or developer notes inside |
 | Open | Owner review of `ELX` and the consolidated candidate; human play of story expiries; #236 stays inert |
 
+## Final consolidated desktop candidate (2026-12-15, `freebuff/desktop-final-candidate-1215`)
+| Item | State |
+|---|---|
+| #262 graphics delta on #263 | **Integrated selectively.** Six visual source/style files, desktop-polish and Executive repair evidence/docs, and `.gitattributes`; #262's ledger edits skipped. Design lock **6/6**, design preservation **5/5**; opt-in and resilience evidence refreshed on work commit `80afdf30a` and **22/22** tests pass |
+| Security-test gaps W1–W5 | **Closed.** Durable-store sentinels and fail-closed core flags; exact iframe `sandbox="allow-scripts"` with no `allow-same-origin`; benchmark cells clipped by code point and entity-encoded with `tests/bench-brief.test.js`; `$&` literal replacement; cookie/store isolation flag. Five mutations killed; targeted security tests **22/22** |
+| Gates on the candidate | Full tracked suite **1,731 tests, 1,721 pass, 10 skipped, 0 fail** (186.5 s); focused set **164/164**; simulation plan **8/8** with all **133** cases, digest `1d37a2b1…`, six-shard schedule preserved; `audit-m16` **0/0/0**; repository audit **0 high**; secret scan **0 findings** tracked and full history |
+| Package and saves | **588 entries, 14,622,432 bytes**, SHA-256 `bbb3053c74b2d0244657b69682d7af90e1aeca95a66fcd7a9610869269572b04`, **0 development entries**, **7/7** acceptance steps (Chromium offline open, eight-quarter save reload identical); `SAVE_VER` 11 and old saves 7–10 verified; `assets/`, `index.html`, `src/contest.js` unchanged; PCX off |
+| Playtest kit and workflows | Development-only patch under `docs/playtest-kit/` (0 tracked `QA/playtest/` files, 0 package entries; 16/16 tests pass when applied in an isolated worktree). Alpha-endurance branch filters updated; draft PR carries `integrated-qa`; no hosted CI polling |
+| Open | Hosted exact-revision gates; 10 Pillow fault tests skipped locally (no Pillow); human painting judgment remains. No merge or release approval |
+
 ## Desktop release closure (2026-12-15, `freebuff/desktop-release-closure-1215`)
 | Item | State |
 |---|---|

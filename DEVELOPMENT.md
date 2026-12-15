@@ -1,3 +1,35 @@
+## Dec 15 FINAL CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-final-candidate-1215`, from #263 `5685250e1`)
+
+One reviewable candidate on isolated branch `freebuff/desktop-final-candidate-1215` from released #263
+`5685250e132dd8b98d6ec16c6dc2ff556f64780a`. It selectively integrates #262's corrected desktop graphics and
+evidence, keeps every #263 security, campaign, regression and simulation correction, closes Claude's remaining
+W1–W5 security-test gaps, and keeps the playtest kit development-only. No merge, release approval, spending,
+mobile work, engine migration, approved-art replacement or PCX enablement.
+
+**Graphics and evidence.** Six source/style files from #262's corrected delta (`src/menu.js`, `src/pollwatch.js`,
+`src/scenes.js`, `src/screens.js`, `src/ui.js`, `src/ui3.css`) and its evidence/docs/attributes were integrated;
+its ledger edits were not taken. Design lock **6/6 ok**, design preservation **5/5**, opt-in and resilience
+evidence refreshed on work commit `80afdf30a` with **0 rejects/errors** and **22/22** evidence tests.
+
+**Security-test gaps.** W1 durable-store sentinels and fail-closed flags (`indexedDB`, `caches`,
+`navigator.storage`, cookie isolation); W2 exact single `sandbox="allow-scripts"` with no `allow-same-origin`;
+W3 code-point-clipped, entity-encoded benchmark cells in `tools/dev/bench-brief.js` with new
+`tests/bench-brief.test.js`; W4 function replacers so `$&` is literal; W5 the isolation flag is part of the
+core decision. Five mutations are killed; the targeted security tests pass **22/22**.
+
+**Checks.** Full tracked suite `node --test $(git ls-files 'tests/*.test.js')`: **1,731 tests, 1,721 pass, 10
+skipped, 0 fail** (186.5 s, exit 0); the 10 skips are Pillow pixel-fault tests because Pillow is absent locally.
+Focused regression set **164/164**; opt-in/resilience evidence **22/22**; simulation plan **8/8** with the exact
+133-case profile (digest `1d37a2b1…`, six shards, 815 s model vs 1,186 s on four) and 218 files each in exactly
+one of four test shards; `audit-m16` **0 errors, 0 defects, 0 overflow**; repository audit **0 high**; secret
+scan **0 findings** (tracked tree and full history); package **588 entries, 14,622,432 bytes**, SHA-256
+`bbb3053c74b2d0244657b69682d7af90e1aeca95a66fcd7a9610869269572b04`, **0 development entries**, **7/7**
+acceptance steps (Chromium offline open and byte-identical eight-quarter save reload). Save version stays 11;
+old saves 7–10 load; `assets/`, `index.html` and `src/contest.js` unchanged; PCX remains off. Playtest kit is
+only `docs/playtest-kit/` (patch applies cleanly and **16/16** tests pass in an isolated worktree; 0 tracked
+`QA/playtest/` files). Hosted CI not awaited or polled. Details:
+`docs/dev-toolkit/desktop-final-candidate-1215.md`.
+
 ## Dec 15 DESKTOP RELEASE CLOSURE (`freebuff/desktop-release-closure-1215`, from #259 `6856d2a7`)
 
 One candidate for the next desktop release. It integrates the hosted simulation-plan repair (`4447f299`), Work's
