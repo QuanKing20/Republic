@@ -357,6 +357,34 @@
         "?? tools/foundry/eval/",
         "?? tools/foundry/rank.js"
       ]
+    },
+    {
+      "at": "2026-12-15T20:20:34.499Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "57605b4d4d76755248f95030385213870e574200",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "57605b4d4d76755248f95030385213870e574200",
+      "note": "Task skills, doctor, Windows names/tar/python, lock wait, clearer errors; tests",
+      "dirty": [
+        "M docs/foundry-review/tools/holdout.js",
+        " M skills/coordinate/SKILL.md",
+        " M skills/design/SKILL.md",
+        " M skills/diagnose/SKILL.md",
+        " M skills/discover/SKILL.md",
+        " M skills/evaluate/SKILL.md",
+        " M skills/integrate/SKILL.md",
+        " M skills/measure/SKILL.md",
+        " M skills/package/SKILL.md",
+        " M skills/play/SKILL.md",
+        " M skills/review/SKILL.md",
+        " M tests/foundry-hardening.test.js",
+        " M tools/foundry/core.js",
+        " M tools/foundry/evidence.js",
+        " M tools/foundry/index.js",
+        " M tools/foundry/package.js",
+        "?? docs/foundry/results/retrieval-holdout-2.json",
+        "?? tools/foundry/doctor.js"
+      ]
     }
   ]
 }

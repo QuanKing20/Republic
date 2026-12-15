@@ -26,7 +26,7 @@ function preflight(base,branch,owner){
  return {...status,verified:verified.trim()};
 }
 const help=`Republic Foundry · node tools/foundry COMMAND
-  brief "task" | skills | skill NAME | atlas ID
+  doctor | brief "task" | skills | skill NAME | atlas ID
   preflight BASE BRANCH OWNER | scope BASE HEAD [OTHER]
   demo visual|defect ID
   run visual|defect ID BASE HEAD VARIANT
@@ -46,6 +46,7 @@ async function command(cmd,...args){
  case undefined:case "help":return help;
  case "brief":return brief(args.join(" ")).text;
  case "skill":return skill(a);
+ case "doctor":return require("./doctor").doctor();
  case "skills":return data.skills.map(s=>s.id+" — "+s.trigger).join("\n");
  case "atlas":return atlas(a);
  case "scope":return scope(a,b,c);
@@ -77,6 +78,6 @@ async function command(cmd,...args){
  }
 }
 if(require.main===module)command(...process.argv.slice(2)).then(v=>console.log(typeof v==="string"?v:JSON.stringify(v,null,2))).catch(e=>{
- console.error(String(e.message).split("\n")[0].slice(0,240));process.exitCode=1;
+ console.error(/^Republic Foundry/.test(e.message)?e.message:String(e.message).split("\n")[0].slice(0,300));process.exitCode=1;
 });
 module.exports={command,demos,scope};

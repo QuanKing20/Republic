@@ -1,21 +1,23 @@
 ---
 name: integrate
-description: Use when combining or reviewing candidates. Republic desktop development only.
+description: Use before merging or handing a candidate to review: exact heads, stale evidence, combined tree, tests that apply. Keywords: merge, integrate, handoff, stale, candidate, conflict.
 ---
 # Integrate
 
-Read AGENTS.md and live #63 and #65. Supply trusted base and head, allowed paths, receipt from a separate channel. Replace uppercase placeholders with reviewed values. Choose a fresh run name each time.
+Read AGENTS.md and live #63 and #65 first. Run commands from the repository root; replace NEWID with a fresh lowercase run name (2–49 letters, digits, hyphens) and BASE/HEAD with full 40-character SHAs.
 
-```sh
-node tools/foundry scope BASE HEAD
-```
+**Inputs** — The candidate head, its base and the evidence you are relying on.
 
-Inspect conflicts and unrelated diffs. Compare actual trees and check controls before enabling an adapter. Run focused tests, scheduler and required integration gates. Check all security findings including SARIF. Record unrun checks. Update both ledgers and release through the ownership protocol. Never merge automatically.
+**Steps**
+1. `node tools/foundry scope BASE HEAD` and compare with every other open branch's paths.
+2. Re-verify each receipt you rely on: `node tools/foundry verify … RECEIPT` replays it; a receipt from an older tool revision is rejected as stale, which is correct.
+3. Run the tests that apply to the combined tree, not only the branch's focused ones.
+4. Record head SHA, tree SHA and results on #63 and #65; never merge without an explicit gate.
 
-**Output** — Changed paths, overlap and revision metadata. Record what was tested and what remains open.
+**Output** — Exact head and tree, applicable tests with counts including skips, open items. Record what was tested and what remains open.
 
 **Pattern** — A scoped builder avoids replacing shared screens. [#271](https://github.com/QuanKing20/Republic/commit/492597cce11ba748ed824009bbaba12601126968)
 
 **Pitfall** — A passing focused campaign test does not clear the holdout. [#275](https://github.com/QuanKing20/Republic/commit/e917ea08a9c752e25882e687a5e681459526a57c)
 
-**Limit** — This workflow covers its named inputs only. The examples confer no release or design approval. See docs/foundry/README.md for schemas, prerequisites and failure handling.
+**Limit** — Advisory. Examples confer no release or design approval. See docs/foundry/README.md for schemas, prerequisites and failure handling.

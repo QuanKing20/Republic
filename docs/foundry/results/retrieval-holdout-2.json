@@ -1,0 +1,44 @@
+{
+ "purpose": "Fresh retrieval holdout 2 (cases 61-120 of the review's ordering; disjoint from the review's 60 and the 24 discovery cases). Hardened brief vs frozen Foundry brief vs stock brief vs raw literal.",
+ "n": 60,
+ "hardenedRevision": "57605b4d4d76755248f95030385213870e574200",
+ "frozenRevision": "26a7ae6a3edd20a307e16b17b6e05e200f7c895a",
+ "recall4": {
+  "literal": 0.206,
+  "stock": 0.339,
+  "frozenFoundry": 0.372,
+  "hardenedBrief": 0.6
+ },
+ "allExpected": {
+  "stock": 0.25,
+  "frozenFoundry": 0.267,
+  "hardenedBrief": 0.483
+ },
+ "medianMs": {
+  "stock": 161.7,
+  "frozenFoundry": 167.3,
+  "hardenedBrief": 26.7
+ },
+ "hardened_minus_frozen": {
+  "meanDelta": 0.228,
+  "ci95": [
+   0.094,
+   0.367
+  ],
+  "wins": 23,
+  "ties": 30,
+  "losses": 7
+ },
+ "hardened_minus_stock": {
+  "meanDelta": 0.261,
+  "ci95": [
+   0.128,
+   0.392
+  ],
+  "wins": 24,
+  "ties": 31,
+  "losses": 5
+ },
+ "design_corpus_recall4_hardened": 0.553,
+ "note": "Ranker design used the review corpus (cases 1-60) and the 24 discovery cases; only holdout 2 is unseen. Reproduce: OFFSET=60 node tools/foundry/eval/holdout.js WORKTREE out.json 60"
+}

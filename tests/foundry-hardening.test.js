@@ -83,3 +83,63 @@ test("scorer: unreported tokens are excluded, duplicate evaluator keys and reuse
   assert.throws(() => schedule(mkPlan({}, t => ({ ...t, key: H("shared") }))), /reused prompt or key/);
   assert.throws(() => schedule(mkPlan({}, t => ({ ...t, key: t.prompt }))), /reused prompt or key/);
 });
+
+const { brief } = require("../tools/foundry/knowledge"), { rankFiles } = require("../tools/foundry/rank"), cp = require("node:child_process");
+const root = path.resolve(__dirname, "..");
+test("brief: IDF ranking finds the module a task names, with matched terms and an honest no-match signal", () => {
+  const b = brief("fundraising primary defeat campaign");
+  assert.ok(b.files.length === 4 && b.files.includes("src/career.js"), b.files.join());
+  assert.match(b.text, /1\. src\/[a-z]+\.js — [a-z]+×\d+/);
+  assert.ok(b.text.length <= 2600);
+  const none = brief("zzzz qqqq xxxx");
+  assert.deepEqual(none.files, []); assert.deepEqual(none.skills, []);
+  assert.match(none.text, /NO SOURCE MATCH/);
+  assert.throws(() => brief("a\nb")); assert.throws(() => brief("x"));
+});
+test("brief: lesson notes never inject file paths into the ranked list", () => {
+  const ranked = rankFiles(root, "fundraising primary defeat campaign", 4).map(r => r.file);
+  assert.deepEqual(brief("fundraising primary defeat campaign").files, ranked);
+});
+test("ranking is deterministic and cheap", () => {
+  const t = process.hrtime.bigint(); rankFiles(root, "law ledger"); const first = rankFiles(root, "law ledger");
+  assert.deepEqual(first, rankFiles(root, "law ledger"));
+  assert.ok(Number(process.hrtime.bigint() - t) / 1e6 < 2000);
+});
+test("Windows device names and unsafe names are refused; error text names the fix", () => {
+  for (const n of ["con", "nul", "aux", "prn", "com1", "lpt9", "CON"]) assert.throws(() => core.id(n), /device name/);
+  for (const n of ["NUL", "con.json", "aux.png", "com3.txt"]) assert.throws(() => core.file(n));
+  assert.equal(core.file("observations.json"), "observations.json"); assert.equal(core.id("election-proof"), "election-proof");
+  assert.throws(() => core.exact("HEAD"), /full 40-character/);
+  assert.throws(() => core.exact("f".repeat(40)), /not in this clone/);
+});
+test("snapshot extracts through a relative tar name (no drive-letter ambiguity)", () => {
+  const s = core.snapshot(sha);
+  try { assert.ok(fs.existsSync(path.join(s.tmp, "index.html")) && fs.existsSync(path.join(s.tmp, "src"))); assert.ok(!fs.existsSync(path.join(s.tmp, "sources.tar"))); }
+  finally { s.cleanup(); }
+});
+test("python is found among python, python3, py or PYTHON, else a clear error", () => {
+  const { python } = require("../tools/foundry/package"), old = process.env.PYTHON;
+  try { process.env.PYTHON = "my-python"; assert.equal(python(), "my-python"); delete process.env.PYTHON; const p = cp.spawnSync("python3", ["--version"]); if (!p.error) assert.ok(["python", "python3", "py"].includes(python())); }
+  finally { if (old === undefined) delete process.env.PYTHON; else process.env.PYTHON = old; }
+});
+test("doctor reports every dependency with a fix and never throws", () => {
+  const d = require("../tools/foundry/doctor").doctor();
+  for (const n of ["node", "git", "tar", "playwright (visual demos only)", "axe-core (visual demos only)", "python 3 (pack only)"]) assert.ok(d.checks.some(c => c.name === n), n);
+  for (const c of d.checks) assert.ok(c.ok || typeof c.fix === "string" && c.fix.length > 0, c.name);
+  assert.equal(typeof d.ready.brief, "boolean");
+});
+test("every command in every skill exists; skills are task procedures, not fixed demos", () => {
+  const src = fs.readFileSync(path.join(root, "tools/foundry/index.js"), "utf8"), known = new Set([...src.matchAll(/case "([a-z-]+)"/g)].map(m => m[1]));
+  const demoLines = [];
+  for (const dir of fs.readdirSync(path.join(root, "skills"))) {
+    const t = fs.readFileSync(path.join(root, "skills", dir, "SKILL.md"), "utf8");
+    assert.match(t, new RegExp("^---\\nname: " + dir + "\\ndescription: .{60,400}\\n---\\n"));
+    assert.ok(/\*\*Steps\*\*\n1\./.test(t) && t.includes("**Inputs**") && t.includes("**Output**") && t.includes("**Pitfall**") && t.includes("**Limit**"), dir);
+    for (const m of t.matchAll(/node tools\/foundry ([a-z-]+)/g)) assert.ok(known.has(m[1]), dir + ": unknown subcommand " + m[1]);
+    for (const m of t.matchAll(/node (tools\/[\w./-]+\.js)/g)) assert.ok(fs.existsSync(path.join(root, m[1])), dir + ": missing " + m[1]);
+    if (/foundry demo /.test(t)) demoLines.push(dir);
+    assert.ok(t.length < 2600, dir + " is too long for a small context");
+  }
+  assert.ok(demoLines.length <= 5);
+  for (const dir of ["discover", "coordinate"]) assert.ok(!/foundry demo /.test(fs.readFileSync(path.join(root, "skills", dir, "SKILL.md"), "utf8")));
+});
