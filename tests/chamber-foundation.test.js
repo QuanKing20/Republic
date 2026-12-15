@@ -58,6 +58,11 @@ test("Opening C lock pins the exact #266 files, plate and palette without repain
  assert.doesNotMatch(css, /\.op-C/, "foundation CSS must not target .op-C");
  assert.ok(read("start.html").includes("Opening C (Chamber) from exact #266"), "gallery names the Opening C lock");
  assert.match(read("verify.cjs"), /Opening C unchanged by foundation tokens/);
+ // The built preview opening.js is verified by the recorded deterministic dispatcher hash, while the source pin stays the #266 lock.
+ assert.match(b, /previewSha256/); assert.match(b, /previewTransform/);
+ assert.match(read("bundle.py"), /previewSha256/);
+ assert.match(read("verify.cjs"), /previewSha256/);
+ assert.match(read("start.html"), /opening\.js<\/code> keeps the exact #266 source plus only the reversible preview dispatcher/);
 });
 
 test("#284 three-file security closure is integrated byte-for-byte with safe fixtures and argv handling", () => {

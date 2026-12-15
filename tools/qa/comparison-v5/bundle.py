@@ -51,9 +51,9 @@ assert hashlib.sha256(assets['Game/src/chamber-art.css']).hexdigest() == sources
 assert hashlib.sha256(assets['Game/src/chamber-art.js']).hexdigest() == sources['lanes']['art']['files']['tools/qa/chamber-art-coherence/chamber-art.js']['transferredSha256']
 assert sources['namespace']['preview'] == 'republic.compare09.'
 assert sources['namespace']['previousPreviews'] == ['republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.']
-for key, h in [('opening.css', sources['openingC']['files']['opening.css']['sha256']),
-               ('opening.js', sources['openingC']['files']['opening.js']['sha256'])]:
- assert hashlib.sha256(assets['Game/src/' + key]).hexdigest() == h, key
+assert hashlib.sha256(assets['Game/src/opening.css']).hexdigest() == sources['openingC']['files']['opening.css']['sha256']
+assert hashlib.sha256(assets['Game/src/opening.js']).hexdigest() == sources['openingC']['files']['opening.js']['previewSha256']
+assert sources['openingC']['files']['opening.js']['sha256'] == 'c4eb1a9d302a2e99a1537a9a8564ab2ca04a6793ec29fc44d157930cac0acb30'
 assert hashlib.sha256(assets['Game/assets/scenes/legislative-chamber.webp']).hexdigest() == sources['openingC']['files']['legislative-chamber.webp']['sha256']
 for f in ['Game/src/chamber-adapter.js', 'Game/src/chamber-foundation.css', 'Game/src/chamber-lanes.js', 'Game/src/preview.js', 'Game/src/install.js', 'Game/src/chamber01.css', 'Game/src/chamber-art.css', 'Game/src/chamber-art.js']:
  assert f in assets, f

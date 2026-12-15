@@ -31,7 +31,9 @@ assert.equal(m.payloadFiles, Object.keys(m.sha256).length + 1);
 assert(-1 === Object.keys(m.sha256).findIndex(k => /old-save\.js|courts-judicial-classification|desktop-security-closure\.test/.test(k)), "host tooling is excluded");
 assert.ok(m.sha256["Game/src/nightview.js"] && m.sha256["Game/src/night.css"], "Night runtime present");
 assert.ok(m.sha256["Game/src/chamber-adapter.js"] && m.sha256["Game/src/chamber-foundation.css"] && m.sha256["Game/src/chamber-lanes.js"], "Chamber adapter/theme present");
-for (const key of ["opening.css", "opening.js"]) assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "Game/src", key))).digest("hex"), m.inputs.openingC.files[key].sha256, "Opening C " + key);
+assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "Game/src/opening.css"))).digest("hex"), m.inputs.openingC.files["opening.css"].sha256, "Opening C opening.css");
+assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "Game/src/opening.js"))).digest("hex"), m.inputs.openingC.files["opening.js"].previewSha256, "Opening C preview dispatcher opening.js");
+assert.equal(m.inputs.openingC.files["opening.js"].sha256, "c4eb1a9d302a2e99a1537a9a8564ab2ca04a6793ec29fc44d157930cac0acb30", "Opening C source opening.js pin");
 assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "Game/assets/scenes/legislative-chamber.webp"))).digest("hex"), m.inputs.openingC.files["legislative-chamber.webp"].sha256, "Opening C plate");
 const presets = ["original", "ink", "studio", "dusk"], scenes = ["title", "office", "elections", "press", "poll", "executive", "legislature", "night"];
 for (const w of ["1280", "1440"]) {

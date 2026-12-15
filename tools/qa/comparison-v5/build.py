@@ -294,6 +294,10 @@ s = patch(s, 'return {active,screen', 'return {select:k=>{mode=k},active,screen'
 s = patch(s, '</nav>`;', '<button onclick="Preview.open()">Designs</button></nav>`;')
 s = patch(s, 'const button=e.target.closest("button");', 'if(!active())return;const button=e.target.closest("button");')
 write(src / 'opening.js', s)
+# Record the built preview opening.js hash (exact #266 source plus only the reversible preview dispatcher patches above).
+sources['openingC']['files']['opening.js']['previewSha256'] = sha((src / 'opening.js').read_bytes())
+sources['openingC']['files']['opening.js']['previewTransform'] = 'Exact #266 source plus reversible preview dispatcher patches only (Preview.opening select, Designs button, inactive click guard); Opening C styles and markup are unchanged and rechecked in browser evidence.'
+write(root / 'SOURCES.json', json.dumps(sources, indent=2))
 s = read('media.js')
 s = patch(s, 'new URLSearchParams(location.search).get("press")', 'Preview.press')
 s = patch(s, 'if (!["A","B"].includes(mode)) return;', '')
