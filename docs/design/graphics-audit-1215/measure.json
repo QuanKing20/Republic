@@ -1,0 +1,395 @@
+{
+ "baseline": {
+  "tabs": {
+   "Office": {
+    "render": {
+     "median": 1.3,
+     "p95": 1.8
+    },
+    "heapMB": 7.7,
+    "dom": 454,
+    "texts": 177,
+    "contrastFail": 5,
+    "worst": 1.08,
+    "worstTxt": "Advance a quarter",
+    "under12": 37,
+    "minFs": 10.5,
+    "chrome": {
+     "top": 900,
+     "bar": 72
+    }
+   },
+   "People": {
+    "render": {
+     "median": 2.9,
+     "p95": 5.4
+    },
+    "heapMB": 8.2,
+    "dom": 927,
+    "texts": 334,
+    "contrastFail": 2,
+    "worst": 1.08,
+    "worstTxt": "Advance a quarter",
+    "under12": 70,
+    "minFs": 10.5,
+    "chrome": {
+     "top": 900,
+     "bar": 72
+    }
+   },
+   "Legislature": {
+    "render": {
+     "median": 2.9,
+     "p95": 4.5
+    },
+    "heapMB": 7.8,
+    "dom": 993,
+    "texts": 174,
+    "contrastFail": 2,
+    "worst": 1.08,
+    "worstTxt": "Advance a quarter",
+    "under12": 36,
+    "minFs": 10.5,
+    "chrome": {
+     "top": 900,
+     "bar": 72
+    }
+   },
+   "Elections": {
+    "render": {
+     "median": 2.9,
+     "p95": 4.6
+    },
+    "heapMB": 9.9,
+    "dom": 508,
+    "texts": 139,
+    "contrastFail": 3,
+    "worst": 1.08,
+    "worstTxt": "Advance a quarter",
+    "under12": 27,
+    "minFs": 10.5,
+    "chrome": {
+     "top": 900,
+     "bar": 72
+    }
+   },
+   "Economy": {
+    "render": {
+     "median": 0.9,
+     "p95": 1.2
+    },
+    "heapMB": 8.8,
+    "dom": 425,
+    "texts": 124,
+    "contrastFail": 1,
+    "worst": 1.08,
+    "worstTxt": "Advance a quarter",
+    "under12": 49,
+    "minFs": 10.5,
+    "chrome": {
+     "top": 900,
+     "bar": 72
+    }
+   },
+   "News": {
+    "render": {
+     "median": 0.7,
+     "p95": 1
+    },
+    "heapMB": 7.8,
+    "dom": 322,
+    "texts": 107,
+    "contrastFail": 1,
+    "worst": 1.08,
+    "worstTxt": "Advance a quarter",
+    "under12": 40,
+    "minFs": 10.5,
+    "chrome": {
+     "top": 900,
+     "bar": 72
+    }
+   }
+  },
+  "1280x720": {
+   "visibleContentPx": 544,
+   "stickyTop": 104,
+   "bar": 72,
+   "hScroll": false
+  },
+  "zoom200": {
+   "visibleContentPx": 145,
+   "stickyTop": 144,
+   "bar": 72,
+   "hScroll": false
+  },
+  "smoke": {
+   "navPeople": true,
+   "dossier": true,
+   "advance": true,
+   "focusVisible": false
+  },
+  "errors": []
+ },
+ "a": {
+  "tabs": {
+   "Office": {
+    "render": {
+     "median": 1.4,
+     "p95": 3.6
+    },
+    "heapMB": 7.7,
+    "dom": 460,
+    "texts": 174,
+    "contrastFail": 4,
+    "worst": 1.15,
+    "worstTxt": "Review decision",
+    "under12": 2,
+    "minFs": 11.5,
+    "chrome": {
+     "top": 900,
+     "bar": 54
+    }
+   },
+   "People": {
+    "render": {
+     "median": 2.8,
+     "p95": 4.3
+    },
+    "heapMB": 8.5,
+    "dom": 933,
+    "texts": 331,
+    "contrastFail": 1,
+    "worst": 1.88,
+    "worstTxt": "100% neutral",
+    "under12": 3,
+    "minFs": 11,
+    "chrome": {
+     "top": 900,
+     "bar": 54
+    }
+   },
+   "Legislature": {
+    "render": {
+     "median": 2.7,
+     "p95": 3.9
+    },
+    "heapMB": 7.4,
+    "dom": 999,
+    "texts": 171,
+    "contrastFail": 1,
+    "worst": 1.09,
+    "worstTxt": "Draft a bill",
+    "under12": 8,
+    "minFs": 11,
+    "chrome": {
+     "top": 900,
+     "bar": 54
+    }
+   },
+   "Elections": {
+    "render": {
+     "median": 2.3,
+     "p95": 3.1
+    },
+    "heapMB": 9.6,
+    "dom": 514,
+    "texts": 133,
+    "contrastFail": 2,
+    "worst": 1.21,
+    "worstTxt": "Fundraise (a slot in your sche",
+    "under12": 0,
+    "minFs": 12,
+    "chrome": {
+     "top": 900,
+     "bar": 54
+    }
+   },
+   "Economy": {
+    "render": {
+     "median": 1,
+     "p95": 1.6
+    },
+    "heapMB": 8.4,
+    "dom": 431,
+    "texts": 121,
+    "contrastFail": 0,
+    "worst": 99,
+    "worstTxt": "",
+    "under12": 1,
+    "minFs": 11,
+    "chrome": {
+     "top": 900,
+     "bar": 54
+    }
+   },
+   "News": {
+    "render": {
+     "median": 0.9,
+     "p95": 2.6
+    },
+    "heapMB": 6.7,
+    "dom": 328,
+    "texts": 101,
+    "contrastFail": 0,
+    "worst": 99,
+    "worstTxt": "",
+    "under12": 2,
+    "minFs": 10.5,
+    "chrome": {
+     "top": 900,
+     "bar": 54
+    }
+   }
+  },
+  "1280x720": {
+   "visibleContentPx": 614,
+   "stickyTop": 52,
+   "bar": 54,
+   "hScroll": false
+  },
+  "zoom200": {
+   "visibleContentPx": 306,
+   "stickyTop": 0,
+   "bar": 54,
+   "hScroll": false
+  },
+  "smoke": {
+   "navPeople": true,
+   "dossier": true,
+   "advance": true,
+   "focusVisible": true
+  },
+  "errors": []
+ },
+ "b": {
+  "tabs": {
+   "Office": {
+    "render": {
+     "median": 1.3,
+     "p95": 1.8
+    },
+    "heapMB": 7.7,
+    "dom": 460,
+    "texts": 164,
+    "contrastFail": 4,
+    "worst": 1.03,
+    "worstTxt": "Review decision",
+    "under12": 2,
+    "minFs": 11.5,
+    "chrome": {
+     "top": 48,
+     "bar": 52
+    }
+   },
+   "People": {
+    "render": {
+     "median": 2.2,
+     "p95": 2.9
+    },
+    "heapMB": 8.7,
+    "dom": 933,
+    "texts": 321,
+    "contrastFail": 1,
+    "worst": 1.88,
+    "worstTxt": "100% neutral",
+    "under12": 3,
+    "minFs": 11,
+    "chrome": {
+     "top": 48,
+     "bar": 52
+    }
+   },
+   "Legislature": {
+    "render": {
+     "median": 2.7,
+     "p95": 3.2
+    },
+    "heapMB": 7.7,
+    "dom": 999,
+    "texts": 161,
+    "contrastFail": 1,
+    "worst": 1.09,
+    "worstTxt": "Draft a bill",
+    "under12": 8,
+    "minFs": 11,
+    "chrome": {
+     "top": 48,
+     "bar": 52
+    }
+   },
+   "Elections": {
+    "render": {
+     "median": 2.5,
+     "p95": 3.5
+    },
+    "heapMB": 9.9,
+    "dom": 514,
+    "texts": 123,
+    "contrastFail": 2,
+    "worst": 1.03,
+    "worstTxt": "Fundraise (a slot in your sche",
+    "under12": 0,
+    "minFs": 12,
+    "chrome": {
+     "top": 48,
+     "bar": 52
+    }
+   },
+   "Economy": {
+    "render": {
+     "median": 1,
+     "p95": 1.6
+    },
+    "heapMB": 8.5,
+    "dom": 431,
+    "texts": 111,
+    "contrastFail": 0,
+    "worst": 99,
+    "worstTxt": "",
+    "under12": 1,
+    "minFs": 11,
+    "chrome": {
+     "top": 48,
+     "bar": 52
+    }
+   },
+   "News": {
+    "render": {
+     "median": 0.8,
+     "p95": 1.3
+    },
+    "heapMB": 6.9,
+    "dom": 328,
+    "texts": 91,
+    "contrastFail": 0,
+    "worst": 99,
+    "worstTxt": "",
+    "under12": 2,
+    "minFs": 10.5,
+    "chrome": {
+     "top": 48,
+     "bar": 52
+    }
+   }
+  },
+  "1280x720": {
+   "visibleContentPx": 620,
+   "stickyTop": 48,
+   "bar": 52,
+   "hScroll": false
+  },
+  "zoom200": {
+   "visibleContentPx": 308,
+   "stickyTop": 0,
+   "bar": 52,
+   "hScroll": false
+  },
+  "smoke": {
+   "navPeople": true,
+   "dossier": true,
+   "advance": true,
+   "focusVisible": true
+  },
+  "errors": []
+ }
+}

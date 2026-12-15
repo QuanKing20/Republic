@@ -6,3 +6,6 @@ qa-report/
 __pycache__/
 *.pyc
 *.pyo
+
+# development scheduler journal (tools/qa/lab/scheduler.js)
+.qa-cache/

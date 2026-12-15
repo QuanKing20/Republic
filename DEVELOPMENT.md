@@ -1,3 +1,329 @@
+## Dec 15 GRAPHICS SYSTEM AUDIT (`claude/graphics-system-audit-1215`, from #264 `145e968a`)
+
+Whole-game visual audit with the real browser, a reusable desktop design system, and two isolated, off-by-default prototypes
+(`index.html?proto=a` "Ledger", `?proto=b` "Dispatch"; `src/proto.js`, `src/proto.css`; no gameplay, save or asset change).
+Evidence: `docs/design/graphics-audit-1215/` (ranked P0/P1/P2 register, screenshots, measurements); system: `docs/design/DESIGN-SYSTEM.md`.
+Tools: `tools/graphics/capture.js`, `tools/graphics/measure.js`. Known limits and uncovered screens are listed in VISUAL-AUDIT.md.
+Owner has not chosen a direction; nothing is enabled by default.
+
+## Dec 15 FINAL CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-final-candidate-1215`, from #263 `5685250e1`)
+
+One reviewable candidate on isolated branch `freebuff/desktop-final-candidate-1215` from released #263
+`5685250e132dd8b98d6ec16c6dc2ff556f64780a`. It selectively integrates #262's corrected desktop graphics and
+evidence, keeps every #263 security, campaign, regression and simulation correction, closes Claude's remaining
+W1–W5 security-test gaps, and keeps the playtest kit development-only. No merge, release approval, spending,
+mobile work, engine migration, approved-art replacement or PCX enablement.
+
+**Graphics and evidence.** Six source/style files from #262's corrected delta (`src/menu.js`, `src/pollwatch.js`,
+`src/scenes.js`, `src/screens.js`, `src/ui.js`, `src/ui3.css`) and its evidence/docs/attributes were integrated;
+its ledger edits were not taken. Design lock **6/6 ok**, design preservation **5/5**, opt-in and resilience
+evidence refreshed on work commit `80afdf30a` with **0 rejects/errors** and **22/22** evidence tests.
+
+**Security-test gaps.** W1 durable-store sentinels and fail-closed flags (`indexedDB`, `caches`,
+`navigator.storage`, cookie isolation); W2 exact single `sandbox="allow-scripts"` with no `allow-same-origin`;
+W3 code-point-clipped, entity-encoded benchmark cells in `tools/dev/bench-brief.js` with new
+`tests/bench-brief.test.js`; W4 function replacers so `$&` is literal; W5 the isolation flag is part of the
+core decision. Five mutations are killed; the targeted security tests pass **22/22**.
+
+**Checks.** Full tracked suite `node --test $(git ls-files 'tests/*.test.js')`: **1,731 tests, 1,721 pass, 10
+skipped, 0 fail** (186.5 s, exit 0); the 10 skips are Pillow pixel-fault tests because Pillow is absent locally.
+Focused regression set **164/164**; opt-in/resilience evidence **22/22**; simulation plan **8/8** with the exact
+133-case profile (digest `1d37a2b1…`, six shards, 815 s model vs 1,186 s on four) and 218 files each in exactly
+one of four test shards; `audit-m16` **0 errors, 0 defects, 0 overflow**; repository audit **0 high**; secret
+scan **0 findings** (tracked tree and full history); package **588 entries, 14,622,432 bytes**, SHA-256
+`bbb3053c74b2d0244657b69682d7af90e1aeca95a66fcd7a9610869269572b04`, **0 development entries**, **7/7**
+acceptance steps (Chromium offline open and byte-identical eight-quarter save reload). Save version stays 11;
+old saves 7–10 load; `assets/`, `index.html` and `src/contest.js` unchanged; PCX remains off. Playtest kit is
+only `docs/playtest-kit/` (patch applies cleanly and **16/16** tests pass in an isolated worktree; 0 tracked
+`QA/playtest/` files). Hosted CI not awaited or polled. Details:
+`docs/dev-toolkit/desktop-final-candidate-1215.md`.
+
+## Dec 15 DESKTOP RELEASE CLOSURE (`freebuff/desktop-release-closure-1215`, from #259 `6856d2a7`)
+
+One candidate for the next desktop release. It integrates the hosted simulation-plan repair (`4447f299`), Work's
+security correction (`8fcfdfaf`) and #260's campaign lifecycle runtime and tests (`dafb5d28`), refreshes the 133-case
+timing profile from completed run `49414184399`, and keeps #261 out. No merge, spending, mobile work or engine change.
+
+**Simulation plan.** The fixture now runs `contract()` with its own revision and proves a wrong revision and a dirty
+checkout still fail. The completed 133-case run's six shard artifacts were ingested with `--plan=full`; the committed
+profile covers all 133 cases exactly (digest `1d37a2b1…`, 13,947.71 s of measured work). The exact model predicts
+815 s on six shards × 3 workers against 1,186 s on four; the six-shard matrix is unchanged. The hosted run itself
+used the older partial weights and took 1,027 s, so the test checks the exact model against that measured wall and
+its own ideal bound rather than claiming the old run used the new schedule.
+
+**Campaign lifecycle.** The run-again prompt goes through `setRun`: a held nomination is not replaced, a post-deadline
+accept is refused, a stale decline cannot sit an officeholder out, and a prompt left open past the deadline expires.
+The 8 tests pass; 7 of them fail on base `6856d2a7`. PCX stays off and no election weight changed.
+
+**Security.** Work's correction matches the loopback URL literally, asserts the exact served wrapper before the shim
+runs, and clips and encodes benchmark table cells before Markdown.
+
+**Checks.** Full suite **1,726 tests, 1,714 pass, 12 skipped, 0 fail** (273.7 s); the 10 Pillow fault tests **10/10**
+and the gallery/nominee browser tests **24/24** pass separately; focused package/save/shard/integration set **36/36**;
+`audit-m16` **0 errors, 0 defects, 0 overflow**; secret scan **906 files, 0 findings**, full history **0 findings**;
+repository audit **0 high** (35 review items);
+package **588 entries, 14,620,727 bytes**, SHA-256 `241980733401cf71ee3fee1ba313cbac7c58c184cc69809872fb83194ce00ea1`,
+6/6 package acceptance steps (Chromium opens offline and reloads an identical eight-quarter save), 0 development entries. Save shape and approved artwork are unchanged. Details:
+`docs/dev-toolkit/desktop-release-closure-1215.md`.
+
+## Dec 14 CONSOLIDATED REGRESSION REPAIR (`freebuff/consolidated-regression-1214`, from #259 `6856d2a7`)
+
+Test-infrastructure repair only. No runtime source, save shape, package input, PCX, or ChatGPT Work file changed.
+
+**The hosted failure.** `tests/ci-simulation-plan.test.js:51` built a clean temporary Git repository and called the
+production `contract()`. On a hosted runner the process inherited the outer workflow's `GITHUB_SHA`, so the
+revision check compared the fixture commit with the PR commit and failed with `Checkout differs from workflow
+revision`. The production check was correct; the test environment was not. The failure was reproduced locally with
+`GITHUB_ACTIONS=true` and the workflow SHA before the fix.
+
+**Repair.** The test now reads the fixture commit and tree, runs `contract()` with a scoped environment that names
+that fixture revision, restores the environment in `finally`, and asserts the proof names the fixture. Negative
+controls prove the same check still rejects a wrong revision and a dirty checkout. The check is not skipped,
+suppressed, or made optional.
+
+**Verification.** Focused file under hosted variables **7/7**; full suite **1,717 tests, 1,705 pass, 12 skipped, 0
+fail** (198.1 s); the 10 Pillow fault tests **10/10** and gallery/nominee browser tests **24/24** pass separately;
+focused package/save/shard/integration set **61/61**; integration evidence **25/25**; package **588 entries,
+14,620,388 bytes**, SHA-256 `238167538b4de461c35560bb59646adb07f07eca1a4940c82ac40ff70c0a377f`, 0 development
+entries, 3/3 structure steps. The package is byte-identical to #259. The 133-case inventory and six-shard schedule
+are preserved. The 109-case timing profile stays partial because the only 133-case hosted run was still in progress
+with no simulation artifacts; no workload was repeated. Details: `docs/dev-toolkit/consolidated-regression-1214.md`.
+
+## Dec 14 CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-consolidated-1214`, from #256 `1acf8d39`)
+
+One candidate for owner review. It combines the released #256 readiness work with #255's graphical delta; it does not
+merge either, and it keeps #257 and PCX out.
+
+**#255 applied by file.** Only the 18 non-screenshot paths of #255's true delta (`7759153bb..f23b1ea0d`) were taken:
+the plate keeps the approved picture's own width (`src/scenes.js`, `src/ui3.css`), the Executive band does not paint the
+same room twice, portraits follow the 4:5 source, and the Visual Studio tools, tests, fault detectors, workflow and
+evidence are present. #255's `DEVELOPMENT.md` and `docs/CHECKPOINT.*` were not taken because they would revert #256.
+`src/office.js`, the ladder strategies, career coverage, the runtime profile/budget, election-integrity tests, package
+guards and the six-shard schedule remain exactly as #256 released them. `assets/`, `index.html`, the save shape
+(`SAVE_VER` 11) and `src/contest.js` are untouched; PCX is absent.
+
+**The 133-case inventory is explicit.** #253's four ladder strategies added 24 cases to the full simulation (109 →
+133), so the committed timing profile no longer covers the plan. `tools/qa/lab/case-plan.js` is now the single case
+inventory for `qa.js` and the schedule test. The runner reuses the 109 measured case weights, estimates the 24 new
+cases from the cold-start family weight, records `timing:"partial"` and `timingCases:109` in the proof, and still
+runs every case. `tests/ci-simulation-plan.test.js` proves the 133 cases, the partial profile, one-shard membership
+and the contract in a clean temporary repository. No shard was added.
+
+**Verification on this tree.** Full suite **1,717 tests, 1,707 pass, 10 skipped, 0 fail** (exit 0, 518.6 s); the 10
+skips are the in-game fault tests, run separately with Pillow 12.3.0 and NumPy 2.2.6: **10/10**, plus **18/18**
+Python detector tests. Studio tests 42/43 (one Windows symlink skip), save compatibility 12/12 including a 200-quarter
+career, accessibility/editorial/runtime 40/40, `audit-m16` 0 errors/defects/overflow, twelve real Chromium captures with
+0 defects and 0 page errors (`docs/dev-toolkit/consolidated-captures.json`, revision `8ac08632`). Secret scan: 895 tracked files and full history, 0 findings, 3 recorded test fixtures.
+Repository audit: 0 high, 35 classified review items. Package: **588 files, 14,620,388 bytes**, SHA-256
+`238167538b4de461c35560bb59646adb07f07eca1a4940c82ac40ff70c0a377f`, only `Republic/`, 0 development entries.
+
+**Gates.** `visual-studio` runs on the PR/push; `integrated-qa` enables the full simulation and browser jobs;
+`desktop-head-security` now covers the `work/desktop-next-1214` base; `alpha-endurance` now covers this branch. Hosted
+CI was not awaited or polled. A person has not judged the screens as paintings; that remains #255's open item. The
+full 133-case timing profile needs a complete hosted run. Details: `docs/dev-toolkit/consolidated-1214.md`.
+
+## Dec 14 DESKTOP READINESS (`freebuff/desktop-readiness-1214`, from #250 `759eed2d`)
+
+Selective integration of #253 plus runtime measurement. No balance weight, save shape, artwork, spending or merge change.
+
+**Integrated from #253 (by file, not by tree).** The post-defeat campaign fix in `src/office.js` (one line), its
+regression test `tests/career-coverage.test.js`, the ladder strategies in `tools/qa/play/strategies.js`, the career
+instruments `tools/qa/career/{coverage,summarize}.js`, `docs/research/career-coverage-audit.md` and its raw data under
+`qa/career-audit-1214/`. Re-checked here: the regression fails on the unfixed `src/office.js` (1 fail of 4) and passes
+with it. #253 was based on `10baa5e5`, an earlier #250 commit, so its copy of `tests/ci-simulation-plan.test.js` would
+have reverted the measured shard-count test to a hard-coded six, and its `DEVELOPMENT.md`/`docs/dev-toolkit/phase3.md`
+would have restored pre-measurement text. Those files are kept from #250 as published.
+
+**Runtime profile of actual gameplay** (`docs/dev-toolkit/runtime-profile.md`, instruments in `tools/dev/`). 240
+quarters (60 years), seed 9001: in Chromium the heap stays flat (23.4 MB after a forced collection), a quarter costs
+7-18 ms, every screen builds in 2-12.5 ms, and the once-per-advance autosave costs 80 ms at 50 quarters and 149 ms at
+200. Nothing about play gets slower with age; what grows is the saved world, and every collection that could leak is
+already trimmed (inbox 60, news 70, digest 40, obligations 80, history 60 per state, memories 100 per person). The
+pool is 43% of a 60-year save and is bounded per person by design (one id for life, never deleted). Three candidate
+changes were measured and rejected: a cheaper packer match chain (8% faster, 38% larger, no faster load), trimming
+retired officials' records (2-7%, shortens a visible record), and removing the layout `snap()` forces (it is the cost
+of keeping scroll and focus). Shipping instead: `tests/runtime-budget.test.js`, a deterministic guard on state size,
+pools and every self-trimming queue at 15 years.
+
+**Targeted mutation testing of the critical systems.** Seven new mutants in `src/contest.js` (a vote share outside
+0.5-99.5%, a Democrat who never wins), `src/congress.js` (suspension on a simple majority, suspension without a
+quorum, the suspension path opened to bills at 50%) and the save format (`src/pack.js` checksum, `src/sim.js` shape
+check). The first run killed 5 of 7: nothing asserted that a leading Democrat wins or that a share is clamped, so
+`tests/election-integrity.test.js` was added; the rerun kills 7 of 7. `node tools/dev/mutations.js --group=systems`.
+
+## Dec 14 TOOLKIT INTEGRATION AND CI ACCELERATION (`freebuff/desktop-toolkit-integration-1214`, from #246 `137ccd6c`)
+
+Development-only; no `src/` change, save shape, package, dependency or merge. Details: `docs/dev-toolkit/phase3.md`;
+research: `docs/research/ci-shallow-checkout.md`.
+
+**Integration.** The phase-2 work commit was cherry-picked onto the #246 head, not merged: a whole-tree merge would have
+deleted #246's law-review work and its measured simulation schedule. 33 files, one conflict in the section that commit
+adds to this file.
+
+**The hosted failure is fixed without weakening it.** Run 49362840230 failed shard 1 because `actions/checkout` uses
+`fetch-depth: 1` there, so `git show fcbb53a67` had no object. The 24 historical file lists are now committed in
+`tools/dev/eval/provenance.json` with a digest. A full clone re-reads git and requires an exact match; a shallow
+checkout verifies the record and reports that it did; a strict git request names the missing commits. A CI step
+re-derives the record from 24 commit-metadata requests (no clone, no fetch). A negative control builds a two-commit
+repository, clones it with `--depth 1` and proves both paths.
+
+**CI measured from existing evidence.** On #246 the pull-request critical path was the full-simulation gate: shard jobs
+12:29 / 14:14 / 14:16 / 17:25 plus 2:36 assembly. The case artifacts of that run give the real per-case durations
+(109 cases, 11,524 s) and show the old profile was 27% imbalanced. A refreshed profile plus `tools/ci/plan-simulation.js`
+predict 987 s for four shards and 670 s for six. Both schedules then ran here: six shards finished 1,066 s end to end
+(worst shard 935 s + 131 s assembly), four shards with the same profile 1,208 s, and the original four-shard run on the
+stale profile 1,181 s. Six shards is kept: 10-12% shorter, about 17% more runner minutes, measured once. The model is
+optimistic at six (935 s measured against 670 s predicted) because per-case cost rises with runner load, and the plan
+was balanced while the runners were not: planned work per shard was equal (~1,920 s) and measured work ranged
+1,428-2,687 s.
+
+**Contention, measured.** 24 jobs of 300 MB: fixed width 8 held about 2,726 MB at peak (2,236 ms); the scheduler at
+budget 4 held 1,363 MB (3,299 ms). The cap halves memory and costs 1.48x wall time.
+
+**Mutation and memory.** The first mutation run killed 3 of 6 mutants in the evidence module: an unguarded commit
+reference, record coverage and path shape. Three tests were added; the rerun kills 6 of 6. Memory profile (forced GC):
+depmap +5.2 MB / 214 ms, scope-aware +4.8 MB / 392 ms, repository index +3.8 MB / 262 ms, 500-job queue +0.6 MB, peak
+RSS 125 MB. Development tools stay out of the playable archive, now asserted for the new paths and for `tools/`,
+`tests/`, `docs/` and `qa-report/` entry prefixes.
+
+## Dec 14 DEVELOPMENT TOOLKIT PHASE 2: INDEPENDENT ACCURACY, SCOPE-AWARE CALLERS, A REAL CORPUS AND ONE WORK QUEUE (`freebuff/toolkit-resource-replay-1214`, from `f26cc9467`)
+
+Development-only; no `src/` change, save shape, package, dependency or CI policy. Details and limits:
+`docs/dev-toolkit/phase2.md`; research: `docs/research/dev-toolkit-phase2.md`; raw evidence: `docs/dev-toolkit/bench-*`,
+`corpus.*`.
+
+**Briefing accuracy, measured on other authors' tasks.** The phase-1 task set was written by the author of the tool, so
+it could not show a gain. The new set has 24 tasks whose text is another author's commit subject and whose expected
+files are the `src/` files that commit changed; the test re-verifies every SHA. Paired result: depmap recall@4 37.5%
+(before this phase 32.6%), text search 29.9%, `intel.js` 26.4%; top-1 12.5% against 16.7%, the difference being one
+bookkeeping commit whose subject names no module. Query clean-up drops English process words and stems plurals/past
+tense only; a symbol query keeps every term. Caller expansion now fills the lower briefing slots with the files that
+call the best match, marked `— calls <file>`.
+
+**Scope-aware callers.** `tools/dev/scope.js` builds block and function scopes, parameters (including destructuring),
+`const`/`let`, hoisted `var` and `catch` bindings, and `build(root, {scoped:true})` drops a call site shadowed by a local
+binding. On 12 sampled symbols the lexical map counted 1,223 call sites; 159 (13%) were local. `add` kept 25 of its 178
+callers, because `beliefs.js` declares `add` locally and called it 153 times. Tree-wide cross-file references fall from
+49,023 to 38,936; symbol ranking is identical; index 597 → 889 ms, +41 MB heap on a shared machine. The default map is
+unchanged.
+
+**A corpus of real gameplay failures.** Five defects that happened in this repository, each on the revision that had it,
+with the revision that fixed it, a committed sequence, a stable signature and a negative control: federal statute counted
+as state law (`e496023aa`, 4 → 2 steps), capped evidence weight (`e496023aa`, 4 → 2), twelve-quarter check missing
+(`cf181b79b`, 1 → 0, control at another lane's fix), governor approval against a fixed anchor (`f96da5f1f^`, 3 → 3) and a
+save load re-deriving the district (`9639505b0^`, 4 → 4). 5 of 5 reproduce and are clean on the control; 3 reduce. The
+synthetic injection is excluded from the rate.
+
+**One bounded queue.** `tools/qa/lab/scheduler.js` and `queue-cli.js` extend the existing resource governor for tests,
+browser automation, Ollama and ComfyUI: an image job runs alone, one browser job, local model work never beside image
+work, a worker budget from measured CPU/RAM/GPU state (the owner's portrait job still wins), an atomic journal after
+each job, duplicate suppression by key and input hash, one recovery after an interruption and no retry after a second,
+priority with queue order, deferred work when the budget stays paused, and a class cap that falls on failure and rises
+on success. Measured with 24 jobs: 24 duplicate submissions executed 8, a repeated plan executed 0, a 24-job plan at
+budget 4 never exceeded 4 concurrent jobs (fixed width 8 reached 8, in less wall time — this is a safety trade, not a
+speed-up). No resident process, no service start, no dependency.
+
+**Toolkit defects corrected while measuring** (each with a regression test): caller expansion that never added a file;
+Windows shell argument splitting on `C:\Program Files\...`; `record` wrongly listed as a process word; paused work
+dropped instead of deferred; a second interruption retried forever; priority tie-breaking overtaking an earlier job.
+
+## Dec 14 DEVELOPMENT TOOLKIT: A REAL DEPENDENCY MAP AND A WORKING REPLAY (`freebuff/toolkit-intelligence-replay-1214`, from #243 `8172feb76`)
+
+Development-only tools; no player-facing code, save shape, package, dependency or CI policy changed. Details and limits:
+`docs/dev-toolkit/second-tranche.md`, `docs/research/dev-toolkit.md`.
+
+**Repository intelligence.** `tools/dev/depmap.js` maps 61 source files: load order from `index.html`, definitions with
+lines, call sites (a declaration is not a call), callers, cross-file references in load order, reverse-dependency
+impact, duplicate names across files (27) and possible tests per symbol. `tools/dev/brief.js` turns a task into a bounded
+briefing with the files to read, their callers, dependencies, tests, flags and the project rule that binds them.
+Measured on the same tree (`docs/dev-toolkit/bench-intel.md`): 15 sampled symbols resolve to their declaring file at
+rank 1 (100%, same as #243's locator; text search 46.7%); 8 author-written task briefs 37.5% top-1 and 56% expected-file
+coverage against 37.5% / 38% for the locator. Index 412 ms, 0.14 ms per query, ~6 MB retained heap. Two ranking defects
+found while measuring: locals counted as global definitions (symbol top-1 93.3% -> 100%) and single-term matches beating
+files that answer more of the request (task top-1 25% -> 37.5%).
+
+**Automatic debugging.** `tools/dev/replay.js` boots the game's own scripts from its own `index.html` in an isolated
+context, one fresh context per run, and reduces a failure to a stable signature; `replay-capture.js` records revision,
+Node version, source hash, boot time and stability; `materialize()` replays an older revision's sources; the minimiser
+from #243 is wired to real gameplay steps. Three historical defects reproduced on the sources that had them and pass on
+the control: the federal statute counted as a competing state law (`e496023aa`, 4 -> 2 steps), the evidence weight capped
+at four competitors (`e496023aa`, 4 -> 2), and the twelve-quarter check promised but never made (`cf181b79b`, 1 -> 0,
+control at the fix commit on another lane). A synthetic fault injection proves the crash path (`ERR:Error:...`, 4 -> 3
+steps). `tests/dev-toolkit-intel.test.js` (7) and `tests/dev-toolkit-replay.test.js` (8) cover the scanner traps, the
+map, deterministic replay, defect and negative control, capture stability and minimisation; all 15 fail on `8172feb76`
+because the modules do not exist there.
+
+**Not claimed.** No independent benchmark, no measurement of developer time saved, no corpus of captured failures, so
+the registry's "90% replay success" and "30% less discovery time" exit criteria are not met. Minimisation is
+single-deletion under the observed oracle, not globally minimal. Tree-sitter was researched, not installed: adding a
+parser would be a dependency change, which the lane forbids.
+
+## Dec 14 WHAT A LAW CAN BE CREDITED WITH, AND WHAT THE RECORD SAYS WHEN IT CANNOT (`freebuff/desktop-experience-233`, PR #237)
+
+**The defect.** The previous cycle gave every state law the player did not carry a measured six-quarter record. In
+nine natural careers 76 of 99 reviewed laws then said nothing at all: no verdict, no consequence, no press, no line
+in the sponsor's dossier. The player could read "Inconclusive" and learn nothing about why, and the member who
+carried the law answered for nothing.
+
+**The investigation.** `tools/qa/lab/npc-law-why.js` replays nine careers and records, for each reviewed law, the
+verdict, the evidence score and every reason the ledger gave. In 96 of 99 windows **four to nine other state laws
+took effect in the same period**, and the evidence grade loses two of its three points at three or more
+("4 other laws took effect in the same period"). A legislature that enacts about one law a quarter therefore made the
+deduction a constant: it distinguished nothing, and the review returned before it could say anything. A second
+error counted **federal** statutes as competing state laws, though a federal statute binds the comparison states too
+and cancels in the comparison. `tools/qa/lab/npc-law-score.js` measured that error: it accounted for 22 laws graded
+thin that were not crowded by their own state's laws.
+
+**The change** (`src/office.js` `lgContext`/`lawLedger`/`lgConf`/`npcLawReview`, `src/help.js`; no save change, no
+new randomness):
+
+- **Federal statutes are not competing state laws.** They move both sides of the difference-in-differences, so they
+  cannot explain this state's difference from the others; counting them charged every state law for a national
+  policy. Only state laws enacted in the window are counted.
+- **The whole window is counted.** `cx.ovn` is the full count (the record names four); `lgConf` shares credit over
+  the whole window rather than the four it can name. The ledger also reports the law's share of the window's
+  provisions ("this law is about 11% of the measures that took effect in that period"), because that share, not the
+  count alone, is what makes one law unattributable.
+- **The evidence grade is not relaxed.** Three or more competing state laws still mean thin evidence: the measured
+  change belongs to the bundle and the model cannot split it. Nothing here turns a crowded window into proof.
+- **A review that cannot support a consequence is written down.** `npcLawReview` now records it instead of
+  returning, whether the verdict is thin (64), one unsettled signal (12), flat (9) or mixed (1): the world history
+  names the law, its sponsor and the measures it cannot be separated from; the press carries one line that says
+  plainly that nothing shows the law failed; the sponsor's dossier keeps a note; the diary records it. No standing
+  change, no blame on the issue, and **no judgement of the player's recorded vote**: "no verdict" is a fact about
+  the record, not a claim about the law.
+- **The note is information, not a favour:** it carries weight 0, so it cannot move a relationship.
+
+**Measured** (nine natural careers: legislator, cautious, statesman x seeds 3, 8, 12 x 40 quarters; identical
+seeds, base `e496023aa` against the candidate; `qa-report/npc-6q-base.txt`, `npc-6q-candidate.txt`). The verdict is
+read from the **six-quarter** entry the review actually read; the older audit read the twelve-quarter entry, which
+is a different reading, and that is corrected here.
+
+| | base `e496023aa` | candidate |
+|---|---|---|
+| reviewed laws | 99 | 99 |
+| working / backfiring / mixed | 1 / 1 / 0 | 6 / 7 / 1 |
+| one signal / no visible effect / inconclusive | 12 / 9 / 76 | 12 / 9 / 64 |
+| reviews without a consequence that leave a durable record | 0 | 86 (84 history entries, 82 sponsor notes) |
+| sponsors moved / judgements of the player's vote | 2 / 0 | 15 / 6 |
+| follow-up stories / history entries | 1 / 66 | 6 / 82 |
+| letters naming a law | 21 of 31 | 25 of 33 |
+
+The two runs diverge after the first inconclusive record (104 against 105 laws, 31 against 33 letters) because a
+record changes what colleagues and voters do; every figure above is counted inside its own run.
+
+**Tests.** `tests/office-law-evidence.test.js` (6): a federal law is not counted as a competing state law; the
+whole window is counted and named; an inconclusive review writes the record with no standing change, no blame and no
+judgement of the vote; a flat review says "no measure moved" without blame; a first signal with no usable evidence is
+named as a first signal and moves nothing; the path draws no random numbers. Five of the six fail on `e496023aa` (the
+sixth is the seed guard, which must pass everywhere). `tests/lawreact.test.js`
+still passes its placebo: an inert law is rarely decisive.
+
+**What is still not possible.** A measured bundle cannot be split between the laws that made it up, and the audit
+shows why the honest answer is often "no verdict": the median reviewed law holds 11% of its window's provisions. The
+next improvement is a design change, not a threshold: a comparison that varies one law against the others across
+quarters, or a per-provision measure where the model can identify it.
+
 ## Dec 14 LAWS THE PLAYER DID NOT CARRY (`freebuff/desktop-experience-233`, PR #237)
 
 **The defect.** The game measured the player's own laws at 2, 6 and 12 quarters, and made interest groups, voters,
