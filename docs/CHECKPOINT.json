@@ -385,6 +385,17 @@
         "?? docs/foundry/results/retrieval-holdout-2.json",
         "?? tools/foundry/doctor.js"
       ]
+    },
+    {
+      "at": "2026-12-15T20:21:08.505Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "30016a73b338dc5919e4151a6c50b845fa84e395",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "30016a73b338dc5919e4151a6c50b845fa84e395",
+      "note": "Hosted portability workflow (Windows, Linux, macOS; Node 22 and 24)",
+      "dirty": [
+        "?? .github/workflows/foundry-portability.yml"
+      ]
     }
   ]
 }

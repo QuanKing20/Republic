@@ -1,0 +1,51 @@
+name: foundry-portability
+# Read-only. Runs the Agent Foundry tools on Windows, Linux and macOS with the stock runners; no secrets, no deployment.
+on:
+  pull_request:
+    paths:
+      - 'tools/foundry/**'
+      - 'tests/foundry*.test.js'
+      - 'skills/**'
+      - 'docs/foundry/**'
+      - 'tools/qa/visual/png.js'
+      - '.github/workflows/foundry-portability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: foundry-portability-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  portability:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Environment
+        run: node tools/foundry doctor
+      - name: Foundry tests
+        run: node --test --test-concurrency=1 tests/foundry.test.js tests/foundry-hardening.test.js
+      - name: Brief and skills
+        run: |
+          node tools/foundry brief "Elections primary fundraising after defeat"
+          node tools/foundry skills
+      - name: Replay a historical defect and verify it by reproduction
+        shell: bash
+        run: |
+          out=$(node tools/foundry demo defect ci-${{ matrix.os }}-${{ matrix.node }} | tee /dev/stderr)
+          receipt=$(printf '%s' "$out" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).receipt))")
+          node tools/foundry check-demo defect ci-${{ matrix.os }}-${{ matrix.node }} "$receipt"
+      - name: Package structure
+        run: node tools/foundry pack ci-pack-${{ matrix.os }}-${{ matrix.node }} ${{ github.sha }}
+        if: github.event_name == 'workflow_dispatch'
