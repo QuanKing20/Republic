@@ -1,5 +1,5 @@
 {
- "revision": "45d46184cfbc7a2bbb08826ee1d4625843e6793d",
+ "revision": "00eb002dab3b6aa63f745224ed64efd7415ce49a",
  "node": "v22.23.5",
  "rows": [
   {
@@ -48,7 +48,7 @@
    "id": "V7",
    "attack": "PNG whose IHDR matches 1280x720 but whose IDAT inflates to 1 GiB (input 1019 KiB; ratio 1029x; the verifier's file cap is 20 MiB)",
    "expected": "reject before allocating",
-   "observed": "{\"err\":\"PNG data length does not match its header\",\"ms\":4,\"rssKiB\":46460,\"maxRssKiB\":46460}",
+   "observed": "{\"err\":\"PNG data length does not match its header\",\"ms\":4,\"rssKiB\":46560,\"maxRssKiB\":46560}",
    "verdict": "held"
   },
   {
@@ -76,7 +76,7 @@
    "id": "S4",
    "attack": "All tasks share one base commit (no task diversity)",
    "expected": "warn in the scorer output",
-   "observed": "scorer prints warnings: see tests/foundry-hardening.test.js (scorer: task-clustered interval ... warnings)",
+   "observed": "scorer warns: All tasks share one base commit: results cannot generalise across code states.",
    "verdict": "held"
   },
   {

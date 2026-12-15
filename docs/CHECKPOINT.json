@@ -446,6 +446,17 @@
         "M tools/foundry/eval/negative-controls.js",
         " M tools/foundry/study.js"
       ]
+    },
+    {
+      "at": "2026-12-15T20:29:22.064Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "00eb002dab3b6aa63f745224ed64efd7415ce49a",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "00eb002dab3b6aa63f745224ed64efd7415ce49a",
+      "note": "Regenerate hardened negative-control results",
+      "dirty": [
+        "M docs/foundry/results/negative-controls-hardened.json"
+      ]
     }
   ]
 }
