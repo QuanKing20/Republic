@@ -285,15 +285,28 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
   if(oid=="pledge"){mkDeal({k:"pledge",by:"me",mid:0,bill:b.id,side:side>0?1:0,grp:g,t:`${side>0?"support":"oppose"} ${b.t} (pledge to the ${GNAME(g)})`});G.grp[g].rel=cl(G.grp[g].rel+6,-100,100);done("You made a public pledge.")}
   else if(oid=="hear"){G.grp[g].rel=cl(G.grp[g].rel+1,-100,100);done("You heard them out without committing.")}
   else{G.grp[g].rel=cl(G.grp[g].rel-2,-100,100);done("You didn’t engage.")}}
- else if(it.k=="run"){if(oid=="yes"){G.run="seat";done("You announced your candidacy.");digest("You announced a comeback campaign.")}else done("You stayed out of it.")}
+ else if(it.k=="run"){runAnswer(it,oid,done)}
  else if(it.k=="sto"){storyAct(it,oid)}
  else if(it.k=="camp"){campAct(it,oid)}
  else if(it.k=="exec"){exAct(it,oid,0)}
  else if(it.k=="fail"){if(oid=="refile"&&b){const r=refile(b);if(r==null)return render();done(r)}else done("You moved on. The bill stays dead, and the failure weighs on your record until you pass one.")}
  render()}
 // when you do nothing, the item resolves by default (and sometimes that has a cost)
+// The answer to "Supporters urge you to run again". Both answers go through the same rules as the Elections tab (setRun/legal/filing deadline),
+// and say what actually happened: a nominee cannot leave the race, a live primary is withdrawn from, and nothing is promised that did not happen.
+function runAnswer(it,oid,done){
+ if(G.off>=0){done("You hold office again.");return}
+ const C=G.camp&&!G.camp.dead?G.camp:null,nominee=!!(C&&C.ph=="gen"&&inRace(C));
+ if(oid=="yes"){if(nominee&&C.k!="seat"){done(`You hold the ${PN(G.me.p)} nomination for ${kn(C.k)}, so you cannot enter another race this year.`);return}
+  msg="";setRun("seat");const c=G.camp&&!G.camp.dead?G.camp:null;
+  if(G.run=="seat"&&c&&c.k=="seat"&&inRace(c)){done("You announced your candidacy.");digest("You announced a comeback campaign.")}
+  else done(msg||(nominee?`You hold the ${PN(G.me.p)} nomination for ${kn(C.k)}, so you cannot enter another race this year.`:"You are not a candidate for your old seat this year."));
+  return}
+ if(nominee){done(`You hold the ${PN(G.me.p)} nomination for ${kn(C.k)}, so your name stays on the November ballot.`);return}
+ const live=C&&G.run!="none"?C:null;if(G.run!="none")setRun("none");
+ done(live?`You withdrew from the race for ${kn(live.k)}.`:"You stayed out of it.")}
 // a decision about an election ends with that election, and a prompt to win office back ends when office is held again (CLAUDE.md audit 4: decision items must not outlive their cause)
-function staleInbox(){for(const it of G.inbox){if(it.st!="open")continue;const gone=it.yr&&NEXTY()>it.yr?"That election has passed.":it.k=="run"&&G.off>=0?"You hold office again.":"";if(gone){it.st="expired";it.end=G.n.q;it.res=gone}}}
+function staleInbox(){for(const it of G.inbox){if(it.st!="open")continue;const gone=it.yr&&NEXTY()>it.yr?"That election has passed.":it.k=="run"&&G.off>=0?"You hold office again.":it.k=="run"&&G.run=="none"&&NEXTY()==Y0()&&G.n.q%4>=1?"The filing deadline for this year’s election has passed.":"";if(gone){it.st="expired";it.end=G.n.q;it.res=gone}}}
 // When you do nothing the item still resolves, and the resolution is the truth of what the office
 // did by default. Each kind states its own outcome; "passed without action" is used only when the
 // chamber really acted without you. Decisions the player could have taken are also written to the

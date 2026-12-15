@@ -192,6 +192,26 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Playable build | 588 files, 14,613,890 bytes; `Play Republic.cmd` at the root builds and opens it; no tests, tools, QA material or developer notes inside |
 | Open | Owner review of `ELX` and the consolidated candidate; human play of story expiries; #236 stays inert |
 
+## Desktop release closure (2026-12-15, `freebuff/desktop-release-closure-1215`)
+| Item | State |
+|---|---|
+| Hosted simulation-plan repair | **Integrated.** The fixture runs the production contract with its own revision; the proof names that commit and tree; a wrong revision and a dirty checkout are negative controls. The check is not skipped or weakened |
+| Work security correction | **Integrated.** The loopback URL is matched literally, the exact served wrapper is asserted before the shim runs, and benchmark table cells are clipped and encoded before Markdown |
+| Campaign lifecycle (#260) | **Integrated.** The run-again prompt goes through `setRun`; a held nomination is not replaced, a post-deadline accept is refused, a stale decline cannot sit an officeholder out, and an open prompt expires at the deadline. 8/8 tests pass; 7/8 fail on base `6856d2a7`. PCX stays off |
+| 133-case timing profile | **Exact.** Completed run `49414184399` supplied 133 measured cases (digest `1d37a2b1…`, 13,947.71 s); the profile predicts 815 s on six shards × 3 workers against 1,186 s on four. Six shards, no new shard |
+| Gates on the candidate | Full suite **1,726 tests, 1,714 pass, 12 skipped, 0 fail**; the 10 Pillow tests **10/10** and the 2 Playwright skips **24/24** pass separately; focused package/save/shard/integration **36/36**; `audit-m16` **0/0/0**; secret scan **906 files, 0 findings**, history **0 findings**; repository audit **0 high** |
+| Package | **588 entries, 14,620,727 bytes**, SHA-256 `241980733401cf71ee3fee1ba313cbac7c58c184cc69809872fb83194ce00ea1`; 6/6 acceptance steps (Chromium save/reload identical); 0 development entries; only `Republic/` |
+| Preserved | `SAVE_VER` 11 and the save shape; `assets/`, `index.html` and `src/contest.js` unchanged; six-shard schedule; #261 excluded |
+| Open | Hosted exact-revision gates on the draft PR; human judgment of the paintings; no merge or release approval |
+
+## Consolidated desktop candidate (2026-12-14, `freebuff/desktop-consolidated-1214`)
+| Item | State |
+|---|---|
+| #255 graphical delta on #256 | **Integrated by file.** Plates draw at the picture's own width, the duplicate Executive painting is gone, portraits are 4:5; Visual Studio tools, tests, fault detectors, workflow and evidence are present. No binary artwork, save shape, `src/contest.js` or PCX change |
+| 133-case simulation schedule | **Explicit and safe.** 109 measured weights are reused and 24 new ladder cases are estimated; the proof says `timing:partial`; all 133 cases run on six shards. Test builds the real inventory and the contract |
+| Gates on the code tree | Full suite **1,707/1,717 pass, 10 skipped, 0 fail**; skipped fault tests run separately **10/10**; Python detectors **18/18**; save/migrations **12/12**; `audit-m16` 0/0/0; twelve Chromium captures 0 defects; secret scan full history 0 findings; package **588 files, 14,620,388 bytes**, 0 development entries |
+| Open | Human judgment of the paintings; hosted exact-revision gates. The 133-case timing profile was refreshed from completed run 49414184399 in the 2026-12-15 closure. No merge or release |
+
 ## Constituency response (2026-12-14)
 | System | Status | Done (with evidence) | Open acceptance items |
 | --- | --- | --- | --- |

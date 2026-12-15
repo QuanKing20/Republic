@@ -56,6 +56,31 @@ const scenarios = [
       return missing.length?("SIG:twelve-quarter-check-missing("+missing.join(",")+")"):null})()`,
   },
   {
+    id: "governor-fixed-anchor",
+    title: "Governor approval was judged against a fixed unemployment and housing anchor instead of the nation",
+    class: "historical",
+    history: { defect: "f96da5f1f^", fixed: "f96da5f1f", note: "The fixed 5% unemployment and 5.2 housing anchors meant that when the whole nation sat above or below them, every governor gained or lost the same points; the fix benchmarks each state against the national values." },
+    steps: [
+      setup,
+      { id: "neutralise-governors", run: `(()=>{G.n.u=10;G.n.h=9;G.n.mood=0;for(const s of Object.values(G.S)){s.u=10;s.h=9;s.mood=0}for(const id of Object.values(G.sx.gv)){const m=who(id);if(m){m.ap=50;m.gq=9999}}return "ok"})()` },
+      { id: "run-governor-quarter", run: `(()=>{govTick();return "ok"})()` },
+    ],
+    expect: `(()=>{const a=Object.values(G.sx.gv).map(id=>who(id).ap),mean=a.reduce((x,y)=>x+y,0)/a.length;return Math.abs(mean-50)>0.75?("SIG:gov-anchor(mean "+mean.toFixed(2)+" at national u "+G.n.u+")"):null})()`,
+  },
+  {
+    id: "district-reload-rewrite",
+    title: "Loading a save re-derived the player's district instead of keeping the stored record",
+    class: "historical",
+    history: { defect: "9639505b0^", fixed: "9639505b0", note: "The load path called refreshDist(), which rewrote me.dl/me.ar/me.dst and set a statewide flag. driftDist() draws one random number per non-statewide seat, so a reloaded career forked from the same career played straight through. The fix makes loading a faithful read and reconciles a stale record in the first quarter." },
+    steps: [
+      setup,
+      { id: "stale-congressional-record", run: `(()=>{G.off=4;syncSeat();G.me.dst={...G.me.dst0};delete G.me.dst0;return "ok"})()` },
+      { id: "save", run: `(()=>{__saved=saveText();return "ok"})()` },
+      { id: "load-into-fresh-context", run: `(()=>{loadText(__saved);return "ok"})()` },
+    ],
+    expect: `(()=>{const kept=!!G.me.dst&&G.me.dst.lv===undefined;return kept?null:("SIG:load-rewrote-district(lv "+(G.me.dst&&G.me.dst.lv)+")")})()`,
+  },
+  {
     id: "injected-budget-crash",
     title: "A fault injected into the budget step is captured with a stable error signature",
     class: "synthetic",
