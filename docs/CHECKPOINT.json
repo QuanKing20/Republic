@@ -279,6 +279,15 @@
       "remote": "abde0ac55123ba73d4ef1f703476841cbc8741e8",
       "note": "Final consolidated desktop candidate: #262 graphics integrated on #263, W1-W5 security tests closed, opt-in/design/package/save/a11y gates pass; full tracked suite 1731/1721/10 skip/0 fail; package 588 sha bbb3053c with 7/7 acceptance; kit dev-only; 133 cases and six shards preserved; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T19:31:29.033Z",
+      "branch": "freebuff/graphics-election-night-1215",
+      "head": "c013ca808470fef0ab6d879834d0d440d7bca2c5",
+      "owner": "graphics-election-night-1215",
+      "remote": "8ab1a425dab03377fd89ffdd0e29c9c1de9b049b",
+      "note": "Election night reconstruction: A broadcast + B dossier, 40 before/after captures clean, 63 focused/regression tests, offline single-extraction ZIP e80925c3 verified, 0 >10% regressions; review only, no merge",
+      "dirty": []
     }
   ]
 }
