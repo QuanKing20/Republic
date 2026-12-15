@@ -30,7 +30,7 @@ const help=`Republic Foundry · node tools/foundry COMMAND
   preflight BASE BRANCH OWNER | scope BASE HEAD [OTHER]
   demo visual|defect ID
   run visual|defect ID BASE HEAD VARIANT
-  verify visual|defect ID BASE HEAD VARIANT TRUSTED_RECEIPT
+  verify visual|defect ID BASE HEAD VARIANT TRUSTED_RECEIPT [--offline]
   check-demo visual|defect ID TRUSTED_RECEIPT
   pack ID HEAD | benchmark
   register PLAN | score PLAN PLAN_HASH SCORES SCORES_HASH
@@ -51,13 +51,17 @@ async function command(cmd,...args){
  case "scope":return scope(a,b,c);
  case "preflight":return preflight(a,b,c);
  case "demo":case "check-demo":
-  check(Object.hasOwn(demos,a),"Unknown demo");
-  return command(cmd==="demo"?"run":"verify",a,b,...demos[a],c);
+  check(Object.hasOwn(demos,a),"Unknown demo: use visual or defect");
+  return command(cmd==="demo"?"run":"verify",a,b,...demos[a],c,...args.slice(3));
  case "run":return ev.run(ev.planFor(...args));
  case "verify":{
-  clean();check(args.length===6,"Require plan and external receipt");
-  const plan=ev.planFor(...args.slice(0,5));
-  return ev.inspect(folder(b),plan,args[5]);
+  clean();
+  const offline=args[args.length-1]==="--offline",rest=offline?args.slice(0,-1):args;
+  check(rest.length===6,"verify needs: KIND ID BASE HEAD VARIANT TRUSTED_RECEIPT [--offline]");
+  const plan=ev.planFor(...rest.slice(0,5)),dir=folder(b),result=ev.inspect(dir,plan,rest[5]);
+  // Default: run the workflow again and compare. --offline checks internal consistency only and says so.
+  const proof=offline?{mode:"consistency-only",warning:"Not reproduced. Evidence could have been invented."}:await ev.reproduce(dir,plan);
+  return {verification:proof,...result};
  }
  case "pack":return require("./package").pack(a,b);
  case "benchmark":clean();return require("./bench").compare();

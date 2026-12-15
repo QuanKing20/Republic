@@ -2,6 +2,7 @@
 // Minimal PNG reader for Playwright screenshots (8-bit, non-interlaced, RGB or RGBA) and the pixel helpers the visual audit needs.
 // Pure Node (zlib only). A screenshot that is not in that format is refused loudly instead of misread.
 const zlib = require("node:zlib");
+const MAX_PIXELS = 64 * 1024 * 1024; // 8192 x 8192; 2560x1600 screenshots are 4 Mpx
 const SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
 function decode(buf) {
@@ -13,8 +14,11 @@ function decode(buf) {
     else if (type === "IDAT") idat.push(data); else if (type === "IEND") break;
   }
   if (depth !== 8 || interlace !== 0 || (ctype !== 2 && ctype !== 6)) throw new Error(`unsupported PNG (depth ${depth}, colour type ${ctype}, interlace ${interlace})`);
-  const bpp = ctype === 6 ? 4 : 3, stride = w * bpp, raw = zlib.inflateSync(Buffer.concat(idat));
-  if (raw.length !== (stride + 1) * h) throw new Error("PNG data length does not match its header");
+  // Bound every allocation by the header BEFORE inflating: a small file may declare a huge image or inflate far beyond it.
+  if (!(w > 0 && h > 0) || w * h > MAX_PIXELS) throw new Error(`PNG dimensions ${w}x${h} outside the ${MAX_PIXELS} pixel limit`);
+  const bpp = ctype === 6 ? 4 : 3, stride = w * bpp, want = (stride + 1) * h;
+  let raw; try { raw = zlib.inflateSync(Buffer.concat(idat), { maxOutputLength: want }); } catch (e) { throw new Error("PNG data length does not match its header"); }
+  if (raw.length !== want) throw new Error("PNG data length does not match its header");
   const out = Buffer.alloc(w * h * 4), prev = Buffer.alloc(stride), cur = Buffer.alloc(stride);
   for (let y = 0; y < h; y++) {
     const f = raw[y * (stride + 1)]; raw.copy(cur, 0, y * (stride + 1) + 1, (y + 1) * (stride + 1));

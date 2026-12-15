@@ -316,6 +316,20 @@
       "dirty": [
         "M docs/foundry-review/REPORT.md"
       ]
+    },
+    {
+      "at": "2026-12-15T20:14:48.468Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "c385d624ce25a608f9412e310604a40cdeea267d",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "c385d624ce25a608f9412e310604a40cdeea267d",
+      "note": "Bound PNG inflation; verify reproduces evidence",
+      "dirty": [
+        "M tools/foundry/evidence.js",
+        " M tools/foundry/index.js",
+        " M tools/qa/visual/png.js",
+        "?? tests/foundry-hardening.test.js"
+      ]
     }
   ]
 }
