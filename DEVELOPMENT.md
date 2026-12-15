@@ -1,3 +1,26 @@
+## Dec 15 GRAPHICS RECOVERY 13 — DESKTOP SECURITY CLOSURE (`freebuff/desktop-security-closure-1215`, from #281 `c0f9bac6d`)
+
+Successor lane from exact released #281 `c0f9bac6d27e95f2192f725cfd7cf8c4e6f2de96`; claim `ff0472780520c7118784c4723e9760ad7cb03962` (id
+`42cb45fc-2527-49aa-ae03-f30b9dd77cd5`); code/test work commit `73c65fc5756e6ae8a54b30d3f5b56648bcb193e7`; draft PR #284.
+No merge, production game edit, suppression/exemption or threshold change.
+
+**Closure.** (1) `tests/courts-judicial-classification.test.js` (`js/bad-code-sanitization` at lines 19/23): removed inline script-string
+interpolation of `JSON.stringify(phs)`/`JSON.stringify(xs)`; `setPh` validates F/S level and finite values, passes `{lv,phs}` through
+the harness JSON data binding (`__qaData`), and boundary rows use data binding. All semantic assertions remain. (2) `tools/qa/save/old-save.js`
+(`js/shell-command-injection-from-environment` at lines 19/48): replaced `execSync` shell strings with `execFileSync` argv arrays for git
+and node; revision must be a 7–40 char hex commit id, resolved to a 40-char object id before `worktree add`; guarded dedicated
+`qa-report/oldbuild` scratch path with cleanup on success/failure; old saves load through data binding. Real old-save run on `a8cf33f5`
+output is byte-identical (`loads/identical: true`, `loadDiffs: 0`, `quarterTwelveDiffs: 0`). New `tests/desktop-security-closure.test.js`
+adds negative controls for option/shell payloads, path guard and hostile fixture data without executing dangerous commands.
+
+**Verification.** Static clean; targeted 11/11; full local suite 1748 tests (1745 pass, 3 skipped, 0 fail); Windows quick launcher exit 0
+and quick QA 0 findings; secret scan 977 tracked files / history 0 findings and self-test 11/11; repository audit 0 high. Hosted exact tree:
+CodeQL run 49647137872 0 results; desktop-head-security run 49647144647 `--require-clean` success 0 results both languages; tests, QA,
+Windows compatibility, repository-audit, career-interface, visual-studio, portrait-preview and executive-design-lock success; branch
+alerts after fix 0. Transferable patch `docs/dev-toolkit/desktop-security-closure-1215/desktop-security-closure-1215.patch` (SHA-256
+`d3df28394f39f8d439d0c51e2a3238b22f541f41ed3e639e163b86e22af0ef86`) applies cleanly on exact `c0f9bac` base, static clean and 11/11
+targeted tests. Report/logs: `docs/dev-toolkit/desktop-security-closure-1215/`.
+
 ## Dec 15 GRAPHICS RECOVERY 11 — ELECTION NIGHT SECURITY AND STABILITY (`freebuff/election-night-gate-closure-1215`, from #278 `1e80328fe`)
 
 Successor lane from exact released #278 `1e80328fe04371890bf3d747d2b937ca2739dbe1`; claim `c7faefba26` (id

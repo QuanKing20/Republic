@@ -1,0 +1,236 @@
+diff --git a/tests/courts-judicial-classification.test.js b/tests/courts-judicial-classification.test.js
+index 3ec1f4eee..e2603bf2d 100644
+--- a/tests/courts-judicial-classification.test.js
++++ b/tests/courts-judicial-classification.test.js
+@@ -8,7 +8,6 @@ const FIXTURE = `render=function(){};G.intro=0;G.plat=['edu','hlt'];G.inbox=[];
+   G.en=null;PRO=null;HLP=0;MNU=0;G.off=2;syncSeat();setExec('pres',G.me);
+   CTV='F';CTC=null;JSUB='st'`;
+ const stage = (seed = 91) => { const g = newGame("OH", "D", seed); g.run(FIXTURE); return g; };
+-const js = (g, code) => JSON.parse(g.run(`JSON.stringify(${code})`));
+ const bands = h => Object.fromEntries([...h.matchAll(/<div class="judicial-band (lib|mid|con)"><span>[^<]+<\/span><strong>(\d+)<\/strong>/g)].map(m => [m[1], +m[2]]));
+ // Extract text nodes from the expected heading fixture. Never render the result.
+ const heading = h => {
+@@ -16,11 +15,24 @@ const heading = h => {
+   assert.ok(match, "the judicial alignment heading must exist");
+   return Array.from(match[1].matchAll(/>([^<>]+)</g), m => m[1]).join("");
+ };
+-const setPh = (g, lv, phs) => g.run(`(function(){const L=sitting('${lv}'),P=${JSON.stringify(phs)};L.forEach((m,i)=>m.ph=P[i])})()`);
++// Fixture values are data, never code: validate them, then pass them through the harness's JSON data binding.
++const setPh = (g, lv, phs) => {
++  assert.ok(lv === "F" || lv === "S", "court level must be F or S");
++  assert.ok(Array.isArray(phs) && phs.every(Number.isFinite), "ph values must be finite numbers");
++  return g.run("(function(){const L=sitting(__qaData.lv),P=__qaData.phs;L.forEach((m,i)=>m.ph=P[i])})()", { lv, phs });
++};
++
++test("judicial fixture helper validates its level and values before running script", () => {
++  const g = { run() { throw new Error("script must not run for invalid fixture arguments"); } };
++  assert.throws(() => setPh(g, "F');throw Error('executed');//", []), /court level must be F or S/);
++  assert.throws(() => setPh(g, "F", ["1"]), /finite numbers/);
++  assert.throws(() => setPh(g, "F", [1, NaN]), /finite numbers/);
++  assert.throws(() => setPh(g, "S", "not-a-list"), /finite numbers/);
++});
+ 
+ test("ph() and phBand() agree at every boundary, including exactly ±.2", () => {
+   const g = stage(), xs = [-.551, -.55, -.201, -.2, -.001, 0, .001, .2, .201, .549, .55];
+-  const rows = js(g, `(()=>{const xs=${JSON.stringify(xs)};return xs.map(x=>[x,ph(x),phBand(x)])})()`);
++  const rows = JSON.parse(g.run("JSON.stringify(__qaData.map(x=>[x,ph(x),phBand(x)]))", xs));
+   const group = p => p === "liberal" || p === "moderate-liberal" ? "lib" : p === "centrist" ? "mid" : "con";
+   for (const [x, label, band] of rows) assert.equal(band, group(label), `ph(${x})=${label} but phBand(${x})=${band}`);
+   const at = x => rows.find(r => r[0] === x);
+@@ -67,5 +79,5 @@ test("the state bench uses the same classifier on its seven judges", () => {
+   assert.match(heading(h), /The bench leans liberal\./);
+   assert.match(h, /The judges/, "the state bench calls them judges");
+   assert.doesNotMatch(h, /The justices/, "no federal label leaks into the state page");
+-  assert.equal(Object.values(bands(h)).reduce((a, b) => a + b, 0), js(g, "sitting('S').length"), "every sitting judge is counted once");
++  assert.equal(Object.values(bands(h)).reduce((a, b) => a + b, 0), g.run("sitting('S').length"), "every sitting judge is counted once");
+ });
+diff --git a/tests/desktop-security-closure.test.js b/tests/desktop-security-closure.test.js
+new file mode 100644
+index 000000000..b39659472
+--- /dev/null
++++ b/tests/desktop-security-closure.test.js
+@@ -0,0 +1,53 @@
++"use strict";
++// Negative controls for the desktop security closure tools and fixtures. These tests only try unsafe-looking
++// arguments that the validators must refuse before any command or script runs; they never execute a dangerous command.
++const test = require("node:test"), assert = require("node:assert/strict");
++const cp = require("node:child_process"), fs = require("node:fs"), os = require("node:os"), path = require("node:path");
++const ROOT = path.join(__dirname, "..");
++const OLD_SAVE = path.join(ROOT, "tools", "qa", "save", "old-save.js");
++const { load } = require("./harness.js");
++const { WT, validateRevision, resolveCommit, scratchWorktree } = require("../tools/qa/save/old-save.js");
++
++const runGit = args => cp.execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
++
++test("old-save accepts only a 7-40 character hexadecimal commit id", () => {
++  assert.equal(validateRevision("a8cf33f5"), "a8cf33f5");
++  assert.equal(validateRevision("A8CF33F5"), "a8cf33f5");
++  assert.equal(validateRevision("a".repeat(40)), "a".repeat(40));
++  for (const bad of ["", "a8cf33", "a".repeat(41), "z".repeat(8), "--upload-pack=calc", "-c", "HEAD", "HEAD~1", "a8cf33f5;calc", "a8cf33f5 --help", "a8cf33f5\n", "../a8cf33f5", "a8cf33f5/../../x"]) {
++    assert.throws(() => validateRevision(bad), /Invalid revision/, JSON.stringify(bad));
++  }
++});
++
++test("old-save resolves a short commit to one exact 40-character object id", () => {
++  const head = runGit(["rev-parse", "HEAD"]);
++  assert.equal(resolveCommit(head.slice(0, 8)), head, "a short id resolves to the exact full commit");
++  assert.equal(resolveCommit("0".repeat(40)), null, "an unknown commit is not accepted");
++});
++
++test("old-save rejects option and shell payloads before running git or creating its worktree", () => {
++  const sentinel = path.join(os.tmpdir(), "old-save-negative-" + process.pid + ".txt");
++  try { fs.rmSync(sentinel, { force: true }); } catch (e) {}
++  const payloads = ["--upload-pack=calc", "-c", "a8cf33f5;echo INJECTED", "a8cf33f5 && echo INJECTED", "$(echo INJECTED)", "a8cf33f5; require('fs').writeFileSync(" + JSON.stringify(sentinel).replace(/\\/g, "/") + ",'x')"];
++  for (const payload of payloads) {
++    const r = cp.spawnSync(process.execPath, [OLD_SAVE, payload], { cwd: ROOT, encoding: "utf8", timeout: 15000 });
++    assert.notEqual(r.status, 0, "payload must be refused: " + payload);
++    assert.match(r.stderr, /Invalid revision/, "the refusal explains the commit-id rule: " + payload);
++    assert.doesNotMatch(r.stderr, /fatal:|usage:|INJECTED/, "no git command or shell payload ran: " + payload);
++    assert.equal(fs.existsSync(sentinel), false, "payload did not write a file");
++  }
++});
++
++test("old-save scratch worktree is the dedicated qa-report/oldbuild path", () => {
++  const tmp = path.join(os.tmpdir(), "old-save-root-check");
++  assert.equal(scratchWorktree(tmp), path.join(path.resolve(tmp), "qa-report", "oldbuild"));
++  assert.equal(WT, path.join(ROOT, "qa-report", "oldbuild"));
++});
++
++test("fixture data binding keeps hostile-looking strings as data, not executable source", () => {
++  const g = load();
++  const payload = "\"); throw Error('executed'); // </script>\n\0";
++  assert.equal(g.run("JSON.stringify(__qaData)", payload), JSON.stringify(payload));
++  assert.equal(g.run("typeof __qaData"), "undefined", "data binding is removed after the script");
++  assert.equal(g.run("JSON.stringify(__qaData.map(x=>x.length))", [payload, "safe"]), JSON.stringify([payload.length, 4]));
++});
+diff --git a/tools/qa/save/old-save.js b/tools/qa/save/old-save.js
+index f4210fb9e..2eef1a06e 100644
+--- a/tools/qa/save/old-save.js
++++ b/tools/qa/save/old-save.js
+@@ -10,13 +10,41 @@
+ // save) to check the futures are identical. It needs the revision in this clone's history; it says so and stops if it
+ // is not. The measurements published in QA/screenshots/save-integrity/gov.json are the synthetic equivalents, so the
+ // regression tests do not depend on git history.
+-const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
++//
++// Security: arguments are passed as an argv array (never through a shell), the revision must be a 7-40 character
++// hexadecimal commit id and is resolved to its exact object id before use, and the only worktree this tool touches is
++// the dedicated scratch directory qa-report/oldbuild, which is cleaned up on success and failure.
++const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
+ const { load } = require("../../../tests/harness");
+ 
+ const ROOT = path.join(__dirname, "..", "..", "..");
+-const WT = path.join(ROOT, "qa-report", "oldbuild");
++const WT = scratchWorktree(ROOT);
+ const REV = process.argv[2] || "a8cf33f5";
+-const git = (...a) => execSync("git " + a.join(" "), { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] }).toString().trim();
++const REVISION_RE = /^[0-9a-f]{7,40}$/i;
++
++function scratchWorktree(root) {
++  const parent = path.resolve(root, "qa-report");
++  const wt = path.join(parent, "oldbuild");
++  if (path.dirname(wt) !== parent || path.basename(wt) !== "oldbuild") throw new Error("Invalid scratch worktree path");
++  return wt;
++}
++
++function validateRevision(rev) {
++  if (typeof rev !== "string" || !REVISION_RE.test(rev)) throw new Error("Invalid revision: use a 7-40 character hexadecimal commit id, not an option or ref expression.");
++  return rev.toLowerCase();
++}
++
++const git = (...args) => execFileSync("git", args, { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" }).trim();
++
++function resolveCommit(rev) {
++  const clean = validateRevision(rev);
++  try {
++    const full = git("rev-parse", "--verify", "--quiet", clean + "^{commit}");
++    return /^[0-9a-f]{40}$/.test(full) ? full : null;
++  } catch (e) {
++    return null;
++  }
++}
+ 
+ function stateDiff(a, b, limit = 200) {
+   const out = [];
+@@ -41,36 +69,53 @@ function mk(st,sd,mode){const g=load();
+ for(const mode of ["setexec","syncseat"])fs.writeFileSync("old-gov-"+mode+".json",mk("OH",21,mode));
+ `;
+ 
+-function buildOldSaves() {
+-  // No `^{commit}` here: the command runs through the shell, where `^` is an escape character.
+-  try { git("rev-parse", "--verify", "--quiet", REV); }
+-  catch (e) { console.log("Revision " + REV + " is not in this clone's history; nothing to check."); return null; }
+-  try { execSync("git worktree remove --force " + JSON.stringify(WT), { cwd: ROOT, stdio: "ignore" }); } catch (e) {}
++function removeScratchWorktree() {
++  try { git("worktree", "remove", "--force", WT); } catch (e) {}
+   fs.rmSync(WT, { recursive: true, force: true });
+-  git("worktree", "add", "--detach", WT, REV);
+-  fs.writeFileSync(path.join(WT, "mk.js"), MAKER);
+-  execSync("node mk.js", { cwd: WT });
+-  return ["setexec", "syncseat"].map(mode => ({ mode, text: fs.readFileSync(path.join(WT, "old-gov-" + mode + ".json"), "utf8") }));
++  try { git("worktree", "prune"); } catch (e) {}
+ }
+ 
+-const saves = buildOldSaves();
+-if (saves) {
+-  const rows = [];
+-  for (const { mode, text } of saves) {
+-    const g = load();
+-    if (!g.run(`loadText(${JSON.stringify(text)})`)) { rows.push({ mode, loads: false }); continue; }
+-    const after = g.run("saveText()"), before = JSON.parse(text).G;
+-    const h = load(); h.run(`loadText(${JSON.stringify(text)})`);
+-    const loadDiffs = stateDiff(before, JSON.parse(after).G);
+-    for (let i = 0; i < 12; i++) { g.run("tick(1);if(G.en)G.en.seen=1"); h.run("tick(1);if(G.en)G.en.seen=1"); }
+-    const A = JSON.parse(g.run("saveText()")).G, B = JSON.parse(h.run("saveText()")).G;
+-    const diffs = stateDiff(A, B);
+-    rows.push({ mode, loads: true, identical: after === text, loadDiffs: loadDiffs.length, firstLoad: loadDiffs.slice(0, 3),
+-      quarterTwelveDiffs: diffs.length, first: diffs.slice(0, 3), districtAfterLoad: JSON.parse(after).G.me.dst && JSON.parse(after).G.me.dst.lv });
++function buildOldSaves() {
++  const commit = resolveCommit(REV);
++  if (!commit) { console.log("Revision " + REV + " is not in this clone's history; nothing to check."); return null; }
++  removeScratchWorktree();
++  try {
++    fs.mkdirSync(path.dirname(WT), { recursive: true });
++    git("worktree", "add", "--detach", WT, commit);
++    fs.writeFileSync(path.join(WT, "mk.js"), MAKER);
++    execFileSync(process.execPath, ["mk.js"], { cwd: WT, stdio: ["ignore", "pipe", "pipe"] });
++    return ["setexec", "syncseat"].map(mode => ({ mode, text: fs.readFileSync(path.join(WT, "old-gov-" + mode + ".json"), "utf8") }));
++  } catch (e) {
++    removeScratchWorktree();
++    throw e;
+   }
+-  console.log(JSON.stringify({ revision: REV, rows }, null, 1));
+-  try { git("worktree", "remove", "--force", WT); } catch (e) {}
+-  fs.rmSync(WT, { recursive: true, force: true });
+-  const bad = rows.filter(r => !r.loads || !r.identical || r.loadDiffs || r.quarterTwelveDiffs);
+-  if (bad.length) { console.error("An existing save did not load faithfully: " + JSON.stringify(bad)); process.exitCode = 1; }
+ }
++
++function main() {
++  let saves;
++  try { saves = buildOldSaves(); } catch (e) { console.error(e.message); process.exitCode = 2; return; }
++  if (!saves) return;
++  try {
++    const rows = [];
++    for (const { mode, text } of saves) {
++      const g = load();
++      if (!g.run("loadText(__qaData)", text)) { rows.push({ mode, loads: false }); continue; }
++      const after = g.run("saveText()"), before = JSON.parse(text).G;
++      const h = load(); h.run("loadText(__qaData)", text);
++      const loadDiffs = stateDiff(before, JSON.parse(after).G);
++      for (let i = 0; i < 12; i++) { g.run("tick(1);if(G.en)G.en.seen=1"); h.run("tick(1);if(G.en)G.en.seen=1"); }
++      const A = JSON.parse(g.run("saveText()")).G, B = JSON.parse(h.run("saveText()")).G;
++      const diffs = stateDiff(A, B);
++      rows.push({ mode, loads: true, identical: after === text, loadDiffs: loadDiffs.length, firstLoad: loadDiffs.slice(0, 3),
++        quarterTwelveDiffs: diffs.length, first: diffs.slice(0, 3), districtAfterLoad: JSON.parse(after).G.me.dst && JSON.parse(after).G.me.dst.lv });
++    }
++    console.log(JSON.stringify({ revision: REV, rows }, null, 1));
++    const bad = rows.filter(r => !r.loads || !r.identical || r.loadDiffs || r.quarterTwelveDiffs);
++    if (bad.length) { console.error("An existing save did not load faithfully: " + JSON.stringify(bad)); process.exitCode = 1; }
++  } finally {
++    removeScratchWorktree();
++  }
++}
++
++if (require.main === module) main();
++module.exports = { MAKER, WT, validateRevision, resolveCommit, scratchWorktree, buildOldSaves };

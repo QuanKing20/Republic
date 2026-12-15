@@ -1,0 +1,72 @@
+{
+  "revision": "73c65fc5756e6ae8a54b30d3f5b56648bcb193e7",
+  "trackedFiles": 2414,
+  "groups": {
+    "root-and-legacy": {
+      "files": 16,
+      "bytes": 489551
+    },
+    "ci": {
+      "files": 28,
+      "bytes": 106381
+    },
+    "windows-launchers": {
+      "files": 350,
+      "bytes": 106129187
+    },
+    "portrait-assets": {
+      "files": 501,
+      "bytes": 11944847
+    },
+    "other-assets": {
+      "files": 34,
+      "bytes": 2139154
+    },
+    "documentation": {
+      "files": 177,
+      "bytes": 2127739
+    },
+    "historical-qa-evidence": {
+      "files": 686,
+      "bytes": 367333914
+    },
+    "game-source": {
+      "files": 62,
+      "bytes": 1716760
+    },
+    "stylesheets": {
+      "files": 9,
+      "bytes": 362886
+    },
+    "regression-tests": {
+      "files": 227,
+      "bytes": 1719690
+    },
+    "other-tooling": {
+      "files": 146,
+      "bytes": 785845
+    },
+    "qa-tooling": {
+      "files": 178,
+      "bytes": 2241087
+    }
+  },
+  "syntax": {
+    "js": {
+      "pass": 561,
+      "fail": 0,
+      "unavailable": 0
+    },
+    "json": {
+      "pass": 102,
+      "fail": 0
+    },
+    "python": {
+      "pass": 28,
+      "fail": 0,
+      "unavailable": 0
+    }
+  },
+  "findings": 35,
+  "high": 0
+}

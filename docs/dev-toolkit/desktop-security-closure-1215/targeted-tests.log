@@ -1,0 +1,19 @@
+✔ judicial fixture helper validates its level and values before running script (0.8665ms)
+✔ ph() and phBand() agree at every boundary, including exactly ±.2 (949.1404ms)
+✔ the bench summary states a lean or a tie, and counts only when a seat is empty (666.8385ms)
+✔ the state bench uses the same classifier on its seven judges (740.4248ms)
+✔ desktop security requires complete, clean CodeQL output from every report (0.898ms)
+✔ QA fixture data stays literal and is removed on success and exception (58.9621ms)
+✔ old-save accepts only a 7-40 character hexadecimal commit id (0.8993ms)
+✔ old-save resolves a short commit to one exact 40-character object id (316.0759ms)
+✔ old-save rejects option and shell payloads before running git or creating its worktree (276.8666ms)
+✔ old-save scratch worktree is the dedicated qa-report/oldbuild path (0.1861ms)
+✔ fixture data binding keeps hostile-looking strings as data, not executable source (67.3401ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2437.1302

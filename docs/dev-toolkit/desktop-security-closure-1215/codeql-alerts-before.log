@@ -1,0 +1,6 @@
+96 fixed js/reflected-xss tools/qa/election-night-preview.js 136 Cross-site scripting vulnerability due to a user-provided value.
+95 fixed js/reflected-xss tools/qa/election-night-preview.js 126 Cross-site scripting vulnerability due to a user-provided value.
+94 open js/bad-code-sanitization tests/courts-judicial-classification.test.js 23 Code construction depends on an improperly sanitized value.
+93 open js/bad-code-sanitization tests/courts-judicial-classification.test.js 19 Code construction depends on an improperly sanitized value.
+92 open js/shell-command-injection-from-environment tools/qa/save/old-save.js 48 This shell command depends on an uncontrolled absolute path.
+91 open js/shell-command-injection-from-environment tools/qa/save/old-save.js 19 This shell command depends on an uncontrolled absolute path.
