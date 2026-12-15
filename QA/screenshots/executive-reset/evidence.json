@@ -1,0 +1,443 @@
+{
+ "sizes": [
+  [
+   1280,
+   720
+  ],
+  [
+   1440,
+   900
+  ],
+  [
+   1920,
+   1080
+  ],
+  [
+   2560,
+   1600
+  ]
+ ],
+ "shots": [
+  {
+   "tag": "gov-1280x720-before",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-1280x720-a",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-1280x720-b",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-1440x900-before",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-1440x900-a",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-1440x900-b",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-1920x1080-before",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-1920x1080-a",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-1920x1080-b",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-2560x1600-before",
+   "viewport": [
+    2560,
+    1600
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-2560x1600-a",
+   "viewport": [
+    2560,
+    1600
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "gov-2560x1600-b",
+   "viewport": [
+    2560,
+    1600
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-1280x720-before",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-1280x720-a",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-1280x720-b",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-1440x900-before",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-1440x900-a",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-1440x900-b",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-1920x1080-before",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-1920x1080-a",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-1920x1080-b",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-2560x1600-before",
+   "viewport": [
+    2560,
+    1600
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-2560x1600-a",
+   "viewport": [
+    2560,
+    1600
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "pres-2560x1600-b",
+   "viewport": [
+    2560,
+    1600
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-1280x720-before",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-1280x720-a",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-1280x720-b",
+   "viewport": [
+    1280,
+    720
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-1440x900-before",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-1440x900-a",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-1440x900-b",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-1920x1080-before",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-1920x1080-a",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-1920x1080-b",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-2560x1600-before",
+   "viewport": [
+    2560,
+    1600
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-2560x1600-a",
+   "viewport": [
+    2560,
+    1600
+   ],
+   "dpr": 1,
+   "problems": []
+  },
+  {
+   "tag": "leg-2560x1600-b",
+   "viewport": [
+    2560,
+    1600
+   ],
+   "dpr": 1,
+   "problems": []
+  }
+ ],
+ "perf": {
+  "before": {
+   "median": 9.70000000006985,
+   "p95": 13.099999999976717,
+   "heapMB": 12.77923583984375,
+   "nodes": 276
+  },
+  "a": {
+   "median": 15.800000000046566,
+   "p95": 22.20000000006985,
+   "heapMB": 16.307830810546875,
+   "nodes": 342
+  },
+  "b": {
+   "median": 14.300000000046566,
+   "p95": 17,
+   "heapMB": 13.637542724609375,
+   "nodes": 39
+  }
+ },
+ "actions": [
+  {
+   "name": "a: tabs/levers show the shipped builders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a: signing an order spends a slot and records the order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a: sign and veto are recorded for the bill on the desk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a: replacing a department head opens a vacancy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a: a nominee can be chosen from the screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a: budget step changes the real request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a: save then load restores the same game and screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "b: tabs/levers show the shipped builders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "b: signing an order spends a slot and records the order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "b: sign and veto are recorded for the bill on the desk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "b: replacing a department head opens a vacancy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "b: a nominee can be chosen from the screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "b: budget step changes the real request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "b: arrow keys move between tabs and keep focus on the tab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "b: save then load restores the same game and screen",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

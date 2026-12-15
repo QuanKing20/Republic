@@ -279,6 +279,25 @@
       "remote": "abde0ac55123ba73d4ef1f703476841cbc8741e8",
       "note": "Final consolidated desktop candidate: #262 graphics integrated on #263, W1-W5 security tests closed, opt-in/design/package/save/a11y gates pass; full tracked suite 1731/1721/10 skip/0 fail; package 588 sha bbb3053c with 7/7 acceptance; kit dev-only; 133 cases and six shards preserved; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T18:22:45.788Z",
+      "branch": "claude/graphics-executive-reset-1215",
+      "head": "21cdcd2b668aa28e87480e5d094b124e951aa12e",
+      "owner": "claude-exec-reset-1215",
+      "remote": "21cdcd2b668aa28e87480e5d094b124e951aa12e",
+      "note": "Executive reset: two off-by-default alternatives (A Briefing, B Cabinet room), preview entry, verifier, tests, design notes, 4-size captures; lock fix cherry-picked",
+      "dirty": [
+        "M tests/harness.js",
+        " M tools/qa/executive-design/browser-lock.js",
+        "?? QA/screenshots/executive-reset/",
+        "?? docs/design/",
+        "?? executive-preview.html",
+        "?? src/exgov.css",
+        "?? src/exgov.js",
+        "?? tests/exgov.test.js",
+        "?? tools/qa/executive-reset/"
+      ]
     }
   ]
 }
