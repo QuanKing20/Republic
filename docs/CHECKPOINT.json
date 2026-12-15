@@ -306,6 +306,15 @@
       "remote": "4c2cb8322ec6f1ecfade1d29596f3d527ec09dc6",
       "note": "Election night gate closure v2: constant preview boot fixes reflected-xss, 43/43 gate and 66/66 regression and 1742 full tests pass, quick QA/Windows exit 0, package c822579e, logs/patches updated",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T21:16:45.436Z",
+      "branch": "freebuff/desktop-security-closure-1215",
+      "head": "d69ce3b533c53981bae188a9ba36d2541e840eb5",
+      "owner": "fb2-desktop-security-closure-1215",
+      "remote": "73c65fc5756e6ae8a54b30d3f5b56648bcb193e7",
+      "note": "Desktop security closure: four CodeQL findings fixed, strict security/tests/QA/Windows green, report patch and logs committed",
+      "dirty": []
     }
   ]
 }
