@@ -2,8 +2,10 @@
 // Executive reset previews (src/exgov.js): off by default, read-only rendering, real controls, escaped text, hero kept.
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs");
 const { newGame } = require("./harness.js");
+// tests/harness.js is pinned by existing evidence, so the preview module is loaded into the context here.
+const vm = require("node:vm"), load = g => vm.runInContext(fs.readFileSync("src/exgov.js", "utf8"), g.ctx, { filename: "exgov.js" });
 const exec = (office, seed, ticks) => {
-  const g = newGame("OH", "D", seed);
+  const g = newGame("OH", "D", seed); load(g);
   g.run(`render=function(){};G.intro=0;G.inbox=[];for(let i=0;i<${ticks};i++)tick(1);G.en=null;G.off=${office === "pres" ? 2 : 1};syncSeat();setExec('${office}',G.me);tab='Executive'`);
   return g;
 };
@@ -43,7 +45,7 @@ test("B has an accessible tablist and a master/detail cabinet for every agency",
   assert.equal((h.match(/class="xg-ag[ "]/g) || []).length, 7); assert.match(h, /aria-selected="true"/);
 });
 test("a legislator sees a read-only screen with no executive action", () => {
-  const g = newGame("OH", "D", 21); g.run("render=function(){};G.intro=0;G.inbox=[];for(let i=0;i<8;i++)tick(1);tab='Executive'");
+  const g = newGame("OH", "D", 21); load(g); g.run("render=function(){};G.intro=0;G.inbox=[];for(let i=0;i<8;i++)tick(1);tab='Executive'");
   for (const m of ["a", "b"]) { const h = g.run(`xgRender('${m}')`); assert.ok(!/xFire|xNom|xOrder|bSet|setAct/.test(h), m + " offers an executive action"); assert.match(h, /xhero/); }
 });
 test("names reach the page escaped", () => {

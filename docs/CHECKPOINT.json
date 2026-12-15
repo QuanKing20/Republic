@@ -298,6 +298,19 @@
         "?? tests/exgov.test.js",
         "?? tools/qa/executive-reset/"
       ]
+    },
+    {
+      "at": "2026-12-15T18:29:35.890Z",
+      "branch": "claude/graphics-executive-reset-1215",
+      "head": "53fb7f13d7a2c61131830ed7ce62ea87658f2b76",
+      "owner": "claude-exec-reset-1215",
+      "remote": "53fb7f13d7a2c61131830ed7ce62ea87658f2b76",
+      "note": "Keep pinned tests/harness.js untouched; load exgov inside the test instead",
+      "dirty": [
+        "M docs/design/executive-reset-1215/README.md",
+        " M tests/exgov.test.js",
+        " M tests/harness.js"
+      ]
     }
   ]
 }
