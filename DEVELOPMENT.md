@@ -1,3 +1,19 @@
+## Dec 15 CAMPAIGN BROWSER ACCEPTANCE AND PLAYTEST READINESS (`freebuff/campaign-browser-verification-1215`, from #263 `5685250e1`)
+
+Verification-only lane. No production, existing test or workflow file changed; no new graphics, simulation work,
+merge, spending, mobile work or public distribution. Independent Chromium run with disposable contexts and real UI
+clicks: **67 checks passed, 4 failed, 5 defects reproduced, 0 page errors**. The 4 failed checks are confirmed
+defects in #260's browser behaviour, with precise corrections in `docs/research/campaign-browser-verification-1215.md`:
+the own-seat nominee accept wording, the post-deadline refusal losing the filing-deadline reason because `render()`
+clears `msg` after `setRun`, a new run prompt posted after the filing deadline (`genOut`), and a stale run prompt not
+expiring while the player runs for another office (`staleInbox`); a low-severity set-aside disclosure gap is also
+recorded. Nomination preservation, primary withdrawal, deadline refusal/expiry, officeholder stale-prompt expiry,
+natural 2028 defeat, comeback prompt, slot 2/autosave reload and 2030 comeback win all passed. The internal playtest
+kit (`53b5ec3b0`, patch `0cc22c4ed`) was verified separately: 16/16 kit tests, 45/45 browser/checker/package checks,
+consent and notes gates, private-data refusals, art review, no network, 588-file package with zero QA/tools/tests
+docs entries, and the packaged game opens offline. Evidence: `QA/screenshots/campaign-browser-verification/`;
+tools: `tools/qa/campaign-browser/`.
+
 ## Dec 15 DESKTOP RELEASE CLOSURE (`freebuff/desktop-release-closure-1215`, from #259 `6856d2a7`)
 
 One candidate for the next desktop release. It integrates the hosted simulation-plan repair (`4447f299`), Work's

@@ -1,0 +1,3246 @@
+{
+  "schema": "republic.campaign-browser-verification/1",
+  "at": "2026-12-15T14:45:36.110Z",
+  "basisRevision": "5685250e132dd8b98d6ec16c6dc2ff556f64780a",
+  "worktreeRevision": "a213ee2165d83a1ffd0a7123c2f20e7fa336c775",
+  "productionFilesUnchangedFromBasis": true,
+  "url": "file://C:/Users/dquan/Projects/Republic-worktrees/campaign-browser-verification/index.html",
+  "browser": "Chromium 159.0.8154.6",
+  "scenarios": [
+    {
+      "id": "nominee-preservation-ush",
+      "title": "U.S. House nominee: decline and accept both keep the nomination",
+      "fixture": "CONTROLLED: G.off=-1, G.me.held=1, G.cash=9000, syncSeat(), setRun('ush'), campaign stocks raised; then five real Advance a quarter clicks",
+      "screenshots": [
+        "01-nominee-ush-prompt.png",
+        "02-nominee-ush-decline.png",
+        "03-nominee-ush-prompt-accept.png",
+        "04-nominee-ush-accept.png"
+      ],
+      "checks": [
+        {
+          "label": "fixture reached a live general-election nomination for another office",
+          "ok": true,
+          "expected": "camp.k=ush, ph=gen, inRace=true, nom=true",
+          "actual": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          }
+        },
+        {
+          "label": "run prompt is visible on the Office desk before answering",
+          "ok": true,
+          "expected": {
+            "visible": true,
+            "id": "non-null"
+          },
+          "actual": {
+            "card": {
+              "count": 1,
+              "visible": true,
+              "text": "COMEBACKSupporters urge you to run again 2 quarters left A group of former volunteers has started asking around whether Ohio deserves better, and who else could win the seat. The next election for your seat is 2028. Unemployment is high and voters are restless. Why it matters: You can only return to office by winning an election. Declare early, raise money, and keep your name in the news. Announce a run for your old seat Stay out of politics for now"
+            },
+            "promptId1": 2
+          }
+        },
+        {
+          "label": "declining keeps the nomination, run state and campaign object unchanged",
+          "ok": true,
+          "expected": {
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            },
+            "run": "ush",
+            "nr": null
+          },
+          "actual": {
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            },
+            "run": "ush",
+            "nr": null
+          }
+        },
+        {
+          "label": "declining records the nomination message, not 'stayed out'",
+          "ok": true,
+          "expected": "nomination + name stays on November ballot",
+          "actual": {
+            "id": 2,
+            "st": "done",
+            "res": "You hold the Democratic nomination for U.S. House, so your name stays on the November ballot.",
+            "yr": 2028,
+            "due": 7
+          }
+        },
+        {
+          "label": "the resolved answer is shown to the player in Recently",
+          "ok": true,
+          "expected": "Recently contains the nomination result",
+          "actual": "RECENTLY Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for U.S. House, so your name stays on the November ballot. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly. Q1 2028 Rebuild while out of office — “Out of office: what now?” closed: The off-year ended: you did 0 things to rebuild."
+        },
+        {
+          "label": "accepting a run for the old seat does not replace the other office's nomination",
+          "ok": true,
+          "expected": {
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            },
+            "run": "ush"
+          },
+          "actual": {
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            },
+            "run": "ush"
+          }
+        },
+        {
+          "label": "accepting is refused with the nomination reason",
+          "ok": true,
+          "expected": "hold U.S. House nomination; cannot enter another race",
+          "actual": {
+            "id": 8,
+            "st": "done",
+            "res": "You hold the Democratic nomination for U.S. House, so you cannot enter another race this year.",
+            "yr": 2028,
+            "due": 8
+          }
+        },
+        {
+          "label": "the refusal is visible in Recently",
+          "ok": true,
+          "expected": "Recently shows the refusal",
+          "actual": "RECENTLY Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for U.S. House, so your name stays on the November ballot. Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for U.S. House, so you cannot enter another race this year. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+        },
+        {
+          "label": "one quarter later the U.S. House nomination is still intact",
+          "ok": true,
+          "expected": {
+            "k": "ush",
+            "ph": "gen",
+            "inRace": true,
+            "nom": true,
+            "run": "ush"
+          },
+          "actual": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1,
+            "run": "ush",
+            "q": 6
+          }
+        }
+      ],
+      "defects": [],
+      "moments": [],
+      "states": {
+        "nominee": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "ush",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 8998,
+          "camp": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 2,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 7
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly. Q1 2028 Rebuild while out of office — “Out of office: what now?” closed: The off-year ended: you did 0 things to rebuild.",
+          "toast": "Q2 2028: 5 items in your inbox.",
+          "view": "Office"
+        },
+        "afterDecline": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "ush",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 8998,
+          "camp": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 2,
+              "st": "done",
+              "res": "You hold the Democratic nomination for U.S. House, so your name stays on the November ballot.",
+              "yr": 2028,
+              "due": 7
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for U.S. House, so your name stays on the November ballot. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly. Q1 2028 Rebuild while out of office — “Out of office: what now?” closed: The off-year ended: you did 0 things to rebuild.",
+          "toast": null,
+          "view": "Office"
+        },
+        "afterAccept": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "ush",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 8998,
+          "camp": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 2,
+              "st": "done",
+              "res": "You hold the Democratic nomination for U.S. House, so your name stays on the November ballot.",
+              "yr": 2028,
+              "due": 7
+            },
+            {
+              "id": 8,
+              "st": "done",
+              "res": "You hold the Democratic nomination for U.S. House, so you cannot enter another race this year.",
+              "yr": 2028,
+              "due": 8
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for U.S. House, so your name stays on the November ballot. Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for U.S. House, so you cannot enter another race this year. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly.",
+          "toast": null,
+          "view": "Office"
+        },
+        "later": {
+          "q": 6,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "ush",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 8998,
+          "camp": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 2,
+              "st": "done",
+              "res": "You hold the Democratic nomination for U.S. House, so your name stays on the November ballot.",
+              "yr": 2028,
+              "due": 7
+            },
+            {
+              "id": 8,
+              "st": "done",
+              "res": "You hold the Democratic nomination for U.S. House, so you cannot enter another race this year.",
+              "yr": 2028,
+              "due": 8
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for U.S. House, so your name stays on the November ballot. Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for U.S. House, so you cannot enter another race this year. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly.",
+          "toast": "Q3 2028: 5 items in your inbox.",
+          "view": "Office"
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "nominee-seat-wording",
+      "title": "Own legislative seat nominee: both answers preserve the nomination; accept wording checked",
+      "fixture": "CONTROLLED: G.off=-1, G.me.held=1, G.cash=400, syncSeat(), setRun('seat'), campaign stocks raised; then five real Advance a quarter clicks",
+      "screenshots": [
+        "05-nominee-seat-prompt.png",
+        "06-nominee-seat-accept.png",
+        "06b-nominee-seat-accept-recent.png",
+        "07-nominee-seat-decline.png"
+      ],
+      "checks": [
+        {
+          "label": "fixture reached a live general-election nomination for the player's own seat",
+          "ok": true,
+          "expected": "camp.k=seat, ph=gen, inRace=true, nom=true",
+          "actual": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          }
+        },
+        {
+          "label": "accepting keeps the own-seat nomination unchanged",
+          "ok": true,
+          "expected": {
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            },
+            "run": "seat",
+            "nr": null
+          },
+          "actual": {
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            },
+            "run": "seat",
+            "nr": null
+          }
+        },
+        {
+          "label": "accepting as the own-seat nominee says the nomination is held and the name stays on the November ballot",
+          "ok": false,
+          "expected": "nomination + name stays on November ballot",
+          "actual": {
+            "promptId1": 11,
+            "res": "You announced your candidacy."
+          }
+        },
+        {
+          "label": "declining keeps the nomination and says the name stays on the November ballot",
+          "ok": true,
+          "expected": "unchanged campaign + nomination/November ballot message",
+          "actual": {
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            },
+            "res": "You hold the Democratic nomination for legislative seat, so your name stays on the November ballot."
+          }
+        },
+        {
+          "label": "the decline result is visible in Recently",
+          "ok": true,
+          "expected": "Recently shows nomination result",
+          "actual": "RECENTLY Q2 2028 ★ Won the Democratic nomination for legislative seat Q2 2028 Supporters urge you to run again — The deadline passed and the quarter moved on. Q2 2028 Supporters urge you to run again — You announced your candidacy. Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for legislative seat, so your name stays on the November ballot."
+        }
+      ],
+      "defects": [
+        {
+          "id": "nominee-own-seat-accept-wording",
+          "severity": "low",
+          "scenario": "nominee-seat-wording",
+          "title": "Accepting the run prompt as your own legislative-seat nominee says a new candidacy was announced",
+          "observed": "You announced your candidacy.",
+          "recentObserved": "RECENTLY Q2 2028 ★ Won the Democratic nomination for legislative seat Q2 2028 Supporters urge you to run again — The deadline passed and the quarter moved on. Q2 2028 Supporters urge you to run again — You announced your candidacy. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly.",
+          "expected": "The player already holds the nomination; the answer should say the nomination is held and the name stays on the November ballot, as the decline path does.",
+          "correction": "In src/office.js runAnswer (yes branch), treat any live nominee before announcing: when the live campaign is the player's old-seat race (C.k==='seat' and C.nom[G.me.p]===G.me), call done(`You hold the ${PN(G.me.p)} nomination for ${kn(C.k)}, so your name stays on the November ballot.`) and do not digest a new comeback announcement; keep the other-office cannot-enter message for C.k!=='seat'. Add a nominee('seat') accept case to tests/campaign-lifecycle.test.js."
+        }
+      ],
+      "moments": [],
+      "states": {
+        "nominee": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "seat",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 400,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 3,
+              "st": "expired",
+              "res": "The deadline passed and the quarter moved on.",
+              "yr": 2028,
+              "due": 5
+            }
+          ],
+          "ms": [
+            {
+              "k": "prim1",
+              "q": "Q2 2028",
+              "t": "Won the Democratic nomination for legislative seat"
+            }
+          ],
+          "dig": [
+            {
+              "q": "Q2 2028",
+              "t": "Won the Democratic nomination for legislative seat"
+            },
+            {
+              "q": "Q2 2028",
+              "t": "The deadline passed and the quarter moved on."
+            },
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q2 2028 ★ Won the Democratic nomination for legislative seat Q2 2028 Supporters urge you to run again — The deadline passed and the quarter moved on. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly. Q1 2028 Rebuild while out of office — “Out of office: what now?” closed: The off-year ended: you did 0 things to rebuild.",
+          "toast": "Q2 2028: Won the Democratic nomination for legislative seat The deadline passed and the quarter moved on. 4 items in your inbox.",
+          "view": "Office"
+        },
+        "afterAccept": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "seat",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 400,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 3,
+              "st": "expired",
+              "res": "The deadline passed and the quarter moved on.",
+              "yr": 2028,
+              "due": 5
+            },
+            {
+              "id": 11,
+              "st": "done",
+              "res": "You announced your candidacy.",
+              "yr": 2028,
+              "due": 8
+            }
+          ],
+          "ms": [
+            {
+              "k": "prim1",
+              "q": "Q2 2028",
+              "t": "Won the Democratic nomination for legislative seat"
+            }
+          ],
+          "dig": [
+            {
+              "q": "Q2 2028",
+              "t": "You announced a comeback campaign."
+            },
+            {
+              "q": "Q2 2028",
+              "t": "Won the Democratic nomination for legislative seat"
+            },
+            {
+              "q": "Q2 2028",
+              "t": "The deadline passed and the quarter moved on."
+            },
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q2 2028 ★ Won the Democratic nomination for legislative seat Q2 2028 Supporters urge you to run again — The deadline passed and the quarter moved on. Q2 2028 Supporters urge you to run again — You announced your candidacy. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly.",
+          "toast": null,
+          "view": "Office"
+        },
+        "afterDecline": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "seat",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 400,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 3,
+              "st": "expired",
+              "res": "The deadline passed and the quarter moved on.",
+              "yr": 2028,
+              "due": 5
+            },
+            {
+              "id": 11,
+              "st": "done",
+              "res": "You announced your candidacy.",
+              "yr": 2028,
+              "due": 8
+            },
+            {
+              "id": 12,
+              "st": "done",
+              "res": "You hold the Democratic nomination for legislative seat, so your name stays on the November ballot.",
+              "yr": 2028,
+              "due": 8
+            }
+          ],
+          "ms": [
+            {
+              "k": "prim1",
+              "q": "Q2 2028",
+              "t": "Won the Democratic nomination for legislative seat"
+            }
+          ],
+          "dig": [
+            {
+              "q": "Q2 2028",
+              "t": "You announced a comeback campaign."
+            },
+            {
+              "q": "Q2 2028",
+              "t": "Won the Democratic nomination for legislative seat"
+            },
+            {
+              "q": "Q2 2028",
+              "t": "The deadline passed and the quarter moved on."
+            },
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q2 2028 ★ Won the Democratic nomination for legislative seat Q2 2028 Supporters urge you to run again — The deadline passed and the quarter moved on. Q2 2028 Supporters urge you to run again — You announced your candidacy. Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for legislative seat, so your name stays on the November ballot.",
+          "toast": null,
+          "view": "Office"
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "primary-withdrawal",
+      "title": "Live primary: save/reload with the prompt open, then decline withdraws and stays withdrawn",
+      "fixture": "CONTROLLED: G.off=-1, G.me.held=1, G.cash=400, syncSeat(), setRun('seat') -> live primary",
+      "screenshots": [
+        "08-primary-prompt-open.png",
+        "09-primary-prompt-saved-reloaded.png",
+        "10-primary-withdrawn.png",
+        "11-primary-withdrawn-elections.png"
+      ],
+      "checks": [
+        {
+          "label": "fixture is a live primary for the player",
+          "ok": true,
+          "expected": "camp.k=seat, ph=prim, inRace=true, run=seat",
+          "actual": {
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 1
+            },
+            "run": "seat"
+          }
+        },
+        {
+          "label": "Save in the Save & Load panel writes slot 2",
+          "ok": true,
+          "expected": "slot 2 holds the live primary and open prompt",
+          "actual": {
+            "toast": "Saved to slot 2.",
+            "q": 0,
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 1
+            },
+            "runItems": [
+              {
+                "id": 1,
+                "st": "open",
+                "res": null,
+                "yr": 2028,
+                "due": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "reloading and loading slot 2 restores the open prompt and live primary",
+          "ok": true,
+          "expected": {
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 1
+            },
+            "q": 0,
+            "run": "seat",
+            "openPrompt": true
+          },
+          "actual": {
+            "toast": "Loaded slot 2.",
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 1
+            },
+            "q": 0,
+            "run": "seat",
+            "runItems": [
+              {
+                "id": 1,
+                "st": "open",
+                "res": null,
+                "yr": 2028,
+                "due": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "the restored prompt is visible on the Office desk after the reload",
+          "ok": true,
+          "expected": true,
+          "actual": {
+            "count": 1,
+            "visible": true,
+            "text": "COMEBACKSupporters urge you to run again 3 quarters left Local party members and a few of your old constituents say Ohio deserves better, and whether you would carry their banner again. The next election for your seat is 2028. The mood is sour. Why it matters: You can only return to office by winning an election. Declare early, raise money, and keep your name in the news. Announce a run for your old seat Stay out of politics for now"
+          }
+        },
+        {
+          "label": "declining inside a live primary withdraws the campaign",
+          "ok": true,
+          "expected": {
+            "run": "none",
+            "camp": null
+          },
+          "actual": {
+            "run": "none",
+            "camp": null,
+            "cst": [
+              "2028seat"
+            ]
+          }
+        },
+        {
+          "label": "the withdrawal message is accurate and visible",
+          "ok": true,
+          "expected": "You withdrew from the race for legislative seat.",
+          "actual": {
+            "id": 1,
+            "st": "done",
+            "res": "You withdrew from the race for legislative seat.",
+            "yr": 2028,
+            "due": 3
+          }
+        },
+        {
+          "label": "the withdrawn campaign does not reopen in the next quarter",
+          "ok": true,
+          "expected": {
+            "run": "none",
+            "camp": null
+          },
+          "actual": {
+            "run": "none",
+            "camp": null,
+            "cst": [
+              "2028seat"
+            ]
+          }
+        },
+        {
+          "label": "Elections shows the player is not running after withdrawal",
+          "ok": true,
+          "expected": "Not running; no active candidate card",
+          "actual": "CAMPAIGN HEADQUARTERS Dana Whitfield for Ohio Races, polls and the machine that wins them. ELECTION CYCLE 2028 Filing open THE 2028 ELECTION Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build. Ohio: lower house 2-year terms, elected every even-numbered year; senate 4-year terms, elected in staggered halves, one class each even-numbered year; governor 4-year terms, elected in midter"
+        }
+      ],
+      "defects": [],
+      "moments": [],
+      "states": {
+        "before": {
+          "q": 0,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 400,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [],
+          "ms": [],
+          "dig": [],
+          "car": [],
+          "recent": null,
+          "toast": null,
+          "view": "Office"
+        },
+        "saved": {
+          "q": 0,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 400,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 1,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 3
+            }
+          ],
+          "ms": [],
+          "dig": [],
+          "car": [],
+          "recent": null,
+          "toast": "Saved to slot 2.",
+          "view": "Office"
+        },
+        "reloaded": {
+          "q": 0,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 400,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 1,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 3
+            }
+          ],
+          "ms": [],
+          "dig": [],
+          "car": [],
+          "recent": null,
+          "toast": "Loaded slot 2.",
+          "view": "Office"
+        },
+        "after": {
+          "q": 0,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": -1,
+          "run": "none",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 400,
+          "camp": null,
+          "cst": [
+            "2028seat"
+          ],
+          "runItems": [
+            {
+              "id": 1,
+              "st": "done",
+              "res": "You withdrew from the race for legislative seat.",
+              "yr": 2028,
+              "due": 3
+            }
+          ],
+          "ms": [],
+          "dig": [],
+          "car": [],
+          "recent": "RECENTLY Q1 2027 Supporters urge you to run again — You withdrew from the race for legislative seat.",
+          "toast": null,
+          "view": "Office"
+        },
+        "later": {
+          "q": 1,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": -1,
+          "run": "none",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 400,
+          "camp": null,
+          "cst": [
+            "2028seat"
+          ],
+          "runItems": [
+            {
+              "id": 1,
+              "st": "done",
+              "res": "You withdrew from the race for legislative seat.",
+              "yr": 2028,
+              "due": 3
+            }
+          ],
+          "ms": [],
+          "dig": [],
+          "car": [],
+          "recent": "RECENTLY Q1 2027 Supporters urge you to run again — You withdrew from the race for legislative seat.",
+          "toast": "Q2 2027: 1 item in your inbox.",
+          "view": "Office"
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "filing-deadline",
+      "title": "After the filing deadline: prompt accept refused, left-open prompt expires, Elections says closed",
+      "fixture": "CONTROLLED: G.off=-1, G.me.held=1, G.cash=9000, syncSeat(), setRun('none'); then five real Advance a quarter clicks to q=5 (2028 Q2)",
+      "screenshots": [
+        "12-deadline-prompt-open.png",
+        "13-deadline-accept-refused.png",
+        "13b-deadline-accept-refused-recent.png",
+        "14-deadline-prompt-expired.png",
+        "14b-deadline-prompt-expired-recent.png",
+        "15-deadline-elections-closed.png"
+      ],
+      "checks": [
+        {
+          "label": "fixture is after the election year's filing deadline",
+          "ok": true,
+          "expected": {
+            "filingOpen": false,
+            "qMod4": ">=1",
+            "nexty": "==y0",
+            "run": "none",
+            "camp": null
+          },
+          "actual": {
+            "filingOpen": false,
+            "nexty": 2028,
+            "y0": 2028,
+            "q": 5,
+            "run": "none",
+            "camp": null
+          }
+        },
+        {
+          "label": "accepting after the deadline creates no candidacy",
+          "ok": true,
+          "expected": {
+            "run": "none",
+            "camp": null
+          },
+          "actual": {
+            "run": "none",
+            "camp": null
+          }
+        },
+        {
+          "label": "accepting after the deadline records the filing deadline reason in the review record",
+          "ok": false,
+          "expected": "The filing deadline for this year’s election has passed.",
+          "actual": {
+            "id": 8,
+            "st": "done",
+            "res": "You are not a candidate for your old seat this year.",
+            "yr": 2028,
+            "due": 8
+          }
+        },
+        {
+          "label": "the refusal is visible to the player in Recently",
+          "ok": true,
+          "expected": "Recently shows a refusal",
+          "actual": "RECENTLY Q2 2028 Supporters urge you to run again — The filing deadline for this year’s election has passed. Q2 2028 Supporters urge you to run again — You are not a candidate for your old seat this year. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+        },
+        {
+          "label": "no election night occurred on the deadline expiry quarter",
+          "ok": true,
+          "expected": false,
+          "actual": {
+            "night": false
+          }
+        },
+        {
+          "label": "a prompt left open past the deadline expires with the filing deadline reason",
+          "ok": true,
+          "expected": {
+            "st": "expired",
+            "res": {}
+          },
+          "actual": {
+            "id": 9,
+            "st": "expired",
+            "res": "The filing deadline for this year’s election has passed.",
+            "yr": 2028,
+            "due": 8
+          }
+        },
+        {
+          "label": "no campaign appears after the prompt expires",
+          "ok": true,
+          "expected": {
+            "run": "none",
+            "camp": null
+          },
+          "actual": {
+            "run": "none",
+            "camp": null
+          }
+        },
+        {
+          "label": "the expired prompt result is visible in Recently",
+          "ok": true,
+          "expected": "Recently shows the expired result",
+          "actual": "RECENTLY Q3 2028 Supporters urge you to run again — The filing deadline for this year’s election has passed. Q2 2028 Supporters urge you to run again — You are not a candidate for your old seat this year."
+        },
+        {
+          "label": "no new open run prompt is generated after the filing deadline",
+          "ok": false,
+          "expected": 0,
+          "actual": [
+            {
+              "id": 10,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 9
+            }
+          ]
+        },
+        {
+          "label": "Elections states the filing deadline has passed for this year's election",
+          "ok": true,
+          "expected": "The filing deadline has passed for this year’s election.",
+          "actual": "CAMPAIGN HEADQUARTERS Dana Whitfield for Ohio Races, polls and the machine that wins them. ELECTION CYCLE 2028 Filing closed THE 2028 ELECTION Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build. Ohio: lower house 2-year terms, elected every even-numbered year; senate 4-year terms, elected in staggered halves, one class each even-numbered year; governor 4-year terms, elected in midterm years (2030, 2034, …). State legislative seat NEWCOMER Two-year term · One legislative district State Senate NOT ON THE BALLOT Four-year term · One Senate district, larger than a House district St"
+        },
+        {
+          "label": "Elections offers no declare button for the seat after the deadline",
+          "ok": true,
+          "expected": 0,
+          "actual": 0
+        }
+      ],
+      "defects": [
+        {
+          "id": "deadline-refusal-reason-lost-in-render",
+          "severity": "medium",
+          "scenario": "filing-deadline",
+          "title": "Accepting a run prompt after the filing deadline records a generic refusal instead of the filing deadline reason",
+          "observed": {
+            "item": {
+              "id": 8,
+              "st": "done",
+              "res": "You are not a candidate for your old seat this year.",
+              "yr": 2028,
+              "due": 8
+            },
+            "recent": "RECENTLY Q2 2028 Supporters urge you to run again — The filing deadline for this year’s election has passed. Q2 2028 Supporters urge you to run again — You are not a candidate for your old seat this year. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly.",
+            "toast": null
+          },
+          "expected": "The inbox item result and Recently record should say the filing deadline for this year's election has passed, as the Node regression test expects when render() is stubbed.",
+          "correction": "In src/office.js runAnswer (yes branch), do not read the module-level msg after setRun('seat'): setRun calls render(), and render0 resets msg='', so done(msg || fallback) stores the generic fallback in a real browser. Make setRun return its refusal reason (or a boolean plus reason) while still showing the toast, capture it as const why = setRun(G.run==='none'?'seat':...), and pass why into done() before the fallback; add a browser/DOM-backed regression test where render() actually runs."
+        },
+        {
+          "id": "run-prompt-generated-after-filing-deadline",
+          "severity": "medium",
+          "scenario": "filing-deadline",
+          "title": "A new run-again prompt is posted on the quarter after the filing deadline, offering a run that cannot happen",
+          "observed": {
+            "q": 6,
+            "openRunItems": [
+              {
+                "id": 10,
+                "st": "open",
+                "res": null,
+                "yr": 2028,
+                "due": 9
+              }
+            ],
+            "recent": "RECENTLY Q3 2028 Supporters urge you to run again — The filing deadline for this year’s election has passed. Q2 2028 Supporters urge you to run again — You are not a candidate for your old seat this year."
+          },
+          "expected": "No run-again prompt should be posted after the election-year filing deadline; the Office desk should not offer an action that runAnswer must refuse.",
+          "correction": "In src/office.js genOut(), gate the run-prompt post on the target race still being open to filing (for example return early when !filingOpen(), or when NEXTY()===Y0()&&G.n.q%4>=1 so the prompt targets the next cycle). Add a regression test: at q=6 of an election year with G.off<0 and an empty run queue, advancing a quarter posts no new open run prompt."
+        }
+      ],
+      "moments": [],
+      "states": {
+        "atDeadline": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "none",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 9000,
+          "camp": null,
+          "cst": [],
+          "runItems": [
+            {
+              "id": 2,
+              "st": "expired",
+              "res": "The filing deadline for this year’s election has passed.",
+              "yr": 2028,
+              "due": 5
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q2 2028 Supporters urge you to run again — The filing deadline for this year’s election has passed. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly. Q1 2028 Rebuild while out of office — “Out of office: what now?” closed: The off-year ended: you did 0 things to rebuild.",
+          "toast": "Q2 2028: 3 items in your inbox.",
+          "view": "Office"
+        },
+        "afterAccept": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "none",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 9000,
+          "camp": null,
+          "cst": [],
+          "runItems": [
+            {
+              "id": 2,
+              "st": "expired",
+              "res": "The filing deadline for this year’s election has passed.",
+              "yr": 2028,
+              "due": 5
+            },
+            {
+              "id": 8,
+              "st": "done",
+              "res": "You are not a candidate for your old seat this year.",
+              "yr": 2028,
+              "due": 8
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q2 2028 Supporters urge you to run again — The filing deadline for this year’s election has passed. Q2 2028 Supporters urge you to run again — You are not a candidate for your old seat this year. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly.",
+          "toast": null,
+          "view": "Office"
+        },
+        "afterExpire": {
+          "q": 6,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "none",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 9000,
+          "camp": null,
+          "cst": [],
+          "runItems": [
+            {
+              "id": 2,
+              "st": "expired",
+              "res": "The filing deadline for this year’s election has passed.",
+              "yr": 2028,
+              "due": 5
+            },
+            {
+              "id": 8,
+              "st": "done",
+              "res": "You are not a candidate for your old seat this year.",
+              "yr": 2028,
+              "due": 8
+            },
+            {
+              "id": 9,
+              "st": "expired",
+              "res": "The filing deadline for this year’s election has passed.",
+              "yr": 2028,
+              "due": 8
+            },
+            {
+              "id": 10,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 9
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q3 2028 Supporters urge you to run again — The filing deadline for this year’s election has passed. Q2 2028 Supporters urge you to run again — You are not a candidate for your old seat this year.",
+          "toast": "Q3 2028: 4 items in your inbox.",
+          "view": "Office"
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "stale-prompt-other-office",
+      "title": "Run prompt left open while filing for another office: expiry at deadline checked",
+      "fixture": "CONTROLLED: G.off=-1, G.me.held=1, G.cash=9000, syncSeat(), setRun('none'); four real Advance a quarter clicks to q=4; prompt posted; U.S. House declaration made through the Elections tab UI",
+      "screenshots": [
+        "16-declared-other-office.png",
+        "17-stale-other-office-before-deadline.png",
+        "18-stale-other-office-after-deadline.png",
+        "18b-stale-other-office-recent.png",
+        "19-stale-other-office-answer.png"
+      ],
+      "checks": [
+        {
+          "label": "fixture is in the election year with filing open (q=4)",
+          "ok": true,
+          "expected": {
+            "q": 4,
+            "filingOpen": true,
+            "nexty": "==y0"
+          },
+          "actual": {
+            "q": 4,
+            "filingOpen": true,
+            "nexty": 2028,
+            "y0": 2028
+          }
+        },
+        {
+          "label": "prompt is open before the player declares for another office",
+          "ok": true,
+          "expected": "prompt card visible with both options",
+          "actual": {
+            "count": 1,
+            "visible": true,
+            "text": "COMEBACKSupporters urge you to run again 3 quarters left Local party members and a few of your old constituents say Ohio deserves better, and whether you would carry their banner again. The next election for your seat is 2028. The mood is sour. Why it matters: You can only return to office by winning an election. Declare early, raise money, and keep your name in the news. Announce a run for your old seat Stay out of politics for now"
+          }
+        },
+        {
+          "label": "the player declares for U.S. House through the Elections UI",
+          "ok": true,
+          "expected": {
+            "run": "ush",
+            "camp": {
+              "k": "ush",
+              "yr": "nexty"
+            }
+          },
+          "actual": {
+            "run": "ush",
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "prim",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 1
+            }
+          }
+        },
+        {
+          "label": "the old-seat run prompt is still open before the deadline",
+          "ok": true,
+          "expected": true,
+          "actual": {
+            "count": 1,
+            "visible": true,
+            "text": "COMEBACKSupporters urge you to run again 3 quarters left Local party members and a few of your old constituents say Ohio deserves better, and whether you would carry their banner again. The next election for your seat is 2028. The mood is sour. Why it matters: You can only return to office by winning an election. Declare early, raise money, and keep your name in the news. Announce a run for your old seat Stay out of politics for now"
+          }
+        },
+        {
+          "label": "no election night occurs on the deadline quarter",
+          "ok": true,
+          "expected": false,
+          "actual": {
+            "night": false
+          }
+        },
+        {
+          "label": "filing is closed after the deadline quarter",
+          "ok": true,
+          "expected": {
+            "filingOpen": false,
+            "qMod4": ">=1"
+          },
+          "actual": {
+            "filingOpen": false,
+            "q": 5,
+            "nexty": 2028,
+            "y0": 2028
+          }
+        },
+        {
+          "label": "the other-office campaign survived the quarter",
+          "ok": true,
+          "expected": {
+            "run": "ush",
+            "camp": {
+              "k": "ush"
+            }
+          },
+          "actual": {
+            "run": "ush",
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            }
+          }
+        },
+        {
+          "label": "the old-seat prompt expires at the filing deadline while the player runs for another office",
+          "ok": false,
+          "expected": {
+            "st": "expired",
+            "res": {},
+            "cardVisible": false
+          },
+          "actual": {
+            "item": {
+              "id": 5,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 7
+            },
+            "card": {
+              "count": 1,
+              "visible": true,
+              "text": "COMEBACKSupporters urge you to run again 2 quarters left Local party members and a few of your old constituents say Ohio deserves better, and whether you would carry their banner again. The next election for your seat is 2028. The mood is sour. Why it matters: You can only return to office by winning an election. Declare early, raise money, and keep your name in the news. Announce a run for your old seat Stay out of politics for now"
+            }
+          }
+        },
+        {
+          "label": "answering the stale prompt does not replace or create a candidacy after the deadline",
+          "ok": true,
+          "expected": {
+            "run": "ush",
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            }
+          },
+          "actual": {
+            "run": "ush",
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            },
+            "item": {
+              "id": 5,
+              "st": "done",
+              "res": "You hold the Democratic nomination for U.S. House, so you cannot enter another race this year.",
+              "yr": 2028,
+              "due": 7
+            }
+          }
+        },
+        {
+          "label": "the answer gives an accurate refusal (nomination held or deadline passed)",
+          "ok": true,
+          "expected": "accurate refusal",
+          "actual": {
+            "id": 5,
+            "st": "done",
+            "res": "You hold the Democratic nomination for U.S. House, so you cannot enter another race this year.",
+            "yr": 2028,
+            "due": 7
+          }
+        }
+      ],
+      "defects": [
+        {
+          "id": "stale-run-prompt-after-deadline-while-running-elsewhere",
+          "severity": "medium",
+          "scenario": "stale-prompt-other-office",
+          "title": "Run prompt stays open and clickable after the filing deadline when the player is running for another office",
+          "observed": {
+            "item": {
+              "id": 5,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 7
+            },
+            "cardVisible": true,
+            "cardText": "COMEBACKSupporters urge you to run again 2 quarters left Local party members and a few of your old constituents say Ohio deserves better, and whether you would carry their banner again. The next election for your seat is 2028. The mood is sour. Why it matters: You can only return to office by winning an election. Declare early, raise money, and keep your name in the news. Announce a run for your old seat Stay out of politics for now",
+            "run": "ush",
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "gen",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": true,
+              "out": null,
+              "fl": 1
+            }
+          },
+          "expected": "A run prompt left open at the filing deadline should expire with the filing deadline reason, as it does when G.run==='none'.",
+          "correction": "In src/office.js staleInbox(), drop the G.run==='none' condition from the run-prompt deadline branch (scope it to the prompt's election year), e.g. it.k==='run'&&it.yr===NEXTY()&&NEXTY()===Y0()&&G.n.q%4>=1 -> 'The filing deadline for this year’s election has passed.' Add a regression test: at q=4 an out-of-office player declares for another office with an open run prompt; after one tick to q=5 the run item is expired."
+        }
+      ],
+      "moments": [],
+      "states": {
+        "q4": {
+          "q": 4,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": -1,
+          "run": "none",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 9000,
+          "camp": null,
+          "cst": [],
+          "runItems": [
+            {
+              "id": 2,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 5
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly.",
+          "toast": "Q1 2028: You let the moment pass on “Out of office: what now?”. The quarter passed quietly. 2 items in your inbox.",
+          "view": "Office"
+        },
+        "declared": {
+          "q": 4,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": -1,
+          "run": "ush",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 8998,
+          "camp": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "prim",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 5,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 7
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": null,
+          "toast": null,
+          "view": "Elections"
+        },
+        "afterDeadline": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "ush",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 8998,
+          "camp": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 5,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 7
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly. Q1 2028 Rebuild while out of office — “Out of office: what now?” closed: The off-year ended: you did 0 things to rebuild.",
+          "toast": "Q2 2028: 4 items in your inbox.",
+          "view": "Office"
+        },
+        "afterAnswer": {
+          "q": 5,
+          "y0": 2028,
+          "nexty": 2028,
+          "filingOpen": false,
+          "off": -1,
+          "run": "ush",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 8998,
+          "camp": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "gen",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": true,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 5,
+              "st": "done",
+              "res": "You hold the Democratic nomination for U.S. House, so you cannot enter another race this year.",
+              "yr": 2028,
+              "due": 7
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q2 2028 Supporters urge you to run again — You hold the Democratic nomination for U.S. House, so you cannot enter another race this year. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly. Q1 2028 Rebuild while out of office — “Out of office: what now?” closed: The off-year ended: you did 0 things to rebuild.",
+          "toast": null,
+          "view": "Office"
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "primary-other-office-accept",
+      "title": "Live primary for another office: accepting the old-seat run prompt checked for message accuracy",
+      "fixture": "CONTROLLED: G.off=-1, G.me.held=1, G.cash=9000, syncSeat(), setRun('ush') live primary; prompt posted",
+      "screenshots": [
+        "20-primary-other-office-prompt.png",
+        "21-primary-other-office-accept.png"
+      ],
+      "checks": [
+        {
+          "label": "fixture is a live primary for another office",
+          "ok": true,
+          "expected": {
+            "run": "ush",
+            "camp": {
+              "k": "ush",
+              "ph": "prim",
+              "inRace": true
+            }
+          },
+          "actual": {
+            "run": "ush",
+            "camp": {
+              "k": "ush",
+              "ch": "USH",
+              "ph": "prim",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 1
+            }
+          }
+        },
+        {
+          "label": "accepting announces the old-seat campaign and sets the other primary aside recoverably in G.cst",
+          "ok": true,
+          "expected": {
+            "run": "seat",
+            "camp": {
+              "k": "seat",
+              "ph": "prim"
+            },
+            "cst": [
+              "2028ush"
+            ]
+          },
+          "actual": {
+            "run": "seat",
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2028,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 1
+            },
+            "cst": [
+              "2028ush"
+            ]
+          }
+        }
+      ],
+      "defects": [
+        {
+          "id": "live-primary-other-office-set-aside-unmentioned",
+          "severity": "low",
+          "scenario": "primary-other-office-accept",
+          "title": "Accepting the old-seat prompt while in a live primary for another office sets that primary aside without saying so",
+          "observed": {
+            "result": "You announced your candidacy.",
+            "recent": "RECENTLY Q1 2027 Supporters urge you to run again — You announced your candidacy.",
+            "runBefore": "ush",
+            "runAfter": "seat",
+            "cst": [
+              "2028ush"
+            ]
+          },
+          "expected": "The player should be told their campaign for the other office was set aside (and that it can be resumed before the filing deadline), as the Elections tab's declaration consequence warns.",
+          "correction": "In src/office.js runAnswer (yes branch), when the player is in a live primary for another office (C && C.ph==='prim' && G.run!=='none' && C.k!=='seat' && inRace(C)), either refuse the switch like the nominee guard or record a result that names the office set aside and the filing-deadline window to return to it; also digest or show the consequence. Add a test for the live-primary-other-office accept."
+        }
+      ],
+      "moments": [],
+      "states": {
+        "before": {
+          "q": 0,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": -1,
+          "run": "ush",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 8998,
+          "camp": {
+            "k": "ush",
+            "ch": "USH",
+            "ph": "prim",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 1,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 3
+            }
+          ],
+          "ms": [],
+          "dig": [],
+          "car": [],
+          "recent": null,
+          "toast": null,
+          "view": "Office"
+        },
+        "after": {
+          "q": 0,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": true,
+          "lost": 0,
+          "nr": null,
+          "cash": 8998,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 1
+          },
+          "cst": [
+            "2028ush"
+          ],
+          "runItems": [
+            {
+              "id": 1,
+              "st": "done",
+              "res": "You announced your candidacy.",
+              "yr": 2028,
+              "due": 3
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q1 2027",
+              "t": "You announced a comeback campaign."
+            }
+          ],
+          "car": [],
+          "recent": "RECENTLY Q1 2027 Supporters urge you to run again — You announced your candidacy.",
+          "toast": null,
+          "view": "Office"
+        },
+        "item": {
+          "id": 1,
+          "st": "done",
+          "res": "You announced your candidacy.",
+          "yr": 2028,
+          "due": 3
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "officeholder-stale-prompt",
+      "title": "Officeholder with a stale run prompt: hidden on the desk and expires without a sit-out",
+      "fixture": "CONTROLLED: ordinary OH officeholder (G.off=0) with a run prompt posted by the game's post() then one real Advance a quarter click",
+      "screenshots": [
+        "22-officeholder-stale-hidden.png",
+        "23-officeholder-stale-expired.png"
+      ],
+      "checks": [
+        {
+          "label": "fixture holds office and has an open run prompt in the inbox",
+          "ok": true,
+          "expected": {
+            "off": 0,
+            "openRunItem": true
+          },
+          "actual": {
+            "off": 0,
+            "runItems": [
+              {
+                "id": 1,
+                "st": "open",
+                "res": null,
+                "yr": 2028,
+                "due": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "the stale run prompt is not shown to an officeholder",
+          "ok": true,
+          "expected": {
+            "count": 0,
+            "visible": false
+          },
+          "actual": {
+            "count": 0,
+            "visible": false
+          }
+        },
+        {
+          "label": "no election night occurs on this quarter",
+          "ok": true,
+          "expected": false,
+          "actual": {
+            "night": false
+          }
+        },
+        {
+          "label": "the stale prompt expires with 'You hold office again.'",
+          "ok": true,
+          "expected": {
+            "st": "expired",
+            "res": "You hold office again."
+          },
+          "actual": {
+            "id": 1,
+            "st": "expired",
+            "res": "You hold office again.",
+            "yr": 2028,
+            "due": 3
+          }
+        },
+        {
+          "label": "the expired result is visible in Recently",
+          "ok": true,
+          "expected": "Recently: You hold office again.",
+          "actual": "RECENTLY Q2 2027 Supporters urge you to run again — You hold office again."
+        },
+        {
+          "label": "no sit-out decision was recorded and the player remains in office",
+          "ok": true,
+          "expected": {
+            "nr": null,
+            "off": 0,
+            "run": "seat"
+          },
+          "actual": {
+            "nr": null,
+            "off": 0,
+            "run": "seat"
+          }
+        }
+      ],
+      "defects": [],
+      "moments": [],
+      "states": {
+        "before": {
+          "q": 0,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": 0,
+          "run": "seat",
+          "held": false,
+          "lost": 0,
+          "nr": null,
+          "cash": 0,
+          "camp": null,
+          "cst": [],
+          "runItems": [
+            {
+              "id": 1,
+              "st": "open",
+              "res": null,
+              "yr": 2028,
+              "due": 3
+            }
+          ],
+          "ms": [],
+          "dig": [],
+          "car": [],
+          "recent": null,
+          "toast": null,
+          "view": "Office"
+        },
+        "after": {
+          "q": 1,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": 0,
+          "run": "seat",
+          "held": false,
+          "lost": 0,
+          "nr": null,
+          "cash": 0,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2028,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 0
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 1,
+              "st": "expired",
+              "res": "You hold office again.",
+              "yr": 2028,
+              "due": 3
+            }
+          ],
+          "ms": [],
+          "dig": [],
+          "car": [],
+          "recent": "RECENTLY Q2 2027 Supporters urge you to run again — You hold office again.",
+          "toast": "Q2 2027: 4 items in your inbox.",
+          "view": "Office"
+        },
+        "item": {
+          "id": 1,
+          "st": "expired",
+          "res": "You hold office again.",
+          "yr": 2028,
+          "due": 3
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "defeat-and-comeback",
+      "title": "Natural defeat (2028), comeback prompt, save/reload, autosave reload and comeback win (2030)",
+      "fixture": "NATURAL career: newGame({st:'OH',pt:'D',sd:1,...}); only real UI clicks (Advance a quarter, prompt buttons, Save & Load panel); no state edits after setup",
+      "screenshots": [
+        "24-defeat-official-result.png",
+        "25-after-defeat-office.png",
+        "26-comeback-prompt.png",
+        "27-comeback-accepted.png",
+        "27b-comeback-accepted-recent.png",
+        "28-saveload-slot2-restored.png",
+        "29-autosave-reload.png",
+        "30-comeback-win-official-result.png",
+        "31-comeback-win-office.png"
+      ],
+      "checks": [
+        {
+          "label": "career starts in office with the 2028 seat on the ballot",
+          "ok": true,
+          "expected": {
+            "off": 0,
+            "q": 0,
+            "run": "seat"
+          },
+          "actual": {
+            "off": 0,
+            "q": 0,
+            "run": "seat"
+          }
+        },
+        {
+          "label": "advancing the real calendar reaches election night",
+          "ok": true,
+          "expected": "election night appeared",
+          "actual": true
+        },
+        {
+          "label": "the 2028 election is a real defeat of the player",
+          "ok": true,
+          "expected": {
+            "yr": 2028,
+            "winner": "not the player",
+            "cons": {}
+          },
+          "actual": {
+            "yr": 2028,
+            "k": "seat",
+            "w": "Wendy Osei",
+            "wp": "R",
+            "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again.",
+            "mine": true,
+            "myShare": 46.14,
+            "myPoll": 45.19,
+            "seen": false,
+            "t": 99
+          }
+        },
+        {
+          "label": "defeat is visible on election night",
+          "ok": true,
+          "expected": "winner heading + You lost consequence",
+          "actual": {
+            "winner": "Wendy Osei wins",
+            "result": "OFFICIAL RESULT · REPUBLICAN Wendy Osei wins You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again. 2028 presidential election: Republican Cliff Bennett wins with 299 electoral votes You lose the legislative seat race Continue"
+          }
+        },
+        {
+          "label": "after closing election night the player is out of office with one defeat recorded",
+          "ok": true,
+          "expected": {
+            "off": -1,
+            "lost": 1,
+            "run": "seat"
+          },
+          "actual": {
+            "off": -1,
+            "lost": 1,
+            "run": "seat"
+          }
+        },
+        {
+          "label": "the Office desk shows the comeback card and the 2030 next election",
+          "ok": true,
+          "expected": "Your comeback; You hold no office; 2030",
+          "actual": "YOUR POLITICAL JOURNEY · Q4 2028 Dana Whitfield Former official · Ohio D Democrat You hold no office. The next election is Q4 2030. RESPONSIBILITIES Your comeback Open Elections You hold no office. The next general election is Q4 2030. A new campaign begins with the record, name recognition and relationships you kept; the standing panel shows where they stand today. Nothing is decided for you: declaring, building a base and asking for money are separate choices, each with a cost. YOUR DESK What needs a decision 2 Answer what matters; the rest can wait. CONSTITUENTLetter from Tomas Garcia of Pi"
+        },
+        {
+          "label": "the game naturally posts the run-again prompt after the defeat",
+          "ok": true,
+          "expected": "open run prompt appears",
+          "actual": {
+            "q": 10,
+            "item": {
+              "id": 24,
+              "st": "open",
+              "res": null,
+              "yr": 2030,
+              "due": 13
+            }
+          }
+        },
+        {
+          "label": "the run-again prompt is visible and names the next election (2030)",
+          "ok": true,
+          "expected": "visible prompt with next election 2030",
+          "actual": {
+            "count": 1,
+            "visible": true,
+            "text": "COMEBACKSupporters urge you to run again 3 quarters left Local party members and a few of your old constituents say Ohio deserves better, and who else could win the seat. The next election for your seat is 2030. Voters feel good about the economy, which favors the party in power. Why it matters: You can only return to office by winning an election. Declare early, raise money, and keep your name in the news. Announce a run for your old seat Stay out of politics for now"
+          }
+        },
+        {
+          "label": "accepting the prompt records an accurate candidacy message",
+          "ok": true,
+          "expected": "You announced your candidacy.",
+          "actual": {
+            "id": 24,
+            "st": "done",
+            "res": "You announced your candidacy.",
+            "yr": 2030,
+            "due": 13
+          }
+        },
+        {
+          "label": "accepting keeps the player in a live 2030 campaign",
+          "ok": true,
+          "expected": {
+            "run": "seat",
+            "camp": {
+              "k": "seat",
+              "yr": 2030,
+              "inRace": true
+            }
+          },
+          "actual": {
+            "run": "seat",
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2030,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 0
+            }
+          }
+        },
+        {
+          "label": "the acceptance is recorded in the career digest",
+          "ok": true,
+          "expected": "digest contains 'You announced a comeback campaign.'",
+          "actual": [
+            {
+              "q": "Q3 2029",
+              "t": "You announced a comeback campaign."
+            },
+            {
+              "q": "Q3 2029",
+              "t": "You did not answer Joan Foster of Cedarport; the letter went unanswered. You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you."
+            }
+          ]
+        },
+        {
+          "label": "slot 2 save/reload restores quarter, office state, campaign and answered prompt",
+          "ok": true,
+          "expected": {
+            "q": 10,
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2030,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 0
+            },
+            "runItems": [
+              {
+                "id": 24,
+                "st": "done",
+                "res": "You announced your candidacy.",
+                "yr": 2030,
+                "due": 13
+              }
+            ],
+            "toast": {}
+          },
+          "actual": {
+            "toast": "Loaded slot 2.",
+            "q": 10,
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2030,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 0
+            },
+            "runItems": [
+              {
+                "id": 24,
+                "st": "done",
+                "res": "You announced your candidacy.",
+                "yr": 2030,
+                "due": 13
+              }
+            ]
+          }
+        },
+        {
+          "label": "the answered prompt is not offered again after reload",
+          "ok": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "label": "advancing one quarter before election night has no election night",
+          "ok": true,
+          "expected": false,
+          "actual": {
+            "night": false
+          }
+        },
+        {
+          "label": "autosave slot A reload restores the next quarter with campaign and answer intact",
+          "ok": true,
+          "expected": {
+            "q": 11,
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2030,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 0
+            },
+            "toast": {}
+          },
+          "actual": {
+            "toast": "Loaded autosave.",
+            "q": 11,
+            "camp": {
+              "k": "seat",
+              "ch": "SH",
+              "ph": "prim",
+              "yr": 2030,
+              "dead": false,
+              "inRace": true,
+              "nom": false,
+              "out": null,
+              "fl": 0
+            },
+            "runItems": [
+              {
+                "id": 24,
+                "st": "done",
+                "res": "You announced your candidacy.",
+                "yr": 2030,
+                "due": 13
+              }
+            ]
+          }
+        },
+        {
+          "label": "advancing reaches the 2030 general election night",
+          "ok": true,
+          "expected": "election night appeared",
+          "actual": true
+        },
+        {
+          "label": "the player wins the 2030 comeback election",
+          "ok": true,
+          "expected": {
+            "yr": 2030,
+            "winner": "Dana Whitfield",
+            "cons": {}
+          },
+          "actual": {
+            "yr": 2030,
+            "k": "seat",
+            "w": "Dana Whitfield",
+            "wp": "D",
+            "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
+            "mine": true,
+            "myShare": 61.41,
+            "myPoll": 61.89,
+            "seen": false,
+            "t": 99
+          }
+        },
+        {
+          "label": "the win is visible on election night",
+          "ok": true,
+          "expected": "Dana Whitfield wins + sworn in",
+          "actual": {
+            "winner": "Dana Whitfield wins",
+            "result": "OFFICIAL RESULT · DEMOCRATIC Dana Whitfield wins You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back. Marcus Larsen (R) wins the governorship You win the legislative seat race Marisol Vasquez retires Continue"
+          }
+        },
+        {
+          "label": "the player holds office again with defeat cleared and the comeback milestone recorded",
+          "ok": true,
+          "expected": {
+            "off": 0,
+            "lost": 0,
+            "milestone": "Comeback: back in office after 1 defeat"
+          },
+          "actual": {
+            "off": 0,
+            "lost": 0,
+            "ms": [
+              {
+                "k": "prim4",
+                "q": "Q2 2030",
+                "t": "Won the Democratic nomination for legislative seat"
+              },
+              {
+                "k": "wonseat2030",
+                "q": "Q4 2030",
+                "t": "Won the legislative seat race"
+              },
+              {
+                "k": "back2030",
+                "q": "Q4 2030",
+                "t": "Comeback: back in office after 1 defeat"
+              }
+            ]
+          }
+        },
+        {
+          "label": "the Office desk shows the player's restored office",
+          "ok": true,
+          "expected": "State Representative; not Your comeback",
+          "actual": "STATE LEGISLATURE · Q4 2030 Dana Whitfield State Representative · Ohio D Democrat 1 year in office; the next general election is Q4 2032. No bill of yours is moving yet. YOUR DESK What needs a decision 1 No staff yet, so these are yours to answer. PRESS Andre Iverson is writing about you Review decision INVESTMENT Harbor Steel shops a 1,300-job plant Harbor Steel chooses Louisiana. Read briefing R"
+        }
+      ],
+      "defects": [],
+      "moments": [],
+      "states": {
+        "start": {
+          "q": 0,
+          "y0": 2027,
+          "nexty": 2028,
+          "filingOpen": true,
+          "off": 0,
+          "run": "seat",
+          "held": false,
+          "lost": 0,
+          "nr": null,
+          "cash": 0,
+          "camp": null,
+          "cst": [],
+          "runItems": [],
+          "ms": [],
+          "dig": [],
+          "car": [],
+          "recent": null,
+          "toast": null,
+          "view": "Office"
+        },
+        "defeatNight": {
+          "before": {
+            "en": {
+              "yr": 2028,
+              "k": "seat",
+              "w": "Wendy Osei",
+              "wp": "R",
+              "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again.",
+              "mine": true,
+              "myShare": 46.14,
+              "myPoll": 45.19,
+              "seen": false,
+              "t": 0
+            },
+            "winnerVisible": "",
+            "resultVisible": "",
+            "hasSkip": true,
+            "hasContinue": false
+          },
+          "final": {
+            "en": {
+              "yr": 2028,
+              "k": "seat",
+              "w": "Wendy Osei",
+              "wp": "R",
+              "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again.",
+              "mine": true,
+              "myShare": 46.14,
+              "myPoll": 45.19,
+              "seen": false,
+              "t": 99
+            },
+            "winnerVisible": "Wendy Osei wins",
+            "resultVisible": "OFFICIAL RESULT · REPUBLICAN Wendy Osei wins You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again. 2028 presidential election: Republican Cliff Bennett wins with 299 electoral votes You lose the legislative seat race Continue",
+            "hasSkip": false,
+            "hasContinue": true
+          }
+        },
+        "afterDefeat": {
+          "q": 7,
+          "y0": 2028,
+          "nexty": 2030,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": false,
+          "lost": 1,
+          "nr": null,
+          "cash": 0,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2030,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 0
+          },
+          "cst": [],
+          "runItems": [],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q4 2028",
+              "t": "You never answered; they noticed. You left the Labor Federation unanswered; they read it as a snub."
+            },
+            {
+              "q": "Q4 2028",
+              "t": "State law enacted: Jobs Competitiveness Act"
+            },
+            {
+              "q": "Q4 2028",
+              "t": "State law enacted: Taxpayer Relief Act"
+            },
+            {
+              "q": "Q3 2028",
+              "t": "You did not answer Joan Foster of Cedarport; the letter went unanswered. You never answered; they noticed."
+            },
+            {
+              "q": "Q3 2028",
+              "t": "State law enacted: Housing Supply Reform Act"
+            },
+            {
+              "q": "Q2 2028",
+              "t": "You did not answer Tomas Garcia of Pineford; the letter went unanswered. You left the Realtors & Builders unanswered; they read it as a snub."
+            },
+            {
+              "q": "Q1 2028",
+              "t": "You let the moment pass on “Imani Gomez is stuck at Health Commissioner”. The case sat in the queue."
+            },
+            {
+              "q": "Q4 2027",
+              "t": "You left the Chamber of Commerce unanswered; they read it as a snub."
+            }
+          ],
+          "car": [
+            {
+              "q": 7,
+              "t": "Lost the 2028 race for legislative seat"
+            }
+          ],
+          "recent": null,
+          "toast": null,
+          "view": "Elections"
+        },
+        "promptFound": {
+          "q": 10,
+          "item": {
+            "id": 24,
+            "st": "open",
+            "res": null,
+            "yr": 2030,
+            "due": 13
+          }
+        },
+        "accepted": {
+          "q": 10,
+          "y0": 2029,
+          "nexty": 2030,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": false,
+          "lost": 1,
+          "nr": null,
+          "cash": 0,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2030,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 0
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 24,
+              "st": "done",
+              "res": "You announced your candidacy.",
+              "yr": 2030,
+              "due": 13
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q3 2029",
+              "t": "You announced a comeback campaign."
+            },
+            {
+              "q": "Q3 2029",
+              "t": "You did not answer Joan Foster of Cedarport; the letter went unanswered. You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you."
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Court upholds Housing Supply Reform Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Federal law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Wage Uniformity Act"
+            },
+            {
+              "q": "Q1 2029",
+              "t": "You did not answer Tomas Garcia of Pineford; the letter went unanswered. You let the moment pass on “Questions about Gus Okafor’s Commerce Director”. The allegations ran without a response from you."
+            },
+            {
+              "q": "Q4 2028",
+              "t": "You never answered; they noticed. You left the Labor Federation unanswered; they read it as a snub."
+            }
+          ],
+          "car": [
+            {
+              "q": 7,
+              "t": "Lost the 2028 race for legislative seat"
+            },
+            {
+              "q": 8,
+              "t": "Left office after 2 years in public life"
+            }
+          ],
+          "recent": "RECENTLY Q3 2029 Letter from Joan Foster of Cedarport — You did not answer Joan Foster of Cedarport; the letter went unanswered. Q3 2029 Special election: Wendy Hart’s seat — You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you. Q3 2029 Hannah Yamada stumbles — Left unanswered.",
+          "toast": null,
+          "view": "Office"
+        },
+        "saved": {
+          "q": 10,
+          "y0": 2029,
+          "nexty": 2030,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": false,
+          "lost": 1,
+          "nr": null,
+          "cash": 0,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2030,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 0
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 24,
+              "st": "done",
+              "res": "You announced your candidacy.",
+              "yr": 2030,
+              "due": 13
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q3 2029",
+              "t": "You announced a comeback campaign."
+            },
+            {
+              "q": "Q3 2029",
+              "t": "You did not answer Joan Foster of Cedarport; the letter went unanswered. You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you."
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Court upholds Housing Supply Reform Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Federal law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Wage Uniformity Act"
+            },
+            {
+              "q": "Q1 2029",
+              "t": "You did not answer Tomas Garcia of Pineford; the letter went unanswered. You let the moment pass on “Questions about Gus Okafor’s Commerce Director”. The allegations ran without a response from you."
+            },
+            {
+              "q": "Q4 2028",
+              "t": "You never answered; they noticed. You left the Labor Federation unanswered; they read it as a snub."
+            }
+          ],
+          "car": [
+            {
+              "q": 7,
+              "t": "Lost the 2028 race for legislative seat"
+            },
+            {
+              "q": 8,
+              "t": "Left office after 2 years in public life"
+            }
+          ],
+          "recent": "RECENTLY Q3 2029 Letter from Joan Foster of Cedarport — You did not answer Joan Foster of Cedarport; the letter went unanswered. Q3 2029 Special election: Wendy Hart’s seat — You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you. Q3 2029 Hannah Yamada stumbles — Left unanswered.",
+          "toast": "Saved to slot 2.",
+          "view": "Office"
+        },
+        "reloaded": {
+          "q": 10,
+          "y0": 2029,
+          "nexty": 2030,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": false,
+          "lost": 1,
+          "nr": null,
+          "cash": 0,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2030,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 0
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 24,
+              "st": "done",
+              "res": "You announced your candidacy.",
+              "yr": 2030,
+              "due": 13
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q3 2029",
+              "t": "You announced a comeback campaign."
+            },
+            {
+              "q": "Q3 2029",
+              "t": "You did not answer Joan Foster of Cedarport; the letter went unanswered. You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you."
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Court upholds Housing Supply Reform Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Federal law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Wage Uniformity Act"
+            },
+            {
+              "q": "Q1 2029",
+              "t": "You did not answer Tomas Garcia of Pineford; the letter went unanswered. You let the moment pass on “Questions about Gus Okafor’s Commerce Director”. The allegations ran without a response from you."
+            },
+            {
+              "q": "Q4 2028",
+              "t": "You never answered; they noticed. You left the Labor Federation unanswered; they read it as a snub."
+            }
+          ],
+          "car": [
+            {
+              "q": 7,
+              "t": "Lost the 2028 race for legislative seat"
+            },
+            {
+              "q": 8,
+              "t": "Left office after 2 years in public life"
+            }
+          ],
+          "recent": "RECENTLY Q3 2029 Letter from Joan Foster of Cedarport — You did not answer Joan Foster of Cedarport; the letter went unanswered. Q3 2029 Special election: Wendy Hart’s seat — You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you. Q3 2029 Hannah Yamada stumbles — Left unanswered.",
+          "toast": "Loaded slot 2.",
+          "view": "Office"
+        },
+        "autoSaved": {
+          "q": 11,
+          "y0": 2029,
+          "nexty": 2030,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": false,
+          "lost": 1,
+          "nr": null,
+          "cash": 0,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2030,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 0
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 24,
+              "st": "done",
+              "res": "You announced your candidacy.",
+              "yr": 2030,
+              "due": 13
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q4 2029",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            },
+            {
+              "q": "Q3 2029",
+              "t": "You announced a comeback campaign."
+            },
+            {
+              "q": "Q3 2029",
+              "t": "You did not answer Joan Foster of Cedarport; the letter went unanswered. You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you."
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Court upholds Housing Supply Reform Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Federal law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Wage Uniformity Act"
+            },
+            {
+              "q": "Q1 2029",
+              "t": "You did not answer Tomas Garcia of Pineford; the letter went unanswered. You let the moment pass on “Questions about Gus Okafor’s Commerce Director”. The allegations ran without a response from you."
+            }
+          ],
+          "car": [
+            {
+              "q": 7,
+              "t": "Lost the 2028 race for legislative seat"
+            },
+            {
+              "q": 8,
+              "t": "Left office after 2 years in public life"
+            }
+          ],
+          "recent": "RECENTLY Q4 2029 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly. Q3 2029 Letter from Joan Foster of Cedarport — You did not answer Joan Foster of Cedarport; the letter went unanswered. Q3 2029 Special election: Wendy Hart’s seat — You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you.",
+          "toast": "Q4 2029: You let the moment pass on “Out of office: what now?”. The quarter passed quietly. 1 item in your inbox.",
+          "view": "Office"
+        },
+        "autoReload": {
+          "q": 11,
+          "y0": 2029,
+          "nexty": 2030,
+          "filingOpen": true,
+          "off": -1,
+          "run": "seat",
+          "held": false,
+          "lost": 1,
+          "nr": null,
+          "cash": 0,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2030,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 0
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 24,
+              "st": "done",
+              "res": "You announced your candidacy.",
+              "yr": 2030,
+              "due": 13
+            }
+          ],
+          "ms": [],
+          "dig": [
+            {
+              "q": "Q4 2029",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            },
+            {
+              "q": "Q3 2029",
+              "t": "You announced a comeback campaign."
+            },
+            {
+              "q": "Q3 2029",
+              "t": "You did not answer Joan Foster of Cedarport; the letter went unanswered. You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you."
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Court upholds Housing Supply Reform Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "Federal law enacted: Property Tax Relief Act"
+            },
+            {
+              "q": "Q2 2029",
+              "t": "State law enacted: Wage Uniformity Act"
+            },
+            {
+              "q": "Q1 2029",
+              "t": "You did not answer Tomas Garcia of Pineford; the letter went unanswered. You let the moment pass on “Questions about Gus Okafor’s Commerce Director”. The allegations ran without a response from you."
+            }
+          ],
+          "car": [
+            {
+              "q": 7,
+              "t": "Lost the 2028 race for legislative seat"
+            },
+            {
+              "q": 8,
+              "t": "Left office after 2 years in public life"
+            }
+          ],
+          "recent": "RECENTLY Q4 2029 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly. Q3 2029 Letter from Joan Foster of Cedarport — You did not answer Joan Foster of Cedarport; the letter went unanswered. Q3 2029 Special election: Wendy Hart’s seat — You let the moment pass on “Special election: Wendy Hart’s seat”. The nomination was decided without you.",
+          "toast": "Loaded autosave.",
+          "view": "Office"
+        },
+        "winNight": {
+          "before": {
+            "en": {
+              "yr": 2030,
+              "k": "seat",
+              "w": "Dana Whitfield",
+              "wp": "D",
+              "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
+              "mine": true,
+              "myShare": 61.41,
+              "myPoll": 61.89,
+              "seen": false,
+              "t": 0
+            },
+            "winnerVisible": "",
+            "resultVisible": "",
+            "hasSkip": true,
+            "hasContinue": false
+          },
+          "final": {
+            "en": {
+              "yr": 2030,
+              "k": "seat",
+              "w": "Dana Whitfield",
+              "wp": "D",
+              "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
+              "mine": true,
+              "myShare": 61.41,
+              "myPoll": 61.89,
+              "seen": false,
+              "t": 99
+            },
+            "winnerVisible": "Dana Whitfield wins",
+            "resultVisible": "OFFICIAL RESULT · DEMOCRATIC Dana Whitfield wins You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back. Marcus Larsen (R) wins the governorship You win the legislative seat race Marisol Vasquez retires Continue",
+            "hasSkip": false,
+            "hasContinue": true
+          }
+        },
+        "afterWin": {
+          "q": 15,
+          "y0": 2030,
+          "nexty": 2032,
+          "filingOpen": true,
+          "off": 0,
+          "run": "seat",
+          "held": false,
+          "lost": 0,
+          "nr": null,
+          "cash": 0,
+          "camp": {
+            "k": "seat",
+            "ch": "SH",
+            "ph": "prim",
+            "yr": 2032,
+            "dead": false,
+            "inRace": true,
+            "nom": false,
+            "out": null,
+            "fl": 0
+          },
+          "cst": [],
+          "runItems": [
+            {
+              "id": 24,
+              "st": "done",
+              "res": "You announced your candidacy.",
+              "yr": 2030,
+              "due": 13
+            },
+            {
+              "id": 27,
+              "st": "expired",
+              "res": "That election has passed.",
+              "yr": 2030,
+              "due": 15
+            }
+          ],
+          "ms": [
+            {
+              "k": "prim4",
+              "q": "Q2 2030",
+              "t": "Won the Democratic nomination for legislative seat"
+            },
+            {
+              "k": "wonseat2030",
+              "q": "Q4 2030",
+              "t": "Won the legislative seat race"
+            },
+            {
+              "k": "back2030",
+              "q": "Q4 2030",
+              "t": "Comeback: back in office after 1 defeat"
+            }
+          ],
+          "dig": [
+            {
+              "q": "Q4 2030",
+              "t": "Comeback: back in office after 1 defeat"
+            },
+            {
+              "q": "Q4 2030",
+              "t": "Won the legislative seat race"
+            },
+            {
+              "q": "Q4 2030",
+              "t": "You let the moment pass on “Out of office: what now?”. The quarter passed quietly."
+            },
+            {
+              "q": "Q4 2030",
+              "t": "The Property Tax Relief Act: six quarters on, the first sign is favorable, but 5 other state laws took effect in the same period, so the record cannot separate this law from them. No verdict."
+            },
+            {
+              "q": "Q4 2030",
+              "t": "The Wage Uniformity Act: six quarters on, the first sign is favorable, but 5 other state laws took effect in the same period, so the record cannot separate this law from them. No verdict."
+            },
+            {
+              "q": "Q3 2030",
+              "t": "Court upholds Wage Uniformity Act"
+            },
+            {
+              "q": "Q3 2030",
+              "t": "State law enacted: Regulatory Relief Act"
+            },
+            {
+              "q": "Q3 2030",
+              "t": "State law enacted: Sales Tax Relief Act"
+            }
+          ],
+          "car": [
+            {
+              "q": 7,
+              "t": "Lost the 2028 race for legislative seat"
+            },
+            {
+              "q": 8,
+              "t": "Left office after 2 years in public life"
+            },
+            {
+              "q": 15,
+              "t": "Elected: legislative seat, 2030"
+            }
+          ],
+          "recent": null,
+          "toast": null,
+          "view": "Elections"
+        }
+      },
+      "pageErrors": []
+    }
+  ],
+  "defects": [
+    {
+      "id": "nominee-own-seat-accept-wording",
+      "severity": "low",
+      "scenario": "nominee-seat-wording",
+      "title": "Accepting the run prompt as your own legislative-seat nominee says a new candidacy was announced",
+      "observed": "You announced your candidacy.",
+      "recentObserved": "RECENTLY Q2 2028 ★ Won the Democratic nomination for legislative seat Q2 2028 Supporters urge you to run again — The deadline passed and the quarter moved on. Q2 2028 Supporters urge you to run again — You announced your candidacy. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly.",
+      "expected": "The player already holds the nomination; the answer should say the nomination is held and the name stays on the November ballot, as the decline path does.",
+      "correction": "In src/office.js runAnswer (yes branch), treat any live nominee before announcing: when the live campaign is the player's old-seat race (C.k==='seat' and C.nom[G.me.p]===G.me), call done(`You hold the ${PN(G.me.p)} nomination for ${kn(C.k)}, so your name stays on the November ballot.`) and do not digest a new comeback announcement; keep the other-office cannot-enter message for C.k!=='seat'. Add a nominee('seat') accept case to tests/campaign-lifecycle.test.js.",
+      "reproduced": true,
+      "evidenceScreenshot": "06-nominee-seat-accept.png"
+    },
+    {
+      "id": "deadline-refusal-reason-lost-in-render",
+      "severity": "medium",
+      "scenario": "filing-deadline",
+      "title": "Accepting a run prompt after the filing deadline records a generic refusal instead of the filing deadline reason",
+      "observed": {
+        "item": {
+          "id": 8,
+          "st": "done",
+          "res": "You are not a candidate for your old seat this year.",
+          "yr": 2028,
+          "due": 8
+        },
+        "recent": "RECENTLY Q2 2028 Supporters urge you to run again — The filing deadline for this year’s election has passed. Q2 2028 Supporters urge you to run again — You are not a candidate for your old seat this year. Q1 2028 Rebuild while out of office — You let the moment pass on “Out of office: what now?”. The quarter passed quietly.",
+        "toast": null
+      },
+      "expected": "The inbox item result and Recently record should say the filing deadline for this year's election has passed, as the Node regression test expects when render() is stubbed.",
+      "correction": "In src/office.js runAnswer (yes branch), do not read the module-level msg after setRun('seat'): setRun calls render(), and render0 resets msg='', so done(msg || fallback) stores the generic fallback in a real browser. Make setRun return its refusal reason (or a boolean plus reason) while still showing the toast, capture it as const why = setRun(G.run==='none'?'seat':...), and pass why into done() before the fallback; add a browser/DOM-backed regression test where render() actually runs.",
+      "reproduced": true,
+      "evidenceScreenshot": "13-deadline-accept-refused.png"
+    },
+    {
+      "id": "run-prompt-generated-after-filing-deadline",
+      "severity": "medium",
+      "scenario": "filing-deadline",
+      "title": "A new run-again prompt is posted on the quarter after the filing deadline, offering a run that cannot happen",
+      "observed": {
+        "q": 6,
+        "openRunItems": [
+          {
+            "id": 10,
+            "st": "open",
+            "res": null,
+            "yr": 2028,
+            "due": 9
+          }
+        ],
+        "recent": "RECENTLY Q3 2028 Supporters urge you to run again — The filing deadline for this year’s election has passed. Q2 2028 Supporters urge you to run again — You are not a candidate for your old seat this year."
+      },
+      "expected": "No run-again prompt should be posted after the election-year filing deadline; the Office desk should not offer an action that runAnswer must refuse.",
+      "correction": "In src/office.js genOut(), gate the run-prompt post on the target race still being open to filing (for example return early when !filingOpen(), or when NEXTY()===Y0()&&G.n.q%4>=1 so the prompt targets the next cycle). Add a regression test: at q=6 of an election year with G.off<0 and an empty run queue, advancing a quarter posts no new open run prompt.",
+      "reproduced": true,
+      "evidenceScreenshot": "14-deadline-prompt-expired.png"
+    },
+    {
+      "id": "stale-run-prompt-after-deadline-while-running-elsewhere",
+      "severity": "medium",
+      "scenario": "stale-prompt-other-office",
+      "title": "Run prompt stays open and clickable after the filing deadline when the player is running for another office",
+      "observed": {
+        "item": {
+          "id": 5,
+          "st": "open",
+          "res": null,
+          "yr": 2028,
+          "due": 7
+        },
+        "cardVisible": true,
+        "cardText": "COMEBACKSupporters urge you to run again 2 quarters left Local party members and a few of your old constituents say Ohio deserves better, and whether you would carry their banner again. The next election for your seat is 2028. The mood is sour. Why it matters: You can only return to office by winning an election. Declare early, raise money, and keep your name in the news. Announce a run for your old seat Stay out of politics for now",
+        "run": "ush",
+        "camp": {
+          "k": "ush",
+          "ch": "USH",
+          "ph": "gen",
+          "yr": 2028,
+          "dead": false,
+          "inRace": true,
+          "nom": true,
+          "out": null,
+          "fl": 1
+        }
+      },
+      "expected": "A run prompt left open at the filing deadline should expire with the filing deadline reason, as it does when G.run==='none'.",
+      "correction": "In src/office.js staleInbox(), drop the G.run==='none' condition from the run-prompt deadline branch (scope it to the prompt's election year), e.g. it.k==='run'&&it.yr===NEXTY()&&NEXTY()===Y0()&&G.n.q%4>=1 -> 'The filing deadline for this year’s election has passed.' Add a regression test: at q=4 an out-of-office player declares for another office with an open run prompt; after one tick to q=5 the run item is expired.",
+      "reproduced": true,
+      "evidenceScreenshot": "18-stale-other-office-after-deadline.png"
+    },
+    {
+      "id": "live-primary-other-office-set-aside-unmentioned",
+      "severity": "low",
+      "scenario": "primary-other-office-accept",
+      "title": "Accepting the old-seat prompt while in a live primary for another office sets that primary aside without saying so",
+      "observed": {
+        "result": "You announced your candidacy.",
+        "recent": "RECENTLY Q1 2027 Supporters urge you to run again — You announced your candidacy.",
+        "runBefore": "ush",
+        "runAfter": "seat",
+        "cst": [
+          "2028ush"
+        ]
+      },
+      "expected": "The player should be told their campaign for the other office was set aside (and that it can be resumed before the filing deadline), as the Elections tab's declaration consequence warns.",
+      "correction": "In src/office.js runAnswer (yes branch), when the player is in a live primary for another office (C && C.ph==='prim' && G.run!=='none' && C.k!=='seat' && inRace(C)), either refuse the switch like the nominee guard or record a result that names the office set aside and the filing-deadline window to return to it; also digest or show the consequence. Add a test for the live-primary-other-office accept.",
+      "reproduced": true,
+      "evidenceScreenshot": "21-primary-other-office-accept.png"
+    }
+  ],
+  "ok": false,
+  "harnessOk": true,
+  "summary": {
+    "scenarios": 8,
+    "checksPassed": 67,
+    "checksFailed": 4,
+    "defectsReproduced": 5,
+    "pageErrors": 0
+  }
+}
