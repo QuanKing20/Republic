@@ -1,0 +1,19 @@
+static checks: clean
+✔ default nightH is delegated unchanged and preview variants do not mutate the stored night (343.38ms)
+✔ A is a live broadcast with real candidates, reporting, controls and a results graphic (156.6839ms)
+✔ B is a results dossier with victory, performance, consequences and career context (158.8076ms)
+✔ defeat, lost primary and uncontested nomination use the real result state (527.3748ms)
+✔ other offices render with their real titles and outcomes (614.5254ms)
+✔ presidential night shows real electoral votes, called states, map in A and dossier tables in B (214.8938ms)
+✔ minimal, missing and no-data night fixtures do not crash or fabricate (52.5627ms)
+✔ names and result text are escaped in both presentations (150.4235ms)
+✔ nightview is registered in the test harness at the game's load position (52.7878ms)
+✔ review gallery generator and output keep controls on static allowlisted local paths (2.676ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2348.2054

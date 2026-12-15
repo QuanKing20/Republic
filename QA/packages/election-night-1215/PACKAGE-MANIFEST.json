@@ -1,8 +1,9 @@
 {
   "package": "Republic Election Night — GRAPHICS RECOVERY 07 single-extraction preview",
-  "branch": "freebuff/graphics-election-night-1215",
+  "branch": "freebuff/election-night-gate-closure-1215",
+  "successorOf": "1e80328fe04371890bf3d747d2b937ca2739dbe1",
   "baseCommit": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
-  "builtAt": "2026-12-15T19:29:15.552Z",
+  "builtAt": "2026-12-15T20:15:16.265Z",
   "topFolder": "ElectionNight-1215",
   "gallery": "gallery.html",
   "offlinePlayer": "play.html",
@@ -539,13 +540,13 @@
   "files": [
     {
       "file": "REPORT.md",
-      "bytes": 20442,
-      "sha256": "9ee9ea64907c1184aabbd3b4044a1c224e169a1412779b7af06e06aac0d88f78"
+      "bytes": 24569,
+      "sha256": "b1bde030930abad625b1440031665ff1bb501cece6609ec60422f7c7cf617720"
     },
     {
       "file": "START-HERE.txt",
-      "bytes": 1271,
-      "sha256": "99cdaa35fc6b2c19d422a1c8fa0156d24c6e80aaa039e1b9dec5c316df6608da"
+      "bytes": 1350,
+      "sha256": "cdcc59e3557cfee9060954fc773301f50e907ccfb623ecb8a4038268fc112a13"
     },
     {
       "file": "after-A-gov-win-final-1440x900.png",
@@ -3334,13 +3335,13 @@
     },
     {
       "file": "evidence.json",
-      "bytes": 211537,
-      "sha256": "5b1c8dbeb240d60409241eba28b80dd883a5decd32d1d016bd019d634d317049"
+      "bytes": 211519,
+      "sha256": "cb6ca48928bf179f7ba1d4bedb0e913fee6c9fddcc03c494221029e1e02cac48"
     },
     {
       "file": "gallery.html",
-      "bytes": 24063,
-      "sha256": "a234d3d1b4c7e2829d8ef26ffbc63d723351a4a25da4e04720db5a1504a6c5af"
+      "bytes": 23908,
+      "sha256": "652ee436aaf3c130aba5f4f103f19eb32484cf5bd15882b74cd557e30fd6565f"
     },
     {
       "file": "index.html",
@@ -3349,8 +3350,8 @@
     },
     {
       "file": "manifest.json",
-      "bytes": 7563,
-      "sha256": "2ed243bee92e3843a7f3ade3789f2d68cf6d46e492a1d271c78f3a6d2cfa48a5"
+      "bytes": 7567,
+      "sha256": "501adb7723c8facdaee90c49ed6d9408b79669c22044a342b36e98f46b58daf1"
     },
     {
       "file": "play.html",

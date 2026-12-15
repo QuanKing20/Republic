@@ -1,6 +1,6 @@
 # GRAPHICS RECOVERY 07 — Election Night Reconstruction
 
-Branch `freebuff/graphics-election-night-1215` from exact base `145e968aa46f916a3ae4a51c2b2bff29cf031a03`.
+Branch `freebuff/election-night-gate-closure-1215`, successor of released #278 `1e80328fe04371890bf3d747d2b937ca2739dbe1`, compared against exact base `145e968aa46f916a3ae4a51c2b2bff29cf031a03`.
 Isolated review lane: no merge, no selected final design, no campaign simulation or `src/career.js` change, no shared shell redesign, no new runtime dependency, no mobile work, no PCX, no spending. `SAVE_VER` stays 11 and the shipped `nightH()` renderer is unchanged by default.
 
 ## Research
@@ -91,16 +91,16 @@ Method: 1440×900, DPR 1, paused real fixtures; 3 independent trials per variant
 
 | Case | Before default | After default | After A | After B |
 |---|---|---|---|---|
-| house-win final | 9.4 ms median / 9.29 ms trimmed mean | 9.7 / 9.56 ms | 9.8 / 9.79 ms | 9.8 / 9.87 ms |
+| house-win final | 8.7 ms median / 8.87 ms trimmed mean | 8.9 / 9.05 ms | 9.4 / 9.32 ms | 9.3 / 9.51 ms |
 | house-win final markup / layout | 0.000 / 0.000 ms | 0.000 / 0.000 ms | 0.000 / 0.000 ms | 0.000 / 0.000 ms |
 | house-win nodes / HTML bytes | 48 / 3,275 | 48 / 3,275 | 83 / 4,368 | 114 / 4,482 |
 | house-win post-GC heap | 4.23 MB | 4.25 MB | 4.29 MB | 4.29 MB |
-| pres-win mid count | 6.1 ms / 6.14 ms | 6.3 / 6.33 ms | 5.9 / 5.96 ms | 5.7 / 6.21 ms |
-| pres-win mid markup / layout | 0.1 / 1.31 ms | 0.1 / 1.28 ms | 0.1 / 1.28 ms | 0.0 / 1.29 ms |
+| pres-win mid count | 5.9 ms / 5.99 ms | 6.0 / 5.94 ms | 5.6 / 5.80 ms | 5.5 / 5.46 ms |
+| pres-win mid markup / layout | 0.0 / 1.24 ms | 0.1 / 1.28 ms | 0.1 / 1.22 ms | 0.0 / 1.25 ms |
 | pres-win mid nodes / HTML bytes | 213 / 76,975 | 213 / 76,975 | 211 / 78,630 | 112 / 3,510 |
 | pres-win mid post-GC heap | 4.18 MB | 4.19 MB | 4.22 MB | 4.21 MB |
 
-**No measured row exceeds +10%** against the base renderer in median render, trimmed mean, markup or post-GC heap (`over10Percent: []`). Maximum absolute differences: +0.4 ms median full render (house-win final), +0.06 MB post-GC heap (about +1.4%), isolated markup below 0.1 ms. Both presentations stay far under a 16.7 ms 60 fps frame budget. B's presidential count is fewer nodes and much less HTML than the base map because the full map is A's strength while B shows the latest six called states and ledger. **Investigation note:** an earlier single-trial measurement showed sporadic >10% mean/median swings (for example +1 ms of GC/JIT noise on a 9 ms page, and an unoptimized 30-row B count table). The count table was reduced to the latest six calls (still labeled with the full count), and the measurement was made robust with rotated 3-trial medians, trimmed means and forced GC. Final evidence has no >10% row; absolute deltas are reported above.
+**No measured row exceeds +10%** against the base renderer in median render, trimmed mean, markup or post-GC heap (`over10Percent: []`). Maximum absolute differences in this rerun: +0.7 ms median full render (house-win final), +0.06 MB post-GC heap (about +1.5%), isolated markup below 0.1 ms. Both presentations stay far under a 16.7 ms 60 fps frame budget. B's presidential count is fewer nodes and much less HTML than the base map because the full map is A's strength while B shows the latest six called states and ledger. **Investigation note:** an earlier single-trial measurement showed sporadic >10% mean/median swings (for example +1 ms of GC/JIT noise on a 9 ms page, and an unoptimized 30-row B count table). The count table was reduced to the latest six calls (still labeled with the full count), and the measurement was made robust with rotated 3-trial medians, trimmed means and forced GC. Final evidence has no >10% row; absolute deltas are reported above.
 
 ## Recommended direction and weaknesses
 
@@ -116,15 +116,28 @@ Method: 1440×900, DPR 1, paused real fixtures; 3 independent trials per variant
 - Performance is measured in headless Chromium on this machine, with three trials; it is not a long-session memory-leak profile. No hosted CI was polled and no merge or release is requested.
 - The save/reload check replays the night with the same handler as the Elections official-result control after reload; after loading a closed night, the base game shows no official-result control until a campaign exists, so that base behavior was not changed or claimed as fixed.
 
+## Security and stability gate closure (GRAPHICS RECOVERY 11)
+
+Successor branch `freebuff/election-night-gate-closure-1215` from exact released #278 `1e80328fe04371890bf3d747d2b937ca2739dbe1` (claim `c7faefba265fb0a77c9114fb00f8d6c5afc86f05`, id `bb971d82-9e17-4483-a1f4-5ae7d40c1ea7`). Both designs and all gameplay behavior are preserved; no simulation, campaign, save-version, threshold or dependency change.
+
+- **CodeQL `js/xss-through-dom` at `QA/screenshots/election-night-1215/gallery.html:34`.** Cause: the generated gallery's inline script read `.value` from the variant/scenario/step `<select>` controls and copied that text into the preview iframe `src`. The generator `tools/qa/election-night-review.js` now emits a static GET `<form id="liveform" action="play.html" target="liveframe">` whose options come only from escaped constants and validated local scenario slugs (`^[a-z0-9-]+$`), plus a hidden `pause=1` value. The gallery has no `<script>` element, no HTML injection sink and no script URL; the iframe starts at the constant local `play.html?variant=A&scenario=house-win`. `escHtml` now also escapes `'`. The gallery was regenerated by the real review runner. No scanner rule was disabled or suppressed.
+- **QA-3feb81 `static.modules`.** Cause: `src/nightview.js` was loaded by `index.html` after `src/hq.js` but was missing from `tests/harness.js` `ORDER`. It is now registered at the same position. The harness accepts an optional skip list used only to build a no-nightview baseline for the exact default-delegation test; new tests verify the harness-loaded default output equals that baseline and that opt-in A/B render through the harness.
+- **Stale revision-pinned Executive and save evidence.** Cause: the added `night.css`/`nightview.js` tags changed `index.html`'s git blob, and the harness registration changed `tests/harness.js`'s blob. Regenerated with the existing real runners and no test or threshold changes: `tools/qa/art-director/integration-optin.js` → `QA/screenshots/art-executive-optin/evidence.json`, `tools/qa/art-director/optin-resilience.js` → `resilience.json`, and `tools/qa/save/gov-integrity.js` → `QA/screenshots/save-integrity/gov.json`. Every runner reported `rejects: []` and `errors: []`.
+- **Windows QA launcher failure.** Cause: the Windows smoke job runs `scripts/windows/qa-lab.ps1 -Task quick`; on the unfixed revision quick QA exited 1 solely because of the `QA-3feb81 static.modules` finding above. Reproduced locally (`exit 1`, same finding) and re-run after the harness fix (`exit 0`, zero findings).
+- **Regenerated evidence.** `tools/qa/election-night-review.js` rerun on this branch produced 40 fresh captures, `evidence.json`, `manifest.json`, `gallery.html`: 0 after contrast issues (A min 6.75:1, B min 5.37:1), 0 clipped, 0 horizontal overflow, 0 errors, saves byte-identical default/A/B on the next quarter, `over10Percent: []`.
+- **Updated preview package.** Rebuilt by `tools/qa/election-night-package.js` after the gallery fix; the ZIP SHA-256, size and extraction/offline-browser checks are recorded in `QA/packages/election-night-1215/package-report.json`. The initial #278 ZIP hash was `e80925c3fb15f2eed69c3acf338be790aa1a8fc26345e534bed1a3e1f252293b`; the successor package replaces it.
+
 ## Single-extraction preview ZIP
 
 `QA/packages/election-night-1215/Republic-ElectionNight-Preview.zip` is built by `node tools/qa/election-night-package.js` (with Playwright on `NODE_PATH`). It extracts to one top-level folder `ElectionNight-1215/` and contains the gallery, 40 PNGs, `evidence.json`, `manifest.json`, `REPORT.md`, `START-HERE.txt`, `PACKAGE-MANIFEST.json`, the normal game files, and `play.html` + `preview-fixtures.js` for fully offline interactive A/B/default playback from `file://` with no server or internet. The builder verifies one-folder extraction with Windows PowerShell `Expand-Archive`, compares every extracted payload hash, and runs offline Chromium checks of gallery images, the A/B/default iframe alternatives, manual Next report and primary-loss direct playback/close. Details and ZIP SHA-256 are in `QA/packages/election-night-1215/package-report.json`.
 
 ## Verification summary
 
-- Focused tests: `node --test tests/nightview.test.js` **8/8 pass**.
-- Regression set: `node --test tests/nightview.test.js tests/election-consequence.test.js tests/election-integrity.test.js tests/election-lost-primary.test.js tests/campaign-lifecycle.test.js tests/a11y.test.js tests/m6.test.js tests/gameplay-review.test.js` **63/63 pass**, 0 fail.
+- Focused tests: `node --test tests/nightview.test.js` **10/10 pass**.
+- Regression set: `node --test tests/nightview.test.js tests/election-consequence.test.js tests/election-integrity.test.js tests/election-lost-primary.test.js tests/campaign-lifecycle.test.js tests/a11y.test.js tests/m6.test.js tests/gameplay-review.test.js` **65/65 pass**, 0 fail.
+- Gate closure set: `node --test tests/nightview.test.js tests/executive-optin.test.js tests/executive-optin-resilience.test.js tests/save-gov-integrity.test.js` **42/42 pass**, 0 fail.
 - `NODE_PATH=<playwright> node tools/audit-m16.js`: **0 errors, 0 defects, 0 overflow**.
 - Evidence: `NODE_PATH=<playwright> node tools/qa/election-night-review.js` → 40 screenshots, 0 after contrast issues, 0 clipped, 0 horizontal overflow, 0 errors, no >10% regressions (`over10Percent: []`).
-- Transferable patch: `docs/dev-toolkit/election-night-1215.patch`.
+- Transferable patch (full corrected implementation from `145e968aa`): `docs/dev-toolkit/election-night-1215.patch`; scoped successor patch from released #278: `docs/dev-toolkit/election-night-gate-closure-1215.patch`. Both apply cleanly to their exact base and pass `static` + 10/10 focused tests in detached worktrees.
+- Security and stability closure: `docs/dev-toolkit/election-night-gate-closure-1215/report.md` with full logs in that folder; quick QA and Windows launcher smoke 0 findings, full local suite 1741 tests (1738 pass, 3 skipped, 0 fail), secret scan tracked/history 0 findings, repository audit 0 high findings.
 - Not done: merge, owner design selection, hosted CI polling, manual screen-reader pass, mobile/touch work, simulation or campaign logic edits.

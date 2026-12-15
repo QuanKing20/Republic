@@ -1,3 +1,43 @@
+diff --git a/QA/screenshots/election-night-1215/gallery.html b/QA/screenshots/election-night-1215/gallery.html
+new file mode 100644
+index 000000000..329309eeb
+--- /dev/null
++++ b/QA/screenshots/election-night-1215/gallery.html
+@@ -0,0 +1,33 @@
++<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Election Night Reconstruction — review gallery</title>
++<style>
++:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b131c;color:#e7eef5;font:14px/1.55 system-ui,"Segoe UI",sans-serif}a{color:#ecd08f}
++header.hero{padding:30px 28px 22px;border-bottom:1px solid #2d4153;background:linear-gradient(160deg,#172a3b,#0b141e)}h1{font:600 clamp(26px,3vw,38px)/1.15 Georgia,serif;color:#f4ead6;margin:0 0 8px}.hero p{max-width:90ch;margin:0;color:#c3d1de}.kicker{font:700 11px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#e0c693;margin-bottom:6px}.hero .kicker{font-family:system-ui,sans-serif}
++main{padding:22px 28px 50px;max-width:1700px;margin:0 auto}h2{font:600 23px/1.25 Georgia,serif;color:#f0e2c6;margin:30px 0 10px;border-bottom:1px solid #2d4153;padding-bottom:7px}h3{font:600 15px/1.3 Georgia,serif;color:#e8d5b2;margin:18px 0 8px}.muted{color:#b8c7d5}
++.figrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pairs{display:flex;flex-wrap:wrap;gap:14px}.pair{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0;background:#101d2a;border:1px solid #31475a;border-radius:5px;padding:7px;max-width:100%}figure img{display:block;max-width:100%;height:auto;border:1px solid #203444;max-height:520px;width:auto}figcaption{font-size:11px;color:#b6c6d5;margin-top:5px;overflow-wrap:anywhere}
++table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:12.5px;background:#0f1a25;border:1px solid #2e4255}th,td{border:1px solid #2a3d4e;padding:7px 9px;text-align:left;vertical-align:top}th{color:#e5c993;font-weight:650;background:#132231}td{color:#d5e0ea}
++.row{display:flex;gap:16px;flex-wrap:wrap}section.card{flex:1 1 320px;background:#111d29;border:1px solid #304659;border-radius:5px;padding:14px 16px}.card h3{margin-top:0}
++ul.checks{padding-left:19px}ul.checks li{margin:6px 0}
++.live{background:#0f1b27;border:1px solid #35506a;border-radius:5px;padding:14px}.live .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.live select,.live button,.live iframe{font:inherit}.live select{background:#142638;color:#eef4f9;border:1px solid #607b91;border-radius:4px;padding:7px 9px}.live button{background:#1d354b;color:#eff5fa;border:1px solid #7d98ad;border-radius:4px;padding:7px 12px;cursor:pointer}.live button.on{background:#d6b77b;color:#101820;border-color:#f0dbab;font-weight:700}.live iframe{display:block;width:100%;height:760px;background:#0a131c;border:1px solid #3a5165;border-radius:4px}
++.note{background:#17232e;border-left:3px solid #c9a96d;padding:10px 14px;margin:12px 0;color:#d5e0ea}
++nav.toc{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}nav.toc a{font-size:12px}
++@media(max-width:1000px){.figrow{grid-template-columns:1fr 1fr}}@media(max-width:680px){.figrow{grid-template-columns:1fr}main,header.hero{padding-left:14px;padding-right:14px}}
++</style></head><body>
++<header class="hero"><div class="kicker">Republic · GRAPHICS RECOVERY 07 · branch freebuff/election-night-gate-closure-1215</div><h1>Election Night Reconstruction</h1>
++<p>Before is the exact base commit <code>145e968aa4</code>; after is the isolated election-night presentation layer on the same real saved simulation states. Every result, vote share, state call, candidate, reporting note, consequence and career entry comes from the game's own simulation. No projection or invented data is shown.</p>
++<nav class="toc"><a href="#compare">Before / after by viewport</a><a href="#live">Live interactive alternatives</a><a href="#scenarios">Victory, defeat, primary, offices</a><a href="#checks">Accessibility, controls, saves, performance</a></nav></header>
++<main>
++<section id="live"><h2>Live interactive alternatives</h2><div class="live"><form id="liveform" class="bar" action="play.html" method="get" target="liveframe"><input type="hidden" name="pause" value="1"><label>Design <select id="variant" name="variant" onchange="this.form.submit()"><option value="A">A · Premium broadcast</option><option value="B">B · Results dossier</option><option value="baseline">Default (shipped)</option></select></label><label>Scenario <select id="scenario" name="scenario" onchange="this.form.submit()"><option value="seat-win">State legislative seat — win</option><option value="seat-loss">State legislative seat — defeat</option><option value="house-win">U.S. House — win (three-way)</option><option value="house-loss">U.S. House — defeat</option><option value="gov-win">Governor — win</option><option value="senate-win">U.S. Senate — win</option><option value="pres-win">President — win</option><option value="pres-loss">President — defeat</option><option value="primary-loss">Lost primary — not on the November ballot</option><option value="uncontested">Unopposed nomination -&gt; general</option><option value="no-data">No election-night result</option></select></label><label>Reporting <select id="step" name="step" onchange="this.form.submit()"><option value="">0 · waiting for first report</option><option value="3">Batch 3</option><option value="5">Batch 5</option><option value="final">Final result</option></select></label><button id="go" type="submit">Show live preview</button></form>
++<iframe id="liveframe" name="liveframe" title="Live election night preview" src="play.html?variant=A&amp;scenario=house-win"></iframe><p class="muted">In the extracted preview ZIP this iframe runs offline through <code>play.html</code> and the real saved fixture states; no server or internet is needed. From the repository, run <code>node tools/qa/election-night-preview.js</code> and open the address it prints, or use the packaged ZIP. Use Next report / Skip to results inside the game, or let the real 1.5 s timer advance the count. The static screenshots below work without a server.</p></div></section>
++<section id="compare"><h2>Before / after by viewport — final U.S. House result</h2><p class="muted">All captures use the real <code>house-win</code> fixture (three-way general election). DPR 1 at all four requested sizes; PNG pixels match the requested viewport. A DPR 2 set is included in the evidence folder.</p>
++<section><h3>1280×720</h3><div class="figrow"><figure><a href="before-baseline-house-win-final-1280x720.png"><img loading="lazy" src="before-baseline-house-win-final-1280x720.png" alt="Before default 1280x720" width="1280" height="720"></a><figcaption>before-baseline-house-win-final-1280x720.png · 1280×720 px (DPR 1)</figcaption></figure><figure><a href="after-A-house-win-final-1280x720.png"><img loading="lazy" src="after-A-house-win-final-1280x720.png" alt="After A broadcast 1280x720" width="1280" height="720"></a><figcaption>after-A-house-win-final-1280x720.png · 1280×720 px (DPR 1)</figcaption></figure><figure><a href="after-B-house-win-final-1280x720.png"><img loading="lazy" src="after-B-house-win-final-1280x720.png" alt="After B dossier 1280x720" width="1280" height="720"></a><figcaption>after-B-house-win-final-1280x720.png · 1280×720 px (DPR 1)</figcaption></figure></div></section><section><h3>1440×900</h3><div class="figrow"><figure><a href="before-baseline-house-win-final-1440x900.png"><img loading="lazy" src="before-baseline-house-win-final-1440x900.png" alt="Before default 1440x900" width="1440" height="900"></a><figcaption>before-baseline-house-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure><figure><a href="after-A-house-win-final-1440x900.png"><img loading="lazy" src="after-A-house-win-final-1440x900.png" alt="After A broadcast 1440x900" width="1440" height="900"></a><figcaption>after-A-house-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure><figure><a href="after-B-house-win-final-1440x900.png"><img loading="lazy" src="after-B-house-win-final-1440x900.png" alt="After B dossier 1440x900" width="1440" height="900"></a><figcaption>after-B-house-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></section><section><h3>1920×1080</h3><div class="figrow"><figure><a href="before-baseline-house-win-final-1920x1080.png"><img loading="lazy" src="before-baseline-house-win-final-1920x1080.png" alt="Before default 1920x1080" width="1920" height="1080"></a><figcaption>before-baseline-house-win-final-1920x1080.png · 1920×1080 px (DPR 1)</figcaption></figure><figure><a href="after-A-house-win-final-1920x1080.png"><img loading="lazy" src="after-A-house-win-final-1920x1080.png" alt="After A broadcast 1920x1080" width="1920" height="1080"></a><figcaption>after-A-house-win-final-1920x1080.png · 1920×1080 px (DPR 1)</figcaption></figure><figure><a href="after-B-house-win-final-1920x1080.png"><img loading="lazy" src="after-B-house-win-final-1920x1080.png" alt="After B dossier 1920x1080" width="1920" height="1080"></a><figcaption>after-B-house-win-final-1920x1080.png · 1920×1080 px (DPR 1)</figcaption></figure></div></section><section><h3>2560×1600</h3><div class="figrow"><figure><a href="before-baseline-house-win-final-2560x1600.png"><img loading="lazy" src="before-baseline-house-win-final-2560x1600.png" alt="Before default 2560x1600" width="2560" height="1600"></a><figcaption>before-baseline-house-win-final-2560x1600.png · 2560×1600 px (DPR 1)</figcaption></figure><figure><a href="after-A-house-win-final-2560x1600.png"><img loading="lazy" src="after-A-house-win-final-2560x1600.png" alt="After A broadcast 2560x1600" width="2560" height="1600"></a><figcaption>after-A-house-win-final-2560x1600.png · 2560×1600 px (DPR 1)</figcaption></figure><figure><a href="after-B-house-win-final-2560x1600.png"><img loading="lazy" src="after-B-house-win-final-2560x1600.png" alt="After B dossier 2560x1600" width="2560" height="1600"></a><figcaption>after-B-house-win-final-2560x1600.png · 2560×1600 px (DPR 1)</figcaption></figure></div></section>
++<h3>DPR 2 at 1440×900</h3><div class="figrow"><figure><a href="before-baseline-house-win-final-1440x900-dpr2.png"><img loading="lazy" src="before-baseline-house-win-final-1440x900-dpr2.png" alt="Before default DPR 2" width="2880" height="1800"></a><figcaption>before-baseline-house-win-final-1440x900-dpr2.png · 2880×1800 px (DPR 2)</figcaption></figure><figure><a href="after-A-house-win-final-1440x900-dpr2.png"><img loading="lazy" src="after-A-house-win-final-1440x900-dpr2.png" alt="After A DPR 2" width="2880" height="1800"></a><figcaption>after-A-house-win-final-1440x900-dpr2.png · 2880×1800 px (DPR 2)</figcaption></figure><figure><a href="after-B-house-win-final-1440x900-dpr2.png"><img loading="lazy" src="after-B-house-win-final-1440x900-dpr2.png" alt="After B DPR 2" width="2880" height="1800"></a><figcaption>after-B-house-win-final-1440x900-dpr2.png · 2880×1800 px (DPR 2)</figcaption></figure></div>
++<h3>Live count at 1440×900 — before / A / B</h3><div class="figrow"><figure><a href="before-baseline-house-win-mid-1440x900.png"><img loading="lazy" src="before-baseline-house-win-mid-1440x900.png" alt="Before live count" width="1440" height="900"></a><figcaption>before-baseline-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure><figure><a href="after-A-house-win-mid-1440x900.png"><img loading="lazy" src="after-A-house-win-mid-1440x900.png" alt="After A live count" width="1440" height="900"></a><figcaption>after-A-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure><figure><a href="after-B-house-win-mid-1440x900.png"><img loading="lazy" src="after-B-house-win-mid-1440x900.png" alt="After B live count" width="1440" height="900"></a><figcaption>after-B-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div>
++<h3>Numbers behind the final U.S. House comparison</h3><table><thead><tr><th>Viewport</th><th>Before default</th><th>After A broadcast</th><th>After B dossier</th></tr></thead><tbody><tr><th scope="row">1280×720</th><td>48 nodes · 3.2 KB<br>contrast 0 issues (min 6.17)<br>no overflow · 0 clipped</td><td>83 nodes · 4.3 KB<br>contrast 0 issues (min 6.75)<br>no overflow · 0 clipped</td><td>114 nodes · 4.4 KB<br>contrast 0 issues (min 7.19)<br>no overflow · 0 clipped</td></tr><tr><th scope="row">1440×900</th><td>48 nodes · 3.2 KB<br>contrast 0 issues (min 6.17)<br>no overflow · 0 clipped</td><td>83 nodes · 4.3 KB<br>contrast 0 issues (min 6.75)<br>no overflow · 0 clipped</td><td>114 nodes · 4.4 KB<br>contrast 0 issues (min 7.19)<br>no overflow · 0 clipped</td></tr><tr><th scope="row">1920×1080</th><td>48 nodes · 3.2 KB<br>contrast 0 issues (min 6.17)<br>no overflow · 0 clipped</td><td>83 nodes · 4.3 KB<br>contrast 0 issues (min 6.75)<br>no overflow · 0 clipped</td><td>114 nodes · 4.4 KB<br>contrast 0 issues (min 7.19)<br>no overflow · 0 clipped</td></tr><tr><th scope="row">2560×1600</th><td>48 nodes · 3.2 KB<br>contrast 0 issues (min 6.17)<br>no overflow · 0 clipped</td><td>83 nodes · 4.3 KB<br>contrast 0 issues (min 6.75)<br>no overflow · 0 clipped</td><td>114 nodes · 4.4 KB<br>contrast 0 issues (min 7.19)<br>no overflow · 0 clipped</td></tr></tbody></table></section>
++<section id="scenarios"><h2>Victory, defeat, primary, uncontested, presidential and other offices</h2><p class="muted">All scenario captures are 1440×900, DPR 1. Before pairs are the shipped renderer on the same fixture; A and B are working-tree captures.</p><section><h3>General win, three-way U.S. House — live count</h3><div class="pairs"><div class="pair"><figure><a href="before-baseline-house-win-mid-1440x900.png"><img loading="lazy" src="before-baseline-house-win-mid-1440x900.png" alt="Before: default election night — General win, three-way U.S. House — live count" width="1440" height="900"></a><figcaption>before-baseline-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure><figure><a href="after-A-house-win-mid-1440x900.png"><img loading="lazy" src="after-A-house-win-mid-1440x900.png" alt="After: A broadcast — General win, three-way U.S. House — live count" width="1440" height="900"></a><figcaption>after-A-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="before-baseline-house-win-mid-1440x900.png"><img loading="lazy" src="before-baseline-house-win-mid-1440x900.png" alt="Before: default election night — General win, three-way U.S. House — live count" width="1440" height="900"></a><figcaption>before-baseline-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure><figure><a href="after-B-house-win-mid-1440x900.png"><img loading="lazy" src="after-B-house-win-mid-1440x900.png" alt="After: B dossier — General win, three-way U.S. House — live count" width="1440" height="900"></a><figcaption>after-B-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>General defeat, U.S. House</h3><div class="pairs"><div class="pair"><figure><a href="after-A-house-loss-final-1440x900.png"><img loading="lazy" src="after-A-house-loss-final-1440x900.png" alt="After: A broadcast — General defeat, U.S. House" width="1440" height="900"></a><figcaption>after-A-house-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-house-loss-final-1440x900.png"><img loading="lazy" src="after-B-house-loss-final-1440x900.png" alt="After: B dossier — General defeat, U.S. House" width="1440" height="900"></a><figcaption>after-B-house-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Presidential win — live count and final</h3><div class="pairs"><div class="pair"><figure><a href="after-A-pres-win-mid-1440x900.png"><img loading="lazy" src="after-A-pres-win-mid-1440x900.png" alt="After: A broadcast — Presidential win — live count and final" width="1440" height="900"></a><figcaption>after-A-pres-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-pres-win-mid-1440x900.png"><img loading="lazy" src="after-B-pres-win-mid-1440x900.png" alt="After: B dossier — Presidential win — live count and final" width="1440" height="900"></a><figcaption>after-B-pres-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Presidential win — final</h3><div class="pairs"><div class="pair"><figure><a href="after-A-pres-win-final-1440x900.png"><img loading="lazy" src="after-A-pres-win-final-1440x900.png" alt="After: A broadcast — Presidential win — final" width="1440" height="900"></a><figcaption>after-A-pres-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-pres-win-final-1440x900.png"><img loading="lazy" src="after-B-pres-win-final-1440x900.png" alt="After: B dossier — Presidential win — final" width="1440" height="900"></a><figcaption>after-B-pres-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Presidential defeat — final</h3><div class="pairs"><div class="pair"><figure><a href="after-B-pres-loss-final-1440x900.png"><img loading="lazy" src="after-B-pres-loss-final-1440x900.png" alt="After: B dossier — Presidential defeat — final" width="1440" height="900"></a><figcaption>after-B-pres-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Lost primary — not on the November ballot</h3><div class="pairs"><div class="pair"><figure><a href="after-A-primary-loss-final-1440x900.png"><img loading="lazy" src="after-A-primary-loss-final-1440x900.png" alt="After: A broadcast — Lost primary — not on the November ballot" width="1440" height="900"></a><figcaption>after-A-primary-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-primary-loss-final-1440x900.png"><img loading="lazy" src="after-B-primary-loss-final-1440x900.png" alt="After: B dossier — Lost primary — not on the November ballot" width="1440" height="900"></a><figcaption>after-B-primary-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Unopposed nomination -&gt; general election</h3><div class="pairs"><div class="pair"><figure><a href="after-A-uncontested-final-1440x900.png"><img loading="lazy" src="after-A-uncontested-final-1440x900.png" alt="After: A broadcast — Unopposed nomination -&gt; general election" width="1440" height="900"></a><figcaption>after-A-uncontested-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-uncontested-final-1440x900.png"><img loading="lazy" src="after-B-uncontested-final-1440x900.png" alt="After: B dossier — Unopposed nomination -&gt; general election" width="1440" height="900"></a><figcaption>after-B-uncontested-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Governor — win</h3><div class="pairs"><div class="pair"><figure><a href="after-A-gov-win-final-1440x900.png"><img loading="lazy" src="after-A-gov-win-final-1440x900.png" alt="After: A broadcast — Governor — win" width="1440" height="900"></a><figcaption>after-A-gov-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-gov-win-final-1440x900.png"><img loading="lazy" src="after-B-gov-win-final-1440x900.png" alt="After: B dossier — Governor — win" width="1440" height="900"></a><figcaption>after-B-gov-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>U.S. Senate — win</h3><div class="pairs"><div class="pair"><figure><a href="after-A-senate-win-final-1440x900.png"><img loading="lazy" src="after-A-senate-win-final-1440x900.png" alt="After: A broadcast — U.S. Senate — win" width="1440" height="900"></a><figcaption>after-A-senate-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-senate-win-final-1440x900.png"><img loading="lazy" src="after-B-senate-win-final-1440x900.png" alt="After: B dossier — U.S. Senate — win" width="1440" height="900"></a><figcaption>after-B-senate-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section></section>
++<section id="checks"><h2>Accessibility, controls, saves and performance</h2><div class="row"><section class="card"><h3>Keyboard and focus</h3><ul class="checks"><li><b>A</b>: initial focus election-step inside dialog = true; Tab stays trapped inside the dialog; wrap election-step / election-skip; Next report Enter → t=1; Skip Enter → “Tester wins”, focus on “Continue” inside result = true; Continue Enter closes = true.</li><li><b>B</b>: initial focus election-step inside dialog = true; Tab stays trapped inside the dialog; wrap election-step / election-skip; Next report Enter → t=1; Skip Enter → “Tester wins”, focus on “Continue” inside result = true; Continue Enter closes = true.</li></ul><h3>Autoplay and reduced motion</h3><ul class="checks"><li><b>A</b>: live timer advanced t 0→1 (yes); manual/reduced-motion stable 0→0 (yes).</li><li><b>B</b>: live timer advanced t 0→1 (yes); manual/reduced-motion stable 0→0 (yes).</li></ul><h3>Accessibility snapshots</h3><p>Every after capture has a named modal dialog, a heading referenced by <code>aria-describedby</code>, a progressbar with current value, named buttons, no horizontal overflow and zero contrast issues. See <code>evidence.json</code> for each capture.</p></section>
++<section class="card"><h3>Save compatibility and next quarter</h3><p>Save version 11. The same closed-night save was loaded in fresh default, A and B pages; each replayed the night with the same handler as the Elections “Review the election night reporting” control, closed it via Continue and advanced one real quarter.</p><ul class="checks"><li>Default vs A next-quarter save identical: <b>Yes</b></li><li>Default vs B next-quarter save identical: <b>Yes</b></li><li>Quarter after reload/tick: <b>8</b></li><li>No-data night (before/A/B): overlay absent and <code>nightH()</code> empty.</li></ul></section></div>
++<h3>Render, layout and heap comparison</h3><table><thead><tr><th>Case</th><th>Before default</th><th>After default</th><th>After A</th><th>After B</th></tr></thead><tbody><tr><th scope="row">house-win final</th><td>8.700 ms median / 8.869 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>8.900 ms median / 9.050 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>9.400 ms median / 9.319 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td><td>9.300 ms median / 9.512 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td></tr><tr><th scope="row">pres-win mid count</th><td>5.900 ms median / 5.994 ms trimmed mean<br>markup 0.000 ms · layout 1.238 ms<br>4.2 MB post-GC heap</td><td>6.000 ms median / 5.944 ms trimmed mean<br>markup 0.100 ms · layout 1.281 ms<br>4.2 MB post-GC heap</td><td>5.600 ms median / 5.800 ms trimmed mean<br>markup 0.100 ms · layout 1.219 ms<br>4.2 MB post-GC heap</td><td>5.500 ms median / 5.463 ms trimmed mean<br>markup 0.000 ms · layout 1.250 ms<br>4.2 MB post-GC heap</td></tr></tbody></table>
++<p class="note">No &gt;10% render, markup or post-GC heap regression against the base renderer in the measured rows. </p>
++<h3>Full evidence</h3><p><a href="evidence.json">evidence.json</a> · <a href="manifest.json">manifest.json</a> · 40 PNG captures. Keys: 1280×720, 1440×900, 1920×1080, 2560×1600; DPR 1 and 2; all scenarios listed in evidence.json.</p></section>
++</main>
++</body></html>
+\ No newline at end of file
 diff --git a/index.html b/index.html
 index c0800264b..e01eb1785 100644
 --- a/index.html
@@ -905,20 +945,51 @@ index 000000000..8bafa7a90
 +    return v === "A" ? nightA(en) : nightB(en);
 +  };
 +})(typeof window !== "undefined" ? window : globalThis);
+diff --git a/tests/harness.js b/tests/harness.js
+index 01e0f15b7..35e6727dc 100644
+--- a/tests/harness.js
++++ b/tests/harness.js
+@@ -1,14 +1,15 @@
+ // Loads the game's browser scripts into an isolated Node context with a fake DOM.
+ const vm = require("node:vm"), fs = require("node:fs"), path = require("node:path");
+-const ORDER = ["util", "pack", "data", "mapdata", "helpers", "parser", "policy", "economy", "econ","macro","fiscal","justice", "energy", "politics", "congress", "calendar", "office", "alliance", "sim", "art", "look","paint","pface", "beliefs", "world", "mind", "campaign", "contest", "career","candidacy", "exec", "courts", "ui", "drafting", "screens", "hq", "story", "stories", "govui", "econui","justui", "storyui", "grassroots","crew","projects","energyui","foreign","polling", "pollwatch", "help","encyc","almanac", "scenes", "menu", "legview", "exdesk", "exview", "save-store", "save-browser"];
+-function load() {
++const ORDER = ["util", "pack", "data", "mapdata", "helpers", "parser", "policy", "economy", "econ","macro","fiscal","justice", "energy", "politics", "congress", "calendar", "office", "alliance", "sim", "art", "look","paint","pface", "beliefs", "world", "mind", "campaign", "contest", "career","candidacy", "exec", "courts", "ui", "drafting", "screens", "hq", "nightview", "story", "stories", "govui", "econui","justui", "storyui", "grassroots","crew","projects","energyui","foreign","polling", "pollwatch", "help","encyc","almanac", "scenes", "menu", "legview", "exdesk", "exview", "save-store", "save-browser"];
++function load(skip) {
+   const store = {}, els = {};
+   const el = id => els[id] || (els[id] = { id, value: "", innerHTML: "", style: {} });
+   const ctx = vm.createContext({
+     document: { getElementById: el }, console, Date, Math, JSON,
+     localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
+   });
+-  for (const f of ORDER) vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "src", f + ".js"), "utf8"), ctx, { filename: f + ".js" });
++  const skipSet = new Set(Array.isArray(skip) ? skip : []);
++  for (const f of ORDER) if (!skipSet.has(f)) vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "src", f + ".js"), "utf8"), ctx, { filename: f + ".js" });
+   // QA code is trusted; separately bound JSON data must never become executable source.
+   function run(code,data) {
+     if(arguments.length===1)return vm.runInContext(code,ctx);
+@@ -20,8 +21,8 @@ function load() {
+   run('$("st").value="OH"');
+   return { ctx, run, els, store, el };
+ }
+-function newGame(st = "OH", pt = "D", seed = 42) {
+-  const g = load();
++function newGame(st = "OH", pt = "D", seed = 42, skip) {
++  const g = load(skip);
+   g.el("st").value = st; g.el("pt").value = pt; g.el("sd").value = String(seed);
+   g.el("nm").value = "Tester"; g.el("ix").value = pt === "D" ? "-45" : "45";
+   g.run("newGame()");
 diff --git a/tests/nightview.test.js b/tests/nightview.test.js
 new file mode 100644
-index 000000000..47ab33818
+index 000000000..501f40d93
 --- /dev/null
 +++ b/tests/nightview.test.js
-@@ -0,0 +1,309 @@
+@@ -0,0 +1,353 @@
 +"use strict";
 +const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
 +const { newGame } = require("./harness.js");
 +const { runToNight } = require("../tools/qa/election-night-fixtures.js");
-+const SRC = fs.readFileSync(path.join(__dirname, "..", "src", "nightview.js"), "utf8");
 +const f1 = v => Number(v).toFixed(1);
-+
-+function load(g) { g.run(SRC); return g; }
 +function setVariant(g, v) { if (v == null) delete g.ctx.__NIGHT_VARIANT__; else g.ctx.__NIGHT_VARIANT__ = v; }
 +function text(html) { return String(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); }
 +function noBad(html, label) {
@@ -947,9 +1018,12 @@ index 000000000..47ab33818
 +test("default nightH is delegated unchanged and preview variants do not mutate the stored night", () => {
 +  const r = runToNight(1, "OH", "D", "seat", "strong");
 +  const g = r.g;
-+  const base = g.run("nightH()");
-+  load(g);
-+  assert.equal(g.run("nightH()"), base, "unwrapped default output is identical");
++  // Baseline: the same real fixture in a harness context that does not load nightview.
++  const plain = newGame("OH", "D", 1, ["nightview"]);
++  plain.run("render=function(){};loadText(" + JSON.stringify(r.g.run("saveText()")) + ")");
++  const base = plain.run("nightH()");
++  assert.match(g.run("nightH.toString()"), /nightViewH/, "the harness loads the nightview wrapper");
++  assert.equal(g.run("nightH()"), base, "harness-loaded default output is identical to the shipped renderer");
 +  setVariant(g, "base");
 +  assert.equal(g.run("nightH()"), base, "explicit base preview still delegates");
 +  const before = g.run("JSON.stringify(G.en)");
@@ -966,7 +1040,7 @@ index 000000000..47ab33818
 +
 +test("A is a live broadcast with real candidates, reporting, controls and a results graphic", () => {
 +  const r = runToNight(1, "OH", "D", "ush", "strong");
-+  const g = load(r.g); setVariant(g, "A");
++  const g = r.g; setVariant(g, "A");
 +  const html = g.run("nightH()");
 +  noBad(html, "A counting");
 +  controlsOk(html, "A");
@@ -1008,7 +1082,7 @@ index 000000000..47ab33818
 +
 +test("B is a results dossier with victory, performance, consequences and career context", () => {
 +  const r = runToNight(1, "OH", "D", "seat", "strong");
-+  const g = load(r.g); setVariant(g, "B");
++  const g = r.g; setVariant(g, "B");
 +  const html = g.run("nightH()");
 +  noBad(html, "B counting");
 +  controlsOk(html, "B");
@@ -1047,7 +1121,7 @@ index 000000000..47ab33818
 +test("defeat, lost primary and uncontested nomination use the real result state", () => {
 +  const loss = runToNight(2, "OH", "D", "seat", "none");
 +  assert.equal(loss.info.playerPrimary, false, "fixture had no primary contest");
-+  const g = load(loss.g); setVariant(g, "B");
++  const g = loss.g; setVariant(g, "B");
 +  g.run("G.en.t=99;render=function(){}");
 +  const lh = g.run("nightH()");
 +  noBad(lh, "defeat");
@@ -1061,7 +1135,7 @@ index 000000000..47ab33818
 +  const prim = runToNight(4, "OH", "D", "pres", "none");
 +  assert.equal(prim.info.playerPrimary, true, "fixture really contested a primary");
 +  assert.equal(prim.info.myShare, null, "player was not on the November ballot");
-+  const pg = load(prim.g); setVariant(pg, "B");
++  const pg = prim.g; setVariant(pg, "B");
 +  pg.run("G.en.t=99;render=function(){}");
 +  const ph = pg.run("nightH()");
 +  noBad(ph, "primary defeat");
@@ -1086,7 +1160,7 @@ index 000000000..47ab33818
 +  const unc = runToNight(1, "OH", "D", "seat", "modest");
 +  assert.equal(unc.info.playerPrimary, false, "the real run had an unopposed nomination");
 +  assert.equal(unc.info.mine, true);
-+  const ug = load(unc.g); setVariant(ug, "A");
++  const ug = unc.g; setVariant(ug, "A");
 +  const uh = ug.run("nightH()");
 +  noBad(uh, "uncontested nomination");
 +  assert.ok(uh.includes("Tester") && uh.includes("Jerome Thatcher"), "the general election is real and contested");
@@ -1106,7 +1180,7 @@ index 000000000..47ab33818
 +  for (const [seed, st, pt, office, effort, title, verdict] of cases) {
 +    const r = runToNight(seed, st, pt, office, effort);
 +    assert.ok(r && r.en, office + " fixture exists");
-+    const g = load(r.g);
++    const g = r.g;
 +    g.run("G.en.t=99;render=function(){}");
 +    setVariant(g, "A");
 +    const a = g.run("nightH()");
@@ -1127,7 +1201,7 @@ index 000000000..47ab33818
 +  const r = runToNight(1, "OH", "D", "pres", "strong");
 +  const en = r.en;
 +  assert.equal(en.k, "pres");
-+  const g = load(r.g); setVariant(g, "A");
++  const g = r.g; setVariant(g, "A");
 +  const a0 = g.run("nightH()");
 +  noBad(a0, "pres A start");
 +  controlsOk(a0, "A");
@@ -1177,7 +1251,7 @@ index 000000000..47ab33818
 +
 +test("minimal, missing and no-data night fixtures do not crash or fabricate", () => {
 +  const g = newGame("OH", "D", 42); g.run("render=function(){}");
-+  load(g); setVariant(g, "A");
++  setVariant(g, "A");
 +  g.run('G.en={k:"leg",title:"House election",w:"Taylor",fr:[],t:1,sum:[["Other result","Details"]]}');
 +  const a = g.run("nightH()");
 +  noBad(a, "minimal A");
@@ -1208,7 +1282,7 @@ index 000000000..47ab33818
 +});
 +
 +test("names and result text are escaped in both presentations", () => {
-+  const g = load(runToNight(1, "OH", "D", "seat", "strong").g);
++  const g = runToNight(1, "OH", "D", "seat", "strong").g;
 +  const saved = g.run("JSON.stringify(G.en)");
 +  g.run(`(()=>{G.en.title='<img src=x onerror="window.x=1">';G.en.w='<b>X</b>';G.en.D='<script>window.y=1</script>';G.en.cons='<i>unsafe</i>';G.en.t=99;})()`);
 +  for (const v of ["A", "B"]) {
@@ -1219,6 +1293,50 @@ index 000000000..47ab33818
 +    assert.ok(h.includes("&lt;b&gt;X&lt;/b&gt; wins"), v + " escapes the winner name");
 +  }
 +  g.run("G.en=" + saved);
++});
++
++test("nightview is registered in the test harness at the game's load position", () => {
++  const har = fs.readFileSync(path.join(__dirname, "..", "tests", "harness.js"), "utf8");
++  const order = JSON.parse("[" + har.match(/ORDER = \[([^\]]*)\]/)[1] + "]");
++  assert.ok(order.includes("nightview"), "harness ORDER includes nightview");
++  assert.equal(order.indexOf("nightview"), order.indexOf("hq") + 1, "nightview follows hq.js as in index.html");
++  const g = newGame("OH", "D", 42);
++  assert.match(g.run("nightH.toString()"), /nightViewH/, "harness-loaded game exposes the real wrapper");
++  g.run("render=function(){}");
++  g.run('G.en={k:"leg",title:"Harness check",w:"Taylor",fr:[],t:1,sum:[]}');
++  g.ctx.__NIGHT_VARIANT__ = "A";
++  const a = g.run("nightH()");
++  assert.match(a, /data-night-variant="A"/, "opt-in A renders through the harness");
++  g.ctx.__NIGHT_VARIANT__ = "B";
++  assert.match(g.run("nightH()"), /data-night-variant="B"/, "opt-in B renders through the harness");
++  delete g.ctx.__NIGHT_VARIANT__;
++  assert.notEqual(g.run("nightH()"), a, "default delegates to the shipped renderer");
++});
++
++test("review gallery generator and output keep controls on static allowlisted local paths", () => {
++  const gen = fs.readFileSync(path.join(__dirname, "..", "tools", "qa", "election-night-review.js"), "utf8");
++  const galleryPath = path.join(__dirname, "..", "QA", "screenshots", "election-night-1215", "gallery.html");
++  assert.ok(fs.existsSync(galleryPath), "generated gallery exists");
++  const gallery = fs.readFileSync(galleryPath, "utf8");
++  assert.doesNotMatch(gallery, /<script\b/i, "gallery has no inline script");
++  assert.doesNotMatch(gallery, /\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write)\b/, "gallery uses no HTML injection sink");
++  assert.doesNotMatch(gallery, /javascript:/i, "gallery uses no script URLs");
++  const form = gallery.match(/<form id="liveform"[\s\S]*?<\/form>/);
++  assert.ok(form, "gallery has the live preview form");
++  assert.match(form[0], /action="play\.html"/, "form action is the local player path");
++  assert.match(form[0], /method="get"/);
++  assert.match(form[0], /target="liveframe"/);
++  assert.match(form[0], /<input type="hidden" name="pause" value="1">/);
++  const selectNames = [...form[0].matchAll(/<select id="([^"]+)" name="([^"]+)"/g)].map(m => m[1] + ":" + m[2]);
++  assert.deepEqual(selectNames, ["variant:variant", "scenario:scenario", "step:step"]);
++  const iframe = gallery.match(/<iframe[^>]*id="liveframe"[^>]*>/);
++  assert.ok(iframe, "gallery has the live preview iframe");
++  assert.match(iframe[0], /name="liveframe"/);
++  assert.match(iframe[0], /src="play\.html\?variant=A&amp;scenario=house-win"/);
++  assert.match(gen, /const variantOptions = \[\["A", "A · Premium broadcast"\], \["B", "B · Results dossier"\], \["baseline", "Default \(shipped\)"\]\]/);
++  assert.match(gen, /scenarioOptions\.some\(\(\[k\]\) => !\/\^\[a-z0-9-\]\+\$\/\.test\(k\)\)/);
++  const writer = gen.slice(gen.indexOf("function writeGallery"), gen.indexOf("// ---------- main ----------"));
++  assert.doesNotMatch(writer, /v\.value|s\.value|st\.value|getElementById\(['"]liveframe/, "generator does not interpolate raw DOM values or write the frame source");
 +});
 diff --git a/tools/qa/election-night-fixtures.js b/tools/qa/election-night-fixtures.js
 new file mode 100644
@@ -1343,7 +1461,7 @@ index 000000000..b00f60b42
 +module.exports = { discover, runToNight, newGame, prep, earn, start };
 diff --git a/tools/qa/election-night-package.js b/tools/qa/election-night-package.js
 new file mode 100644
-index 000000000..8792a50bb
+index 000000000..d2a032019
 --- /dev/null
 +++ b/tools/qa/election-night-package.js
 @@ -0,0 +1,333 @@
@@ -1484,17 +1602,17 @@ index 000000000..8792a50bb
 +    checks.galleryImageCount = await page.evaluate(() => Array.from(document.images).filter(i => i.naturalWidth > 0).length);
 +    checks.iframeInitial = await page.evaluate(() => document.getElementById("liveframe").getAttribute("src"));
 +
-+    const frameFor = async () => {
++    const frameFor = async needle => {
 +      for (let i = 0; i < 80; i++) {
-+        const f = page.frames().find(x => /play\.html\?variant=/.test(x.url()));
++        const f = page.frames().find(x => /play\.html\?/.test(x.url()) && x.url().includes(needle));
 +        if (f) {
 +          try { await f.waitForFunction(() => window.__EN_READY__ === true, { timeout: 3000 }); return f; } catch (e) {}
 +        }
 +        await page.waitForTimeout(100);
 +      }
-+      throw Error("play.html frame did not become ready");
++      throw Error("play.html frame did not become ready: " + needle);
 +    };
-+    let f = await frameFor();
++    let f = await frameFor("variant=A");
 +    checks.offlineA = await f.evaluate(() => {
 +      const n = document.querySelector(".night");
 +      const bar = n && n.querySelector('[role="progressbar"]');
@@ -1516,8 +1634,7 @@ index 000000000..8792a50bb
 +    await page.selectOption("#variant", "B");
 +    await page.selectOption("#scenario", "pres-win");
 +    await page.selectOption("#step", "final");
-+    await page.waitForFunction(() => document.getElementById("liveframe").getAttribute("src").includes("variant=B"), null, { timeout: 3000 });
-+    f = await frameFor();
++    f = await frameFor("variant=B&scenario=pres-win&step=final");
 +    checks.offlineB = await f.evaluate(() => {
 +      const n = document.querySelector(".night");
 +      return { variant: n && n.getAttribute("data-night-variant"), title: (n && (n.querySelector("h2") || {}).textContent) || null,
@@ -1527,8 +1644,7 @@ index 000000000..8792a50bb
 +    await page.selectOption("#variant", "baseline");
 +    await page.selectOption("#scenario", "house-win");
 +    await page.selectOption("#step", "final");
-+    await page.waitForFunction(() => document.getElementById("liveframe").getAttribute("src").includes("variant=baseline"), null, { timeout: 3000 });
-+    f = await frameFor();
++    f = await frameFor("variant=baseline&scenario=house-win&step=final");
 +    checks.offlineBaseline = await f.evaluate(() => {
 +      const n = document.querySelector(".night");
 +      return { nightClass: n && n.className, title: (n && (n.querySelector("h2") || {}).textContent) || null,
@@ -1598,7 +1714,8 @@ index 000000000..8792a50bb
 +    write(path.join(topDir, "play.html"), indexHtml.replace("</body>", playBoot + "\n</body>"));
 +    write(path.join(topDir, "START-HERE.txt"),
 +      "REPUBLIC — ELECTION NIGHT RECONSTRUCTION (GRAPHICS RECOVERY 07)\n" +
-+      "Branch: freebuff/graphics-election-night-1215   Base: 145e968aa46f916a3ae4a51c2b2bff29cf031a03\n\n" +
++      "Branch: freebuff/election-night-gate-closure-1215   Before base: 145e968aa46f916a3ae4a51c2b2bff29cf031a03\n" +
++      "Successor of released #278 1e80328fe04371890bf3d747d2b937ca2739dbe1\n\n" +
 +      "1. Extract this ZIP once (all files are inside the folder ElectionNight-1215).\n" +
 +      "2. Double-click gallery.html for the 40 real before/after captures and the live controls.\n" +
 +      "3. In the Live interactive alternatives box choose A (broadcast), B (dossier) or Default,\n" +
@@ -1623,7 +1740,8 @@ index 000000000..8792a50bb
 +    payloadFiles.sort();
 +    const manifest = {
 +      package: "Republic Election Night — GRAPHICS RECOVERY 07 single-extraction preview",
-+      branch: "freebuff/graphics-election-night-1215",
++      branch: "freebuff/election-night-gate-closure-1215",
++      successorOf: "1e80328fe04371890bf3d747d2b937ca2739dbe1",
 +      baseCommit: "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
 +      builtAt: new Date().toISOString(),
 +      topFolder: TOP,
@@ -1852,10 +1970,10 @@ index 000000000..e16ccfaa0
 +module.exports = { serve, VARIANTS, SCENARIOS, bootScript, allFixtures };
 diff --git a/tools/qa/election-night-review.js b/tools/qa/election-night-review.js
 new file mode 100644
-index 000000000..a29f5b62b
+index 000000000..bd9f740a0
 --- /dev/null
 +++ b/tools/qa/election-night-review.js
-@@ -0,0 +1,713 @@
+@@ -0,0 +1,716 @@
 +#!/usr/bin/env node
 +"use strict";
 +// GRAPHICS RECOVERY 07 — reproducible election-night evidence.
@@ -2372,7 +2490,8 @@ index 000000000..a29f5b62b
 +}
 +
 +// ---------- gallery ----------
-+function escHtml(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
++function escHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
++function galleryOptions(list) { return list.map(([value, label]) => `<option value="${escHtml(value)}">${escHtml(label)}</option>`).join(""); }
 +function pctTxt(v) { return v == null ? "—" : v + "%"; }
 +function writeGallery(evidence) {
 +  const shots = evidence.screenshots;
@@ -2408,6 +2527,10 @@ index 000000000..a29f5b62b
 +    scenarioRow("Governor — win", "gov-win", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }]),
 +    scenarioRow("U.S. Senate — win", "senate-win", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }])
 +  ].join("");
++  const variantOptions = [["A", "A · Premium broadcast"], ["B", "B · Results dossier"], ["baseline", "Default (shipped)"]];
++  const scenarioOptions = Object.entries(evidence.fixtures).map(([k, v]) => [k, v.label]);
++  const stepOptions = [["", "0 · waiting for first report"], ["3", "Batch 3"], ["5", "Batch 5"], ["final", "Final result"]];
++  if (!scenarioOptions.length || scenarioOptions.some(([k]) => !/^[a-z0-9-]+$/.test(k))) throw Error("Gallery scenario ids must be local slugs");
 +  const kb = evidence.keyboard.map(k => `<li><b>${k.variant}</b>: initial focus ${escHtml(k.initial.active)} inside dialog = ${k.initial.inside}; ${k.trapped ? "Tab stays trapped inside the dialog" : "FOCUS ESCAPED"}; wrap ${escHtml(String(k.wrapped.id))} / ${escHtml(String(k.wrappedBack.id))}; Next report Enter → t=${k.afterStep.t}; Skip Enter → “${escHtml(k.final.resultHeading)}”, focus on “${escHtml(k.final.activeText.trim())}” inside result = ${k.final.activeInsideResult}; Continue Enter closes = ${!k.closed.night && k.closed.seen === 1}.</li>`).join("");
 +  const timing = evidence.timing.map(t => `<li><b>${t.variant}</b>: live timer advanced t ${t.autoplayFrom}→${t.autoplayAfter1850ms} (${t.autoplayAdvanced ? "yes" : "NO"}); manual/reduced-motion stable ${t.pausedFrom}→${t.pausedAfter1850ms} (${t.pausedStable ? "yes" : "NO"}).</li>`).join("");
 +  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Election Night Reconstruction — review gallery</title>
@@ -2428,8 +2551,8 @@ index 000000000..a29f5b62b
 +<p>Before is the exact base commit <code>${escHtml(BEFORE_COMMIT.slice(0, 10))}</code>; after is the isolated election-night presentation layer on the same real saved simulation states. Every result, vote share, state call, candidate, reporting note, consequence and career entry comes from the game's own simulation. No projection or invented data is shown.</p>
 +<nav class="toc"><a href="#compare">Before / after by viewport</a><a href="#live">Live interactive alternatives</a><a href="#scenarios">Victory, defeat, primary, offices</a><a href="#checks">Accessibility, controls, saves, performance</a></nav></header>
 +<main>
-+<section id="live"><h2>Live interactive alternatives</h2><div class="live"><div class="bar"><label>Design <select id="variant"><option value="A">A · Premium broadcast</option><option value="B">B · Results dossier</option><option value="baseline">Default (shipped)</option></select></label><label>Scenario <select id="scenario">${Object.entries(evidence.fixtures).map(([k, v]) => `<option value="${escHtml(k)}">${escHtml(v.label)}</option>`).join("")}</select></label><label>Reporting <select id="step"><option value="">0 · waiting for first report</option><option value="3">Batch 3</option><option value="5">Batch 5</option><option value="final">Final result</option></select></label><button id="go">Show live preview</button></div>
-+<iframe id="liveframe" title="Live election night preview" src="play.html?variant=A&scenario=house-win"></iframe><p class="muted">In the extracted preview ZIP this iframe runs offline through <code>play.html</code> and the real saved fixture states; no server or internet is needed. From the repository, run <code>node tools/qa/election-night-preview.js</code> and open the address it prints, or use the packaged ZIP. Use Next report / Skip to results inside the game, or let the real 1.5 s timer advance the count. The static screenshots below work without a server.</p></div></section>
++<section id="live"><h2>Live interactive alternatives</h2><div class="live"><form id="liveform" class="bar" action="play.html" method="get" target="liveframe"><input type="hidden" name="pause" value="1"><label>Design <select id="variant" name="variant" onchange="this.form.submit()">${galleryOptions(variantOptions)}</select></label><label>Scenario <select id="scenario" name="scenario" onchange="this.form.submit()">${galleryOptions(scenarioOptions)}</select></label><label>Reporting <select id="step" name="step" onchange="this.form.submit()">${galleryOptions(stepOptions)}</select></label><button id="go" type="submit">Show live preview</button></form>
++<iframe id="liveframe" name="liveframe" title="Live election night preview" src="play.html?variant=A&amp;scenario=house-win"></iframe><p class="muted">In the extracted preview ZIP this iframe runs offline through <code>play.html</code> and the real saved fixture states; no server or internet is needed. From the repository, run <code>node tools/qa/election-night-preview.js</code> and open the address it prints, or use the packaged ZIP. Use Next report / Skip to results inside the game, or let the real 1.5 s timer advance the count. The static screenshots below work without a server.</p></div></section>
 +<section id="compare"><h2>Before / after by viewport — final U.S. House result</h2><p class="muted">All captures use the real <code>house-win</code> fixture (three-way general election). DPR 1 at all four requested sizes; PNG pixels match the requested viewport. A DPR 2 set is included in the evidence folder.</p>
 +${SIZES.map(([w, h]) => { const b = by("before", "baseline", "house-win", "final", w, h, 1), a = by("after", "A", "house-win", "final", w, h, 1), d = by("after", "B", "house-win", "final", w, h, 1); return `<section><h3>${w}×${h}</h3><div class="figrow">${img(b, `Before default ${w}x${h}`)}${img(a, `After A broadcast ${w}x${h}`)}${img(d, `After B dossier ${w}x${h}`)}</div></section>`; }).join("")}
 +<h3>DPR 2 at 1440×900</h3><div class="figrow">${img(by("before", "baseline", "house-win", "final", 1440, 900, 2), "Before default DPR 2")}${img(by("after", "A", "house-win", "final", 1440, 900, 2), "After A DPR 2")}${img(by("after", "B", "house-win", "final", 1440, 900, 2), "After B DPR 2")}</div>
@@ -2442,9 +2565,7 @@ index 000000000..a29f5b62b
 +<p class="note">${escHtml(evidence.performance.note)} ${evidence.performance.over10Percent.length ? "&gt;10% rows: " + escapedJson(evidence.performance.over10Percent) : ""}</p>
 +<h3>Full evidence</h3><p><a href="evidence.json">evidence.json</a> · <a href="manifest.json">manifest.json</a> · ${evidence.screenshots.length} PNG captures. Keys: ${SIZES.map(s => s.join("×")).join(", ")}; DPR 1 and 2; all scenarios listed in evidence.json.</p></section>
 +</main>
-+<script>
-+(function(){var f=document.getElementById('liveframe'),v=document.getElementById('variant'),s=document.getElementById('scenario'),st=document.getElementById('step');function go(){var u='play.html?variant='+v.value+'&scenario='+encodeURIComponent(s.value);if(st.value){u+='&step='+encodeURIComponent(st.value)+'&pause=1';}f.src=u;}document.getElementById('go').onclick=go;v.onchange=go;s.onchange=go;st.onchange=go;})();
-+</script></body></html>`;
++</body></html>`;
 +  fs.writeFileSync(path.join(EVID, "gallery.html"), html);
 +}
 +function escapedJson(x) { return escHtml(JSON.stringify(x)); }
@@ -2455,7 +2576,7 @@ index 000000000..a29f5b62b
 +  const browser = await chromium.launch({ headless: true, args: ["--disable-gpu", "--enable-precise-memory-info"] });
 +  try {
 +    if (PEEK) { await peek(browser); return; }
-+    const evidence = { meta: { mission: "GRAPHICS RECOVERY — ELECTION NIGHT RECONSTRUCTION", branch: "freebuff/graphics-election-night-1215", baseCommit: "145e968aa46f916a3ae4a51c2b2bff29cf031a03", beforeCommit: BEFORE_COMMIT, node: process.version, browser: await browser.version(), sizes: SIZES, dpr: "DPR 1 for all sizes; extra DPR 2 captures at 1440x900", generatedAt: new Date().toISOString() }, dir: EVID };
++    const evidence = { meta: { mission: "GRAPHICS RECOVERY — ELECTION NIGHT RECONSTRUCTION", branch: "freebuff/election-night-gate-closure-1215", baseCommit: "1e80328fe04371890bf3d747d2b937ca2739dbe1", beforeCommit: BEFORE_COMMIT, node: process.version, browser: await browser.version(), sizes: SIZES, dpr: "DPR 1 for all sizes; extra DPR 2 captures at 1440x900", generatedAt: new Date().toISOString() }, dir: EVID };
 +    evidence.screenshots = []; evidence.fixtures = {};
 +    const errors = [];
 +    process.env.EN_EVIDENCE = EVID;

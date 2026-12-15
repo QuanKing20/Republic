@@ -1,8 +1,8 @@
 {
   "meta": {
     "mission": "GRAPHICS RECOVERY — ELECTION NIGHT RECONSTRUCTION",
-    "branch": "freebuff/graphics-election-night-1215",
-    "baseCommit": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
+    "branch": "freebuff/election-night-gate-closure-1215",
+    "baseCommit": "1e80328fe04371890bf3d747d2b937ca2739dbe1",
     "beforeCommit": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
     "node": "v26.14.0",
     "browser": "159.0.8154.6",
@@ -25,7 +25,7 @@
       ]
     ],
     "dpr": "DPR 1 for all sizes; extra DPR 2 captures at 1440x900",
-    "generatedAt": "2026-12-15T19:19:32.754Z"
+    "generatedAt": "2026-12-15T20:01:42.548Z"
   },
   "dir": "C:\\Users\\dquan\\Projects\\Republic-worktrees\\graphics-election-night\\QA\\screenshots\\election-night-1215",
   "screenshots": [
@@ -205,7 +205,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 5616
+      "durationMs": 5498
     },
     {
       "file": "after-A-house-win-final-1280x720.png",
@@ -402,7 +402,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 723
+      "durationMs": 729
     },
     {
       "file": "after-B-house-win-final-1280x720.png",
@@ -588,7 +588,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 679
+      "durationMs": 707
     },
     {
       "file": "before-baseline-house-win-final-1440x900.png",
@@ -766,7 +766,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 730
+      "durationMs": 751
     },
     {
       "file": "after-A-house-win-final-1440x900.png",
@@ -963,7 +963,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 733
+      "durationMs": 759
     },
     {
       "file": "after-B-house-win-final-1440x900.png",
@@ -1149,7 +1149,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 754
+      "durationMs": 734
     },
     {
       "file": "before-baseline-house-win-final-1920x1080.png",
@@ -1327,7 +1327,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 823
+      "durationMs": 797
     },
     {
       "file": "after-A-house-win-final-1920x1080.png",
@@ -1524,7 +1524,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 854
+      "durationMs": 828
     },
     {
       "file": "after-B-house-win-final-1920x1080.png",
@@ -1710,7 +1710,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 795
+      "durationMs": 805
     },
     {
       "file": "before-baseline-house-win-final-2560x1600.png",
@@ -1888,7 +1888,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 982
+      "durationMs": 1009
     },
     {
       "file": "after-A-house-win-final-2560x1600.png",
@@ -2085,7 +2085,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 1024
+      "durationMs": 990
     },
     {
       "file": "after-B-house-win-final-2560x1600.png",
@@ -2271,7 +2271,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 943
+      "durationMs": 918
     },
     {
       "file": "before-baseline-house-win-final-1440x900-dpr2.png",
@@ -2449,7 +2449,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 1060
+      "durationMs": 1055
     },
     {
       "file": "after-A-house-win-final-1440x900-dpr2.png",
@@ -2646,7 +2646,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 1091
+      "durationMs": 1041
     },
     {
       "file": "after-B-house-win-final-1440x900-dpr2.png",
@@ -2832,7 +2832,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 1048
+      "durationMs": 1011
     },
     {
       "file": "before-baseline-house-win-mid-1440x900.png",
@@ -2999,7 +2999,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 742
+      "durationMs": 739
     },
     {
       "file": "after-A-house-win-mid-1440x900.png",
@@ -3196,7 +3196,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 758
+      "durationMs": 712
     },
     {
       "file": "after-B-house-win-mid-1440x900.png",
@@ -3393,7 +3393,7 @@
         "ledgerCount": 3
       },
       "errors": [],
-      "durationMs": 734
+      "durationMs": 730
     },
     {
       "file": "before-baseline-house-loss-final-1440x900.png",
@@ -3571,7 +3571,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 756
+      "durationMs": 731
     },
     {
       "file": "after-A-house-loss-final-1440x900.png",
@@ -3768,7 +3768,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 738
+      "durationMs": 761
     },
     {
       "file": "after-B-house-loss-final-1440x900.png",
@@ -3954,7 +3954,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 743
+      "durationMs": 710
     },
     {
       "file": "before-baseline-pres-win-mid-1440x900.png",
@@ -4133,7 +4133,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 727
+      "durationMs": 725
     },
     {
       "file": "after-A-pres-win-mid-1440x900.png",
@@ -4338,7 +4338,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 706
+      "durationMs": 689
     },
     {
       "file": "after-B-pres-win-mid-1440x900.png",
@@ -4535,7 +4535,7 @@
         "ledgerCount": 5
       },
       "errors": [],
-      "durationMs": 715
+      "durationMs": 734
     },
     {
       "file": "after-A-pres-win-final-1440x900.png",
@@ -4731,7 +4731,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 725
+      "durationMs": 709
     },
     {
       "file": "after-B-pres-win-final-1440x900.png",
@@ -4909,7 +4909,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 758
+      "durationMs": 712
     },
     {
       "file": "after-A-pres-loss-final-1440x900.png",
@@ -5110,7 +5110,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 754
+      "durationMs": 762
     },
     {
       "file": "after-B-pres-loss-final-1440x900.png",
@@ -5292,7 +5292,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 741
+      "durationMs": 729
     },
     {
       "file": "before-baseline-primary-loss-final-1440x900.png",
@@ -5477,7 +5477,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 764
+      "durationMs": 736
     },
     {
       "file": "after-A-primary-loss-final-1440x900.png",
@@ -5673,7 +5673,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 741
+      "durationMs": 759
     },
     {
       "file": "after-B-primary-loss-final-1440x900.png",
@@ -5851,7 +5851,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 736
+      "durationMs": 738
     },
     {
       "file": "before-baseline-uncontested-final-1440x900.png",
@@ -6029,7 +6029,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 756
+      "durationMs": 742
     },
     {
       "file": "after-A-uncontested-final-1440x900.png",
@@ -6226,7 +6226,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 748
+      "durationMs": 749
     },
     {
       "file": "after-B-uncontested-final-1440x900.png",
@@ -6412,7 +6412,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 732
+      "durationMs": 692
     },
     {
       "file": "after-A-gov-win-final-1440x900.png",
@@ -6609,7 +6609,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 736
+      "durationMs": 734
     },
     {
       "file": "after-B-gov-win-final-1440x900.png",
@@ -6795,7 +6795,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 744
+      "durationMs": 741
     },
     {
       "file": "after-A-senate-win-final-1440x900.png",
@@ -6992,7 +6992,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 726
+      "durationMs": 743
     },
     {
       "file": "after-B-senate-win-final-1440x900.png",
@@ -7178,7 +7178,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 709
+      "durationMs": 728
     },
     {
       "file": "after-A-seat-loss-final-1440x900.png",
@@ -7375,7 +7375,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 781
+      "durationMs": 737
     },
     {
       "file": "after-B-seat-loss-final-1440x900.png",
@@ -7561,7 +7561,7 @@
         "ledgerCount": 0
       },
       "errors": [],
-      "durationMs": 745
+      "durationMs": 718
     }
   ],
   "fixtures": {
@@ -8190,54 +8190,54 @@
           "runDetails": [
             {
               "label": "before default / house-win final",
-              "renderMedianMs": 9,
-              "renderMeanMs": 9.144,
-              "renderRawMeanMs": 9.185,
-              "renderP95Ms": 11,
-              "markupMedianMs": 0,
-              "layoutMedianMs": 0,
-              "layoutMeanMs": 0.012,
-              "nightNodes": 48,
-              "nightHtmlBytes": 3275,
-              "usedJSHeapSize": 4438620
-            },
-            {
-              "label": "before default / house-win final",
-              "renderMedianMs": 9.4,
-              "renderMeanMs": 9.288,
-              "renderRawMeanMs": 9.36,
-              "renderP95Ms": 11.5,
+              "renderMedianMs": 8.7,
+              "renderMeanMs": 8.613,
+              "renderRawMeanMs": 8.66,
+              "renderP95Ms": 10.4,
               "markupMedianMs": 0,
               "layoutMedianMs": 0,
               "layoutMeanMs": 0,
               "nightNodes": 48,
               "nightHtmlBytes": 3275,
-              "usedJSHeapSize": 4438596
+              "usedJSHeapSize": 4438612
             },
             {
               "label": "before default / house-win final",
-              "renderMedianMs": 9.5,
-              "renderMeanMs": 9.294,
-              "renderRawMeanMs": 9.39,
-              "renderP95Ms": 12.7,
+              "renderMedianMs": 8.6,
+              "renderMeanMs": 9.019,
+              "renderRawMeanMs": 9.43,
+              "renderP95Ms": 17.9,
               "markupMedianMs": 0,
               "layoutMedianMs": 0,
               "layoutMeanMs": 0,
               "nightNodes": 48,
               "nightHtmlBytes": 3275,
-              "usedJSHeapSize": 4438780
+              "usedJSHeapSize": 4438872
+            },
+            {
+              "label": "before default / house-win final",
+              "renderMedianMs": 8.7,
+              "renderMeanMs": 8.869,
+              "renderRawMeanMs": 8.865,
+              "renderP95Ms": 10.1,
+              "markupMedianMs": 0,
+              "layoutMedianMs": 0,
+              "layoutMeanMs": 0.006,
+              "nightNodes": 48,
+              "nightHtmlBytes": 3275,
+              "usedJSHeapSize": 4438500
             }
           ],
-          "renderMedianMs": 9.4,
-          "renderMeanMs": 9.288,
-          "renderRawMeanMs": 9.36,
-          "renderP95Ms": 11.5,
+          "renderMedianMs": 8.7,
+          "renderMeanMs": 8.869,
+          "renderRawMeanMs": 8.865,
+          "renderP95Ms": 10.4,
           "markupMedianMs": 0,
           "layoutMedianMs": 0,
           "layoutMeanMs": 0,
           "nightNodes": 48,
           "nightHtmlBytes": 3275,
-          "usedJSHeapSize": 4438620
+          "usedJSHeapSize": 4438612
         },
         "afterDefault": {
           "label": "after default / house-win final",
@@ -8245,54 +8245,54 @@
           "runDetails": [
             {
               "label": "after default / house-win final",
-              "renderMedianMs": 9.7,
-              "renderMeanMs": 9.563,
-              "renderRawMeanMs": 9.76,
-              "renderP95Ms": 13.8,
+              "renderMedianMs": 9.2,
+              "renderMeanMs": 9.169,
+              "renderRawMeanMs": 9.275,
+              "renderP95Ms": 12.2,
               "markupMedianMs": 0,
               "layoutMedianMs": 0,
               "layoutMeanMs": 0,
               "nightNodes": 48,
               "nightHtmlBytes": 3275,
-              "usedJSHeapSize": 4451740
+              "usedJSHeapSize": 4451824
             },
             {
               "label": "after default / house-win final",
-              "renderMedianMs": 9.3,
-              "renderMeanMs": 9.225,
-              "renderRawMeanMs": 9.44,
+              "renderMedianMs": 8.9,
+              "renderMeanMs": 8.9,
+              "renderRawMeanMs": 9.25,
+              "renderP95Ms": 14.6,
+              "markupMedianMs": 0,
+              "layoutMedianMs": 0,
+              "layoutMeanMs": 0,
+              "nightNodes": 48,
+              "nightHtmlBytes": 3275,
+              "usedJSHeapSize": 4451876
+            },
+            {
+              "label": "after default / house-win final",
+              "renderMedianMs": 8.8,
+              "renderMeanMs": 9.05,
+              "renderRawMeanMs": 9.23,
               "renderP95Ms": 14,
               "markupMedianMs": 0,
               "layoutMedianMs": 0,
               "layoutMeanMs": 0,
               "nightNodes": 48,
               "nightHtmlBytes": 3275,
-              "usedJSHeapSize": 4451740
-            },
-            {
-              "label": "after default / house-win final",
-              "renderMedianMs": 9.8,
-              "renderMeanMs": 9.694,
-              "renderRawMeanMs": 10.005,
-              "renderP95Ms": 15.2,
-              "markupMedianMs": 0,
-              "layoutMedianMs": 0,
-              "layoutMeanMs": 0,
-              "nightNodes": 48,
-              "nightHtmlBytes": 3275,
-              "usedJSHeapSize": 4452016
+              "usedJSHeapSize": 4451720
             }
           ],
-          "renderMedianMs": 9.7,
-          "renderMeanMs": 9.563,
-          "renderRawMeanMs": 9.76,
+          "renderMedianMs": 8.9,
+          "renderMeanMs": 9.05,
+          "renderRawMeanMs": 9.25,
           "renderP95Ms": 14,
           "markupMedianMs": 0,
           "layoutMedianMs": 0,
           "layoutMeanMs": 0,
           "nightNodes": 48,
           "nightHtmlBytes": 3275,
-          "usedJSHeapSize": 4451740
+          "usedJSHeapSize": 4451824
         },
         "afterA": {
           "label": "after A / house-win final",
@@ -8300,54 +8300,54 @@
           "runDetails": [
             {
               "label": "after A / house-win final",
+              "renderMedianMs": 10,
+              "renderMeanMs": 9.775,
+              "renderRawMeanMs": 10.225,
+              "renderP95Ms": 17.6,
+              "markupMedianMs": 0,
+              "layoutMedianMs": 0,
+              "layoutMeanMs": 0,
+              "nightNodes": 83,
+              "nightHtmlBytes": 4368,
+              "usedJSHeapSize": 4493832
+            },
+            {
+              "label": "after A / house-win final",
+              "renderMedianMs": 9.2,
+              "renderMeanMs": 9.206,
+              "renderRawMeanMs": 9.39,
+              "renderP95Ms": 13.9,
+              "markupMedianMs": 0,
+              "layoutMedianMs": 0,
+              "layoutMeanMs": 0.019,
+              "nightNodes": 83,
+              "nightHtmlBytes": 4368,
+              "usedJSHeapSize": 4493848
+            },
+            {
+              "label": "after A / house-win final",
               "renderMedianMs": 9.4,
-              "renderMeanMs": 9.5,
-              "renderRawMeanMs": 9.855,
-              "renderP95Ms": 14.4,
+              "renderMeanMs": 9.319,
+              "renderRawMeanMs": 9.67,
+              "renderP95Ms": 16,
               "markupMedianMs": 0,
               "layoutMedianMs": 0,
               "layoutMeanMs": 0,
               "nightNodes": 83,
               "nightHtmlBytes": 4368,
-              "usedJSHeapSize": 4493912
-            },
-            {
-              "label": "after A / house-win final",
-              "renderMedianMs": 10.1,
-              "renderMeanMs": 10.169,
-              "renderRawMeanMs": 10.35,
-              "renderP95Ms": 15,
-              "markupMedianMs": 0,
-              "layoutMedianMs": 0,
-              "layoutMeanMs": 0,
-              "nightNodes": 83,
-              "nightHtmlBytes": 4368,
-              "usedJSHeapSize": 4493788
-            },
-            {
-              "label": "after A / house-win final",
-              "renderMedianMs": 9.8,
-              "renderMeanMs": 9.788,
-              "renderRawMeanMs": 10.005,
-              "renderP95Ms": 14.4,
-              "markupMedianMs": 0,
-              "layoutMedianMs": 0,
-              "layoutMeanMs": 0,
-              "nightNodes": 83,
-              "nightHtmlBytes": 4368,
-              "usedJSHeapSize": 4493676
+              "usedJSHeapSize": 4493804
             }
           ],
-          "renderMedianMs": 9.8,
-          "renderMeanMs": 9.788,
-          "renderRawMeanMs": 10.005,
-          "renderP95Ms": 14.4,
+          "renderMedianMs": 9.4,
+          "renderMeanMs": 9.319,
+          "renderRawMeanMs": 9.67,
+          "renderP95Ms": 16,
           "markupMedianMs": 0,
           "layoutMedianMs": 0,
           "layoutMeanMs": 0,
           "nightNodes": 83,
           "nightHtmlBytes": 4368,
-          "usedJSHeapSize": 4493788
+          "usedJSHeapSize": 4493832
         },
         "afterB": {
           "label": "after B / house-win final",
@@ -8355,54 +8355,54 @@
           "runDetails": [
             {
               "label": "after B / house-win final",
-              "renderMedianMs": 9.8,
-              "renderMeanMs": 9.869,
-              "renderRawMeanMs": 10.15,
-              "renderP95Ms": 16.5,
+              "renderMedianMs": 10.6,
+              "renderMeanMs": 10.675,
+              "renderRawMeanMs": 11.01,
+              "renderP95Ms": 17.7,
               "markupMedianMs": 0,
               "layoutMedianMs": 0,
               "layoutMeanMs": 0.006,
               "nightNodes": 114,
               "nightHtmlBytes": 4482,
-              "usedJSHeapSize": 4503352
+              "usedJSHeapSize": 4503416
             },
             {
               "label": "after B / house-win final",
               "renderMedianMs": 9.3,
-              "renderMeanMs": 9.425,
-              "renderRawMeanMs": 9.75,
-              "renderP95Ms": 17.2,
+              "renderMeanMs": 9.512,
+              "renderRawMeanMs": 9.82,
+              "renderP95Ms": 15.4,
               "markupMedianMs": 0,
               "layoutMedianMs": 0,
               "layoutMeanMs": 0,
               "nightNodes": 114,
               "nightHtmlBytes": 4482,
-              "usedJSHeapSize": 4503408
+              "usedJSHeapSize": 4503608
             },
             {
               "label": "after B / house-win final",
-              "renderMedianMs": 9.8,
-              "renderMeanMs": 9.969,
-              "renderRawMeanMs": 10.105,
-              "renderP95Ms": 14.2,
+              "renderMedianMs": 9.2,
+              "renderMeanMs": 9.363,
+              "renderRawMeanMs": 9.735,
+              "renderP95Ms": 16.9,
               "markupMedianMs": 0,
               "layoutMedianMs": 0,
               "layoutMeanMs": 0,
               "nightNodes": 114,
               "nightHtmlBytes": 4482,
-              "usedJSHeapSize": 4503396
+              "usedJSHeapSize": 4503260
             }
           ],
-          "renderMedianMs": 9.8,
-          "renderMeanMs": 9.869,
-          "renderRawMeanMs": 10.105,
-          "renderP95Ms": 16.5,
+          "renderMedianMs": 9.3,
+          "renderMeanMs": 9.512,
+          "renderRawMeanMs": 9.82,
+          "renderP95Ms": 16.9,
           "markupMedianMs": 0,
           "layoutMedianMs": 0,
           "layoutMeanMs": 0,
           "nightNodes": 114,
           "nightHtmlBytes": 4482,
-          "usedJSHeapSize": 4503396
+          "usedJSHeapSize": 4503416
         }
       },
       {
@@ -8415,54 +8415,54 @@
           "runDetails": [
             {
               "label": "before default / pres-win mid count",
-              "renderMedianMs": 6.1,
-              "renderMeanMs": 6.137,
-              "renderRawMeanMs": 6.165,
-              "renderP95Ms": 7.8,
+              "renderMedianMs": 6.3,
+              "renderMeanMs": 6.331,
+              "renderRawMeanMs": 6.47,
+              "renderP95Ms": 8.5,
               "markupMedianMs": 0,
               "layoutMedianMs": 1.3,
-              "layoutMeanMs": 1.3,
+              "layoutMeanMs": 1.25,
               "nightNodes": 213,
               "nightHtmlBytes": 76975,
-              "usedJSHeapSize": 4380376
+              "usedJSHeapSize": 4380168
             },
             {
               "label": "before default / pres-win mid count",
-              "renderMedianMs": 6.1,
-              "renderMeanMs": 6.106,
-              "renderRawMeanMs": 6.19,
-              "renderP95Ms": 7.8,
-              "markupMedianMs": 0.1,
-              "layoutMedianMs": 1.3,
-              "layoutMeanMs": 1.312,
+              "renderMedianMs": 5.8,
+              "renderMeanMs": 5.938,
+              "renderRawMeanMs": 6.03,
+              "renderP95Ms": 8,
+              "markupMedianMs": 0,
+              "layoutMedianMs": 1.2,
+              "layoutMeanMs": 1.212,
               "nightNodes": 213,
               "nightHtmlBytes": 76975,
-              "usedJSHeapSize": 4380380
+              "usedJSHeapSize": 4380676
             },
             {
               "label": "before default / pres-win mid count",
-              "renderMedianMs": 6.3,
-              "renderMeanMs": 6.375,
-              "renderRawMeanMs": 6.52,
-              "renderP95Ms": 9.7,
+              "renderMedianMs": 5.9,
+              "renderMeanMs": 5.994,
+              "renderRawMeanMs": 6.085,
+              "renderP95Ms": 8.2,
               "markupMedianMs": 0.1,
-              "layoutMedianMs": 1.3,
-              "layoutMeanMs": 1.325,
+              "layoutMedianMs": 1.2,
+              "layoutMeanMs": 1.238,
               "nightNodes": 213,
               "nightHtmlBytes": 76975,
-              "usedJSHeapSize": 4380316
+              "usedJSHeapSize": 4380472
             }
           ],
-          "renderMedianMs": 6.1,
-          "renderMeanMs": 6.137,
-          "renderRawMeanMs": 6.19,
-          "renderP95Ms": 7.8,
-          "markupMedianMs": 0.1,
-          "layoutMedianMs": 1.3,
-          "layoutMeanMs": 1.312,
+          "renderMedianMs": 5.9,
+          "renderMeanMs": 5.994,
+          "renderRawMeanMs": 6.085,
+          "renderP95Ms": 8.2,
+          "markupMedianMs": 0,
+          "layoutMedianMs": 1.2,
+          "layoutMeanMs": 1.238,
           "nightNodes": 213,
           "nightHtmlBytes": 76975,
-          "usedJSHeapSize": 4380376
+          "usedJSHeapSize": 4380472
         },
         "afterDefault": {
           "label": "after default / pres-win mid count",
@@ -8471,53 +8471,53 @@
             {
               "label": "after default / pres-win mid count",
               "renderMedianMs": 6.5,
-              "renderMeanMs": 6.331,
-              "renderRawMeanMs": 6.425,
-              "renderP95Ms": 8.9,
+              "renderMeanMs": 6.219,
+              "renderRawMeanMs": 6.305,
+              "renderP95Ms": 9.4,
               "markupMedianMs": 0.1,
-              "layoutMedianMs": 1.3,
-              "layoutMeanMs": 1.269,
+              "layoutMedianMs": 1.2,
+              "layoutMeanMs": 1.281,
               "nightNodes": 213,
               "nightHtmlBytes": 76975,
-              "usedJSHeapSize": 4393256
+              "usedJSHeapSize": 4393408
             },
             {
               "label": "after default / pres-win mid count",
-              "renderMedianMs": 6.3,
-              "renderMeanMs": 6.613,
-              "renderRawMeanMs": 7.045,
-              "renderP95Ms": 13.6,
+              "renderMedianMs": 5.8,
+              "renderMeanMs": 5.944,
+              "renderRawMeanMs": 6.005,
+              "renderP95Ms": 7.4,
               "markupMedianMs": 0.1,
-              "layoutMedianMs": 1.3,
-              "layoutMeanMs": 1.344,
+              "layoutMedianMs": 1.2,
+              "layoutMeanMs": 1.256,
               "nightNodes": 213,
               "nightHtmlBytes": 76975,
-              "usedJSHeapSize": 4393216
+              "usedJSHeapSize": 4393316
             },
             {
               "label": "after default / pres-win mid count",
               "renderMedianMs": 6,
-              "renderMeanMs": 6.081,
-              "renderRawMeanMs": 6.165,
-              "renderP95Ms": 8,
+              "renderMeanMs": 5.906,
+              "renderRawMeanMs": 6.005,
+              "renderP95Ms": 8.2,
               "markupMedianMs": 0.1,
               "layoutMedianMs": 1.2,
-              "layoutMeanMs": 1.275,
+              "layoutMeanMs": 1.319,
               "nightNodes": 213,
               "nightHtmlBytes": 76975,
-              "usedJSHeapSize": 4393316
+              "usedJSHeapSize": 4393408
             }
           ],
-          "renderMedianMs": 6.3,
-          "renderMeanMs": 6.331,
-          "renderRawMeanMs": 6.425,
-          "renderP95Ms": 8.9,
+          "renderMedianMs": 6,
+          "renderMeanMs": 5.944,
+          "renderRawMeanMs": 6.005,
+          "renderP95Ms": 8.2,
           "markupMedianMs": 0.1,
-          "layoutMedianMs": 1.3,
-          "layoutMeanMs": 1.275,
+          "layoutMedianMs": 1.2,
+          "layoutMeanMs": 1.281,
           "nightNodes": 213,
           "nightHtmlBytes": 76975,
-          "usedJSHeapSize": 4393256
+          "usedJSHeapSize": 4393408
         },
         "afterA": {
           "label": "after A / pres-win mid count",
@@ -8525,54 +8525,54 @@
           "runDetails": [
             {
               "label": "after A / pres-win mid count",
-              "renderMedianMs": 5.9,
-              "renderMeanMs": 5.956,
-              "renderRawMeanMs": 6.05,
-              "renderP95Ms": 7.8,
-              "markupMedianMs": 0.1,
-              "layoutMedianMs": 1.3,
-              "layoutMeanMs": 1.275,
-              "nightNodes": 211,
-              "nightHtmlBytes": 78630,
-              "usedJSHeapSize": 4426708
-            },
-            {
-              "label": "after A / pres-win mid count",
-              "renderMedianMs": 5.9,
-              "renderMeanMs": 5.819,
-              "renderRawMeanMs": 5.87,
-              "renderP95Ms": 7.4,
+              "renderMedianMs": 5.5,
+              "renderMeanMs": 5.8,
+              "renderRawMeanMs": 5.915,
+              "renderP95Ms": 8.4,
               "markupMedianMs": 0.1,
               "layoutMedianMs": 1.2,
-              "layoutMeanMs": 1.269,
+              "layoutMeanMs": 1.219,
               "nightNodes": 211,
               "nightHtmlBytes": 78630,
-              "usedJSHeapSize": 4426588
+              "usedJSHeapSize": 4426780
             },
             {
               "label": "after A / pres-win mid count",
-              "renderMedianMs": 6.4,
-              "renderMeanMs": 6.269,
-              "renderRawMeanMs": 6.345,
-              "renderP95Ms": 8.1,
+              "renderMedianMs": 6,
+              "renderMeanMs": 6.15,
+              "renderRawMeanMs": 6.22,
+              "renderP95Ms": 8.3,
               "markupMedianMs": 0.1,
-              "layoutMedianMs": 1.3,
-              "layoutMeanMs": 1.275,
+              "layoutMedianMs": 1.2,
+              "layoutMeanMs": 1.2,
               "nightNodes": 211,
               "nightHtmlBytes": 78630,
-              "usedJSHeapSize": 4426800
+              "usedJSHeapSize": 4426436
+            },
+            {
+              "label": "after A / pres-win mid count",
+              "renderMedianMs": 5.6,
+              "renderMeanMs": 5.613,
+              "renderRawMeanMs": 5.73,
+              "renderP95Ms": 7.6,
+              "markupMedianMs": 0.1,
+              "layoutMedianMs": 1.2,
+              "layoutMeanMs": 1.225,
+              "nightNodes": 211,
+              "nightHtmlBytes": 78630,
+              "usedJSHeapSize": 4426780
             }
           ],
-          "renderMedianMs": 5.9,
-          "renderMeanMs": 5.956,
-          "renderRawMeanMs": 6.05,
-          "renderP95Ms": 7.8,
+          "renderMedianMs": 5.6,
+          "renderMeanMs": 5.8,
+          "renderRawMeanMs": 5.915,
+          "renderP95Ms": 8.3,
           "markupMedianMs": 0.1,
-          "layoutMedianMs": 1.3,
-          "layoutMeanMs": 1.275,
+          "layoutMedianMs": 1.2,
+          "layoutMeanMs": 1.219,
           "nightNodes": 211,
           "nightHtmlBytes": 78630,
-          "usedJSHeapSize": 4426708
+          "usedJSHeapSize": 4426780
         },
         "afterB": {
           "label": "after B / pres-win mid count",
@@ -8580,54 +8580,54 @@
           "runDetails": [
             {
               "label": "after B / pres-win mid count",
-              "renderMedianMs": 5.9,
-              "renderMeanMs": 6.475,
-              "renderRawMeanMs": 6.745,
-              "renderP95Ms": 10.8,
+              "renderMedianMs": 5.5,
+              "renderMeanMs": 5.5,
+              "renderRawMeanMs": 5.525,
+              "renderP95Ms": 6.8,
               "markupMedianMs": 0,
               "layoutMedianMs": 1.3,
-              "layoutMeanMs": 1.394,
+              "layoutMeanMs": 1.312,
               "nightNodes": 112,
               "nightHtmlBytes": 3510,
-              "usedJSHeapSize": 4413200
-            },
-            {
-              "label": "after B / pres-win mid count",
-              "renderMedianMs": 5.7,
-              "renderMeanMs": 6.206,
-              "renderRawMeanMs": 6.295,
-              "renderP95Ms": 9.4,
-              "markupMedianMs": 0,
-              "layoutMedianMs": 1.3,
-              "layoutMeanMs": 1.294,
-              "nightNodes": 112,
-              "nightHtmlBytes": 3510,
-              "usedJSHeapSize": 4413308
+              "usedJSHeapSize": 4413232
             },
             {
               "label": "after B / pres-win mid count",
               "renderMedianMs": 5.5,
-              "renderMeanMs": 5.531,
-              "renderRawMeanMs": 5.63,
-              "renderP95Ms": 7.5,
+              "renderMeanMs": 5.463,
+              "renderRawMeanMs": 5.545,
+              "renderP95Ms": 7.8,
               "markupMedianMs": 0,
               "layoutMedianMs": 1.2,
-              "layoutMeanMs": 1.244,
+              "layoutMeanMs": 1.238,
               "nightNodes": 112,
               "nightHtmlBytes": 3510,
-              "usedJSHeapSize": 4413040
+              "usedJSHeapSize": 4413264
+            },
+            {
+              "label": "after B / pres-win mid count",
+              "renderMedianMs": 5.2,
+              "renderMeanMs": 5.256,
+              "renderRawMeanMs": 5.33,
+              "renderP95Ms": 6.9,
+              "markupMedianMs": 0,
+              "layoutMedianMs": 1.2,
+              "layoutMeanMs": 1.25,
+              "nightNodes": 112,
+              "nightHtmlBytes": 3510,
+              "usedJSHeapSize": 4412944
             }
           ],
-          "renderMedianMs": 5.7,
-          "renderMeanMs": 6.206,
-          "renderRawMeanMs": 6.295,
-          "renderP95Ms": 9.4,
+          "renderMedianMs": 5.5,
+          "renderMeanMs": 5.463,
+          "renderRawMeanMs": 5.525,
+          "renderP95Ms": 6.9,
           "markupMedianMs": 0,
-          "layoutMedianMs": 1.3,
-          "layoutMeanMs": 1.294,
+          "layoutMedianMs": 1.2,
+          "layoutMeanMs": 1.25,
           "nightNodes": 112,
           "nightHtmlBytes": 3510,
-          "usedJSHeapSize": 4413200
+          "usedJSHeapSize": 4413232
         }
       }
     ],

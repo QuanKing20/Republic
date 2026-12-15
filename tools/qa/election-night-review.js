@@ -514,7 +514,8 @@ async function noDataChecks(browser, bases, evidence, allErrors) {
 }
 
 // ---------- gallery ----------
-function escHtml(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function escHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function galleryOptions(list) { return list.map(([value, label]) => `<option value="${escHtml(value)}">${escHtml(label)}</option>`).join(""); }
 function pctTxt(v) { return v == null ? "—" : v + "%"; }
 function writeGallery(evidence) {
   const shots = evidence.screenshots;
@@ -550,6 +551,10 @@ function writeGallery(evidence) {
     scenarioRow("Governor — win", "gov-win", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }]),
     scenarioRow("U.S. Senate — win", "senate-win", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }])
   ].join("");
+  const variantOptions = [["A", "A · Premium broadcast"], ["B", "B · Results dossier"], ["baseline", "Default (shipped)"]];
+  const scenarioOptions = Object.entries(evidence.fixtures).map(([k, v]) => [k, v.label]);
+  const stepOptions = [["", "0 · waiting for first report"], ["3", "Batch 3"], ["5", "Batch 5"], ["final", "Final result"]];
+  if (!scenarioOptions.length || scenarioOptions.some(([k]) => !/^[a-z0-9-]+$/.test(k))) throw Error("Gallery scenario ids must be local slugs");
   const kb = evidence.keyboard.map(k => `<li><b>${k.variant}</b>: initial focus ${escHtml(k.initial.active)} inside dialog = ${k.initial.inside}; ${k.trapped ? "Tab stays trapped inside the dialog" : "FOCUS ESCAPED"}; wrap ${escHtml(String(k.wrapped.id))} / ${escHtml(String(k.wrappedBack.id))}; Next report Enter → t=${k.afterStep.t}; Skip Enter → “${escHtml(k.final.resultHeading)}”, focus on “${escHtml(k.final.activeText.trim())}” inside result = ${k.final.activeInsideResult}; Continue Enter closes = ${!k.closed.night && k.closed.seen === 1}.</li>`).join("");
   const timing = evidence.timing.map(t => `<li><b>${t.variant}</b>: live timer advanced t ${t.autoplayFrom}→${t.autoplayAfter1850ms} (${t.autoplayAdvanced ? "yes" : "NO"}); manual/reduced-motion stable ${t.pausedFrom}→${t.pausedAfter1850ms} (${t.pausedStable ? "yes" : "NO"}).</li>`).join("");
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Election Night Reconstruction — review gallery</title>
@@ -570,8 +575,8 @@ nav.toc{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}nav.toc a{font-
 <p>Before is the exact base commit <code>${escHtml(BEFORE_COMMIT.slice(0, 10))}</code>; after is the isolated election-night presentation layer on the same real saved simulation states. Every result, vote share, state call, candidate, reporting note, consequence and career entry comes from the game's own simulation. No projection or invented data is shown.</p>
 <nav class="toc"><a href="#compare">Before / after by viewport</a><a href="#live">Live interactive alternatives</a><a href="#scenarios">Victory, defeat, primary, offices</a><a href="#checks">Accessibility, controls, saves, performance</a></nav></header>
 <main>
-<section id="live"><h2>Live interactive alternatives</h2><div class="live"><div class="bar"><label>Design <select id="variant"><option value="A">A · Premium broadcast</option><option value="B">B · Results dossier</option><option value="baseline">Default (shipped)</option></select></label><label>Scenario <select id="scenario">${Object.entries(evidence.fixtures).map(([k, v]) => `<option value="${escHtml(k)}">${escHtml(v.label)}</option>`).join("")}</select></label><label>Reporting <select id="step"><option value="">0 · waiting for first report</option><option value="3">Batch 3</option><option value="5">Batch 5</option><option value="final">Final result</option></select></label><button id="go">Show live preview</button></div>
-<iframe id="liveframe" title="Live election night preview" src="play.html?variant=A&scenario=house-win"></iframe><p class="muted">In the extracted preview ZIP this iframe runs offline through <code>play.html</code> and the real saved fixture states; no server or internet is needed. From the repository, run <code>node tools/qa/election-night-preview.js</code> and open the address it prints, or use the packaged ZIP. Use Next report / Skip to results inside the game, or let the real 1.5 s timer advance the count. The static screenshots below work without a server.</p></div></section>
+<section id="live"><h2>Live interactive alternatives</h2><div class="live"><form id="liveform" class="bar" action="play.html" method="get" target="liveframe"><input type="hidden" name="pause" value="1"><label>Design <select id="variant" name="variant" onchange="this.form.submit()">${galleryOptions(variantOptions)}</select></label><label>Scenario <select id="scenario" name="scenario" onchange="this.form.submit()">${galleryOptions(scenarioOptions)}</select></label><label>Reporting <select id="step" name="step" onchange="this.form.submit()">${galleryOptions(stepOptions)}</select></label><button id="go" type="submit">Show live preview</button></form>
+<iframe id="liveframe" name="liveframe" title="Live election night preview" src="play.html?variant=A&amp;scenario=house-win"></iframe><p class="muted">In the extracted preview ZIP this iframe runs offline through <code>play.html</code> and the real saved fixture states; no server or internet is needed. From the repository, run <code>node tools/qa/election-night-preview.js</code> and open the address it prints, or use the packaged ZIP. Use Next report / Skip to results inside the game, or let the real 1.5 s timer advance the count. The static screenshots below work without a server.</p></div></section>
 <section id="compare"><h2>Before / after by viewport — final U.S. House result</h2><p class="muted">All captures use the real <code>house-win</code> fixture (three-way general election). DPR 1 at all four requested sizes; PNG pixels match the requested viewport. A DPR 2 set is included in the evidence folder.</p>
 ${SIZES.map(([w, h]) => { const b = by("before", "baseline", "house-win", "final", w, h, 1), a = by("after", "A", "house-win", "final", w, h, 1), d = by("after", "B", "house-win", "final", w, h, 1); return `<section><h3>${w}×${h}</h3><div class="figrow">${img(b, `Before default ${w}x${h}`)}${img(a, `After A broadcast ${w}x${h}`)}${img(d, `After B dossier ${w}x${h}`)}</div></section>`; }).join("")}
 <h3>DPR 2 at 1440×900</h3><div class="figrow">${img(by("before", "baseline", "house-win", "final", 1440, 900, 2), "Before default DPR 2")}${img(by("after", "A", "house-win", "final", 1440, 900, 2), "After A DPR 2")}${img(by("after", "B", "house-win", "final", 1440, 900, 2), "After B DPR 2")}</div>
@@ -584,9 +589,7 @@ ${SIZES.map(([w, h]) => { const b = by("before", "baseline", "house-win", "final
 <p class="note">${escHtml(evidence.performance.note)} ${evidence.performance.over10Percent.length ? "&gt;10% rows: " + escapedJson(evidence.performance.over10Percent) : ""}</p>
 <h3>Full evidence</h3><p><a href="evidence.json">evidence.json</a> · <a href="manifest.json">manifest.json</a> · ${evidence.screenshots.length} PNG captures. Keys: ${SIZES.map(s => s.join("×")).join(", ")}; DPR 1 and 2; all scenarios listed in evidence.json.</p></section>
 </main>
-<script>
-(function(){var f=document.getElementById('liveframe'),v=document.getElementById('variant'),s=document.getElementById('scenario'),st=document.getElementById('step');function go(){var u='play.html?variant='+v.value+'&scenario='+encodeURIComponent(s.value);if(st.value){u+='&step='+encodeURIComponent(st.value)+'&pause=1';}f.src=u;}document.getElementById('go').onclick=go;v.onchange=go;s.onchange=go;st.onchange=go;})();
-</script></body></html>`;
+</body></html>`;
   fs.writeFileSync(path.join(EVID, "gallery.html"), html);
 }
 function escapedJson(x) { return escHtml(JSON.stringify(x)); }
@@ -597,7 +600,7 @@ function escapedJson(x) { return escHtml(JSON.stringify(x)); }
   const browser = await chromium.launch({ headless: true, args: ["--disable-gpu", "--enable-precise-memory-info"] });
   try {
     if (PEEK) { await peek(browser); return; }
-    const evidence = { meta: { mission: "GRAPHICS RECOVERY — ELECTION NIGHT RECONSTRUCTION", branch: "freebuff/graphics-election-night-1215", baseCommit: "145e968aa46f916a3ae4a51c2b2bff29cf031a03", beforeCommit: BEFORE_COMMIT, node: process.version, browser: await browser.version(), sizes: SIZES, dpr: "DPR 1 for all sizes; extra DPR 2 captures at 1440x900", generatedAt: new Date().toISOString() }, dir: EVID };
+    const evidence = { meta: { mission: "GRAPHICS RECOVERY — ELECTION NIGHT RECONSTRUCTION", branch: "freebuff/election-night-gate-closure-1215", baseCommit: "1e80328fe04371890bf3d747d2b937ca2739dbe1", beforeCommit: BEFORE_COMMIT, node: process.version, browser: await browser.version(), sizes: SIZES, dpr: "DPR 1 for all sizes; extra DPR 2 captures at 1440x900", generatedAt: new Date().toISOString() }, dir: EVID };
     evidence.screenshots = []; evidence.fixtures = {};
     const errors = [];
     process.env.EN_EVIDENCE = EVID;

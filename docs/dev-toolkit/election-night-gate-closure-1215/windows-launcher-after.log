@@ -1,0 +1,15 @@
+static: 0 findings
+quick: 11 jobs on 4 workers (fixed)
+  1/11 done    2/11 done    3/11 done    4/11 done    5/11 done    6/11 done    7/11 done    8/11 done    9/11 done    10/11 done    11/11 done  
+case timing: play {"strategy":"congress","st":"OH","pt":"D","sd":107,"quarters":12,"every":4,"heavyEvery":12} 34343 ms
+case timing: play {"strategy":"comeback","st":"TX","pt":"R","sd":108,"quarters":12,"every":4,"heavyEvery":12} 33972 ms
+case timing: play {"strategy":"governor","st":"OH","pt":"D","sd":105,"quarters":12,"every":4,"heavyEvery":12} 33791 ms
+case timing: play {"strategy":"president","st":"TX","pt":"R","sd":106,"quarters":12,"every":4,"heavyEvery":12} 33789 ms
+case timing: play {"strategy":"chaos","st":"TX","pt":"R","sd":104,"quarters":12,"every":4,"heavyEvery":12} 30313 ms
+case timing: play {"strategy":"legislator","st":"OH","pt":"D","sd":101,"quarters":12,"every":4,"heavyEvery":12} 30261 ms
+case timing: play {"strategy":"grassroots","st":"OH","pt":"D","sd":103,"quarters":12,"every":4,"heavyEvery":12} 30153 ms
+case timing: play {"strategy":"climber","st":"TX","pt":"R","sd":102,"quarters":12,"every":4,"heavyEvery":12} 30091 ms
+
+QA quick: 0 findings (0 new, 0 known)     [113s]
+Report: qa-report\quick\REPORT.md  qa-report\quick\report.html
+Reminder: passing automated checks does not show the game is fun, fair or polished; keep the human playtest (docs/QA.md).

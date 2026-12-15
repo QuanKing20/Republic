@@ -1,3 +1,32 @@
+## Dec 15 GRAPHICS RECOVERY 11 — ELECTION NIGHT SECURITY AND STABILITY (`freebuff/election-night-gate-closure-1215`, from #278 `1e80328fe`)
+
+Successor lane from exact released #278 `1e80328fe04371890bf3d747d2b937ca2739dbe1`; claim `c7faefba26` (id
+`bb971d82-9e17-4483-a1f4-5ae7d40c1ea7`). Both Election Night designs, all gameplay behavior, simulation,
+campaign logic and `SAVE_VER` 11 are preserved. No merge, no owner design selection, no dependency/spending/mobile/
+engine work.
+
+**Gate closure.** (1) CodeQL `js/xss-through-dom` at `gallery.html:34`: generator `tools/qa/election-night-review.js`
+now emits a static GET `<form action="play.html" target="liveframe">` with escaped static options and validated local
+scenario slugs plus hidden `pause=1`; regenerated `gallery.html` has no inline script, no HTML sink and no script URL;
+`escHtml` also escapes `'`. (2) QA-3feb81: registered `nightview` after `hq` in `tests/harness.js` `ORDER`; optional
+skip list only for the no-nightview baseline check; new tests prove real default delegation equals the shipped output
+and opt-in A/B render through the harness, plus a gallery allowlist/no-sink test. (3) Stale pinned evidence
+(`index.html` and `tests/harness.js` blobs): regenerated with the existing real runners
+`tools/qa/art-director/integration-optin.js`, `optin-resilience.js`, and `tools/qa/save/gov-integrity.js`; no test or
+threshold changed. (4) Windows launcher failure: reproduced quick-QA exit 1 from QA-3feb81 on exact base, then exit 0
+with `static: 0 findings`/`quick: 0 findings` after the harness fix.
+
+**Verification.** Targeted gate set 42/42; regression set 65/65; full local suite 1741 tests (1738 pass, 3 skipped,
+0 fail); evidence regenerated (40 captures, 0 after contrast/clipped/overflow/errors, saves identical default/A/B,
+`over10Percent: []`); secret scan tracked/history 0 findings and self-test 11/11; repository audit self-test pass,
+0 high findings; Windows launcher smoke exit 0; offline package rebuilt (637 entries, 43,057,148 bytes, SHA-256
+`adf31ee11abcc3e5dc45f4f2a757a66d5958ad7f4d7a354ea84e18a0c2e56879`, one-folder extraction and offline A/B/default
+checks pass, 0 errors/external requests). Corrected full patch `docs/dev-toolkit/election-night-1215.patch` and scoped
+successor patch `docs/dev-toolkit/election-night-gate-closure-1215.patch` both apply cleanly to their exact bases and
+pass `static` + 10/10 focused tests in detached worktrees. Report and logs:
+`docs/dev-toolkit/election-night-gate-closure-1215/report.md` and its log files. Hosted CodeQL on the exact pushed head
+was not available locally (CodeQL CLI not installed); no hosted CI polled.
+
 ## Dec 15 GRAPHICS RECOVERY 07 — ELECTION NIGHT RECONSTRUCTION (`freebuff/graphics-election-night-1215`, from `145e968aa`)
 
 Isolated review lane for the election-night presentation and results review overlay only. No merge, no owner design

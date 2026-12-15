@@ -135,17 +135,17 @@ async function verifyOffline(extractedRoot, manifest) {
     checks.galleryImageCount = await page.evaluate(() => Array.from(document.images).filter(i => i.naturalWidth > 0).length);
     checks.iframeInitial = await page.evaluate(() => document.getElementById("liveframe").getAttribute("src"));
 
-    const frameFor = async () => {
+    const frameFor = async needle => {
       for (let i = 0; i < 80; i++) {
-        const f = page.frames().find(x => /play\.html\?variant=/.test(x.url()));
+        const f = page.frames().find(x => /play\.html\?/.test(x.url()) && x.url().includes(needle));
         if (f) {
           try { await f.waitForFunction(() => window.__EN_READY__ === true, { timeout: 3000 }); return f; } catch (e) {}
         }
         await page.waitForTimeout(100);
       }
-      throw Error("play.html frame did not become ready");
+      throw Error("play.html frame did not become ready: " + needle);
     };
-    let f = await frameFor();
+    let f = await frameFor("variant=A");
     checks.offlineA = await f.evaluate(() => {
       const n = document.querySelector(".night");
       const bar = n && n.querySelector('[role="progressbar"]');
@@ -167,8 +167,7 @@ async function verifyOffline(extractedRoot, manifest) {
     await page.selectOption("#variant", "B");
     await page.selectOption("#scenario", "pres-win");
     await page.selectOption("#step", "final");
-    await page.waitForFunction(() => document.getElementById("liveframe").getAttribute("src").includes("variant=B"), null, { timeout: 3000 });
-    f = await frameFor();
+    f = await frameFor("variant=B&scenario=pres-win&step=final");
     checks.offlineB = await f.evaluate(() => {
       const n = document.querySelector(".night");
       return { variant: n && n.getAttribute("data-night-variant"), title: (n && (n.querySelector("h2") || {}).textContent) || null,
@@ -178,8 +177,7 @@ async function verifyOffline(extractedRoot, manifest) {
     await page.selectOption("#variant", "baseline");
     await page.selectOption("#scenario", "house-win");
     await page.selectOption("#step", "final");
-    await page.waitForFunction(() => document.getElementById("liveframe").getAttribute("src").includes("variant=baseline"), null, { timeout: 3000 });
-    f = await frameFor();
+    f = await frameFor("variant=baseline&scenario=house-win&step=final");
     checks.offlineBaseline = await f.evaluate(() => {
       const n = document.querySelector(".night");
       return { nightClass: n && n.className, title: (n && (n.querySelector("h2") || {}).textContent) || null,
@@ -249,7 +247,8 @@ async function verifyOffline(extractedRoot, manifest) {
     write(path.join(topDir, "play.html"), indexHtml.replace("</body>", playBoot + "\n</body>"));
     write(path.join(topDir, "START-HERE.txt"),
       "REPUBLIC — ELECTION NIGHT RECONSTRUCTION (GRAPHICS RECOVERY 07)\n" +
-      "Branch: freebuff/graphics-election-night-1215   Base: 145e968aa46f916a3ae4a51c2b2bff29cf031a03\n\n" +
+      "Branch: freebuff/election-night-gate-closure-1215   Before base: 145e968aa46f916a3ae4a51c2b2bff29cf031a03\n" +
+      "Successor of released #278 1e80328fe04371890bf3d747d2b937ca2739dbe1\n\n" +
       "1. Extract this ZIP once (all files are inside the folder ElectionNight-1215).\n" +
       "2. Double-click gallery.html for the 40 real before/after captures and the live controls.\n" +
       "3. In the Live interactive alternatives box choose A (broadcast), B (dossier) or Default,\n" +
@@ -274,7 +273,8 @@ async function verifyOffline(extractedRoot, manifest) {
     payloadFiles.sort();
     const manifest = {
       package: "Republic Election Night — GRAPHICS RECOVERY 07 single-extraction preview",
-      branch: "freebuff/graphics-election-night-1215",
+      branch: "freebuff/election-night-gate-closure-1215",
+      successorOf: "1e80328fe04371890bf3d747d2b937ca2739dbe1",
       baseCommit: "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
       builtAt: new Date().toISOString(),
       topFolder: TOP,

@@ -2,10 +2,7 @@
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
 const { newGame } = require("./harness.js");
 const { runToNight } = require("../tools/qa/election-night-fixtures.js");
-const SRC = fs.readFileSync(path.join(__dirname, "..", "src", "nightview.js"), "utf8");
 const f1 = v => Number(v).toFixed(1);
-
-function load(g) { g.run(SRC); return g; }
 function setVariant(g, v) { if (v == null) delete g.ctx.__NIGHT_VARIANT__; else g.ctx.__NIGHT_VARIANT__ = v; }
 function text(html) { return String(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); }
 function noBad(html, label) {
@@ -34,9 +31,12 @@ function closeOk(html, variant) {
 test("default nightH is delegated unchanged and preview variants do not mutate the stored night", () => {
   const r = runToNight(1, "OH", "D", "seat", "strong");
   const g = r.g;
-  const base = g.run("nightH()");
-  load(g);
-  assert.equal(g.run("nightH()"), base, "unwrapped default output is identical");
+  // Baseline: the same real fixture in a harness context that does not load nightview.
+  const plain = newGame("OH", "D", 1, ["nightview"]);
+  plain.run("render=function(){};loadText(" + JSON.stringify(r.g.run("saveText()")) + ")");
+  const base = plain.run("nightH()");
+  assert.match(g.run("nightH.toString()"), /nightViewH/, "the harness loads the nightview wrapper");
+  assert.equal(g.run("nightH()"), base, "harness-loaded default output is identical to the shipped renderer");
   setVariant(g, "base");
   assert.equal(g.run("nightH()"), base, "explicit base preview still delegates");
   const before = g.run("JSON.stringify(G.en)");
@@ -53,7 +53,7 @@ test("default nightH is delegated unchanged and preview variants do not mutate t
 
 test("A is a live broadcast with real candidates, reporting, controls and a results graphic", () => {
   const r = runToNight(1, "OH", "D", "ush", "strong");
-  const g = load(r.g); setVariant(g, "A");
+  const g = r.g; setVariant(g, "A");
   const html = g.run("nightH()");
   noBad(html, "A counting");
   controlsOk(html, "A");
@@ -95,7 +95,7 @@ test("A is a live broadcast with real candidates, reporting, controls and a resu
 
 test("B is a results dossier with victory, performance, consequences and career context", () => {
   const r = runToNight(1, "OH", "D", "seat", "strong");
-  const g = load(r.g); setVariant(g, "B");
+  const g = r.g; setVariant(g, "B");
   const html = g.run("nightH()");
   noBad(html, "B counting");
   controlsOk(html, "B");
@@ -134,7 +134,7 @@ test("B is a results dossier with victory, performance, consequences and career 
 test("defeat, lost primary and uncontested nomination use the real result state", () => {
   const loss = runToNight(2, "OH", "D", "seat", "none");
   assert.equal(loss.info.playerPrimary, false, "fixture had no primary contest");
-  const g = load(loss.g); setVariant(g, "B");
+  const g = loss.g; setVariant(g, "B");
   g.run("G.en.t=99;render=function(){}");
   const lh = g.run("nightH()");
   noBad(lh, "defeat");
@@ -148,7 +148,7 @@ test("defeat, lost primary and uncontested nomination use the real result state"
   const prim = runToNight(4, "OH", "D", "pres", "none");
   assert.equal(prim.info.playerPrimary, true, "fixture really contested a primary");
   assert.equal(prim.info.myShare, null, "player was not on the November ballot");
-  const pg = load(prim.g); setVariant(pg, "B");
+  const pg = prim.g; setVariant(pg, "B");
   pg.run("G.en.t=99;render=function(){}");
   const ph = pg.run("nightH()");
   noBad(ph, "primary defeat");
@@ -173,7 +173,7 @@ test("defeat, lost primary and uncontested nomination use the real result state"
   const unc = runToNight(1, "OH", "D", "seat", "modest");
   assert.equal(unc.info.playerPrimary, false, "the real run had an unopposed nomination");
   assert.equal(unc.info.mine, true);
-  const ug = load(unc.g); setVariant(ug, "A");
+  const ug = unc.g; setVariant(ug, "A");
   const uh = ug.run("nightH()");
   noBad(uh, "uncontested nomination");
   assert.ok(uh.includes("Tester") && uh.includes("Jerome Thatcher"), "the general election is real and contested");
@@ -193,7 +193,7 @@ test("other offices render with their real titles and outcomes", () => {
   for (const [seed, st, pt, office, effort, title, verdict] of cases) {
     const r = runToNight(seed, st, pt, office, effort);
     assert.ok(r && r.en, office + " fixture exists");
-    const g = load(r.g);
+    const g = r.g;
     g.run("G.en.t=99;render=function(){}");
     setVariant(g, "A");
     const a = g.run("nightH()");
@@ -214,7 +214,7 @@ test("presidential night shows real electoral votes, called states, map in A and
   const r = runToNight(1, "OH", "D", "pres", "strong");
   const en = r.en;
   assert.equal(en.k, "pres");
-  const g = load(r.g); setVariant(g, "A");
+  const g = r.g; setVariant(g, "A");
   const a0 = g.run("nightH()");
   noBad(a0, "pres A start");
   controlsOk(a0, "A");
@@ -264,7 +264,7 @@ test("presidential night shows real electoral votes, called states, map in A and
 
 test("minimal, missing and no-data night fixtures do not crash or fabricate", () => {
   const g = newGame("OH", "D", 42); g.run("render=function(){}");
-  load(g); setVariant(g, "A");
+  setVariant(g, "A");
   g.run('G.en={k:"leg",title:"House election",w:"Taylor",fr:[],t:1,sum:[["Other result","Details"]]}');
   const a = g.run("nightH()");
   noBad(a, "minimal A");
@@ -295,7 +295,7 @@ test("minimal, missing and no-data night fixtures do not crash or fabricate", ()
 });
 
 test("names and result text are escaped in both presentations", () => {
-  const g = load(runToNight(1, "OH", "D", "seat", "strong").g);
+  const g = runToNight(1, "OH", "D", "seat", "strong").g;
   const saved = g.run("JSON.stringify(G.en)");
   g.run(`(()=>{G.en.title='<img src=x onerror="window.x=1">';G.en.w='<b>X</b>';G.en.D='<script>window.y=1</script>';G.en.cons='<i>unsafe</i>';G.en.t=99;})()`);
   for (const v of ["A", "B"]) {
@@ -306,4 +306,48 @@ test("names and result text are escaped in both presentations", () => {
     assert.ok(h.includes("&lt;b&gt;X&lt;/b&gt; wins"), v + " escapes the winner name");
   }
   g.run("G.en=" + saved);
+});
+
+test("nightview is registered in the test harness at the game's load position", () => {
+  const har = fs.readFileSync(path.join(__dirname, "..", "tests", "harness.js"), "utf8");
+  const order = JSON.parse("[" + har.match(/ORDER = \[([^\]]*)\]/)[1] + "]");
+  assert.ok(order.includes("nightview"), "harness ORDER includes nightview");
+  assert.equal(order.indexOf("nightview"), order.indexOf("hq") + 1, "nightview follows hq.js as in index.html");
+  const g = newGame("OH", "D", 42);
+  assert.match(g.run("nightH.toString()"), /nightViewH/, "harness-loaded game exposes the real wrapper");
+  g.run("render=function(){}");
+  g.run('G.en={k:"leg",title:"Harness check",w:"Taylor",fr:[],t:1,sum:[]}');
+  g.ctx.__NIGHT_VARIANT__ = "A";
+  const a = g.run("nightH()");
+  assert.match(a, /data-night-variant="A"/, "opt-in A renders through the harness");
+  g.ctx.__NIGHT_VARIANT__ = "B";
+  assert.match(g.run("nightH()"), /data-night-variant="B"/, "opt-in B renders through the harness");
+  delete g.ctx.__NIGHT_VARIANT__;
+  assert.notEqual(g.run("nightH()"), a, "default delegates to the shipped renderer");
+});
+
+test("review gallery generator and output keep controls on static allowlisted local paths", () => {
+  const gen = fs.readFileSync(path.join(__dirname, "..", "tools", "qa", "election-night-review.js"), "utf8");
+  const galleryPath = path.join(__dirname, "..", "QA", "screenshots", "election-night-1215", "gallery.html");
+  assert.ok(fs.existsSync(galleryPath), "generated gallery exists");
+  const gallery = fs.readFileSync(galleryPath, "utf8");
+  assert.doesNotMatch(gallery, /<script\b/i, "gallery has no inline script");
+  assert.doesNotMatch(gallery, /\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write)\b/, "gallery uses no HTML injection sink");
+  assert.doesNotMatch(gallery, /javascript:/i, "gallery uses no script URLs");
+  const form = gallery.match(/<form id="liveform"[\s\S]*?<\/form>/);
+  assert.ok(form, "gallery has the live preview form");
+  assert.match(form[0], /action="play\.html"/, "form action is the local player path");
+  assert.match(form[0], /method="get"/);
+  assert.match(form[0], /target="liveframe"/);
+  assert.match(form[0], /<input type="hidden" name="pause" value="1">/);
+  const selectNames = [...form[0].matchAll(/<select id="([^"]+)" name="([^"]+)"/g)].map(m => m[1] + ":" + m[2]);
+  assert.deepEqual(selectNames, ["variant:variant", "scenario:scenario", "step:step"]);
+  const iframe = gallery.match(/<iframe[^>]*id="liveframe"[^>]*>/);
+  assert.ok(iframe, "gallery has the live preview iframe");
+  assert.match(iframe[0], /name="liveframe"/);
+  assert.match(iframe[0], /src="play\.html\?variant=A&amp;scenario=house-win"/);
+  assert.match(gen, /const variantOptions = \[\["A", "A · Premium broadcast"\], \["B", "B · Results dossier"\], \["baseline", "Default \(shipped\)"\]\]/);
+  assert.match(gen, /scenarioOptions\.some\(\(\[k\]\) => !\/\^\[a-z0-9-\]\+\$\/\.test\(k\)\)/);
+  const writer = gen.slice(gen.indexOf("function writeGallery"), gen.indexOf("// ---------- main ----------"));
+  assert.doesNotMatch(writer, /v\.value|s\.value|st\.value|getElementById\(['"]liveframe/, "generator does not interpolate raw DOM values or write the frame source");
 });
