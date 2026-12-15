@@ -371,6 +371,21 @@
         " M tools/qa/comparison-v3/start.html",
         " M tools/qa/comparison-v3/verify.cjs"
       ]
+    },
+    {
+      "at": "2026-12-15T23:18:21.974Z",
+      "branch": "freebuff/chamber-institutional-refinement-1215",
+      "head": "5695fd9d8e43ca2a44504bea08a831c080d69d44",
+      "owner": "fb2-chamber-institutional-refinement-1215",
+      "remote": "5695fd9d8e43ca2a44504bea08a831c080d69d44",
+      "note": "CHAMBER 06 refined Legislature A/B and Executive A/B with evidence, screenshots and verifier",
+      "dirty": [
+        "M tools/qa/comparison-v3/install.js",
+        " M tools/qa/comparison-v3/preview.js",
+        "?? docs/chamber-institutional-refinement/",
+        "?? tests/chamber-institutional-refinement.test.js",
+        "?? tools/qa/chamber-institutional-refinement/"
+      ]
     }
   ]
 }

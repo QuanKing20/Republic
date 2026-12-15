@@ -1,0 +1,444 @@
+{
+  "schema": "republic-chamber-institutional-evidence-v1",
+  "generatedAt": "2026-12-15T23:17:09.860Z",
+  "base": "839fbfa1567f5dee7275219ed57f3c6d14489b67",
+  "branch": "freebuff/chamber-institutional-refinement-1215",
+  "sizes": [
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "screens": [
+        "docs/chamber-institutional-refinement/screens/1280-leg-A.jpg",
+        "docs/chamber-institutional-refinement/screens/1280-leg-B.jpg",
+        "docs/chamber-institutional-refinement/screens/1280-exec-a.jpg",
+        "docs/chamber-institutional-refinement/screens/1280-exec-b.jpg",
+        "docs/chamber-institutional-refinement/screens/1280-leg-A-classic.jpg",
+        "docs/chamber-institutional-refinement/screens/1280-exec-a-classic.jpg"
+      ],
+      "contrast": [
+        {
+          "screen": "leg-A",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 156,
+          "glyphSamples": 130005,
+          "minRatio": 6.8,
+          "failures": []
+        },
+        {
+          "screen": "leg-B",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 212,
+          "glyphSamples": 179408,
+          "minRatio": 6.8,
+          "failures": []
+        },
+        {
+          "screen": "exec-a",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 106,
+          "glyphSamples": 83808,
+          "minRatio": 6.33,
+          "failures": []
+        },
+        {
+          "screen": "exec-b",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 71,
+          "glyphSamples": 46103,
+          "minRatio": 6.33,
+          "failures": []
+        }
+      ],
+      "layout": {
+        "leg-A": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "leg-B": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "exec-a": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "exec-b": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        }
+      },
+      "axe": [
+        [
+          "leg-A",
+          []
+        ],
+        [
+          "leg-B",
+          []
+        ],
+        [
+          "exec-a",
+          []
+        ],
+        [
+          "exec-b",
+          []
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "screens": [
+        "docs/chamber-institutional-refinement/screens/1440-leg-A.jpg",
+        "docs/chamber-institutional-refinement/screens/1440-leg-B.jpg",
+        "docs/chamber-institutional-refinement/screens/1440-exec-a.jpg",
+        "docs/chamber-institutional-refinement/screens/1440-exec-b.jpg",
+        "docs/chamber-institutional-refinement/screens/1440-leg-A-classic.jpg",
+        "docs/chamber-institutional-refinement/screens/1440-exec-a-classic.jpg"
+      ],
+      "contrast": [
+        {
+          "screen": "leg-A",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 156,
+          "glyphSamples": 147682,
+          "minRatio": 6.8,
+          "failures": []
+        },
+        {
+          "screen": "leg-B",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 212,
+          "glyphSamples": 217667,
+          "minRatio": 6.8,
+          "failures": []
+        },
+        {
+          "screen": "exec-a",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 106,
+          "glyphSamples": 113898,
+          "minRatio": 6.32,
+          "failures": []
+        },
+        {
+          "screen": "exec-b",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 71,
+          "glyphSamples": 59437,
+          "minRatio": 6.32,
+          "failures": []
+        }
+      ],
+      "layout": {
+        "leg-A": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "leg-B": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "exec-a": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "exec-b": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        }
+      },
+      "axe": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "screens": [
+        "docs/chamber-institutional-refinement/screens/1920-leg-A.jpg",
+        "docs/chamber-institutional-refinement/screens/1920-leg-B.jpg",
+        "docs/chamber-institutional-refinement/screens/1920-exec-a.jpg",
+        "docs/chamber-institutional-refinement/screens/1920-exec-b.jpg"
+      ],
+      "contrast": [],
+      "layout": {
+        "leg-A": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "leg-B": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "exec-a": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "exec-b": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        }
+      },
+      "axe": []
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "dpr": 1.25,
+      "screens": [
+        "docs/chamber-institutional-refinement/screens/2560-leg-A.jpg",
+        "docs/chamber-institutional-refinement/screens/2560-leg-B.jpg",
+        "docs/chamber-institutional-refinement/screens/2560-exec-a.jpg",
+        "docs/chamber-institutional-refinement/screens/2560-exec-b.jpg"
+      ],
+      "contrast": [],
+      "layout": {
+        "leg-A": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "leg-B": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "exec-a": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "exec-b": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        }
+      },
+      "axe": []
+    }
+  ],
+  "interactions": {
+    "legislature": {
+      "project": {
+        "label": "Color the seating plan by likely vote on Affordable Homes Act",
+        "hm": "b1"
+      },
+      "details": true,
+      "purity": {
+        "saveSame": true,
+        "rngSame": true
+      }
+    },
+    "executive": {
+      "sign": {
+        "id": "79",
+        "act": 1
+      },
+      "veto": {
+        "id": "79",
+        "act": 0
+      },
+      "signB": {
+        "id": "79",
+        "act": 1
+      }
+    }
+  },
+  "empty": {
+    "leg-A": {
+      "cir": true,
+      "division": "Recorded division\n\nNo division has been recorded in the State House yet. The seating plan shows current alignment, not a recorded vote.",
+      "business": "Chamber business\n\nOther members’ bills before the State House. The chair controls the floor.\n\nNo other member’s bill is before this chamber.",
+      "next": "",
+      "overflow": 0
+    },
+    "leg-B": {
+      "cir": true,
+      "division": "Recorded division\n\nNo division has been recorded in the State House yet. The seating plan shows current alignment, not a recorded vote.",
+      "business": "",
+      "next": "Your next actions\n\nYour bills in motion, in the order the chamber will take them, with the next step.\n\nDraft a bill\n\nNo bill of yours is moving in the State House yet. Write a proposal, check what it costs, then file it.\n\nDraft a bill",
+      "overflow": 0
+    },
+    "exec-a": {
+      "cir": true,
+      "record": "ORDERS IN FORCE\n0\n\nNo order in force.\n\nBEFORE THE COURT\n0\n\nNo case pending.\n\nAWAITING SIGNATURE\n0\n\nNothing from the chamber.",
+      "overflow": 0
+    },
+    "exec-b": {
+      "cir": true,
+      "record": "Standing record\nORDERS IN FORCE\n0\n\nNo order in force.\n\nBEFORE THE COURT\n0\n\nNo case pending.\n\nAWAITING SIGNATURE\n0\n\nNothing from the chamber.\n\nTHE PROGRAM\n0\n\nNo request is pending.\n\nBUDGET\n\nNo budget is open this quarter.\n\nRECENT LAWS\n\nNo law has been signed yet.\n\nTHE CABINET\nState Department of Education\nLuis Abbott\n62\nState Department of Health\nCalvin Shaw\n62\nEthics questions\nState Department of Transportation\nRiley Voss\n62\nState Department of Labor and Welfare\nRaul Sandoval\n62\nState Department of Housing\nTomas Barlow\n62\nState Department of Commerce\nMaya Ruiz\n62\nState Department of Justice\nLila Garcia\n62\nEthics questions",
+      "overflow": 0
+    }
+  },
+  "visitor": {
+    "leg-A": {
+      "cir": true,
+      "visitor": true,
+      "own": false,
+      "text": "LEGISLATURE · OHIO · Q1 2027\nState House\n\n99 seats · Republican majority 63–36 · 1 bill before the chamber · 0 divisions recorded\n\nRepublican majority · 63–36\n50 needed for a majority\nState House\nState Senate\nU.S. House\nU.S. Senate\n\nYou hold no seat in this chamber. The floor, committees and recorded divisions are open to you as a member of the public.\n\nRecorded division\n\nNo division has been recorded in the State House yet. The seating plan shows current alignment, not a recorded vote.\n\nThe chamber\nSEATS\n99\n36 D · 63 R\nMAJORITY\n50\nof 99 seats\nPROJECTED YEA IN COMMITTEE\n11\nFamily Support Act · 17 of 33 needed\nChamber business\n\nOther members’ bills before the State House. The chair controls the floor.\n\nFamily Support Act\nPat Alvarez (D) · Labor & Human Services\nIN COMMITTEE\nProject vote\nThe seating\n\nDemocrats (36)\nRepublicans (63)\ndarker = further from the center\n\nAssembly floor\nParty alignment · 99 seats\n99\nSTATE HOUSE\nColor seats by\nParty and wing\nTrust in you\nLikely vote: Family Support Act\n\nEach seat is one member. Click a seat to read that member’s dossier.\n\nFind a member\nFind a member…\nAlex Holloway · D · Progressive Caucus\nAlex Sandoval · R · Moderate Republicans\nAndre Barlow · D · Progressive Caucus\nAndre Mbeki · R · Mainstream Republicans\nAndre Underhill · R · Moderate Republicans\nAvery Brooks · D · Mainstream Democrats\nAvery Larsen · D · Mainstream Democrats\nBeth Carver · R · Mainstream Republicans\nBoris Jensen · R · Mainstream Republicans\nCalvin Larsen · R · Freedom Caucus\nCalvin Lindqvist · R · Freedom Caucus\nCalvin Ulrich · R · Mainstream Republicans\nCarmen Gallagher · R · Freedom Caucus\nCarmen Voss · D · Mainstream Democrats\nCasey Mbeki · R · Freedom Caucus\nCasey Nguyen · D · Mainstream Democrats\nCasey Rossi · R · Freedom Caucus\nCliff Ortega · D · Mainstream Democrats\nCliff Schmidt · R · Moderate Republicans\nDana Kowalski · R · Freedom Caucus\nDev Ibarra · D · Blue Dog Coalition\nDev Kowalski · R · Moderate Republicans\nDev Reyes · R · Mainstream Republicans\nDevon Xiong · D · Mainstream Democrats\nDwight Garcia · R · Mainstream Republicans\nElena Abbott · R · Freedom Caucus\nElena Ramirez · R · Mainstream Republicans\nFelix Kowalski · R · Freedom Caucus\nFelix Mbeki · R · Mainstream Republicans\nFrances Fitzgerald · R · Moderate Republicans\nGrace Hayes · R · Mainstream Republicans\nGus Garcia · D · Mainstream Democrats\nHannah Ellison · R · Freedom Caucus\nHugo Iverson · R · Mainstream Republicans\nHugo Shaw · D · Mainstream Democrats\nImani Kowalski · R · Moderate Republicans\nImani Nakamura · D · Blue Dog Coalition\nImani Vance · R · Mainstream Republicans\nIngrid Underhill · R · Moderate Republicans\nJamie Dietrich · D · Blue Dog Coalition\nJamie Hart · R · Mainstream Republicans\nJordan Novak · D · Mainstream Democrats\nKofi Dunn · R · Freedom Caucus\nKofi Underhill · R · Mainstream Republicans\nLee Dunn · R · Freedom Caucus\nLee Moreno · R · Mainstream Republicans\nLila Pruitt · R · Mainstream Republicans\nLuis Jablonski · R · Freedom Caucus\nMarcus Petrov · D · Mainstream Democrats\nMarcus Reyes · R · Mainstream Republicans\nMarisol Rossi · R · Freedom Caucus\nMateo Ellison · R · Moderate Republicans\nMateo Zimmer · R · Freedom Caucus\nMorgan Barlow · R · Moderate Republicans\nMorgan Kowalski · R · Mainstream Republicans\nMorgan Nakamura · R · Mainstream Republicans\nMorgan Sutter · R · Moderate Republicans\nNoor Tran · D · Mainstream Democrats\nNora Sandoval · R · Mainstream Republicans\nOmar Kim · R · Mainstream Republicans\nOmar Quigley · D · Progressive Caucus\nOmar Rossi · R · Mainstream Republicans\nOmar Zielinski · D · Mainstream Democrats\nPat Alvarez · D · Mainstream Democrats\nPat Lombardi · D · Blue Dog Coalition\nRaul Cole · R · Mainstream Republicans\nRaul Ellison · D · Progressive Caucus\nRiley Iverson · D · Mainstream Democrats\nRobin Abbott · D · Mainstream Democrats\nRobin Ellison · R · Mainstream Republicans\nRobin Reyes · R · Mainstream Republicans\nRobin Whitfield · D · Progressive Caucus\nRosa Quigley · R · Freedom Caucus\nSam Novak · R · Mainstream Republicans\nSam Ramirez · R · Mainstream Republicans\nSam Schmidt · R · Mainstream Republicans\nSam Shaw · D · Mainstream Democrats\nSilas Okafor · R · Mainstream Republicans\nSilas Tran · R · Mainstream Republicans\nStan Hart · R · Mainstream Republicans\nTamika Shaw · R · Mainstream Republicans\nTaylor Garcia · D · Progressive Caucus\nThea Dunn · D · Mainstream Democrats\nThea Iverson · D · Progressive Caucus\nThea Lombardi · R · Mainstream Republicans\nThea Okafor · D · Mainstream Democrats\nVictor Garcia · R · Mainstream Republicans\nVictor Pruitt · D · Mainstream Democrats\nVictor Ramirez · R · Mainstream Republicans\nVictor Wozniak · R · Mainstream Republicans\nWalter Ruiz · D · Progressive Caucus\nWendy Delgado · D · Progressive Caucus\nWendy Gomez · R · Freedom Caucus\nWendy Jablonski · D · Mainstream Democrats\nWendy Mahoney · R · Mainstream Republicans\nWendy Quigley · R · Freedom Caucus\nWendy Ulrich · D · Blue Dog Coalition\nYasmin Cole · D · Mainstream Democrats\nYasmin Foster · D · Mainstream Democrats\nOpen profile\nLeadership\nSPEAKER\nLee Moreno\nR · Mainstream Republicans\nMINORITY LEADER\nThea Okafor\nD · Mainstream Democrats\nGOVERNOR\nYou\nD\n\nSimple majority; the governor may veto and an override needs three-fifths of the members elected.\n\nCommittees of the State House\n\nYou hold no seat in this chamber. The floor, committees and recorded divisions are open to you as a member of the public.\n\nFinance & Revenue\n\nD 12 · R 21\n33 members\n\nChair Lee Moreno (R · Mainstream Republicans)\nMembers (33)\nLabor & Human Services\n\nD 12 · R 21\n33 members\n\nChair Hugo Iverson (R · Mainstream Republicans)\nMembers (33)\nEducation\n\nD 12 · R 21\n33 members\n\nChair Silas Okafor (R · Mainstream Republicans)\nMembers (33)\nHealth\n\nD 12 · R 21\n33 members\n\nChair Raul Cole (R · Mainstream Republicans)\nMembers (33)\nInfrastructure\n\nD 12 · R 21\n33 members\n\nChair Marisol Rossi (R · Freedom Caucus)\nMembers (33)\nHousing\n\nD 12 · R 21\n33 members\n\nChair Robin Reyes (R · Mainstream Republicans)\nMembers (33)\nCaucuses\n\nCaucus business is open to members of the chamber.\n\nRecently resolved and the legislative record (0 bills)\nRoutine business in the State House\n1 bill handled by the chamber · open for voting, amendments and records",
+      "overflow": 0
+    },
+    "leg-B": {
+      "cir": true,
+      "visitor": true,
+      "own": false,
+      "text": "LEGISLATURE · FLOOR OPERATIONS · OHIO · Q1 2027\nState House Republican majority 63–36 · 99 seats\nState House\nState Senate\nU.S. House\nU.S. Senate\n\nYou hold no seat in this chamber. The floor, committees and recorded divisions are open to you as a member of the public.\n\nSEATS\n99\n36 D · 63 R · 63–36 split\nMAJORITY NEEDS\n50\n50 of 99 seats\nYOUR BILLS IN MOTION\n—\nno seat in this chamber\nLATEST DIVISION\n—\nNo division recorded\nObserve the chamber\n\nThe floor is open to read: bills, committees and recorded divisions.\n\nYou hold no seat in this chamber. The floor, committees and recorded divisions are open to you as a member of the public. Simple majority; the governor may veto and an override needs three-fifths of the members elected.\n\nVisitors’ gallery\n\nYou hold no seat in this chamber. The floor, committees and recorded divisions are open to you as a member of the public.\n\nRoutine business in the State House\n1 bill handled by the chamber · open for voting, amendments and records\nCaucuses\n\nCaucus business is open to members of the chamber.\n\nRecorded division\n\nNo division has been recorded in the State House yet. The seating plan shows current alignment, not a recorded vote.\n\nCommittee count\nIN COMMITTEE\nFamily Support Act\n\nPat Alvarez (D) · Labor & Human Services · Labor & Human Services\n\nLIKELY YEA\n11\nUNDECIDED\n1\nLIKELY NAY\n22\nNEEDED\n17\n\nShort by 6 votes.\nProjection from current positions, not a recorded result.\n\nCOALITION BLOCS\nMainstream Republicans\n0 Yea · 1 undecided · 10 Nay\n\nMost cited concern (7): “It isn’t paid for, and my voters won’t back deficit spending.”\n\nFreedom Caucus\n0 Yea · 0 undecided · 7 Nay\n\nMost cited concern (3): “I agree with the goal, but not with the size of it.”\n\nMainstream Democrats\n7 Yea · 0 undecided · 0 Nay\nModerate Republicans\n0 Yea · 0 undecided · 3 Nay\n\nMost cited concern (2): “It isn’t paid for, and my voters won’t back deficit spending.”\n\nProgressive Caucus\n3 Yea · 0 undecided · 0 Nay\nShow likely vote on seats\nThe seating\n\nDemocrats (36)\nRepublicans (63)\ndarker = further from the center\n\nAssembly floor\nParty alignment · 99 seats\n99\nSTATE HOUSE\nColor seats by\nParty and wing\nTrust in you\nLikely vote: Family Support Act\n\nEach seat is one member. Click a seat to read that member’s dossier.\n\nFind a member\nFind a member…\nAlex Holloway · D · Progressive Caucus\nAlex Sandoval · R · Moderate Republicans\nAndre Barlow · D · Progressive Caucus\nAndre Mbeki · R · Mainstream Republicans\nAndre Underhill · R · Moderate Republicans\nAvery Brooks · D · Mainstream Democrats\nAvery Larsen · D · Mainstream Democrats\nBeth Carver · R · Mainstream Republicans\nBoris Jensen · R · Mainstream Republicans\nCalvin Larsen · R · Freedom Caucus\nCalvin Lindqvist · R · Freedom Caucus\nCalvin Ulrich · R · Mainstream Republicans\nCarmen Gallagher · R · Freedom Caucus\nCarmen Voss · D · Mainstream Democrats\nCasey Mbeki · R · Freedom Caucus\nCasey Nguyen · D · Mainstream Democrats\nCasey Rossi · R · Freedom Caucus\nCliff Ortega · D · Mainstream Democrats\nCliff Schmidt · R · Moderate Republicans\nDana Kowalski · R · Freedom Caucus\nDev Ibarra · D · Blue Dog Coalition\nDev Kowalski · R · Moderate Republicans\nDev Reyes · R · Mainstream Republicans\nDevon Xiong · D · Mainstream Democrats\nDwight Garcia · R · Mainstream Republicans\nElena Abbott · R · Freedom Caucus\nElena Ramirez · R · Mainstream Republicans\nFelix Kowalski · R · Freedom Caucus\nFelix Mbeki · R · Mainstream Republicans\nFrances Fitzgerald · R · Moderate Republicans\nGrace Hayes · R · Mainstream Republicans\nGus Garcia · D · Mainstream Democrats\nHannah Ellison · R · Freedom Caucus\nHugo Iverson · R · Mainstream Republicans\nHugo Shaw · D · Mainstream Democrats\nImani Kowalski · R · Moderate Republicans\nImani Nakamura · D · Blue Dog Coalition\nImani Vance · R · Mainstream Republicans\nIngrid Underhill · R · Moderate Republicans\nJamie Dietrich · D · Blue Dog Coalition\nJamie Hart · R · Mainstream Republicans\nJordan Novak · D · Mainstream Democrats\nKofi Dunn · R · Freedom Caucus\nKofi Underhill · R · Mainstream Republicans\nLee Dunn · R · Freedom Caucus\nLee Moreno · R · Mainstream Republicans\nLila Pruitt · R · Mainstream Republicans\nLuis Jablonski · R · Freedom Caucus\nMarcus Petrov · D · Mainstream Democrats\nMarcus Reyes · R · Mainstream Republicans\nMarisol Rossi · R · Freedom Caucus\nMateo Ellison · R · Moderate Republicans\nMateo Zimmer · R · Freedom Caucus\nMorgan Barlow · R · Moderate Republicans\nMorgan Kowalski · R · Mainstream Republicans\nMorgan Nakamura · R · Mainstream Republicans\nMorgan Sutter · R · Moderate Republicans\nNoor Tran · D · Mainstream Democrats\nNora Sandoval · R · Mainstream Republicans\nOmar Kim · R · Mainstream Republicans\nOmar Quigley · D · Progressive Caucus\nOmar Rossi · R · Mainstream Republicans\nOmar Zielinski · D · Mainstream Democrats\nPat Alvarez · D · Mainstream Democrats\nPat Lombardi · D · Blue Dog Coalition\nRaul Cole · R · Mainstream Republicans\nRaul Ellison · D · Progressive Caucus\nRiley Iverson · D · Mainstream Democrats\nRobin Abbott · D · Mainstream Democrats\nRobin Ellison · R · Mainstream Republicans\nRobin Reyes · R · Mainstream Republicans\nRobin Whitfield · D · Progressive Caucus\nRosa Quigley · R · Freedom Caucus\nSam Novak · R · Mainstream Republicans\nSam Ramirez · R · Mainstream Republicans\nSam Schmidt · R · Mainstream Republicans\nSam Shaw · D · Mainstream Democrats\nSilas Okafor · R · Mainstream Republicans\nSilas Tran · R · Mainstream Republicans\nStan Hart · R · Mainstream Republicans\nTamika Shaw · R · Mainstream Republicans\nTaylor Garcia · D · Progressive Caucus\nThea Dunn · D · Mainstream Democrats\nThea Iverson · D · Progressive Caucus\nThea Lombardi · R · Mainstream Republicans\nThea Okafor · D · Mainstream Democrats\nVictor Garcia · R · Mainstream Republicans\nVictor Pruitt · D · Mainstream Democrats\nVictor Ramirez · R · Mainstream Republicans\nVictor Wozniak · R · Mainstream Republicans\nWalter Ruiz · D · Progressive Caucus\nWendy Delgado · D · Progressive Caucus\nWendy Gomez · R · Freedom Caucus\nWendy Jablonski · D · Mainstream Democrats\nWendy Mahoney · R · Mainstream Republicans\nWendy Quigley · R · Freedom Caucus\nWendy Ulrich · D · Blue Dog Coalition\nYasmin Cole · D · Mainstream Democrats\nYasmin Foster · D · Mainstream Democrats\nOpen profile",
+      "overflow": 0
+    }
+  },
+  "classic": {
+    "1280": {
+      "legislature": {
+        "old": true,
+        "cir": false
+      },
+      "executive": {
+        "old": true,
+        "cir": false
+      }
+    },
+    "1440": {
+      "legislature": {
+        "old": true,
+        "cir": false
+      },
+      "executive": {
+        "old": true,
+        "cir": false
+      }
+    }
+  },
+  "performance": {
+    "A": {
+      "classic": {
+        "median": 4.2,
+        "p90": 4.7,
+        "max": 5.6,
+        "nodes": 1002
+      },
+      "refined": {
+        "median": 6.5,
+        "p90": 7.8,
+        "max": 11.3,
+        "nodes": 1005
+      }
+    },
+    "B": {
+      "classic": {
+        "median": 4.7,
+        "p90": 5.1,
+        "max": 8,
+        "nodes": 1071
+      },
+      "refined": {
+        "median": 6.8,
+        "p90": 7.2,
+        "max": 7.7,
+        "nodes": 1065
+      }
+    },
+    "a": {
+      "classic": {
+        "median": 3.3,
+        "p90": 3.6,
+        "max": 3.9,
+        "nodes": 229
+      },
+      "refined": {
+        "median": 3.9,
+        "p90": 4.3,
+        "max": 5.7,
+        "nodes": 242
+      }
+    },
+    "b": {
+      "classic": {
+        "median": 1.8,
+        "p90": 2.7,
+        "max": 6.2,
+        "nodes": 39
+      },
+      "refined": {
+        "median": 2.2,
+        "p90": 2.4,
+        "max": 2.6,
+        "nodes": 124
+      }
+    }
+  },
+  "axe": [
+    [
+      "1280-leg-A",
+      []
+    ],
+    [
+      "1280-leg-B",
+      []
+    ],
+    [
+      "1280-exec-a",
+      []
+    ],
+    [
+      "1280-exec-b",
+      []
+    ]
+  ],
+  "errors": [],
+  "contrastFailures": 0
+}

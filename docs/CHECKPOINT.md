@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15T23:18:21.974Z | freebuff/chamber-institutional-refinement-1215 | 5695fd9d8e43ca2a44504bea08a831c080d69d44 | fb2-chamber-institutional-refinement-1215 | CHAMBER 06 refined Legislature A/B and Executive A/B with evidence&#44; screenshots and verifier | 5 file&#40;s&#41; |
 | 2026-12-15T22:28:15.534Z | freebuff/chamber-art-coherence-1215 | a59535702f3dfc3b3ead62f2779b02062443e629 | fb2-chamber-art-coherence-1215 | FB2 CHAMBER 02: exclude campaign-hq from Elections after pixel review and owner mismatch direction&#59; rename Elections D to Chamber Console&#44; keep both Elections treatments plate-free&#44; update audit/docs/gallery/verify | 16 file&#40;s&#41; |
 | 2026-12-15T22:21:51.686Z | freebuff/chamber-art-coherence-1215 | 279c954aa3bd1cc78e2114a4571d4d20fa2e7875 | fb2-chamber-art-coherence-1215 | FB2 CHAMBER 02: extracted-package verify deep link opens Game/index.html for Chamber Elections/Press/Poll links | 1 file&#40;s&#41; |
 | 2026-12-15T22:20:53.504Z | freebuff/chamber-art-coherence-1215 | 08e8842d22bfc4453dcf89808cf5e7d3f085dfe9 | fb2-chamber-art-coherence-1215 | FB2 CHAMBER 02: Chamber Gallery and Folio prototypes for Elections D/E and Press/Poll Watch C/D&#44; semantic art audit&#44; four-size screenshots&#44; contrast&#44; purity&#44; maps/polls&#44; performance&#44; updated V3 gallery/bundle/verify | 8 file&#40;s&#41; |
