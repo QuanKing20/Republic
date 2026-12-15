@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15T19:59:51.436Z | claude/foundry-independent-review-1215 | 15f79996a5f51d18f194c654b3df4b953f185edc | claude-foundry-review-1215 | Correct skills list | 1 file&#40;s&#41; |
 | 2026-12-15T19:59:41.980Z | claude/foundry-independent-review-1215 | 1cb01be401d77e27b739290a58555f999bec9136 | claude-foundry-review-1215 | Independent Foundry qualification report and results | 5 file&#40;s&#41; |
 | 2026-12-15T19:56:49.103Z | claude/foundry-independent-review-1215 | 945d99a8c89a06ae18df8dac46e7ef6e7c452ad8 | claude-foundry-review-1215 | Review tooling: holdout retrieval&#44; negative controls&#44; Windows probe&#44; Linux reference | 1 file&#40;s&#41; |
 | 2026-12-15T14:29:16.321Z | freebuff/desktop-final-candidate-1215 | a91e630f659db825f2fad06912f05dd7093aa97c | desktop-final-candidate-1215 | Final consolidated desktop candidate: &#35;262 graphics integrated on &#35;263&#44; W1-W5 security tests closed&#44; opt-in/design/package/save/a11y gates pass&#59; full tracked suite 1731/1721/10 skip/0 fail&#59; package 588 sha bbb3053c with 7/7 acceptance&#59; kit dev-only&#59; 133 cases and six shards preserved&#59; no merge. | clean |
