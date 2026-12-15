@@ -316,6 +316,147 @@
       "dirty": [
         "M docs/foundry-review/REPORT.md"
       ]
+    },
+    {
+      "at": "2026-12-15T20:14:48.468Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "c385d624ce25a608f9412e310604a40cdeea267d",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "c385d624ce25a608f9412e310604a40cdeea267d",
+      "note": "Bound PNG inflation; verify reproduces evidence",
+      "dirty": [
+        "M tools/foundry/evidence.js",
+        " M tools/foundry/index.js",
+        " M tools/qa/visual/png.js",
+        "?? tests/foundry-hardening.test.js"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:16:41.744Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "00cfc8a6a8be1b7e0411811538f772e2ca92c446",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "00cfc8a6a8be1b7e0411811538f772e2ca92c446",
+      "note": "Scorer: accuracy gate, clustered interval, plan checks; tests",
+      "dirty": [
+        "M tests/foundry-hardening.test.js",
+        " M tools/foundry/evidence.js",
+        " M tools/foundry/study.js"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:17:11.123Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "a061dd5c2e8281cdf6954fca82dfede44358e7a6",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "a061dd5c2e8281cdf6954fca82dfede44358e7a6",
+      "note": "IDF file ranking in brief; no lesson path injection; holdout OFFSET",
+      "dirty": [
+        "M docs/foundry-review/tools/holdout.js",
+        " M tools/foundry/knowledge.js",
+        "?? tools/foundry/eval/",
+        "?? tools/foundry/rank.js"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:20:34.499Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "57605b4d4d76755248f95030385213870e574200",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "57605b4d4d76755248f95030385213870e574200",
+      "note": "Task skills, doctor, Windows names/tar/python, lock wait, clearer errors; tests",
+      "dirty": [
+        "M docs/foundry-review/tools/holdout.js",
+        " M skills/coordinate/SKILL.md",
+        " M skills/design/SKILL.md",
+        " M skills/diagnose/SKILL.md",
+        " M skills/discover/SKILL.md",
+        " M skills/evaluate/SKILL.md",
+        " M skills/integrate/SKILL.md",
+        " M skills/measure/SKILL.md",
+        " M skills/package/SKILL.md",
+        " M skills/play/SKILL.md",
+        " M skills/review/SKILL.md",
+        " M tests/foundry-hardening.test.js",
+        " M tools/foundry/core.js",
+        " M tools/foundry/evidence.js",
+        " M tools/foundry/index.js",
+        " M tools/foundry/package.js",
+        "?? docs/foundry/results/retrieval-holdout-2.json",
+        "?? tools/foundry/doctor.js"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:21:08.505Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "30016a73b338dc5919e4151a6c50b845fa84e395",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "30016a73b338dc5919e4151a6c50b845fa84e395",
+      "note": "Hosted portability workflow (Windows, Linux, macOS; Node 22 and 24)",
+      "dirty": [
+        "?? .github/workflows/foundry-portability.yml"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:23:16.244Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "7c324b38d41089bf7a025fee38be9da38d96c4e5",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "7c324b38d41089bf7a025fee38be9da38d96c4e5",
+      "note": "Onboarding guide, README updates, CRLF-safe skill test (found by hosted Windows run)",
+      "dirty": [
+        "M AGENTS.md",
+        " M docs/foundry/README.md",
+        " M tests/foundry-hardening.test.js",
+        "?? docs/foundry/ONBOARDING.md"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:26:08.665Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "64cfd885a8967baf716299d6feff87d2d8b03746",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "64cfd885a8967baf716299d6feff87d2d8b03746",
+      "note": "Fix portability workflow for Windows bash",
+      "dirty": [
+        "M .github/workflows/foundry-portability.yml"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:28:47.081Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "45d46184cfbc7a2bbb08826ee1d4625843e6793d",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "45d46184cfbc7a2bbb08826ee1d4625843e6793d",
+      "note": "Hardened negative controls, retrieval holdout 2, evidence report",
+      "dirty": [
+        "?? docs/foundry/results/HARDENING.md",
+        "?? docs/foundry/results/negative-controls-hardened.json",
+        "?? tools/foundry/eval/negative-controls.js"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:28:59.165Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "dbbb193239d5de0c0cf94ce73feb4481f4826bd2",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "dbbb193239d5de0c0cf94ce73feb4481f4826bd2",
+      "note": "Export scorer warnings; S4 control measures them",
+      "dirty": [
+        "M tools/foundry/eval/negative-controls.js",
+        " M tools/foundry/study.js"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:29:22.064Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "00eb002dab3b6aa63f745224ed64efd7415ce49a",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "00eb002dab3b6aa63f745224ed64efd7415ce49a",
+      "note": "Regenerate hardened negative-control results",
+      "dirty": [
+        "M docs/foundry/results/negative-controls-hardened.json"
+      ]
     }
   ]
 }

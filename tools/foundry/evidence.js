@@ -18,7 +18,7 @@ function planFor(kind,task,base,head,variant){
 function proof(rows,variant){
  check(same(rows.full,byId(variant).steps.map(s=>s.id))&&Array.isArray(rows.steps)&&rows.steps.length>0&&
   same(rows.steps,rows.full.filter(s=>rows.steps.includes(s))),"Missing or reordered steps");
- check(typeof rows.repeated==="string"&&rows.repeated.startsWith(signatures[variant])&&
+ check(typeof rows.repeated==="string"&&rows.repeated.startsWith(signatures[variant])&&/^[^()\s]*\([^()\n]{1,40}\)$/.test(rows.repeated)&&
   same(rows.base,[rows.repeated,rows.repeated])&&same(rows.head,[null,null]),"Unstable defect or failed control");
  check(Array.isArray(rows.sources)&&rows.sources.length===2&&rows.sources.every(s=>/^[a-f0-9]{20}$/.test(s)),"Invalid source record");
  return {status:"specific replay fixed",signature:rows.repeated,reduced:rows.steps};
@@ -76,9 +76,47 @@ function inspect(dir,expected,receipt){
  if(expected.kind==="visual")check(read(dir,"gallery.html").toString()===gallery(result),"Misleading gallery");
  return result;
 }
+// Independent reproduction. inspect() proves the folder is internally consistent; this proves the evidence is true by
+// running the same workflow again from the plan alone and comparing. Layout numbers may move with the browser build,
+// so visual rows are compared on identities (exact) and positions (tolerance), never on timings.
+const TOL={px:16,pollText:0.1,changed:2.5};
+function near(a,b,t){return Math.abs(a-b)<=t}
+function sameVisualRow(a,b,variant,where){
+ const m=a.measure,n=b.measure,bad=[];
+ for(const k of ["mode","q","phase","fieldSize","cap","cash","overflow","dpr"])if(m[k]!==n[k])bad.push(k);
+ if(!same(m.viewport,n.viewport))bad.push("viewport");
+ for(const k of ["pollY","fundY","fundBottom","headlineY","fold"])if(!near(m[k],n[k],TOL.px))bad.push(k);
+ if(!near(m.pollText,n.pollText,Math.max(8,TOL.pollText*m.pollText)))bad.push("pollText");
+ if(a.before!==b.before||a.after!==b.after)bad.push("save hash");
+ if(!same(a.action,b.action))bad.push("action");
+ if(a.audit.violations.length!==b.audit.violations.length||!same(a.audit.incomplete,b.audit.incomplete))bad.push("accessibility");
+ if((a.measure.fundBottom<=a.measure.fold)!==(b.measure.fundBottom<=b.measure.fold))bad.push("funding above fold");
+ check(!bad.length,"Reproduction differs at "+where+": "+bad.join(", "));
+}
+async function reproduce(dir,plan){
+ const rows=JSON.parse(read(dir,"observations.json"));
+ if(plan.kind==="defect"){
+  const fresh=JSON.parse(JSON.stringify(await diagnose(plan)));
+  check(same(fresh,rows),"Replay does not reproduce the recorded observations");
+  return {mode:"reproduced",kind:"defect",detail:"replayed both revisions twice plus the reduced case"};
+ }
+ const os=require("node:os"),{capture}=require("./browser"),tmp=fs.mkdtempSync(path.join(os.tmpdir(),"foundry-repro-"));
+ try{
+  const fresh=await capture(tmp,plan);
+  for(const side of ["base","head"])sizes.forEach(([w],i)=>sameVisualRow(rows[side][i],fresh[side][i],plan.variant,side+" "+w));
+  const summary=compare(tmp,fresh,plan.variant,true);
+  const rec=JSON.parse(read(dir,"manifest.json")).summary;
+  summary.changes.forEach((c,i)=>{
+   check(near(c.changedPercent,rec.changes[i].changedPercent,TOL.changed)&&same(c.fundingVisible,rec.changes[i].fundingVisible),"Reproduced pixel change or funding visibility differs at "+c.w);
+  });
+  return {mode:"reproduced",kind:"visual",browser:fresh.browser,recordedBrowser:rows.browser};
+ }finally{fs.rmSync(tmp,{recursive:true,force:true})}
+}
 async function run(plan){
  const runner=clean(),label="foundry-capture";
- check(acquire(label).ok,"Another capture holds the local lock");
+ // Wait briefly: a lock left by a crashed run is reclaimed on the first pass and must not fail the retry.
+ const got=acquire(label,{waitMs:3000,pollMs:250});
+ check(got.ok,"Another capture is running"+(got.held?" (pid "+got.held.pid+" since "+got.held.started+")":" ("+got.reason+")")+". Wait for it; a dead owner is reclaimed automatically.");
  try{
   const dir=folder(plan.task,true);
   const rows=await (plan.kind==="visual"?capture(dir,plan):diagnose(plan));
@@ -91,4 +129,4 @@ async function run(plan){
   return {runner,receipt:hash(manifest),dir,summary};
  }finally{release(label)}
 }
-module.exports={run,inspect,planFor,proof,validateRow,inventory};
+module.exports={run,reproduce,sameVisualRow,inspect,planFor,proof,validateRow,inventory};

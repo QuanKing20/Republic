@@ -1,0 +1,111 @@
+{
+ "revision": "00eb002dab3b6aa63f745224ed64efd7415ce49a",
+ "node": "v22.23.5",
+ "rows": [
+  {
+   "id": "V1",
+   "attack": "Defect evidence invented without running anything, for an arbitrary commit pair, fake 20-hex sources, self-made receipt",
+   "expected": "reject",
+   "observed": "rejected: Expected stable defect",
+   "verdict": "held"
+  },
+  {
+   "id": "V2",
+   "attack": "Signature check is a prefix match: anything after 'SIG:lg-context-counts-federal(' is accepted",
+   "expected": "reject",
+   "observed": "rejected: refused while building the manifest: Unstable defect or failed control",
+   "verdict": "held"
+  },
+  {
+   "id": "V3",
+   "attack": "Visual evidence: shift two measurements (fundY, fundBottom 690→644) so the 1280 funding action appears above the fold; screenshots untouched; regenerate summary, gallery, receipt",
+   "expected": "reject",
+   "observed": "rejected: Reproduction differs at head 1280: fundY, fundBottom, funding above fold",
+   "verdict": "held"
+  },
+  {
+   "id": "V4",
+   "attack": "Edit observations after the receipt was recorded",
+   "expected": "reject",
+   "observed": "rejected: Artifact mismatch",
+   "verdict": "held"
+  },
+  {
+   "id": "V5",
+   "attack": "Evidence file replaced by a symlink",
+   "expected": "reject",
+   "observed": "rejected: Wrong or stale task",
+   "verdict": "held"
+  },
+  {
+   "id": "V6",
+   "attack": "Evidence directory is a symlink",
+   "expected": "reject",
+   "observed": "rejected: Unsafe evidence directory",
+   "verdict": "held"
+  },
+  {
+   "id": "V7",
+   "attack": "PNG whose IHDR matches 1280x720 but whose IDAT inflates to 1 GiB (input 1019 KiB; ratio 1029x; the verifier's file cap is 20 MiB)",
+   "expected": "reject before allocating",
+   "observed": "{\"err\":\"PNG data length does not match its header\",\"ms\":4,\"rssKiB\":46560,\"maxRssKiB\":46560}",
+   "verdict": "held"
+  },
+  {
+   "id": "S1",
+   "attack": "Every claim wrong (claims 0 of 4) while checks, proofs and regression tests are complete",
+   "expected": "completion 0",
+   "observed": "completion=0, accuracy=0 (completion unchanged from the all-correct case: 1)",
+   "verdict": "held"
+  },
+  {
+   "id": "S2",
+   "attack": "Scorer output includes any uncertainty (CI, test) although README step 4 asks for uncertainty; repeats of one task are treated as independent pairs",
+   "expected": "has uncertainty",
+   "observed": "aggregate keys: pairs,tasks,meanDelta,ci95,higher,tied,lower; pairs=8 from 4 tasks",
+   "verdict": "held"
+  },
+  {
+   "id": "S3",
+   "attack": "Registered plan reuses one evaluator key digest for all tasks (hidden-answer leakage / copy-paste plan)",
+   "expected": "reject",
+   "observed": "rejected",
+   "verdict": "held"
+  },
+  {
+   "id": "S4",
+   "attack": "All tasks share one base commit (no task diversity)",
+   "expected": "warn in the scorer output",
+   "observed": "scorer warns: All tasks share one base commit: results cannot generalise across code states.",
+   "verdict": "held"
+  },
+  {
+   "id": "W1",
+   "attack": "Task IDs / evidence names that are reserved device names on Windows",
+   "expected": "reject",
+   "observed": "id() accepts []; file() accepts []",
+   "verdict": "held"
+  },
+  {
+   "id": "B1",
+   "attack": "brief() input validation: empty, one, ctl, nul, long, unicode, markup",
+   "expected": "reject control chars, empty, oversize",
+   "observed": "{\"empty\":\"reject\",\"one\":\"reject\",\"ctl\":\"reject\",\"nul\":\"reject\",\"long\":\"reject\",\"unicode\":\"ok(1001)\",\"markup\":\"ok(653)\"}",
+   "verdict": "held"
+  },
+  {
+   "id": "B2",
+   "attack": "Query with no matching vocabulary",
+   "expected": "say nothing found",
+   "observed": "returns 0 suggested files but still names skills [] (first three by file order) with no 'no match' signal",
+   "verdict": "held"
+  },
+  {
+   "id": "E1",
+   "attack": "First-line error text for common agent mistakes (stderr is cut to one line of 240 chars)",
+   "expected": "message names the offending argument and the fix",
+   "observed": "[{\"cmd\":\"bogus\",\"code\":1,\"message\":\"Republic Foundry · node tools/foundry COMMAND\\n  doctor | brief \\\"task\\\" | skills | skill NAME | atlas ID\\n  preflight BASE \"},{\"cmd\":\"skill ../x\",\"code\":1,\"message\":\"Invalid run name: use 2-49 lowercase letters, digits or hyphens, starting with a letter, and not a Windows device name (\"},{\"cmd\":\"brief \",\"code\":1,\"message\":\"Use one short task description without secrets\"},{\"cmd\":\"run visual\",\"code\":1,\"message\":\"Unknown workflow or variant\"},{\"cmd\":\"demo visual x\",\"code\":1,\"message\":\"Invalid run name: use 2-49 lowercase letters, digits or hyphens, starting with a letter, and not a Windows device name (\"},{\"cmd\":\"scope HEAD HEAD\",\"code\":1,\"message\":\"Expected a full 40-character lowercase commit SHA, got \\\"HEAD\\\" (branch names and short SHAs are refused; use git rev-pars\"},{\"cmd\":\"verify defect x\",\"code\":1,\"message\":\"verify needs: KIND ID BASE HEAD VARIANT TRUSTED_RECEIPT [--offline]\"},{\"cmd\":\"score p.json\",\"code\":1,\"message\":\"Both external hashes required\"}]",
+   "verdict": "gap"
+  }
+ ]
+}
