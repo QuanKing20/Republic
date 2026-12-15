@@ -1,0 +1,67 @@
+diff --git a/tools/qa/executive-design/browser-lock.js b/tools/qa/executive-design/browser-lock.js
+index 59ba2536..760f8793 100644
+--- a/tools/qa/executive-design/browser-lock.js
++++ b/tools/qa/executive-design/browser-lock.js
+@@ -30,6 +30,7 @@ const PLATE_CHECK = (kind) => {
+   if (kind === "leg") {
+     if (P.banner.length !== 1) bad.push("legislator banner has " + P.banner.length + " plates, expected 1");
+     if (P.hero.length !== 1) bad.push("legislator hero has " + P.hero.length + " plates, expected 1");
++    if (P.all.length !== 2) bad.push("legislator Executive screen has " + P.all.length + " painted plates, expected exactly 2");
+     if (P.banner[0] && P.banner[0] === P.hero[0]) bad.push("legislator banner and hero paint the same file " + P.hero[0]);
+   } else {
+     if (P.all.length !== 1) bad.push("Executive screen has " + P.all.length + " painted plates (" + P.all.join(", ") + "), expected exactly 1");
+@@ -39,6 +40,22 @@ const PLATE_CHECK = (kind) => {
+   return bad;
+ };
+ 
++// Negative controls. A control proves the checker can fail only if the defect was really injected, so each injection reports
++// whether it changed the page, and the control demands (1) the injection was applied, (2) the checker rejected it, (3) with a
++// message specific to that defect. A failed or no-op injection is itself a failure, never a pass.
++const INJECT = {
++  dupBanner: () => { const h = document.querySelector(".xhero img.scene-paint"), b = document.querySelector("header.scene"); if (!h || !b) return false; const n = b.querySelectorAll("img.scene-paint").length; b.insertBefore(h.cloneNode(true), b.firstChild); return b.querySelectorAll("img.scene-paint").length === n + 1; },
++  removeHero: () => { const e = document.querySelector(".xhero"); if (!e) return false; e.remove(); return !document.querySelector(".xhero"); },
++  sameLegPlate: () => { const h = document.querySelector(".xhero img.scene-paint"), b = document.querySelector("header.scene img.scene-paint"); if (!h || !b) return false; const was = b.getAttribute("src"); b.setAttribute("src", h.getAttribute("src")); return was !== h.getAttribute("src") && b.getAttribute("src") === h.getAttribute("src"); },
++  none: () => false,
++};
++async function control(p, name, inject, checker, kind, re) {
++  const done = await p.evaluate(INJECT[inject]);
++  if (!done) return ["negative control " + name + ": the injection did not change the page, so nothing was tested"];
++  const found = await p.evaluate(checker, kind);
++  return found.some((m) => re.test(m)) ? [] : ["negative control " + name + ": defect injected but not rejected (" + (found.join("; ") || "no problems reported") + ")"];
++}
++
+ // Everything measured inside the page; returns a list of problems (empty = the accepted design is present).
+ const CHECK = () => {
+   const bad = [], v = document.querySelector("main.view") || document.body;
+@@ -102,13 +119,13 @@ const CHECK = () => {
+     }
+     if (errs.length) bad.push("page errors: " + errs.slice(0, 2).join(" | "));
+     if (shots) { fs.mkdirSync(shots, { recursive: true }); await p.evaluate(TOP); await p.waitForTimeout(100); await p.screenshot({ path: path.join(shots, `executive-${tag}.png`) }); }
+-    // negative control: without the hero the checker must object
+-    await p.evaluate(() => { const e = document.querySelector(".xhero"); if (e) e.remove(); });
+-    const ctl = await p.evaluate(CHECK);
+-    if (!ctl.some((m) => /hero/.test(m))) bad.push("negative control: removing the hero was not detected");
+-    // negative control: the same plate copied into the banner (the defect fixed in #262) must be rejected
+-    await p.evaluate(() => { const h = document.querySelector(".xhero img.scene-paint"), b = document.querySelector("header.scene"); if (h && b) b.insertBefore(h.cloneNode(true), b.firstChild); });
+-    if (!(await p.evaluate(PLATE_CHECK, "exec")).some((m) => /banner repeats|expected exactly 1/.test(m))) bad.push("negative control: a duplicate plate was not detected");
++    // negative controls, each on a fresh render of the correct page: duplicate banner plate first (needs the hero), then no hero
++    bad.push(...await control(p, "duplicate banner plate", "dupBanner", PLATE_CHECK, "exec", /banner repeats a painted plate/));
++    await p.evaluate(SETUP(office)); await p.evaluate(() => { document.querySelectorAll("img").forEach((i) => i.decode && i.decode().catch(() => {})); }); await p.waitForTimeout(250);
++    if ((await p.evaluate(PLATE_CHECK, "exec")).length) bad.push("page did not return to the correct state before the hero control");
++    bad.push(...await control(p, "missing hero", "removeHero", CHECK, null, /hero \(\.xhero\) is missing or hidden/));
++    // a no-op injection must be reported as untested: the control itself is tested
++    if (!(await control(p, "self-test", "none", CHECK, null, /./)).some((m) => /nothing was tested/.test(m))) bad.push("control self-test: a no-op injection was accepted");
+     console.log(`${bad.length ? "FAIL" : "ok  "} ${tag}${bad.length ? "  " + bad.join("; ") : ""}`);
+     if (bad.length) fails.push(tag);
+     await p.close();
+@@ -125,8 +142,8 @@ const CHECK = () => {
+     await p.waitForTimeout(250);
+     const tag = `leg-${w}x${h}`, bad = await p.evaluate(PLATE_CHECK, "leg");
+     if (errs.length) bad.push("page errors: " + errs.slice(0, 2).join(" | "));
+-    await p.evaluate(() => { const h = document.querySelector(".xhero img.scene-paint"), b = document.querySelector("header.scene img.scene-paint"); if (h && b) b.setAttribute("src", h.getAttribute("src")); });
+-    if (!(await p.evaluate(PLATE_CHECK, "leg")).some((m) => /same file/.test(m))) bad.push("negative control: a repeated legislator plate was not detected");
++    bad.push(...await control(p, "repeated legislator plate", "sameLegPlate", PLATE_CHECK, "leg", /paint the same file/));
++    if (!(await control(p, "self-test", "none", PLATE_CHECK, "leg", /./)).some((m) => /nothing was tested/.test(m))) bad.push("control self-test: a no-op injection was accepted");
+     console.log(`${bad.length ? "FAIL" : "ok  "} ${tag}${bad.length ? "  " + bad.join("; ") : ""}`);
+     if (bad.length) fails.push(tag);
+     await p.close();

@@ -1,0 +1,25 @@
+== M1 duplicate injection is a no-op
+FAIL gov-1280x720  negative control duplicate banner plate: the injection did not change the page, so nothing was tested
+FAIL gov-1440x900  negative control duplicate banner plate: the injection did not change the page, so nothing was tested
+Executive design lock failed: gov-1280x720, gov-1440x900, gov-1920x1080, pres-1280x720, pres-1440x900, pres-1920x1080
+exit=1
+== M2 checker stops reporting banner duplicates
+FAIL gov-1280x720  negative control duplicate banner plate: defect injected but not rejected (Executive screen has 2 painted plates (governor-office.webp, governor-office.webp), expected exactly 1)
+FAIL gov-1440x900  negative control duplicate banner plate: defect injected but not rejected (Executive screen has 2 painted plates (governor-office.webp, governor-office.webp), expected exactly 1)
+Executive design lock failed: gov-1280x720, gov-1440x900, gov-1920x1080, pres-1280x720, pres-1440x900, pres-1920x1080
+exit=1
+== M5 legislator injection is a no-op and two-plate rule removed
+ok   gov-1280x720
+ok   gov-1440x900
+Executive design lock failed: leg-1280x720, leg-1440x900, leg-1920x1080
+exit=1
+== M3 checker stops reporting a missing hero (message changed)
+FAIL gov-1280x720  negative control missing hero: defect injected but not rejected (something else)
+FAIL gov-1440x900  negative control missing hero: defect injected but not rejected (something else)
+Executive design lock failed: gov-1280x720, gov-1440x900, gov-1920x1080, pres-1280x720, pres-1440x900, pres-1920x1080
+exit=1
+== M4 hero removal is a no-op
+FAIL gov-1280x720  negative control missing hero: the injection did not change the page, so nothing was tested
+FAIL gov-1440x900  negative control missing hero: the injection did not change the page, so nothing was tested
+Executive design lock failed: gov-1280x720, gov-1440x900, gov-1920x1080, pres-1280x720, pres-1440x900, pres-1920x1080
+exit=1

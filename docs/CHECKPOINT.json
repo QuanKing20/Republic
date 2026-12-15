@@ -283,6 +283,19 @@
         "?? QA/screenshots/executive-lock-negative-control-1215/",
         "?? docs/research/executive-lock-negative-control-1215.md"
       ]
+    },
+    {
+      "at": "2026-12-15T14:42:54.081Z",
+      "branch": "claude/executive-lock-control-fix-1215",
+      "head": "8732d5fa600da9b6164e2718d3033760431fbd11",
+      "owner": "claude-exec-lock-fix-1215",
+      "remote": "8732d5fa600da9b6164e2718d3033760431fbd11",
+      "note": "Executive lock control fix: injection must apply and be rejected with defect-specific message; duplicate control ordered before hero removal; self-test for no-op injection; legislator exactly two distinct plates; correct 9/9, production mutant fails 6/6, five lock mutants rejected; tests-only, no production change, no merge",
+      "dirty": [
+        "M tools/qa/executive-design/browser-lock.js",
+        "?? QA/screenshots/executive-lock-control-fix-1215/",
+        "?? docs/research/executive-lock-control-fix-1215.md"
+      ]
     }
   ]
 }
