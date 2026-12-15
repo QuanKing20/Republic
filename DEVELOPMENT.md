@@ -1,3 +1,11 @@
+## Dec 15 GRAPHICS SYSTEM AUDIT (`claude/graphics-system-audit-1215`, from #264 `145e968a`)
+
+Whole-game visual audit with the real browser, a reusable desktop design system, and two isolated, off-by-default prototypes
+(`index.html?proto=a` "Ledger", `?proto=b` "Dispatch"; `src/proto.js`, `src/proto.css`; no gameplay, save or asset change).
+Evidence: `docs/design/graphics-audit-1215/` (ranked P0/P1/P2 register, screenshots, measurements); system: `docs/design/DESIGN-SYSTEM.md`.
+Tools: `tools/graphics/capture.js`, `tools/graphics/measure.js`. Known limits and uncovered screens are listed in VISUAL-AUDIT.md.
+Owner has not chosen a direction; nothing is enabled by default.
+
 ## Dec 15 FINAL CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-final-candidate-1215`, from #263 `5685250e1`)
 
 One reviewable candidate on isolated branch `freebuff/desktop-final-candidate-1215` from released #263

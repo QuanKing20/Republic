@@ -288,3 +288,6 @@ function helpH(){return`<h2 class="gh">Republic Handbook</h2><div class="gw"><na
 let GMODE=0;
 // openGuide() is contextual help for the current screen (its sections open); openGuide("welcome",0) is the plain handbook index (everything closed)
 function openGuide(id,mode){HLP=1;PRO=null;MNU=0;GQ="";GMODE=mode===undefined?(id?0:"ctx"):mode;GCUR=id||GTAB[tab]||GCUR;GOPEN={};if(GMODE)GOPEN[gCatOf(GCUR)]=true;render();if(typeof setTimeout=="function")setTimeout(()=>{const e=document.querySelector&&document.querySelector(".gi.on");if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"})},30)}
+
+// Design prototypes (off by default): ?proto=a|b loads src/proto.js synchronously before main.js. See docs/design/DESIGN-SYSTEM.md.
+if(typeof document!=="undefined"&&document.write&&/[?&]proto=/.test(location.search))document.write('<script src="src/proto.js"><\/script>');

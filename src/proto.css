@@ -1,0 +1,161 @@
+/* Republic visual-system prototypes. Loaded only when ?proto=a|b (see proto.js). Scoped to html.proto-a / html.proto-b.
+   Tokens are documented in docs/design/DESIGN-SYSTEM.md. No decorative art is added; only existing data is shown. */
+.proto-switch{position:fixed;right:12px;bottom:78px;z-index:80;display:flex;gap:4px;align-items:center;padding:4px 6px;border-radius:8px;background:#0b0f14;border:1px solid #3a4553;font:12px/1 system-ui,sans-serif;color:#a9b4c2}
+.proto-switch a{color:#d5dbe2;text-decoration:none;padding:5px 8px;border-radius:5px}.proto-switch a.on{background:#3a4a5e;color:#fff}.proto-switch a:focus-visible{outline:2px solid #e3c27a}
+
+/* ===== shared tokens + resets for both prototypes ===== */
+html.proto{--fs-xs:12px;--fs-sm:13px;--fs-md:14.5px;--fs-lg:17px;--fs-xl:22px;--fs-2xl:28px;--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--r:6px}
+html.proto body{font-size:var(--fs-md);line-height:1.5}
+html.proto body:before{display:none}
+/* no decorative plates: the page title is text; the painted portrait art that carries meaning (people) stays */
+html.proto .scene,html.proto .office-head .scene-paint,html.proto .hero-folio,html.proto .exec-hero .scene-paint{display:none!important}
+html.proto .view{max-width:1320px;padding:var(--sp4) var(--sp5)}
+html.proto .view .scene+*{margin-top:0}
+/* readable floors: nothing below 12px, no letter-spaced micro caps */
+html.proto small,html.proto .dossier-label,html.proto .dossier-detail,html.proto .command-kicker,html.proto .ng{font-size:var(--fs-xs)!important;letter-spacing:.04em}
+html.proto .ng{letter-spacing:.08em}
+html.proto .c h3,html.proto .office-sec-head h3{font-size:var(--fs-sm);letter-spacing:.06em}
+html.proto button{border-radius:var(--r)}
+html.proto :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* ================= PROTOTYPE A "LEDGER": cool slate, left rail, compact, document-like ================= */
+html.proto-a{--bg:#151a20;--rail:#11161b;--pan:#1c232b;--pan2:#232c36;--ln:#34404d;--tx:#d4dae1;--mut:#a3aebb;--br:#b79a5c;--br2:#d3b878;--focus:#e3c27a;--rw:188px;--top:52px;--bar:54px}
+html.proto-a body{background:var(--bg)}
+html.proto-a .rail{padding:12px 8px;background:var(--rail)}
+html.proto-a .brand{padding-bottom:10px;margin-bottom:6px}html.proto-a .brand h1{font-size:16px}
+html.proto-a .nv{padding:7px 10px;font-size:var(--fs-md)}
+html.proto-a .nv.on{background:#232c36;color:#e8ecf1;border-left-color:var(--br)}
+html.proto-a .main{padding-bottom:calc(var(--bar) + 12px)}
+html.proto-a .top.dossier-ribbon{height:var(--top);padding:4px 20px;gap:14px;background:#12171dF2;backdrop-filter:none}
+html.proto-a .dossier-identity img{width:36px;height:36px}
+html.proto-a .dossier-person .dossier-label,html.proto-a .dossier-person .sub{display:none}
+html.proto-a .dossier-person h2{font-size:16px}
+html.proto-a .dossier-resources{gap:6px}
+html.proto-a .dossier-metric{padding:3px 10px;background:transparent;border:0;border-left:1px solid var(--ln);border-radius:0;display:grid;grid-template-columns:auto auto;gap:0 8px;align-items:baseline}
+html.proto-a .dossier-metric .dossier-detail,html.proto-a .dossier-metric .dossier-meter{display:none}
+html.proto-a .dossier-metric .dossier-value{font:600 16px var(--sans);color:var(--tx)}
+html.proto-a .dossier-group{display:flex;gap:0;background:none;border:0;padding:0}
+html.proto-a .cmd{left:var(--rw);height:var(--bar);padding:8px 20px;background:#11161bF5;backdrop-filter:none}
+html.proto-a .cmd .big{background:#b79a5c;color:#16130a;border-color:#b79a5c;box-shadow:none;font-weight:600}
+html.proto-a .cmd .when{font-size:16px}
+/* cards: flat, one border, no gradients */
+html.proto-a .c,html.proto-a .doc,html.proto-a .person-card,html.proto-a .people-summary,html.proto-a .office-head{background:var(--pan)!important;border:1px solid var(--ln)!important;box-shadow:none!important;border-radius:8px}
+html.proto-a .office-head{display:flex;align-items:center;gap:16px;padding:12px 16px;min-height:0!important}
+html.proto-a .office-head-portrait img{width:72px!important;height:72px!important;border-radius:6px;object-fit:cover}
+html.proto-a .office-head-id h1{font-size:var(--fs-2xl);color:#e6e9ee}
+html.proto-a .office-head-line{font-size:var(--fs-md);color:var(--mut);margin:2px 0 0}
+html.proto-a .scene-heading{padding:0}
+/* page titles for tabs whose banner is hidden: restore a plain text header from the first heading */
+html.proto-a .view>header.scene{display:block!important;background:none!important;border:0!important;min-height:0!important;padding:0 0 var(--sp3)!important}
+html.proto-a .view>header.scene>*:not(.cap){display:none!important}
+html.proto-a .view>header.scene .cap{background:none!important;min-height:0!important;padding:0!important}
+html.proto-a .view>header.scene h2{font-size:var(--fs-2xl)!important;color:#e6e9ee}
+html.proto-a .view>header.scene p{color:var(--mut)!important;font-size:var(--fs-md)}
+html.proto-a .view>header.scene small{color:var(--br2)!important}
+/* People: compact two-column roster, quiet portrait chips */
+html.proto-a .g.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+html.proto-a .view .k.person-card{min-height:0!important;grid-template-columns:56px 1fr!important;padding:8px 10px!important;gap:10px}
+html.proto-a .person-card img.pt{width:56px!important;height:56px!important;border-radius:6px;object-fit:cover}
+html.proto-a .person-name{font:600 var(--fs-lg)/1.2 var(--sans)!important;color:#e3e7ec!important}
+html.proto-a .person-card small{color:var(--mut)!important}
+html.proto-a .people-summary{padding:12px 16px}
+html.proto-a .tabs button{font-size:var(--fs-sm)}
+@media(min-width:1760px){html.proto-a .g.people-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* ================= PROTOTYPE B "DISPATCH": warm graphite, top navigation, editorial rows ================= */
+html.proto-b{--bg:#1a1917;--rail:#141311;--pan:#201f1c;--pan2:#292723;--ln:#3b3832;--tx:#dad6cc;--mut:#a9a395;--br:#8fae9c;--br2:#a9c7b5;--focus:#d9b36a;--rw:0px;--nav:48px;--top:44px;--bar:52px}
+html.proto-b body{background:var(--bg);font-family:"Segoe UI",system-ui,sans-serif}
+html.proto-b .rail{inset:0 0 auto 0!important;width:auto!important;height:var(--nav);flex-direction:row!important;align-items:center;padding:0 16px!important;gap:6px;background:var(--rail);border-right:0;border-bottom:1px solid var(--ln);overflow:hidden}
+html.proto-b .brand{padding:0 12px 0 0!important;margin:0!important;border:0!important}
+html.proto-b .brand small,html.proto-b .brand .seal{display:none}
+html.proto-b .brand h1{font-size:15px;color:#e4dfd2}
+html.proto-b .rail nav{flex-direction:row!important;gap:0;align-items:center;overflow-x:auto;scrollbar-width:none}
+html.proto-b .ng{display:none}
+html.proto-b .nv{padding:0 11px;height:var(--nav);border-left:0!important;border-bottom:3px solid transparent;border-radius:0;font-size:var(--fs-sm);gap:6px;white-space:nowrap}
+html.proto-b .nv .ic{display:none}
+html.proto-b .nv.on{background:none;color:#efe9da;border-bottom-color:var(--br)}
+html.proto-b .nv .nb{background:#d9b36a;margin-left:4px}
+html.proto-b .rail .foot{flex-direction:row;border:0;padding:0;margin-left:auto}
+html.proto-b .rail .foot .nv span{display:none}html.proto-b .rail .foot .nv .ic{display:inline-block}
+html.proto-b .rail .foot .nv{padding:0 8px}
+html.proto-b .main{margin-left:0!important;padding-top:var(--nav);padding-bottom:calc(var(--bar) + 12px)}
+html.proto-b .top.dossier-ribbon{position:static!important;height:var(--top);padding:4px 24px;gap:16px;background:#171613;backdrop-filter:none;border-bottom:1px solid var(--ln)}
+html.proto-b .dossier-identity img{width:32px;height:32px}
+html.proto-b .dossier-person .dossier-label{display:none}
+html.proto-b .dossier-person h2{font-size:15px;display:inline}
+html.proto-b .dossier-person .sub{display:inline;margin-left:8px}
+html.proto-b .dossier-metric{padding:0 12px;background:none;border:0;border-left:1px solid var(--ln);border-radius:0;display:flex;gap:6px;align-items:baseline}
+html.proto-b .dossier-metric .dossier-detail,html.proto-b .dossier-metric .dossier-meter{display:none}
+html.proto-b .dossier-metric .dossier-value{font:600 15px var(--sans)}
+html.proto-b .dossier-group{display:flex;background:none;border:0;padding:0}
+html.proto-b .cmd{left:0!important;height:var(--bar);padding:6px 24px;background:#141311F7;backdrop-filter:none}
+html.proto-b .cmd .big{background:#d9b36a;color:#1d1608;border-color:#d9b36a;box-shadow:none;font-weight:600}
+html.proto-b .view{max-width:1240px;margin:0 auto}
+/* flat editorial panels: a rule and a heading, not a box */
+html.proto-b .c,html.proto-b .doc,html.proto-b .people-summary{background:transparent!important;border:0!important;border-top:2px solid #4a463d!important;border-radius:0!important;box-shadow:none!important;padding:12px 2px!important}
+html.proto-b .c h3,html.proto-b .office-sec-head h3,html.proto-b .office-sec-head b{color:#cfc9ba}
+html.proto-b .office-urgent,html.proto-b .it{background:var(--pan)!important;border:1px solid var(--ln)!important;border-left:3px solid #d9b36a!important;border-radius:4px;padding:10px 12px!important;margin:8px 0}
+/* Office header: slim strip with the single painted plate dimmed to the right, one portrait */
+html.proto-b .office-head{display:flex;align-items:center;gap:16px;position:relative;padding:10px 0 14px!important;min-height:0!important;background:none!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
+html.proto-b .office-head .scene-paint{display:block!important;position:absolute;inset:0 0 0 45%;width:55%!important;height:100%!important;object-fit:cover;opacity:.28;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);z-index:0}
+html.proto-b .office-head>*:not(.scene-paint){position:relative;z-index:1}
+html.proto-b .office-head-portrait img{width:64px!important;height:64px!important;border-radius:50%;object-fit:cover}
+html.proto-b .office-head-id h1{font:600 var(--fs-2xl) var(--serif);color:#efe9da}
+html.proto-b .office-head-line{color:var(--mut);margin:2px 0 0}
+html.proto-b .view>header.scene{display:block!important;background:none!important;border:0!important;min-height:0!important;padding:0 0 10px!important;border-bottom:1px solid var(--ln)!important;margin-bottom:var(--sp3)}
+html.proto-b .view>header.scene>*:not(.cap){display:none!important}
+html.proto-b .view>header.scene .cap{background:none!important;min-height:0!important;padding:0!important}
+html.proto-b .view>header.scene h2{font:600 var(--fs-2xl) var(--serif)!important;color:#efe9da}
+html.proto-b .view>header.scene p{color:var(--mut)!important}html.proto-b .view>header.scene small{color:var(--br2)!important}
+/* People: a ledger of rows, one line per colleague */
+html.proto-b .g.people-grid{grid-template-columns:1fr!important;gap:0}
+html.proto-b .view .k.person-card{display:grid!important;grid-template-columns:44px minmax(180px,1.2fr) minmax(0,2fr)!important;align-items:center;min-height:0!important;padding:6px 8px!important;gap:12px;background:transparent!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;box-shadow:none!important}
+html.proto-b .view .k.person-card:hover{background:var(--pan2)!important}
+html.proto-b .person-card img.pt{width:40px!important;height:40px!important;border-radius:50%;object-fit:cover}
+html.proto-b .person-name{font:600 var(--fs-md)/1.2 var(--sans)!important;color:#e6e1d4!important}
+html.proto-b .person-card small{color:var(--mut)!important}
+/* narrow / zoomed windows: nothing sticky except the Advance bar; ribbon scrolls away */
+@media(max-width:900px),(max-height:640px){html.proto .top.dossier-ribbon{position:static!important;height:auto}html.proto-b .rail{position:static!important;height:auto;flex-wrap:wrap}html.proto-b .main{padding-top:0}}
+
+/* ===== specificity fixes (the shipped CSS scopes Office/People rules with .shell .view[data-screen]) ===== */
+html.proto .top.dossier-ribbon .dossier-metric,html.proto .top.dossier-ribbon .dossier-label,html.proto .top.dossier-ribbon .dossier-value{white-space:nowrap}
+html.proto .top.dossier-ribbon .dossier-metric{min-width:0;width:auto;flex:none}
+html.proto .top.dossier-ribbon .dossier-group{gap:0;flex-wrap:nowrap}
+html.proto .top.dossier-ribbon .dossier-slot-track{display:none}
+html.proto .top.dossier-ribbon .dossier-resources{flex-wrap:nowrap;align-items:center}
+html.proto .top.dossier-ribbon .dossier-metric .dossier-label{color:var(--mut)}
+html.proto-a .shell .view[data-screen="Office"] .office-head{min-height:0;padding:12px 16px;gap:16px;background:var(--pan)}
+html.proto-a .shell .view[data-screen="Office"] .office-head-portrait .pt{width:72px;height:72px;border-radius:6px;object-fit:cover}
+html.proto-a .shell .view[data-screen="Office"] .office-head h1{font-size:var(--fs-2xl)}
+html.proto-a .office-head::after,html.proto-b .office-head::after{display:none!important}
+html.proto-b .shell .view[data-screen="Office"] .office-head{min-height:0;padding:10px 0 14px;gap:16px}
+html.proto-b .shell .view[data-screen="Office"] .office-head-portrait .pt{width:64px;height:64px;border-radius:50%;object-fit:cover}
+html.proto-b .shell .view[data-screen="Office"] .office-head h1{font:600 var(--fs-2xl) var(--serif)}
+html.proto-b .shell .view[data-screen="Office"] .office-head-role,html.proto-b .shell .view[data-screen="Office"] .office-head-line{color:var(--mut)}
+html.proto-a .view .person-art .pt{width:56px;height:56px;aspect-ratio:1;border-radius:6px}
+html.proto-a .view .k.person-card{grid-template-columns:56px minmax(0,1fr)}
+html.proto-a .view .person-name{font:600 var(--fs-lg)/1.2 var(--sans);color:#e3e7ec}
+html.proto-b .view .person-art .pt{width:44px;height:44px;aspect-ratio:1;border-radius:50%}
+html.proto-b .view .k.person-card{grid-template-columns:48px minmax(0,1fr)}
+html.proto-b .view .person-info{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1fr);column-gap:20px;align-items:center}
+html.proto-b .view .person-info>*{grid-column:1}
+html.proto-b .view .person-info .person-relationship{grid-column:2;grid-row:1/span 3;margin:0;padding:0}
+html.proto-b .view .person-name{font:600 var(--fs-md)/1.2 var(--sans);color:#e6e1d4}
+html.proto .top.dossier-ribbon .dossier-metric{flex:0 0 auto!important;width:auto!important;max-width:none!important;overflow:visible!important;min-height:0!important}
+html.proto .top.dossier-ribbon .dossier-resources,html.proto .top.dossier-ribbon .dossier-group{min-width:0;flex:0 1 auto!important;width:auto!important;display:flex!important;grid-template-columns:none!important}
+html.proto .top.dossier-ribbon .dossier-metric{display:flex!important;flex-direction:row!important;align-items:baseline;gap:8px}
+html.proto .top.dossier-ribbon .dossier-person .sub{white-space:nowrap}
+html.proto-b .top.dossier-ribbon .dossier-person{display:flex;align-items:baseline;white-space:nowrap}
+html.proto .top.dossier-ribbon .dossier-group{flex:none!important;width:max-content!important;max-width:none!important}
+html.proto .top.dossier-ribbon .dossier-person h2{white-space:nowrap}
+html.proto .top.dossier-ribbon .dossier-label{text-transform:none;letter-spacing:0;font-size:var(--fs-sm)!important}
+html.proto-b .top.dossier-ribbon .dossier-person .sub{display:none}
+html.proto .top.dossier-ribbon .dossier-metric{padding-left:10px!important;padding-right:10px!important}
+html.proto .top.dossier-ribbon .dossier-resources{gap:2px!important;margin-left:auto}
+html.proto .campaign-hero-portrait .pt,html.proto .campaign-hero-portrait img{width:72px!important;height:72px!important;border-radius:6px;object-fit:cover}
+/* type floor: party badges, kickers, nav counts, chart headings and tags never go below 12px */
+html.proto .pb,html.proto .kick,html.proto .nb,html.proto .ch,html.proto .hp,html.proto .dateline,html.proto .lgd,html.proto .dn2,html.proto .press-tabs-meta,html.proto .press-section-label,html.proto .tag,html.proto .rail .foot .nv,html.proto .on{font-size:max(12px,1em)}
+html.proto .pb,html.proto .kick,html.proto .nb,html.proto .ch,html.proto .hp{font-size:12px!important}
+/* width tiers: 1280 keeps one row; 1920 widens the reading column instead of leaving margins */
+@media(max-width:1400px){html.proto .top.dossier-ribbon .dossier-person h2{display:none}html.proto .top.dossier-ribbon .dossier-metric{padding-left:7px!important;padding-right:7px!important}html.proto .top.dossier-ribbon{gap:8px;padding-left:12px;padding-right:12px}html.proto-b .nv{padding:0 7px}html.proto-b .brand{display:none}html.proto .top.dossier-ribbon>button,html.proto .top.dossier-ribbon .guide{margin-left:4px}}
+@media(min-width:1700px){html.proto-a .view,html.proto-b .view{max-width:1560px}}
