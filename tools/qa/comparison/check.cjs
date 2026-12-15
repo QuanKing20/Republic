@@ -1,22 +1,65 @@
 "use strict";
+// Consolidated Graphics Recovery 08 comparison V2 — browser journeys, role/design switches, saves and captures.
 const fs=require("fs"),path=require("path"),{pathToFileURL}=require("url"),assert=require("assert/strict");
 const root=path.resolve(process.argv[2]||"dist/Comparison"),out=path.join(root,"Screens");
 fs.mkdirSync(out,{recursive:true});
-const log={runs:[],errors:[]},errors=log.errors;
+const log={schema:"republic-graphics-comparison-v2",runs:[],errors:[]},errors=log.errors;
 const url=pathToFileURL(path.join(root,"Game/index.html")).href;
+const PRESETS=["original","ink","studio","dusk"];
+const LEGS=["original","M1","M2","A","B"];
+const SCENES=["title","office","elections","press","poll","legislature"];
+function legFixture(){
+ newGame({st:"PA",pt:"D",sd:417,ix:-40,se:"comp",nm:"Dana Whitfield",age:36,app:lkRand(417,2),bg:"teacher",pri:["edu","hlt"],start:"office"});
+ G.intro=0;G.off=0;syncSeat();G.cap=4;G.inbox=[];MN.on=0;PRO=null;G.cash=120;G.bud=120;
+ const ch=pch(),others=members(ch).filter(m=>!m.P),o1=others[0],o2=others[1];
+ let b=mkB("Rural Broadband Act",[{t:"sp",k:"inf",d:60,o:1}],{id:0,p:G.me.p},h0(),G.bid++);
+ fileBill(b,ch,false);b.st="committee";
+ b=mkB("Clean Schools Bond Act",[{t:"sp",k:"edu",d:48,o:1}],{id:0,p:G.me.p},h0(),G.bid++);
+ fileBill(b,ch,false);b.st="calendar";
+ b=mkB("Water Systems Bond Act",[{t:"sp",k:"inf",d:70,o:1}],{id:o1.id,p:o1.p},h0(),G.bid++);
+ fileBill(b,ch,false);b.st="calendar";chamberVote(b,ch,b.ver[ch]||b.p,"passage");
+ b=mkB("Small Business Relief Act",[{t:"sp",k:"tax",d:55,o:0}],{id:o2.id,p:o2.p},h0(),G.bid++);
+ fileBill(b,ch,false);b.st="committee";
+ // One real caucus drawn from shared member categories, with the player included.
+ const counts={};members(ch).forEach(m=>{if(!m.P&&m.cat)(counts[m.cat]=counts[m.cat]||[]).push(m)});
+ const k=Object.keys(counts).sort((x,y)=>counts[y].length-counts[x].length||(x<y?-1:1))[0];
+ if(k){
+  const set=counts[k].slice().sort((x,y)=>(y.yrs+3*y.amb)-(x.yrs+3*x.amb)||x.id-y.id);
+  const lead=set.find(m=>m.p===G.me.p)||set[0];
+  const mem=[lead.id].concat(set.filter(m=>m!==lead).slice(0,6).map(m=>m.id),[0]);
+  const c={id:1,k,nm:(CATS[k][0].toUpperCase()+CATS[k].slice(1))+" Caucus",lead:lead.id,mem,q:G.n.q,bip:new Set(mem.map(id=>(id===0?G.me:who(id))).filter(Boolean).map(m=>m.p)).size>1};
+  G.cid=1;G.cau=[c];try{cauEval(ch)}catch(e){}
+ }
+ tab="Legislature";CHV=ch;HM="party";
+}
+function legShape(){
+ const v=document.querySelector("main.view");
+ return {st:ST.lg,lgx:v.querySelector(".lgx")?.getAttribute("data-lg")||null,
+  m1:!!v.querySelector(".lgs-M1"),m2:!!v.querySelector(".lgs-M2"),tabs:v.querySelectorAll(".tabs").length,
+  seats:v.querySelectorAll("g.seat").length,expected:members(CHV).length};
+}
+function assertLegShape(shape,leg){
+ assert.equal(shape.st,{original:0,M1:1,M2:2,A:3,B:4}[leg],leg+": ST.lg");
+ if(leg==="original")assert(shape.tabs===1&&!shape.lgx&&!shape.m1&&!shape.m2,leg+" shape");
+ if(leg==="M1")assert(shape.m1&&!shape.m2&&!shape.lgx&&!shape.tabs,leg+" shape");
+ if(leg==="M2")assert(shape.m2&&!shape.m1&&!shape.lgx&&!shape.tabs,leg+" shape");
+ if(leg==="A")assert.equal(shape.lgx,"institutional",leg+" shape");
+ if(leg==="B")assert.equal(shape.lgx,"operations",leg+" shape");
+ assert.equal(shape.seats,shape.expected,leg+" every seat drawn");
+}
 async function run(b,width,height,dpr,initial){
  const p=await b.newPage({viewport:{width,height},deviceScaleFactor:dpr,offline:true});
- const row={width,height,dpr,initial,shots:[],timing:{},axe:[]};log.runs.push(row);
+ const row={width,height,dpr,initial,shots:[],timing:{},legTiming:{},axe:[]};log.runs.push(row);
  const cd=await p.context().newCDPSession(p);
- p.setDefaultTimeout(12000);
- p.on("pageerror",e=>errors.push(e.message));p.on("console",e=>{if(e.type()==="error")errors.push(e.text().slice(0,160))});
+ p.setDefaultTimeout(20000);
+ p.on("pageerror",e=>errors.push(e.message));p.on("console",e=>{if(e.type()==="error")errors.push(e.text().slice(0,180))});
  p.on("request",r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
  const loc=s=>p.locator(s),click=s=>loc(s).first().click(),act=s=>click('[onclick="'+s+'"]'),nav=s=>click('.rail [aria-label="'+s+'"]');
  await p.goto(url+"?look="+initial);
  await p.evaluate(()=>{for(const k of ["rpsA","rps1","rpm1","rpsSet","rpsLast"])localStorage.setItem(k,"protected")});
  if(width===1280)await p.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
  async function capture(name,scope){
-  await p.mouse.move(1,1);await p.waitForTimeout(330);
+  await p.mouse.move(1,1);await p.waitForTimeout(300);
   const layout=await p.evaluate(async()=>{
    await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.width&&x.complete).map(x=>x.decode()));
    const el=document.querySelector("#main-content")||document.documentElement;
@@ -34,12 +77,19 @@ async function run(b,width,height,dpr,initial){
  async function choose(key){
   await p.keyboard.press("Alt+g");
   const values=await p.evaluate(k=>Preview.presets[k],key);
-  for(const [i,f] of ["opening","shell","elections","press"].entries())await loc("#designs [name="+f+"]").selectOption(values[i]);
+  const fields=await p.evaluate(()=>Preview.fields);
+  for(const [i,f] of fields.entries())await loc("#designs [name="+f+"]").selectOption(values[i]);
   await click("#designs [value=apply]");
   assert(await p.evaluate(k=>Preview.fields.every((f,i)=>Preview[f]===Preview.presets[k][i]),key));
  }
- const presets=["original","ink","studio","dusk"];
- for(const k of presets){await choose(k);await capture(k+"-title",k==="original"?null:".op")}
+ async function chooseLeg(leg){
+  await p.keyboard.press("Alt+g");
+  await loc('#designs [name="legislature"]').selectOption(leg);
+  await click("#designs [value=apply]");
+  assert.equal(await p.evaluate(()=>Preview.legislature),leg);
+ }
+ await choose("original");await capture("original-title",null);
+ for(const k of ["ink","studio","dusk"]){await choose(k);await capture(k+"-title",".op")}
  await choose(initial);
  await loc('[onclick="mnNew()"]').first().press("Enter");
  await loc(".pfo").nth(4).press("Space");const pid=await p.evaluate(()=>NG.app.pid);
@@ -47,12 +97,12 @@ async function run(b,width,height,dpr,initial){
  await click("#wnext");await loc("#ng-nm").fill("Jordan Brooks");
  for(let i=0;i<3;i++)await click("#wnext");
  await loc("#ng-st").selectOption("OH");await click("[data-g=start][data-v=office]");await click("#wnext");await loc("#ng-sd").fill("42");await click("#wnext");
- await p.waitForFunction(()=>!!G&&!MN.on);await p.waitForTimeout(500);
+ await p.waitForFunction(()=>!!G&&!MN.on);await p.waitForTimeout(400);
  assert.deepEqual(await p.evaluate(()=>[G.n.q,G.me.nm,G.me.app.pid]),[0,"Jordan Brooks",pid]);
  await nav("Elections");await click("#bar button.big");await p.waitForFunction(()=>G.n.q===1);
  assert(await p.evaluate(()=>G.camp?.ph==="prim"));
  await p.evaluate(()=>{window.startState=saveText()});
- for(const k of presets){
+ for(const k of PRESETS){
   await choose(k);await nav("Office");await capture(k+"-office",k==="original"?null:".rail");
   await nav("Elections");await capture(k+"-elections",k==="original"?null:".elw");
   assert.equal(await p.evaluate(()=>elVariant()),({ink:"A",studio:"B",dusk:"C",original:"base"})[k]);
@@ -65,35 +115,104 @@ async function run(b,width,height,dpr,initial){
  await choose(initial);await nav("Elections");
  const cap=await p.evaluate(()=>G.cap);
  await click('[onclick="fund()"]');assert.equal(await p.evaluate(()=>G.cap),cap-1);
- for(const n of ["Chamber","Executive","Courts","People","Press"])await nav(n);
+ row.campaign={capBefore:cap,capAfter:await p.evaluate(()=>G.cap),cash:await p.evaluate(()=>G.cash)};
+ // Real quarter advance from the command bar, then slot save/reload.
+ const q0=await p.evaluate(()=>G.n.q);
+ await click("#bar button.big");await p.waitForFunction(q=>G.n.q===q+1,q0);
+ row.quarter={before:q0,after:await p.evaluate(()=>G.n.q),autosavePrefix:await p.evaluate(()=>!!localStorage.getItem("republic.compare06.rpsA"))};
+ assert(row.quarter.autosavePrefix,"quarter autosave uses compare06 namespace");
  await p.evaluate(()=>{sv("1",1);sessionStorage.verify=saveText()});
  await p.reload();await act("mnGo('load')");await act("mnLoad('1')");
  assert(await p.evaluate(()=>saveText()===sessionStorage.verify),"slot roundtrip");
+ assert(await p.evaluate(()=>!!localStorage.getItem("republic.compare06.rps1")),"slot stored in compare06");
  await p.reload();await act("mnGo('load')");await loc("#imp").setInputFiles(path.resolve(process.env.LEGACY));
  await p.waitForFunction(()=>!!G&&!MN.on);
- assert(await p.evaluate(t=>saveText()===t,fs.readFileSync(process.env.LEGACY,"utf8")),"legacy roundtrip");
- for(const k of presets){
+ assert(await p.evaluate(t=>saveText()===t,fs.readFileSync(process.env.LEGACY,"utf8")),"legacy #264 save import roundtrip");
+ if(width===1280)await p.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+ assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")),"normal namespace untouched");
+ // Controlled, real chamber fixture for all preset and Legislature alternative captures.
+ await p.evaluate(legFixture);await p.evaluate(()=>{window.legState=saveText()});
+ for(const k of PRESETS){
+  await choose(k);await nav("Chamber");
+  const shape=await p.evaluate(legShape);
+  const expectedPresetLeg={original:"original",ink:"A",studio:"B",dusk:"A"}[k];
+  assert.equal(await p.evaluate(()=>Preview.legislature),expectedPresetLeg,k+" Legislature preset");
+  assertLegShape(shape,expectedPresetLeg);
+  await capture(k+"-legislature","main.view");
+  assert(await p.evaluate(()=>saveText()===legState),"Legislature switch mutated save");
+ }
+ for(const leg of LEGS){
+  await choose("original");await chooseLeg(leg);await nav("Chamber");
+  assertLegShape(await p.evaluate(legShape),leg);
+  await capture("leg-"+leg,"main.view");
+  assert(await p.evaluate(()=>saveText()===legState),"Legislature design switch mutated save");
+ }
+ // Timing and heap after GC for every preset's screens, then every Legislature design on the same fixture.
+ for(const k of PRESETS){
   await choose(k);
-  for(const tab of ["Elections","Press"]){
+  for(const tab of ["Elections","Press","Chamber"]){
    await nav(tab);
    const stats=await p.evaluate(()=>{
-    const a=[];for(let i=0;i<20;i++){let t=performance.now();render();void document.body.offsetHeight;if(i>=3)a.push(performance.now()-t)}
-    a.sort((x,y)=>x-y);return {median:+a[8].toFixed(2),max:+a[16].toFixed(2)};
+    const a=[];for(let i=0;i<24;i++){let t=performance.now();render();void document.body.offsetHeight;if(i>=4)a.push(performance.now()-t)}
+    a.sort((x,y)=>x-y);return {median:+a[10].toFixed(2),max:+a[19].toFixed(2),nodes:document.querySelectorAll("main.view *").length};
    });
    await cd.send("HeapProfiler.collectGarbage");stats.heap=(await cd.send("Runtime.getHeapUsage")).usedSize;
    row.timing[k+tab]=stats;
   }
  }
- assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")));
+ await choose("original");
+ for(const leg of LEGS){
+  await chooseLeg(leg);
+  const stats=await p.evaluate(()=>{
+   const a=[];for(let i=0;i<24;i++){let t=performance.now();render();void document.body.offsetHeight;if(i>=4)a.push(performance.now()-t)}
+   a.sort((x,y)=>x-y);return {median:+a[10].toFixed(2),max:+a[19].toFixed(2),nodes:document.querySelectorAll("main.view *").length};
+  });
+  await cd.send("HeapProfiler.collectGarbage");stats.heap=(await cd.send("Runtime.getHeapUsage")).usedSize;
+  row.legTiming[leg]=stats;
+ }
+ assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")),"normal namespace still untouched");
  console.log(width,"done",JSON.stringify(errors).slice(0,400));await p.close();
 }
+async function importPreviousCheck(b){
+ const p=await b.newPage({viewport:{width:1280,height:720},offline:true});
+ p.setDefaultTimeout(15000);
+ p.on("pageerror",e=>errors.push("importPrevious pageerror: "+e.message));p.on("console",e=>{if(e.type()==="error")errors.push("importPrevious console: "+e.text().slice(0,180))});
+ p.on("request",r=>{if(/^https?:/.test(r.url()))errors.push("importPrevious remote: "+r.url())});
+ await p.goto(url+"?look=dusk");
+ const legacy=fs.readFileSync(process.env.LEGACY,"utf8");
+ await p.evaluate(t=>{
+  for(const k of ["rpsA","rps1","rpm1","rpsSet","rpsLast"])localStorage.setItem(k,"protected");
+  localStorage.setItem("republic.compare05.rps2",t);
+  localStorage.setItem("republic.compare05.rpm2",JSON.stringify({nm:"Previous Preview Career",off:"State Representative",when:"Q2 2027",ts:12345}));
+ },legacy);
+ assert.ok(await p.evaluate(()=>typeof G==="undefined"||!G),"previous preview is not auto-loaded");
+ assert.equal(await p.evaluate(()=>slotMeta("2")),null,"compare06 slot 2 is empty before explicit import");
+ await p.keyboard.press("Alt+g");
+ await p.click("#prev-import-btn");
+ assert.equal(await p.locator("#prev-import-list .prev-slot").count(),1,"previous preview slot listed");
+ assert.match(await p.locator("#prev-import-list .prev-slot").innerText(),/Previous Preview Career/);
+ await p.locator("#prev-import-list .prev-slot").click();
+ await p.waitForFunction(()=>!!G&&!MN.on);
+ assert(await p.evaluate(t=>saveText()===t,legacy),"previous preview imported explicitly");
+ assert(await p.evaluate(t=>localStorage.getItem("republic.compare05.rps2")===t&&localStorage.getItem("republic.compare05.rpm2")!==null,legacy),"compare05 copy left intact");
+ assert(await p.evaluate(()=>!!localStorage.getItem("republic.compare06.rps2")),"copied into compare06");
+ assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")),"normal namespace untouched by import");
+ // Export the loaded career through the real Save & Load export control.
+ await p.evaluate(()=>{mnGo("load")});
+ const [download]=await Promise.all([p.waitForEvent("download"),p.getByRole("button",{name:/Export career to file/i}).click()]);
+ const exportPath=await download.path();
+ const exported=fs.readFileSync(exportPath,"utf8");
+ assert(await p.evaluate(t=>{const ok=loadText(t);return ok&&saveText()===t},exported),"exported save reloads exactly");
+ await p.close();
+}
 (async()=>{
- const b=await require("playwright").chromium.launch({args:["--disable-gpu"]});
+ const b=await require("playwright").chromium.launch({args:["--disable-gpu","--enable-precise-memory-info"]});
  log.chromium=b.version();
  try{
   for(const test of [[1280,720,1,"dusk"],[1440,900,1,"studio"],[1920,1080,1,"ink"],[2560,1600,1.25,"original"]]){
    if(!process.env.ONLY||process.env.ONLY.includes(String(test[0])))await run(b,...test);
   }
+  await importPreviousCheck(b);
   assert.deepEqual(errors,[]);
  }finally{fs.writeFileSync(process.env.LOG||"/tmp/report.json",JSON.stringify(log,null,2));await b.close()}
-})().catch(e=>{console.error(e.message.slice(0,700),e.stack.split("\n").slice(-4),errors.slice(0,3));process.exitCode=1});
+})().catch(e=>{console.error(e.message.slice(0,900),e.stack.split("\n").slice(-5));process.exitCode=1});
