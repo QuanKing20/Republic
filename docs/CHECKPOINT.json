@@ -270,6 +270,15 @@
       "remote": "9e8fbb267a692a23e76c062a6c66707de1461fee",
       "note": "Release closure: integrated 4447f299 regression fix, 8fcfdfaf security correction and #260 campaign lifecycle (8/8; 7/8 fail on base); exact 133-case profile from run 49414184399 (815s six-shard model vs 1186s four); full suite 1726/1714/12/0, Pillow 10/10, Playwright 24/24, audit-m16 0/0/0, package 588 sha 24198073 with 6/6 browser acceptance, secret scan 0, saves/artwork/#261 untouched; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T14:29:16.321Z",
+      "branch": "freebuff/desktop-final-candidate-1215",
+      "head": "a91e630f659db825f2fad06912f05dd7093aa97c",
+      "owner": "desktop-final-candidate-1215",
+      "remote": "abde0ac55123ba73d4ef1f703476841cbc8741e8",
+      "note": "Final consolidated desktop candidate: #262 graphics integrated on #263, W1-W5 security tests closed, opt-in/design/package/save/a11y gates pass; full tracked suite 1731/1721/10 skip/0 fail; package 588 sha bbb3053c with 7/7 acceptance; kit dev-only; 133 cases and six shards preserved; no merge.",
+      "dirty": []
     }
   ]
 }
