@@ -1,0 +1,409 @@
+{
+  "schema": 1,
+  "kind": "final-desktop-acceptance-manifest",
+  "createdAt": "2026-12-15T14:55:00Z",
+  "evidenceSnapshotAt": "2026-12-15T14:50:57Z",
+  "candidate": {
+    "pr": 264,
+    "prUrl": "https://github.com/QuanKing20/Republic/pull/264",
+    "state": "OPEN_DRAFT",
+    "frozen": true,
+    "branch": "freebuff/desktop-final-candidate-1215",
+    "head": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
+    "headTree": "bec6628d12b548bc927d1b6e71d6396048f9eeec",
+    "parent": "774b3d28d6d397f684114e7c0bcdc8642d401505",
+    "committedAt": "2026-12-15T14:29:21Z",
+    "frozenRemoteHead": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
+    "baseBranch": "work/desktop-next-1214",
+    "baseHead": "137ccd6cce3ee3b0eb7aaf5a7f44d0380dc8621d",
+    "baseIsAncestor": true,
+    "prMergeRef": "dffcdb24c49e787b132a837fabbc6b64cdea9e50",
+    "prMergeTree": "bec6628d12b548bc927d1b6e71d6396048f9eeec",
+    "prMergeTreeEqualsHeadTree": true,
+    "prMergeDiffFileCount": 0,
+    "baseToHeadFileCount": 223,
+    "baseToHeadDiffStat": "223 files changed, 36139 insertions(+), 153 deletions(-)"
+  },
+  "manifestBranch": {
+    "branch": "freebuff/final-acceptance-manifest-1215",
+    "base": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
+    "claim": "d170c8d65a3eea303874bfa4e16df1969f3cda5c",
+    "claimTree": "bec6628d12b548bc927d1b6e71d6396048f9eeec",
+    "scope": "Evidence reconciliation, manifest, playtest instructions and ledgers only; no production, test or workflow file changed."
+  },
+  "hostedWorkflowRuns": [
+    {
+      "workflow": "tests",
+      "run": 49563671380,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563671380",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:36:12Z",
+      "proof": "Four regression shards and the test gate passed on the exact head."
+    },
+    {
+      "workflow": "qa",
+      "run": 49563672365,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563672365",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:50:54Z",
+      "proof": "Quick, integrated browser, six simulation shards, assembly and integrated-simulation gate all passed."
+    },
+    {
+      "workflow": "desktop-head-security",
+      "run": 49563671308,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563671308",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:32:44Z",
+      "proof": "Tracked-file and full-history secret scan, counts and CodeQL JavaScript/Python analysis passed; analysis checks out the explicit head revision."
+    },
+    {
+      "workflow": "windows-compatibility",
+      "run": 49563671180,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563671180",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:35:59Z",
+      "proof": "Windows launcher smoke passed; desktop-package built and verified the retained package with Edge and Chromium."
+    },
+    {
+      "workflow": "alpha-endurance",
+      "run": 49563671204,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563671204",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:32:31Z",
+      "proof": "OH/D/42 200-quarter browser endurance, TX/R/8 160-quarter browser endurance and active-career jobs passed."
+    },
+    {
+      "workflow": "career-interface",
+      "run": 49563671640,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563671640",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:35:10Z",
+      "proof": "Real-interface and visual-atlas jobs passed."
+    },
+    {
+      "workflow": "executive-design-lock",
+      "run": 49563671221,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563671221",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:31:21Z",
+      "proof": "Executive lock job passed on the exact head; stronger negative-control correction is not part of #264."
+    },
+    {
+      "workflow": "portrait-preview",
+      "run": 49563671440,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563671440",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:31:35Z",
+      "proof": "Preview job passed."
+    },
+    {
+      "workflow": "visual-studio",
+      "run": 49563671026,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563671026",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:31:40Z",
+      "proof": "Studio, page, storage and server job and Pillow fault-report/fault-detector job passed; push run 49563449477 also passed."
+    },
+    {
+      "workflow": "repository-audit",
+      "run": 49563671053,
+      "url": "https://github.com/QuanKing20/Republic/actions/runs/49563671053",
+      "conclusion": "success",
+      "updatedAt": "2026-12-15T14:31:05Z",
+      "proof": "Inventory job passed; repository audit and packaging verification passed."
+    }
+  ],
+  "hostedQaEvidence": {
+    "run": 49563672365,
+    "proof": {
+      "commit": "dffcdb24c49e787b132a837fabbc6b64cdea9e50",
+      "tree": "bec6628d12b548bc927d1b6e71d6396048f9eeec",
+      "dirty": 0,
+      "seed": 20261204,
+      "caseCount": 133,
+      "caseDigest": "1d37a2b134b807a36fdfecc3e04de348621f8ae27970da1a329443862f02aa26",
+      "shards": 6,
+      "timing": "exact",
+      "timingCases": 133,
+      "planDigest": "0a34fd2bc96fd3acddf47ae892911421852b164285ecfd5bb309813549d5a16c",
+      "timingDigest": "2ca947341db7cc282930fb03afc7799e2a87e9d992cc12bab15638e50cad890f",
+      "node": "v22.23.5"
+    },
+    "quick": {
+      "careers": 9,
+      "quarters": 108,
+      "findingsTotal": 0,
+      "findingsNew": 0
+    },
+    "fullSimulation": {
+      "careers": 128,
+      "quarters": 5120,
+      "gameYears": 1280,
+      "findingsTotal": 3,
+      "findingsNew": 0,
+      "findingsKnown": 3,
+      "findingsLow": 3,
+      "findingsHigh": 0,
+      "knownBacklog": "BL-019 (balance observations for legislator, organizer and planner strategies)"
+    },
+    "browser": {
+      "graphicalFindings": 0
+    }
+  },
+  "package": {
+    "hostedArtifact": {
+      "workflowRun": 49563671180,
+      "artifactName": "Republic-desktop-145e968aa46f916a3ae4a51c2b2bff29cf031a03",
+      "artifactMetadataDigest": "sha256:a3d0ef35701d104e573273770e160cf24a310a8e59095e77d510d295c7dcc2d0",
+      "wrapperSha256": "a3d0ef35701d104e573273770e160cf24a310a8e59095e77d510d295c7dcc2d0",
+      "wrapperEntries": [
+        "Republic.zip",
+        "desktop.sha256"
+      ],
+      "wrapperIntegrity": "ok",
+      "downloadAppliesTo": "internal testing only",
+      "retainedDays": 14
+    },
+    "innerZip": {
+      "name": "Republic.zip",
+      "bytes": 14622432,
+      "sha256": "bbb3053c74b2d0244657b69682d7af90e1aeca95a66fcd7a9610869269572b04",
+      "entries": 588,
+      "integrity": "ok",
+      "topFolders": [
+        "Republic"
+      ],
+      "sorted": true,
+      "unique": true,
+      "expectedReleaseEntries": 588,
+      "expectedSetEqualsReleaseTree": true,
+      "runtimeFilesFromReleaseTree": 587,
+      "generatedFiles": 1,
+      "textFilesCanonicalizedCRLF": 73,
+      "binaryFilesExact": 514,
+      "contentMismatches": 0,
+      "indexHtmlReferences": 70,
+      "missingReferences": 0,
+      "mustNotShipEntries": 0,
+      "developmentEntries": 0,
+      "fileMapHashesVerified": 588,
+      "localAndHostedFileMapsEqual": true,
+      "hostedInnerZipEqualsLocalDistZip": true
+    },
+    "hostedAcceptance": {
+      "report": "https://github.com/QuanKing20/Republic/actions/runs/49563671180/artifacts/16893246574",
+      "platform": "win32 10.0.26100 x64",
+      "node": "v24.23.0",
+      "browsers": [
+        "msedge",
+        "chromium"
+      ],
+      "msedgeVersion": "158.0.4370.61",
+      "chromiumVersion": "160.0.8195.19",
+      "verdict": "PASS",
+      "stepsPassed": 9,
+      "stepsTotal": 9,
+      "osExtraction": "588 files identical",
+      "offlineOpen": "passed in msedge and chromium",
+      "saveReload": "quarter 8, 1463416 characters identical in msedge and chromium"
+    },
+    "localAcceptance": {
+      "reportPath": "qa-report/final-candidate-1215/report.json",
+      "platform": "win32 10.0.26300 x64",
+      "node": "v26.14.0",
+      "browser": "Chromium 159.0.8154.6",
+      "verdict": "PASS",
+      "stepsPassed": 7,
+      "stepsTotal": 7,
+      "saveReload": "quarter 8, 1463416 characters identical"
+    },
+    "provenance": {
+      "workflowJob": "windows-compatibility / desktop-package",
+      "checkedOutRef": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
+      "explicitHeadCheckout": true,
+      "gitBashAndPowerShellRebuildEqual": true,
+      "innerZipMatchesReleaseTree": true
+    }
+  },
+  "skippedWorkflowRuns": [
+    {
+      "workflow": "deep-graphics",
+      "run": 49563671547,
+      "conclusion": "skipped",
+      "reason": "Both jobs run only on workflow_dispatch or a fixed list of chatgpt/* branch heads; this branch is not in that list. Optional branch-specific inspector, not a PR acceptance gate."
+    },
+    {
+      "workflow": "qa-parallel-experiment",
+      "run": 49563672343,
+      "conclusion": "skipped",
+      "reason": "Triggered by PR label event but jobs require label parallel-qa or workflow_dispatch; pilot jobs require push commit markers. PR carries integrated-qa, not parallel-qa. Experimental, not a PR acceptance gate."
+    },
+    {
+      "workflow": "installed-stack-verification",
+      "run": 49563671256,
+      "conclusion": "skipped",
+      "reason": "Both jobs require branch chatgpt/installed-stack-verification. Experimental, not a PR acceptance gate."
+    },
+    {
+      "workflow": "exhaustive-system-audit",
+      "run": 49563671201,
+      "conclusion": "skipped",
+      "reason": "Job runs only on workflow_dispatch or branch chatgpt/exhaustive-system-audit. Optional audit, not a PR acceptance gate."
+    },
+    {
+      "workflow": "legislative-comparison",
+      "run": 49563671161,
+      "conclusion": "skipped",
+      "reason": "Job requires branch chatgpt/reconciled-legislative-alpha. Research comparison, not a PR acceptance gate."
+    }
+  ],
+  "skippedJobsInLaunchedWorkflows": [
+    {
+      "workflow": "qa",
+      "run": 49563672365,
+      "job": "deep",
+      "reason": "Requires PR label full-qa or workflow_dispatch. Full simulation ran through the integrated six-shard path."
+    },
+    {
+      "workflow": "qa",
+      "run": 49563672365,
+      "job": "integrated-sequential",
+      "reason": "Parallel route selected because integrated-qa is present and REPUBLIC_SEQUENTIAL_QA is not true."
+    },
+    {
+      "workflow": "qa",
+      "run": 49563672365,
+      "job": "distributed-benchmark",
+      "reason": "Runs only for workflow_dispatch mode distributed. Not part of PR acceptance."
+    }
+  ],
+  "supersededRuns": [
+    {
+      "workflow": "qa",
+      "run": 49563671377,
+      "conclusion": "cancelled",
+      "reason": "Concurrency group qa-264 cancels in progress; superseded by run 49563672365 at the same head. Its cancellation and cancelled-dependency failure are not acceptance results."
+    }
+  ],
+  "workflowsNotTriggered": [
+    {
+      "workflow": "art-coherence-preview",
+      "reason": "Push-only on named chatgpt/* branches."
+    },
+    {
+      "workflow": "autosave-codec-comparison",
+      "reason": "Push-only on chatgpt/playable-integration-candidate."
+    },
+    {
+      "workflow": "autosave-lz-experiment",
+      "reason": "Push-only on chatgpt/playable-integration-candidate."
+    },
+    {
+      "workflow": "codeql",
+      "reason": "PR trigger targets chatgpt/integrated-alpha only; desktop-head-security ran CodeQL JavaScript/Python on the exact head."
+    },
+    {
+      "workflow": "distributed-simulation",
+      "reason": "Reusable workflow only; executed inside qa as integrated-parallel, not as a standalone run."
+    },
+    {
+      "workflow": "graphical-playtest-smoke",
+      "reason": "PR path filter targets tools/playtest.js and its workflow file; this PR does not change tools/playtest.js."
+    },
+    {
+      "workflow": "integration-gate",
+      "reason": "PR base must be chatgpt/integrated-alpha; #264 targets work/desktop-next-1214."
+    },
+    {
+      "workflow": "natural-career-verification",
+      "reason": "Push-only on chatgpt/playable-integration-candidate."
+    },
+    {
+      "workflow": "next-acceptance-validation",
+      "reason": "Push-only on chatgpt/next-acceptance-validation."
+    },
+    {
+      "workflow": "portrait-catalog-integration",
+      "reason": "Push-only on chatgpt/portrait-catalog-integration."
+    },
+    {
+      "workflow": "secret-scan",
+      "reason": "PR trigger targets chatgpt/integrated-alpha only; desktop-head-security ran tracked-file and full-history secret scan on the exact head."
+    },
+    {
+      "workflow": "storage-ui-integration",
+      "reason": "Push-only on named chatgpt/* branches."
+    },
+    {
+      "workflow": "workflow-evidence",
+      "reason": "Runs on completed workflow_run events and checks out the default branch for metadata; not an exact-head code gate and absent from the candidate run snapshot."
+    }
+  ],
+  "localRecordedEvidence": {
+    "note": "Recorded by the #264 candidate lane and summarized in docs/dev-toolkit/desktop-final-candidate-1215.md. Not rerun in this manifest lane; hosted exact-head runs above were inspected directly.",
+    "fullTrackedSuite": {
+      "tests": 1731,
+      "pass": 1721,
+      "skipped": 10,
+      "fail": 0,
+      "durationSec": 186.5,
+      "skippedReason": "Pillow absent locally; hosted visual-studio job passed the Pillow fault tests on the exact head."
+    },
+    "focusedRegression": "164/164",
+    "optInAndResilience": "22/22",
+    "securityTargeted": "22/22",
+    "designLock": "6/6",
+    "designPreservation": "5/5",
+    "auditM16": "0 errors, 0 defects, 0 overflow",
+    "repositoryAudit": "0 high; 35 classified review items",
+    "secretScan": "0 findings in tracked files and full history (3 verified fixtures allow-listed); hosted scan job succeeded",
+    "saveVersion": 11,
+    "oldSavesChecked": "7, 8, 9, 10 load; no state shape change",
+    "packageAcceptanceLocal": "7/7 PASS",
+    "playtestKit": "Development-only patch; 0 tracked QA/playtest files; applies cleanly; 16/16 tests passed in an isolated worktree at 80afdf30a; 0 package entries"
+  },
+  "missingAcceptanceChecks": [
+    {
+      "id": "independent-review",
+      "status": "OPEN",
+      "detail": "PR #264 is a draft with no reviews and no review decision. Owner policy requires an independent technical review of the exact candidate."
+    },
+    {
+      "id": "human-playtest",
+      "status": "OPEN",
+      "detail": "No human desktop playtest is recorded. Internal instructions are in docs/dev-toolkit/internal-playtest-1215.md."
+    },
+    {
+      "id": "human-art-review",
+      "status": "OPEN",
+      "detail": "No person has judged the screens as paintings; this is the remaining human artwork review item."
+    },
+    {
+      "id": "executive-lock-negative-control",
+      "status": "OPEN_FOR_NEXT_CANDIDATE",
+      "detail": "Corrected Executive lock negative-control patch from claude/executive-lock-control-fix-1215 (release 9220dadf3f24fe917280e1e900dd346f618a3966) is not part of #264. Hosted #264 lock passed its existing checks, but the stronger duplicate-banner/legislator control was deferred to the next serialized candidate."
+    },
+    {
+      "id": "fb2-campaign-browser-review",
+      "status": "OPEN",
+      "detail": "Independent campaign browser acceptance remains assigned per #65 at the snapshot. Hosted integrated-browser passed with 0 graphical findings, which is not a substitute for that independent review."
+    },
+    {
+      "id": "f3-desktop-zoom-shell",
+      "status": "FOLLOW_UP",
+      "detail": "Pre-existing shell leaves about 150 px of content at 200% zoom and 88 px at 400%; content remains reachable by scrolling and there is no horizontal overflow. Not caused by #262; separate desktop accessibility follow-up."
+    },
+    {
+      "id": "owner-release-approval",
+      "status": "OPEN",
+      "detail": "No merge or release approval is granted. #264 remains frozen, unmerged and internal-only."
+    }
+  ],
+  "releaseReadiness": {
+    "automatedExactHeadGates": "PASS",
+    "packageProvenanceAndIntegrity": "PASS",
+    "internalPlaytestPackage": "READY",
+    "mergeDecision": "HOLD",
+    "summary": "Automated exact-head gates and package integrity pass. The candidate is ready for internal playtesting only. Merge and release remain on hold pending independent review, human playtest and artwork judgment, the corrected Executive lock guard in the next serialized candidate, and owner approval."
+  }
+}

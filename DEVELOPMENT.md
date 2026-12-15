@@ -1,3 +1,37 @@
+## Dec 15 FINAL DESKTOP ACCEPTANCE MANIFEST (`freebuff/final-acceptance-manifest-1215`, from #264 `145e968aa`)
+
+Independent evidence reconciliation only; no production, test or workflow file changed. #264 stays frozen
+at `145e968aa46f916a3ae4a51c2b2bff29cf031a03` (tree `bec6628d...`). PR head, base ancestor, PR merge ref
+`dffcdb2` and hosted QA proof all resolve to the same tree (`dirty: 0`); the PR merge diff against the
+head is zero files.
+
+**Hosted exact-head gates pass.** `tests`, `qa`, `desktop-head-security`, `windows-compatibility`,
+`alpha-endurance`, `career-interface`, `executive-design-lock`, `portrait-preview`, `visual-studio`
+and `repository-audit` all succeeded. QA run `49563672365` completed at 14:50:54Z: quick 0 findings;
+browser 0 graphical findings; six shards assembled 133 cases with digest `1d37a2b1...`, seed
+`20261204`, timing `exact`; full simulation 128 careers / 5,120 quarters, 0 new, 3 known low balance
+observations (BL-019), 0 high. Earlier QA run `49563671377` was superseded by the concurrency group.
+Five optional branch-specific workflows skipped (`deep-graphics`, `qa-parallel-experiment`,
+`installed-stack-verification`, `exhaustive-system-audit`, `legislative-comparison`) and three QA jobs
+skipped by their label/route conditions; all reasons, plus workflows not triggered by this PR, are
+recorded in the manifest.
+
+**Package verified.** Hosted artifact `Republic-desktop-145e...` (wrapper SHA-256
+`a3d0ef35701d104e573273770e160cf24a310a8e59095e77d510d295c7dcc2d0`) contains `Republic.zip` with
+SHA-256 `bbb3053c74b2d0244657b69682d7af90e1aeca95a66fcd7a9610869269572b04`, 14,622,432 bytes and 588
+entries, byte-identical to local `dist/Republic.zip`. Archive CRC, sorting, uniqueness, release-tree
+entry set, 73 CRLF text files, 514 binary files and generated readme all match `145e968aa`; 70
+references are present; 0 development entries; both report file maps match all 588 hashes. Hosted
+Windows acceptance **9/9 PASS** (Edge + Chromium offline open and byte-identical eight-quarter save
+reload; OS extraction identical); local acceptance **7/7 PASS**.
+
+**Verdict: automated PASS, internal playtest READY, merge/release HOLD.** Missing items: independent
+review (PR is draft with 0 reviews), human playtest, human artwork judgment, corrected Executive lock
+negative-control patch (Claude release `9220dadf`, deferred to next serialized candidate), FB2
+campaign browser review, F3 zoom-shell follow-up and owner release approval. Manifest:
+`docs/dev-toolkit/final-acceptance-manifest-1215.md` (+ JSON) and internal playtest instructions:
+`docs/dev-toolkit/internal-playtest-1215.md`.
+
 ## Dec 15 FINAL CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-final-candidate-1215`, from #263 `5685250e1`)
 
 One reviewable candidate on isolated branch `freebuff/desktop-final-candidate-1215` from released #263

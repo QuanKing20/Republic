@@ -192,6 +192,15 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Playable build | 588 files, 14,613,890 bytes; `Play Republic.cmd` at the root builds and opens it; no tests, tools, QA material or developer notes inside |
 | Open | Owner review of `ELX` and the consolidated candidate; human play of story expiries; #236 stays inert |
 
+## Final desktop acceptance manifest (2026-12-15, `freebuff/final-acceptance-manifest-1215`)
+| Item | State |
+| --- | --- |
+| Exact-revision reconciliation | **Verified.** #264 frozen head `145e968aa...` and tree `bec6628d...`; PR merge ref `dffcdb2` has the same tree (0-file diff); hosted QA proof names that tree with `dirty: 0`. |
+| Hosted exact-head gates | **Pass.** Ten triggered workflows succeeded (tests, qa, security, Windows, endurance, career-interface, Executive lock, portrait preview, visual-studio, repository audit); QA six-shard assembly completed 133 cases, digest `1d37a2b1...`, timing exact; full simulation 0 new / 3 known low / 0 high; browser 0 graphical findings. |
+| Package provenance and integrity | **Verified.** Hosted and local archives are byte-identical: 588 entries, 14,622,432 bytes, SHA-256 `bbb3053c74b2d0244657b69682d7af90e1aeca95a66fcd7a9610869269572b04`; all entries match release tree; 0 development entries; hosted Windows acceptance 9/9 PASS and local 7/7 PASS. |
+| Skipped / untriggered workflows | **Explained.** Five branch-specific optional runs skipped; three QA jobs skipped by label/route; remaining workflows not triggered by this PR's branch/path filters. No required acceptance gate was skipped. |
+| Release verdict | **Automated PASS; internal playtest READY; merge/release HOLD.** Independent review, human playtest, artwork judgment, corrected Executive lock negative control, FB2 campaign browser review, F3 zoom follow-up and owner approval remain open. Details: `docs/dev-toolkit/final-acceptance-manifest-1215.md` and `.json`; playtest steps: `docs/dev-toolkit/internal-playtest-1215.md`. |
+
 ## Final consolidated desktop candidate (2026-12-15, `freebuff/desktop-final-candidate-1215`)
 | Item | State |
 |---|---|
