@@ -1,0 +1,700 @@
+{
+  "browser": "158.0.8127.0",
+  "results": [
+    {
+      "width": 1280,
+      "height": 720,
+      "mode": "original",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 6,
+        "p95": 9.9,
+        "nodes": 328,
+        "heapBytes": 8586216
+      },
+      "poll": {
+        "p50": 8.3,
+        "p95": 12.2,
+        "nodes": 555,
+        "heapBytes": 9649844
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "mode": "A",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 6.7,
+        "p95": 9.6,
+        "nodes": 441,
+        "heapBytes": 8713512
+      },
+      "poll": {
+        "p50": 6,
+        "p95": 9.2,
+        "nodes": 387,
+        "heapBytes": 9577024
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "mode": "B",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 6.3,
+        "p95": 7.7,
+        "nodes": 456,
+        "heapBytes": 8730540
+      },
+      "poll": {
+        "p50": 5.7,
+        "p95": 7.2,
+        "nodes": 389,
+        "heapBytes": 9577244
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "original",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 5.6,
+        "p95": 9.3,
+        "nodes": 328,
+        "heapBytes": 8586340
+      },
+      "poll": {
+        "p50": 9.4,
+        "p95": 15.2,
+        "nodes": 555,
+        "heapBytes": 9650052
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "A",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 6.4,
+        "p95": 8.4,
+        "nodes": 441,
+        "heapBytes": 8714016
+      },
+      "poll": {
+        "p50": 6.4,
+        "p95": 9.8,
+        "nodes": 387,
+        "heapBytes": 9577864
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "B",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 7.9,
+        "p95": 10.6,
+        "nodes": 456,
+        "heapBytes": 8730616
+      },
+      "poll": {
+        "p50": 6.3,
+        "p95": 8.1,
+        "nodes": 389,
+        "heapBytes": 9577320
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "original",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 4.9,
+        "p95": 6,
+        "nodes": 328,
+        "heapBytes": 8586420
+      },
+      "poll": {
+        "p50": 8.5,
+        "p95": 11.3,
+        "nodes": 555,
+        "heapBytes": 9650084
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "A",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 6.8,
+        "p95": 9.9,
+        "nodes": 441,
+        "heapBytes": 8713704
+      },
+      "poll": {
+        "p50": 6.4,
+        "p95": 8.1,
+        "nodes": 387,
+        "heapBytes": 9577300
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "B",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 8.1,
+        "p95": 17.8,
+        "nodes": 456,
+        "heapBytes": 8730640
+      },
+      "poll": {
+        "p50": 7,
+        "p95": 18,
+        "nodes": 389,
+        "heapBytes": 9577332
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "mode": "original",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 7.3,
+        "p95": 12.2,
+        "nodes": 328,
+        "heapBytes": 8586088
+      },
+      "poll": {
+        "p50": 9.6,
+        "p95": 35,
+        "nodes": 555,
+        "heapBytes": 9649632
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "mode": "A",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 6.5,
+        "p95": 8.6,
+        "nodes": 441,
+        "heapBytes": 8713644
+      },
+      "poll": {
+        "p50": 6.2,
+        "p95": 7.9,
+        "nodes": 387,
+        "heapBytes": 9577156
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "mode": "B",
+      "shots": [
+        "ledger",
+        "herald",
+        "dispatch",
+        "poll",
+        "detail",
+        "early-poll",
+        "estimate-poll",
+        "single-poll",
+        "late",
+        "late-poll"
+      ],
+      "wcag": [],
+      "cases": [
+        [
+          0,
+          "pre",
+          1,
+          0
+        ],
+        [
+          1,
+          "prim",
+          0,
+          0
+        ],
+        [
+          3,
+          "prim",
+          2,
+          0
+        ],
+        [
+          80,
+          "prim",
+          1,
+          0
+        ]
+      ],
+      "press": {
+        "p50": 7.1,
+        "p95": 20.3,
+        "nodes": 456,
+        "heapBytes": 8730760
+      },
+      "poll": {
+        "p50": 9,
+        "p95": 12.8,
+        "nodes": 389,
+        "heapBytes": 9577464
+      }
+    }
+  ],
+  "errors": []
+}

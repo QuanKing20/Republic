@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Republic · Press &amp; Poll Watch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191e;color:#ebe9dd;font:16px/1.5 "Segoe UI",Arial,sans-serif}main{margin:auto;max-width:1960px;padding:3.4vw 5vw 4vw}
+header,nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header{border-bottom:1px solid #506065;padding-bottom:26px}h1,h2,p{margin:0}h1{font: bold 64px/1 Georgia,serif;letter-spacing:-3px}h2{font:normal 30px Georgia,serif}p{color:#bbc7cb}small{font-size:12px;text-transform:uppercase;color:#dcb07a;font-weight:bold;letter-spacing:.14em}
+nav{margin:26px 0;justify-content:flex-start;flex-wrap:wrap}label{color:#bbc7cb}select,button,a{color:inherit;background:transparent;font:inherit;border:1px solid #586568;border-radius:4px;padding:9px 13px;text-decoration:none;cursor:pointer}option{background:#172429;color:white}select{margin-left:10px}button:hover,a:hover{background:#344448}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ecbe8f;outline-offset:3px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 26px}
+header>div:last-child{max-width:52%}figure{margin:0;min-width:0}figcaption.row{justify-content:flex-start;flex-wrap:wrap}figcaption.row>div{width:100%}figcaption a{white-space:nowrap}.shot{padding:0;border:0;width:100%;overflow:hidden;display:block;background:#182327}img{width:100%;display:block;height:auto}figcaption{margin-top:13px}.play{background:#e5c298;color:#19262d;font-weight:700;white-space:nowrap}.play:hover{background:#ffdbad}footer{margin-top:32px;border-top:1px solid #506065;padding-top:20px;color:#bbc7cb}
+dialog{padding:0;border:none;background:#091216;color:#fff;width:96vw;max-width:none}dialog::backdrop{background:#000e}dialog img{max-height:86vh;object-fit:contain}dialog .row{padding:7px 18px}#grid.single{grid-template-columns:1fr}
+</style></head>
+<body><main>
+<header><div><small>Press &amp; Poll Watch &nbsp; / &nbsp; Desktop playtest</small><h1>Republic</h1></div><div><h2>Choose a newsroom</h2><p id="help">Sample opens directly on Press. Use a separate browser profile to protect your autosave. Choose Main menu for your own career.</p></div></header>
+<nav aria-label="Compare"><label>Scene<select id="scene"><option value="ledger">The Capitol Ledger</option><option value="herald">Commonwealth Herald</option><option value="dispatch">The Free Dispatch</option><option value="poll">Poll Watch</option><option value="detail">Detailed analysis</option><option value="early-poll">Before campaigning</option><option value="estimate-poll">No current survey</option><option value="single-poll">Single candidate</option><option value="late">Year 21 · Press</option><option value="late-poll">Year 21 · Poll Watch</option></select></label>
+<label>Viewport<select id="size"><option value="1280">1280 × 720</option><option value="1440" selected>1440 × 900</option><option value="1920">1920 × 1080</option><option value="2560">2560 × 1600</option></select></label><button id="columns">Single column</button></nav>
+<section id="grid" aria-label="Design comparison"></section>
+<footer><span>Ohio · Jordan Brooks · Seed 42 · Same simulation</span><small>Build REVISION_ID</small></footer>
+<dialog aria-label="Enlarged screenshot"><div class="row"><button id="prev">← Previous</button><span id="label"></span><button id="next">Next →</button><button id="close">Close · Esc</button></div><img id="large" alt=""></dialog>
+</main><script>
+const find=id=>document.getElementById(id),grid=find("grid"),scene=find("scene"),size=find("size"),dialog=document.querySelector("dialog");
+const data=null;
+const choices=[["original","Original","Frozen reference"],["A","Night edition","Independent newspaper desks"],["B","Broadcast","Political coverage & polling"]];
+let current=0;
+if(data){size.disabled=true;find("help").textContent="Select a screenshot to enlarge it. The ZIP contains the playable editions."}
+function show(n){
+ current=(n+3)%3;const img=grid.querySelectorAll("img")[current];
+ find("large").src=img.src;find("large").alt=img.alt;find("label").textContent=img.alt;if(!dialog.open)dialog.showModal()
+}
+function draw(){
+ grid.replaceChildren();
+ choices.forEach(([k,name,note],i)=>{
+  const f=document.createElement("figure"),button=document.createElement("button"),image=new Image(),caption=document.createElement("figcaption");
+  image.src=data?data[k+"-"+scene.value]:"Screens/"+size.value+"/"+k+"-"+scene.value+".jpg";
+  image.alt=name+" · "+scene.selectedOptions[0].text+" · "+size.selectedOptions[0].text;
+  button.className="shot";button.append(image);button.onclick=()=>show(i);
+  caption.className="row";
+  const title=document.createElement("div"),sub=document.createElement("small"),h=document.createElement("h2");
+  sub.textContent=note;h.textContent=(i?k+"   /   ":"")+name;title.append(sub,h);caption.append(title);
+  if(!data)for(const page of ["sample","index"]){
+   const link=document.createElement("a");
+   link.className=page==="sample"?"play":"";
+   link.href="Game/"+page+".html"+(i?"?press="+k:"");
+   link.textContent=page==="sample"?"Sample →":"Main menu";caption.append(link)
+  }
+  f.append(button,caption);grid.append(f);
+ })
+}
+scene.onchange=size.onchange=draw;
+find("columns").onclick=e=>{e.currentTarget.textContent=grid.classList.toggle("single")?"Three columns":"Single column"};
+find("close").onclick=()=>dialog.close();find("prev").onclick=()=>show(current-1);find("next").onclick=()=>show(current+1);
+dialog.onkeydown=e=>{if(e.key==="ArrowRight")show(current+1);if(e.key==="ArrowLeft")show(current-1)};
+draw();
+</script></body></html>

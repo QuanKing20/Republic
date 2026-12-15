@@ -1,0 +1,38 @@
+{
+  "original": {
+    "n": 120,
+    "render": 5.3,
+    "postRenderLayout": 0,
+    "total": 5.3,
+    "p95": 8.7
+  },
+  "A": {
+    "n": 120,
+    "render": 6.4,
+    "postRenderLayout": 0,
+    "total": 6.4,
+    "p95": 12.4,
+    "probe": {
+      "full": 4.6,
+      ".mp-index": 2.4,
+      ".mp-wire": 2.9,
+      ".mp-chart": 2.4,
+      "figure": 3.6
+    }
+  },
+  "B": {
+    "n": 120,
+    "render": 7.7,
+    "postRenderLayout": 0,
+    "total": 7.7,
+    "p95": 14.7,
+    "probe": {
+      "full": 3.7,
+      ".mp-index": 2.8,
+      ".mp-wire": 3.1,
+      ".mp-chart": 3.5,
+      ".mp-ballot": 4.5,
+      "figure": 3.5
+    }
+  }
+}
