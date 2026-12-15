@@ -1,3 +1,41 @@
+## Dec 15 GRAPHICS RECOVERY 07 — ELECTION NIGHT RECONSTRUCTION (`freebuff/graphics-election-night-1215`, from `145e968aa`)
+
+Isolated review lane for the election-night presentation and results review overlay only. No merge, no owner design
+selection, no campaign/Elections campaign-screen/Press/Executive/shared-shell edit, no `src/career.js` simulation
+change, no new runtime dependency, no mobile/engine/PCX/spending work. `SAVE_VER` stays 11; default `nightH()` is
+untouched and delegates the original output exactly.
+
+**Delivered.** Isolated wrapper `src/nightview.js` (after `src/hq.js`) and scoped `src/night.css` add two genuinely
+different playable alternatives for real election nights: **A · premium election-night broadcast** (masthead, live/
+final status, real reporting batches, candidate comparison bars, real vote-share trend from `G.en.fr`, presidential
+electoral-vote scoreboard/bar, game `usMap` with called states shaded, state calls/closest called states, dominant
+final result with shares, margin, poll comparison, outcome, other results and Continue) and **B · political results
+dossier** (statusline, ledger, latest six called states during a presidential count, victory/defeat/primary-defeat/
+not-on-ballot verdict, performance and community tables, poll comparison, consequences and career record, national
+and other results). Only real simulation data is shown; nothing is projected or fabricated. `?night=A|B` or
+`window.__NIGHT_VARIANT__` activates a variant; unset/default is byte-identical to the shipped renderer.
+
+**Evidence.** `QA/screenshots/election-night-1215/`: 40 real Chromium PNGs (10 exact-base before via `git archive`,
+30 after: A 15, B 15) at 1280×720, 1440×900, 1920×1080, 2560×1600 (DPR 1), extra DPR 2, live/final, victories,
+defeats, contested primary wins/defeat, real unopposed-nomination-then-general, presidential and other offices,
+plus `evidence.json`, `manifest.json` and `gallery.html`. 0 after contrast issues (A min 6.75:1, B min 5.37:1),
+0 clipped, 0 horizontal overflow, 0 page errors. Keyboard focus trap/wrap, Next report, Skip, Continue and return
+to Elections pass for A/B; autoplay advances 0→1 and reduced-motion/manual stays stable; no-data shows no overlay
+and empty `nightH()`. Save version 11 reload/replay/next-quarter saves are byte-identical across default/A/B.
+Performance with 3 rotated trials and post-GC heap: no >10% row; max +0.4 ms median full render and +0.06 MB heap
+(`over10Percent: []`); B's presidential count dropped from 30 to the latest 6 called states (nodes 213→112, HTML
+75.4→3.4 KB). A's short-height rule keeps the result and Continue 100% above the fold at 1280×720.
+
+**Package and checks.** Single-extraction offline ZIP `QA/packages/election-night-1215/Republic-ElectionNight-Preview.zip`
+(637 entries, 43,055,500 bytes, SHA-256 `e80925c3fb15f2eed69c3acf338be790aa1a8fc26345e534bed1a3e1f252293b`), verified
+with Windows `Expand-Archive` (one top folder, all 636 payload hashes match) and offline Chromium from `file://`:
+gallery 37 unique images / 40 screenshot files loaded, A/B/default iframe alternatives, Next report 0→12%, direct
+primary-loss playback and Continue close, 0 errors/external requests. Focused `tests/nightview.test.js` 8/8;
+regression set `nightview + election-consequence + election-integrity + election-lost-primary + campaign-lifecycle +
+a11y + m6 + gameplay-review` 63/63; `audit-m16` 0 errors/defects/overflow. No hosted CI polled. Owner chooses A or B;
+recommended A as primary broadcast with B as optional dossier. Report `docs/research/election-night-1215.md`; patch
+`docs/dev-toolkit/election-night-1215.patch`. Claim `8ab1a425d`.
+
 ## Dec 15 FINAL CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-final-candidate-1215`, from #263 `5685250e1`)
 
 One reviewable candidate on isolated branch `freebuff/desktop-final-candidate-1215` from released #263

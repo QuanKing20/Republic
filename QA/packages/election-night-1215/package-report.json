@@ -1,0 +1,596 @@
+{
+  "generatedAt": "2026-12-15T19:29:27.084Z",
+  "zip": {
+    "path": "QA/packages/election-night-1215/Republic-ElectionNight-Preview.zip",
+    "bytes": 43055500,
+    "sha256": "e80925c3fb15f2eed69c3acf338be790aa1a8fc26345e534bed1a3e1f252293b",
+    "entries": 637,
+    "topFolder": "ElectionNight-1215"
+  },
+  "singleExtraction": {
+    "topFolders": 1,
+    "extractedFiles": 637,
+    "payloadFiles": 636,
+    "hashesMatch": true,
+    "extractor": "Windows PowerShell Expand-Archive"
+  },
+  "offlineBrowser": {
+    "galleryTitle": "Election Night Reconstruction — review gallery",
+    "galleryImages": 37,
+    "screenshotFiles": 40,
+    "imagesLoaded": true,
+    "galleryImageCount": 37,
+    "iframeInitial": "play.html?variant=A&scenario=house-win",
+    "offlineA": {
+      "variant": "A",
+      "title": "2028 U.S. House election",
+      "progressNow": "0",
+      "buttons": [
+        "Next report",
+        "Skip to results"
+      ]
+    },
+    "offlineAStep": {
+      "progressNow": "12",
+      "t": 1
+    },
+    "offlineAStepAdvanced": true,
+    "offlineB": {
+      "variant": "B",
+      "title": "2028 President election",
+      "resultHeading": "Tester wins",
+      "buttons": [
+        "Continue"
+      ]
+    },
+    "offlineBaseline": {
+      "nightClass": "night broadcast-night",
+      "title": "2028 U.S. House election",
+      "resultHeading": "Tester wins"
+    },
+    "directPlay": {
+      "variant": "A",
+      "resultHeading": "Kofi Lindqvist wins",
+      "primaryNotOnBallot": true,
+      "hasContinue": true
+    },
+    "directPlayClosed": {
+      "nightClosed": true,
+      "seen": 1,
+      "tab": "Elections"
+    },
+    "errors": [],
+    "externalRequests": [],
+    "manifestMatches": true
+  },
+  "fixtures": {
+    "seat-win": {
+      "label": "State legislative seat — win",
+      "seed": 1,
+      "state": "OH",
+      "office": "seat",
+      "effort": "strong",
+      "info": {
+        "k": "seat",
+        "yr": 2028,
+        "title": "2028 State legislative seat election",
+        "pl": true,
+        "mine": true,
+        "w": "Tester",
+        "wp": "D",
+        "D": "Tester",
+        "R": "Jerome Thatcher",
+        "I": null,
+        "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
+        "myShare": 54.75896339543649,
+        "myPoll": 50.41815993585606,
+        "shares": {
+          "D": 0.5475896339543649,
+          "R": 0.4524103660456351,
+          "I": 0
+        },
+        "frames": 6,
+        "sum": [
+          "2028 presidential election: Republican Cliff Bennett wins with 319 electoral votes",
+          "You win the legislative seat race"
+        ],
+        "off": 0,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Elected: legislative seat, 2028"
+          }
+        ],
+        "playerPrimary": false,
+        "primaryNews": []
+      }
+    },
+    "seat-loss": {
+      "label": "State legislative seat — defeat",
+      "seed": 2,
+      "state": "OH",
+      "office": "seat",
+      "effort": "none",
+      "info": {
+        "k": "seat",
+        "yr": 2028,
+        "title": "2028 State legislative seat election",
+        "pl": true,
+        "mine": true,
+        "w": "Ingrid Barlow",
+        "wp": "R",
+        "D": "Tester",
+        "R": "Ingrid Barlow",
+        "I": null,
+        "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again.",
+        "myShare": 49.105811667862774,
+        "myPoll": 48.01545279079656,
+        "shares": {
+          "D": 0.49105811667862775,
+          "R": 0.5089418833213722,
+          "I": 0
+        },
+        "frames": 6,
+        "sum": [
+          "2028 presidential election: Republican Devon Kim wins with 315 electoral votes",
+          "You lose the legislative seat race"
+        ],
+        "off": -1,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Lost the 2028 race for legislative seat"
+          }
+        ],
+        "playerPrimary": false,
+        "primaryNews": []
+      }
+    },
+    "house-win": {
+      "label": "U.S. House — win (three-way)",
+      "seed": 1,
+      "state": "OH",
+      "office": "ush",
+      "effort": "strong",
+      "info": {
+        "k": "ush",
+        "yr": 2028,
+        "title": "2028 U.S. House election",
+        "pl": true,
+        "mine": true,
+        "w": "Tester",
+        "wp": "D",
+        "D": "Tester",
+        "R": "Stan Pruitt",
+        "I": "Pat Nguyen",
+        "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
+        "myShare": 51.67874393937757,
+        "myPoll": 55.08131648451619,
+        "shares": {
+          "D": 0.5167874393937757,
+          "R": 0.44167384645483004,
+          "I": 0.04153871415139428
+        },
+        "frames": 6,
+        "sum": [
+          "2028 presidential election: Democratic Tomas Cole wins with 348 electoral votes",
+          "You win the U.S. House race"
+        ],
+        "off": 4,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Elected: U.S. House, 2028"
+          }
+        ],
+        "playerPrimary": false,
+        "primaryNews": []
+      }
+    },
+    "house-loss": {
+      "label": "U.S. House — defeat",
+      "seed": 12,
+      "state": "OH",
+      "office": "ush",
+      "effort": "modest",
+      "info": {
+        "k": "ush",
+        "yr": 2028,
+        "title": "2028 U.S. House election",
+        "pl": true,
+        "mine": true,
+        "w": "Tamika Hayes",
+        "wp": "R",
+        "D": "Tester",
+        "R": "Tamika Hayes",
+        "I": "Silas Yoder",
+        "cons": "You lost. You keep your current office. Tamika Hayes is the new face to watch.",
+        "myShare": 31.20019868849959,
+        "myPoll": 34.71085062152177,
+        "shares": {
+          "D": 0.3120019868849959,
+          "R": 0.6429131264731642,
+          "I": 0.04508488664183974
+        },
+        "frames": 6,
+        "sum": [
+          "2028 presidential election: Republican Dwight Thatcher wins with 296 electoral votes",
+          "You lose the U.S. House race"
+        ],
+        "off": -1,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Lost the 2028 race for U.S. House"
+          }
+        ],
+        "playerPrimary": false,
+        "primaryNews": []
+      }
+    },
+    "gov-win": {
+      "label": "Governor — win",
+      "seed": 1,
+      "state": "VT",
+      "office": "gov",
+      "effort": "strong",
+      "info": {
+        "k": "gov",
+        "yr": 2028,
+        "title": "2028 Governor election",
+        "pl": true,
+        "mine": true,
+        "w": "Tester",
+        "wp": "D",
+        "D": "Tester",
+        "R": "Walter Underhill",
+        "I": null,
+        "cons": "You are sworn in as Governor. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
+        "myShare": 75.55268266149385,
+        "myPoll": 74.38841871445017,
+        "shares": {
+          "D": 0.7555268266149384,
+          "R": 0.24447317338506158,
+          "I": 0
+        },
+        "frames": 6,
+        "sum": [
+          "2028 presidential election: Republican Luis Mahoney wins with 332 electoral votes",
+          "You win the Governor race"
+        ],
+        "off": 1,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Elected: Governor, 2028"
+          }
+        ],
+        "playerPrimary": true,
+        "primaryNews": [
+          "Tester wins the Democratic primary"
+        ]
+      }
+    },
+    "senate-win": {
+      "label": "U.S. Senate — win",
+      "seed": 1,
+      "state": "OH",
+      "office": "uss",
+      "effort": "strong",
+      "info": {
+        "k": "uss",
+        "yr": 2028,
+        "title": "2028 U.S. Senate election",
+        "pl": true,
+        "mine": true,
+        "w": "Tester",
+        "wp": "D",
+        "D": "Tester",
+        "R": "Rosa Ortega",
+        "I": null,
+        "cons": "You are sworn in as U.S. Senator. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
+        "myShare": 57.01048784976804,
+        "myPoll": 59.1338835342279,
+        "shares": {
+          "D": 0.5701048784976804,
+          "R": 0.42989512150231957,
+          "I": 0
+        },
+        "frames": 6,
+        "sum": [
+          "2028 presidential election: Democratic Tomas Cole wins with 420 electoral votes",
+          "You win the U.S. Senate race"
+        ],
+        "off": 5,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Elected: U.S. Senate, 2028"
+          }
+        ],
+        "playerPrimary": false,
+        "primaryNews": []
+      }
+    },
+    "pres-win": {
+      "label": "President — win",
+      "seed": 1,
+      "state": "OH",
+      "office": "pres",
+      "effort": "strong",
+      "info": {
+        "k": "pres",
+        "yr": 2028,
+        "title": "2028 President election",
+        "pl": true,
+        "mine": true,
+        "w": "Tester",
+        "wp": "D",
+        "D": "Tester",
+        "R": "Cliff Bennett",
+        "I": "Devon Ellison",
+        "cons": "You are President of the United States. Congress, the press and the world are now watching every decision you make.",
+        "myShare": 53.43557189352376,
+        "myPoll": null,
+        "shares": {
+          "D": 0.5343557189352376,
+          "R": 0.41601563680607617,
+          "I": 0.04962864425868651
+        },
+        "frames": 9,
+        "sum": [
+          "You win the President race"
+        ],
+        "off": 2,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Elected: President, 2028"
+          }
+        ],
+        "playerPrimary": true,
+        "primaryNews": [
+          "Tester wins the Democratic primary"
+        ],
+        "cont": {
+          "PA": {
+            "w": "D",
+            "sh": 54.4246568396235
+          },
+          "OH": {
+            "w": "R",
+            "sh": 47.541256355120716
+          },
+          "GA": {
+            "w": "D",
+            "sh": 51.77325692255623
+          },
+          "MI": {
+            "w": "D",
+            "sh": 53.90429659374482
+          },
+          "WI": {
+            "w": "D",
+            "sh": 52.75574902216609
+          },
+          "AZ": {
+            "w": "D",
+            "sh": 52.986272400921436
+          },
+          "NV": {
+            "w": "D",
+            "sh": 53.47863257961147
+          }
+        }
+      }
+    },
+    "pres-loss": {
+      "label": "President — defeat",
+      "seed": 3,
+      "state": "OH",
+      "office": "pres",
+      "effort": "none",
+      "info": {
+        "k": "pres",
+        "yr": 2028,
+        "title": "2028 President election",
+        "pl": true,
+        "mine": true,
+        "w": "Tomas Holloway",
+        "wp": "R",
+        "D": "Tester",
+        "R": "Tomas Holloway",
+        "I": "Mateo Gallagher",
+        "cons": "You lost. You keep your current office. Tomas Holloway is the new face to watch.",
+        "myShare": 43.10121208477467,
+        "myPoll": null,
+        "shares": {
+          "D": 0.43101212084774676,
+          "R": 0.4804839471141614,
+          "I": 0.08850393203809155
+        },
+        "frames": 9,
+        "sum": [
+          "You lose the President race",
+          "Casey Garcia loses the State House seat"
+        ],
+        "off": -1,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Lost the 2028 race for President"
+          }
+        ],
+        "playerPrimary": true,
+        "primaryNews": [
+          "Tester wins the Democratic primary"
+        ],
+        "cont": {
+          "PA": {
+            "w": "R",
+            "sh": 45.772695643682745
+          },
+          "OH": {
+            "w": "R",
+            "sh": 39.04458443127896
+          },
+          "GA": {
+            "w": "R",
+            "sh": 44.36050941996898
+          },
+          "MI": {
+            "w": "R",
+            "sh": 45.07069808471912
+          },
+          "WI": {
+            "w": "R",
+            "sh": 44.94392145121495
+          },
+          "AZ": {
+            "w": "R",
+            "sh": 45.111806406826965
+          },
+          "NV": {
+            "w": "R",
+            "sh": 44.66909325622268
+          }
+        }
+      }
+    },
+    "primary-loss": {
+      "label": "Lost primary — not on the November ballot",
+      "seed": 4,
+      "state": "OH",
+      "office": "pres",
+      "effort": "none",
+      "info": {
+        "k": "pres",
+        "yr": 2028,
+        "title": "2028 President election",
+        "pl": true,
+        "mine": true,
+        "w": "Kofi Lindqvist",
+        "wp": "R",
+        "D": "Jerome Sutter",
+        "R": "Kofi Lindqvist",
+        "I": "Raul Castillo",
+        "cons": "You were eliminated before November. You keep your current office. Kofi Lindqvist is the new face to watch.",
+        "myShare": null,
+        "myPoll": null,
+        "shares": {
+          "D": 0.42914862735605724,
+          "R": 0.49034940775857255,
+          "I": 0.0805019648853701
+        },
+        "frames": 9,
+        "sum": [
+          "You are not on the November ballot"
+        ],
+        "off": -1,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Lost the 2028 race for President"
+          }
+        ],
+        "playerPrimary": true,
+        "primaryNews": [
+          "Jerome Sutter defeats Tester in the Democratic primary"
+        ],
+        "cont": {
+          "PA": {
+            "w": "R",
+            "sh": 46.61782869407324
+          },
+          "OH": {
+            "w": "R",
+            "sh": 39.97468906213619
+          },
+          "GA": {
+            "w": "R",
+            "sh": 44.81551932662713
+          },
+          "MI": {
+            "w": "R",
+            "sh": 45.68712390018319
+          },
+          "WI": {
+            "w": "R",
+            "sh": 44.88112946180952
+          },
+          "AZ": {
+            "w": "R",
+            "sh": 45.966751702096715
+          },
+          "NV": {
+            "w": "R",
+            "sh": 46.75782192621146
+          }
+        }
+      }
+    },
+    "uncontested": {
+      "label": "Unopposed nomination -> general",
+      "seed": 1,
+      "state": "OH",
+      "office": "seat",
+      "effort": "modest",
+      "info": {
+        "k": "seat",
+        "yr": 2028,
+        "title": "2028 State legislative seat election",
+        "pl": true,
+        "mine": true,
+        "w": "Tester",
+        "wp": "D",
+        "D": "Tester",
+        "R": "Jerome Thatcher",
+        "I": null,
+        "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
+        "myShare": 54.67498108678296,
+        "myPoll": 49.79703476011091,
+        "shares": {
+          "D": 0.5467498108678296,
+          "R": 0.4532501891321704,
+          "I": 0
+        },
+        "frames": 6,
+        "sum": [
+          "2028 presidential election: Republican Cliff Bennett wins with 319 electoral votes",
+          "You win the legislative seat race"
+        ],
+        "off": 0,
+        "me": "Tester",
+        "car": [
+          {
+            "q": 7,
+            "t": "Elected: legislative seat, 2028"
+          }
+        ],
+        "playerPrimary": false,
+        "primaryNews": []
+      }
+    },
+    "no-data": {
+      "label": "No election-night result",
+      "seed": null,
+      "state": null,
+      "office": null,
+      "effort": null,
+      "info": {
+        "none": true,
+        "cons": "No election-night result has been recorded."
+      }
+    }
+  },
+  "note": "Single extraction verified with the operating-system extractor; gallery and play.html verified offline in Chromium from file:// with no external requests. No server or Node is needed to view the extracted package."
+}
