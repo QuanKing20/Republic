@@ -1,0 +1,1122 @@
+{
+  "schema": "republic.playtest-kit-browser/1",
+  "at": "2026-12-15T14:49:37.417Z",
+  "kitLabel": "republic-playtest-kit-53b5ec3b0",
+  "checks": [
+    {
+      "label": "feedback page builds 18 statements in 6 areas, 5 fixed session facts and 6 note boxes",
+      "ok": true,
+      "expected": {
+        "qCount": 18,
+        "buttonsPerQ": 6,
+        "factsCount": 5,
+        "noteCount": 6
+      },
+      "actual": {
+        "qCount": 18,
+        "buttonsPerQ": 6,
+        "factsCount": 5,
+        "noteCount": 6,
+        "exportDisabled": true,
+        "gate": "Export is locked until you agree to the consent statement.",
+        "status": "0 of 18 statements answered — still open: G1, G2, G3, I1, I2, I3, D1, D2, D3, N1, N2, N3, E1, E2, E3, R1, R2, R3",
+        "title": "Republic — internal playtest feedback"
+      }
+    },
+    {
+      "label": "export starts locked before consent and before answers",
+      "ok": true,
+      "expected": "disabled + consent locked + 0 of 18 answered",
+      "actual": {
+        "qCount": 18,
+        "buttonsPerQ": 6,
+        "factsCount": 5,
+        "noteCount": 6,
+        "exportDisabled": true,
+        "gate": "Export is locked until you agree to the consent statement.",
+        "status": "0 of 18 statements answered — still open: G1, G2, G3, I1, I2, I3, D1, D2, D3, N1, N2, N3, E1, E2, E3, R1, R2, R3",
+        "title": "Republic — internal playtest feedback"
+      }
+    },
+    {
+      "label": "the page says it collects no private data and works offline",
+      "ok": true,
+      "expected": "privacy notice + offline statement",
+      "actual": "This page collects no private data. It reads nothing from your browser: no name, no e-mail, no account, no screen size, no location. The only free text is what you type, and it is "
+    },
+    {
+      "label": "all 18 statements can be answered, but export stays locked without consent",
+      "ok": true,
+      "expected": {
+        "status": "18 of 18 statements answered",
+        "exportDisabled": true,
+        "gate": {}
+      },
+      "actual": {
+        "status": "18 of 18 statements answered.",
+        "exportDisabled": true,
+        "gate": "Export is locked until you agree to the consent statement.",
+        "consent": false
+      }
+    },
+    {
+      "label": "preview before consent carries consent:false and no notes when notes are unticked",
+      "ok": true,
+      "expected": {
+        "consent": false,
+        "notes": null,
+        "biggest": {
+          "area": "navigation",
+          "severity": "annoys",
+          "note": null
+        }
+      },
+      "actual": {
+        "consent": false,
+        "notes": null,
+        "biggest": {
+          "area": "navigation",
+          "severity": "annoys",
+          "note": null
+        }
+      }
+    },
+    {
+      "label": "consent unlocks export with a scores-only gate message",
+      "ok": true,
+      "expected": "enabled + scores only",
+      "actual": {
+        "gate": "Ready. The file holds your scores only.",
+        "exportDisabled": false
+      }
+    },
+    {
+      "label": "the default export has only the allowlisted top-level keys",
+      "ok": true,
+      "expected": [
+        "areas",
+        "at",
+        "biggest",
+        "consent",
+        "notes",
+        "schema",
+        "session"
+      ],
+      "actual": [
+        "areas",
+        "at",
+        "biggest",
+        "consent",
+        "notes",
+        "schema",
+        "session"
+      ]
+    },
+    {
+      "label": "the default export keeps notes and the biggest-problem note out even though they were typed",
+      "ok": true,
+      "expected": {
+        "notes": null,
+        "biggestNote": null
+      },
+      "actual": {
+        "notes": null,
+        "biggest": {
+          "area": "navigation",
+          "severity": "annoys",
+          "note": null
+        }
+      }
+    },
+    {
+      "label": "the export holds all 18 statement scores, the six areas and only fixed session choices",
+      "ok": true,
+      "expected": {
+        "schema": "republic.playtest.feedback/1",
+        "consent": true,
+        "areasOk": true,
+        "session": {
+          "screen": "1440p",
+          "zoom": "100%",
+          "minutes": "60",
+          "progress": "first election",
+          "input": "keyboard and mouse"
+        }
+      },
+      "actual": {
+        "schema": "republic.playtest.feedback/1",
+        "consent": true,
+        "areasOk": true,
+        "session": {
+          "screen": "1440p",
+          "zoom": "100%",
+          "minutes": "60",
+          "progress": "first election",
+          "input": "keyboard and mouse"
+        },
+        "at": "2026-12-15T14:49:38Z"
+      }
+    },
+    {
+      "label": "Export the file downloads republic-feedback-<stamp>.json",
+      "ok": true,
+      "expected": "republic-feedback-<14 digits>.json",
+      "actual": "republic-feedback-20261215144938.json"
+    },
+    {
+      "label": "the downloaded file matches the preview and the checker accepts it",
+      "ok": true,
+      "expected": {
+        "exit": 0,
+        "ok": true,
+        "matchesPreview": true
+      },
+      "actual": {
+        "exit": 0,
+        "parsed": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "matchesPreview": true
+      }
+    },
+    {
+      "label": "ticking Include the notes adds the typed notes to the preview",
+      "ok": true,
+      "expected": {
+        "graphics": "Graphics: the office header is readable.",
+        "biggestNote": "Elections: the column below the banner was empty until the primary.",
+        "otherArea": null
+      },
+      "actual": {
+        "graphics": "Graphics: the office header is readable.",
+        "biggest": {
+          "area": "navigation",
+          "severity": "annoys",
+          "note": "Elections: the column below the banner was empty until the primary."
+        },
+        "immersion": null
+      }
+    },
+    {
+      "label": "the checker accepts a consented file whose clean notes are included",
+      "ok": true,
+      "expected": {
+        "exit": 0,
+        "ok": true
+      },
+      "actual": {
+        "status": 0,
+        "stdout": "{\"ok\":true,\"errors\":[],\"warnings\":[]}",
+        "stderr": "",
+        "parsed": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "file": "feedback-clean-notes.json"
+      }
+    },
+    {
+      "label": "the checker refuses a note that looks like private data: email",
+      "ok": true,
+      "expected": "/private data \\(email\\)/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "notes.graphics looks like private data (email); remove it"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the checker refuses a note that looks like private data: home-path",
+      "ok": true,
+      "expected": "/private data \\(home-path\\)/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "notes.graphics looks like private data (home-path); remove it"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the checker refuses a note that looks like private data: long-number",
+      "ok": true,
+      "expected": "/private data \\(long-number\\)/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "notes.graphics looks like private data (long-number); remove it"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the checker refuses a note that looks like private data: url-query",
+      "ok": true,
+      "expected": "/private data \\(url-query\\)/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "notes.graphics looks like private data (url-query); remove it"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the checker refuses unconsented file",
+      "ok": true,
+      "expected": "/consent must be true/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "consent must be true; an unconsented file is not accepted"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the checker refuses extra top-level field",
+      "ok": true,
+      "expected": "/export\\.privateEmail is not an allowed field/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "export.privateEmail is not an allowed field"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the checker refuses missing statement",
+      "ok": true,
+      "expected": "/areas\\.graphics is missing G1/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "areas.graphics is missing G1"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the checker refuses out-of-range score",
+      "ok": true,
+      "expected": "/must be a whole number from 0/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "areas.graphics[0].v must be a whole number from 0 (not seen) to 5"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the checker refuses string score",
+      "ok": true,
+      "expected": "/must be a whole number from 0/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "areas.graphics[0].v must be a whole number from 0 (not seen) to 5"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the checker refuses unknown session choice",
+      "ok": true,
+      "expected": "/session\\.screen must be one of/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "session.screen must be one of: 1080p, 1440p, wider, other"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "reloading the feedback page restores the local draft without resubmitting",
+      "ok": true,
+      "expected": {
+        "consent": true,
+        "includeNotes": true,
+        "status": "18 of 18 statements answered",
+        "note": "Graphics: the office header is readable.",
+        "screenFact": "1440p",
+        "exportDisabled": false
+      },
+      "actual": {
+        "consent": true,
+        "includeNotes": true,
+        "status": "18 of 18 statements answered.",
+        "note": "Graphics: the office header is readable.",
+        "screenFact": "1440p",
+        "exportDisabled": false
+      }
+    },
+    {
+      "label": "the feedback page makes no network API calls and only loads local files",
+      "ok": true,
+      "expected": {
+        "apiCalls": 0,
+        "external": 0,
+        "localOnly": true
+      },
+      "actual": {
+        "apiCalls": [],
+        "external": [],
+        "requestCount": 8,
+        "sample": [
+          "file:///C:/Users/dquan/AppData/Local/Temp/republic-playtest-kit-53b5ec3b0/QA/playtest/feedback.html",
+          "file:///C:/Users/dquan/AppData/Local/Temp/republic-playtest-kit-53b5ec3b0/QA/playtest/kit.css",
+          "file:///C:/Users/dquan/AppData/Local/Temp/republic-playtest-kit-53b5ec3b0/QA/playtest/model.js",
+          "file:///C:/Users/dquan/AppData/Local/Temp/republic-playtest-kit-53b5ec3b0/QA/playtest/feedback.js"
+        ]
+      }
+    },
+    {
+      "label": "art review builds 7 rows and its local captures load",
+      "ok": true,
+      "expected": {
+        "rows": 7,
+        "imagesLoaded": 21,
+        "broken": 0
+      },
+      "actual": {
+        "rows": 7,
+        "imagesLoaded": 21,
+        "broken": []
+      }
+    },
+    {
+      "label": "art review export starts locked",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "label": "ranking all 7 pictures still locks export until consent",
+      "ok": true,
+      "expected": {
+        "status": "7 of 7 reviewed.",
+        "exportDisabled": true
+      },
+      "actual": {
+        "status": "7 of 7 reviewed.",
+        "exportDisabled": true
+      }
+    },
+    {
+      "label": "art review export uses only the allowlisted keys for 7 verdict rows",
+      "ok": true,
+      "expected": {
+        "keys": [
+          "at",
+          "consent",
+          "schema",
+          "verdicts"
+        ],
+        "schema": "republic.playtest.art-review/1",
+        "consent": true,
+        "verdicts": 7
+      },
+      "actual": {
+        "keys": [
+          "at",
+          "consent",
+          "schema",
+          "verdicts"
+        ],
+        "schema": "republic.playtest.art-review/1",
+        "consent": true,
+        "verdicts": [
+          {
+            "screen": "executive",
+            "scene": "governor-office",
+            "asset": "assets/scenes/governor-office.webp",
+            "verdict": "hold",
+            "note": "Hold: the office header crop needs one more look."
+          },
+          {
+            "screen": "office",
+            "scene": "legislative-office",
+            "asset": "assets/scenes/legislative-office.webp",
+            "verdict": "keep",
+            "note": null
+          },
+          {
+            "screen": "people",
+            "scene": "portrait",
+            "asset": "assets/portraits/cast214c.webp",
+            "verdict": "keep",
+            "note": null
+          },
+          {
+            "screen": "elections",
+            "scene": "portrait",
+            "asset": "assets/portraits/cast295b.webp",
+            "verdict": "keep",
+            "note": null
+          },
+          {
+            "screen": "press",
+            "scene": "portrait",
+            "asset": "assets/portraits/cast295b.webp",
+            "verdict": "keep",
+            "note": null
+          },
+          {
+            "screen": "legislature",
+            "scene": "legislative-chamber",
+            "asset": "assets/scenes/legislative-chamber.webp",
+            "verdict": "keep",
+            "note": null
+          },
+          {
+            "screen": "courts",
+            "scene": "courts",
+            "asset": null,
+            "verdict": "keep",
+            "note": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "the checker accepts the clean art review",
+      "ok": true,
+      "expected": {
+        "exit": 0,
+        "ok": true
+      },
+      "actual": {
+        "status": 0,
+        "stdout": "{\"ok\":true,\"errors\":[],\"warnings\":[]}",
+        "stderr": "",
+        "parsed": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "file": "art-clean.json"
+      }
+    },
+    {
+      "label": "Export the review downloads republic-art-review-YYYY-MM-DD.json and the checker accepts it",
+      "ok": true,
+      "expected": {
+        "name": "republic-art-review-YYYY-MM-DD.json",
+        "exit": 0,
+        "ok": true,
+        "verdictsMatch": true
+      },
+      "actual": {
+        "name": "republic-art-review-2026-12-15.json",
+        "exit": 0,
+        "parsed": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "verdictsMatch": true
+      }
+    },
+    {
+      "label": "the art checker refuses a note that looks like an email address",
+      "ok": true,
+      "expected": "rejected: private data (email)",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "verdicts[0].note looks like private data (email); remove it"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the art checker refuses unconsented art file",
+      "ok": true,
+      "expected": "/consent must be true/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "consent must be true; an unconsented file is not accepted"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the art checker refuses unknown art verdict",
+      "ok": true,
+      "expected": "/verdict must be keep, hold or new/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "verdicts[0].verdict must be keep, hold or new"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the art checker refuses unknown screen",
+      "ok": true,
+      "expected": "/screen is not one of the reviewed screens/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "verdicts[0].screen is not one of the reviewed screens"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the art checker refuses extra art field",
+      "ok": true,
+      "expected": "/is not an allowed field/",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "verdicts[0].browser is not an allowed field"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "label": "the art review page makes no network API calls and only loads local files",
+      "ok": true,
+      "expected": {
+        "apiCalls": 0,
+        "external": 0,
+        "localOnly": true
+      },
+      "actual": {
+        "apiCalls": [],
+        "external": [],
+        "requestCount": 25,
+        "sample": [
+          "file:///C:/Users/dquan/AppData/Local/Temp/republic-playtest-kit-53b5ec3b0/QA/playtest/art-review.html",
+          "file:///C:/Users/dquan/AppData/Local/Temp/republic-playtest-kit-53b5ec3b0/QA/playtest/kit.css",
+          "file:///C:/Users/dquan/AppData/Local/Temp/republic-playtest-kit-53b5ec3b0/QA/playtest/model.js",
+          "file:///C:/Users/dquan/AppData/Local/Temp/republic-playtest-kit-53b5ec3b0/QA/playtest/art-review.js"
+        ]
+      }
+    },
+    {
+      "label": "package.js builds the distribution from the playtest kit",
+      "ok": true,
+      "expected": "exit 0 and a file count",
+      "actual": {
+        "exit": 0,
+        "output": "dist/Republic.zip 588 files",
+        "stderr": ""
+      }
+    },
+    {
+      "label": "the package contains no QA, tests, tools, docs or playtest files",
+      "ok": true,
+      "expected": [],
+      "actual": {
+        "exploded": [],
+        "zip": []
+      }
+    },
+    {
+      "label": "the package ZIP matches the exploded distribution file for file",
+      "ok": true,
+      "expected": {
+        "count": 588,
+        "matches": true
+      },
+      "actual": {
+        "count": 588,
+        "explodedCount": 588,
+        "zipCount": 588,
+        "matches": true
+      }
+    },
+    {
+      "label": "the package contains the runtime entry points only at the root",
+      "ok": true,
+      "expected": [
+        "HOW_TO_PLAY.txt",
+        "index.html"
+      ],
+      "actual": [
+        "HOW_TO_PLAY.txt",
+        "index.html"
+      ]
+    },
+    {
+      "label": "the packaged game opens offline from dist/Republic/index.html with only packaged files",
+      "ok": true,
+      "expected": {
+        "menu": true,
+        "errors": 0,
+        "external": 0,
+        "outsideDist": 0,
+        "bodyText": {}
+      },
+      "actual": {
+        "title": "Republic: Political Sandbox",
+        "hasMenu": 1,
+        "bodyText": "THE AMERICAN POLITICAL EXPERIENCE REPUBLIC ✦ Power is earned. Every choice leaves a record. Begin as a citizen, build a coalition, serve in the legislature and shape the nation. Your promises, alliances and decisions bec",
+        "errors": [],
+        "netCalls": [],
+        "requestCount": 72,
+        "external": [],
+        "outsideDist": []
+      }
+    },
+    {
+      "label": "Play Republic.cmd exists and builds then opens dist/Republic/index.html",
+      "ok": true,
+      "expected": {
+        "exists": true,
+        "runsPackage": true,
+        "opensDist": true
+      },
+      "actual": {
+        "exists": true,
+        "runsPackage": true,
+        "opensDist": true
+      }
+    },
+    {
+      "label": "kit pages and scripts contain no network API, browser fingerprint or private input collection code",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "the playtest kit's own Node tests pass",
+      "ok": true,
+      "expected": {
+        "exit": 0,
+        "fail": 0,
+        "pass": "> 0"
+      },
+      "actual": {
+        "exit": 0,
+        "pass": 16,
+        "fail": 0,
+        "outputTail": [
+          "ℹ tests 16",
+          "ℹ suites 0",
+          "ℹ pass 16",
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 63.1417"
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    "kit-feedback-consent-locked.png",
+    "kit-feedback-ready.png",
+    "kit-art-review-pending.png",
+    "kit-art-review-ready.png"
+  ],
+  "ok": true,
+  "browser": "Chromium 159.0.8154.6",
+  "privateProbes": [
+    {
+      "id": "email",
+      "rejected": true,
+      "errors": [
+        "notes.graphics looks like private data (email); remove it"
+      ]
+    },
+    {
+      "id": "home-path",
+      "rejected": true,
+      "errors": [
+        "notes.graphics looks like private data (home-path); remove it"
+      ]
+    },
+    {
+      "id": "long-number",
+      "rejected": true,
+      "errors": [
+        "notes.graphics looks like private data (long-number); remove it"
+      ]
+    },
+    {
+      "id": "url-query",
+      "rejected": true,
+      "errors": [
+        "notes.graphics looks like private data (url-query); remove it"
+      ]
+    }
+  ],
+  "syntheticFeedback": [
+    {
+      "label": "unconsented file",
+      "rejected": true,
+      "errors": [
+        "consent must be true; an unconsented file is not accepted"
+      ]
+    },
+    {
+      "label": "extra top-level field",
+      "rejected": true,
+      "errors": [
+        "export.privateEmail is not an allowed field"
+      ]
+    },
+    {
+      "label": "missing statement",
+      "rejected": true,
+      "errors": [
+        "areas.graphics is missing G1"
+      ]
+    },
+    {
+      "label": "out-of-range score",
+      "rejected": true,
+      "errors": [
+        "areas.graphics[0].v must be a whole number from 0 (not seen) to 5"
+      ]
+    },
+    {
+      "label": "string score",
+      "rejected": true,
+      "errors": [
+        "areas.graphics[0].v must be a whole number from 0 (not seen) to 5"
+      ]
+    },
+    {
+      "label": "unknown session choice",
+      "rejected": true,
+      "errors": [
+        "session.screen must be one of: 1080p, 1440p, wider, other"
+      ]
+    }
+  ],
+  "feedback": {
+    "initial": {
+      "qCount": 18,
+      "buttonsPerQ": 6,
+      "factsCount": 5,
+      "noteCount": 6,
+      "exportDisabled": true,
+      "gate": "Export is locked until you agree to the consent statement.",
+      "status": "0 of 18 statements answered — still open: G1, G2, G3, I1, I2, I3, D1, D2, D3, N1, N2, N3, E1, E2, E3, R1, R2, R3",
+      "title": "Republic — internal playtest feedback"
+    },
+    "answeredLocked": {
+      "status": "18 of 18 statements answered.",
+      "exportDisabled": true,
+      "gate": "Export is locked until you agree to the consent statement.",
+      "consent": false
+    },
+    "ready": {
+      "gate": "Ready. The file holds your scores only.",
+      "exportDisabled": false
+    },
+    "topKeys": [
+      "areas",
+      "at",
+      "biggest",
+      "consent",
+      "notes",
+      "schema",
+      "session"
+    ],
+    "sections": 18,
+    "facts": 5,
+    "notesBoxes": 6,
+    "requestCount": 8,
+    "netCalls": [],
+    "downloadName": "republic-feedback-20261215144938.json",
+    "checkerClean": {
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    "privateProbes": [
+      {
+        "id": "email",
+        "rejected": true,
+        "errors": [
+          "notes.graphics looks like private data (email); remove it"
+        ]
+      },
+      {
+        "id": "home-path",
+        "rejected": true,
+        "errors": [
+          "notes.graphics looks like private data (home-path); remove it"
+        ]
+      },
+      {
+        "id": "long-number",
+        "rejected": true,
+        "errors": [
+          "notes.graphics looks like private data (long-number); remove it"
+        ]
+      },
+      {
+        "id": "url-query",
+        "rejected": true,
+        "errors": [
+          "notes.graphics looks like private data (url-query); remove it"
+        ]
+      }
+    ],
+    "synthetic": [
+      {
+        "label": "unconsented file",
+        "rejected": true,
+        "errors": [
+          "consent must be true; an unconsented file is not accepted"
+        ]
+      },
+      {
+        "label": "extra top-level field",
+        "rejected": true,
+        "errors": [
+          "export.privateEmail is not an allowed field"
+        ]
+      },
+      {
+        "label": "missing statement",
+        "rejected": true,
+        "errors": [
+          "areas.graphics is missing G1"
+        ]
+      },
+      {
+        "label": "out-of-range score",
+        "rejected": true,
+        "errors": [
+          "areas.graphics[0].v must be a whole number from 0 (not seen) to 5"
+        ]
+      },
+      {
+        "label": "string score",
+        "rejected": true,
+        "errors": [
+          "areas.graphics[0].v must be a whole number from 0 (not seen) to 5"
+        ]
+      },
+      {
+        "label": "unknown session choice",
+        "rejected": true,
+        "errors": [
+          "session.screen must be one of: 1080p, 1440p, wider, other"
+        ]
+      }
+    ],
+    "restored": {
+      "consent": true,
+      "includeNotes": true,
+      "status": "18 of 18 statements answered.",
+      "note": "Graphics: the office header is readable.",
+      "screenFact": "1440p",
+      "exportDisabled": false
+    }
+  },
+  "syntheticArt": [
+    {
+      "label": "unconsented art file",
+      "rejected": true,
+      "errors": [
+        "consent must be true; an unconsented file is not accepted"
+      ]
+    },
+    {
+      "label": "unknown art verdict",
+      "rejected": true,
+      "errors": [
+        "verdicts[0].verdict must be keep, hold or new"
+      ]
+    },
+    {
+      "label": "unknown screen",
+      "rejected": true,
+      "errors": [
+        "verdicts[0].screen is not one of the reviewed screens"
+      ]
+    },
+    {
+      "label": "extra art field",
+      "rejected": true,
+      "errors": [
+        "verdicts[0].browser is not an allowed field"
+      ]
+    }
+  ],
+  "art": {
+    "initial": {
+      "rows": 7,
+      "imageCount": 21,
+      "broken": []
+    },
+    "reviewed": {
+      "status": "7 of 7 reviewed.",
+      "exportDisabled": true
+    },
+    "keys": [
+      "at",
+      "consent",
+      "schema",
+      "verdicts"
+    ],
+    "verdicts": [
+      {
+        "screen": "executive",
+        "scene": "governor-office",
+        "asset": "assets/scenes/governor-office.webp",
+        "verdict": "hold",
+        "note": "Hold: the office header crop needs one more look."
+      },
+      {
+        "screen": "office",
+        "scene": "legislative-office",
+        "asset": "assets/scenes/legislative-office.webp",
+        "verdict": "keep",
+        "note": null
+      },
+      {
+        "screen": "people",
+        "scene": "portrait",
+        "asset": "assets/portraits/cast214c.webp",
+        "verdict": "keep",
+        "note": null
+      },
+      {
+        "screen": "elections",
+        "scene": "portrait",
+        "asset": "assets/portraits/cast295b.webp",
+        "verdict": "keep",
+        "note": null
+      },
+      {
+        "screen": "press",
+        "scene": "portrait",
+        "asset": "assets/portraits/cast295b.webp",
+        "verdict": "keep",
+        "note": null
+      },
+      {
+        "screen": "legislature",
+        "scene": "legislative-chamber",
+        "asset": "assets/scenes/legislative-chamber.webp",
+        "verdict": "keep",
+        "note": null
+      },
+      {
+        "screen": "courts",
+        "scene": "courts",
+        "asset": null,
+        "verdict": "keep",
+        "note": null
+      }
+    ],
+    "requestCount": 25,
+    "netCalls": [],
+    "downloadName": "republic-art-review-2026-12-15.json",
+    "checker": {
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    "privateEmail": {
+      "ok": false,
+      "errors": [
+        "verdicts[0].note looks like private data (email); remove it"
+      ],
+      "warnings": []
+    },
+    "synthetic": [
+      {
+        "label": "unconsented art file",
+        "rejected": true,
+        "errors": [
+          "consent must be true; an unconsented file is not accepted"
+        ]
+      },
+      {
+        "label": "unknown art verdict",
+        "rejected": true,
+        "errors": [
+          "verdicts[0].verdict must be keep, hold or new"
+        ]
+      },
+      {
+        "label": "unknown screen",
+        "rejected": true,
+        "errors": [
+          "verdicts[0].screen is not one of the reviewed screens"
+        ]
+      },
+      {
+        "label": "extra art field",
+        "rejected": true,
+        "errors": [
+          "verdicts[0].browser is not an allowed field"
+        ]
+      }
+    ]
+  },
+  "package": {
+    "exit": 0,
+    "output": "dist/Republic.zip 588 files",
+    "fileCount": 588,
+    "explodedCount": 588,
+    "zipCount": 588,
+    "explodedMatchesZip": true,
+    "rootFiles": [
+      "HOW_TO_PLAY.txt",
+      "index.html"
+    ],
+    "hasIndex": true,
+    "hasHowTo": true,
+    "forbidden": [],
+    "zipForbidden": []
+  },
+  "packagedGame": {
+    "title": "Republic: Political Sandbox",
+    "hasMenu": 1,
+    "bodyText": "THE AMERICAN POLITICAL EXPERIENCE REPUBLIC ✦ Power is earned. Every choice leaves a record. Begin as a citizen, build a coalition, serve in the legislature and shape the nation. Your promises, alliances and decisions bec",
+    "errors": [],
+    "netCalls": [],
+    "requestCount": 72,
+    "external": [],
+    "outsideDist": []
+  },
+  "launcher": {
+    "exists": true,
+    "runsPackage": true,
+    "opensDist": true
+  },
+  "staticPrivacy": {
+    "filesScanned": 5,
+    "hits": []
+  },
+  "kitTests": {
+    "exit": 0,
+    "pass": 16,
+    "fail": 0,
+    "outputTail": [
+      "ℹ tests 16",
+      "ℹ suites 0",
+      "ℹ pass 16",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 63.1417"
+    ]
+  },
+  "summary": {
+    "checksPassed": 45,
+    "checksFailed": 0
+  }
+}
