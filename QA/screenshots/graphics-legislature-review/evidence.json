@@ -1,0 +1,1432 @@
+{
+  "lane": "Graphics Recovery 04 — Legislature reconstruction",
+  "branch": "freebuff/graphics-legislature-1215",
+  "baseCommit": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
+  "afterSourceCommit": "4e459a76e673de17049dbf5e3fd804f684ed483f",
+  "beforeRoot": "qa-report/before",
+  "generatedAt": "2026-12-15T18:37:41.181Z",
+  "generator": "tools/qa/legislature-review.js",
+  "sizes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1600
+    ]
+  ],
+  "design": {
+    "A": "Institutional Chamber (ST.lg=3)",
+    "B": "Floor Operations (ST.lg=4)",
+    "original": "ST.lg=0"
+  },
+  "checks": {
+    "before-original-1280x720": {
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1,
+        "vvWidth": 1280,
+        "vvHeight": 720,
+        "vvScale": 1,
+        "docWidth": 1280
+      },
+      "inspect": {
+        "mounted": false,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3061,
+        "nodes": 1564
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "before-original-1440x900": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "vvWidth": 1440,
+        "vvHeight": 900,
+        "vvScale": 1,
+        "docWidth": 1440
+      },
+      "inspect": {
+        "mounted": false,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3044,
+        "nodes": 1564
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "before-original-1920x1080": {
+      "viewport": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "dpr": 1,
+        "vvWidth": 1920,
+        "vvHeight": 1080,
+        "vvScale": 1,
+        "docWidth": 1920
+      },
+      "inspect": {
+        "mounted": false,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3186,
+        "nodes": 1564
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "before-original-2560x1600": {
+      "viewport": {
+        "innerWidth": 2560,
+        "innerHeight": 1600,
+        "dpr": 1,
+        "vvWidth": 2560,
+        "vvHeight": 1600,
+        "vvScale": 1,
+        "docWidth": 2560
+      },
+      "inspect": {
+        "mounted": false,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3230,
+        "nodes": 1564
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "after-original-1280x720": {
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1,
+        "vvWidth": 1280,
+        "vvHeight": 720,
+        "vvScale": 1,
+        "docWidth": 1280
+      },
+      "inspect": {
+        "mounted": false,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3061,
+        "nodes": 1564
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "after-original-1440x900": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "vvWidth": 1440,
+        "vvHeight": 900,
+        "vvScale": 1,
+        "docWidth": 1440
+      },
+      "inspect": {
+        "mounted": false,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3044,
+        "nodes": 1564
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "after-original-1920x1080": {
+      "viewport": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "dpr": 1,
+        "vvWidth": 1920,
+        "vvHeight": 1080,
+        "vvScale": 1,
+        "docWidth": 1920
+      },
+      "inspect": {
+        "mounted": false,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3186,
+        "nodes": 1564
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "after-original-2560x1600": {
+      "viewport": {
+        "innerWidth": 2560,
+        "innerHeight": 1600,
+        "dpr": 1,
+        "vvWidth": 2560,
+        "vvHeight": 1600,
+        "vvScale": 1,
+        "docWidth": 2560
+      },
+      "inspect": {
+        "mounted": false,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3230,
+        "nodes": 1564
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "A-1280x720": {
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1,
+        "vvWidth": 1280,
+        "vvHeight": 720,
+        "vvScale": 1,
+        "docWidth": 1280
+      },
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 2697,
+        "nodes": 1878
+      },
+      "a11y": {
+        "controls": 29,
+        "focusable": 236,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "A-1440x900": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "vvWidth": 1440,
+        "vvHeight": 900,
+        "vvScale": 1,
+        "docWidth": 1440
+      },
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 2659,
+        "nodes": 1878
+      },
+      "a11y": {
+        "controls": 29,
+        "focusable": 236,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "A-1920x1080": {
+      "viewport": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "dpr": 1,
+        "vvWidth": 1920,
+        "vvHeight": 1080,
+        "vvScale": 1,
+        "docWidth": 1920
+      },
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 2619,
+        "nodes": 1878
+      },
+      "a11y": {
+        "controls": 29,
+        "focusable": 236,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "A-2560x1600": {
+      "viewport": {
+        "innerWidth": 2560,
+        "innerHeight": 1600,
+        "dpr": 1,
+        "vvWidth": 2560,
+        "vvHeight": 1600,
+        "vvScale": 1,
+        "docWidth": 2560
+      },
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 2632,
+        "nodes": 1878
+      },
+      "a11y": {
+        "controls": 29,
+        "focusable": 236,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "B-1280x720": {
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1,
+        "vvWidth": 1280,
+        "vvHeight": 720,
+        "vvScale": 1,
+        "docWidth": 1280
+      },
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3333,
+        "nodes": 1966
+      },
+      "a11y": {
+        "controls": 41,
+        "focusable": 248,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "B-1440x900": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "vvWidth": 1440,
+        "vvHeight": 900,
+        "vvScale": 1,
+        "docWidth": 1440
+      },
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3273,
+        "nodes": 1966
+      },
+      "a11y": {
+        "controls": 41,
+        "focusable": 248,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "B-1920x1080": {
+      "viewport": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "dpr": 1,
+        "vvWidth": 1920,
+        "vvHeight": 1080,
+        "vvScale": 1,
+        "docWidth": 1920
+      },
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3058,
+        "nodes": 1966
+      },
+      "a11y": {
+        "controls": 41,
+        "focusable": 248,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "B-2560x1600": {
+      "viewport": {
+        "innerWidth": 2560,
+        "innerHeight": 1600,
+        "dpr": 1,
+        "vvWidth": 2560,
+        "vvHeight": 1600,
+        "vvScale": 1,
+        "docWidth": 2560
+      },
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3035,
+        "nodes": 1966
+      },
+      "a11y": {
+        "controls": 41,
+        "focusable": 248,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  },
+  "captures": [
+    {
+      "file": "QA/screenshots/graphics-legislature-review/before-original-main-1280x720.jpg",
+      "bytes": 124444,
+      "width": 1280,
+      "height": 720,
+      "full": false,
+      "sha256": "26614970c5601c01cf3d7c6978353460fca34cbbc613938101ce5f5cd4eba3e1"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/before-original-main-1440x900.jpg",
+      "bytes": 165278,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "5d1524e92c7e61440e66e400d22806e8776577cb6d8e4d27943b6ba02035af6c"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/before-original-full-1440x900.jpg",
+      "bytes": 399090,
+      "width": 1440,
+      "height": 3225,
+      "full": true,
+      "sha256": "5e9e3383e765084d515c266c6358a23ad75dda1d4128c9d88b0df1143a9dc962"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/before-original-main-1920x1080.jpg",
+      "bytes": 213928,
+      "width": 1920,
+      "height": 1080,
+      "full": false,
+      "sha256": "1debc835e282d85846606ca650593b8daabaeedb3fb81c551744676d87a9f247"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/before-original-main-2560x1600.jpg",
+      "bytes": 336529,
+      "width": 2560,
+      "height": 1600,
+      "full": false,
+      "sha256": "3e4df5a5f1f727865a04ede785caf1370b870421ca475803d52471ce74cb2879"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-original-main-1280x720.jpg",
+      "bytes": 124444,
+      "width": 1280,
+      "height": 720,
+      "full": false,
+      "sha256": "26614970c5601c01cf3d7c6978353460fca34cbbc613938101ce5f5cd4eba3e1"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-original-main-1440x900.jpg",
+      "bytes": 165278,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "5d1524e92c7e61440e66e400d22806e8776577cb6d8e4d27943b6ba02035af6c"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-original-full-1440x900.jpg",
+      "bytes": 399090,
+      "width": 1440,
+      "height": 3225,
+      "full": true,
+      "sha256": "5e9e3383e765084d515c266c6358a23ad75dda1d4128c9d88b0df1143a9dc962"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-original-main-1920x1080.jpg",
+      "bytes": 213928,
+      "width": 1920,
+      "height": 1080,
+      "full": false,
+      "sha256": "1debc835e282d85846606ca650593b8daabaeedb3fb81c551744676d87a9f247"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-original-main-2560x1600.jpg",
+      "bytes": 336529,
+      "width": 2560,
+      "height": 1600,
+      "full": false,
+      "sha256": "3e4df5a5f1f727865a04ede785caf1370b870421ca475803d52471ce74cb2879"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-main-1280x720.jpg",
+      "bytes": 126509,
+      "width": 1280,
+      "height": 720,
+      "full": false,
+      "sha256": "6ea40b4693f6282ef5dc46a638747809456490ccf760d82608a1a7445703c349"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-main-1440x900.jpg",
+      "bytes": 163120,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "c71aec3adcfdae73f97df67e228acceabad71f05b19c26b87a4f1e9dfdbb5110"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-full-1440x900.jpg",
+      "bytes": 420910,
+      "width": 1440,
+      "height": 2996,
+      "full": true,
+      "sha256": "eb0ae6c1e6d975de88653644433f8943949966ec1e2bf34e7812446c6e9eee06"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-main-1920x1080.jpg",
+      "bytes": 206537,
+      "width": 1920,
+      "height": 1080,
+      "full": false,
+      "sha256": "963e5f976bcedd32510baf91a96461a342a92bb644799131bc6dd223aabde75e"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-main-2560x1600.jpg",
+      "bytes": 314900,
+      "width": 2560,
+      "height": 1600,
+      "full": false,
+      "sha256": "2c6ce1f772d2100664ca10bde528979190db50be401befa1d727476bced84301"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-main-1280x720.jpg",
+      "bytes": 127204,
+      "width": 1280,
+      "height": 720,
+      "full": false,
+      "sha256": "1daea8ba805a5fa69977f7bf1fc7a9b6d63056f140d559241bf4ad3b40bd03a0"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-main-1440x900.jpg",
+      "bytes": 160522,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "98f2e8b00c773ed6cd26c099ef9842ffb9f37a38226da827a319b63abec2fb4d"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-full-1440x900.jpg",
+      "bytes": 497608,
+      "width": 1440,
+      "height": 3594,
+      "full": true,
+      "sha256": "28dc44ebc0a49a45474781980a4d8a5b7397acee7d80fb9742428b3b125256f0"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-main-1920x1080.jpg",
+      "bytes": 196281,
+      "width": 1920,
+      "height": 1080,
+      "full": false,
+      "sha256": "7ddde496e6d65dba7cefb2d5eba8bf8645e7c91ac36ce1beca82d169ce7761d4"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-main-2560x1600.jpg",
+      "bytes": 317399,
+      "width": 2560,
+      "height": 1600,
+      "full": false,
+      "sha256": "7d3f686b95bb0e887d0f772d1e35a3321374bf8735007af11060c5cf3f6907ea"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-citizen-1440x900.jpg",
+      "bytes": 160894,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "f22a1c31c833c2bd4cb2982775d517819a759a5d6259a0e6e63c2491c2259e63"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-citizen-1440x900.jpg",
+      "bytes": 154745,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "6779acea95df397ae9b87f72e8e88a42d1518043db14ecc3d030b718ac2123fe"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-federal-1440x900.jpg",
+      "bytes": 155368,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "e4e5908a45d5c8592be8ea058542274ddd2254d2a5fabd942bf168d4d44f9e8e"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-federal-1440x900.jpg",
+      "bytes": 159999,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "c25217c8de223b87bf60249cbcdb028ef9eff15c0193ec0a6b3de0a383aed43d"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-chair-1440x900.jpg",
+      "bytes": 161538,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "1a14ee995081c7ed37c3d3a40de7a207c278ad944aa0f815253204d70ebc5e00"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-chair-1440x900.jpg",
+      "bytes": 162062,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "9ea4a14db75fb455dae19ae9295d40295abd7aab1608da9555b1e709c473246d"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-meeting-1440x900.jpg",
+      "bytes": 152857,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "d394a57c299d0ca10a05c01046c40de00ba7633e24cd5b15413034d68751c5cf"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-meeting-1440x900.jpg",
+      "bytes": 152618,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "75256bd38f57882fb9d069327ed9bd0b1f60f915d74e82b9c5fe302fcd1beb77"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-amendment-1440x900.jpg",
+      "bytes": 169986,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "ef40430deaf2d9b198b0d66cfa8597ddf4408815636a298aaa437646080da3fb"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-amendment-1440x900.jpg",
+      "bytes": 205758,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "329db2edea720a1214d275e19d5550cdd2a27f936b42b3452a22228223481434"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-A-selected-1440x900.jpg",
+      "bytes": 170922,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "b716ed9beca626aeb1f84bb6f3ce19150ab14e3408d1f81b764f94cdc8454b59"
+    },
+    {
+      "file": "QA/screenshots/graphics-legislature-review/after-B-selected-1440x900.jpg",
+      "bytes": 192275,
+      "width": 1440,
+      "height": 900,
+      "full": false,
+      "sha256": "fa241bc35ca0f0caae9c462b5dcf1667e6ba04ea41afd76360af6f7c419a55b2"
+    }
+  ],
+  "performance": {
+    "beforeBase": {
+      "0": {
+        "medianMs": 11.5,
+        "p75Ms": 13.1,
+        "minMs": 9.5,
+        "maxMs": 13.3,
+        "nodes": 1564,
+        "htmlChars": 206054,
+        "heapBefore": 5344215,
+        "heapAfter": 5585743,
+        "heapDelta": 241528
+      }
+    },
+    "after": {
+      "0": {
+        "medianMs": 9.5,
+        "p75Ms": 10.8,
+        "minMs": 8.7,
+        "maxMs": 11.4,
+        "nodes": 1564,
+        "htmlChars": 206054,
+        "heapBefore": 5396895,
+        "heapAfter": 5642599,
+        "heapDelta": 245704
+      },
+      "1": {
+        "medianMs": 15.2,
+        "p75Ms": 16.1,
+        "minMs": 13.6,
+        "maxMs": 18.9,
+        "nodes": 1811,
+        "htmlChars": 200274,
+        "heapBefore": 5456575,
+        "heapAfter": 5756443,
+        "heapDelta": 299868
+      },
+      "2": {
+        "medianMs": 14.2,
+        "p75Ms": 15.5,
+        "minMs": 13.1,
+        "maxMs": 15.8,
+        "nodes": 1807,
+        "htmlChars": 200043,
+        "heapBefore": 5454215,
+        "heapAfter": 5756511,
+        "heapDelta": 302296
+      },
+      "3": {
+        "medianMs": 13.4,
+        "p75Ms": 13.6,
+        "minMs": 12,
+        "maxMs": 14,
+        "nodes": 1879,
+        "htmlChars": 209381,
+        "heapBefore": 5421895,
+        "heapAfter": 5727895,
+        "heapDelta": 306000,
+        "renderRegressionPct": 41.1,
+        "heapRegressionPct": 24.5,
+        "nodesRegressionPct": 20.1
+      },
+      "4": {
+        "medianMs": 14.7,
+        "p75Ms": 15.4,
+        "minMs": 13.1,
+        "maxMs": 16.1,
+        "nodes": 1967,
+        "htmlChars": 213404,
+        "heapBefore": 5472119,
+        "heapAfter": 5853975,
+        "heapDelta": 381856,
+        "renderRegressionPct": 54.7,
+        "heapRegressionPct": 55.4,
+        "nodesRegressionPct": 25.8
+      }
+    },
+    "investigation": [
+      "Render budget at 1440x900 (median of 7 renders): original 9.5 ms, M1 15.2 ms, M2 14.2 ms, A 13.4 ms (41.1% vs original), B 14.7 ms (54.7% vs original). Both new layouts stay at or below the shipped M1/M2 preview cost and under 16 ms. The rise against the lean original screen is the cost of the added real panels and controls: A adds 315 DOM nodes and the institutional map/division/record; B adds 403 DOM nodes for pipeline, next actions, floor blocs and record panels.",
+      "B is 14.7 ms and adds 403 DOM nodes (pipeline, next actions, floor count blocs and both chambers' controls are rendered as real HTML). The extra heap delta (original 245704 B, A 306000 B, B 381856 B) tracks the added DOM nodes and text (209381 and 213404 vs 206054 characters); per-node heap delta stays close to baseline (163 B/node A, 194 B/node B, 157 B/node original). No leak is implied: repeated renders do not grow state, and renders are deterministic."
+    ]
+  },
+  "interactions": {
+    "A": {
+      "variant": "A",
+      "reload": {
+        "st": 3,
+        "home": "PA",
+        "nm": "Dana Whitfield",
+        "off": 0,
+        "bills": 9,
+        "caucus": 1
+      },
+      "vote": {
+        "beforeCount": 95,
+        "yeaCount": 95,
+        "nayCount": 94
+      },
+      "committee": {
+        "pcm0": "fin"
+      },
+      "keyboard": {
+        "memberProfile": 54,
+        "seatProfile": 19,
+        "tabStops": 8
+      },
+      "amendment": {
+        "bidBefore": 120,
+        "bidAfter": 118,
+        "amBefore": 0,
+        "amAfter": 1
+      },
+      "caucus": {
+        "before": 8,
+        "after": 7
+      },
+      "a11y": {
+        "controls": 29,
+        "focusable": 236,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "B": {
+      "variant": "B",
+      "reload": {
+        "st": 4,
+        "home": "PA",
+        "nm": "Dana Whitfield",
+        "off": 0,
+        "bills": 9,
+        "caucus": 1
+      },
+      "vote": {
+        "beforeCount": 95,
+        "yeaCount": 95,
+        "nayCount": 94
+      },
+      "committee": {
+        "pcm0": "fin"
+      },
+      "keyboard": {
+        "memberProfile": 54,
+        "seatProfile": 19,
+        "tabStops": 8
+      },
+      "amendment": {
+        "bidBefore": 120,
+        "bidAfter": 118,
+        "amBefore": 0,
+        "amAfter": 1
+      },
+      "caucus": {
+        "before": 8,
+        "after": 7
+      },
+      "a11y": {
+        "controls": 43,
+        "focusable": 250,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    }
+  },
+  "states": {
+    "citizen-A": {
+      "inspect": {
+        "mounted": true,
+        "seats": 105,
+        "expectedSeats": 105,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 1657,
+        "nodes": 900
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "readOnly": {
+        "visitor": true,
+        "draft": false,
+        "prefs": 0,
+        "own": 0,
+        "campaign": 0,
+        "talk": 0,
+        "pch": null,
+        "off": -1,
+        "seats": 105,
+        "expected": 105
+      },
+      "a11y": {
+        "controls": 15,
+        "focusable": 122,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 10,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "citizen-B": {
+      "inspect": {
+        "mounted": true,
+        "seats": 105,
+        "expectedSeats": 105,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 2749,
+        "nodes": 968
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "readOnly": {
+        "visitor": true,
+        "draft": false,
+        "prefs": 0,
+        "own": 0,
+        "campaign": 0,
+        "talk": 0,
+        "pch": null,
+        "off": -1,
+        "seats": 105,
+        "expected": 105
+      },
+      "a11y": {
+        "controls": 16,
+        "focusable": 123,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 10,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "federal-A": {
+      "inspect": {
+        "mounted": true,
+        "seats": 435,
+        "expectedSeats": 435,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 2711,
+        "nodes": 3528
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "federal": {
+        "pch": "USH",
+        "off": 4,
+        "seats": 435,
+        "expected": 435,
+        "heading": "U.S. House",
+        "prefs": 2
+      },
+      "a11y": {
+        "controls": 31,
+        "focusable": 470,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 15,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "federal-B": {
+      "inspect": {
+        "mounted": true,
+        "seats": 435,
+        "expectedSeats": 435,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3318,
+        "nodes": 3613
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "federal": {
+        "pch": "USH",
+        "off": 4,
+        "seats": 435,
+        "expected": 435,
+        "heading": "U.S. House Democratic majority 226–209 · 435 seats",
+        "prefs": 2
+      },
+      "a11y": {
+        "controls": 43,
+        "focusable": 482,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 15,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "chair-A": {
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 2646,
+        "nodes": 1882
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "chair": {
+        "lead": 0,
+        "chair": 0,
+        "hearing": 2,
+        "floor": 2
+      },
+      "a11y": {
+        "controls": 31,
+        "focusable": 238,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "chair-B": {
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3205,
+        "nodes": 1970
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "chair": {
+        "lead": 0,
+        "chair": 0,
+        "hearing": 2,
+        "floor": 2
+      },
+      "a11y": {
+        "controls": 43,
+        "focusable": 250,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "meeting-A": {
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3444,
+        "nodes": 1916
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "meeting": {
+        "cv": true,
+        "room": true,
+        "talk": 3
+      },
+      "a11y": {
+        "controls": 32,
+        "focusable": 239,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 16,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "meeting-B": {
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 4057,
+        "nodes": 2004
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "meeting": {
+        "cv": true,
+        "room": true,
+        "talk": 3
+      },
+      "a11y": {
+        "controls": 44,
+        "focusable": 251,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 16,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "amendment-A": {
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 4113,
+        "nodes": 2070
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "amendment": {
+        "foc": 6,
+        "open": true,
+        "offers": 8,
+        "campaign": true
+      },
+      "a11y": {
+        "controls": 63,
+        "focusable": 270,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "amendment-B": {
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 4377,
+        "nodes": 2158
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "amendment": {
+        "foc": 6,
+        "open": true,
+        "offers": 8,
+        "campaign": true
+      },
+      "a11y": {
+        "controls": 75,
+        "focusable": 282,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "floor-A": {
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 2659,
+        "nodes": 1878
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "floor": {
+        "hm": "b8",
+        "panel": true,
+        "title": "Seats203115 D · 88 R\n      Majority102of 203 seats\n      \n      Projected yea95Water Systems Bond Act · 102 of 203 needed\n      Your schedule4slots left this quarter"
+      },
+      "a11y": {
+        "controls": 29,
+        "focusable": 236,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    },
+    "floor-B": {
+      "inspect": {
+        "mounted": true,
+        "seats": 203,
+        "expectedSeats": 203,
+        "pageOverflow": 0,
+        "mainOverflow": 0,
+        "rootOverflow": 0,
+        "bad": [],
+        "clipped": [],
+        "clippedTotal": 0,
+        "height": 3315,
+        "nodes": 1970
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "floor": {
+        "hm": "b8",
+        "panel": true,
+        "title": "Water Systems Bond Act"
+      },
+      "a11y": {
+        "controls": 43,
+        "focusable": 250,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 14,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      }
+    }
+  },
+  "blockers": [],
+  "summary": {
+    "captures": 32,
+    "beforeSizes": 4,
+    "afterMainSizes": 8,
+    "stateCaptures": 12,
+    "interactions": [
+      "A",
+      "B"
+    ],
+    "testsNote": "Unit/regression coverage lives in tests/legislature-recovery.test.js; run results are recorded outside this browser capture."
+  },
+  "testEvidence": {
+    "unit": "8/8 (tests/legislature-recovery.test.js)",
+    "focused": "65/65 focused set (legislature-recovery, globals, office, congress, game, desktop-audit-integration); existing tools/qa/gui/legislature-combined.js passed original/M1/M2",
+    "full": "1,739 tests, 1,727 pass, 12 skipped, 0 fail (181.1 s) on source commit 4e459a76e; hash-pinned save and opt-in evidence regenerated (rejects [], maxDiff 0)",
+    "audit": "0 errors, 0 defects, 0 overflow; 32/32 captures and 12/12 state fixtures passed layout, contrast and accessibility checks"
+  }
+}
