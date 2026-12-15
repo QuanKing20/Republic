@@ -1,0 +1,289 @@
+{
+ "sizes": {
+  "1280x720": {
+   "People-off": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 17.6,
+    "minContrast": 1.88,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "People-a": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 15.8,
+    "minContrast": 7,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "People-b": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 14.7,
+    "minContrast": 7,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-off": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7.2,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-a": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7.1,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-b": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7.4,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   }
+  },
+  "1440x900": {
+   "People-off": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 15.4,
+    "minContrast": 1.88,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "People-a": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 15,
+    "minContrast": 7,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "People-b": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 13.2,
+    "minContrast": 7,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-off": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7.3,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-a": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7.3,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-b": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7.4,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   }
+  },
+  "1920x1080": {
+   "People-off": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 14.3,
+    "minContrast": 1.88,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "People-a": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 15.7,
+    "minContrast": 7,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "People-b": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 14.3,
+    "minContrast": 7,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-off": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7.1,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-a": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 6.7,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-b": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   }
+  },
+  "2560x1440": {
+   "People-off": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 16,
+    "minContrast": 1.88,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "People-a": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 17.3,
+    "minContrast": 7,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "People-b": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 15.1,
+    "minContrast": 7,
+    "cards": 36,
+    "dossierOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-off": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7.3,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-a": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 7.3,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   },
+   "Courts-b": {
+    "overflowX": 0,
+    "mainOverflow": 0,
+    "statePure": true,
+    "renderMs": 11.5,
+    "minContrast": 6.87,
+    "justices": 9,
+    "caseButton": 1,
+    "caseOpens": true,
+    "keyboardReach": true,
+    "focusVisible": true
+   }
+  }
+ },
+ "errors": []
+}
