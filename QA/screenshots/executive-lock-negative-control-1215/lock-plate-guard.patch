@@ -1,0 +1,77 @@
+diff --git a/tools/qa/executive-design/browser-lock.js b/tools/qa/executive-design/browser-lock.js
+index d5b07a7b..59ba2536 100644
+--- a/tools/qa/executive-design/browser-lock.js
++++ b/tools/qa/executive-design/browser-lock.js
+@@ -15,9 +15,30 @@ const shots = shotsArg ? path.resolve(shotsArg.slice(8)) : null;
+ // the page scrolls inside the main view, not the window
+ const TOP = () => { scrollTo(0, 0); document.querySelectorAll("*").forEach((e) => { if (e.scrollTop) e.scrollTop = 0; }); };
+ const SIZES = [[1280, 720], [1440, 900], [1920, 1080]];
++const SETUP_LEG = `(()=>{newGame({st:"OH",pt:"D",sd:21,ix:-40,se:"comp",nm:"Dana Whitfield",age:36,bg:"teacher",pri:["edu","hlt"],start:"office"});G.intro=0;G.inbox=[];for(let i=0;i<8;i++)tick(1);G.en=null;tab='Executive';render()})()`;
+ const SETUP = (office) => `(()=>{newGame({st:"OH",pt:"D",sd:21,ix:-40,se:"comp",nm:"Dana Whitfield",age:36,bg:"teacher",pri:["edu","hlt"],start:"office"});
+   G.intro=0;G.inbox=[];for(let i=0;i<8;i++)tick(1);G.en=null;G.off=${office === "pres" ? 2 : 1};syncSeat();setExec('${office}',G.me);tab='Executive';render()})()`;
+ 
++// One room, one picture. Painted plates on the Executive screen, by where they sit. A governor or president has exactly one
++// (in the hero, the officeholder's own room) and a text masthead above it; a legislator has two distinct plates (their
++// chamber's banner, the executive's hero). The same file twice is the duplicate this lock exists to catch.
++const PLATE_CHECK = (kind) => {
++  const bad = [], v = document.querySelector("main.view") || document.body;
++  const src = (i) => (i.getAttribute("src") || i.currentSrc || "").split("/").pop();
++  const all = [...v.querySelectorAll("img.scene-paint")];
++  const P = { all: all.map(src), banner: all.filter((i) => i.closest("header.scene")).map(src), hero: all.filter((i) => i.closest(".xhero")).map(src) };
++  if (kind === "leg") {
++    if (P.banner.length !== 1) bad.push("legislator banner has " + P.banner.length + " plates, expected 1");
++    if (P.hero.length !== 1) bad.push("legislator hero has " + P.hero.length + " plates, expected 1");
++    if (P.banner[0] && P.banner[0] === P.hero[0]) bad.push("legislator banner and hero paint the same file " + P.hero[0]);
++  } else {
++    if (P.all.length !== 1) bad.push("Executive screen has " + P.all.length + " painted plates (" + P.all.join(", ") + "), expected exactly 1");
++    if (P.hero.length !== 1) bad.push("the one plate is not inside the hero");
++    if (P.banner.length) bad.push("banner repeats a painted plate: " + P.banner.join(", "));
++  }
++  return bad;
++};
++
+ // Everything measured inside the page; returns a list of problems (empty = the accepted design is present).
+ const CHECK = () => {
+   const bad = [], v = document.querySelector("main.view") || document.body;
+@@ -68,6 +89,7 @@ const CHECK = () => {
+     await p.waitForTimeout(250);
+     const tag = `${office}-${w}x${h}`;
+     let bad = await p.evaluate(CHECK);
++    bad.push(...await p.evaluate(PLATE_CHECK, "exec"));
+     // each brief button must reveal its section and bring it into the viewport
+     const n = await p.locator("section.career-brief .career-task button").count();
+     for (let i = 0; i < n; i++) {
+@@ -84,11 +106,32 @@ const CHECK = () => {
+     await p.evaluate(() => { const e = document.querySelector(".xhero"); if (e) e.remove(); });
+     const ctl = await p.evaluate(CHECK);
+     if (!ctl.some((m) => /hero/.test(m))) bad.push("negative control: removing the hero was not detected");
++    // negative control: the same plate copied into the banner (the defect fixed in #262) must be rejected
++    await p.evaluate(() => { const h = document.querySelector(".xhero img.scene-paint"), b = document.querySelector("header.scene"); if (h && b) b.insertBefore(h.cloneNode(true), b.firstChild); });
++    if (!(await p.evaluate(PLATE_CHECK, "exec")).some((m) => /banner repeats|expected exactly 1/.test(m))) bad.push("negative control: a duplicate plate was not detected");
++    console.log(`${bad.length ? "FAIL" : "ok  "} ${tag}${bad.length ? "  " + bad.join("; ") : ""}`);
++    if (bad.length) fails.push(tag);
++    await p.close();
++  }
++  // Legislator: distinct artwork is legitimate and must keep passing; the same file twice must not.
++  for (const [w, h] of SIZES) {
++    const p = await browser.newPage({ viewport: { width: w, height: h } }), errs = [];
++    p.on("pageerror", (e) => errs.push(e.message));
++    await p.goto("file://" + path.join(root, "index.html"));
++    await p.locator(".mn").first().waitFor();
++    await p.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important}" });
++    await p.evaluate(SETUP_LEG);
++    await p.evaluate(() => { document.querySelectorAll("img").forEach((i) => i.decode && i.decode().catch(() => {})); });
++    await p.waitForTimeout(250);
++    const tag = `leg-${w}x${h}`, bad = await p.evaluate(PLATE_CHECK, "leg");
++    if (errs.length) bad.push("page errors: " + errs.slice(0, 2).join(" | "));
++    await p.evaluate(() => { const h = document.querySelector(".xhero img.scene-paint"), b = document.querySelector("header.scene img.scene-paint"); if (h && b) b.setAttribute("src", h.getAttribute("src")); });
++    if (!(await p.evaluate(PLATE_CHECK, "leg")).some((m) => /same file/.test(m))) bad.push("negative control: a repeated legislator plate was not detected");
+     console.log(`${bad.length ? "FAIL" : "ok  "} ${tag}${bad.length ? "  " + bad.join("; ") : ""}`);
+     if (bad.length) fails.push(tag);
+     await p.close();
+   }
+   await browser.close();
+   if (fails.length) { console.error("Executive design lock failed: " + fails.join(", ")); process.exit(1); }
+-  console.log("Executive design lock passed (" + SIZES.length * 2 + " renders).");
++  console.log("Executive design lock passed (" + SIZES.length * 3 + " renders).");
+ })().catch((e) => { console.error(e); process.exit(1); });

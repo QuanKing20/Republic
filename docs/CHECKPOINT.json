@@ -270,6 +270,19 @@
       "remote": "916a617b51c9ad00be6fa0a158e3aafbb96c0d03",
       "note": "Executive design repaired: hero 150 px painted, one plate, text masthead; lock 6/6, tests 1714 pass",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T14:31:39.173Z",
+      "branch": "claude/executive-lock-negative-control-1215",
+      "head": "e8d81a27d232ea2f876d62d3da6da5382fda03b2",
+      "owner": "claude-exec-lock-1215",
+      "remote": "e8d81a27d232ea2f876d62d3da6da5382fda03b2",
+      "note": "Executive lock: one-plate guard for gov/pres, legislator distinct-plate case, in-page negative controls; correct source 9/9, reintroduced banner duplicate fails 6/6 gov/pres; design-preservation 5/5; tests-only change, no production edits, no merge; zoom plan documented",
+      "dirty": [
+        "M tools/qa/executive-design/browser-lock.js",
+        "?? QA/screenshots/executive-lock-negative-control-1215/",
+        "?? docs/research/executive-lock-negative-control-1215.md"
+      ]
     }
   ]
 }

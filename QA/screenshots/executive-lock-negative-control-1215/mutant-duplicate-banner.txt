@@ -1,0 +1,10 @@
+FAIL gov-1280x720  Executive screen has 2 painted plates (governor-office.webp, governor-office.webp), expected exactly 1; banner repeats a painted plate: governor-office.webp
+FAIL gov-1440x900  Executive screen has 2 painted plates (governor-office.webp, governor-office.webp), expected exactly 1; banner repeats a painted plate: governor-office.webp
+FAIL gov-1920x1080  Executive screen has 2 painted plates (governor-office.webp, governor-office.webp), expected exactly 1; banner repeats a painted plate: governor-office.webp
+FAIL pres-1280x720  Executive screen has 2 painted plates (president-office.webp, president-office.webp), expected exactly 1; banner repeats a painted plate: president-office.webp
+FAIL pres-1440x900  Executive screen has 2 painted plates (president-office.webp, president-office.webp), expected exactly 1; banner repeats a painted plate: president-office.webp
+FAIL pres-1920x1080  Executive screen has 2 painted plates (president-office.webp, president-office.webp), expected exactly 1; banner repeats a painted plate: president-office.webp
+ok   leg-1280x720
+ok   leg-1440x900
+ok   leg-1920x1080
+Executive design lock failed: gov-1280x720, gov-1440x900, gov-1920x1080, pres-1280x720, pres-1440x900, pres-1920x1080
