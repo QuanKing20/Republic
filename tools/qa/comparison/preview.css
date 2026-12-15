@@ -1,13 +1,19 @@
-#designs{background:#131e25;color:#f4ecdc;border:1px solid #7e8b8d;border-radius:9px;width:440px;max-height:90vh;padding:28px;font:16px/1.5 "Segoe UI",sans-serif}
+#designs{background:#131e25;color:#f4ecdc;border:1px solid #7e8b8d;border-radius:9px;width:470px;max-width:94vw;max-height:90vh;overflow:auto;padding:28px;font:16px/1.5 "Segoe UI",sans-serif}
 #designs::backdrop{background:#050c13cc}
 #designs h2{font:36px/1.15 Georgia,serif;margin:10px 0}
 #designs p{font-size:15px;color:#c2cecf;margin:14px 0}
 #designs small,.rail .looks{color:#e8c789;letter-spacing:.06em}
 #designs label,#designs footer,#designs .choices{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
 #designs button,#designs select,.baseline-look{background:#20313a;color:#e8eeec;padding:8px 14px;font:15px/1.3 "Segoe UI",sans-serif;border:1px solid #788787;border-radius:4px}
-#designs select{width:60%}
+#designs select{width:62%}
 #designs [value=apply]{background:#e8c789;color:#141d23}
-#designs :focus-visible,.rail .looks:focus-visible{outline:3px solid #ffcc77;outline-offset:2px}
+#designs :focus-visible,.rail .looks:focus-visible,.prev-slot:focus-visible{outline:3px solid #ffcc77;outline-offset:2px}
+#designs .prev-import{border-top:1px solid #3f5158;margin-top:14px;padding-top:12px}
+#designs #prev-import-btn{width:100%}
+#designs #prev-import-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+#designs #prev-import-list[hidden]{display:none}
+#designs .prev-import-note{font-size:13px;margin:0}
+#designs .prev-slot{text-align:left;width:100%}
 html.proto .view[data-screen=News]:has(.mp)>header.scene{display:none!important}
 html.proto .view[data-screen=Executive] .scene,html.proto .view[data-screen=Executive] .scene-paint,html.proto .view[data-screen=Executive] .hero-folio{display:block!important}
 html.proto-b .rail nav{min-width:0;scrollbar-width:thin;overflow-y:hidden}

@@ -1,4 +1,8 @@
-"""Assemble from reviewed Git blobs in a disposable output. Run from the repo root."""
+"""Assemble the consolidated Graphics Recovery 08 comparison from pinned reviewed Git blobs.
+
+Run from the repository root in a clean checkout with all pinned commits available. The branch is never merged:
+the game is copied by tools/package.js and the reviewed design files are read from the named commits below.
+"""
 from pathlib import Path
 import subprocess as sp, shutil, json
 here=Path(__file__).parent
@@ -8,13 +12,30 @@ pins={
  '267':'bb75ba218fd497dfd9bb4330200fe9c8b09316b9',
  '268':'fb858015070153dd48ec737e30707c445f654cdf',
  '269':'fe9540c76d124f816c214890d344476cb5b57707',
- '270':'b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa'}
+ '270':'b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa',
+ '273':'f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f',
+ '274':'b24a51ba4a0dc5ec372cd41e6d6800541801fc90'}
+# #272 Executive is intentionally pending: at build time only a draft head (0f873cee) existed, with no released
+# exact revision and no independent scope/evidence review. FB2 election night is a separate lane.
+pending={
+ '272':{'pr':272,'head':'0f873ceee2dbef4580e3a1486b497d3618a64c60','status':'excluded_pending_review',
+        'reason':'Draft PR; no released exact revision and no independent scope/evidence review at build time.'},
+ 'fb2-election-night':{'status':'separate_lane','reason':'Election-night presentation is a separate FB2 assignment.'}
+}
 def blob(pr,name):
  return sp.check_output(['git','show',pins[str(pr)]+':'+name]).decode()
 def patch(s,a,b):
  if s.count(a)!=1: raise ValueError(a)
  return s.replace(a,b)
 def write(file,s): file.write_bytes(s.encode())
+def changed(a,b,paths):
+ out=sp.check_output(['git','diff','--name-only',pins[a],pins[b],'--']+paths).decode().splitlines()
+ return set(x.strip() for x in out if x.strip())
+# Verify the exact scoped reviewed deltas before composing them.
+if changed('270','273',['src','index.html'])!= {'src/elections.css','src/elections.js'}:
+ raise ValueError('Unexpected #273 runtime scope')
+if changed('264','274',['src','index.html'])!= {'index.html','src/legislature.css','src/legislature.js','src/menu.js','src/ui.js'}:
+ raise ValueError('Unexpected #274 runtime scope')
 root=Path('dist/Comparison')
 game=root/'Game'
 src=game/'src'
@@ -23,13 +44,117 @@ sp.run(['node','tools/package.js'],check=True)
 shutil.copytree('dist/Republic',game)
 for f in ['office.js','career.js']:
  if (src/f).read_text()!=blob(267,'src/'+f): raise ValueError(f)
-write(root/'SOURCES.json',json.dumps(pins,indent=2))
-for pr,folder,names in [(266,'tools/qa/opening/',['opening.css','opening.js']),(268,'src/',['proto.css']),(269,'tools/qa/press-preview/',['media.css','media.js']),(270,'src/',['elections.js','elections.css'])]:
+sources={
+ 'schema':'republic-graphics-comparison-v2',
+ 'base':'264',
+ 'pins':pins,
+ 'treatments':{
+  '264':'Game, assets, original renderers and original Legislature',
+  '266':'Three openings with reversible wizard functions',
+  '267':'campaign.js/office.js campaign lifecycle fixes and tests',
+  '268':'Two shell/navigation styles controlled on render',
+  '269':'Print and Broadcast Press with reversible original view',
+  '270':'Elections A/B/C base and CSS',
+  '273':'Elections refinement: exact src/elections.js and src/elections.css',
+  '274':'Legislature Original/M1/M2/A/B: exact src/legislature.js, src/legislature.css and menu/ui/index hooks'
+ },
+ 'pending':pending,
+ 'optimizations':[{
+  'file':'src/legislature.js','pin':'274',
+  'reason':'Delay closed details content (routine bill cards, division names, resolved/full record) until opened; reduces initial DOM and render cost without changing visible design, controls or state.',
+  'handlers':['LGX.openBreakdown','LGX.openRoutine','LGX.openRecord']
+ }],
+ 'namespace':{'preview':'republic.compare06.','previousPreview':'republic.compare05.','normalGame':'unchanged'}
+}
+write(root/'SOURCES.json',json.dumps(sources,indent=2))
+for pr,folder,names in [
+ (266,'tools/qa/opening/',['opening.css','opening.js']),
+ (268,'src/',['proto.css']),
+ (269,'tools/qa/press-preview/',['media.css','media.js']),
+ (273,'src/',['elections.js','elections.css']),
+ (274,'src/',['legislature.js','legislature.css','menu.js','ui.js'])]:
  for name in names: write(src/name,blob(pr,folder+name))
+# Delay content inside closed <details> panels in the #274 Legislature alternatives. Rendering is unchanged;
+# content is built on the native toggle event from the live model, so opened panels stay complete and real.
+s=(src/'legislature.js').read_text(encoding='utf8')
+s=patch(s,
+ '      ${full ? `<details class="lgx-breakdown"><summary>Names by recorded vote</summary>${groups.map(([k, label, ids]) => `<div class="lgx-names"><small>${label} · ${ids.length}</small><div>${ids.map(id => `<span>${E(nmOfId(id))}</span>`).join("")}</div></div>`).join("")}</details>` : ""}',
+ '      ${full ? `<details class="lgx-breakdown" data-bill="${b.id}" ontoggle="LGX.openBreakdown(this)"><summary>Names by recorded vote</summary><div data-lgx-body></div></details>` : ""}')
+s=patch(s,
+ '''  function routinePanel(st, variant) {
+    const other = otherBills(st);
+    return `<details class="lgx-routine">
+      <summary><span>Routine business in the ${E(CHN[st.ch])}</span><small>${other.length} bill${other.length === 1 ? "" : "s"} handled by the chamber · open for voting, amendments and records</small></summary>
+      <div class="lgx-cards">${other.length ? other.map(b => `<article class="lgx-bill-card">${bCard(b)}</article>`).join("") : `<p class="lgx-note">Nothing else is pending in this chamber.</p>`}</div>
+    </details>`;
+  }''',
+ '''  function routinePanel(st, variant) {
+    const other = otherBills(st);
+    return `<details class="lgx-routine" data-ch="${E(st.ch)}" ontoggle="LGX.openRoutine(this)">
+      <summary><span>Routine business in the ${E(CHN[st.ch])}</span><small>${other.length} bill${other.length === 1 ? "" : "s"} handled by the chamber · open for voting, amendments and records</small></summary>
+      <div class="lgx-cards" data-lgx-body></div>
+    </details>`;
+  }''')
+s=patch(s,
+ '''  function resolvedPanel(st) {
+    const DN = doneBills(st.ch).slice(0, 8);
+    const all = (G.done || []).length + (G.arch || []).length;
+    return `<details class="lgx-panel lgx-record-all">
+      <summary>Recently resolved and the legislative record (${all} bill${all === 1 ? "" : "s"})</summary>
+      ${DN.length ? DN.map(b => `<article class="lgx-res"><b>${E(b.t)}</b> <small>${E(stageName(b))} · ${b.sp.id === 0 ? "yours" : E(nmOfId(b.sp.id)) + " (" + E(b.sp.p) + ")"}</small><p>${E(b.why || "")}</p>${typeof histH === "function" ? histH(b) : ""}</article>`).join("") : `<p class="lgx-note">No resolved bills yet.</p>`}
+      <details class="lgx-full-record"><summary>Full legislative record</summary>${((G.done || []).slice(8).concat(G.arch || []).slice(0, 200)).map(b => `<article class="lgx-res"><b>${E(b.t)}</b> <small>${E(b.q0 || "")} · ${E(stageName(b))} · ${b.sp.id === 0 ? "yours" : E(nmOfId(b.sp.id))}</small><br><small>${E(b.why || "")}</small>${b.slim || typeof histH !== "function" ? "" : histH(b)}</article>`).join("") || `<p class="lgx-note">No earlier bills on file.</p>`}</details>
+    </details>`;
+  }''',
+ '''  function resolvedPanel(st) {
+    const all = (G.done || []).length + (G.arch || []).length;
+    return `<details class="lgx-panel lgx-record-all" data-ch="${E(st.ch)}" ontoggle="LGX.openRecord(this)">
+      <summary>Recently resolved and the legislative record (${all} bill${all === 1 ? "" : "s"})</summary>
+      <div data-lgx-body><details class="lgx-full-record"><summary>Full legislative record</summary></details></div>
+    </details>`;
+  }''')
+s=patch(s,
+ '''    reset() { PROJ = null; },
+    meta: LGX_META''',
+ '''    openBreakdown(el) {
+      if (!el || !el.open || el.dataset.loaded) return;
+      const body = el.querySelector("[data-lgx-body]");
+      if (!body) return;
+      el.dataset.loaded = "1";
+      const b = [...(G.bills || []), ...(G.done || [])].find(x => x.id === Number(el.dataset.bill));
+      if (!b || !b.rcl) { body.innerHTML = `<p class="lgx-note">That division record is no longer available.</p>`; return; }
+      const r = b.rcl, groups = [["y", "Yea", Array.isArray(r.y) ? r.y : []], ["n", "Nay", Array.isArray(r.n) ? r.n : []], ["p", "Present", Array.isArray(r.p) ? r.p : []], ["nv", "Not voting", Array.isArray(r.nv) ? r.nv : []]];
+      body.innerHTML = groups.map(([k, label, ids]) => `<div class="lgx-names"><small>${E(label)} · ${ids.length}</small><div>${ids.map(id => `<span>${E(nmOfId(id))}</span>`).join("")}</div></div>`).join("");
+    },
+    openRoutine(el) {
+      if (!el || !el.open || el.dataset.loaded) return;
+      const body = el.querySelector("[data-lgx-body]");
+      if (!body) return;
+      el.dataset.loaded = "1";
+      const ch = el.dataset.ch;
+      const list = (G.bills || []).filter(b => b.ch === ch && !(b.sp.id === 0 && !b.req));
+      body.innerHTML = list.length ? list.map(b => `<article class="lgx-bill-card">${bCard(b)}</article>`).join("") : `<p class="lgx-note">Nothing else is pending in this chamber.</p>`;
+    },
+    openRecord(el) {
+      if (!el || !el.open || el.dataset.loaded) return;
+      const body = el.querySelector("[data-lgx-body]");
+      if (!body) return;
+      el.dataset.loaded = "1";
+      const DN = doneBills(el.dataset.ch).slice(0, 8);
+      body.innerHTML = (DN.length ? DN.map(b => `<article class="lgx-res"><b>${E(b.t)}</b> <small>${E(stageName(b))} · ${b.sp.id === 0 ? "yours" : E(nmOfId(b.sp.id)) + " (" + E(b.sp.p) + ")"}</small><p>${E(b.why || "")}</p>${typeof histH === "function" ? histH(b) : ""}</article>`).join("") : `<p class="lgx-note">No resolved bills yet.</p>`) +
+        `<details class="lgx-full-record"><summary>Full legislative record</summary>${((G.done || []).slice(8).concat(G.arch || []).slice(0, 200)).map(b => `<article class="lgx-res"><b>${E(b.t)}</b> <small>${E(b.q0 || "")} · ${E(stageName(b))} · ${b.sp.id === 0 ? "yours" : E(nmOfId(b.sp.id))}</small><br><small>${E(b.why || "")}</small>${b.slim || typeof histH !== "function" ? "" : histH(b)}</article>`).join("") || `<p class="lgx-note">No earlier bills on file.</p>`}</details>`;
+    },
+    reset() { PROJ = null; },
+    meta: LGX_META''')
+write(src/'legislature.js',s)
 def read(name): return (src/name).read_text(encoding='utf8')
 # Separate save slots and settings, including packed values. Keep experimental IDB out.
 for name in ['sim.js','menu.js']:
  write(src/name,read(name).replace('localStorage','comparisonStorage'))
+# #274's menu.js predates the #270/#273 Elections masthead hook; restore that scoped call on top of #274's menu.
+s=read('menu.js')
+s=patch(s,'case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",portrait(me,112,"priority"),11);',
+        'case"Elections":return typeof electionsBannerH==="function"?electionsBannerH():sceneH("hq","Elections",esc(me.nm)+" · "+sn(G.home),"Candidacy, campaign, polling and the count.",portrait(me,104,"priority"),11);')
+write(src/'menu.js',s)
 write(src/'save-browser.js',patch(read('save-browser.js'),'typeof location!=="undefined"&&new URLSearchParams(location.search).get("storage")==="idb"','false'))
 # Install once. Dispatch original wizard functions when the player selects the baseline.
 s=read('opening.js')
@@ -46,14 +171,14 @@ s=patch(s,'if (!["A","B"].includes(mode)) return;','')
 s=patch(s,'if(mode==="original")return original();','mode=Preview.press;if(mode==="original")return original();')
 s=patch(s,'case "view":mode=v;', 'case "view":Preview.press=mode=v;')
 write(src/'media.js',s)
-# Preserve the actual #264 banner for baseline. Only redirect the custom Election body.
+# Reconcile shared hooks: #274's legRecoveryView dispatch plus the comparison Elections dispatch and Designs entry.
 s=read('ui.js')
 s=patch(s,'${tab==="Legislature"','${tab==="Elections"&&electionsPreviewActive()?electionsView():tab==="Legislature"')
 s=patch(s,'class="nb" aria-hidden="true">${ni}</span>', 'class="nb" aria-hidden="true" data-count="${ni}"></span>')
 s=patch(s,'<div class="foot">','<div class="foot"><button class="nv looks" onclick="Preview.open()" aria-label="Designs" title="Designs (Alt+G)">◈ Designs</button>')
 write(src/'ui.js',s)
 for name in ['preview.js','preview.css','install.js']: shutil.copyfile(here/name,src/name)
-html=blob(264,'index.html')
+html=blob(274,'index.html')
 html=patch(html,'</head>',''.join('<link rel="stylesheet" href="src/'+n+'.css">\n' for n in ['proto','opening','elections','media','preview'])+'<script src="src/preview.js"></script></head>')
 html=patch(html,'<script src="src/main.js">',''.join('<script src="src/'+n+'.js"></script>\n' for n in ['opening','elections','media','install'])+'<script src="src/main.js">')
 html=patch(html,'<script src="src/opening.js">','<script src="src/capture.js"></script><script src="src/opening.js">')
