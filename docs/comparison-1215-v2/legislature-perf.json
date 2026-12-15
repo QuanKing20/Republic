@@ -1,0 +1,83 @@
+{
+  "schema": "republic-legislature-perf-v2",
+  "chromium": "159.0.8154.6",
+  "viewport": "1440x900",
+  "samples": 60,
+  "modes": {
+    "original": {
+      "fullMedianMs": 8.7,
+      "fullP90Ms": 10.7,
+      "buildMedianMs": 0.6,
+      "parseLayoutMedianMs": 2.2,
+      "chars": 203755,
+      "nodes": 1618,
+      "rootNodes": 1618,
+      "viewHtml": 207529,
+      "seats": 203,
+      "svgs": 4,
+      "detailBodies": 0,
+      "preloadedDetailNodes": 0,
+      "heapAfterGC": 4002528
+    },
+    "M1": {
+      "fullMedianMs": 13.8,
+      "fullP90Ms": 15.1,
+      "buildMedianMs": 4.3,
+      "parseLayoutMedianMs": 2.2,
+      "chars": 202118,
+      "nodes": 1865,
+      "rootNodes": 1865,
+      "viewHtml": 202118,
+      "seats": 203,
+      "svgs": 1,
+      "detailBodies": 0,
+      "preloadedDetailNodes": 0,
+      "heapAfterGC": 4272184
+    },
+    "M2": {
+      "fullMedianMs": 14.3,
+      "fullP90Ms": 17.5,
+      "buildMedianMs": 4.2,
+      "parseLayoutMedianMs": 2.3,
+      "chars": 201887,
+      "nodes": 1861,
+      "rootNodes": 1861,
+      "viewHtml": 201887,
+      "seats": 203,
+      "svgs": 1,
+      "detailBodies": 0,
+      "preloadedDetailNodes": 0,
+      "heapAfterGC": 4307896
+    },
+    "A": {
+      "fullMedianMs": 12.5,
+      "fullP90Ms": 17.8,
+      "buildMedianMs": 0.8,
+      "parseLayoutMedianMs": 2.5,
+      "chars": 194974,
+      "nodes": 1587,
+      "rootNodes": 1586,
+      "viewHtml": 198730,
+      "seats": 203,
+      "svgs": 2,
+      "detailBodies": 3,
+      "preloadedDetailNodes": 2,
+      "heapAfterGC": 4520596
+    },
+    "B": {
+      "fullMedianMs": 12.9,
+      "fullP90Ms": 16.7,
+      "buildMedianMs": 1.1,
+      "parseLayoutMedianMs": 2.4,
+      "chars": 199003,
+      "nodes": 1675,
+      "rootNodes": 1674,
+      "viewHtml": 202753,
+      "seats": 203,
+      "svgs": 1,
+      "detailBodies": 3,
+      "preloadedDetailNodes": 2,
+      "heapAfterGC": 4742516
+    }
+  }
+}

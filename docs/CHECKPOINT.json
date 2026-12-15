@@ -300,6 +300,22 @@
         " M tools/qa/comparison/verify.cjs",
         "?? tools/qa/comparison/engage.cjs"
       ]
+    },
+    {
+      "at": "2026-12-15T19:35:42.779Z",
+      "branch": "freebuff/graphics-comparison-v2-1215",
+      "head": "5bb932853a63ceeb464f89f006272899f7cd3135",
+      "owner": "graphics-comparison-v2-1215",
+      "remote": "5bb932853a63ceeb464f89f006272899f7cd3135",
+      "note": "Graphics Recovery 08 V2 docs, regression test, Legislature perf tool and gallery provenance; focused tests 22/22; full browser, mix, engage, timing evidence saved",
+      "dirty": [
+        "M DEVELOPMENT.md",
+        " M docs/COMPLETION.md",
+        " M tools/qa/comparison/start.html",
+        "?? docs/comparison-1215-v2/",
+        "?? tests/comparison-v2.test.js",
+        "?? tools/qa/comparison/legislature-perf.cjs"
+      ]
     }
   ]
 }
