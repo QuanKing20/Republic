@@ -102,6 +102,7 @@ test("overlay CSS scopes render-bounding to panel bodies, keeps campaign actions
  assert.match(i,/if\(typeof G!=="undefined"&&G\)\{MN\.on=1;mnLoad\(s\.slot\);\}else mnLoad\(s\.slot,1\);/,"import from previous preview while in a career shows the real confirmation");
  assert.match(i,/a\.scrollIntoView\(\{block:"nearest",inline:"nearest"\}\)/,"focused Night control is scrolled into view");
  assert.match(i,/const baseRender=window\.render;/);
+ assert.match(i,/window\.__NIGHT_VARIANT__=Preview\.night==="original"\?"":Preview\.night;/);
 });
 test("start gallery exposes presets, five Legislature choices, three Executive choices and three Night choices safely",()=>{
  const s=read("start.html");

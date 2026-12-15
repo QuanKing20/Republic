@@ -57,7 +57,7 @@ const nightSave=runToNight(1,"OH","D","ush","strong").save;
   for(const key of ["original","ink","studio","dusk"]){
    await p.goto(file);await p.locator(`a[data-look="${key}"]`).click();await p.waitForURL(new RegExp("look="+key));
    assert(await p.evaluate(k=>MN.on&&Preview.fields.every((f,i)=>Preview[f]===Preview.presets[k][i]),key),`preset ${key}`);
-   assert(await p.evaluate(()=>Preview.fields.length===7&&window.__NIGHT_VARIANT__===Preview.night),"seven fields and Night adapter active");
+   assert(await p.evaluate(()=>Preview.fields.length===7&&window.__NIGHT_VARIANT__===(Preview.night==="original"?"":Preview.night)),"seven fields and Night adapter active");
    await p.keyboard.press("Alt+g");await p.click('#designs [value="original"]');await p.click('#designs [value="apply"]');
    assert(await p.locator(".mn-title").isVisible(),`${key} original switch`);
    await p.click(".baseline-look");await p.click('#designs [value="dusk"]');await p.click('#designs [value="apply"]');
