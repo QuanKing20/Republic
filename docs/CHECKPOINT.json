@@ -297,6 +297,15 @@
       "remote": "c7faefba265fb0a77c9114fb00f8d6c5afc86f05",
       "note": "Election night gate closure: CodeQL gallery form fix, harness nightview registration, regenerated Executive/save evidence, full/quick/Windows/security checks pass, revised package adf31ee1, logs and patches",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T20:37:49.880Z",
+      "branch": "freebuff/election-night-gate-closure-1215",
+      "head": "a1c4358415a2321e9f5bee59f1c687e3e9466a9d",
+      "owner": "fb2-election-night-gate-closure-1215",
+      "remote": "4c2cb8322ec6f1ecfade1d29596f3d527ec09dc6",
+      "note": "Election night gate closure v2: constant preview boot fixes reflected-xss, 43/43 gate and 66/66 regression and 1742 full tests pass, quick QA/Windows exit 0, package c822579e, logs/patches updated",
+      "dirty": []
     }
   ]
 }
