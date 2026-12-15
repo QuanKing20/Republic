@@ -1,0 +1,2188 @@
+{
+ "revision": "26a7ae6a3edd20a307e16b17b6e05e200f7c895a",
+ "node": "v22.23.5",
+ "n": 24,
+ "summary": {
+  "literal": {
+   "recall4": 0.299,
+   "full": 0.208,
+   "anyHit": 0.417,
+   "medianMs": 9.5,
+   "meanChars": 0
+  },
+  "idf": {
+   "recall4": 0.521,
+   "full": 0.417,
+   "anyHit": 0.625,
+   "medianMs": 9.3,
+   "meanChars": 0
+  },
+  "idf0": {
+   "recall4": 0.5,
+   "full": 0.375,
+   "anyHit": 0.625,
+   "medianMs": 9.5,
+   "meanChars": 0
+  },
+  "stock": {
+   "recall4": 0.229,
+   "full": 0.125,
+   "anyHit": 0.375,
+   "medianMs": 161.2,
+   "meanChars": 1158
+  },
+  "foundry": {
+   "recall4": 0.243,
+   "full": 0.125,
+   "anyHit": 0.375,
+   "medianMs": 160.5,
+   "meanChars": 1386
+  },
+  "rrf": {
+   "recall4": 0.465,
+   "full": 0.333,
+   "anyHit": 0.625,
+   "medianMs": 170.8,
+   "meanChars": 0
+  }
+ },
+ "pairs": {
+  "foundry-stock": {
+   "meanDelta": 0.014,
+   "ci95": [
+    -0.056,
+    0.09
+   ],
+   "wins": 2,
+   "ties": 20,
+   "losses": 2
+  },
+  "foundry-literal": {
+   "meanDelta": -0.056,
+   "ci95": [
+    -0.201,
+    0.076
+   ],
+   "wins": 4,
+   "ties": 14,
+   "losses": 6
+  },
+  "rrf-literal": {
+   "meanDelta": 0.167,
+   "ci95": [
+    0,
+    0.354
+   ],
+   "wins": 7,
+   "ties": 14,
+   "losses": 3
+  },
+  "rrf-stock": {
+   "meanDelta": 0.236,
+   "ci95": [
+    0.076,
+    0.417
+   ],
+   "wins": 7,
+   "ties": 16,
+   "losses": 1
+  },
+  "idf-literal": {
+   "meanDelta": 0.222,
+   "ci95": [
+    0.069,
+    0.389
+   ],
+   "wins": 7,
+   "ties": 16,
+   "losses": 1
+  },
+  "idf0-literal": {
+   "meanDelta": 0.201,
+   "ci95": [
+    0.063,
+    0.354
+   ],
+   "wins": 7,
+   "ties": 16,
+   "losses": 1
+  },
+  "idf0-foundry": {
+   "meanDelta": 0.257,
+   "ci95": [
+    0.118,
+    0.417
+   ],
+   "wins": 9,
+   "ties": 15,
+   "losses": 0
+  },
+  "idf-foundry": {
+   "meanDelta": 0.278,
+   "ci95": [
+    0.111,
+    0.451
+   ],
+   "wins": 10,
+   "ties": 13,
+   "losses": 1
+  },
+  "foundry-rrf": {
+   "meanDelta": -0.222,
+   "ci95": [
+    -0.41,
+    -0.056
+   ],
+   "wins": 1,
+   "ties": 16,
+   "losses": 7
+  }
+ },
+ "rows": [
+  {
+   "sha": "fcbb53a67446236fbb6638583306e3e9917aad8e",
+   "subject": "Constituents answer the record: letters name the player's law and offer a real amendment",
+   "expected": [
+    "src/help.js",
+    "src/office.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/exdesk.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 15.2,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/office.js",
+     "src/screens.js",
+     "src/help.js",
+     "src/stories.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 13.5,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/screens.js",
+     "src/help.js",
+     "src/stories.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 13.2,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 233.6,
+    "chars": 1262
+   },
+   "foundry": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 165.6,
+    "chars": 1534
+   },
+   "rrf": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js",
+     "src/congress.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 179.6,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "c4b821938427070c50e58be70b8ceb3e9ca4f9f9",
+   "subject": "Show closed decisions on the Office desk and record the visible-evidence finding",
+   "expected": [
+    "src/screens.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/screens.js",
+     "src/stories.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 17.9,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/exdesk.js",
+     "src/office.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 4,
+    "ms": 15.3,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/help.js",
+     "src/exdesk.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 4,
+    "ms": 15,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 201.1,
+    "chars": 1344
+   },
+   "foundry": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 233.5,
+    "chars": 1449
+   },
+   "rrf": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 4,
+    "ms": 231.8,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "1c311c5bb6ff95bd420b44bbcb99cb3dd1d24f37",
+   "subject": "Name the outcome when a story expires and vary repeated law headlines",
+   "expected": [
+    "src/almanac.js",
+    "src/energy.js",
+    "src/story.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 11.1,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/encyc.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 14.1,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/encyc.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 14.4,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 200.4,
+    "chars": 1244
+   },
+   "foundry": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 159.9,
+    "chars": 1510
+   },
+   "rrf": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js",
+     "src/exec.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 180.4,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "79f09b53d5c683031853292b71932b9713394e15",
+   "subject": "Election-consequence experiment switch (ELX) with holdout evidence",
+   "expected": [
+    "src/contest.js",
+    "src/office.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/encyc.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 2,
+    "ms": 7.9,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/candidacy.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 8.2,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/candidacy.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 8.1,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 148.5,
+    "chars": 1179
+   },
+   "foundry": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 152.7,
+    "chars": 1611
+   },
+   "rrf": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js",
+     "src/exec.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 168.1,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "3dc4c667fe7a9a088ca3be48037af05e84e5bcd5",
+   "subject": "Political strategy audit tool and credibility guard rail (promise record weighs on commitments and co-sponsor asks)",
+   "expected": [
+    "src/alliance.js",
+    "src/office.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/screens.js",
+     "src/stories.js",
+     "src/help.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 19.3,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/office.js",
+     "src/screens.js",
+     "src/help.js",
+     "src/stories.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 15.5,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/screens.js",
+     "src/help.js",
+     "src/stories.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 16.9,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/legview.js",
+     "src/contest.js",
+     "src/career.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 174.4,
+    "chars": 1363
+   },
+   "foundry": {
+    "files": [
+     "src/legview.js",
+     "src/contest.js",
+     "src/career.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 166.8,
+    "chars": 1486
+   },
+   "rrf": {
+    "files": [
+     "src/congress.js",
+     "src/hq.js",
+     "src/ui.js",
+     "src/office.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 4,
+    "ms": 161.2,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "5b6de4d3323b40d79492595e76e19aecbae1e984",
+   "subject": "Make the campaign screens tell the truth after a lost primary",
+   "expected": [
+    "src/candidacy.js",
+    "src/career.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 10.5,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/screens.js",
+     "src/office.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 9.7,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/office.js",
+     "src/candidacy.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 4,
+    "ms": 9.6,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 158.2,
+    "chars": 1197
+   },
+   "foundry": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 3,
+    "ms": 151.9,
+    "chars": 1612
+   },
+   "rrf": {
+    "files": [
+     "src/screens.js",
+     "src/stories.js",
+     "src/hq.js",
+     "src/office.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 153.4,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "ad4809af611b1f3d30e84171e1d29322c837b0f5",
+   "subject": "Diagnostic: #201 plus justice baselines only",
+   "expected": [
+    "src/justice.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/mapdata.js",
+     "src/office.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 8.2,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/justice.js",
+     "src/economy.js",
+     "src/mapdata.js",
+     "src/almanac.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 5.3,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/economy.js",
+     "src/mapdata.js",
+     "src/almanac.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 4.9,
+    "chars": 0
+   },
+   "stock": {
+    "files": [],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 151.7,
+    "chars": 219
+   },
+   "foundry": {
+    "files": [],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 159.9,
+    "chars": 284
+   },
+   "rrf": {
+    "files": [
+     "src/justice.js",
+     "src/economy.js",
+     "src/mapdata.js",
+     "src/almanac.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 161.9,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "284ddfff2af35bb57d69c0b3e061187fc7664302",
+   "subject": "Guard both career imports, preserve drafts and narrow offline build outputs",
+   "expected": [
+    "src/menu.js",
+    "src/sim.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 9.2,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/menu.js",
+     "src/sim.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 9.3,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/menu.js",
+     "src/sim.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 9.6,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/drafting.js",
+     "src/sim.js",
+     "src/legview.js",
+     "src/almanac.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 2,
+    "ms": 152,
+    "chars": 1347
+   },
+   "foundry": {
+    "files": [
+     "src/drafting.js",
+     "src/sim.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 2,
+    "ms": 150.2,
+    "chars": 1761
+   },
+   "rrf": {
+    "files": [
+     "src/sim.js",
+     "src/office.js",
+     "src/drafting.js",
+     "src/almanac.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 181.5,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "df36477be0d03e956f6dda7a55325c5cbac37021",
+   "subject": "Close G1–3 and L1–4 with six citizen careers, deal and law gates, and recoverable layouts",
+   "expected": [
+    "src/legview.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 13.1,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/office.js",
+     "src/mapdata.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 13.4,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/mapdata.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 10.6,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 158,
+    "chars": 1269
+   },
+   "foundry": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 162.9,
+    "chars": 1535
+   },
+   "rrf": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js",
+     "src/exec.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 178.2,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "1c54322ac27be62b3261152ac5b01064e40fa86f",
+   "subject": "Respect explicit seat votes, improve signature contrast and desktop reflow, exercise meetings",
+   "expected": [
+    "src/legview.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/screens.js",
+     "src/stories.js",
+     "src/office.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 11.9,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/career.js",
+     "src/office.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 12,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/career.js",
+     "src/office.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 11.9,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/beliefs.js",
+     "src/almanac.js",
+     "src/menu.js",
+     "src/office.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 167.2,
+    "chars": 1163
+   },
+   "foundry": {
+    "files": [
+     "src/beliefs.js",
+     "src/almanac.js",
+     "src/ui.js",
+     "src/menu.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 154.4,
+    "chars": 1405
+   },
+   "rrf": {
+    "files": [
+     "src/office.js",
+     "src/legview.js",
+     "src/congress.js",
+     "src/career.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 167.7,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "f0e7f3d1a4a1173730ad00dc1485f6f39c5928ef",
+   "subject": "Give a confirmed nominee one record again after a load",
+   "expected": [
+    "src/sim.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/exec.js",
+     "src/stories.js",
+     "src/help.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 7.4,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/office.js",
+     "src/exec.js",
+     "src/help.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 7.7,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/exec.js",
+     "src/help.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 7.6,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/exdesk.js",
+     "src/look.js",
+     "src/menu.js",
+     "src/legview.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 166.2,
+    "chars": 1271
+   },
+   "foundry": {
+    "files": [
+     "src/exdesk.js",
+     "src/look.js",
+     "src/menu.js",
+     "src/legview.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 148.9,
+    "chars": 1391
+   },
+   "rrf": {
+    "files": [
+     "src/exdesk.js",
+     "src/sim.js",
+     "src/menu.js",
+     "src/office.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 172.5,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "9639505b04a826f23a2a6118e51a0273e86bef0b",
+   "subject": "Keep a saved game's district exactly as it was stored",
+   "expected": [
+    "src/campaign.js",
+    "src/congress.js",
+    "src/sim.js"
+   ],
+   "literal": {
+    "files": [
+     "src/screens.js",
+     "src/exdesk.js",
+     "src/office.js",
+     "src/stories.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 7.8,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/congress.js",
+     "src/sim.js"
+    ],
+    "recall": 0.6666666666666666,
+    "full": 0,
+    "first": 3,
+    "ms": 8.1,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/congress.js",
+     "src/sim.js"
+    ],
+    "recall": 0.6666666666666666,
+    "full": 0,
+    "first": 3,
+    "ms": 8.4,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/candidacy.js",
+     "src/almanac.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 1,
+    "ms": 163.2,
+    "chars": 1324
+   },
+   "foundry": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/candidacy.js",
+     "src/almanac.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 1,
+    "ms": 168.6,
+    "chars": 1446
+   },
+   "rrf": {
+    "files": [
+     "src/sim.js",
+     "src/menu.js",
+     "src/office.js",
+     "src/help.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 1,
+    "ms": 174.4,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "7f9e9e066d33efccc05ee426657621cc2a57ddb1",
+   "subject": "Register the preview modules with the test harness",
+   "expected": [
+    "src/exdesk.js",
+    "src/exview.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 4,
+    "ms": 9.5,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/exdesk.js",
+     "src/exview.js",
+     "src/menu.js",
+     "src/help.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 8.2,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/exdesk.js",
+     "src/exview.js",
+     "src/menu.js",
+     "src/help.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 8.4,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/contest.js",
+     "src/career.js",
+     "src/menu.js",
+     "src/govui.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 178.3,
+    "chars": 1148
+   },
+   "foundry": {
+    "files": [
+     "src/contest.js",
+     "src/career.js",
+     "src/menu.js",
+     "src/govui.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 160.7,
+    "chars": 1269
+   },
+   "rrf": {
+    "files": [
+     "src/menu.js",
+     "src/career.js",
+     "src/contest.js",
+     "src/office.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 208.4,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "caacff49e6c3c1da8796933af6f04e7e28f9ca04",
+   "subject": "Keep People trust information on the dossier button",
+   "expected": [
+    "src/screens.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/screens.js",
+     "src/exdesk.js",
+     "src/help.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 7.7,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/help.js",
+     "src/screens.js",
+     "src/ui.js",
+     "src/exdesk.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 7.6,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/help.js",
+     "src/screens.js",
+     "src/ui.js",
+     "src/exdesk.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 8.2,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 160.9,
+    "chars": 1115
+   },
+   "foundry": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 164,
+    "chars": 1236
+   },
+   "rrf": {
+    "files": [
+     "src/screens.js",
+     "src/stories.js",
+     "src/legview.js",
+     "src/almanac.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 169.3,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "26b00355e0554d3c9f0adb7af3dccfe536b86bc3",
+   "subject": "Saves: keep the player and the higher-office seat sharing every career object after loading",
+   "expected": [
+    "src/sim.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 15.1,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/office.js",
+     "src/sim.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 13.9,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/sim.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 13.6,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/career.js",
+     "src/look.js",
+     "src/hq.js",
+     "src/scenes.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 168.4,
+    "chars": 1044
+   },
+   "foundry": {
+    "files": [
+     "src/career.js",
+     "src/look.js",
+     "src/hq.js",
+     "src/scenes.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 168.1,
+    "chars": 1314
+   },
+   "rrf": {
+    "files": [
+     "src/career.js",
+     "src/office.js",
+     "src/sim.js",
+     "src/stories.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 177.4,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "8712d1dbfe7292c8e01d8366241d97a26a10303c",
+   "subject": "Combine securely reconciled visual sprint with career progression; omit tracked node_modules",
+   "expected": [
+    "src/candidacy.js",
+    "src/menu.js",
+    "src/screens.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/menu.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 4,
+    "ms": 9.7,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/menu.js",
+     "src/career.js",
+     "src/almanac.js",
+     "src/encyc.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 1,
+    "ms": 9.7,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/menu.js",
+     "src/almanac.js",
+     "src/encyc.js",
+     "src/help.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 1,
+    "ms": 9.7,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/candidacy.js",
+     "src/almanac.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 3,
+    "ms": 166.5,
+    "chars": 1124
+   },
+   "foundry": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 175.1,
+    "chars": 1407
+   },
+   "rrf": {
+    "files": [
+     "src/menu.js",
+     "src/almanac.js",
+     "src/sim.js",
+     "src/career.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 1,
+    "ms": 170.3,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "dba39ed2117e25489f271e0538acac900ff67b88",
+   "subject": "Apply career progression patches 5–7/7; staged patch import",
+   "expected": [
+    "src/contest.js"
+   ],
+   "literal": {
+    "files": [
+     "src/menu.js",
+     "src/save-browser.js",
+     "src/sim.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 6.5,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/menu.js",
+     "src/career.js",
+     "src/energyui.js",
+     "src/sim.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 6.7,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/menu.js",
+     "src/energyui.js",
+     "src/sim.js",
+     "src/career.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 6.8,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/candidacy.js",
+     "src/almanac.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 153.9,
+    "chars": 1091
+   },
+   "foundry": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 160.5,
+    "chars": 1492
+   },
+   "rrf": {
+    "files": [
+     "src/sim.js",
+     "src/menu.js",
+     "src/career.js",
+     "src/policy.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 160.1,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "315721680fc9b38336278ebdf55ecab59a2616f4",
+   "subject": "Apply career progression patches 2–4/7 (intermediate, not release)",
+   "expected": [
+    "src/candidacy.js",
+    "src/contest.js",
+    "src/help.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/screens.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 2,
+    "ms": 7,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/career.js",
+     "src/menu.js",
+     "src/justice.js",
+     "src/office.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 6.9,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/career.js",
+     "src/menu.js",
+     "src/justice.js",
+     "src/office.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 7.1,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/candidacy.js",
+     "src/almanac.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 3,
+    "ms": 157.4,
+    "chars": 1098
+   },
+   "foundry": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 152.1,
+    "chars": 1374
+   },
+   "rrf": {
+    "files": [
+     "src/menu.js",
+     "src/career.js",
+     "src/policy.js",
+     "src/sim.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 156.9,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "2e2658bfc2d530102d60e27b961f30ac161c041a",
+   "subject": "Apply career progression patch 1/7 to accepted staging (intermediate, not release)",
+   "expected": [
+    "src/career.js",
+    "src/contest.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/screens.js",
+     "src/help.js",
+     "src/stories.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 9.3,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/career.js",
+     "src/office.js",
+     "src/screens.js",
+     "src/menu.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 9.4,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/career.js",
+     "src/screens.js",
+     "src/menu.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 2,
+    "ms": 9.5,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/candidacy.js",
+     "src/almanac.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 171.8,
+    "chars": 1114
+   },
+   "foundry": {
+    "files": [
+     "src/sim.js",
+     "src/look.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 3,
+    "ms": 151.5,
+    "chars": 1390
+   },
+   "rrf": {
+    "files": [
+     "src/menu.js",
+     "src/career.js",
+     "src/policy.js",
+     "src/sim.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 2,
+    "ms": 165.2,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "966030850394ea6dd32ec29e780a7428c130b0c8",
+   "subject": "Fix missed filing opportunities in career QA and clarify ballot access",
+   "expected": [
+    "src/candidacy.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 8.3,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/help.js",
+     "src/candidacy.js",
+     "src/office.js",
+     "src/career.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 8.6,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/help.js",
+     "src/candidacy.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 8.2,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/congress.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 158.7,
+    "chars": 1270
+   },
+   "foundry": {
+    "files": [
+     "src/congress.js",
+     "src/office.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 194.6,
+    "chars": 1688
+   },
+   "rrf": {
+    "files": [
+     "src/office.js",
+     "src/screens.js",
+     "src/stories.js",
+     "src/career.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 195.1,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "a811cbeb4507477eb4c117fc4fdde83275156b0e",
+   "subject": "Give the bar's shortened event line an accessible label and the tabs a non-colour cue",
+   "expected": [
+    "src/ui.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 14.5,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/screens.js",
+     "src/exdesk.js",
+     "src/menu.js",
+     "src/help.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 12.8,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/screens.js",
+     "src/exdesk.js",
+     "src/menu.js",
+     "src/help.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 12.7,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 146.5,
+    "chars": 1226
+   },
+   "foundry": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 165.4,
+    "chars": 1347
+   },
+   "rrf": {
+    "files": [
+     "src/screens.js",
+     "src/almanac.js",
+     "src/office.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 170.8,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "cb01a94f7102589b12b7bd6d3382aab74c894db4",
+   "subject": "Fix the visual defects the objective audit measured on a3e304c",
+   "expected": [
+    "src/ui.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 10.1,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/congress.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 8.8,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/congress.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 8.8,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/stories.js",
+     "src/grassroots.js",
+     "src/menu.js",
+     "src/crew.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 153.5,
+    "chars": 1069
+   },
+   "foundry": {
+    "files": [
+     "src/stories.js",
+     "src/grassroots.js",
+     "src/menu.js",
+     "src/crew.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 152.9,
+    "chars": 1179
+   },
+   "rrf": {
+    "files": [
+     "src/stories.js",
+     "src/office.js",
+     "src/crew.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 167,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "8514a14d3ef293c82f7a242d908e7d8522f80c3e",
+   "subject": "Keep People portraits visible alongside coalition details",
+   "expected": [
+    "src/screens.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/encyc.js",
+     "src/screens.js",
+     "src/stories.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 6.2,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/help.js",
+     "src/screens.js",
+     "src/encyc.js",
+     "src/menu.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 5.8,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/help.js",
+     "src/screens.js",
+     "src/encyc.js",
+     "src/menu.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 5.8,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 159.2,
+    "chars": 1138
+   },
+   "foundry": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 152.2,
+    "chars": 1259
+   },
+   "rrf": {
+    "files": [
+     "src/screens.js",
+     "src/stories.js",
+     "src/hq.js",
+     "src/almanac.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 185.3,
+    "chars": 0
+   }
+  },
+  {
+   "sha": "38d308ee875a408dbda12e014ca11d75dc41f9d4",
+   "subject": "Limit compact Office header to returning officials",
+   "expected": [
+    "src/screens.js"
+   ],
+   "literal": {
+    "files": [
+     "src/screens.js",
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 6.8,
+    "chars": 0
+   },
+   "idf": {
+    "files": [
+     "src/screens.js",
+     "src/help.js",
+     "src/ui.js",
+     "src/stories.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 6.9,
+    "chars": 0
+   },
+   "idf0": {
+    "files": [
+     "src/screens.js",
+     "src/help.js",
+     "src/ui.js",
+     "src/stories.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 6.8,
+    "chars": 0
+   },
+   "stock": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 161.2,
+    "chars": 1168
+   },
+   "foundry": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 151.7,
+    "chars": 1289
+   },
+   "rrf": {
+    "files": [
+     "src/screens.js",
+     "src/stories.js",
+     "src/hq.js",
+     "src/legview.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 162.1,
+    "chars": 0
+   }
+  }
+ ]
+}

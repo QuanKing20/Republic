@@ -33,6 +33,7 @@ for (const c of cand) {
   if (!src.length || src.length > 3 || files.length > 14 || !src.every(f => present.has(f))) continue;
   seen.add(c.subject); cases.push({ ...c, expected: src });
 }
+if (process.env.CORPUS === "discovery") { cases.length = 0; for (const t of tasks) cases.push({ sha: t.sha, author: t.author, subject: t.subject, expected: t.expected }); } // reference run on the 24 historical cases
 // ---- arms
 const tok = s => s.toLowerCase().match(/[a-z0-9_$]{2,}/g) || [];
 function literal(q) {

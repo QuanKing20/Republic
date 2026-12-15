@@ -290,6 +290,21 @@
       "dirty": [
         "?? docs/foundry-review/"
       ]
+    },
+    {
+      "at": "2026-12-15T19:59:41.980Z",
+      "branch": "claude/foundry-independent-review-1215",
+      "head": "1cb01be401d77e27b739290a58555f999bec9136",
+      "owner": "claude-foundry-review-1215",
+      "remote": "1cb01be401d77e27b739290a58555f999bec9136",
+      "note": "Independent Foundry qualification report and results",
+      "dirty": [
+        "M docs/foundry-review/tools/holdout.js",
+        "?? docs/foundry-review/REPORT.md",
+        "?? docs/foundry-review/discovery-rerun.json",
+        "?? docs/foundry-review/results.json",
+        "?? docs/foundry-review/windows-results.md"
+      ]
     }
   ]
 }

@@ -1,0 +1,122 @@
+{
+ "reviewed": "26a7ae6a3edd20a307e16b17b6e05e200f7c895a",
+ "reviewer": "claude",
+ "env": {
+  "os": "linux x86_64",
+  "node": "v22.23.5",
+  "chromium": "158.0.8127.88",
+  "playwright": "1.63.0",
+  "axe": "4.14.1"
+ },
+ "verdict": "conditional pass for opt-in read-only trial; block retrieval-improvement claim and verifier/scorer-as-proof",
+ "reproduced": {
+  "foundry_tests": "9/9",
+  "focused": "53/53",
+  "published_receipts_verified": 2,
+  "masks_identical": 4,
+  "benchmark_cases_identical": 72,
+  "zip_sha256": "a9eb456bf3c8a5a533546bc90995e379ebb167562f4285f7334c3411847e05bc"
+ },
+ "holdout_recall4": {
+  "n": 60,
+  "literal": 0.2,
+  "stock": 0.303,
+  "foundry": 0.303,
+  "idf_no_name_bonus": 0.519,
+  "idf": 0.553,
+  "rrf_idf_stock": 0.417,
+  "foundry_minus_stock": {
+   "mean": 0.0,
+   "ci95": [
+    -0.017,
+    0.017
+   ],
+   "wtl": [
+    1,
+    58,
+    1
+   ]
+  },
+  "idf_minus_foundry": {
+   "mean": 0.25,
+   "ci95": [
+    0.128,
+    0.372
+   ],
+   "wtl": [
+    24,
+    32,
+    4
+   ]
+  }
+ },
+ "negative_controls": [
+  {
+   "id": "V1",
+   "verdict": "gap"
+  },
+  {
+   "id": "V2",
+   "verdict": "gap"
+  },
+  {
+   "id": "V3",
+   "verdict": "gap"
+  },
+  {
+   "id": "V4",
+   "verdict": "held"
+  },
+  {
+   "id": "V5",
+   "verdict": "held"
+  },
+  {
+   "id": "V6",
+   "verdict": "held"
+  },
+  {
+   "id": "V7",
+   "verdict": "gap"
+  },
+  {
+   "id": "S1",
+   "verdict": "gap"
+  },
+  {
+   "id": "S2",
+   "verdict": "gap"
+  },
+  {
+   "id": "S3",
+   "verdict": "gap"
+  },
+  {
+   "id": "S4",
+   "verdict": "gap"
+  },
+  {
+   "id": "W1",
+   "verdict": "gap"
+  },
+  {
+   "id": "B1",
+   "verdict": "held"
+  },
+  {
+   "id": "B2",
+   "verdict": "gap"
+  },
+  {
+   "id": "E1",
+   "verdict": "gap"
+  }
+ ],
+ "windows": "not run; probe ready",
+ "claims_not_tested": [
+  "freebuff",
+  "local models",
+  "cross-agent trial",
+  "windows"
+ ]
+}
