@@ -279,6 +279,43 @@
       "remote": "abde0ac55123ba73d4ef1f703476841cbc8741e8",
       "note": "Final consolidated desktop candidate: #262 graphics integrated on #263, W1-W5 security tests closed, opt-in/design/package/save/a11y gates pass; full tracked suite 1731/1721/10 skip/0 fail; package 588 sha bbb3053c with 7/7 acceptance; kit dev-only; 133 cases and six shards preserved; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T19:56:49.103Z",
+      "branch": "claude/foundry-independent-review-1215",
+      "head": "945d99a8c89a06ae18df8dac46e7ef6e7c452ad8",
+      "owner": "claude-foundry-review-1215",
+      "remote": "945d99a8c89a06ae18df8dac46e7ef6e7c452ad8",
+      "note": "Review tooling: holdout retrieval, negative controls, Windows probe, Linux reference",
+      "dirty": [
+        "?? docs/foundry-review/"
+      ]
+    },
+    {
+      "at": "2026-12-15T19:59:41.980Z",
+      "branch": "claude/foundry-independent-review-1215",
+      "head": "1cb01be401d77e27b739290a58555f999bec9136",
+      "owner": "claude-foundry-review-1215",
+      "remote": "1cb01be401d77e27b739290a58555f999bec9136",
+      "note": "Independent Foundry qualification report and results",
+      "dirty": [
+        "M docs/foundry-review/tools/holdout.js",
+        "?? docs/foundry-review/REPORT.md",
+        "?? docs/foundry-review/discovery-rerun.json",
+        "?? docs/foundry-review/results.json",
+        "?? docs/foundry-review/windows-results.md"
+      ]
+    },
+    {
+      "at": "2026-12-15T19:59:51.436Z",
+      "branch": "claude/foundry-independent-review-1215",
+      "head": "15f79996a5f51d18f194c654b3df4b953f185edc",
+      "owner": "claude-foundry-review-1215",
+      "remote": "15f79996a5f51d18f194c654b3df4b953f185edc",
+      "note": "Correct skills list",
+      "dirty": [
+        "M docs/foundry-review/REPORT.md"
+      ]
     }
   ]
 }
