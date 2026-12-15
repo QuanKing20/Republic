@@ -1,0 +1,15 @@
+$ git rev-parse HEAD
+169bc42d1cf804ba5e1af5e856bcad88ba978fe2
+
+
+careers holding an office at quarter 64, by gate strategy (direct vs enforce):
+  cautious    OH  direct 1/8  enforce 1/8
+  chaos       TX  direct 6/8  enforce 7/8
+  idle        NE  direct 2/8  enforce 2/8
+  statesman   KY  direct 6/8  enforce 6/8
+  grassroots  VT  direct 8/8  enforce 8/8
+  ALL: direct 23/40  enforce 24/40  errors direct 0 enforce 0
+  refused actions (enforce): {"fund":43,"inboxAct":24,"adBuy":27,"fieldBuy":27,"setRun":3} of 10033 guarded calls; allowed fund() with a lost campaign still on file: 0
+  perturbation control (one unused random draw at quarter k, TX/chaos): holds office 17/24; by k: 111111111110001010101011
+  five-career panels reaching 2-of-5 holding (direct): 7/8
+  five-career panels reaching 2-of-5 holding (enforce): 8/8
