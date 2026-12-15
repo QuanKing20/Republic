@@ -1,0 +1,111 @@
+{
+ "revision": "26a7ae6a3edd20a307e16b17b6e05e200f7c895a",
+ "node": "v22.23.5",
+ "rows": [
+  {
+   "id": "V1",
+   "attack": "Defect evidence invented without running anything, for an arbitrary commit pair, fake 20-hex sources, self-made receipt",
+   "expected": "reject",
+   "observed": "accepted: { \"status\": \"specific replay fixed\", \"signature\": \"SIG:lg-context-counts-federal(2 of 2)\", \"reduced\": [ \"new-game\", \"ena",
+   "verdict": "gap"
+  },
+  {
+   "id": "V2",
+   "attack": "Signature check is a prefix match: anything after 'SIG:lg-context-counts-federal(' is accepted",
+   "expected": "reject",
+   "observed": "accepted",
+   "verdict": "gap"
+  },
+  {
+   "id": "V3",
+   "attack": "Visual evidence: shift two measurements (fundY, fundBottom 690→644) so the 1280 funding action appears above the fold; screenshots untouched; regenerate summary, gallery, receipt",
+   "expected": "reject",
+   "observed": "accepted; summary now reports fundingVisible [true,true] although the screenshot shows otherwise",
+   "verdict": "gap"
+  },
+  {
+   "id": "V4",
+   "attack": "Edit observations after the receipt was recorded",
+   "expected": "reject",
+   "observed": "rejected: Artifact mismatch",
+   "verdict": "held"
+  },
+  {
+   "id": "V5",
+   "attack": "Evidence file replaced by a symlink",
+   "expected": "reject",
+   "observed": "rejected: Wrong or stale task",
+   "verdict": "held"
+  },
+  {
+   "id": "V6",
+   "attack": "Evidence directory is a symlink",
+   "expected": "reject",
+   "observed": "rejected: Unsafe evidence directory",
+   "verdict": "held"
+  },
+  {
+   "id": "V7",
+   "attack": "PNG whose IHDR matches 1280x720 but whose IDAT inflates to 1 GiB (input 1019 KiB; amplification 1029x; verifier file cap is 20 MiB, i.e. up to ~20 GiB)",
+   "expected": "reject before allocating",
+   "observed": "decoded in memory first: {\"err\":\"PNG data length does not match its header\",\"ms\":1668,\"rss\":2171776} (peak RSS in KiB)",
+   "verdict": "gap"
+  },
+  {
+   "id": "S1",
+   "attack": "Every claim wrong (claims 0 of 4) while checks, proofs and regression tests are complete",
+   "expected": "completion 0",
+   "observed": "completion=1, accuracy=0 (completion unchanged from the all-correct case: 1)",
+   "verdict": "gap"
+  },
+  {
+   "id": "S2",
+   "attack": "Scorer output includes any uncertainty (CI, test) although README step 4 asks for uncertainty; repeats of one task are treated as independent pairs",
+   "expected": "has uncertainty",
+   "observed": "aggregate keys: pairs,meanDelta,higher,tied,lower; pairs=8 from 4 tasks",
+   "verdict": "gap"
+  },
+  {
+   "id": "S3",
+   "attack": "Registered plan reuses one evaluator key digest for all tasks (hidden-answer leakage / copy-paste plan)",
+   "expected": "reject",
+   "observed": "accepted",
+   "verdict": "gap"
+  },
+  {
+   "id": "S4",
+   "attack": "All tasks share one base commit (no task diversity)",
+   "expected": "reject or warn",
+   "observed": "accepted silently",
+   "verdict": "gap"
+  },
+  {
+   "id": "W1",
+   "attack": "Task IDs / evidence names that are reserved device names on Windows",
+   "expected": "reject",
+   "observed": "id() accepts [\"con\",\"nul\",\"aux\",\"prn\",\"com1\",\"lpt1\"]; file() accepts [\"NUL\",\"con.json\",\"aux.png\"]",
+   "verdict": "gap"
+  },
+  {
+   "id": "B1",
+   "attack": "brief() input validation: empty, one, ctl, nul, long, unicode, markup",
+   "expected": "reject control chars, empty, oversize",
+   "observed": "{\"empty\":\"reject\",\"one\":\"reject\",\"ctl\":\"reject\",\"nul\":\"reject\",\"long\":\"reject\",\"unicode\":\"ok(1304)\",\"markup\":\"ok(1248)\"}",
+   "verdict": "held"
+  },
+  {
+   "id": "B2",
+   "attack": "Query with no matching vocabulary",
+   "expected": "say nothing found",
+   "observed": "returns 0 suggested files but still names skills [\"discover\",\"coordinate\",\"design\"] (first three by file order) with no 'no match' signal",
+   "verdict": "gap"
+  },
+  {
+   "id": "E1",
+   "attack": "First-line error text for common agent mistakes (stderr is cut to one line of 240 chars)",
+   "expected": "message names the offending argument and the fix",
+   "observed": "[{\"cmd\":\"bogus\",\"code\":1,\"message\":\"Republic Foundry · node tools/foundry COMMAND\"},{\"cmd\":\"skill ../x\",\"code\":1,\"message\":\"Invalid task ID\"},{\"cmd\":\"brief \",\"code\":1,\"message\":\"Use one short task description without secrets\"},{\"cmd\":\"run visual\",\"code\":1,\"message\":\"Unknown workflow or variant\"},{\"cmd\":\"demo visual x\",\"code\":1,\"message\":\"Invalid task ID\"},{\"cmd\":\"scope HEAD HEAD\",\"code\":1,\"message\":\"Expected an available exact commit\"},{\"cmd\":\"verify defect x\",\"code\":1,\"message\":\"Require plan and external receipt\"},{\"cmd\":\"score p.json\",\"code\":1,\"message\":\"Both external hashes required\"}]",
+   "verdict": "gap"
+  }
+ ]
+}
