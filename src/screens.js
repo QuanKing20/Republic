@@ -237,7 +237,7 @@ function firstDay(){const h=h0(),me=G.me,ch=pch(),ld=ch?G.ld[ch]:null,N=SIZES[G.
 // developing situations that need a choice, and bills awaiting a signature.
 // Pure: reads state, creates nothing, consumes no random numbers.
 function officeWork(){
- let inbox=[];try{inbox=openI().filter(i=>i.k!="sx"&&!(i.k=="vote"&&!pch())&&!(i.ch&&i.ch!==pch())&&!(i.k=="run"&&G.off>=0)&&!(i.off!=null&&i.off!==G.off))}catch(e){}
+ let inbox=[];try{inbox=openI().filter(i=>i.k!="sx"&&!(i.k=="vote"&&!pch())&&!(i.ch&&i.ch!==pch()&&i.k!=="carry")&&!(i.k=="run"&&G.off>=0)&&!(i.off!=null&&i.off!==G.off))}catch(e){}
  let dec=[],other=[],brk=null;
    // An out-of-office story is not a sitting official's business. The story still closes on
   // the next tick, but the desk must never show "Out of office" to someone in office.
