@@ -1,3 +1,32 @@
+## Dec 15 CAMPAIGN STABILITY CLOSURE (`freebuff/campaign-stability-1215`, from frozen #264 `145e968aa`)
+
+Isolated campaign lifecycle correction on branch `freebuff/campaign-stability-1215` from exact frozen #264
+`145e968aa46f916a3ae4a51c2b2bff29cf031a03`; work commit `6c0f440ebee8b19823a8f3c4608f343927f292d5`. It
+corrects all five confirmed defects from #265 and one directly related decline defect without touching Elections
+presentation, shared styling, character creation, assets, election weights or `SAVE_VER` 11; PCX stays off. No
+merge, release approval, spending, mobile work or engine migration; hosted CI not polled.
+
+- **D1:** own-seat nominee accept keeps the nomination and records the nomination/November-ballot message with no
+  new comeback digest. **D2:** `setRun` returns its refusal reason before `render0()` clears `msg`; the
+  filing-deadline reason survives in the inbox result, Recently panel and toast. **D3:** `genOut` posts no run
+  prompt after filing closes (gate after the existing `rnd()` check, so seeded consumption is unchanged); the
+  next cycle still posts. **D4:** stale run prompts expire at the deadline even while running for another office,
+  scoped to the prompt's election year; future-cycle prompts stay open. **D5:** accepting while in a live primary
+  for another office discloses the set-aside campaign and filing-deadline return window. **Adjacent:** declining
+  the old-seat prompt no longer withdraws or stashes a live primary for another office.
+- **Browser before/after:** tool `tools/qa/campaign-stability/campaign-stability.js` (adapted from #265). Baseline
+  on exact #264: 9 scenarios, 80 checks, **69 pass, 11 fail, 6 defects, 0 page errors**. After: **80/80 pass,
+  0 defects, 0 page errors**; screenshots and JSON under `QA/screenshots/campaign-stability-1215/{before,after}/`.
+  Covers nomination preservation, primary withdrawal, filing deadlines, prompt expiration, campaign set-aside,
+  other-office decline, save/reload (slot 2 and autosave) and natural 2028 defeat → 2030 comeback win.
+- **Tests:** `tests/campaign-lifecycle.test.js` **14/14** (6 new tests fail on base); focused related suite
+  **138/138**; full tracked suite **1,737 tests, 1,727 pass, 10 skipped, 0 fail** (217.7 s; the 10 skips are
+  Pillow pixel-fault tests because Pillow is absent locally). `index.html`, `assets/`, `src/contest.js`,
+  `src/campaign.js`, `src/screens.js`, `src/ui.js`, `src/ui3.css` and `src/menu.js` unchanged.
+- **Handoff:** report `docs/research/campaign-stability-1215.md`; transferable patch
+  `docs/dev-toolkit/campaign-stability-1215.patch` (885 lines; `git apply --check` passes on `145e968aa...`);
+  #264 remains frozen and visual acceptance remains failed.
+
 ## Dec 15 FINAL CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-final-candidate-1215`, from #263 `5685250e1`)
 
 One reviewable candidate on isolated branch `freebuff/desktop-final-candidate-1215` from released #263

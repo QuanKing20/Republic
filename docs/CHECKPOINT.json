@@ -279,6 +279,15 @@
       "remote": "abde0ac55123ba73d4ef1f703476841cbc8741e8",
       "note": "Final consolidated desktop candidate: #262 graphics integrated on #263, W1-W5 security tests closed, opt-in/design/package/save/a11y gates pass; full tracked suite 1731/1721/10 skip/0 fail; package 588 sha bbb3053c with 7/7 acceptance; kit dev-only; 133 cases and six shards preserved; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T15:36:10.910Z",
+      "branch": "freebuff/campaign-stability-1215",
+      "head": "86eccdb2fb0514c79be940f1274c67ed2115a791",
+      "owner": "freebuff-campaign-stability-1215",
+      "remote": "63bb2cfa47749fe12a2ce362e464c0698827026a",
+      "note": "Campaign stability D1-D5 + other-office decline fixed; browser 80/80 after vs 69/80 baseline; full suite 1727 pass 0 fail",
+      "dirty": []
     }
   ]
 }
