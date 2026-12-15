@@ -1,4 +1,4 @@
-// Interleaved runs on one browser and a single shared frozen save.
+// Interleaved runs on one browser and a single shared frozen save (Elections, Press and Legislature).
 const fs=require("fs"),path=require("path"),{pathToFileURL}=require("url");
 (async()=>{
  const b=await require("playwright").chromium.launch({args:["--disable-gpu"]});
@@ -15,13 +15,13 @@ const fs=require("fs"),path=require("path"),{pathToFileURL}=require("url");
     const data=await p.evaluate(()=>{
      const result={};
      const state=saveText();
-     for(const k of ["Elections","News"]){
-      tab=k;render();const rows=[];
+     for(const k of [["Elections","Elections"],["News","Press"],["Legislature","Legislature"]]){
+      tab=k[0];render();const rows=[];
       for(let j=0;j<17;j++){
        const t=performance.now();render();void document.body.offsetHeight;
        if(j>=4)rows.push(performance.now()-t);
       }
-      result[k]=rows;
+      result[k[1]]=rows;
      }
      if(saveText()!==state)throw Error("changed save");
      return result;
@@ -33,6 +33,7 @@ const fs=require("fs"),path=require("path"),{pathToFileURL}=require("url");
   for(const [k,v] of Object.entries(out)){
    v.sort((a,b)=>a-b);out[k]={n:v.length,median:+v[26].toFixed(2),p95:+v[49].toFixed(2)};
   }
+  if(process.env.LOG)fs.writeFileSync(process.env.LOG,JSON.stringify(out,null,2)+"\n");
   console.log(JSON.stringify(out,null,2));
  }finally{await b.close()}
-})()
+})().catch(e=>{console.error(e);process.exitCode=1});
