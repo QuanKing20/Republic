@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15T20:23:16.244Z | claude/foundry-hardening-1215 | 7c324b38d41089bf7a025fee38be9da38d96c4e5 | claude-foundry-hardening-1215 | Onboarding guide&#44; README updates&#44; CRLF-safe skill test &#40;found by hosted Windows run&#41; | 4 file&#40;s&#41; |
 | 2026-12-15T20:21:08.505Z | claude/foundry-hardening-1215 | 30016a73b338dc5919e4151a6c50b845fa84e395 | claude-foundry-hardening-1215 | Hosted portability workflow &#40;Windows&#44; Linux&#44; macOS&#59; Node 22 and 24&#41; | 1 file&#40;s&#41; |
 | 2026-12-15T20:20:34.499Z | claude/foundry-hardening-1215 | 57605b4d4d76755248f95030385213870e574200 | claude-foundry-hardening-1215 | Task skills&#44; doctor&#44; Windows names/tar/python&#44; lock wait&#44; clearer errors&#59; tests | 18 file&#40;s&#41; |
 | 2026-12-15T20:17:11.123Z | claude/foundry-hardening-1215 | a061dd5c2e8281cdf6954fca82dfede44358e7a6 | claude-foundry-hardening-1215 | IDF file ranking in brief&#59; no lesson path injection&#59; holdout OFFSET | 4 file&#40;s&#41; |

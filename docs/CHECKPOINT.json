@@ -396,6 +396,20 @@
       "dirty": [
         "?? .github/workflows/foundry-portability.yml"
       ]
+    },
+    {
+      "at": "2026-12-15T20:23:16.244Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "7c324b38d41089bf7a025fee38be9da38d96c4e5",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "7c324b38d41089bf7a025fee38be9da38d96c4e5",
+      "note": "Onboarding guide, README updates, CRLF-safe skill test (found by hosted Windows run)",
+      "dirty": [
+        "M AGENTS.md",
+        " M docs/foundry/README.md",
+        " M tests/foundry-hardening.test.js",
+        "?? docs/foundry/ONBOARDING.md"
+      ]
     }
   ]
 }

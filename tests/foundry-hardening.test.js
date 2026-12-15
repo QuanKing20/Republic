@@ -132,7 +132,7 @@ test("every command in every skill exists; skills are task procedures, not fixed
   const src = fs.readFileSync(path.join(root, "tools/foundry/index.js"), "utf8"), known = new Set([...src.matchAll(/case "([a-z-]+)"/g)].map(m => m[1]));
   const demoLines = [];
   for (const dir of fs.readdirSync(path.join(root, "skills"))) {
-    const t = fs.readFileSync(path.join(root, "skills", dir, "SKILL.md"), "utf8");
+    const t = fs.readFileSync(path.join(root, "skills", dir, "SKILL.md"), "utf8").replace(/\r\n/g, "\n"); // Windows checkouts convert line endings
     assert.match(t, new RegExp("^---\\nname: " + dir + "\\ndescription: .{60,400}\\n---\\n"));
     assert.ok(/\*\*Steps\*\*\n1\./.test(t) && t.includes("**Inputs**") && t.includes("**Output**") && t.includes("**Pitfall**") && t.includes("**Limit**"), dir);
     for (const m of t.matchAll(/node tools\/foundry ([a-z-]+)/g)) assert.ok(known.has(m[1]), dir + ": unknown subcommand " + m[1]);
