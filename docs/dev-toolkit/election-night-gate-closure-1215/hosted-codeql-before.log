@@ -1,0 +1,5 @@
+analyze (python)	Print results into the log (readable without Code scanning API access)	2026-12-15T20:18:42.3849436Z CODEQL SUMMARY runs=1 results=0 rules=0
+analyze (javascript-typescript)	Print results into the log (readable without Code scanning API access)	2026-12-15T20:19:32.9131159Z CODEQL SUMMARY runs=1 results=6 rules=3
+analyze (javascript-typescript)	Print results into the log (readable without Code scanning API access)	2026-12-15T20:19:32.9132538Z CODEQL RULE js/bad-code-sanitization level=? sev= n=2 ::  :: tests/courts-judicial-classification.test.js:19 tests/courts-judicial-classification.test.js:23
+analyze (javascript-typescript)	Print results into the log (readable without Code scanning API access)	2026-12-15T20:19:32.9133955Z CODEQL RULE js/shell-command-injection-from-environment level=? sev= n=2 ::  :: tools/qa/save/old-save.js:19 tools/qa/save/old-save.js:48
+analyze (javascript-typescript)	Print results into the log (readable without Code scanning API access)	2026-12-15T20:19:32.9135324Z CODEQL RULE js/reflected-xss level=? sev= n=2 ::  :: tools/qa/election-night-preview.js:126 tools/qa/election-night-preview.js:136

@@ -1,0 +1,182 @@
+[optin 20:03:09] default screen
+[optin 20:03:09] enable by pointer
+[optin 20:03:09] roles
+[optin 20:03:12] interactions
+[optin 20:03:12] navigation and quarters
+[optin 20:03:12] transition and persistence
+[optin 20:03:12] fallback
+{
+ "base": "f933a28c250175a2d8c5ee59f637806b294396a9",
+ "head": "c7faefba265fb0a77c9114fb00f8d6c5afc86f05",
+ "roles": {
+  "pres": {
+   "1440": {
+    "board": true,
+    "observer": false,
+    "dir": "L2",
+    "overline": 7,
+    "overflow": 0,
+    "low": 0,
+    "controls": 35
+   },
+   "1920": {
+    "board": true,
+    "observer": false,
+    "dir": "L2",
+    "overline": 7,
+    "overflow": 0,
+    "low": 0,
+    "controls": 35
+   }
+  },
+  "gov": {
+   "1440": {
+    "board": true,
+    "observer": false,
+    "dir": "L2",
+    "overline": 7,
+    "overflow": 0,
+    "low": 0,
+    "controls": 48
+   },
+   "1920": {
+    "board": true,
+    "observer": false,
+    "dir": "L2",
+    "overline": 7,
+    "overflow": 0,
+    "low": 0,
+    "controls": 48
+   }
+  },
+  "obs": {
+   "1440": {
+    "board": false,
+    "observer": true,
+    "dir": "LO",
+    "overline": 0,
+    "overflow": 0,
+    "low": 0,
+    "controls": 9
+   },
+   "1920": {
+    "board": false,
+    "observer": true,
+    "dir": "LO",
+    "overline": 0,
+    "overflow": 0,
+    "low": 0,
+    "controls": 9
+   }
+  }
+ },
+ "gates": {
+  "defaultOff": {
+   "production": true,
+   "dir": null,
+   "ex": "F"
+  },
+  "settingRow": {
+   "checked": "false",
+   "role": "switch"
+  },
+  "pointerEnable": {
+   "stored": 1,
+   "mounted": true,
+   "top": "102px"
+  },
+  "focus": {
+   "ok": true,
+   "scroll": 260,
+   "wanted": 260
+  },
+  "navigation": {
+   "away": {
+    "board": false,
+    "dir": null
+   },
+   "back": {
+    "board": true,
+    "dir": "L2"
+   }
+  },
+  "quarter": {
+   "before": "Dana Whitfield · President of the United States · Q1 2028",
+   "after": "Dana Whitfield · President of the United States · Q2 2028",
+   "beforeSlots": 4,
+   "q": 5,
+   "board": true
+  },
+  "transition": {
+   "asPresident": true,
+   "out": {
+    "board": false,
+    "observer": true
+   },
+   "back": {
+    "board": true
+   }
+  },
+  "persistence": {
+   "st": 1,
+   "stored": 1,
+   "recovered": {
+    "ok": true,
+    "board": true,
+    "round": true
+   },
+   "savedBytes": 1244075
+  },
+  "fallback": {
+   "off": {
+    "board": false,
+    "dir": null,
+    "production": true,
+    "top": ""
+   },
+   "back": {
+    "board": true
+   },
+   "state": {
+    "enabled": true,
+    "installed": true,
+    "mounts": 2,
+    "refusals": 0,
+    "restores": 0,
+    "errors": 0,
+    "focusRestored": 0,
+    "scrollRestored": 0,
+    "lastFailure": null,
+    "dir": "L2",
+    "mounted": true,
+    "observer": false,
+    "top": "102px"
+   }
+  }
+ },
+ "interactions": {
+  "budgetStep": {
+   "ok": true,
+   "remounted": true
+  },
+  "signature": {
+   "ok": true,
+   "id": 6,
+   "recorded": 1,
+   "state": "exec"
+  },
+  "decision": {
+   "ok": true
+  },
+  "queueJump": {
+   "ok": true,
+   "target": "#xp-L2-matter-7",
+   "board": true
+  },
+  "courtsLink": {
+   "ok": true
+  }
+ },
+ "rejects": [],
+ "errors": []
+}

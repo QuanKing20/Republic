@@ -1,0 +1,137 @@
+[resilience 20:03:13] injected failures
+[resilience 20:03:13] matrix
+[resilience 20:03:16] legislation
+[resilience 20:03:16] painted contrast
+[resilience 20:03:35] keyboard and saves
+{
+ "head": "c7faefba265fb0a77c9114fb00f8d6c5afc86f05",
+ "failures": {
+  "build": true,
+  "empty": true,
+  "swap": true,
+  "throwinswap": true,
+  "after": true
+ },
+ "matrix": {
+  "rows": 27,
+  "mounted": 27,
+  "overflow": 0,
+  "deadHandlers": 0,
+  "boxless": 0
+ },
+ "legislation": {
+  "pres": {
+   "ok": true,
+   "sid": 6,
+   "vid": 13,
+   "titles": {
+    "signed": "Wage Uniformity Act",
+    "vetoed": "Jobs Competitiveness Act"
+   },
+   "recorded": {
+    "signed": 1,
+    "vetoed": 0
+   },
+   "signedState": "law",
+   "signedInLaws": true,
+   "vetoState": "dead",
+   "vetoChron": [
+    "veto"
+   ],
+   "vetoInLaws": false,
+   "lawCount": 1,
+   "q": 4
+  },
+  "gov": {
+   "ok": true,
+   "sid": 1,
+   "vid": 2,
+   "titles": {
+    "signed": "Health Access Act",
+    "vetoed": "Taxpayer Relief Act"
+   },
+   "recorded": {
+    "signed": 1,
+    "vetoed": 0
+   },
+   "signedState": "law",
+   "signedInLaws": true,
+   "vetoState": "dead",
+   "vetoChron": [
+    "veto"
+   ],
+   "vetoInLaws": false,
+   "lawCount": 1,
+   "q": 4
+  }
+ },
+ "painted": {
+  "pres@1440": {
+   "samples": 44,
+   "min": 5.27,
+   "below": 0
+  },
+  "pres@1920": {
+   "samples": 44,
+   "min": 5.27,
+   "below": 0
+  },
+  "gov@1440": {
+   "samples": 45,
+   "min": 5.71,
+   "below": 0
+  },
+  "gov@1920": {
+   "samples": 45,
+   "min": 5.52,
+   "below": 0
+  }
+ },
+ "keyboard": {
+  "tabReachedDesk": 6,
+  "withVisibleFocus": 6,
+  "budgetByEnter": {
+   "changed": true,
+   "board": true,
+   "focused": "bSet('edu',-1)"
+  },
+  "queueByEnter": {
+   "ok": true,
+   "href": "#xp-L2-matter-5",
+   "active": null,
+   "hash": "#xp-L2-matter-5"
+  },
+  "switchOff": {
+   "stored": 0,
+   "checked": "false"
+  }
+ },
+ "persistence": {
+  "switch": {
+   "stored": 0,
+   "checked": "false"
+  },
+  "afterReload": {
+   "set": 1,
+   "ok": true,
+   "board": true,
+   "round": true
+  },
+  "lawAfterReload": {
+   "ok": true,
+   "laws": 1,
+   "round": true,
+   "at": -1,
+   "lenA": 1183814,
+   "lenB": 1183814,
+   "around": null
+  },
+  "governorRound": {
+   "shipped": true,
+   "preview": true
+  },
+  "saveBytes": 1105241
+ },
+ "rejects": [],
+ "errors": []
+}

@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin-resilience/1",
- "at": "2026-12-14T16:51:44.412Z",
+ "at": "2026-12-15T20:03:36.619Z",
  "screen": "Executive",
  "candidate": "L2 behind ST.ex2",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "794b5207b8e876907314189b5442ddf770907d24",
+ "head": "c7faefba265fb0a77c9114fb00f8d6c5afc86f05",
  "source": {
   "adapter": {
    "file": "src/exview.js",
@@ -23,11 +23,11 @@
   },
   "menu": {
    "file": "src/menu.js",
-   "gitBlob": "3b1bc35379b7c41f14a441b39a56ca3a34237a74"
+   "gitBlob": "f377f176f4c9e1206aa18ba0d63d24ef62f149a5"
   },
   "entry": {
    "file": "index.html",
-   "gitBlob": "c0800264b9199abf23cf48f900d8cb5afd57118a"
+   "gitBlob": "e01eb17853c7e498e55ba980473876ec1605ef47"
   }
  },
  "failures": {
@@ -570,7 +570,7 @@
    "samples": 44,
    "skipped": 0,
    "why": [],
-   "min": 5.26,
+   "min": 5.27,
    "below": []
   },
   "pres@1920": {
@@ -578,7 +578,7 @@
    "samples": 44,
    "skipped": 0,
    "why": [],
-   "min": 5.25,
+   "min": 5.27,
    "below": []
   },
   "gov@1440": {
@@ -633,51 +633,51 @@
    "laws": 1,
    "round": true,
    "at": -1,
-   "lenA": 1183813,
-   "lenB": 1183813,
+   "lenA": 1183814,
+   "lenB": 1183814,
    "around": null
   },
   "governorRound": {
    "shipped": true,
    "preview": true
   },
-  "saveBytes": 1105238
+  "saveBytes": 1105241
  },
  "shots": {
   "restored-after-failure": {
    "file": "QA/screenshots/art-executive-optin/restored-after-failure.png",
-   "sha256": "fc90fbc9593671b16bccd18963efbcf1b1a508c41db7cc47a5183b6ac631b6c9",
-   "bytes": 417949
+   "sha256": "6ed45aba08e813bbbe1759da4b16330e466c24b3bd1b09daef2531717e5917a1",
+   "bytes": 390645
   },
   "matrix-pres-TX": {
    "file": "QA/screenshots/art-executive-optin/matrix-pres-TX.png",
-   "sha256": "a91089ced6e8782b6d6d192e63b65dccd2deb71a89335c3c77f6a3d58d3a1d72",
-   "bytes": 404025
+   "sha256": "e59b5b4477f9f145df60ecfb503d47deb2d4f94b2a876116274d5c189a9f358c",
+   "bytes": 387761
   },
   "matrix-gov-NE": {
    "file": "QA/screenshots/art-executive-optin/matrix-gov-NE.png",
-   "sha256": "e4c3cba9a200b8227365dd0e0c0ed848499c70d413902755447d42279ec7c7a4",
-   "bytes": 403080
+   "sha256": "dc52b9329803d6a85c386d807d1f1f0475f5e42be515eacb6049c6051ecea4c3",
+   "bytes": 386916
   },
   "painted-pres-1440": {
    "file": "QA/screenshots/art-executive-optin/painted-pres-1440.png",
-   "sha256": "08a38d5ce460f1c609766bcf72fca1415d65f07993ca1aa64faadb6230257423",
-   "bytes": 248309
+   "sha256": "493d15cee565b93743eabe8ac791443e913dc541e6f499e72b97f596f8b09721",
+   "bytes": 193608
   },
   "painted-pres-1920": {
    "file": "QA/screenshots/art-executive-optin/painted-pres-1920.png",
-   "sha256": "f5f44a6c9d0bdc2ac4720a9d71153428a176674f527f25c063adbfa7253b619d",
-   "bytes": 252852
+   "sha256": "8e9ce5eac581ea2c74c10eda7e0160f5eee0e8dbd127854feb1ae4b8a9645690",
+   "bytes": 217834
   },
   "painted-gov-1440": {
    "file": "QA/screenshots/art-executive-optin/painted-gov-1440.png",
-   "sha256": "efa11f50874a74a3b9668fa7fc91ac7c31dd2c8498e47f9f6ebfa61c1be1df0a",
-   "bytes": 228499
+   "sha256": "e3a2214c9c8ca1ca7c36b72609ebb02ec3ac0f322f276878fb7a631761addfca",
+   "bytes": 182709
   },
   "painted-gov-1920": {
    "file": "QA/screenshots/art-executive-optin/painted-gov-1920.png",
-   "sha256": "efefc6bc50f6a91300276cc171d02512319a6a8f5fbb8ab3273c829b488e1bc8",
-   "bytes": 277306
+   "sha256": "86c0d9b50be1ac859e0f282ee581c11f85e24c0a845294fd54d3a1f201cff199",
+   "bytes": 221076
   }
  },
  "errors": [],
