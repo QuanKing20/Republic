@@ -421,6 +421,19 @@
       "dirty": [
         "M .github/workflows/foundry-portability.yml"
       ]
+    },
+    {
+      "at": "2026-12-15T20:28:47.081Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "45d46184cfbc7a2bbb08826ee1d4625843e6793d",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "45d46184cfbc7a2bbb08826ee1d4625843e6793d",
+      "note": "Hardened negative controls, retrieval holdout 2, evidence report",
+      "dirty": [
+        "?? docs/foundry/results/HARDENING.md",
+        "?? docs/foundry/results/negative-controls-hardened.json",
+        "?? tools/foundry/eval/negative-controls.js"
+      ]
     }
   ]
 }
