@@ -1,0 +1,1378 @@
+{
+  "revision": "114dbf8fb9d62e9a69a5471bb8fa638e48653f63",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "attempts": 1,
+  "arms": [
+    {
+      "arm": "literal",
+      "ms": 650,
+      "peakKiB": 50960,
+      "summary": {
+        "chars": 54.5,
+        "recall": 0.2986,
+        "precision": 0.1146,
+        "full": 0.2083
+      },
+      "cases": [
+        {
+          "id": "h1",
+          "expected": [
+            "src/help.js",
+            "src/office.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/help.js",
+            "src/stories.js",
+            "src/exdesk.js"
+          ],
+          "chars": 54,
+          "ms": 47.28,
+          "first": 1,
+          "recall": 1,
+          "precision": 0.5,
+          "full": 1
+        },
+        {
+          "id": "h2",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/help.js",
+            "src/screens.js",
+            "src/stories.js"
+          ],
+          "chars": 55,
+          "ms": 32.25,
+          "first": 3,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        },
+        {
+          "id": "h3",
+          "expected": [
+            "src/almanac.js",
+            "src/energy.js",
+            "src/story.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/office.js",
+            "src/stories.js",
+            "src/screens.js"
+          ],
+          "chars": 55,
+          "ms": 37.02,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h4",
+          "expected": [
+            "src/contest.js",
+            "src/office.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/office.js",
+            "src/stories.js",
+            "src/encyc.js"
+          ],
+          "chars": 53,
+          "ms": 22.9,
+          "first": 2,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h5",
+          "expected": [
+            "src/alliance.js",
+            "src/office.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/screens.js",
+            "src/stories.js",
+            "src/help.js"
+          ],
+          "chars": 55,
+          "ms": 38.73,
+          "first": 1,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h6",
+          "expected": [
+            "src/candidacy.js",
+            "src/career.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/help.js",
+            "src/stories.js",
+            "src/exdesk.js"
+          ],
+          "chars": 54,
+          "ms": 29.27,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h7",
+          "expected": [
+            "src/justice.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/stories.js",
+            "src/mapdata.js",
+            "src/office.js"
+          ],
+          "chars": 55,
+          "ms": 15.62,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h8",
+          "expected": [
+            "src/menu.js",
+            "src/sim.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/stories.js",
+            "src/office.js",
+            "src/screens.js"
+          ],
+          "chars": 55,
+          "ms": 24.57,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h9",
+          "expected": [
+            "src/legview.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/office.js",
+            "src/stories.js",
+            "src/screens.js"
+          ],
+          "chars": 55,
+          "ms": 28.52,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h10",
+          "expected": [
+            "src/legview.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/screens.js",
+            "src/stories.js",
+            "src/office.js"
+          ],
+          "chars": 55,
+          "ms": 27.54,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h11",
+          "expected": [
+            "src/sim.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/exec.js",
+            "src/stories.js",
+            "src/help.js"
+          ],
+          "chars": 52,
+          "ms": 23.08,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h12",
+          "expected": [
+            "src/campaign.js",
+            "src/congress.js",
+            "src/sim.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/exdesk.js",
+            "src/office.js",
+            "src/stories.js"
+          ],
+          "chars": 57,
+          "ms": 31.68,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h13",
+          "expected": [
+            "src/exdesk.js",
+            "src/exview.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/help.js",
+            "src/stories.js",
+            "src/exdesk.js"
+          ],
+          "chars": 54,
+          "ms": 31.5,
+          "first": 4,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h14",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/screens.js",
+            "src/exdesk.js",
+            "src/help.js"
+          ],
+          "chars": 54,
+          "ms": 21.95,
+          "first": 2,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        },
+        {
+          "id": "h15",
+          "expected": [
+            "src/sim.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/office.js",
+            "src/stories.js",
+            "src/screens.js"
+          ],
+          "chars": 55,
+          "ms": 38.26,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h16",
+          "expected": [
+            "src/candidacy.js",
+            "src/menu.js",
+            "src/screens.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/office.js",
+            "src/stories.js",
+            "src/menu.js"
+          ],
+          "chars": 52,
+          "ms": 20.93,
+          "first": 4,
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h17",
+          "expected": [
+            "src/contest.js"
+          ],
+          "files": [
+            "src/menu.js",
+            "src/save-browser.js",
+            "src/sim.js",
+            "src/screens.js"
+          ],
+          "chars": 57,
+          "ms": 19.79,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h18",
+          "expected": [
+            "src/candidacy.js",
+            "src/contest.js",
+            "src/help.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/help.js",
+            "src/screens.js",
+            "src/exdesk.js"
+          ],
+          "chars": 54,
+          "ms": 16.81,
+          "first": 2,
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h19",
+          "expected": [
+            "src/career.js",
+            "src/contest.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/screens.js",
+            "src/help.js",
+            "src/stories.js"
+          ],
+          "chars": 55,
+          "ms": 23.65,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h20",
+          "expected": [
+            "src/candidacy.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/stories.js",
+            "src/office.js",
+            "src/screens.js"
+          ],
+          "chars": 55,
+          "ms": 21.25,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h21",
+          "expected": [
+            "src/ui.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/office.js",
+            "src/stories.js",
+            "src/exdesk.js"
+          ],
+          "chars": 54,
+          "ms": 28.5,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h22",
+          "expected": [
+            "src/ui.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/help.js",
+            "src/stories.js",
+            "src/exdesk.js"
+          ],
+          "chars": 54,
+          "ms": 26.26,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h23",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/help.js",
+            "src/encyc.js",
+            "src/screens.js",
+            "src/stories.js"
+          ],
+          "chars": 54,
+          "ms": 18.68,
+          "first": 3,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        },
+        {
+          "id": "h24",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/office.js",
+            "src/help.js",
+            "src/stories.js"
+          ],
+          "chars": 55,
+          "ms": 23.3,
+          "first": 1,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        }
+      ]
+    },
+    {
+      "arm": "brief",
+      "ms": 6759,
+      "peakKiB": 310936,
+      "summary": {
+        "chars": 1157.7917,
+        "recall": 0.2292,
+        "precision": 0.0938,
+        "full": 0.125
+      },
+      "cases": [
+        {
+          "id": "h1",
+          "expected": [
+            "src/help.js",
+            "src/office.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/exec.js",
+            "src/congress.js"
+          ],
+          "chars": 1262,
+          "ms": 359.67,
+          "first": 1,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h2",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/exec.js",
+            "src/congress.js"
+          ],
+          "chars": 1344,
+          "ms": 292.13,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h3",
+          "expected": [
+            "src/almanac.js",
+            "src/energy.js",
+            "src/story.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/exec.js",
+            "src/congress.js"
+          ],
+          "chars": 1244,
+          "ms": 406.56,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h4",
+          "expected": [
+            "src/contest.js",
+            "src/office.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/exec.js",
+            "src/congress.js"
+          ],
+          "chars": 1179,
+          "ms": 263.94,
+          "first": 1,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h5",
+          "expected": [
+            "src/alliance.js",
+            "src/office.js"
+          ],
+          "files": [
+            "src/legview.js",
+            "src/contest.js",
+            "src/career.js",
+            "src/econ.js"
+          ],
+          "chars": 1363,
+          "ms": 269.91,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h6",
+          "expected": [
+            "src/candidacy.js",
+            "src/career.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/stories.js",
+            "src/econ.js"
+          ],
+          "chars": 1197,
+          "ms": 512.58,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h7",
+          "expected": [
+            "src/justice.js"
+          ],
+          "files": [],
+          "chars": 219,
+          "ms": 412.48,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h8",
+          "expected": [
+            "src/menu.js",
+            "src/sim.js"
+          ],
+          "files": [
+            "src/drafting.js",
+            "src/sim.js",
+            "src/legview.js",
+            "src/almanac.js"
+          ],
+          "chars": 1347,
+          "ms": 289.76,
+          "first": 2,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h9",
+          "expected": [
+            "src/legview.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/exec.js",
+            "src/congress.js"
+          ],
+          "chars": 1269,
+          "ms": 245.52,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h10",
+          "expected": [
+            "src/legview.js"
+          ],
+          "files": [
+            "src/beliefs.js",
+            "src/almanac.js",
+            "src/menu.js",
+            "src/office.js"
+          ],
+          "chars": 1163,
+          "ms": 252.87,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h11",
+          "expected": [
+            "src/sim.js"
+          ],
+          "files": [
+            "src/exdesk.js",
+            "src/look.js",
+            "src/menu.js",
+            "src/legview.js"
+          ],
+          "chars": 1271,
+          "ms": 230.11,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h12",
+          "expected": [
+            "src/campaign.js",
+            "src/congress.js",
+            "src/sim.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/candidacy.js",
+            "src/almanac.js"
+          ],
+          "chars": 1324,
+          "ms": 231.91,
+          "first": 1,
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h13",
+          "expected": [
+            "src/exdesk.js",
+            "src/exview.js"
+          ],
+          "files": [
+            "src/contest.js",
+            "src/career.js",
+            "src/menu.js",
+            "src/govui.js"
+          ],
+          "chars": 1148,
+          "ms": 232.78,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h14",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/stories.js",
+            "src/econ.js"
+          ],
+          "chars": 1115,
+          "ms": 250.76,
+          "first": 1,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        },
+        {
+          "id": "h15",
+          "expected": [
+            "src/sim.js"
+          ],
+          "files": [
+            "src/career.js",
+            "src/look.js",
+            "src/hq.js",
+            "src/scenes.js"
+          ],
+          "chars": 1044,
+          "ms": 230.72,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h16",
+          "expected": [
+            "src/candidacy.js",
+            "src/menu.js",
+            "src/screens.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/candidacy.js",
+            "src/almanac.js"
+          ],
+          "chars": 1124,
+          "ms": 248.7,
+          "first": 3,
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h17",
+          "expected": [
+            "src/contest.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/candidacy.js",
+            "src/almanac.js"
+          ],
+          "chars": 1091,
+          "ms": 239.42,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h18",
+          "expected": [
+            "src/candidacy.js",
+            "src/contest.js",
+            "src/help.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/candidacy.js",
+            "src/almanac.js"
+          ],
+          "chars": 1098,
+          "ms": 251.67,
+          "first": 3,
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h19",
+          "expected": [
+            "src/career.js",
+            "src/contest.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/candidacy.js",
+            "src/almanac.js"
+          ],
+          "chars": 1114,
+          "ms": 255.74,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h20",
+          "expected": [
+            "src/candidacy.js"
+          ],
+          "files": [
+            "src/congress.js",
+            "src/office.js",
+            "src/stories.js",
+            "src/screens.js"
+          ],
+          "chars": 1270,
+          "ms": 243.95,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h21",
+          "expected": [
+            "src/ui.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/stories.js",
+            "src/econ.js"
+          ],
+          "chars": 1226,
+          "ms": 288.46,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h22",
+          "expected": [
+            "src/ui.js"
+          ],
+          "files": [
+            "src/stories.js",
+            "src/grassroots.js",
+            "src/menu.js",
+            "src/crew.js"
+          ],
+          "chars": 1069,
+          "ms": 239.06,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h23",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/stories.js",
+            "src/econ.js"
+          ],
+          "chars": 1138,
+          "ms": 257.93,
+          "first": 1,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        },
+        {
+          "id": "h24",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/stories.js",
+            "src/econ.js"
+          ],
+          "chars": 1168,
+          "ms": 249.58,
+          "first": 1,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        }
+      ]
+    },
+    {
+      "arm": "foundry",
+      "ms": 4882,
+      "peakKiB": 329404,
+      "summary": {
+        "chars": 1386.1667,
+        "recall": 0.2431,
+        "precision": 0.0938,
+        "full": 0.125
+      },
+      "cases": [
+        {
+          "id": "h1",
+          "expected": [
+            "src/help.js",
+            "src/office.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/exec.js",
+            "src/congress.js"
+          ],
+          "chars": 1534,
+          "ms": 419.89,
+          "first": 1,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h2",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/exec.js",
+            "src/congress.js"
+          ],
+          "chars": 1449,
+          "ms": 249.52,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h3",
+          "expected": [
+            "src/almanac.js",
+            "src/energy.js",
+            "src/story.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/exec.js",
+            "src/congress.js"
+          ],
+          "chars": 1510,
+          "ms": 249.81,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h4",
+          "expected": [
+            "src/contest.js",
+            "src/office.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/career.js",
+            "src/hq.js"
+          ],
+          "chars": 1611,
+          "ms": 229.76,
+          "first": 1,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h5",
+          "expected": [
+            "src/alliance.js",
+            "src/office.js"
+          ],
+          "files": [
+            "src/legview.js",
+            "src/contest.js",
+            "src/career.js",
+            "src/econ.js"
+          ],
+          "chars": 1486,
+          "ms": 242.95,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h6",
+          "expected": [
+            "src/candidacy.js",
+            "src/career.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/career.js",
+            "src/hq.js"
+          ],
+          "chars": 1612,
+          "ms": 218.46,
+          "first": 3,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h7",
+          "expected": [
+            "src/justice.js"
+          ],
+          "files": [],
+          "chars": 284,
+          "ms": 187.94,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h8",
+          "expected": [
+            "src/menu.js",
+            "src/sim.js"
+          ],
+          "files": [
+            "src/drafting.js",
+            "src/sim.js",
+            "src/career.js",
+            "src/hq.js"
+          ],
+          "chars": 1761,
+          "ms": 204.1,
+          "first": 2,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h9",
+          "expected": [
+            "src/legview.js"
+          ],
+          "files": [
+            "src/office.js",
+            "src/stories.js",
+            "src/exec.js",
+            "src/congress.js"
+          ],
+          "chars": 1535,
+          "ms": 184.69,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h10",
+          "expected": [
+            "src/legview.js"
+          ],
+          "files": [
+            "src/beliefs.js",
+            "src/almanac.js",
+            "src/ui.js",
+            "src/menu.js"
+          ],
+          "chars": 1405,
+          "ms": 180.2,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h11",
+          "expected": [
+            "src/sim.js"
+          ],
+          "files": [
+            "src/exdesk.js",
+            "src/look.js",
+            "src/menu.js",
+            "src/legview.js"
+          ],
+          "chars": 1391,
+          "ms": 183.04,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h12",
+          "expected": [
+            "src/campaign.js",
+            "src/congress.js",
+            "src/sim.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/candidacy.js",
+            "src/almanac.js"
+          ],
+          "chars": 1446,
+          "ms": 184.13,
+          "first": 1,
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h13",
+          "expected": [
+            "src/exdesk.js",
+            "src/exview.js"
+          ],
+          "files": [
+            "src/contest.js",
+            "src/career.js",
+            "src/menu.js",
+            "src/govui.js"
+          ],
+          "chars": 1269,
+          "ms": 177.3,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h14",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/stories.js",
+            "src/econ.js"
+          ],
+          "chars": 1236,
+          "ms": 183,
+          "first": 1,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        },
+        {
+          "id": "h15",
+          "expected": [
+            "src/sim.js"
+          ],
+          "files": [
+            "src/career.js",
+            "src/look.js",
+            "src/hq.js",
+            "src/scenes.js"
+          ],
+          "chars": 1314,
+          "ms": 166.69,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h16",
+          "expected": [
+            "src/candidacy.js",
+            "src/menu.js",
+            "src/screens.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/career.js",
+            "src/hq.js"
+          ],
+          "chars": 1407,
+          "ms": 178.1,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h17",
+          "expected": [
+            "src/contest.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/career.js",
+            "src/hq.js"
+          ],
+          "chars": 1492,
+          "ms": 175.11,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h18",
+          "expected": [
+            "src/candidacy.js",
+            "src/contest.js",
+            "src/help.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/career.js",
+            "src/hq.js"
+          ],
+          "chars": 1374,
+          "ms": 166.6,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h19",
+          "expected": [
+            "src/career.js",
+            "src/contest.js"
+          ],
+          "files": [
+            "src/sim.js",
+            "src/look.js",
+            "src/career.js",
+            "src/hq.js"
+          ],
+          "chars": 1390,
+          "ms": 176.94,
+          "first": 3,
+          "recall": 0.5,
+          "precision": 0.25,
+          "full": 0
+        },
+        {
+          "id": "h20",
+          "expected": [
+            "src/candidacy.js"
+          ],
+          "files": [
+            "src/congress.js",
+            "src/office.js",
+            "src/career.js",
+            "src/hq.js"
+          ],
+          "chars": 1688,
+          "ms": 174.69,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h21",
+          "expected": [
+            "src/ui.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/stories.js",
+            "src/econ.js"
+          ],
+          "chars": 1347,
+          "ms": 168.03,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h22",
+          "expected": [
+            "src/ui.js"
+          ],
+          "files": [
+            "src/stories.js",
+            "src/grassroots.js",
+            "src/menu.js",
+            "src/crew.js"
+          ],
+          "chars": 1179,
+          "ms": 178.11,
+          "first": 0,
+          "recall": 0,
+          "precision": 0,
+          "full": 0
+        },
+        {
+          "id": "h23",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/stories.js",
+            "src/econ.js"
+          ],
+          "chars": 1259,
+          "ms": 204.84,
+          "first": 1,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        },
+        {
+          "id": "h24",
+          "expected": [
+            "src/screens.js"
+          ],
+          "files": [
+            "src/screens.js",
+            "src/look.js",
+            "src/stories.js",
+            "src/econ.js"
+          ],
+          "chars": 1289,
+          "ms": 194.12,
+          "first": 1,
+          "recall": 1,
+          "precision": 0.25,
+          "full": 1
+        }
+      ]
+    }
+  ]
+}

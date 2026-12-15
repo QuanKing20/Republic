@@ -1,0 +1,375 @@
+{
+  "browser": "158.0.8127.0",
+  "base": [
+    {
+      "width": 1280,
+      "height": 720,
+      "stats": {
+        "median": 22.5,
+        "p95": 112.9,
+        "heap": 6085576
+      },
+      "measure": {
+        "dpr": 1,
+        "viewport": [
+          1280,
+          720
+        ],
+        "mode": "C",
+        "q": 1,
+        "phase": "prim",
+        "pollY": 942,
+        "fundY": 521,
+        "fundBottom": 558,
+        "headlineY": 154,
+        "fieldSize": 1,
+        "fold": 649,
+        "pollText": 283,
+        "zoom": "1",
+        "overflow": 0,
+        "cap": 4,
+        "cash": 0
+      },
+      "audit": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passed": 18
+      },
+      "focus": true,
+      "action": {
+        "cap": 3,
+        "cash": 25
+      },
+      "errors": [],
+      "before": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1",
+      "after": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "stats": {
+        "median": 20.9,
+        "p95": 41.4,
+        "heap": 6087084
+      },
+      "measure": {
+        "dpr": 1,
+        "viewport": [
+          1440,
+          900
+        ],
+        "mode": "C",
+        "q": 1,
+        "phase": "prim",
+        "pollY": 888,
+        "fundY": 509,
+        "fundBottom": 546,
+        "headlineY": 150,
+        "fieldSize": 1,
+        "fold": 829,
+        "pollText": 283,
+        "zoom": "1",
+        "overflow": 0,
+        "cap": 4,
+        "cash": 0
+      },
+      "audit": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passed": 19
+      },
+      "focus": true,
+      "action": {
+        "cap": 3,
+        "cash": 25
+      },
+      "errors": [],
+      "before": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1",
+      "after": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "stats": {
+        "median": 21.4,
+        "p95": 27.9,
+        "heap": 6087024
+      },
+      "measure": {
+        "dpr": 1,
+        "viewport": [
+          1920,
+          1080
+        ],
+        "mode": "C",
+        "q": 1,
+        "phase": "prim",
+        "pollY": 876,
+        "fundY": 513,
+        "fundBottom": 550,
+        "headlineY": 154,
+        "fieldSize": 1,
+        "fold": 1009,
+        "pollText": 283,
+        "zoom": "1",
+        "overflow": 0,
+        "cap": 4,
+        "cash": 0
+      },
+      "audit": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passed": 19
+      },
+      "focus": true,
+      "action": {
+        "cap": 3,
+        "cash": 25
+      },
+      "errors": [],
+      "before": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1",
+      "after": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1"
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "stats": {
+        "median": 21.6,
+        "p95": 24.4,
+        "heap": 6086804
+      },
+      "measure": {
+        "dpr": 1,
+        "viewport": [
+          2560,
+          1600
+        ],
+        "mode": "C",
+        "q": 1,
+        "phase": "prim",
+        "pollY": 1179,
+        "fundY": 686,
+        "fundBottom": 734,
+        "headlineY": 210,
+        "fieldSize": 1,
+        "fold": 1506,
+        "pollText": 283,
+        "zoom": "1.333",
+        "overflow": 0,
+        "cap": 4,
+        "cash": 0
+      },
+      "audit": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passed": 19
+      },
+      "focus": true,
+      "action": {
+        "cap": 3,
+        "cash": 25
+      },
+      "errors": [],
+      "before": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1",
+      "after": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1"
+    }
+  ],
+  "head": [
+    {
+      "width": 1280,
+      "height": 720,
+      "stats": {
+        "median": 11.5,
+        "p95": 12.9,
+        "heap": 6036232
+      },
+      "measure": {
+        "dpr": 1,
+        "viewport": [
+          1280,
+          720
+        ],
+        "mode": "C",
+        "q": 1,
+        "phase": "prim",
+        "pollY": 270,
+        "fundY": 663,
+        "fundBottom": 690,
+        "headlineY": 138,
+        "fieldSize": 1,
+        "fold": 649,
+        "pollText": 233,
+        "zoom": "1",
+        "overflow": 0,
+        "cap": 4,
+        "cash": 0
+      },
+      "audit": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passed": 18
+      },
+      "focus": true,
+      "action": {
+        "cap": 3,
+        "cash": 25
+      },
+      "errors": [],
+      "before": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1",
+      "after": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "stats": {
+        "median": 10.5,
+        "p95": 15.4,
+        "heap": 6035936
+      },
+      "measure": {
+        "dpr": 1,
+        "viewport": [
+          1440,
+          900
+        ],
+        "mode": "C",
+        "q": 1,
+        "phase": "prim",
+        "pollY": 266,
+        "fundY": 605,
+        "fundBottom": 633,
+        "headlineY": 135,
+        "fieldSize": 1,
+        "fold": 829,
+        "pollText": 233,
+        "zoom": "1",
+        "overflow": 0,
+        "cap": 4,
+        "cash": 0
+      },
+      "audit": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passed": 18
+      },
+      "focus": true,
+      "action": {
+        "cap": 3,
+        "cash": 25
+      },
+      "errors": [],
+      "before": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1",
+      "after": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "stats": {
+        "median": 13.5,
+        "p95": 17.4,
+        "heap": 6037616
+      },
+      "measure": {
+        "dpr": 1,
+        "viewport": [
+          1920,
+          1080
+        ],
+        "mode": "C",
+        "q": 1,
+        "phase": "prim",
+        "pollY": 270,
+        "fundY": 584,
+        "fundBottom": 611,
+        "headlineY": 139,
+        "fieldSize": 1,
+        "fold": 1009,
+        "pollText": 233,
+        "zoom": "1",
+        "overflow": 0,
+        "cap": 4,
+        "cash": 0
+      },
+      "audit": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passed": 19
+      },
+      "focus": true,
+      "action": {
+        "cap": 3,
+        "cash": 25
+      },
+      "errors": [],
+      "before": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1",
+      "after": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1"
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "stats": {
+        "median": 10.9,
+        "p95": 13.1,
+        "heap": 6035996
+      },
+      "measure": {
+        "dpr": 1,
+        "viewport": [
+          2560,
+          1600
+        ],
+        "mode": "C",
+        "q": 1,
+        "phase": "prim",
+        "pollY": 363,
+        "fundY": 783,
+        "fundBottom": 819,
+        "headlineY": 190,
+        "fieldSize": 1,
+        "fold": 1506,
+        "pollText": 233,
+        "zoom": "1.333",
+        "overflow": 0,
+        "cap": 4,
+        "cash": 0
+      },
+      "audit": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passed": 19
+      },
+      "focus": true,
+      "action": {
+        "cap": 3,
+        "cash": 25
+      },
+      "errors": [],
+      "before": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1",
+      "after": "8f42513c787a3869befc06f790cc8108a8db6d623137e4fbd0ae1453a34c79b1"
+    }
+  ]
+}
