@@ -16,11 +16,12 @@ lane. `assets/` is untouched.
 and kept its 150 px height: about 1,100 × 145 px of empty dark plate under the banner, which reads as art that failed
 to load.
 
-**Now.** The choice moved from CSS into the template. `bandPaintH` (`src/scenes.js`) returns a plate only when the
-banner above it does not already paint that file. A legislator's Executive screen keeps a painted band (the banner is
-their own office, the band is the governor's office). A governor or president gets a **strip**, not a second canvas:
-81 to 83 px high at 1280, 1440 and 1920, a gold rule at the left, "At your desk" and the room name on the left, the
-desk's counts on the right. Nothing is hidden by CSS, so `:has(>.scene-paint.is-ready)` and the band agree.
+**Now (corrected 2026-12-15).** The first attempt here moved the choice into `bandPaintH` and drew a 81-83 px desk
+strip for a governor or president. That removed the painted `.xhero` hero the Executive design lock requires (six
+failed renders in run 49419735991). The repair is in this branch and reported in
+`docs/executive-design-repair-1215/README.md`: the hero keeps its accepted 150 px painting (`scenePaintH` in
+`heroH()`), and `banner()` gives the Executive screen a text masthead when the hero paints the officeholder's own
+room, so one picture remains and no section is empty. A legislator still gets two distinct plates.
 
 ### 2. Press: one row of navigation, and the edition card off the painting
 
@@ -95,10 +96,10 @@ are not claimed as a speed or memory gain.
     base's own committed captures gives 8, so that record was already stale against its own pixels. The before/after
     comparison above re-reads both sides with one detector; it does not compare against the stale file.
 - Layout at 1280, 1440 and 1920 with a width check: the document never scrolls sideways; the Press tab row stays one
-  row; the Executive strip stays 81 to 83 px; every frame kept its picture.
+  row; the Executive painted hero stays 150 px with one plate (`docs/executive-design-repair-1215/measure.json`).
 - Reading order and names: the Press row is a named group with pressed state on its buttons; the relationship bar is a
-  named image; the desk strip keeps the title the design lock requires (`tests/executive-design-preservation.test.js`
-  passes unchanged).
+  named image; the Executive hero and its design lock pass unchanged (`tests/executive-design-preservation.test.js`
+  and `tools/qa/executive-design/browser-lock.js`).
 
 ## Not done
 

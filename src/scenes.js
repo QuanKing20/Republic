@@ -149,8 +149,4 @@ function scenePaintH(key,cls="scene-paint"){
 function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(off))}
 // Keep the retired vector renderer available solely as a negative calibration fixture.
 function decorativeSceneH(kind){const distinct={hq:"campaign-hq",chamber:"legislative-chamber",draft:"drafting-room",laws:"law-library",nation:"national-atlas",press:"news-room",people:"archives"}[kind];if(distinct){const paint=scenePaintH(distinct);if(paint)return paint}const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
-// The desk band under a screen banner paints a room only when the banner above it does not already paint that file.
-// The Executive banner carries the officeholder's own room; the band wants the executive they now report on, so the two
-// differ for a legislator and coincide for a governor or a president, whose band is a strip instead of a second canvas.
-function bandPaintH(key){const banner=officeSceneKey(typeof G!=="undefined"&&G?G.off:-1);return key===banner?"":scenePaintH(key)}
 function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(typeof G!=="undefined"&&G?G.off:-1),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}
