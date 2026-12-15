@@ -1,0 +1,25 @@
+{
+  "sources": [
+    "bb4b109f709aca222438",
+    "e63ce53da9e47c0554d9"
+  ],
+  "full": [
+    "new-game",
+    "advance-one-quarter",
+    "enact-state-law",
+    "enact-federal-laws"
+  ],
+  "base": [
+    "SIG:lg-context-counts-federal(2 of 2)",
+    "SIG:lg-context-counts-federal(2 of 2)"
+  ],
+  "steps": [
+    "new-game",
+    "enact-federal-laws"
+  ],
+  "repeated": "SIG:lg-context-counts-federal(2 of 2)",
+  "head": [
+    null,
+    null
+  ]
+}

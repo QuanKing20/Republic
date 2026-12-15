@@ -1,0 +1,215 @@
+{
+  "atlas": [
+    {
+      "pr": 266,
+      "id": "opening",
+      "title": "Opening alternatives",
+      "path": "docs/first-impressions-1215/title.webp",
+      "keep": "Distinct compositions separate campaigns from ordinary settings.",
+      "risk": "Gazette uses a large pale field. Compare glare with Chamber before choosing.",
+      "approval": "pending",
+      "rev": "9c2b61e0a7c558863b8dfaa62545a84e3a303156"
+    },
+    {
+      "pr": 268,
+      "id": "shell",
+      "title": "Horizontal navigation",
+      "path": "docs/design/graphics-audit-1215/screens/b-1280-Office.jpg",
+      "keep": "The horizontal rail releases reading width.",
+      "risk": "Check the last control at 1200 px and large text. A screenshot at 1280 cannot exclude clipping.",
+      "approval": "pending",
+      "rev": "fb858015070153dd48ec737e30707c445f654cdf"
+    },
+    {
+      "pr": 269,
+      "id": "press",
+      "title": "Editorial and broadcast",
+      "path": "docs/press-preview-1215/ledger.webp",
+      "keep": "Print moves the portrait beside the lead. Broadcast shows ballot shares.",
+      "risk": "The original banner and notebook consume headline space. Profile repeated index layout.",
+      "approval": "pending",
+      "rev": "fe9540c76d124f816c214890d344476cb5b57707"
+    },
+    {
+      "pr": 270,
+      "id": "ballot",
+      "title": "Editorial Elections B",
+      "path": "QA/screenshots/graphics-elections-reset/after-B-active-1280x720.png",
+      "keep": "Ballot styling distinguishes the register from reporting.",
+      "risk": "A pale register competes with the headline. Check action visibility.",
+      "approval": "pending",
+      "rev": "b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa"
+    },
+    {
+      "pr": 270,
+      "id": "operations",
+      "title": "Original operations C",
+      "path": "QA/screenshots/graphics-elections-reset/after-C-active-1280x720.png",
+      "keep": "Fundraising is readily visible in the active contest.",
+      "risk": "The tall opening pushes polling below the fold.",
+      "approval": "pending",
+      "rev": "b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa"
+    },
+    {
+      "pr": 271,
+      "id": "combined",
+      "title": "Comparison build",
+      "path": "docs/comparison-1215/elections.webp",
+      "keep": "Compare choices in one career with a reversible switch.",
+      "risk": "Its Original includes #267. Never label this a frozen #264 simulation.",
+      "approval": "pending",
+      "rev": "492597cce11ba748ed824009bbaba12601126968"
+    },
+    {
+      "pr": 272,
+      "id": "executive",
+      "title": "Executive comparison",
+      "path": "QA/screenshots/executive-reset/comparison-1440.jpg",
+      "keep": "Evaluate decisions and painted identity together.",
+      "risk": "Inspect a full frame before judging density or focus order.",
+      "approval": "pending",
+      "rev": "6745a88fb2bde9d32ada433428f094efb56bd5b4"
+    },
+    {
+      "pr": 273,
+      "id": "compact",
+      "title": "Refined operations C",
+      "path": "QA/screenshots/graphics-elections-refine/after-C-active-1280x720.png",
+      "keep": "A slimmer masthead gives polling first-screen space.",
+      "risk": "At short heights verify fundraising still fits. Check phase and opponent wording.",
+      "approval": "pending",
+      "rev": "f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f"
+    },
+    {
+      "pr": 274,
+      "id": "legislature",
+      "title": "Chair view",
+      "path": "QA/screenshots/graphics-legislature-review/after-A-chair-1440x900.jpg",
+      "keep": "Chamber dots and a roster convey scale.",
+      "risk": "Check seat meaning without color and inspect chair authority in the simulation.",
+      "approval": "pending",
+      "rev": "b24a51ba4a0dc5ec372cd41e6d6800541801fc90"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "elimination",
+      "tags": "campaign funding fundraising holdout career primary bot action elections",
+      "pr": 275,
+      "rev": "e917ea08a9c752e25882e687a5e681459526a57c",
+      "note": "An eliminated contest can remain in bot.state. Check inRace, filing and visible buttons before classifying fund().",
+      "paths": [
+        "src/career.js",
+        "src/hq.js",
+        "tools/qa/play/bot.js"
+      ]
+    },
+    {
+      "id": "expiry",
+      "tags": "late filing campaign stale prompt deadline election inbox",
+      "pr": 267,
+      "rev": "bb75ba218fd497dfd9bb4330200fe9c8b09316b9",
+      "note": "Check expired prompts with live competing campaigns. Preserve refused action reasons across render.",
+      "paths": [
+        "src/office.js",
+        "src/career.js"
+      ]
+    },
+    {
+      "id": "chart",
+      "tags": "press news polling poll watch graph unopposed",
+      "pr": 269,
+      "rev": "fe9540c76d124f816c214890d344476cb5b57707",
+      "note": "A one-person field can carry an opponent residual. Use actual field size and mark estimates.",
+      "paths": [
+        "src/pollwatch.js",
+        "src/polling.js"
+      ]
+    },
+    {
+      "id": "archive",
+      "tags": "zip packaging save import offline distribution",
+      "pr": 271,
+      "rev": "492597cce11ba748ed824009bbaba12601126968",
+      "note": "Isolate slot keys and verify after extraction. A launcher alone cannot prove load safety.",
+      "paths": [
+        "src/sim.js",
+        "tools/package.js"
+      ]
+    },
+    {
+      "id": "theme",
+      "tags": "graphics typography menu shell design navigation contrast",
+      "pr": 268,
+      "rev": "fb858015070153dd48ec737e30707c445f654cdf",
+      "note": "Check the rightmost control at narrow desktop widths and compare zoomed body width to viewport.",
+      "paths": [
+        "src/ui.js",
+        "src/proto.css"
+      ]
+    },
+    {
+      "id": "ledger",
+      "tags": "law ledger state effect confound federal competing",
+      "pr": 271,
+      "rev": "492597cce11ba748ed824009bbaba12601126968",
+      "note": "Federal changes bind both comparison groups. Replay lg-federal-overcount before changing attribution.",
+      "paths": [
+        "src/office.js",
+        "tools/dev/replay/scenarios.js"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "discover",
+      "tags": "task context research sources retrieve source callers dependency discovery scope",
+      "trigger": "a task is assigned"
+    },
+    {
+      "id": "coordinate",
+      "tags": "ownership branch claim checkpoint writer lane conflict coordination",
+      "trigger": "starting or handing off a lane"
+    },
+    {
+      "id": "design",
+      "tags": "visual graphics design typography redesign artwork immersion layout newspaper menu UI",
+      "trigger": "planning a screen or new alternative"
+    },
+    {
+      "id": "review",
+      "tags": "visual screenshot gallery comparison images contrast artwork graphics pixel atlas intelligence",
+      "trigger": "judging a graphical change"
+    },
+    {
+      "id": "play",
+      "tags": "playwright browser playtest campaign real interaction new career quarter elections save",
+      "trigger": "asserting player-visible capability"
+    },
+    {
+      "id": "diagnose",
+      "tags": "defect reproduce bug diagnosis replay seed trace balance failure simulation holdout gameplay law",
+      "trigger": "investigating a regression"
+    },
+    {
+      "id": "measure",
+      "tags": "performance latency heap timing regression render accessibility keyboard focus contrast zoom DPR",
+      "trigger": "evaluating a layout or runtime change"
+    },
+    {
+      "id": "package",
+      "tags": "package packaging ZIP distribution release offline launch extract integrity manifest save",
+      "trigger": "preparing an internal package"
+    },
+    {
+      "id": "integrate",
+      "tags": "integration handoff security verify revision evidence stale negative controls hashes merge",
+      "trigger": "combining or reviewing candidates"
+    },
+    {
+      "id": "evaluate",
+      "tags": "evaluate benchmark controlled trials quality measurement timing retries agent accuracy",
+      "trigger": "measuring shared methods"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Republic: Political Sandbox — project instructions
 
+Read [AGENTS.md](AGENTS.md) and both live ledgers before edits. Optional portable briefing via `node tools/foundry brief "task words"`. See [Foundry](docs/foundry/README.md).
+
 > **Mandatory first read:** [Permanent owner directive and team handbook](docs/OWNER-DIRECTIVE.md). It governs team ownership, autonomous next assignments, costs, QA, artwork and communication. Existing technical invariants below remain in force. Where older milestone notes prohibit binary art or describe a procedural-only portrait engine, the approved curated painted portrait library is the specific exception; ChatGPT owns its integration. The owner authorizes evidence-gated merges (including main); spending and release approval remain owner-only. See the current handbook. Read the latest repository evidence rather than treating historical milestone notes as current implementation status.
 
 The owner has NO programming experience and a Claude Pro budget only. Act independently, keep explanations short, never add paid services/APIs, and always give plain "how to run it" steps for user-visible changes.

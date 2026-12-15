@@ -1,0 +1,78 @@
+"use strict";
+const {path,root,git,exact,check,clean,hash,read,folder,id,cp}=require("./core");
+const {data,brief,skill,atlas}=require("./knowledge");
+const ev=require("./evidence");
+const demos={
+ visual:["b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa","f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f","C"],
+ defect:["e496023aa9db06eb41ad70542201b7758d649736","e86f128eecce4b332b80a79f1ab75038f88b9dc3","lg-federal-overcount"]
+};
+function scope(base,head,other){
+ exact(base);exact(head);
+ git("merge-base","--is-ancestor",base,head);
+ function paths(rev){return git("diff","--no-renames","--name-only",base,rev).split("\n").filter(Boolean)}
+ const changed=paths(head),result={base,head,changed,tree:git("rev-parse",head+"^{tree}"),decision:"human review required"};
+ if(other){
+  exact(other);git("merge-base","--is-ancestor",base,other);
+  const files=new Set(paths(other));result.other=other;result.overlap=changed.filter(p=>files.has(p));
+ }
+ return result;
+}
+function preflight(base,branch,owner){
+ const head=clean();
+ check(git("branch","--show-current")===branch,"Wrong lane");
+ const status=scope(base,head);
+ const verified=cp.execFileSync(process.execPath,["tools/checkpoint.js","--owner="+id(owner),"--verify"],{cwd:root,encoding:"utf8"});
+ check(verified.startsWith("owner "+owner+" "+branch+" "),"Ownership failed");
+ return {...status,verified:verified.trim()};
+}
+const help=`Republic Foundry · node tools/foundry COMMAND
+  brief "task" | skills | skill NAME | atlas ID
+  preflight BASE BRANCH OWNER | scope BASE HEAD [OTHER]
+  demo visual|defect ID
+  run visual|defect ID BASE HEAD VARIANT
+  verify visual|defect ID BASE HEAD VARIANT TRUSTED_RECEIPT
+  check-demo visual|defect ID TRUSTED_RECEIPT
+  pack ID HEAD | benchmark
+  register PLAN | score PLAN PLAN_HASH SCORES SCORES_HASH
+Use full commit IDs. Read docs/foundry/README.md before executing trusted code.`;
+function input(file,receipt){
+ const buf=read(path.dirname(file),path.basename(file),8<<20);
+ if(receipt!==undefined)check(hash(buf)===receipt,"Registration or scoring file changed");
+ return {digest:hash(buf),value:JSON.parse(buf)};
+}
+async function command(cmd,...args){
+ const [a,b,c,d]=args;
+ switch(cmd){
+ case undefined:case "help":return help;
+ case "brief":return brief(args.join(" ")).text;
+ case "skill":return skill(a);
+ case "skills":return data.skills.map(s=>s.id+" — "+s.trigger).join("\n");
+ case "atlas":return atlas(a);
+ case "scope":return scope(a,b,c);
+ case "preflight":return preflight(a,b,c);
+ case "demo":case "check-demo":
+  check(Object.hasOwn(demos,a),"Unknown demo");
+  return command(cmd==="demo"?"run":"verify",a,b,...demos[a],c);
+ case "run":return ev.run(ev.planFor(...args));
+ case "verify":{
+  clean();check(args.length===6,"Require plan and external receipt");
+  const plan=ev.planFor(...args.slice(0,5));
+  return ev.inspect(folder(b),plan,args[5]);
+ }
+ case "pack":return require("./package").pack(a,b);
+ case "benchmark":clean();return require("./bench").compare();
+ case "register":{
+  const p=input(a);return {digest:p.digest,trials:require("./study").schedule(p.value)};
+ }
+ case "score":{
+  check(args.length===4,"Both external hashes required");
+  return require("./study").score(input(a,b).value,input(c,d).value,(trial,receipt)=>
+   input(path.join(path.dirname(c),trial+".json"),receipt).value);
+ }
+ default:throw Error(help);
+ }
+}
+if(require.main===module)command(...process.argv.slice(2)).then(v=>console.log(typeof v==="string"?v:JSON.stringify(v,null,2))).catch(e=>{
+ console.error(String(e.message).split("\n")[0].slice(0,240));process.exitCode=1;
+});
+module.exports={command,demos,scope};
