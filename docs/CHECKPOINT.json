@@ -270,6 +270,15 @@
       "remote": "9e8fbb267a692a23e76c062a6c66707de1461fee",
       "note": "Release closure: integrated 4447f299 regression fix, 8fcfdfaf security correction and #260 campaign lifecycle (8/8; 7/8 fail on base); exact 133-case profile from run 49414184399 (815s six-shard model vs 1186s four); full suite 1726/1714/12/0, Pillow 10/10, Playwright 24/24, audit-m16 0/0/0, package 588 sha 24198073 with 6/6 browser acceptance, secret scan 0, saves/artwork/#261 untouched; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T14:52:04.516Z",
+      "branch": "freebuff/campaign-browser-verification-1215",
+      "head": "e6591b32a25711e37115497952f000d385b5328f",
+      "owner": "campaign-browser-verification-1215",
+      "remote": "a213ee2165d83a1ffd0a7123c2f20e7fa336c775",
+      "note": "Campaign browser acceptance and playtest readiness: 8 scenarios, 67 checks pass, 4 defect checks and 5 defects, 45/45 kit checks, 42 evidence files; no production edits",
+      "dirty": []
     }
   ]
 }
