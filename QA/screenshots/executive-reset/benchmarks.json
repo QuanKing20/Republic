@@ -1,0 +1,137 @@
+{
+ "gov-before": {
+  "render": {
+   "median": 6.800000000046566,
+   "p95": 11.199999999953434
+  },
+  "builder": {
+   "median": 0.19999999995343387,
+   "p95": 0.39999999990686774
+  },
+  "viewNodes": 276,
+  "viewHtmlKB": 18,
+  "heapMB": 9.72,
+  "heapGrowth400MB": 0.01,
+  "domNodes": 862
+ },
+ "gov-a": {
+  "render": {
+   "median": 5.899999999906868,
+   "p95": 8.600000000093132
+  },
+  "builder": {
+   "median": 0.19999999995343387,
+   "p95": 0.30000000004656613
+  },
+  "viewNodes": 229,
+  "viewHtmlKB": 13.8,
+  "heapMB": 9.73,
+  "heapGrowth400MB": 0.02,
+  "domNodes": 773
+ },
+ "gov-b": {
+  "render": {
+   "median": 3,
+   "p95": 5
+  },
+  "builder": {
+   "median": 0.09999999986030161,
+   "p95": 0.19999999995343387
+  },
+  "viewNodes": 39,
+  "viewHtmlKB": 3.4,
+  "heapMB": 9.74,
+  "heapGrowth400MB": 0,
+  "domNodes": 440
+ },
+ "pres-before": {
+  "render": {
+   "median": 9.699999999953434,
+   "p95": 15.399999999906868
+  },
+  "builder": {
+   "median": 0.19999999995343387,
+   "p95": 0.4000000001396984
+  },
+  "viewNodes": 278,
+  "viewHtmlKB": 18.2,
+  "heapMB": 9.69,
+  "heapGrowth400MB": 0.01,
+  "domNodes": 861
+ },
+ "pres-a": {
+  "render": {
+   "median": 6.7999999998137355,
+   "p95": 13.099999999860302
+  },
+  "builder": {
+   "median": 0.19999999995343387,
+   "p95": 0.4000000001396984
+  },
+  "viewNodes": 236,
+  "viewHtmlKB": 14.1,
+  "heapMB": 9.71,
+  "heapGrowth400MB": 0.05,
+  "domNodes": 792
+ },
+ "pres-b": {
+  "render": {
+   "median": 3.4000000001396984,
+   "p95": 7.099999999860302
+  },
+  "builder": {
+   "median": 0.10000000009313226,
+   "p95": 0.20000000018626451
+  },
+  "viewNodes": 38,
+  "viewHtmlKB": 3.4,
+  "heapMB": 9.72,
+  "heapGrowth400MB": 0,
+  "domNodes": 438
+ },
+ "leg-before": {
+  "render": {
+   "median": 5.100000000093132,
+   "p95": 8
+  },
+  "builder": {
+   "median": 0.10000000009313226,
+   "p95": 0.20000000018626451
+  },
+  "viewNodes": 153,
+  "viewHtmlKB": 11.1,
+  "heapMB": 8.38,
+  "heapGrowth400MB": 0.01,
+  "domNodes": 623
+ },
+ "leg-a": {
+  "render": {
+   "median": 5,
+   "p95": 7.899999999906868
+  },
+  "builder": {
+   "median": 0.10000000009313226,
+   "p95": 0.2999999998137355
+  },
+  "viewNodes": 194,
+  "viewHtmlKB": 11.9,
+  "heapMB": 8.39,
+  "heapGrowth400MB": 0,
+  "domNodes": 687
+ },
+ "leg-b": {
+  "render": {
+   "median": 4.399999999906868,
+   "p95": 7.399999999906868
+  },
+  "builder": {
+   "median": 0.10000000009313226,
+   "p95": 0.30000000004656613
+  },
+  "viewNodes": 144,
+  "viewHtmlKB": 10.6,
+  "heapMB": 8.39,
+  "heapGrowth400MB": 0,
+  "domNodes": 581
+ }
+}

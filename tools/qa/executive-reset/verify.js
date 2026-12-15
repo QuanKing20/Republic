@@ -12,6 +12,7 @@ const root = path.resolve(__dirname, "../../..");
 const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith("--" + n + "=")); return a ? a.slice(n.length + 3) : d; };
 const OUT = path.resolve(arg("out", path.join(root, "QA/screenshots/executive-reset")));
 const QUICK = process.argv.includes("--quick");
+const DPRS = QUICK ? [1] : [1, 2];
 const SIZES = QUICK ? [[1440, 900]] : [[1280, 720], [1440, 900], [1920, 1080], [2560, 1600]];
 const SCEN = {
   gov: { seed: 5, ticks: 13, off: "gov" },
@@ -64,11 +65,11 @@ const SNAP = () => JSON.stringify({ g: JSON.stringify(G), r: String(R) });
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ args: ["--allow-file-access-from-files"] });
-  const fails = [], report = { sizes: SIZES, shots: [], perf: {}, actions: [] };
-  const open = async (w, h, scen, mode) => {
-    const p = await browser.newPage({ viewport: { width: w, height: h } }), errs = [];
+  const fails = [], report = { sizes: SIZES, dprs: DPRS, shots: [], perf: {}, actions: [] };
+  const open = async (w, h, scen, mode, dpr = 1) => {
+    const p = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr }), errs = [];
     p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push(m.text().slice(0, 120)); });
-    p.on("dialog", (d) => d.accept());
+    p.on("dialog", (d) => d.accept()); p.setDefaultTimeout(6000);
     await p.goto("file://" + path.join(root, "executive-preview.html") + "?exg=" + mode);
     await p.locator(".mn").first().waitFor();
     await p.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important}" });
@@ -77,8 +78,8 @@ const SNAP = () => JSON.stringify({ g: JSON.stringify(G), r: String(R) });
     await p.waitForTimeout(300);
     return { p, errs };
   };
-  for (const scen of Object.keys(SCEN)) for (const [w, h] of SIZES) for (const mode of ["", "a", "b"]) {
-    const { p, errs } = await open(w, h, scen, mode), tag = `${scen}-${w}x${h}-${mode || "before"}`;
+  for (const dpr of DPRS) for (const scen of Object.keys(SCEN)) for (const [w, h] of SIZES) for (const mode of ["", "a", "b"]) {
+    const { p, errs } = await open(w, h, scen, mode, dpr), tag = `${scen}-${w}x${h}${dpr > 1 ? "@2x" : ""}-${mode || "before"}`;
     let bad = [];
     if (mode) {
       bad = await p.evaluate(CHECK, scen === "leg" ? "leg" : "exec");
@@ -88,8 +89,10 @@ const SNAP = () => JSON.stringify({ g: JSON.stringify(G), r: String(R) });
     }
     if (errs.length) bad.push("page errors: " + errs.slice(0, 2).join(" | "));
     await p.evaluate(() => { scrollTo(0, 0); document.querySelectorAll("*").forEach((e) => { if (e.scrollTop) e.scrollTop = 0; }); });
-    await p.screenshot({ path: path.join(OUT, tag + ".jpg"), type: "jpeg", quality: 80 });
-    report.shots.push({ tag, viewport: [w, h], dpr: 1, problems: bad });
+    const eff = await p.evaluate(() => [innerWidth, innerHeight, devicePixelRatio]);
+    if (eff[0] !== w || eff[1] !== h || eff[2] !== dpr) bad.push("effective viewport " + eff.join("x") + " differs from requested");
+    if (dpr === 1 || scen === "gov") await p.screenshot({ path: path.join(OUT, tag + ".jpg"), type: "jpeg", quality: 78 });
+    report.shots.push({ tag, viewport: [w, h], dpr, effective: eff, problems: bad });
     console.log(`${bad.length ? "FAIL" : "ok  "} ${tag}${bad.length ? "  " + bad.join("; ") : ""}`);
     if (bad.length) fails.push(tag);
     await p.close();
@@ -156,6 +159,42 @@ const SNAP = () => JSON.stringify({ g: JSON.stringify(G), r: String(R) });
     if (errs.length) { report.actions.push({ name: mode + ": page errors", ok: false, detail: errs.join("|") }); fails.push(mode + ":errors"); console.log("FAIL page errors", errs.slice(0, 2)); }
     await p.close();
   }
+  // ---- lazy levers, visible errors, accessible fallback, determinism
+  {
+    const { p, errs } = await open(1440, 900, "gov", "a");
+    await act("a: closed levers build nothing and call no shipped builder", async () => {
+      await p.evaluate(() => { window.__calls = {}; for (const n of ["ordCatH", "budH", "progH", "ordsH", "probesH", "executiveBriefH", "cabH", "heroH"]) { const f = window[n]; window[n] = function () { window.__calls[n] = (window.__calls[n] || 0) + 1; return f.apply(this, arguments); }; } XGV.open = {}; render(); });
+      const c = await p.evaluate(() => window.__calls), open = await p.locator("details.xg-acc[open]").count(), ordc = await p.locator(".xg .ordc").count();
+      return (Object.keys(c).length === 0 && open === 0 && ordc === 0) || `calls ${JSON.stringify(c)}, open ${open}, order cards ${ordc}`;
+    });
+    await act("a: opening a lever builds exactly that body, once", async () => {
+      await p.locator("details.xg-acc summary", { hasText: "Executive orders" }).click(); await p.waitForSelector(".xg .ordc");
+      const c = await p.evaluate(() => window.__calls); return (c.ordCatH === 1 && Object.keys(c).length === 1) || JSON.stringify(c);
+    });
+    await act("a: a builder that throws is shown as an alert, counted and logged, and the rest of the screen stays", async () => {
+      const logged = []; p.on("console", (m) => { if (m.type() === "error") logged.push(m.text()); });
+      await p.evaluate(() => { window.__progH = window.progH; window.progH = () => { throw new Error("injected failure"); }; XGV.open = {}; render(); });
+      await p.locator("details.xg-acc summary", { hasText: "Legislative program" }).click();
+      await p.waitForSelector(".xg-err");
+      const t = await p.locator(".xg-err").first().innerText(), st = await p.evaluate(() => XGVIEW.state()), still = await p.locator(".xg-tbl tbody tr").count();
+      return (/could not be drawn/.test(t) && /injected failure/.test(t) && st.errors >= 1 && logged.some((x) => /could not be drawn/.test(x)) && still === 7) || `text=${t} state=${JSON.stringify(st)} logged=${logged.length} rows=${still}`;
+    });
+    await act("a: if the whole layout fails the shipped screen returns with a notice", async () => {
+      await p.evaluate(() => { window.progH = window.__progH; window.xgCtx = () => { throw new Error("layout down"); }; render(); });
+      const alert = await p.locator("[role=alert].xg-err").first().innerText(), brief = await p.locator("section.career-brief").count(), hero = await p.locator(".xhero").count();
+      return (/original screen is shown/.test(alert) && brief === 1 && hero === 1) || `alert=${alert} brief=${brief} hero=${hero}`;
+    });
+    await p.close();
+  }
+  await act("preview on or off leaves the simulation identical over eight quarters of play with rendering", async () => {
+    const out = [];
+    for (const mode of ["", "a", "b"]) {
+      const { p } = await open(1280, 720, "gov", mode);
+      out.push(await p.evaluate(() => { for (let i = 0; i < 8; i++) { render(); tick(1); render(); } return JSON.stringify(G) + "|" + String(R); }));
+      await p.close();
+    }
+    return (out[0] === out[1] && out[1] === out[2]) || "state differs between layouts";
+  });
   // ---- timing and heap (indicative; headless, one machine)
   for (const mode of ["", "a", "b"]) {
     const { p } = await open(1440, 900, "gov", mode);

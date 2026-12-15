@@ -100,3 +100,15 @@
 .xg .xg-tabs button{background:none;background-image:none}
 .xg .path .pk,.xg .pb,.xg .pill,.xg .tag{font-size:12px}
 .xg-n.warn{background:#9c4a43;color:#fff6f4}
+
+/* A: work column and levers rail side by side on wide windows; stacked below 1500 px */
+.xg-wrap{display:block}
+.xg-foot{margin:8px 0 0;font-size:12.5px;color:#b9c4d2}
+.xg-err{margin:8px 0;padding:8px 12px;border-left:3px solid #e07068;background:#e0706814;color:#ffd1cc}
+.xg-act small.m{align-self:center}
+@media(min-width:1500px){
+ .xg{max-width:1560px}
+ .xg-a .xg-wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(380px,1fr);gap:32px;align-items:start}
+ .xg-a .xg-side{position:sticky;top:12px}
+ .xg-a .xg-main>.xg-sec:first-child{border-top:0}
+}

@@ -57,3 +57,18 @@ test("negative control: a screen that loses its hero is detected", () => {
   const g = exec("gov", 5, 13), h = g.run("xgRender('a')").replace('<div class="xhero">', '<div class="nohero">');
   assert.ok(!h.includes('<div class="xhero">'));
 });
+test("closed levers draw nothing and a throwing builder is reported, not hidden", () => {
+  const g = exec("gov", 5, 13); g.run("XGV.open={}");
+  const h = g.run("xgRender('a')");
+  assert.ok(!h.includes('class="ordc"') && !/<details class="xg-acc" open/.test(h), "closed levers must not build their bodies");
+  assert.equal((h.match(/data-xg-lazy="(prog|ord|inf)"/g) || []).length, 3);
+  const e = g.run(`(()=>{const f=progH;progH=()=>{throw new Error("boom")};try{XGV.open={prog:true};return xgRender('a')}finally{progH=f}})()`);
+  assert.match(e, /role="alert"[^>]*>Legislative program could not be drawn \(boom\)/);
+  assert.equal(g.run("XGERR.n >= 1 && XGERR.last.includes('boom')"), true);
+});
+test("one pass over the state: the screen reads the inbox once per render", () => {
+  const g = exec("gov", 5, 13);
+  g.run("globalThis.__n=0;G.inbox=new Proxy(G.inbox,{get(t,k){if(k==='filter')__n++;return Reflect.get(t,k)}})");
+  g.run("xgRender('a')"); assert.equal(g.run("__n"), 1, "A scanned the inbox more than once");
+  g.run("__n=0;XGV.tab='cabinet'"); g.run("xgRender('b')"); assert.equal(g.run("__n"), 1, "B scanned the inbox more than once");
+});
