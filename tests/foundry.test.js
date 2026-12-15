@@ -84,3 +84,6 @@ test("counterbalanced study retains failures and rejects selective reporting",()
   assert.throws(()=>score(plan,[{...records[0],...x},...records.slice(1)],review));
  }
 });
+test("capture mutex cannot dirty the receipt checkout",()=>{
+ assert.equal(git("check-ignore","--no-index","resources/locks/foundry-capture.lock"),"resources/locks/foundry-capture.lock");
+});

@@ -9,3 +9,5 @@ __pycache__/
 
 # development scheduler journal (tools/qa/lab/scheduler.js)
 .qa-cache/
+# Ephemeral mutex created by the shared QA guard during Foundry evidence collection.
+/resources/locks/foundry-capture.lock
