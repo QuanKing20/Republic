@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Republic • Graphics comparison V3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d161e;color:#efeade;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main{max-width:1800px;width:90%;margin:auto;padding:3vh 0}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header,footer{border-block:1px solid #3a494e;padding:16px 0}header{border-top:0}
+small{font:bold 12px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.18em;color:#e8bf81;text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}h1{font:64px/1.1 Georgia,serif;letter-spacing:-.04em}h2{font:30px Georgia,serif;margin:26px 0 12px}h3{font:22px/1.2 Georgia,serif}
+p{color:#b6c5cf;max-width:65ch}header p{margin-top:6px}a,button,select{font:inherit;color:inherit;border:1px solid #657581;background:#14212b;padding:8px 14px;text-decoration:none;cursor:pointer;border-radius:4px}
+a{white-space:nowrap}.primary{color:#182128;background:#e4c085;font-weight:700;padding:13px 24px}a:hover,button:hover{border-color:#ffdb91;filter:brightness(1.17)}
+:focus-visible{outline:3px solid #ffce89;outline-offset:3px}nav{margin:22px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}.leg-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.exec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+figure{min-width:0}.shot{display:block;padding:0;width:100%;overflow:hidden}img{display:block;width:100%;height:auto}figcaption{padding:10px 0}figcaption p{font-size:14px;margin-top:5px}
+figcaption .row{align-items:flex-start}figcaption a{padding:6px 10px;font-size:14px}
+.leg-grid figcaption{padding:10px 0}.leg-grid h3{font-size:18px}.leg-grid p{font-size:13px}
+.exec-grid figcaption{padding:10px 0}.exec-grid h3{font-size:18px}.exec-grid p{font-size:13px}
+footer{margin-top:24px;font-size:14px;border-bottom:0;display:block}footer p{max-width:110ch;margin:6px 0}
+dialog{max-width:none;width:96vw;padding:12px;background:#0d161e;color:inherit;border:0}dialog::backdrop{background:#05090deF}dialog img{object-fit:contain;max-height:86vh;margin-top:8px}
+@media(max-width:1100px){.leg-grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div><small>Political sandbox &nbsp; / &nbsp; Graphics comparison V3</small><h1>Republic</h1></div>
+<div><strong>One career, six design groups</strong><p>Open Designs or press Alt+G to mix styles without leaving your career. Reload to restore the launch preset.</p></div>
+<a class="primary" href="Game/index.html?look=dusk">Play suggested dark →</a></header>
+<nav aria-label="Comparison"><h2>Compare the review screens</h2><div class="row">
+<label>Screen <select id="scene"><option value="legislature">Chamber</option><option value="executive">Executive</option><option value="elections">Elections</option><option value="title">Opening</option><option value="office">Office</option><option value="press">Press</option><option value="poll">Poll Watch</option></select></label>
+<label>Desktop <select id="size"><option value="1440">1440 × 900</option><option value="1280">1280 × 720</option></select></label></div></nav>
+<p>Office, Elections, Press, Poll watch and Executive show one Ohio career. Executive uses a governed Ohio fixture with a real bill on the desk; Chamber uses a controlled Pennsylvania chamber with live bills and a recorded division. Opening is the main menu.</p>
+<section id="presets" class="grid" aria-label="Play a preset"></section>
+<h2>Legislature designs</h2>
+<p>Both new alternatives and the existing previews render the real chamber and keep the original available. Choose one here, or combine it with any preset in Designs.</p>
+<section id="leg-grid" class="leg-grid" aria-label="Play a Legislature design"></section>
+<h2>Executive designs</h2>
+<p>Original keeps the shipped Executive screen. A · Briefing puts decisions and the cabinet first; B · Cabinet room is a tabbed workspace with a master/detail cabinet. Both use the real state, handlers and lazy levers.</p>
+<section id="exec-grid" class="exec-grid" aria-label="Play an Executive design"></section>
+<footer><p>Separate preview slots under <code>republic.compare07</code>, shared by all presets. Your normal saves and both earlier preview namespaces (<code>republic.compare06</code> and <code>republic.compare05</code>) are not touched. Browser quota is shared; back up important careers first. Use Load career to import a copy, or Designs → Import previous preview save to copy a slot from an earlier preview. Export progress before moving the folder.</p>
+<p>Included: Elections refinement (#273), Legislature Original/M1/M2/A/B (#274) with safe render-bounding, and Executive Original/A/B (#277). The 1280×720 Elections comparison puts campaign actions first. FB2's Election Night successor remains pending release and independent security/QA review, so it is not in this package. Career holdout remains blocked; this is an internal visual review with no production merge.</p><small>Build REVISION_ID</small></footer>
+<dialog aria-label="Screenshot"><div class="row"><button id="prev">← Previous</button><span id="label"></span><button id="next">Next →</button><button id="close">Close</button></div><img alt=""></dialog>
+</main>
+<script>
+const entries=[["dusk","Suggested dark","Chamber · Ledger · Elections C · Print · Legislature A · Executive A"],["original","Original","Reference presentation with campaign lifecycle fixes"],["ink","Civic","Civic · Ledger · Elections A · Print · Legislature A · Executive A"],["studio","Studio","Gazette · Horizontal · Elections B · Broadcast · Legislature B · Executive B"]];
+const legEntries=[["original","Original","Earlier Legislature renderer"],["M1","M1 · Division Floor","Division floor preview"],["M2","M2 · Order Paper","Order Paper preview"],["A","A · Institutional Chamber","Seating, committees and arithmetic"],["B","B · Floor Operations","Next actions, pipeline and floor count"]];
+const execEntries=[["original","Original","Shipped Executive screen"],["a","A · Briefing","Decision queue, cabinet table and lazy levers"],["b","B · Cabinet room","Tabbed workspace and master/detail cabinet"]];
+const one=s=>document.querySelector(s),scene=one("#scene"),size=one("#size"),dialog=one("dialog");
+let current=0,images=[];
+function show(i){
+ if(!images.length)return;
+ current=(i+images.length)%images.length;
+ const photo=images[current];
+ one("dialog img").src=photo.src;one("dialog img").alt=photo.alt;one("#label").textContent=photo.alt;
+ if(!dialog.open)dialog.showModal()
+}
+function openShot(img){images=[...document.querySelectorAll(".shot img")];show(images.indexOf(img))}
+function draw(){
+ const presets=one("#presets"),legGrid=one("#leg-grid"),execGrid=one("#exec-grid");
+ presets.replaceChildren();legGrid.replaceChildren();execGrid.replaceChildren();
+ entries.forEach(([key,title,desc])=>{
+  const fig=document.createElement("figure");
+  fig.innerHTML=`<button class="shot" type="button"><img src="Screens/${size.value}-${key}-${scene.value}.jpg" alt="${title} · ${scene.selectedOptions[0].text} · ${size.selectedOptions[0].text}"></button><figcaption class="row"><div><h2>${title}</h2><p>${desc}</p></div><a data-look="${key}" href="Game/index.html?look=${key}" aria-label="Play ${title}">Play →</a></figcaption>`;
+  fig.querySelector("button").onclick=()=>openShot(fig.querySelector("img"));
+  presets.append(fig);
+ });
+ legEntries.forEach(([key,title,desc])=>{
+  const fig=document.createElement("figure");
+  fig.innerHTML=`<button class="shot" type="button"><img src="Screens/${size.value}-leg-${key}.jpg" alt="${title} · Legislature · ${size.selectedOptions[0].text}"></button><figcaption><h3>${title}</h3><p>${desc}</p><a data-leg="${key}" href="Game/index.html?look=original&leg=${key}" aria-label="Play ${title} Legislature">Play →</a></figcaption>`;
+  fig.querySelector("button").onclick=()=>openShot(fig.querySelector("img"));
+  legGrid.append(fig);
+ });
+ execEntries.forEach(([key,title,desc])=>{
+  const fig=document.createElement("figure");
+  fig.innerHTML=`<button class="shot" type="button"><img src="Screens/${size.value}-exec-${key}.jpg" alt="${title} · Executive · ${size.selectedOptions[0].text}"></button><figcaption><h3>${title}</h3><p>${desc}</p><a data-exec="${key}" href="Game/index.html?look=original&executive=${key}" aria-label="Play ${title} Executive">Play →</a></figcaption>`;
+  fig.querySelector("button").onclick=()=>openShot(fig.querySelector("img"));
+  execGrid.append(fig);
+ });
+ images=[...document.querySelectorAll(".shot img")];
+}
+scene.onchange=size.onchange=draw;
+one("#close").onclick=()=>dialog.close();one("#prev").onclick=()=>show(current-1);one("#next").onclick=()=>show(current+1);
+dialog.onkeydown=e=>{if(e.key==="ArrowRight")show(current+1);if(e.key==="ArrowLeft")show(current-1)};
+draw();
+</script></body></html>

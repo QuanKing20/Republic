@@ -1,0 +1,900 @@
+{
+  "schema": "republic-graphics-comparison-v3",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "initial": "dusk",
+      "shots": [
+        "original-title",
+        "ink-title",
+        "studio-title",
+        "dusk-title",
+        "dusk-portrait",
+        "original-office",
+        "original-elections",
+        "original-press",
+        "original-poll",
+        "ink-office",
+        "ink-elections",
+        "ink-press",
+        "ink-poll",
+        "studio-office",
+        "studio-elections",
+        "studio-press",
+        "studio-poll",
+        "dusk-office",
+        "dusk-elections",
+        "dusk-press",
+        "dusk-poll",
+        "original-legislature",
+        "ink-legislature",
+        "studio-legislature",
+        "dusk-legislature",
+        "leg-original",
+        "leg-M1",
+        "leg-M2",
+        "leg-A",
+        "leg-B",
+        "original-executive",
+        "ink-executive",
+        "studio-executive",
+        "dusk-executive",
+        "exec-original",
+        "exec-a",
+        "exec-b"
+      ],
+      "timing": {
+        "originalElections": {
+          "median": 3.7,
+          "max": 4.8,
+          "nodes": 282,
+          "heap": 12484216
+        },
+        "originalPress": {
+          "median": 1.6,
+          "max": 2.6,
+          "nodes": 44,
+          "heap": 12519248
+        },
+        "originalChamber": {
+          "median": 8.9,
+          "max": 13.8,
+          "nodes": 1564,
+          "heap": 12584460
+        },
+        "inkElections": {
+          "median": 3,
+          "max": 4.1,
+          "nodes": 172,
+          "heap": 12673196
+        },
+        "inkPress": {
+          "median": 1.8,
+          "max": 3.7,
+          "nodes": 70,
+          "heap": 12686508
+        },
+        "inkChamber": {
+          "median": 5.3,
+          "max": 6.7,
+          "nodes": 1593,
+          "heap": 12731916
+        },
+        "studioElections": {
+          "median": 3,
+          "max": 4.3,
+          "nodes": 182,
+          "heap": 12789312
+        },
+        "studioPress": {
+          "median": 1.9,
+          "max": 3.1,
+          "nodes": 97,
+          "heap": 12813144
+        },
+        "studioChamber": {
+          "median": 5.6,
+          "max": 7.2,
+          "nodes": 1681,
+          "heap": 12868740
+        },
+        "duskElections": {
+          "median": 3.1,
+          "max": 4.3,
+          "nodes": 209,
+          "heap": 12913288
+        },
+        "duskPress": {
+          "median": 1.8,
+          "max": 2.3,
+          "nodes": 70,
+          "heap": 12922220
+        },
+        "duskChamber": {
+          "median": 6,
+          "max": 8.3,
+          "nodes": 1593,
+          "heap": 12933832
+        }
+      },
+      "legTiming": {
+        "original": {
+          "median": 8.8,
+          "max": 15.1,
+          "nodes": 1564,
+          "heap": 12969260
+        },
+        "M1": {
+          "median": 13.9,
+          "max": 21.4,
+          "nodes": 1811,
+          "heap": 13113672
+        },
+        "M2": {
+          "median": 13.7,
+          "max": 27.1,
+          "nodes": 1807,
+          "heap": 13137960
+        },
+        "A": {
+          "median": 5.1,
+          "max": 6.8,
+          "nodes": 1593,
+          "heap": 13148884
+        },
+        "B": {
+          "median": 5.9,
+          "max": 7,
+          "nodes": 1681,
+          "heap": 13154528
+        }
+      },
+      "actionVisibility": {
+        "ink": {
+          "buttons": 15,
+          "visible": 15,
+          "campaign": true
+        },
+        "studio": {
+          "buttons": 15,
+          "visible": 15,
+          "campaign": true
+        },
+        "dusk": {
+          "buttons": 15,
+          "visible": 15,
+          "campaign": true
+        }
+      },
+      "exec": [
+        {
+          "preset": "original",
+          "mode": "original"
+        },
+        {
+          "preset": "ink",
+          "mode": "a"
+        },
+        {
+          "preset": "studio",
+          "mode": "b"
+        },
+        {
+          "preset": "dusk",
+          "mode": "a"
+        },
+        {
+          "design": "original"
+        },
+        {
+          "design": "a"
+        },
+        {
+          "design": "b"
+        }
+      ],
+      "axe": [
+        [
+          "ink-title",
+          []
+        ],
+        [
+          "studio-title",
+          []
+        ],
+        [
+          "dusk-title",
+          []
+        ],
+        [
+          "ink-office",
+          []
+        ],
+        [
+          "ink-elections",
+          []
+        ],
+        [
+          "ink-press",
+          []
+        ],
+        [
+          "ink-poll",
+          []
+        ],
+        [
+          "studio-office",
+          []
+        ],
+        [
+          "studio-elections",
+          []
+        ],
+        [
+          "studio-press",
+          []
+        ],
+        [
+          "studio-poll",
+          []
+        ],
+        [
+          "dusk-office",
+          []
+        ],
+        [
+          "dusk-elections",
+          []
+        ],
+        [
+          "dusk-press",
+          []
+        ],
+        [
+          "dusk-poll",
+          []
+        ],
+        [
+          "original-legislature",
+          []
+        ],
+        [
+          "ink-legislature",
+          []
+        ],
+        [
+          "studio-legislature",
+          []
+        ],
+        [
+          "dusk-legislature",
+          []
+        ],
+        [
+          "leg-original",
+          []
+        ],
+        [
+          "leg-M1",
+          []
+        ],
+        [
+          "leg-M2",
+          []
+        ],
+        [
+          "leg-A",
+          []
+        ],
+        [
+          "leg-B",
+          []
+        ],
+        [
+          "ink-executive",
+          []
+        ],
+        [
+          "studio-executive",
+          []
+        ],
+        [
+          "dusk-executive",
+          []
+        ],
+        [
+          "exec-a",
+          []
+        ],
+        [
+          "exec-b",
+          []
+        ]
+      ],
+      "campaign": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "cash": 27
+      },
+      "quarter": {
+        "before": 1,
+        "after": 2,
+        "autosavePrefix": true
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "initial": "studio",
+      "shots": [
+        "original-title",
+        "ink-title",
+        "studio-title",
+        "dusk-title",
+        "studio-portrait",
+        "original-office",
+        "original-elections",
+        "original-press",
+        "original-poll",
+        "ink-office",
+        "ink-elections",
+        "ink-press",
+        "ink-poll",
+        "studio-office",
+        "studio-elections",
+        "studio-press",
+        "studio-poll",
+        "dusk-office",
+        "dusk-elections",
+        "dusk-press",
+        "dusk-poll",
+        "original-legislature",
+        "ink-legislature",
+        "studio-legislature",
+        "dusk-legislature",
+        "leg-original",
+        "leg-M1",
+        "leg-M2",
+        "leg-A",
+        "leg-B",
+        "original-executive",
+        "ink-executive",
+        "studio-executive",
+        "dusk-executive",
+        "exec-original",
+        "exec-a",
+        "exec-b"
+      ],
+      "timing": {
+        "originalElections": {
+          "median": 3.8,
+          "max": 6.1,
+          "nodes": 282,
+          "heap": 9167344
+        },
+        "originalPress": {
+          "median": 1.6,
+          "max": 2.2,
+          "nodes": 44,
+          "heap": 9201432
+        },
+        "originalChamber": {
+          "median": 8.4,
+          "max": 16.4,
+          "nodes": 1564,
+          "heap": 9281824
+        },
+        "inkElections": {
+          "median": 3,
+          "max": 4.3,
+          "nodes": 172,
+          "heap": 9376996
+        },
+        "inkPress": {
+          "median": 1.7,
+          "max": 2,
+          "nodes": 70,
+          "heap": 9390256
+        },
+        "inkChamber": {
+          "median": 5.4,
+          "max": 6.4,
+          "nodes": 1593,
+          "heap": 9434852
+        },
+        "studioElections": {
+          "median": 3,
+          "max": 3.7,
+          "nodes": 182,
+          "heap": 9493068
+        },
+        "studioPress": {
+          "median": 1.8,
+          "max": 2.9,
+          "nodes": 97,
+          "heap": 9516916
+        },
+        "studioChamber": {
+          "median": 5.6,
+          "max": 13.1,
+          "nodes": 1681,
+          "heap": 9570184
+        },
+        "duskElections": {
+          "median": 3.3,
+          "max": 3.8,
+          "nodes": 209,
+          "heap": 9617476
+        },
+        "duskPress": {
+          "median": 1.6,
+          "max": 2.8,
+          "nodes": 70,
+          "heap": 9626576
+        },
+        "duskChamber": {
+          "median": 5.1,
+          "max": 7.2,
+          "nodes": 1593,
+          "heap": 9637992
+        }
+      },
+      "legTiming": {
+        "original": {
+          "median": 9.2,
+          "max": 12.4,
+          "nodes": 1564,
+          "heap": 9673808
+        },
+        "M1": {
+          "median": 13.9,
+          "max": 21,
+          "nodes": 1811,
+          "heap": 9809152
+        },
+        "M2": {
+          "median": 13.7,
+          "max": 23.4,
+          "nodes": 1807,
+          "heap": 9842704
+        },
+        "A": {
+          "median": 5,
+          "max": 7.3,
+          "nodes": 1593,
+          "heap": 9854164
+        },
+        "B": {
+          "median": 5.7,
+          "max": 6.9,
+          "nodes": 1681,
+          "heap": 9860096
+        }
+      },
+      "actionVisibility": {},
+      "exec": [
+        {
+          "preset": "original",
+          "mode": "original"
+        },
+        {
+          "preset": "ink",
+          "mode": "a"
+        },
+        {
+          "preset": "studio",
+          "mode": "b"
+        },
+        {
+          "preset": "dusk",
+          "mode": "a"
+        },
+        {
+          "design": "original"
+        },
+        {
+          "design": "a"
+        },
+        {
+          "design": "b"
+        }
+      ],
+      "axe": [],
+      "campaign": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "cash": 27
+      },
+      "quarter": {
+        "before": 1,
+        "after": 2,
+        "autosavePrefix": true
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "initial": "ink",
+      "shots": [
+        "original-title",
+        "ink-title",
+        "studio-title",
+        "dusk-title",
+        "ink-portrait",
+        "original-office",
+        "original-elections",
+        "original-press",
+        "original-poll",
+        "ink-office",
+        "ink-elections",
+        "ink-press",
+        "ink-poll",
+        "studio-office",
+        "studio-elections",
+        "studio-press",
+        "studio-poll",
+        "dusk-office",
+        "dusk-elections",
+        "dusk-press",
+        "dusk-poll",
+        "original-legislature",
+        "ink-legislature",
+        "studio-legislature",
+        "dusk-legislature",
+        "leg-original",
+        "leg-M1",
+        "leg-M2",
+        "leg-A",
+        "leg-B",
+        "original-executive",
+        "ink-executive",
+        "studio-executive",
+        "dusk-executive",
+        "exec-original",
+        "exec-a",
+        "exec-b"
+      ],
+      "timing": {
+        "originalElections": {
+          "median": 4.1,
+          "max": 6.4,
+          "nodes": 282,
+          "heap": 9159984
+        },
+        "originalPress": {
+          "median": 1.6,
+          "max": 2,
+          "nodes": 44,
+          "heap": 9194024
+        },
+        "originalChamber": {
+          "median": 8.6,
+          "max": 15.9,
+          "nodes": 1564,
+          "heap": 9273768
+        },
+        "inkElections": {
+          "median": 2.8,
+          "max": 5.9,
+          "nodes": 172,
+          "heap": 9375248
+        },
+        "inkPress": {
+          "median": 1.6,
+          "max": 2,
+          "nodes": 70,
+          "heap": 9388544
+        },
+        "inkChamber": {
+          "median": 5.6,
+          "max": 7.8,
+          "nodes": 1593,
+          "heap": 9433212
+        },
+        "studioElections": {
+          "median": 3,
+          "max": 7,
+          "nodes": 182,
+          "heap": 9491404
+        },
+        "studioPress": {
+          "median": 1.8,
+          "max": 2.6,
+          "nodes": 97,
+          "heap": 9515252
+        },
+        "studioChamber": {
+          "median": 5.9,
+          "max": 6.8,
+          "nodes": 1681,
+          "heap": 9550512
+        },
+        "duskElections": {
+          "median": 3.1,
+          "max": 5.1,
+          "nodes": 209,
+          "heap": 9598820
+        },
+        "duskPress": {
+          "median": 1.6,
+          "max": 1.9,
+          "nodes": 70,
+          "heap": 9607672
+        },
+        "duskChamber": {
+          "median": 5.3,
+          "max": 6.6,
+          "nodes": 1593,
+          "heap": 9619088
+        }
+      },
+      "legTiming": {
+        "original": {
+          "median": 8.6,
+          "max": 11.7,
+          "nodes": 1564,
+          "heap": 9653008
+        },
+        "M1": {
+          "median": 14.2,
+          "max": 26.7,
+          "nodes": 1811,
+          "heap": 9788168
+        },
+        "M2": {
+          "median": 13.7,
+          "max": 18.7,
+          "nodes": 1807,
+          "heap": 9821000
+        },
+        "A": {
+          "median": 4.9,
+          "max": 6.8,
+          "nodes": 1593,
+          "heap": 9833416
+        },
+        "B": {
+          "median": 5.8,
+          "max": 7.1,
+          "nodes": 1681,
+          "heap": 9839348
+        }
+      },
+      "actionVisibility": {},
+      "exec": [
+        {
+          "preset": "original",
+          "mode": "original"
+        },
+        {
+          "preset": "ink",
+          "mode": "a"
+        },
+        {
+          "preset": "studio",
+          "mode": "b"
+        },
+        {
+          "preset": "dusk",
+          "mode": "a"
+        },
+        {
+          "design": "original"
+        },
+        {
+          "design": "a"
+        },
+        {
+          "design": "b"
+        }
+      ],
+      "axe": [],
+      "campaign": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "cash": 27
+      },
+      "quarter": {
+        "before": 1,
+        "after": 2,
+        "autosavePrefix": true
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "dpr": 1.25,
+      "initial": "original",
+      "shots": [
+        "original-title",
+        "ink-title",
+        "studio-title",
+        "dusk-title",
+        "original-portrait",
+        "original-office",
+        "original-elections",
+        "original-press",
+        "original-poll",
+        "ink-office",
+        "ink-elections",
+        "ink-press",
+        "ink-poll",
+        "studio-office",
+        "studio-elections",
+        "studio-press",
+        "studio-poll",
+        "dusk-office",
+        "dusk-elections",
+        "dusk-press",
+        "dusk-poll",
+        "original-legislature",
+        "ink-legislature",
+        "studio-legislature",
+        "dusk-legislature",
+        "leg-original",
+        "leg-M1",
+        "leg-M2",
+        "leg-A",
+        "leg-B",
+        "original-executive",
+        "ink-executive",
+        "studio-executive",
+        "dusk-executive",
+        "exec-original",
+        "exec-a",
+        "exec-b"
+      ],
+      "timing": {
+        "originalElections": {
+          "median": 4.4,
+          "max": 6.6,
+          "nodes": 282,
+          "heap": 9140992
+        },
+        "originalPress": {
+          "median": 1.7,
+          "max": 2.9,
+          "nodes": 44,
+          "heap": 9174620
+        },
+        "originalChamber": {
+          "median": 9.8,
+          "max": 21.8,
+          "nodes": 1564,
+          "heap": 9255848
+        },
+        "inkElections": {
+          "median": 3.5,
+          "max": 5.7,
+          "nodes": 172,
+          "heap": 9368400
+        },
+        "inkPress": {
+          "median": 1.9,
+          "max": 2.5,
+          "nodes": 70,
+          "heap": 9381660
+        },
+        "inkChamber": {
+          "median": 6.1,
+          "max": 7.7,
+          "nodes": 1593,
+          "heap": 9426256
+        },
+        "studioElections": {
+          "median": 3,
+          "max": 4.6,
+          "nodes": 182,
+          "heap": 9484028
+        },
+        "studioPress": {
+          "median": 1.9,
+          "max": 3.2,
+          "nodes": 97,
+          "heap": 9507876
+        },
+        "studioChamber": {
+          "median": 5.9,
+          "max": 7,
+          "nodes": 1681,
+          "heap": 9560728
+        },
+        "duskElections": {
+          "median": 3.1,
+          "max": 5.1,
+          "nodes": 209,
+          "heap": 9608052
+        },
+        "duskPress": {
+          "median": 1.8,
+          "max": 2.7,
+          "nodes": 70,
+          "heap": 9618600
+        },
+        "duskChamber": {
+          "median": 5.4,
+          "max": 6.8,
+          "nodes": 1593,
+          "heap": 9630016
+        }
+      },
+      "legTiming": {
+        "original": {
+          "median": 9.2,
+          "max": 16.8,
+          "nodes": 1564,
+          "heap": 9663804
+        },
+        "M1": {
+          "median": 14.6,
+          "max": 20.4,
+          "nodes": 1811,
+          "heap": 9799252
+        },
+        "M2": {
+          "median": 13.8,
+          "max": 21.4,
+          "nodes": 1807,
+          "heap": 9831832
+        },
+        "A": {
+          "median": 5.4,
+          "max": 6.3,
+          "nodes": 1593,
+          "heap": 9844296
+        },
+        "B": {
+          "median": 6,
+          "max": 6.9,
+          "nodes": 1681,
+          "heap": 9850228
+        }
+      },
+      "actionVisibility": {},
+      "exec": [
+        {
+          "preset": "original",
+          "mode": "original"
+        },
+        {
+          "preset": "ink",
+          "mode": "a"
+        },
+        {
+          "preset": "studio",
+          "mode": "b"
+        },
+        {
+          "preset": "dusk",
+          "mode": "a"
+        },
+        {
+          "design": "original"
+        },
+        {
+          "design": "a"
+        },
+        {
+          "design": "b"
+        }
+      ],
+      "axe": [],
+      "campaign": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "cash": 27
+      },
+      "quarter": {
+        "before": 1,
+        "after": 2,
+        "autosavePrefix": true
+      }
+    }
+  ],
+  "errors": [],
+  "chromium": "159.0.8154.6"
+}

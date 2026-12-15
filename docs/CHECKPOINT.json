@@ -279,6 +279,52 @@
       "remote": "abde0ac55123ba73d4ef1f703476841cbc8741e8",
       "note": "Final consolidated desktop candidate: #262 graphics integrated on #263, W1-W5 security tests closed, opt-in/design/package/save/a11y gates pass; full tracked suite 1731/1721/10 skip/0 fail; package 588 sha bbb3053c with 7/7 acceptance; kit dev-only; 133 cases and six shards preserved; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T19:29:39.873Z",
+      "branch": "freebuff/graphics-comparison-v2-1215",
+      "head": "a2aba0b51bc34d5dc624d31fcf11eed66ddabeb3",
+      "owner": "graphics-comparison-v2-1215",
+      "remote": "a2aba0b51bc34d5dc624d31fcf11eed66ddabeb3",
+      "note": "V2 comparison builder, preview switcher, gallery, checks and interaction harness; Legislature lazy details; Elections banner hook reconciled",
+      "dirty": [
+        "M tools/qa/comparison/build.py",
+        " M tools/qa/comparison/bundle.py",
+        " M tools/qa/comparison/check.cjs",
+        " M tools/qa/comparison/install.js",
+        " M tools/qa/comparison/measure.cjs",
+        " M tools/qa/comparison/mix.cjs",
+        " M tools/qa/comparison/preview.css",
+        " M tools/qa/comparison/preview.js",
+        " M tools/qa/comparison/start.html",
+        " M tools/qa/comparison/verify.cjs",
+        "?? tools/qa/comparison/engage.cjs"
+      ]
+    },
+    {
+      "at": "2026-12-15T19:35:42.779Z",
+      "branch": "freebuff/graphics-comparison-v2-1215",
+      "head": "5bb932853a63ceeb464f89f006272899f7cd3135",
+      "owner": "graphics-comparison-v2-1215",
+      "remote": "5bb932853a63ceeb464f89f006272899f7cd3135",
+      "note": "Graphics Recovery 08 V2 docs, regression test, Legislature perf tool and gallery provenance; focused tests 22/22; full browser, mix, engage, timing evidence saved",
+      "dirty": [
+        "M DEVELOPMENT.md",
+        " M docs/COMPLETION.md",
+        " M tools/qa/comparison/start.html",
+        "?? docs/comparison-1215-v2/",
+        "?? tests/comparison-v2.test.js",
+        "?? tools/qa/comparison/legislature-perf.cjs"
+      ]
+    },
+    {
+      "at": "2026-12-15T21:46:19.865Z",
+      "branch": "freebuff/graphics-comparison-v4-1215",
+      "head": "4c42ddf7a9069efd704710671cee7a3f7d358d48",
+      "owner": "fb1-graphics-comparison-v4-1215",
+      "remote": "1c03aa576d4f7b32e1d2944263936b03ff890d80",
+      "note": "Graphics Recovery 12 V4 final: verified extracted ZIP, 27 focused tests, Night/CV/contrast/mix/browser evidence; draft PR and ledgers pending",
+      "dirty": []
     }
   ]
 }
