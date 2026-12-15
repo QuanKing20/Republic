@@ -34,7 +34,7 @@ const relScreensNeedle=/\b(election|elections|press|news|poll|pollwatch|poll-wat
 const relevant=shotFiles.filter(p=>relScreensNeedle.test(path.relative(path.join(ROOT,"qa/screenshots"),p))).map(p=>({file:rel(p),bytes:fs.statSync(p).size,mtime:fs.statSync(p).mtime.toISOString()})).sort((a,b)=>a.file.localeCompare(b.file));
 const officeProvenance=provenance.assets.map(a=>({key:a.key,sourceSha256:a.sourceSha256,reviewScore:a.score,issues:a.issues}));
 const used={
- elections:{context:"Elections (D · Chamber Gallery)",key:"campaign-hq",file:"assets/scenes/campaign-hq.webp",reference:scenes.find(s=>s.key==="campaign-hq")},
+ elections:{context:"Elections (D · Chamber Console, E · Chamber Folio — no scene plate)",key:null,file:null,reference:null,excluded:{key:"campaign-hq",file:"assets/scenes/campaign-hq.webp",reason:"Owner previously rejected campaign-hq.webp as mismatched; pixel inspection shows a bright generic training room with blank corkboards and party-colour board, no campaign-specific cues and no fit with the dark Chamber C reference. No existing Elections plate has demonstrated fit; both treatments stay plate-free."}},
  press:{context:"Press front page (C · Chamber Gallery)",key:"news-room",file:"assets/scenes/news-room.webp",reference:scenes.find(s=>s.key==="news-room")},
  pollWatch:{context:"Poll Watch (C · Chamber Gallery)",key:"news-room",file:"assets/scenes/news-room.webp",reference:scenes.find(s=>s.key==="news-room"),note:"No poll-specific plate exists in assets/scenes; used as the labeled newsroom research desk."}
 };
@@ -45,7 +45,7 @@ const out={
  cReference:{pin:"266",head:"9c2b61e0a7c558863b8dfaa62545a84e3a303156",file:"tools/qa/opening/opening.css",selector:".op-C",tokens:{paper:"#10151c",panel:"#1b2128",ink:"#fff4d9",soft:"#d3cabb",line:"#59554e",accent:"#f4cd85",inverse:"#261a10"},displaySerif:"Georgia",uiSans:"Segoe UI"},
  sceneManifest:{file:"assets/scenes/index.js",count:scenes.length,totalBytes:scenes.reduce((n,s)=>n+s.bytes,0),allManifestHashesMatch:scenes.every(s=>s.manifestMatches),assets:scenes},
  sceneProvenance:{file:"assets/scenes/candidate-provenance.json",schema:provenance.schema,base:provenance.base,reviewModel:provenance.reviewModel,digest:provenance.digest,gate:provenance.gate,assets:officeProvenance,note:"Scores are local VL review scores and do not constitute owner visual approval."},
- portraits:{dir:"assets/portraits",webpCount:portraits.length,bytes:portraitBytes,wipDir:"assets/portraits_wip",wipCount:wip.length,wipBytes:scan(wipDir).bytes,note:"Portraits are character art (501 WebP files), not scene plates; our overlay uses the existing portrait() helper only."},
+ portraits:{dir:"assets/portraits",webpCount:portraits.length,bytes:portraitBytes,wipDir:"assets/portraits_wip",wipCount:wip.length,wipBytes:scan(wipDir).bytes,note:"Portraits are character art (500 WebP files in assets/portraits plus 1 WIP file), not scene plates; our overlay uses the existing portrait() helper only."},
  screenshots:{
   dir:"qa/screenshots",aliasedPath:"QA/screenshots (same directory on Windows case-insensitive filesystem)",
   files:screens.files,bytes:screens.bytes,topLevelDirs:screens.dirs.sort((a,b)=>b.files-a.files).slice(0,20),
@@ -55,7 +55,7 @@ const out={
  },
  usedArt:used,
  gaps:[
-  {context:"Elections",finding:"The current baseline and Elections A/B/C draw no decorative scene art; the baseline elections-masthead art was removed. Campaign headquarters (campaign-hq.webp) is the only semantically appropriate existing plate.",recommendation:"Use campaign-hq.webp for the Gallery treatment only; keep Folio typographic with no plate. Do not add portraits or new art to A/B/C."},
+  {context:"Elections",finding:"The current baseline and Elections A/B/C draw no decorative scene art; the baseline elections-masthead art was removed. campaign-hq.webp is the only semantically named Elections plate, but pixel inspection shows a bright generic training room with blank corkboards and no campaign-specific cues; the owner previously rejected it as mismatched, so it is not used. No existing plate has demonstrated fit.",recommendation:"Keep both new Elections treatments plate-free (D Chamber Console portrait-led, E Chamber Folio typographic). Do not restore campaign-hq.webp. Commission or source a reviewed Elections-specific plate before any Elections art treatment; no approval inferred. No change to A/B/C."},
   {context:"Press / Poll Watch",finding:"news-room.webp is a broadcast/polling studio, not a print newsroom. No poll-specific data plate exists in assets/scenes.",recommendation:"Use news-room.webp as a labeled newsroom/research desk in Gallery; keep Folio typographic; do not present it as a specific election or poll result."},
   {context:"National map",finding:"national-atlas.webp is an office/globe scene, not a map; the working map is inline SVG/atlas data, not a scene asset.",recommendation:"Keep real map/atlas data; do not use national-atlas.webp as a map thumbnail."},
   {context:"Provenance",finding:"candidate-provenance.json covers 10 scene assets and marks final visual approval pending; owner approval is not inferred beyond Opening C.",recommendation:"Record provenance and gaps; request owner review before any production promotion."}

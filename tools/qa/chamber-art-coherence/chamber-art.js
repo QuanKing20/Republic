@@ -6,9 +6,10 @@
 //
 // Pinned Chamber C reference: #266 9c2b61e0a7c558863b8dfaa62545a84e3a303156, tools/qa/opening/opening.css .op-C:
 //   paper #10151c · panel #1b2128 · ink #fff4d9 · soft #d3cabb · line #59554e · accent #f4cd85 · inverse #261a10
-// Display serif Georgia, UI sans Segoe UI. Existing semantic scene art only:
-//   Elections — campaign-hq.webp (campaign headquarters)
-//   Press / Poll Watch — news-room.webp (newsroom / research desk; no poll-specific plate exists in assets/scenes)
+// Display serif Georgia, UI sans Segoe UI. Scene art only where pixel fit is shown:
+//   Elections — NO scene plate. campaign-hq.webp is excluded: the owner previously rejected it as mismatched,
+//               and pixel inspection shows a bright generic training room with blank corkboards and no campaign cues.
+//   Press / Poll Watch — news-room.webp (labeled newsroom / research desk; no poll-specific plate exists in assets/scenes)
 (function(){
  const CA_ELECTIONS_VIEWS=["D","E"],CA_PRESS_VIEWS=["C","D"];
  const safe=v=>esc(v??"");
@@ -20,12 +21,11 @@
  }
 
  // ---------------------------------------------------------------------------------------------------------------
- // Elections D · Chamber Gallery (immersive institutional plate) and E · Chamber Folio (restrained editorial desk)
+ // Elections D · Chamber Console (portrait-led, plate-free) and E · Chamber Folio (restrained editorial desk)
  // ---------------------------------------------------------------------------------------------------------------
  function elHeadD(C){
   const me=G.me,nx=NEXTY(),st=elStatus(C,nx),live=elLive(C);
   return `<header class="ca-el-hero">
-   ${plateH("campaign-hq","Campaign headquarters")}
    <div class="ca-el-hero-in">
     <div class="ca-el-hero-copy">
      <div class="ca-el-overline">Elections · ${nx} cycle · ${safe(sn(G.home))}</div>
@@ -66,7 +66,7 @@
  function elDesignD(){
   const C=G.camp,me=G.me,nx=NEXTY(),live=elLive(C),openEdit=CD.open;
   const filingInMain=!live||openEdit,pwhy=live&&C.ph==="prim"&&C.ind!==me?whyPrimary(C,me.p):null;
-  return `<div class="elw el-v-d ca-el ca-el-gallery">
+  return `<div class="elw el-v-d ca-el ca-el-console">
    ${elHeadD(C)}
    ${elNavH("D",live)}
    <div class="ca-el-grid">

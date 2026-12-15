@@ -138,9 +138,7 @@ async function setupPress(p,mode,poll){
   if(poll){document.querySelector('[data-ca="section"][data-v="overview"]')?.click();document.querySelector('[data-ca="filter"][data-v="edition"]')?.click()}
  },{mode,poll});
 }
-function artInfo(pageKey){
- return pageKey==="elections"?"campaign-hq.webp":pageKey==="press"||pageKey==="poll"?"news-room.webp":null;
-}
+
 (async()=>{
  const browser=await chromium.launch({args:["--disable-gpu","--enable-precise-memory-info","--disable-background-timer-throttling","--disable-renderer-backgrounding","--disable-backgrounding-occluded-windows"]});
  try{
@@ -166,8 +164,8 @@ function artInfo(pageKey){
     const ci=await contrastAudit(p,label,[width,height],dpr);row.contrast.push(ci);
     const art=await p.evaluate(()=>{const img=document.querySelector(".ca-el .ca-plate-img");return img?{src:img.getAttribute("src"),naturalWidth:img.naturalWidth,complete:img.complete}:null});
     row.art[label]=art;
-    if(mode==="D")assert(art&&art.src==="assets/scenes/campaign-hq.webp"&&art.naturalWidth>0,label+" plate");
-    if(mode==="E")assert(await p.evaluate(()=>!document.querySelector(".ca-el-gallery")&&!document.querySelector(".ca-el img.ca-plate-img")),label+" no plate");
+    if(mode==="D")assert(art===null&&await p.evaluate(()=>!!document.querySelector(".ca-el-console")),label+" plate-free Console");
+    if(mode==="E")assert(art===null&&await p.evaluate(()=>!!document.querySelector(".ca-el-folio")),label+" plate-free Folio");
     await p.evaluate(()=>{const m=document.querySelector(".main");if(m)m.scrollTop=0});
     row.performance.push(await performance(p,label));
     await cd.send("HeapProfiler.collectGarbage");

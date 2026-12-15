@@ -1,6 +1,6 @@
 {
   "schema": "republic-chamber-art-evidence-v1",
-  "generatedAt": "2026-12-15T22:18:22.285Z",
+  "generatedAt": "2026-12-15T22:26:02.631Z",
   "base": "aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df",
   "cReference": "9c2b61e0a7c558863b8dfaa62545a84e3a303156",
   "sizes": [
@@ -16,8 +16,8 @@
             1280,
             720
           ],
-          "checkedTextNodes": 213,
-          "glyphSamples": 164114,
+          "checkedTextNodes": 212,
+          "glyphSamples": 163248,
           "minRatio": 6.97,
           "failures": []
         },
@@ -81,10 +81,10 @@
         {
           "screen": "elections-D",
           "render": {
-            "median": 8.2,
-            "p90": 10.3,
-            "max": 11,
-            "nodes": 405
+            "median": 8.8,
+            "p90": 13.8,
+            "max": 17.2,
+            "nodes": 403
           },
           "scroll": {
             "frames": 55,
@@ -94,39 +94,39 @@
             "longFrames": 0,
             "maxScroll": 1638
           },
-          "heapBytes": 4658880
+          "heapBytes": 4633928
         },
         {
           "screen": "elections-E",
           "render": {
-            "median": 7.6,
-            "p90": 12.2,
-            "max": 14,
+            "median": 5.6,
+            "p90": 6.1,
+            "max": 8.8,
             "nodes": 379
           },
           "scroll": {
             "frames": 54,
             "median": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 2004
           },
-          "heapBytes": 4686560
+          "heapBytes": 4685340
         },
         {
           "screen": "press-C",
           "render": {
-            "median": 4.6,
-            "p90": 5.8,
-            "max": 7.8,
+            "median": 2.7,
+            "p90": 3.1,
+            "max": 3.6,
             "nodes": 183
           },
           "scroll": {
-            "frames": 55,
+            "frames": 54,
             "median": 16.7,
             "p95": 16.7,
-            "max": 16.7,
+            "max": 16.8,
             "longFrames": 0,
             "maxScroll": 776
           }
@@ -134,15 +134,15 @@
         {
           "screen": "poll-C",
           "render": {
-            "median": 3,
-            "p90": 4.1,
-            "max": 4.2,
+            "median": 5.2,
+            "p90": 6.3,
+            "max": 9.6,
             "nodes": 154
           },
           "scroll": {
             "frames": 55,
             "median": 16.7,
-            "p95": 16.77,
+            "p95": 16.7,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 451
@@ -151,13 +151,13 @@
         {
           "screen": "press-D",
           "render": {
-            "median": 3.1,
-            "p90": 4.1,
-            "max": 4.4,
+            "median": 3.4,
+            "p90": 5.7,
+            "max": 6.1,
             "nodes": 163
           },
           "scroll": {
-            "frames": 55,
+            "frames": 54,
             "median": 16.7,
             "p95": 16.7,
             "max": 16.8,
@@ -170,14 +170,14 @@
           "render": {
             "median": 2.8,
             "p90": 3.6,
-            "max": 4.7,
+            "max": 3.9,
             "nodes": 152
           },
           "scroll": {
             "frames": 55,
             "median": 16.7,
-            "p95": 16.7,
-            "max": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
             "longFrames": 0,
             "maxScroll": 390
           }
@@ -231,11 +231,7 @@
       ],
       "extraShots": [],
       "art": {
-        "elections-D": {
-          "src": "assets/scenes/campaign-hq.webp",
-          "naturalWidth": 1024,
-          "complete": true
-        },
+        "elections-D": null,
         "elections-E": null,
         "press-C": {
           "src": "assets/scenes/news-room.webp",
@@ -263,8 +259,8 @@
             1440,
             900
           ],
-          "checkedTextNodes": 221,
-          "glyphSamples": 227724,
+          "checkedTextNodes": 220,
+          "glyphSamples": 226794,
           "minRatio": 6.97,
           "failures": []
         },
@@ -328,51 +324,51 @@
         {
           "screen": "elections-D",
           "render": {
-            "median": 6.8,
-            "p90": 11,
-            "max": 12.5,
-            "nodes": 405
+            "median": 6,
+            "p90": 7,
+            "max": 7.4,
+            "nodes": 403
           },
           "scroll": {
-            "frames": 54,
+            "frames": 55,
             "median": 16.7,
             "p95": 16.8,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 2009
           },
-          "heapBytes": 4661620
+          "heapBytes": 4637884
         },
         {
           "screen": "elections-E",
           "render": {
-            "median": 5.3,
-            "p90": 6.1,
-            "max": 9.8,
+            "median": 5.7,
+            "p90": 7.1,
+            "max": 12.1,
             "nodes": 379
-          },
-          "scroll": {
-            "frames": 54,
-            "median": 16.7,
-            "p95": 16.8,
-            "max": 16.8,
-            "longFrames": 0,
-            "maxScroll": 1918
-          },
-          "heapBytes": 4689128
-        },
-        {
-          "screen": "press-C",
-          "render": {
-            "median": 2.6,
-            "p90": 2.8,
-            "max": 3.1,
-            "nodes": 183
           },
           "scroll": {
             "frames": 55,
             "median": 16.7,
             "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 1918
+          },
+          "heapBytes": 4689088
+        },
+        {
+          "screen": "press-C",
+          "render": {
+            "median": 3.8,
+            "p90": 4.8,
+            "max": 5.9,
+            "nodes": 183
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.8,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 600
@@ -381,9 +377,9 @@
         {
           "screen": "poll-C",
           "render": {
-            "median": 3.4,
-            "p90": 4.2,
-            "max": 4.6,
+            "median": 3.7,
+            "p90": 4.1,
+            "max": 4.3,
             "nodes": 154
           },
           "scroll": {
@@ -398,15 +394,15 @@
         {
           "screen": "press-D",
           "render": {
-            "median": 3.5,
-            "p90": 3.8,
-            "max": 4.1,
+            "median": 2.6,
+            "p90": 3,
+            "max": 3.2,
             "nodes": 163
           },
           "scroll": {
             "frames": 55,
             "median": 16.7,
-            "p95": 16.7,
+            "p95": 16.8,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 470
@@ -415,15 +411,15 @@
         {
           "screen": "poll-D",
           "render": {
-            "median": 3.3,
+            "median": 2.9,
             "p90": 4.5,
-            "max": 4.9,
+            "max": 6,
             "nodes": 152
           },
           "scroll": {
-            "frames": 54,
+            "frames": 55,
             "median": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 228
@@ -483,11 +479,7 @@
         "docs/chamber-art-coherence/screens/1440-poll-detail-D.jpg"
       ],
       "art": {
-        "elections-D": {
-          "src": "assets/scenes/campaign-hq.webp",
-          "naturalWidth": 1024,
-          "complete": true
-        },
+        "elections-D": null,
         "elections-E": null,
         "press-C": {
           "src": "assets/scenes/news-room.webp",
@@ -515,8 +507,8 @@
             1920,
             1080
           ],
-          "checkedTextNodes": 221,
-          "glyphSamples": 255483,
+          "checkedTextNodes": 220,
+          "glyphSamples": 254553,
           "minRatio": 6.97,
           "failures": []
         },
@@ -580,51 +572,51 @@
         {
           "screen": "elections-D",
           "render": {
-            "median": 5.1,
-            "p90": 7.1,
-            "max": 8,
-            "nodes": 405
+            "median": 5.8,
+            "p90": 8.1,
+            "max": 12.4,
+            "nodes": 403
           },
           "scroll": {
             "frames": 54,
             "median": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 1646
           },
-          "heapBytes": 4662196
+          "heapBytes": 4637788
         },
         {
           "screen": "elections-E",
           "render": {
-            "median": 5.5,
-            "p90": 7,
-            "max": 8.1,
+            "median": 5.7,
+            "p90": 8.2,
+            "max": 10.4,
             "nodes": 379
           },
           "scroll": {
-            "frames": 54,
+            "frames": 55,
             "median": 16.7,
             "p95": 16.8,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 1742
           },
-          "heapBytes": 4691936
+          "heapBytes": 4688560
         },
         {
           "screen": "press-C",
           "render": {
             "median": 2.6,
-            "p90": 2.8,
-            "max": 3.8,
+            "p90": 3.2,
+            "max": 4.8,
             "nodes": 183
           },
           "scroll": {
-            "frames": 54,
+            "frames": 55,
             "median": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 442
@@ -633,15 +625,15 @@
         {
           "screen": "poll-C",
           "render": {
-            "median": 2.5,
-            "p90": 2.7,
+            "median": 2.8,
+            "p90": 3,
             "max": 3.7,
             "nodes": 154
           },
           "scroll": {
-            "frames": 55,
+            "frames": 54,
             "median": 16.7,
-            "p95": 16.7,
+            "p95": 16.8,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 145
@@ -650,15 +642,15 @@
         {
           "screen": "press-D",
           "render": {
-            "median": 2.6,
-            "p90": 3.2,
-            "max": 4.4,
+            "median": 2.5,
+            "p90": 2.9,
+            "max": 3.8,
             "nodes": 163
           },
           "scroll": {
             "frames": 55,
             "median": 16.7,
-            "p95": 16.7,
+            "p95": 16.8,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 277
@@ -667,9 +659,9 @@
         {
           "screen": "poll-D",
           "render": {
-            "median": 5.6,
-            "p90": 6.7,
-            "max": 7.5,
+            "median": 2.4,
+            "p90": 2.6,
+            "max": 3.9,
             "nodes": 152
           },
           "scroll": {
@@ -730,11 +722,7 @@
       ],
       "extraShots": [],
       "art": {
-        "elections-D": {
-          "src": "assets/scenes/campaign-hq.webp",
-          "naturalWidth": 1024,
-          "complete": true
-        },
+        "elections-D": null,
         "elections-E": null,
         "press-C": {
           "src": "assets/scenes/news-room.webp",
@@ -762,8 +750,8 @@
             2560,
             1600
           ],
-          "checkedTextNodes": 221,
-          "glyphSamples": 669033,
+          "checkedTextNodes": 220,
+          "glyphSamples": 666591,
           "minRatio": 6.97,
           "failures": []
         },
@@ -827,52 +815,52 @@
         {
           "screen": "elections-D",
           "render": {
-            "median": 5.6,
-            "p90": 6.2,
-            "max": 8.2,
-            "nodes": 405
+            "median": 6,
+            "p90": 7.3,
+            "max": 9.3,
+            "nodes": 403
           },
           "scroll": {
-            "frames": 55,
+            "frames": 51,
             "median": 16.7,
-            "p95": 16.7,
-            "max": 16.8,
-            "longFrames": 0,
+            "p95": 33.4,
+            "max": 33.4,
+            "longFrames": 2,
             "maxScroll": 1551
           },
-          "heapBytes": 4661280
+          "heapBytes": 4636716
         },
         {
           "screen": "elections-E",
           "render": {
-            "median": 6.8,
-            "p90": 9.5,
-            "max": 12.2,
+            "median": 5.4,
+            "p90": 8,
+            "max": 9.6,
             "nodes": 379
           },
           "scroll": {
             "frames": 54,
             "median": 16.7,
-            "p95": 16.8,
-            "max": 33.4,
-            "longFrames": 1,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
             "maxScroll": 1617
           },
-          "heapBytes": 4688144
+          "heapBytes": 4690120
         },
         {
           "screen": "press-C",
           "render": {
-            "median": 3.5,
-            "p90": 5.1,
-            "max": 5.5,
+            "median": 2.8,
+            "p90": 3,
+            "max": 3.3,
             "nodes": 183
           },
           "scroll": {
             "frames": 55,
             "median": 16.7,
-            "p95": 16.7,
-            "max": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
             "longFrames": 0,
             "maxScroll": 322
           }
@@ -880,15 +868,15 @@
         {
           "screen": "poll-C",
           "render": {
-            "median": 3.4,
-            "p90": 4.6,
-            "max": 5,
+            "median": 3,
+            "p90": 5,
+            "max": 6.2,
             "nodes": 154
           },
           "scroll": {
-            "frames": 55,
+            "frames": 54,
             "median": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 25
@@ -897,13 +885,13 @@
         {
           "screen": "press-D",
           "render": {
-            "median": 3.1,
-            "p90": 4.2,
-            "max": 4.8,
+            "median": 2.7,
+            "p90": 3.3,
+            "max": 4.6,
             "nodes": 163
           },
           "scroll": {
-            "frames": 54,
+            "frames": 55,
             "median": 16.7,
             "p95": 16.7,
             "max": 16.8,
@@ -914,15 +902,15 @@
         {
           "screen": "poll-D",
           "render": {
-            "median": 3.4,
-            "p90": 4.6,
-            "max": 8.4,
+            "median": 3.2,
+            "p90": 4.4,
+            "max": 7.9,
             "nodes": 152
           },
           "scroll": {
-            "frames": 55,
+            "frames": 54,
             "median": 16.7,
-            "p95": 16.7,
+            "p95": 16.8,
             "max": 16.8,
             "longFrames": 0,
             "maxScroll": 0
@@ -977,11 +965,7 @@
       ],
       "extraShots": [],
       "art": {
-        "elections-D": {
-          "src": "assets/scenes/campaign-hq.webp",
-          "naturalWidth": 1024,
-          "complete": true
-        },
+        "elections-D": null,
         "elections-E": null,
         "press-C": {
           "src": "assets/scenes/news-room.webp",

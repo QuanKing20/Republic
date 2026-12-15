@@ -1,6 +1,6 @@
 {
   "schema": "republic-chamber-art-inventory-v1",
-  "generatedAt": "2026-12-15T22:05:08.134Z",
+  "generatedAt": "2026-12-15T22:25:53.207Z",
   "base": "aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df",
   "cReference": {
     "pin": "266",
@@ -341,7 +341,7 @@
     "wipDir": "assets/portraits_wip",
     "wipCount": 18,
     "wipBytes": 267180,
-    "note": "Portraits are character art (501 WebP files), not scene plates; our overlay uses the existing portrait() helper only."
+    "note": "Portraits are character art (500 WebP files in assets/portraits plus 1 WIP file), not scene plates; our overlay uses the existing portrait() helper only."
   },
   "screenshots": {
     "dir": "qa/screenshots",
@@ -857,26 +857,14 @@
   },
   "usedArt": {
     "elections": {
-      "context": "Elections (D · Chamber Gallery)",
-      "key": "campaign-hq",
-      "file": "assets/scenes/campaign-hq.webp",
-      "reference": {
+      "context": "Elections (D · Chamber Console, E · Chamber Folio — no scene plate)",
+      "key": null,
+      "file": null,
+      "reference": null,
+      "excluded": {
         "key": "campaign-hq",
         "file": "assets/scenes/campaign-hq.webp",
-        "width": 1024,
-        "height": 576,
-        "bytes": 156992,
-        "sha256": "264da114e9d84be77e15072b3cf2a0d65274264d8ac41574107dce6d8c87e492",
-        "manifestMatches": true,
-        "decodedDimensions": {
-          "width": 1024,
-          "height": 576
-        },
-        "provenance": {
-          "sourceSha256": "6a0d69ffcaa546083a9517e7f0da8c0acdf03c1b711b77c5e153e9b89a710fe2",
-          "reviewScore": 5,
-          "issues": []
-        }
+        "reason": "Owner previously rejected campaign-hq.webp as mismatched; pixel inspection shows a bright generic training room with blank corkboards and party-colour board, no campaign-specific cues and no fit with the dark Chamber C reference. No existing Elections plate has demonstrated fit; both treatments stay plate-free."
       }
     },
     "press": {
@@ -930,8 +918,8 @@
   "gaps": [
     {
       "context": "Elections",
-      "finding": "The current baseline and Elections A/B/C draw no decorative scene art; the baseline elections-masthead art was removed. Campaign headquarters (campaign-hq.webp) is the only semantically appropriate existing plate.",
-      "recommendation": "Use campaign-hq.webp for the Gallery treatment only; keep Folio typographic with no plate. Do not add portraits or new art to A/B/C."
+      "finding": "The current baseline and Elections A/B/C draw no decorative scene art; the baseline elections-masthead art was removed. campaign-hq.webp is the only semantically named Elections plate, but pixel inspection shows a bright generic training room with blank corkboards and no campaign-specific cues; the owner previously rejected it as mismatched, so it is not used. No existing plate has demonstrated fit.",
+      "recommendation": "Keep both new Elections treatments plate-free (D Chamber Console portrait-led, E Chamber Folio typographic). Do not restore campaign-hq.webp. Commission or source a reviewed Elections-specific plate before any Elections art treatment; no approval inferred. No change to A/B/C."
     },
     {
       "context": "Press / Poll Watch",

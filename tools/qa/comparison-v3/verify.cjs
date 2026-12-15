@@ -99,7 +99,7 @@ assert.equal(m.payloadFiles,Object.keys(m.sha256).length+1);
    newGame({st:"OH",pt:"D",sd:21,ix:-40,se:"comp",nm:"Extract Check",start:"citizen",pri:["edu","hlt"]});
    G.intro=0;MN.on=0;G.plat=["edu","hlt"];G.me.gr.sig=grSigNeed()+50;G.cash=60;setRun("seat");G.cap=4;tab="Elections";render();
   });
-  assert(await p.evaluate(()=>!!document.querySelector(".ca-el-gallery .ca-plate-img")),"chamber Elections Gallery plate");
+  assert(await p.evaluate(()=>!!document.querySelector(".ca-el-console")&&!document.querySelector(".ca-el img.ca-plate-img")),"chamber Elections Console is plate-free");
   await p.evaluate(()=>{Preview.elections="E";tab="Elections";render()});
   assert(await p.evaluate(()=>!!document.querySelector(".ca-el-folio")&&!document.querySelector(".ca-el img.ca-plate-img")),"chamber Elections Folio is typographic");
   await p.evaluate(()=>{

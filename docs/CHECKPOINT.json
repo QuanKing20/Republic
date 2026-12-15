@@ -345,6 +345,32 @@
       "dirty": [
         "M tools/qa/comparison-v3/verify.cjs"
       ]
+    },
+    {
+      "at": "2026-12-15T22:28:15.534Z",
+      "branch": "freebuff/chamber-art-coherence-1215",
+      "head": "a59535702f3dfc3b3ead62f2779b02062443e629",
+      "owner": "fb2-chamber-art-coherence-1215",
+      "remote": "a59535702f3dfc3b3ead62f2779b02062443e629",
+      "note": "FB2 CHAMBER 02: exclude campaign-hq from Elections after pixel review and owner mismatch direction; rename Elections D to Chamber Console, keep both Elections treatments plate-free, update audit/docs/gallery/verify",
+      "dirty": [
+        "M docs/chamber-art-coherence/README.md",
+        " M docs/chamber-art-coherence/evidence.json",
+        " M docs/chamber-art-coherence/inventory.json",
+        " M docs/chamber-art-coherence/screens/1280-elections-D.jpg",
+        " M docs/chamber-art-coherence/screens/1440-elections-D.jpg",
+        " M docs/chamber-art-coherence/screens/1920-elections-D.jpg",
+        " M docs/chamber-art-coherence/screens/2560-elections-D.jpg",
+        " M tools/qa/chamber-art-coherence/audit.cjs",
+        " M tools/qa/chamber-art-coherence/chamber-art.css",
+        " M tools/qa/chamber-art-coherence/chamber-art.js",
+        " M tools/qa/chamber-art-coherence/verify.cjs",
+        " M tools/qa/comparison-v3/build.py",
+        " M tools/qa/comparison-v3/bundle.py",
+        " M tools/qa/comparison-v3/install.js",
+        " M tools/qa/comparison-v3/start.html",
+        " M tools/qa/comparison-v3/verify.cjs"
+      ]
     }
   ]
 }

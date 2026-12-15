@@ -89,8 +89,8 @@ sources={
   'assignment':'FB2 CHAMBER 02 — scene/art coherence (comparison overlay only)',
   'cReference':{'pin':'266','head':pins['266'],'file':'tools/qa/opening/opening.css','scope':'.op-C'},
   'files':['src/chamber-art.js','src/chamber-art.css'],
-  'treatments':{'elections':{'D':'Chamber Gallery','E':'Chamber Folio'},'press':{'C':'Chamber Gallery','D':'Chamber Folio'}},
-  'art':{'Elections':'assets/scenes/campaign-hq.webp','Press':'assets/scenes/news-room.webp','Poll Watch':'assets/scenes/news-room.webp (labeled research desk; no poll-specific plate exists)'},
+     'treatments':{'elections':{'D':'Chamber Console','E':'Chamber Folio'},'press':{'C':'Chamber Gallery','D':'Chamber Folio'}},
+   'art':{'Elections':'none (no existing plate has demonstrated fit; campaign-hq.webp excluded per owner direction)','Press':'assets/scenes/news-room.webp','Poll Watch':'assets/scenes/news-room.webp (labeled research desk; no poll-specific plate exists)'},
   'scope':'Scoped to .ca-el and .ca-press; existing Elections A/B/C, Press Print/Broadcast, campaign rules, save shape and shared shell/theme are unchanged.'
  }
 }

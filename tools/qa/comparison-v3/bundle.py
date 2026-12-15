@@ -40,12 +40,12 @@ assert 'Game/src/comparison-v3.css' in assets
 assert 'Game/src/elections.js' in assets
 assert 'Game/src/chamber-art.js' in assets and 'Game/src/chamber-art.css' in assets
 assert sources['chamberArt']['cReference']['head']=='9c2b61e0a7c558863b8dfaa62545a84e3a303156'
-assert sources['chamberArt']['treatments']['elections']['D']=='Chamber Gallery'
+assert sources['chamberArt']['treatments']['elections']['D']=='Chamber Console'
 assets['READ ME.txt']=f"""Republic | Graphics comparison V3 | {head}
 Extract the entire ZIP once. Open START HERE.html in desktop Chrome or Edge.
 Click a screenshot to enlarge it. Choose Play suggested dark or a preset.
 Use Designs or Alt+G to compare during play. No reload is needed.
-Design groups: Opening, Navigation, Elections (A/B/C + D/E Chamber Gallery/Folio), Press (Print/Broadcast + C/D Chamber Gallery/Folio), Legislature (Original/M1/M2/A/B), Executive (Original/A/B). FB2 CHAMBER 02 adds the scoped Gallery/Folio scene-art treatments and their gallery.
+Design groups: Opening, Navigation, Elections (A/B/C + D/E Chamber Console/Folio), Press (Print/Broadcast + C/D Chamber Gallery/Folio), Legislature (Original/M1/M2/A/B), Executive (Original/A/B). FB2 CHAMBER 02 adds the scoped plate-free Elections Console/Folio and news-room Gallery/Folio treatments and their gallery.
 Separate preview slots use republic.compare07 in this browser; your normal saves and earlier previews (compare06 and compare05) are untouched. Browser quota is shared.
 Back up your usual careers. Import copies from Load career, or Designs -> Import previous preview save for compare06/compare05 slots.
 Export before moving folders. Original restores presentation only; campaign corrections apply across presets.
