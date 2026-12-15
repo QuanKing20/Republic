@@ -1,0 +1,940 @@
+{
+  "schema": "republic-chamber-art-inventory-v1",
+  "generatedAt": "2026-12-15T22:25:53.207Z",
+  "base": "aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df",
+  "cReference": {
+    "pin": "266",
+    "head": "9c2b61e0a7c558863b8dfaa62545a84e3a303156",
+    "file": "tools/qa/opening/opening.css",
+    "selector": ".op-C",
+    "tokens": {
+      "paper": "#10151c",
+      "panel": "#1b2128",
+      "ink": "#fff4d9",
+      "soft": "#d3cabb",
+      "line": "#59554e",
+      "accent": "#f4cd85",
+      "inverse": "#261a10"
+    },
+    "displaySerif": "Georgia",
+    "uiSans": "Segoe UI"
+  },
+  "sceneManifest": {
+    "file": "assets/scenes/index.js",
+    "count": 14,
+    "totalBytes": 1866930,
+    "allManifestHashesMatch": true,
+    "assets": [
+      {
+        "key": "citizen-office",
+        "file": "assets/scenes/citizen-office.webp",
+        "width": 830,
+        "height": 464,
+        "bytes": 50908,
+        "sha256": "fb29c28bc865febe8e97ef931987e56c3dd17bc4de06adf851532b2677f56a22",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 830,
+          "height": 464
+        },
+        "provenance": null
+      },
+      {
+        "key": "governor-office",
+        "file": "assets/scenes/governor-office.webp",
+        "width": 830,
+        "height": 465,
+        "bytes": 54414,
+        "sha256": "273d034b49ae81b168f5922d81d843472631a18a2347e05224b82b91b49fafdd",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 830,
+          "height": 465
+        },
+        "provenance": null
+      },
+      {
+        "key": "legislative-office",
+        "file": "assets/scenes/legislative-office.webp",
+        "width": 830,
+        "height": 464,
+        "bytes": 50536,
+        "sha256": "a6ff111d0cf96d739d0fa78ccbdd1d698c7a1e221ba128d5f979be422e092a16",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 830,
+          "height": 464
+        },
+        "provenance": null
+      },
+      {
+        "key": "president-office",
+        "file": "assets/scenes/president-office.webp",
+        "width": 830,
+        "height": 465,
+        "bytes": 71378,
+        "sha256": "1a774f1f19a32ef77e11d65e6ef7c35687c65e996e63986bce23f414300d3335",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 830,
+          "height": 465
+        },
+        "provenance": null
+      },
+      {
+        "key": "campaign-hq",
+        "file": "assets/scenes/campaign-hq.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 156992,
+        "sha256": "264da114e9d84be77e15072b3cf2a0d65274264d8ac41574107dce6d8c87e492",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "6a0d69ffcaa546083a9517e7f0da8c0acdf03c1b711b77c5e153e9b89a710fe2",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      {
+        "key": "legislative-chamber",
+        "file": "assets/scenes/legislative-chamber.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 212574,
+        "sha256": "545d5b6527a67f9e730b90638e2f6b204892b28a515dcacc54592ddf93313fe0",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "c6042143ef0b068699b9587538fc8acd534c88c62beb0c957b3aaf907cbb43f5",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      {
+        "key": "judicial-chamber",
+        "file": "assets/scenes/judicial-chamber.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 138198,
+        "sha256": "b283ab2a429192e0ec91c0ffb9f1a37cce60daceb9db6c401a38f41073bc03f9",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "152049e9232e8a5ca89ed5d67db40163992283d020497a822e66db21779fa16a",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      {
+        "key": "news-room",
+        "file": "assets/scenes/news-room.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 114256,
+        "sha256": "d819e2c3ae2224f51ee4c2fbe5f078651cbbc0f445634375616ad410468670bf",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "698f8ba0dade852eba63a33ba2ac73ff77ffd7f8378bad1eb7e1f194842aa25c",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      {
+        "key": "archives",
+        "file": "assets/scenes/archives.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 200728,
+        "sha256": "249e194d096840e50ddcf9ab6d46821b32873aa39788654ab0bb8b574385fc86",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "e218b95c7a53dfaa7452ab44faf5f1ee4452b0502a6827db21c4505dd24d1a6e",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      {
+        "key": "national-atlas",
+        "file": "assets/scenes/national-atlas.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 193240,
+        "sha256": "a020f06538678f8b6ec6c1cafeec9a2185065a0db5bcb440a58e20029bfcd776",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "4bc0a3becc62e64b7dd586c090d99f16d6cef8ce9ef92ce1b17c86ddce07817c",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      {
+        "key": "economic-office",
+        "file": "assets/scenes/economic-office.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 137534,
+        "sha256": "f7714d7571674842adef9df5b5031e098ff621f918bc502086d8c84cf4884fd8",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "c9b9db798941172528b5dea53ab3ee71e56cf744ecb4d995317d3d9436b95761",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      {
+        "key": "power-grid",
+        "file": "assets/scenes/power-grid.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 150554,
+        "sha256": "98f746dd717336dbe0b4a1b1dcea835089724198805e4f73531836397585e53a",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "dde1b3b7ab2064db6829ef31db076a959dab35278b790d2f4e39e3b2928c3243",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      {
+        "key": "drafting-room",
+        "file": "assets/scenes/drafting-room.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 92428,
+        "sha256": "d4d352b3f2fb043a65f7515aab32c67252af46e0e9febd99ef7401708f02e1a5",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "3a62f0283e149f07243baa45d91fa67749e826d061c9bd1b3a15d7d752dfdbc5",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      {
+        "key": "law-library",
+        "file": "assets/scenes/law-library.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 243190,
+        "sha256": "ffe7d6a00f2f19c5868de0b2c844daac4cbb98f25a8005ae9db566c0a929fb9c",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "acc85aa4635b931eab3c1e18f577bc6d9d6081010ffe24cd362ef70190aa4135",
+          "reviewScore": 5,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "sceneProvenance": {
+    "file": "assets/scenes/candidate-provenance.json",
+    "schema": 1,
+    "base": "ce9d53086e0ee837d2b1738933c48d1947916acc",
+    "reviewModel": "qwen3-vl:8b-instruct",
+    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+    "gate": "local browser and asset integrity passed; final visual approval pending",
+    "assets": [
+      {
+        "key": "campaign-hq",
+        "sourceSha256": "6a0d69ffcaa546083a9517e7f0da8c0acdf03c1b711b77c5e153e9b89a710fe2",
+        "reviewScore": 5,
+        "issues": []
+      },
+      {
+        "key": "legislative-chamber",
+        "sourceSha256": "c6042143ef0b068699b9587538fc8acd534c88c62beb0c957b3aaf907cbb43f5",
+        "reviewScore": 5,
+        "issues": []
+      },
+      {
+        "key": "judicial-chamber",
+        "sourceSha256": "152049e9232e8a5ca89ed5d67db40163992283d020497a822e66db21779fa16a",
+        "reviewScore": 5,
+        "issues": []
+      },
+      {
+        "key": "news-room",
+        "sourceSha256": "698f8ba0dade852eba63a33ba2ac73ff77ffd7f8378bad1eb7e1f194842aa25c",
+        "reviewScore": 5,
+        "issues": []
+      },
+      {
+        "key": "archives",
+        "sourceSha256": "e218b95c7a53dfaa7452ab44faf5f1ee4452b0502a6827db21c4505dd24d1a6e",
+        "reviewScore": 5,
+        "issues": []
+      },
+      {
+        "key": "national-atlas",
+        "sourceSha256": "4bc0a3becc62e64b7dd586c090d99f16d6cef8ce9ef92ce1b17c86ddce07817c",
+        "reviewScore": 5,
+        "issues": []
+      },
+      {
+        "key": "economic-office",
+        "sourceSha256": "c9b9db798941172528b5dea53ab3ee71e56cf744ecb4d995317d3d9436b95761",
+        "reviewScore": 5,
+        "issues": []
+      },
+      {
+        "key": "power-grid",
+        "sourceSha256": "dde1b3b7ab2064db6829ef31db076a959dab35278b790d2f4e39e3b2928c3243",
+        "reviewScore": 5,
+        "issues": []
+      },
+      {
+        "key": "drafting-room",
+        "sourceSha256": "3a62f0283e149f07243baa45d91fa67749e826d061c9bd1b3a15d7d752dfdbc5",
+        "reviewScore": 5,
+        "issues": []
+      },
+      {
+        "key": "law-library",
+        "sourceSha256": "acc85aa4635b931eab3c1e18f577bc6d9d6081010ffe24cd362ef70190aa4135",
+        "reviewScore": 5,
+        "issues": []
+      }
+    ],
+    "note": "Scores are local VL review scores and do not constitute owner visual approval."
+  },
+  "portraits": {
+    "dir": "assets/portraits",
+    "webpCount": 500,
+    "bytes": 11937068,
+    "wipDir": "assets/portraits_wip",
+    "wipCount": 18,
+    "wipBytes": 267180,
+    "note": "Portraits are character art (500 WebP files in assets/portraits plus 1 WIP file), not scene plates; our overlay uses the existing portrait() helper only."
+  },
+  "screenshots": {
+    "dir": "qa/screenshots",
+    "aliasedPath": "QA/screenshots (same directory on Windows case-insensitive filesystem)",
+    "files": 958,
+    "bytes": 447460633,
+    "topLevelDirs": [
+      {
+        "name": "ui",
+        "files": 134,
+        "bytes": 76924196
+      },
+      {
+        "name": "m12",
+        "files": 86,
+        "bytes": 44977469
+      },
+      {
+        "name": "m7",
+        "files": 75,
+        "bytes": 45721997
+      },
+      {
+        "name": "art-desktop-polish",
+        "files": 61,
+        "bytes": 9331785
+      },
+      {
+        "name": "m16",
+        "files": 55,
+        "bytes": 15248186
+      },
+      {
+        "name": "art-executive-polish",
+        "files": 49,
+        "bytes": 19716637
+      },
+      {
+        "name": "career-closure",
+        "files": 44,
+        "bytes": 9596875
+      },
+      {
+        "name": "m11-comeback",
+        "files": 43,
+        "bytes": 26835929
+      },
+      {
+        "name": "m6",
+        "files": 32,
+        "bytes": 18283400
+      },
+      {
+        "name": "m11-unfav",
+        "files": 31,
+        "bytes": 17520626
+      },
+      {
+        "name": "m11-leader",
+        "files": 30,
+        "bytes": 16536966
+      },
+      {
+        "name": "m15",
+        "files": 25,
+        "bytes": 16917116
+      },
+      {
+        "name": "intel",
+        "files": 24,
+        "bytes": 7734205
+      },
+      {
+        "name": "art-executive-optin",
+        "files": 23,
+        "bytes": 7650121
+      },
+      {
+        "name": "courts-justice",
+        "files": 23,
+        "bytes": 9314637
+      },
+      {
+        "name": "m10-c",
+        "files": 23,
+        "bytes": 12761780
+      },
+      {
+        "name": "m10-a",
+        "files": 22,
+        "bytes": 11967719
+      },
+      {
+        "name": "m8",
+        "files": 20,
+        "bytes": 9691992
+      },
+      {
+        "name": "m10-b",
+        "files": 18,
+        "bytes": 8402342
+      },
+      {
+        "name": "m9",
+        "files": 18,
+        "bytes": 12591131
+      }
+    ],
+    "relevantCount": 130,
+    "relevantFiles": [
+      {
+        "file": "qa/screenshots/12-press-ledger.png",
+        "bytes": 592585,
+        "mtime": "2026-12-15T21:44:29.140Z"
+      },
+      {
+        "file": "qa/screenshots/13-press-dispatch.png",
+        "bytes": 605008,
+        "mtime": "2026-12-15T21:44:29.145Z"
+      },
+      {
+        "file": "qa/screenshots/13-press-ledger.png",
+        "bytes": 356895,
+        "mtime": "2026-12-15T21:44:29.148Z"
+      },
+      {
+        "file": "qa/screenshots/14-press-dispatch.png",
+        "bytes": 491085,
+        "mtime": "2026-12-15T21:44:29.156Z"
+      },
+      {
+        "file": "qa/screenshots/15-elections.png",
+        "bytes": 763763,
+        "mtime": "2026-12-15T21:44:29.161Z"
+      },
+      {
+        "file": "qa/screenshots/16-elections.png",
+        "bytes": 824668,
+        "mtime": "2026-12-15T21:44:29.169Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/after@2x/elections.png",
+        "bytes": 36082,
+        "mtime": "2026-12-15T21:44:28.044Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/after@2x/press.png",
+        "bytes": 26869,
+        "mtime": "2026-12-15T21:44:28.051Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/after/elections-full.png",
+        "bytes": 396006,
+        "mtime": "2026-12-15T21:44:28.025Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/after/elections.png",
+        "bytes": 14734,
+        "mtime": "2026-12-15T21:44:28.025Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/after/press-full.png",
+        "bytes": 382752,
+        "mtime": "2026-12-15T21:44:28.040Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/after/press.png",
+        "bytes": 8928,
+        "mtime": "2026-12-15T21:44:28.040Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/before@2x/elections.png",
+        "bytes": 39078,
+        "mtime": "2026-12-15T21:44:28.077Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/before@2x/press.png",
+        "bytes": 19601,
+        "mtime": "2026-12-15T21:44:28.090Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/before/elections-full.png",
+        "bytes": 329581,
+        "mtime": "2026-12-15T21:44:28.057Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/before/elections.png",
+        "bytes": 13933,
+        "mtime": "2026-12-15T21:44:28.057Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/before/press-full.png",
+        "bytes": 355220,
+        "mtime": "2026-12-15T21:44:28.075Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/before/press.png",
+        "bytes": 8438,
+        "mtime": "2026-12-15T21:44:28.075Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/heading-after-elections.png",
+        "bytes": 47050,
+        "mtime": "2026-12-15T21:44:28.091Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/heading-after-press.png",
+        "bytes": 52954,
+        "mtime": "2026-12-15T21:44:28.093Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/heading-before-elections.png",
+        "bytes": 37243,
+        "mtime": "2026-12-15T21:44:28.093Z"
+      },
+      {
+        "file": "qa/screenshots/art-desktop-polish/heading-before-press.png",
+        "bytes": 42730,
+        "mtime": "2026-12-15T21:44:28.096Z"
+      },
+      {
+        "file": "qa/screenshots/audit-election/after-1440.png",
+        "bytes": 568933,
+        "mtime": "2026-12-15T21:44:28.308Z"
+      },
+      {
+        "file": "qa/screenshots/audit-election/before-1440.png",
+        "bytes": 592350,
+        "mtime": "2026-12-15T21:44:28.311Z"
+      },
+      {
+        "file": "qa/screenshots/independent-ohio-20261204/election.jpg",
+        "bytes": 53047,
+        "mtime": "2026-12-15T21:44:29.197Z"
+      },
+      {
+        "file": "qa/screenshots/intel/exp-citizen/04-election-night.png",
+        "bytes": 532002,
+        "mtime": "2026-12-15T21:44:28.549Z"
+      },
+      {
+        "file": "qa/screenshots/intel/exp-office-2/04-election-night.png",
+        "bytes": 532195,
+        "mtime": "2026-12-15T21:44:28.578Z"
+      },
+      {
+        "file": "qa/screenshots/m10-a/09-election-night-1.75.png",
+        "bytes": 400784,
+        "mtime": "2026-12-15T21:44:29.232Z"
+      },
+      {
+        "file": "qa/screenshots/m10-a/13-election-night-1.75.png",
+        "bytes": 396492,
+        "mtime": "2026-12-15T21:44:29.249Z"
+      },
+      {
+        "file": "qa/screenshots/m10-a/15-election-night-1.75.png",
+        "bytes": 376149,
+        "mtime": "2026-12-15T21:44:29.256Z"
+      },
+      {
+        "file": "qa/screenshots/m10-a/18-election-night-3.75.png",
+        "bytes": 457372,
+        "mtime": "2026-12-15T21:44:29.267Z"
+      },
+      {
+        "file": "qa/screenshots/m10-b/09-election-night-1.75.png",
+        "bytes": 369779,
+        "mtime": "2026-12-15T21:44:29.313Z"
+      },
+      {
+        "file": "qa/screenshots/m10-b/13-election-night-1.75.png",
+        "bytes": 321645,
+        "mtime": "2026-12-15T21:44:29.328Z"
+      },
+      {
+        "file": "qa/screenshots/m10-b/15-election-night-1.75.png",
+        "bytes": 423229,
+        "mtime": "2026-12-15T21:44:29.334Z"
+      },
+      {
+        "file": "qa/screenshots/m10-b/16-election-night-1.75.png",
+        "bytes": 337650,
+        "mtime": "2026-12-15T21:44:29.337Z"
+      },
+      {
+        "file": "qa/screenshots/m10-c/09-election-night-1.75.png",
+        "bytes": 331302,
+        "mtime": "2026-12-15T21:44:29.371Z"
+      },
+      {
+        "file": "qa/screenshots/m10-c/12-election-night-3.75.png",
+        "bytes": 390917,
+        "mtime": "2026-12-15T21:44:29.384Z"
+      },
+      {
+        "file": "qa/screenshots/m10-c/17-election-night-5.75.png",
+        "bytes": 401681,
+        "mtime": "2026-12-15T21:44:29.404Z"
+      },
+      {
+        "file": "qa/screenshots/m11-comeback/09-election-night-1.75.png",
+        "bytes": 358959,
+        "mtime": "2026-12-15T21:44:29.469Z"
+      },
+      {
+        "file": "qa/screenshots/m11-comeback/15-election-night-2.25.png",
+        "bytes": 293797,
+        "mtime": "2026-12-15T21:44:29.497Z"
+      },
+      {
+        "file": "qa/screenshots/m11-comeback/18-election-night-4.25.png",
+        "bytes": 321162,
+        "mtime": "2026-12-15T21:44:29.509Z"
+      },
+      {
+        "file": "qa/screenshots/m11-comeback/24-election-night-6.25.png",
+        "bytes": 354217,
+        "mtime": "2026-12-15T21:44:29.529Z"
+      },
+      {
+        "file": "qa/screenshots/m11-comeback/31-election-night-7.5.png",
+        "bytes": 349820,
+        "mtime": "2026-12-15T21:44:29.563Z"
+      },
+      {
+        "file": "qa/screenshots/m11-comeback/38-election-night-9.5.png",
+        "bytes": 342336,
+        "mtime": "2026-12-15T21:44:29.597Z"
+      },
+      {
+        "file": "qa/screenshots/m11-leader/09-election-night-1.75.png",
+        "bytes": 357336,
+        "mtime": "2026-12-15T21:44:29.647Z"
+      },
+      {
+        "file": "qa/screenshots/m11-leader/14-election-night-3.75.png",
+        "bytes": 367728,
+        "mtime": "2026-12-15T21:44:29.664Z"
+      },
+      {
+        "file": "qa/screenshots/m11-leader/18-election-night-5.75.png",
+        "bytes": 359373,
+        "mtime": "2026-12-15T21:44:29.678Z"
+      },
+      {
+        "file": "qa/screenshots/m11-leader/21-election-night-7.75.png",
+        "bytes": 394885,
+        "mtime": "2026-12-15T21:44:29.690Z"
+      },
+      {
+        "file": "qa/screenshots/m11-leader/24-election-night-9.75.png",
+        "bytes": 373716,
+        "mtime": "2026-12-15T21:44:29.700Z"
+      },
+      {
+        "file": "qa/screenshots/m11-leader/27-election-night-11.75.png",
+        "bytes": 379397,
+        "mtime": "2026-12-15T21:44:29.712Z"
+      },
+      {
+        "file": "qa/screenshots/m11-unfav/09-election-night-1.75.png",
+        "bytes": 347543,
+        "mtime": "2026-12-15T21:44:29.756Z"
+      },
+      {
+        "file": "qa/screenshots/m11-unfav/15-election-night-3.png",
+        "bytes": 320131,
+        "mtime": "2026-12-15T21:44:29.781Z"
+      },
+      {
+        "file": "qa/screenshots/m11-unfav/18-election-night-5.png",
+        "bytes": 344956,
+        "mtime": "2026-12-15T21:44:29.794Z"
+      },
+      {
+        "file": "qa/screenshots/m11-unfav/21-election-night-7.png",
+        "bytes": 344978,
+        "mtime": "2026-12-15T21:44:29.806Z"
+      },
+      {
+        "file": "qa/screenshots/m11-unfav/24-election-night-9.png",
+        "bytes": 332194,
+        "mtime": "2026-12-15T21:44:29.817Z"
+      },
+      {
+        "file": "qa/screenshots/m11-unfav/28-election-night-11.png",
+        "bytes": 318841,
+        "mtime": "2026-12-15T21:44:29.832Z"
+      },
+      {
+        "file": "qa/screenshots/m12/after/elections-1280.png",
+        "bytes": 408244,
+        "mtime": "2026-12-15T21:44:29.888Z"
+      },
+      {
+        "file": "qa/screenshots/m12/after/elections-1920.png",
+        "bytes": 705660,
+        "mtime": "2026-12-15T21:44:29.893Z"
+      },
+      {
+        "file": "qa/screenshots/m12/after/elections-2560.png",
+        "bytes": 1122355,
+        "mtime": "2026-12-15T21:44:29.900Z"
+      },
+      {
+        "file": "qa/screenshots/m12/after/press-1280.png",
+        "bytes": 283128,
+        "mtime": "2026-12-15T21:44:29.987Z"
+      },
+      {
+        "file": "qa/screenshots/m12/after/press-1920.png",
+        "bytes": 369495,
+        "mtime": "2026-12-15T21:44:29.989Z"
+      },
+      {
+        "file": "qa/screenshots/m12/after/press-2560.png",
+        "bytes": 467239,
+        "mtime": "2026-12-15T21:44:29.992Z"
+      },
+      {
+        "file": "qa/screenshots/m12/before/elections-1280.png",
+        "bytes": 375675,
+        "mtime": "2026-12-15T21:44:30.108Z"
+      },
+      {
+        "file": "qa/screenshots/m12/before/elections-1920.png",
+        "bytes": 666704,
+        "mtime": "2026-12-15T21:44:30.114Z"
+      },
+      {
+        "file": "qa/screenshots/m12/before/press-1280.png",
+        "bytes": 274511,
+        "mtime": "2026-12-15T21:44:30.140Z"
+      },
+      {
+        "file": "qa/screenshots/m12/before/press-1920.png",
+        "bytes": 362003,
+        "mtime": "2026-12-15T21:44:30.142Z"
+      },
+      {
+        "file": "qa/screenshots/m15/career/09-election-night-q6.png",
+        "bytes": 370258,
+        "mtime": "2026-12-15T21:44:30.280Z"
+      },
+      {
+        "file": "qa/screenshots/m15/career/13-election-night-q14.png",
+        "bytes": 373147,
+        "mtime": "2026-12-15T21:44:30.302Z"
+      },
+      {
+        "file": "qa/screenshots/m15/career/15-elections.png",
+        "bytes": 808798,
+        "mtime": "2026-12-15T21:44:30.308Z"
+      },
+      {
+        "file": "qa/screenshots/m16/audit/1440-Elections.png",
+        "bytes": 396044,
+        "mtime": "2026-12-15T21:44:30.366Z"
+      },
+      {
+        "file": "qa/screenshots/m16/audit/1440-Press.png",
+        "bytes": 349501,
+        "mtime": "2026-12-15T21:44:30.390Z"
+      },
+      {
+        "file": "qa/screenshots/m16/audit/420-Elections.png",
+        "bytes": 148310,
+        "mtime": "2026-12-15T21:44:30.400Z"
+      },
+      {
+        "file": "qa/screenshots/m16/audit/420-Press.png",
+        "bytes": 149440,
+        "mtime": "2026-12-15T21:44:30.412Z"
+      },
+      {
+        "file": "qa/screenshots/m16/audit/900-Elections.png",
+        "bytes": 245186,
+        "mtime": "2026-12-15T21:44:30.424Z"
+      },
+      {
+        "file": "qa/screenshots/m16/audit/900-Press.png",
+        "bytes": 219163,
+        "mtime": "2026-12-15T21:44:30.438Z"
+      },
+      {
+        "file": "qa/screenshots/m16/elections-1440.png",
+        "bytes": 867298,
+        "mtime": "2026-12-15T21:44:30.465Z"
+      },
+      {
+        "file": "qa/screenshots/m16/elections-420.png",
+        "bytes": 684843,
+        "mtime": "2026-12-15T21:44:30.470Z"
+      },
+      {
+        "file": "qa/screenshots/m16/elections-900.png",
+        "bytes": 845513,
+        "mtime": "2026-12-15T21:44:30.476Z"
+      },
+      {
+        "file": "qa/screenshots/m6/01-A1-elections-before-earning-it.png",
+        "bytes": 694202,
+        "mtime": "2026-12-15T21:44:30.490Z"
+      },
+      {
+        "file": "qa/screenshots/m6/09-election-night-progress.png",
+        "bytes": 247853,
+        "mtime": "2026-12-15T21:44:30.524Z"
+      }
+    ],
+    "comparisonGallery": "dist/Comparison/Screens (generated by verification, not tracked source); docs/comparison-1215-v3 records prior V3 evidence"
+  },
+  "usedArt": {
+    "elections": {
+      "context": "Elections (D · Chamber Console, E · Chamber Folio — no scene plate)",
+      "key": null,
+      "file": null,
+      "reference": null,
+      "excluded": {
+        "key": "campaign-hq",
+        "file": "assets/scenes/campaign-hq.webp",
+        "reason": "Owner previously rejected campaign-hq.webp as mismatched; pixel inspection shows a bright generic training room with blank corkboards and party-colour board, no campaign-specific cues and no fit with the dark Chamber C reference. No existing Elections plate has demonstrated fit; both treatments stay plate-free."
+      }
+    },
+    "press": {
+      "context": "Press front page (C · Chamber Gallery)",
+      "key": "news-room",
+      "file": "assets/scenes/news-room.webp",
+      "reference": {
+        "key": "news-room",
+        "file": "assets/scenes/news-room.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 114256,
+        "sha256": "d819e2c3ae2224f51ee4c2fbe5f078651cbbc0f445634375616ad410468670bf",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "698f8ba0dade852eba63a33ba2ac73ff77ffd7f8378bad1eb7e1f194842aa25c",
+          "reviewScore": 5,
+          "issues": []
+        }
+      }
+    },
+    "pollWatch": {
+      "context": "Poll Watch (C · Chamber Gallery)",
+      "key": "news-room",
+      "file": "assets/scenes/news-room.webp",
+      "reference": {
+        "key": "news-room",
+        "file": "assets/scenes/news-room.webp",
+        "width": 1024,
+        "height": 576,
+        "bytes": 114256,
+        "sha256": "d819e2c3ae2224f51ee4c2fbe5f078651cbbc0f445634375616ad410468670bf",
+        "manifestMatches": true,
+        "decodedDimensions": {
+          "width": 1024,
+          "height": 576
+        },
+        "provenance": {
+          "sourceSha256": "698f8ba0dade852eba63a33ba2ac73ff77ffd7f8378bad1eb7e1f194842aa25c",
+          "reviewScore": 5,
+          "issues": []
+        }
+      },
+      "note": "No poll-specific plate exists in assets/scenes; used as the labeled newsroom research desk."
+    }
+  },
+  "gaps": [
+    {
+      "context": "Elections",
+      "finding": "The current baseline and Elections A/B/C draw no decorative scene art; the baseline elections-masthead art was removed. campaign-hq.webp is the only semantically named Elections plate, but pixel inspection shows a bright generic training room with blank corkboards and no campaign-specific cues; the owner previously rejected it as mismatched, so it is not used. No existing plate has demonstrated fit.",
+      "recommendation": "Keep both new Elections treatments plate-free (D Chamber Console portrait-led, E Chamber Folio typographic). Do not restore campaign-hq.webp. Commission or source a reviewed Elections-specific plate before any Elections art treatment; no approval inferred. No change to A/B/C."
+    },
+    {
+      "context": "Press / Poll Watch",
+      "finding": "news-room.webp is a broadcast/polling studio, not a print newsroom. No poll-specific data plate exists in assets/scenes.",
+      "recommendation": "Use news-room.webp as a labeled newsroom/research desk in Gallery; keep Folio typographic; do not present it as a specific election or poll result."
+    },
+    {
+      "context": "National map",
+      "finding": "national-atlas.webp is an office/globe scene, not a map; the working map is inline SVG/atlas data, not a scene asset.",
+      "recommendation": "Keep real map/atlas data; do not use national-atlas.webp as a map thumbnail."
+    },
+    {
+      "context": "Provenance",
+      "finding": "candidate-provenance.json covers 10 scene assets and marks final visual approval pending; owner approval is not inferred beyond Opening C.",
+      "recommendation": "Record provenance and gaps; request owner review before any production promotion."
+    }
+  ]
+}

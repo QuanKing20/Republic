@@ -24,6 +24,8 @@ for w in [1280,1440]:
   assert assets[f'Screens/{w}-leg-{leg}.jpg'], f'missing leg-{leg}'
  for ex in ['original','a','b']:
   assert assets[f'Screens/{w}-exec-{ex}.jpg'], f'missing exec-{ex}'
+ for chamber in ['ca-elections-D','ca-elections-E','ca-press-C','ca-press-D','ca-poll-C','ca-poll-D']:
+  assert assets[f'Screens/{w}-{chamber}.jpg'], f'missing {chamber}'
 sources=json.loads(assets['SOURCES.json'])
 assert sources.get('schema')=='republic-graphics-comparison-v3'
 assert sources['pins'].get('273')=='f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f'
@@ -36,15 +38,18 @@ assert sources['namespace']['previousPreviews']==['republic.compare06.','republi
 assert 'Game/src/exgov.js' in assets and 'Game/src/exgov.css' in assets
 assert 'Game/src/comparison-v3.css' in assets
 assert 'Game/src/elections.js' in assets
+assert 'Game/src/chamber-art.js' in assets and 'Game/src/chamber-art.css' in assets
+assert sources['chamberArt']['cReference']['head']=='9c2b61e0a7c558863b8dfaa62545a84e3a303156'
+assert sources['chamberArt']['treatments']['elections']['D']=='Chamber Console'
 assets['READ ME.txt']=f"""Republic | Graphics comparison V3 | {head}
 Extract the entire ZIP once. Open START HERE.html in desktop Chrome or Edge.
 Click a screenshot to enlarge it. Choose Play suggested dark or a preset.
 Use Designs or Alt+G to compare during play. No reload is needed.
-Design groups: Opening, Navigation, Elections (A/B/C), Press (Print/Broadcast), Legislature (Original/M1/M2/A/B), Executive (Original/A/B).
+Design groups: Opening, Navigation, Elections (A/B/C + D/E Chamber Console/Folio), Press (Print/Broadcast + C/D Chamber Gallery/Folio), Legislature (Original/M1/M2/A/B), Executive (Original/A/B). FB2 CHAMBER 02 adds the scoped plate-free Elections Console/Folio and news-room Gallery/Folio treatments and their gallery.
 Separate preview slots use republic.compare07 in this browser; your normal saves and earlier previews (compare06 and compare05) are untouched. Browser quota is shared.
 Back up your usual careers. Import copies from Load career, or Designs -> Import previous preview save for compare06/compare05 slots.
 Export before moving folders. Original restores presentation only; campaign corrections apply across presets.
-Included: reviewed Elections refinement (#273), Legislature reconstruction (#274) with safe render-bounding, and Executive refinement (#277).
+Included: reviewed Elections refinement (#273), Legislature reconstruction (#274) with safe render-bounding, Executive refinement (#277), and FB2 CHAMBER 02 scoped art-coherence treatments (Elections D/E, Press/Poll Watch C/D).
 At 1280x720 the comparison puts the Elections campaign desk first so fundraising and advertising controls sit above the command bar.
 FB2's Election Night successor is not included: it had no released fixed exact revision with independent security/QA review at build time.
 Internal visual review only. Career holdout remains blocked. No production merge.

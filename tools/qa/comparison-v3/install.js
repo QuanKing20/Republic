@@ -9,8 +9,8 @@
  const options=[
   [["A","Civic"],["B","Gazette"],["C","Chamber"]],
   [["A","Ledger"],["B","Horizontal"]],
-  [["A","A"],["B","B"],["C","C"]],
-  [["A","Print"],["B","Broadcast"]],
+  [["A","A"],["B","B"],["C","C"],["D","D · Chamber Console"],["E","E · Chamber Folio"]],
+  [["A","Print"],["B","Broadcast"],["C","C · Chamber Gallery"],["D","D · Chamber Folio"]],
   [["M1","M1 · Division Floor"],["M2","M2 · Order Paper"],["A","A · Institutional Chamber"],["B","B · Floor Operations"]],
   [["a","A · Briefing"],["b","B · Cabinet room"]]
  ];

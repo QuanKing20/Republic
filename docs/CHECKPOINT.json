@@ -316,6 +316,61 @@
         "?? tests/comparison-v2.test.js",
         "?? tools/qa/comparison/legislature-perf.cjs"
       ]
+    },
+    {
+      "at": "2026-12-15T22:20:53.504Z",
+      "branch": "freebuff/chamber-art-coherence-1215",
+      "head": "08e8842d22bfc4453dcf89808cf5e7d3f085dfe9",
+      "owner": "fb2-chamber-art-coherence-1215",
+      "remote": "08e8842d22bfc4453dcf89808cf5e7d3f085dfe9",
+      "note": "FB2 CHAMBER 02: Chamber Gallery and Folio prototypes for Elections D/E and Press/Poll Watch C/D, semantic art audit, four-size screenshots, contrast, purity, maps/polls, performance, updated V3 gallery/bundle/verify",
+      "dirty": [
+        "M tools/qa/comparison-v3/build.py",
+        " M tools/qa/comparison-v3/bundle.py",
+        " M tools/qa/comparison-v3/install.js",
+        " M tools/qa/comparison-v3/preview.js",
+        " M tools/qa/comparison-v3/start.html",
+        " M tools/qa/comparison-v3/verify.cjs",
+        "?? docs/chamber-art-coherence/",
+        "?? tools/qa/chamber-art-coherence/"
+      ]
+    },
+    {
+      "at": "2026-12-15T22:21:51.686Z",
+      "branch": "freebuff/chamber-art-coherence-1215",
+      "head": "279c954aa3bd1cc78e2114a4571d4d20fa2e7875",
+      "owner": "fb2-chamber-art-coherence-1215",
+      "remote": "279c954aa3bd1cc78e2114a4571d4d20fa2e7875",
+      "note": "FB2 CHAMBER 02: extracted-package verify deep link opens Game/index.html for Chamber Elections/Press/Poll links",
+      "dirty": [
+        "M tools/qa/comparison-v3/verify.cjs"
+      ]
+    },
+    {
+      "at": "2026-12-15T22:28:15.534Z",
+      "branch": "freebuff/chamber-art-coherence-1215",
+      "head": "a59535702f3dfc3b3ead62f2779b02062443e629",
+      "owner": "fb2-chamber-art-coherence-1215",
+      "remote": "a59535702f3dfc3b3ead62f2779b02062443e629",
+      "note": "FB2 CHAMBER 02: exclude campaign-hq from Elections after pixel review and owner mismatch direction; rename Elections D to Chamber Console, keep both Elections treatments plate-free, update audit/docs/gallery/verify",
+      "dirty": [
+        "M docs/chamber-art-coherence/README.md",
+        " M docs/chamber-art-coherence/evidence.json",
+        " M docs/chamber-art-coherence/inventory.json",
+        " M docs/chamber-art-coherence/screens/1280-elections-D.jpg",
+        " M docs/chamber-art-coherence/screens/1440-elections-D.jpg",
+        " M docs/chamber-art-coherence/screens/1920-elections-D.jpg",
+        " M docs/chamber-art-coherence/screens/2560-elections-D.jpg",
+        " M tools/qa/chamber-art-coherence/audit.cjs",
+        " M tools/qa/chamber-art-coherence/chamber-art.css",
+        " M tools/qa/chamber-art-coherence/chamber-art.js",
+        " M tools/qa/chamber-art-coherence/verify.cjs",
+        " M tools/qa/comparison-v3/build.py",
+        " M tools/qa/comparison-v3/bundle.py",
+        " M tools/qa/comparison-v3/install.js",
+        " M tools/qa/comparison-v3/start.html",
+        " M tools/qa/comparison-v3/verify.cjs"
+      ]
     }
   ]
 }
