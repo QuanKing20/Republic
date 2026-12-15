@@ -1,0 +1,52 @@
+# Graphics Recovery 04 — Legislature reconstruction research
+
+Date: 2026-12-15. Scope: presentation and interaction only, isolated behind the Legislature preview setting.
+No lawmaking rule, roll-call threshold, vote weight, save field, portrait, scene asset or other screen is changed.
+
+## Sources read (search-level unless marked read)
+
+- Paradox Interactive, *Victoria 3 Dev Diary #29 — User Experience* (2022-01-12): https://forum.paradoxplaza.com/forum/developer-diary/victoria-3-dev-diary-29-user-experience.1506484 — nested tooltips and "the right information at the right time" as the way to keep dense political and economic state readable.
+- Paradox Interactive, *Victoria 3 Dev Diary #49 — Graphic Overview* (2022-06-08): https://www.paradoxinteractive.com/games/victoria-3/news/dev-diary-49-graphic-overview — visual emphasis belongs where decisions are made, with a clear order of importance among controls.
+- Paradox Interactive, *Victoria 3 Dev Diary #80 — Law Enactment and Revolution Clock in 1.3* (2023-06-04): https://www.paradoxinteractive.com/games/victoria-3/news/dev-diary-80-law-enactment-and-revolution-clock-in-13 — law enactment is displayed as explicit phases (success, advance, debate, stall) rather than a single percentage.
+- OneGov, *Legislative Dashboard Design: 8 Briefing Modules for Gov Affairs*: https://onegov.ai/blog/legislative-dashboard-design — bill timeline/roadmap, committee and floor activity, and a prioritized alerts console. Treats a bill list alone as insufficient.
+- Real Time Gov product overview: https://realtimegov.com/RTG/Public/Product.aspx and features: https://realtimegov.com/RTG/Public/Features.aspx — vote board (Aye/No/NV), daily floor file ("what has voted, what has not"), position matrix, shared whip counts, and caucus directory.
+- The Whip product page: https://stategov.io/whip — whip board where every seat is a member, marked yes, leaning, or still to call, with one shared count.
+- Omoniyi Alimi, *House* case study: https://omoniyialimi.com/house — separate modules for referral, roster management and voting; keep referral context next to a dense list without abandoning the list.
+- Legislative assembly dashboards/order papers: https://www.assembly.ab.ca/assembly-business/assembly-dashboard and https://leg.wa.gov/help/detailed-legislative-reports-help?showall=true — bill summary pages with a visual progress path, sponsor and roll-call history; formal order papers and chamber sittings.
+- Republic's own sourced procedure note: `docs/research/legislative-procedure.md` (U.S. Constitution, House/Senate rules, NCSL veto thresholds; search-level verification recorded there). The game's thresholds, roll-call codes (Yea, Nay, Present, Not Voting) and chamber rules are already modelled and are not changed here.
+
+## Findings for the reconstruction
+
+1. Strategy players need two different reads of a legislature: **where the room stands** (seats, party balance, committees, leadership, recorded divisions) and **what to do next** (bills in motion, blockers, count, vote, negotiation). Combining both in one long stack of cards hides the second behind the first.
+2. A seating plan earns its space only when it answers a question: party balance, trust, or the likely vote on a named bill. The existing `hemi()` supplies real, clickable seats; the screen must label what the colours mean and never present predicted support as a recorded vote.
+3. Committee composition is real data already in `G.cm`: party tallies, chair, and whether the player sits or chairs. Showing the party split, chair and the player's assignment makes committees a political map, not a link list.
+4. A workflow view should surface, in order: next action per bill, pipeline stage counts, the projected count and named coalition blocs with real `talk()` negotiation controls, and the seating plan coloured by the selected bill. Stage names come from the shipped model (`STG`, `stages()`).
+5. Roll-call records are historical facts: show Yea, Nay, Present and Not Voting counts and the names behind a disclosure; never mix them into the projection display.
+6. Dense data needs a quiet visual hierarchy: one masthead, one primary seating figure, muted secondary metadata, and controls that keep the game's own handlers (`bCard`, `focusBill`, `talk`, `setAct`, `setPcm`, `cauJoin`/`cauLeave`, `openPro`).
+
+## Two isolated alternatives
+
+- **A · Institutional Chamber** (dark walnut/brass, classical civic register): a large seating plan beside the chamber's arithmetic and leaders; real committee cards showing party composition, chair and your assignment with seat requests; your legislation and a chamber business table; recorded division with named breakdown; caucuses and the legislative record.
+- **B · Floor Operations** (slate/teal command layout): at-a-glance KPI strip; next-action cards with the bill's real next step; a four-stage pipeline (committee, calendar, conference, awaiting signature); a floor-count panel with projected yea/undecided/nay, threshold verdict and coalition blocs with real Talk controls; the seating plan and filter beside it; then legislation, committees and the record.
+
+Both are scoped (`.lgx-*` markup and `src/legislature.css`), call only shipped read helpers and handlers, keep `ST.lg=0` as the unchanged original, and leave the existing M1/M2 previews intact. No new runtime dependency, no invented votes, no changes to simulation or save schema (`SAVE_VER` 11). The owner chooses any direction before production adoption.
+
+## Implementation check against the research
+
+- **One masthead, two reads.** A is the room: seating as the hero, chamber arithmetic, balance, leadership, committee map, own legislation, chamber business, division record, caucuses. B is the workflow: KPI strip, next actions, four-stage pipeline, floor count with named coalition blocs, then the room (seating/leaders) and the institutional record. The owner can choose which emphasis the production screen should take.
+- **Seating answers a question.** The colour filter reads party/wing, trust or the likely vote on a named bill; the legend states what each colour means; projection panels say "Projection from current positions, not a recorded result." A player's explicit vote (when it differs or is recorded) is written into their own seat's label and fill, matching the existing M1/M2 behaviour.
+- **Committees are a political map.** Each card computes its Democratic/Republican/other composition from `G.cm`, names the chair with a portrait, marks "You sit on this committee" / "You chair this committee" and keeps the real `setPcm` preference controls for members.
+- **Roll calls stay historical.** The division panel counts Yea, Nay, Present and Not Voting from `b.rcl` and groups names by recorded vote; it is separate from every projection display. Its empty state says no division has been recorded rather than showing a zero roll call.
+- **All controls are shipped handlers.** `bCard` (vote yea/nay, discharge, hearing, scheduling, signature/veto, sign-ask), `focusBill`, `talk`, `setAct`, `setPcm`, `cauJoin`/`cauLeave`, `openPro`, `HM` filter and chamber tabs route to the same functions the original screen uses. No flat bonuses, no local state, no invented votes.
+- **Rendering is pure.** `lgxVariant` resolves `ST.lg` 3/4 (or a review query override); `legRecoveryView` renders through `LGX`, catches a failure and restores the original with a notice; `LGX.reset()` clears the per-render projection cache. Rendering creates no person, draws no random number and does not mutate `G`; repeated renders are deterministic.
+- **Scope and limitations.** The existing original and M1/M2 previews are untouched. The layout is a review candidate behind a setting/query override, not a default replacement; the owner picks a direction before production adoption. The single-extraction owner ZIP belongs to Work's combined integration package and is not published by this isolated lane.
+
+## Evidence (2026-12-15)
+
+- `tests/legislature-recovery.test.js` (8 tests): wiring and option coverage, original/M1/M2 preservation, distinct real A/B compositions with seat counts and division data, shipped handlers, citizen read-only, committee chair/leader controls, render-failure fallback, deterministic no-random/no-save-mutation rendering.
+- `tests/globals.test.js` and related office/congress/game/desktop-audit tests pass; `node tools/audit-m16.js` reports 0 errors, 0 defects, 0 overflow.
+- `tools/qa/legislature-review.js` (Playwright): baseline from the exact base archive and after captures on this branch. 32 JPEG captures: before/after at 1280×720, 1440×900, 1920×1080 and 2560×1600; full-page 1440×900; and A/B states for citizen, federal legislator (U.S. House, 435 seats), committee chair + chamber leader, live negotiation, open campaign/amendment panel and selected bill/floor count. Every viewport/state passed overflow, clipping, accessible-name, handler, alt-text, low-contrast and page-error checks.
+- Interaction walk for both designs: settings persistence and reload/`loadText`, in-place filter updates, vote yea/nay delta in the projection (own seat aria-label updates), committee preference saved, keyboard member finder and seat activation, campaign open, amendment offer (bill amended and office budget charged), Talk meeting open/end, caucus Leave, and focus indicators on tab stops.
+- Performance at 1440×900 (median of 7 renders, same fixture): original 10.3 ms / M1 15.3 ms / M2 14.3 ms / A 14.1 ms / B 14.9 ms; 1,564 / 1,811 / 1,807 / 1,879 / 1,967 DOM nodes. The increase over the lean original is investigated in `QA/screenshots/graphics-legislature-review/evidence.json`: both new layouts are at or below the shipped M1/M2 preview cost and stay under 16 ms; heap delta tracks added DOM nodes and text (per-node heap delta stays close to baseline) with deterministic repeated renders and no state growth.
+- Full tracked suite on this tree: **1,739 tests, 1,727 pass, 12 skipped, 0 fail** (181.1 s). The three hash-pinned evidence files affected legitimately by the menu option and harness load entry (`tests/harness.js` -> `QA/screenshots/save-integrity/gov.json`; `src/menu.js` -> `art-executive-optin/evidence.json` and `resilience.json`) were regenerated with their runners (`rejects: []`, `maxDiff: 0`) and pass; no assertion was weakened or skipped.
+- Published review gallery: `QA/screenshots/graphics-legislature-review/gallery.html` with `evidence.json` and all captures.

@@ -1,7 +1,7 @@
 name: desktop-head-security
 on:
   pull_request:
-    branches: [freebuff/player-experience-232, work/closure-233, work/checkpoint-guard-234, work/desktop-integration-e496]
+    branches: [freebuff/player-experience-232, work/closure-233, work/checkpoint-guard-234, work/desktop-integration-e496, work/desktop-next-1214]
 permissions:
   contents: read
 jobs:

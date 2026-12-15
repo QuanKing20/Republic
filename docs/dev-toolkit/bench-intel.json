@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-14T17:29:48.360Z",
+ "generatedAt": "2026-12-14T18:14:44.761Z",
  "node": "v26.14.0",
  "platform": "win32",
- "revision": "8172feb76d607b652722d5b2d68c140b718bf4c9",
+ "revision": "f26cc94675864a94b85f7cdcb094dc1c8be4aa82",
  "corpus": {
   "sourceFiles": 61,
   "definitions": 4137,
-  "tests": 200,
+  "tests": 204,
   "duplicateFunctionNames": 27
  },
  "symbols": {
@@ -44,23 +44,23 @@
  },
  "timings": {
   "buildMs": {
-   "depmap": 337.1,
-   "intel": 397.89
+   "depmap": 475.7,
+   "intel": 567.23
   },
   "queryMs": {
-   "grep": 603.84,
-   "intel": 9.23,
-   "depmap": 4.62
+   "grep": 869.31,
+   "intel": 9.36,
+   "depmap": 6.54
   },
   "perQueryMs": {
-   "grep": 37.74,
-   "intel": 0.577,
-   "depmap": 0.289
+   "grep": 54.332,
+   "intel": 0.585,
+   "depmap": 0.409
   }
  },
  "heap": {
-  "depmapRetainedMB": 8.6,
-  "intelRetainedMB": 33.71440887451172
+  "depmapRetainedMB": 11.9,
+  "intelRetainedMB": 27.138198852539062
  },
  "rows": {
   "symbolRows": [
@@ -405,8 +405,8 @@
     ],
     "depmap": [
      "src/office.js",
-     "src/exdesk.js",
-     "src/policy.js"
+     "src/save-store.js",
+     "src/exdesk.js"
     ],
     "grepHit": 1,
     "intelHit": 0,

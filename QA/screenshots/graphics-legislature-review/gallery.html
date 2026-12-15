@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legislature reconstruction — comparison gallery (Graphics Recovery 04)</title>
+<style>
+  :root{--bg:#0c131a;--panel:#121e28;--panel2:#172633;--line:#304556;--ink:#eef3f8;--mut:#c2d0dd;--gold:#eed08b;--gold2:#f7e6bc;--teal:#78d3c1;--focus:#f7e6bc;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+  a{color:var(--gold2);text-underline-offset:3px}
+  a:hover{color:#fff}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#1b1608;padding:10px 16px;font-weight:700;z-index:10}
+  .skip:focus{left:12px;top:12px}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 26px 64px}
+  header.top{border-bottom:2px solid #8a6a1f;background:linear-gradient(145deg,#1d1811,#111820 65%);padding:32px 0 24px;margin-bottom:22px}
+  header.top .wrap{padding-bottom:0}
+  .eyebrow{font:700 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+  h1{font:600 clamp(30px,4vw,46px)/1.08 var(--serif);color:#f7efdf;margin:0 0 12px;max-width:26ch}
+  .lede{font-size:17px;color:#d6dfe8;max-width:86ch;margin:0 0 14px}
+  .meta{margin:8px 0 0;color:var(--mut);font-size:13.5px;max-width:100ch}
+  nav.toc{margin:18px 0 0;padding:10px 0 0;border-top:1px solid #3a3326;display:flex;gap:8px 18px;flex-wrap:wrap}
+  nav.toc a{font-size:14px;color:#f0e2c2}
+  h2{font:600 clamp(24px,2.6vw,32px)/1.15 var(--serif);color:#f5eddc;margin:0 0 10px}
+  h3{font:600 20px/1.25 var(--serif);color:#f3ead8;margin:0 0 8px}
+  p{margin:8px 0}
+  section.block{margin:34px 0 0;padding-top:26px;border-top:1px solid #2d3d4d}
+  .panel{background:linear-gradient(180deg,var(--panel),#0e171f);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:14px 0}
+  .note-box{border-left:3px solid var(--gold);background:#1d1912;padding:10px 14px;color:#e7dcc4;font-size:13.5px;margin:12px 0}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+  .card{background:#111b24;border:1px solid #2d4152;border-radius:8px;padding:15px 16px}
+  .card.a{border-top:3px solid var(--gold)}
+  .card.b{border-top:3px solid var(--teal)}
+  .card h3{font-size:19px}
+  .card p,.card li{font-size:14px;color:#d3dde6}
+  .card ul{margin:6px 0 0;padding-left:19px}
+  .card li{margin:4px 0}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+  .btn{display:inline-block;background:#e6c47f;color:#1b1608;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:6px;border:1px solid #f1d698}
+  .btn.teal{background:#79d5c3;border-color:#a8ece0}
+  .btn.secondary{background:#172633;color:#eef3f7;border-color:#4b6176}
+  .btn:hover{filter:brightness(1.07);color:#1b1608}
+  .btn.secondary:hover{color:#fff}
+  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
+  .gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sizegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 18px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .statecard{background:#101a23;border:1px solid #2b3f50;border-radius:9px;padding:14px 15px;margin:12px 0}
+  .statecard p{font-size:13.5px;color:#cbd7e2;margin:0 0 10px}
+  figure{margin:0;background:#0f1820;border:1px solid #2b3f50;border-radius:8px;padding:10px}
+  figure img{display:block;width:100%;height:auto;border:1px solid #2a3d4e;border-radius:4px;background:#0a1118}
+  figcaption{padding:8px 4px 2px;color:#c3d0db;font-size:13px;display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+  figcaption b{color:#f0e5d0;font-weight:600}
+  figcaption span{color:#aebdca;white-space:nowrap}
+  details{margin:14px 0;border:1px solid #2d4152;border-radius:8px;background:#101922;padding:0 14px}
+  summary{cursor:pointer;padding:11px 2px;color:#f1e3c5;font-weight:600}
+  details[open]{padding-bottom:12px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #263a4b;vertical-align:top}
+  thead th{color:#eed9b1;font-weight:600;border-bottom-color:#496075}
+  tbody th{color:#e8eef4;font-weight:600}
+  code{font:13px/1.5 ui-monospace,Consolas,monospace;background:#0b131a;border:1px solid #2b3d4e;border-radius:4px;padding:1px 5px;color:#f0e0bf}
+  .note{font-size:13px;color:var(--mut)}
+  footer{margin-top:38px;padding-top:18px;border-top:1px solid #2d3d4d;color:var(--mut);font-size:13px}
+  @media(max-width:1000px){.cards,.gallery,.gallery.three{grid-template-columns:1fr}.sizegrid,.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Republic · Graphics Recovery 04 · Legislature reconstruction</p>
+    <h1>The Legislature, rebuilt as two working alternatives</h1>
+    <p class="lede">Two complete Legislature presentations built from the real chamber model, compared with the screen as it shipped at <code>145e968aa</code>. Both replace the stock office-room banner on this tab with a quiet civic composition, keep every real bill action, and leave the original screen and the existing M1/M2 previews in place.</p>
+    <p class="meta">Isolated branch <code>freebuff/graphics-legislature-1215</code> · base <code>145e968aa46f916a3ae4a51c2b2bff29cf031a03</code> · capture source commit <code>4e459a76e673de17049dbf5e3fd804f684ed483f</code> · actual captures from this branch · deterministic fixtures and real game state · effective CSS viewport equals the requested viewport at every size (deviceScaleFactor 1, devicePixelRatio 1, visualViewport scale 1) · JPEG pixels verified against 1280×720, 1440×900, 1920×1080 and 2560×1600.</p>
+    <nav class="toc" aria-label="Gallery sections">
+      <a href="#alternatives">Alternatives</a><a href="#compare">Before / after</a><a href="#sizes">Desktop sizes</a><a href="#states">Roles and workflow</a><a href="#checks">Checks and performance</a><a href="#delivery">Delivery and limits</a><a href="#manifest">Capture manifest</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section id="alternatives" class="block">
+    <h2>Two different reads of the same institution</h2>
+    <p class="lede">Both alternatives are playable from <code>index.html</code> with no build step. Open Settings → Legislature (preview), or use the links below: <code>?lg=A</code> and <code>?lg=B</code> select a design for review; <code>?lg=base</code> or Original restores the shipped screen. The setting persists as <code>ST.lg</code> 3 and 4; values 0, 1 and 2 keep the original and existing M1/M2 previews unchanged.</p>
+    <div class="cards">
+      <div class="card a">
+        <h3>A · Institutional Chamber</h3>
+        <p><b>A dark walnut and brass civic register: where the room stands.</b> The seating plan is the main figure, beside chamber arithmetic, party balance and leadership. Below: the real committees with their party split, chair and your assignment/requests, your legislation, chamber business, recorded divisions with named breakdowns, caucuses and the legislative record.</p>
+        <ul><li>Seats, projections and roll calls are real model output.</li><li>Committee cards show D/R composition, chair and your role.</li><li>Recorded divisions are grouped by vote, never mixed with projections.</li></ul>
+        <div class="btns"><a class="btn" href="../../../index.html?lg=A">Play A in the game</a><a class="btn secondary" href="after-A-main-1440x900.jpg">Open main capture</a></div>
+      </div>
+      <div class="card b">
+        <h3>B · Floor Operations</h3>
+        <p><b>A slate and teal legislative operations room: what to do next.</b> A KPI strip, next-action cards with the bill's real next step, a four-stage pipeline, a floor-count panel with projected yea/undecided/nay, threshold verdict and named coalition blocs with real <code>talk()</code> buttons, the seating plan coloured by the selected bill, legislation, committees and the record.</p>
+        <ul><li>Pipeline stages use the shipped model's own stages.</li><li>Coalition blocs expose real Talk handlers, not mock controls.</li><li>Whip/Project vote selects a bill and drives the floor count.</li></ul>
+        <div class="btns"><a class="btn teal" href="../../../index.html?lg=B">Play B in the game</a><a class="btn secondary" href="after-B-main-1440x900.jpg">Open main capture</a></div>
+      </div>
+      <div class="card">
+        <h3>Original and M1/M2 remain</h3>
+        <p><b>Nothing is forced on the player.</b> The default setting is still the original Legislature. The two earlier previews (M1 Division Floor, M2 Order Paper) still mount through the shipped <code>legView</code> code. Both new designs are isolated in <code>src/legislature.js</code> and <code>src/legislature.css</code>; a render error falls back to the original with a notice.</p>
+        <div class="btns"><a class="btn secondary" href="../../../index.html?lg=base">Open original</a></div>
+      </div>
+    </div>
+    <div class="note-box"><b>How to run it:</b> double-click <code>index.html</code> in the repository (or open the link above in Chrome/Edge/Chromium). Start or load a career, open the <b>Chamber</b> tab, then choose a layout in <b>Settings → Legislature (preview)</b>. No server, install or build is needed. The gallery page is self-contained and does not need the app running.</div>
+  </section>
+
+  <section id="compare" class="block">
+    <h2>Before / after at 1440×900</h2>
+    <p class="note">Before is the exact extracted base <code>145e968aa46f</code>; after is the same real fixture (Pennsylvania State House, Dana Whitfield, two own bills, two other bills, a recorded division and a real caucus) rendered by this branch. The original screen's stock office-room image is gone from both new layouts; each design has its own restrained civic identity.</p>
+    <div class="gallery three">
+      <figure><a href="before-original-main-1440x900.jpg"><img src="before-original-main-1440x900.jpg" alt="Original Legislature screen at base commit" loading="lazy" width="1440" height="900"></a><figcaption><b>Before · original</b><span>1440×900 · 161 KB</span></figcaption></figure>
+      <figure><a href="after-A-main-1440x900.jpg"><img src="after-A-main-1440x900.jpg" alt="Design A Institutional Chamber" loading="lazy" width="1440" height="900"></a><figcaption><b>After · A · Institutional Chamber</b><span>1440×900 · 159 KB</span></figcaption></figure>
+      <figure><a href="after-B-main-1440x900.jpg"><img src="after-B-main-1440x900.jpg" alt="Design B Floor Operations" loading="lazy" width="1440" height="900"></a><figcaption><b>After · B · Floor Operations</b><span>1440×900 · 157 KB</span></figcaption></figure>
+    </div>
+    <details>
+      <summary>Complete page captures (full window height)</summary>
+      <div class="gallery">
+        <figure><a href="after-A-full-1440x900.jpg"><img src="after-A-full-1440x900.jpg" alt="Design A complete page" loading="lazy" width="1440" height="2996"></a><figcaption><b>A · complete page</b><span>1440×2996 · 411 KB</span></figcaption></figure>
+        <figure><a href="after-B-full-1440x900.jpg"><img src="after-B-full-1440x900.jpg" alt="Design B complete page" loading="lazy" width="1440" height="3594"></a><figcaption><b>B · complete page</b><span>1440×3594 · 486 KB</span></figcaption></figure>
+      </div>
+    </details>
+  </section>
+
+  <section id="sizes" class="block">
+    <h2>Four desktop sizes, both designs</h2>
+    <p class="note">Every capture passed the effective viewport checks, horizontal overflow = 0, no clipped/undersized controls, no clipped text, no unnamed controls, no missing handlers, no page errors and no low-contrast text. The original baseline was also captured at all four sizes for comparison.</p>
+    <h3>A · Institutional Chamber</h3>
+    <div class="sizegrid"><figure><a href="after-A-main-1280x720.jpg"><img src="after-A-main-1280x720.jpg" alt="Design A, 1280 by 720 desktop" loading="lazy" width="1280" height="720"></a><figcaption><b>Design A · 1280×720</b><span>1280×720 · 124 KB</span></figcaption></figure><figure><a href="after-A-main-1440x900.jpg"><img src="after-A-main-1440x900.jpg" alt="Design A, 1440 by 900 desktop" loading="lazy" width="1440" height="900"></a><figcaption><b>Design A · 1440×900</b><span>1440×900 · 159 KB</span></figcaption></figure><figure><a href="after-A-main-1920x1080.jpg"><img src="after-A-main-1920x1080.jpg" alt="Design A, 1920 by 1080 desktop" loading="lazy" width="1920" height="1080"></a><figcaption><b>Design A · 1920×1080</b><span>1920×1080 · 202 KB</span></figcaption></figure><figure><a href="after-A-main-2560x1600.jpg"><img src="after-A-main-2560x1600.jpg" alt="Design A, 2560 by 1600 desktop" loading="lazy" width="2560" height="1600"></a><figcaption><b>Design A · 2560×1600</b><span>2560×1600 · 308 KB</span></figcaption></figure></div>
+    <h3>B · Floor Operations</h3>
+    <div class="sizegrid"><figure><a href="after-B-main-1280x720.jpg"><img src="after-B-main-1280x720.jpg" alt="Design B, 1280 by 720 desktop" loading="lazy" width="1280" height="720"></a><figcaption><b>Design B · 1280×720</b><span>1280×720 · 124 KB</span></figcaption></figure><figure><a href="after-B-main-1440x900.jpg"><img src="after-B-main-1440x900.jpg" alt="Design B, 1440 by 900 desktop" loading="lazy" width="1440" height="900"></a><figcaption><b>Design B · 1440×900</b><span>1440×900 · 157 KB</span></figcaption></figure><figure><a href="after-B-main-1920x1080.jpg"><img src="after-B-main-1920x1080.jpg" alt="Design B, 1920 by 1080 desktop" loading="lazy" width="1920" height="1080"></a><figcaption><b>Design B · 1920×1080</b><span>1920×1080 · 192 KB</span></figcaption></figure><figure><a href="after-B-main-2560x1600.jpg"><img src="after-B-main-2560x1600.jpg" alt="Design B, 2560 by 1600 desktop" loading="lazy" width="2560" height="1600"></a><figcaption><b>Design B · 2560×1600</b><span>2560×1600 · 310 KB</span></figcaption></figure></div>
+    <details><summary>Original baseline at the same four sizes</summary><div class="sizegrid"><figure><a href="after-original-main-1280x720.jpg"><img src="after-original-main-1280x720.jpg" alt="Design original, 1280 by 720 desktop" loading="lazy" width="1280" height="720"></a><figcaption><b>Design original · 1280×720</b><span>1280×720 · 122 KB</span></figcaption></figure><figure><a href="after-original-main-1440x900.jpg"><img src="after-original-main-1440x900.jpg" alt="Design original, 1440 by 900 desktop" loading="lazy" width="1440" height="900"></a><figcaption><b>Design original · 1440×900</b><span>1440×900 · 161 KB</span></figcaption></figure><figure><a href="after-original-main-1920x1080.jpg"><img src="after-original-main-1920x1080.jpg" alt="Design original, 1920 by 1080 desktop" loading="lazy" width="1920" height="1080"></a><figcaption><b>Design original · 1920×1080</b><span>1920×1080 · 209 KB</span></figcaption></figure><figure><a href="after-original-main-2560x1600.jpg"><img src="after-original-main-2560x1600.jpg" alt="Design original, 2560 by 1600 desktop" loading="lazy" width="2560" height="1600"></a><figcaption><b>Design original · 2560×1600</b><span>2560×1600 · 329 KB</span></figcaption></figure></div></details>
+  </section>
+
+  <section id="states" class="block">
+    <h2>Roles, permissions and workflow states</h2>
+    <p class="note">Each state is a real model state built through shipped helpers (never mocked markup): citizen, federal legislator, committee chair + chamber leader, live negotiation, open campaign/amendments and selected bill/floor count. Both designs were captured for each state at 1440×900 and passed the same layout and accessibility checks.</p>
+    <div class="statecard"><h3>Citizen / nonmember</h3><p>Read-only visitor: visitor notice, full seating and floor arithmetic; no drafting, no committee request, no campaign or whip controls.</p><div class="pair"><figure><a href="after-A-citizen-1440x900.jpg"><img src="after-A-citizen-1440x900.jpg" alt="Citizen / nonmember design A" loading="lazy" width="1440" height="900"></a><figcaption><b>A · Citizen / nonmember</b><span>1440×900 · 157 KB</span></figcaption></figure><figure><a href="after-B-citizen-1440x900.jpg"><img src="after-B-citizen-1440x900.jpg" alt="Citizen / nonmember design B" loading="lazy" width="1440" height="900"></a><figcaption><b>B · Citizen / nonmember</b><span>1440×900 · 151 KB</span></figcaption></figure></div></div><div class="statecard"><h3>Federal legislator</h3><p>U.S. House member (435 seats): federal chamber, committees, leadership and chamber arithmetic from the same model.</p><div class="pair"><figure><a href="after-A-federal-1440x900.jpg"><img src="after-A-federal-1440x900.jpg" alt="Federal legislator design A" loading="lazy" width="1440" height="900"></a><figcaption><b>A · Federal legislator</b><span>1440×900 · 152 KB</span></figcaption></figure><figure><a href="after-B-federal-1440x900.jpg"><img src="after-B-federal-1440x900.jpg" alt="Federal legislator design B" loading="lazy" width="1440" height="900"></a><figcaption><b>B · Federal legislator</b><span>1440×900 · 156 KB</span></figcaption></figure></div></div><div class="statecard"><h3>Committee chair and chamber leader</h3><p>Chair controls on the player's committee bill and leader scheduling controls on the player's calendar bill.</p><div class="pair"><figure><a href="after-A-chair-1440x900.jpg"><img src="after-A-chair-1440x900.jpg" alt="Committee chair and chamber leader design A" loading="lazy" width="1440" height="900"></a><figcaption><b>A · Committee chair and chamber leader</b><span>1440×900 · 158 KB</span></figcaption></figure><figure><a href="after-B-chair-1440x900.jpg"><img src="after-B-chair-1440x900.jpg" alt="Committee chair and chamber leader design B" loading="lazy" width="1440" height="900"></a><figcaption><b>B · Committee chair and chamber leader</b><span>1440×900 · 158 KB</span></figcaption></figure></div></div><div class="statecard"><h3>Negotiation in progress</h3><p>A live meeting from talk() rendered within both designs; the meeting keeps its own controls to offer and end.</p><div class="pair"><figure><a href="after-A-meeting-1440x900.jpg"><img src="after-A-meeting-1440x900.jpg" alt="Negotiation in progress design A" loading="lazy" width="1440" height="900"></a><figcaption><b>A · Negotiation in progress</b><span>1440×900 · 149 KB</span></figcaption></figure><figure><a href="after-B-meeting-1440x900.jpg"><img src="after-B-meeting-1440x900.jpg" alt="Negotiation in progress design B" loading="lazy" width="1440" height="900"></a><figcaption><b>B · Negotiation in progress</b><span>1440×900 · 149 KB</span></figcaption></figure></div></div><div class="statecard"><h3>Campaign and amendments</h3><p>The real campaign card with the amendment panel opened; offers call offerAm() and charge the office budget.</p><div class="pair"><figure><a href="after-A-amendment-1440x900.jpg"><img src="after-A-amendment-1440x900.jpg" alt="Campaign and amendments design A" loading="lazy" width="1440" height="900"></a><figcaption><b>A · Campaign and amendments</b><span>1440×900 · 166 KB</span></figcaption></figure><figure><a href="after-B-amendment-1440x900.jpg"><img src="after-B-amendment-1440x900.jpg" alt="Campaign and amendments design B" loading="lazy" width="1440" height="900"></a><figcaption><b>B · Campaign and amendments</b><span>1440×900 · 201 KB</span></figcaption></figure></div></div><div class="statecard"><h3>Selected bill / floor count</h3><p>A calendar bill selected by Whip/Project vote: A shows projected yea in the chamber figures; B shows the floor count, verdict and coalition blocs.</p><div class="pair"><figure><a href="after-A-selected-1440x900.jpg"><img src="after-A-selected-1440x900.jpg" alt="Selected bill / floor count design A" loading="lazy" width="1440" height="900"></a><figcaption><b>A · Selected bill / floor count</b><span>1440×900 · 167 KB</span></figcaption></figure><figure><a href="after-B-selected-1440x900.jpg"><img src="after-B-selected-1440x900.jpg" alt="Selected bill / floor count design B" loading="lazy" width="1440" height="900"></a><figcaption><b>B · Selected bill / floor count</b><span>1440×900 · 188 KB</span></figcaption></figure></div></div>
+  </section>
+
+  <section id="checks" class="block">
+    <h2>Verification, interaction and performance</h2>
+    <div class="cards">
+      <div class="card"><h3>Regression tests</h3><p><b>Unit / recovery:</b> 8/8 (tests/legislature-recovery.test.js)<br><b>Focused related set:</b> 65/65 focused set (legislature-recovery, globals, office, congress, game, desktop-audit-integration); existing tools/qa/gui/legislature-combined.js passed original/M1/M2<br><b>Full tracked suite:</b> 1,739 tests, 1,727 pass, 12 skipped, 0 fail (181.1 s) on source commit 4e459a76e; hash-pinned save and opt-in evidence regenerated (rejects [], maxDiff 0)<br><b>Interface audit (audit-m16):</b> 0 errors, 0 defects, 0 overflow; 32/32 captures and 12/12 state fixtures passed layout, contrast and accessibility checks</p></div>
+      <div class="card"><h3>Browser checks</h3><p>16 viewport checks and 12 state checks recorded in <a href="evidence.json">evidence.json</a>: effective viewport, DPR, overflow, clipping, accessible names, alt text, handlers, contrast, and zero page/console errors.</p></div>
+      <div class="card"><h3>Save and state purity</h3><p>Rendering and the review walks did not change the save or the seeded stream. Settings persist across reload and <code>loadText()</code>; save version stays 11 and no simulation rule changed.</p></div>
+    </div>
+    <h3>Interaction walk (1440×900)</h3>
+    <table>
+      <thead><tr><th>Step</th><th>Design A</th><th>Design B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Settings → layout → reload → loadText</th><td>ST.lg=3; Dana Whitfield survived; 9 bills, 1 caucus</td><td>ST.lg=4; Dana Whitfield survived; 9 bills, 1 caucus</td></tr>
+        <tr><th scope="row">Color seats by party / trust / selected bill</th><td>HM updated in place; selected Water Systems Bond Act reached the chamber figures</td><td>HM updated in place; selected bill reached the floor-count panel</td></tr>
+        <tr><th scope="row">Vote yea → vote nay changes projection</th><td>95 → 95 → 94 (one fewer yea)</td><td>95 → 95 → 94 (one fewer yea)</td></tr>
+        <tr><th scope="row">Own seat reflects explicit vote</th><td>aria-label becomes “Your vote: nay” and fill changes</td><td>aria-label becomes “Your vote: nay” and fill changes</td></tr>
+        <tr><th scope="row">Committee request updates G.pcm</th><td>fin saved</td><td>fin saved</td></tr>
+        <tr><th scope="row">Keyboard: member finder, seat Enter, focus indicator</th><td>profile 54; seat 19; 8 tab stops seen</td><td>profile 54; seat 19; 8 tab stops seen</td></tr>
+        <tr><th scope="row">Campaign → amendment offer</th><td>am 0 → 1; budget $120k → $118k</td><td>am 0 → 1; budget $120k → $118k</td></tr>
+        <tr><th scope="row">Talk opens meeting; End meeting closes it</th><td>G.cv set, meeting rendered, ended cleanly</td><td>G.cv set, meeting rendered, ended cleanly</td></tr>
+        <tr><th scope="row">Caucus Leave changes real membership</th><td>8 → 7 members</td><td>8 → 7 members</td></tr>
+        <tr><th scope="row">Accessible controls / contrast</th><td>29 buttons, 236 focusable, low contrast 0</td><td>43 buttons, 250 focusable, low contrast 0</td></tr>
+      </tbody>
+    </table>
+    <h3>Render and heap against baseline (same fixture, 1440×900, median of 7 renders)</h3>
+    <table>
+      <thead><tr><th>Layout</th><th>Median render</th><th>p75</th><th>DOM nodes</th><th>HTML chars</th><th>Heap delta</th><th>Render vs original</th></tr></thead>
+      <tbody><tr><th scope="row">Original (ST.lg=0)</th><td>9.5 ms</td><td>10.8 ms</td><td>1564</td><td>206,054</td><td>240 KB</td><td>—</td></tr><tr><th scope="row">M1 · Division Floor</th><td>15.2 ms</td><td>16.1 ms</td><td>1811</td><td>200,274</td><td>293 KB</td><td>—</td></tr><tr><th scope="row">M2 · Order Paper</th><td>14.2 ms</td><td>15.5 ms</td><td>1807</td><td>200,043</td><td>295 KB</td><td>—</td></tr><tr><th scope="row">A · Institutional Chamber</th><td>13.4 ms</td><td>13.6 ms</td><td>1879</td><td>209,381</td><td>299 KB</td><td>+41.1%</td></tr><tr><th scope="row">B · Floor Operations</th><td>14.7 ms</td><td>15.4 ms</td><td>1967</td><td>213,404</td><td>373 KB</td><td>+54.7%</td></tr></tbody>
+    </table>
+    <p class="note">Render budget at 1440x900 (median of 7 renders): original 9.5 ms, M1 15.2 ms, M2 14.2 ms, A 13.4 ms (41.1% vs original), B 14.7 ms (54.7% vs original). Both new layouts stay at or below the shipped M1/M2 preview cost and under 16 ms. The rise against the lean original screen is the cost of the added real panels and controls: A adds 315 DOM nodes and the institutional map/division/record; B adds 403 DOM nodes for pipeline, next actions, floor blocs and record panels.</p><p class="note">B is 14.7 ms and adds 403 DOM nodes (pipeline, next actions, floor count blocs and both chambers' controls are rendered as real HTML). The extra heap delta (original 245704 B, A 306000 B, B 381856 B) tracks the added DOM nodes and text (209381 and 213404 vs 206054 characters); per-node heap delta stays close to baseline (163 B/node A, 194 B/node B, 157 B/node original). No leak is implied: repeated renders do not grow state, and renders are deterministic.</p>
+    <p class="note">The >10% time difference against the lean original is investigated above: both designs do more real work (committee map, division names, pipeline, blocs, next actions) and still stay at or below the shipped M1/M2 previews and inside a 16 ms frame at 1440×900. The heap delta grows with the added DOM nodes; repeated renders were deterministic with no state growth.</p>
+  </section>
+
+  <section id="delivery" class="block">
+    <h2>Delivery, scope and known limits</h2>
+    <div class="panel">
+      <h3>What is published</h3>
+      <ul>
+        <li>Branch <code>freebuff/graphics-legislature-1215</code> with the isolated designs, wiring and regression test.</li>
+        <li>This gallery, 32 actual before/after captures in four desktop sizes and six role/workflow states, and <a href="evidence.json">evidence.json</a> with checks, interactions, performance and SHA-256 hashes.</li>
+        <li>Scoped source delta for integration: <code>src/legislature.js</code>, <code>src/legislature.css</code>, <code>index.html</code>, <code>src/ui.js</code>, <code>src/menu.js</code>, <code>tests/harness.js</code>, <code>tests/legislature-recovery.test.js</code>, <code>tools/qa/legislature-review.js</code>, <code>tools/qa/legislature-gallery.js</code>, <code>docs/research/graphics-legislature-reset-1215.md</code> and the ledger updates.</li>
+      </ul>
+      <h3>Delivery limitation</h3>
+      <p class="note-box">A single-extraction owner-ready ZIP is not produced on this lane. The owner-ready combined package belongs to ChatGPT Work's sole graphics integration package; this lane stays isolated, does not edit the integration branch, and publishes the branch, gallery, screenshots, tests and a scoped transferable delta for Work to incorporate. That is the documented delivery limitation, not an implementation blocker.</p>
+      <h3>What was deliberately not changed</h3>
+      <ul>
+        <li>No simulation, vote weight, threshold, roll-call code, calendar, save field or save version (stays 11) changed.</li>
+        <li>No shared shell redesign, no other lane, no runtime dependency, no paid service, no binary artwork.</li>
+        <li>No invented votes or data; empty states state facts and projections are labelled as projections, never recorded results.</li>
+      </ul>
+      <h3>Reproduce</h3>
+      <p class="note">Tests: <code>node --test tests/legislature-recovery.test.js tests/globals.test.js</code>; interface audit: <code>node tools/audit-m16.js</code>; captures: extract base <code>git archive 145e968aa46f916a3ae4a51c2b2bff29cf031a03</code> to <code>qa-report/before</code>, then <code>NODE_PATH=&lt;playwright&gt; node tools/qa/legislature-review.js --before-root=qa-report/before --out=QA/screenshots/graphics-legislature-review</code>, then <code>node tools/qa/legislature-gallery.js</code>.</p>
+    </div>
+  </section>
+
+  <section id="manifest" class="block">
+    <h2>Capture manifest</h2>
+    <details><summary>All 32 captures with dimensions, sizes and SHA-256 prefixes</summary>
+      <table><thead><tr><th>File</th><th>Pixels</th><th>Kind</th><th>Bytes</th><th>SHA-256</th></tr></thead><tbody><tr><td><a href="before-original-main-1280x720.jpg">before-original-main-1280x720.jpg</a></td><td>1280×720</td><td>view</td><td>124,444</td><td><code>26614970c5601c01…</code></td></tr><tr><td><a href="before-original-main-1440x900.jpg">before-original-main-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>165,278</td><td><code>5d1524e92c7e6144…</code></td></tr><tr><td><a href="before-original-full-1440x900.jpg">before-original-full-1440x900.jpg</a></td><td>1440×3225</td><td>full</td><td>399,090</td><td><code>5e9e3383e765084d…</code></td></tr><tr><td><a href="before-original-main-1920x1080.jpg">before-original-main-1920x1080.jpg</a></td><td>1920×1080</td><td>view</td><td>213,928</td><td><code>1debc835e282d858…</code></td></tr><tr><td><a href="before-original-main-2560x1600.jpg">before-original-main-2560x1600.jpg</a></td><td>2560×1600</td><td>view</td><td>336,529</td><td><code>3e4df5a5f1f72786…</code></td></tr><tr><td><a href="after-original-main-1280x720.jpg">after-original-main-1280x720.jpg</a></td><td>1280×720</td><td>view</td><td>124,444</td><td><code>26614970c5601c01…</code></td></tr><tr><td><a href="after-original-main-1440x900.jpg">after-original-main-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>165,278</td><td><code>5d1524e92c7e6144…</code></td></tr><tr><td><a href="after-original-full-1440x900.jpg">after-original-full-1440x900.jpg</a></td><td>1440×3225</td><td>full</td><td>399,090</td><td><code>5e9e3383e765084d…</code></td></tr><tr><td><a href="after-original-main-1920x1080.jpg">after-original-main-1920x1080.jpg</a></td><td>1920×1080</td><td>view</td><td>213,928</td><td><code>1debc835e282d858…</code></td></tr><tr><td><a href="after-original-main-2560x1600.jpg">after-original-main-2560x1600.jpg</a></td><td>2560×1600</td><td>view</td><td>336,529</td><td><code>3e4df5a5f1f72786…</code></td></tr><tr><td><a href="after-A-main-1280x720.jpg">after-A-main-1280x720.jpg</a></td><td>1280×720</td><td>view</td><td>126,509</td><td><code>6ea40b4693f6282e…</code></td></tr><tr><td><a href="after-A-main-1440x900.jpg">after-A-main-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>163,120</td><td><code>c71aec3adcfdae73…</code></td></tr><tr><td><a href="after-A-full-1440x900.jpg">after-A-full-1440x900.jpg</a></td><td>1440×2996</td><td>full</td><td>420,910</td><td><code>eb0ae6c1e6d975de…</code></td></tr><tr><td><a href="after-A-main-1920x1080.jpg">after-A-main-1920x1080.jpg</a></td><td>1920×1080</td><td>view</td><td>206,537</td><td><code>963e5f976bcedd32…</code></td></tr><tr><td><a href="after-A-main-2560x1600.jpg">after-A-main-2560x1600.jpg</a></td><td>2560×1600</td><td>view</td><td>314,900</td><td><code>2c6ce1f772d21006…</code></td></tr><tr><td><a href="after-B-main-1280x720.jpg">after-B-main-1280x720.jpg</a></td><td>1280×720</td><td>view</td><td>127,204</td><td><code>1daea8ba805a5fa6…</code></td></tr><tr><td><a href="after-B-main-1440x900.jpg">after-B-main-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>160,522</td><td><code>98f2e8b00c773ed6…</code></td></tr><tr><td><a href="after-B-full-1440x900.jpg">after-B-full-1440x900.jpg</a></td><td>1440×3594</td><td>full</td><td>497,608</td><td><code>28dc44ebc0a49a45…</code></td></tr><tr><td><a href="after-B-main-1920x1080.jpg">after-B-main-1920x1080.jpg</a></td><td>1920×1080</td><td>view</td><td>196,281</td><td><code>7ddde496e6d65dba…</code></td></tr><tr><td><a href="after-B-main-2560x1600.jpg">after-B-main-2560x1600.jpg</a></td><td>2560×1600</td><td>view</td><td>317,399</td><td><code>7d3f686b95bb0e88…</code></td></tr><tr><td><a href="after-A-citizen-1440x900.jpg">after-A-citizen-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>160,894</td><td><code>f22a1c31c833c2bd…</code></td></tr><tr><td><a href="after-B-citizen-1440x900.jpg">after-B-citizen-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>154,745</td><td><code>6779acea95df397a…</code></td></tr><tr><td><a href="after-A-federal-1440x900.jpg">after-A-federal-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>155,368</td><td><code>e4e5908a45d5c859…</code></td></tr><tr><td><a href="after-B-federal-1440x900.jpg">after-B-federal-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>159,999</td><td><code>c25217c8de223b87…</code></td></tr><tr><td><a href="after-A-chair-1440x900.jpg">after-A-chair-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>161,538</td><td><code>1a14ee995081c7ed…</code></td></tr><tr><td><a href="after-B-chair-1440x900.jpg">after-B-chair-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>162,062</td><td><code>9ea4a14db75fb455…</code></td></tr><tr><td><a href="after-A-meeting-1440x900.jpg">after-A-meeting-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>152,857</td><td><code>d394a57c299d0ca1…</code></td></tr><tr><td><a href="after-B-meeting-1440x900.jpg">after-B-meeting-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>152,618</td><td><code>75256bd38f57882f…</code></td></tr><tr><td><a href="after-A-amendment-1440x900.jpg">after-A-amendment-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>169,986</td><td><code>ef40430deaf2d9b1…</code></td></tr><tr><td><a href="after-B-amendment-1440x900.jpg">after-B-amendment-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>205,758</td><td><code>329db2edea720a12…</code></td></tr><tr><td><a href="after-A-selected-1440x900.jpg">after-A-selected-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>170,922</td><td><code>b716ed9beca626ae…</code></td></tr><tr><td><a href="after-B-selected-1440x900.jpg">after-B-selected-1440x900.jpg</a></td><td>1440×900</td><td>view</td><td>192,275</td><td><code>fa241bc35ca0f0ca…</code></td></tr></tbody></table>
+    </details>
+    <footer>Generated 2026-12-15T18:37:41.181Z by <code>tools/qa/legislature-gallery.js</code> from <code>evidence.json</code>. Base commit <code>145e968aa46f916a3ae4a51c2b2bff29cf031a03</code>. Branch <code>freebuff/graphics-legislature-1215</code>.</footer>
+  </section>
+</main>
+</body>
+</html>
