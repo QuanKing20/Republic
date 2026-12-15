@@ -1,0 +1,6813 @@
+{
+  "schema": 1,
+  "mission": "GRAPHICS RECOVERY 01 — Elections reconstruction",
+  "generatedAt": "2026-12-15T15:44:20.277Z",
+  "branch": "freebuff/graphics-elections-reset-1215",
+  "beforeCommit": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
+  "afterCommit": "9bacecf8d5c2f24dc592b1016545952fff009cda",
+  "node": "v26.14.0",
+  "playwright": "1.65.2",
+  "seed": {
+    "newGame": "OH D sd21 ix -40 Dana Whitfield, 36, teacher, priorities edu+hlt",
+    "active": "five quarters: fund, staff, record ads, field, outreach, prep debate, one real askEnd; open: citizen after 3 ticks + two fund actions",
+    "preview": "tools/qa/elections-preview.js (deterministic, no shipped files changed)"
+  },
+  "screenshots": [
+    {
+      "file": "before-default-active-1280x720.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "effectiveViewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "devicePixelRatio": 1,
+        "screenWidth": 1280,
+        "screenHeight": 720,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1280,
+        "height": 720
+      },
+      "scrollHeight": 3808,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-default-active-1280x720.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "effectiveViewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "devicePixelRatio": 1,
+        "screenWidth": 1280,
+        "screenHeight": 720,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1280,
+        "height": 720
+      },
+      "scrollHeight": 3816,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · State Representative"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-A-active-1280x720.png",
+      "source": "after",
+      "variant": "A",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "effectiveViewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "devicePixelRatio": 1,
+        "screenWidth": 1280,
+        "screenHeight": 720,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1280,
+        "height": 720
+      },
+      "scrollHeight": 2986,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 279,
+        "largeChecked": 3,
+        "minRatio": 7.32,
+        "minText": "R"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign activities"
+          },
+          {
+            "level": 3,
+            "text": "Fundraise"
+          },
+          {
+            "level": 3,
+            "text": "Record ads"
+          },
+          {
+            "level": 3,
+            "text": "Contrast ads"
+          },
+          {
+            "level": 3,
+            "text": "Field organization"
+          },
+          {
+            "level": 3,
+            "text": "Appearances"
+          },
+          {
+            "level": 3,
+            "text": "Town halls"
+          },
+          {
+            "level": 3,
+            "text": "Debate preparation"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 9
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-B-active-1280x720.png",
+      "source": "after",
+      "variant": "B",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "effectiveViewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "devicePixelRatio": 1,
+        "screenWidth": 1280,
+        "screenHeight": 720,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1280,
+        "height": 720
+      },
+      "scrollHeight": 2984,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 292,
+        "largeChecked": 3,
+        "minRatio": 6.15,
+        "minText": "Ballot status"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 2,
+            "text": "Strategy brief"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "Order of business"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-C-active-1280x720.png",
+      "source": "after",
+      "variant": "C",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "effectiveViewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "devicePixelRatio": 1,
+        "screenWidth": 1280,
+        "screenHeight": 720,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1280,
+        "height": 720
+      },
+      "scrollHeight": 3427,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 289,
+        "largeChecked": 3,
+        "minRatio": 7.05,
+        "minText": "1 slot"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield · State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign operations"
+          },
+          {
+            "level": 3,
+            "text": "Money"
+          },
+          {
+            "level": 3,
+            "text": "Persuasion"
+          },
+          {
+            "level": 3,
+            "text": "Field"
+          },
+          {
+            "level": 3,
+            "text": "Schedule"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "before-default-active-1440x900.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 3880,
+      "horizontalOverflow": false,
+      "clippedCount": 1,
+      "clipped": [
+        {
+          "kind": "text-overflow",
+          "tag": "B",
+          "cls": "",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "text": "Field organization"
+        }
+      ],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-default-active-1440x900.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 3686,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · State Representative"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-A-active-1440x900.png",
+      "source": "after",
+      "variant": "A",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 2811,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 279,
+        "largeChecked": 3,
+        "minRatio": 7.32,
+        "minText": "R"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign activities"
+          },
+          {
+            "level": 3,
+            "text": "Fundraise"
+          },
+          {
+            "level": 3,
+            "text": "Record ads"
+          },
+          {
+            "level": 3,
+            "text": "Contrast ads"
+          },
+          {
+            "level": 3,
+            "text": "Field organization"
+          },
+          {
+            "level": 3,
+            "text": "Appearances"
+          },
+          {
+            "level": 3,
+            "text": "Town halls"
+          },
+          {
+            "level": 3,
+            "text": "Debate preparation"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 9
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-B-active-1440x900.png",
+      "source": "after",
+      "variant": "B",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 2870,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 292,
+        "largeChecked": 3,
+        "minRatio": 6.15,
+        "minText": "Ballot status"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 2,
+            "text": "Strategy brief"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "Order of business"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-C-active-1440x900.png",
+      "source": "after",
+      "variant": "C",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 3474,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 289,
+        "largeChecked": 3,
+        "minRatio": 7.05,
+        "minText": "1 slot"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield · State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign operations"
+          },
+          {
+            "level": 3,
+            "text": "Money"
+          },
+          {
+            "level": 3,
+            "text": "Persuasion"
+          },
+          {
+            "level": 3,
+            "text": "Field"
+          },
+          {
+            "level": 3,
+            "text": "Schedule"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "before-default-active-1920x1080.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "effectiveViewport": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "devicePixelRatio": 1,
+        "screenWidth": 1920,
+        "screenHeight": 1080,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scrollHeight": 3283,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-default-active-1920x1080.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "effectiveViewport": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "devicePixelRatio": 1,
+        "screenWidth": 1920,
+        "screenHeight": 1080,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scrollHeight": 3244,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · State Representative"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-A-active-1920x1080.png",
+      "source": "after",
+      "variant": "A",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "effectiveViewport": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "devicePixelRatio": 1,
+        "screenWidth": 1920,
+        "screenHeight": 1080,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scrollHeight": 2750,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 279,
+        "largeChecked": 3,
+        "minRatio": 7.32,
+        "minText": "R"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign activities"
+          },
+          {
+            "level": 3,
+            "text": "Fundraise"
+          },
+          {
+            "level": 3,
+            "text": "Record ads"
+          },
+          {
+            "level": 3,
+            "text": "Contrast ads"
+          },
+          {
+            "level": 3,
+            "text": "Field organization"
+          },
+          {
+            "level": 3,
+            "text": "Appearances"
+          },
+          {
+            "level": 3,
+            "text": "Town halls"
+          },
+          {
+            "level": 3,
+            "text": "Debate preparation"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 9
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-B-active-1920x1080.png",
+      "source": "after",
+      "variant": "B",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "effectiveViewport": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "devicePixelRatio": 1,
+        "screenWidth": 1920,
+        "screenHeight": 1080,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scrollHeight": 2619,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 292,
+        "largeChecked": 3,
+        "minRatio": 6.15,
+        "minText": "Ballot status"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 2,
+            "text": "Strategy brief"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "Order of business"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-C-active-1920x1080.png",
+      "source": "after",
+      "variant": "C",
+      "state": "active",
+      "requestedViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "effectiveViewport": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "devicePixelRatio": 1,
+        "screenWidth": 1920,
+        "screenHeight": 1080,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scrollHeight": 3625,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 289,
+        "largeChecked": 3,
+        "minRatio": 7.05,
+        "minText": "1 slot"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield · State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign operations"
+          },
+          {
+            "level": 3,
+            "text": "Money"
+          },
+          {
+            "level": 3,
+            "text": "Persuasion"
+          },
+          {
+            "level": 3,
+            "text": "Field"
+          },
+          {
+            "level": 3,
+            "text": "Schedule"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "before-default-active-2560x1600.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "active",
+      "requestedViewport": {
+        "width": 2560,
+        "height": 1600
+      },
+      "effectiveViewport": {
+        "innerWidth": 2560,
+        "innerHeight": 1600,
+        "devicePixelRatio": 1,
+        "screenWidth": 2560,
+        "screenHeight": 1600,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 2560,
+        "height": 1600
+      },
+      "scrollHeight": 3449,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-default-active-2560x1600.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "active",
+      "requestedViewport": {
+        "width": 2560,
+        "height": 1600
+      },
+      "effectiveViewport": {
+        "innerWidth": 2560,
+        "innerHeight": 1600,
+        "devicePixelRatio": 1,
+        "screenWidth": 2560,
+        "screenHeight": 1600,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 2560,
+        "height": 1600
+      },
+      "scrollHeight": 3410,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · State Representative"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-A-active-2560x1600.png",
+      "source": "after",
+      "variant": "A",
+      "state": "active",
+      "requestedViewport": {
+        "width": 2560,
+        "height": 1600
+      },
+      "effectiveViewport": {
+        "innerWidth": 2560,
+        "innerHeight": 1600,
+        "devicePixelRatio": 1,
+        "screenWidth": 2560,
+        "screenHeight": 1600,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 2560,
+        "height": 1600
+      },
+      "scrollHeight": 2751,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 279,
+        "largeChecked": 3,
+        "minRatio": 7.32,
+        "minText": "R"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign activities"
+          },
+          {
+            "level": 3,
+            "text": "Fundraise"
+          },
+          {
+            "level": 3,
+            "text": "Record ads"
+          },
+          {
+            "level": 3,
+            "text": "Contrast ads"
+          },
+          {
+            "level": 3,
+            "text": "Field organization"
+          },
+          {
+            "level": 3,
+            "text": "Appearances"
+          },
+          {
+            "level": 3,
+            "text": "Town halls"
+          },
+          {
+            "level": 3,
+            "text": "Debate preparation"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 9
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-B-active-2560x1600.png",
+      "source": "after",
+      "variant": "B",
+      "state": "active",
+      "requestedViewport": {
+        "width": 2560,
+        "height": 1600
+      },
+      "effectiveViewport": {
+        "innerWidth": 2560,
+        "innerHeight": 1600,
+        "devicePixelRatio": 1,
+        "screenWidth": 2560,
+        "screenHeight": 1600,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 2560,
+        "height": 1600
+      },
+      "scrollHeight": 2638,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 292,
+        "largeChecked": 3,
+        "minRatio": 6.15,
+        "minText": "Ballot status"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 2,
+            "text": "Strategy brief"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "Order of business"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-C-active-2560x1600.png",
+      "source": "after",
+      "variant": "C",
+      "state": "active",
+      "requestedViewport": {
+        "width": 2560,
+        "height": 1600
+      },
+      "effectiveViewport": {
+        "innerWidth": 2560,
+        "innerHeight": 1600,
+        "devicePixelRatio": 1,
+        "screenWidth": 2560,
+        "screenHeight": 1600,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 2560,
+        "height": 1600
+      },
+      "scrollHeight": 3653,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 289,
+        "largeChecked": 3,
+        "minRatio": 7.05,
+        "minText": "1 slot"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield · State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign operations"
+          },
+          {
+            "level": 3,
+            "text": "Money"
+          },
+          {
+            "level": 3,
+            "text": "Persuasion"
+          },
+          {
+            "level": 3,
+            "text": "Field"
+          },
+          {
+            "level": 3,
+            "text": "Schedule"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "before-default-open-1440x900.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "open",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 2796,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 167,
+        "largeChecked": 1,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 3,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "State legislative seat Two-year term"
+          },
+          {
+            "level": 3,
+            "text": "What the office does"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility (not a measure of ability)"
+          },
+          {
+            "level": 3,
+            "text": "Political viability: Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 12,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-default-open-1440x900.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "open",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 2698,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 167,
+        "largeChecked": 1,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · Private citizen"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 3,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "State legislative seat Two-year term"
+          },
+          {
+            "level": 3,
+            "text": "What the office does"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility (not a measure of ability)"
+          },
+          {
+            "level": 3,
+            "text": "Political viability: Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 12,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-A-open-1440x900.png",
+      "source": "after",
+      "variant": "A",
+      "state": "open",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 2719,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 199,
+        "largeChecked": 2,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "2028 Elections"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          }
+        ],
+        "h1": 1,
+        "controls": 14,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 5
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-B-open-1440x900.png",
+      "source": "after",
+      "variant": "B",
+      "state": "open",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 2567,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 204,
+        "largeChecked": 2,
+        "minRatio": 5.99,
+        "minText": "✓"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          }
+        ],
+        "h1": 1,
+        "controls": 14,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 5
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-C-open-1440x900.png",
+      "source": "after",
+      "variant": "C",
+      "state": "open",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 3576,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 206,
+        "largeChecked": 2,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "2028 election control"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 14,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 6
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": [],
+      "durationMs": null
+    },
+    {
+      "file": "after-A-confirm-1440x900.png",
+      "source": "after",
+      "variant": "A",
+      "state": "confirm",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 2763,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 199,
+        "largeChecked": 2,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "2028 Elections"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "U.S. House"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "Declaring for U.S. House"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          }
+        ],
+        "h1": 1,
+        "controls": 15,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 5
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "file": "after-B-confirm-1440x900.png",
+      "source": "after",
+      "variant": "B",
+      "state": "confirm",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 2619,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 204,
+        "largeChecked": 2,
+        "minRatio": 5.99,
+        "minText": "✓"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "U.S. House"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "Declaring for U.S. House"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          }
+        ],
+        "h1": 1,
+        "controls": 15,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 5
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "file": "after-C-confirm-1440x900.png",
+      "source": "after",
+      "variant": "C",
+      "state": "confirm",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "effectiveViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "screenWidth": 1440,
+        "screenHeight": 900,
+        "visualScale": 1
+      },
+      "screenshotPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollHeight": 3620,
+      "horizontalOverflow": false,
+      "clippedCount": 0,
+      "clipped": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 206,
+        "largeChecked": 2,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "2028 election control"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "U.S. House"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "Declaring for U.S. House"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 15,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 6
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "errors": []
+    }
+  ],
+  "audits": [
+    {
+      "file": "before-default-active-1280x720.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "art": {
+        "sceneArtPresent": true,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 1
+      }
+    },
+    {
+      "file": "after-default-active-1280x720.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · State Representative"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-A-active-1280x720.png",
+      "source": "after",
+      "variant": "A",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 279,
+        "largeChecked": 3,
+        "minRatio": 7.32,
+        "minText": "R"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign activities"
+          },
+          {
+            "level": 3,
+            "text": "Fundraise"
+          },
+          {
+            "level": 3,
+            "text": "Record ads"
+          },
+          {
+            "level": 3,
+            "text": "Contrast ads"
+          },
+          {
+            "level": 3,
+            "text": "Field organization"
+          },
+          {
+            "level": 3,
+            "text": "Appearances"
+          },
+          {
+            "level": 3,
+            "text": "Town halls"
+          },
+          {
+            "level": 3,
+            "text": "Debate preparation"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 9
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-B-active-1280x720.png",
+      "source": "after",
+      "variant": "B",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 292,
+        "largeChecked": 3,
+        "minRatio": 6.15,
+        "minText": "Ballot status"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 2,
+            "text": "Strategy brief"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "Order of business"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-C-active-1280x720.png",
+      "source": "after",
+      "variant": "C",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 289,
+        "largeChecked": 3,
+        "minRatio": 7.05,
+        "minText": "1 slot"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield · State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign operations"
+          },
+          {
+            "level": 3,
+            "text": "Money"
+          },
+          {
+            "level": 3,
+            "text": "Persuasion"
+          },
+          {
+            "level": 3,
+            "text": "Field"
+          },
+          {
+            "level": 3,
+            "text": "Schedule"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "before-default-active-1440x900.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "clipped": [
+        {
+          "kind": "text-overflow",
+          "tag": "B",
+          "cls": "",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "text": "Field organization"
+        }
+      ],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "art": {
+        "sceneArtPresent": true,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 1
+      }
+    },
+    {
+      "file": "after-default-active-1440x900.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · State Representative"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-A-active-1440x900.png",
+      "source": "after",
+      "variant": "A",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 279,
+        "largeChecked": 3,
+        "minRatio": 7.32,
+        "minText": "R"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign activities"
+          },
+          {
+            "level": 3,
+            "text": "Fundraise"
+          },
+          {
+            "level": 3,
+            "text": "Record ads"
+          },
+          {
+            "level": 3,
+            "text": "Contrast ads"
+          },
+          {
+            "level": 3,
+            "text": "Field organization"
+          },
+          {
+            "level": 3,
+            "text": "Appearances"
+          },
+          {
+            "level": 3,
+            "text": "Town halls"
+          },
+          {
+            "level": 3,
+            "text": "Debate preparation"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 9
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-B-active-1440x900.png",
+      "source": "after",
+      "variant": "B",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 292,
+        "largeChecked": 3,
+        "minRatio": 6.15,
+        "minText": "Ballot status"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 2,
+            "text": "Strategy brief"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "Order of business"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-C-active-1440x900.png",
+      "source": "after",
+      "variant": "C",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 289,
+        "largeChecked": 3,
+        "minRatio": 7.05,
+        "minText": "1 slot"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield · State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign operations"
+          },
+          {
+            "level": 3,
+            "text": "Money"
+          },
+          {
+            "level": 3,
+            "text": "Persuasion"
+          },
+          {
+            "level": 3,
+            "text": "Field"
+          },
+          {
+            "level": 3,
+            "text": "Schedule"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "before-default-active-1920x1080.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "art": {
+        "sceneArtPresent": true,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 1
+      }
+    },
+    {
+      "file": "after-default-active-1920x1080.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · State Representative"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-A-active-1920x1080.png",
+      "source": "after",
+      "variant": "A",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 279,
+        "largeChecked": 3,
+        "minRatio": 7.32,
+        "minText": "R"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign activities"
+          },
+          {
+            "level": 3,
+            "text": "Fundraise"
+          },
+          {
+            "level": 3,
+            "text": "Record ads"
+          },
+          {
+            "level": 3,
+            "text": "Contrast ads"
+          },
+          {
+            "level": 3,
+            "text": "Field organization"
+          },
+          {
+            "level": 3,
+            "text": "Appearances"
+          },
+          {
+            "level": 3,
+            "text": "Town halls"
+          },
+          {
+            "level": 3,
+            "text": "Debate preparation"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 9
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-B-active-1920x1080.png",
+      "source": "after",
+      "variant": "B",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 292,
+        "largeChecked": 3,
+        "minRatio": 6.15,
+        "minText": "Ballot status"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 2,
+            "text": "Strategy brief"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "Order of business"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-C-active-1920x1080.png",
+      "source": "after",
+      "variant": "C",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 289,
+        "largeChecked": 3,
+        "minRatio": 7.05,
+        "minText": "1 slot"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield · State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign operations"
+          },
+          {
+            "level": 3,
+            "text": "Money"
+          },
+          {
+            "level": 3,
+            "text": "Persuasion"
+          },
+          {
+            "level": 3,
+            "text": "Field"
+          },
+          {
+            "level": 3,
+            "text": "Schedule"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "before-default-active-2560x1600.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "art": {
+        "sceneArtPresent": true,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 1
+      }
+    },
+    {
+      "file": "after-default-active-2560x1600.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 237,
+        "largeChecked": 4,
+        "minRatio": 6.51,
+        "minText": "On staff"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · State Representative"
+          },
+          {
+            "level": 3,
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Your opponents"
+          },
+          {
+            "level": 3,
+            "text": "Campaign activities — $60k in hand · 2 slots left"
+          },
+          {
+            "level": 3,
+            "text": "Endorsements (0.0 points banked)"
+          },
+          {
+            "level": 3,
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 31,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-A-active-2560x1600.png",
+      "source": "after",
+      "variant": "A",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 279,
+        "largeChecked": 3,
+        "minRatio": 7.32,
+        "minText": "R"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign activities"
+          },
+          {
+            "level": 3,
+            "text": "Fundraise"
+          },
+          {
+            "level": 3,
+            "text": "Record ads"
+          },
+          {
+            "level": 3,
+            "text": "Contrast ads"
+          },
+          {
+            "level": 3,
+            "text": "Field organization"
+          },
+          {
+            "level": 3,
+            "text": "Appearances"
+          },
+          {
+            "level": 3,
+            "text": "Town halls"
+          },
+          {
+            "level": 3,
+            "text": "Debate preparation"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 9
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-B-active-2560x1600.png",
+      "source": "after",
+      "variant": "B",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 292,
+        "largeChecked": 3,
+        "minRatio": 6.15,
+        "minText": "Ballot status"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield for State House of Representatives"
+          },
+          {
+            "level": 2,
+            "text": "Strategy brief"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "Order of business"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-C-active-2560x1600.png",
+      "source": "after",
+      "variant": "C",
+      "state": "active",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 289,
+        "largeChecked": 3,
+        "minRatio": 7.05,
+        "minText": "1 slot"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Dana Whitfield · State House of Representatives"
+          },
+          {
+            "level": 3,
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": 2,
+            "text": "The polling picture"
+          },
+          {
+            "level": 2,
+            "text": "Campaign operations"
+          },
+          {
+            "level": 3,
+            "text": "Money"
+          },
+          {
+            "level": 3,
+            "text": "Persuasion"
+          },
+          {
+            "level": 3,
+            "text": "Field"
+          },
+          {
+            "level": 3,
+            "text": "Schedule"
+          },
+          {
+            "level": 2,
+            "text": "Your opponents"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Inside the State House"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval ?"
+          },
+          {
+            "level": 3,
+            "text": "Campaign log"
+          },
+          {
+            "level": 2,
+            "text": "On the ballot"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "Endorsements"
+          },
+          {
+            "level": 2,
+            "text": "Campaign staff"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 39,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 10
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "before-default-open-1440x900.png",
+      "source": "before",
+      "variant": "baseline",
+      "state": "open",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 167,
+        "largeChecked": 1,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield for Ohio"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 3,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "State legislative seat Two-year term"
+          },
+          {
+            "level": 3,
+            "text": "What the office does"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility (not a measure of ability)"
+          },
+          {
+            "level": 3,
+            "text": "Political viability: Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 12,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": true,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 1
+        }
+      },
+      "art": {
+        "sceneArtPresent": true,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 1
+      }
+    },
+    {
+      "file": "after-default-open-1440x900.png",
+      "source": "after",
+      "variant": "baseline",
+      "state": "open",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 167,
+        "largeChecked": 1,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 2,
+            "text": "Dana Whitfield · Private citizen"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 3,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "State legislative seat Two-year term"
+          },
+          {
+            "level": 3,
+            "text": "What the office does"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility (not a measure of ability)"
+          },
+          {
+            "level": 3,
+            "text": "Political viability: Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          }
+        ],
+        "h1": 0,
+        "controls": 12,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 0,
+          "main": 0,
+          "aside": 0,
+          "header": 1
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-A-open-1440x900.png",
+      "source": "after",
+      "variant": "A",
+      "state": "open",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 199,
+        "largeChecked": 2,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "2028 Elections"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          }
+        ],
+        "h1": 1,
+        "controls": 14,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 5
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-B-open-1440x900.png",
+      "source": "after",
+      "variant": "B",
+      "state": "open",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 204,
+        "largeChecked": 2,
+        "minRatio": 5.99,
+        "minText": "✓"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          }
+        ],
+        "h1": 1,
+        "controls": 14,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 5
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-C-open-1440x900.png",
+      "source": "after",
+      "variant": "C",
+      "state": "open",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 206,
+        "largeChecked": 2,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "2028 election control"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "State legislative seat"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 14,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 6
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-A-confirm-1440x900.png",
+      "source": "after",
+      "variant": "A",
+      "state": "confirm",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 199,
+        "largeChecked": 2,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "2028 Elections"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "U.S. House"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "Declaring for U.S. House"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          }
+        ],
+        "h1": 1,
+        "controls": 15,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 5
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-B-confirm-1440x900.png",
+      "source": "after",
+      "variant": "B",
+      "state": "confirm",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 204,
+        "largeChecked": 2,
+        "minRatio": 5.99,
+        "minText": "✓"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "U.S. House"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "Declaring for U.S. House"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          }
+        ],
+        "h1": 1,
+        "controls": 15,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 5
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    },
+    {
+      "file": "after-C-confirm-1440x900.png",
+      "source": "after",
+      "variant": "C",
+      "state": "confirm",
+      "errors": [],
+      "contrast": {
+        "issues": [],
+        "normalChecked": 206,
+        "largeChecked": 2,
+        "minRatio": 6.5,
+        "minText": "Put volunteers on petitions"
+      },
+      "clipped": [],
+      "a11y": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "2028 election control"
+          },
+          {
+            "level": 2,
+            "text": "The 2028 election"
+          },
+          {
+            "level": 3,
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": 2,
+            "text": "U.S. House"
+          },
+          {
+            "level": 3,
+            "text": "Powers of the office"
+          },
+          {
+            "level": 3,
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": 3,
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": 3,
+            "text": "The race"
+          },
+          {
+            "level": 3,
+            "text": "Calendar"
+          },
+          {
+            "level": 3,
+            "text": "Declaring for U.S. House"
+          },
+          {
+            "level": 2,
+            "text": "The wider race"
+          },
+          {
+            "level": 3,
+            "text": "Where the votes are"
+          },
+          {
+            "level": 3,
+            "text": "Your approval"
+          },
+          {
+            "level": 2,
+            "text": "Finances"
+          },
+          {
+            "level": 2,
+            "text": "The record you run on"
+          },
+          {
+            "level": 3,
+            "text": "Platform promises"
+          }
+        ],
+        "h1": 1,
+        "controls": 15,
+        "unnamed": [],
+        "imgMissing": 0,
+        "roleImgMissing": 0,
+        "landmarks": {
+          "nav": 1,
+          "main": 1,
+          "aside": 1,
+          "header": 6
+        },
+        "art": {
+          "sceneArtPresent": false,
+          "sceneBackgroundUrl": false,
+          "sceneImages": 0
+        }
+      },
+      "art": {
+        "sceneArtPresent": false,
+        "sceneBackgroundUrl": false,
+        "sceneImages": 0
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "variant": "A",
+      "state": "active",
+      "stops": 10,
+      "focusFailures": [],
+      "sample": [
+        {
+          "tag": "A",
+          "label": "Campaign desk",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Polling",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Opponents",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Finances",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Coalition",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Filing",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        }
+      ],
+      "enterActivated": true,
+      "before": {
+        "cash": 60,
+        "cap": 2
+      },
+      "after": {
+        "cash": 76,
+        "cap": 1
+      }
+    },
+    {
+      "variant": "B",
+      "state": "active",
+      "stops": 10,
+      "focusFailures": [],
+      "sample": [
+        {
+          "tag": "A",
+          "label": "Campaign desk",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Polling",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Opponents",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Finances",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Coalition",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Filing",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        }
+      ],
+      "enterActivated": true,
+      "before": {
+        "cash": 60,
+        "cap": 2
+      },
+      "after": {
+        "cash": 76,
+        "cap": 1
+      }
+    },
+    {
+      "variant": "C",
+      "state": "active",
+      "stops": 10,
+      "focusFailures": [],
+      "sample": [
+        {
+          "tag": "A",
+          "label": "Campaign desk",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Polling",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Opponents",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Finances",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Coalition",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        },
+        {
+          "tag": "A",
+          "label": "Filing",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(245, 221, 151)",
+          "inView": true
+        }
+      ],
+      "enterActivated": true,
+      "before": {
+        "cash": 60,
+        "cap": 2
+      },
+      "after": {
+        "cash": 76,
+        "cap": 1
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "variant": "A",
+      "state": "open",
+      "before": {
+        "sel": null,
+        "ask": null,
+        "cap": 2
+      },
+      "officeChanged": true,
+      "confirmShown": true,
+      "confirmCanceled": true,
+      "petitionChanged": true
+    },
+    {
+      "variant": "B",
+      "state": "open",
+      "before": {
+        "sel": null,
+        "ask": null,
+        "cap": 2
+      },
+      "officeChanged": true,
+      "confirmShown": true,
+      "confirmCanceled": true,
+      "petitionChanged": true
+    },
+    {
+      "variant": "C",
+      "state": "open",
+      "before": {
+        "sel": null,
+        "ask": null,
+        "cap": 2
+      },
+      "officeChanged": true,
+      "confirmShown": true,
+      "confirmCanceled": true,
+      "petitionChanged": true
+    }
+  ],
+  "servers": {
+    "previewTool": "tools/qa/elections-preview.js",
+    "loopback": true
+  },
+  "saveCompatibility": {
+    "beforeContribution": {
+      "commit": "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
+      "saveVersionWritten": 11,
+      "saveVerConstant": 11,
+      "cash": 76,
+      "cap": 1
+    },
+    "loaded": [
+      {
+        "variant": "A",
+        "version": 11,
+        "cash": 76,
+        "cap": 1,
+        "variantShown": true,
+        "screen": "Elections",
+        "camp": true,
+        "office": 0,
+        "matches": true
+      },
+      {
+        "variant": "B",
+        "version": 11,
+        "cash": 76,
+        "cap": 1,
+        "variantShown": true,
+        "screen": "Elections",
+        "camp": true,
+        "office": 0,
+        "matches": true
+      },
+      {
+        "variant": "C",
+        "version": 11,
+        "cash": 76,
+        "cap": 1,
+        "variantShown": true,
+        "screen": "Elections",
+        "camp": true,
+        "office": 0,
+        "matches": true
+      }
+    ]
+  },
+  "performance": {
+    "method": "Interleaved 20 rounds x 25 synchronous render() calls per presentation (500 samples each) on one deterministic active state; Chromium headless, 1440x900, DPR 1. blockMedianMs/blockP95Ms summarize 25-render blocks.",
+    "baseline": {
+      "samples": 500,
+      "medianMs": 4.8,
+      "p95Ms": 6.7,
+      "avgMs": 5.033,
+      "minMs": 3.8,
+      "maxMs": 17.6,
+      "blockMedianMs": 4.984,
+      "blockP95Ms": 5.832
+    },
+    "variants": {
+      "A": {
+        "samples": 500,
+        "medianMs": 5,
+        "p95Ms": 6.9,
+        "avgMs": 5.234,
+        "minMs": 4.1,
+        "maxMs": 17,
+        "blockMedianMs": 5.184,
+        "blockP95Ms": 6.44,
+        "medianDeltaMs": 0.2,
+        "medianDeltaPct": 4.2,
+        "p95DeltaMs": 0.2,
+        "p95DeltaPct": 3,
+        "blockMedianDeltaPct": 4
+      },
+      "B": {
+        "samples": 500,
+        "medianMs": 5.4,
+        "p95Ms": 7.5,
+        "avgMs": 5.702,
+        "minMs": 4.1,
+        "maxMs": 21.4,
+        "blockMedianMs": 5.484,
+        "blockP95Ms": 7.032,
+        "medianDeltaMs": 0.6,
+        "medianDeltaPct": 12.5,
+        "p95DeltaMs": 0.8,
+        "p95DeltaPct": 11.9,
+        "blockMedianDeltaPct": 10
+      },
+      "C": {
+        "samples": 500,
+        "medianMs": 5.3,
+        "p95Ms": 7.3,
+        "avgMs": 5.509,
+        "minMs": 4.2,
+        "maxMs": 12.8,
+        "blockMedianMs": 5.44,
+        "blockP95Ms": 6.536,
+        "medianDeltaMs": 0.5,
+        "medianDeltaPct": 10.4,
+        "p95DeltaMs": 0.6,
+        "p95DeltaPct": 9,
+        "blockMedianDeltaPct": 9.1
+      }
+    },
+    "foot": {
+      "baseline": {
+        "domNodes": 700,
+        "viewNodes": 464,
+        "viewHtmlBytes": 93697
+      },
+      "A": {
+        "domNodes": 788,
+        "viewNodes": 552,
+        "viewHtmlBytes": 95092
+      },
+      "B": {
+        "domNodes": 814,
+        "viewNodes": 578,
+        "viewHtmlBytes": 95634
+      },
+      "C": {
+        "domNodes": 812,
+        "viewNodes": 576,
+        "viewHtmlBytes": 95075
+      }
+    },
+    "heap": {
+      "baseline": {
+        "before": 8868199,
+        "after40Renders": 9037799
+      },
+      "A": {
+        "before": 8860057,
+        "after40Renders": 9053545,
+        "deltaPct": 0.2
+      },
+      "B": {
+        "before": 8860281,
+        "after40Renders": 9057117,
+        "deltaPct": 0.2
+      },
+      "C": {
+        "before": 8858381,
+        "after40Renders": 9057297,
+        "deltaPct": 0.2
+      }
+    },
+    "investigation": {
+      "over10pctMedian": [
+        "B",
+        "C"
+      ],
+      "over10pctP95": [
+        "B"
+      ],
+      "extra20pctThreshold": "No candidate exceeds +20% on block medians; absolute deltas are under 1 ms.",
+      "finding": "Investigated B, C: every measurement uses the same full-app render() as the existing renderer; the variants only replace the Elections view (HTML +0.6-2.1 KB, DOM nodes +13-16%). The extra cost is style/layout for the richer view, split across slightly more wrappers (B rail register, numbered section headers) and presentation CSS. It is sub-millisecond, stable across 25-render blocks, and does not grow over 40 renders.",
+      "mitigation": "Heap after GC is unchanged (+0.4% or less), proving no retained per-render allocation; there is no animation loop, observer or timer in src/elections.js. If B is selected for release, a follow-up can trim the at-a-glance register rows and cache static masthead markup to bring it in line with A/C; no gameplay optimization is required for owner review.",
+      "sourceCheck": "No new timers, listeners, animation frames or retained references were added; rendering remains a pure string build of the existing render() cycle."
+    }
+  },
+  "summary": {
+    "screenshots": 28,
+    "beforeBaselineObserved": {
+      "sceneArtPresent": [
+        "before-default-active-1280x720.png",
+        "before-default-active-1440x900.png",
+        "before-default-active-1920x1080.png",
+        "before-default-active-2560x1600.png",
+        "before-default-open-1440x900.png"
+      ],
+      "clipped": [
+        {
+          "file": "before-default-active-1440x900.png",
+          "clipped": [
+            {
+              "kind": "text-overflow",
+              "tag": "B",
+              "cls": "",
+              "scrollWidth": 84,
+              "clientWidth": 74,
+              "text": "Field organization"
+            }
+          ]
+        }
+      ],
+      "viewH1": [
+        0
+      ],
+      "contrastFailures": []
+    },
+    "cleanedDefault": {
+      "sceneArtRemaining": [],
+      "contrastFailures": [],
+      "clipped": [],
+      "unnamedControls": 0,
+      "note": "The current renderer keeps its existing heading structure (section headings under the global Republic h1); only the Elections banner art was removed."
+    },
+    "screenshotsWithHorizontalOverflow": [],
+    "pageErrors": [],
+    "contrastFailures": [],
+    "clippedFailures": [],
+    "a11yFailures": [],
+    "sceneArtInElections": [],
+    "keyboardFailures": [],
+    "interactionFailures": [],
+    "saveOk": true,
+    "saveMatches": [
+      {
+        "variant": "A",
+        "matches": true
+      },
+      {
+        "variant": "B",
+        "matches": true
+      },
+      {
+        "variant": "C",
+        "matches": true
+      }
+    ]
+  }
+}

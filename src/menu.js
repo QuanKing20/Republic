@@ -1,7 +1,7 @@
 // Republic — Milestone 12: main menu, character creation, load screen, settings, keyboard shortcuts, scroll/focus-safe rendering.
 // Classic script; shares the global scope. Everything here is offline and procedural.
 // ---- settings (kept in localStorage "rpsSet"; applied to <body> and CSS variables)
-const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,fx:1,au:1,pf:1,ex2:0,lg:0};
+const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,fx:1,au:1,pf:1,ex2:0,lg:0,el:0};
 let ST=(()=>{try{return Object.assign({},STD,JSON.parse(localStorage.getItem("rpsSet")||"{}"))}catch(e){return{...STD}}})();
 function stApply(){const d=typeof document!="undefined"?document:null;if(!d||!d.documentElement||!d.documentElement.style||!d.body)return;
  const r=d.documentElement;r.style.setProperty("--ts",ST.ts/100);const w=typeof window!="undefined"&&window.innerWidth||1920,auto=ST.au?Math.max(1,Math.min(1.4,w/1920)):1;const z=+(ST.sc/100*auto).toFixed(3);d.body.style.zoom=z;r.style.setProperty("--z",z);d.body.classList.toggle("rm",!!ST.rm||!ST.fx)}
@@ -240,6 +240,7 @@ function setH(){return`<div class="mn"><button class="s back" onclick="mnClose()
  ${setRow("Fullscreen","Fill the whole screen (the F key does the same).",`<button class="s" onclick="fsToggle()">Toggle fullscreen</button>`)}
  ${setRow("Legislature (preview)","Choose a chamber layout. Original restores the standard view.",`<select id="leg-layout" aria-label="Legislature layout" onchange="stSet('lg',Number(this.value))">${["Original","M1 · Division Floor","M2 · Order Paper"].map((s,i)=>`<option value="${i}" ${ST.lg===i?"selected":""}>${s}</option>`).join("")}</select>`)}
  ${setRow("Executive desk (preview)","Draw the Executive tab with the new desk design. The current screen stays the default; switch this off to return to it immediately.",swc(ST.ex2,"stSet('ex2',"+(ST.ex2?0:1)+")"))}
+ ${setRow("Elections (preview)","Compare three Elections designs or return to the current layout. The default keeps the existing screen with the campaign-hq banner art removed. None of the candidates is shipped as the selected direction.",`<select id="el-layout" aria-label="Elections layout" onchange="stSet('el',Number(this.value))">${["Current layout · campaign art removed","A · Political management","B · Editorial dossier","C · Campaign operations"].map((s,i)=>`<option value="${i}" ${(Number(ST.el)||0)===i?"selected":""}>${s}</option>`).join("")}</select>`)}
  <h3 class="settings-group">Gameplay and notifications</h3>${setRow("Pop-up notices","Show short notices in the corner after actions.",swc(ST.toast,"stSet('toast',"+(ST.toast?0:1)+")"))}
  ${setRow("Stop advancing time for","Multi-quarter advances always stop for votes, hearings and elections. Choose how much else interrupts you.",`<select aria-label="Interruptions" onchange="stSet('nt',this.value)"><option value="urgent"${ST.nt=="urgent"?" selected":""}>Only urgent matters</option><option value="all"${ST.nt=="all"?" selected":""}>Any new inbox item</option></select>`)}
  ${setRow("Audio","Republic has no sound yet, so there is nothing to adjust.",`<small>Not available</small>`)}
@@ -268,8 +269,9 @@ function banner(ni){if(!G||!G.me)return"";if(ni===undefined)ni=openI().length;co
   case"Office":return""; // the Office screen renders its own command header
   case"History":case"Courts":case"Justice":case"Economy":case"Energy":return""; // Their institutional report owns the screen title.
   case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
-  case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
-  case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",portrait(me,112,"priority"),11);
+  // The Executive hero right below this banner paints the officeholder's own room, so a governor's or president's banner keeps a text masthead instead of a second copy of the same plate.
+  case"Executive":return sceneH(G.off==1||G.off==2?"executive":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
+  case"Elections":return typeof electionsBannerH==="function"?electionsBannerH():sceneH("hq","Elections",esc(me.nm)+" · "+sn(G.home),"Candidacy, campaign, polling and the count.",portrait(me,104,"priority"),11);
   case"Stories":return sceneH(ni>3?"crisis":"people","Situation room","Developing situations","","",13);
   case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
   case"Draft":return sceneH("draft","Drafting desk","Write the law","Draft, analyze and introduce bills. Every provision is explained, costed and counted.","",5);

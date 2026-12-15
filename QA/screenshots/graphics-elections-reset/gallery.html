@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elections reconstruction — comparison gallery (Graphics Recovery 01)</title>
+<style>
+  :root{--bg:#0d141b;--panel:#131e28;--panel2:#182633;--line:#314556;--ink:#edf2f7;--mut:#bdcad6;--gold:#eed08b;--gold2:#f6e2b4;--ok:#a9dfb8;--focus:#f6e2b4;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+  a{color:var(--gold2);text-underline-offset:3px}
+  a:hover{color:#fff}
+  a:focus-visible,summary:focus-visible,iframe:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#1b1608;padding:10px 16px;font-weight:700;z-index:10}
+  .skip:focus{left:12px;top:12px}
+  .wrap{max-width:1260px;margin:0 auto;padding:0 26px 60px}
+  header.top{border-bottom:2px solid #8a6a1f;background:linear-gradient(145deg,#1d1811,#111820 65%);padding:32px 0 24px;margin-bottom:22px}
+  header.top .wrap{padding-bottom:0}
+  .eyebrow{font:700 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+  h1{font:600 clamp(30px,4vw,46px)/1.08 var(--serif);color:#f7efdf;margin:0 0 12px;max-width:24ch}
+  .lede{font-size:17px;color:#d6dfe8;max-width:82ch;margin:0 0 14px}
+  .meta{margin:8px 0 0;color:var(--mut);font-size:13.5px;max-width:95ch}
+  nav.toc{margin:18px 0 0;padding:10px 0 0;border-top:1px solid #3a3326;display:flex;gap:8px 18px;flex-wrap:wrap}
+  nav.toc a{font-size:14px;color:#f0e2c2}
+  h2{font:600 clamp(24px,2.6vw,32px)/1.15 var(--serif);color:#f5eddc;margin:0 0 10px}
+  h3{font:600 20px/1.25 var(--serif);color:#f3ead8;margin:0 0 8px}
+  h4{font:700 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:18px 0 6px}
+  p{margin:8px 0}
+  section.block{margin:34px 0 0;padding-top:26px;border-top:1px solid #2d3d4d}
+  .panel{background:linear-gradient(180deg,var(--panel),#0e171f);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:14px 0}
+  .recommend{border-color:#8a6a1f;border-left:4px solid var(--gold);background:linear-gradient(160deg,#211c12,#111820 70%)}
+  .recommend h2{margin-bottom:6px}
+  .badge{display:inline-block;padding:3px 9px;border:1px solid #8a6a1f;border-radius:20px;color:#f4dfaa;background:#2a2112;font:700 10px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;vertical-align:middle;margin-left:8px}
+  .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{background:#111b24;border:1px solid #2d4152;border-radius:8px;padding:15px 16px}
+  .card h3{font-size:18px}
+  .card p,.card li{font-size:14px;color:#d3dde6}
+  .card ul{margin:6px 0 0;padding-left:19px}
+  .card li{margin:4px 0}
+  .tag{display:inline-block;font:700 10px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid #40566a;color:#dbe6ef;background:#16222d}
+  .tag.rec{color:#f4dfaa;border-color:#8a6a1f;background:#2a2112}
+  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
+  figure{margin:0;background:#0f1820;border:1px solid #2b3f50;border-radius:8px;padding:10px}
+  figure.hero{grid-column:1/-1}
+  figure img{display:block;width:100%;height:auto;border:1px solid #2a3d4e;border-radius:4px;background:#0a1118}
+  figcaption{padding:8px 4px 2px;color:#c3d0db;font-size:13px}
+  figcaption b{color:#f0e5d0;font-weight:600}
+  .resgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 0}
+  .resgrid figure{padding:8px}
+  .resgrid figcaption{font-size:12px}
+  details{margin:14px 0;border:1px solid #2d4152;border-radius:8px;background:#101922;padding:0 14px}
+  summary{cursor:pointer;padding:11px 2px;color:#f1e3c5;font-weight:600}
+  details[open]{padding-bottom:12px}
+  .live{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:18px;align-items:start;margin:14px 0}
+  .live iframe{width:100%;height:auto;aspect-ratio:16/10;border:1px solid #4a5a69;border-radius:8px;background:#0b1219}
+  .live .side{font-size:14px;color:#cbd6e0}
+  .note{font-size:13px;color:var(--mut)}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+  .btn{display:inline-block;background:#e6c47f;color:#1b1608;text-decoration:none;font-weight:700;font-size:13.5px;padding:8px 13px;border-radius:6px;border:1px solid #f1d698}
+  .btn.secondary{background:#172633;color:#eef3f7;border-color:#4b6176}
+  .btn:hover{color:#1b1608;background:#f5d998}
+  .btn.secondary:hover{background:#22394b;color:#fff}
+  code{font:13px/1.5 ui-monospace,Consolas,monospace;background:#0b131a;border:1px solid #2b3d4e;border-radius:4px;padding:1px 5px;color:#f0e0bf}
+  .note-box{border-left:3px solid var(--gold);background:#1d1912;padding:10px 14px;color:#e7dcc4;font-size:13.5px;margin:12px 0}
+  footer{margin-top:38px;padding-top:18px;border-top:1px solid #2d3d4d;color:var(--mut);font-size:13px}
+  @media(max-width:1000px){.cols2,.cards3,.live{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Republic · Graphics Recovery 01 · Elections reconstruction</p>
+    <h1>Elections, rebuilt three ways</h1>
+    <p class="lede">Three working Elections presentations built from the real game state and controls, compared with the screen as it shipped at <code>145e968</code>. The mismatched campaign-headquarters illustration is gone from the default Elections banner, and the heading now describes the office instead of an empty room.</p>
+    <p class="meta">Isolated branch <code>freebuff/graphics-elections-reset-1215</code> · before captures from exact commit <code>145e968aa46f916a3ae4a51c2b2bff29cf031a03</code> · after captures from this review branch · deterministic seed, real game actions · effective CSS viewport equals requested viewport at every size, deviceScaleFactor 1, devicePixelRatio 1, visualViewport scale 1; PNG pixels were verified against the 1280×720, 1440×900, 1920×1080 and 2560×1600 targets.</p>
+    <nav class="toc" aria-label="Gallery sections">
+      <a href="#recommendation">Recommended direction</a>
+      <a href="#change">What changed in default</a>
+      <a href="#design-a">A · Management</a>
+      <a href="#design-b">B · Editorial dossier</a>
+      <a href="#design-c">C · Campaign operations</a>
+      <a href="#before-after">All captures &amp; evidence</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+
+  <section class="panel recommend" id="recommendation" aria-labelledby="rec-title">
+    <p class="eyebrow">Recommendation for owner review</p>
+    <h2 id="rec-title">Recommend B · Restrained editorial dossier <span class="badge">Recommended</span></h2>
+    <p><b>Why B:</b> it is the strongest continuation of the approved L materials — dark walnut board, brass rules, serif headings, numbered sections and parchment used only where the page is a document. It gives the Elections screen a clear reading order (strategy brief, polling, field, campaign desk), keeps the working register and ballot status visible in a quiet right rail, and turns the filing declaration into a recognisable paper decision card. Its density sits between A and C, and its DOM/render footprint matches the other candidates.</p>
+    <p><b>What to check before selecting it:</b> B leans on the editorial document metaphor. If the owner wants a neutral management interface with no paper styling, choose <b>A</b>; if the priority is maximum operational density and the environment map first, choose <b>C</b>. None of the three is merged or shipped as the final direction.</p>
+    <div class="cards3" aria-label="Quick comparison">
+      <div class="card"><h3>A · Political management</h3><p>Typographic masthead, five at-a-glance registers, clean two-column desk. No decorative art and no document metaphor.</p></div>
+      <div class="card"><h3>B · Editorial dossier</h3><p>Approved L materials, numbered reading sheet and sticky at-a-glance register. Parchment for ballot status, declarations and official result only.</p></div>
+      <div class="card"><h3>C · Campaign operations</h3><p>Command metrics bar, deployment console grouped by money / persuasion / field / schedule and a data-led aside rail.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="change" aria-labelledby="change-title">
+    <h2 id="change-title">Default Elections preview: mismatched art removed</h2>
+    <p>The old screen paired the Elections banner with <code>campaign-hq.webp</code> through <code>src/menu.js</code>’s Elections case calling <code>sceneH("hq", …)</code> and <code>src/scenes.js</code>’s <code>decorativeSceneH</code>/<code>scenePaintH</code> <code>hq</code> mapping. That painted room was a campaign headquarters, not the Elections screen, and it dominated the hierarchy.</p>
+    <p><b>Change:</b> the default Elections case now calls <code>electionsBannerH()</code> (a typographic campaign masthead with the real candidate, office, cycle and filing state). The <code>hq</code> scene mapping in <code>src/scenes.js</code> is left intact for election-night and moment art. No artwork file was edited, cropped, darkened or replaced, and A/B/C draw no scene artwork at all.</p>
+    <div class="cols2">
+      <figure>
+        <img src="before-default-active-1440x900.png" alt="Before: the original Elections screen at 1440 by 900 with the painted campaign headquarters illustration behind the banner." width="1440" height="900">
+        <figcaption><b>Before</b> · commit <code>145e968</code>, 1440×900, effective viewport 1440×900, DPR 1. The campaign-headquarters painting and the old task card clipping are visible.</figcaption>
+      </figure>
+      <figure>
+        <img src="after-default-active-1440x900.png" alt="After: the cleaned default Elections screen at 1440 by 900 with a typographic masthead and no campaign headquarters illustration." width="1440" height="900">
+        <figcaption><b>After</b> · cleaned default, 1440×900, effective viewport 1440×900, DPR 1. Same renderer and controls, typographic Elections masthead, no scene art.</figcaption>
+      </figure>
+    </div>
+    <div class="resgrid" aria-label="Before default at all four resolutions">
+      <figure><img src="before-default-active-1280x720.png" alt="Before default at 1280 by 720: campaign headquarters art behind Elections." loading="lazy" width="1280" height="720"><figcaption>Before · 1280×720 · viewport 1280×720 · DPR 1</figcaption></figure>
+      <figure><img src="before-default-active-1920x1080.png" alt="Before default at 1920 by 1080: campaign headquarters art behind Elections." loading="lazy" width="1920" height="1080"><figcaption>Before · 1920×1080 · viewport 1920×1080 · DPR 1</figcaption></figure>
+      <figure><img src="before-default-active-2560x1600.png" alt="Before default at 2560 by 1600: campaign headquarters art behind Elections." loading="lazy" width="2560" height="1600"><figcaption>Before · 2560×1600 · viewport 2560×1600 · DPR 1</figcaption></figure>
+      <figure><img src="after-default-active-1280x720.png" alt="Cleaned default Elections screen at 1280 by 720 with typographic masthead." loading="lazy" width="1280" height="720"><figcaption>After default · 1280×720 · viewport 1280×720 · DPR 1</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" id="design-a" aria-labelledby="a-title">
+    <h2 id="a-title">A · Premium political management <span class="tag">No decorative art</span></h2>
+    <p>A calm, typographic management interface: candidate masthead, five registers (race, funds, polling, schedule, approval), section links, then a two-column desk. Campaign activities are compact cards with real controls; opponents and the ballot status sit beside the campaign; polling pairs a large estimate with its meter, trend and caveats.</p>
+    <div class="live">
+      <iframe data-preview="/preview/A?state=active" title="Live interactive preview of design A, active general election state"></iframe>
+      <div class="side">
+        <h3>Interactive preview</h3>
+        <p>Runs the real game on loopback with the deterministic review seed. Every button calls the shipped handler.</p>
+        <div class="btns">
+          <a class="btn" href="/preview/A?state=active" target="_blank" rel="noopener">Open A · active</a>
+          <a class="btn secondary" href="/preview/A?state=open" target="_blank" rel="noopener">Open A · candidacy/filing</a>
+        </div>
+        <p class="note" id="server-note" hidden>Live previews need the local review server. Run <code>node tools/qa/elections-preview.js</code> and open <code>http://127.0.0.1:8020/</code>; the static captures below work directly from this file.</p>
+        <h4>Strengths</h4>
+        <ul><li>No art or document metaphor; fast to scan.</li><li>Clear at-a-glance numbers and a compact action card grid.</li><li>Polling and its caveats are immediately legible.</li></ul>
+        <h4>Trade-offs</h4>
+        <ul><li>Dense card grid on long screens; the right rail is less distinctive than B or C.</li></ul>
+      </div>
+    </div>
+    <div class="gallery" aria-label="Design A screenshots at 1440 by 900 and 1440 open state">
+      <figure class="hero"><img src="after-A-active-1440x900.png" alt="Design A active campaign at 1440 by 900: typographic masthead, five registers, polling and campaign activity cards." width="1440" height="900"><figcaption><b>A · active state</b> · 1440×900 · effective viewport 1440×900 · DPR 1 · same real campaign state as B and C.</figcaption></figure>
+      <figure><img src="after-A-open-1440x900.png" alt="Design A open candidacy state at 1440 by 900: office picker, petition drive and office brief." loading="lazy" width="1440" height="900"><figcaption>A · open state (candidacy &amp; filing) · 1440×900 · DPR 1</figcaption></figure>
+      <figure><img src="after-A-confirm-1440x900.png" alt="Design A declaration confirmation card listing real consequences before filing for U.S. House." loading="lazy" width="1440" height="900"><figcaption>A · decision feedback: consequences before filing · 1440×900 · DPR 1</figcaption></figure>
+    </div>
+    <details>
+      <summary>All four resolutions for A (1280×720, 1440×900, 1920×1080, 2560×1600)</summary>
+      <div class="resgrid">
+        <figure><img src="after-A-active-1280x720.png" alt="Design A at 1280 by 720." loading="lazy" width="1280" height="720"><figcaption>1280×720 · viewport 1280×720 · DPR 1</figcaption></figure>
+        <figure><img src="after-A-active-1440x900.png" alt="Design A at 1440 by 900." loading="lazy" width="1440" height="900"><figcaption>1440×900 · viewport 1440×900 · DPR 1</figcaption></figure>
+        <figure><img src="after-A-active-1920x1080.png" alt="Design A at 1920 by 1080." loading="lazy" width="1920" height="1080"><figcaption>1920×1080 · viewport 1920×1080 · DPR 1</figcaption></figure>
+        <figure><img src="after-A-active-2560x1600.png" alt="Design A at 2560 by 1600." loading="lazy" width="2560" height="1600"><figcaption>2560×1600 · viewport 2560×1600 · DPR 1</figcaption></figure>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" id="design-b" aria-labelledby="b-title">
+    <h2 id="b-title">B · Restrained editorial dossier <span class="tag rec">Recommended direction</span></h2>
+    <p>Built from the approved L direction: a dark walnut board, brass hairlines, serif display headings, numbered sections and a sticky register. The reading sheet leads with the strategy brief and campaign desk; the right rail holds ballot status on parchment, the at-a-glance register, the record and context. Parchment is used only for documents — ballot status, declaration and the official result.</p>
+    <div class="live">
+      <iframe data-preview="/preview/B?state=active" title="Live interactive preview of design B, active general election state"></iframe>
+      <div class="side">
+        <h3>Interactive preview</h3>
+        <p>Same real game state and handlers as A and C; only the presentation changes.</p>
+        <div class="btns">
+          <a class="btn" href="/preview/B?state=active" target="_blank" rel="noopener">Open B · active</a>
+          <a class="btn secondary" href="/preview/B?state=open" target="_blank" rel="noopener">Open B · candidacy/filing</a>
+        </div>
+        <h4>Strengths</h4>
+        <ul><li>Most distinctive and closest to the approved L visual language.</li><li>Editorial hierarchy reads naturally: numbered sections, serif titles, quiet register.</li><li>Documents look like documents; decisions are unmistakable.</li></ul>
+        <h4>Trade-offs</h4>
+        <ul><li>Strong house style; less neutral than A.</li><li>Microbenchmark p95 is about a millisecond above baseline; no heap increase (investigated in evidence).</li></ul>
+      </div>
+    </div>
+    <div class="gallery" aria-label="Design B screenshots at 1440 by 900 and 1440 open state">
+      <figure class="hero"><img src="after-B-active-1440x900.png" alt="Design B active campaign at 1440 by 900: walnut board, brass rules, serif masthead, numbered strategy brief and parchment ballot status in the right rail." width="1440" height="900"><figcaption><b>B · active state</b> · 1440×900 · effective viewport 1440×900 · DPR 1 · same real campaign state as A and C.</figcaption></figure>
+      <figure><img src="after-B-open-1440x900.png" alt="Design B open candidacy state at 1440 by 900: parchment filing sheet, office picker, petition drive and office brief." loading="lazy" width="1440" height="900"><figcaption>B · open state (candidacy &amp; filing) · 1440×900 · DPR 1</figcaption></figure>
+      <figure><img src="after-B-confirm-1440x900.png" alt="Design B declaration confirmation on parchment with real consequences and File as a candidate button." loading="lazy" width="1440" height="900"><figcaption>B · decision feedback: declaration on parchment · 1440×900 · DPR 1</figcaption></figure>
+    </div>
+    <details>
+      <summary>All four resolutions for B (1280×720, 1440×900, 1920×1080, 2560×1600)</summary>
+      <div class="resgrid">
+        <figure><img src="after-B-active-1280x720.png" alt="Design B at 1280 by 720." loading="lazy" width="1280" height="720"><figcaption>1280×720 · viewport 1280×720 · DPR 1</figcaption></figure>
+        <figure><img src="after-B-active-1440x900.png" alt="Design B at 1440 by 900." loading="lazy" width="1440" height="900"><figcaption>1440×900 · viewport 1440×900 · DPR 1</figcaption></figure>
+        <figure><img src="after-B-active-1920x1080.png" alt="Design B at 1920 by 1080." loading="lazy" width="1920" height="1080"><figcaption>1920×1080 · viewport 1920×1080 · DPR 1</figcaption></figure>
+        <figure><img src="after-B-active-2560x1600.png" alt="Design B at 2560 by 1600." loading="lazy" width="2560" height="1600"><figcaption>2560×1600 · viewport 2560×1600 · DPR 1</figcaption></figure>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" id="design-c" aria-labelledby="c-title">
+    <h2 id="c-title">C · Campaign operations &amp; data-led <span class="tag">Operations room</span></h2>
+    <p>A darker teal operations console: a six-metric command strip, polling and map context in the main column, and a deployment console grouped by money, persuasion, field and schedule. The aside rail carries ballot status, a resource picture, coalition endorsements, staff and record.</p>
+    <div class="live">
+      <iframe data-preview="/preview/C?state=active" title="Live interactive preview of design C, active general election state"></iframe>
+      <div class="side">
+        <h3>Interactive preview</h3>
+        <p>Data-dense but built from the same live state; every control is wired to the shipped campaign handler.</p>
+        <div class="btns">
+          <a class="btn" href="/preview/C?state=active" target="_blank" rel="noopener">Open C · active</a>
+          <a class="btn secondary" href="/preview/C?state=open" target="_blank" rel="noopener">Open C · candidacy/filing</a>
+        </div>
+        <h4>Strengths</h4>
+        <ul><li>Highest information density; metrics, finances and operations are grouped like a staff dashboard.</li><li>Deployment console keeps each action’s cost and slot use together.</li><li>Context map and approval sit in the main flow.</li></ul>
+        <h4>Trade-offs</h4>
+        <ul><li>Longest page; more scanning than A or B.</li><li>Closest to an internal tool rather than a public-facing political desk.</li></ul>
+      </div>
+    </div>
+    <div class="gallery" aria-label="Design C screenshots at 1440 by 900 and 1440 open state">
+      <figure class="hero"><img src="after-C-active-1440x900.png" alt="Design C active campaign at 1440 by 900: operations metrics strip, strategy brief, polling, ballot status and finances rail." width="1440" height="900"><figcaption><b>C · active state</b> · 1440×900 · effective viewport 1440×900 · DPR 1 · same real campaign state as A and B.</figcaption></figure>
+      <figure><img src="after-C-open-1440x900.png" alt="Design C open candidacy state at 1440 by 900: election control metrics, office picker, petition and office brief." loading="lazy" width="1440" height="900"><figcaption>C · open state (candidacy &amp; filing) · 1440×900 · DPR 1</figcaption></figure>
+      <figure><img src="after-C-confirm-1440x900.png" alt="Design C declaration confirmation panel with consequences and filing button." loading="lazy" width="1440" height="900"><figcaption>C · decision feedback: declaration confirm · 1440×900 · DPR 1</figcaption></figure>
+    </div>
+    <details>
+      <summary>All four resolutions for C (1280×720, 1440×900, 1920×1080, 2560×1600)</summary>
+      <div class="resgrid">
+        <figure><img src="after-C-active-1280x720.png" alt="Design C at 1280 by 720." loading="lazy" width="1280" height="720"><figcaption>1280×720 · viewport 1280×720 · DPR 1</figcaption></figure>
+        <figure><img src="after-C-active-1440x900.png" alt="Design C at 1440 by 900." loading="lazy" width="1440" height="900"><figcaption>1440×900 · viewport 1440×900 · DPR 1</figcaption></figure>
+        <figure><img src="after-C-active-1920x1080.png" alt="Design C at 1920 by 1080." loading="lazy" width="1920" height="1080"><figcaption>1920×1080 · viewport 1920×1080 · DPR 1</figcaption></figure>
+        <figure><img src="after-C-active-2560x1600.png" alt="Design C at 2560 by 1600." loading="lazy" width="2560" height="1600"><figcaption>2560×1600 · viewport 2560×1600 · DPR 1</figcaption></figure>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" id="before-after" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Captures, verification and evidence</h2>
+    <p>Every candidate uses the same deterministic game state: an Ohio Democrat, Dana Whitfield, in the 2028 general election after five quarters of real campaign actions (fundraising, staff, record ads, field, town halls, debate prep, one endorsement ask), with $60,000 on hand, 2 of 4 slots and 55.0% polling. Captures are real browser screenshots from <code>tools/qa/elections-review.js</code> at deviceScaleFactor 1 (DPR 1); no AI mockups. The open state is a citizen after three quarters with real fundraising, showing petition/ballot-access gates before filing.</p>
+    <div class="cards3">
+      <div class="card"><h3>Accessibility</h3><ul><li>0 contrast failures in 28 captures (4.5:1 normal text, 3:1 large text; lowest measured ratio recorded in evidence).</li><li>A/B/C each have one view <code>h1</code>, named controls, no unnamed icon buttons and no missing image alternatives.</li><li>Keyboard: 10 visible focus stops per design with a 2px solid focus outline; Enter on <em>Raise money</em> changes real funds $60k → $76k and slots 2 → 1.</li></ul></div>
+      <div class="card"><h3>Behaviour</h3><ul><li>0 page/console errors, 0 horizontal overflow at all four resolutions and 0 clipped text in A/B/C and the cleaned default.</li><li>Real controls verified: campaign funding, petition slot action, office selection, declaration consequence confirm and cancel, opponent drawer handler wiring.</li><li>Save compatibility: a save written by the original <code>145e968</code> build (<code>SAVE_VER 11</code>) loads unchanged into A, B and C with matching funds, slots and campaign office.</li></ul></div>
+      <div class="card"><h3>Performance</h3><ul><li>Interleaved 500-sample render timing vs cleaned baseline: A median +4.2% (+0.2 ms), p95 +3.0%; B median +12.5% (+0.6 ms), p95 +11.9% (+0.8 ms); C median +10.4% (+0.5 ms), p95 +9.0%. 25-render block medians: A +4.0%, B +10.0%, C +9.1%.</li><li>Investigated B/C &gt;10%: sub-millisecond style/layout cost of the richer view (DOM nodes +13–16%, HTML +0.6–2.1 KB); heap after GC +0.2% for all three, no growth over 40 renders, no timers, observers or per-render retention. If B is selected, a follow-up can trim register rows / cache masthead markup. Details in <a href="evidence.json">evidence.json</a>.</li></ul></div>
+    </div>
+    <div class="note-box"><b>Before captures record pre-existing issues:</b> the original default used campaign-headquarters scene art, had no in-view heading level 1, and clipped “Field organization” at 1440×900. The cleaned default removes the art and fixes the task wrapping; A/B/C have none of those issues.</div>
+    <p class="note">Evidence JSON: <a href="evidence.json">evidence.json</a> · live preview server: <code>node tools/qa/elections-preview.js</code> then open <code>http://127.0.0.1:8020/</code> · regenerate captures with <code>NODE_PATH=&lt;playwright node_modules&gt; node tools/qa/elections-review.js</code>.</p>
+  </section>
+  <footer>
+    <p>Prepared for owner review on branch <code>freebuff/graphics-elections-reset-1215</code>. No artwork file, portrait, save format or game mechanic was changed. The selected design is not merged or shipped; the default Elections screen keeps the existing renderer with its banner art removed.</p>
+  </footer>
+</main>
+<script>
+(function(){
+  var live = location.protocol === "http:" || location.protocol === "https:";
+  var frames = document.querySelectorAll("iframe[data-preview]");
+  for (var i = 0; i < frames.length; i++) frames[i].src = live ? frames[i].getAttribute("data-preview") : "http://127.0.0.1:8020" + frames[i].getAttribute("data-preview");
+  if (!live) document.getElementById("server-note").hidden = false;
+})();
+</script>
+</body>
+</html>
