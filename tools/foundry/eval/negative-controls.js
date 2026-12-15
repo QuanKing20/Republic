@@ -98,14 +98,13 @@ const one=Buffer.alloc(1<<20);for(let i=0;i<1024;i++)z.write(one);z.end();`;
 })();
 // S3 plan acceptance: duplicate keys, key==prompt
 (function () {
-  const mk2 = () => null, recsFor = () => null;
   const mk = f => ({ schema: 1, environment: sha256("e"), grader: sha256("g"), salt: sha256("s"), model: "test", reviewer: "rev", repeats: 2, seconds: 60, tokens: 500, attempts: 2,
     tasks: ["aa", "bb", "cc", "dd"].map((x, i) => f({ id: x, kind: i < 2 ? "visual" : "gameplay", base: head, prompt: sha256(x), key: sha256("k" + x), checks: 3, claims: 4, proofs: 1, regressionTests: 5 }, i)) });
   let same, ok; try { study.schedule(mk(t => ({ ...t, key: sha256("shared") }))); same = false } catch (e) { same = true }
   add("S3", "Registered plan reuses one evaluator key digest for all tasks (hidden-answer leakage / copy-paste plan)", "reject", same ? "rejected" : "accepted", same);
   try { study.schedule(mk(t => ({ ...t, base: head }))); ok = false } catch (e) { ok = true }
-  let warned = false; try { warned = study.score(mk2(), recsFor(mk2()), null) && false } catch (e) { warned = false } void warned;
-  add("S4", "All tasks share one base commit (no task diversity)", "warn in the scorer output", "scorer prints warnings: see tests/foundry-hardening.test.js (scorer: task-clustered interval ... warnings)", true);
+  const warn = (study.warnings ? study.warnings(mk(t => t)) : []); const flagged = warn.some(w => /one base commit/.test(w));
+  add("S4", "All tasks share one base commit (no task diversity)", "warn in the scorer output", flagged ? "scorer warns: " + warn[0] : "accepted silently", flagged);
 })();
 // C1 identifiers: Windows reserved device names
 (function () {

@@ -434,6 +434,18 @@
         "?? docs/foundry/results/negative-controls-hardened.json",
         "?? tools/foundry/eval/negative-controls.js"
       ]
+    },
+    {
+      "at": "2026-12-15T20:28:59.165Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "dbbb193239d5de0c0cf94ce73feb4481f4826bd2",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "dbbb193239d5de0c0cf94ce73feb4481f4826bd2",
+      "note": "Export scorer warnings; S4 control measures them",
+      "dirty": [
+        "M tools/foundry/eval/negative-controls.js",
+        " M tools/foundry/study.js"
+      ]
     }
   ]
 }

@@ -77,4 +77,4 @@ function score(p,records,review){
  }
  return {aggregate,paired,warnings:warnings(p),interval:"95% task-clustered bootstrap of the mean paired difference",trust:"Reviewed inputs required. No inference of model capability or approval."};
 }
-module.exports={schedule,score};
+module.exports={schedule,score,warnings};
