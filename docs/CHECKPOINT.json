@@ -279,6 +279,15 @@
       "remote": "abde0ac55123ba73d4ef1f703476841cbc8741e8",
       "note": "Final consolidated desktop candidate: #262 graphics integrated on #263, W1-W5 security tests closed, opt-in/design/package/save/a11y gates pass; full tracked suite 1731/1721/10 skip/0 fail; package 588 sha bbb3053c with 7/7 acceptance; kit dev-only; 133 cases and six shards preserved; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T15:47:16.009Z",
+      "branch": "freebuff/graphics-elections-reset-1215",
+      "head": "db72c472bbfee03e6ef0c7b103c0ccec562e889d",
+      "owner": "graphics-elections-reset-1215",
+      "remote": "9bacecf8d5c2f24dc592b1016545952fff009cda",
+      "note": "Elections reconstruction: campaign-hq art removed from default banner; three working review designs A/B/C; 28 before/after captures, accessible gallery and evidence; focused tests 73/73 pass; save version and artwork preserved; no merge.",
+      "dirty": []
     }
   ]
 }
