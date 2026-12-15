@@ -333,6 +333,22 @@
         "?? tools/qa/play/ui-guard.js",
         "?? tools/qa/play/ui-surface.js"
       ]
+    },
+    {
+      "at": "2026-12-15T21:19:48.329Z",
+      "branch": "claude/career-action-parity-1215",
+      "head": "a3027b00cec53ee373ca6d7b2bacf5705953276f",
+      "owner": "claude-parity-1215",
+      "remote": "a3027b00cec53ee373ca6d7b2bacf5705953276f",
+      "note": "Add parity probe tools, test and evidence",
+      "dirty": [
+        "?? docs/career-action-parity-1215/",
+        "?? tests/ui-action-parity.test.js",
+        "?? tools/qa/play/parity-ensemble.js",
+        "?? tools/qa/play/parity.js",
+        "?? tools/qa/play/ui-guard.js",
+        "?? tools/qa/play/ui-surface.js"
+      ]
     }
   ]
 }

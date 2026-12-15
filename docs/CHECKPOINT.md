@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15T21:19:48.329Z | claude/career-action-parity-1215 | a3027b00cec53ee373ca6d7b2bacf5705953276f | claude-parity-1215 | Add parity probe tools&#44; test and evidence | 6 file&#40;s&#41; |
 | 2026-12-15T21:19:40.722Z | claude/career-action-parity-1215 | 169bc42d1cf804ba5e1af5e856bcad88ba978fe2 | claude-parity-1215 | Add UI-constrained career parity probe&#44; paired evidence and carrier-decision desk fix | 7 file&#40;s&#41; |
 | 2026-12-15T19:35:42.779Z | freebuff/graphics-comparison-v2-1215 | 5bb932853a63ceeb464f89f006272899f7cd3135 | graphics-comparison-v2-1215 | Graphics Recovery 08 V2 docs&#44; regression test&#44; Legislature perf tool and gallery provenance&#59; focused tests 22/22&#59; full browser&#44; mix&#44; engage&#44; timing evidence saved | 6 file&#40;s&#41; |
 | 2026-12-15T19:29:39.873Z | freebuff/graphics-comparison-v2-1215 | a2aba0b51bc34d5dc624d31fcf11eed66ddabeb3 | graphics-comparison-v2-1215 | V2 comparison builder&#44; preview switcher&#44; gallery&#44; checks and interaction harness&#59; Legislature lazy details&#59; Elections banner hook reconciled | 11 file&#40;s&#41; |
