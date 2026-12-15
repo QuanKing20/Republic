@@ -43,9 +43,11 @@ jobs:
       - name: Replay a historical defect and verify it by reproduction
         shell: bash
         run: |
-          out=$(node tools/foundry demo defect ci-${{ matrix.os }}-${{ matrix.node }} | tee /dev/stderr)
-          receipt=$(printf '%s' "$out" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).receipt))")
-          node tools/foundry check-demo defect ci-${{ matrix.os }}-${{ matrix.node }} "$receipt"
+          id=ci-${{ matrix.os }}-${{ matrix.node }}
+          node tools/foundry demo defect "$id" > "$RUNNER_TEMP/demo.json"
+          cat "$RUNNER_TEMP/demo.json"
+          receipt=$(node -e "console.log(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).receipt)" "$RUNNER_TEMP/demo.json")
+          node tools/foundry check-demo defect "$id" "$receipt"
       - name: Package structure
         run: node tools/foundry pack ci-pack-${{ matrix.os }}-${{ matrix.node }} ${{ github.sha }}
         if: github.event_name == 'workflow_dispatch'

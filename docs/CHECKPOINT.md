@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15T20:26:08.665Z | claude/foundry-hardening-1215 | 64cfd885a8967baf716299d6feff87d2d8b03746 | claude-foundry-hardening-1215 | Fix portability workflow for Windows bash | 1 file&#40;s&#41; |
 | 2026-12-15T20:23:16.244Z | claude/foundry-hardening-1215 | 7c324b38d41089bf7a025fee38be9da38d96c4e5 | claude-foundry-hardening-1215 | Onboarding guide&#44; README updates&#44; CRLF-safe skill test &#40;found by hosted Windows run&#41; | 4 file&#40;s&#41; |
 | 2026-12-15T20:21:08.505Z | claude/foundry-hardening-1215 | 30016a73b338dc5919e4151a6c50b845fa84e395 | claude-foundry-hardening-1215 | Hosted portability workflow &#40;Windows&#44; Linux&#44; macOS&#59; Node 22 and 24&#41; | 1 file&#40;s&#41; |
 | 2026-12-15T20:20:34.499Z | claude/foundry-hardening-1215 | 57605b4d4d76755248f95030385213870e574200 | claude-foundry-hardening-1215 | Task skills&#44; doctor&#44; Windows names/tar/python&#44; lock wait&#44; clearer errors&#59; tests | 18 file&#40;s&#41; |

@@ -410,6 +410,17 @@
         " M tests/foundry-hardening.test.js",
         "?? docs/foundry/ONBOARDING.md"
       ]
+    },
+    {
+      "at": "2026-12-15T20:26:08.665Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "64cfd885a8967baf716299d6feff87d2d8b03746",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "64cfd885a8967baf716299d6feff87d2d8b03746",
+      "note": "Fix portability workflow for Windows bash",
+      "dirty": [
+        "M .github/workflows/foundry-portability.yml"
+      ]
     }
   ]
 }
