@@ -1,0 +1,1196 @@
+{
+  "schema": "republic-chamber-art-evidence-v1",
+  "generatedAt": "2026-12-15T22:18:22.285Z",
+  "base": "aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df",
+  "cReference": "9c2b61e0a7c558863b8dfaa62545a84e3a303156",
+  "sizes": [
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "screens": [],
+      "contrast": [
+        {
+          "screen": "elections-D",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 213,
+          "glyphSamples": 164114,
+          "minRatio": 6.97,
+          "failures": []
+        },
+        {
+          "screen": "elections-E",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 208,
+          "glyphSamples": 155067,
+          "minRatio": 6.97,
+          "failures": []
+        },
+        {
+          "screen": "press-C",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 81,
+          "glyphSamples": 87976,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "poll-C",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 55,
+          "glyphSamples": 53159,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "press-D",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 90,
+          "glyphSamples": 104360,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "poll-D",
+          "size": [
+            1280,
+            720
+          ],
+          "checkedTextNodes": 55,
+          "glyphSamples": 40070,
+          "minRatio": 9.99,
+          "failures": []
+        }
+      ],
+      "performance": [
+        {
+          "screen": "elections-D",
+          "render": {
+            "median": 8.2,
+            "p90": 10.3,
+            "max": 11,
+            "nodes": 405
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 1638
+          },
+          "heapBytes": 4658880
+        },
+        {
+          "screen": "elections-E",
+          "render": {
+            "median": 7.6,
+            "p90": 12.2,
+            "max": 14,
+            "nodes": 379
+          },
+          "scroll": {
+            "frames": 54,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 2004
+          },
+          "heapBytes": 4686560
+        },
+        {
+          "screen": "press-C",
+          "render": {
+            "median": 4.6,
+            "p90": 5.8,
+            "max": 7.8,
+            "nodes": 183
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.7,
+            "longFrames": 0,
+            "maxScroll": 776
+          }
+        },
+        {
+          "screen": "poll-C",
+          "render": {
+            "median": 3,
+            "p90": 4.1,
+            "max": 4.2,
+            "nodes": 154
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.77,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 451
+          }
+        },
+        {
+          "screen": "press-D",
+          "render": {
+            "median": 3.1,
+            "p90": 4.1,
+            "max": 4.4,
+            "nodes": 163
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 715
+          }
+        },
+        {
+          "screen": "poll-D",
+          "render": {
+            "median": 2.8,
+            "p90": 3.6,
+            "max": 4.7,
+            "nodes": 152
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.7,
+            "longFrames": 0,
+            "maxScroll": 390
+          }
+        }
+      ],
+      "layout": {
+        "elections-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "elections-E": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "press-C": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "poll-C": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "press-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "poll-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        }
+      },
+      "shots": [
+        "docs/chamber-art-coherence/screens/1280-elections-D.jpg",
+        "docs/chamber-art-coherence/screens/1280-elections-E.jpg",
+        "docs/chamber-art-coherence/screens/1280-press-C.jpg",
+        "docs/chamber-art-coherence/screens/1280-poll-C.jpg",
+        "docs/chamber-art-coherence/screens/1280-press-D.jpg",
+        "docs/chamber-art-coherence/screens/1280-poll-D.jpg"
+      ],
+      "extraShots": [],
+      "art": {
+        "elections-D": {
+          "src": "assets/scenes/campaign-hq.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "elections-E": null,
+        "press-C": {
+          "src": "assets/scenes/news-room.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "poll-C": {
+          "src": "assets/scenes/news-room.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "press-D": null,
+        "poll-D": null
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "screens": [],
+      "contrast": [
+        {
+          "screen": "elections-D",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 221,
+          "glyphSamples": 227724,
+          "minRatio": 6.97,
+          "failures": []
+        },
+        {
+          "screen": "elections-E",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 209,
+          "glyphSamples": 213499,
+          "minRatio": 6.97,
+          "failures": []
+        },
+        {
+          "screen": "press-C",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 81,
+          "glyphSamples": 122765,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "poll-C",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 55,
+          "glyphSamples": 54500,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "press-D",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 90,
+          "glyphSamples": 130375,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "poll-D",
+          "size": [
+            1440,
+            900
+          ],
+          "checkedTextNodes": 55,
+          "glyphSamples": 58955,
+          "minRatio": 9.99,
+          "failures": []
+        }
+      ],
+      "performance": [
+        {
+          "screen": "elections-D",
+          "render": {
+            "median": 6.8,
+            "p90": 11,
+            "max": 12.5,
+            "nodes": 405
+          },
+          "scroll": {
+            "frames": 54,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 2009
+          },
+          "heapBytes": 4661620
+        },
+        {
+          "screen": "elections-E",
+          "render": {
+            "median": 5.3,
+            "p90": 6.1,
+            "max": 9.8,
+            "nodes": 379
+          },
+          "scroll": {
+            "frames": 54,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 1918
+          },
+          "heapBytes": 4689128
+        },
+        {
+          "screen": "press-C",
+          "render": {
+            "median": 2.6,
+            "p90": 2.8,
+            "max": 3.1,
+            "nodes": 183
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 600
+          }
+        },
+        {
+          "screen": "poll-C",
+          "render": {
+            "median": 3.4,
+            "p90": 4.2,
+            "max": 4.6,
+            "nodes": 154
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 305
+          }
+        },
+        {
+          "screen": "press-D",
+          "render": {
+            "median": 3.5,
+            "p90": 3.8,
+            "max": 4.1,
+            "nodes": 163
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 470
+          }
+        },
+        {
+          "screen": "poll-D",
+          "render": {
+            "median": 3.3,
+            "p90": 4.5,
+            "max": 4.9,
+            "nodes": 152
+          },
+          "scroll": {
+            "frames": 54,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 228
+          }
+        }
+      ],
+      "layout": {
+        "elections-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "elections-E": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "press-C": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "poll-C": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "press-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "poll-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        }
+      },
+      "shots": [
+        "docs/chamber-art-coherence/screens/1440-elections-D.jpg",
+        "docs/chamber-art-coherence/screens/1440-elections-E.jpg",
+        "docs/chamber-art-coherence/screens/1440-press-C.jpg",
+        "docs/chamber-art-coherence/screens/1440-poll-C.jpg",
+        "docs/chamber-art-coherence/screens/1440-press-D.jpg",
+        "docs/chamber-art-coherence/screens/1440-poll-D.jpg"
+      ],
+      "extraShots": [
+        "docs/chamber-art-coherence/screens/1440-poll-records-C.jpg",
+        "docs/chamber-art-coherence/screens/1440-poll-detail-C.jpg",
+        "docs/chamber-art-coherence/screens/1440-poll-records-D.jpg",
+        "docs/chamber-art-coherence/screens/1440-poll-detail-D.jpg"
+      ],
+      "art": {
+        "elections-D": {
+          "src": "assets/scenes/campaign-hq.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "elections-E": null,
+        "press-C": {
+          "src": "assets/scenes/news-room.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "poll-C": {
+          "src": "assets/scenes/news-room.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "press-D": null,
+        "poll-D": null
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "screens": [],
+      "contrast": [
+        {
+          "screen": "elections-D",
+          "size": [
+            1920,
+            1080
+          ],
+          "checkedTextNodes": 221,
+          "glyphSamples": 255483,
+          "minRatio": 6.97,
+          "failures": []
+        },
+        {
+          "screen": "elections-E",
+          "size": [
+            1920,
+            1080
+          ],
+          "checkedTextNodes": 209,
+          "glyphSamples": 236792,
+          "minRatio": 6.97,
+          "failures": []
+        },
+        {
+          "screen": "press-C",
+          "size": [
+            1920,
+            1080
+          ],
+          "checkedTextNodes": 81,
+          "glyphSamples": 96562,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "poll-C",
+          "size": [
+            1920,
+            1080
+          ],
+          "checkedTextNodes": 55,
+          "glyphSamples": 70986,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "press-D",
+          "size": [
+            1920,
+            1080
+          ],
+          "checkedTextNodes": 90,
+          "glyphSamples": 135699,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "poll-D",
+          "size": [
+            1920,
+            1080
+          ],
+          "checkedTextNodes": 55,
+          "glyphSamples": 69422,
+          "minRatio": 9.99,
+          "failures": []
+        }
+      ],
+      "performance": [
+        {
+          "screen": "elections-D",
+          "render": {
+            "median": 5.1,
+            "p90": 7.1,
+            "max": 8,
+            "nodes": 405
+          },
+          "scroll": {
+            "frames": 54,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 1646
+          },
+          "heapBytes": 4662196
+        },
+        {
+          "screen": "elections-E",
+          "render": {
+            "median": 5.5,
+            "p90": 7,
+            "max": 8.1,
+            "nodes": 379
+          },
+          "scroll": {
+            "frames": 54,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 1742
+          },
+          "heapBytes": 4691936
+        },
+        {
+          "screen": "press-C",
+          "render": {
+            "median": 2.6,
+            "p90": 2.8,
+            "max": 3.8,
+            "nodes": 183
+          },
+          "scroll": {
+            "frames": 54,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 442
+          }
+        },
+        {
+          "screen": "poll-C",
+          "render": {
+            "median": 2.5,
+            "p90": 2.7,
+            "max": 3.7,
+            "nodes": 154
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 145
+          }
+        },
+        {
+          "screen": "press-D",
+          "render": {
+            "median": 2.6,
+            "p90": 3.2,
+            "max": 4.4,
+            "nodes": 163
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 277
+          }
+        },
+        {
+          "screen": "poll-D",
+          "render": {
+            "median": 5.6,
+            "p90": 6.7,
+            "max": 7.5,
+            "nodes": 152
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 63
+          }
+        }
+      ],
+      "layout": {
+        "elections-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "elections-E": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "press-C": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "poll-C": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "press-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "poll-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        }
+      },
+      "shots": [
+        "docs/chamber-art-coherence/screens/1920-elections-D.jpg",
+        "docs/chamber-art-coherence/screens/1920-elections-E.jpg",
+        "docs/chamber-art-coherence/screens/1920-press-C.jpg",
+        "docs/chamber-art-coherence/screens/1920-poll-C.jpg",
+        "docs/chamber-art-coherence/screens/1920-press-D.jpg",
+        "docs/chamber-art-coherence/screens/1920-poll-D.jpg"
+      ],
+      "extraShots": [],
+      "art": {
+        "elections-D": {
+          "src": "assets/scenes/campaign-hq.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "elections-E": null,
+        "press-C": {
+          "src": "assets/scenes/news-room.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "poll-C": {
+          "src": "assets/scenes/news-room.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "press-D": null,
+        "poll-D": null
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "dpr": 1.25,
+      "screens": [],
+      "contrast": [
+        {
+          "screen": "elections-D",
+          "size": [
+            2560,
+            1600
+          ],
+          "checkedTextNodes": 221,
+          "glyphSamples": 669033,
+          "minRatio": 6.97,
+          "failures": []
+        },
+        {
+          "screen": "elections-E",
+          "size": [
+            2560,
+            1600
+          ],
+          "checkedTextNodes": 209,
+          "glyphSamples": 587492,
+          "minRatio": 6.97,
+          "failures": []
+        },
+        {
+          "screen": "press-C",
+          "size": [
+            2560,
+            1600
+          ],
+          "checkedTextNodes": 81,
+          "glyphSamples": 270083,
+          "minRatio": 6.97,
+          "failures": []
+        },
+        {
+          "screen": "poll-C",
+          "size": [
+            2560,
+            1600
+          ],
+          "checkedTextNodes": 55,
+          "glyphSamples": 174662,
+          "minRatio": 9.99,
+          "failures": []
+        },
+        {
+          "screen": "press-D",
+          "size": [
+            2560,
+            1600
+          ],
+          "checkedTextNodes": 90,
+          "glyphSamples": 348384,
+          "minRatio": 5.76,
+          "failures": []
+        },
+        {
+          "screen": "poll-D",
+          "size": [
+            2560,
+            1600
+          ],
+          "checkedTextNodes": 55,
+          "glyphSamples": 83161,
+          "minRatio": 9.99,
+          "failures": []
+        }
+      ],
+      "performance": [
+        {
+          "screen": "elections-D",
+          "render": {
+            "median": 5.6,
+            "p90": 6.2,
+            "max": 8.2,
+            "nodes": 405
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 1551
+          },
+          "heapBytes": 4661280
+        },
+        {
+          "screen": "elections-E",
+          "render": {
+            "median": 6.8,
+            "p90": 9.5,
+            "max": 12.2,
+            "nodes": 379
+          },
+          "scroll": {
+            "frames": 54,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 33.4,
+            "longFrames": 1,
+            "maxScroll": 1617
+          },
+          "heapBytes": 4688144
+        },
+        {
+          "screen": "press-C",
+          "render": {
+            "median": 3.5,
+            "p90": 5.1,
+            "max": 5.5,
+            "nodes": 183
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.7,
+            "longFrames": 0,
+            "maxScroll": 322
+          }
+        },
+        {
+          "screen": "poll-C",
+          "render": {
+            "median": 3.4,
+            "p90": 4.6,
+            "max": 5,
+            "nodes": 154
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 25
+          }
+        },
+        {
+          "screen": "press-D",
+          "render": {
+            "median": 3.1,
+            "p90": 4.2,
+            "max": 4.8,
+            "nodes": 163
+          },
+          "scroll": {
+            "frames": 54,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 161
+          }
+        },
+        {
+          "screen": "poll-D",
+          "render": {
+            "median": 3.4,
+            "p90": 4.6,
+            "max": 8.4,
+            "nodes": 152
+          },
+          "scroll": {
+            "frames": 55,
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "longFrames": 0,
+            "maxScroll": 0
+          }
+        }
+      ],
+      "layout": {
+        "elections-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "elections-E": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "press-C": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "poll-C": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "press-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        },
+        "poll-D": {
+          "document": 0,
+          "main": 0,
+          "nav": 0,
+          "chamber": 0
+        }
+      },
+      "shots": [
+        "docs/chamber-art-coherence/screens/2560-elections-D.jpg",
+        "docs/chamber-art-coherence/screens/2560-elections-E.jpg",
+        "docs/chamber-art-coherence/screens/2560-press-C.jpg",
+        "docs/chamber-art-coherence/screens/2560-poll-C.jpg",
+        "docs/chamber-art-coherence/screens/2560-press-D.jpg",
+        "docs/chamber-art-coherence/screens/2560-poll-D.jpg"
+      ],
+      "extraShots": [],
+      "art": {
+        "elections-D": {
+          "src": "assets/scenes/campaign-hq.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "elections-E": null,
+        "press-C": {
+          "src": "assets/scenes/news-room.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "poll-C": {
+          "src": "assets/scenes/news-room.webp",
+          "naturalWidth": 1024,
+          "complete": true
+        },
+        "press-D": null,
+        "poll-D": null
+      }
+    }
+  ],
+  "errors": [],
+  "actionVisibility": {
+    "A": {
+      "buttons": 15,
+      "visible": 15,
+      "campaign": true
+    },
+    "B": {
+      "buttons": 15,
+      "visible": 15,
+      "campaign": true
+    },
+    "C": {
+      "buttons": 15,
+      "visible": 15,
+      "campaign": true
+    },
+    "D": {
+      "buttons": 15,
+      "visible": 15,
+      "campaign": true
+    },
+    "E": {
+      "buttons": 15,
+      "visible": 15,
+      "campaign": true
+    }
+  },
+  "existingModes": {
+    "elections": {
+      "original": {
+        "ca": false,
+        "elw": null,
+        "abc": false,
+        "buttons": 24
+      },
+      "A": {
+        "ca": false,
+        "elw": "elw el-a el-v-a",
+        "abc": true,
+        "buttons": 15
+      },
+      "B": {
+        "ca": false,
+        "elw": "elw el-b el-v-b",
+        "abc": true,
+        "buttons": 15
+      },
+      "C": {
+        "ca": false,
+        "elw": "elw el-c el-v-c",
+        "abc": true,
+        "buttons": 15
+      }
+    },
+    "press": {
+      "original": {
+        "ca": false,
+        "mp": false,
+        "tabs": 4
+      },
+      "A": {
+        "ca": false,
+        "mp": true,
+        "tabs": 0
+      },
+      "B": {
+        "ca": false,
+        "mp": true,
+        "tabs": 0
+      }
+    }
+  },
+  "elections": {
+    "D": {
+      "presentation": {
+        "saveSame": true,
+        "rngSame": true
+      },
+      "map": {
+        "paths": 52,
+        "svg": 1
+      },
+      "poll": {
+        "expected": "55.6%",
+        "txt": "55.6%",
+        "dValue": 55.57926445646032,
+        "matched": true,
+        "context": true
+      },
+      "action": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "slotUsed": 1
+      }
+    },
+    "E": {
+      "presentation": {
+        "saveSame": true,
+        "rngSame": true
+      },
+      "map": {
+        "paths": 52,
+        "svg": 1
+      },
+      "poll": {
+        "expected": "55.6%",
+        "txt": "55.6%",
+        "dValue": 55.57926445646032,
+        "matched": true,
+        "context": true
+      },
+      "action": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "slotUsed": 1
+      }
+    }
+  },
+  "press": {
+    "C": {
+      "story": {
+        "second": true
+      },
+      "filterAllCount": 7,
+      "outlet": "Commonwealth Herald",
+      "ballot": {
+        "votes": 3,
+        "expectedUnd": 20,
+        "undShown": true,
+        "here": 1,
+        "polls": 7
+      },
+      "archiveRows": 7,
+      "detailCards": 4,
+      "viewSwitch": "ca-press ca-press-D",
+      "presentation": {
+        "saveSame": true,
+        "rngSame": true
+      }
+    },
+    "D": {
+      "story": {
+        "second": true
+      },
+      "filterAllCount": 7,
+      "outlet": "Commonwealth Herald",
+      "ballot": {
+        "votes": 3,
+        "expectedUnd": 20,
+        "undShown": true,
+        "here": 1,
+        "polls": 7
+      },
+      "archiveRows": 7,
+      "detailCards": 4,
+      "viewSwitch": "ca-press ca-press-C",
+      "presentation": {
+        "saveSame": true,
+        "rngSame": true
+      }
+    }
+  },
+  "urlDeepLink": {
+    "elections": "D",
+    "press": "C",
+    "poll": 1
+  },
+  "axe": [
+    [
+      "elections-D",
+      []
+    ],
+    [
+      "elections-E",
+      []
+    ],
+    [
+      "press-C",
+      []
+    ],
+    [
+      "poll-C",
+      []
+    ],
+    [
+      "press-D",
+      []
+    ],
+    [
+      "poll-D",
+      []
+    ]
+  ],
+  "contrastFailures": 0
+}

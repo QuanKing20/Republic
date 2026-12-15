@@ -30,6 +30,10 @@ assert.equal(m.payloadFiles,Object.keys(m.sha256).length+1);
    await p.selectOption("#size",size);await p.selectOption("#scene",scene);
    assert(await p.evaluate(async()=>{const imgs=[...document.querySelectorAll("#presets .shot img")];await Promise.all(imgs.map(i=>i.decode()));const legs=[...document.querySelectorAll("#leg-grid .shot img")];await Promise.all(legs.map(i=>i.decode()));const ex=[...document.querySelectorAll("#exec-grid .shot img")];await Promise.all(ex.map(i=>i.decode()));return imgs.length===4&&legs.length===5&&ex.length===3&&document.body.scrollWidth<=innerWidth}),`gallery ${size} ${scene}`);
   }
+  for(const size of ["1440","1280"]){
+   await p.selectOption("#size",size);
+   assert(await p.evaluate(async()=>{const c=[...document.querySelectorAll("#chamber-grid .shot img")];await Promise.all(c.map(i=>i.decode()));return c.length===6&&document.querySelectorAll("#chamber-grid a[data-chamber]").length===6&&document.body.scrollWidth<=innerWidth}),`chamber gallery ${size}`);
+  }
   await p.locator(".shot").first().click();await p.keyboard.press("ArrowRight");
   assert(await p.locator("dialog[open]").count()===1,"lightbox opens");
   await p.keyboard.press("Escape");
@@ -38,6 +42,7 @@ assert.equal(m.payloadFiles,Object.keys(m.sha256).length+1);
   assert.equal(await p.locator("a[data-look]").count(),4);
   assert.equal(await p.locator("a[data-leg]").count(),5);
   assert.equal(await p.locator("a[data-exec]").count(),3);
+  assert.equal(await p.locator("a[data-chamber]").count(),6);
   for(const key of ["original","ink","studio","dusk"]){
    await p.goto(file);await p.locator(`a[data-look="${key}"]`).click();await p.waitForURL(new RegExp("look="+key));
    assert(await p.evaluate(k=>MN.on&&Preview.fields.every((f,i)=>Preview[f]===Preview.presets[k][i]),key),`preset ${key}`);
@@ -87,7 +92,23 @@ assert.equal(m.payloadFiles,Object.keys(m.sha256).length+1);
    await p.click('#designs [value="apply"]');
    assert(await p.evaluate(()=>!!document.querySelector(".xg")),"dialog applies Executive change in place");
   }
+  await p.goto(file+"?look=original&elections=D&press=C&poll=1");
+  assert(await p.evaluate(()=>Preview.elections==="D"&&Preview.press==="C"&&PWV===1),"chamber deep links");
+  await p.evaluate(()=>{
+   newGame({st:"OH",pt:"D",sd:21,ix:-40,se:"comp",nm:"Extract Check",start:"citizen",pri:["edu","hlt"]});
+   G.intro=0;MN.on=0;G.plat=["edu","hlt"];G.me.gr.sig=grSigNeed()+50;G.cash=60;setRun("seat");G.cap=4;tab="Elections";render();
+  });
+  assert(await p.evaluate(()=>!!document.querySelector(".ca-el-gallery .ca-plate-img")),"chamber Elections Gallery plate");
+  await p.evaluate(()=>{Preview.elections="E";tab="Elections";render()});
+  assert(await p.evaluate(()=>!!document.querySelector(".ca-el-folio")&&!document.querySelector(".ca-el img.ca-plate-img")),"chamber Elections Folio is typographic");
+  await p.evaluate(()=>{
+   newGame({st:"OH",pt:"D",sd:42,ix:-40,se:"comp",nm:"Extract Check",age:36,bg:"teacher",pri:["edu","hlt"],start:"office"});
+   G.intro=0;MN.on=0;G.inbox=[];for(let i=0;i<6;i++)tick(1);tab="News";NWS="led";Preview.press="C";PWV=1;render();
+  });
+  assert(await p.evaluate(()=>!!document.querySelector(".ca-press-C .ca-ballot")),"chamber Poll Gallery ballot");
+  await p.evaluate(()=>{Preview.press="D";tab="News";PWV=1;render()});
+  assert(await p.evaluate(()=>!!document.querySelector(".ca-press-D .ca-ballot")&&!document.querySelector(".ca-press-D .ca-plate-img")),"chamber Poll Folio is typographic");
   assert.deepEqual(errors,[]);
-  console.log(m.revision,Object.keys(m.sha256).length,"hashes, 72 images, 12 links, 5 Legislature choices, 3 Executive choices and live preset switches OK");
+  console.log(m.revision,Object.keys(m.sha256).length,"hashes, 84 images, 18 links, 5 Legislature choices, 3 Executive choices, 6 Chamber treatments and live preset switches OK");
  }finally{await b.close()}
 })();

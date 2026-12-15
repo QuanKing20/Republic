@@ -84,7 +84,15 @@ sources={
   {'file':'src/comparison-v3.css','scope':'Elections at max-width 1366px',
    'reason':'Put the campaign desk first in the reading column at 1280x720 desktop widths so the primary fundraising and advertising controls are visible above the fixed command bar in A/B/C. #273 files stay exact.'}
  ],
- 'namespace':{'preview':'republic.compare07.','previousPreviews':['republic.compare06.','republic.compare05.'],'normalGame':'unchanged'}
+ 'namespace':{'preview':'republic.compare07.','previousPreviews':['republic.compare06.','republic.compare05.'],'normalGame':'unchanged'},
+ 'chamberArt':{
+  'assignment':'FB2 CHAMBER 02 — scene/art coherence (comparison overlay only)',
+  'cReference':{'pin':'266','head':pins['266'],'file':'tools/qa/opening/opening.css','scope':'.op-C'},
+  'files':['src/chamber-art.js','src/chamber-art.css'],
+  'treatments':{'elections':{'D':'Chamber Gallery','E':'Chamber Folio'},'press':{'C':'Chamber Gallery','D':'Chamber Folio'}},
+  'art':{'Elections':'assets/scenes/campaign-hq.webp','Press':'assets/scenes/news-room.webp','Poll Watch':'assets/scenes/news-room.webp (labeled research desk; no poll-specific plate exists)'},
+  'scope':'Scoped to .ca-el and .ca-press; existing Elections A/B/C, Press Print/Broadcast, campaign rules, save shape and shared shell/theme are unchanged.'
+ }
 }
 write(root/'SOURCES.json',json.dumps(sources,indent=2))
 for pr,folder,names in [
@@ -199,11 +207,13 @@ s=patch(s,'class="nb" aria-hidden="true">${ni}</span>', 'class="nb" aria-hidden=
 s=patch(s,'<div class="foot">','<div class="foot"><button class="nv looks" onclick="Preview.open()" aria-label="Designs" title="Designs (Alt+G)">◈ Designs</button>')
 write(src/'ui.js',s)
 for name in ['preview.js','preview.css','install.js','comparison-v3.css']: shutil.copyfile(here/name,src/name)
+for name in ['chamber-art.js','chamber-art.css']: shutil.copyfile(Path('tools/qa/chamber-art-coherence')/name,src/name)
 html=blob(274,'index.html')
 html=patch(html,'<link rel="stylesheet" href="src/exdesk.css">','<link rel="stylesheet" href="src/exdesk.css">\n<link rel="stylesheet" href="src/exgov.css">')
-html=patch(html,'</head>',''.join('<link rel="stylesheet" href="src/'+n+'.css">\n' for n in ['proto','opening','elections','media','preview','comparison-v3'])+'<script src="src/preview.js"></script></head>')
+html=patch(html,'</head>',''.join('<link rel="stylesheet" href="src/'+n+'.css">\n' for n in ['proto','opening','elections','media','preview','comparison-v3','chamber-art'])+'<script src="src/preview.js"></script></head>')
 html=patch(html,'<script src="src/exview.js"></script>','<script src="src/exview.js"></script>\n<script src="src/exgov.js"></script>')
 html=patch(html,'<script src="src/main.js">',''.join('<script src="src/'+n+'.js"></script>\n' for n in ['opening','elections','media','install'])+'<script src="src/main.js">')
+html=patch(html,'<script src="src/main.js">','<script src="src/chamber-art.js"></script>\n<script src="src/main.js">')
 html=patch(html,'<script src="src/opening.js">','<script src="src/capture.js"></script><script src="src/opening.js">')
 write(src/"capture.js","Preview.base={menuScreen,stepH,pvH,navH,pfGridH};")
 write(game/'index.html',html)

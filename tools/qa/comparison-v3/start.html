@@ -15,9 +15,10 @@ figure{min-width:0}.shot{display:block;padding:0;width:100%;overflow:hidden}img{
 figcaption .row{align-items:flex-start}figcaption a{padding:6px 10px;font-size:14px}
 .leg-grid figcaption{padding:10px 0}.leg-grid h3{font-size:18px}.leg-grid p{font-size:13px}
 .exec-grid figcaption{padding:10px 0}.exec-grid h3{font-size:18px}.exec-grid p{font-size:13px}
+.chamber-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.chamber-grid figcaption{padding:10px 0}.chamber-grid h3{font-size:18px}.chamber-grid p{font-size:13px}
 footer{margin-top:24px;font-size:14px;border-bottom:0;display:block}footer p{max-width:110ch;margin:6px 0}
 dialog{max-width:none;width:96vw;padding:12px;background:#0d161e;color:inherit;border:0}dialog::backdrop{background:#05090deF}dialog img{object-fit:contain;max-height:86vh;margin-top:8px}
-@media(max-width:1100px){.leg-grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+@media(max-width:1100px){.leg-grid,.exec-grid,.chamber-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <header><div><small>Political sandbox &nbsp; / &nbsp; Graphics comparison V3</small><h1>Republic</h1></div>
@@ -34,14 +35,25 @@ dialog{max-width:none;width:96vw;padding:12px;background:#0d161e;color:inherit;b
 <h2>Executive designs</h2>
 <p>Original keeps the shipped Executive screen. A · Briefing puts decisions and the cabinet first; B · Cabinet room is a tabbed workspace with a master/detail cabinet. Both use the real state, handlers and lazy levers.</p>
 <section id="exec-grid" class="exec-grid" aria-label="Play an Executive design"></section>
+<h2>Chamber art treatments (FB2 CHAMBER 02)</h2>
+<p>Two coherent Chamber treatments for the reviewed art gaps. Gallery uses an existing semantic scene plate (campaign-hq for Elections, news-room for Press and Poll Watch) with the pinned Chamber C tokens; Folio is a typographic command desk with no scene art. Existing Elections A/B/C and Press Print/Broadcast stay unchanged; Poll Watch has no poll-specific plate.</p>
+<section id="chamber-grid" class="chamber-grid" aria-label="Play a Chamber art treatment"></section>
 <footer><p>Separate preview slots under <code>republic.compare07</code>, shared by all presets. Your normal saves and both earlier preview namespaces (<code>republic.compare06</code> and <code>republic.compare05</code>) are not touched. Browser quota is shared; back up important careers first. Use Load career to import a copy, or Designs → Import previous preview save to copy a slot from an earlier preview. Export progress before moving the folder.</p>
-<p>Included: Elections refinement (#273), Legislature Original/M1/M2/A/B (#274) with safe render-bounding, and Executive Original/A/B (#277). The 1280×720 Elections comparison puts campaign actions first. FB2's Election Night successor remains pending release and independent security/QA review, so it is not in this package. Career holdout remains blocked; this is an internal visual review with no production merge.</p><small>Build REVISION_ID</small></footer>
+<p>Included: Elections refinement (#273), Legislature Original/M1/M2/A/B (#274) with safe render-bounding, and Executive Original/A/B (#277). The 1280×720 Elections comparison puts campaign actions first. FB2 CHAMBER 02 adds Elections D/E and Press C/D (Chamber Gallery/Folio) as scoped previews with semantic scene art only; existing treatments stay unchanged. FB2's Election Night successor remains pending release and independent security/QA review, so it is not in this package. Career holdout remains blocked; this is an internal visual review with no production merge.</p><small>Build REVISION_ID</small></footer>
 <dialog aria-label="Screenshot"><div class="row"><button id="prev">← Previous</button><span id="label"></span><button id="next">Next →</button><button id="close">Close</button></div><img alt=""></dialog>
 </main>
 <script>
 const entries=[["dusk","Suggested dark","Chamber · Ledger · Elections C · Print · Legislature A · Executive A"],["original","Original","Reference presentation with campaign lifecycle fixes"],["ink","Civic","Civic · Ledger · Elections A · Print · Legislature A · Executive A"],["studio","Studio","Gazette · Horizontal · Elections B · Broadcast · Legislature B · Executive B"]];
 const legEntries=[["original","Original","Earlier Legislature renderer"],["M1","M1 · Division Floor","Division floor preview"],["M2","M2 · Order Paper","Order Paper preview"],["A","A · Institutional Chamber","Seating, committees and arithmetic"],["B","B · Floor Operations","Next actions, pipeline and floor count"]];
 const execEntries=[["original","Original","Shipped Executive screen"],["a","A · Briefing","Decision queue, cabinet table and lazy levers"],["b","B · Cabinet room","Tabbed workspace and master/detail cabinet"]];
+const chamberEntries=[
+ ["elections-D","Elections D · Chamber Gallery","campaign-hq.webp plate · deployment console","Game/index.html?look=original&elections=D","ca-elections-D"],
+ ["elections-E","Elections E · Chamber Folio","typographic Folio · ruled panels · no scene plate","Game/index.html?look=original&elections=E","ca-elections-E"],
+ ["press-C","Press C · Chamber Gallery","news-room.webp plate · front page and Poll Watch","Game/index.html?look=original&press=C","ca-press-C"],
+ ["press-D","Press D · Chamber Folio","typographic front page · no scene plate","Game/index.html?look=original&press=D","ca-press-D"],
+ ["poll-C","Poll Watch C · Chamber Gallery","newsroom research desk · ballot, trend, archive and analysis","Game/index.html?look=original&press=C&poll=1","ca-poll-C"],
+ ["poll-D","Poll Watch D · Chamber Folio","typographic editorial poll report · no scene plate","Game/index.html?look=original&press=D&poll=1","ca-poll-D"]
+];
 const one=s=>document.querySelector(s),scene=one("#scene"),size=one("#size"),dialog=one("dialog");
 let current=0,images=[];
 function show(i){
@@ -53,8 +65,8 @@ function show(i){
 }
 function openShot(img){images=[...document.querySelectorAll(".shot img")];show(images.indexOf(img))}
 function draw(){
- const presets=one("#presets"),legGrid=one("#leg-grid"),execGrid=one("#exec-grid");
- presets.replaceChildren();legGrid.replaceChildren();execGrid.replaceChildren();
+ const presets=one("#presets"),legGrid=one("#leg-grid"),execGrid=one("#exec-grid"),chamberGrid=one("#chamber-grid");
+ presets.replaceChildren();legGrid.replaceChildren();execGrid.replaceChildren();chamberGrid.replaceChildren();
  entries.forEach(([key,title,desc])=>{
   const fig=document.createElement("figure");
   fig.innerHTML=`<button class="shot" type="button"><img src="Screens/${size.value}-${key}-${scene.value}.jpg" alt="${title} · ${scene.selectedOptions[0].text} · ${size.selectedOptions[0].text}"></button><figcaption class="row"><div><h2>${title}</h2><p>${desc}</p></div><a data-look="${key}" href="Game/index.html?look=${key}" aria-label="Play ${title}">Play →</a></figcaption>`;
@@ -72,6 +84,12 @@ function draw(){
   fig.innerHTML=`<button class="shot" type="button"><img src="Screens/${size.value}-exec-${key}.jpg" alt="${title} · Executive · ${size.selectedOptions[0].text}"></button><figcaption><h3>${title}</h3><p>${desc}</p><a data-exec="${key}" href="Game/index.html?look=original&executive=${key}" aria-label="Play ${title} Executive">Play →</a></figcaption>`;
   fig.querySelector("button").onclick=()=>openShot(fig.querySelector("img"));
   execGrid.append(fig);
+ });
+ chamberEntries.forEach(([key,title,desc,play,image])=>{
+  const fig=document.createElement("figure");
+  fig.innerHTML=`<button class="shot" type="button"><img src="Screens/${size.value}-${image}.jpg" alt="${title} · ${size.selectedOptions[0].text}"></button><figcaption><h3>${title}</h3><p>${desc}</p><a data-chamber="${key}" href="${play}" aria-label="Play ${title}">Play →</a></figcaption>`;
+  fig.querySelector("button").onclick=()=>openShot(fig.querySelector("img"));
+  chamberGrid.append(fig);
  });
  images=[...document.querySelectorAll(".shot img")];
 }

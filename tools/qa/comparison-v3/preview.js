@@ -19,8 +19,8 @@ const Preview=(()=>{
  };
  const fields=["opening","shell","elections","press","legislature","executive"];
  const valid={
-  opening:["original","A","B","C"],shell:["original","A","B"],elections:["original","A","B","C"],
-  press:["original","A","B"],legislature:["original","M1","M2","A","B"],executive:["original","a","b"]
+  opening:["original","A","B","C"],shell:["original","A","B"],elections:["original","A","B","C","D","E"],
+  press:["original","A","B","C","D"],legislature:["original","M1","M2","A","B"],executive:["original","a","b"]
  };
  const lgIndex=v=>({original:0,M1:1,M2:2,A:3,B:4})[v]??0;
  const execValue=v=>{
