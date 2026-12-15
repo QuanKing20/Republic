@@ -12,7 +12,7 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 const ROOT = path.join(__dirname, "..", "..");
-const EVIDENCE = path.join(ROOT, "QA", "screenshots", "graphics-elections-reset");
+const EVIDENCE = path.resolve(process.env.EL_EVIDENCE || path.join(ROOT, "QA", "screenshots", "graphics-elections-refine"));
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const VARIANTS = ["baseline", "A", "B", "C"];

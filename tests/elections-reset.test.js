@@ -1,8 +1,9 @@
 "use strict";
-// GRAPHICS RECOVERY 01 — Elections reconstruction (isolated review candidates A/B/C).
+// GRAPHICS RECOVERY 01/05 — Elections reconstruction and refinement (isolated review candidates A/B/C).
 // The default Elections banner drops the campaign-hq scene art; the three candidate compositions read the live
-// state without mutating it; all controls remain the shipped handlers. Browser, contrast, keyboard, save and
-// screenshot evidence lives in QA/screenshots/graphics-elections-reset (tools/qa/elections-review.js).
+// state without mutating it; all controls remain the shipped handlers and the context map loads on demand.
+// Browser, contrast, keyboard, above-fold, save and screenshot evidence lives in
+// QA/screenshots/graphics-elections-refine (tools/qa/elections-refine-review.js).
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
 const { load } = require("./harness");
 const ROOT = path.join(__dirname, "..");
@@ -72,4 +73,49 @@ test("open candidacy state keeps real filing gates and office selection controls
   assert.equal(g.run("electionsPreviewActive()"), false);
   const def = g.run("electionsView()");
   assert.doesNotMatch(def, /campaign-hq|assets\/scenes|scene-paint/);
+});
+
+test("refinement keeps compact headers, one name line and no second portrait", () => {
+  const g = active();
+  const office = g.run("elOfficeName(G.camp.k)");
+  for (const [n, v] of [[1, "A"], [2, "B"], [3, "C"]]) {
+    g.run("ST.el=" + n);
+    const h = g.run("electionsView()");
+    const head = h.match(/<header class="el-head[^>]*>[\s\S]*?<\/header>/)[0];
+    assert.equal((head.match(/Dana Whitfield/g) || []).length, 1, v + " header repeats the candidate name");
+    assert.equal((head.split(office).length - 1), 1, v + " header repeats the office");
+    assert.doesNotMatch(head, /el-head-portrait|el-b-seal|class="pt"/, v + " header duplicates the top-bar portrait");
+    assert.ok(h.includes(`<h1>${office}</h1>`), v + " compact office heading missing");
+  }
+});
+
+test("polling, opponents and real action controls lead each presentation; the brief and map stay available", () => {
+  const g = active();
+  const srcCss = fs.readFileSync(path.join(ROOT, "src", "elections.css"), "utf8");
+  assert.match(srcCss, /#c7b89c,#b7a789/, "B ballot paper is dimmed from the old pale cream");
+  for (const n of [1, 2, 3]) {
+    g.run("ST.el=" + n);
+    const h = g.run("electionsView()");
+    const poll = h.indexOf('id="polling"'), opp = h.indexOf('id="opponents"'), act = h.indexOf('id="campaign"'), fin = h.indexOf('id="finances"'), ctx = h.indexOf('id="context"');
+    assert.ok(poll > 0 && opp > 0 && act > 0, "primary gameplay panels missing");
+    if (n !== 2) assert.ok(poll < act && act < fin && poll < ctx && opp < ctx && act < ctx, "A/C source order must put primary panels before staff and context");
+    assert.doesNotMatch(h, /el-kpi|el-b-register|el-act-card/, "repetitive KPI/register/action cards must stay removed");
+    for (const handler of ["onclick=\"fund()\"", "adBuy('rec',0)", "adBuy('rec',2)", "adBuy('att',0)", "adBuy('att',2)", "fieldBuy(0)", "fieldBuy(2)", "appear('u')", "appear('s')", "appear('r')", "onclick=\"outreach()\"", "onclick=\"prepDebate()\"", "onclick=\"openPro(", "onclick=\"cdOpen()\"", "onclick=\"cdAsk('none')\"", "onclick=\"hqHire(", "onclick=\"askEnd(", "onclick=\"jumpCamp()\""]) {
+      assert.ok(h.includes(handler), handler + " missing from design " + n);
+    }
+    assert.match(h, /<details class="el-fold el-brief-fold">[\s\S]*Suggested priorities/, "priorities brief fold missing");
+    assert.match(h, /<details class="el-fold el-map-fold"[\s\S]*data-el-map=/, "lazy map fold missing");
+    assert.doesNotMatch(h, /class="usmap|atlas-map/, "map SVG must not be built on every initial render");
+    assert.match(h, /<button[^>]*onclick="adBuy\('rec',0\)"[^>]*>/, "record ad control missing");
+  }
+  assert.match(g.run("elMapFoldOpen.toString()"), /body\.innerHTML = elMapH\(v, G\.camp\)/, "opening the map must render the real map on demand");
+});
+
+test("on-demand map still builds the real state map with the existing data", () => {
+  const g = active();
+  const map = g.run("elMapH('A', G.camp)");
+  assert.match(map, /class="usmap atlas-map/);
+  assert.match(map, /Where the votes are/);
+  assert.ok(g.run("MAPD && Object.keys(MAPD).length") > 40, "existing state map data must stay intact");
+  assert.equal(g.run("elMapFoldOpen({open:false,querySelector:()=>{throw new Error('must not load while closed')}},'A')"), undefined);
 });
