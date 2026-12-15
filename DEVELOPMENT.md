@@ -1,3 +1,37 @@
+## Dec 15 EXECUTIVE DESIGN REPAIR (`freebuff/executive-design-repair-1215`, from #261 `0cc22c4ed`)
+
+Repairs the six failed renders of the Executive design lock in #261 (run 49419735991 job 152116844229: `gov`/`pres` at
+1280, 1440 and 1920, hero 76-78 px and no painted scene; reproduced locally at 81/83 px, same six failures). The hero
+in `heroH()` paints `scenePaintH(...)` again (150 px, the accepted #192 markup). The duplicate is removed from the
+banner side: on an Executive screen a governor's or president's `banner()` uses the no-plate kind `"executive"`, a
+text masthead with the office name, holder and description (116 px caption, not empty); a legislator keeps the painted
+`legislative-office` banner and the `governor-office` hero. `bandPaintH` and the desk-strip CSS are removed. The
+Press, Elections, Office/People and relationship-bar improvements from #261 are unchanged. The lock and its test are
+unmodified: `node --test tests/executive-design-preservation.test.js` 5/5 and `browser-lock.js` 6/6 pass, hero 150 px
+and one plate at all six layouts (`QA/screenshots/executive-design-repair/`). Opt-in evidence was re-measured because
+`src/menu.js` is hash-pinned. Patches: `docs/executive-design-repair-1215/desktop-polish-integration.patch` (#259 →
+corrected) and `repair-delta.patch` (#261 → correct), with the playtest kit still separate in
+`docs/playtest-kit/playtest-kit.patch`. Report: `docs/executive-design-repair-1215/README.md`.
+
+## Dec 14 DESKTOP FINAL POLISH (`freebuff/desktop-final-polish-1214`, from `6856d2a7`)
+
+Fixes the five weaknesses the playtest review found, with no new artwork and no merge. The Executive band under the
+banner was about 1,100 × 145 px of empty plate because #255 hid its second copy of the same painting with CSS. The
+first attempt here used `bandPaintH` and an 81-83 px desk strip for a governor; that failed the Executive design lock
+and is corrected in the Dec 15 section above. Press had two stacked tab rows and an edition card on the newsroom window: one row
+now carries the three mastheads, Poll Watch and the quarter, and the card runs under the title (15.3:1). People opens
+on the approved `archives` painting instead of the same room as Office. Elections moves its cycle card under the
+candidate's name and frames the plate at 66% 40%, so the window stays whole (14.8:1). The relationship bar draws at
+22 px and writes its largest share inside itself, with percentages in the legend, one sentence of meaning, and a name
+for screen readers (6.19:1).
+
+Measured at 1440 × 900, ratio 1: the Executive and Office plates draw at scale 1.000 instead of 1.424, shown 0.248 →
+0.353 and 0.381 → 0.561; People and Press show the whole picture (1.000); every heading stays above 10:1; render median
+2-7 ms. Full suite **1,717 tests, 1,714 pass, 0 fail, 3 skipped**; 17 real Chromium captures at ratios 1 and 2 with 0
+page errors; art faults **7 before and 7 after** at 1× and 9 at 2×, the same fault on the same screen, so nothing was
+added. Details and the before/after table: `docs/desktop-final-polish-1214/README.md`. The internal playtest kit ships
+as a separate patch: `docs/playtest-kit/playtest-kit.patch`.
+
 ## Dec 14 CONSOLIDATED DESKTOP CANDIDATE (`freebuff/desktop-consolidated-1214`, from #256 `1acf8d39`)
 
 One candidate for owner review. It combines the released #256 readiness work with #255's graphical delta; it does not

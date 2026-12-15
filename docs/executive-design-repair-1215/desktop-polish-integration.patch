@@ -1,0 +1,131 @@
+diff --git a/src/menu.js b/src/menu.js
+index 3b1bc3537..f377f176f 100644
+--- a/src/menu.js
++++ b/src/menu.js
+@@ -268,7 +268,8 @@ function banner(ni){if(!G||!G.me)return"";if(ni===undefined)ni=openI().length;co
+   case"Office":return""; // the Office screen renders its own command header
+   case"History":case"Courts":case"Justice":case"Economy":case"Energy":return""; // Their institutional report owns the screen title.
+   case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
+-  case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
++  // The Executive hero right below this banner paints the officeholder's own room, so a governor's or president's banner keeps a text masthead instead of a second copy of the same plate.
++  case"Executive":return sceneH(G.off==1||G.off==2?"executive":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
+   case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",portrait(me,112,"priority"),11);
+   case"Stories":return sceneH(ni>3?"crisis":"people","Situation room","Developing situations","","",13);
+   case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
+diff --git a/src/pollwatch.js b/src/pollwatch.js
+index 48955e8c6..7a02c2933 100644
+--- a/src/pollwatch.js
++++ b/src/pollwatch.js
+@@ -9,7 +9,11 @@ const pwSgn=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1);
+ const pwBar=(v,max,tip)=>{const w=Math.min(50,Math.abs(v)/max*50);return`<span class="mtb sg" data-t="${esc(tip||"")}" tabindex="0"><u></u><i style="${v>=0?`left:50%;width:${w}%;background:var(--ok)`:`right:50%;width:${w}%;background:var(--no)`}"></i></span>`};
+ const pwPos=(v,max,tip)=>`<span class="mtb" data-t="${esc(tip||"")}" tabindex="0"><i style="left:0;width:${Math.min(100,v/max*100)}%;background:var(--br)"></i></span>`;
+ function pwDrivers(){const dr={};for(const e of G.pub||[])dr[e.k]=(dr[e.k]||0)+wt(e);return Object.entries(dr).filter(x=>Math.abs(x[1])>=.3).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,8)}
+-function pwHead(){return`<div class="tabs"><button class="${PWV?"":"on"}" onclick="PWV=0;render()">Newspapers</button><button class="${PWV?"on":""}" onclick="PWV=1;render()">Poll Watch</button></div>`}
++// One row of press navigation. The mastheads and Poll Watch used to be two stacked rows of tabs, and the right 40 % of
++// both rows was empty. The mastheads are the papers, not a second level, so they share the row with the report; the
++// edition date closes it on the right so the bar reads as front matter, not as a settings panel.
++function pwHead(){const o=OUT[NWS]?NWS:"led";
++ return `<div class="tabs press-tabs" role="group" aria-label="Press views">${Object.keys(OUT).map(k=>`<button class="${!PWV&&k===o?"on":""}" aria-pressed="${!PWV&&k===o}" onclick="NWS='${k}';PWV=0;render()">${esc(OUT[k].n)}</button>`).join("")}<span class="press-tabs-sep" aria-hidden="true"></span><button class="${PWV?"on":""}" aria-pressed="${!!PWV}" onclick="PWV=1;render()">Poll Watch</button><span class="press-tabs-meta">${esc(dt())} · ${esc(sn(G.home))} edition</span></div>`}
+ // ---- Poll Watch: four separate measurements, then the race analysis
+ const pwCard=(lab,val,sub,tip,cls)=>`<div class="pwc ${cls||""}" data-t="${esc(tip)}" tabindex="0"><small>${lab}</small><b>${val}</b><span>${sub}</span></div>`;
+ const pwStack=(L)=>`<div class="stk" role="img" aria-label="${L.map(x=>x[2]+" "+Math.round(x[0])+"%").join(", ")}">${L.map(x=>`<i style="width:${Math.max(0,x[0])}%;background:${x[1]}" data-t="${esc(x[2]+": "+Math.round(x[0])+"%")}" tabindex="0"></i>`).join("")}</div><div class="legend">${L.map(x=>`<span><i style="background:${x[1]}"></i>${x[2]} ${Math.round(x[0])}%</span>`).join("")}</div>`;
+diff --git a/src/scenes.js b/src/scenes.js
+index 860dc22d7..9f8c3397c 100644
+--- a/src/scenes.js
++++ b/src/scenes.js
+@@ -148,5 +148,5 @@ function scenePaintH(key,cls="scene-paint"){
+ }
+ function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(off))}
+ // Keep the retired vector renderer available solely as a negative calibration fixture.
+-function decorativeSceneH(kind){const distinct={hq:"campaign-hq",chamber:"legislative-chamber",draft:"drafting-room",laws:"law-library",nation:"national-atlas",press:"news-room"}[kind];if(distinct){const paint=scenePaintH(distinct);if(paint)return paint}const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
++function decorativeSceneH(kind){const distinct={hq:"campaign-hq",chamber:"legislative-chamber",draft:"drafting-room",laws:"law-library",nation:"national-atlas",press:"news-room",people:"archives"}[kind];if(distinct){const paint=scenePaintH(distinct);if(paint)return paint}const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
+ function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(typeof G!=="undefined"&&G?G.off:-1),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}
+diff --git a/src/screens.js b/src/screens.js
+index 335f13d4a..4eaad5b53 100644
+--- a/src/screens.js
++++ b/src/screens.js
+@@ -518,7 +518,13 @@ function peopleCoalitionH(M){
+   <div><small class="command-kicker">Rivalries</small><b>${rivals.length?rivals.length:"None"}</b><small class="m">${rivals.length?`rival${rivals.length==1?"":"s"} working against your bills`:"no open rivalry"}</small></div>
+  </div>
+  ${last.length?`<div class="people-ledger"><small class="command-kicker">What this chamber remembers</small>${last.map(x=>`<div class="n"><small class="m">${esc(qlab(x.e.q))}</small> <b>${esc(x.m.nm)}</b> ${esc(x.e.t)}${x.e.w<0?` <small class="dn">${f1(x.e.w)}</small>`:""}</div>`).join("")}</div>`:""}`}
+-function peopleSummaryH(M,ch){const counts={friendly:0,neutral:0,wary:0};M.forEach(m=>counts[personTrust(m)]++);const n=M.length||1;return `<div class="people-summary c" aria-label="Chamber relationships"><div><small class="command-kicker">Relationships · ${esc(CHN[ch])}</small><h3>${M.length} colleagues</h3><div class="relationship-distribution" aria-hidden="true">${["friendly","neutral","wary"].map(k=>`<span class="${k}" style="width:${counts[k]/n*100}%"></span>`).join("")}</div><div class="relationship-labels">${["friendly","neutral","wary"].map(k=>`<span><i class="${k}"></i>${k[0].toUpperCase()+k.slice(1)} ${counts[k]}</span>`).join("")}</div></div><div class="people-summary-note">Relationships reflect actual trust. Friendly ≥15 · wary ≤−15. Open a dossier to learn what each politician remembers.</div></div>`}
++// The bar used to be a single grey block on a screen that had 98 neutral colleagues and nobody else: it read as progress
++// or as a failed load. The largest share is now written inside the bar, the legend carries the share as well as the count,
++// and the bar names the three parts to a screen reader instead of hiding them.
++function peopleSummaryH(M,ch){const counts={friendly:0,neutral:0,wary:0};M.forEach(m=>counts[personTrust(m)]++);const n=M.length||1,
++ share=k=>Math.round(counts[k]/n*100),top=["friendly","neutral","wary"].sort((a,b)=>counts[b]-counts[a])[0],
++ label=`Friendly ${counts.friendly}, neutral ${counts.neutral}, wary ${counts.wary} of ${M.length} colleague${M.length===1?"":"s"}`;
++ return `<div class="people-summary c" aria-label="Chamber relationships"><div><small class="command-kicker">Relationships · ${esc(CHN[ch])}</small><h3>${M.length} colleagues</h3><div class="relationship-distribution" role="img" aria-label="${esc(label)}">${["friendly","neutral","wary"].map(k=>`<span class="${k}" style="width:${counts[k]/n*100}%"></span>`).join("")}${M.length?`<b class="relationship-bar-read" aria-hidden="true">${share(top)}% ${top}</b>`:""}</div><div class="relationship-labels">${["friendly","neutral","wary"].map(k=>`<span><i class="${k}"></i>${k[0].toUpperCase()+k.slice(1)} ${counts[k]} <small>${share(k)}%</small></span>`).join("")}</div><p class="relationship-bar-note">${M.length?(counts[top]===M.length?`Nobody in this chamber is a friend or a rival yet. The bar fills only as you deal with people.`:`The bar shows the share of each kind of relationship, not progress toward a goal.`):"No colleagues yet."}</p></div><div class="people-summary-note">Relationships reflect actual trust. Friendly ≥15 · wary ≤−15. Open a dossier to learn what each politician remembers.</div></div>`}
+ function peopleResults(){const all=CHALL.filter(c=>members(c).length),ch=PCH&&all.includes(PCH)?PCH:(pch()&&all.includes(pch())?pch():all[0]);PCH=ch;const q=PQ.trim().toLowerCase(),cats=G.cm[ch],ld=G.ld[ch];
+  const role=m=>m.id==ld.lead?LEADN[ch]:m.id==ld.min?"Minority leader":(cats.find(c=>c.chair==m.id)?"Chair, "+esc(cats.find(c=>c.chair==m.id).nm):"");
+  const chamber=members(ch).filter(m=>!m.P),matches=chamber.filter(m=>(PPF==="all"||(m.aff==="I"?"I":m.p)===PPF)&&(PRF==="all"||personTrust(m)===PRF)&&(!q||m.nm.toLowerCase().includes(q)||(m.job||"").toLowerCase().includes(q)||FNAME(m.fac).toLowerCase().includes(q)));
+diff --git a/src/ui.js b/src/ui.js
+index 159f235b5..8637e2651 100644
+--- a/src/ui.js
++++ b/src/ui.js
+@@ -65,7 +65,7 @@ const PIC={tax:"coin",bracket:"coin",credit:"coin",exempt:"coin",program:"coin",
+ // ---- elections
+ // ---- press
+ function vN(){if(PWV)return pollWatchH();const o=OUT[NWS]?NWS:"led",O=OUT[o],pr=pressOf(o);if(!pr.lead)return`${pwHead()}<div class="c"><p class="m">No news yet.</p></div>`;const f=x=>framed(x,o),L=f(pr.lead),act=actorOf(pr.lead),buz=(G.buzz||[]).slice(0,6);
+- return`${pwHead()}<div class="tabs">${Object.keys(OUT).map(k=>`<button class="${k==o?"on":""}" onclick="NWS='${k}';render()">${OUT[k].n}</button>`).join("")}</div>
++ return`${pwHead()}
+  <div class="ticker">${buz.length?buz.map(b=>`<span><b>${b.k.toUpperCase()}</b> ${esc(b.t)}</span>`).join(""):"<span>Capitol quiet this quarter.</span>"}</div>
+  <section class="paper press-edition" data-outlet="${esc(o)}"><div class="mast"><div class="press-mast-kicker"><span>Republic press service</span><span>${esc(dt())}</span></div><h2>${esc(O.n)}</h2><small><span>${esc(O.s)}</span><span>${esc(sn(G.home))} edition</span></small></div>
+  <div class="press-columns${pr.rest.length?"":" single-story"}"><div class="lead"><span class="kick">${pr.lead.k=="law"?"New law":pr.lead.k=="scandal"?"Scandal":pr.lead.k=="politics"?"Politics":pr.lead.k=="econ"?"Economy":"Top story"} · ${esc(pr.lead.q)}</span><div class="press-lead-title">${act?`<div class="press-lead-portrait">${portrait(act,104)}</div>`:""}<h3>${esc(L.h)}</h3></div><p>${esc(pr.lead.b)}${esc(L.d)}</p><div class="ed"><small class="press-opinion-label">EDITORIAL COMMENT</small>${esc(opinion(o,pr.lead))}<br><small>— The editors</small></div>${buz.length?`<div style="margin-top:16px"><span class="kick">Capitol notebook</span>${buz.slice(0,4).map(b=>`<article><p>${esc(b.t)}</p></article>`).join("")}</div>`:""}<div style="margin-top:12px"><span class="kick">Poll Watch · ${G.off>=0?"Approval of ":"Name recognition and favorability of "}${esc(G.me.nm)} · <button class="lnk" onclick="PWV=1;render()">Open the full report</button></span><div class="press-poll">${G.off>=0?lineChart([{n:"Approval",c:"var(--br2)",d:(G.apH||[]).slice(-16)}],{min:0,max:100,h:110,labels:[],title:"Approval"}):`<p>Name recognition: ${f1(pwTrue().nid)}%. No job approval is measured while out of office.</p>`}</div></div></div>
+diff --git a/src/ui3.css b/src/ui3.css
+index 4a22887e8..16b186858 100644
+--- a/src/ui3.css
++++ b/src/ui3.css
+@@ -309,9 +309,9 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
+ .scene .cap{background:linear-gradient(90deg,#0c151ef2,#0c151e9e 45%,#0c151e15)}
+ .xhero{min-height:110px;isolation:isolate}.xhero>.scene-paint{z-index:-1}.xhero:has(>.scene-paint.is-ready){min-height:150px}
+ .office-context .xhero{min-height:0}.office-context .xhero>.scene-paint{display:none}
+-/* One room, one picture. When the screen already shows a painted banner, the desk band under it does not paint the same
+-   file a second time (verified: the Executive screen carried two `governor-office` plates). The band keeps its title. */
+-.shell main.view>.scene:has(>.scene-paint.is-ready)~.xhero>.scene-paint{display:none}
++/* One room, one picture. The Executive hero below the banner paints the officeholder's own room (a painted plate in a
++   150 px band); `banner()` (menu.js) gives a governor or president a text masthead above it instead of a second copy of
++   the same file. A legislator's banner keeps their own room and the hero paints the executive they report on. */
+ @media(max-width:700px){.scene .cap{background:linear-gradient(90deg,#0c151ee8,#0c151e9e)}}
+ 
+ /* Cinematic art belongs to the scene, not a duplicated wallpaper behind every card. */
+@@ -345,6 +345,39 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
+ @media(max-width:700px){.mn:has(>.menu-paint.is-ready):before{background:#101923c7}}
+ 
+ 
++
++/* ---- Press: one row of navigation, front matter on the paper side --------------------------------------- */
++/* Two stacked rows of tabs, with the right 40 % of both empty, read as a settings panel. The mastheads are the papers
++   themselves, so they share one row with the report; the edition date closes the row. */
++.view .tabs.press-tabs{align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:12px;padding:5px 6px;border:1px solid #2b3a49;border-bottom-color:#3c4d5f;border-radius:6px;background:#111b25}
++.view .tabs.press-tabs button{border-color:transparent;background:transparent;color:#b8c5d2}
++.view .tabs.press-tabs button:hover{background:#1b2836;color:#eef2f7;border-color:#3c5065}
++.view .tabs.press-tabs button.on{background:#22303d;border-color:#4a5f74;color:#f1e7d3;box-shadow:inset 0 -2px 0 #d3b578}
++.view .press-tabs-sep{align-self:stretch;width:1px;margin:2px 6px;background:#33424f}
++.view .press-tabs-meta{margin-left:auto;padding:0 6px;font:500 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#93a2b3}
++@media(max-width:980px){.view .press-tabs-meta{display:none}}
++/* The "CURRENT EDITION" card sat on the newsroom window, the busiest part of the plate. It now runs under the title on
++   the paper's own tone, so the painting keeps its right side and the card reads as front matter rather than a cut. */
++.shell .editorial-hero[data-k="press"] .cap{grid-template-columns:minmax(0,1fr);align-items:start;row-gap:9px}
++.shell .editorial-hero[data-k="press"] .hero-folio{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-self:start;width:fit-content;gap:3px 14px;min-width:0;max-width:none;border-left:0;border-top:2px solid #b79c69;padding:5px 12px;background:rgba(9,15,23,.86);border-radius:0 0 3px 3px}
++.shell .editorial-hero[data-k="press"] .hero-folio strong{font-size:clamp(18px,1.7vw,22px)}
++
++/* ---- Elections: the cycle card off the window ----------------------------------------------------------- */
++/* The folio cut the brightest area of the campaign plate (the window and the screens). It moves under the candidate's
++   name on the caption column, so the plate keeps its full right side and the plate crop can show the room, not just the desk. */
++.shell .editorial-hero[data-k="hq"] .cap{grid-template-columns:auto minmax(0,1fr);align-items:center}
++.shell .editorial-hero[data-k="hq"] .hero-folio{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-self:start;width:fit-content;gap:3px 14px;min-width:0;max-width:none;margin-top:2px;padding:4px 10px;border-left:0;border-radius:3px}
++.shell .editorial-hero[data-k="hq"] .hero-folio strong{font-size:clamp(18px,1.7vw,22px)}
++.shell .editorial-hero[data-k="hq"]>.scene-paint{object-position:66% 40%}
++
++/* ---- People: the relationship bar says what it contains ------------------------------------------------- */
++/* A chamber of 98 neutral colleagues filled the bar with one grey block, which reads as progress or as a failed load.
++   The largest share is written inside the bar, the legend carries percentages, and one line says what the bar means. */
++.people-summary .relationship-distribution{position:relative;height:22px;border-radius:4px;box-shadow:inset 0 0 0 1px #0b1118}
++.people-summary .relationship-bar-read{position:absolute;top:0;right:10px;bottom:0;display:flex;align-items:center;font:700 12px/1 var(--sans);letter-spacing:.01em;color:#0b1118;white-space:nowrap;pointer-events:none}
++.relationship-labels small{font-size:11px;color:#a9b7c8;margin-left:2px}
++.relationship-bar-note{margin:7px 0 0;font-size:12px;line-height:1.4;color:#c6d1dd}
++
+ /* Dossier ribbon: one institutional surface; no replacement of painted gameplay art. */
+ .shell .dossier-ribbon{display:flex;gap:16px;align-items:center;padding:10px 20px;border-bottom:1px solid #77674d;background:linear-gradient(105deg,#14202b,#101923 58%,#151e27);backdrop-filter:none;box-shadow:0 3px 12px #0003}
+ .shell .dossier-identity{flex:1 1 215px;min-width:0;gap:12px}

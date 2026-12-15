@@ -1,7 +1,7 @@
 {
  "schema": "republic.art.desktop-polish/1",
  "label": "after",
- "at": "2026-12-14T21:10:22.172Z",
+ "at": "2026-12-14T23:24:42.879Z",
  "viewport": [
   1440,
   900
@@ -13,8 +13,8 @@
    "screen": "executive",
    "name": "Executive",
    "focus": "the room hero",
-   "renderMedianMs": 3.3,
-   "renderMaxMs": 4.7,
+   "renderMedianMs": 3.2,
+   "renderMaxMs": 4.4,
    "art": {
     "src": "assets/scenes/governor-office.webp",
     "natural": [
@@ -32,19 +32,19 @@
     "scale": 1,
     "shown": 0.353
    },
-   "decodedMB": 19.47,
-   "pictureCount": 10,
+   "decodedMB": 17.93,
+   "pictureCount": 9,
    "heading": {
     "x": 257,
     "y": 178,
     "w": 432,
     "h": 39
    },
-   "layoutMs": 14.3,
-   "styleMs": 10.5,
-   "taskMs": 40.9,
+   "layoutMs": 14.7,
+   "styleMs": 9.4,
+   "taskMs": 40.3,
    "layoutCount": 12,
-   "heapMB": 16.54,
+   "heapMB": 13.17,
    "contrast": {
     "ink": 0.823,
     "background": 0.008,
@@ -59,8 +59,8 @@
    "screen": "office",
    "name": "Office",
    "focus": "the office head",
-   "renderMedianMs": 3.3,
-   "renderMaxMs": 6.1,
+   "renderMedianMs": 3.1,
+   "renderMaxMs": 4.9,
    "art": {
     "src": "assets/scenes/legislative-office.webp",
     "natural": [
@@ -86,11 +86,11 @@
     "w": 347,
     "h": 44
    },
-   "layoutMs": 13.6,
-   "styleMs": 11.5,
-   "taskMs": 42.1,
+   "layoutMs": 13,
+   "styleMs": 9.7,
+   "taskMs": 38.3,
    "layoutCount": 11,
-   "heapMB": 11.24,
+   "heapMB": 11.23,
    "contrast": {
     "ink": 0.823,
     "background": 0.009,
@@ -105,8 +105,8 @@
    "screen": "people",
    "name": "People",
    "focus": "the portrait column",
-   "renderMedianMs": 6.4,
-   "renderMaxMs": 7.5,
+   "renderMedianMs": 7,
+   "renderMaxMs": 8.7,
    "art": {
     "src": "assets/portraits/cast214c.webp",
     "natural": [
@@ -115,7 +115,7 @@
     ],
     "box": {
      "x": 244,
-     "y": 551,
+     "y": 594,
      "w": 96,
      "h": 120
     },
@@ -124,7 +124,7 @@
     "scale": 0.15,
     "shown": 1
    },
-   "decodedMB": 77.32,
+   "decodedMB": 78.14,
    "pictureCount": 38,
    "heading": {
     "x": 257,
@@ -132,27 +132,27 @@
     "w": 233,
     "h": 39
    },
-   "layoutMs": 30.1,
-   "styleMs": 16,
-   "taskMs": 77.1,
+   "layoutMs": 32.3,
+   "styleMs": 17.3,
+   "taskMs": 82.4,
    "layoutCount": 12,
-   "heapMB": 20.66,
+   "heapMB": 20.59,
    "contrast": {
     "ink": 0.823,
-    "background": 0.007,
-    "ratio": 15.25
+    "background": 0.008,
+    "ratio": 15.13
    },
    "sharpness": {
-    "gradient": 4.726,
-    "edgeShare": 0.2047
+    "gradient": 4.564,
+    "edgeShare": 0.2028
    }
   },
   {
    "screen": "elections",
    "name": "Elections",
    "focus": "the candidate portrait",
-   "renderMedianMs": 5.4,
-   "renderMaxMs": 7.1,
+   "renderMedianMs": 5.1,
+   "renderMaxMs": 9.1,
    "art": {
     "src": "assets/portraits/cast295b.webp",
     "natural": [
@@ -175,30 +175,30 @@
    "heading": {
     "x": 385,
     "y": 177,
-    "w": 850,
+    "w": 982,
     "h": 46
    },
-   "layoutMs": 22.5,
-   "styleMs": 13.7,
-   "taskMs": 64.9,
+   "layoutMs": 23.2,
+   "styleMs": 13.6,
+   "taskMs": 64.8,
    "layoutCount": 11,
-   "heapMB": 36.47,
+   "heapMB": 22.32,
    "contrast": {
     "ink": 0.863,
-    "background": 0.037,
-    "ratio": 10.53
+    "background": 0.039,
+    "ratio": 10.3
    },
    "sharpness": {
-    "gradient": 2.75,
-    "edgeShare": 0.1315
+    "gradient": 3.242,
+    "edgeShare": 0.1535
    }
   },
   {
    "screen": "press",
    "name": "Press",
    "focus": "the lead portrait",
-   "renderMedianMs": 2.1,
-   "renderMaxMs": 3.3,
+   "renderMedianMs": 2.2,
+   "renderMaxMs": 3.1,
    "art": {
     "src": "assets/portraits/cast295b.webp",
     "natural": [
@@ -207,7 +207,7 @@
     ],
     "box": {
      "x": 271,
-     "y": 753,
+     "y": 744,
      "w": 104,
      "h": 130
     },
@@ -220,23 +220,23 @@
    "pictureCount": 3,
    "heading": {
     "x": 261,
-    "y": 167,
-    "w": 958,
+    "y": 160,
+    "w": 1126,
     "h": 46
    },
-   "layoutMs": 9.2,
-   "styleMs": 6,
-   "taskMs": 27.3,
+   "layoutMs": 9.6,
+   "styleMs": 6.5,
+   "taskMs": 28.2,
    "layoutCount": 11,
-   "heapMB": 53.26,
+   "heapMB": 40.18,
    "contrast": {
     "ink": 0.785,
-    "background": 0.017,
-    "ratio": 12.55
+    "background": 0.02,
+    "ratio": 11.88
    },
    "sharpness": {
-    "gradient": 3.996,
-    "edgeShare": 0.1181
+    "gradient": 3.847,
+    "edgeShare": 0.1044
    }
   }
  ]
