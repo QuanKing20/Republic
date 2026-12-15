@@ -1,0 +1,94 @@
+"use strict";
+const {isDeepStrictEqual:same}=require("node:util");
+const {fs,path,git,check,clean,hash,read,folder,id,exact}=require("./core");
+const {diagnose,signatures}=require("./diagnose");
+const {sizes,pixels,capture}=require("./browser");
+const {byId}=require("../dev/replay/scenarios");
+const {acquire,release}=require("../dev/guard");
+
+function planFor(kind,task,base,head,variant){
+ check(kind==="visual"?["A","B","C"].includes(variant):kind==="defect"&&Object.hasOwn(signatures,variant),"Unknown workflow or variant");
+ check(base!==head,"Identical revisions");
+ const plan={schema:1,kind,task:id(task),base:exact(base),head:exact(head),variant};
+ for(const side of ["base","head"])plan[side+"Tree"]=git("rev-parse",plan[side]+"^{tree}");
+ // Bind the tool inputs without invalidating evidence for unrelated documentation changes.
+ plan.harness=hash(git("ls-tree","-r","HEAD","--","tools/foundry","tools/dev","tools/qa/visual","docs/foundry/knowledge.json","skills"));
+ return plan;
+}
+function proof(rows,variant){
+ check(same(rows.full,byId(variant).steps.map(s=>s.id))&&Array.isArray(rows.steps)&&rows.steps.length>0&&
+  same(rows.steps,rows.full.filter(s=>rows.steps.includes(s))),"Missing or reordered steps");
+ check(typeof rows.repeated==="string"&&rows.repeated.startsWith(signatures[variant])&&
+  same(rows.base,[rows.repeated,rows.repeated])&&same(rows.head,[null,null]),"Unstable defect or failed control");
+ check(Array.isArray(rows.sources)&&rows.sources.length===2&&rows.sources.every(s=>/^[a-f0-9]{20}$/.test(s)),"Invalid source record");
+ return {status:"specific replay fixed",signature:rows.repeated,reduced:rows.steps};
+}
+function validateRow(r,variant,w,h){
+ const {stats:s,measure:m,audit:a}=r;
+ check(r.width===w&&r.height===h&&same(m.viewport,[w,h])&&m.dpr===1&&m.mode===variant&&Number(m.zoom)>0,"Wrong capture");
+ check(r.focus===true&&same(r.errors,[])&&r.before===r.after&&/^[a-f0-9]{64}$/.test(r.before),"Focus, offline, or save check failed");
+ check(m.cap===4&&m.cash===0&&m.q===1&&m.phase==="prim"&&m.pollText>0&&m.overflow===0&&
+  r.action.cap===m.cap-1&&Number.isFinite(r.action.cash)&&r.action.cash>m.cash,"Gameplay or layout mismatch");
+ check([s.heap,s.median,s.p95,m.pollY,m.fundY,m.fundBottom,m.headlineY,m.fieldSize,m.fold].every(v=>Number.isFinite(v)&&v>0)&&
+  s.p95>=s.median&&m.fold<=h&&m.fundBottom>=m.fundY,"Missing numeric measurement");
+ check(a.version&&a.passed>0&&Array.isArray(a.violations)&&Array.isArray(a.incomplete),"Missing accessibility evidence");
+}
+function compare(dir,rows,variant,write=false){
+ check(typeof rows.browser==="string"&&rows.browser&&[rows.base,rows.head].every(v=>Array.isArray(v)&&v.length===sizes.length),"Incomplete matrix");
+ const changes=sizes.map(([w,h],i)=>{
+  const b=rows.base[i],c=rows.head[i];
+  for(const r of [b,c])validateRow(r,variant,w,h);
+  check(b.before===c.before&&same(b.action,c.action)&&b.audit.version===c.audit.version&&b.measure.zoom===c.measure.zoom,"Non-equivalent careers or environment");
+  const take=k=>read(dir,k+w+".png",20<<20);
+  const {changed,mask}=pixels(take("base"),take("head"),w,h);
+  check(changed>0,"No visible difference");
+  if(write)fs.writeFileSync(path.join(dir,"diff"+w+".png"),mask,{flag:"wx"});
+  else check(take("diff").equals(mask),"Unreproducible heatmap");
+  const regressions=["median","p95","heap"].filter(k=>c.stats[k]>1.1*b.stats[k]);
+  return {w,h,changedPercent:+(100*changed/(w*h)).toFixed(2),pollTop:[b.measure.pollY,c.measure.pollY],
+   fundingVisible:[b,c].map(r=>r.measure.fundBottom<=r.measure.fold),regressions,
+   accessibility:[b,c].map(r=>({violations:r.audit.violations.length,manual:r.audit.incomplete}))};
+ });
+ return {status:"measurement only",ownerDecision:"pending",changes};
+}
+function gallery(summary){
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><title>Republic • Visual review</title><style>body{background:#101c24;color:#f4eddf;font:16px/1.5 system-ui;margin:4%}h1{font:42px Georgia}section{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}img{width:100%}a{color:#f0cb83}a:focus{outline:3px solid}</style><h1>Republic · Campaign review</h1><p>Owner decision pending. Amber pixels show a channel change above 12. Open any frame at native size.</p>'+
+ summary.changes.map(r=>`<h2>${r.w} × ${r.h}</h2><p>Polling top ${r.pollTop.join(" → ")} px · Full funding action above fold ${r.fundingVisible.join(" → ")} · ${r.changedPercent}% changed · Investigate ${r.regressions.join(", ")||"no timing flags"}.</p><section>${["base","head","diff"].map(k=>`<a href="${k}${r.w}.png">${k}<img alt="${k} ${r.w}" src="${k}${r.w}.png"></a>`).join("")}</section>`).join("")+"</html>";
+}
+const names=kind=>["observations.json",...(kind==="visual"?["gallery.html",...sizes.flatMap(([w])=>["base","head","diff"].map(k=>k+w+".png"))]:[])];
+const bytes=obj=>JSON.stringify(obj,null,2)+"\n";
+function inventory(dir,kind){
+ return Object.fromEntries(names(kind).map(n=>[n,hash(read(dir,n,20<<20))]));
+}
+function inspect(dir,expected,receipt){
+ check(fs.lstatSync(dir).isDirectory(),"Unsafe directory");
+ const manifest=read(dir,"manifest.json");
+ check(hash(manifest)===receipt,"Untrusted receipt");
+ const m=JSON.parse(manifest);
+ check(same(Object.keys(m).sort(),["files","plan","runner","summary"])&&same(m.plan,expected),"Wrong or stale task");
+ exact(m.runner);
+ check(hash(git("ls-tree","-r",m.runner,"--","tools/foundry","tools/dev","tools/qa/visual","docs/foundry/knowledge.json","skills"))===expected.harness,"Runner mismatch");
+ check(same(fs.readdirSync(dir).sort(),[...names(expected.kind),"manifest.json"].sort()),"Unexpected or missing evidence");
+ check(same(m.files,inventory(dir,expected.kind)),"Artifact mismatch");
+ const rows=JSON.parse(read(dir,"observations.json"));
+ const result=expected.kind==="defect"?proof(rows,expected.variant):compare(dir,rows,expected.variant);
+ check(same(result,m.summary),"Misleading summary");
+ if(expected.kind==="visual")check(read(dir,"gallery.html").toString()===gallery(result),"Misleading gallery");
+ return result;
+}
+async function run(plan){
+ const runner=clean(),label="foundry-capture";
+ check(acquire(label).ok,"Another capture holds the local lock");
+ try{
+  const dir=folder(plan.task,true);
+  const rows=await (plan.kind==="visual"?capture(dir,plan):diagnose(plan));
+  const summary=plan.kind==="defect"?proof(rows,plan.variant):compare(dir,rows,plan.variant,true);
+  if(plan.kind==="visual")fs.writeFileSync(path.join(dir,"gallery.html"),gallery(summary),{flag:"wx"});
+  fs.writeFileSync(path.join(dir,"observations.json"),bytes(rows),{flag:"wx"});
+  check(clean()===runner,"Runner moved");
+  const manifest=bytes({runner,plan,files:inventory(dir,plan.kind),summary});
+  fs.writeFileSync(path.join(dir,"manifest.json"),manifest,{flag:"wx"});
+  return {runner,receipt:hash(manifest),dir,summary};
+ }finally{release(label)}
+}
+module.exports={run,inspect,planFor,proof,validateRow,inventory};
