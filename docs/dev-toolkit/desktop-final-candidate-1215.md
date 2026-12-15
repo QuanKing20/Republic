@@ -1,9 +1,11 @@
 # Final consolidated desktop candidate — 2026-12-15
 
 Branch `freebuff/desktop-final-candidate-1215`, base released #263
-`5685250e132dd8b98d6ec16c6dc2ff556f64780a`, claim
-`0aae6ced2ece043f4a27d5ebf02b2c0f401bce92`, work commit
-`80afdf30a5f2c16d2e5e0dee84dc3dfb9878f889`.
+`5685250e132dd8b98d6ec16c6dc2ff556f64780a`, published claim
+`abde0ac55123ba73d4ef1f703476841cbc8741e8` (superseding the earlier local marker
+`0aae6ced2ece043f4a27d5ebf02b2c0f401bce92`, whose branch key was incorrect), work commit
+`80afdf30a5f2c16d2e5e0dee84dc3dfb9878f889`, evidence/ledger commit
+`fa308975fe0d0e90959de0f42ce7dbee382b5ccf`.
 
 One reviewable candidate. It selectively integrates #262's corrected desktop graphics and evidence, keeps every
 #263 security, campaign, regression and simulation correction, closes Claude's remaining W1–W5 security-test
