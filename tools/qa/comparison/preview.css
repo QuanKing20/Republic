@@ -1,0 +1,32 @@
+#designs{background:#131e25;color:#f4ecdc;border:1px solid #7e8b8d;border-radius:9px;width:440px;max-height:90vh;padding:28px;font:16px/1.5 "Segoe UI",sans-serif}
+#designs::backdrop{background:#050c13cc}
+#designs h2{font:36px/1.15 Georgia,serif;margin:10px 0}
+#designs p{font-size:15px;color:#c2cecf;margin:14px 0}
+#designs small,.rail .looks{color:#e8c789;letter-spacing:.06em}
+#designs label,#designs footer,#designs .choices{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+#designs button,#designs select,.baseline-look{background:#20313a;color:#e8eeec;padding:8px 14px;font:15px/1.3 "Segoe UI",sans-serif;border:1px solid #788787;border-radius:4px}
+#designs select{width:60%}
+#designs [value=apply]{background:#e8c789;color:#141d23}
+#designs :focus-visible,.rail .looks:focus-visible{outline:3px solid #ffcc77;outline-offset:2px}
+html.proto .view[data-screen=News]:has(.mp)>header.scene{display:none!important}
+html.proto .view[data-screen=Executive] .scene,html.proto .view[data-screen=Executive] .scene-paint,html.proto .view[data-screen=Executive] .hero-folio{display:block!important}
+html.proto-b .rail nav{min-width:0;scrollbar-width:thin;overflow-y:hidden}
+html.proto-b .rail .foot{flex-shrink:0}
+html.proto-b .rail .looks{font-size:13px;padding-inline:6px}
+html.proto-b .rail .ng{display:none}
+html.proto .rail nav .nv{flex-shrink:0}
+html.proto-b .rail nav .nv{width:auto!important;padding-inline:8px}
+html.proto .rail nav .nv:focus-visible{outline-offset:-3px}
+@media(max-width:1670px){
+ html.proto-b .rail nav .nv .ic,html.proto-b .rail .brand{display:none!important}
+ html.proto-b .rail nav .nv{padding-inline:6px;font-size:13px}
+}
+html.proto .mp button,html.proto .mp summary{min-height:24px}
+html.proto .mp .mp-nav button{border-radius:0}
+html.proto .mp-native table:focus-visible{outline-offset:-3px}
+
+.rail nav .nb[data-count]::before{content:attr(data-count)}
+html.proto .top.dossier-ribbon .dossier-person h2{display:block;max-width:12ch;overflow:hidden;text-overflow:ellipsis}
+html.proto-b .top.dossier-ribbon{height:52px}
+html.proto .top.dossier-ribbon .who .pt{width:36px;height:36px;min-width:36px}
+@media(min-width:1500px){html.proto .top.dossier-ribbon .dossier-person h2{max-width:22ch}}
