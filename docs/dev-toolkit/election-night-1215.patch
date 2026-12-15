@@ -1,6 +1,6 @@
 diff --git a/QA/screenshots/election-night-1215/gallery.html b/QA/screenshots/election-night-1215/gallery.html
 new file mode 100644
-index 000000000..329309eeb
+index 000000000..0d3b254f0
 --- /dev/null
 +++ b/QA/screenshots/election-night-1215/gallery.html
 @@ -0,0 +1,33 @@
@@ -32,7 +32,7 @@ index 000000000..329309eeb
 +<section id="scenarios"><h2>Victory, defeat, primary, uncontested, presidential and other offices</h2><p class="muted">All scenario captures are 1440×900, DPR 1. Before pairs are the shipped renderer on the same fixture; A and B are working-tree captures.</p><section><h3>General win, three-way U.S. House — live count</h3><div class="pairs"><div class="pair"><figure><a href="before-baseline-house-win-mid-1440x900.png"><img loading="lazy" src="before-baseline-house-win-mid-1440x900.png" alt="Before: default election night — General win, three-way U.S. House — live count" width="1440" height="900"></a><figcaption>before-baseline-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure><figure><a href="after-A-house-win-mid-1440x900.png"><img loading="lazy" src="after-A-house-win-mid-1440x900.png" alt="After: A broadcast — General win, three-way U.S. House — live count" width="1440" height="900"></a><figcaption>after-A-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="before-baseline-house-win-mid-1440x900.png"><img loading="lazy" src="before-baseline-house-win-mid-1440x900.png" alt="Before: default election night — General win, three-way U.S. House — live count" width="1440" height="900"></a><figcaption>before-baseline-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure><figure><a href="after-B-house-win-mid-1440x900.png"><img loading="lazy" src="after-B-house-win-mid-1440x900.png" alt="After: B dossier — General win, three-way U.S. House — live count" width="1440" height="900"></a><figcaption>after-B-house-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>General defeat, U.S. House</h3><div class="pairs"><div class="pair"><figure><a href="after-A-house-loss-final-1440x900.png"><img loading="lazy" src="after-A-house-loss-final-1440x900.png" alt="After: A broadcast — General defeat, U.S. House" width="1440" height="900"></a><figcaption>after-A-house-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-house-loss-final-1440x900.png"><img loading="lazy" src="after-B-house-loss-final-1440x900.png" alt="After: B dossier — General defeat, U.S. House" width="1440" height="900"></a><figcaption>after-B-house-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Presidential win — live count and final</h3><div class="pairs"><div class="pair"><figure><a href="after-A-pres-win-mid-1440x900.png"><img loading="lazy" src="after-A-pres-win-mid-1440x900.png" alt="After: A broadcast — Presidential win — live count and final" width="1440" height="900"></a><figcaption>after-A-pres-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-pres-win-mid-1440x900.png"><img loading="lazy" src="after-B-pres-win-mid-1440x900.png" alt="After: B dossier — Presidential win — live count and final" width="1440" height="900"></a><figcaption>after-B-pres-win-mid-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Presidential win — final</h3><div class="pairs"><div class="pair"><figure><a href="after-A-pres-win-final-1440x900.png"><img loading="lazy" src="after-A-pres-win-final-1440x900.png" alt="After: A broadcast — Presidential win — final" width="1440" height="900"></a><figcaption>after-A-pres-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-pres-win-final-1440x900.png"><img loading="lazy" src="after-B-pres-win-final-1440x900.png" alt="After: B dossier — Presidential win — final" width="1440" height="900"></a><figcaption>after-B-pres-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Presidential defeat — final</h3><div class="pairs"><div class="pair"><figure><a href="after-B-pres-loss-final-1440x900.png"><img loading="lazy" src="after-B-pres-loss-final-1440x900.png" alt="After: B dossier — Presidential defeat — final" width="1440" height="900"></a><figcaption>after-B-pres-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Lost primary — not on the November ballot</h3><div class="pairs"><div class="pair"><figure><a href="after-A-primary-loss-final-1440x900.png"><img loading="lazy" src="after-A-primary-loss-final-1440x900.png" alt="After: A broadcast — Lost primary — not on the November ballot" width="1440" height="900"></a><figcaption>after-A-primary-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-primary-loss-final-1440x900.png"><img loading="lazy" src="after-B-primary-loss-final-1440x900.png" alt="After: B dossier — Lost primary — not on the November ballot" width="1440" height="900"></a><figcaption>after-B-primary-loss-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Unopposed nomination -&gt; general election</h3><div class="pairs"><div class="pair"><figure><a href="after-A-uncontested-final-1440x900.png"><img loading="lazy" src="after-A-uncontested-final-1440x900.png" alt="After: A broadcast — Unopposed nomination -&gt; general election" width="1440" height="900"></a><figcaption>after-A-uncontested-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-uncontested-final-1440x900.png"><img loading="lazy" src="after-B-uncontested-final-1440x900.png" alt="After: B dossier — Unopposed nomination -&gt; general election" width="1440" height="900"></a><figcaption>after-B-uncontested-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>Governor — win</h3><div class="pairs"><div class="pair"><figure><a href="after-A-gov-win-final-1440x900.png"><img loading="lazy" src="after-A-gov-win-final-1440x900.png" alt="After: A broadcast — Governor — win" width="1440" height="900"></a><figcaption>after-A-gov-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-gov-win-final-1440x900.png"><img loading="lazy" src="after-B-gov-win-final-1440x900.png" alt="After: B dossier — Governor — win" width="1440" height="900"></a><figcaption>after-B-gov-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section><section><h3>U.S. Senate — win</h3><div class="pairs"><div class="pair"><figure><a href="after-A-senate-win-final-1440x900.png"><img loading="lazy" src="after-A-senate-win-final-1440x900.png" alt="After: A broadcast — U.S. Senate — win" width="1440" height="900"></a><figcaption>after-A-senate-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div><div class="pair"><figure><a href="after-B-senate-win-final-1440x900.png"><img loading="lazy" src="after-B-senate-win-final-1440x900.png" alt="After: B dossier — U.S. Senate — win" width="1440" height="900"></a><figcaption>after-B-senate-win-final-1440x900.png · 1440×900 px (DPR 1)</figcaption></figure></div></div></section></section>
 +<section id="checks"><h2>Accessibility, controls, saves and performance</h2><div class="row"><section class="card"><h3>Keyboard and focus</h3><ul class="checks"><li><b>A</b>: initial focus election-step inside dialog = true; Tab stays trapped inside the dialog; wrap election-step / election-skip; Next report Enter → t=1; Skip Enter → “Tester wins”, focus on “Continue” inside result = true; Continue Enter closes = true.</li><li><b>B</b>: initial focus election-step inside dialog = true; Tab stays trapped inside the dialog; wrap election-step / election-skip; Next report Enter → t=1; Skip Enter → “Tester wins”, focus on “Continue” inside result = true; Continue Enter closes = true.</li></ul><h3>Autoplay and reduced motion</h3><ul class="checks"><li><b>A</b>: live timer advanced t 0→1 (yes); manual/reduced-motion stable 0→0 (yes).</li><li><b>B</b>: live timer advanced t 0→1 (yes); manual/reduced-motion stable 0→0 (yes).</li></ul><h3>Accessibility snapshots</h3><p>Every after capture has a named modal dialog, a heading referenced by <code>aria-describedby</code>, a progressbar with current value, named buttons, no horizontal overflow and zero contrast issues. See <code>evidence.json</code> for each capture.</p></section>
 +<section class="card"><h3>Save compatibility and next quarter</h3><p>Save version 11. The same closed-night save was loaded in fresh default, A and B pages; each replayed the night with the same handler as the Elections “Review the election night reporting” control, closed it via Continue and advanced one real quarter.</p><ul class="checks"><li>Default vs A next-quarter save identical: <b>Yes</b></li><li>Default vs B next-quarter save identical: <b>Yes</b></li><li>Quarter after reload/tick: <b>8</b></li><li>No-data night (before/A/B): overlay absent and <code>nightH()</code> empty.</li></ul></section></div>
-+<h3>Render, layout and heap comparison</h3><table><thead><tr><th>Case</th><th>Before default</th><th>After default</th><th>After A</th><th>After B</th></tr></thead><tbody><tr><th scope="row">house-win final</th><td>8.700 ms median / 8.869 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>8.900 ms median / 9.050 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>9.400 ms median / 9.319 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td><td>9.300 ms median / 9.512 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td></tr><tr><th scope="row">pres-win mid count</th><td>5.900 ms median / 5.994 ms trimmed mean<br>markup 0.000 ms · layout 1.238 ms<br>4.2 MB post-GC heap</td><td>6.000 ms median / 5.944 ms trimmed mean<br>markup 0.100 ms · layout 1.281 ms<br>4.2 MB post-GC heap</td><td>5.600 ms median / 5.800 ms trimmed mean<br>markup 0.100 ms · layout 1.219 ms<br>4.2 MB post-GC heap</td><td>5.500 ms median / 5.463 ms trimmed mean<br>markup 0.000 ms · layout 1.250 ms<br>4.2 MB post-GC heap</td></tr></tbody></table>
++<h3>Render, layout and heap comparison</h3><table><thead><tr><th>Case</th><th>Before default</th><th>After default</th><th>After A</th><th>After B</th></tr></thead><tbody><tr><th scope="row">house-win final</th><td>9.000 ms median / 8.969 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>8.700 ms median / 8.988 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>9.100 ms median / 9.244 ms trimmed mean<br>markup 0.000 ms · layout 0.006 ms<br>4.3 MB post-GC heap</td><td>9.400 ms median / 9.256 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td></tr><tr><th scope="row">pres-win mid count</th><td>6.500 ms median / 6.394 ms trimmed mean<br>markup 0.100 ms · layout 1.344 ms<br>4.2 MB post-GC heap</td><td>5.900 ms median / 5.831 ms trimmed mean<br>markup 0.100 ms · layout 1.262 ms<br>4.2 MB post-GC heap</td><td>5.700 ms median / 5.656 ms trimmed mean<br>markup 0.100 ms · layout 1.169 ms<br>4.2 MB post-GC heap</td><td>5.100 ms median / 5.075 ms trimmed mean<br>markup 0.000 ms · layout 1.237 ms<br>4.2 MB post-GC heap</td></tr></tbody></table>
 +<p class="note">No &gt;10% render, markup or post-GC heap regression against the base renderer in the measured rows. </p>
 +<h3>Full evidence</h3><p><a href="evidence.json">evidence.json</a> · <a href="manifest.json">manifest.json</a> · 40 PNG captures. Keys: 1280×720, 1440×900, 1920×1080, 2560×1600; DPR 1 and 2; all scenarios listed in evidence.json.</p></section>
 +</main>
@@ -981,12 +981,12 @@ index 01e0f15b7..35e6727dc 100644
    g.run("newGame()");
 diff --git a/tests/nightview.test.js b/tests/nightview.test.js
 new file mode 100644
-index 000000000..501f40d93
+index 000000000..7c556b2e5
 --- /dev/null
 +++ b/tests/nightview.test.js
-@@ -0,0 +1,353 @@
+@@ -0,0 +1,389 @@
 +"use strict";
-+const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
++const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), http = require("node:http");
 +const { newGame } = require("./harness.js");
 +const { runToNight } = require("../tools/qa/election-night-fixtures.js");
 +const f1 = v => Number(v).toFixed(1);
@@ -1337,6 +1337,42 @@ index 000000000..501f40d93
 +  assert.match(gen, /scenarioOptions\.some\(\(\[k\]\) => !\/\^\[a-z0-9-\]\+\$\/\.test\(k\)\)/);
 +  const writer = gen.slice(gen.indexOf("function writeGallery"), gen.indexOf("// ---------- main ----------"));
 +  assert.doesNotMatch(writer, /v\.value|s\.value|st\.value|getElementById\(['"]liveframe/, "generator does not interpolate raw DOM values or write the frame source");
++});
++
++test("preview server reflects no request text into its served HTML", async () => {
++  const preview = require("../tools/qa/election-night-preview.js");
++  const server = preview.serve(0);
++  try {
++    await new Promise((resolve, reject) => {
++      if (server.listening) return resolve();
++      server.once("listening", resolve);
++      server.once("error", reject);
++    });
++    const base = "http://127.0.0.1:" + server.address().port;
++    const get = url => new Promise((resolve, reject) => {
++      http.get(url, res => {
++        let body = "";
++        res.setEncoding("utf8");
++        res.on("data", d => { body += d; });
++        res.on("end", () => resolve({ status: res.statusCode, body }));
++      }).on("error", reject);
++    });
++    const safe = await get(base + "/play.html?variant=B&scenario=pres-win&step=final&pause=1");
++    const attack = await get(base + "/play.html?variant=%3Cscript%3E&scenario=%3Cimg%20src=x%3E&step=%3C%2Fscript%3E%3Cscript%3Ealert(1)%3C%2Fscript%3E");
++    assert.equal(safe.status, 200);
++    assert.equal(attack.status, 200);
++    assert.equal(attack.body, safe.body, "served preview HTML is constant and contains no request text");
++    assert.doesNotMatch(attack.body, /alert\(1\)|<img src=x|<script>alert/, "request text is not written into the page");
++    assert.match(safe.body, /URLSearchParams\(location\.search\)/, "the constant boot script reads the URL at runtime");
++    assert.match(safe.body, /allowedVariant=\["baseline","A","B"\]/, "the runtime variant allowlist is embedded as a constant");
++    const pathPreview = await get(base + "/preview/A?scenario=%3Cscript%3E&step=%3C%2Fscript%3E");
++    assert.equal(pathPreview.status, 200);
++    assert.equal(pathPreview.body, safe.body, "path preview serves the same constant boot page");
++    const missing = await get(base + "/preview/not-a-variant");
++    assert.equal(missing.status, 404, "unknown preview paths stay rejected");
++  } finally {
++    await new Promise(resolve => server.close(resolve));
++  }
 +});
 diff --git a/tools/qa/election-night-fixtures.js b/tools/qa/election-night-fixtures.js
 new file mode 100644
@@ -1800,10 +1836,10 @@ index 000000000..d2a032019
 +})().catch(e => { console.error(e); process.exit(1); });
 diff --git a/tools/qa/election-night-preview.js b/tools/qa/election-night-preview.js
 new file mode 100644
-index 000000000..e16ccfaa0
+index 000000000..a2cae284f
 --- /dev/null
 +++ b/tools/qa/election-night-preview.js
-@@ -0,0 +1,164 @@
+@@ -0,0 +1,169 @@
 +"use strict";
 +// GRAPHICS RECOVERY 07 — election-night interactive preview server (development tool only).
 +//
@@ -1853,12 +1889,25 @@ index 000000000..e16ccfaa0
 +  }
 +  return cache;
 +}
-+function bootScript(variant, scenario, step, pause) {
-+  const m = SCENARIOS[scenario] || SCENARIOS["house-win"];
-+  const sc = SCENARIOS[scenario] ? scenario : "house-win";
-+  return `
++// The served boot script is a constant. Request query/path values are read by the browser at runtime
++// and checked against these allowlists, so no request-derived text is written into the HTML response.
++const PREVIEW_BOOT = `
 +(function(){
-+  var variant=${JSON.stringify(variant)}, scenario=${JSON.stringify(sc)}, step=${JSON.stringify(step == null ? "" : String(step))}, pause=${pause ? 1 : 0};
++  var q=new URLSearchParams(location.search);
++  var allowedVariant=${JSON.stringify(VARIANTS)};
++  var scenarios=${JSON.stringify(Object.keys(SCENARIOS))};
++  var pathVariant="";
++  if(location.pathname.indexOf("/preview/")===0){pathVariant=location.pathname.slice("/preview/".length).split("/")[0];}
++  var wanted=pathVariant||q.get("variant")||"A";
++  var vi=allowedVariant.indexOf(wanted);
++  var variant=vi>=0?allowedVariant[vi]:"A";
++  var scenarioRaw=q.get("scenario")||"house-win";
++  var si=scenarios.indexOf(scenarioRaw);
++  var scenario=si>=0?scenarios[si]:"house-win";
++  var stepRaw=q.get("step")||"", step="";
++  if(stepRaw==="final"||stepRaw==="99"){step=stepRaw;}
++  else if(/^[0-9]{1,3}$/.test(stepRaw)){step=String(Number(stepRaw));}
++  var pause=q.get("pause")==="1";
 +  window.__NIGHT_VARIANT__=variant==="baseline"?"base":variant;
 +  try{localStorage.removeItem("rpsSet");}catch(e){}
 +  fetch("/api/fixture/"+encodeURIComponent(scenario)).then(function(r){ if(!r.ok) throw Error("fixture "+r.status); return r.text(); }).then(function(txt){
@@ -1878,11 +1927,11 @@ index 000000000..e16ccfaa0
 +    window.__EN_READY__=true;
 +  }).catch(function(e){ window.__EN_ERROR__=String((e&&e.message)||e); console.error(e); });
 +})();`;
-+}
-+function previewPage(variant, scenario, step, pause) {
++function bootScript() { return PREVIEW_BOOT; }
++function previewPage() {
 +  const page = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 +  return page.replace("<head>", '<head>\n<base href="/game/">')
-+    .replace("</body>", `<script>${bootScript(variant, scenario, step, pause)}</script>\n</body>`);
++    .replace("</body>", `<script>${PREVIEW_BOOT}</script>\n</body>`);
 +}
 +function send(req, res, file, extra = {}) {
 +  fs.readFile(file, (err, body) => {
@@ -1923,23 +1972,15 @@ index 000000000..e16ccfaa0
 +      return;
 +    }
 +    if (p === "/play.html") {
-+      const wanted = u.searchParams.get("variant");
-+      const variant = VARIANTS.includes(wanted) ? wanted : "A";
-+      const scenario = u.searchParams.get("scenario") && SCENARIOS[u.searchParams.get("scenario")] ? u.searchParams.get("scenario") : "house-win";
-+      const step = u.searchParams.get("step");
-+      const pause = u.searchParams.get("pause") === "1";
 +      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
-+      res.end(req.method === "HEAD" ? undefined : previewPage(variant, scenario, step, pause));
++      res.end(req.method === "HEAD" ? undefined : previewPage());
 +      return;
 +    }
 +    if (p.startsWith("/preview/")) {
 +      const variant = p.slice("/preview/".length).split("/")[0];
-+      const scenario = u.searchParams.get("scenario") && SCENARIOS[u.searchParams.get("scenario")] ? u.searchParams.get("scenario") : "house-win";
-+      const step = u.searchParams.get("step");
-+      const pause = u.searchParams.get("pause") === "1";
 +      if (VARIANTS.includes(variant)) {
 +        res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
-+        res.end(req.method === "HEAD" ? undefined : previewPage(variant, scenario, step, pause));
++        res.end(req.method === "HEAD" ? undefined : previewPage());
 +        return;
 +      }
 +    }

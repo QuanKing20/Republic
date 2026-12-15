@@ -14,18 +14,24 @@ and opt-in A/B render through the harness, plus a gallery allowlist/no-sink test
 (`index.html` and `tests/harness.js` blobs): regenerated with the existing real runners
 `tools/qa/art-director/integration-optin.js`, `optin-resilience.js`, and `tools/qa/save/gov-integrity.js`; no test or
 threshold changed. (4) Windows launcher failure: reproduced quick-QA exit 1 from QA-3feb81 on exact base, then exit 0
-with `static: 0 findings`/`quick: 0 findings` after the harness fix.
+with `static: 0 findings`/`quick: 0 findings` after the harness fix. (5) Hosted exact-head CodeQL
+`js/reflected-xss` at `tools/qa/election-night-preview.js:126,136`: `/play.html` and `/preview/*` no longer reflect
+query/path values into the served inline boot script; the server returns one constant script and the browser validates
+runtime URL values against embedded allowlists. New test proves safe and attack queries return byte-identical HTML
+with no reflected text. The 4 remaining CodeQL results (`tests/courts-judicial-classification.test.js`,
+`tools/qa/save/old-save.js`) are in files byte-identical to frozen bases `145e968aa`/`1e80328fe`; inherited, not
+suppressed. Pre-fix hosted CodeQL run `49637670166` is saved in `hosted-codeql-before.log`; post-fix run is reported on
+the ledger/PR.
 
-**Verification.** Targeted gate set 42/42; regression set 65/65; full local suite 1741 tests (1738 pass, 3 skipped,
+**Verification.** Targeted gate set 43/43; regression set 66/66; full local suite 1742 tests (1739 pass, 3 skipped,
 0 fail); evidence regenerated (40 captures, 0 after contrast/clipped/overflow/errors, saves identical default/A/B,
-`over10Percent: []`); secret scan tracked/history 0 findings and self-test 11/11; repository audit self-test pass,
-0 high findings; Windows launcher smoke exit 0; offline package rebuilt (637 entries, 43,057,148 bytes, SHA-256
-`adf31ee11abcc3e5dc45f4f2a757a66d5958ad7f4d7a354ea84e18a0c2e56879`, one-folder extraction and offline A/B/default
-checks pass, 0 errors/external requests). Corrected full patch `docs/dev-toolkit/election-night-1215.patch` and scoped
-successor patch `docs/dev-toolkit/election-night-gate-closure-1215.patch` both apply cleanly to their exact bases and
-pass `static` + 10/10 focused tests in detached worktrees. Report and logs:
-`docs/dev-toolkit/election-night-gate-closure-1215/report.md` and its log files. Hosted CodeQL on the exact pushed head
-was not available locally (CodeQL CLI not installed); no hosted CI polled.
+`over10Percent: []`); secret scan tracked/history 956 files, 0 findings and self-test 11/11; repository audit
+self-test pass, 0 high findings; Windows launcher smoke exit 0; offline package rebuilt (637 entries, 43,057,691 bytes,
+SHA-256 `c822579e820f5b9a19f3a522913b897dd116c8f42ba1c947387fd9ccbbf4b91c`, one-folder extraction and offline
+A/B/default checks pass, 0 errors/external requests). Corrected full patch `docs/dev-toolkit/election-night-1215.patch`
+and scoped successor patch `docs/dev-toolkit/election-night-gate-closure-1215.patch` both apply cleanly to their exact
+bases and pass `static` + 11/11 focused tests in detached worktrees. Report and logs:
+`docs/dev-toolkit/election-night-gate-closure-1215/report.md` and its log files.
 
 ## Dec 15 GRAPHICS RECOVERY 07 — ELECTION NIGHT RECONSTRUCTION (`freebuff/graphics-election-night-1215`, from `145e968aa`)
 

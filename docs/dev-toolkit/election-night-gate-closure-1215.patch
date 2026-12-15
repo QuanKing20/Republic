@@ -1,5 +1,5 @@
 diff --git a/QA/screenshots/election-night-1215/gallery.html b/QA/screenshots/election-night-1215/gallery.html
-index 7f2a27638..329309eeb 100644
+index 7f2a27638..0d3b254f0 100644
 --- a/QA/screenshots/election-night-1215/gallery.html
 +++ b/QA/screenshots/election-night-1215/gallery.html
 @@ -12,12 +12,12 @@ ul.checks{padding-left:19px}ul.checks li{margin:6px 0}
@@ -23,7 +23,7 @@ index 7f2a27638..329309eeb 100644
  <section id="checks"><h2>Accessibility, controls, saves and performance</h2><div class="row"><section class="card"><h3>Keyboard and focus</h3><ul class="checks"><li><b>A</b>: initial focus election-step inside dialog = true; Tab stays trapped inside the dialog; wrap election-step / election-skip; Next report Enter → t=1; Skip Enter → “Tester wins”, focus on “Continue” inside result = true; Continue Enter closes = true.</li><li><b>B</b>: initial focus election-step inside dialog = true; Tab stays trapped inside the dialog; wrap election-step / election-skip; Next report Enter → t=1; Skip Enter → “Tester wins”, focus on “Continue” inside result = true; Continue Enter closes = true.</li></ul><h3>Autoplay and reduced motion</h3><ul class="checks"><li><b>A</b>: live timer advanced t 0→1 (yes); manual/reduced-motion stable 0→0 (yes).</li><li><b>B</b>: live timer advanced t 0→1 (yes); manual/reduced-motion stable 0→0 (yes).</li></ul><h3>Accessibility snapshots</h3><p>Every after capture has a named modal dialog, a heading referenced by <code>aria-describedby</code>, a progressbar with current value, named buttons, no horizontal overflow and zero contrast issues. See <code>evidence.json</code> for each capture.</p></section>
  <section class="card"><h3>Save compatibility and next quarter</h3><p>Save version 11. The same closed-night save was loaded in fresh default, A and B pages; each replayed the night with the same handler as the Elections “Review the election night reporting” control, closed it via Continue and advanced one real quarter.</p><ul class="checks"><li>Default vs A next-quarter save identical: <b>Yes</b></li><li>Default vs B next-quarter save identical: <b>Yes</b></li><li>Quarter after reload/tick: <b>8</b></li><li>No-data night (before/A/B): overlay absent and <code>nightH()</code> empty.</li></ul></section></div>
 -<h3>Render, layout and heap comparison</h3><table><thead><tr><th>Case</th><th>Before default</th><th>After default</th><th>After A</th><th>After B</th></tr></thead><tbody><tr><th scope="row">house-win final</th><td>9.400 ms median / 9.288 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>9.700 ms median / 9.563 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>9.800 ms median / 9.788 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td><td>9.800 ms median / 9.869 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td></tr><tr><th scope="row">pres-win mid count</th><td>6.100 ms median / 6.137 ms trimmed mean<br>markup 0.100 ms · layout 1.312 ms<br>4.2 MB post-GC heap</td><td>6.300 ms median / 6.331 ms trimmed mean<br>markup 0.100 ms · layout 1.275 ms<br>4.2 MB post-GC heap</td><td>5.900 ms median / 5.956 ms trimmed mean<br>markup 0.100 ms · layout 1.275 ms<br>4.2 MB post-GC heap</td><td>5.700 ms median / 6.206 ms trimmed mean<br>markup 0.000 ms · layout 1.294 ms<br>4.2 MB post-GC heap</td></tr></tbody></table>
-+<h3>Render, layout and heap comparison</h3><table><thead><tr><th>Case</th><th>Before default</th><th>After default</th><th>After A</th><th>After B</th></tr></thead><tbody><tr><th scope="row">house-win final</th><td>8.700 ms median / 8.869 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>8.900 ms median / 9.050 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>9.400 ms median / 9.319 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td><td>9.300 ms median / 9.512 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td></tr><tr><th scope="row">pres-win mid count</th><td>5.900 ms median / 5.994 ms trimmed mean<br>markup 0.000 ms · layout 1.238 ms<br>4.2 MB post-GC heap</td><td>6.000 ms median / 5.944 ms trimmed mean<br>markup 0.100 ms · layout 1.281 ms<br>4.2 MB post-GC heap</td><td>5.600 ms median / 5.800 ms trimmed mean<br>markup 0.100 ms · layout 1.219 ms<br>4.2 MB post-GC heap</td><td>5.500 ms median / 5.463 ms trimmed mean<br>markup 0.000 ms · layout 1.250 ms<br>4.2 MB post-GC heap</td></tr></tbody></table>
++<h3>Render, layout and heap comparison</h3><table><thead><tr><th>Case</th><th>Before default</th><th>After default</th><th>After A</th><th>After B</th></tr></thead><tbody><tr><th scope="row">house-win final</th><td>9.000 ms median / 8.969 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>8.700 ms median / 8.988 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.2 MB post-GC heap</td><td>9.100 ms median / 9.244 ms trimmed mean<br>markup 0.000 ms · layout 0.006 ms<br>4.3 MB post-GC heap</td><td>9.400 ms median / 9.256 ms trimmed mean<br>markup 0.000 ms · layout 0.000 ms<br>4.3 MB post-GC heap</td></tr><tr><th scope="row">pres-win mid count</th><td>6.500 ms median / 6.394 ms trimmed mean<br>markup 0.100 ms · layout 1.344 ms<br>4.2 MB post-GC heap</td><td>5.900 ms median / 5.831 ms trimmed mean<br>markup 0.100 ms · layout 1.262 ms<br>4.2 MB post-GC heap</td><td>5.700 ms median / 5.656 ms trimmed mean<br>markup 0.100 ms · layout 1.169 ms<br>4.2 MB post-GC heap</td><td>5.100 ms median / 5.075 ms trimmed mean<br>markup 0.000 ms · layout 1.237 ms<br>4.2 MB post-GC heap</td></tr></tbody></table>
  <p class="note">No &gt;10% render, markup or post-GC heap regression against the base renderer in the measured rows. </p>
  <h3>Full evidence</h3><p><a href="evidence.json">evidence.json</a> · <a href="manifest.json">manifest.json</a> · 40 PNG captures. Keys: 1280×720, 1440×900, 1920×1080, 2560×1600; DPR 1 and 2; all scenarios listed in evidence.json.</p></section>
  </main>
@@ -68,11 +68,13 @@ index 01e0f15b7..35e6727dc 100644
    g.el("nm").value = "Tester"; g.el("ix").value = pt === "D" ? "-45" : "45";
    g.run("newGame()");
 diff --git a/tests/nightview.test.js b/tests/nightview.test.js
-index 47ab33818..501f40d93 100644
+index 47ab33818..7c556b2e5 100644
 --- a/tests/nightview.test.js
 +++ b/tests/nightview.test.js
-@@ -2,10 +2,7 @@
- const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
+@@ -1,11 +1,8 @@
+ "use strict";
+-const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
++const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), http = require("node:http");
  const { newGame } = require("./harness.js");
  const { runToNight } = require("../tools/qa/election-night-fixtures.js");
 -const SRC = fs.readFileSync(path.join(__dirname, "..", "src", "nightview.js"), "utf8");
@@ -179,7 +181,7 @@ index 47ab33818..501f40d93 100644
    const saved = g.run("JSON.stringify(G.en)");
    g.run(`(()=>{G.en.title='<img src=x onerror="window.x=1">';G.en.w='<b>X</b>';G.en.D='<script>window.y=1</script>';G.en.cons='<i>unsafe</i>';G.en.t=99;})()`);
    for (const v of ["A", "B"]) {
-@@ -307,3 +307,47 @@ test("names and result text are escaped in both presentations", () => {
+@@ -307,3 +307,83 @@ test("names and result text are escaped in both presentations", () => {
    }
    g.run("G.en=" + saved);
  });
@@ -226,6 +228,42 @@ index 47ab33818..501f40d93 100644
 +  assert.match(gen, /scenarioOptions\.some\(\(\[k\]\) => !\/\^\[a-z0-9-\]\+\$\/\.test\(k\)\)/);
 +  const writer = gen.slice(gen.indexOf("function writeGallery"), gen.indexOf("// ---------- main ----------"));
 +  assert.doesNotMatch(writer, /v\.value|s\.value|st\.value|getElementById\(['"]liveframe/, "generator does not interpolate raw DOM values or write the frame source");
++});
++
++test("preview server reflects no request text into its served HTML", async () => {
++  const preview = require("../tools/qa/election-night-preview.js");
++  const server = preview.serve(0);
++  try {
++    await new Promise((resolve, reject) => {
++      if (server.listening) return resolve();
++      server.once("listening", resolve);
++      server.once("error", reject);
++    });
++    const base = "http://127.0.0.1:" + server.address().port;
++    const get = url => new Promise((resolve, reject) => {
++      http.get(url, res => {
++        let body = "";
++        res.setEncoding("utf8");
++        res.on("data", d => { body += d; });
++        res.on("end", () => resolve({ status: res.statusCode, body }));
++      }).on("error", reject);
++    });
++    const safe = await get(base + "/play.html?variant=B&scenario=pres-win&step=final&pause=1");
++    const attack = await get(base + "/play.html?variant=%3Cscript%3E&scenario=%3Cimg%20src=x%3E&step=%3C%2Fscript%3E%3Cscript%3Ealert(1)%3C%2Fscript%3E");
++    assert.equal(safe.status, 200);
++    assert.equal(attack.status, 200);
++    assert.equal(attack.body, safe.body, "served preview HTML is constant and contains no request text");
++    assert.doesNotMatch(attack.body, /alert\(1\)|<img src=x|<script>alert/, "request text is not written into the page");
++    assert.match(safe.body, /URLSearchParams\(location\.search\)/, "the constant boot script reads the URL at runtime");
++    assert.match(safe.body, /allowedVariant=\["baseline","A","B"\]/, "the runtime variant allowlist is embedded as a constant");
++    const pathPreview = await get(base + "/preview/A?scenario=%3Cscript%3E&step=%3C%2Fscript%3E");
++    assert.equal(pathPreview.status, 200);
++    assert.equal(pathPreview.body, safe.body, "path preview serves the same constant boot page");
++    const missing = await get(base + "/preview/not-a-variant");
++    assert.equal(missing.status, 404, "unknown preview paths stay rejected");
++  } finally {
++    await new Promise(resolve => server.close(resolve));
++  }
 +});
 diff --git a/tools/qa/election-night-package.js b/tools/qa/election-night-package.js
 index 8792a50bb..d2a032019 100644
@@ -293,6 +331,82 @@ index 8792a50bb..d2a032019 100644
        baseCommit: "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
        builtAt: new Date().toISOString(),
        topFolder: TOP,
+diff --git a/tools/qa/election-night-preview.js b/tools/qa/election-night-preview.js
+index e16ccfaa0..a2cae284f 100644
+--- a/tools/qa/election-night-preview.js
++++ b/tools/qa/election-night-preview.js
+@@ -47,12 +47,25 @@ function allFixtures() {
+   }
+   return cache;
+ }
+-function bootScript(variant, scenario, step, pause) {
+-  const m = SCENARIOS[scenario] || SCENARIOS["house-win"];
+-  const sc = SCENARIOS[scenario] ? scenario : "house-win";
+-  return `
++// The served boot script is a constant. Request query/path values are read by the browser at runtime
++// and checked against these allowlists, so no request-derived text is written into the HTML response.
++const PREVIEW_BOOT = `
+ (function(){
+-  var variant=${JSON.stringify(variant)}, scenario=${JSON.stringify(sc)}, step=${JSON.stringify(step == null ? "" : String(step))}, pause=${pause ? 1 : 0};
++  var q=new URLSearchParams(location.search);
++  var allowedVariant=${JSON.stringify(VARIANTS)};
++  var scenarios=${JSON.stringify(Object.keys(SCENARIOS))};
++  var pathVariant="";
++  if(location.pathname.indexOf("/preview/")===0){pathVariant=location.pathname.slice("/preview/".length).split("/")[0];}
++  var wanted=pathVariant||q.get("variant")||"A";
++  var vi=allowedVariant.indexOf(wanted);
++  var variant=vi>=0?allowedVariant[vi]:"A";
++  var scenarioRaw=q.get("scenario")||"house-win";
++  var si=scenarios.indexOf(scenarioRaw);
++  var scenario=si>=0?scenarios[si]:"house-win";
++  var stepRaw=q.get("step")||"", step="";
++  if(stepRaw==="final"||stepRaw==="99"){step=stepRaw;}
++  else if(/^[0-9]{1,3}$/.test(stepRaw)){step=String(Number(stepRaw));}
++  var pause=q.get("pause")==="1";
+   window.__NIGHT_VARIANT__=variant==="baseline"?"base":variant;
+   try{localStorage.removeItem("rpsSet");}catch(e){}
+   fetch("/api/fixture/"+encodeURIComponent(scenario)).then(function(r){ if(!r.ok) throw Error("fixture "+r.status); return r.text(); }).then(function(txt){
+@@ -72,11 +85,11 @@ function bootScript(variant, scenario, step, pause) {
+     window.__EN_READY__=true;
+   }).catch(function(e){ window.__EN_ERROR__=String((e&&e.message)||e); console.error(e); });
+ })();`;
+-}
+-function previewPage(variant, scenario, step, pause) {
++function bootScript() { return PREVIEW_BOOT; }
++function previewPage() {
+   const page = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+   return page.replace("<head>", '<head>\n<base href="/game/">')
+-    .replace("</body>", `<script>${bootScript(variant, scenario, step, pause)}</script>\n</body>`);
++    .replace("</body>", `<script>${PREVIEW_BOOT}</script>\n</body>`);
+ }
+ function send(req, res, file, extra = {}) {
+   fs.readFile(file, (err, body) => {
+@@ -117,23 +130,15 @@ function serve(port = 8030) {
+       return;
+     }
+     if (p === "/play.html") {
+-      const wanted = u.searchParams.get("variant");
+-      const variant = VARIANTS.includes(wanted) ? wanted : "A";
+-      const scenario = u.searchParams.get("scenario") && SCENARIOS[u.searchParams.get("scenario")] ? u.searchParams.get("scenario") : "house-win";
+-      const step = u.searchParams.get("step");
+-      const pause = u.searchParams.get("pause") === "1";
+       res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
+-      res.end(req.method === "HEAD" ? undefined : previewPage(variant, scenario, step, pause));
++      res.end(req.method === "HEAD" ? undefined : previewPage());
+       return;
+     }
+     if (p.startsWith("/preview/")) {
+       const variant = p.slice("/preview/".length).split("/")[0];
+-      const scenario = u.searchParams.get("scenario") && SCENARIOS[u.searchParams.get("scenario")] ? u.searchParams.get("scenario") : "house-win";
+-      const step = u.searchParams.get("step");
+-      const pause = u.searchParams.get("pause") === "1";
+       if (VARIANTS.includes(variant)) {
+         res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
+-        res.end(req.method === "HEAD" ? undefined : previewPage(variant, scenario, step, pause));
++        res.end(req.method === "HEAD" ? undefined : previewPage());
+         return;
+       }
+     }
 diff --git a/tools/qa/election-night-review.js b/tools/qa/election-night-review.js
 index a29f5b62b..bd9f740a0 100644
 --- a/tools/qa/election-night-review.js

@@ -47,12 +47,25 @@ function allFixtures() {
   }
   return cache;
 }
-function bootScript(variant, scenario, step, pause) {
-  const m = SCENARIOS[scenario] || SCENARIOS["house-win"];
-  const sc = SCENARIOS[scenario] ? scenario : "house-win";
-  return `
+// The served boot script is a constant. Request query/path values are read by the browser at runtime
+// and checked against these allowlists, so no request-derived text is written into the HTML response.
+const PREVIEW_BOOT = `
 (function(){
-  var variant=${JSON.stringify(variant)}, scenario=${JSON.stringify(sc)}, step=${JSON.stringify(step == null ? "" : String(step))}, pause=${pause ? 1 : 0};
+  var q=new URLSearchParams(location.search);
+  var allowedVariant=${JSON.stringify(VARIANTS)};
+  var scenarios=${JSON.stringify(Object.keys(SCENARIOS))};
+  var pathVariant="";
+  if(location.pathname.indexOf("/preview/")===0){pathVariant=location.pathname.slice("/preview/".length).split("/")[0];}
+  var wanted=pathVariant||q.get("variant")||"A";
+  var vi=allowedVariant.indexOf(wanted);
+  var variant=vi>=0?allowedVariant[vi]:"A";
+  var scenarioRaw=q.get("scenario")||"house-win";
+  var si=scenarios.indexOf(scenarioRaw);
+  var scenario=si>=0?scenarios[si]:"house-win";
+  var stepRaw=q.get("step")||"", step="";
+  if(stepRaw==="final"||stepRaw==="99"){step=stepRaw;}
+  else if(/^[0-9]{1,3}$/.test(stepRaw)){step=String(Number(stepRaw));}
+  var pause=q.get("pause")==="1";
   window.__NIGHT_VARIANT__=variant==="baseline"?"base":variant;
   try{localStorage.removeItem("rpsSet");}catch(e){}
   fetch("/api/fixture/"+encodeURIComponent(scenario)).then(function(r){ if(!r.ok) throw Error("fixture "+r.status); return r.text(); }).then(function(txt){
@@ -72,11 +85,11 @@ function bootScript(variant, scenario, step, pause) {
     window.__EN_READY__=true;
   }).catch(function(e){ window.__EN_ERROR__=String((e&&e.message)||e); console.error(e); });
 })();`;
-}
-function previewPage(variant, scenario, step, pause) {
+function bootScript() { return PREVIEW_BOOT; }
+function previewPage() {
   const page = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   return page.replace("<head>", '<head>\n<base href="/game/">')
-    .replace("</body>", `<script>${bootScript(variant, scenario, step, pause)}</script>\n</body>`);
+    .replace("</body>", `<script>${PREVIEW_BOOT}</script>\n</body>`);
 }
 function send(req, res, file, extra = {}) {
   fs.readFile(file, (err, body) => {
@@ -117,23 +130,15 @@ function serve(port = 8030) {
       return;
     }
     if (p === "/play.html") {
-      const wanted = u.searchParams.get("variant");
-      const variant = VARIANTS.includes(wanted) ? wanted : "A";
-      const scenario = u.searchParams.get("scenario") && SCENARIOS[u.searchParams.get("scenario")] ? u.searchParams.get("scenario") : "house-win";
-      const step = u.searchParams.get("step");
-      const pause = u.searchParams.get("pause") === "1";
       res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
-      res.end(req.method === "HEAD" ? undefined : previewPage(variant, scenario, step, pause));
+      res.end(req.method === "HEAD" ? undefined : previewPage());
       return;
     }
     if (p.startsWith("/preview/")) {
       const variant = p.slice("/preview/".length).split("/")[0];
-      const scenario = u.searchParams.get("scenario") && SCENARIOS[u.searchParams.get("scenario")] ? u.searchParams.get("scenario") : "house-win";
-      const step = u.searchParams.get("step");
-      const pause = u.searchParams.get("pause") === "1";
       if (VARIANTS.includes(variant)) {
         res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
-        res.end(req.method === "HEAD" ? undefined : previewPage(variant, scenario, step, pause));
+        res.end(req.method === "HEAD" ? undefined : previewPage());
         return;
       }
     }

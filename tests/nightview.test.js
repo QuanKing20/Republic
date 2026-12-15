@@ -1,5 +1,5 @@
 "use strict";
-const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
+const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), http = require("node:http");
 const { newGame } = require("./harness.js");
 const { runToNight } = require("../tools/qa/election-night-fixtures.js");
 const f1 = v => Number(v).toFixed(1);
@@ -350,4 +350,40 @@ test("review gallery generator and output keep controls on static allowlisted lo
   assert.match(gen, /scenarioOptions\.some\(\(\[k\]\) => !\/\^\[a-z0-9-\]\+\$\/\.test\(k\)\)/);
   const writer = gen.slice(gen.indexOf("function writeGallery"), gen.indexOf("// ---------- main ----------"));
   assert.doesNotMatch(writer, /v\.value|s\.value|st\.value|getElementById\(['"]liveframe/, "generator does not interpolate raw DOM values or write the frame source");
+});
+
+test("preview server reflects no request text into its served HTML", async () => {
+  const preview = require("../tools/qa/election-night-preview.js");
+  const server = preview.serve(0);
+  try {
+    await new Promise((resolve, reject) => {
+      if (server.listening) return resolve();
+      server.once("listening", resolve);
+      server.once("error", reject);
+    });
+    const base = "http://127.0.0.1:" + server.address().port;
+    const get = url => new Promise((resolve, reject) => {
+      http.get(url, res => {
+        let body = "";
+        res.setEncoding("utf8");
+        res.on("data", d => { body += d; });
+        res.on("end", () => resolve({ status: res.statusCode, body }));
+      }).on("error", reject);
+    });
+    const safe = await get(base + "/play.html?variant=B&scenario=pres-win&step=final&pause=1");
+    const attack = await get(base + "/play.html?variant=%3Cscript%3E&scenario=%3Cimg%20src=x%3E&step=%3C%2Fscript%3E%3Cscript%3Ealert(1)%3C%2Fscript%3E");
+    assert.equal(safe.status, 200);
+    assert.equal(attack.status, 200);
+    assert.equal(attack.body, safe.body, "served preview HTML is constant and contains no request text");
+    assert.doesNotMatch(attack.body, /alert\(1\)|<img src=x|<script>alert/, "request text is not written into the page");
+    assert.match(safe.body, /URLSearchParams\(location\.search\)/, "the constant boot script reads the URL at runtime");
+    assert.match(safe.body, /allowedVariant=\["baseline","A","B"\]/, "the runtime variant allowlist is embedded as a constant");
+    const pathPreview = await get(base + "/preview/A?scenario=%3Cscript%3E&step=%3C%2Fscript%3E");
+    assert.equal(pathPreview.status, 200);
+    assert.equal(pathPreview.body, safe.body, "path preview serves the same constant boot page");
+    const missing = await get(base + "/preview/not-a-variant");
+    assert.equal(missing.status, 404, "unknown preview paths stay rejected");
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
 });
