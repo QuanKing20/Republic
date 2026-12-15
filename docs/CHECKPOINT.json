@@ -288,6 +288,15 @@
       "remote": "8ab1a425dab03377fd89ffdd0e29c9c1de9b049b",
       "note": "Election night reconstruction: A broadcast + B dossier, 40 before/after captures clean, 63 focused/regression tests, offline single-extraction ZIP e80925c3 verified, 0 >10% regressions; review only, no merge",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T20:16:34.461Z",
+      "branch": "freebuff/election-night-gate-closure-1215",
+      "head": "e8eec986ee7168a495bf18f92b3f44cdc5ded846",
+      "owner": "fb2-election-night-gate-closure-1215",
+      "remote": "c7faefba265fb0a77c9114fb00f8d6c5afc86f05",
+      "note": "Election night gate closure: CodeQL gallery form fix, harness nightview registration, regenerated Executive/save evidence, full/quick/Windows/security checks pass, revised package adf31ee1, logs and patches",
+      "dirty": []
     }
   ]
 }
