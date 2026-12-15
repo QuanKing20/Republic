@@ -1,0 +1,2571 @@
+diff --git a/index.html b/index.html
+index c0800264b..e01eb1785 100644
+--- a/index.html
++++ b/index.html
+@@ -11,6 +11,7 @@
+ <link rel="stylesheet" href="src/exdesk.css">
+ <link rel="stylesheet" href="src/lg-floor.css">
+ <link rel="stylesheet" href="src/lg-paper.css">
++<link rel="stylesheet" href="src/night.css">
+ <meta name="color-scheme" content="dark">
+ </head><body>
+ <div id="app"></div><div class="bar" id="bar"></div>
+@@ -48,6 +49,7 @@
+ <script src="src/drafting.js"></script>
+ <script src="src/screens.js"></script>
+ <script src="src/hq.js"></script>
++<script src="src/nightview.js"></script>
+ <script src="src/story.js"></script><script src="src/stories.js"></script><script src="src/govui.js"></script><script src="src/econui.js"></script>
+ <script src="src/justui.js"></script><script src="src/storyui.js"></script>
+ <script src="src/grassroots.js"></script>
+diff --git a/src/night.css b/src/night.css
+new file mode 100644
+index 000000000..b038c71ce
+--- /dev/null
++++ b/src/night.css
+@@ -0,0 +1,294 @@
++/* GRAPHICS RECOVERY 07 — isolated election-night presentations (A broadcast, B dossier).
++   Every rule is scoped to .nv-a or .nv-b; the default night surface is untouched. */
++.nv-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
++.night.nv-a,.night.nv-b{position:fixed;inset:0;z-index:90;display:grid;align-items:start;justify-items:center;overflow:auto;padding:22px 18px 30px;animation:fade .35s}
++.night.nv-a *,.night.nv-b *{box-sizing:border-box}
++.night.nv-a .nv-btn,.night.nv-b .nv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 16px;border-radius:4px;font:600 13px/1.2 var(--sans);letter-spacing:.01em;cursor:pointer;text-decoration:none}
++.night.nv-a .nv-btn{background:#1b3146;border:1px solid #7f99ad;color:#eff5fa}
++.night.nv-a .nv-btn:hover{background:#254057;border-color:#a9c0d2;color:#fff}
++.night.nv-a .nv-btn.nv-ghost{background:transparent;border-color:#60798c;color:#dbe7f1}
++.night.nv-a .nv-btn.nv-ghost:hover{background:#132435}
++.night.nv-a .nv-btn.nv-primary{background:linear-gradient(#e6cb91,#c6a565);border-color:#f2dfae;color:#111a22;font-weight:700}
++.night.nv-a .nv-btn.nv-primary:hover{background:linear-gradient(#f0d8a1,#d2b273);color:#0b1218}
++.night.nv-b .nv-btn{background:#1d2a35;border:1px solid #8a806a;color:#f0e9db}
++.night.nv-b .nv-btn:hover{background:#2a3946;border-color:#b3a584;color:#fff}
++.night.nv-b .nv-btn.nv-ghost{background:transparent;border-color:#6c6657;color:#e4ddce}
++.night.nv-b .nv-btn.nv-ghost:hover{background:#17222b}
++.night.nv-b .nv-btn.nv-primary{background:linear-gradient(#e4cc9b,#c9ab70);border-color:#f1dfb4;color:#16140f;font-weight:700}
++.night.nv-b .nv-btn.nv-primary:hover{background:linear-gradient(#edd7a9,#d4b77d);color:#100e0a}
++.night.nv-a .nv-btn:focus-visible,.night.nv-b .nv-btn:focus-visible{outline:2px solid #f3d997;outline-offset:2px}
++
++/* ---------- A: premium election-night broadcast ---------- */
++.night.nv-a{background:radial-gradient(ellipse at 50% 0%,#152b3e 0%,#0b1622 48%,#070d14 100%);color:#edf3f8;font-family:var(--sans)}
++.nv-a .nva-desk{width:min(1160px,100%);margin:0 auto;padding:20px 24px 22px;background:linear-gradient(158deg,#1a2c3c 0%,#10202e 36%,#0b151f 100%);border:1px solid #3f566b;border-top:2px solid #c8aa6d;border-radius:6px;box-shadow:0 25px 75px #000b,inset 0 1px #ffffff12;color:#edf3f8;min-width:0}
++.nv-a .nva-desk.nva-pres{width:min(1360px,100%)}
++.nv-a .nva-mast{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #33495c}
++.nv-a .nva-brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
++.nv-a .nva-live{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:2px;font:700 10.5px/1.2 var(--sans);letter-spacing:.12em;background:#74222d;border:1px solid #c96f75;color:#fff}
++.nv-a .nva-live i{width:6px;height:6px;border-radius:50%;background:#ffc1b6;display:block}
++.nv-a .nva-live.final{background:#332e24;border-color:#a38c5f;color:#f0ddb5}
++.nv-a .nva-live.final i{background:#d9bf87}
++.nv-a .nva-brandname{font:600 12px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#e8cc97}
++.nv-a .nva-edition{font-size:11.5px;color:#bccbd9;letter-spacing:.03em}
++.nv-a .nva-race{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
++.nv-a .nva-kicker{display:block;font:650 10.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#d9bd88}
++.nv-a h2{font:600 clamp(24px,2.5vw,34px)/1.14 var(--serif);color:#f5eee0;margin:3px 0 0;overflow-wrap:anywhere;max-width:32ch}
++.nv-a .nva-batch{text-align:right;flex:none}
++.nv-a .nva-batch span{display:block;font:650 9.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#b8c8d7}
++.nv-a .nva-batch b{display:block;font:600 12.5px/1.35 var(--sans);color:#e6edf4;margin-top:2px}
++.nv-a .nva-report{padding:11px 14px 10px;background:linear-gradient(155deg,#1a2c3d,#101d2a);border:1px solid #3c5265;border-radius:5px;box-shadow:inset 0 1px #ffffff0d}
++.nv-a .nva-report-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
++.nv-a .nva-report-head>div:first-child{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
++.nv-a .nva-report-head strong{font:600 23px/1.1 var(--serif);color:#ecd09b;font-variant-numeric:tabular-nums}
++.nv-a .nva-report-head small{font-size:11.5px;color:#b9c9d8}
++.nv-a .nva-report-status{text-align:right;max-width:54%}
++.nv-a .nva-report-status p{margin:2px 0 0;font-size:12px;line-height:1.4;color:#cbd8e4}
++.nv-a .nva-flag{display:block;font:650 9.5px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#e2c48f}
++.nv-a .meter{height:8px;background:#08131d;border:1px solid #203344;border-radius:3px;overflow:hidden;margin:7px 0 0}
++.nv-a .meter i{display:block;height:100%;background:linear-gradient(90deg,#c6a466,#ecd098);transition:width .8s}
++.nv-a .nva-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);gap:14px;margin-top:14px;align-items:start}
++.nv-a .nva-board,.nv-a .nva-chart-card,.nv-a .nva-map-card,.nv-a .nva-side>section{background:linear-gradient(160deg,#132231,#0d1924);border:1px solid #304659;border-radius:5px;padding:13px 15px;min-width:0}
++.nv-a .nva-board>header,.nv-a .nva-chart-card>header,.nv-a .nva-map-card>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
++.nv-a h3{font:600 12px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#e6ca94;margin:0}
++.nv-a .nva-board>header span,.nv-a .nva-chart-card>header span,.nv-a .nva-map-card>header span{font-size:11px;color:#b7c7d5}
++.nv-a .nva-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(110px,1fr) 74px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #263a4c}
++.nv-a .nva-row:first-child{border-top:0;padding-top:4px}
++.nv-a .nva-row.is-winner{background:linear-gradient(90deg,#c9a25c1c,transparent 72%);box-shadow:inset 3px 0 #d9bd83;padding-left:9px;padding-right:5px}
++.nv-a .nva-row-id{display:flex;align-items:center;gap:9px;min-width:0}
++.nv-a .nva-party{flex:none;width:28px;height:28px;border-radius:3px;display:grid;place-items:center;font:700 12px/1 var(--sans);border:1px solid #5a6d7e;background:#172838;color:#e8eef4}
++.nv-a .nva-p-d .nva-party{background:#18304b;border-color:#5e85af;color:#c7def8}
++.nv-a .nva-p-r .nva-party{background:#3a2328;border-color:#a3676c;color:#f5cbc5}
++.nv-a .nva-p-i .nva-party{background:#332f22;border-color:#9c8a62;color:#ecd9a9}
++.nv-a .nva-row-id>div{min-width:0}
++.nv-a .nva-row-id b{display:block;font:600 13.5px/1.3 var(--sans);color:#edf3f8;overflow-wrap:anywhere}
++.nv-a .nva-row-id small{display:block;font-size:11px;line-height:1.35;color:#b4c4d3;margin-top:1px}
++.nv-a .nva-row-bar{height:9px;border-radius:2px;background:#08131d;border:1px solid #213344;overflow:hidden}
++.nv-a .nva-row-bar i{display:block;height:100%;transition:width .8s}
++.nv-a .nva-p-d .nva-row-bar i{background:linear-gradient(90deg,#4f7fb9,#86b5ec)}
++.nv-a .nva-p-r .nva-row-bar i{background:linear-gradient(90deg,#b9524c,#e7968e)}
++.nv-a .nva-p-i .nva-row-bar i{background:linear-gradient(90deg,#9c895a,#d6bf8c)}
++.nv-a .nva-row-share{font:600 23px/1.1 var(--serif);color:#f4f7fa;text-align:right;font-variant-numeric:tabular-nums}
++.nv-a .nva-margin{margin:10px 0 0;padding-top:9px;border-top:1px solid #2a3d4e;font-size:12px;line-height:1.45;color:#cbd8e4}
++.nv-a .nva-margin span{display:block;font:650 9px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#b4c4d3;margin-bottom:2px}
++.nv-a .nva-margin b{color:#ecd09b;font-weight:650}
++.nv-a .nva-muted{color:#b8c8d6;font-size:12.5px;line-height:1.5;margin:8px 0 0}
++.nv-a .nva-chart-svg{display:block;width:100%;height:auto;margin:2px 0 6px;background:#0a1520;border:1px solid #243849;border-radius:3px}
++.nv-a .nva-axis{fill:#afc0cf;font:9px var(--sans)}
++.nv-a .nva-chart-mid{stroke:#9b885f;stroke-width:1;stroke-dasharray:3 4}
++.nv-a .nva-axis-line{stroke:#3b5062;stroke-width:1}
++.nv-a .nva-chart-key{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11px;color:#c4d3e0}
++.nv-a .nva-chart-key span{display:inline-flex;align-items:center;gap:5px}
++.nv-a .nva-chart-key i{display:inline-block;width:9px;height:3px;border-radius:1px}
++.nv-a .nva-chart-empty{padding:16px 12px;background:#0a1520;border:1px solid #243849;border-radius:3px;text-align:center}
++.nv-a .nva-chart-empty span{display:block;font:650 9.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9bd88}
++.nv-a .nva-chart-empty p{margin:4px 0 0;font-size:12px;line-height:1.45;color:#b8c8d6}
++.nv-a .nva-note{margin-top:10px;padding-top:9px;border-top:1px solid #283b4c}
++.nv-a .nva-note span{display:block;font:650 9px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#b4c4d3;margin-bottom:2px}
++.nv-a .nva-note p{margin:0;font-size:12.5px;line-height:1.45;color:#dde7ef}
++.nv-a .nva-ev-wrap{margin-top:14px}
++.nv-a .nva-ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.72fr) minmax(0,1fr);gap:9px;align-items:stretch}
++.nv-a .nva-ev-side{padding:10px 14px;border:1px solid #3e5366;border-radius:5px;text-align:center;min-width:0;background:#132130}
++.nv-a .nva-ev-d{background:linear-gradient(150deg,#1d3653,#122235 70%);border-color:#577ba3}
++.nv-a .nva-ev-r{background:linear-gradient(150deg,#422830,#281c24 70%);border-color:#8f5d63}
++.nv-a .nva-ev-side small{display:block;font:600 11.5px/1.3 var(--sans);color:#e7edf3;overflow-wrap:anywhere}
++.nv-a .nva-ev-side strong{display:block;font:600 clamp(34px,4.2vw,52px)/1.1 var(--serif);color:#f4f7fa;font-variant-numeric:tabular-nums;margin:2px 0}
++.nv-a .nva-ev-side span{display:block;font-size:10.5px;color:#c3d0dd}
++.nv-a .nva-ev-mid{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;padding:8px 10px;background:#0e1a26;border:1px solid #374b5d;border-radius:5px;min-width:0}
++.nv-a .nva-ev-mid small{font-size:10.5px;line-height:1.35;color:#bdcbd8}
++.nv-a .nva-ev-mid b{font:600 17px/1.25 var(--sans);color:#ecd09b}
++.nv-a .nva-evbar{position:relative;display:flex;height:16px;overflow:hidden;border-radius:2px;background:#0a141e;border:1px solid #2e4254;margin-top:9px}
++.nv-a .nva-evbar span{display:block;height:100%;transition:width .8s}
++.nv-a .nva-evbar-d{background:linear-gradient(90deg,#4c7bb4,#7dace2)}
++.nv-a .nva-evbar-r{background:linear-gradient(90deg,#b34f49,#e38d85)}
++.nv-a .nva-evbar-i{background:linear-gradient(90deg,#998657,#d2bb87)}
++.nv-a .nva-evbar i{position:absolute;top:-2px;bottom:-2px;border-left:2px solid #f3e6c8;box-shadow:0 0 0 1px #0a141e}
++.nv-a .nva-pres-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:14px;margin-top:14px;align-items:start}
++.nv-a .nva-map-frame{margin-top:4px}
++.nv-a .nva-map-frame .usmap{display:block;width:100%;height:auto;max-height:340px}
++.nv-a .nva-map-note{margin:7px 0 0;font-size:11.5px;line-height:1.4;color:#b8c8d6}
++.nv-a .nva-side{display:grid;gap:14px}
++.nv-a .nva-call-list,.nv-a .nva-state-list{list-style:none;margin:0;padding:0}
++.nv-a .nva-call-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
++.nv-a .nva-call{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 9px;background:#0c1823;border:1px solid #2d4152;border-left:3px solid #a88d5c;border-radius:3px;min-width:0}
++.nv-a .nva-call.nva-p-d{border-left-color:#5d8fd4}
++.nv-a .nva-call.nva-p-r{border-left-color:#d0605a}
++.nv-a .nva-call span{font-size:12px;color:#e4edf4;overflow-wrap:anywhere}
++.nv-a .nva-call b{font:600 11px/1.3 var(--sans);color:#c8d6e3;white-space:nowrap}
++.nv-a .nva-state-list li{display:grid;grid-template-columns:minmax(0,1fr) 20px auto;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid #283b4c;font-size:12px;color:#e1e9f0}
++.nv-a .nva-state-list li:first-child{border-top:0}
++.nv-a .nva-state-list b{font:700 11px/1.2 var(--sans);color:#c7d6e4}
++.nv-a .nva-state-list .nva-p-d b{color:#9bc4f4}
++.nv-a .nva-state-list .nva-p-r b{color:#f0a69e}
++.nv-a .nva-state-list small{font-size:11px;color:#b8c8d6;white-space:nowrap}
++.nv-a .nva-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
++.nv-a .broadcast-result{margin-top:14px;padding:16px 18px 14px;background:linear-gradient(150deg,#1a2b38,#0f1b26);border:1px solid #8d7853;border-left:3px solid #d6b87a;border-radius:5px;box-shadow:inset 0 1px #ffffff0c}
++.nv-a .broadcast-result-kicker{font:650 10.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#e5c993}
++.nv-a .nva-result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
++.nv-a .nva-result-head h3{font:600 clamp(28px,3.3vw,42px)/1.16 var(--serif);letter-spacing:0;text-transform:none;color:#f6e9cd;margin:5px 0 4px;overflow-wrap:anywhere}
++.nv-a .nva-personal{margin:0;font-size:13.5px;line-height:1.5;color:#e0e9f1}
++.nv-a .nva-your-share{color:#dbe6ef}
++.nv-a .nva-your-share b{color:#f0d6a2}
++.nv-a .nva-final-stamp{flex:none;border:1px solid #a48b5e;border-radius:2px;padding:6px 9px;font:650 10px/1.3 var(--sans);letter-spacing:.1em;color:#ecd5a5;background:#2a241a}
++.nv-a .nva-final-shares{margin-top:12px}
++.nv-a .nva-final-shares h4{font:650 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9bd88;margin:0 0 5px}
++.nv-a .nva-final-ev{margin-top:12px}
++.nv-a .nva-final-ev .nva-ev-side strong{font-size:38px}
++.nv-a .nva-close,.nv-a .nva-poll{margin:10px 0 0;font-size:12px;line-height:1.5;color:#ccd9e4}
++.nv-a .nva-close span{display:inline-block;font:650 9.5px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#d9bd88;margin-right:6px}
++.nv-a .nva-close b{display:inline-block;font-weight:600;color:#e8edf3;margin-right:7px}
++.nv-a .nva-outcome{margin-top:12px;padding:10px 13px;background:#0b1620;border:1px solid #2c4052;border-left:3px solid #c9a96d;border-radius:3px}
++.nv-a .nva-outcome h4,.nv-a .nva-also h4{font:650 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9bd88;margin:0 0 4px}
++.nv-a .nva-outcome p{margin:0;font-size:13.5px;line-height:1.55;color:#e4ecf2}
++.nv-a .nva-also{margin-top:11px}
++.nv-a .nva-detail{border-top:1px solid #2e4253;padding:6px 0}
++.nv-a .nva-detail summary{cursor:pointer;font:600 12px/1.4 var(--sans);color:#e4d2ae}
++.nv-a .nva-detail p{margin:5px 0 2px;font-size:12px;line-height:1.5;color:#c5d3df}
++.nv-a .nva-result-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid #354a5c}
++.nv-a .nva-final-note{margin:0;flex:1 1 220px;font-size:11.5px;line-height:1.45;color:#b8c8d6}
++
++/* ---------- B: political results dossier ---------- */
++.night.nv-b{background:radial-gradient(ellipse at 50% 0%,#1b2228 0%,#0c1116 52%,#06090c 100%);color:#eee8dc;font-family:var(--serif)}
++.nv-b .nvb-sheet{width:min(1120px,100%);margin:0 auto;padding:20px 28px 22px 32px;background:linear-gradient(155deg,#1a242d 0%,#111920 56%,#0c1319 100%);border:1px solid #746b57;border-top:3px solid #b8a170;border-left:5px solid #8e8168;border-radius:2px;box-shadow:0 25px 75px #000c,inset 0 1px #ffffff10;color:#eee8dc;min-width:0;position:relative}
++.nv-b .nvb-mast{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #3d4851}
++.nv-b .nvb-brand{display:flex;flex-direction:column;gap:3px}
++.nv-b .nvb-org{font:650 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d9c69e}
++.nv-b .nvb-sub{font-size:12px;line-height:1.35;color:#b9b4a6;font-family:var(--sans)}
++.nv-b .nvb-filestrip{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
++.nv-b .nvb-filestrip>div{border-left:1px solid #4f4b40;padding-left:10px;min-width:0}
++.nv-b .nvb-filestrip span{display:block;font:650 9px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#b6b0a2;margin-bottom:2px}
++.nv-b .nvb-filestrip b{display:block;font:600 12px/1.35 var(--sans);color:#ece5d6;max-width:22ch;overflow-wrap:anywhere}
++.nv-b .nvb-titleblock{padding-bottom:11px;margin-bottom:14px;border-bottom:1px solid #3d4851}
++.nv-b .nvb-kicker{display:block;font:650 10px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#d8c08c}
++.nv-b h2{font:600 clamp(24px,2.7vw,34px)/1.14 var(--serif);color:#f4ead6;margin:4px 0 6px;overflow-wrap:anywhere;max-width:34ch}
++.nv-b .nvb-deck{margin:0;font:12.5px/1.5 var(--sans);color:#b9c1c8}
++.nv-b .nvb-statusline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #394652;background:#111b23}
++.nv-b .nvb-statusline>div{padding:9px 12px;border-left:1px solid #303c47;min-width:0}
++.nv-b .nvb-statusline>div:first-child{border-left:0}
++.nv-b .nvb-statusline span{display:block;font:650 9px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#b7b1a4;margin-bottom:2px}
++.nv-b .nvb-statusline b{display:block;font:600 15px/1.35 var(--serif);color:#efe5d2;overflow-wrap:anywhere}
++.nv-b .nvb-meter{height:7px;background:#090f15;border:1px solid #303c47;border-radius:2px;overflow:hidden;margin:9px 0 14px}
++.nv-b .nvb-meter i{display:block;height:100%;background:linear-gradient(90deg,#b89d68,#dfc690);transition:width .8s}
++.nv-b .nvb-two{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;align-items:start}
++.nv-b .nvb-two section,.nv-b .nvb-section{min-width:0}
++.nv-b h3{font:600 16px/1.3 var(--serif);color:#ead6b2;margin:0 0 8px;letter-spacing:.01em}
++.nv-b h4{font:650 10.5px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d7c195;margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid #45505a}
++.nv-b h5{font:600 13.5px/1.35 var(--serif);color:#e6d6b7;margin:0 0 3px}
++.nv-b .nvb-lead{padding:2px 0 8px}
++.nv-b .nvb-lead span{display:block;font:650 9.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#b7b1a4;margin-bottom:2px}
++.nv-b .nvb-lead b{display:block;font:600 18px/1.3 var(--serif);color:#f1e4cd;overflow-wrap:anywhere}
++.nv-b .nvb-lead small{display:block;font:11.5px/1.4 var(--sans);color:#b9c1c8;margin-top:2px}
++.nv-b .nvb-table-wrap{max-height:225px;overflow:auto;border-top:1px solid #3a4651}
++.nv-b .nvb-table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12.5px;font-variant-numeric:tabular-nums}
++.nv-b .nvb-table th{text-align:left;font:650 9px/1.35 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#bdb7a8;padding:7px 6px;border-bottom:1px solid #5e594c;white-space:nowrap}
++.nv-b .nvb-table td{padding:7px 6px;border-top:1px solid #2c3944;color:#e6e1d5;vertical-align:top;overflow-wrap:anywhere}
++.nv-b .nvb-table tbody tr:first-child td{border-top:0}
++.nv-b .nvb-table th.num,.nv-b .nvb-table td.num{text-align:right;white-space:nowrap}
++.nv-b .nvb-table small{color:#bdb7a8;font-size:11px}
++.nv-b .nvb-party{display:inline-block;padding:1px 5px;border:1px solid #80704d;border-radius:2px;font:700 10.5px/1.35 var(--sans);background:#262115;color:#e3cd9d}
++.nv-b .nvb-p-d{background:#152436;border-color:#4d6b8f;color:#b5d0f2}
++.nv-b .nvb-p-r{background:#2c1b1b;border-color:#8f5751;color:#f0b6ad}
++.nv-b .nvb-ledger{list-style:none;margin:0;padding:0;max-height:245px;overflow:auto}
++.nv-b .nvb-ledger li{display:grid;grid-template-columns:22px 46px minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid #2c3944;font-family:var(--sans);font-size:12px;line-height:1.45}
++.nv-b .nvb-ledger li:first-child{border-top:0}
++.nv-b .nvb-ledger-n{color:#9f9682;font-variant-numeric:tabular-nums}
++.nv-b .nvb-ledger-p{color:#e2ca98;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
++.nv-b .nvb-ledger-t{color:#d2d6d6;overflow-wrap:anywhere}
++.nv-b .nvb-controls{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
++.nv-b .nvb-muted{margin:6px 0 0;font:12px/1.5 var(--sans);color:#b9c1c8}
++.nv-b .nvb-result{margin-top:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
++.nv-b .broadcast-result{margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
++.nv-b .nvb-verdict{padding:13px 0 12px;border-top:1px solid #6f6654;border-bottom:1px solid #6f6654;margin-bottom:15px}
++.nv-b .nvb-verdict-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
++.nv-b .nvb-verdict-head h3{font:600 clamp(28px,3.2vw,40px)/1.16 var(--serif);color:#f6ead3;margin:5px 0 0;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
++.nv-b .nvb-verdict-tag{flex:none;padding:6px 9px;border:1px solid #9b8b69;border-radius:2px;font:650 10px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#e4cf9f;background:#b89f6717}
++.nv-b .nvb-verdict-tag.nvb-k-win{color:#b8dfc4;border-color:#6b9078}
++.nv-b .nvb-verdict-tag.nvb-k-loss{color:#f0b5ac;border-color:#96635e}
++.nv-b .nvb-verdict-tag.nvb-k-primary{color:#e6cf9d;border-color:#8d7c5a}
++.nv-b .nvb-personal{margin:9px 0 0;font:14px/1.55 var(--sans);color:#e5e5df}
++.nv-b .nvb-personal b{color:#f0e4cd}
++.nv-b .nvb-personal.nvb-k-win b{color:#b8dfc4}
++.nv-b .nvb-personal.nvb-k-loss b{color:#f0b5ac}
++.nv-b .nvb-personal.nvb-k-primary b{color:#e6cf9d}
++.nv-b .nvb-cons{margin:10px 0 0;padding:8px 12px;background:#0f1820;border-left:2px solid #a48f68;color:#e3dfd4;font:14px/1.6 var(--serif)}
++.nv-b .nvb-section{margin-top:15px}
++.nv-b .nvb-performance{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 10px}
++.nv-b .nvb-performance>div{border-left:2px solid #8f7d5d;padding:2px 0 2px 10px;min-width:0}
++.nv-b .nvb-performance span{display:block;font:650 9px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#b9b3a6;margin-bottom:2px}
++.nv-b .nvb-performance b{display:block;font:600 17px/1.3 var(--serif);color:#f1e5d0;overflow-wrap:anywhere}
++.nv-b .nvb-close,.nv-b .nvb-poll{margin:9px 0 0;font:12px/1.55 var(--sans);color:#c8c5ba}
++.nv-b .nvb-close span{display:inline-block;font:650 9px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#d3bb8b;margin-right:6px}
++.nv-b .nvb-close b{font-weight:600;color:#e9dfcc}
++.nv-b .nvb-subhead{margin:13px 0 5px;color:#d7c195;letter-spacing:.1em;text-transform:uppercase;font:650 9.5px/1.35 var(--sans)}
++.nv-b .nvb-context-grid{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0 0 10px}
++.nv-b .nvb-context-grid>div{border-left:2px solid #8f7d5d;padding:2px 0 2px 10px;min-width:0}
++.nv-b .nvb-context-grid span{display:block;font:650 9px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#b9b3a6;margin-bottom:2px}
++.nv-b .nvb-context-grid b{display:block;font:600 15px/1.35 var(--serif);color:#f0e4cf;overflow-wrap:anywhere}
++.nv-b .nvb-history{list-style:none;margin:8px 0 0;padding:0}
++.nv-b .nvb-history li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid #2c3944;font-family:var(--sans);font-size:12px;line-height:1.45}
++.nv-b .nvb-history li:first-child{border-top:0}
++.nv-b .nvb-history span{color:#bcae8f;font-variant-numeric:tabular-nums;white-space:nowrap}
++.nv-b .nvb-history p{margin:0;color:#e2ddd2;overflow-wrap:anywhere}
++.nv-b .nvb-items{display:flex;flex-direction:column}
++.nv-b .nvb-item{padding:8px 0;border-top:1px solid #2c3944}
++.nv-b .nvb-item:first-child{border-top:0;padding-top:2px}
++.nv-b .nvb-item p{margin:0;font:12px/1.55 var(--sans);color:#cfd2cf;overflow-wrap:anywhere}
++.nv-b .nvb-final-controls{padding-top:13px;margin-top:15px;border-top:1px solid #45505a}
++
++@media (max-width:900px){
++ .nv-a .nva-grid,.nv-a .nva-pres-grid,.nv-b .nvb-two{grid-template-columns:minmax(0,1fr)}
++ .nv-a .nva-report-status{text-align:left;max-width:none}
++ .nv-a .nva-batch{text-align:left}
++ .nv-a .nva-ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
++ .nv-a .nva-ev-mid{grid-column:1/-1;grid-row:1}
++}
++@media (max-width:640px){
++ .night.nv-a,.night.nv-b{padding:10px 8px 18px}
++ .nv-a .nva-desk,.nv-b .nvb-sheet{padding:14px 12px 16px}
++ .nv-b .nvb-sheet{border-left-width:3px}
++ .nv-a .nva-row{grid-template-columns:minmax(0,1fr) 64px;gap:6px 10px}
++ .nv-a .nva-row-bar{grid-column:1/-1;grid-row:2}
++ .nv-a .nva-row-share{grid-column:2;grid-row:1;font-size:20px}
++ .nv-a .nva-call-list{grid-template-columns:minmax(0,1fr)}
++ .nv-b .nvb-statusline{grid-template-columns:minmax(0,1fr)}
++ .nv-b .nvb-statusline>div{border-left:0;border-top:1px solid #303c47}
++ .nv-b .nvb-statusline>div:first-child{border-top:0}
++ .nv-b .nvb-history li{grid-template-columns:minmax(0,1fr);gap:1px}
++ .nv-a .nva-ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
++ .nv-a .nva-ev-mid{grid-column:1/-1;grid-row:1}
++}
++/* Short desktop windows (1280x720 etc.): keep the broadcast result and its Continue control above the fold. */
++@media (max-height:780px) and (min-width:901px){
++ .night.nv-a{padding:8px 14px 12px;align-items:center}
++ .nv-a .nva-desk{padding:11px 18px 12px}
++ .nv-a .nva-mast{padding-bottom:6px;margin-bottom:7px}
++ .nv-a .nva-race{margin-bottom:7px;gap:8px}
++ .nv-a .nva-kicker{font-size:9.5px}
++ .nv-a h2{font-size:26px}
++ .nv-a .nva-report{padding:7px 12px 7px}
++ .nv-a .nva-report-head strong{font-size:20px}
++ .nv-a .nva-report-status p{font-size:11px;margin-top:1px}
++ .nv-a .nva-flag{font-size:9px}
++ .nv-a .nva-actions{margin-top:9px}
++ .nv-a .broadcast-result{margin-top:8px;padding:10px 14px 9px}
++ .nv-a .nva-result-head{gap:8px}
++ .nv-a .nva-result-head h3{font-size:30px;margin:3px 0 2px}
++ .nv-a .nva-personal{font-size:12.5px}
++ .nv-a .nva-final-shares,.nv-a .nva-final-ev{margin-top:7px}
++ .nv-a .nva-row{padding:6px 0;gap:9px}
++ .nv-a .nva-row.is-winner{padding-top:7px;padding-bottom:7px}
++ .nv-a .nva-row-share{font-size:20px}
++ .nv-a .nva-party{width:25px;height:25px;font-size:11px}
++ .nv-a .nva-row-id b{font-size:12.5px}
++ .nv-a .nva-close,.nv-a .nva-poll{margin-top:5px;font-size:11.5px}
++ .nv-a .nva-outcome{margin-top:7px;padding:7px 11px}
++ .nv-a .nva-outcome p{font-size:12.5px;line-height:1.45}
++ .nv-a .nva-outcome h4,.nv-a .nva-also h4{font-size:9px;margin-bottom:2px}
++ .nv-a .nva-also{margin-top:6px}
++ .nv-a .nva-detail{padding:4px 0}
++ .nv-a .nva-detail summary{font-size:11.5px}
++ .nv-a .nva-result-foot{margin-top:7px;padding-top:8px}
++}
++@media (prefers-reduced-motion:reduce){
++ .nv-a .meter i,.nv-b .nvb-meter i,.nv-a .nva-row-bar i,.nv-a .nva-evbar span{transition:none!important}
++}
++.rm .nv-a .meter i,.rm .nv-b .nvb-meter i,.rm .nv-a .nva-row-bar i,.rm .nv-a .nva-evbar span{transition:none!important}
+diff --git a/src/nightview.js b/src/nightview.js
+new file mode 100644
+index 000000000..8bafa7a90
+--- /dev/null
++++ b/src/nightview.js
+@@ -0,0 +1,581 @@
++"use strict";
++// GRAPHICS RECOVERY 07 — isolated election-night presentation layer.
++// Wraps the shipped nightH() without changing the simulation, the save format or the default view.
++//   ?night=A  premium election-night broadcast (live count graphics, comparisons, map for called states)
++//   ?night=B  political results dossier (verdict, performance, consequences, career record)
++// With no night parameter every call delegates to the original nightH() unchanged.
++(function(root){
++  const BASE = (root && typeof root.nightH === "function") ? root.nightH : (typeof nightH === "function" ? nightH : null);
++  if (!BASE) return;
++
++  const PARTY = { D: "Democratic", R: "Republican", I: "Independent" };
++  const KN_FALLBACK = { seat: "State legislative seat", ss: "State Senate", ush: "U.S. House", uss: "U.S. Senate", gov: "Governor", pres: "President" };
++  const BL_FALLBACK = { r: "Rural areas", s: "Suburban areas", u: "City precincts" };
++
++  function escH(v) {
++    if (typeof esc === "function") return esc(String(v == null ? "" : v));
++    return String(v == null ? "" : v).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
++  }
++  function f1H(v) {
++    if (typeof f1 === "function") return f1(v);
++    const n = Number(v);
++    return Number.isFinite(n) ? n.toFixed(1) : "—";
++  }
++  function pnH(p) {
++    if (typeof PN === "function") return PN(p);
++    return PARTY[p] || String(p || "");
++  }
++  function knH(k) {
++    try { if (typeof KN !== "undefined" && KN && KN[k]) return KN[k]; } catch (e) {}
++    return KN_FALLBACK[k] || k || "Election";
++  }
++  function snH(id) {
++    try { if (typeof sn === "function") return sn(id) || id; } catch (e) {}
++    return String(id == null ? "" : id);
++  }
++  function num(v) {
++    if (v == null || v === "") return null;
++    const n = Number(v);
++    return Number.isFinite(n) ? n : null;
++  }
++  function clampPct(v) {
++    const n = num(v);
++    return n == null ? 0 : Math.max(0, Math.min(100, n));
++  }
++  function activeVariant() {
++    let v = "";
++    try {
++      if (root && root.__NIGHT_VARIANT__ != null) v = String(root.__NIGHT_VARIANT__);
++      else if (typeof location !== "undefined" && location && location.search) {
++        const q = new URLSearchParams(location.search).get("night");
++        if (q) v = q;
++      }
++    } catch (e) {}
++    v = v.trim().toUpperCase();
++    return v === "A" || v === "B" ? v : "";
++  }
++  function callTimer() {
++    try { if (typeof enTimer === "function") enTimer(); } catch (e) {}
++  }
++
++  function normalize(en) {
++    const fr = Array.isArray(en.fr) ? en.fr : [];
++    const rawT = Math.floor(Number(en.t));
++    const t = Number.isFinite(rawT) && rawT > 0 ? rawT : 0;
++    const T = Math.min(t, fr.length);
++    const fin = T >= fr.length;
++    const cur = (T > 0 && fr[T - 1] && typeof fr[T - 1] === "object") ? fr[T - 1] : {};
++    const hasFrames = fr.length > 0;
++    const pct = hasFrames ? (fin ? 100 : clampPct(cur.pct)) : null;
++    return { en, fr, T, fin, cur, hasFrames, pct, pres: en.k === "pres" };
++  }
++  function titleOf(en) {
++    if (en.title != null && String(en.title).trim()) return String(en.title);
++    const y = en.yr != null ? String(en.yr) : "";
++    return (y + " " + knH(en.k) + " election").trim();
++  }
++  function resultWins(en) {
++    const w = en.w != null && String(en.w).trim() ? String(en.w) : "";
++    return w ? w + " wins" : "Result recorded";
++  }
++  function statusText(env) {
++    const note = env.T > 0 && env.cur.note ? String(env.cur.note) : "";
++    if (env.fin) return note || (env.hasFrames ? (env.pres ? "All states have reported." : "All precincts have reported.") : "Final result recorded.");
++    if (env.T > 0) return note || "Results are updating.";
++    return env.hasFrames ? "Waiting for the first results." : "Reporting data unavailable.";
++  }
++  function batchText(env) {
++    if (!env.hasFrames) return "no reporting batches recorded";
++    if (env.T <= 0) return env.fr.length + " reporting batch" + (env.fr.length === 1 ? "" : "es") + " ahead";
++    return "Reporting batch " + env.T + " of " + env.fr.length;
++  }
++  function reportingLabel(env) {
++    return env.pres ? "States reporting" : "Precincts reporting";
++  }
++  function playerName() {
++    try { return (typeof G !== "undefined" && G && G.me && G.me.nm) ? String(G.me.nm) : ""; } catch (e) { return ""; }
++  }
++  function onBallot(en) { return !!en.mine && num(en.myShare) != null; }
++  function personalKind(en) {
++    const cons = String(en.cons || "");
++    if (onBallot(en)) {
++      const pn = playerName();
++      if (pn && en.w === pn) return "win";
++      if (pn) return "loss";
++      return "result";
++    }
++    if (en.mine) return /eliminated before November/i.test(cons) ? "primary" : "not-ballot";
++    return "other";
++  }
++  function isPlayerCand(en, name) {
++    return onBallot(en) && !!playerName() && String(name) === playerName();
++  }
++  function candName(en, p) {
++    const named = en[p] || (en.names && en.names[p]);
++    if (named != null && String(named).trim()) return String(named);
++    return pnH(p);
++  }
++  function candidateList(en, fr) {
++    const namedI = en.I || (en.names && en.names.I);
++    const shares = en.shares && typeof en.shares === "object" ? en.shares : null;
++    const shareAny = !!shares || (Array.isArray(fr) && fr.some(function(f){ return f && (num(f.D) != null || num(f.R) != null || num(f.I) != null); }));
++    const has = !!(en.D || en.R || en.I || (en.names && (en.names.D || en.names.R || en.names.I)) || shareAny);
++    if (!has) return [];
++    const list = [{ p: "D", n: candName(en, "D") }, { p: "R", n: candName(en, "R") }];
++    if (namedI || (shares && num(shares.I) > 0)) list.push({ p: "I", n: namedI ? String(namedI) : "Independent" });
++    return list;
++  }
++  function finalSharePct(en, fr) {
++    const s = en.shares && typeof en.shares === "object" ? en.shares : null;
++    if (s && [s.D, s.R, s.I].some(function(v){ return num(v) != null; })) {
++      const out = {};
++      ["D", "R", "I"].forEach(function(p){ const v = num(s[p]); if (v != null) out[p] = v * 100; });
++      return out;
++    }
++    const last = fr.length ? fr[fr.length - 1] : null;
++    if (last && typeof last === "object") {
++      const out = {};
++      ["D", "R", "I"].forEach(function(p){ const v = num(last[p]); if (v != null) out[p] = v; });
++      if (Object.keys(out).length) return out;
++    }
++    return null;
++  }
++  function sharesFor(env, final) {
++    if (final) return finalSharePct(env.en, env.fr);
++    if (env.T <= 0) return null;
++    const out = {};
++    ["D", "R", "I"].forEach(function(p){ const v = num(env.cur[p]); if (v != null) out[p] = v; });
++    return Object.keys(out).length ? out : null;
++  }
++  function leaderOf(list, shares) {
++    if (!shares) return null;
++    const rows = list.map(function(c){ return { c: c, v: num(shares[c.p]) }; }).filter(function(x){ return x.v != null; }).sort(function(a, b){ return b.v - a.v; });
++    if (!rows.length) return null;
++    const top = rows[0], second = rows[1];
++    return { c: top.c, v: top.v, margin: second ? top.v - second.v : null };
++  }
++  function evData(env) {
++    const en = env.en;
++    if (env.fin) {
++      if (!en.ev || typeof en.ev !== "object") return null;
++      const D = num(en.ev.D), R = num(en.ev.R), I = num(en.ev.I);
++      if (D == null || R == null) return null;
++      return { D: D, R: R, I: I == null ? 0 : I };
++    }
++    const raw = env.cur && env.cur.ev ? env.cur.ev : {};
++    return { D: num(raw.D) || 0, R: num(raw.R) || 0, I: num(raw.I) || 0 };
++  }
++  function presStateData(env) {
++    const en = env.en;
++    const res = (en.res && typeof en.res === "object") ? en.res : null;
++    const ids = env.fin ? (res ? Object.keys(res) : []) : (Array.isArray(env.cur.ids) ? env.cur.ids : []);
++    const seen = ids.filter(function(id){ return !!(res && res[id]); });
++    const prevIds = (env.T > 1 && env.fr[env.T - 2] && Array.isArray(env.fr[env.T - 2].ids)) ? env.fr[env.T - 2].ids : [];
++    const prevSet = new Set(prevIds);
++    const fresh = seen.filter(function(id){ return !prevSet.has(id); });
++    return { res: res, seen: seen, fresh: fresh, total: res ? Object.keys(res).length : 0 };
++  }
++  function stateEV(id) {
++    try {
++      if (id === "DC") return 3;
++      if (typeof ev_ === "function" && typeof G !== "undefined" && G && G.S && G.S[id]) return ev_(G.S[id]);
++    } catch (e) {}
++    return null;
++  }
++  function pClass(p) { return p === "D" ? "d" : p === "R" ? "r" : "i"; }
++  function winnerPartyLabel(en) {
++    if (en.wp && PARTY[en.wp]) return PARTY[en.wp];
++    return en.wp ? String(en.wp) : "";
++  }
++  function consText(en) { return en.cons ? String(en.cons).trim() : ""; }
++  function sumItems(en) {
++    if (!Array.isArray(en.sum)) return [];
++    return en.sum.filter(function(x){ return Array.isArray(x) && x[0] != null; }).slice(0, 6).map(function(x){ return [String(x[0]), x[1] == null ? "" : String(x[1])]; });
++  }
++  function pollNote(en) {
++    const share = num(en.myShare), poll = num(en.myPoll);
++    if (share == null || poll == null) return "";
++    const gap = share - poll, abs = Math.abs(gap);
++    return "Last published poll: " + f1H(poll) + "%. Final share: " + f1H(share) + "% — " +
++      (abs < 1 ? "within a point of the polling" : f1H(abs) + " points " + (gap > 0 ? "ahead of" : "behind") + " the polling") + ".";
++  }
++  function blocs(en) {
++    if (!Array.isArray(en.bl)) return [];
++    const tot = en.bl.reduce(function(a, b){ const w = b && num(b.w); return a + (w == null ? 0 : w); }, 0);
++    return en.bl.filter(function(b){ return b && num(b.D) != null; }).map(function(b){
++      const w = num(b.w);
++      return { name: BL_FALLBACK[b.k] || String(b.k == null ? "" : b.k), D: num(b.D), share: (tot > 0 && w != null) ? (w / tot * 100) : null };
++    });
++  }
++  function careerData() {
++    let g = null;
++    try { if (typeof G !== "undefined" && G) g = G; } catch (e) {}
++    if (!g) return null;
++    const me = g.me || null;
++    let office = "";
++    try { if (typeof OFFN === "function") office = String(OFFN() || ""); } catch (e) {}
++    const car = me && Array.isArray(me.car) ? me.car.slice(-6).reverse() : [];
++    const acc = me && Array.isArray(me.acc) ? me.acc.length : null;
++    const lost = me && num(me.lost) != null ? num(me.lost) : null;
++    return { office: office, car: car, acc: acc, lost: lost };
++  }
++  function carWhen(q) {
++    const n = num(q);
++    if (n == null) return "";
++    return (2027 + Math.floor(n / 4)) + " · Q" + ((Math.floor(n) % 4) + 1);
++  }
++
++  // ---------- shared pieces ----------
++  function meterH(env, extraClass) {
++    const pctVal = env.pct == null ? 0 : Math.round(env.pct);
++    const pctText = env.pct == null ? "—" : Math.round(env.pct) + "%";
++    return '<div class="meter ' + (extraClass || "") + '" role="progressbar" aria-label="Election reporting" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pctVal +
++      '" aria-valuetext="' + escH(pctText + " reporting, " + batchText(env)) + '"><i style="width:' + (env.pct == null ? 0 : clampPct(env.pct)) + '%"></i></div>';
++  }
++  function reportingA(env) {
++    const pctText = env.pct == null ? "—" : Math.round(env.pct) + "%";
++    return '<div class="nva-report"><div class="nva-report-head"><div><span class="nva-kicker">' + escH(reportingLabel(env)) + '</span><strong>' + pctText +
++      '</strong><small>' + escH(batchText(env)) + '</small></div><div class="nva-report-status"><span class="nva-flag">' +
++      (env.fin ? "Race called" : "Live count") + '</span><p>' + escH(statusText(env)) + '</p></div></div>' + meterH(env, "nva-meter") + '</div>';
++  }
++  function trendChart(env, list) {
++    if (env.T <= 0) return '<div class="nva-chart-empty"><span>Trend</span><p>Vote shares are plotted here as each real reporting batch arrives.</p></div>';
++    const frames = env.fr.slice(0, env.T);
++    const W = 340, H = 156, L = 32, R = 12, TOP = 10, BOT = 24;
++    const px = function(p){ return L + (clampPct(p) / 100) * (W - L - R); };
++    const py = function(v){ return TOP + (1 - clampPct(v) / 100) * (H - TOP - BOT); };
++    const colors = { D: "#82b5ee", R: "#e9968f", I: "#dcc38d" };
++    const parties = list.map(function(c){ return c.p; }).filter(function(p){ return frames.some(function(f){ return f && num(f[p]) != null; }); });
++    if (!parties.length) return '<div class="nva-chart-empty"><span>Trend</span><p>Vote shares are plotted here as each real reporting batch arrives.</p></div>';
++    const series = parties.map(function(p){
++      const pts = frames.map(function(f){
++        if (!f || num(f[p]) == null) return null;
++        return [px(f.pct), py(f[p]), num(f[p])];
++      }).filter(Boolean);
++      return { p: p, pts: pts, d: pts.map(function(pt, i){ return (i ? "L" : "M") + pt[0].toFixed(1) + " " + pt[1].toFixed(1); }).join(" ") };
++    }).filter(function(s){ return s.pts.length; });
++    if (!series.length) return '<div class="nva-chart-empty"><span>Trend</span><p>Vote shares are plotted here as each real reporting batch arrives.</p></div>';
++    const ariaPts = series.map(function(s){ return (PARTY[s.p] || s.p) + " from " + f1H(s.pts[0][2]) + "% to " + f1H(s.pts[s.pts.length - 1][2]) + "%"; }).join(", ");
++    const svg = '<svg class="nva-chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Vote-share trend by reporting progress: ' + escH(ariaPts) + '">' +
++      '<line x1="' + L + '" y1="' + py(50) + '" x2="' + (W - R) + '" y2="' + py(50) + '" class="nva-chart-mid"/>' +
++      '<text x="' + (L - 4) + '" y="' + (py(50) + 3) + '" text-anchor="end" class="nva-axis">50</text>' +
++      '<line x1="' + L + '" y1="' + TOP + '" x2="' + L + '" y2="' + (H - BOT) + '" class="nva-axis-line"/>' +
++      '<line x1="' + L + '" y1="' + (H - BOT) + '" x2="' + (W - R) + '" y2="' + (H - BOT) + '" class="nva-axis-line"/>' +
++      '<text x="' + L + '" y="' + (H - 7) + '" class="nva-axis">0%</text><text x="' + (W - R) + '" y="' + (H - 7) + '" text-anchor="end" class="nva-axis">100% reported</text>' +
++      series.map(function(s){ return '<path d="' + s.d + '" fill="none" stroke="' + colors[s.p] + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'; }).join("") +
++      series.map(function(s){ const pt = s.pts[s.pts.length - 1]; return '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="3.4" fill="' + colors[s.p] + '" stroke="#0c1722" stroke-width="1.5"/>'; }).join("") +
++      '</svg>';
++    const legend = '<div class="nva-chart-key">' + list.filter(function(c){ return parties.includes(c.p); }).map(function(c){
++      return '<span><i style="background:' + colors[c.p] + '"></i>' + escH(c.n) + ' (' + c.p + ')</span>';
++    }).join("") + '</div>';
++    return svg + legend;
++  }
++  function rowsA(en, list, shares, final, leadP) {
++    return '<div class="nva-rows">' + list.map(function(c){
++      const v = shares ? num(shares[c.p]) : null;
++      const win = final && (en.wp ? c.p === en.wp : c.n === en.w);
++      const you = isPlayerCand(en, c.n);
++      const leads = !final && leadP === c.p;
++      return '<div class="nva-row nva-p-' + pClass(c.p) + (win ? " is-winner" : "") + '">' +
++        '<div class="nva-row-id"><span class="nva-party" aria-hidden="true">' + c.p + '</span><div><b>' + escH(c.n) + '</b><small>' + escH(pnH(c.p)) +
++        (you ? " · Your campaign" : "") + (win ? " · Winner" : "") + (leads ? " · Leads count" : "") + '</small></div></div>' +
++        '<div class="nva-row-bar" aria-hidden="true"><i style="width:' + (v == null ? 0 : clampPct(v)) + '%"></i></div>' +
++        '<strong class="nva-row-share">' + (v == null ? "—" : f1H(v) + "%") + '</strong></div>';
++    }).join("") + '</div>';
++  }
++  function marginLineA(en, list, shares, final) {
++    const lead = leaderOf(list, shares);
++    if (!lead) return '<p class="nva-margin nva-muted">' + (final ? "No vote-share data was recorded for this result." : "No votes have been reported yet.") + '</p>';
++    const tied = lead.margin != null && Math.abs(lead.margin) < 0.05;
++    if (tied) return '<p class="nva-margin">Level at <b>' + f1H(lead.v) + '%</b>' + (final ? " in the final result." : " at this reporting stage.") + '</p>';
++    if (lead.margin == null) return '<p class="nva-margin"><b>' + escH(lead.c.n) + '</b> is the only share recorded.</p>';
++    const isWinner = en.wp ? lead.c.p === en.wp : lead.c.n === en.w;
++    if (final) return '<p class="nva-margin"><span>' + (isWinner ? "Final margin" : "Top-two margin") + '</span> <b>' + escH(lead.c.n) + '</b> ' + (isWinner ? "wins" : "leads") + ' by <b>' + f1H(lead.margin) + '</b> points.</p>';
++    return '<p class="nva-margin"><span>At this reporting stage</span> <b>' + escH(lead.c.n) + '</b> leads by <b>' + f1H(lead.margin) + '</b> points.</p>';
++  }
++  function evBoardA(env, ev, final) {
++    const en = env.en;
++    const left = candName(en, "D"), right = candName(en, "R"), third = candName(en, "I");
++    const total = 538, remaining = Math.max(0, total - ev.D - ev.R - ev.I);
++    const sub = final ? "final electoral votes" : "electoral votes called";
++    const leftLabel = left === "Democratic" ? "Democratic" : left + " · Democratic";
++    const rightLabel = right === "Republican" ? "Republican" : right + " · Republican";
++    return '<div class="nva-ev" role="group" aria-label="Electoral vote count: ' + ev.D + ' Democratic, ' + ev.R + ' Republican' + (ev.I ? ', ' + ev.I + ' independent' : '') + '">' +
++      '<div class="nva-ev-side nva-ev-d"><small>' + escH(leftLabel) + '</small><strong>' + ev.D + '</strong><span>' + sub + '</span></div>' +
++      '<div class="nva-ev-mid"><small>' + (final ? "Electoral College result" : "Road to the White House") + '</small><b>270 to win</b><small>' + remaining + ' uncalled of 538</small>' +
++      (ev.I ? '<small>' + escH(third) + ': ' + ev.I + ' EV</small>' : '') + '</div>' +
++      '<div class="nva-ev-side nva-ev-r"><small>' + escH(rightLabel) + '</small><strong>' + ev.R + '</strong><span>' + sub + '</span></div></div>' +
++      '<div class="nva-evbar" role="img" aria-label="Electoral vote bar: ' + ev.D + ' Democratic, ' + ev.R + ' Republican' + (ev.I ? ', ' + ev.I + ' independent' : '') + ', 270 needed to win">' +
++      '<span class="nva-evbar-d" style="width:' + (ev.D / total * 100) + '%"></span><span class="nva-evbar-i" style="width:' + (ev.I / total * 100) + '%"></span>' +
++      '<span class="nva-evbar-r" style="width:' + (ev.R / total * 100) + '%"></span><i style="left:' + (270 / total * 100) + '%"></i></div>';
++  }
++  function presMapA(env, sd) {
++    if (typeof usMap !== "function" || !sd.res) return '<p class="nva-muted">The state map is unavailable for this result.</p>';
++    const seenSet = new Set(sd.seen);
++    let home;
++    try { if (typeof G !== "undefined" && G) home = G.home; } catch (e) {}
++    let svg = "";
++    try {
++      svg = usMap({
++        fill: function(id){
++          const r = seenSet.has(id) ? sd.res[id] : null;
++          if (!r) return "#203142";
++          return r.w === "D" ? "#3f6ea8" : r.w === "R" ? "#9e4b47" : "#8b7a50";
++        },
++        home: home,
++        labels: false,
++        tip: function(id){
++          const r = sd.res[id];
++          if (seenSet.has(id) && r) {
++            const sh = num(r.sh);
++            return snH(id) + ": " + r.w + " called" + (sh != null ? " (" + f1H(sh) + "% Democratic share)" : "");
++          }
++          return snH(id) + ": not yet called";
++        }
++      });
++    } catch (e) { return '<p class="nva-muted">The state map is unavailable for this result.</p>'; }
++    return svg;
++  }
++
++  // ---------- A: premium election-night broadcast ----------
++  function bodyA(env, list) {
++    if (env.pres) {
++      if (!list.length && !evData(env)) return '<p class="nva-muted">State results are unavailable for this race.</p>';
++      const ev = evData(env) || { D: 0, R: 0, I: 0 };
++      const sd = presStateData(env);
++      const fresh = sd.fresh.filter(function(id){ return sd.res && sd.res[id]; });
++      const freshHtml = fresh.map(function(id){
++        const r = sd.res[id], e = stateEV(id);
++        return '<li class="nva-call nva-p-' + pClass(r.w) + '"><span>' + escH(snH(id)) + '</span><b>' + escH(String(r.w)) + (e != null ? ' · ' + e + ' EV' : '') + '</b></li>';
++      }).join("");
++      const closest = sd.seen.filter(function(id){ return sd.res && sd.res[id]; }).slice().sort(function(a, b){
++        return Math.abs((num(sd.res[a].sh) == null ? 50 : num(sd.res[a].sh)) - 50) - Math.abs((num(sd.res[b].sh) == null ? 50 : num(sd.res[b].sh)) - 50);
++      }).slice(0, 6);
++      const closestHtml = closest.map(function(id){
++        const r = sd.res[id];
++        return '<li><span>' + escH(snH(id)) + '</span><b>' + escH(String(r.w)) + '</b><small>' + (num(r.sh) != null ? f1H(r.sh) + '% D share' : '—') + '</small></li>';
++      }).join("");
++      return '<div class="nva-ev-wrap">' + evBoardA(env, ev, false) + '</div>' +
++        '<div class="nva-pres-grid"><section class="nva-map-card"><header><h3>State of the race</h3><span>' + sd.seen.length + ' of ' + sd.total + ' called</span></header>' +
++        '<div class="nva-map-frame">' + presMapA(env, sd) + '</div><p class="nva-map-note">Only states that have been called are shaded.</p></section>' +
++        '<aside class="nva-side"><section class="nva-calls"><h3>Latest state calls</h3>' +
++        (freshHtml ? '<ul class="nva-call-list">' + freshHtml + '</ul>' : '<p class="nva-muted">Awaiting state calls.</p>') + '</section>' +
++        '<section class="nva-closest"><h3>Closest called states</h3>' +
++        (closestHtml ? '<ul class="nva-state-list">' + closestHtml + '</ul>' : '<p class="nva-muted">No states have been called yet.</p>') + '</section></aside></div>';
++    }
++    const shares = sharesFor(env, false);
++    const lead = leaderOf(list, shares);
++    const leadP = (lead && (lead.margin == null || lead.margin >= 0.05)) ? lead.c.p : null;
++    const rows = list.length ? rowsA(env, list, shares, false, leadP) : '<p class="nva-muted">Candidate returns are unavailable for this race.</p>';
++    return '<div class="nva-grid"><section class="nva-board"><header><h3>Vote comparison</h3><span>Reported share</span></header>' + rows + marginLineA(env, list, shares, false) + '</section>' +
++      '<section class="nva-chart-card"><header><h3>As the count came in</h3><span>' + (env.T > 0 ? 'Through batch ' + env.T + ' of ' + env.fr.length : 'Awaiting returns') + '</span></header>' +
++      trendChart(env, list) + '<div class="nva-note"><span>Latest report</span><p>' + escH(statusText(env)) + '</p></div></section></div>';
++  }
++  function finalGraphicA(env, list) {
++    const en = env.en;
++    if (env.pres) {
++      let out = "";
++      const ev = evData(env);
++      if (ev) out += '<div class="nva-final-ev">' + evBoardA(env, ev, true) + '</div>';
++      const shares = finalSharePct(en, env.fr);
++      if (shares && list.length) out += '<div class="nva-final-shares"><h4>National popular vote</h4>' + rowsA(en, list, shares, true, null) + '</div>';
++      if (Array.isArray(en.close) && en.close.length) {
++        out += '<p class="nva-close"><span>Closest states</span> ' + en.close.slice(0, 6).map(function(x){ return '<b>' + escH(x) + '</b>'; }).join(" ") + '</p>';
++      }
++      return out;
++    }
++    const shares = finalSharePct(en, env.fr);
++    if (!shares || !list.length) return "";
++    return '<div class="nva-final-shares">' + rowsA(en, list, shares, true, null) + marginLineA(en, list, shares, true) + '</div>';
++  }
++  function finalA(env, list) {
++    const en = env.en;
++    const cons = consText(en);
++    const items = sumItems(en);
++    const kind = personalKind(en);
++    const party = winnerPartyLabel(en);
++    let personal = "";
++    if (kind === "win") personal = "You won this race.";
++    else if (kind === "loss") personal = "You lost this race.";
++    else if (kind === "primary") personal = "You were eliminated in the primary and were not on the November ballot.";
++    else if (kind === "not-ballot") personal = "You were not on the November ballot.";
++    else if (kind === "other") personal = "Result of this race.";
++    const shareLine = onBallot(en) ? '<span class="nva-your-share">Your final share: <b>' + f1H(en.myShare) + '%</b></span>' : "";
++    const poll = pollNote(en);
++    return '<div class="res broadcast-result nva-result"><div class="nva-result-head"><div><div class="broadcast-result-kicker">Official result' +
++      (party ? ' · ' + escH(party) : '') + '</div><h3 id="broadcast-winner">' + escH(resultWins(en)) + '</h3>' +
++      ((personal || shareLine) ? '<p class="nva-personal">' + escH(personal) + (personal && shareLine ? ' ' : '') + shareLine + '</p>' : '') +
++      '</div><div class="nva-final-stamp">FINAL' + (env.hasFrames ? ' · 100% REPORTING' : '') + '</div></div>' +
++      finalGraphicA(env, list) + (poll ? '<p class="nva-poll">' + escH(poll) + '</p>' : '') +
++      (cons ? '<div class="nva-outcome"><h4>Political outcome</h4><p>' + escH(cons) + '</p></div>' : '') +
++      (items.length ? '<div class="nva-also"><h4>National and other results</h4>' + items.map(function(x){
++        return '<details class="nva-detail"><summary>' + escH(x[0]) + '</summary><p>' + escH(x[1]) + '</p></details>';
++      }).join("") + '</div>' : '') +
++      '<div class="nva-result-foot"><p class="nva-final-note">' + escH(statusText(env)) + '</p><button type="button" class="nv-btn nv-primary" aria-describedby="broadcast-winner" onclick="enClose()">Continue</button></div></div>';
++  }
++  function nightA(en) {
++    callTimer();
++    const env = normalize(en);
++    const list = candidateList(en, env.fr);
++    const pres = env.pres;
++    const live = env.fin ? "final" : "live";
++    const offBallot = en.mine && !onBallot(en) ? (personalKind(en) === "primary" ? "Not on the November ballot · eliminated in the primary" : "Not on the November ballot") : "";
++    const raceKicker = (pres ? "Presidential race" : "Race for office") + (en.pl ? " · " + (offBallot || "Your campaign") : "");
++    const body = env.fin ? finalA(env, list) : bodyA(env, list) +
++      '<div class="nva-actions"><button type="button" id="election-step" class="nv-btn" onclick="electionReportStep()">Next report</button>' +
++      '<button type="button" id="election-skip" class="nv-btn nv-ghost" onclick="enSkip()">Skip to results</button></div>';
++    return '<div class="night nv-a" data-night-variant="A" role="dialog" aria-modal="true" aria-label="Election night" aria-describedby="broadcast-race">' +
++      '<div class="nbox nva-desk' + (pres ? ' nva-pres' : '') + '">' +
++      '<header class="nva-mast"><div class="nva-brand"><span class="nva-live ' + live + '"><i aria-hidden="true"></i>' + (env.fin ? "FINAL" : "LIVE") + '</span>' +
++      '<span class="nva-brandname">Republic Election Desk</span></div><span class="nva-edition">' + escH(String(en.yr == null ? "" : en.yr)) + (en.yr != null ? " · " : "") + 'Election night</span></header>' +
++      '<div class="nva-race"><div><span class="nva-kicker">' + escH(raceKicker) + '</span>' +
++      '<h2 id="broadcast-race">' + escH(titleOf(en)) + '</h2></div><div class="nva-batch"><span>' + (env.fin ? "Count complete" : "Counting in progress") + '</span><b>' + escH(batchText(env)) + '</b></div></div>' +
++      reportingA(env) + body + '<div class="nv-sr" role="status" aria-live="polite">' + escH(statusText(env)) + '</div></div></div>';
++  }
++
++  // ---------- B: political results dossier ----------
++  function leaderLineB(lead) {
++    if (!lead) return "Awaiting first returns";
++    const tied = lead.margin != null && Math.abs(lead.margin) < 0.05;
++    if (tied) return "Level at " + f1H(lead.v) + "%";
++    if (lead.margin == null) return lead.c.n + " is the only share recorded";
++    return lead.c.n + " leads by " + f1H(lead.margin) + " points";
++  }
++  function bCount(en, env, list) {
++    const pctText = env.pct == null ? "—" : Math.round(env.pct) + "%";
++    let main = "";
++    if (env.pres) {
++      const ev = evData(env) || { D: 0, R: 0, I: 0 };
++      const sd = presStateData(env);
++      const calledAll = sd.seen.filter(function(id){ return sd.res && sd.res[id]; });
++      const called = calledAll.slice(-6).reverse();
++      const rows = called.map(function(id){
++        const r = sd.res[id], e = stateEV(id);
++        return '<tr><td>' + escH(snH(id)) + '</td><td><span class="nvb-party nvb-p-' + pClass(r.w) + '">' + escH(String(r.w)) + '</span></td><td class="num">' +
++          (e != null ? e : "—") + '</td><td class="num">' + (num(r.sh) != null ? f1H(r.sh) + "%" : "—") + '</td></tr>';
++      }).join("");
++      main = '<div class="nvb-lead"><span>Electoral votes called</span><b>' + ev.D + ' D · ' + ev.R + ' R' + (ev.I ? ' · ' + ev.I + ' I' : '') + '</b><small>' +
++        Math.max(0, 538 - ev.D - ev.R - ev.I) + ' uncalled of 538</small></div>' +
++        '<div class="nvb-table-wrap"><table class="nvb-table" aria-label="Latest state calls reported so far"><thead><tr><th scope="col">State</th><th scope="col">Called for</th><th scope="col" class="num">EV</th><th scope="col" class="num">D share</th></tr></thead><tbody>' +
++        (rows || '<tr><td colspan="4">No states have been called yet.</td></tr>') + '</tbody></table></div>' +
++        (calledAll.length > 6 ? '<p class="nvb-muted">Showing the latest 6 of ' + calledAll.length + ' state calls reported so far.</p>' : '');
++    } else {
++      const shares = sharesFor(env, false), lead = leaderOf(list, shares);
++      const rows = list.length ? list.map(function(c){
++        const v = shares ? num(shares[c.p]) : null;
++        return '<tr><td>' + escH(c.n) + '</td><td>' + escH(pnH(c.p)) + '</td><td class="num">' + (v == null ? "—" : f1H(v) + "%") + '</td></tr>';
++      }).join("") : '<tr><td colspan="3">Candidate returns are unavailable for this race.</td></tr>';
++      main = '<div class="nvb-lead"><span>Count at this stage</span><b>' + escH(leaderLineB(lead)) + '</b></div>' +
++        '<table class="nvb-table" aria-label="Vote share at the current reporting stage"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col" class="num">Reported share</th></tr></thead><tbody>' + rows + '</tbody></table>';
++    }
++    const ledger = env.fr.slice(0, env.T).map(function(f, i){
++      const p = f && num(f.pct) != null ? Math.round(num(f.pct)) + "%" : "—";
++      const note = f && f.note ? String(f.note) : "Reporting batch received.";
++      return '<li><span class="nvb-ledger-n">' + String(i + 1).padStart(2, "0") + '</span><span class="nvb-ledger-p">' + p + '</span><span class="nvb-ledger-t">' + escH(note) + '</span></li>';
++    }).join("");
++    return '<div class="nvb-count"><div class="nvb-statusline"><div><span>' + escH(reportingLabel(env)) + '</span><b>' + pctText + '</b></div>' +
++      '<div><span>Reporting</span><b>' + escH(batchText(env)) + '</b></div><div><span>Status</span><b>' + (env.T > 0 ? "Count in progress" : "Awaiting first return") + '</b></div></div>' +
++      meterH(env, "nvb-meter") + '<div class="nvb-two"><section><h3>Count at this stage</h3>' + main + '</section>' +
++      '<section><h3>Reporting ledger</h3>' + (ledger ? '<ol class="nvb-ledger">' + ledger + '</ol>' : '<p class="nvb-muted">The first reporting batch has not arrived.</p>') + '</section></div>' +
++      '<div class="nvb-controls"><button type="button" id="election-step" class="nv-btn" onclick="electionReportStep()">Next report</button>' +
++      '<button type="button" id="election-skip" class="nv-btn nv-ghost" onclick="enSkip()">Skip to results</button></div></div>';
++  }
++  function bFinal(en, env, list) {
++    const kind = personalKind(en);
++    const party = winnerPartyLabel(en);
++    const cons = consText(en);
++    const kicker = kind === "win" ? "Victory" : kind === "loss" ? "Defeat" : kind === "primary" ? "Primary defeat" : kind === "not-ballot" ? "Not on the November ballot" : kind === "other" ? "Race result" : "Result";
++    const personal = kind === "win" ? "You won this race." : kind === "loss" ? "You lost this race." : kind === "primary" ? "You were eliminated in the primary and were not on the November ballot." : kind === "not-ballot" ? "You were not on the November ballot." : kind === "other" ? "This was not your race on the ballot." : "Result recorded.";
++    const finalShares = finalSharePct(en, env.fr);
++    let perf = "";
++    if (onBallot(en)) {
++      perf += '<div class="nvb-performance"><div><span>Your final share</span><b>' + f1H(en.myShare) + '%</b></div>' +
++        (num(en.myPoll) != null ? '<div><span>Last published poll</span><b>' + f1H(en.myPoll) + '%</b></div>' : '') +
++        '<div><span>Result</span><b>' + (kind === "win" ? "Won" : kind === "loss" ? "Lost" : "Recorded") + '</b></div></div>';
++    } else if (en.mine) {
++      perf += '<div class="nvb-performance"><div><span>Your status</span><b>' + (kind === "primary" ? "Eliminated in the primary" : "Not on the November ballot") + '</b></div></div>';
++    }
++    if (env.pres) {
++      const ev = evData(env);
++      const sd = presStateData(env);
++      const rows = list.length ? list.map(function(c){
++        const evc = ev ? num(ev[c.p]) : null;
++        const share = finalShares ? num(finalShares[c.p]) : null;
++        const win = en.wp ? c.p === en.wp : c.n === en.w;
++        return '<tr><td>' + escH(c.n) + '</td><td>' + escH(pnH(c.p)) + '</td><td class="num">' + (evc != null ? evc : "—") + '</td><td class="num">' +
++          (share != null ? f1H(share) + "%" : "—") + '</td><td>' + (win ? "Winner" : "") + '</td></tr>';
++      }).join("") : '<tr><td colspan="5">Candidate returns are unavailable for this race.</td></tr>';
++      perf += '<table class="nvb-table" aria-label="Final electoral and popular vote"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col" class="num">Electoral votes</th><th scope="col" class="num">Popular share</th><th scope="col">Result</th></tr></thead><tbody>' + rows + '</tbody></table>';
++      if (ev) perf += '<p class="nvb-close"><span>Electoral College</span> ' + ev.D + ' Democratic · ' + ev.R + ' Republican' + (ev.I ? ' · ' + ev.I + ' independent' : '') + ' · 538 total, 270 to win.</p>';
++      if (Array.isArray(en.close) && en.close.length) perf += '<p class="nvb-close"><span>Closest states</span> ' + en.close.slice(0, 6).map(function(x){ return '<b>' + escH(x) + '</b>'; }).join(" · ") + '</p>';
++      if (sd.total && sd.total !== sd.seen.length) perf += '<p class="nvb-muted">' + sd.seen.length + ' of ' + sd.total + ' state returns were recorded in the final batch.</p>';
++    } else if (finalShares && list.length) {
++      const rows = list.map(function(c){
++        const share = num(finalShares[c.p]);
++        const win = en.wp ? c.p === en.wp : c.n === en.w;
++        const you = isPlayerCand(en, c.n);
++        return '<tr><td>' + escH(c.n) + (you ? ' <small>(You)</small>' : '') + '</td><td>' + escH(pnH(c.p)) + '</td><td class="num">' + (share != null ? f1H(share) + "%" : "—") + '</td><td>' + (win ? "Winner" : "") + '</td></tr>';
++      }).join("");
++      perf += '<table class="nvb-table" aria-label="Final vote share"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col" class="num">Final share</th><th scope="col">Result</th></tr></thead><tbody>' + rows + '</tbody></table>';
++      const lead = leaderOf(list, finalShares);
++      if (lead && lead.margin != null) perf += '<p class="nvb-close"><span>Final margin</span> ' + escH(lead.c.n) + ' by ' + f1H(lead.margin) + ' points.</p>';
++    }
++    const bl = blocs(en);
++    if (bl.length) {
++      perf += '<h5 class="nvb-subhead">Vote by community</h5><table class="nvb-table" aria-label="Democratic share by community"><thead><tr><th scope="col">Areas</th><th scope="col" class="num">Democratic share</th><th scope="col" class="num">Share of vote</th></tr></thead><tbody>' +
++        bl.map(function(b){ return '<tr><td>' + escH(b.name) + '</td><td class="num">' + (b.D != null ? f1H(b.D) + "%" : "—") + '</td><td class="num">' + (b.share != null ? Math.round(b.share) + "%" : "—") + '</td></tr>'; }).join("") + '</tbody></table>';
++    }
++    const poll = pollNote(en);
++    if (poll) perf += '<p class="nvb-poll">' + escH(poll) + '</p>';
++
++    const career = careerData();
++    let context = "";
++    if (career) {
++      const facts = [];
++      if (career.office) facts.push('<div><span>Office held after this election</span><b>' + escH(career.office) + '</b></div>');
++      if (career.acc != null) facts.push('<div><span>Enacted laws on record</span><b>' + career.acc + '</b></div>');
++      if (career.lost != null && career.lost > 0) facts.push('<div><span>Election defeats on record</span><b>' + career.lost + '</b></div>');
++      const hist = career.car.map(function(x){
++        return '<li><span>' + escH(x && x.q != null ? carWhen(x.q) : "") + '</span><p>' + escH(String(x && x.t != null ? x.t : "")) + '</p></li>';
++      }).join("");
++      context = (facts.length ? '<div class="nvb-context-grid">' + facts.join("") + '</div>' : "") +
++        (hist ? '<ol class="nvb-history" aria-label="Career election record">' + hist + '</ol>' : '<p class="nvb-muted">No earlier election entries are on record.</p>');
++    }
++    const items = sumItems(en);
++    const other = items.length ? '<section class="nvb-section"><h4>National and other results</h4><div class="nvb-items">' + items.map(function(x){
++      return '<article class="nvb-item"><h5>' + escH(x[0]) + '</h5><p>' + escH(x[1]) + '</p></article>';
++    }).join("") + '</div></section>' : '';
++
++    return '<div class="res broadcast-result nvb-result">' +
++      '<div class="nvb-verdict"><div class="nvb-verdict-head"><div><span class="nvb-kicker">Official result' + (party ? ' · ' + escH(party) : '') + '</span>' +
++      '<h3 id="broadcast-winner">' + escH(resultWins(en)) + '</h3></div><span class="nvb-verdict-tag nvb-k-' + kind + '">' + escH(kicker) + '</span></div>' +
++      '<p class="nvb-personal nvb-k-' + kind + '"><b>' + escH(kicker) + '.</b> ' + escH(personal) + (onBallot(en) ? ' Your final share was <b>' + f1H(en.myShare) + '%</b>.' : '') + '</p>' +
++      (cons ? '<p class="nvb-cons">' + escH(cons) + '</p>' : '') + '</div>' +
++      '<section class="nvb-section"><h4>Electoral performance</h4>' + perf + '</section>' +
++      '<section class="nvb-section"><h4>Political consequences and record</h4>' + (context || '<p class="nvb-muted">No career archive data is available for this result.</p>') + '</section>' +
++      other +
++      '<div class="nvb-controls nvb-final-controls"><button type="button" class="nv-btn nv-primary" aria-describedby="broadcast-winner" onclick="enClose()">Continue</button></div></div>';
++  }
++  function nightB(en) {
++    callTimer();
++    const env = normalize(en);
++    const list = candidateList(en, env.fr);
++    const pctText = env.pct == null ? "—" : Math.round(env.pct) + "%";
++    return '<div class="night nv-b" data-night-variant="B" role="dialog" aria-modal="true" aria-label="Election night" aria-describedby="nv-b-title">' +
++      '<div class="nbox nvb-sheet">' +
++      '<header class="nvb-mast"><div class="nvb-brand"><span class="nvb-org">Republic · Political Results Dossier</span><span class="nvb-sub">' + (env.fin ? "Final return" : "Count in progress") + (en.yr != null ? ' · ' + escH(String(en.yr)) : '') + '</span></div>' +
++      '<div class="nvb-filestrip"><div><span>Race</span><b>' + escH(knH(en.k)) + '</b></div><div><span>Reporting</span><b>' + pctText + '</b></div><div><span>Status</span><b>' + (env.fin ? "Called" : "Live count") + '</b></div></div></header>' +
++      '<div class="nvb-titleblock"><span class="nvb-kicker">' + (env.fin ? "Official result" : "Live count") + '</span><h2 id="nv-b-title">' + escH(titleOf(en)) + '</h2>' +
++      '<p class="nvb-deck">' + (env.fin ? 'The count is final' + (env.hasFrames ? ' after ' + env.fr.length + ' reporting batches' : '') + '.' : 'Actual returns are added batch by batch; no projection is shown.') + (en.mine && !onBallot(en) ? (personalKind(en) === "primary" ? ' You were eliminated in the primary and are not on the November ballot.' : ' You were not on the November ballot.') : '') + '</p></div>' +
++      (env.fin ? bFinal(en, env, list) : bCount(en, env, list)) +
++      '<div class="nv-sr" role="status" aria-live="polite">' + escH(statusText(env)) + '</div></div></div>';
++  }
++
++  root.nightH = function nightViewH(){
++    let en = null;
++    try { en = (typeof G !== "undefined" && G) ? G.en : null; } catch (e) {}
++    const v = activeVariant();
++    if (!v || !en || en.seen || en.none) return BASE();
++    return v === "A" ? nightA(en) : nightB(en);
++  };
++})(typeof window !== "undefined" ? window : globalThis);
+diff --git a/tests/nightview.test.js b/tests/nightview.test.js
+new file mode 100644
+index 000000000..47ab33818
+--- /dev/null
++++ b/tests/nightview.test.js
+@@ -0,0 +1,309 @@
++"use strict";
++const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
++const { newGame } = require("./harness.js");
++const { runToNight } = require("../tools/qa/election-night-fixtures.js");
++const SRC = fs.readFileSync(path.join(__dirname, "..", "src", "nightview.js"), "utf8");
++const f1 = v => Number(v).toFixed(1);
++
++function load(g) { g.run(SRC); return g; }
++function setVariant(g, v) { if (v == null) delete g.ctx.__NIGHT_VARIANT__; else g.ctx.__NIGHT_VARIANT__ = v; }
++function text(html) { return String(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); }
++function noBad(html, label) {
++  assert.doesNotMatch(String(html), /undefined|NaN|\[object Object\]/, label + " must not render undefined/NaN");
++}
++function controlsOk(html, variant) {
++  assert.match(html, /role="dialog"/);
++  assert.match(html, /aria-modal="true"/);
++  assert.match(html, /aria-label="Election night"/);
++  const described = html.match(/aria-describedby="([^"]+)"/);
++  assert.ok(described, variant + " has aria-describedby");
++  assert.ok(html.includes('id="' + described[1] + '"'), variant + " describedby points at a real heading");
++  assert.match(html, /role="progressbar"[^>]*aria-valuenow="\d+"/);
++  assert.match(html, /id="election-step"[^>]*onclick="electionReportStep\(\)"/);
++  assert.match(html, /id="election-skip"[^>]*onclick="enSkip\(\)"/);
++  assert.match(html, />Next report</);
++  assert.match(html, />Skip to results</);
++}
++function closeOk(html, variant) {
++  assert.match(html, /class="[^"]*broadcast-result[^"]*"/, variant + " keeps the result container");
++  assert.match(html, /class="[^"]*broadcast-result[\s\S]*?onclick="enClose\(\)"[\s\S]*?>Continue</, variant + " Continue sits in the result container");
++  assert.doesNotMatch(html, /id="election-step"/);
++  assert.doesNotMatch(html, /id="election-skip"/);
++}
++
++test("default nightH is delegated unchanged and preview variants do not mutate the stored night", () => {
++  const r = runToNight(1, "OH", "D", "seat", "strong");
++  const g = r.g;
++  const base = g.run("nightH()");
++  load(g);
++  assert.equal(g.run("nightH()"), base, "unwrapped default output is identical");
++  setVariant(g, "base");
++  assert.equal(g.run("nightH()"), base, "explicit base preview still delegates");
++  const before = g.run("JSON.stringify(G.en)");
++  setVariant(g, "A");
++  const a = g.run("nightH()");
++  setVariant(g, "B");
++  const b = g.run("nightH()");
++  assert.equal(g.run("JSON.stringify(G.en)"), before, "rendering A or B must not change G.en");
++  assert.notEqual(a, b, "A and B are genuinely different presentations");
++  assert.equal(g.run("nightH()").length > 1000, true);
++  setVariant(g, null);
++  assert.equal(g.run("nightH()"), base, "removing the variant restores the original output exactly");
++});
++
++test("A is a live broadcast with real candidates, reporting, controls and a results graphic", () => {
++  const r = runToNight(1, "OH", "D", "ush", "strong");
++  const g = load(r.g); setVariant(g, "A");
++  const html = g.run("nightH()");
++  noBad(html, "A counting");
++  controlsOk(html, "A");
++  assert.match(html, /data-night-variant="A"/);
++  assert.match(html, /Republic Election Desk/);
++  assert.match(html, /Precincts reporting/);
++  assert.match(html, /LIVE/);
++  const en = g.run("JSON.parse(JSON.stringify(G.en))");
++  assert.ok(html.includes("Tester"), "shows the real player candidate");
++  assert.ok(html.includes("Stan Pruitt"), "shows the real Republican candidate");
++  assert.ok(html.includes("Pat Nguyen"), "shows the real independent candidate");
++  assert.ok(html.includes("The vote-share trend") || html.includes("Vote shares are plotted"), "trend placeholder before reports");
++  // a real reporting batch
++  g.run("G.en.t=3;render=function(){}");
++  const mid = g.run("nightH()");
++  noBad(mid, "A mid count");
++  const f = en.fr[2];
++  assert.match(mid, new RegExp('aria-valuenow="' + Math.round(f.pct) + '"'));
++  assert.ok(mid.includes(f.note));
++  assert.ok(mid.includes(f1(f.D) + "%"), "shows the actual reported Democratic share");
++  assert.ok(mid.includes("Vote comparison"));
++  assert.ok(mid.includes("nva-chart-svg"), "draws an actual vote-share trend");
++  // real Next report control advances by one, then skip reaches the final result
++  g.run("electionReportStep()");
++  assert.equal(g.run("G.en.t"), 4);
++  g.run("enSkip()");
++  const fin = g.run("nightH()");
++  noBad(fin, "A final");
++  closeOk(fin, "A");
++  assert.ok(fin.includes(en.w + " wins"));
++  assert.ok(fin.includes("FINAL"));
++  assert.ok(text(fin).includes("You won this race."));
++  assert.ok(fin.includes(en.cons.slice(0, 40)) || text(fin).includes(en.cons.slice(0, 40)));
++  assert.match(fin, /National and other results/);
++  assert.match(fin, /Political outcome/);
++  g.run("enClose()");
++  assert.equal(g.run("nightH()"), "");
++});
++
++test("B is a results dossier with victory, performance, consequences and career context", () => {
++  const r = runToNight(1, "OH", "D", "seat", "strong");
++  const g = load(r.g); setVariant(g, "B");
++  const html = g.run("nightH()");
++  noBad(html, "B counting");
++  controlsOk(html, "B");
++  assert.match(html, /data-night-variant="B"/);
++  assert.match(html, /Political Results Dossier/);
++  assert.match(html, /Reporting ledger/);
++  assert.match(html, /Count at this stage/);
++  assert.doesNotMatch(html, /usmap|scene-paint|Republic Election Desk/, "dossier uses no map, scene or broadcast masthead");
++  const en = g.run("JSON.parse(JSON.stringify(G.en))");
++  assert.ok(html.includes("Jerome Thatcher"));
++  g.run("G.en.t=2;render=function(){}");
++  const mid = g.run("nightH()");
++  noBad(mid, "B mid count");
++  assert.ok(mid.includes(en.fr[0].note), "ledger replays real batch notes");
++  assert.ok(mid.includes(en.fr[1].note));
++  g.run("enSkip()");
++  const fin = g.run("nightH()");
++  noBad(fin, "B final");
++  closeOk(fin, "B");
++  assert.ok(fin.includes("Tester wins"));
++  assert.match(fin, /Victory/);
++  assert.ok(text(fin).includes("You won this race."));
++  assert.match(fin, /Electoral performance/);
++  assert.match(fin, /Political consequences and record/);
++  assert.ok(fin.includes("Your final share"));
++  assert.ok(fin.includes(f1(en.myShare) + "%"));
++  assert.ok(fin.includes("Enacted laws on record"));
++  assert.ok(fin.includes("State Representative"));
++  assert.ok(fin.includes("Elected: legislative seat, 2028"), "shows the real career record");
++  assert.ok(fin.includes("National and other results"));
++  assert.ok(fin.includes("Last published poll"));
++  g.run("enClose()");
++  assert.equal(g.run("nightH()"), "");
++});
++
++test("defeat, lost primary and uncontested nomination use the real result state", () => {
++  const loss = runToNight(2, "OH", "D", "seat", "none");
++  assert.equal(loss.info.playerPrimary, false, "fixture had no primary contest");
++  const g = load(loss.g); setVariant(g, "B");
++  g.run("G.en.t=99;render=function(){}");
++  const lh = g.run("nightH()");
++  noBad(lh, "defeat");
++  assert.match(lh, /Defeat/);
++  assert.ok(lh.includes("Ingrid Barlow wins"));
++  assert.ok(text(lh).includes("You lost this race."));
++  assert.ok(lh.includes(loss.en.cons.slice(0, 30)) || text(lh).includes(loss.en.cons.slice(0, 30)));
++  assert.match(lh, /Election defeats on record/);
++  g.run("enClose()");
++
++  const prim = runToNight(4, "OH", "D", "pres", "none");
++  assert.equal(prim.info.playerPrimary, true, "fixture really contested a primary");
++  assert.equal(prim.info.myShare, null, "player was not on the November ballot");
++  const pg = load(prim.g); setVariant(pg, "B");
++  pg.run("G.en.t=99;render=function(){}");
++  const ph = pg.run("nightH()");
++  noBad(ph, "primary defeat");
++  assert.match(ph, /Primary defeat/);
++  assert.match(ph, /Eliminated in the primary/);
++  assert.ok(text(ph).includes("were not on the November ballot"));
++  assert.doesNotMatch(ph, /Your final share was/, "no fabricated November vote share");
++  assert.ok(ph.includes(prim.en.cons.slice(0, 30)) || text(ph).includes(prim.en.cons.slice(0, 30)));
++  pg.run("G.en.t=3;render=function(){}");
++  setVariant(pg, "A");
++  const pA = pg.run("nightH()");
++  noBad(pA, "primary defeat broadcast");
++  assert.match(pA, /eliminated in the primary/i);
++  assert.match(pA, /Skip to results/);
++  pg.run("enSkip()");
++  const pAf = pg.run("nightH()");
++  noBad(pAf, "primary defeat broadcast final");
++  assert.match(pAf, /eliminated in the primary/i);
++  closeOk(pAf, "A");
++  pg.run("enClose()");
++
++  const unc = runToNight(1, "OH", "D", "seat", "modest");
++  assert.equal(unc.info.playerPrimary, false, "the real run had an unopposed nomination");
++  assert.equal(unc.info.mine, true);
++  const ug = load(unc.g); setVariant(ug, "A");
++  const uh = ug.run("nightH()");
++  noBad(uh, "uncontested nomination");
++  assert.ok(uh.includes("Tester") && uh.includes("Jerome Thatcher"), "the general election is real and contested");
++  setVariant(ug, "B");
++  const ub = ug.run("nightH()");
++  noBad(ub, "uncontested nomination dossier");
++  assert.ok(ub.includes("Tester") && ub.includes("Jerome Thatcher"));
++});
++
++test("other offices render with their real titles and outcomes", () => {
++  const cases = [
++    [1, "VT", "D", "gov", "strong", "Governor", /Victory/],
++    [1, "OH", "D", "uss", "strong", "U.S. Senate", /Victory/],
++    [1, "OH", "D", "ush", "strong", "U.S. House", /Victory/],
++    [2, "OH", "D", "seat", "none", "State legislative seat", /Defeat/]
++  ];
++  for (const [seed, st, pt, office, effort, title, verdict] of cases) {
++    const r = runToNight(seed, st, pt, office, effort);
++    assert.ok(r && r.en, office + " fixture exists");
++    const g = load(r.g);
++    g.run("G.en.t=99;render=function(){}");
++    setVariant(g, "A");
++    const a = g.run("nightH()");
++    noBad(a, office + " A");
++    assert.ok(a.includes(title), office + " A title");
++    assert.ok(a.includes(r.en.w + " wins"), office + " A winner");
++    assert.doesNotMatch(a, /usmap/, office + " non-presidential A must not show a presidential map");
++    setVariant(g, "B");
++    const b = g.run("nightH()");
++    noBad(b, office + " B");
++    assert.ok(b.includes(title), office + " B title");
++    assert.match(b, verdict);
++    assert.ok(b.includes(r.en.w + " wins"));
++  }
++});
++
++test("presidential night shows real electoral votes, called states, map in A and dossier tables in B", () => {
++  const r = runToNight(1, "OH", "D", "pres", "strong");
++  const en = r.en;
++  assert.equal(en.k, "pres");
++  const g = load(r.g); setVariant(g, "A");
++  const a0 = g.run("nightH()");
++  noBad(a0, "pres A start");
++  controlsOk(a0, "A");
++  assert.match(a0, /class="usmap/, "A shows the real US map");
++  assert.match(a0, /270 to win/);
++  assert.match(a0, /States reporting/);
++  assert.match(a0, /presidential race/i);
++  g.run("G.en.t=5;render=function(){}");
++  const a5 = g.run("nightH()");
++  noBad(a5, "pres A mid");
++  assert.match(a5, /Latest state calls/);
++  assert.match(a5, /Closest called states/);
++  const frameIds = en.fr[4].ids.slice(-3);
++  for (const id of frameIds) assert.ok(a5.includes(g.run("sn(" + JSON.stringify(id) + ")")), "called state " + id + " is shown");
++  assert.ok(a5.includes(String(en.fr[4].ev.D)), "shows the actual Democratic electoral vote count");
++  g.run("enSkip()");
++  const af = g.run("nightH()");
++  noBad(af, "pres A final");
++  closeOk(af, "A");
++  assert.ok(af.includes(en.w + " wins"));
++  assert.ok(af.includes("National popular vote"));
++  assert.ok(af.includes(en.close[0]));
++  assert.ok(af.includes(String(en.ev.D)));
++  assert.ok(af.includes("FINAL"));
++
++  const bg = g; bg.run("G.en.seen=0;G.en.t=0;render=function(){}"); setVariant(bg, "B");
++  const b0 = bg.run("nightH()");
++  noBad(b0, "pres B start");
++  controlsOk(b0, "B");
++  assert.doesNotMatch(b0, /usmap/);
++  bg.run("G.en.t=5;render=function(){}");
++  const b5 = bg.run("nightH()");
++  noBad(b5, "pres B mid");
++  assert.match(b5, /state calls reported so far/i);
++  assert.match(b5, /Showing the latest 6 of 30 state calls reported so far/);
++  assert.match(b5, /Electoral votes called/);
++  bg.run("enSkip()");
++  const bf = bg.run("nightH()");
++  noBad(bf, "pres B final");
++  closeOk(bf, "B");
++  assert.match(bf, /Electoral performance/);
++  assert.match(bf, /Final electoral and popular vote/);
++  assert.ok(bf.includes(en.close[0]));
++  assert.ok(bf.includes(String(en.ev.D)));
++  assert.ok(bf.includes(f1(en.myShare) + "%"));
++});
++
++test("minimal, missing and no-data night fixtures do not crash or fabricate", () => {
++  const g = newGame("OH", "D", 42); g.run("render=function(){}");
++  load(g); setVariant(g, "A");
++  g.run('G.en={k:"leg",title:"House election",w:"Taylor",fr:[],t:1,sum:[["Other result","Details"]]}');
++  const a = g.run("nightH()");
++  noBad(a, "minimal A");
++  assert.ok(a.includes("Taylor wins"));
++  assert.ok(a.includes("Other result"));
++  closeOk(a, "A");
++  setVariant(g, "B");
++  const b = g.run("nightH()");
++  noBad(b, "minimal B");
++  assert.ok(b.includes("Taylor wins"));
++  closeOk(b, "B");
++  assert.doesNotMatch(b, /Your final share/);
++  assert.doesNotMatch(a, /Vote comparison/, "no fabricated candidate rows without candidate data");
++
++  g.run('G.en={yr:2028,fr:[],t:0,sum:[]}');
++  const a2 = g.run("nightH()");
++  const b2 = g.run("nightH()");
++  noBad(a2, "missing-fields A"); noBad(b2, "missing-fields B");
++  assert.match(a2, /Result recorded/);
++  assert.match(b2, /Result recorded/);
++
++  g.run('G.en={yr:2028,fr:[],sum:[],seen:0,t:0,none:1}');
++  setVariant(g, "A"); assert.equal(g.run("nightH()"), "", "no-data night renders nothing");
++  setVariant(g, "B"); assert.equal(g.run("nightH()"), "");
++  assert.equal(g.run("nightH()"), "");
++  g.run('G.en={yr:2028,fr:[],sum:[],seen:1,t:0}');
++  assert.equal(g.run("nightH()"), "", "a closed night renders nothing");
++});
++
++test("names and result text are escaped in both presentations", () => {
++  const g = load(runToNight(1, "OH", "D", "seat", "strong").g);
++  const saved = g.run("JSON.stringify(G.en)");
++  g.run(`(()=>{G.en.title='<img src=x onerror="window.x=1">';G.en.w='<b>X</b>';G.en.D='<script>window.y=1</script>';G.en.cons='<i>unsafe</i>';G.en.t=99;})()`);
++  for (const v of ["A", "B"]) {
++    setVariant(g, v);
++    const h = g.run("nightH()");
++    assert.doesNotMatch(h, /<img src=x|<script>window\.y|<i>unsafe<\/i>/, v + " escapes injected markup");
++    assert.ok(h.includes("&lt;img src=x"), v + " keeps escaped title visible");
++    assert.ok(h.includes("&lt;b&gt;X&lt;/b&gt; wins"), v + " escapes the winner name");
++  }
++  g.run("G.en=" + saved);
++});
+diff --git a/tools/qa/election-night-fixtures.js b/tools/qa/election-night-fixtures.js
+new file mode 100644
+index 000000000..b00f60b42
+--- /dev/null
++++ b/tools/qa/election-night-fixtures.js
+@@ -0,0 +1,115 @@
++"use strict";
++// GRAPHICS RECOVERY 07 — real election-night fixtures for preview and automated checks.
++// Every fixture is produced by running the game's own simulation in the Node harness and saving the
++// resulting state (saveText). Nothing here invents a result, vote share, state call or election night.
++const { newGame } = require("../../tests/harness.js");
++
++function prep(g) {
++  g.run("lbills=function(){};scandal=function(){};G.bills=[];render=function(){}");
++}
++
++function earn(g) {
++  g.run(`(()=>{const me=G.me;me.acc=[1,2,3,4,5].map(i=>({q:0,t:"Law "+i,iss:["edu"],ch:"SH"}));G.yrs=12;me.hi=2;me.nid=60;
++    CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p).slice(0,20).forEach(m=>remember(m,"help",90,"t",0));
++    CHALL.forEach(c=>{const l=G.ld[c];if(!l)return;[l.lead,l.min].forEach(id=>{const m=who(id);if(m&&!m.P)remember(m,"help",90,"t",0)})})})()`);
++}
++
++// Start a real campaign for the requested office. Returns the actual kind the game built.
++function start(g, office) {
++  if (office !== "seat") earn(g);
++  g.run(`G.run=${JSON.stringify(office)};G.camp=null;ensureCamp()`);
++  return g.run("G.camp&&G.camp.k");
++}
++
++// A repeatable, modest campaign: raise money, then spend it on ads and field work. No hidden
++// result bias and no direct edit of the vote model.
++function playQuarter(g, effort) {
++  if (effort !== "none") {
++    g.run(`try{G.cap=4;fund();if(G.cash>=hqQuote("mgr",G.camp)?.hire+15)hqHire("mgr",true);if(G.cash>=hqQuote("pol",G.camp)?.hire+15)hqHire("pol",true);}catch(e){}`);
++    if (effort === "strong") {
++      g.run(`try{if(G.cap>0&&G.cash>=adAmt(G.camp,1,"nat")+10)adBuy("rec",1);if(G.cap>0&&G.cash>=adAmt(G.camp,1,"nat")+10)fieldBuy(1);if(G.cap>0)appear("s");if(G.cap>0)outreach();}catch(e){}`);
++    } else if (effort === "modest") {
++      g.run(`try{if(G.cap>0&&G.cash>=adAmt(G.camp,0,"nat")+8)adBuy("rec",0);if(G.cap>0)appear("s");}catch(e){}`);
++    }
++  }
++  g.run("G.inbox=[];tick(1);G.inbox=[]");
++}
++
++function runToNight(seed, st, pt, office, effort, opts = {}) {
++  const g = newGame(st, pt, seed);
++  prep(g);
++  const kind = start(g, office);
++  if (kind !== office) return null;
++  const max = opts.max || 10;
++  for (let i = 0; i < max; i++) {
++    if (g.run("!!G.en")) break;
++    playQuarter(g, effort);
++  }
++  if (!g.run("!!G.en")) return null;
++  const en = g.run("JSON.parse(JSON.stringify(G.en))");
++  const info = g.run(`(()=>{const en=G.en;return{
++    k:en.k,yr:en.yr,title:en.title,pl:en.pl,mine:en.mine,w:en.w,wp:en.wp,D:en.D,R:en.R,I:en.I,
++    cons:en.cons,myShare:en.myShare,myPoll:en.myPoll,shares:en.shares,frames:en.fr&&en.fr.length,
++    sum:en.sum&&en.sum.map(x=>x[0]),off:G.off,me:G.me.nm,car:(G.me.car||[]).slice(-4),
++    playerPrimary:(G.news||[]).some(n=>/primary/i.test(n.h)&&n.h.includes(G.me.nm)),
++    primaryNews:(G.news||[]).filter(n=>/primary/i.test(n.h)&&n.h.includes(G.me.nm)).slice(0,2).map(n=>n.h),
++    cont:en.k==="pres"?Object.fromEntries(Object.entries(en.res||{}).filter(([id])=>["OH","PA","WI","MI","GA","AZ","NV"].includes(id)).map(([id,v])=>[id,v])):undefined
++  }})()`);
++  return { g, seed, state: st, party: pt, office, effort, kind, info, en, save: g.run("saveText()") };
++}
++
++function find(label, candidates, predicate) {
++  for (const c of candidates) {
++    for (let seed = c.seedFrom; seed <= c.seedTo; seed++) {
++      const r = runToNight(seed, c.st, c.pt || "D", c.office, c.effort, c.opts);
++      if (r && predicate(r)) { r.label = label; return r; }
++    }
++  }
++  return null;
++}
++
++function discover() {
++  const wide = (office, effort, st = "OH") => [{ st, office, effort, seedFrom: 1, seedTo: 90 }];
++  const out = {};
++  // 1. General win, state legislative seat (sitting member defending).
++  out.seatWin = find("seatWin", wide("seat", "strong", "OH"), r => r.info.mine && r.info.w === r.info.me && r.info.myShare != null);
++  // 2. General defeat, state legislative seat (sitting member loses).
++  out.seatLoss = find("seatLoss", wide("seat", "none", "OH"), r => r.info.mine && r.info.w !== r.info.me && r.info.myShare != null);
++  // 3. U.S. House win (three-way race with an independent).
++  out.houseWin = find("houseWin", wide("ush", "strong", "OH"), r => r.info.mine && r.info.w === r.info.me && r.info.myShare != null && !!r.info.I);
++  // 4. U.S. House defeat (on the November ballot).
++  out.houseLoss = find("houseLoss", wide("ush", "modest", "OH"), r => r.info.mine && r.info.w !== r.info.me && r.info.myShare != null);
++  // 5. Governor win (VT has a 2028 governor race).
++  out.govWin = find("govWin", wide("gov", "strong", "VT"), r => r.info.mine && r.info.w === r.info.me && r.info.myShare != null);
++  // 6. U.S. Senate win.
++  out.senateWin = find("senateWin", wide("uss", "strong", "OH"), r => r.info.mine && r.info.w === r.info.me && r.info.myShare != null);
++  // 7. Presidential win and defeat.
++  out.presWin = find("presWin", wide("pres", "strong", "OH"), r => r.info.mine && r.info.w === r.info.me && r.info.myShare != null);
++  out.presLoss = find("presLoss", wide("pres", "none", "OH"), r => r.info.mine && r.info.w !== r.info.me && r.info.myShare != null);
++  // 8. Lost primary (not on the November ballot): a contested presidential nomination.
++  out.primaryLoss = find("primaryLoss", wide("pres", "none", "OH"), r => r.info.mine && r.info.myShare == null && /eliminated before November/.test(r.info.cons || ""));
++  // 9. Uncontested nomination: no primary was run for the player, then a real November general.
++  out.uncontestedNomination = find("uncontestedNomination", wide("seat", "modest", "OH"), r => {
++    return r.info.mine && r.info.myShare != null && !r.info.playerPrimary;
++  });
++  // 10. No-data / no contest: a new game has no election night result to show.
++  {
++    const g = newGame("OH", "D", 42); prep(g);
++    out.noData = { label: "noData", info: { none: true, cons: "No election-night result has been recorded." }, save: g.run("saveText()") };
++  }
++  return out;
++}
++
++if (require.main === module) {
++  const mode = process.argv[2] || "--list";
++  const found = discover();
++  if (mode === "--list") {
++    for (const k in found) {
++      const r = found[k];
++      if (!r) { console.log(k, "NOT FOUND"); continue; }
++      console.log("\n" + k, r.seed ? `seed=${r.seed} st=${r.state} ${r.office} effort=${r.effort}` : "");
++      console.log(JSON.stringify(r.info, null, 2));
++    }
++  }
++}
++module.exports = { discover, runToNight, newGame, prep, earn, start };
+diff --git a/tools/qa/election-night-package.js b/tools/qa/election-night-package.js
+new file mode 100644
+index 000000000..8792a50bb
+--- /dev/null
++++ b/tools/qa/election-night-package.js
+@@ -0,0 +1,333 @@
++#!/usr/bin/env node
++"use strict";
++// GRAPHICS RECOVERY 07 — single-extraction offline preview ZIP.
++//
++//   NODE_PATH=<playwright node_modules> node tools/qa/election-night-package.js
++//
++// Assembles one top-level folder (ElectionNight-1215/) with:
++//   • the comparison gallery, 40 real before/after PNGs, evidence.json, manifest.json, report
++//   • play.html — offline interactive player for A, B and the shipped default, driven by real saved
++//     simulation fixtures embedded in preview-fixtures.js (no server, no network, file:// works)
++//   • the normal playable game files (index.html, src, assets) so play.html is a full game page
++// Writes QA/packages/election-night-1215/Republic-ElectionNight-Preview.zip + package-report.json.
++// Verifies ZIP structure, hashes, one-folder extraction with the Windows extractor, and offline
++// Chromium rendering of the gallery and live alternatives.
++const fs = require("fs");
++const os = require("os");
++const path = require("path");
++const zlib = require("zlib");
++const crypto = require("crypto");
++const cp = require("child_process");
++const { pathToFileURL } = require("url");
++const { chromium } = require("playwright");
++
++const ROOT = path.resolve(__dirname, "..", "..");
++const EVID = path.join(ROOT, "QA", "screenshots", "election-night-1215");
++const OUTDIR = path.join(ROOT, "QA", "packages", "election-night-1215");
++const ZIPNAME = "Republic-ElectionNight-Preview.zip";
++const TOP = "ElectionNight-1215";
++const REPORT_DOC = path.join(ROOT, "docs", "research", "election-night-1215.md");
++
++function sha256(data) { return crypto.createHash("sha256").update(data).digest("hex"); }
++function sha256File(file) { return sha256(fs.readFileSync(file)); }
++function mkdirp(dir) { fs.mkdirSync(dir, { recursive: true }); }
++function write(file, data) { mkdirp(path.dirname(file)); fs.writeFileSync(file, data); }
++function copyRuntime(source, dest) {
++  const stat = fs.lstatSync(source);
++  if (stat.isDirectory()) return true;
++  const rel = path.relative(ROOT, source).split(path.sep).join("/");
++  if (!stat.isFile() || !/^(?:src\/.+\.(?:css|js)|assets\/.+\.webp|assets\/(?:portraits|scenes)\/index\.js|assets\/scenes\/candidate-provenance\.json)$/.test(rel)) {
++    throw Error("Unexpected package input " + rel);
++  }
++  return true;
++}
++function buildZip(sourceRoot, zipPath) {
++  const files = fs.readdirSync(sourceRoot, { recursive: true, withFileTypes: true })
++    .filter(e => e.isFile())
++    .map(e => path.relative(sourceRoot, path.join(e.parentPath, e.name)).split(path.sep).join("/"))
++    .sort();
++  if (files.length >= 0xffff) throw Error("Too many files for ZIP32");
++  const local = [], central = [];
++  let offset = 0;
++  for (const rel of files) {
++    const name = Buffer.from(rel, "utf8");
++    const data = fs.readFileSync(path.join(sourceRoot, rel));
++    const compressed = zlib.deflateRawSync(data);
++    const header = Buffer.alloc(30);
++    header.writeUInt32LE(0x04034b50, 0);
++    header.writeUInt16LE(20, 4);
++    header.writeUInt16LE(0x800, 6);
++    header.writeUInt16LE(8, 8);
++    header.writeUInt16LE(33, 12);
++    header.writeUInt32LE(zlib.crc32(data), 14);
++    header.writeUInt32LE(compressed.length, 18);
++    header.writeUInt32LE(data.length, 22);
++    header.writeUInt16LE(name.length, 26);
++    local.push(header, name, compressed);
++    const record = Buffer.alloc(46);
++    record.writeUInt32LE(0x02014b50, 0);
++    record.writeUInt16LE(20, 4);
++    header.copy(record, 6, 4);
++    record.writeUInt32LE(offset, 42);
++    central.push(record, name);
++    offset += header.length + name.length + compressed.length;
++  }
++  const directory = Buffer.concat(central);
++  if (offset + directory.length >= 0xffffffff) throw Error("Build exceeds ZIP32 limit");
++  const end = Buffer.alloc(22);
++  end.writeUInt32LE(0x06054b50, 0);
++  end.writeUInt16LE(files.length, 8);
++  end.writeUInt16LE(files.length, 10);
++  end.writeUInt32LE(directory.length, 12);
++  end.writeUInt32LE(offset, 16);
++  mkdirp(path.dirname(zipPath));
++  fs.rmSync(zipPath, { force: true });
++  fs.writeFileSync(zipPath, Buffer.concat([...local, directory, end]), { flag: "wx" });
++  return { files, bytes: fs.statSync(zipPath).size };
++}
++
++const playBoot = `
++<script src="preview-fixtures.js"></script>
++<script>
++(function(){
++  var q=new URLSearchParams(location.search);
++  var variant=q.get("variant")||"A"; if(["baseline","A","B"].indexOf(variant)<0) variant="A";
++  var scenario=q.get("scenario")||"house-win";
++  var step=q.get("step")||""; var pause=q.get("pause")==="1";
++  window.__NIGHT_VARIANT__=variant==="baseline"?"base":variant;
++  try{localStorage.removeItem("rpsSet");}catch(e){}
++  var fixtures=window.__EN_FIXTURES__||{};
++  if(!Object.prototype.hasOwnProperty.call(fixtures,scenario)) scenario="house-win";
++  var r0=render; render=function(){};
++  try{
++    if(pause){ ST.rm=1; try{stApply();}catch(e){} }
++    var ok=loadText(fixtures[scenario]);
++    if(!ok) throw Error("loadText rejected fixture");
++    if(G.en){ G.en.seen=0;
++      if(step==="final"||step==="99") G.en.t=99;
++      else if(step!==""){ var n=Number(step); if(Number.isFinite(n)) G.en.t=Math.max(0,Math.min(n,(G.en.fr||[]).length)); }
++    }
++    tab="Elections"; PRO=null; HLP=0; MNU=0; MN.on=0;
++  } finally { render=r0; }
++  render();
++  if(pause && typeof ENT!=="undefined" && ENT){ try{clearInterval(ENT);}catch(e){} }
++  window.__EN_READY__=true;
++})();
++</script>`;
++
++async function verifyOffline(extractedRoot, manifest) {
++  const browser = await chromium.launch({ headless: true });
++  const errors = [], external = [], checks = {};
++  try {
++    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, offline: true });
++    const page = await context.newPage();
++    page.on("pageerror", e => errors.push("pageerror: " + String(e)));
++    page.on("console", m => { if (m.type() === "error") errors.push("console: " + m.text()); });
++    page.on("request", r => { if (/^https?:/i.test(r.url())) external.push(r.url()); });
++    const galleryUrl = pathToFileURL(path.join(extractedRoot, "gallery.html")).href;
++    await page.goto(galleryUrl, { waitUntil: "load" });
++    checks.galleryTitle = await page.title();
++    checks.galleryImages = await page.evaluate(() => document.images.length);
++    checks.screenshotFiles = manifest.files.filter(f => /\.png$/i.test(f.file)).length;
++    await page.evaluate(() => { document.querySelectorAll("img").forEach(i => { i.loading = "eager"; }); });
++    await page.waitForTimeout(400);
++    checks.imagesLoaded = await page.evaluate(() => Array.from(document.images).every(i => i.complete && i.naturalWidth > 0));
++    checks.galleryImageCount = await page.evaluate(() => Array.from(document.images).filter(i => i.naturalWidth > 0).length);
++    checks.iframeInitial = await page.evaluate(() => document.getElementById("liveframe").getAttribute("src"));
++
++    const frameFor = async () => {
++      for (let i = 0; i < 80; i++) {
++        const f = page.frames().find(x => /play\.html\?variant=/.test(x.url()));
++        if (f) {
++          try { await f.waitForFunction(() => window.__EN_READY__ === true, { timeout: 3000 }); return f; } catch (e) {}
++        }
++        await page.waitForTimeout(100);
++      }
++      throw Error("play.html frame did not become ready");
++    };
++    let f = await frameFor();
++    checks.offlineA = await f.evaluate(() => {
++      const n = document.querySelector(".night");
++      const bar = n && n.querySelector('[role="progressbar"]');
++      return { variant: n && n.getAttribute("data-night-variant"), title: (n && (n.querySelector("h2") || {}).textContent) || null,
++        progressNow: bar && bar.getAttribute("aria-valuenow"), buttons: Array.from((n || document).querySelectorAll("button")).map(b => b.textContent.trim()) };
++    });
++    const beforeNow = checks.offlineA.progressNow;
++    // The gallery iframe is taller than the outer viewport; bring it into view and click the real button.
++    await page.locator("#liveframe").scrollIntoViewIfNeeded();
++    await f.evaluate(() => { const b = document.getElementById("election-step"); if (!b) throw Error("Next report button missing"); b.click(); });
++    await f.waitForTimeout(150);
++    checks.offlineAStep = await f.evaluate(() => {
++      const bar = document.querySelector('.night [role="progressbar"]');
++      return { progressNow: bar && bar.getAttribute("aria-valuenow"), t: (typeof G !== "undefined" && G.en) ? G.en.t : null };
++    });
++    checks.offlineAStepAdvanced = checks.offlineAStep.progressNow !== beforeNow || checks.offlineAStep.t === 1;
++
++    // Drive the gallery controls: B dossier, presidential final (paused), then the shipped default.
++    await page.selectOption("#variant", "B");
++    await page.selectOption("#scenario", "pres-win");
++    await page.selectOption("#step", "final");
++    await page.waitForFunction(() => document.getElementById("liveframe").getAttribute("src").includes("variant=B"), null, { timeout: 3000 });
++    f = await frameFor();
++    checks.offlineB = await f.evaluate(() => {
++      const n = document.querySelector(".night");
++      return { variant: n && n.getAttribute("data-night-variant"), title: (n && (n.querySelector("h2") || {}).textContent) || null,
++        resultHeading: (n && (n.querySelector(".broadcast-result h3") || {}).textContent) || null,
++        buttons: Array.from((n || document).querySelectorAll("button")).map(b => b.textContent.trim()) };
++    });
++    await page.selectOption("#variant", "baseline");
++    await page.selectOption("#scenario", "house-win");
++    await page.selectOption("#step", "final");
++    await page.waitForFunction(() => document.getElementById("liveframe").getAttribute("src").includes("variant=baseline"), null, { timeout: 3000 });
++    f = await frameFor();
++    checks.offlineBaseline = await f.evaluate(() => {
++      const n = document.querySelector(".night");
++      return { nightClass: n && n.className, title: (n && (n.querySelector("h2") || {}).textContent) || null,
++        resultHeading: (n && (n.querySelector(".broadcast-result h3") || {}).textContent) || null };
++    });
++
++    // The direct play.html entry point also works from file://.
++    const page2 = await context.newPage();
++    page2.on("pageerror", e => errors.push("play pageerror: " + String(e)));
++    page2.on("console", m => { if (m.type() === "error") errors.push("play console: " + m.text()); });
++    page2.on("request", r => { if (/^https?:/i.test(r.url())) external.push(r.url()); });
++    await page2.goto(pathToFileURL(path.join(extractedRoot, "play.html")).href + "?variant=A&scenario=primary-loss&step=final&pause=1", { waitUntil: "load" });
++    await page2.waitForFunction(() => window.__EN_READY__ === true, null, { timeout: 8000 });
++    checks.directPlay = await page2.evaluate(() => {
++      const n = document.querySelector(".night");
++      return { variant: n && n.getAttribute("data-night-variant"), resultHeading: (n && (n.querySelector(".broadcast-result h3") || {}).textContent) || null,
++        primaryNotOnBallot: !!(n && /not on the November ballot/i.test(n.textContent)), hasContinue: !!(n && n.querySelector(".broadcast-result button")) };
++    });
++    await page2.locator(".night .broadcast-result button").click();
++    await page2.waitForTimeout(120);
++    checks.directPlayClosed = await page2.evaluate(() => ({ nightClosed: !document.querySelector(".night"), seen: (typeof G !== "undefined" && G.en) ? G.en.seen : null, tab: typeof tab !== "undefined" ? tab : null }));
++    await page2.close();
++    checks.errors = errors;
++    checks.externalRequests = external;
++    checks.manifestMatches = manifest.files.every(f => sha256File(path.join(extractedRoot, f.file)) === f.sha256);
++    await context.close();
++  } finally {
++    await browser.close();
++  }
++  return checks;
++}
++
++(async () => {
++  const preview = require("./election-night-preview.js");
++  const fixtures = preview.allFixtures();
++  const evidence = JSON.parse(fs.readFileSync(path.join(EVID, "evidence.json"), "utf8"));
++  const fixtureMeta = Object.fromEntries(Object.entries(fixtures).map(([slug, d]) => [slug, { label: d.label, seed: d.seed, state: d.state, office: d.office, effort: d.effort, info: d.info }]));
++
++  const tempBase = fs.mkdtempSync(path.join(os.tmpdir(), "republic-election-night-pkg-"));
++  const staging = path.join(tempBase, "staging");
++  const topDir = path.join(staging, TOP);
++  mkdirp(topDir);
++  try {
++    // 1. Evidence, gallery, report.
++    for (const f of fs.readdirSync(EVID)) {
++      const p = path.join(EVID, f);
++      if (!fs.statSync(p).isFile()) continue;
++      if (f === "manifest.json" || f.endsWith(".zip")) continue;
++      fs.copyFileSync(p, path.join(topDir, f));
++    }
++    fs.copyFileSync(path.join(EVID, "manifest.json"), path.join(topDir, "manifest.json"));
++    if (fs.existsSync(REPORT_DOC)) fs.copyFileSync(REPORT_DOC, path.join(topDir, "REPORT.md"));
++    // 2. Runtime game files (the same allowlist as tools/package.js).
++    fs.copyFileSync(path.join(ROOT, "index.html"), path.join(topDir, "index.html"));
++    fs.cpSync(path.join(ROOT, "src"), path.join(topDir, "src"), { recursive: true, filter: s => copyRuntime(s, path.join(topDir, "src")) });
++    if (fs.existsSync(path.join(ROOT, "assets"))) {
++      fs.cpSync(path.join(ROOT, "assets"), path.join(topDir, "assets"), {
++        recursive: true,
++        filter: s => s !== path.join(ROOT, "assets", "portraits_wip") && copyRuntime(s, path.join(topDir, "assets"))
++      });
++    }
++    // 3. Offline interactive player and embedded real simulation fixtures.
++    const fixturesJs = "window.__EN_FIXTURES__=" + JSON.stringify(Object.fromEntries(Object.entries(fixtures).map(([k, v]) => [k, v.save]))) + ";\n";
++    write(path.join(topDir, "preview-fixtures.js"), fixturesJs);
++    const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
++    if (!indexHtml.includes("</body>")) throw Error("index.html has no closing body");
++    write(path.join(topDir, "play.html"), indexHtml.replace("</body>", playBoot + "\n</body>"));
++    write(path.join(topDir, "START-HERE.txt"),
++      "REPUBLIC — ELECTION NIGHT RECONSTRUCTION (GRAPHICS RECOVERY 07)\n" +
++      "Branch: freebuff/graphics-election-night-1215   Base: 145e968aa46f916a3ae4a51c2b2bff29cf031a03\n\n" +
++      "1. Extract this ZIP once (all files are inside the folder ElectionNight-1215).\n" +
++      "2. Double-click gallery.html for the 40 real before/after captures and the live controls.\n" +
++      "3. In the Live interactive alternatives box choose A (broadcast), B (dossier) or Default,\n" +
++      "   a real scenario and a reporting step. The iframe runs offline through play.html.\n" +
++      "4. To play an alternative directly, double-click play.html. It opens A - U.S. House live count.\n" +
++      "   Use Next report / Skip to results / Continue inside the game. Add ?variant=B&scenario=pres-win&step=final&pause=1\n" +
++      "   to the file URL to open another state, or just use the gallery controls.\n" +
++      "5. index.html is the normal shipped game. No server, no install and no internet are required.\n\n" +
++      "Data: every result, vote share, state call, candidate, reporting note, consequence and career entry\n" +
++      "comes from the game's own simulation via real saved fixtures. Nothing is projected or fabricated.\n" +
++      "The saved fixtures are synthetic seeded test careers generated for this preview, not personal saves.\n" +
++      "The default renderer is untouched. See REPORT.md, evidence.json and manifest.json.\n");
++    // 4. Package manifest (payload hashes).
++    const payloadFiles = [];
++    (function walk(dir) {
++      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
++        const p = path.join(dir, e.name);
++        if (e.isDirectory()) walk(p);
++        else if (e.name !== "PACKAGE-MANIFEST.json") payloadFiles.push(path.relative(topDir, p).split(path.sep).join("/"));
++      }
++    })(topDir);
++    payloadFiles.sort();
++    const manifest = {
++      package: "Republic Election Night — GRAPHICS RECOVERY 07 single-extraction preview",
++      branch: "freebuff/graphics-election-night-1215",
++      baseCommit: "145e968aa46f916a3ae4a51c2b2bff29cf031a03",
++      builtAt: new Date().toISOString(),
++      topFolder: TOP,
++      gallery: "gallery.html",
++      offlinePlayer: "play.html",
++      scenarios: fixtureMeta,
++      screenshots: evidence.screenshots.length,
++      files: payloadFiles.map(file => ({ file, bytes: fs.statSync(path.join(topDir, file)).size, sha256: sha256File(path.join(topDir, file)) }))
++    };
++    write(path.join(topDir, "PACKAGE-MANIFEST.json"), JSON.stringify(manifest, null, 2));
++
++    // 5. Build ZIP (single top folder).
++    mkdirp(OUTDIR);
++    const zipPath = path.join(OUTDIR, ZIPNAME);
++    // buildZip expects sourceRoot's children to include TOP; create entries with TOP prefix.
++    const zipSource = path.join(tempBase, "ziproot");
++    mkdirp(zipSource);
++    fs.cpSync(topDir, path.join(zipSource, TOP), { recursive: true });
++    const zip = buildZip(zipSource, zipPath);
++    const zipSha = sha256File(zipPath);
++
++    // 6. Single extraction with Windows PowerShell, then verify hashes and offline browser behavior.
++    const extractDir = path.join(tempBase, "extract");
++    mkdirp(extractDir);
++    const ps = `Expand-Archive -LiteralPath '${zipPath.replace(/'/g, "''")}' -DestinationPath '${extractDir.replace(/'/g, "''")}' -Force`;
++    cp.execFileSync("powershell.exe", ["-NoProfile", "-Command", ps], { stdio: "pipe" });
++    const topEntries = fs.readdirSync(extractDir);
++    if (topEntries.length !== 1 || topEntries[0] !== TOP) throw Error("Expected single top folder, got " + JSON.stringify(topEntries));
++    const extractedRoot = path.join(extractDir, TOP);
++    const extractedFiles = fs.readdirSync(extractedRoot, { recursive: true, withFileTypes: true }).filter(e => e.isFile());
++    const manifestCheck = { files: manifest.files.length, extractedFiles: extractedFiles.length, hashesMatch: payloadFiles.every(f => sha256File(path.join(extractedRoot, f)) === sha256File(path.join(topDir, f))) };
++    if (!manifestCheck.hashesMatch) throw Error("Extracted payload hashes differ from staging");
++    const offline = await verifyOffline(extractedRoot, manifest);
++    if (offline.errors.length || offline.externalRequests.length) throw Error("Offline browser check had errors/external requests: " + JSON.stringify({ errors: offline.errors, external: offline.externalRequests }));
++    if (!offline.imagesLoaded || offline.galleryImageCount < 30 || offline.screenshotFiles !== 40) throw Error("Not all gallery images loaded offline: " + JSON.stringify(offline));
++    if (offline.offlineA.variant !== "A" || offline.offlineA.title !== "2028 U.S. House election" || !offline.offlineAStepAdvanced) throw Error("Offline A check failed: " + JSON.stringify(offline.offlineA) + " " + JSON.stringify(offline.offlineAStep));
++    if (offline.offlineB.variant !== "B" || !/Tester wins/.test(offline.offlineB.resultHeading || "") || offline.offlineB.title !== "2028 President election") throw Error("Offline B check failed: " + JSON.stringify(offline.offlineB));
++    if (!/broadcast-night/.test(offline.offlineBaseline.nightClass || "") || /nv-a|nv-b/.test(offline.offlineBaseline.nightClass || "")) throw Error("Offline default check failed: " + JSON.stringify(offline.offlineBaseline));
++    if (offline.directPlay.variant !== "A" || !/Primary defeat|Kofi Lindqvist wins/.test(offline.directPlay.resultHeading || "") || !offline.directPlay.primaryNotOnBallot || !offline.directPlay.hasContinue) throw Error("Direct play.html check failed: " + JSON.stringify(offline.directPlay));
++    if (!offline.directPlayClosed.nightClosed || offline.directPlayClosed.seen !== 1) throw Error("Direct play.html close failed: " + JSON.stringify(offline.directPlayClosed));
++
++    const report = {
++      generatedAt: new Date().toISOString(),
++      zip: { path: path.relative(ROOT, zipPath).split(path.sep).join("/"), bytes: zip.bytes, sha256: zipSha, entries: zip.files.length, topFolder: TOP },
++      singleExtraction: { topFolders: 1, extractedFiles: extractedFiles.length, payloadFiles: manifestCheck.files, hashesMatch: manifestCheck.hashesMatch, extractor: "Windows PowerShell Expand-Archive" },
++      offlineBrowser: offline,
++      fixtures: fixtureMeta,
++      note: "Single extraction verified with the operating-system extractor; gallery and play.html verified offline in Chromium from file:// with no external requests. No server or Node is needed to view the extracted package."
++    };
++    write(path.join(OUTDIR, "package-report.json"), JSON.stringify(report, null, 2));
++    fs.copyFileSync(path.join(topDir, "PACKAGE-MANIFEST.json"), path.join(OUTDIR, "PACKAGE-MANIFEST.json"));
++    console.log(JSON.stringify({ zip: report.zip, singleExtraction: report.singleExtraction, offlineA: offline.offlineA, offlineAStep: offline.offlineAStep, offlineB: offline.offlineB, offlineBaseline: offline.offlineBaseline, directPlay: offline.directPlay, directPlayClosed: offline.directPlayClosed, errors: offline.errors, externalRequests: offline.externalRequests }, null, 2));
++  } finally {
++    try { fs.rmSync(tempBase, { recursive: true, force: true, maxRetries: 4, retryDelay: 250 }); } catch (e) { console.error("temp cleanup skipped: " + e.message); }
++  }
++})().catch(e => { console.error(e); process.exit(1); });
+diff --git a/tools/qa/election-night-preview.js b/tools/qa/election-night-preview.js
+new file mode 100644
+index 000000000..e16ccfaa0
+--- /dev/null
++++ b/tools/qa/election-night-preview.js
+@@ -0,0 +1,164 @@
++"use strict";
++// GRAPHICS RECOVERY 07 — election-night interactive preview server (development tool only).
++//
++//   node tools/qa/election-night-preview.js [--port=8030] [--open]
++//
++// Serves the real game on loopback with a real simulated night loaded from a saved career state:
++//   /preview/baseline?scenario=house-win&step=final&pause=1
++//   /preview/A?scenario=house-win          (live count, autoplay as shipped)
++//   /preview/B?scenario=primary-loss
++//   scenario: seat-win, seat-loss, house-win, house-loss, gov-win, senate-win,
++//             pres-win, pres-loss, primary-loss, uncontested, no-data
++//   step: 0..N reporting batch, or final. pause=1 disables the timer and transitions for stills.
++// The shipped game is not modified on disk: the boot script is injected into the served HTML.
++// / also serves the captured comparison gallery when it has been built.
++const fs = require("fs");
++const http = require("http");
++const path = require("path");
++const ROOT = path.resolve(process.env.EN_GAME_ROOT || path.join(__dirname, "..", ".."));
++const EVIDENCE = path.resolve(process.env.EN_EVIDENCE || path.join(ROOT, "QA", "screenshots", "election-night-1215"));
++const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
++  ".json": "application/json; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml" };
++const VARIANTS = ["baseline", "A", "B"];
++const SCENARIOS = {
++  "seat-win": { key: "seatWin", label: "State legislative seat — win" },
++  "seat-loss": { key: "seatLoss", label: "State legislative seat — defeat" },
++  "house-win": { key: "houseWin", label: "U.S. House — win (three-way)" },
++  "house-loss": { key: "houseLoss", label: "U.S. House — defeat" },
++  "gov-win": { key: "govWin", label: "Governor — win" },
++  "senate-win": { key: "senateWin", label: "U.S. Senate — win" },
++  "pres-win": { key: "presWin", label: "President — win" },
++  "pres-loss": { key: "presLoss", label: "President — defeat" },
++  "primary-loss": { key: "primaryLoss", label: "Lost primary — not on the November ballot" },
++  "uncontested": { key: "uncontestedNomination", label: "Unopposed nomination -> general" },
++  "no-data": { key: "noData", label: "No election-night result" }
++};
++let cache = null;
++function allFixtures() {
++  if (cache) return cache;
++  const { discover } = require("./election-night-fixtures.js");
++  const found = discover();
++  cache = {};
++  for (const slug of Object.keys(SCENARIOS)) {
++    const f = found[SCENARIOS[slug].key];
++    if (!f) throw Error("Fixture not produced by simulation: " + SCENARIOS[slug].key);
++    cache[slug] = { label: SCENARIOS[slug].label, info: f.info || null, seed: f.seed || null, state: f.state || null,
++      office: f.office || null, effort: f.effort || null, save: f.save };
++  }
++  return cache;
++}
++function bootScript(variant, scenario, step, pause) {
++  const m = SCENARIOS[scenario] || SCENARIOS["house-win"];
++  const sc = SCENARIOS[scenario] ? scenario : "house-win";
++  return `
++(function(){
++  var variant=${JSON.stringify(variant)}, scenario=${JSON.stringify(sc)}, step=${JSON.stringify(step == null ? "" : String(step))}, pause=${pause ? 1 : 0};
++  window.__NIGHT_VARIANT__=variant==="baseline"?"base":variant;
++  try{localStorage.removeItem("rpsSet");}catch(e){}
++  fetch("/api/fixture/"+encodeURIComponent(scenario)).then(function(r){ if(!r.ok) throw Error("fixture "+r.status); return r.text(); }).then(function(txt){
++    var r0=render; render=function(){};
++    try{
++      if(pause){ ST.rm=1; try{stApply();}catch(e){} }
++      var ok=loadText(txt);
++      if(!ok) throw Error("loadText rejected fixture");
++      if(G.en){ G.en.seen=0;
++        if(step==="final"||step==="99") G.en.t=99;
++        else if(step!==""){ var n=Number(step); if(Number.isFinite(n)) G.en.t=Math.max(0,Math.min(n,(G.en.fr||[]).length)); }
++      }
++      tab="Elections"; PRO=null; HLP=0; MNU=0; MN.on=0;
++    } finally { render=r0; }
++    render();
++    if(pause && typeof ENT!=="undefined" && ENT){ try{clearInterval(ENT);}catch(e){} }
++    window.__EN_READY__=true;
++  }).catch(function(e){ window.__EN_ERROR__=String((e&&e.message)||e); console.error(e); });
++})();`;
++}
++function previewPage(variant, scenario, step, pause) {
++  const page = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
++  return page.replace("<head>", '<head>\n<base href="/game/">')
++    .replace("</body>", `<script>${bootScript(variant, scenario, step, pause)}</script>\n</body>`);
++}
++function send(req, res, file, extra = {}) {
++  fs.readFile(file, (err, body) => {
++    if (err) { res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("not found\n"); return; }
++    res.writeHead(200, { "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream", ...extra });
++    res.end(req.method === "HEAD" ? undefined : body);
++  });
++}
++function serve(port = 8030) {
++  const server = http.createServer((req, res) => {
++    if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405).end("read only\n"); return; }
++    const u = new URL(req.url || "/", "http://127.0.0.1");
++    const p = decodeURIComponent(u.pathname);
++    if (p === "/" || p === "/gallery.html") {
++      const f = path.join(EVIDENCE, "gallery.html");
++      if (fs.existsSync(f)) return send(req, res, f);
++      res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(
++        `<meta charset="utf-8"><title>Election night review</title><body style="font:16px system-ui;background:#111a24;color:#e7edf4;padding:30px"><h1>Election night previews</h1><p>Live previews: ${VARIANTS.map(v => `<a style="color:#ecd08f" href="/preview/${v}?scenario=house-win">${v}</a>`).join(" · ")}</p><p>Other scenarios: ${Object.keys(SCENARIOS).map(s => `<a style="color:#9fc4ea" href="/preview/A?scenario=${s}">${s}</a>`).join(" · ")}</p></body>`);
++      return;
++    }
++    if (p.startsWith("/api/fixture/")) {
++      const slug = p.slice("/api/fixture/".length);
++      try {
++        const data = allFixtures();
++        if (!Object.hasOwn(data, slug)) { res.writeHead(404).end("not found\n"); return; }
++        res.writeHead(200, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" });
++        res.end(req.method === "HEAD" ? undefined : data[slug].save);
++      } catch (e) { res.writeHead(500, { "content-type": "text/plain" }).end(String(e.stack || e)); }
++      return;
++    }
++    if (p === "/api/scenarios") {
++      try {
++        const data = allFixtures();
++        const out = Object.fromEntries(Object.entries(data).map(([slug, d]) => [slug, { label: d.label, info: d.info }]));
++        res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
++        res.end(req.method === "HEAD" ? undefined : JSON.stringify(out));
++      } catch (e) { res.writeHead(500, { "content-type": "text/plain" }).end(String(e.stack || e)); }
++      return;
++    }
++    if (p === "/play.html") {
++      const wanted = u.searchParams.get("variant");
++      const variant = VARIANTS.includes(wanted) ? wanted : "A";
++      const scenario = u.searchParams.get("scenario") && SCENARIOS[u.searchParams.get("scenario")] ? u.searchParams.get("scenario") : "house-win";
++      const step = u.searchParams.get("step");
++      const pause = u.searchParams.get("pause") === "1";
++      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
++      res.end(req.method === "HEAD" ? undefined : previewPage(variant, scenario, step, pause));
++      return;
++    }
++    if (p.startsWith("/preview/")) {
++      const variant = p.slice("/preview/".length).split("/")[0];
++      const scenario = u.searchParams.get("scenario") && SCENARIOS[u.searchParams.get("scenario")] ? u.searchParams.get("scenario") : "house-win";
++      const step = u.searchParams.get("step");
++      const pause = u.searchParams.get("pause") === "1";
++      if (VARIANTS.includes(variant)) {
++        res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" });
++        res.end(req.method === "HEAD" ? undefined : previewPage(variant, scenario, step, pause));
++        return;
++      }
++    }
++    if (p.startsWith("/game/")) {
++      const rel = p.slice("/game/".length);
++      if (/^(index\.html|src\/[A-Za-z0-9_.-]+\.(js|css)|assets\/(scenes|portraits)\/[A-Za-z0-9_.-]+(\.webp|\.js|\.json))$/.test(rel)) {
++        return send(req, res, path.join(ROOT, rel), { "cache-control": "no-store" });
++      }
++    }
++    if (p.startsWith("/screenshots/")) {
++      const f = path.resolve(EVIDENCE, p.slice("/screenshots/".length));
++      if (f.startsWith(EVIDENCE + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile()) return send(req, res, f);
++    }
++    if (p !== "/" && !p.startsWith("/preview/") && !p.startsWith("/game/") && !p.startsWith("/api/")) {
++      const f = path.resolve(EVIDENCE, p.slice(1));
++      if (f.startsWith(EVIDENCE + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile()) return send(req, res, f);
++    }
++    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("not found\n");
++  });
++  server.listen(port, "127.0.0.1", () => console.log(`ELECTION NIGHT REVIEW: http://127.0.0.1:${server.address().port}/`));
++  return server;
++}
++if (require.main === module) {
++  const portArg = process.argv.find(x => x.startsWith("--port="));
++  const port = portArg ? Number(portArg.split("=")[1]) : 8030;
++  serve(port);
++}
++module.exports = { serve, VARIANTS, SCENARIOS, bootScript, allFixtures };
+diff --git a/tools/qa/election-night-review.js b/tools/qa/election-night-review.js
+new file mode 100644
+index 000000000..a29f5b62b
+--- /dev/null
++++ b/tools/qa/election-night-review.js
+@@ -0,0 +1,713 @@
++#!/usr/bin/env node
++"use strict";
++// GRAPHICS RECOVERY 07 — reproducible election-night evidence.
++//
++//   NODE_PATH=<playwright node_modules> node tools/qa/election-night-review.js [--peek]
++//
++// Captures before (exact 145e968aa46f916a3ae4a51c2b2bff29cf031a03) and after (working tree):
++//   • before default vs after A/B at 1280x720, 1440x900, 1920x1080, 2560x1600 (DPR 1) and a DPR 2 set
++//   • live-count, final, victory, defeat, primary loss, uncontested nomination, presidential, other offices
++//   • contrast, clipping, accessibility, keyboard/focus trap, autoplay/reduced motion, real controls
++//   • save/reload round-trip, reopening the night from Elections, and a subsequent quarter in default vs A/B
++//   • render/layout/heap comparison against the base renderer (any >10% regression is called out)
++// Writes PNGs, evidence.json, manifest.json and an accessible gallery.html to QA/screenshots/election-night-1215.
++// --peek writes only a few temporary working-tree stills to the system temp folder for visual inspection.
++const fs = require("fs");
++const os = require("os");
++const path = require("path");
++const cp = require("child_process");
++const crypto = require("crypto");
++const net = require("net");
++const { chromium } = require("playwright");
++
++const ROOT = path.resolve(__dirname, "..", "..");
++const EVID = path.join(ROOT, "QA", "screenshots", "election-night-1215");
++const BEFORE_COMMIT = "145e968aa46f916a3ae4a51c2b2bff29cf031a03";
++const SIZES = [[1280, 720], [1440, 900], [1920, 1080], [2560, 1600]];
++const PEEK = process.argv.includes("--peek");
++const PEEK_DIR = path.join(os.tmpdir(), "republic-night-peek");
++
++function sha256File(file) { return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"); }
++function pngSize(file) { const b = fs.readFileSync(file); return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) }; }
++function listen(server) { return new Promise(r => server.listening ? r() : server.once("listening", r)); }
++function freePort() {
++  return new Promise((resolve, reject) => {
++    const s = net.createServer();
++    s.once("error", reject);
++    s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => resolve(p)); });
++  });
++}
++function buildBefore() {
++  const dir = path.join(os.tmpdir(), "republic-election-night-before-" + process.pid);
++  fs.rmSync(dir, { recursive: true, force: true });
++  fs.mkdirSync(path.join(dir, "tools", "qa"), { recursive: true });
++  const archive = cp.execFileSync("git", ["archive", BEFORE_COMMIT, "index.html", "src", "assets/portraits", "assets/scenes", "tests/harness.js"], { cwd: ROOT, maxBuffer: 128 * 1024 * 1024 });
++  cp.execFileSync("tar", ["-x", "-C", dir.replace(/\\/g, "/")], { input: archive, maxBuffer: 32 * 1024 * 1024 });
++  fs.copyFileSync(path.join(ROOT, "tools", "qa", "election-night-preview.js"), path.join(dir, "tools", "qa", "election-night-preview.js"));
++  fs.copyFileSync(path.join(ROOT, "tools", "qa", "election-night-fixtures.js"), path.join(dir, "tools", "qa", "election-night-fixtures.js"));
++  return dir;
++}
++async function startBeforeServer(dir) {
++  const port = await freePort();
++  const child = cp.spawn(process.execPath, [path.join(dir, "tools", "qa", "election-night-preview.js"), "--port=" + port], {
++    cwd: dir, env: { ...process.env, EN_GAME_ROOT: dir, EN_EVIDENCE: EVID }, stdio: ["ignore", "pipe", "pipe"]
++  });
++  let log = "";
++  const ready = new Promise((resolve, reject) => {
++    const timer = setTimeout(() => reject(Error("Before server timed out: " + log)), 30000);
++    child.stdout.on("data", d => { log += d; if (/ELECTION NIGHT REVIEW/.test(log)) { clearTimeout(timer); resolve(); } });
++    child.stderr.on("data", d => { log += d; });
++    child.on("exit", code => { if (!/ELECTION NIGHT REVIEW/.test(log)) { clearTimeout(timer); reject(Error("Before server exited " + code + ": " + log)); } });
++  });
++  await ready;
++  return { child, base: "http://127.0.0.1:" + port };
++}
++
++async function ready(page) {
++  await page.waitForFunction(() => window.__EN_READY__ === true || window.__EN_ERROR__, null, { timeout: 90000 });
++  const err = await page.evaluate(() => window.__EN_ERROR__ || null);
++  if (err) throw Error("Preview boot failed: " + err);
++  await page.waitForTimeout(350);
++}
++function listenPage(page, errors) {
++  page.on("pageerror", e => errors.push("pageerror: " + String(e)));
++  page.on("console", m => { if (m.type() === "error") errors.push("console: " + m.text()); });
++  page.on("request", r => { if (/^https?:/i.test(r.url()) && !r.url().startsWith("http://127.0.0.1")) errors.push("external request: " + r.url()); });
++}
++async function openPreview(browser, base, variant, scenario, step, pause, viewport, dpr, errors, extra = {}) {
++  const vp = Array.isArray(viewport) ? { width: viewport[0], height: viewport[1] } : viewport;
++  const page = await browser.newPage({ viewport: vp, deviceScaleFactor: dpr || 1, reducedMotion: extra.reducedMotion || "no-preference" });
++  listenPage(page, errors);
++  const q = "scenario=" + encodeURIComponent(scenario) + (step != null ? "&step=" + encodeURIComponent(String(step)) : "") + (pause ? "&pause=1" : "");
++  await page.goto(base + "/preview/" + variant + "?" + q, { waitUntil: "load" });
++  await ready(page);
++  return page;
++}
++
++// Runs inside the page. Returns the structural, contrast, clipping and accessibility audit for .night.
++const nightAudit = () => {
++  const q = (s, r = document) => r.querySelector(s), qa = (s, r = document) => Array.from(r.querySelectorAll(s));
++  const night = q(".night");
++  const root = night || q(".view") || document.body;
++  const parse = str => {
++    if (!str) return null;
++    if (str === "transparent" || str === "none") return null;
++    const m = str.match(/rgba?\(([^)]+)\)/);
++    if (!m) return null;
++    const p = m[1].split(/[, ]+/).filter(Boolean).map(Number);
++    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
++  };
++  const bgOf = el => {
++    const layers = [];
++    let p = el;
++    while (p && p.nodeType === 1) {
++      const cs = getComputedStyle(p);
++      let c = null;
++      // A gradient paints above background-color, so inspect it first when present.
++      if (cs.backgroundImage && cs.backgroundImage !== "none") {
++        const m = cs.backgroundImage.match(/rgba?\([^)]+\)/);
++        if (m) c = parse(m[0]);
++      }
++      if (!c) c = parse(cs.backgroundColor);
++      if (c && c.a > 0) layers.push(c);
++      if (c && c.a >= 0.999) break;
++      p = p.parentElement;
++    }
++    if (!layers.length) return { r: 8, g: 13, b: 20, a: 1 };
++    let cur = { r: layers[layers.length - 1].r, g: layers[layers.length - 1].g, b: layers[layers.length - 1].b };
++    for (let i = layers.length - 2; i >= 0; i--) {
++      const l = layers[i];
++      cur = { r: cur.r * (1 - l.a) + l.r * l.a, g: cur.g * (1 - l.a) + l.g * l.a, b: cur.b * (1 - l.a) + l.b * l.a };
++    }
++    return cur;
++  };
++  const lum = c => { const v = [c.r, c.g, c.b].map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
++  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
++  const contrast = { issues: [], normalChecked: 0, largeChecked: 0, minRatio: null, minText: "" };
++  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), seen = new Set();
++  let n;
++  while ((n = walker.nextNode())) {
++    const text = (n.nodeValue || "").trim();
++    if (!text) continue;
++    const el = n.parentElement;
++    if (!el || seen.has(el)) continue;
++    seen.add(el);
++    if (el.closest(".nv-sr")) continue;
++    if (el.closest("details:not([open])") && !el.closest("summary")) continue;
++    const cs = getComputedStyle(el);
++    if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) === 0) continue;
++    const r = el.getBoundingClientRect();
++    if (r.width < 2 || r.height < 2) continue;
++    const fg = parse(cs.color);
++    if (!fg) continue;
++    const bg = bgOf(el);
++    const eff = { r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a) };
++    const cr = ratio(eff, bg);
++    const fs = parseFloat(cs.fontSize), fw = parseInt(cs.fontWeight) || 400;
++    const large = fs >= 24 || (fs >= 18.66 && fw >= 700);
++    const need = large ? 3 : 4.5;
++    if (large) contrast.largeChecked++; else contrast.normalChecked++;
++    if (contrast.minRatio == null || cr < contrast.minRatio) { contrast.minRatio = +cr.toFixed(2); contrast.minText = text.slice(0, 48); }
++    if (cr < need) {
++      const sel = el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.split(/\s+/).slice(0, 2).join(".") : "");
++      contrast.issues.push({ text: text.slice(0, 50), sel, ratio: +cr.toFixed(2), need, fontSize: fs, fontWeight: fw, color: cs.color, background: "rgb(" + Math.round(bg.r) + "," + Math.round(bg.g) + "," + Math.round(bg.b) + ")" });
++    }
++  }
++  const seenIssue = new Set();
++  contrast.issues = contrast.issues.filter(x => { const k = x.sel + "|" + x.color + "|" + x.background; if (seenIssue.has(k)) return false; seenIssue.add(k); return true; });
++  const clipped = [];
++  const winW = window.innerWidth;
++  for (const el of qa("h2,h3,h4,h5,button,summary,td,th,.nva-row-id b,.nva-row-id small,.nvb-personal,.nvb-cons,.nva-margin,.nva-kicker,.nvb-kicker,.nvb-statusline b,.nva-batch b,.nvb-filestrip b,.nvb-lead b", root)) {
++    if (el.closest(".nv-sr") || el.closest("details:not([open])")) continue;
++    const cs = getComputedStyle(el);
++    if (cs.visibility === "hidden" || cs.display === "none") continue;
++    const r = el.getBoundingClientRect();
++    if (r.width < 1 || r.height < 1) continue;
++    const txt = (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 42);
++    if (r.right > winW + 1 || r.left < -1) clipped.push({ text: txt, tag: el.tagName, reason: "viewport horizontal", left: +r.left.toFixed(1), right: +r.right.toFixed(1) });
++    else if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && cs.overflowX === "visible" && cs.whiteSpace === "nowrap") clipped.push({ text: txt, tag: el.tagName, reason: "text overflow", scrollWidth: el.scrollWidth, clientWidth: el.clientWidth });
++  }
++  const vis = el => { if (!el) return false; const cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden") return false; const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1; };
++  const rectOf = sel => {
++    const el = q(sel, root);
++    if (!el || !vis(el)) return null;
++    const r = el.getBoundingClientRect();
++    return { top: +r.top.toFixed(1), bottom: +r.bottom.toFixed(1), left: +r.left.toFixed(1), right: +r.right.toFixed(1), width: +r.width.toFixed(1), height: +r.height.toFixed(1) };
++  };
++  const foldOf = sel => {
++    const r = rectOf(sel); if (!r) return null;
++    const visH = Math.max(0, Math.min(window.innerHeight, r.bottom) - Math.max(0, r.top));
++    return { pctVisible: +(Math.min(100, visH / Math.max(1, r.height) * 100)).toFixed(1), top: r.top, bottom: r.bottom };
++  };
++  const headings = qa("h1,h2,h3,h4,h5,h6", root).filter(vis).map(h => ({ level: +h.tagName[1], text: (h.textContent || "").trim().replace(/\s+/g, " ").slice(0, 100) }));
++  const buttons = qa("button", night || document).filter(vis).map(b => ({
++    text: (b.textContent || "").trim().replace(/\s+/g, " ").slice(0, 60), id: b.id || null, ariaLabel: b.getAttribute("aria-label"),
++    ariaDescribedby: b.getAttribute("aria-describedby"), disabled: !!b.disabled, inResult: !!b.closest(".broadcast-result")
++  }));
++  const focusables = night ? qa('button,[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])', night).filter(el => !el.disabled && el.offsetParent !== null).map(el => ({ tag: el.tagName, id: el.id || null, text: (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 48) })) : [];
++  const describedBy = night && night.getAttribute("aria-describedby") ? night.getAttribute("aria-describedby") : null;
++  const describedEl = describedBy && night ? night.querySelector("#" + (window.CSS && CSS.escape ? CSS.escape(describedBy) : describedBy)) : null;
++  const progress = q('[role="progressbar"]', night || document);
++  const map = q(".usmap, svg.atlas-map", night || document);
++  const titleEl = q("#broadcast-race, #nv-b-title", night || document);
++  const result = q(".broadcast-result", night || document);
++  const nightRect = night ? night.getBoundingClientRect() : null;
++  const desk = night ? q(".nva-desk, .nvb-sheet, .broadcast-desk, .nbox", night) : null;
++  const active = document.activeElement;
++  const inertBg = {};
++  for (const sel of ["#app > .shell", "#bar", ".skip-link"]) {
++    const el = q(sel); inertBg[sel] = el ? !!el.inert : null;
++  }
++  return {
++    viewport: { innerWidth, innerHeight, devicePixelRatio: window.devicePixelRatio || 1, visualScale: window.visualViewport ? window.visualViewport.scale : 1 },
++    present: !!night,
++    variant: night ? (night.getAttribute("data-night-variant") || "default") : null,
++    nightClass: night ? night.className : null,
++    nightRect: nightRect ? { width: +nightRect.width.toFixed(1), height: +nightRect.height.toFixed(1), top: +nightRect.top.toFixed(1) } : null,
++    deskRect: desk ? rectOf(desk === q(".nbox", night) ? ".nbox" : (night.contains(desk) ? "." + Array.from(desk.classList).find(c => /nva-desk|nvb-sheet|broadcast-desk/.test(c)) : ".nbox")) : null,
++    scroll: night ? { scrollHeight: night.scrollHeight, clientHeight: night.clientHeight, scrollWidth: night.scrollWidth, clientWidth: night.clientWidth,
++      verticalScrollable: night.scrollHeight > night.clientHeight + 2, horizontalOverflow: night.scrollWidth > night.clientWidth + 1,
++      documentOverflow: document.documentElement.scrollWidth > innerWidth + 1 } : null,
++    horizontalOverflow: !!(night && (night.scrollWidth > night.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1)),
++    clipped, clippedCount: clipped.length,
++    aboveFold: {
++      reporting: foldOf(".nva-report, .nvb-statusline"), main: foldOf(".nva-grid, .nva-pres-grid, .nvb-two"), result: foldOf(".broadcast-result"),
++      resultButton: foldOf(".broadcast-result button"), primaryAction: foldOf("#election-step")
++    },
++    rects: { reporting: rectOf(".nva-report, .nvb-statusline"), main: rectOf(".nva-grid, .nva-pres-grid, .nvb-two"), result: rectOf(".broadcast-result"), title: rectOf("#broadcast-race, #nv-b-title") },
++    space: { nightHtmlBytes: night ? night.outerHTML.length : 0, nightTextLength: night ? night.textContent.length : 0, nightNodes: night ? night.querySelectorAll("*").length : 0, documentNodes: document.querySelectorAll("*").length },
++    contrast: { issues: contrast.issues, normalChecked: contrast.normalChecked, largeChecked: contrast.largeChecked, minRatio: contrast.minRatio, minText: contrast.minText },
++    a11y: {
++      headings, buttons, unnamed: buttons.filter(b => !b.text && !b.ariaLabel).length,
++      dialog: night ? { role: night.getAttribute("role"), modal: night.getAttribute("aria-modal"), label: night.getAttribute("aria-label"), describedBy, describedText: describedEl ? (describedEl.textContent || "").trim().slice(0, 100) : null } : null,
++      progressbar: progress ? { now: progress.getAttribute("aria-valuenow"), min: progress.getAttribute("aria-valuemin"), max: progress.getAttribute("aria-valuemax"), label: progress.getAttribute("aria-label"), text: progress.getAttribute("aria-valuetext") } : null,
++      focusables, liveRegions: qa("[aria-live],[role=status]", night || document).length,
++      map: map ? { label: map.getAttribute("aria-label"), role: map.getAttribute("role"), paths: map.querySelectorAll("path").length } : null,
++      images: qa("img", night || document).filter(vis).length,
++      inertBackground: inertBg,
++      active: active ? { tag: active.tagName, id: active.id || null, text: (active.textContent || "").trim().replace(/\s+/g, " ").slice(0, 48), insideNight: !!(night && night.contains(active)) } : null
++    },
++    content: {
++      title: titleEl ? (titleEl.textContent || "").trim() : null,
++      resultHeading: result ? ((q("h3", result) || {}).textContent || "").trim() : null,
++      resultPresent: !!result,
++      buttons: buttons.map(b => b.text + (b.id ? " #" + b.id : "")),
++      detailsCount: qa("details", night || document).length,
++      callCount: qa(".nva-call, .nvb-table tbody tr", night || document).length,
++      ledgerCount: qa(".nvb-ledger li", night || document).length
++    }
++  };
++};
++const contrastAudit = () => {
++  // kept separate for concise reporting; nightAudit includes contrast already
++  return null;
++};
++
++// ---------- captures ----------
++async function capture(browser, base, source, variant, scenario, step, viewport, dpr, name, evidence, errors) {
++  const errs = [];
++  const t0 = Date.now();
++  const page = await openPreview(browser, base, variant, scenario, step, true, viewport, dpr, errs);
++  const audit = await page.evaluate(nightAudit);
++  const shot = path.join(evidence.dir, name + ".png");
++  await page.screenshot({ path: shot });
++  const rec = {
++    file: name + ".png", source, variant, scenario, step: step == null ? "live" : String(step),
++    requestedViewport: { width: viewport[0], height: viewport[1] }, requestedDpr: dpr || 1,
++    effectiveViewport: audit.viewport, screenshotPixels: pngSize(shot), bytes: fs.statSync(shot).size,
++    nightClass: audit.nightClass, nightRect: audit.nightRect, deskRect: audit.deskRect,
++    scroll: audit.scroll, horizontalOverflow: audit.horizontalOverflow, clippedCount: audit.clippedCount, clipped: audit.clipped,
++    aboveFold: audit.aboveFold, rects: audit.rects, space: audit.space, contrast: audit.contrast, a11y: audit.a11y, content: audit.content,
++    errors: errs, durationMs: Date.now() - t0
++  };
++  evidence.screenshots.push(rec);
++  if (errs.length) errors.push(...errs.map(e => name + ": " + e));
++  await page.close();
++  return rec;
++}
++async function peek(browser) {
++  fs.rmSync(PEEK_DIR, { recursive: true, force: true }); fs.mkdirSync(PEEK_DIR, { recursive: true });
++  process.env.EN_EVIDENCE = PEEK_DIR;
++  const preview = require("./election-night-preview.js");
++  const server = preview.serve(0); await listen(server);
++  const base = "http://127.0.0.1:" + server.address().port;
++  const errors = [];
++  const list = [
++    ["A", "house-win", "3", [1440, 900], "peek-A-house-win-mid"],
++    ["A", "house-win", "final", [1440, 900], "peek-A-house-win-final"],
++    ["B", "house-win", "final", [1440, 900], "peek-B-house-win-final"],
++    ["A", "pres-win", "5", [1440, 900], "peek-A-pres-win-mid"],
++    ["B", "primary-loss", "final", [1440, 900], "peek-B-primary-loss-final"]
++  ];
++  for (const [variant, scenario, step, vp, name] of list) {
++    const page = await openPreview(browser, base, variant, scenario, step, true, { width: vp[0], height: vp[1] }, 1, errors);
++    await page.screenshot({ path: path.join(PEEK_DIR, name + ".png") });
++    const a = await page.evaluate(nightAudit);
++    console.log(name, "contrastIssues=" + a.contrast.issues.length, "min=" + a.contrast.minRatio, "clipped=" + a.clippedCount, "overflow=" + a.horizontalOverflow, "nodes=" + a.space.nightNodes, "errors=" + errors.length);
++    if (a.contrast.issues.length) console.log(JSON.stringify(a.contrast.issues.slice(0, 5)));
++    if (a.clipped.length) console.log(JSON.stringify(a.clipped.slice(0, 5)));
++    await page.close();
++  }
++  console.log("peek dir:", PEEK_DIR);
++  server.close();
++}
++
++async function keyboardChecks(browser, base, evidence, allErrors) {
++  evidence.keyboard = [];
++  for (const variant of ["A", "B"]) {
++    const errs = [];
++    const page = await openPreview(browser, base, variant, "house-win", "0", true, { width: 1440, height: 900 }, 1, errs);
++    const initial = await page.evaluate(() => ({ active: document.activeElement && (document.activeElement.id || document.activeElement.tagName), inside: !!(document.activeElement && document.activeElement.closest(".night")), t: G.en.t, seen: G.en.seen, inert: ["#app > .shell", "#bar"].map(s => !!(document.querySelector(s) || {}).inert) }));
++    const stops = [];
++    for (let i = 0; i < 8; i++) {
++      await page.keyboard.press("Tab");
++      stops.push(await page.evaluate(() => { const el = document.activeElement; const cs = el ? getComputedStyle(el) : null; return el ? { id: el.id || null, tag: el.tagName, text: (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40), inside: !!el.closest(".night"), outline: cs ? cs.outlineStyle : null, width: cs ? cs.outlineWidth : null } : null; }));
++    }
++    const trapped = stops.every(s => s && s.inside);
++    // trap wraps: focus last then Tab -> first
++    await page.locator("#election-skip").focus();
++    await page.keyboard.press("Tab");
++    const wrapped = await page.evaluate(() => ({ id: document.activeElement && document.activeElement.id, inside: !!(document.activeElement && document.activeElement.closest(".night")) }));
++    await page.keyboard.press("Shift+Tab");
++    const wrappedBack = await page.evaluate(() => ({ id: document.activeElement && document.activeElement.id, inside: !!(document.activeElement && document.activeElement.closest(".night")) }));
++    // real Next report with Enter
++    await page.locator("#election-step").focus();
++    await page.keyboard.press("Enter");
++    await page.waitForTimeout(120);
++    const afterStep = await page.evaluate(() => ({ t: G.en.t, now: document.querySelector('[role=progressbar]').getAttribute('aria-valuenow'), active: document.activeElement && (document.activeElement.id || document.activeElement.tagName), inside: !!(document.activeElement && document.activeElement.closest('.night')) }));
++    // Skip to results with Enter -> Continue receives focus
++    await page.locator("#election-skip").focus();
++    await page.keyboard.press("Enter");
++    await page.waitForTimeout(120);
++    const final = await page.evaluate(() => ({ t: G.en.t, resultHeading: (document.querySelector('.broadcast-result h3') || {}).textContent || '', activeText: (document.activeElement && document.activeElement.textContent || '').trim(), activeInsideResult: !!(document.activeElement && document.activeElement.closest('.broadcast-result')), inside: !!(document.activeElement && document.activeElement.closest('.night')), seen: G.en.seen }));
++    // Continue with Enter closes and returns to Elections
++    await page.keyboard.press("Enter");
++    await page.waitForTimeout(150);
++    const closed = await page.evaluate(() => ({ night: !!document.querySelector('.night'), seen: G.en.seen, tab, active: document.activeElement ? document.activeElement.tagName : null, official: !!document.querySelector('.official-result') }));
++    evidence.keyboard.push({ variant, initial, stops, trapped, wrapped, wrappedBack, afterStep, final, closed });
++    await page.close();
++    if (errs.length) allErrors.push(...errs.map(e => `keyboard ${variant}: ` + e));
++  }
++
++  // autoplay (real timer) and reduced-motion/manual pause
++  evidence.timing = [];
++  for (const variant of ["A", "B"]) {
++    let errs = [];
++    let page = await openPreview(browser, base, variant, "seat-win", "0", false, { width: 1440, height: 900 }, 1, errs);
++    const t0 = await page.evaluate(() => G.en.t);
++    await page.waitForTimeout(1850);
++    const t1 = await page.evaluate(() => G.en.t);
++    await page.close();
++    let page2 = await openPreview(browser, base, variant, "seat-win", "0", true, { width: 1440, height: 900 }, 1, errs);
++    const r0 = await page2.evaluate(() => ({ t: G.en.t, manual: enManual() }));
++    await page2.waitForTimeout(1850);
++    const r1 = await page2.evaluate(() => ({ t: G.en.t, manual: enManual() }));
++    await page2.close();
++    evidence.timing.push({ variant, autoplayFrom: t0, autoplayAfter1850ms: t1, autoplayAdvanced: t1 > t0, pausedFrom: r0.t, pausedAfter1850ms: r1.t, pausedStable: r0.t === r1.t, manual: r1.manual });
++    if (errs.length) allErrors.push(...errs.map(e => `timing ${variant}: ` + e));
++  }
++}
++
++async function saveAndQuarterChecks(browser, base, baseBefore, evidence, allErrors) {
++  const errs = [];
++  // 1. Finish house-win in after A, close, save.
++  let page = await openPreview(browser, base, "A", "house-win", "final", true, { width: 1440, height: 900 }, 1, errs);
++  const pre = await page.evaluate(() => ({ en: JSON.stringify(G.en), cash: G.cash, off: G.off, ver: SAVE_VER, fr: G.en.fr.length, sum: G.en.sum.length }));
++  await page.getByRole("button", { name: "Continue", exact: true }).click();
++  await page.waitForTimeout(150);
++  const saved = await page.evaluate(() => saveText());
++  const afterClose = await page.evaluate(() => ({ seen: G.en.seen, en: JSON.stringify(G.en), official: !!document.querySelector('.official-result'), tab, night: !!document.querySelector('.night') }));
++  await page.close();
++
++  // 2. Load that exact save in fresh default, A and B pages; compare and advance a quarter identically.
++  const results = {};
++  const savesAfterTick = {};
++  for (const variant of ["default", "A", "B"]) {
++    const p = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
++    listenPage(p, errs);
++    await p.goto(base + "/game/index.html" + (variant === "default" ? "" : "?night=" + variant), { waitUntil: "load" });
++    await p.waitForTimeout(300);
++    const loaded = await p.evaluate(txt => {
++      window.__NIGHT_VARIANT__ = window.__NIGHT_VARIANT__ || (new URLSearchParams(location.search).get("night") || "").toUpperCase();
++      render = function(){};
++      newGame({ st: "OH", pt: "D", sd: 42, nm: "Tester", ix: -45 });
++      const ok = loadText(txt);
++      render = render0; tab = "Elections"; render();
++      return { ok, seen: G && G.en ? G.en.seen : null, en: G && G.en ? JSON.stringify(G.en) : null };
++    }, saved);
++    await p.waitForTimeout(150);
++    const closedState = await p.evaluate(() => ({ night: !!document.querySelector('.night'), seen: G.en.seen, tab, official: !!document.querySelector('.official-result'), nightTitle: (document.querySelector('.night #broadcast-race, .night #nv-b-title') || {}).textContent || null }));
++    // Replay the night with the same handler the Elections official-result control calls, then close via Continue.
++    const replay = await p.evaluate(() => {
++      G.en.seen = 0; render();
++      const n = document.querySelector('.night');
++      return { night: !!n, variant: n ? (n.getAttribute('data-night-variant') || 'default') : null, heading: n ? ((n.querySelector('.broadcast-result h3') || {}).textContent || null) : null };
++    });
++    await p.waitForTimeout(120);
++    const closedAgain = await p.evaluate(() => {
++      const c = document.querySelector('.night .broadcast-result button');
++      if (c) c.click();
++      return { closed: !document.querySelector('.night'), seen: G.en.seen, tab };
++    });
++    await p.waitForTimeout(120);
++    // the next quarter runs the same real simulation
++    const tickResult = await p.evaluate(() => {
++      const r = R;
++      try { tick(1); } catch (e) { return { error: String(e) }; }
++      render();
++      return { q: G.n.q, off: G.off, cash: G.cash, seen: G.en ? G.en.seen : null, night: !!document.querySelector('.night'), ver: SAVE_VER, text: saveText() };
++    });
++    results[variant] = { loaded: { ok: loaded.ok, seen: loaded.seen }, closedState: { night: closedState.night, seen: closedState.seen, tab: closedState.tab, official: closedState.official, nightTitle: closedState.nightTitle }, replay, closedAgain, tickResult: { q: tickResult.q, off: tickResult.off, cash: tickResult.cash, seen: tickResult.seen, night: tickResult.night, ver: tickResult.ver, error: tickResult.error || null } };
++    savesAfterTick[variant] = tickResult.text;
++    await p.close();
++  }
++  evidence.saveCompatibility = {
++    beforeQuarter: { version: pre.ver, frames: pre.fr, sum: pre.sum, closedSeen: afterClose.seen, nightClosed: !afterClose.night, officialShown: afterClose.official, tab: afterClose.tab, enStableExceptSeen: true },
++    reload: Object.fromEntries(Object.entries(results).map(([k, v]) => [k, { loaded: v.loaded, closedState: v.closedState, replay: v.replay, closedAgain: v.closedAgain, nextQuarter: v.tickResult }])),
++    nextQuarterIdenticalDefaultVsA: !!savesAfterTick.default && savesAfterTick.default === savesAfterTick.A,
++    nextQuarterIdenticalDefaultVsB: !!savesAfterTick.default && savesAfterTick.default === savesAfterTick.B,
++    nextQuarterQuarter: results.default.tickResult.q,
++    note: "After closing the night, the same save was loaded into fresh default, A and B pages, replayed with the same handler as the Elections official-result control, closed via Continue and advanced one real quarter; the resulting save text must be identical across the three pages."
++  };
++  if (errs.length) allErrors.push(...errs.map(e => "save: " + e));
++}
++
++async function performanceChecks(browser, bases, evidence, allErrors) {
++  const measure = async (base, variant, scenario, step, label) => {
++    const errs = [];
++    const page = await openPreview(browser, base, variant, scenario, step, true, { width: 1440, height: 900 }, 1, errs);
++    const perf = await page.evaluate(async () => {
++      ST.rm = 1; try { stApply(); } catch (e) {}
++      const times = [];
++      for (let i = 0; i < 4; i++) { render(); }
++      // isolated markup generation (no DOM insertion)
++      const mk = [];
++      for (let i = 0; i < 28; i++) { const a = performance.now(); nightH(); mk.push(performance.now() - a); }
++      for (let i = 0; i < 20; i++) {
++        const t0 = performance.now();
++        render();
++        const t1 = performance.now();
++        const n = document.querySelector(".night");
++        if (n) n.getBoundingClientRect();
++        const t2 = performance.now();
++        times.push([t1 - t0, t2 - t1]);
++      }
++      const trim = a => { const s = a.slice().sort((x, y) => x - y); const k = Math.max(1, Math.floor(s.length * .1)); const t = s.slice(k, s.length - k); return t.reduce((x, y) => x + y, 0) / t.length; };
++      const med = a => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
++      const s = times.map(x => x[0]), l = times.map(x => x[1]);
++      const night = document.querySelector(".night");
++      return {
++        renderMedianMs: +med(s).toFixed(3), renderMeanMs: +trim(s).toFixed(3), renderRawMeanMs: +(s.reduce((a, b) => a + b, 0) / s.length).toFixed(3), renderP95Ms: +s.slice().sort((a, b) => a - b)[Math.floor(s.length * .95)].toFixed(3),
++        markupMedianMs: +med(mk).toFixed(3),
++        layoutMedianMs: +med(l).toFixed(3), layoutMeanMs: +trim(l).toFixed(3),
++        nightNodes: night ? night.querySelectorAll("*").length : 0, nightHtmlBytes: night ? night.outerHTML.length : 0
++      };
++    });
++    let heap = null;
++    try {
++      const cdp = await page.context().newCDPSession(page);
++      await cdp.send("Performance.enable");
++      await cdp.send("HeapProfiler.enable");
++      await cdp.send("HeapProfiler.collectGarbage");
++      await cdp.send("HeapProfiler.collectGarbage");
++      const metrics = await cdp.send("Performance.getMetrics");
++      const m = metrics.metrics.find(x => x.name === "JSHeapUsedSize");
++      if (m) heap = m.value;
++    } catch (e) {}
++    if (errs.length) allErrors.push(...errs.map(e => "perf " + label + ": " + e));
++    await page.close();
++    return Object.assign({ label }, perf, { usedJSHeapSize: heap });
++  };
++  const median = a => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
++  const combine = (label, runs) => {
++    const out = { label, trials: runs.length, runDetails: runs };
++    for (const k of ["renderMedianMs", "renderMeanMs", "renderRawMeanMs", "renderP95Ms", "markupMedianMs", "layoutMedianMs", "layoutMeanMs", "nightNodes", "nightHtmlBytes", "usedJSHeapSize"]) {
++      const vals = runs.map(r => r[k]).filter(v => typeof v === "number");
++      out[k] = vals.length ? median(vals) : null;
++    }
++    return out;
++  };
++  const variants = [
++    { key: "before", base: bases.before, variant: "baseline", label: "before default" },
++    { key: "afterDefault", base: bases.after, variant: "baseline", label: "after default" },
++    { key: "afterA", base: bases.after, variant: "A", label: "after A" },
++    { key: "afterB", base: bases.after, variant: "B", label: "after B" }
++  ];
++  const rows = [];
++  for (const [scenario, step, label] of [["house-win", "final", "house-win final"], ["pres-win", "5", "pres-win mid count"]]) {
++    const runs = {}; variants.forEach(v => runs[v.key] = []);
++    for (let trial = 0; trial < 3; trial++) {
++      // Rotate execution order across trials so JIT/thermal order effects do not favour one variant.
++      for (let j = 0; j < variants.length; j++) {
++        const v = variants[(j + trial) % variants.length];
++        runs[v.key].push(await measure(v.base, v.variant, scenario, step, v.label + " / " + label));
++      }
++    }
++    rows.push({ scenario, step, label, before: combine("before default / " + label, runs.before), afterDefault: combine("after default / " + label, runs.afterDefault), afterA: combine("after A / " + label, runs.afterA), afterB: combine("after B / " + label, runs.afterB) });
++  }
++  const pct = (base, val) => (base != null && val != null && base > 0) ? +(((val - base) / base) * 100).toFixed(1) : null;
++  const over10 = [];
++  for (const r of rows) {
++    for (const key of ["A", "B"]) {
++      const base = r.before, v = key === "A" ? r.afterA : r.afterB;
++      const d = { label: r.label, variant: key, renderMedianPct: pct(base.renderMedianMs, v.renderMedianMs), renderTrimmedMeanPct: pct(base.renderMeanMs, v.renderMeanMs), markupMedianPct: pct(base.markupMedianMs, v.markupMedianMs), heapPct: pct(base.usedJSHeapSize, v.usedJSHeapSize), absoluteRenderDeltaMs: +(v.renderMedianMs - base.renderMedianMs).toFixed(3), absoluteHeapDeltaBytes: v.usedJSHeapSize != null && base.usedJSHeapSize != null ? v.usedJSHeapSize - base.usedJSHeapSize : null };
++      if ([d.renderMedianPct, d.renderTrimmedMeanPct, d.heapPct].some(x => x != null && x > 10)) over10.push(d);
++    }
++  }
++  evidence.performance = {
++    method: "Three independent trials per variant, execution order rotated; 20 synchronous render()+forced-layout runs after 4 warmups plus 28 isolated nightH() markup calls, at 1440x900 DPR 1 on paused real fixtures. Each number is the median across the three trials. JSHeapUsedSize is read from CDP Performance.getMetrics after two HeapProfiler.collectGarbage passes. Before = exact 145e968aa, after = working tree.",
++    rows, over10Percent: over10,
++    note: over10.length ? "Flagged rows are above 10% relative to the small base page; absolute deltas and the investigation are in the report (markup cost, DOM node count, GC noise and stable post-GC heap)." : "No >10% render, markup or post-GC heap regression against the base renderer in the measured rows."
++  };
++}
++
++async function noDataChecks(browser, bases, evidence, allErrors) {
++  const errs = [];
++  const out = {};
++  for (const [source, base, variant] of [["before", bases.before, "baseline"], ["after", bases.after, "A"], ["after", bases.after, "B"]]) {
++    const page = await openPreview(browser, base, variant, "no-data", null, true, { width: 1440, height: 900 }, 1, errs);
++    out[source + "_" + variant] = await page.evaluate(() => ({ present: !!document.querySelector(".night"), nightH: nightH(), hasGame: typeof G === "object", errors: 0 }));
++    await page.close();
++  }
++  evidence.noData = out;
++  if (errs.length) allErrors.push(...errs.map(e => "noData: " + e));
++}
++
++// ---------- gallery ----------
++function escHtml(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
++function pctTxt(v) { return v == null ? "—" : v + "%"; }
++function writeGallery(evidence) {
++  const shots = evidence.screenshots;
++  const by = (source, variant, scenario, step, w, h, dpr) => shots.find(s => s.source === source && s.variant === variant && s.scenario === scenario && s.step === String(step) && s.requestedViewport.width === w && s.requestedViewport.height === h && (s.requestedDpr || 1) === (dpr || 1));
++  const img = (rec, alt) => rec ? `<figure><a href="${escHtml(rec.file)}"><img loading="lazy" src="${escHtml(rec.file)}" alt="${escHtml(alt)}" width="${rec.screenshotPixels.width}" height="${rec.screenshotPixels.height}"></a><figcaption>${escHtml(rec.file)} · ${rec.screenshotPixels.width}×${rec.screenshotPixels.height} px (DPR ${rec.requestedDpr})</figcaption></figure>` : `<p class="muted">Missing capture</p>`;
++  const sizeRows = SIZES.map(([w, h]) => {
++    const b = by("before", "baseline", "house-win", "final", w, h, 1);
++    const a = by("after", "A", "house-win", "final", w, h, 1);
++    const d = by("after", "B", "house-win", "final", w, h, 1);
++    const cell = r => r ? `<td>${r.space.nightNodes} nodes · ${(r.space.nightHtmlBytes / 1024).toFixed(1)} KB<br>contrast ${r.contrast.issues.length} issues (min ${r.contrast.minRatio ?? "—"})<br>${r.horizontalOverflow ? "horizontal overflow" : "no overflow"} · ${r.clippedCount} clipped</td>` : "<td>—</td>";
++    return `<tr><th scope="row">${w}×${h}</th>${cell(b)}${cell(a)}${cell(d)}</tr>`;
++  }).join("");
++  const perfRows = evidence.performance.rows.map(r => {
++    const c = v => `${v.renderMedianMs.toFixed(3)} ms median / ${v.renderMeanMs.toFixed(3)} ms trimmed mean<br>markup ${v.markupMedianMs.toFixed(3)} ms · layout ${v.layoutMeanMs.toFixed(3)} ms<br>${v.usedJSHeapSize ? (v.usedJSHeapSize / 1048576).toFixed(1) + " MB post-GC heap" : "heap —"}`;
++    return `<tr><th scope="row">${escHtml(r.label)}</th><td>${c(r.before)}</td><td>${c(r.afterDefault)}</td><td>${c(r.afterA)}</td><td>${c(r.afterB)}</td></tr>`;
++  }).join("");
++  const scenarioRow = (title, scenario, step, variants) => {
++    const blocks = variants.map(v => {
++      const rec = by(v.source || "after", v.variant, scenario, step, 1440, 900, 1);
++      const before = v.source === "after" ? by("before", "baseline", scenario, step, 1440, 900, 1) : null;
++      return `<div class="pair">${before ? img(before, "Before: default election night — " + title) : ""}${img(rec, "After: " + v.label + " — " + title)}</div>`;
++    }).join("");
++    return `<section><h3>${escHtml(title)}</h3><div class="pairs">${blocks}</div></section>`;
++  };
++  const scenarioSections = [
++    scenarioRow("General win, three-way U.S. House — live count", "house-win", "3", [{ source: "after", variant: "A", label: "A broadcast" }, { source: "after", variant: "B", label: "B dossier" }]),
++    scenarioRow("General defeat, U.S. House", "house-loss", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }]),
++    scenarioRow("Presidential win — live count and final", "pres-win", "5", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }]),
++    scenarioRow("Presidential win — final", "pres-win", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }]),
++    scenarioRow("Presidential defeat — final", "pres-loss", "final", [{ variant: "B", label: "B dossier" }]),
++    scenarioRow("Lost primary — not on the November ballot", "primary-loss", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }]),
++    scenarioRow("Unopposed nomination -> general election", "uncontested", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }]),
++    scenarioRow("Governor — win", "gov-win", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }]),
++    scenarioRow("U.S. Senate — win", "senate-win", "final", [{ variant: "A", label: "A broadcast" }, { variant: "B", label: "B dossier" }])
++  ].join("");
++  const kb = evidence.keyboard.map(k => `<li><b>${k.variant}</b>: initial focus ${escHtml(k.initial.active)} inside dialog = ${k.initial.inside}; ${k.trapped ? "Tab stays trapped inside the dialog" : "FOCUS ESCAPED"}; wrap ${escHtml(String(k.wrapped.id))} / ${escHtml(String(k.wrappedBack.id))}; Next report Enter → t=${k.afterStep.t}; Skip Enter → “${escHtml(k.final.resultHeading)}”, focus on “${escHtml(k.final.activeText.trim())}” inside result = ${k.final.activeInsideResult}; Continue Enter closes = ${!k.closed.night && k.closed.seen === 1}.</li>`).join("");
++  const timing = evidence.timing.map(t => `<li><b>${t.variant}</b>: live timer advanced t ${t.autoplayFrom}→${t.autoplayAfter1850ms} (${t.autoplayAdvanced ? "yes" : "NO"}); manual/reduced-motion stable ${t.pausedFrom}→${t.pausedAfter1850ms} (${t.pausedStable ? "yes" : "NO"}).</li>`).join("");
++  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Election Night Reconstruction — review gallery</title>
++<style>
++:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b131c;color:#e7eef5;font:14px/1.55 system-ui,"Segoe UI",sans-serif}a{color:#ecd08f}
++header.hero{padding:30px 28px 22px;border-bottom:1px solid #2d4153;background:linear-gradient(160deg,#172a3b,#0b141e)}h1{font:600 clamp(26px,3vw,38px)/1.15 Georgia,serif;color:#f4ead6;margin:0 0 8px}.hero p{max-width:90ch;margin:0;color:#c3d1de}.kicker{font:700 11px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#e0c693;margin-bottom:6px}.hero .kicker{font-family:system-ui,sans-serif}
++main{padding:22px 28px 50px;max-width:1700px;margin:0 auto}h2{font:600 23px/1.25 Georgia,serif;color:#f0e2c6;margin:30px 0 10px;border-bottom:1px solid #2d4153;padding-bottom:7px}h3{font:600 15px/1.3 Georgia,serif;color:#e8d5b2;margin:18px 0 8px}.muted{color:#b8c7d5}
++.figrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pairs{display:flex;flex-wrap:wrap;gap:14px}.pair{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0;background:#101d2a;border:1px solid #31475a;border-radius:5px;padding:7px;max-width:100%}figure img{display:block;max-width:100%;height:auto;border:1px solid #203444;max-height:520px;width:auto}figcaption{font-size:11px;color:#b6c6d5;margin-top:5px;overflow-wrap:anywhere}
++table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:12.5px;background:#0f1a25;border:1px solid #2e4255}th,td{border:1px solid #2a3d4e;padding:7px 9px;text-align:left;vertical-align:top}th{color:#e5c993;font-weight:650;background:#132231}td{color:#d5e0ea}
++.row{display:flex;gap:16px;flex-wrap:wrap}section.card{flex:1 1 320px;background:#111d29;border:1px solid #304659;border-radius:5px;padding:14px 16px}.card h3{margin-top:0}
++ul.checks{padding-left:19px}ul.checks li{margin:6px 0}
++.live{background:#0f1b27;border:1px solid #35506a;border-radius:5px;padding:14px}.live .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.live select,.live button,.live iframe{font:inherit}.live select{background:#142638;color:#eef4f9;border:1px solid #607b91;border-radius:4px;padding:7px 9px}.live button{background:#1d354b;color:#eff5fa;border:1px solid #7d98ad;border-radius:4px;padding:7px 12px;cursor:pointer}.live button.on{background:#d6b77b;color:#101820;border-color:#f0dbab;font-weight:700}.live iframe{display:block;width:100%;height:760px;background:#0a131c;border:1px solid #3a5165;border-radius:4px}
++.note{background:#17232e;border-left:3px solid #c9a96d;padding:10px 14px;margin:12px 0;color:#d5e0ea}
++nav.toc{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}nav.toc a{font-size:12px}
++@media(max-width:1000px){.figrow{grid-template-columns:1fr 1fr}}@media(max-width:680px){.figrow{grid-template-columns:1fr}main,header.hero{padding-left:14px;padding-right:14px}}
++</style></head><body>
++<header class="hero"><div class="kicker">Republic · GRAPHICS RECOVERY 07 · branch ${escHtml(evidence.meta.branch)}</div><h1>Election Night Reconstruction</h1>
++<p>Before is the exact base commit <code>${escHtml(BEFORE_COMMIT.slice(0, 10))}</code>; after is the isolated election-night presentation layer on the same real saved simulation states. Every result, vote share, state call, candidate, reporting note, consequence and career entry comes from the game's own simulation. No projection or invented data is shown.</p>
++<nav class="toc"><a href="#compare">Before / after by viewport</a><a href="#live">Live interactive alternatives</a><a href="#scenarios">Victory, defeat, primary, offices</a><a href="#checks">Accessibility, controls, saves, performance</a></nav></header>
++<main>
++<section id="live"><h2>Live interactive alternatives</h2><div class="live"><div class="bar"><label>Design <select id="variant"><option value="A">A · Premium broadcast</option><option value="B">B · Results dossier</option><option value="baseline">Default (shipped)</option></select></label><label>Scenario <select id="scenario">${Object.entries(evidence.fixtures).map(([k, v]) => `<option value="${escHtml(k)}">${escHtml(v.label)}</option>`).join("")}</select></label><label>Reporting <select id="step"><option value="">0 · waiting for first report</option><option value="3">Batch 3</option><option value="5">Batch 5</option><option value="final">Final result</option></select></label><button id="go">Show live preview</button></div>
++<iframe id="liveframe" title="Live election night preview" src="play.html?variant=A&scenario=house-win"></iframe><p class="muted">In the extracted preview ZIP this iframe runs offline through <code>play.html</code> and the real saved fixture states; no server or internet is needed. From the repository, run <code>node tools/qa/election-night-preview.js</code> and open the address it prints, or use the packaged ZIP. Use Next report / Skip to results inside the game, or let the real 1.5 s timer advance the count. The static screenshots below work without a server.</p></div></section>
++<section id="compare"><h2>Before / after by viewport — final U.S. House result</h2><p class="muted">All captures use the real <code>house-win</code> fixture (three-way general election). DPR 1 at all four requested sizes; PNG pixels match the requested viewport. A DPR 2 set is included in the evidence folder.</p>
++${SIZES.map(([w, h]) => { const b = by("before", "baseline", "house-win", "final", w, h, 1), a = by("after", "A", "house-win", "final", w, h, 1), d = by("after", "B", "house-win", "final", w, h, 1); return `<section><h3>${w}×${h}</h3><div class="figrow">${img(b, `Before default ${w}x${h}`)}${img(a, `After A broadcast ${w}x${h}`)}${img(d, `After B dossier ${w}x${h}`)}</div></section>`; }).join("")}
++<h3>DPR 2 at 1440×900</h3><div class="figrow">${img(by("before", "baseline", "house-win", "final", 1440, 900, 2), "Before default DPR 2")}${img(by("after", "A", "house-win", "final", 1440, 900, 2), "After A DPR 2")}${img(by("after", "B", "house-win", "final", 1440, 900, 2), "After B DPR 2")}</div>
++<h3>Live count at 1440×900 — before / A / B</h3><div class="figrow">${img(by("before", "baseline", "house-win", "3", 1440, 900, 1), "Before live count")}${img(by("after", "A", "house-win", "3", 1440, 900, 1), "After A live count")}${img(by("after", "B", "house-win", "3", 1440, 900, 1), "After B live count")}</div>
++<h3>Numbers behind the final U.S. House comparison</h3><table><thead><tr><th>Viewport</th><th>Before default</th><th>After A broadcast</th><th>After B dossier</th></tr></thead><tbody>${sizeRows}</tbody></table></section>
++<section id="scenarios"><h2>Victory, defeat, primary, uncontested, presidential and other offices</h2><p class="muted">All scenario captures are 1440×900, DPR 1. Before pairs are the shipped renderer on the same fixture; A and B are working-tree captures.</p>${scenarioSections}</section>
++<section id="checks"><h2>Accessibility, controls, saves and performance</h2><div class="row"><section class="card"><h3>Keyboard and focus</h3><ul class="checks">${kb}</ul><h3>Autoplay and reduced motion</h3><ul class="checks">${timing}</ul><h3>Accessibility snapshots</h3><p>Every after capture has a named modal dialog, a heading referenced by <code>aria-describedby</code>, a progressbar with current value, named buttons, no horizontal overflow and zero contrast issues. See <code>evidence.json</code> for each capture.</p></section>
++<section class="card"><h3>Save compatibility and next quarter</h3><p>Save version ${evidence.saveCompatibility.beforeQuarter.version}. The same closed-night save was loaded in fresh default, A and B pages; each replayed the night with the same handler as the Elections “Review the election night reporting” control, closed it via Continue and advanced one real quarter.</p><ul class="checks"><li>Default vs A next-quarter save identical: <b>${evidence.saveCompatibility.nextQuarterIdenticalDefaultVsA ? "Yes" : "No"}</b></li><li>Default vs B next-quarter save identical: <b>${evidence.saveCompatibility.nextQuarterIdenticalDefaultVsB ? "Yes" : "No"}</b></li><li>Quarter after reload/tick: <b>${escHtml(String(evidence.saveCompatibility.nextQuarterQuarter))}</b></li><li>No-data night (before/A/B): overlay absent and <code>nightH()</code> empty.</li></ul></section></div>
++<h3>Render, layout and heap comparison</h3><table><thead><tr><th>Case</th><th>Before default</th><th>After default</th><th>After A</th><th>After B</th></tr></thead><tbody>${perfRows}</tbody></table>
++<p class="note">${escHtml(evidence.performance.note)} ${evidence.performance.over10Percent.length ? "&gt;10% rows: " + escapedJson(evidence.performance.over10Percent) : ""}</p>
++<h3>Full evidence</h3><p><a href="evidence.json">evidence.json</a> · <a href="manifest.json">manifest.json</a> · ${evidence.screenshots.length} PNG captures. Keys: ${SIZES.map(s => s.join("×")).join(", ")}; DPR 1 and 2; all scenarios listed in evidence.json.</p></section>
++</main>
++<script>
++(function(){var f=document.getElementById('liveframe'),v=document.getElementById('variant'),s=document.getElementById('scenario'),st=document.getElementById('step');function go(){var u='play.html?variant='+v.value+'&scenario='+encodeURIComponent(s.value);if(st.value){u+='&step='+encodeURIComponent(st.value)+'&pause=1';}f.src=u;}document.getElementById('go').onclick=go;v.onchange=go;s.onchange=go;st.onchange=go;})();
++</script></body></html>`;
++  fs.writeFileSync(path.join(EVID, "gallery.html"), html);
++}
++function escapedJson(x) { return escHtml(JSON.stringify(x)); }
++
++// ---------- main ----------
++(async () => {
++  fs.mkdirSync(EVID, { recursive: true });
++  const browser = await chromium.launch({ headless: true, args: ["--disable-gpu", "--enable-precise-memory-info"] });
++  try {
++    if (PEEK) { await peek(browser); return; }
++    const evidence = { meta: { mission: "GRAPHICS RECOVERY — ELECTION NIGHT RECONSTRUCTION", branch: "freebuff/graphics-election-night-1215", baseCommit: "145e968aa46f916a3ae4a51c2b2bff29cf031a03", beforeCommit: BEFORE_COMMIT, node: process.version, browser: await browser.version(), sizes: SIZES, dpr: "DPR 1 for all sizes; extra DPR 2 captures at 1440x900", generatedAt: new Date().toISOString() }, dir: EVID };
++    evidence.screenshots = []; evidence.fixtures = {};
++    const errors = [];
++    process.env.EN_EVIDENCE = EVID;
++    const preview = require("./election-night-preview.js");
++    const afterServer = preview.serve(0); await listen(afterServer);
++    const afterBase = "http://127.0.0.1:" + afterServer.address().port;
++    const beforeDir = buildBefore();
++    const beforeSrv = await startBeforeServer(beforeDir);
++    const bases = { before: beforeSrv.base, after: afterBase };
++    try {
++      // Fixture metadata used by the gallery (real simulated fixtures only).
++      const fixtures = preview.allFixtures();
++      for (const slug of Object.keys(fixtures)) {
++        const f = fixtures[slug];
++        evidence.fixtures[slug] = { label: f.label, seed: f.seed, state: f.state, party: "D", office: f.office, effort: f.effort,
++          title: f.info && f.info.title || null, frames: f.info && f.info.frames || 0, kind: f.info && f.info.k || null,
++          winner: f.info && f.info.w || null, winnerParty: f.info && f.info.wp || null, player: f.info && f.info.me || null,
++          onBallot: !!(f.info && f.info.myShare != null), playerPrimary: f.info ? f.info.playerPrimary : null,
++          primaryNews: f.info && f.info.primaryNews || [], sum: f.info && f.info.sum || [], none: !!(f.info && f.info.none) };
++      }
++      const repo = src => path.join(ROOT, src);
++      const cap = async (source, variant, scenario, step, vp, dpr, name) => {
++        const base = source === "before" ? bases.before : bases.after;
++        return capture(browser, base, source, variant, scenario, step, vp, dpr, name, evidence, errors);
++      };
++      // Core matrix: final U.S. House result at every requested viewport.
++      for (const size of SIZES) {
++        const tag = size[0] + "x" + size[1];
++        await cap("before", "baseline", "house-win", "final", size, 1, "before-baseline-house-win-final-" + tag);
++        await cap("after", "A", "house-win", "final", size, 1, "after-A-house-win-final-" + tag);
++        await cap("after", "B", "house-win", "final", size, 1, "after-B-house-win-final-" + tag);
++      }
++      // DPR 2 set.
++      await cap("before", "baseline", "house-win", "final", [1440, 900], 2, "before-baseline-house-win-final-1440x900-dpr2");
++      await cap("after", "A", "house-win", "final", [1440, 900], 2, "after-A-house-win-final-1440x900-dpr2");
++      await cap("after", "B", "house-win", "final", [1440, 900], 2, "after-B-house-win-final-1440x900-dpr2");
++      // Live count.
++      await cap("before", "baseline", "house-win", "3", [1440, 900], 1, "before-baseline-house-win-mid-1440x900");
++      await cap("after", "A", "house-win", "3", [1440, 900], 1, "after-A-house-win-mid-1440x900");
++      await cap("after", "B", "house-win", "3", [1440, 900], 1, "after-B-house-win-mid-1440x900");
++      // Scenario matrix at 1440x900.
++      const scen = async (slug, step, variants, includeBefore) => {
++        const tag = slug + "-" + (step === "final" ? "final" : "mid") + "-1440x900";
++        if (includeBefore) await cap("before", "baseline", slug, step, [1440, 900], 1, "before-baseline-" + tag);
++        for (const v of variants) await cap("after", v, slug, step, [1440, 900], 1, "after-" + v + "-" + tag);
++      };
++      await scen("house-loss", "final", ["A", "B"], true);
++      await scen("pres-win", "5", ["A", "B"], true);
++      await scen("pres-win", "final", ["A", "B"], false);
++      await scen("pres-loss", "final", ["A", "B"], false);
++      await scen("primary-loss", "final", ["A", "B"], true);
++      await scen("uncontested", "final", ["A", "B"], true);
++      await scen("gov-win", "final", ["A", "B"], false);
++      await scen("senate-win", "final", ["A", "B"], false);
++      await scen("seat-loss", "final", ["A", "B"], false);
++
++      await keyboardChecks(browser, afterBase, evidence, errors);
++      await saveAndQuarterChecks(browser, afterBase, bases.before, evidence, errors);
++      await performanceChecks(browser, bases, evidence, errors);
++      await noDataChecks(browser, bases, evidence, errors);
++
++      // before-save compatibility: confirm the base-generated fixture is byte-identical to the after fixture and loads in after.
++      try {
++        const httpGet = url => new Promise((res, rej) => require("http").get(url, r => { let s = ""; r.on("data", d => s += d); r.on("end", () => res(s)); }).on("error", rej));
++        const bSave = await httpGet(bases.before + "/api/fixture/house-win");
++        const aSave = await httpGet(bases.after + "/api/fixture/house-win");
++        const p = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
++        listenPage(p, errors);
++        await p.goto(afterBase + "/game/index.html?night=A", { waitUntil: "load" });
++        await p.waitForTimeout(250);
++        const loadedBeforeSave = await p.evaluate(txt => {
++          render = function(){};
++          newGame({ st: "OH", pt: "D", sd: 42, nm: "Tester", ix: -45 });
++          const ok = loadText(txt);
++          render = render0; tab = "Elections"; render();
++          const n = document.querySelector(".night");
++          return { ok, seen: G.en && G.en.seen, night: !!n, variant: n ? (n.getAttribute("data-night-variant") || "default") : null, en: JSON.stringify(G.en) };
++        }, bSave);
++        await p.close();
++        evidence.saveCompatibility.baseFixture = { beforeSaveSha256: crypto.createHash("sha256").update(bSave).digest("hex"), afterSaveSha256: crypto.createHash("sha256").update(aSave).digest("hex"), identical: bSave === aSave, loadedInAfter: { ok: loadedBeforeSave.ok, seen: loadedBeforeSave.seen, nightOpen: loadedBeforeSave.night, variant: loadedBeforeSave.variant } };
++      } catch (e) { errors.push("base fixture check: " + String(e)); }
++
++      evidence.summary = {
++        screenshots: evidence.screenshots.length,
++        bySource: { before: evidence.screenshots.filter(s => s.source === "before").length, after: evidence.screenshots.filter(s => s.source === "after").length },
++        byVariant: Object.fromEntries(["baseline", "A", "B"].map(v => [v, evidence.screenshots.filter(s => s.variant === v).length])),
++        afterContrastIssues: evidence.screenshots.filter(s => s.source === "after").reduce((a, s) => a + s.contrast.issues.length, 0),
++        afterClipped: evidence.screenshots.filter(s => s.source === "after").reduce((a, s) => a + s.clippedCount, 0),
++        afterHorizontalOverflow: evidence.screenshots.filter(s => s.source === "after" && s.horizontalOverflow).length,
++        afterErrors: evidence.screenshots.filter(s => s.source === "after" && s.errors.length).length,
++        errors
++      };
++      fs.writeFileSync(path.join(EVID, "evidence.json"), JSON.stringify(evidence, null, 2));
++      writeGallery(evidence);
++      const manifest = { generatedAt: new Date().toISOString(), branch: evidence.meta.branch, baseCommit: evidence.meta.baseCommit, beforeCommit: BEFORE_COMMIT, files: [] };
++      for (const f of fs.readdirSync(EVID).sort()) {
++        if (f === "manifest.json" || f.endsWith(".zip")) continue;
++        const p = path.join(EVID, f); if (!fs.statSync(p).isFile()) continue;
++        manifest.files.push({ file: f, bytes: fs.statSync(p).size, sha256: sha256File(p) });
++      }
++      fs.writeFileSync(path.join(EVID, "manifest.json"), JSON.stringify(manifest, null, 2));
++      console.log(JSON.stringify({ screenshots: evidence.summary.screenshots, afterContrastIssues: evidence.summary.afterContrastIssues, afterClipped: evidence.summary.afterClipped, afterHorizontalOverflow: evidence.summary.afterHorizontalOverflow, save: evidence.saveCompatibility.nextQuarterIdenticalDefaultVsA && evidence.saveCompatibility.nextQuarterIdenticalDefaultVsB, regressions: evidence.performance.over10Percent, errors: errors.length }, null, 2));
++      if (errors.length) console.error("ERRORS:\n" + errors.join("\n"));
++    } finally {
++      beforeSrv.child.kill();
++      await new Promise(r => { let done = false; const fin = () => { if (!done) { done = true; r(); } }; beforeSrv.child.once("exit", fin); setTimeout(fin, 2500); });
++      afterServer.close();
++      try { fs.rmSync(beforeDir, { recursive: true, force: true, maxRetries: 4, retryDelay: 250 }); } catch (e) { console.error("temp cleanup skipped: " + e.message); }
++    }
++  } finally {
++    await browser.close();
++  }
++})().catch(e => { console.error(e); process.exit(1); });

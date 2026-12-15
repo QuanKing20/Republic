@@ -1,6 +1,6 @@
-# Discovery benchmark — 8172feb76 (Node v26.14.0)
+# Discovery benchmark — f26cc9467 (Node v26.14.0)
 
-Corpus: 61 source files, 4137 definitions, 200 tests, 27 names declared in more than one file.
+Corpus: 61 source files, 4137 definitions, 204 tests, 27 names declared in more than one file.
 
 | Query set | System | Top-1 file | Top-3 / coverage |
 |---|---|---|---|
@@ -11,8 +11,8 @@ Corpus: 61 source files, 4137 definitions, 200 tests, 27 names declared in more 
 | | intel.js | 37.5% | 38.0% |
 | | depmap | 37.5% | 56.0% |
 
-Index build: depmap 337.1 ms, intel.js 397.89 ms.
+Index build: depmap 475.7 ms, intel.js 567.23 ms.
 
-Query: 0.289 ms (depmap), 0.577 ms (intel.js), 37.74 ms (text search) per query, median of 3.
+Query: 0.409 ms (depmap), 0.585 ms (intel.js), 54.332 ms (text search) per query, median of 3.
 
-Retained heap: depmap ~8.6 MB, intel.js ~33.71440887451172 MB (approximate, no forced GC).
+Retained heap: depmap ~11.9 MB, intel.js ~27.138198852539062 MB (approximate, no forced GC).
