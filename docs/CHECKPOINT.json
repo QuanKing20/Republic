@@ -343,6 +343,20 @@
         " M tools/foundry/evidence.js",
         " M tools/foundry/study.js"
       ]
+    },
+    {
+      "at": "2026-12-15T20:17:11.123Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "a061dd5c2e8281cdf6954fca82dfede44358e7a6",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "a061dd5c2e8281cdf6954fca82dfede44358e7a6",
+      "note": "IDF file ranking in brief; no lesson path injection; holdout OFFSET",
+      "dirty": [
+        "M docs/foundry-review/tools/holdout.js",
+        " M tools/foundry/knowledge.js",
+        "?? tools/foundry/eval/",
+        "?? tools/foundry/rank.js"
+      ]
     }
   ]
 }

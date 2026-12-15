@@ -1,6 +1,6 @@
 "use strict";
 const {fs,path,root,git,check,exact,folder,cp,hash,id}=require("./core");
-const {briefing}=require("../dev/brief");
+const {rankFiles,anchors,testsFor}=require("./rank");
 const data=require("../../docs/foundry/knowledge.json");
 const tokens=s=>[...new Set(s.toLowerCase().match(/[a-z0-9]{3,}/g)||[])];
 function rank(records,query){
@@ -13,15 +13,22 @@ function skill(name){
  return fs.readFileSync(path.join(root,"skills",name,"SKILL.md"),"utf8");
 }
 function brief(query){
- check(query.length>1&&query.length<=500&&!/[\x00-\x1f]/.test(query),"Use one short task description without secrets");
- const found=rank(data.skills,query),lessons=rank(data.lessons,query).slice(0,2);
- const skills=(found.length?found:data.skills).slice(0,3).map(x=>x.id);
- const original=briefing(root,query,{maxChars:1700,files:4});
- const refs=lessons.flatMap(x=>x.paths).filter(p=>p.startsWith("src/")&&fs.existsSync(path.join(root,p)));
- const files=[...new Set([...original.files.slice(0,2),...refs,...original.files])].slice(0,4);
- const lines=[original.text,"Suggested sources: "+files.join(", "),"Load on demand: "+skills.join(", ")];
- for(const l of lessons)lines.push(l.note+" ["+l.rev.slice(0,12)+" "+l.paths.join(", ")+"]");
- return {files,skills,text:lines.join("\n").slice(0,2600),revision:original.revision,dirty:original.dirty};
+ check(typeof query==="string"&&query.length>1&&query.length<=500&&!/[\x00-\x1f]/.test(query),"Use one short task description without secrets");
+ const ranked=rankFiles(root,query,4),lessons=rank(data.lessons,query).slice(0,2),found=rank(data.skills,query);
+ // No injected paths: lesson text is shown as a note only. Skills are suggested only when the words match one.
+ const skills=found.slice(0,3).map(x=>x.id),files=ranked.map(r=>r.file);
+ const rev=git("rev-parse","HEAD"),dirty=!!git("status","--porcelain");
+ const lines=["TASK: "+query,"REV: "+rev.slice(0,9)+(dirty?" (dirty worktree)":"")];
+ if(!ranked.length)lines.push("NO SOURCE MATCH: none of these words occurs in src/. Retry with identifiers, screen names or error text.");
+ ranked.forEach((r,i)=>{
+  const a=anchors(root,r.file,query),t=testsFor(root,r.file,query);
+  lines.push((i+1)+". "+r.file+" — "+r.terms.join(" ")+(a.length?" — defines "+a.join(" "):"")+(t.length?" — tests "+t.join(" "):""));
+ });
+ lines.push(files.length?"Suggested sources: "+files.join(", "):"Suggested sources: none");
+ if(skills.length)lines.push("Load on demand: "+skills.join(", "));
+ for(const l of lessons)lines.push("Note: "+l.note+" [lesson "+l.id+", PR #"+l.pr+"]");
+ lines.push("ADVISORY: lexical ranking. Callers and load order: node tools/dev/brief.js \"…\". Verify with git grep.");
+ return {files,skills,text:lines.join("\n").slice(0,2600),revision:rev,dirty};
 }
 const escape=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 function atlas(task){
