@@ -1,0 +1,40 @@
+{
+ "schema": "republic.art.next/1",
+ "at": "2026-12-14T18:34:02Z",
+ "source": "QA/screenshots/art-next/next.json at 76c56944d (studio lane), faultBounds only",
+ "faultBounds": {
+  "classes": {
+   "portrait": {
+    "blockiness": 1.4137,
+    "banding": 0.4001,
+    "noise": 0.00533,
+    "halo": 0.0138,
+    "oversharp": 3.0228,
+    "letterbox": 0.0,
+    "upscaleNearest": 0.6058,
+    "flatness": 0.00303,
+    "cornerEnergy": 0.5861,
+    "identicalShare": 0.7595,
+    "washout": 0.0305,
+    "clipHigh": 0.0,
+    "clipLow": 0.0
+   },
+   "scene": {
+    "blockiness": 1.0956,
+    "banding": 0.4828,
+    "noise": 0.02308,
+    "halo": 0.1861,
+    "oversharp": 13.3561,
+    "letterbox": 0.0,
+    "upscaleNearest": 0.3631,
+    "flatness": 0.00784,
+    "cornerEnergy": 0.9141,
+    "identicalShare": 0.481,
+    "washout": 0.2738,
+    "clipHigh": 0.036,
+    "clipLow": 0.0128
+   }
+  },
+  "method": "99th percentile of the approved paintings of the same class, computed separately for portraits and scenes. flatness uses the low quantile."
+ }
+}
