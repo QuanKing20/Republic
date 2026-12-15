@@ -1,0 +1,2 @@
+33:<script>
+34:(function(){var f=document.getElementById('liveframe'),v=document.getElementById('variant'),s=document.getElementById('scenario'),st=document.getElementById('step');function go(){var u='play.html?variant='+v.value+'&scenario='+encodeURIComponent(s.value);if(st.value){u+='&step='+encodeURIComponent(st.value)+'&pause=1';}f.src=u;}document.getElementById('go').onclick=go;v.onchange=go;s.onchange=go;st.onchange=go;})();

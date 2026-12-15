@@ -15,7 +15,7 @@ class Bot {
     this.g = load(); this.errors = []; this.seenErr = new Set(); this.col = new D.Collector();
     this.m = { quarters: 0, office: [], elections: [], bills: { filed: 0, enacted: 0, died: 0, tried: 0 }, decisions: { n: 0, multi: 0, kinds: {} }, idleSlots: 0, slotQuarters: 0, texts: [], actions: {}, reach: {}, ladder: {}, stuck: [] };
     this.trace = []; this.lastEn = null; this.lastOff = null;
-    try { if (this.cfg.age) this.cfg.app = this.g.run(`lkRand(${+this.cfg.sd || 1},0)`); this.g.run("newGame(__qaData)",this.cfg); this.g.run("render=function(){}"); }
+    try { if (this.cfg.age) this.cfg.app = this.g.run(`lkRand(${+this.cfg.sd || 1},0)`); this.g.run("newGame(__qaData)",this.cfg); this.g.run("var __qaRender=render;render=function(){}"); }
     catch (e) { this.exception("newGame", e); this.dead = true; }
   }
   repro(extra) { return { ...this.cfg, start: this.cfg.start, label: this.label, controlled: this.controlled, ...(extra || {}) }; }

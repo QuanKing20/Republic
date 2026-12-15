@@ -11,32 +11,13 @@ const PF = require("./lab/perf"), P = require("./lab/provenance"), H = require("
 const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require("./lab/witness"), SH = require("./lab/shards");
 const DIST = require("./lab/distributed-careers");
 const D = require("./diag"), { staticChecks } = require("./diag/static"), { aggregate } = require("./play/aggregate"), { STRATEGIES } = require("./play/strategies");
+const { plan } = require("./lab/case-plan");
 
 const args = process.argv.slice(2), cmd = args.find(a => !a.startsWith("--")) || "quick";
 const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { const [k, v] = a.slice(2).split("="); return [k, v === undefined ? true : v]; }));
 const commit = (() => { try { return cp.execSync("git rev-parse --short HEAD", { cwd: ROOT, encoding: "utf8" }).trim(); } catch (e) { return "unknown"; } })();
 const known = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "known-issues.json"), "utf8")).issues; } catch (e) { return []; } })();
-const MATRIX = [["OH", "D"], ["TX", "R"], ["NE", "D"], ["CA", "R"], ["VT", "D"], ["FL", "R"], ["NH", "R"], ["WA", "D"], ["KY", "R"], ["NY", "D"]];
 const NATURAL = Object.keys(STRATEGIES).filter(k => !STRATEGIES[k].controlled), CONTROLLED = Object.keys(STRATEGIES).filter(k => STRATEGIES[k].controlled);
-
-function plan(mode) {
-  const sd0 = +opt["seed-base"] || 101, Q = +opt.quarters, S = opt.strategies ? opt.strategies.split(",") : null, jobs = [];
-  const add = (strategy, [st, pt], sd, quarters, extra) => jobs.push({ type: "play", spec: { strategy, st, pt, sd, quarters, every: 4, heavyEvery: extra && extra.heavyEvery || 12, ...(extra || {}) } });
-  if (mode === "quick") {
-    const q = Q || 12; for (const s of S || ["legislator", "climber", "grassroots", "chaos", "governor", "president", "congress", "comeback", "statesman"]) add(s, MATRIX[jobs.length % 2 ? 1 : 0], sd0 + jobs.length, q, { heavyEvery: 12 });
-    jobs.push({ type: "determinism", spec: { strategy: "legislator", st: "OH", pt: "D", sd: 3, quarters: 10 } }, { type: "migrations", spec: { st: "OH", pt: "D", sd: 4 } });
-  } else if (mode === "full") {
-    const q = Q || 40, n = +opt.seeds || 6; for (const s of S || Object.keys(STRATEGIES)) for (let i = 0, nn = s === "planner" ? Math.min(n, 2) : n; i < nn; i++) add(s, MATRIX[i % MATRIX.length], sd0 + i * 13 + s.length, q, { heavyEvery: 20 });
-    for (let i = 0; i < 3; i++) jobs.push({ type: "determinism", spec: { strategy: ["legislator", "grassroots", "chaos"][i], st: ["OH", "TX", "NE"][i], pt: i % 2 ? "R" : "D", sd: 3 + i, quarters: 14 } });
-    jobs.push({ type: "migrations", spec: { st: "OH", pt: "D", sd: 4 } }, { type: "migrations", spec: { st: "TX", pt: "R", sd: 9 } });
-  } else if (mode === "long") {
-    const q = Q || 160, n = +opt.seeds || 8; for (const s of S || Object.keys(STRATEGIES)) for (let i = 0, nn = s === "planner" ? Math.min(n, 3) : n; i < nn; i++) add(s, MATRIX[i % MATRIX.length], sd0 + i * 17 + s.length, q, { heavyEvery: 40, every: 8 });
-    for (let i = 0; i < 4; i++) add("idle", MATRIX[i], 900 + i, 200, { heavyEvery: 50, every: 8 });
-    for (let i = 0; i < 4; i++) jobs.push({ type: "determinism", spec: { strategy: ["legislator", "grassroots", "chaos", "climber"][i], st: MATRIX[i][0], pt: MATRIX[i][1], sd: 30 + i, quarters: 30 } });
-    jobs.push({ type: "migrations", spec: { st: "OH", pt: "D", sd: 4 } });
-  }
-  return jobs;
-}
 
 const now = () => new Date().toISOString().replace("T", " ").slice(0, 19);
 const say = (...a) => console.log(...a);
@@ -44,7 +25,7 @@ const say = (...a) => console.log(...a);
 // CI-only optional preparation: the same plan, independent processes, existing JobStore.
 async function prepareCareerShard(mode) {
   if (!["quick", "full", "long"].includes(mode) || opt.resume || opt["require-resume"]) throw Error("Career preparation needs quick/full/long and a fresh output directory");
-  const prov = P.capture("qa.js " + args.join(" ")), all = plan(mode), jobs = SH.partition(all, opt["career-shard"]), t0 = Date.now();
+  const prov = P.capture("qa.js " + args.join(" ")), all = plan(mode,opt), jobs = SH.partition(all, opt["career-shard"]), t0 = Date.now();
   if (prov.dirty) throw Error("Distributed QA needs a clean source checkout");
   const out = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(out, "jobs"), SH.stamp(prov, process.version));
   store.clear();
@@ -68,7 +49,7 @@ async function distributedFull() {
   const isCI = process.env.GITHUB_ACTIONS === "true";
   const run = isCI ? process.env.GITHUB_RUN_ID : process.env.REPUBLIC_SIM_RUN;
   const attempt = isCI ? process.env.GITHUB_RUN_ATTEMPT : process.env.REPUBLIC_SIM_ATTEMPT;
-  const context = () => DIST.contract(ROOT,plan("full"),Number(opt.shards),opt.timings,run,attempt);
+  const context = () => DIST.contract(ROOT,plan("full",opt),Number(opt.shards),opt.timings,run,attempt);
   const ctx = context(), out = path.resolve(opt.out);
   const matches = next => JSON.stringify(ctx.proof)===JSON.stringify(next.proof);
   if (action === "prepare") {
@@ -101,7 +82,7 @@ async function runMode(mode, distributedStamp) {
   // 1. static
   let t = Date.now(); const st = staticChecks(); col.add(st); tick("static checks", t); say(`static: ${st.length} findings`);
   // 2. careers in parallel
-  t = Date.now(); const jobs = plan(mode), gov = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, want: +opt.max || undefined, gpu: !opt["no-gpu-check"] }), n = typeof gov === "function" ? gov(true).workers : gov;
+  t = Date.now(); const jobs = plan(mode,opt), gov = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, want: +opt.max || undefined, gpu: !opt["no-gpu-check"] }), n = typeof gov === "function" ? gov(true).workers : gov;
   if (opt["require-resume"] && (!opt.resume || prov.dirty)) throw Error("--require-resume needs --resume and a clean checkout");
   const outDir = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(outDir, "jobs"), distributedStamp || (opt["require-resume"] ? SH.stamp(prov, process.version) : undefined));
   if (opt["require-resume"]) { SH.requireComplete(jobs, store); limits.push("Career cases were executed in separate runners on the same commit and Node version; report duration is assembly time, not end-to-end CI time."); }

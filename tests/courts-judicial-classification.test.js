@@ -8,7 +8,6 @@ const FIXTURE = `render=function(){};G.intro=0;G.plat=['edu','hlt'];G.inbox=[];
   G.en=null;PRO=null;HLP=0;MNU=0;G.off=2;syncSeat();setExec('pres',G.me);
   CTV='F';CTC=null;JSUB='st'`;
 const stage = (seed = 91) => { const g = newGame("OH", "D", seed); g.run(FIXTURE); return g; };
-const js = (g, code) => JSON.parse(g.run(`JSON.stringify(${code})`));
 const bands = h => Object.fromEntries([...h.matchAll(/<div class="judicial-band (lib|mid|con)"><span>[^<]+<\/span><strong>(\d+)<\/strong>/g)].map(m => [m[1], +m[2]]));
 // Extract text nodes from the expected heading fixture. Never render the result.
 const heading = h => {
@@ -16,11 +15,24 @@ const heading = h => {
   assert.ok(match, "the judicial alignment heading must exist");
   return Array.from(match[1].matchAll(/>([^<>]+)</g), m => m[1]).join("");
 };
-const setPh = (g, lv, phs) => g.run(`(function(){const L=sitting('${lv}'),P=${JSON.stringify(phs)};L.forEach((m,i)=>m.ph=P[i])})()`);
+// Fixture values are data, never code: validate them, then pass them through the harness's JSON data binding.
+const setPh = (g, lv, phs) => {
+  assert.ok(lv === "F" || lv === "S", "court level must be F or S");
+  assert.ok(Array.isArray(phs) && phs.every(Number.isFinite), "ph values must be finite numbers");
+  return g.run("(function(){const L=sitting(__qaData.lv),P=__qaData.phs;L.forEach((m,i)=>m.ph=P[i])})()", { lv, phs });
+};
+
+test("judicial fixture helper validates its level and values before running script", () => {
+  const g = { run() { throw new Error("script must not run for invalid fixture arguments"); } };
+  assert.throws(() => setPh(g, "F');throw Error('executed');//", []), /court level must be F or S/);
+  assert.throws(() => setPh(g, "F", ["1"]), /finite numbers/);
+  assert.throws(() => setPh(g, "F", [1, NaN]), /finite numbers/);
+  assert.throws(() => setPh(g, "S", "not-a-list"), /finite numbers/);
+});
 
 test("ph() and phBand() agree at every boundary, including exactly ±.2", () => {
   const g = stage(), xs = [-.551, -.55, -.201, -.2, -.001, 0, .001, .2, .201, .549, .55];
-  const rows = js(g, `(()=>{const xs=${JSON.stringify(xs)};return xs.map(x=>[x,ph(x),phBand(x)])})()`);
+  const rows = JSON.parse(g.run("JSON.stringify(__qaData.map(x=>[x,ph(x),phBand(x)]))", xs));
   const group = p => p === "liberal" || p === "moderate-liberal" ? "lib" : p === "centrist" ? "mid" : "con";
   for (const [x, label, band] of rows) assert.equal(band, group(label), `ph(${x})=${label} but phBand(${x})=${band}`);
   const at = x => rows.find(r => r[0] === x);
@@ -67,5 +79,5 @@ test("the state bench uses the same classifier on its seven judges", () => {
   assert.match(heading(h), /The bench leans liberal\./);
   assert.match(h, /The judges/, "the state bench calls them judges");
   assert.doesNotMatch(h, /The justices/, "no federal label leaks into the state page");
-  assert.equal(Object.values(bands(h)).reduce((a, b) => a + b, 0), js(g, "sitting('S').length"), "every sitting judge is counted once");
+  assert.equal(Object.values(bands(h)).reduce((a, b) => a + b, 0), g.run("sitting('S').length"), "every sitting judge is counted once");
 });

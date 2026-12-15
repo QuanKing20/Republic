@@ -1,0 +1,55 @@
+{
+  "zip": {
+    "path": "QA/packages/election-night-1215/Republic-ElectionNight-Preview.zip",
+    "bytes": 43057691,
+    "sha256": "c822579e820f5b9a19f3a522913b897dd116c8f42ba1c947387fd9ccbbf4b91c",
+    "entries": 637,
+    "topFolder": "ElectionNight-1215"
+  },
+  "singleExtraction": {
+    "topFolders": 1,
+    "extractedFiles": 637,
+    "payloadFiles": 636,
+    "hashesMatch": true,
+    "extractor": "Windows PowerShell Expand-Archive"
+  },
+  "offlineA": {
+    "variant": "A",
+    "title": "2028 U.S. House election",
+    "progressNow": "0",
+    "buttons": [
+      "Next report",
+      "Skip to results"
+    ]
+  },
+  "offlineAStep": {
+    "progressNow": "12",
+    "t": 1
+  },
+  "offlineB": {
+    "variant": "B",
+    "title": "2028 President election",
+    "resultHeading": "Tester wins",
+    "buttons": [
+      "Continue"
+    ]
+  },
+  "offlineBaseline": {
+    "nightClass": "night broadcast-night",
+    "title": "2028 U.S. House election",
+    "resultHeading": "Tester wins"
+  },
+  "directPlay": {
+    "variant": "A",
+    "resultHeading": "Kofi Lindqvist wins",
+    "primaryNotOnBallot": true,
+    "hasContinue": true
+  },
+  "directPlayClosed": {
+    "nightClosed": true,
+    "seen": 1,
+    "tab": "Elections"
+  },
+  "errors": [],
+  "externalRequests": []
+}

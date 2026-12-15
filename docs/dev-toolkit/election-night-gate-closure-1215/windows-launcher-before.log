@@ -1,0 +1,16 @@
+static: 1 findings
+quick: 11 jobs on 4 workers (fixed)
+  1/11 done    2/11 done    3/11 done    4/11 done    5/11 done    6/11 done    7/11 done    8/11 done    9/11 done    10/11 done    11/11 done  
+case timing: play {"strategy":"legislator","st":"OH","pt":"D","sd":101,"quarters":12,"every":4,"heavyEvery":12} 28708 ms
+case timing: play {"strategy":"climber","st":"TX","pt":"R","sd":102,"quarters":12,"every":4,"heavyEvery":12} 28702 ms
+case timing: play {"strategy":"chaos","st":"TX","pt":"R","sd":104,"quarters":12,"every":4,"heavyEvery":12} 28437 ms
+case timing: play {"strategy":"grassroots","st":"OH","pt":"D","sd":103,"quarters":12,"every":4,"heavyEvery":12} 28286 ms
+case timing: play {"strategy":"president","st":"TX","pt":"R","sd":106,"quarters":12,"every":4,"heavyEvery":12} 28141 ms
+case timing: play {"strategy":"congress","st":"OH","pt":"D","sd":107,"quarters":12,"every":4,"heavyEvery":12} 28137 ms
+case timing: play {"strategy":"comeback","st":"TX","pt":"R","sd":108,"quarters":12,"every":4,"heavyEvery":12} 27896 ms
+case timing: play {"strategy":"governor","st":"OH","pt":"D","sd":105,"quarters":12,"every":4,"heavyEvery":12} 27882 ms
+
+QA quick: 1 findings (1 new, 0 known)  1 high   [102s]
+  NEW  high     QA-3feb81 static.modules — nightview is loaded by the game but never by the tests
+Report: qa-report\quick\REPORT.md  qa-report\quick\report.html
+Reminder: passing automated checks does not show the game is fun, fair or polished; keep the human playtest (docs/QA.md).

@@ -15,6 +15,23 @@ const storyPick = pref => it => { for (const p of pref) if (it.opts.includes(p))
 
 const { NEXT } = require("../lab/funnel");
 
+
+/** One quarter of a ladder strategy: the strategist's work in the chamber, a campaign when one is running, and a climb to the next rung of `route` ({office level: [rungs in order]}). */
+function ladderQuarter(b, route, o = {}) {
+  const I = require("../lab/intel").of(b); I.observe(b); I.decide();
+  const s = b.state(); if (s.camp && o.campaign !== false) I.campaign(2); if (o.campaign !== false) I.finance();
+  if (s.off >= 0 && s.off !== 2) { if (!I.file({ maxLive: 2 })) I.network(); I.work(2); }
+  const s2 = b.state();
+  // an automatic re-election campaign (G.camp.k == the seat) does not stop the player from declaring for another rung; a campaign already aimed at a higher rung does
+  const higher = s2.camp && !(s2.camp === "seat" && s2.off >= 0);
+  if (higher || s2.off < 0 && s2.camp) return;
+  for (const k of route[s2.off] || []) {
+    const ok = b.call("ladder cand", "(()=>{const k=__qaData,a=avail(k,NEXTY());return a.ok&&!eligP(k)&&filingOpen()&&viab(k).s>=.4})()", k); if (!ok) continue;
+    const p = b.prepare(k) || {}; if (!p.ready) continue;
+    const r = b.climb([k]); if (r && r.ok) { b.m.declared = b.m.declared || []; b.m.declared.push({ q: s2.q, k }); return; }
+  }
+}
+
 const STRATEGIES = {
   idle: { label: "Idle: only advances time (baseline for world stability and the cost of doing nothing)", controlled: false, start: "office",
     quarter(b) { } },
@@ -123,6 +140,19 @@ const STRATEGIES = {
         I.finance(30);
       } else { I.finance(); I.file({ maxLive: 2 }); I.work(2); I.climb(); }
     } },
+  // ---- ladder strategies (career-coverage audit): they exist to prove that each rung CAN be reached by natural play, which the other natural bots do not.
+  // They differ from `strategist` only in the climb: they stand for the next rung of a fixed route even while the automatic re-election campaign is running
+  // (the strategist's `if (s.camp) return` can never climb, an incumbent always has one), collect the petition signatures or fee the game asks for, and accept a
+  // rung the game rates "Underdog" or better because only legal eligibility locks a rung (viability is information). No state is edited.
+  ascender: { label: "Ascender: strategist's legislative work, then runs for State Senate, U.S. Senate and President in turn (ladder route A); collects petition signatures and pays fees through the game's own actions", controlled: false, start: "office", se: "comp", age: 45, route: { 0: ["ss"], 3: ["uss", "ush"], 4: ["uss"], 5: ["pres"], 1: ["pres", "uss"] },
+    quarter(b, i) { ladderQuarter(b, STRATEGIES.ascender.route); } },
+  "ascender-house": { label: "Ascender (route B): State House, U.S. House, U.S. Senate, President; skips the State Senate", controlled: false, start: "office", se: "comp", age: 45, route: { 0: ["ush"], 3: ["uss", "ush"], 4: ["uss"], 5: ["pres"], 1: ["pres", "uss"] },
+    quarter(b, i) { ladderQuarter(b, STRATEGIES["ascender-house"].route); } },
+  "ascender-gov": { label: "Ascender (route C): State House, State Senate, Governor, President", controlled: false, start: "office", se: "comp", age: 45, route: { 0: ["ss"], 3: ["gov", "uss"], 4: ["gov", "uss"], 5: ["pres"], 1: ["pres"] },
+    quarter(b, i) { ladderQuarter(b, STRATEGIES["ascender-gov"].route); } },
+  // the control for the audit: the same chamber work and ladder as `ascender`, but no campaign effort at all (no ads, field work, debate preparation or fundraising)
+  coaster: { label: "Coaster (control): ascender's chamber work and route, but never spends a slot or a dollar on campaigning", controlled: false, start: "office", se: "comp", age: 45, route: { 0: ["ss"], 3: ["uss", "ush"], 4: ["uss"], 5: ["pres"], 1: ["pres", "uss"] },
+    quarter(b, i) { ladderQuarter(b, STRATEGIES.coaster.route, { campaign: false }); } },
   planner: { label: "Adaptive planner: reads the game, picks a goal office, plans the missing prerequisites (GOAP) and chooses every action and decision by what-if trials on a rewound copy of the game; edits no state", controlled: false, start: "office", se: "comp", age: 45, heavy: true,
     quarter(b, i) { const { Planner } = require("../lab/planner"); (b.__pl = b.__pl || new Planner(b)).quarter(i); } },
   "planner-citizen": { label: "Adaptive planner from a private-citizen start: builds name recognition and a base, petitions, runs for the State House, then climbs; edits no state", controlled: false, start: "citizen", se: "comp", heavy: true,

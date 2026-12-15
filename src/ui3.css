@@ -243,7 +243,7 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 .view[data-screen="People"]>.scene .cap h2{font-size:38px;color:#f4ead7}
 .shell .command-office{border-color:#9a8050;box-shadow:0 10px 28px #0006;border-radius:7px}
 .command-office-inner{min-height:242px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:20px 24px;gap:24px}
-.command-portrait .pt{width:170px;height:204px;object-fit:contain;object-position:center;background:#131b24;border:1px solid #c4a36b;border-radius:5px;box-shadow:0 6px 20px #0008}
+.command-portrait .pt{width:170px;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#131b24;border:1px solid #c4a36b;border-radius:5px;box-shadow:0 6px 20px #0008}
 .command-identity h2{font-size:clamp(26px,3vw,43px);font-weight:600;color:#f1dfbb;text-shadow:0 2px 10px #000b}
 .command-identity p{font-size:15px}.command-identity .command-kicker{color:#e6c582}
 .command-stat{background:#101820e8;border-color:#71644d;border-radius:5px;box-shadow:0 4px 12px #0003}
@@ -270,7 +270,7 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 .g.people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .k.person-card{position:relative;display:grid;grid-template-columns:minmax(76px,.8fr) minmax(0,1fr);gap:12px;align-items:start;min-height:145px;padding:10px;overflow:hidden;background:linear-gradient(130deg,#28313b,#101a25 70%);border-color:#76664e;border-radius:7px;box-shadow:0 4px 10px #0005}
 .person-card:hover{border-color:#e0bd7c;background:linear-gradient(135deg,#303945,#172432)}.person-card:focus-visible{outline:2px solid #f5d48b;outline-offset:2px}
-.person-art{display:block;min-width:0;line-height:0;align-self:center}.person-art .pt{width:100%;height:auto;max-height:148px;aspect-ratio:5/6;object-fit:contain;background:#131c27;border-radius:4px!important;border-color:#807158!important}
+.person-art{display:block;min-width:0;line-height:0;align-self:center}.person-art .pt{width:100%;height:auto;max-height:148px;aspect-ratio:4/5;object-fit:contain;background:#131c27;border-radius:4px!important;border-color:#807158!important}
 .person-info{display:flex;flex-direction:column;min-width:0;gap:4px;padding:3px 0}
 .person-name{font:600 19px/1.18 var(--serif);color:#f1e5cf;overflow-wrap:anywhere}.person-card small{font-size:12px;color:#c5cfdb;line-height:1.4;white-space:normal;overflow-wrap:anywhere}.person-card .person-background{color:#a6b4c4}.person-relationship{display:grid;gap:5px;padding-top:8px;border-top:1px solid #5a594f;margin-top:4px}.person-relationship .rb{width:100%;max-width:110px}.person-card[data-trust="friendly"] .person-relationship small{color:#abd9b3}.person-card[data-trust="wary"] .person-relationship small{color:#f3b2ab}
 .former-grid{margin-bottom:12px}
@@ -279,7 +279,7 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 .meeting-heading{padding:22px 24px;background:linear-gradient(90deg,#141c27ef,#2b3035c4);border-bottom:1px solid #a48b60}
 .meeting-heading h2{font-size:clamp(24px,3vw,38px);color:#efdfbd}
 .meeting-grid{grid-template-columns:minmax(230px,.85fr) minmax(0,1.7fr)}
-.meeting-person{padding:20px;background:#15212be8}.meeting-portrait .pt{width:min(100%,190px);height:auto;aspect-ratio:5/6;object-fit:contain;border:1px solid #c4a36b!important;background:#131c27}
+.meeting-person{padding:20px;background:#15212be8}.meeting-portrait .pt{width:min(100%,190px);height:auto;aspect-ratio:4/5;object-fit:contain;border:1px solid #c4a36b!important;background:#131c27}
 .meeting-person h3{font-size:25px}.meeting-fact{background:#0c1621bb;border:1px solid #615846;border-radius:5px;padding:9px}
 .meeting-dialogue{background:#111b26e8;padding:22px}.meeting-transcript .bub{font-size:17px;color:#f0eae0;max-width:100%;border-color:#66665f;background:#26323eee}.meeting-response .cho button{position:relative;min-height:54px;padding:12px 34px 12px 16px;font:600 16px/1.35 var(--serif);border-color:#87714b;background:#17232f}.meeting-response .cho button:before{content:none}.meeting-response .cho button:after{content:"›";position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#e6c788;font-size:24px}.meeting-response .cho button:hover{background:#51452e}
 @media(min-width:1760px){.g.people-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -301,11 +301,17 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
    Functional maps, charts, chamber seating, icons and existing portraits are unaffected. */
 .scene,.shell .command-office,.xhero{background:linear-gradient(115deg,#0c151e 0%,#202b35 75%,#282b2b 100%);border-color:#625b4c}
 .scene{position:relative;isolation:isolate;overflow:hidden}
-.scene>.scene-paint,.xhero>.scene-paint{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:0;pointer-events:none}
+/* A painted plate is drawn at the picture's own width, pinned to the right of the column, so the browser never enlarges it
+   (at 1440 the column is 1184 px and the approved paintings are 830-1024 px wide). The soft left edge meets the dark
+   caption panel without a seam. `--scene-w` comes from the approved manifest in scenes.js; nothing is resampled by hand. */
+.scene>.scene-paint,.xhero>.scene-paint{position:absolute;inset:0 0 0 auto;width:min(100%,var(--scene-w,100%));height:100%;object-fit:cover;object-position:center 45%;opacity:0;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0,#000 56px)}
 .scene>.scene-paint.is-ready,.xhero>.scene-paint.is-ready{opacity:1}
 .scene .cap{background:linear-gradient(90deg,#0c151ef2,#0c151e9e 45%,#0c151e15)}
 .xhero{min-height:110px;isolation:isolate}.xhero>.scene-paint{z-index:-1}.xhero:has(>.scene-paint.is-ready){min-height:150px}
 .office-context .xhero{min-height:0}.office-context .xhero>.scene-paint{display:none}
+/* One room, one picture. The Executive hero below the banner paints the officeholder's own room (a painted plate in a
+   150 px band); `banner()` (menu.js) gives a governor or president a text masthead above it instead of a second copy of
+   the same file. A legislator's banner keeps their own room and the hero paints the executive they report on. */
 @media(max-width:700px){.scene .cap{background:linear-gradient(90deg,#0c151ee8,#0c151e9e)}}
 
 /* Cinematic art belongs to the scene, not a duplicated wallpaper behind every card. */
@@ -338,6 +344,39 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .wz .stp-i.on{color:#f1dfbd}
 @media(max-width:700px){.mn:has(>.menu-paint.is-ready):before{background:#101923c7}}
 
+
+
+/* ---- Press: one row of navigation, front matter on the paper side --------------------------------------- */
+/* Two stacked rows of tabs, with the right 40 % of both empty, read as a settings panel. The mastheads are the papers
+   themselves, so they share one row with the report; the edition date closes the row. */
+.view .tabs.press-tabs{align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:12px;padding:5px 6px;border:1px solid #2b3a49;border-bottom-color:#3c4d5f;border-radius:6px;background:#111b25}
+.view .tabs.press-tabs button{border-color:transparent;background:transparent;color:#b8c5d2}
+.view .tabs.press-tabs button:hover{background:#1b2836;color:#eef2f7;border-color:#3c5065}
+.view .tabs.press-tabs button.on{background:#22303d;border-color:#4a5f74;color:#f1e7d3;box-shadow:inset 0 -2px 0 #d3b578}
+.view .press-tabs-sep{align-self:stretch;width:1px;margin:2px 6px;background:#33424f}
+.view .press-tabs-meta{margin-left:auto;padding:0 6px;font:500 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#93a2b3}
+@media(max-width:980px){.view .press-tabs-meta{display:none}}
+/* The "CURRENT EDITION" card sat on the newsroom window, the busiest part of the plate. It now runs under the title on
+   the paper's own tone, so the painting keeps its right side and the card reads as front matter rather than a cut. */
+.shell .editorial-hero[data-k="press"] .cap{grid-template-columns:minmax(0,1fr);align-items:start;row-gap:9px}
+.shell .editorial-hero[data-k="press"] .hero-folio{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-self:start;width:fit-content;gap:3px 14px;min-width:0;max-width:none;border-left:0;border-top:2px solid #b79c69;padding:5px 12px;background:rgba(9,15,23,.86);border-radius:0 0 3px 3px}
+.shell .editorial-hero[data-k="press"] .hero-folio strong{font-size:clamp(18px,1.7vw,22px)}
+
+/* ---- Elections: the cycle card off the window ----------------------------------------------------------- */
+/* The folio cut the brightest area of the campaign plate (the window and the screens). It moves under the candidate's
+   name on the caption column, so the plate keeps its full right side and the plate crop can show the room, not just the desk. */
+.shell .editorial-hero[data-k="hq"] .cap{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.shell .editorial-hero[data-k="hq"] .hero-folio{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-self:start;width:fit-content;gap:3px 14px;min-width:0;max-width:none;margin-top:2px;padding:4px 10px;border-left:0;border-radius:3px}
+.shell .editorial-hero[data-k="hq"] .hero-folio strong{font-size:clamp(18px,1.7vw,22px)}
+.shell .editorial-hero[data-k="hq"]>.scene-paint{object-position:66% 40%}
+
+/* ---- People: the relationship bar says what it contains ------------------------------------------------- */
+/* A chamber of 98 neutral colleagues filled the bar with one grey block, which reads as progress or as a failed load.
+   The largest share is written inside the bar, the legend carries percentages, and one line says what the bar means. */
+.people-summary .relationship-distribution{position:relative;height:22px;border-radius:4px;box-shadow:inset 0 0 0 1px #0b1118}
+.people-summary .relationship-bar-read{position:absolute;top:0;right:10px;bottom:0;display:flex;align-items:center;font:700 12px/1 var(--sans);letter-spacing:.01em;color:#0b1118;white-space:nowrap;pointer-events:none}
+.relationship-labels small{font-size:11px;color:#a9b7c8;margin-left:2px}
+.relationship-bar-note{margin:7px 0 0;font-size:12px;line-height:1.4;color:#c6d1dd}
 
 /* Dossier ribbon: one institutional surface; no replacement of painted gameplay art. */
 .shell .dossier-ribbon{display:flex;gap:16px;align-items:center;padding:10px 20px;border-bottom:1px solid #77674d;background:linear-gradient(105deg,#14202b,#101923 58%,#151e27);backdrop-filter:none;box-shadow:0 3px 12px #0003}
@@ -682,7 +721,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .press-edition .kick{font:650 11px var(--sans);letter-spacing:.1em;color:var(--press-accent)}
 .press-edition .lead h3{font:600 clamp(27px,3vw,43px)/1.1 var(--serif);letter-spacing:-.025em;color:#f1e8d8;margin:8px 0 14px;overflow-wrap:anywhere}
 .press-lead-title{display:flex;align-items:center;gap:16px}
-.press-lead-portrait{flex:none}
+.press-lead-portrait{flex:none}.press-lead-portrait .pt{width:104px;height:130px;object-fit:cover;object-position:center 20%}
 .press-edition .lead>p{font:17px/1.65 var(--serif);color:#dedad0;max-width:74ch}
 .press-edition .ed{background:#243139;border:0;border-left:2px solid var(--press-accent);padding:13px 16px;margin:20px 0;font:italic 16px/1.6 var(--serif);color:#dedad0}
 .press-edition .side{border-left:1px solid #43515a;padding-left:22px;min-width:0}
@@ -1155,8 +1194,9 @@ body:before{background:none}
 .office-head[data-office="1"]{--office-accent:#dcb891;--office-art-position:72% 49%}
 .office-head[data-office="2"]{--office-accent:#edcd8b;--office-art-position:76% 51%}
 .office-head>.scene-paint{
- position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
- object-position:var(--office-art-position,72% 50%);z-index:-2;opacity:0;pointer-events:none
+ position:absolute;inset:0 0 0 auto;width:min(100%,var(--scene-w,100%));height:100%;object-fit:cover;
+ object-position:var(--office-art-position,72% 50%);z-index:-2;opacity:0;pointer-events:none;
+ mask-image:linear-gradient(90deg,transparent 0,#000 56px)
 }
 .office-head>.scene-paint.is-ready{opacity:1}
 .office-head.has-art::after{
@@ -1165,7 +1205,7 @@ body:before{background:none}
 }
 .shell .view[data-screen="Office"] .office-head-portrait{background:none;border:0;padding:0;cursor:pointer;line-height:0}
 .shell .view[data-screen="Office"] .office-head-portrait .pt{
- width:clamp(118px,12vw,170px);height:auto;aspect-ratio:5/6;object-fit:cover;object-position:center 25%;
+ width:clamp(118px,12vw,170px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;
  display:block;border:1px solid #aa8c59;border-radius:5px;box-shadow:0 6px 20px #0009
 }
 .office-head-id{min-width:0;max-width:46ch}

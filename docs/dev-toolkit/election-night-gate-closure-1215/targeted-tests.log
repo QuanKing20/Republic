@@ -1,0 +1,52 @@
+✔ a failed preview puts the shipped screen back and leaves none of its flags (0.7645ms)
+✔ the runner injects real failures and measures real pixels (0.2842ms)
+✔ the evidence was measured on this revision and names the files it measured (6.0576ms)
+✔ all five injected failures end on the shipped screen with its flags cleared (0.3349ms)
+✔ the desk draws on three seeds, three states and three roles (0.2785ms)
+✔ signing and vetoing change the law book and the bill after the quarter advances (0.2202ms)
+✔ text over painted plates and gradients is readable, measured from pixels (0.2372ms)
+✔ the keyboard reaches the desk and its controls act when pressed (0.1744ms)
+✔ the switch, the save and the law survive a reload without the preview's help (0.1877ms)
+✔ the committed captures are the ones this evidence describes (6.46ms)
+✔ the shipped game is untouched by the resilience work (1.0552ms)
+✔ the preview is a setting that starts off and is loaded with the game (1.3257ms)
+✔ the adapter only draws while the setting is on and the Executive tab is open (0.2912ms)
+✔ the shipped desk is a derived copy that names its source and carries the reconciling helper (0.4193ms)
+✔ the four critic refinements are in the shipped copy (0.5737ms)
+✔ the evidence was measured on this revision and names the files it measured (3.196ms)
+✔ the default screen is the shipped one and the switch is a real switch (0.214ms)
+✔ President, Governor and observer each get the right page, at both widths (0.3139ms)
+✔ the desk acts, the quarters move it, and the player can leave office and come back (0.2711ms)
+✔ the setting persists, a save round-trips, and the fallback is immediate (0.1955ms)
+✔ the committed captures are the ones this evidence describes (14.4462ms)
+✔ nothing in the shipped game was replaced and the accepted L2 files are untouched (1.5754ms)
+ELECTION NIGHT REVIEW: http://127.0.0.1:63451/
+✔ default nightH is delegated unchanged and preview variants do not mutate the stored night (278.8887ms)
+✔ A is a live broadcast with real candidates, reporting, controls and a results graphic (140.4701ms)
+✔ B is a results dossier with victory, performance, consequences and career context (129.3189ms)
+✔ defeat, lost primary and uncontested nomination use the real result state (489.307ms)
+✔ other offices render with their real titles and outcomes (547.8034ms)
+✔ presidential night shows real electoral votes, called states, map in A and dossier tables in B (186.1081ms)
+✔ minimal, missing and no-data night fixtures do not crash or fabricate (33.4924ms)
+✔ names and result text are escaped in both presentations (133.8017ms)
+✔ nightview is registered in the test harness at the game's load position (42.1733ms)
+✔ review gallery generator and output keep controls on static allowlisted local paths (2.5772ms)
+✔ preview server reflects no request text into its served HTML (17.7444ms)
+✔ the runner exercises the defect, can fail, and measures the real page (1.8156ms)
+✔ the evidence was measured on this revision and rejected nothing (3.1868ms)
+✔ installing the player in an executive office stores that office's constituency and round-trips it (0.2344ms)
+✔ a stale district record is preserved by the load and reconciled by the next quarter (0.1823ms)
+✔ five save/load cycles in every office level keep the same stored game (0.1963ms)
+✔ a governorship saved mid-career replays identically from the save (0.1866ms)
+✔ an older save with no district still loads, gets one, and invents nobody (0.2224ms)
+✔ the real page loads the governor save unchanged and names the state as the constituency (0.152ms)
+✔ in process: loading a governor's save changes no stored field, and the quarter reconciles it (167.3549ms)
+✔ the load path keeps a stored district; the derivation lives in the office change and the quarter (50.4251ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2075.3037

@@ -1,0 +1,78 @@
+✔ a failed preview puts the shipped screen back and leaves none of its flags (1.465ms)
+✔ the runner injects real failures and measures real pixels (0.771ms)
+✖ the evidence was measured on this revision and names the files it measured (5.297ms)
+✔ all five injected failures end on the shipped screen with its flags cleared (1.2498ms)
+✔ the desk draws on three seeds, three states and three roles (0.7909ms)
+✔ signing and vetoing change the law book and the bill after the quarter advances (0.5933ms)
+✔ text over painted plates and gradients is readable, measured from pixels (1.017ms)
+✔ the keyboard reaches the desk and its controls act when pressed (0.6015ms)
+✔ the switch, the save and the law survive a reload without the preview's help (0.8158ms)
+✔ the committed captures are the ones this evidence describes (6.1612ms)
+✔ the shipped game is untouched by the resilience work (2.1764ms)
+✔ the preview is a setting that starts off and is loaded with the game (1.5575ms)
+✔ the adapter only draws while the setting is on and the Executive tab is open (0.5712ms)
+✔ the shipped desk is a derived copy that names its source and carries the reconciling helper (0.9849ms)
+✔ the four critic refinements are in the shipped copy (1.8277ms)
+✖ the evidence was measured on this revision and names the files it measured (4.9411ms)
+✔ the default screen is the shipped one and the switch is a real switch (0.5633ms)
+✔ President, Governor and observer each get the right page, at both widths (0.9452ms)
+✔ the desk acts, the quarters move it, and the player can leave office and come back (0.5493ms)
+✔ the setting persists, a save round-trips, and the fallback is immediate (0.514ms)
+✔ the committed captures are the ones this evidence describes (10.7886ms)
+✔ nothing in the shipped game was replaced and the accepted L2 files are untouched (4.4359ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 20
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.1676
+
+✖ failing tests:
+
+test at tests\executive-optin-resilience.test.js:47:1
+✖ the evidence was measured on this revision and names the files it measured (5.297ms)
+  AssertionError [ERR_ASSERTION]: entry: index.html is not the file this evidence measured
+  + actual - expected
+  
+  + 'e01eb17853c7e498e55ba980473876ec1605ef47'
+  - 'c0800264b9199abf23cf48f900d8cb5afd57118a'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\rep-neg\tests\executive-optin-resilience.test.js:55:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'e01eb17853c7e498e55ba980473876ec1605ef47',
+    expected: 'c0800264b9199abf23cf48f900d8cb5afd57118a',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\executive-optin.test.js:64:1
+✖ the evidence was measured on this revision and names the files it measured (4.9411ms)
+  AssertionError [ERR_ASSERTION]: entry: index.html is not the file this evidence measured
+  + actual - expected
+  
+  + 'e01eb17853c7e498e55ba980473876ec1605ef47'
+  - 'c0800264b9199abf23cf48f900d8cb5afd57118a'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\rep-neg\tests\executive-optin.test.js:73:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'e01eb17853c7e498e55ba980473876ec1605ef47',
+    expected: 'c0800264b9199abf23cf48f900d8cb5afd57118a',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

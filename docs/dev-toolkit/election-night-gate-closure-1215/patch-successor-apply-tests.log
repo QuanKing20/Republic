@@ -1,0 +1,21 @@
+static checks: clean
+ELECTION NIGHT REVIEW: http://127.0.0.1:62735/
+✔ default nightH is delegated unchanged and preview variants do not mutate the stored night (293.7135ms)
+✔ A is a live broadcast with real candidates, reporting, controls and a results graphic (155.0751ms)
+✔ B is a results dossier with victory, performance, consequences and career context (140.6447ms)
+✔ defeat, lost primary and uncontested nomination use the real result state (483.4642ms)
+✔ other offices render with their real titles and outcomes (604.993ms)
+✔ presidential night shows real electoral votes, called states, map in A and dossier tables in B (179.3278ms)
+✔ minimal, missing and no-data night fixtures do not crash or fabricate (51.0072ms)
+✔ names and result text are escaped in both presentations (142.4538ms)
+✔ nightview is registered in the test harness at the game's load position (49.3207ms)
+✔ review gallery generator and output keep controls on static allowlisted local paths (2.6311ms)
+✔ preview server reflects no request text into its served HTML (16.4383ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2183.5857

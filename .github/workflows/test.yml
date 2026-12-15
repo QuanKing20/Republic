@@ -33,6 +33,12 @@ jobs:
           mapfile -t FILES < <(node tools/ci/shard.js files --shard=${{ matrix.shard }} --of=4)
           echo "shard ${{ matrix.shard }}/4 runs ${#FILES[@]} files"
           node --test "${FILES[@]}" | tee regression-timing.log
+      - name: Verify development toolkit evidence (record and commit API, no repository download)
+        if: matrix.shard == 1
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node tools/dev/eval/verify-tasks.js --all
       - name: Record measured shard results
         if: always()
         shell: bash

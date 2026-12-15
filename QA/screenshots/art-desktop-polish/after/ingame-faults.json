@@ -1,0 +1,1434 @@
+{
+ "schema": "republic.art.ingame-faults/1",
+ "screens": "QA\\screenshots\\art-desktop-polish\\after\\screens.json",
+ "boundsFrom": "QA\\screenshots\\art-desktop-polish\\bounds.json",
+ "scale": 1.0,
+ "summary": {
+  "screens": 7,
+  "byKind": {
+   "painting": 2,
+   "portrait": 3,
+   "vector": 2
+  },
+  "bounds": {
+   "classes": {
+    "portrait": {
+     "blockiness": 1.4137,
+     "banding": 0.4001,
+     "noise": 0.00533,
+     "halo": 0.0138,
+     "oversharp": 3.0228,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.6058,
+     "flatness": 0.00303,
+     "cornerEnergy": 0.5861,
+     "identicalShare": 0.7595,
+     "washout": 0.0305,
+     "clipHigh": 0.0,
+     "clipLow": 0.0
+    },
+    "scene": {
+     "blockiness": 1.0956,
+     "banding": 0.4828,
+     "noise": 0.02308,
+     "halo": 0.1861,
+     "oversharp": 13.3561,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.3631,
+     "flatness": 0.00784,
+     "cornerEnergy": 0.9141,
+     "identicalShare": 0.481,
+     "washout": 0.2738,
+     "clipHigh": 0.036,
+     "clipLow": 0.0128
+    }
+   }
+  },
+  "brightLevel": 0.3,
+  "darkest": "courts",
+  "brightest": "people",
+  "brightScreens": [],
+  "clipHigh": [],
+  "oversharp": [
+   {
+    "screen": "press",
+    "kind": "portrait",
+    "value": 9.9153
+   }
+  ],
+  "flatness": [
+   {
+    "screen": "legislature",
+    "kind": "vector",
+    "value": 0.0
+   },
+   {
+    "screen": "press",
+    "kind": "portrait",
+    "value": 0.0016
+   },
+   {
+    "screen": "executive",
+    "kind": "painting",
+    "value": 0.0055
+   },
+   {
+    "screen": "courts",
+    "kind": "vector",
+    "value": 0.0009
+   }
+  ],
+  "paintedBreaches": [
+   "banding",
+   "letterbox",
+   "oversharp",
+   "upscaleNearest"
+  ],
+  "surfaceLevel": {
+   "portrait": 0.2219,
+   "scene": 0.3673
+  },
+  "surfaceMethod": "99th percentile of the approved paintings' mean relative luminance, per class. A painted region above it is brighter than the house already is; vector art is exempt.",
+  "brightSurfaces": [],
+  "smallRegions": [
+   {
+    "screen": "people",
+    "short": 96,
+    "cssShort": 96,
+    "scale": 1.0,
+    "boundsFrom": "approved paintings resized to 96 px",
+    "calibrated": true,
+    "counted": true,
+    "margin": 1.25
+   },
+   {
+    "screen": "elections",
+    "short": 100,
+    "cssShort": 100,
+    "scale": 1.0,
+    "boundsFrom": "approved paintings resized to 100 px",
+    "calibrated": true,
+    "counted": true,
+    "margin": 1.25
+   },
+   {
+    "screen": "press",
+    "short": 104,
+    "cssShort": 104,
+    "scale": 1.0,
+    "boundsFrom": "approved paintings resized to 104 px",
+    "calibrated": true,
+    "counted": true,
+    "margin": 1.25
+   },
+   {
+    "screen": "courts",
+    "short": 134,
+    "cssShort": 134,
+    "scale": 1.0,
+    "boundsFrom": "approved paintings resized to 134 px",
+    "calibrated": true,
+    "counted": false,
+    "margin": 1.25
+   }
+  ],
+  "uncalibrated": [],
+  "sizeBounds": {
+   "96": {
+    "portrait": {
+     "blockiness": 1.1497,
+     "banding": 0.4167,
+     "noise": 0.01654,
+     "halo": 0.1318,
+     "oversharp": 7.1838,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.1061,
+     "flatness": 0.00993,
+     "cornerEnergy": 0.5466,
+     "identicalShare": 0.382,
+     "washout": 0.0288,
+     "clipHigh": 0.0,
+     "clipLow": 0.0
+    },
+    "scene": {
+     "blockiness": 1.089,
+     "banding": 0.491,
+     "noise": 0.03075,
+     "halo": 0.2585,
+     "oversharp": 13.7187,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.05,
+     "flatness": 0.02387,
+     "cornerEnergy": 0.9442,
+     "identicalShare": 0.2273,
+     "washout": 0.259,
+     "clipHigh": 0.0224,
+     "clipLow": 0.0033
+    }
+   },
+   "100": {
+    "portrait": {
+     "blockiness": 1.1221,
+     "banding": 0.4178,
+     "noise": 0.01574,
+     "halo": 0.1274,
+     "oversharp": 7.0814,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.1044,
+     "flatness": 0.0091,
+     "cornerEnergy": 0.5482,
+     "identicalShare": 0.3952,
+     "washout": 0.0295,
+     "clipHigh": 0.0,
+     "clipLow": 0.0
+    },
+    "scene": {
+     "blockiness": 1.1258,
+     "banding": 0.4557,
+     "noise": 0.03223,
+     "halo": 0.256,
+     "oversharp": 13.8787,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.054,
+     "flatness": 0.02368,
+     "cornerEnergy": 0.9718,
+     "identicalShare": 0.2338,
+     "washout": 0.2594,
+     "clipHigh": 0.0243,
+     "clipLow": 0.0039
+    }
+   },
+   "104": {
+    "portrait": {
+     "blockiness": 1.2066,
+     "banding": 0.4225,
+     "noise": 0.01524,
+     "halo": 0.1237,
+     "oversharp": 6.985,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.1137,
+     "flatness": 0.00902,
+     "cornerEnergy": 0.5451,
+     "identicalShare": 0.4021,
+     "washout": 0.0287,
+     "clipHigh": 0.0,
+     "clipLow": 0.0
+    },
+    "scene": {
+     "blockiness": 1.1424,
+     "banding": 0.473,
+     "noise": 0.0308,
+     "halo": 0.2593,
+     "oversharp": 13.9616,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.0555,
+     "flatness": 0.02273,
+     "cornerEnergy": 0.9653,
+     "identicalShare": 0.2368,
+     "washout": 0.2597,
+     "clipHigh": 0.0239,
+     "clipLow": 0.0041
+    }
+   },
+   "134": {
+    "portrait": {
+     "blockiness": 1.1181,
+     "banding": 0.4219,
+     "noise": 0.01317,
+     "halo": 0.0946,
+     "oversharp": 6.1899,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.1497,
+     "flatness": 0.00746,
+     "cornerEnergy": 0.5423,
+     "identicalShare": 0.4655,
+     "washout": 0.03,
+     "clipHigh": 0.0,
+     "clipLow": 0.0
+    },
+    "scene": {
+     "blockiness": 1.0936,
+     "banding": 0.4525,
+     "noise": 0.02801,
+     "halo": 0.2539,
+     "oversharp": 14.3028,
+     "letterbox": 0.0,
+     "upscaleNearest": 0.0772,
+     "flatness": 0.02038,
+     "cornerEnergy": 0.9965,
+     "identicalShare": 0.273,
+     "washout": 0.265,
+     "clipHigh": 0.0262,
+     "clipLow": 0.0037
+    }
+   }
+  },
+  "sourceBreaches": {
+   "assets/scenes/legislative-office.webp": [
+    "banding",
+    "clipLow",
+    "cornerEnergy",
+    "halo",
+    "oversharp",
+    "washout"
+   ],
+   "assets/portraits/cast295b.webp": [
+    "banding"
+   ],
+   "assets/scenes/governor-office.webp": [
+    "banding",
+    "cornerEnergy",
+    "halo",
+    "noise",
+    "oversharp"
+   ]
+  },
+  "worst": "press",
+  "inventory": [
+   {
+    "screen": "press",
+    "stage": "early",
+    "art": "portrait",
+    "short": 104,
+    "faults": [
+     "banding",
+     "oversharp",
+     "upscaleNearest"
+    ],
+    "priority": 6.22,
+    "advice": [
+     "dither: +-1.2 levels, fixed seed - at the size the interface draws it, so the resample is part of the cause",
+     "soften: 0.45 frame + 0.55 gaussian 0.8",
+     "median 3x3 - at the size the interface draws it, so the resample is part of the cause"
+    ],
+    "rank": 1
+   },
+   {
+    "screen": "executive",
+    "stage": "late",
+    "art": "painting",
+    "short": 164,
+    "faults": [
+     "banding",
+     "letterbox"
+    ],
+    "priority": 2.3,
+    "advice": [
+     "dither: +-1.2 levels, fixed seed",
+     "no pixel op: the frame is cropped; repaint at the target aspect"
+    ],
+    "rank": 2
+   },
+   {
+    "screen": "elections",
+    "stage": "early",
+    "art": "portrait",
+    "short": 100,
+    "faults": [
+     "upscaleNearest"
+    ],
+    "priority": 1.51,
+    "advice": [
+     "median 3x3 - at the size the interface draws it, so the resample is part of the cause"
+    ],
+    "rank": 3
+   },
+   {
+    "screen": "people",
+    "stage": "early",
+    "art": "portrait",
+    "short": 96,
+    "faults": [
+     "upscaleNearest"
+    ],
+    "priority": 1.31,
+    "advice": [
+     "median 3x3 - at the size the interface draws it, so the resample is part of the cause"
+    ],
+    "rank": 4
+   },
+   {
+    "screen": "candidacy",
+    "stage": "early",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 5
+   },
+   {
+    "screen": "courts",
+    "stage": "late",
+    "art": "vector",
+    "short": 134,
+    "faults": [],
+    "priority": 0,
+    "advice": [],
+    "rank": 6
+   },
+   {
+    "screen": "draft",
+    "stage": "early",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 7
+   },
+   {
+    "screen": "economy",
+    "stage": "late",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 8
+   },
+   {
+    "screen": "election-night",
+    "stage": "early",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 9
+   },
+   {
+    "screen": "energy",
+    "stage": "late",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 10
+   },
+   {
+    "screen": "history",
+    "stage": "late",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 11
+   },
+   {
+    "screen": "justice",
+    "stage": "late",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 12
+   },
+   {
+    "screen": "laws",
+    "stage": "late",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 13
+   },
+   {
+    "screen": "legislature",
+    "stage": "early",
+    "art": "vector",
+    "short": 403,
+    "faults": [],
+    "priority": 0,
+    "advice": [],
+    "rank": 14
+   },
+   {
+    "screen": "office",
+    "stage": "early",
+    "art": "painting",
+    "short": 261,
+    "faults": [],
+    "priority": 0,
+    "advice": [],
+    "rank": 15
+   },
+   {
+    "screen": "state",
+    "stage": "early",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 16
+   },
+   {
+    "screen": "stories",
+    "stage": "early",
+    "art": null,
+    "short": null,
+    "faults": [],
+    "priority": 0.0,
+    "advice": [],
+    "note": "no artwork on this screen",
+    "rank": 17
+   }
+  ],
+  "capturedScreens": 17,
+  "weakest": [
+   "press",
+   "executive",
+   "elections"
+  ],
+  "noArt": [
+   {
+    "screen": "draft",
+    "stage": "early",
+    "why": "no artwork on this screen"
+   },
+   {
+    "screen": "candidacy",
+    "stage": "early",
+    "why": "no artwork on this screen"
+   },
+   {
+    "screen": "election-night",
+    "stage": "early",
+    "why": "no artwork on this screen"
+   },
+   {
+    "screen": "stories",
+    "stage": "early",
+    "why": "no artwork on this screen"
+   },
+   {
+    "screen": "state",
+    "stage": "early",
+    "why": "no artwork on this screen"
+   },
+   {
+    "screen": "justice",
+    "stage": "late",
+    "why": "no artwork on this screen"
+   },
+   {
+    "screen": "laws",
+    "stage": "late",
+    "why": "no artwork on this screen"
+   },
+   {
+    "screen": "economy",
+    "stage": "late",
+    "why": "no artwork on this screen"
+   },
+   {
+    "screen": "energy",
+    "stage": "late",
+    "why": "no artwork on this screen"
+   },
+   {
+    "screen": "history",
+    "stage": "late",
+    "why": "no artwork on this screen"
+   }
+  ],
+  "offStyle": [],
+  "displayFaults": [],
+  "crops": [
+   {
+    "screen": "office",
+    "shown": 0.561,
+    "fit": "cover"
+   },
+   {
+    "screen": "people",
+    "shown": 1,
+    "fit": "cover"
+   },
+   {
+    "screen": "elections",
+    "shown": 0.992,
+    "fit": "cover"
+   },
+   {
+    "screen": "press",
+    "shown": 1,
+    "fit": "cover"
+   },
+   {
+    "screen": "executive",
+    "shown": 0.353,
+    "fit": "cover"
+   }
+  ],
+  "styleLevel": {
+   "portrait": 0.552,
+   "scene": 0.5822
+  },
+  "styleMethod": "Total variation distance between an 8x8x8 RGB histogram and the class palette of the approved paintings; the level is the 99th percentile of the approved paintings' own distance.",
+  "advice": {
+   "banding": 2,
+   "letterbox": 1,
+   "oversharp": 1,
+   "upscaleNearest": 3
+  }
+ },
+ "rows": [
+  {
+   "screen": "office",
+   "tab": "Office",
+   "stage": "early",
+   "kind": "painting",
+   "expected": "painting",
+   "selector": ".office-head>img.scene-paint",
+   "count": 1,
+   "shot": "QA/screenshots/art-desktop-polish/after/office.png",
+   "full": "QA/screenshots/art-desktop-polish/after/office-full.png",
+   "rect": {
+    "x": 585,
+    "y": 117,
+    "w": 830,
+    "h": 261
+   },
+   "portraits": [
+    "assets/scenes/legislative-office.webp"
+   ],
+   "element": {
+    "tag": "img",
+    "natural": [
+     830,
+     464
+    ],
+    "displayed": [
+     830,
+     261
+    ],
+    "fit": "cover",
+    "shown": 0.561,
+    "scale": 1,
+    "shortScale": 0.561,
+    "stretch": 0
+   },
+   "shown": 0.561,
+   "drawn": 0.561,
+   "clipped": false,
+   "overflow": {
+    "right": -25,
+    "bottom": -522.5
+   },
+   "style": {
+    "distance": 0.3664,
+    "level": 0.5822,
+    "approved": 14
+   },
+   "luminance": 0.0582,
+   "bright": false,
+   "short": 261,
+   "scale": 1.0,
+   "cssShort": 261,
+   "small": false,
+   "calibrated": true,
+   "counted": true,
+   "sources": [
+    {
+     "file": "assets/scenes/legislative-office.webp",
+     "short": 464,
+     "oversharp": 6.168,
+     "breaches": [
+      "banding",
+      "clipLow",
+      "cornerEnergy",
+      "halo",
+      "oversharp",
+      "washout"
+     ]
+    }
+   ],
+   "boundsFrom": "approved paintings at full size",
+   "margin": 1.0,
+   "surfaceLevel": 0.3673,
+   "surfaceBreach": false,
+   "values": {
+    "blockiness": 0.9442,
+    "banding": 0.4399,
+    "noise": 0.0097,
+    "halo": 0.079,
+    "oversharp": 7.7635,
+    "letterbox": 0.0,
+    "upscaleNearest": 0.116,
+    "flatness": 0.0133,
+    "cornerEnergy": 1.9328,
+    "identicalShare": 0.472,
+    "washout": 0.0221,
+    "clipHigh": 0.0001,
+    "clipLow": 0.0,
+    "luminance": 0.0582
+   },
+   "breaches": {
+    "cornerEnergy": {
+     "value": 1.9328,
+     "bound": 0.9141,
+     "over": 2.11,
+     "direction": "high"
+    }
+   },
+   "vectorOnly": [],
+   "material": [],
+   "over": {},
+   "advice": []
+  },
+  {
+   "screen": "legislature",
+   "tab": "Legislature",
+   "stage": "early",
+   "kind": "vector",
+   "expected": "vector",
+   "selector": ".chamber-plan",
+   "count": 1,
+   "shot": "QA/screenshots/art-desktop-polish/after/legislature.png",
+   "full": "QA/screenshots/art-desktop-polish/after/legislature-full.png",
+   "rect": {
+    "x": 250,
+    "y": 258,
+    "w": 700,
+    "h": 403
+   },
+   "portraits": [],
+   "element": null,
+   "shown": null,
+   "drawn": null,
+   "clipped": false,
+   "overflow": {
+    "right": -490,
+    "bottom": -239.2
+   },
+   "style": {
+    "distance": 0.6969,
+    "level": 0.5822,
+    "approved": 14
+   },
+   "luminance": 0.0292,
+   "bright": false,
+   "short": 403,
+   "scale": 1.0,
+   "cssShort": 403,
+   "small": false,
+   "calibrated": true,
+   "counted": false,
+   "sources": [],
+   "boundsFrom": "approved paintings at full size",
+   "margin": 1.0,
+   "surfaceLevel": 0.3673,
+   "surfaceBreach": false,
+   "values": {
+    "blockiness": 0.9641,
+    "banding": 0.841,
+    "noise": 0.0,
+    "halo": 0.0339,
+    "oversharp": 5.5795,
+    "letterbox": 0.0,
+    "upscaleNearest": 0.8769,
+    "flatness": 0.0,
+    "cornerEnergy": 0.7542,
+    "identicalShare": 0.8655,
+    "washout": 0.0019,
+    "clipHigh": 0.0,
+    "clipLow": 0.0,
+    "luminance": 0.0292
+   },
+   "breaches": {
+    "banding": {
+     "value": 0.841,
+     "bound": 0.4828,
+     "over": 1.74,
+     "direction": "high"
+    },
+    "upscaleNearest": {
+     "value": 0.8769,
+     "bound": 0.3631,
+     "over": 2.42,
+     "direction": "high"
+    },
+    "flatness": {
+     "value": 0.0,
+     "bound": 0.00784,
+     "over": 7840000.0,
+     "direction": "low"
+    },
+    "identicalShare": {
+     "value": 0.8655,
+     "bound": 0.481,
+     "over": 1.8,
+     "direction": "high"
+    }
+   },
+   "vectorOnly": [
+    "banding",
+    "flatness",
+    "identicalShare",
+    "upscaleNearest"
+   ],
+   "material": [],
+   "over": {},
+   "advice": []
+  },
+  {
+   "screen": "people",
+   "tab": "People",
+   "stage": "early",
+   "kind": "portrait",
+   "expected": "portrait",
+   "selector": "img.pt.pf",
+   "count": 37,
+   "shot": "QA/screenshots/art-desktop-polish/after/people.png",
+   "full": "QA/screenshots/art-desktop-polish/after/people-full.png",
+   "rect": {
+    "x": 244,
+    "y": 595,
+    "w": 96,
+    "h": 120
+   },
+   "portraits": [
+    "assets/portraits/cast295b.webp",
+    "assets/portraits/cast214c.webp",
+    "assets/portraits/cast263c.webp",
+    "assets/portraits/cast095c.webp",
+    "assets/portraits/cast277c.webp",
+    "assets/portraits/cast267c.webp",
+    "assets/portraits/cast105c.webp",
+    "assets/portraits/cast175c.webp",
+    "assets/portraits/cast106c.webp",
+    "assets/portraits/cast028c.webp",
+    "assets/portraits/cast269c.webp",
+    "assets/portraits/cast286c.webp"
+   ],
+   "element": {
+    "tag": "img",
+    "natural": [
+     640,
+     800
+    ],
+    "displayed": [
+     96,
+     120
+    ],
+    "fit": "cover",
+    "shown": 1,
+    "scale": 0.15,
+    "shortScale": 0.15,
+    "stretch": 0
+   },
+   "shown": 1,
+   "drawn": 0.15,
+   "clipped": false,
+   "overflow": {
+    "right": -1100,
+    "bottom": -184.7
+   },
+   "style": {
+    "distance": 0.3526,
+    "level": 0.552,
+    "approved": 83
+   },
+   "luminance": 0.0901,
+   "bright": false,
+   "short": 96,
+   "scale": 1.0,
+   "cssShort": 96,
+   "small": true,
+   "calibrated": true,
+   "counted": true,
+   "sources": [
+    {
+     "file": "assets/portraits/cast295b.webp",
+     "short": 640,
+     "oversharp": 2.102,
+     "breaches": [
+      "banding"
+     ]
+    },
+    {
+     "file": "assets/portraits/cast214c.webp",
+     "short": 640,
+     "oversharp": 2.138,
+     "breaches": []
+    },
+    {
+     "file": "assets/portraits/cast263c.webp",
+     "short": 640,
+     "oversharp": 2.254,
+     "breaches": []
+    }
+   ],
+   "boundsFrom": "approved paintings resized to 96 px",
+   "margin": 1.25,
+   "surfaceLevel": 0.2219,
+   "surfaceBreach": false,
+   "values": {
+    "blockiness": 0.9036,
+    "banding": 0.3963,
+    "noise": 0.0068,
+    "halo": 0.0511,
+    "oversharp": 4.62,
+    "letterbox": 0.0,
+    "upscaleNearest": 0.1393,
+    "flatness": 0.0108,
+    "cornerEnergy": 0.4589,
+    "identicalShare": 0.3749,
+    "washout": 0.0,
+    "clipHigh": 0.0,
+    "clipLow": 0.0,
+    "luminance": 0.0901
+   },
+   "breaches": {
+    "upscaleNearest": {
+     "value": 0.1393,
+     "bound": 0.1061,
+     "over": 1.31,
+     "direction": "high"
+    }
+   },
+   "vectorOnly": [],
+   "material": [
+    "upscaleNearest"
+   ],
+   "over": {
+    "upscaleNearest": 1.31
+   },
+   "advice": [
+    {
+     "fault": "upscaleNearest",
+     "fix": "median 3x3 - at the size the interface draws it, so the resample is part of the cause"
+    }
+   ]
+  },
+  {
+   "screen": "elections",
+   "tab": "Elections",
+   "stage": "early",
+   "kind": "portrait",
+   "expected": "portrait",
+   "selector": "img.pt.pf",
+   "count": 3,
+   "shot": "QA/screenshots/art-desktop-polish/after/elections.png",
+   "full": "QA/screenshots/art-desktop-polish/after/elections-full.png",
+   "rect": {
+    "x": 265,
+    "y": 143,
+    "w": 100,
+    "h": 126
+   },
+   "portraits": [
+    "assets/portraits/cast295b.webp",
+    "assets/portraits/cast295b.webp",
+    "assets/portraits/cast237b.webp"
+   ],
+   "element": {
+    "tag": "img",
+    "natural": [
+     640,
+     800
+    ],
+    "displayed": [
+     100,
+     126
+    ],
+    "fit": "cover",
+    "shown": 0.992,
+    "scale": 0.158,
+    "shortScale": 0.156,
+    "stretch": 0
+   },
+   "shown": 0.992,
+   "drawn": 0.156,
+   "clipped": false,
+   "overflow": {
+    "right": -1075,
+    "bottom": -631
+   },
+   "style": {
+    "distance": 0.5171,
+    "level": 0.552,
+    "approved": 83
+   },
+   "luminance": 0.0445,
+   "bright": false,
+   "short": 100,
+   "scale": 1.0,
+   "cssShort": 100,
+   "small": true,
+   "calibrated": true,
+   "counted": true,
+   "sources": [
+    {
+     "file": "assets/portraits/cast295b.webp",
+     "short": 640,
+     "oversharp": 2.102,
+     "breaches": [
+      "banding"
+     ]
+    },
+    {
+     "file": "assets/portraits/cast295b.webp",
+     "short": 640,
+     "oversharp": 2.102,
+     "breaches": [
+      "banding"
+     ]
+    },
+    {
+     "file": "assets/portraits/cast237b.webp",
+     "short": 640,
+     "oversharp": 2.139,
+     "breaches": []
+    }
+   ],
+   "boundsFrom": "approved paintings resized to 100 px",
+   "margin": 1.25,
+   "surfaceLevel": 0.2219,
+   "surfaceBreach": false,
+   "values": {
+    "blockiness": 1.02,
+    "banding": 0.4867,
+    "noise": 0.0053,
+    "halo": 0.045,
+    "oversharp": 4.9946,
+    "letterbox": 0.0,
+    "upscaleNearest": 0.1579,
+    "flatness": 0.0085,
+    "cornerEnergy": 0.4411,
+    "identicalShare": 0.4735,
+    "washout": 0.0,
+    "clipHigh": 0.0,
+    "clipLow": 0.0,
+    "luminance": 0.0445
+   },
+   "breaches": {
+    "upscaleNearest": {
+     "value": 0.1579,
+     "bound": 0.1044,
+     "over": 1.51,
+     "direction": "high"
+    }
+   },
+   "vectorOnly": [],
+   "material": [
+    "upscaleNearest"
+   ],
+   "over": {
+    "upscaleNearest": 1.51
+   },
+   "advice": [
+    {
+     "fault": "upscaleNearest",
+     "fix": "median 3x3 - at the size the interface draws it, so the resample is part of the cause"
+    }
+   ]
+  },
+  {
+   "screen": "press",
+   "tab": "News",
+   "stage": "early",
+   "kind": "portrait",
+   "expected": "portrait",
+   "selector": ".press-lead-portrait img.pt",
+   "count": 1,
+   "shot": "QA/screenshots/art-desktop-polish/after/press.png",
+   "full": "QA/screenshots/art-desktop-polish/after/press-full.png",
+   "rect": {
+    "x": 271,
+    "y": 749,
+    "w": 104,
+    "h": 130
+   },
+   "portraits": [
+    "assets/portraits/cast295b.webp"
+   ],
+   "element": {
+    "tag": "img",
+    "natural": [
+     640,
+     800
+    ],
+    "displayed": [
+     104,
+     130
+    ],
+    "fit": "cover",
+    "shown": 1,
+    "scale": 0.163,
+    "shortScale": 0.163,
+    "stretch": 0
+   },
+   "shown": 1,
+   "drawn": 0.163,
+   "clipped": false,
+   "overflow": {
+    "right": -1065,
+    "bottom": -21.3
+   },
+   "style": {
+    "distance": 0.6543,
+    "level": 0.552,
+    "approved": 83
+   },
+   "luminance": 0.0252,
+   "bright": false,
+   "short": 104,
+   "scale": 1.0,
+   "cssShort": 104,
+   "small": true,
+   "calibrated": true,
+   "counted": true,
+   "sources": [
+    {
+     "file": "assets/portraits/cast295b.webp",
+     "short": 640,
+     "oversharp": 2.102,
+     "breaches": [
+      "banding"
+     ]
+    }
+   ],
+   "boundsFrom": "approved paintings resized to 104 px",
+   "margin": 1.25,
+   "surfaceLevel": 0.2219,
+   "surfaceBreach": false,
+   "values": {
+    "blockiness": 1.1352,
+    "banding": 0.7612,
+    "noise": 0.0009,
+    "halo": 0.0428,
+    "oversharp": 9.9153,
+    "letterbox": 0.0,
+    "upscaleNearest": 0.5249,
+    "flatness": 0.0016,
+    "cornerEnergy": 1.6698,
+    "identicalShare": 0.7615,
+    "washout": 0.0079,
+    "clipHigh": 0.0,
+    "clipLow": 0.0,
+    "luminance": 0.0252
+   },
+   "breaches": {
+    "banding": {
+     "value": 0.7612,
+     "bound": 0.4225,
+     "over": 1.8,
+     "direction": "high"
+    },
+    "oversharp": {
+     "value": 9.9153,
+     "bound": 6.985,
+     "over": 1.42,
+     "direction": "high"
+    },
+    "upscaleNearest": {
+     "value": 0.5249,
+     "bound": 0.1137,
+     "over": 4.62,
+     "direction": "high"
+    },
+    "flatness": {
+     "value": 0.00162,
+     "bound": 0.00902,
+     "over": 5.57,
+     "direction": "low"
+    },
+    "cornerEnergy": {
+     "value": 1.6698,
+     "bound": 0.5451,
+     "over": 3.06,
+     "direction": "high"
+    },
+    "identicalShare": {
+     "value": 0.7615,
+     "bound": 0.4021,
+     "over": 1.89,
+     "direction": "high"
+    }
+   },
+   "vectorOnly": [],
+   "material": [
+    "banding",
+    "oversharp",
+    "upscaleNearest"
+   ],
+   "over": {
+    "banding": 1.8,
+    "oversharp": 1.42,
+    "upscaleNearest": 4.62
+   },
+   "advice": [
+    {
+     "fault": "banding",
+     "fix": "dither: +-1.2 levels, fixed seed - at the size the interface draws it, so the resample is part of the cause"
+    },
+    {
+     "fault": "oversharp",
+     "fix": "soften: 0.45 frame + 0.55 gaussian 0.8"
+    },
+    {
+     "fault": "upscaleNearest",
+     "fix": "median 3x3 - at the size the interface draws it, so the resample is part of the cause"
+    }
+   ]
+  },
+  {
+   "screen": "executive",
+   "tab": "Executive",
+   "stage": "late",
+   "kind": "painting",
+   "expected": "painting",
+   "selector": "header.scene>img.scene-paint",
+   "count": 1,
+   "shot": "QA/screenshots/art-desktop-polish/after/executive.png",
+   "full": "QA/screenshots/art-desktop-polish/after/executive-full.png",
+   "rect": {
+    "x": 585,
+    "y": 121,
+    "w": 830,
+    "h": 164
+   },
+   "portraits": [
+    "assets/scenes/governor-office.webp"
+   ],
+   "element": {
+    "tag": "img",
+    "natural": [
+     830,
+     465
+    ],
+    "displayed": [
+     830,
+     164
+    ],
+    "fit": "cover",
+    "shown": 0.353,
+    "scale": 1,
+    "shortScale": 0.353,
+    "stretch": 0
+   },
+   "shown": 0.353,
+   "drawn": 0.353,
+   "clipped": false,
+   "overflow": {
+    "right": -25,
+    "bottom": -615
+   },
+   "style": {
+    "distance": 0.5649,
+    "level": 0.5822,
+    "approved": 14
+   },
+   "luminance": 0.0207,
+   "bright": false,
+   "short": 164,
+   "scale": 1.0,
+   "cssShort": 164,
+   "small": false,
+   "calibrated": true,
+   "counted": true,
+   "sources": [
+    {
+     "file": "assets/scenes/governor-office.webp",
+     "short": 465,
+     "oversharp": 6.332,
+     "breaches": [
+      "banding",
+      "cornerEnergy",
+      "halo",
+      "noise",
+      "oversharp"
+     ]
+    }
+   ],
+   "boundsFrom": "approved paintings at full size",
+   "margin": 1.0,
+   "surfaceLevel": 0.3673,
+   "surfaceBreach": false,
+   "values": {
+    "blockiness": 0.869,
+    "banding": 0.6275,
+    "noise": 0.0037,
+    "halo": 0.044,
+    "oversharp": 5.3047,
+    "letterbox": 0.0005,
+    "upscaleNearest": 0.2458,
+    "flatness": 0.0055,
+    "cornerEnergy": 1.0214,
+    "identicalShare": 0.5824,
+    "washout": 0.0,
+    "clipHigh": 0.0,
+    "clipLow": 0.0,
+    "luminance": 0.0207
+   },
+   "breaches": {
+    "banding": {
+     "value": 0.6275,
+     "bound": 0.4828,
+     "over": 1.3,
+     "direction": "high"
+    },
+    "letterbox": {
+     "value": 0.0005,
+     "bound": 0.0,
+     "over": 500000.0,
+     "direction": "high"
+    },
+    "flatness": {
+     "value": 0.0055,
+     "bound": 0.00784,
+     "over": 1.43,
+     "direction": "low"
+    },
+    "cornerEnergy": {
+     "value": 1.0214,
+     "bound": 0.9141,
+     "over": 1.12,
+     "direction": "high"
+    },
+    "identicalShare": {
+     "value": 0.5824,
+     "bound": 0.481,
+     "over": 1.21,
+     "direction": "high"
+    }
+   },
+   "vectorOnly": [],
+   "material": [
+    "banding",
+    "letterbox"
+   ],
+   "over": {
+    "banding": 1.3
+   },
+   "advice": [
+    {
+     "fault": "banding",
+     "fix": "dither: +-1.2 levels, fixed seed"
+    },
+    {
+     "fault": "letterbox",
+     "fix": "no pixel op: the frame is cropped; repaint at the target aspect"
+    }
+   ]
+  },
+  {
+   "screen": "courts",
+   "tab": "Courts",
+   "stage": "late",
+   "kind": "vector",
+   "expected": "vector",
+   "selector": ".court-strip",
+   "count": 1,
+   "shot": "QA/screenshots/art-desktop-polish/after/courts.png",
+   "full": "QA/screenshots/art-desktop-polish/after/courts-full.png",
+   "rect": {
+    "x": 232,
+    "y": 340,
+    "w": 1184,
+    "h": 134
+   },
+   "portraits": [],
+   "element": null,
+   "shown": null,
+   "drawn": null,
+   "clipped": false,
+   "overflow": {
+    "right": -24,
+    "bottom": -426.3
+   },
+   "style": {
+    "distance": 0.7254,
+    "level": 0.5822,
+    "approved": 14
+   },
+   "luminance": 0.0115,
+   "bright": false,
+   "short": 134,
+   "scale": 1.0,
+   "cssShort": 134,
+   "small": true,
+   "calibrated": true,
+   "counted": false,
+   "sources": [],
+   "boundsFrom": "approved paintings resized to 134 px",
+   "margin": 1.25,
+   "surfaceLevel": 0.3673,
+   "surfaceBreach": false,
+   "values": {
+    "blockiness": 0.8518,
+    "banding": 0.9236,
+    "noise": 0.0004,
+    "halo": 0.0418,
+    "oversharp": 10.2824,
+    "letterbox": 0.0004,
+    "upscaleNearest": 0.5948,
+    "flatness": 0.0009,
+    "cornerEnergy": 0.4996,
+    "identicalShare": 0.8784,
+    "washout": 0.0,
+    "clipHigh": 0.0,
+    "clipLow": 0.0,
+    "luminance": 0.0115
+   },
+   "breaches": {
+    "banding": {
+     "value": 0.9236,
+     "bound": 0.4525,
+     "over": 2.04,
+     "direction": "high"
+    },
+    "letterbox": {
+     "value": 0.0004,
+     "bound": 0.0,
+     "over": 400000.0,
+     "direction": "high"
+    },
+    "upscaleNearest": {
+     "value": 0.5948,
+     "bound": 0.0772,
+     "over": 7.7,
+     "direction": "high"
+    },
+    "flatness": {
+     "value": 0.00089,
+     "bound": 0.02038,
+     "over": 22.9,
+     "direction": "low"
+    },
+    "identicalShare": {
+     "value": 0.8784,
+     "bound": 0.273,
+     "over": 3.22,
+     "direction": "high"
+    }
+   },
+   "vectorOnly": [
+    "banding",
+    "flatness",
+    "identicalShare",
+    "letterbox",
+    "upscaleNearest"
+   ],
+   "material": [],
+   "over": {},
+   "advice": []
+  }
+ ]
+}
