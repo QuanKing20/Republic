@@ -330,6 +330,19 @@
         " M tools/qa/visual/png.js",
         "?? tests/foundry-hardening.test.js"
       ]
+    },
+    {
+      "at": "2026-12-15T20:16:41.744Z",
+      "branch": "claude/foundry-hardening-1215",
+      "head": "00cfc8a6a8be1b7e0411811538f772e2ca92c446",
+      "owner": "claude-foundry-hardening-1215",
+      "remote": "00cfc8a6a8be1b7e0411811538f772e2ca92c446",
+      "note": "Scorer: accuracy gate, clustered interval, plan checks; tests",
+      "dirty": [
+        "M tests/foundry-hardening.test.js",
+        " M tools/foundry/evidence.js",
+        " M tools/foundry/study.js"
+      ]
     }
   ]
 }

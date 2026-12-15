@@ -98,7 +98,7 @@ async function reproduce(dir,plan){
  if(plan.kind==="defect"){
   const fresh=JSON.parse(JSON.stringify(await diagnose(plan)));
   check(same(fresh,rows),"Replay does not reproduce the recorded observations");
-  return {mode:"reproduced",kind:"defect",seconds:"replayed both revisions twice plus the reduced case"};
+  return {mode:"reproduced",kind:"defect",detail:"replayed both revisions twice plus the reduced case"};
  }
  const os=require("node:os"),{capture}=require("./browser"),tmp=fs.mkdtempSync(path.join(os.tmpdir(),"foundry-repro-"));
  try{
@@ -127,4 +127,4 @@ async function run(plan){
   return {runner,receipt:hash(manifest),dir,summary};
  }finally{release(label)}
 }
-module.exports={run,reproduce,inspect,planFor,proof,validateRow,inventory};
+module.exports={run,reproduce,sameVisualRow,inspect,planFor,proof,validateRow,inventory};

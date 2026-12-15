@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15T20:16:41.744Z | claude/foundry-hardening-1215 | 00cfc8a6a8be1b7e0411811538f772e2ca92c446 | claude-foundry-hardening-1215 | Scorer: accuracy gate&#44; clustered interval&#44; plan checks&#59; tests | 3 file&#40;s&#41; |
 | 2026-12-15T20:14:48.468Z | claude/foundry-hardening-1215 | c385d624ce25a608f9412e310604a40cdeea267d | claude-foundry-hardening-1215 | Bound PNG inflation&#59; verify reproduces evidence | 4 file&#40;s&#41; |
 | 2026-12-15T19:59:51.436Z | claude/foundry-independent-review-1215 | 15f79996a5f51d18f194c654b3df4b953f185edc | claude-foundry-review-1215 | Correct skills list | 1 file&#40;s&#41; |
 | 2026-12-15T19:59:41.980Z | claude/foundry-independent-review-1215 | 1cb01be401d77e27b739290a58555f999bec9136 | claude-foundry-review-1215 | Independent Foundry qualification report and results | 5 file&#40;s&#41; |
