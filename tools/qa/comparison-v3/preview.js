@@ -31,6 +31,7 @@ const Preview=(()=>{
  const query=(()=>{try{return typeof location!=="undefined"&&location.search?new URLSearchParams(location.search):new URLSearchParams("")}catch(e){return new URLSearchParams("")}})();
  const look=presets[query.get("look")]?query.get("look"):"dusk";
  const values=presets[look].slice();
+ const refine=query.get("refine")!=="classic";
  const overrides={
   opening:query.get("opening"),shell:query.get("shell"),elections:query.get("elections")||query.get("el"),
   press:query.get("press"),legislature:query.get("leg")||query.get("legislature"),
@@ -69,7 +70,7 @@ const Preview=(()=>{
   }catch(e){return false}
  }
  return {
-  fields,presets,lgIndex,previousSlots,importPrevious,
+  fields,presets,lgIndex,previousSlots,importPrevious,refine,
   ...Object.fromEntries(fields.map((k,i)=>[k,values[i]]))
  };
 })();

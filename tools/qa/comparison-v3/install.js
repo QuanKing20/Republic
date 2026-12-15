@@ -18,6 +18,7 @@
  <small>REPUBLIC &nbsp; / &nbsp; GRAPHICS COMPARISON V3</small><h2 id="designTitle">Compare designs</h2>
  <p>Changes last until you reload. Your career stays in place. Preview saves use their own <code>republic.compare07</code> browser namespace.</p>
  <div class="choices"><button type="button" value="dusk">Suggested dark</button><button type="button" value="original">All original</button></div>
+ <label class="refine-toggle"><input type="checkbox" name="refine" ${Preview.refine?"checked":""}> Chamber refinement for Legislature A/B and Executive A/B</label>
  ${Preview.fields.map((f,i)=>`<label>${labels[i]}<select name="${f}"><option value="original">Original</option>${options[i].map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>`).join("")}
  <div class="prev-import"><button type="button" id="prev-import-btn">Import previous preview save…</button><div id="prev-import-list" hidden></div></div>
  <p>Opening applies to the main menu and new careers. Executive choices stay in sync with Settings. Alt+G reopens this panel.</p>
@@ -25,12 +26,13 @@
  document.body.append(dialog);
  const form=dialog.querySelector("form");
  function fill(values){Preview.fields.forEach((k,i)=>{form.elements[k].value=values[i];if(form.elements[k].value!==values[i])form.elements[k].value="original"})}
- Preview.open=()=>{fill(Preview.fields.map(k=>Preview[k]));dialog.querySelector("#prev-import-list").hidden=true;dialog.showModal()};
+ Preview.open=()=>{fill(Preview.fields.map(k=>Preview[k]));form.elements.refine.checked=Preview.refine!==false;dialog.querySelector("#prev-import-list").hidden=true;dialog.showModal()};
  dialog.querySelectorAll(".choices button").forEach(b=>b.onclick=()=>fill(Preview.presets[b.value]));
  form.querySelector("[value=cancel]").onclick=()=>dialog.close();
  form.onsubmit=e=>{
   e.preventDefault();
   for(const k of Preview.fields)Preview[k]=form.elements[k].value;
+  Preview.refine=!!form.elements.refine.checked;
   dialog.close();render();
   document.querySelector(".looks,.op-switch button:last-child,.baseline-look")?.focus({preventScroll:true});
  };
@@ -76,6 +78,7 @@
  const execWant=()=>Preview.executive==="a"||Preview.executive==="b"?Preview.executive:"";
  const draw=render0;
  window.render0=()=>{
+  window.__CIR_REFINE__=Preview.refine!==false;
   Opening.select(Preview.opening);
   Object.assign(window,Opening.active()?enhanced:base);
   if(typeof ST!=="undefined"){
