@@ -92,7 +92,8 @@ assert.equal(m.payloadFiles,Object.keys(m.sha256).length+1);
    await p.click('#designs [value="apply"]');
    assert(await p.evaluate(()=>!!document.querySelector(".xg")),"dialog applies Executive change in place");
   }
-  await p.goto(file+"?look=original&elections=D&press=C&poll=1");
+  const gameUrl=pathToFileURL(path.join(root,"Game/index.html")).href;
+  await p.goto(gameUrl+"?look=original&elections=D&press=C&poll=1");
   assert(await p.evaluate(()=>Preview.elections==="D"&&Preview.press==="C"&&PWV===1),"chamber deep links");
   await p.evaluate(()=>{
    newGame({st:"OH",pt:"D",sd:21,ix:-40,se:"comp",nm:"Extract Check",start:"citizen",pri:["edu","hlt"]});

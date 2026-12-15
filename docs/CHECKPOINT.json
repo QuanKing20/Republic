@@ -334,6 +334,17 @@
         "?? docs/chamber-art-coherence/",
         "?? tools/qa/chamber-art-coherence/"
       ]
+    },
+    {
+      "at": "2026-12-15T22:21:51.686Z",
+      "branch": "freebuff/chamber-art-coherence-1215",
+      "head": "279c954aa3bd1cc78e2114a4571d4d20fa2e7875",
+      "owner": "fb2-chamber-art-coherence-1215",
+      "remote": "279c954aa3bd1cc78e2114a4571d4d20fa2e7875",
+      "note": "FB2 CHAMBER 02: extracted-package verify deep link opens Game/index.html for Chamber Elections/Press/Poll links",
+      "dirty": [
+        "M tools/qa/comparison-v3/verify.cjs"
+      ]
     }
   ]
 }
