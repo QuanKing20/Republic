@@ -95,3 +95,86 @@ test("a stale 'stay out' answer cannot make an officeholder sit out their own re
   assert.equal(camp(g).run, "seat");
   assert.equal(item(g, id).res, "You hold office again.");
 });
+
+// Campaign stability closure (2026-12-15): D1-D5 and the adjacent other-office decline path.
+test("accepting as the own-seat nominee keeps the nomination on the ballot with accurate wording and no new announcement", () => {
+  const g = nominee("seat"), before = camp(g), id = prompt(g);
+  const digBefore = J(g, `return (G.dig||[]).filter(x=>/You announced a comeback campaign\\./.test(x.t||"")).length`);
+  g.run(`inboxAct(${id},'yes')`);
+  assert.deepEqual(camp(g), before, "own-seat nomination, run state and campaign are unchanged");
+  const it = item(g, id); assert.equal(it.st, "done");
+  assert.match(it.res, /nomination/, "the record names the nomination");
+  assert.match(it.res, /name stays on the November ballot/);
+  assert.doesNotMatch(it.res, /announced your candidacy/i);
+  const digAfter = J(g, `return (G.dig||[]).filter(x=>/You announced a comeback campaign\\./.test(x.t||"")).length`);
+  assert.equal(digAfter, digBefore, "no new comeback announcement is recorded");
+  T(g); assert.equal(camp(g).camp.nom, true, "still the nominee a quarter later");
+});
+
+test("accepting after the filing deadline keeps the filing deadline reason when render() runs and clears msg", () => {
+  // Unlike mk(), this fixture leaves the real render() in place: render0() resets msg="" after the toast, which is
+  // why the Node test with a stubbed render() missed the lost refusal reason (PR #265 D2).
+  const g = newGame("OH", "D", 41);
+  g.run(`G.off=-1;G.me.held=1;G.cash=9000;syncSeat();setRun('none')`);
+  for (let i = 0; i < 5; i++) T(g);
+  assert.equal(J(g, "return G.n.q%4>=1&&NEXTY()==Y0()"), true, "fixture: the filing deadline is behind us");
+  const id = prompt(g);
+  g.run(`inboxAct(${id},'yes')`);
+  assert.equal(camp(g).run, "none", "no candidacy was created");
+  const it = item(g, id); assert.equal(it.st, "done");
+  assert.match(it.res, /filing deadline for this year’s election has passed/, "the refusal reason survives rendering");
+  assert.doesNotMatch(it.res, /not a candidate for your old seat/);
+});
+
+test("no run prompt is generated after the filing deadline; the next cycle can still post one", () => {
+  const g = mk("none", 41, 9000);
+  g.run("G.n.q=6;G.inbox=G.inbox.filter(i=>i.k!=='run')");
+  assert.equal(J(g, "return {filingOpen:filingOpen(),nexty:NEXTY(),y0:Y0()}.filingOpen"), false, "fixture: 2028 Q3 filing is closed");
+  g.run("const _r=rnd;rnd=()=>0.9;try{genOut()}finally{rnd=_r}");
+  assert.equal(J(g, "return G.inbox.filter(i=>i.k=='run'&&i.st=='open').length"), 0, "no prompt while filing is closed");
+  g.run("G.n.q=8;const _r2=rnd;rnd=()=>0.9;try{genOut()}finally{rnd=_r2}");
+  const it = J(g, "const i=G.inbox.find(i=>i.k=='run'&&i.st=='open');return i?{yr:i.yr,nexty:NEXTY()}:null");
+  assert.ok(it, "a prompt for the next cycle is still generated");
+  assert.equal(it.yr, 2030); assert.equal(it.nexty, 2030);
+});
+
+test("a run prompt expires at the filing deadline even while the player runs for another office, and future-cycle prompts stay open", () => {
+  const g = mk("none", 41, 9000);
+  for (let i = 0; i < 4; i++) T(g);
+  assert.equal(J(g, "return G.n.q%4==0&&NEXTY()==Y0()"), true, "fixture: 2028 Q1, before the deadline");
+  const id1 = prompt(g);
+  const id2 = J(g, `return post('run',{key:'runFuture',yr:NEXTY()+4,t:'Supporters urge you to run again',body:'x',why:'y',dl:3,opts:[{id:'yes',l:'y'},{id:'no',l:'n'}],pri:1}).id`);
+  g.run("setRun('ush')");
+  assert.equal(camp(g).run, "ush", "fixture: the player declared for U.S. House");
+  T(g);
+  assert.equal(J(g, "return G.n.q%4>=1&&NEXTY()==Y0()"), true, "fixture: the filing deadline has passed");
+  const a = item(g, id1), b = item(g, id2);
+  assert.equal(a.st, "expired"); assert.match(a.res, /filing deadline/);
+  assert.equal(b.st, "open", "a prompt for a later cycle is not ended by this deadline");
+  assert.equal(camp(g).run, "ush", "the other-office campaign is untouched");
+});
+
+test("accepting while in a live primary for another office discloses that campaign is set aside with the return window", () => {
+  const g = mk("ush", 41, 9000), before = camp(g), id = prompt(g);
+  assert.equal(before.camp.k, "ush"); assert.equal(before.camp.ph, "prim");
+  g.run(`inboxAct(${id},'yes')`);
+  const c = camp(g);
+  assert.equal(c.run, "seat"); assert.equal(c.camp.k, "seat"); assert.equal(c.camp.ph, "prim");
+  assert.ok(c.cst.includes("2028ush"), "the other primary is kept recoverably");
+  const it = item(g, id);
+  assert.match(it.res, /set aside/); assert.match(it.res, /U\.S\. House/);
+  assert.match(it.res, /filing deadline/); assert.match(it.res, /return to it/);
+  assert.equal(J(g, "return !!(G.cst&&G.cst['2028ush']&&!G.cst['2028ush'].dead)"), true);
+});
+
+test("declining while in a live primary for another office leaves that campaign untouched and says so", () => {
+  const g = mk("ush", 41, 9000), before = camp(g), id = prompt(g);
+  g.run(`inboxAct(${id},'no')`);
+  assert.deepEqual(camp(g), before, "run, live primary and stashes are unchanged");
+  const it = item(g, id); assert.equal(it.st, "done");
+  assert.match(it.res, /U\.S\. House/);
+  assert.match(it.res, /not affected|continues|unchanged/);
+  assert.doesNotMatch(it.res, /withdrew/i);
+  T(g);
+  const c = camp(g); assert.equal(c.run, "ush"); assert.equal(c.camp.k, "ush"); assert.equal(c.camp.ph, "prim");
+});
