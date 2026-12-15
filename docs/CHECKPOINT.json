@@ -279,6 +279,15 @@
       "remote": "abde0ac55123ba73d4ef1f703476841cbc8741e8",
       "note": "Final consolidated desktop candidate: #262 graphics integrated on #263, W1-W5 security tests closed, opt-in/design/package/save/a11y gates pass; full tracked suite 1731/1721/10 skip/0 fail; package 588 sha bbb3053c with 7/7 acceptance; kit dev-only; 133 cases and six shards preserved; no merge.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-15T14:59:16.783Z",
+      "branch": "freebuff/final-acceptance-manifest-1215",
+      "head": "0a60ed54d17e5d1d62747608b8b307f43c9db4bf",
+      "owner": "final-acceptance-manifest-1215",
+      "remote": "d170c8d65a3eea303874bfa4e16df1969f3cda5c",
+      "note": "Final desktop acceptance manifest: exact-revision reconciliation, package provenance and 588-file SHA-256 integrity verified, skipped workflows explained, playtest instructions written, open checks recorded; docs/ledgers only, no production/test/workflow edits.",
+      "dirty": []
     }
   ]
 }
