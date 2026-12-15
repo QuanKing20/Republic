@@ -58,7 +58,11 @@ runs above. The package is byte-identical to the #259 candidate because no runti
 
 ## Timing profile
 
-The 133-case full simulation was not refreshed. The only 133-case run, 49414184399, was still `in_progress` when
+> **Update 2026-12-15:** run 49414184399 finished. Its six shard artifacts were ingested on
+> `freebuff/desktop-release-closure-1215` into an exact 133-case profile; see
+> `docs/dev-toolkit/desktop-release-closure-1215.md`. The paragraph below records the state before that run finished.
+
+The 133-case full simulation had not yet been refreshed on 2026-12-14. The only 133-case run, 49414184399, was still `in_progress` when
 checked and held only `qa-report-quick` and `integrated-browser` artifacts. It had no simulation shard artifacts,
 so there was nothing valid to ingest. The committed profile stays at 109 measured cases with 24 cold-start
 estimates; the proof says `timing:"partial"` and `timingCases:109`. `tools/ci/ingest-simulation.js` correctly

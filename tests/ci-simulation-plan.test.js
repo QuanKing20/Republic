@@ -12,46 +12,53 @@ const { plan: casePlan } = require("../tools/qa/lab/case-plan");
 const ROOT = path.resolve(__dirname, "..");
 const PROFILE = path.join(ROOT, "tools/ci/simulation-times-1214.json");
 
-// Measured on run 49357142393 (tree 137ccd6c), the slowest of the four shard jobs: 18:12:21 -> 18:29:27.
-const MEASURED_4_SHARD_WALL_SEC = 1025;
+// Measured on run 49414184399 (head 6856d2a7), the completed full 133-case inventory on six shards: the slowest shard
+// job ran 22:57:35 -> 23:14:42 = 1027 s. That run was scheduled with the earlier partial profile (109 measured weights
+// and 24 cold-start estimates), so the exact profile must predict no slower path than that measured run and stay
+// within 10% of its ideal worker bound.
+const MEASURED_6_SHARD_WALL_SEC = 1027;
 
-test("the recorded profile covers each case once and predicts the measured runner within 10%", () => {
+test("the recorded 133-case profile covers each case once and balances the six scheduled shards", () => {
   const p = readProfile(ROOT, "tools/ci/simulation-times-1214.json");
-  const shards = assign(p, 4);
+  assert.equal(p.run, "49414184399", "the profile comes from the completed 133-case hosted run");
+  assert.equal(p.tree, "6856d2a7fb6814ea4989ae018394552626c5c4cb", "the profile names the measured #259 head");
+  assert.equal(p.seed, 20261204, "the profile names the seeded full inventory");
+  const shards = assign(p, 6);
   const ids = shards.flatMap(s => s.cases).sort();
   assert.deepEqual(ids, Object.keys(p.durations).sort(), "every case is assigned exactly once");
-  assert.equal(ids.length, 109);
-  const model = plan(p, 4, 3);
-  for (const s of shards) assert.ok(Math.abs(s.ms - shards[0].ms) / shards[0].ms < 0.01, "shards carry equal work");
-  const error = Math.abs(model.criticalSec - MEASURED_4_SHARD_WALL_SEC) / MEASURED_4_SHARD_WALL_SEC;
-  assert.ok(error < 0.1, `model ${model.criticalSec}s vs measured ${MEASURED_4_SHARD_WALL_SEC}s (${(error * 100).toFixed(1)}% off)`);
+  assert.equal(ids.length, 133, "the measured profile covers the full inventory");
+  const loads = shards.map(s => s.ms), spread = (Math.max(...loads) - Math.min(...loads)) / Math.min(...loads);
+  assert.ok(spread < 0.02, `six-shard work spread ${(spread * 100).toFixed(2)}% stays below 2%`);
+  const model = plan(p, 6, 3);
+  assert.ok(model.criticalSec <= MEASURED_6_SHARD_WALL_SEC,
+    `exact model ${model.criticalSec}s must not exceed the measured ${MEASURED_6_SHARD_WALL_SEC}s run`);
+  const overhead = (model.criticalSec - model.idealSec) / model.idealSec;
+  assert.ok(overhead < 0.1, `model ${model.criticalSec}s vs ideal ${model.idealSec}s (${(overhead * 100).toFixed(1)}% over)`);
 });
 
-test("the full inventory is 133 cases and the older 109-case profile is partial, never enforced", t => {
+test("the full inventory is 133 cases and the recorded profile covers all 133 exactly", t => {
   const jobs = casePlan("full", {}), ids = caseKeys(jobs);
   assert.equal(jobs.length, 133, "the full simulation inventory");
   assert.equal(new Set(ids).size, 133, "every case has its own identity");
   const profile = readProfile(ROOT, "tools/ci/simulation-times-1214.json");
   const measured = Object.keys(profile.durations);
-  assert.equal(measured.length, 109, "the measured profile");
+  assert.equal(measured.length, 133, "the measured profile covers the full inventory");
   assert.ok(measured.every(id => ids.includes(id)), "no measured case is foreign to the inventory");
   const digest = createHash("sha256").update([...ids].sort().join("\n")).digest("hex");
-  assert.equal(profileCovers(profile, digest, ids), false, "the profile does not describe all 133 cases");
+  assert.equal(profile.caseDigest, digest, "the profile names the full case inventory");
+  assert.equal(profileCovers(profile, digest, ids), true, "the profile describes all 133 cases");
   const shards = balance(jobs, 6, profile.durations);
   assert.deepEqual(shards.flatMap(s => caseKeys(s.cases)).sort(), [...ids].sort(), "every case appears on exactly one shard");
   assert.ok(shards.every(s => s.cases.length > 0), "no shard is empty");
 
-  // The runner must keep the 109 measured weights and estimate only the 24 new ladder cases. It must not discard the
-  // profile, and it must never drop a case or weaken the acceptance contract.
+  // The fixture repository is not the workflow checkout, so run the contract as a hosted checkout of this exact
+  // fixture, then prove the same check still rejects a wrong revision and a dirty tree.
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sim-contract-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const git = (...a) => cp.execFileSync("git", a, { cwd: dir, encoding: "utf8" }).trim();
   git("init", "--initial-branch=work/fixture"); git("config", "user.email", "fixture@example.invalid"); git("config", "user.name", "Fixture"); git("config", "commit.gpgsign", "false");
   fs.writeFileSync(path.join(dir, "case.txt"), "fixture"); git("add", "."); git("commit", "-m", "fixture");
   const commit = git("rev-parse", "HEAD"), tree = git("rev-parse", "HEAD^{tree}");
-  // The fixture repository is not the workflow checkout, so the inherited Actions revision does not describe it.
-  // Run the contract as a hosted checkout of this exact fixture, then prove the same check still rejects a wrong
-  // revision and a dirty tree.
   const hosted = (sha, fn) => {
     const saved = { GITHUB_ACTIONS: process.env.GITHUB_ACTIONS, GITHUB_SHA: process.env.GITHUB_SHA };
     process.env.GITHUB_ACTIONS = "true"; process.env.GITHUB_SHA = sha;
@@ -70,8 +77,8 @@ test("the full inventory is 133 cases and the older 109-case profile is partial,
   assert.throws(() => hosted(commit, () => contract(dir, jobs, 6, PROFILE, "77", "1")), /clean checkout/,
     "a dirty checkout must fail");
   fs.writeFileSync(path.join(dir, "case.txt"), "fixture");
-  assert.equal(ctx.proof.timing, "partial");
-  assert.equal(ctx.proof.timingCases, 109);
+  assert.equal(ctx.proof.timing, "exact");
+  assert.equal(ctx.proof.timingCases, 133);
   assert.equal(ctx.shards.flatMap(s => s.cases).length, 133);
   assert.deepEqual(ctx.shards.flatMap(s => caseKeys(s.cases)).sort(), [...ids].sort());
 });
@@ -131,6 +138,29 @@ test("ingest rebuilds a profile from case artifacts and refuses a different case
   assert.throws(() => ingest({ ...args, out: path.join(d, "bad.json") }), /no measured wall time/);
 });
 
+test("ingest rebuilds a full 133-case profile from complete artifacts and refuses a partial set", t => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "sim-ingest-full-"));
+  t.after(() => fs.rmSync(d, { recursive: true, force: true }));
+  const ids = caseKeys(casePlan("full", {})).sort();
+  const from = path.join(d, "cases");
+  for (let i = 0; i < ids.length; i++) {
+    const dir = path.join(from, "shard-" + (1 + Math.floor(i / 23)), "jobs");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, ids[i] + ".json"), JSON.stringify({ ok: true, wall: 1000 + i }));
+  }
+  const out = path.join(d, "next.json");
+  const args = { from, run: "49414184399", tree: "c".repeat(40), out, plan: "full" };
+  const r = ingest(args);
+  assert.equal(r.cases, 133);
+  const written = JSON.parse(fs.readFileSync(out, "utf8"));
+  const digest = createHash("sha256").update(ids.join("\n")).digest("hex");
+  assert.equal(written.caseDigest, digest, "the full profile names the canonical 133-case inventory");
+  assert.equal(written.seed, 20261204);
+  assert.equal(Object.keys(written.durations).length, 133);
+  fs.rmSync(path.join(from, "shard-1/jobs", ids[0] + ".json"));
+  assert.throws(() => ingest({ ...args, out: path.join(d, "bad.json") }), /incomplete case set/);
+});
+
 test("the workflow's shard count is consistent everywhere and every branch gets the calibrated profile", () => {
   // The count is measured (four and six were both run on a hosted runner), so the test guards consistency rather than a
   // magic number: the matrix, the concurrency limit, both qa.js calls and the artifact rename must agree.
@@ -146,7 +176,9 @@ test("the workflow's shard count is consistent everywhere and every branch gets 
   assert.equal((yml.match(new RegExp("--shards=" + count, "g")) || []).length, 2, "prepare and assembly use the same count");
   assert.equal((yml.match(/--timings=tools\/ci\/simulation-times-1214\.json/g) || []).length, 2);
   const endurance = fs.readFileSync(path.join(ROOT, ".github/workflows/alpha-endurance.yml"), "utf8");
-  assert.match(endurance, /freebuff\/desktop-consolidated-1214/, "the consolidated candidate runs the endurance gate");
+  assert.equal((endurance.match(/freebuff\/desktop-release-closure-1215/g) || []).length, 2,
+    "both endurance jobs run the release closure candidate");
+  assert.match(endurance, /freebuff\/desktop-consolidated-1214/, "the earlier consolidated candidate keeps the endurance gate");
   const security = fs.readFileSync(path.join(ROOT, ".github/workflows/desktop-head-security.yml"), "utf8");
   assert.match(security, /work\/desktop-next-1214/, "the consolidated PR base runs the head security gate");
   assert.match(yml, new RegExp("for shard in " + Array.from({ length: count }, (_, i) => i + 1).join(" ") + "; do"));

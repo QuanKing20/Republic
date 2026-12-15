@@ -1,3 +1,31 @@
+## Dec 15 DESKTOP RELEASE CLOSURE (`freebuff/desktop-release-closure-1215`, from #259 `6856d2a7`)
+
+One candidate for the next desktop release. It integrates the hosted simulation-plan repair (`4447f299`), Work's
+security correction (`8fcfdfaf`) and #260's campaign lifecycle runtime and tests (`dafb5d28`), refreshes the 133-case
+timing profile from completed run `49414184399`, and keeps #261 out. No merge, spending, mobile work or engine change.
+
+**Simulation plan.** The fixture now runs `contract()` with its own revision and proves a wrong revision and a dirty
+checkout still fail. The completed 133-case run's six shard artifacts were ingested with `--plan=full`; the committed
+profile covers all 133 cases exactly (digest `1d37a2b1…`, 13,947.71 s of measured work). The exact model predicts
+815 s on six shards × 3 workers against 1,186 s on four; the six-shard matrix is unchanged. The hosted run itself
+used the older partial weights and took 1,027 s, so the test checks the exact model against that measured wall and
+its own ideal bound rather than claiming the old run used the new schedule.
+
+**Campaign lifecycle.** The run-again prompt goes through `setRun`: a held nomination is not replaced, a post-deadline
+accept is refused, a stale decline cannot sit an officeholder out, and a prompt left open past the deadline expires.
+The 8 tests pass; 7 of them fail on base `6856d2a7`. PCX stays off and no election weight changed.
+
+**Security.** Work's correction matches the loopback URL literally, asserts the exact served wrapper before the shim
+runs, and clips and encodes benchmark table cells before Markdown.
+
+**Checks.** Full suite **1,726 tests, 1,714 pass, 12 skipped, 0 fail** (273.7 s); the 10 Pillow fault tests **10/10**
+and the gallery/nominee browser tests **24/24** pass separately; focused package/save/shard/integration set **36/36**;
+`audit-m16` **0 errors, 0 defects, 0 overflow**; secret scan **906 files, 0 findings**, full history **0 findings**;
+repository audit **0 high** (35 review items);
+package **588 entries, 14,620,727 bytes**, SHA-256 `241980733401cf71ee3fee1ba313cbac7c58c184cc69809872fb83194ce00ea1`,
+6/6 package acceptance steps (Chromium opens offline and reloads an identical eight-quarter save), 0 development entries. Save shape and approved artwork are unchanged. Details:
+`docs/dev-toolkit/desktop-release-closure-1215.md`.
+
 ## Dec 14 CONSOLIDATED REGRESSION REPAIR (`freebuff/consolidated-regression-1214`, from #259 `6856d2a7`)
 
 Test-infrastructure repair only. No runtime source, save shape, package input, PCX, or ChatGPT Work file changed.

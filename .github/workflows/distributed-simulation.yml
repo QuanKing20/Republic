@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      # Six shards: the measured plan model (tools/ci/plan-simulation.js) predicts 670 s against 987 s for four on the
+      # Six shards: the measured plan model (tools/ci/plan-simulation.js) predicts 815 s against 1186 s for four on the
       # recorded per-case durations, at the same total work. Runner minutes are unchanged; the critical path is not.
       max-parallel: 6
       matrix:
