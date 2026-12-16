@@ -1,0 +1,35 @@
+{
+ "v0": {
+  "renderSame": {
+   "median": 5.6,
+   "p95": 7
+  },
+  "tabSwitch": {
+   "median": 8.3,
+   "p95": 23
+  },
+  "nodes": 660
+ },
+ "v1": {
+  "renderSame": {
+   "median": 5.2,
+   "p95": 7.6
+  },
+  "tabSwitch": {
+   "median": 7.3,
+   "p95": 13.7
+  },
+  "nodes": 663
+ },
+ "v2": {
+  "renderSame": {
+   "median": 5.5,
+   "p95": 7.3
+  },
+  "tabSwitch": {
+   "median": 6.5,
+   "p95": 16.9
+  },
+  "nodes": 663
+ }
+}

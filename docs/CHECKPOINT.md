@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16T14:03:24.929Z | claude/chamber-shell-1216 | 137e547cd65624cf22219518532e1285c8ae88cd | claude-shell-1216 | Chamber 08 shell: two variants&#44; tests&#44; QA&#44; contract | clean |
 | 2026-12-15T23:29:50.534Z | freebuff/chamber-integration-foundation-1215 | 3efa9bd0a00fcb2670aff4ce00f490f6b19c2959 | fb1-chamber-foundation-1215 | CHAMBER 03 integration foundation V5: &#35;287/&#35;289 lanes transferred&#44; &#35;284/&#35;285 integrated&#44; Opening C locked&#44; verified ZIP SHA-256 09393b0c926ff5ff1a6d39668e21f4ea7cf04f99a236e6bff639368458dc7881 &#40;735 hashes/118 images&#41;&#44; browser/contrast 0 errors&#44; 34 focused tests | clean |
 | 2026-12-15T21:46:19.865Z | freebuff/graphics-comparison-v4-1215 | 4c42ddf7a9069efd704710671cee7a3f7d358d48 | fb1-graphics-comparison-v4-1215 | Graphics Recovery 12 V4 final: verified extracted ZIP&#44; 27 focused tests&#44; Night/CV/contrast/mix/browser evidence&#59; draft PR and ledgers pending | clean |
 | 2026-12-15T19:35:42.779Z | freebuff/graphics-comparison-v2-1215 | 5bb932853a63ceeb464f89f006272899f7cd3135 | graphics-comparison-v2-1215 | Graphics Recovery 08 V2 docs&#44; regression test&#44; Legislature perf tool and gallery provenance&#59; focused tests 22/22&#59; full browser&#44; mix&#44; engage&#44; timing evidence saved | 6 file&#40;s&#41; |
