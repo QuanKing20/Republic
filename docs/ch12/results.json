@@ -1,0 +1,3777 @@
+{
+ "base": "b6ea8344a8f8b7e6a52c5f5e40ef98b91e119461",
+ "gate": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+ "init": {
+  "powers": 3094,
+  "unequalResults": 375,
+  "saves": [
+   "517cac40edd157ecd41ec5b3bed4879c11886576420162af24a41b9892450729",
+   "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646"
+  ],
+  "ledger": [
+   {
+    "rv": 2162.4817388057377,
+    "tot": 2134.7935297131485,
+    "res": 221.46178614919992,
+    "cost": 0,
+    "adm": 0,
+    "fg": 1104.8796294616711
+   },
+   {
+    "rv": 2162.4817388057377,
+    "tot": 2134.793529713149,
+    "res": 221.4617861491998,
+    "cost": 0,
+    "adm": 0,
+    "fg": 1104.8796294616711
+   }
+  ],
+  "swaps": [
+   {
+    "i": 1,
+    "source": [
+     "economy.js:3",
+     0.5,
+     1.25,
+     0.4204482076268573
+    ],
+    "other": [
+     "economy.js:3",
+     0.5,
+     1.25,
+     0.42044820762685725
+    ],
+    "after": "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646"
+   },
+   {
+    "i": 2606,
+    "source": [
+     "justice.js:21",
+     0.6101364522417153,
+     0.35,
+     0.8412003415549252
+    ],
+    "other": [
+     "justice.js:21",
+     0.6101364522417153,
+     0.35,
+     0.8412003415549251
+    ],
+    "after": "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646"
+   },
+   {
+    "i": 2608,
+    "source": [
+     "justice.js:22",
+     0.6101364522417153,
+     0.35,
+     0.8412003415549252
+    ],
+    "other": [
+     "justice.js:22",
+     0.6101364522417153,
+     0.35,
+     0.8412003415549251
+    ],
+    "after": "517cac40edd157ecd41ec5b3bed4879c11886576420162af24a41b9892450729"
+   }
+  ]
+ },
+ "oh": {
+  "traces": {
+   "22": [
+    {
+     "q": 0,
+     "R": 1322641906,
+     "hash": "517cac40edd157ecd41ec5b3bed4879c11886576420162af24a41b9892450729"
+    },
+    {
+     "q": 1,
+     "R": 1205666609,
+     "hash": "29b3c3d75cfeaaf481b63d0160524ae4bfae32f53318d14850aa51180d2731ae"
+    },
+    {
+     "q": 2,
+     "R": 1607797188,
+     "hash": "f2f8b8d9e4c6f7f2ec75c44922aeb577adb9e1073c84c8d3ab28e9ad39e0b728"
+    },
+    {
+     "q": 3,
+     "R": 1186268506,
+     "hash": "06ddf422c123e6c4cf02fef87402b2e9f6f36f0123e5dc3a9ae801c2820187f9"
+    },
+    {
+     "q": 4,
+     "R": 1467178285,
+     "hash": "aa488d4295b2b2cc22151a37e1b4b04223cd6b59c676a906bb5cdad6f4a67bb5"
+    },
+    {
+     "q": 5,
+     "R": 485331430,
+     "hash": "fa64906012214a9e986fad67b76b4d3a77be4994143b91dd78920c9770f71022"
+    },
+    {
+     "q": 6,
+     "R": 1718697570,
+     "hash": "c3cb556317a7857169cd3ad5879174527dc6d005b8a83029d36b348e038633a9"
+    },
+    {
+     "q": 7,
+     "R": 1177966777,
+     "hash": "f16f7b1b2e597c7dac686aad1a3c668f1c37dcafd87074021d79ccf0e7e78627"
+    },
+    {
+     "q": 8,
+     "R": 1214933571,
+     "hash": "654bb4bbd5c6b605ccfaa641b1950574cb931d33b877f0df50c52a28190f13dd"
+    },
+    {
+     "q": 9,
+     "R": 560369001,
+     "hash": "d6412c519d940be7a415a1016afd1d6a9f5ec38dafb879670c83016033d58f89"
+    },
+    {
+     "q": 10,
+     "R": 18534225,
+     "hash": "b34b4a9b3852a8377469efc8ebc90ed27160728e378086019728567a72c4e1c3"
+    },
+    {
+     "q": 11,
+     "R": -955736330,
+     "hash": "3d9477ef39f608a6e366b1af51a55f95668e055595cb5b40c1a79d5c6f52bee3"
+    },
+    {
+     "q": 12,
+     "R": -471181157,
+     "hash": "efb3b5608a79b9e5b02bd40d20906f7d72eeec577b276ed5ca83bd670b2d7abd"
+    },
+    {
+     "q": 13,
+     "R": 137925613,
+     "hash": "93de1e94f3fe6e544060cc3ee6ed596fd6bfa456658fe9aeb6e30c6529d55d94"
+    },
+    {
+     "q": 14,
+     "R": 683091186,
+     "hash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61"
+    },
+    {
+     "q": 15,
+     "R": 372065484,
+     "hash": "d146026996c36663b9235ff826840a59b9bc71ae6893b90c4dda7808ab517b22"
+    },
+    {
+     "q": 16,
+     "R": 849044357,
+     "hash": "a30656f27bc9f29b65a74597b60a551b62162982c4a1da8a914ee896aefb357b"
+    },
+    {
+     "q": 17,
+     "R": -708273271,
+     "hash": "07df8594574fa8824c332b6a94c11d5faaa738dceea248f35ee2de4edde15b28"
+    },
+    {
+     "q": 18,
+     "R": -306142692,
+     "hash": "30d7159b2bb5d3a8e30c3fdcd4f48c58bc9da1cab14528378cede2e3e5d3d331"
+    },
+    {
+     "q": 19,
+     "R": 1167835636,
+     "hash": "7f4eb6d953fb956af0b88896a28af5aecc12f72abc65c5c8a58c6b7cbe564d04"
+    },
+    {
+     "q": 20,
+     "R": -991927168,
+     "hash": "4ba708a6db2b757caec85a7b378733e23a14d7d1904d9ab3a47e64886fd151c3"
+    },
+    {
+     "q": 21,
+     "R": 752968548,
+     "hash": "4a266a2598df2111cb5c8fc11fe0cba125f36e871fc49a476b30973bed968e8b"
+    },
+    {
+     "q": 22,
+     "R": -627678089,
+     "hash": "25e44dd0e53b24f866653ab04d56525dd36ef3cec043b51d798168487fbbd00b"
+    },
+    {
+     "q": 23,
+     "R": 865887619,
+     "hash": "08c37b922e70ac704512d7e243960e21634a389c7daed1781e78bb4b786d3446"
+    },
+    {
+     "q": 24,
+     "R": -1045686697,
+     "hash": "5170fbfe178b805db6f6f2b10b123fb59d26a2546fae7d07bebf7ebf8622350d"
+    },
+    {
+     "q": 25,
+     "R": 1293163189,
+     "hash": "373aaa2132702a04548b883811da2ec837bfc82cd0d7d253e2491e98f533af1f"
+    },
+    {
+     "q": 26,
+     "R": 1081941495,
+     "hash": "e600f5e973ca6b2f5b0ea6e0af079da6328027a5ccef5cba2dd52ac0a9f1d40c"
+    },
+    {
+     "q": 27,
+     "R": -2122694655,
+     "hash": "e44cf16332090aee4d8980cbe2eced3f0ea2d0884a35e20d27248df82d67a6fb"
+    },
+    {
+     "q": 28,
+     "R": -1006303812,
+     "hash": "7602b027b6f3a102eab636bc2e6508204fd0243c6e65b756c2450e7da96d5249"
+    },
+    {
+     "q": 29,
+     "R": -668114430,
+     "hash": "9add2f4d14ab1e7d414c54ad08e93aa1c3f110bd124a306e66e94902293b10e5"
+    },
+    {
+     "q": 30,
+     "R": -480536342,
+     "hash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4"
+    },
+    {
+     "q": 31,
+     "R": 1649110539,
+     "hash": "6616f4e70c06fe963d023d22fde3d6b787c47b5809002e8cc28425658c731e9d"
+    }
+   ],
+   "26": [
+    {
+     "q": 0,
+     "R": 1322641906,
+     "hash": "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646"
+    },
+    {
+     "q": 1,
+     "R": 1205666609,
+     "hash": "f56d5364a130361d332da511c99afdb2e3c05ef90451e3e08a7d27581f5db313"
+    },
+    {
+     "q": 2,
+     "R": 1607797188,
+     "hash": "5e394b71d2370a19f00456b8fe6c81f607dd54b5879ad592062ca029681c41d7"
+    },
+    {
+     "q": 3,
+     "R": 1186268506,
+     "hash": "c94f6207950a08be411a11a4c04c7c1b924dd6e455454ec591960adfbba194e7"
+    },
+    {
+     "q": 4,
+     "R": 1467178285,
+     "hash": "bbd91526d8c8fff261e21ac1a66931c87fb05dd07caf4646607d69c7477a9b86"
+    },
+    {
+     "q": 5,
+     "R": 485331430,
+     "hash": "3e2083e4392bc6805d81c56dcdff9492caa9e44c92314785ab84307d440e8328"
+    },
+    {
+     "q": 6,
+     "R": 1718697570,
+     "hash": "d7bf1cb1ba3a05d6de46a345f6baad184924d6f2fb6b497bccc8f21e618254ed"
+    },
+    {
+     "q": 7,
+     "R": 1177966777,
+     "hash": "13457b8eb35812b3555d120af94ae71ecad75325a358b6b936d427cbbb8d9a07"
+    },
+    {
+     "q": 8,
+     "R": 1214933571,
+     "hash": "c1d0c249e6eb4e4d4633178845f40fb57f2d142f3fb469c874a48d51ff5616bf"
+    },
+    {
+     "q": 9,
+     "R": 560369001,
+     "hash": "693be89dca471a4b0d30daf3d81a34f722ceaed5337333c6c2e7b927372a8cff"
+    },
+    {
+     "q": 10,
+     "R": 18534225,
+     "hash": "14798c01b3eb867e1356030544246184e564167fda3ec7b86013fe26a393328a"
+    },
+    {
+     "q": 11,
+     "R": -955736330,
+     "hash": "30abf64ec23c4570b136d4fb39f1637a6f732e0a4b0783bbddcff9e71d6b44aa"
+    },
+    {
+     "q": 12,
+     "R": -471181157,
+     "hash": "8fa9b04d60ebf32ee54d55812c9cee92bb421680b50b167e7d05563305bb0c18"
+    },
+    {
+     "q": 13,
+     "R": 137925613,
+     "hash": "ee0433f72ab2587f90ab002327d9fa633bc15ccde4794c2ad8bfc933f0f179be"
+    },
+    {
+     "q": 14,
+     "R": 683091186,
+     "hash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072"
+    },
+    {
+     "q": 15,
+     "R": 372065484,
+     "hash": "e0abbe1d0d295281dd4ab954c3684a109a07ca6baf74cadf5dc1797510fe3b5e"
+    },
+    {
+     "q": 16,
+     "R": 849044357,
+     "hash": "ce645e176a329a4873a2f786009a5a9db5549c39abf987a17c0076afc0ed5764"
+    },
+    {
+     "q": 17,
+     "R": -708273271,
+     "hash": "64bf21d9d164e8d64c8c73a7b2298af32f708c96d1faac14072e0e6638d3278c"
+    },
+    {
+     "q": 18,
+     "R": -306142692,
+     "hash": "ef68d65107c2f26c05ddaf36d3dff0f17ed171f1cc72660c576f62a706bb77fa"
+    },
+    {
+     "q": 19,
+     "R": 1167835636,
+     "hash": "9279f7b5beb8b4e212a503168469ceea737bf39725750a24e54b014f49ce2362"
+    },
+    {
+     "q": 20,
+     "R": -991927168,
+     "hash": "3e8788857f1caee901331a48ec8e068858ca3dd9ceb194eed956f2357bb48741"
+    },
+    {
+     "q": 21,
+     "R": 752968548,
+     "hash": "d53f63cc38a7df4247ff5c02bcf79676b4e7013994f8cd3d285db30e2daa1e1b"
+    },
+    {
+     "q": 22,
+     "R": -627678089,
+     "hash": "08c00f9dfa4724cd5c57e19b707e2f14f7ec85fc053760c1fd919d337a83bdc5"
+    },
+    {
+     "q": 23,
+     "R": 865887619,
+     "hash": "d282dd8797b9d79676c285190dfc44a7b95a813480acd2ba0985425ad2df15b6"
+    },
+    {
+     "q": 24,
+     "R": -1045686697,
+     "hash": "536efbdf9c7b3d14fb25d13ce068f4acfafae0244fbac280fac034f37568fefc"
+    },
+    {
+     "q": 25,
+     "R": 1293163189,
+     "hash": "b6c59edd2042706aa388ea8979a5256748ddf0f50c9a6cac3be8424865d4df22"
+    },
+    {
+     "q": 26,
+     "R": 1081941495,
+     "hash": "a4cf6080cc3d31cf19c3156d2034e878094af4806fcbb1bce6f4db5e0e3425b9"
+    },
+    {
+     "q": 27,
+     "R": -2122694655,
+     "hash": "b70f5e43e253f317bf9a5a0d8f3d4f2173a76ee08531275a4cd4be3f3ed11d2d"
+    },
+    {
+     "q": 28,
+     "R": -1006303812,
+     "hash": "f78fb2c27f888266b1c0401a31d90fe97b7d243a5be50b445ad244df03728074"
+    },
+    {
+     "q": 29,
+     "R": -668114430,
+     "hash": "7a996abd02b4a6cf147093b5f699e03836af717a08f8b1fe65fca62a2739e305"
+    },
+    {
+     "q": 30,
+     "R": -480536342,
+     "hash": "a3fc0383a6db553cf76b3c82d40a7c80679b2666e8e03994c2bc4769d634ca2d"
+    },
+    {
+     "q": 31,
+     "R": 434227796,
+     "hash": "f9d86053dbe3e85f725d038a708fffe306ed2cc159bc29b6226602c992c25572"
+    }
+   ],
+   "old": [
+    {
+     "q": 0,
+     "R": 1322641906,
+     "hash": "517cac40edd157ecd41ec5b3bed4879c11886576420162af24a41b9892450729"
+    },
+    {
+     "q": 1,
+     "R": 1205666609,
+     "hash": "29b3c3d75cfeaaf481b63d0160524ae4bfae32f53318d14850aa51180d2731ae"
+    },
+    {
+     "q": 2,
+     "R": 1607797188,
+     "hash": "f2f8b8d9e4c6f7f2ec75c44922aeb577adb9e1073c84c8d3ab28e9ad39e0b728"
+    },
+    {
+     "q": 3,
+     "R": 1186268506,
+     "hash": "06ddf422c123e6c4cf02fef87402b2e9f6f36f0123e5dc3a9ae801c2820187f9"
+    },
+    {
+     "q": 4,
+     "R": 1467178285,
+     "hash": "aa488d4295b2b2cc22151a37e1b4b04223cd6b59c676a906bb5cdad6f4a67bb5"
+    },
+    {
+     "q": 5,
+     "R": 485331430,
+     "hash": "fa64906012214a9e986fad67b76b4d3a77be4994143b91dd78920c9770f71022"
+    },
+    {
+     "q": 6,
+     "R": 1718697570,
+     "hash": "c3cb556317a7857169cd3ad5879174527dc6d005b8a83029d36b348e038633a9"
+    },
+    {
+     "q": 7,
+     "R": 1177966777,
+     "hash": "f16f7b1b2e597c7dac686aad1a3c668f1c37dcafd87074021d79ccf0e7e78627"
+    },
+    {
+     "q": 8,
+     "R": 1214933571,
+     "hash": "654bb4bbd5c6b605ccfaa641b1950574cb931d33b877f0df50c52a28190f13dd"
+    },
+    {
+     "q": 9,
+     "R": 560369001,
+     "hash": "d6412c519d940be7a415a1016afd1d6a9f5ec38dafb879670c83016033d58f89"
+    },
+    {
+     "q": 10,
+     "R": 18534225,
+     "hash": "b34b4a9b3852a8377469efc8ebc90ed27160728e378086019728567a72c4e1c3"
+    },
+    {
+     "q": 11,
+     "R": -955736330,
+     "hash": "3d9477ef39f608a6e366b1af51a55f95668e055595cb5b40c1a79d5c6f52bee3"
+    },
+    {
+     "q": 12,
+     "R": -471181157,
+     "hash": "efb3b5608a79b9e5b02bd40d20906f7d72eeec577b276ed5ca83bd670b2d7abd"
+    },
+    {
+     "q": 13,
+     "R": 137925613,
+     "hash": "93de1e94f3fe6e544060cc3ee6ed596fd6bfa456658fe9aeb6e30c6529d55d94"
+    },
+    {
+     "q": 14,
+     "R": 683091186,
+     "hash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61"
+    },
+    {
+     "q": 15,
+     "R": 372065484,
+     "hash": "b0f66dccf0e504909a9cff6b8a37716855aecf49c24ec03daf33518a7ac1305c"
+    },
+    {
+     "q": 16,
+     "R": 849044357,
+     "hash": "26d809171917503f43672817d112aa27f76066e76792c7ada2908211ab33cdc2"
+    },
+    {
+     "q": 17,
+     "R": -708273271,
+     "hash": "99ce3768ea18a9c5f7c41c24e6d1d7fd36e1405a996fa385f8322255cae0fb38"
+    },
+    {
+     "q": 18,
+     "R": -306142692,
+     "hash": "9099d8ccf1681756011f9254bdfb20a6eff4ed5c8052baf737d596b42d2e3a7f"
+    },
+    {
+     "q": 19,
+     "R": 1167835636,
+     "hash": "da06463b717b8c5b7fdf670db41c047b0d9683af6b30737e8215a6a2d43a8d4a"
+    },
+    {
+     "q": 20,
+     "R": -991927168,
+     "hash": "0e9efb75f7adcd4d42ba0fcbac908b7d87f3ce404990a1d81efc2eac9eab1be8"
+    },
+    {
+     "q": 21,
+     "R": 752968548,
+     "hash": "fe6c577d0337b7e7620623ae50e420e78c62ec9996cbf4d3e511d72cf3e17999"
+    },
+    {
+     "q": 22,
+     "R": -627678089,
+     "hash": "c75a04c544986544f0972c67469402fe02c421b43a04f34f05e662c267506aa1"
+    },
+    {
+     "q": 23,
+     "R": 865887619,
+     "hash": "a2871f2aee1632a64724c56e10c6ff21f272c0241858dc952f87b77c50c07c9a"
+    },
+    {
+     "q": 24,
+     "R": -1045686697,
+     "hash": "1f54c6e5ef6a5c6e3a9ceecda8e9a285587013988318c968284d3c9065562a16"
+    },
+    {
+     "q": 25,
+     "R": 1293163189,
+     "hash": "8fd8ec43e5ebef599c7e66cc2978862ab5c57050635164e8cf2f52ef89f977b0"
+    },
+    {
+     "q": 26,
+     "R": 1081941495,
+     "hash": "a2bdcb9f2e7a0a990c89b8f0f94e1a62d7667251738c2fe86d6e148b5e803cde"
+    },
+    {
+     "q": 27,
+     "R": -2122694655,
+     "hash": "f2ee09d18e47bdd83b729b9f6dcb6fca9b1145d2b2cf9d8953221bff3fd244b4"
+    },
+    {
+     "q": 28,
+     "R": -1006303812,
+     "hash": "187d8ea94fd1def082c0e334d835d583d5b77bf5c3f34580873a6c04defb1fa0"
+    },
+    {
+     "q": 29,
+     "R": -668114430,
+     "hash": "f4a50b5a81397f21be52b495ada17a605bb8cb97fa436f364b0656367149b9ea"
+    },
+    {
+     "q": 30,
+     "R": -480536342,
+     "hash": "b3027468f00fc730fdc2721531cab22297d73a7b7b3c3af9a8697467186a3478"
+    },
+    {
+     "q": 31,
+     "R": 434227796,
+     "hash": "e4dd3637c4cb2db97ace15dd4d0ec07ffe1489f0837d493d1fdbceffb1b60ee7"
+    }
+   ]
+  },
+  "decisions": {
+   "22": {
+    "q": 15,
+    "state": -125957658,
+    "roster": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ],
+    "pairs": [
+     [
+      "J2",
+      "J1",
+      0.05222320789471269,
+      0.5980958612635732,
+      -0.3633599231066183
+     ],
+     [
+      "J3",
+      "J2",
+      0.22576759895309806,
+      0.7628393061459064,
+      -0.29655322333797807
+     ],
+     [
+      "J4",
+      "J3",
+      0.21139537100680172,
+      0.7551344085950404,
+      -0.2906006558332592
+     ],
+     [
+      "J5",
+      "J4",
+      0.44692430295981467,
+      0.14302359870634973,
+      0.12280807174043733
+     ],
+     [
+      "J5",
+      "J2",
+      0.563126505818218,
+      0.653737046988681,
+      -0.1792878364538774
+     ],
+     [
+      "J5",
+      "J3",
+      0.9709072723053396,
+      0.042210714891552925,
+      0.5365340758534147
+     ],
+     [
+      "J6",
+      "J5",
+      0.07525255670771003,
+      0.8886729076039046,
+      -0.4151661713374779
+     ],
+     [
+      "J6",
+      "J3",
+      0.8657453809864819,
+      0.8574408257845789,
+      0.047771728858351625
+     ],
+     [
+      "J7",
+      "J5",
+      0.6306864258367568,
+      0.3959031910635531,
+      0.2573400286538526
+     ],
+     [
+      "J7",
+      "J1",
+      0.3795250386465341,
+      0.5176439604256302,
+      -0.05769786942983046
+     ],
+     [
+      "J7",
+      "J2",
+      0.5339814384933561,
+      0.5523471280466765,
+      -0.034582554018124934
+     ]
+    ],
+    "order": [
+     "J4",
+     "J3",
+     "J6",
+     "J5",
+     "J7",
+     "J2",
+     "J1"
+    ],
+    "storyR": 1513784564,
+    "title": "Boris Underhill is writing about you"
+   },
+   "26": {
+    "q": 15,
+    "state": -125957658,
+    "roster": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ],
+    "pairs": [
+     [
+      "J2",
+      "J1",
+      0.05222320789471269,
+      0.5980958612635732,
+      -0.3633599231066183
+     ],
+     [
+      "J3",
+      "J1",
+      0.22576759895309806,
+      0.7628393061459064,
+      -0.2626880834950134
+     ],
+     [
+      "J3",
+      "J2",
+      0.21139537100680172,
+      0.7551344085950404,
+      -0.30178044878644866
+     ],
+     [
+      "J4",
+      "J2",
+      0.44692430295981467,
+      0.14302359870634973,
+      0.22524554672418162
+     ],
+     [
+      "J4",
+      "J1",
+      0.563126505818218,
+      0.653737046988681,
+      0.10783962398534636
+     ],
+     [
+      "J5",
+      "J1",
+      0.9709072723053396,
+      0.042210714891552925,
+      0.7695518212066963
+     ],
+     [
+      "J5",
+      "J4",
+      0.07525255670771003,
+      0.8886729076039046,
+      -0.7228697943501174
+     ],
+     [
+      "J6",
+      "J1",
+      0.8657453809864819,
+      0.8574408257845789,
+      0.2555506202951073
+     ],
+     [
+      "J6",
+      "J4",
+      0.6306864258367568,
+      0.3959031910635531,
+      0.1330898110358976
+     ],
+     [
+      "J7",
+      "J5",
+      0.3795250386465341,
+      0.5176439604256302,
+      -0.04631211827043441
+     ],
+     [
+      "J7",
+      "J2",
+      0.5339814384933561,
+      0.5523471280466765,
+      -0.034582554018124934
+     ],
+     [
+      "J7",
+      "J3",
+      0.8657709937542677,
+      0.12791016255505383,
+      0.4187095692753791
+     ]
+    ],
+    "order": [
+     "J3",
+     "J7",
+     "J2",
+     "J1",
+     "J5",
+     "J4",
+     "J6"
+    ],
+    "storyR": 881948894,
+    "title": "Raul Reyes is writing about you"
+   },
+   "old": {
+    "q": 15,
+    "state": -125957658,
+    "roster": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ],
+    "pairs": [
+     [
+      "J2",
+      "J1",
+      0.05222320789471269,
+      0.5980958612635732,
+      -0.3633599231066183
+     ],
+     [
+      "J3",
+      "J1",
+      0.22576759895309806,
+      0.7628393061459064,
+      -0.2626880834950134
+     ],
+     [
+      "J3",
+      "J2",
+      0.21139537100680172,
+      0.7551344085950404,
+      -0.30178044878644866
+     ],
+     [
+      "J4",
+      "J2",
+      0.44692430295981467,
+      0.14302359870634973,
+      0.22524554672418162
+     ],
+     [
+      "J4",
+      "J1",
+      0.563126505818218,
+      0.653737046988681,
+      0.10783962398534636
+     ],
+     [
+      "J5",
+      "J1",
+      0.9709072723053396,
+      0.042210714891552925,
+      0.7695518212066963
+     ],
+     [
+      "J5",
+      "J4",
+      0.07525255670771003,
+      0.8886729076039046,
+      -0.7228697943501174
+     ],
+     [
+      "J6",
+      "J1",
+      0.8657453809864819,
+      0.8574408257845789,
+      0.2555506202951073
+     ],
+     [
+      "J6",
+      "J4",
+      0.6306864258367568,
+      0.3959031910635531,
+      0.1330898110358976
+     ],
+     [
+      "J7",
+      "J5",
+      0.3795250386465341,
+      0.5176439604256302,
+      -0.04631211827043441
+     ],
+     [
+      "J7",
+      "J2",
+      0.5339814384933561,
+      0.5523471280466765,
+      -0.034582554018124934
+     ],
+     [
+      "J7",
+      "J3",
+      0.8657709937542677,
+      0.12791016255505383,
+      0.4187095692753791
+     ]
+    ],
+    "order": [
+     "J3",
+     "J7",
+     "J2",
+     "J1",
+     "J5",
+     "J4",
+     "J6"
+    ],
+    "storyR": 881948894,
+    "title": "Raul Reyes is writing about you"
+   }
+  },
+  "races": {
+   "22": {
+    "pool": {
+     "R": -1757600245,
+     "ch": "USH",
+     "id": 3155,
+     "state": "MA",
+     "party": "D",
+     "ids": [
+      50146
+     ]
+    },
+    "prior": {
+     "name": "Luis Nguyen",
+     "lv": "USH",
+     "out": {
+      "q": 23,
+      "how": "retired"
+     }
+    },
+    "calls": [
+     [
+      705801238,
+      "at chamberRace (campaign.js:58:6)",
+      "at campElection (career.js:153:286)",
+      "at elect (sim.js:23:10)",
+      "at tick (sim.js:16:323)",
+      "at evalmachine.<anonymous>:1:1"
+     ],
+     [
+      -1757600245,
+      "at challenger (campaign.js:38:153)",
+      "at chamberRace (campaign.js:61:11)",
+      "at campElection (career.js:153:286)",
+      "at elect (sim.js:23:10)",
+      "at tick (sim.js:16:323)"
+     ],
+     [
+      73965568,
+      "at gs (util.js:6:46)",
+      "at vs (politics.js:13:337)",
+      "at chamberRace (campaign.js:61:35)",
+      "at campElection (career.js:153:286)",
+      "at elect (sim.js:23:10)"
+     ]
+    ]
+   },
+   "26": {
+    "pool": {
+     "R": -1757600245,
+     "ch": "USH",
+     "id": 3155,
+     "state": "MA",
+     "party": "D",
+     "ids": []
+    },
+    "prior": {
+     "name": "Luis Nguyen",
+     "lv": "SH",
+     "out": null
+    },
+    "calls": [
+     [
+      705801238,
+      "at chamberRace (campaign.js:58:6)",
+      "at campElection (career.js:153:286)",
+      "at elect (sim.js:23:10)",
+      "at tick (sim.js:16:323)",
+      "at evalmachine.<anonymous>:1:1"
+     ],
+     [
+      -1757600245,
+      "at freshFor (campaign.js:15:88)",
+      "at challenger (campaign.js:38:223)",
+      "at chamberRace (campaign.js:61:11)",
+      "at campElection (career.js:153:286)",
+      "at elect (sim.js:23:10)"
+     ],
+     [
+      73965568,
+      "at pick (util.js:6:93)",
+      "at nmem (congress.js:13:87)",
+      "at freshFor (campaign.js:16:135)",
+      "at challenger (campaign.js:38:223)",
+      "at chamberRace (campaign.js:61:11)"
+     ]
+    ]
+   }
+  },
+  "controls": {
+   "identity": {
+    "first": "J4",
+    "comparisons": 12,
+    "storyQ30": -2012715010,
+    "retirement": null,
+    "mainQ31": 434227796
+   },
+   "count": {
+    "first": "J3",
+    "comparisons": 11,
+    "storyQ30": 980699446,
+    "retirement": {
+     "q": 23,
+     "how": "retired"
+    },
+    "mainQ31": -2014021087
+   }
+  }
+ },
+ "resume": [
+  [
+   {
+    "node": "v22.24.0",
+    "q": 14,
+    "input": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+    "restored": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+    "stored": "a14000ac4b1b9d6e5d7d8badb9a84eaabd595e98ce2acd30d36d2b5c08054763",
+    "packed": true,
+    "next": "9981ed2efa9839db2da37516e97b1f0d1102c018f6e74f85a2a2c716a7d1290b",
+    "R": 372065484,
+    "story": 1513784564,
+    "press": [
+     "J4"
+    ]
+   },
+   {
+    "node": "v22.24.0",
+    "q": 14,
+    "input": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+    "restored": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+    "stored": "5f85dcee18df9fad7f3c11bd4ef4d81e6aa7e8ef832c9f6f419ae76ee711705b",
+    "packed": true,
+    "next": "d5a11803af9363c4e3981923491cca75e74c0990e58e8e00497e4a0a52f13bc8",
+    "R": 372065484,
+    "story": 1513784564,
+    "press": [
+     "J4"
+    ]
+   },
+   {
+    "node": "v22.24.0",
+    "q": 30,
+    "input": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+    "restored": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+    "stored": "05547c58724496f1758cb4cd4f7a7cc06a57ad820536b2970fa865a03824c955",
+    "packed": true,
+    "next": "50ab1df709cf5bc65b994b082b31fe63aee69eb3bb831e862363dea8f36c001d",
+    "R": 795146078,
+    "story": 2044056189,
+    "press": [
+     "J4",
+     "J5"
+    ]
+   },
+   {
+    "node": "v22.24.0",
+    "q": 30,
+    "input": "a3fc0383a6db553cf76b3c82d40a7c80679b2666e8e03994c2bc4769d634ca2d",
+    "restored": "a3fc0383a6db553cf76b3c82d40a7c80679b2666e8e03994c2bc4769d634ca2d",
+    "stored": "0d3617ff36e925c805ef90bca2a7f28849fcd71fc1a6f4f9d477ff8b74c7179f",
+    "packed": true,
+    "next": "3534dbbcefca0145df356013693f26b4feaa149797ddc0a6249f697eda385730",
+    "R": -1950079890,
+    "story": 818266349,
+    "press": [
+     "J3",
+     "J6"
+    ]
+   }
+  ],
+  [
+   {
+    "node": "v26.14.0",
+    "q": 14,
+    "input": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+    "restored": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+    "stored": "a14000ac4b1b9d6e5d7d8badb9a84eaabd595e98ce2acd30d36d2b5c08054763",
+    "packed": true,
+    "next": "05db3b1cb7a47225d6eabf9d77c9dc262d1047d2429d63c224a92386a790d1ca",
+    "R": 372065484,
+    "story": 881948894,
+    "press": [
+     "J3"
+    ]
+   },
+   {
+    "node": "v26.14.0",
+    "q": 14,
+    "input": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+    "restored": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+    "stored": "5f85dcee18df9fad7f3c11bd4ef4d81e6aa7e8ef832c9f6f419ae76ee711705b",
+    "packed": true,
+    "next": "81096f92b42f49ea6bae4b074ee29762d2cab741c387809ada9de7d16346b7c3",
+    "R": 372065484,
+    "story": 881948894,
+    "press": [
+     "J3"
+    ]
+   },
+   {
+    "node": "v26.14.0",
+    "q": 30,
+    "input": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+    "restored": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+    "stored": "05547c58724496f1758cb4cd4f7a7cc06a57ad820536b2970fa865a03824c955",
+    "packed": true,
+    "next": "ce17397614f25dd841bbeb2215171e112b403d76c1a0e676fb983737de9bc31f",
+    "R": 795146078,
+    "story": 2044056189,
+    "press": [
+     "J4",
+     "J5"
+    ]
+   },
+   {
+    "node": "v26.14.0",
+    "q": 30,
+    "input": "a3fc0383a6db553cf76b3c82d40a7c80679b2666e8e03994c2bc4769d634ca2d",
+    "restored": "a3fc0383a6db553cf76b3c82d40a7c80679b2666e8e03994c2bc4769d634ca2d",
+    "stored": "0d3617ff36e925c805ef90bca2a7f28849fcd71fc1a6f4f9d477ff8b74c7179f",
+    "packed": true,
+    "next": "e777116e1b452dda5d7b1aafeeff1058989e9269e261785b4b541d823381c46b",
+    "R": -1950079890,
+    "story": 818266349,
+    "press": [
+     "J3",
+     "J6"
+    ]
+   }
+  ]
+ ],
+ "panels": {
+  "p22": {
+   "node": "v22.24.0",
+   "v8": "12.4.254.21-node.57",
+   "arch": "x64",
+   "platform": "linux",
+   "flags": [],
+   "method": "native",
+   "probe": 1.2250430000000003,
+   "rows": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "ms": 15537,
+     "held": 0,
+     "won": 4,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -2017578857,
+     "save": "d36da77a247e2f3ec085822841f3cc79ee8a4c1ab87590ebc58c68872972b9dd"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "ms": 23311,
+     "held": 0,
+     "won": 4,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 19,
+     "R": -115220975,
+     "save": "bd88d8cfa0b8d6cb9ee429a6b9523b81ba2faa247b67b57529bb370675e665e6"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "ms": 16615,
+     "held": 0,
+     "won": 2,
+     "lost": 6,
+     "wonOffices": [
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1941425873,
+     "save": "72c409045deea5d44ec2c510f98f8eedc386b3b17b0d9db056751b208cba9d3c"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "ms": 14797,
+     "held": 0,
+     "won": 6,
+     "lost": 3,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "ush",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "gov",
+      "seat"
+     ],
+     "cash": 23,
+     "R": -1540341329,
+     "save": "9cfc3ad0dac9ecbb3b5fc37d347927972defcc621ffd434e94e1b96666774414"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "ms": 8705,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 375081089,
+     "save": "af3829f52cd8fb3ae930bb0798581486b0322263289bfe3540b9fef11b25f902"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 12301,
+      "q": 64
+     },
+     "ms": 13397,
+     "held": 0,
+     "won": 1,
+     "lost": 1,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 363410032,
+     "save": "a3aa0e9d4103f6f64e82404768ab2dc7e13c1779a3d030663f19240120cdcd97"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 12302,
+      "q": 64
+     },
+     "ms": 11546,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -1458232764,
+     "save": "3f45ef080136f640be7acb0f4f2dd39479b95675722167c6757b6b6b893d134c"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 12303,
+      "q": 64
+     },
+     "ms": 6838,
+     "held": 1,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 422001745,
+     "save": "f47bbb2944f7f2dd3b1fedef02d7977aca491c56826994901cab1bd6e50f3806"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 12304,
+      "q": 64
+     },
+     "ms": 8140,
+     "held": 1,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ss",
+      "ush"
+     ],
+     "cash": 21,
+     "R": 1598864239,
+     "save": "b3f9e45378ab05f9643b093bceccec3e57a68c5c49099183a32f702c5b01706d"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 12305,
+      "q": 64
+     },
+     "ms": 14827,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 606040913,
+     "save": "4aceff7ef73319e986a67fbe7ee9654ea7f0296fbcb407985816f9c3ad404f40"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 22301,
+      "q": 64
+     },
+     "ms": 12258,
+     "held": 0,
+     "won": 0,
+     "lost": 2,
+     "wonOffices": [],
+     "lostOffices": [
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -569638226,
+     "save": "50d304ca2cc4eae922c90c44e07f42b07f90901559025a1fa8bb30f9bf562ce8"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 22302,
+      "q": 64
+     },
+     "ms": 15126,
+     "held": 1,
+     "won": 4,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "pres",
+      "gov",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -410605300,
+     "save": "de23c9003486bc66682198b4e1c27b150f2119b00c0870efd4a31cccc7253b9f"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 22303,
+      "q": 64
+     },
+     "ms": 16933,
+     "held": 1,
+     "won": 4,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1566619724,
+     "save": "980c9fe07bc4b5ba297a08e5c8ad837450cb425cd1c04893a2203a0f3539989e"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 22304,
+      "q": 64
+     },
+     "ms": 20326,
+     "held": 1,
+     "won": 7,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "gov",
+      "uss"
+     ],
+     "lostOffices": [
+      "uss",
+      "pres"
+     ],
+     "cash": 34,
+     "R": 568238787,
+     "save": "5093aeb07d769927098816962603cc347c88db057bf4785058839ab49294685e"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 22305,
+      "q": 64
+     },
+     "ms": 8378,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -1787075806,
+     "save": "78a5c927b0b62a8a012cbb0d2407c15e3024c171223eebd3a619537ae5c81400"
+    }
+   ]
+  },
+  "p26": {
+   "node": "v26.14.0",
+   "v8": "14.6.202.34-node.58",
+   "arch": "x64",
+   "platform": "linux",
+   "flags": [],
+   "method": "native",
+   "probe": 1.225043,
+   "rows": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "ms": 18705,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -457845138,
+     "save": "ad0ad7293c146073dc06d531f3a64c6a34afd396d3ef4b98ae6b844f535bf887"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "ms": 26670,
+     "held": 1,
+     "won": 3,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 17,
+     "R": 1099075089,
+     "save": "b4d8e01209d81f174345e2d56042102c8937c926981e4d2084f4874089d8338d"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "ms": 9874,
+     "held": 0,
+     "won": 1,
+     "lost": 7,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1846264770,
+     "save": "b1376250b697ed9b9deac1713bfd7a755e94a611071e7feb514c2636d4723aff"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "ms": 9101,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "seat",
+      "ush"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 108,
+     "R": 1077002245,
+     "save": "f31ee3e1942c24d33146f75c30a0129eaf7270f89d5aa00a327e46d8df91e4a9"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "ms": 10344,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1958608588,
+     "save": "b8365ce9fa7ebb089089fe543edb99bce7fd5577b9b9d8e49d9fa84f8797466f"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 12301,
+      "q": 64
+     },
+     "ms": 11944,
+     "held": 0,
+     "won": 1,
+     "lost": 1,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -813004532,
+     "save": "6977d60cd9d36e012cfee7fcd94c2356ac1d97b14273ffbb184d0d50282d6813"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 12302,
+      "q": 64
+     },
+     "ms": 14649,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -1959769949,
+     "save": "d690704c3d8eefaa591e534bd2756fcc746d70ea98051a84903f7b522e1415db"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 12303,
+      "q": 64
+     },
+     "ms": 8936,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1755329750,
+     "save": "8cd747e905a36fe36654332abf969a247ecbc3233327e399aabdf1916e51895e"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 12304,
+      "q": 64
+     },
+     "ms": 8392,
+     "held": 1,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ss",
+      "ush"
+     ],
+     "cash": 21,
+     "R": 1598864239,
+     "save": "d246f7acff361804428f6c147c7b703a983d08af01f4e758f67bd57f765fada3"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 12305,
+      "q": 64
+     },
+     "ms": 9140,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -1849784270,
+     "save": "37d4f85dc2c4a3b21ff40ba9f0f182c3860d4fae35b9f53cda2ce7b79f838901"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 22301,
+      "q": 64
+     },
+     "ms": 20409,
+     "held": 0,
+     "won": 0,
+     "lost": 1,
+     "wonOffices": [],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 686456814,
+     "save": "4967c9953f3ea958d853f9f472e72f8cb339adcb99cfd39aa6f666ac1e643950"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 22302,
+      "q": 64
+     },
+     "ms": 16602,
+     "held": 0,
+     "won": 3,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "pres",
+      "seat",
+      "seat"
+     ],
+     "cash": 2,
+     "R": 1248535025,
+     "save": "e6d34bc8fd4a95c9c3c227e3c38e832b0ae2ae5fce716dc6fc010ec9f815040a"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 22303,
+      "q": 64
+     },
+     "ms": 6359,
+     "held": 1,
+     "won": 5,
+     "lost": 3,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -674652968,
+     "save": "a2f75c22e0eab9a1c5b7581d17d89efe2d19c12dc7a23ee438d9130a0c79ae3b"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 22304,
+      "q": 64
+     },
+     "ms": 10943,
+     "held": 1,
+     "won": 7,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "ush",
+      "gov",
+      "uss"
+     ],
+     "lostOffices": [
+      "uss",
+      "pres"
+     ],
+     "cash": 30,
+     "R": -445414653,
+     "save": "8de085a9d456262b1f1078ab215aa6abfa0558f823f35a3d5a5357f2d5abc91c"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 22305,
+      "q": 64
+     },
+     "ms": 13440,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 848751165,
+     "save": "268d767fdf72b069f07adf59bf39a97d81bd6e437a658e33846a298d63ccd2ad"
+    }
+   ]
+  },
+  "pold": {
+   "node": "v26.14.0",
+   "v8": "14.6.202.34-node.58",
+   "arch": "x64",
+   "platform": "linux",
+   "flags": [
+    "--no-use-std-math-pow"
+   ],
+   "method": "native",
+   "probe": 1.2250430000000003,
+   "rows": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "ms": 9783,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -457845138,
+     "save": "55ed7faaaaa6c8f75c073faa06786ddb110f145cdfd3228e151499dc9cc1f0af"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "ms": 9020,
+     "held": 1,
+     "won": 3,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 17,
+     "R": 1099075089,
+     "save": "caba7767d5030150f4f43bf746f2a9809f411950873017beaf9e4797ac6fe7c9"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "ms": 5636,
+     "held": 0,
+     "won": 1,
+     "lost": 7,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1846264770,
+     "save": "d357cb8c543c36a1e688140a22ba3c3e56a0e22667ec30ca0509b78273347140"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "ms": 7278,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "seat",
+      "ush"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 108,
+     "R": 1077002245,
+     "save": "a6f3272b290496e329ebf2b86e8c6a94fb908a7cf7c69133563c9c58378c146f"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "ms": 7624,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1958608588,
+     "save": "f43cd45366583a9cf8cc8c6457f97ebcd1e09c0ffc7e5de28a47fcb6679c80d6"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 12301,
+      "q": 64
+     },
+     "ms": 24511,
+     "held": 0,
+     "won": 1,
+     "lost": 1,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -147532865,
+     "save": "ddb83209d951bde0836dc7c83d5769b86d97768663d2a08e9ccca0627a56d0c5"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 12302,
+      "q": 64
+     },
+     "ms": 26765,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 50882946,
+     "save": "e8db13fb3eaee5ca6285659fc6ed77e1f22ebb8b8d8c52ed9837047bd2c261a2"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 12303,
+      "q": 64
+     },
+     "ms": 16221,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1755329750,
+     "save": "42104d682700e66a66eabb63712d929ec3ad66837edb9f5e94fe3afda4b8dda5"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 12304,
+      "q": 64
+     },
+     "ms": 16763,
+     "held": 1,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ss",
+      "ush"
+     ],
+     "cash": 21,
+     "R": 1598864239,
+     "save": "4f6492d147b6a0ac8ca7c9b2519ef8642a6ffacf653e0aa353d87a2e05e233c0"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 12305,
+      "q": 64
+     },
+     "ms": 9581,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -1849784270,
+     "save": "e9d0df51c499aba473ddab767c0e88a61dab95535d5fdc128674b6ebeec6ca1b"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 22301,
+      "q": 64
+     },
+     "ms": 7714,
+     "held": 0,
+     "won": 0,
+     "lost": 1,
+     "wonOffices": [],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 686456814,
+     "save": "8f96a5759159215a252fd81ec06dfa98d9680920a92d5f2195c7f7edd9f10c0d"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 22302,
+      "q": 64
+     },
+     "ms": 16352,
+     "held": 0,
+     "won": 3,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "pres",
+      "seat",
+      "seat"
+     ],
+     "cash": 2,
+     "R": 1248535025,
+     "save": "e6c16a400b2de9587914bb55ea7868711e8b06a20d99a8da665924b8a8d76927"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 22303,
+      "q": 64
+     },
+     "ms": 7105,
+     "held": 1,
+     "won": 5,
+     "lost": 3,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1731348117,
+     "save": "4853a443cc15fe27dca06a26aaa379695ce6f8e8c6033333fc72321ef694146b"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 22304,
+      "q": 64
+     },
+     "ms": 7283,
+     "held": 1,
+     "won": 7,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "ush",
+      "gov",
+      "uss"
+     ],
+     "lostOffices": [
+      "uss",
+      "pres"
+     ],
+     "cash": 30,
+     "R": -445414653,
+     "save": "ba0cf54bdbef3ebc5efc7c2d559a4c124c45abf1c48fd5ce4faa38c729c0b425"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 22305,
+      "q": 64
+     },
+     "ms": 12298,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 848751165,
+     "save": "a52f22692a87d3483de3992d5a51a1d5d40088212cd65e3fee960db7aa6ad4ac"
+    }
+   ]
+  },
+  "pboth": {
+   "node": "v26.14.0",
+   "v8": "14.6.202.34-node.58",
+   "arch": "x64",
+   "platform": "linux",
+   "flags": [
+    "--no-use-std-math-pow"
+   ],
+   "method": "binary",
+   "probe": 1.2250430000000003,
+   "rows": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "ms": 14219,
+     "held": 0,
+     "won": 4,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -2017578857,
+     "save": "d36da77a247e2f3ec085822841f3cc79ee8a4c1ab87590ebc58c68872972b9dd"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "ms": 16829,
+     "held": 0,
+     "won": 4,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 19,
+     "R": -115220975,
+     "save": "bd88d8cfa0b8d6cb9ee429a6b9523b81ba2faa247b67b57529bb370675e665e6"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "ms": 5699,
+     "held": 0,
+     "won": 2,
+     "lost": 6,
+     "wonOffices": [
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1941425873,
+     "save": "72c409045deea5d44ec2c510f98f8eedc386b3b17b0d9db056751b208cba9d3c"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "ms": 20195,
+     "held": 0,
+     "won": 6,
+     "lost": 3,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "ush",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "gov",
+      "seat"
+     ],
+     "cash": 23,
+     "R": -1540341329,
+     "save": "9cfc3ad0dac9ecbb3b5fc37d347927972defcc621ffd434e94e1b96666774414"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "ms": 18952,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 375081089,
+     "save": "af3829f52cd8fb3ae930bb0798581486b0322263289bfe3540b9fef11b25f902"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 12301,
+      "q": 64
+     },
+     "ms": 17770,
+     "held": 0,
+     "won": 1,
+     "lost": 1,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 363410032,
+     "save": "a3aa0e9d4103f6f64e82404768ab2dc7e13c1779a3d030663f19240120cdcd97"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 12302,
+      "q": 64
+     },
+     "ms": 10428,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -1458232764,
+     "save": "3f45ef080136f640be7acb0f4f2dd39479b95675722167c6757b6b6b893d134c"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 12303,
+      "q": 64
+     },
+     "ms": 9325,
+     "held": 1,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 422001745,
+     "save": "f47bbb2944f7f2dd3b1fedef02d7977aca491c56826994901cab1bd6e50f3806"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 12304,
+      "q": 64
+     },
+     "ms": 11437,
+     "held": 1,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ss",
+      "ush"
+     ],
+     "cash": 21,
+     "R": 1598864239,
+     "save": "b3f9e45378ab05f9643b093bceccec3e57a68c5c49099183a32f702c5b01706d"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 12305,
+      "q": 64
+     },
+     "ms": 23405,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 606040913,
+     "save": "4aceff7ef73319e986a67fbe7ee9654ea7f0296fbcb407985816f9c3ad404f40"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 22301,
+      "q": 64
+     },
+     "ms": 19663,
+     "held": 0,
+     "won": 0,
+     "lost": 2,
+     "wonOffices": [],
+     "lostOffices": [
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -569638226,
+     "save": "50d304ca2cc4eae922c90c44e07f42b07f90901559025a1fa8bb30f9bf562ce8"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 22302,
+      "q": 64
+     },
+     "ms": 9228,
+     "held": 1,
+     "won": 4,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "pres",
+      "gov",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -410605300,
+     "save": "de23c9003486bc66682198b4e1c27b150f2119b00c0870efd4a31cccc7253b9f"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 22303,
+      "q": 64
+     },
+     "ms": 11110,
+     "held": 1,
+     "won": 4,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1566619724,
+     "save": "980c9fe07bc4b5ba297a08e5c8ad837450cb425cd1c04893a2203a0f3539989e"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 22304,
+      "q": 64
+     },
+     "ms": 7541,
+     "held": 1,
+     "won": 7,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "gov",
+      "uss"
+     ],
+     "lostOffices": [
+      "uss",
+      "pres"
+     ],
+     "cash": 34,
+     "R": 568238787,
+     "save": "5093aeb07d769927098816962603cc347c88db057bf4785058839ab49294685e"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 22305,
+      "q": 64
+     },
+     "ms": 8783,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -1787075806,
+     "save": "78a5c927b0b62a8a012cbb0d2407c15e3024c171223eebd3a619537ae5c81400"
+    }
+   ]
+  },
+  "preverse": {
+   "node": "v22.24.0",
+   "v8": "12.4.254.21-node.57",
+   "arch": "x64",
+   "platform": "linux",
+   "flags": [],
+   "method": "plain",
+   "probe": 1.2250430000000003,
+   "rows": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "ms": 12660,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -457845138,
+     "save": "55ed7faaaaa6c8f75c073faa06786ddb110f145cdfd3228e151499dc9cc1f0af"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "ms": 15923,
+     "held": 1,
+     "won": 3,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 17,
+     "R": 1099075089,
+     "save": "caba7767d5030150f4f43bf746f2a9809f411950873017beaf9e4797ac6fe7c9"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "ms": 16187,
+     "held": 0,
+     "won": 1,
+     "lost": 7,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1846264770,
+     "save": "d357cb8c543c36a1e688140a22ba3c3e56a0e22667ec30ca0509b78273347140"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "ms": 22882,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "seat",
+      "ush"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 108,
+     "R": 1077002245,
+     "save": "a6f3272b290496e329ebf2b86e8c6a94fb908a7cf7c69133563c9c58378c146f"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "ms": 24787,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1958608588,
+     "save": "f43cd45366583a9cf8cc8c6457f97ebcd1e09c0ffc7e5de28a47fcb6679c80d6"
+    }
+   ]
+  },
+  "k22": {
+   "node": "v22.24.0",
+   "v8": "12.4.254.21-node.57",
+   "arch": "x64",
+   "platform": "linux",
+   "flags": [],
+   "method": "keys",
+   "probe": 1.2250430000000003,
+   "rows": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "ms": 10214,
+     "held": 0,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1949191448,
+     "save": "8f3ac42bc7149c5ca2bf44f077e612e8ff6ae498779c8537443df2bf2a7a91ca"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "ms": 14659,
+     "held": 1,
+     "won": 1,
+     "lost": 5,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat",
+      "gov"
+     ],
+     "cash": 23,
+     "R": 2066684050,
+     "save": "cc14202e2bad336761c953b52c543b2d1bc9309434e8e94a7595d07d3acce68f"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "ms": 11773,
+     "held": 1,
+     "won": 3,
+     "lost": 5,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -128008010,
+     "save": "b5a6d6966e9d5ac523dc511a2114031bcb4ece2e7f069417740ea1fbdaf38982"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "ms": 18822,
+     "held": 0,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "seat"
+     ],
+     "cash": 23,
+     "R": 1089738754,
+     "save": "bcf289c4ad16d57546c1c44a9b0660631ac831061b4e1461efc131f06d68bc26"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "ms": 12577,
+     "held": 0,
+     "won": 3,
+     "lost": 3,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 1,
+     "R": 1832077405,
+     "save": "b3970c5d4020dfbfa21719ab53fe97b5f02005164ed60e08cda5c37689089c1b"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 12301,
+      "q": 64
+     },
+     "ms": 17259,
+     "held": 0,
+     "won": 1,
+     "lost": 1,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -372077747,
+     "save": "bab0eb32f29d6fa2f9a8326a78b11f94db1444939c29ed72dd04c348ce7e9d1d"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 12302,
+      "q": 64
+     },
+     "ms": 15597,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 1543344671,
+     "save": "4027683604544559869527f18df593788d670f0d9ae4d30ec2fcbf3dc81da94b"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 12303,
+      "q": 64
+     },
+     "ms": 6753,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 361391345,
+     "save": "0269c1089af7e6417427a1724337f1d27a24bcad926a4c91ddc81b62d0f5e9d1"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 12304,
+      "q": 64
+     },
+     "ms": 8118,
+     "held": 0,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ss",
+      "ss"
+     ],
+     "cash": 24,
+     "R": 1010656957,
+     "save": "6b60dd2a067da6844a05f52708a5a0ebd026a2608c6fa64811ec2f7dd9e1ca6b"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 12305,
+      "q": 64
+     },
+     "ms": 10347,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 986357298,
+     "save": "2c88574e9469a563edc0019bb72428b01a73c0664e6b8fd372c821b57f1bd22c"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 22301,
+      "q": 64
+     },
+     "ms": 12740,
+     "held": 0,
+     "won": 0,
+     "lost": 1,
+     "wonOffices": [],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -714174605,
+     "save": "b79ef6a2e731059192880a563e2270013bdb68d1eae799e0ec8ecb8a4ee380d2"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 22302,
+      "q": 64
+     },
+     "ms": 14268,
+     "held": 1,
+     "won": 2,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "pres",
+      "pres",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1558248619,
+     "save": "06a9ea41b0f17dbf01362bc6fdb649cdcf0bd3328bcebcd78e21af7bdd1f13ad"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 22303,
+      "q": 64
+     },
+     "ms": 16540,
+     "held": 0,
+     "won": 3,
+     "lost": 5,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1179520950,
+     "save": "771ab1fd91f7ab703b397b7f55ff9790fc413fc946479f36e7405a118a96dcbf"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 22304,
+      "q": 64
+     },
+     "ms": 21069,
+     "held": 0,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "uss",
+      "ush"
+     ],
+     "cash": 19,
+     "R": -547237350,
+     "save": "d032cac76147323dc617df2edcd0820ad2e8f1891f984e73b033612c24d6a7c3"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 22305,
+      "q": 64
+     },
+     "ms": 18140,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 2131820608,
+     "save": "2749302b36bb3edee26ce13ee8163605559253b188bd3ff594721804804efc1f"
+    }
+   ]
+  },
+  "k26": {
+   "node": "v26.14.0",
+   "v8": "14.6.202.34-node.58",
+   "arch": "x64",
+   "platform": "linux",
+   "flags": [],
+   "method": "keys",
+   "probe": 1.225043,
+   "rows": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "ms": 9818,
+     "held": 0,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1949191448,
+     "save": "139821cafb7f06fcd41fc095fac271609b61c8d6696678dd1ce1672d27b3cc55"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "ms": 13848,
+     "held": 1,
+     "won": 1,
+     "lost": 5,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat",
+      "gov"
+     ],
+     "cash": 23,
+     "R": 2066684050,
+     "save": "bf40be25e9ec72eb87d9d40aef26d8556c53163cdd75a6fe8fedc1b3f5f86a01"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "ms": 10228,
+     "held": 1,
+     "won": 3,
+     "lost": 5,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -128008010,
+     "save": "bfcfab2173d3af5f74468118c6c0478ff661a18564e14b9f538bfe5c8e94c63a"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "ms": 19123,
+     "held": 0,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "seat"
+     ],
+     "cash": 23,
+     "R": 1089738754,
+     "save": "acdf2eed155f7dec5c593a37f78b027cc7293401ee980dbedbf4fd3605e629d6"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "ms": 19539,
+     "held": 0,
+     "won": 3,
+     "lost": 3,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 1,
+     "R": 1832077405,
+     "save": "00b7c01ad9b227c2553881a05d1421535e991b966875d0a24d80b160dd04b7e7"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 12301,
+      "q": 64
+     },
+     "ms": 13993,
+     "held": 0,
+     "won": 1,
+     "lost": 1,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -372077747,
+     "save": "a93c8b2e8b21c27f597c78c151005bc3b2430a3088d54fa3d658f0f9463025e1"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 12302,
+      "q": 64
+     },
+     "ms": 11012,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 1543344671,
+     "save": "e7006c62162b7c063804fdc9b2a4d02103c1adada7a5f4407ca7d2cdfc70af73"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 12303,
+      "q": 64
+     },
+     "ms": 12106,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 361391345,
+     "save": "8633a84a7518b5cc89b1962eb5235a68b29e1a4722c5cb36f728f9b29e0c39bd"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 12304,
+      "q": 64
+     },
+     "ms": 11574,
+     "held": 0,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ss",
+      "ss"
+     ],
+     "cash": 28,
+     "R": 2138869603,
+     "save": "38b19707d2d40f86d73039c2f61c01310deef53be5b1b0cc135e1f0ec0fcd929"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 12305,
+      "q": 64
+     },
+     "ms": 12368,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -1879174764,
+     "save": "09acf23d7e1f0bc7e0d9be3a30d352763da17615e90c3dca5252cc5fb97001a9"
+    },
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 22301,
+      "q": 64
+     },
+     "ms": 9747,
+     "held": 0,
+     "won": 0,
+     "lost": 1,
+     "wonOffices": [],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -714174605,
+     "save": "bc585ad4d66f29e1ae93fcbce00850c37cb0b18132aefeeaaf00f04335dfcc07"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 22302,
+      "q": 64
+     },
+     "ms": 9469,
+     "held": 1,
+     "won": 2,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "pres",
+      "pres",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1558248619,
+     "save": "a809a8c1b37bde68bdfd085fde3702e499ca9a0ede6b5c7a9038af14b99795b9"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 22303,
+      "q": 64
+     },
+     "ms": 8497,
+     "held": 0,
+     "won": 3,
+     "lost": 5,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1179520950,
+     "save": "1bbaabaae01808bf3cc626731a8cf05aaf95a53ea32b84a42fff0e528549bb48"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 22304,
+      "q": 64
+     },
+     "ms": 11913,
+     "held": 0,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "uss",
+      "ush"
+     ],
+     "cash": 19,
+     "R": -547237350,
+     "save": "b637f0c301e717299041226ec2a203e828bcb1d3a7398af1948bca412caf5546"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 22305,
+      "q": 64
+     },
+     "ms": 21297,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 2131820608,
+     "save": "6786a82ec7bab977c86858e43616e4cb6dd9a0d35a31ab5613c67844d0136b88"
+    }
+   ]
+  }
+ }
+}
