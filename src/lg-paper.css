@@ -429,12 +429,14 @@ body[data-shell="b"][data-rail="open"] .rail .nv .nb { position: static; margin-
   body[data-shell="b"] { --sh-clu: 760px; }
   body[data-shell="b"] #bar.cmd .nx { display: -webkit-box; }
 }
+@media (max-width: 1480px) {
+  body[data-shell="a"] .dossier-label { text-transform: none; letter-spacing: 0; }   /* narrower, so a wide system font does not wrap it and grow the strip */
+}
 @media (max-width: 1360px) {
   body[data-shell="a"] { --rw: 184px; }
   body[data-shell="a"] .shell .dossier-identity .sub { display: none; }
-  body[data-shell="a"] .dossier-label { text-transform: none; letter-spacing: 0; }
   body[data-shell="a"] .shell .dossier-ribbon { gap: 8px; padding-inline: 10px; }
-  body[data-shell="b"] { --sh-clu: 480px; }
+  body[data-shell="b"] { --sh-clu: 510px; }
   body[data-shell="b"] .shell .dossier-identity .sub { display: none; }
   body[data-shell="b"] .shell .dossier-ribbon { grid-template-columns: minmax(40px, auto) minmax(0, 1fr) auto; gap: 6px; }
   body[data-shell="b"] .shell .dossier-identity h2 { display: none; }   /* the portrait stays; the Office header and the dossier carry the name */
