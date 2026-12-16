@@ -1,0 +1,8 @@
+{ state: 'CA', seed: 12, mode: 0 } legislative-slice-reached Became law. 4 undefined 49490
+{ state: 'CA', seed: 12, mode: 1 } legislative-slice-reached Became law. 4 undefined 51383
+{ state: 'OH', seed: 8, mode: 0 } legislative-slice-reached Became law. 1 undefined 47647
+{ state: 'CA', seed: 12, mode: 2 } legislative-slice-reached Became law. 4 undefined 49557
+{ state: 'OH', seed: 8, mode: 2 } legislative-slice-reached Became law. 1 undefined 51255
+{ state: 'OH', seed: 8, mode: 1 } legislative-slice-reached Became law. 1 undefined 51458
+{"revision":"b4887b0a971b5a0b42acd1c8fa1fa2588a9b660e","browser":"160.0.8195.19","accepted":true,"cases":[{"state":"CA","seed":12,"mode":0,"status":"legislative-slice-reached","ms":49490,"agreements":4},{"state":"CA","seed":12,"mode":1,"status":"legislative-slice-reached","ms":51383,"agreements":4},{"state":"CA","seed":12,"mode":2,"status":"legislative-slice-reached","ms":49557,"agreements":4},{"state":"OH","seed":8,"mode":0,"status":"legislative-slice-reached","ms":47647,"agreements":1},{"state":"OH","seed":8,"mode":1,"status":"legislative-slice-reached","ms":51458,"agreements":1},{"state":"OH","seed":8,"mode":2,"status":"legislative-slice-reached","ms":51255,"agreements":1}]}
+FULL_SIX_EXIT=0
