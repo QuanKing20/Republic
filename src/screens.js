@@ -293,6 +293,9 @@ function officeChamberH(){
    <div><small class="command-kicker">Moving in the chamber</small>${pick.length?pick.map(b=>`<div class="n"><small class="tag">${esc(STG[b.st]||b.st)}</small> <b>${esc(b.t)}</b><br><small class="m">${esc(statusOf(b))}</small></div>`).join(""):`<p class="m">No bill is moving in this chamber right now.</p>`}</div>
    <div><small class="command-kicker">The chamber</small><p class="m">${maj==="D"?"Democratic":"Republican"} majority, ${dn}\u2013${rn}. You sit in the ${maj===G.me.p?"majority":"minority"}.${nx?` The next election is ${esc(nx.lab)}.`:''}</p><p class="m"><button class="s" onclick="tab='Elections';render()">Your election</button></p><p class="m">${pick.length?`${pick.length} of these ${pick.length===1?"is":"are"} on the calendar now; the rest wait on a chair.`:"Nothing is scheduled."}</p></div>
   </div></section>`}
+// The desk can be several sections (a nomination, the decisions, the files to read). They share one wrapper so a
+// two-column layout places the group once; pinning each section to the same grid area stacked them on top of each other.
+function officeDeskColH(W){return`<div class="office-deskcol">${officeDeskH(W)}</div>`}
 function officeDeskH(W){
  // An executive always has work only the officeholder can do. A pending nominee replaces the
  // notification that merely pointed at the Executive tab: the shortlist itself sits on the
@@ -368,7 +371,7 @@ function officeExecDeskH(){
  if(!orders.length)return"";
  const row=({k,O,au})=>{const pc=Math.round(au.v*100),eff=O.P(s,null).map(p=>D(p,s)).join("; "),g=(O.g(null)||[]).map(([id,w])=>`${GNAME(id)} ${w>0?"+":""}${w}`).join(" · ");
   return`<div class="office-row office-order"><div><small class="tag">Order · ${pc}% legal authority</small><b>${esc(O.nm(null))}</b><p>${esc(eff)}${g?` · ${esc(g)}`:''}</p><p class="office-order-basis">${esc(au.t)}${O.proc?"; issued through notice and comment":""}</p></div><button class="s" onclick="xOrder('${k}',null)" ${G.cap<1?"disabled":""} title="${G.cap<1?"Your schedule is full this quarter.":"Costs one schedule slot."}" aria-label="Sign: ${esc(O.nm(null))}">Sign</button></div>`};
- return`<section class="c office-desk office-decide" aria-label="Orders awaiting your signature"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What only you can sign</h2><p class="office-desk-note">An order is only as strong as the law behind it. The authority figure is what a court would weigh.</p></div><span class="office-count" role="img" aria-label="${orders.length} decisions waiting">${orders.length}</span></header>${orders.map(row).join("")}<p class="m office-work-foot">Each order costs a schedule slot and binds the agencies that carry it out. The Executive tab has the full list and the litigation that follows.</p></section>`
+ return`<section class="c office-desk office-decide" aria-label="Orders awaiting your signature"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What only you can sign</h2><p class="office-desk-note">An order is only as strong as the law behind it. The authority figure is what a court would weigh.</p></div><span class="office-count office-avail" role="img" aria-label="${orders.length} orders available to sign; none is required" data-t="Orders you may sign this quarter. None is required, so the decision count does not include them.">${orders.length}</span></header>${orders.map(row).join("")}<p class="m office-work-foot">Each order costs a schedule slot and binds the agencies that carry it out. The Executive tab has the full list and the litigation that follows.</p></section>`
 }
 function officeReturnH(){
  const next=calendar().find(e=>e.k=="elect");
@@ -473,7 +476,7 @@ function citizenBriefH(){
 function vCit(){const me=G.me,h=h0(),d=me.dst,dk=d?DK.find(x=>x.k==d.ar)||DK[1]:DK[1],dl=d?d.dl:0,mg=Math.abs(Math.round(dl)),yr=NEXTY(),qs=Math.max(0,(yr-2027)*4+3-G.n.q),cal=calendar(),W=officeWork();
  return`${officeHeaderH()}
  <div class="office-front"><div class="office-main">
-  ${citizenBriefH()}${officeDeskH(W)}${crewH()}
+  ${citizenBriefH()}${officeDeskColH(W)}${crewH()}
   <div class="doc office-brief"><div class="memo"><div class="dateline">Briefing · ${dt()} · ${esc(briefSource())}</div>
    <p>You are ${me.cit==2?"a community organizer":"a private citizen"} in ${d?`${esc(d.nm)}, ${dAn(dk.n)} district`:"your district"} of ${esc(sn(G.home))}. ${d?`It leans ${dl>=0?"Democratic":"Republican"} by ${mg} point${mg==1?"":"s"}; ${me.aff==="I"?"an independent must build a coalition across party lines":(me.p==="D")==(dl>0)?"it favors your party":"it is against your party"}.`:""}</p>
    <p>The next election is in ${yr}, about ${qs} quarter${qs==1?"":"s"} away. Nobody wins on name alone: the quarters before the filing window are for earning standing.</p></div></div>
@@ -490,7 +493,7 @@ function vOf(){
  const w=word(),ap=(G.apH||[]).slice(-16),mine=G.bills.filter(b=>b.sp.id==0&&!b.req),W=officeWork();
  return`${G.intro?firstDay():""}${officeHeaderH(G.off<0)}
  <div class="office-front"><div class="office-main">
-  ${G.off<0?officeReturnH():""}${officeDeskH(W)}
+  ${G.off<0?officeReturnH():""}${officeDeskColH(W)}
   ${G.off===1||G.off===2?officeExecH():G.off>=0?officeBillsH(mine,!(W.total===0&&pch())):""}
   <div class="doc office-brief"><div class="memo"><div class="dateline">Briefing · ${dt()} · ${esc(briefSource())}</div>${briefing().map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
   ${G.intro?"":agendaH()}${G.intro?"":guideH()}

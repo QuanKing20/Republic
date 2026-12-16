@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: default is a side-effect-free plan with QA and publication
+ok 1 - default is a side-effect-free plan with QA and publication
+  ---
+  duration_ms: 1.4473
+  type: 'test'
+  ...
+# Subtest: combined queue keeps performance and GPU stages separate
+ok 2 - combined queue keeps performance and GPU stages separate
+  ---
+  duration_ms: 0.5085
+  type: 'test'
+  ...
+# Subtest: refuse invalid or injected options
+ok 3 - refuse invalid or injected options
+  ---
+  duration_ms: 0.2889
+  type: 'test'
+  ...
+# Subtest: art-only queue does not generate or publish QA
+ok 4 - art-only queue does not generate or publish QA
+  ---
+  duration_ms: 0.1356
+  type: 'test'
+  ...
+# Subtest: software cooling pauses disabled by default and explicitly
+ok 5 - software cooling pauses disabled by default and explicitly
+  ---
+  duration_ms: 0.1151
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.7319
