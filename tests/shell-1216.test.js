@@ -194,3 +194,16 @@ for (const v of [1, 2]) test(`variant ${v}: the decision chip shows an icon and 
   await p.evaluate(() => { G.inbox = []; G.sx && (G.sx.open = []); render() }); const z = await p.evaluate(() => ({ n: +document.querySelector("#bar .dec b").textContent, open: officeWork().total, flag: document.body.dataset.open, label: document.querySelector("#bar .dec").getAttribute("aria-label") }));
   if (z.open === 0) { assert.strictEqual(z.flag, "0"); assert.match(z.label, /Desk clear/); } await p.close();
 });
+
+// The hosted runner has no Segoe UI or Inter and falls back to a wider face: labels were cut there while local runs were clean.
+// This forces a wide face (DejaVu Sans where installed) so the same defect fails locally too.
+for (const v of [1, 2]) test(`variant ${v}: with a wider system font no status label is cut and the work keeps its height`, async () => {
+  for (const role of ["citizen", "governor"]) for (const sz of [[1280, 720], [1440, 900], ...ZOOMED]) {
+    const { p } = await open(browser, role, v, sz);
+    await p.addStyleTag({ content: 'body,body *{font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif !important}' }); await p.waitForTimeout(250);
+    const m = await p.evaluate(() => { const vh = innerHeight, bar = document.getElementById("bar").getBoundingClientRect(), rib = document.querySelector(".dossier-ribbon").getBoundingClientRect();
+      return { cut: [...document.querySelectorAll(".dossier-label")].filter(e => e.getBoundingClientRect().width && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim()), content: vh - rib.height - (bar.top > vh / 2 ? bar.height : 0), btn: [...document.querySelectorAll("#bar button")].every(b => { const r = b.getBoundingClientRect(); return r.right <= innerWidth + 1 && r.bottom <= vh + 1 && r.left >= 0 }) } });
+    assert.deepStrictEqual(m.cut, [], `${role} ${sz}: cut labels`); assert.ok(m.btn, `${role} ${sz}: a time control left the window`); assert.ok(m.content >= 0.55 * sz[1], `${role} ${sz}: content ${m.content}`);
+    await p.close();
+  }
+});

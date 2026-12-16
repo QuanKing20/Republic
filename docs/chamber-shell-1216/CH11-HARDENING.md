@@ -44,9 +44,13 @@ Hosted `test` failed because `tests/shell-1216.test.js` required `playwright`, w
 No retry, no paid install, no skipped assertion.
 
 ## Measured results (local, Chromium on Linux)
-- `node --test tests/shell-1216.test.js`: browser file 25 tests, unit file 5, all 30 pass; without Playwright the browser file reports 25 skipped and 0 failures. `node --test tests/shell-1216-unit.test.js`: 5 pass.
+- `node --test tests/shell-1216.test.js`: browser file 27 tests, unit file 5, all 32 pass; without Playwright the browser file reports 27 skipped and 0 failures. `node --test tests/shell-1216-unit.test.js`: 5 pass.
 - `qa/shell-1216/ch11/manifest.json`: 34 frames, 0 overlapping blocks, 0 covered controls, 0 page errors.
 - Related suites (16 files that touch screens, ui, office or shell CSS): 206 of 206 pass.
 
 ## Limits
 Hosted CI not awaited. Chromium on Linux only; no screen reader, no Windows high contrast. 200 percent is emulated by viewport size and device scale, not by changing browser zoom. Not tested: 400 percent (320 css px), phones and tablets (mobile is paused). Dispatch hides the player's name text below 1360 px (portrait stays). The "2 available" label is slightly detached on narrow desk columns (cosmetic).
+
+## Addendum: hosted run findings
+- `visual-atlas` (art-preview gate) asserts that the executive order count element equals the number of order buttons. The first push removed that element; it is restored (relabelled "N available", aria-label says none is required) so the gate and the optional wording both hold.
+- `real-interface` failed on the hosted runner only: its fallback system font is wider and cut the metric labels ("Name recognition", "Quarter schedule") that fit locally. Labels now wrap instead of ellipsizing, Ledger uses sentence case under 1360 px, and a new test forces a wide face (DejaVu Sans) so the defect fails locally too.

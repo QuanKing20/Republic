@@ -267,7 +267,8 @@ body[data-shell] .dossier-label,
 body[data-shell] .dossier-detail,
 body[data-shell] .shell .dossier-identity .sub,
 body[data-shell] .nv .nb { font-size: max(12px, .75rem); }
-body[data-shell] .dossier-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-inline-size: 100%; }
+/* a label wraps rather than being cut: a wider system font (CI runners, other platforms) must never hide a metric name */
+body[data-shell] .dossier-label { white-space: normal; overflow-wrap: anywhere; line-height: 1.1; max-inline-size: 100%; }
 body[data-shell] .dossier-value,
 body[data-shell] .cmd .when { white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
 body[data-shell] .nv:focus-visible,
@@ -431,6 +432,7 @@ body[data-shell="b"][data-rail="open"] .rail .nv .nb { position: static; margin-
 @media (max-width: 1360px) {
   body[data-shell="a"] { --rw: 184px; }
   body[data-shell="a"] .shell .dossier-identity .sub { display: none; }
+  body[data-shell="a"] .dossier-label { text-transform: none; letter-spacing: 0; }
   body[data-shell="a"] .shell .dossier-ribbon { gap: 8px; padding-inline: 10px; }
   body[data-shell="b"] { --sh-clu: 480px; }
   body[data-shell="b"] .shell .dossier-identity .sub { display: none; }
