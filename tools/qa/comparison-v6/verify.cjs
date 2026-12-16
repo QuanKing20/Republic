@@ -1,0 +1,262 @@
+"use strict";
+// Verify the extracted single-folder Chamber Consolidated V6 copy itself without a server.
+const assert = require("assert/strict"), fs = require("fs"), path = require("path"), crypto = require("crypto"), { pathToFileURL } = require("url");
+const root = path.resolve(process.argv[2]), m = JSON.parse(fs.readFileSync(path.join(root, "MANIFEST.json")));
+assert.equal(m.schema, "republic-graphics-comparison-v6");
+assert.match(m.revision, /^[0-9a-f]{40}$/);
+for (const [k, v] of [["286", "d8ba303724e1a4ecb9200b8ad5a18474b6da8274"], ["266", "9c2b61e0a7c558863b8dfaa62545a84e3a303156"], ["283", "aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df"], ["281", "c0f9bac6d27e95f2192f725cfd7cf8c4e6f2de96"], ["284", "79e732ca06a77dc5ec2020216ad8f72ecd5db10e"], ["285", "f0adfc9834b11cdc342d61ab4e2223da0193254e"], ["287", "529e9109adaa7ffd057e1694889d9330bdd1f69c"], ["289", "839fbfa1567f5dee7275219ed57f3c6d14489b67"], ["288", "eed83de2ff525ec22c005cbb52bfbbb640afafc2"], ["ch05", "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf"], ["291", "86cba824b1a40a801fd003c285edb5bb4aa4e2c1"], ["v5", "db53b58f72a5ec0a0b09a1e314c99d9ba6044775"]]) assert.equal(m.inputs.pins[k], v, "pin " + k);
+assert.equal(m.inputs.securityClosure.pr, 284); assert.equal(m.inputs.securityClosure.status, "integrated_on_branch");
+assert.deepEqual(m.inputs.securityClosure.files, ["tests/courts-judicial-classification.test.js", "tests/desktop-security-closure.test.js", "tools/qa/save/old-save.js"]);
+assert.equal(m.inputs.carryFix.pr, 285); assert.equal(m.inputs.carryFix.status, "integrated_on_branch"); assert.equal(m.inputs.carryFix.file, "src/screens.js");
+assert.equal(m.inputs.openingC.commit, "9c2b61e0a7c558863b8dfaa62545a84e3a303156"); assert.equal(m.inputs.openingC.status, "approved_artistic_reference");
+assert.equal(m.inputs.lanes.schema, "republic.chamber-lanes/2");
+for (const lane of ["theme", "art", "peopleCourts", "storiesLaws", "institutional"]) assert.equal(m.inputs.lanes[lane].status, "integrated_in_preview", "lane " + lane);
+assert.equal(m.inputs.lanes.theme.pr, 287); assert.equal(m.inputs.lanes.art.pr, 289); assert.equal(m.inputs.lanes.peopleCourts.pr, 288); assert.equal(m.inputs.lanes.institutional.pr, 291);
+assert.equal(m.inputs.lanes.storiesLaws.head, "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf");
+assert.equal(m.inputs.chamber01Integration.pr, 287); assert.equal(m.inputs.chamber01Integration.status, "integrated_in_preview");
+assert.equal(m.inputs.chamber02Integration.pr, 289); assert.equal(m.inputs.chamber02Integration.status, "integrated_in_preview");
+assert.equal(m.inputs.peopleCourtsIntegration.pr, 288); assert.equal(m.inputs.peopleCourtsIntegration.status, "integrated_in_preview");
+assert.equal(m.inputs.storiesLawsIntegration.head, "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf"); assert.equal(m.inputs.storiesLawsIntegration.status, "integrated_in_preview");
+assert.equal(m.inputs.institutionalIntegration.pr, 291); assert.equal(m.inputs.institutionalIntegration.status, "integrated_in_preview");
+assert.deepEqual(m.inputs.chamber01Integration.transferred, ["src/chamber01.css"]);
+assert.deepEqual(m.inputs.chamber02Integration.transferred, ["src/chamber-art.css", "src/chamber-art.js"]);
+assert.deepEqual(m.inputs.peopleCourtsIntegration.transferred, ["src/people-courts.css"]);
+assert.deepEqual(m.inputs.storiesLawsIntegration.transferred, ["src/stories-laws.css"]);
+assert.deepEqual(m.inputs.institutionalIntegration.transferred, ["src/chamber-institutional.css", "src/chamber-institutional.js"]);
+for (const [key, file, field] of [["peopleCourts", "Game/src/people-courts.css", "transferredSha256"], ["storiesLaws", "Game/src/stories-laws.css", "transferredSha256"]]) {
+ const info = m.inputs[key.charAt(0).toUpperCase() + key.slice(1) + "Integration"]; assert.equal(m.sha256[file], info[field], key + " transfer hash");
+}
+assert.equal(m.sha256["Game/src/chamber-institutional.css"], m.inputs.institutionalIntegration.files["tools/qa/chamber-institutional-refinement/chamber-institutional.css"].transferredSha256);
+assert.equal(m.sha256["Game/src/chamber-institutional.js"], m.inputs.institutionalIntegration.files["tools/qa/chamber-institutional-refinement/chamber-institutional.js"].transferredSha256);
+assert.equal(m.sha256["Game/src/chamber-art.css"], m.inputs.lanes.art.files["tools/qa/chamber-art-coherence/chamber-art.css"].transferredSha256);
+assert.equal(m.sha256["Game/src/chamber-art.js"], m.inputs.lanes.art.files["tools/qa/chamber-art-coherence/chamber-art.js"].transferredSha256);
+assert.equal(m.inputs.lanes.theme.imported, undefined); assert.equal(m.inputs.lanes.art.imported, undefined);
+assert.equal(m.inputs.adapterBoundary.schema, "republic.chamber-adapter/1");
+assert.deepEqual(m.inputs.adapterBoundary.viewSlots, ["office", "elections", "press", "poll", "legislature", "executive", "night"]);
+assert.equal(m.inputs.namespace.preview, "republic.compare10.");
+assert.deepEqual(m.inputs.namespace.previousPreviews, ["republic.compare09.", "republic.compare08.", "republic.compare07.", "republic.compare06.", "republic.compare05."]);
+assert.deepEqual(m.inputs.unifiedDesignControls.fields, ["opening", "shell", "elections", "press", "legislature", "executive", "night", "theme", "people", "courts", "stories", "laws", "refine"]);
+assert.equal(m.inputs.pending["293"].status, "awaiting_qualification"); assert.equal(m.inputs.pending["294"].status, "awaiting_qualification");
+for (const [k, hash] of Object.entries(m.sha256)) {
+ const bytes = fs.readFileSync(path.join(root, k));
+ assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), hash, k);
+ assert(!k.toLowerCase().endsWith(".zip") && bytes.subarray(0, 4).toString("hex") !== "504b0304", k);
+}
+assert.equal(m.payloadFiles, Object.keys(m.sha256).length + 1);
+assert(-1 === Object.keys(m.sha256).findIndex(k => /old-save[.]js|courts-judicial-classification|desktop-security-closure[.]test/.test(k)), "host tooling is excluded");
+for (const f of ["Game/src/nightview.js", "Game/src/night.css", "Game/src/chamber-adapter.js", "Game/src/chamber-foundation.css", "Game/src/chamber-lanes.js", "Game/src/people-courts.css", "Game/src/stories-laws.css", "Game/src/chamber-institutional.css", "Game/src/chamber-institutional.js", "Game/src/comparison-v6.css"]) assert.ok(m.sha256[f], f + " present");
+assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "Game/src/opening.css"))).digest("hex"), m.inputs.openingC.files["opening.css"].sha256, "Opening C opening.css");
+assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "Game/src/opening.js"))).digest("hex"), m.inputs.openingC.files["opening.js"].previewSha256, "Opening C preview dispatcher opening.js");
+assert.equal(m.inputs.openingC.files["opening.js"].sha256, "c4eb1a9d302a2e99a1537a9a8564ab2ca04a6793ec29fc44d157930cac0acb30", "Opening C source opening.js pin");
+assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "Game/assets/scenes/legislative-chamber.webp"))).digest("hex"), m.inputs.openingC.files["legislative-chamber.webp"].sha256, "Opening C plate");
+const presets = ["original", "ink", "studio", "dusk"], scenes = ["title", "office", "elections", "press", "poll", "executive", "legislature", "night"];
+for (const w of ["1280", "1440"]) {
+ for (const p of presets) for (const s of scenes) assert.ok(m.sha256[`Screens/${w}-${p}-${s}.jpg`], `${w}-${p}-${s}`);
+ for (const s of scenes) assert.ok(m.sha256[`Screens/${w}-foundation-${s}.jpg`], `${w}-foundation-${s}`);
+ for (const l of ["original", "M1", "M2", "A", "B"]) assert.ok(m.sha256[`Screens/${w}-leg-${l}.jpg`], `${w}-leg-${l}`);
+ for (const e of ["original", "a", "b"]) assert.ok(m.sha256[`Screens/${w}-exec-${e}.jpg`], `${w}-exec-${e}`);
+ for (const n of ["original", "a", "b"]) assert.ok(m.sha256[`Screens/${w}-night-${n}.jpg`], `${w}-night-${n}`);
+ for (const c of ["chamber-a-office", "chamber-b-office"]) assert.ok(m.sha256[`Screens/${w}-${c}.jpg`], `${w}-${c}`);
+ for (const c of ["elections-D", "elections-E", "press-C", "press-D", "poll-C", "poll-D"]) assert.ok(m.sha256[`Screens/${w}-${c}.jpg`], `${w}-${c}`);
+ for (const c of ["people-A", "people-B", "courts-A", "courts-B", "stories-A", "stories-B", "laws-A", "laws-B", "draft-A", "draft-B", "leg-A-classic", "exec-a-classic"]) assert.ok(m.sha256[`Screens/${w}-${c}.jpg`], `${w}-${c}`);
+}
+const { runToNight } = require("./election-night-fixtures.js");
+const nightSave = runToNight(1, "OH", "D", "ush", "strong").save;
+const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitfield",age:36,bg:"teacher",pri:["edu","hlt"],start:"office"});G.intro=0;G.inbox=[];for(let i=0;i<13;i++)tick(1);G.en=null;G.off=1;syncSeat();setExec("gov",G.me);G.cap=4;MN.on=0;`;
+(async () => {
+ const b = await require("playwright").chromium.launch({ args: ["--disable-gpu"] });
+ try {
+  const p = await b.newPage({ offline: true, viewport: { width: 1280, height: 720 } }); p.setDefaultTimeout(20000);
+  const errors = [];
+  p.on("pageerror", e => errors.push(e.message)); p.on("console", e => { if (e.type() === "error") errors.push(e.text()); });
+  p.on("request", r => { if (/^https?:/.test(r.url())) errors.push(r.url()); });
+  const file = pathToFileURL(path.join(root, m.entry)).href;
+  const game = pathToFileURL(path.join(root, "Game/index.html")).href;
+  await p.goto(file);
+  for (const size of ["1440", "1280"]) for (const scene of scenes) {
+   await p.selectOption("#size", size); await p.selectOption("#scene", scene);
+   assert(await p.evaluate(async () => {
+    const groups = ["#presets .shot img", "#found-grid .shot img", "#leg-grid .shot img", "#exec-grid .shot img", "#night-grid .shot img", "#chamber01-grid .shot img", "#chamber02-grid .shot img", "#people-grid .shot img", "#sl-grid .shot img", "#refine-grid .shot img"];
+    const counts = [];
+    for (const g of groups) { const imgs = [...document.querySelectorAll(g)]; await Promise.all(imgs.map(i => i.decode())); counts.push(imgs.length); }
+    return JSON.stringify(counts) === JSON.stringify([4, 1, 5, 3, 3, 2, 6, 4, 6, 6]) && document.body.scrollWidth <= innerWidth;
+   }), `gallery ${size} ${scene}`);
+  }
+  await p.locator(".shot").first().click(); await p.keyboard.press("ArrowRight");
+  assert.equal(await p.locator("dialog[open]").count(), 1, "lightbox opens"); await p.keyboard.press("Escape");
+  assert.equal(await p.locator("dialog[open]").count(), 0, "Escape closes the lightbox");
+  assert.equal(await p.locator("a.primary").count(), 1);
+  for (const [attr, count] of [["look", 4], ["foundation", 1], ["leg", 5], ["exec", 3], ["night", 3], ["chamber01", 2], ["chamber02", 6], ["people", 2], ["courts", 2], ["stories", 2], ["laws", 2], ["draft", 2], ["refine", 6]]) assert.equal(await p.locator(`a[data-${attr}]`).count(), count, "gallery links " + attr);
+  for (const key of presets) {
+   await p.goto(file); await p.locator(`a[data-look="${key}"]`).click(); await p.waitForURL(new RegExp("look=" + key));
+   assert(await p.evaluate(k => MN.on && Preview.fields.every((f, i) => Preview[f] === Preview.presets[k][i]) && Preview.fields.length === 13, key), "preset " + key);
+   const lanes = await p.evaluate(() => ({ pp: document.body.getAttribute("data-pp"), pc: document.body.getAttribute("data-pc"), ss: document.body.getAttribute("data-ss"), sl: document.body.getAttribute("data-sl") }));
+   const exp = key === "original" ? ["null", "null", "null", "null"] : key === "studio" ? ["b", "b", "b", "b"] : ["a", "a", "a", "a"];
+   assert.deepEqual([String(lanes.pp), String(lanes.pc), String(lanes.ss), String(lanes.sl)], exp, key + " lane attributes at menu");
+   if (key === "original") assert(await p.evaluate(() => !document.documentElement.hasAttribute("data-ch-theme") && Chamber.status().theme === null), "original removes foundation theme");
+   else assert(await p.evaluate(() => document.documentElement.getAttribute("data-ch-theme") === "foundation" && Chamber.status().theme === "foundation" && window.__NIGHT_VARIANT__ === (Preview.night === "original" ? "" : Preview.night)), "preset " + key + " foundation");
+   await p.keyboard.press("Alt+g"); await p.click('#designs [value="original"]'); await p.click('#designs [value="apply"]');
+   assert(await p.locator(".mn-title").isVisible(), key + " original switch");
+   assert(await p.evaluate(() => !document.documentElement.hasAttribute("data-ch-theme") && Chamber.status().theme === null && !document.body.hasAttribute("data-pp") && !document.body.hasAttribute("data-pc") && !document.body.hasAttribute("data-ss") && !document.body.hasAttribute("data-sl")), key + " original removes lanes");
+   await p.click(".baseline-look"); await p.click('#designs [value="dusk"]'); await p.click('#designs [value="apply"]');
+   assert(await p.locator(".op-C").isVisible(), key + " dusk switch"); assert(await p.evaluate(() => document.documentElement.getAttribute("data-ch-theme") === "foundation"));
+  }
+  await p.goto(file); await p.locator('a[data-foundation="foundation"]').click(); await p.waitForURL(/theme=foundation/);
+  assert(await p.evaluate(() => Preview.theme === "foundation" && Chamber.status().theme === "foundation"), "foundation link applies foundation");
+  await p.goto(game + "?look=dusk");
+  const opening = await p.evaluate(() => {
+   const el = document.querySelector(".op-C"), h = document.querySelector(".op-C h1");
+   const read = () => { const c = getComputedStyle(el), hc = getComputedStyle(h); return { plate: new RegExp("legislative-chamber[.]webp").test(c.backgroundImage), color: c.color, hColor: hc.color, hFont: hc.fontFamily, theme: document.documentElement.getAttribute("data-ch-theme") }; };
+   const a = read(); document.documentElement.removeAttribute("data-ch-theme"); const clean = read(); document.documentElement.setAttribute("data-ch-theme", "foundation"); const back = read();
+   return { opC: !!el, a, clean, back, same: a.plate === clean.plate && a.color === clean.color && a.hColor === clean.hColor && a.hFont === clean.hFont && JSON.stringify([a.color, a.hColor, a.hFont]) === JSON.stringify([back.color, back.hColor, back.hFont]) };
+  });
+  assert.equal(opening.opC, true); assert.equal(opening.a.plate, true, "Opening C uses the approved legislative-chamber.webp"); assert.equal(opening.same, true, "Opening C unchanged by foundation tokens");
+  const openingCh = await p.evaluate(() => { const read = () => { const el = document.querySelector(".op-C"), h = document.querySelector(".op-C h1"); const c = getComputedStyle(el), hc = getComputedStyle(h); return { plate: new RegExp("legislative-chamber[.]webp").test(c.backgroundImage), color: c.color, hColor: hc.color, hFont: hc.fontFamily }; }; const a = read(); const out = []; for (const th of ["chamber-a", "chamber-b"]) { Preview.theme = th; render(); out.push({ same: JSON.stringify(read()) === JSON.stringify(a), body: document.body.classList.contains("chm"), chm: document.body.getAttribute("data-chm") }); } Preview.theme = "foundation"; render(); return out; });
+  assert(openingCh.every(x => x.same && x.body), "Opening C unchanged under Chamber 01 themes"); assert.equal(openingCh[0].chm, "a"); assert.equal(openingCh[1].chm, "b");
+  await p.keyboard.press("Alt+g");
+  const note = await p.locator("#lanes-note").innerText();
+  for (const text of ["Shared theme: Claude (Chamber 01) — integrated in this preview (PR #287)", "Scene art: Freebuff 2 (Chamber 02) — integrated in this preview (PR #289)", "People and Courts: Claude (Chamber 04) — integrated in this preview (PR #288)", "Stories, laws and drafting: Claude (Chamber 05) — integrated in this preview (commit b488f1a9)", "Institutional refinement: Freebuff 2 (Chamber 06) — integrated in this preview (PR #291)"]) assert.ok(note.includes(text), "Designs lane note " + text);
+  await p.locator('#designs [name="theme"]').selectOption("original"); await p.click('#designs [value="apply"]');
+  assert(await p.evaluate(() => !document.documentElement.hasAttribute("data-ch-theme") && Chamber.status().theme === null), "dialog removes theme");
+  await p.keyboard.press("Alt+g"); await p.locator('#designs [name="theme"]').selectOption("foundation"); await p.click('#designs [value="apply"]');
+  assert(await p.evaluate(() => document.documentElement.getAttribute("data-ch-theme") === "foundation" && Chamber.status().theme === "foundation"), "dialog applies theme");
+  // Real carry decision click.
+  await p.evaluate(() => {
+   newGame({ st: "OH", pt: "D", sd: 41, ix: -40, se: "comp", nm: "Carry Check", start: "office" });
+   G.intro = 0; G.off = 0; syncSeat(); G.cap = 4; G.inbox = []; MN.on = 0;
+   const b = mkB("Carrier Test Act", [{ t: "sp", k: "inf", d: 40, o: 1 }], { id: 0, p: G.me.p }, h0(), G.bid++); fileBill(b, "SH", false); b.org = "SH"; b.ch = "SS"; b.st = "committee"; carryPick(b, "SS"); tab = "Office"; render();
+  });
+  const carryBtn = p.locator('.office-desk button[onclick^="inboxAct("]').filter({ hasText: /Keep / }).first();
+  assert.equal(await carryBtn.count(), 1, "carry decision visible in extracted build"); await carryBtn.click();
+  assert(await p.evaluate(() => { const it = G.inbox.find(i => i.k === "carry" && i.st === "done"); return !!it && /will carry it in the State Senate/.test(it.res); }), "carry decision resolves through the real control");
+  // Chamber 01 Office themes and reversibility.
+  await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 42, ix: -40, se: "comp", nm: "Dana Whitfield", start: "office" }); G.intro = 0; G.off = 0; syncSeat(); G.cap = 4; MN.on = 0; tab = "Office"; Preview.theme = "chamber-a"; render(); });
+  for (const th of ["chamber-a", "chamber-b"]) {
+   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="theme"]').selectOption(th); await p.click('#designs [value="apply"]');
+   const got = await p.evaluate(() => ({ theme: Chamber.status().theme, attr: document.documentElement.getAttribute("data-ch-theme"), body: document.body.classList.contains("chm"), chm: document.body.getAttribute("data-chm"), office: !!document.querySelector(".view[data-screen=Office] .office-head"), proto: document.documentElement.classList.contains("proto") || document.documentElement.classList.contains("proto-a") || document.documentElement.classList.contains("proto-b") }));
+   assert.equal(got.theme, th); assert.equal(got.attr, th); assert.equal(got.body, true); assert.equal(got.chm, th === "chamber-a" ? "a" : "b"); assert.equal(got.office, true, "Chamber 01 Office renders " + th); assert.equal(got.proto, false, "Chamber 01 suppresses older proto shell classes");
+  }
+  await p.keyboard.press("Alt+g"); await p.locator('#designs [name="theme"]').selectOption("original"); await p.click('#designs [value="apply"]');
+  assert(await p.evaluate(() => Chamber.status().theme === null && !document.body.classList.contains("chm") && document.body.getAttribute("data-chm") === null && !document.documentElement.hasAttribute("data-ch-theme") && (Preview.shell === "original" || document.documentElement.classList.contains("proto"))), "Original removes Chamber 01 attributes and restores the proto shell");
+  // Chamber 02 Elections/Press.
+  await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 21, ix: -40, start: "citizen", pri: ["edu", "hlt"], se: "comp" }); G.intro = 0; MN.on = 0; G.me.gr.sig = grSigNeed() + 50; G.cash = 60; setRun("seat"); G.cap = 4; tab = "Elections"; Preview.elections = "D"; Preview.press = "original"; render(); });
+  await p.evaluate(() => { window.__s0 = saveText(); });
+  for (const mode of ["D", "E"]) {
+   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="elections"]').selectOption(mode); await p.click('#designs [value="apply"]');
+   const info = await p.evaluate(() => ({ console: !!document.querySelector(".ca-el.ca-el-console"), folio: !!document.querySelector(".ca-el.ca-el-folio"), save: saveText() === window.__s0 }));
+   assert.equal(info.console, mode === "D"); assert.equal(info.folio, mode === "E"); assert.equal(info.save, true);
+  }
+  await p.keyboard.press("Alt+g"); await p.locator('#designs [name="elections"]').selectOption("original"); await p.click('#designs [value="apply"]'); await p.locator('.rail [aria-label="Press"]').click();
+  for (const [mode, plate] of [["C", true], ["D", false]]) {
+   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="press"]').selectOption(mode); await p.click('#designs [value="apply"]');
+   const info = await p.evaluate(() => ({ press: !!document.querySelector(".ca-press"), plate: !!document.querySelector(".ca-plate-img"), save: saveText() === window.__s0 }));
+   assert(info.press, "Press " + mode + " mounted"); assert.equal(info.plate, plate); assert.equal(info.save, true);
+   await p.locator('[data-ca="poll"]').first().click();
+   assert(await p.evaluate(() => !!document.querySelector(".ca-press") && !!document.querySelector(".ca-poll-grid") && saveText() === window.__s0), "Poll " + mode + " mounted");
+  }
+  await p.keyboard.press("Alt+g"); await p.locator('#designs [name="press"]').selectOption("original"); await p.click('#designs [value="apply"]');
+  // Gallery links for transferred lanes and refinement.
+  await p.goto(file);
+  for (const [attr, val, field, expected] of [["people", "A", "people", "A"], ["people", "B", "people", "B"], ["courts", "A", "courts", "A"], ["courts", "B", "courts", "B"], ["stories", "A", "stories", "A"], ["stories", "B", "stories", "B"], ["laws", "A", "laws", "A"], ["laws", "B", "laws", "B"], ["draft", "A", "laws", "A"], ["draft", "B", "laws", "B"], ["refine", "leg-A", "legislature", "A"], ["refine", "leg-B", "legislature", "B"], ["refine", "exec-a", "executive", "a"], ["refine", "exec-b", "executive", "b"], ["refine", "leg-A-classic", "refine", "classic"], ["refine", "exec-a-classic", "refine", "classic"]]) {
+   await p.goto(file); await p.locator(`a[data-${attr}="${val}"]`).click();
+   const got = await p.evaluate(f => ({ field: Preview[f], refine: Preview.refine }), field);
+   assert.equal(got.field, expected, `gallery link ${attr}=${val} sets ${field}`);
+   if (attr === "refine") assert.equal(got.refine, val.endsWith("classic") ? "classic" : "on", `gallery link refine=${val}`);
+  }
+  // Extracted Legislature links and classic/refined behavior with real Project vote click.
+  for (const leg of ["original", "M1", "M2", "A", "B"]) {
+   await p.goto(file); await p.locator(`a[data-leg="${leg}"]`).click(); await p.waitForURL(new RegExp("leg=" + leg));
+   assert.equal(await p.evaluate(() => Preview.legislature), leg);
+   await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 42, ix: -40, se: "comp", nm: "Extract Check", age: 36, app: lkRand(42, 2), bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; G.off = 0; syncSeat(); G.cap = 4; MN.on = 0; tab = "Legislature"; CHV = "SH"; HM = "party"; render(); });
+   const info = await p.evaluate(() => { const v = document.querySelector("main.view"); return { lgx: v.querySelector(".lgx")?.getAttribute("data-lg") || null, m1: !!v.querySelector(".lgs-M1"), m2: !!v.querySelector(".lgs-M2"), tabs: v.querySelectorAll(".tabs").length, seats: v.querySelectorAll("g.seat").length, cir: !!v.querySelector(".lgx.cir-refined"), oldMast: !!v.querySelector(".lgx-a-mast,.lgx-b-mast") }; });
+   if (leg === "original") assert(info.tabs === 1 && !info.lgx && !info.m1 && !info.m2 && !info.cir); if (leg === "M1") assert(info.m1 && !info.m2 && !info.lgx && !info.cir); if (leg === "M2") assert(info.m2 && !info.m1 && !info.lgx && !info.cir); if (leg === "A") assert.equal(info.lgx, "institutional"); if (leg === "B") assert.equal(info.lgx, "operations");
+   if (leg === "A" || leg === "B") assert(info.cir && !info.oldMast, leg + " refined by default");
+   assert.equal(info.seats, 99, leg + " seats");
+   if (leg === "A") {
+    const before = await p.evaluate(() => saveText());
+    const click = await p.evaluate(() => { const b = document.querySelector(".lgx-biz-row .lgx-btn"); return b ? { text: b.textContent.trim(), aria: b.getAttribute("aria-label") } : null; });
+    if (click) { assert.ok(click.aria.includes("Project vote"), "Project vote aria-label includes visible text: " + JSON.stringify(click)); await p.locator(".lgx-biz-row .lgx-btn").first().click(); assert.match(await p.evaluate(() => HM), /^b[0-9]+$/); assert.equal(await p.evaluate(t => saveText() === t, before), "Project vote does not mutate save"); }
+   }
+  }
+  await p.goto(file); await p.locator('a[data-refine="leg-A-classic"]').click();
+  await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 42, ix: -40, se: "comp", nm: "Extract Check", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; G.off = 0; syncSeat(); G.cap = 4; MN.on = 0; tab = "Legislature"; CHV = "SH"; HM = "party"; render(); });
+  assert(await p.evaluate(() => Preview.refine === "classic" && !!document.querySelector(".lgx-a-mast") && !document.querySelector(".lgx.cir-refined")), "classic gallery link restores released Legislature A");
+  await p.keyboard.press("Alt+g"); await p.locator('#designs [name="refine"]').selectOption("on"); await p.click('#designs [value="apply"]');
+  assert(await p.evaluate(() => !!document.querySelector(".lgx.cir-refined") && !document.querySelector(".lgx-a-mast")), "Designs Refinement On restores institutional refinement");
+  // Executive links, refined/classic and real Sign/Veto decisions.
+  for (const ex of ["original", "a", "b"]) {
+   await p.goto(file); await p.locator(`a[data-exec="${ex}"]`).click(); await p.waitForURL(new RegExp("executive=" + ex));
+   assert.equal(await p.evaluate(() => Preview.executive), ex);
+   await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 5, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; G.inbox = []; for (let i = 0; i < 13; i++) tick(1); G.en = null; G.off = 1; syncSeat(); setExec("gov", G.me); G.cap = 4; MN.on = 0; tab = "Executive"; render(); });
+   const info = await p.evaluate(() => { const v = document.querySelector("main.view"); return { xg: v.querySelector(".xg")?.getAttribute("data-xg") || null, a: !!v.querySelector(".xg-a"), b: !!v.querySelector(".xg-b"), hero: v.querySelectorAll(".xhero").length, stexg: ST.exg, cir: !!v.querySelector(".xg.cir-exec") }; });
+   if (ex === "original") assert(!info.xg && !info.a && !info.b && info.hero >= 1 && !info.cir); if (ex === "a") assert(info.a && !info.b && info.xg === "a" && info.hero === 1 && info.stexg === "a" && info.cir); if (ex === "b") assert(info.b && !info.a && info.xg === "b" && info.hero === 1 && info.stexg === "b" && info.cir);
+  }
+  await p.goto(file); await p.locator('a[data-refine="exec-a-classic"]').click();
+  await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 5, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; G.inbox = []; for (let i = 0; i < 13; i++) tick(1); G.en = null; G.off = 1; syncSeat(); setExec("gov", G.me); G.cap = 4; MN.on = 0; tab = "Executive"; render(); });
+  assert(await p.evaluate(() => Preview.refine === "classic" && !!document.querySelector(".xg-a") && !document.querySelector(".xg.cir-exec")), "classic gallery link restores released Executive A");
+  await p.evaluate(() => { Preview.refine = "on"; render(); });
+  const sign = await p.evaluate(() => { const b = [...document.querySelectorAll(".xg-a button")].find(x => /^Sign/.test(x.textContent.trim())); if (!b) return null; const m = (b.getAttribute("onclick") || "").match(/x([0-9]+)/); b.click(); return { id: m && m[1], act: m ? G.act["x" + m[1]] : null }; });
+  assert(sign && sign.id && sign.act === 1, "Executive A Sign records the real decision");
+  const veto = await p.evaluate(() => { const b = [...document.querySelectorAll(".xg-a button")].find(x => /^Veto/.test(x.textContent.trim())); if (!b) return null; const m = (b.getAttribute("onclick") || "").match(/x([0-9]+)/); b.click(); return { id: m && m[1], act: m ? G.act["x" + m[1]] : null }; });
+  assert(veto && veto.id && veto.act === 0, "Executive A Veto records the real decision");
+  await p.evaluate(() => { Preview.executive = "b"; render(); });
+  const signB = await p.evaluate(() => { const b = [...document.querySelectorAll(".xg-b button")].find(x => /^Sign/.test(x.textContent.trim())); if (!b) return null; const m = (b.getAttribute("onclick") || "").match(/x([0-9]+)/); b.click(); return { id: m && m[1], act: m ? G.act["x" + m[1]] : null }; });
+  assert(signB && signB.id && signB.act === 1, "Executive B Sign records the real decision");
+  // People, Courts, Stories, Laws, Drafting live in the extracted build.
+  await p.evaluate(govFixture); await p.evaluate(() => { window.__g0 = saveText(); });
+  for (const mode of ["A", "B"]) {
+   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="people"]').selectOption(mode); await p.click('#designs [value="apply"]');
+   await p.locator('.rail [aria-label="People"]').click();
+   const info = await p.evaluate(() => ({ attr: document.body.getAttribute("data-pp"), cards: document.querySelectorAll(".person-card").length, pts: document.querySelectorAll(".person-card .pt").length, labelled: document.querySelectorAll(".person-card[aria-label]").length, save: saveText() === window.__g0 }));
+   assert.equal(info.attr, mode.toLowerCase()); assert.ok(info.cards >= 9); assert.equal(info.pts, info.cards, "People " + mode + " portrait per colleague"); assert.equal(info.labelled, 0, "People " + mode + " content-named cards"); assert.equal(info.save, true);
+   await p.locator(".person-card").first().click(); await p.waitForTimeout(200);
+   assert(await p.evaluate(() => !!document.querySelector(".drawer") && /Profile|relationship/i.test(document.body.innerText)), "People " + mode + " dossier opens");
+   await p.evaluate(() => { PRO = null; if (typeof closeDw === "function") closeDw(); else render(); });
+  }
+  for (const mode of ["A", "B"]) {
+   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="courts"]').selectOption(mode); await p.click('#designs [value="apply"]');
+   await p.locator('.rail [aria-label="Courts"]').click();
+   const info = await p.evaluate(() => ({ attr: document.body.getAttribute("data-pc"), justices: document.querySelectorAll(".jus").length, pts: document.querySelectorAll(".jus .pt").length, cases: document.querySelectorAll(".judicial-case button").length, save: saveText() === window.__g0 }));
+   assert.equal(info.attr, mode.toLowerCase()); assert.ok(info.justices >= 9); assert.equal(info.pts, info.justices, "Courts " + mode + " portrait per justice"); assert.equal(info.save, true);
+   if (info.cases > 0) { await p.locator(".judicial-case button").first().click(); await p.waitForTimeout(200); assert(await p.evaluate(() => !!document.querySelector(".drawer, .case-file, .court-case") || /Case|docket|ruling/i.test(document.querySelector("main.view")?.innerText || "")), "Courts " + mode + " case detail opens"); await p.evaluate(() => { if (typeof closeDw === "function") closeDw(); else { PRO = null; render(); } }); }
+  }
+  for (const mode of ["A", "B"]) {
+   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="stories"]').selectOption(mode); await p.click('#designs [value="apply"]');
+   await p.locator('.rail [aria-label="Stories"]').click();
+   const info = await p.evaluate(() => ({ attr: document.body.getAttribute("data-ss"), side: !!document.querySelector(".side-files"), options: document.querySelectorAll(".case .opts button.av").length, save: saveText() === window.__g0 }));
+   assert.equal(info.attr, mode.toLowerCase()); assert(info.side, "Stories " + mode + " side files"); assert.ok(info.options > 0, "Stories " + mode + " real options: " + info.options); assert.equal(info.save, true);
+   await p.locator(".side-files>summary").first().click(); assert.equal(await p.evaluate(() => document.querySelector(".side-files").open), true, "Stories " + mode + " side files open");
+  }
+  for (const mode of ["A", "B"]) {
+   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="laws"]').selectOption(mode); await p.click('#designs [value="apply"]');
+   await p.locator('.rail [aria-label="Laws"]').click();
+   const info = await p.evaluate(() => ({ attr: document.body.getAttribute("data-sl"), details: document.querySelectorAll("main details").length, save: saveText() === window.__g0 }));
+   assert.equal(info.attr, mode.toLowerCase()); assert.ok(info.details > 0, "Laws " + mode + " has real details"); assert.equal(info.save, true);
+   await p.locator("main details summary").first().click(); assert.equal(await p.evaluate(() => !!document.querySelector("main details[open]")), true, "Laws " + mode + " details open");
+   await p.locator('.rail [aria-label="Drafting"]').click();
+   assert.equal(await p.evaluate(() => document.body.getAttribute("data-sl")), mode.toLowerCase(), "Draft follows laws");
+   const draftStyle = await p.evaluate(() => { const cs = e => e ? getComputedStyle(e) : null, ttl = document.querySelector("#ttl"), tx = document.querySelector("#tx"); return { cmd: cs(document.querySelector(".draft-command"))?.borderRadius || "", ttl: cs(ttl)?.fontSize || "", tx: cs(tx)?.backgroundImage || "" }; });
+   assert.equal(draftStyle.cmd, "0px", "Draft " + mode + " bill-paper command rule"); assert.equal(draftStyle.ttl, "28px", "Draft " + mode + " serif title field"); assert.ok(draftStyle.tx.includes("repeating-linear-gradient"), "Draft " + mode + " ruled legislative paper");
+   await p.fill("#ttl", "Tenant Protection Act"); await p.fill("#tx", "Cap rent increases at 3 percent a year.");
+   await p.getByRole("button", { name: "Analyze bill" }).first().click(); await p.waitForTimeout(350);
+   assert(await p.evaluate(() => /rent/i.test(document.querySelector("main").innerText) && !!document.querySelector("#dst") && saveText() === window.__g0), "Draft " + mode + " analyzes the bill without mutating save");
+   await p.evaluate(() => { dfReset(); render(); });
+  }
+  await p.keyboard.press("Alt+g"); await p.locator('#designs [name="people"]').selectOption("original"); await p.locator('#designs [name="courts"]').selectOption("original"); await p.locator('#designs [name="stories"]').selectOption("original"); await p.locator('#designs [name="laws"]').selectOption("original"); await p.click('#designs [value="apply"]');
+  assert(await p.evaluate(() => !document.body.hasAttribute("data-pp") && !document.body.hasAttribute("data-pc") && !document.body.hasAttribute("data-ss") && !document.body.hasAttribute("data-sl")), "Original removes every lane body attribute");
+  // Night links and live switch.
+  for (const key of ["original", "a", "b"]) {
+   await p.goto(file); await p.locator(`a[data-night="${key}"]`).click(); await p.waitForURL(new RegExp("night=" + (key === "original" ? "original" : key.toUpperCase())));
+   const expect = key === "original" ? "original" : key.toUpperCase(); assert.equal(await p.evaluate(() => Preview.night), expect);
+   await p.evaluate(t => { const r0 = render; render = function () {}; try { if (!loadText(t)) throw Error("night fixture"); G.en.seen = 0; G.en.t = 99; tab = "Elections"; MN.on = 0; } finally { render = r0; } render(); if (typeof ENT !== "undefined" && ENT) { clearInterval(ENT); ENT = null; } }, nightSave);
+   const info = await p.evaluate(() => ({ variant: document.querySelector(".night")?.getAttribute("data-night-variant") || null, shipped: !!document.querySelector(".night.broadcast-night"), done: !!document.querySelector(".night .broadcast-result button"), text: document.querySelector(".night")?.textContent || "" }));
+   if (key === "original") { assert.equal(info.variant, null); assert.ok(info.shipped); } else { assert.equal(info.variant, key.toUpperCase()); assert.ok(!info.shipped); assert.ok(info.text.includes("wins")); }
+   assert.ok(info.done, "Night Continue present");
+   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="night"]').selectOption(key === "a" ? "B" : "A"); await p.click('#designs [value="apply"]');
+   assert.equal(await p.evaluate(() => document.querySelector(".night")?.getAttribute("data-night-variant") || null), key === "a" ? "B" : "A", "dialog applies Election night change in place");
+  }
+  await p.keyboard.press("Escape");
+  assert.deepEqual(errors, [], "errors: " + errors.slice(0, 4).join(" | "));
+  console.log(m.revision, Object.keys(m.sha256).length, "hashes, 142 images, 13 fields, Opening C lock, V5 preserved, People/Courts/Stories/Laws/Drafting + refinement interactions OK");
+ } finally { await b.close(); }
+})().catch(e => { console.error(e.stack || e); process.exitCode = 1; });

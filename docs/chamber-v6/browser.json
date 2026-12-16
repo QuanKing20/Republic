@@ -1,0 +1,2892 @@
+{
+  "schema": "republic-graphics-comparison-v6",
+  "runs": [
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "initial": "dusk",
+      "shots": [
+        "original-title",
+        "ink-title",
+        "studio-title",
+        "dusk-title",
+        "foundation-title",
+        "dusk-portrait",
+        "original-office",
+        "original-elections",
+        "original-press",
+        "original-poll",
+        "ink-office",
+        "ink-elections",
+        "ink-press",
+        "ink-poll",
+        "studio-office",
+        "studio-elections",
+        "studio-press",
+        "studio-poll",
+        "dusk-office",
+        "dusk-elections",
+        "dusk-press",
+        "dusk-poll",
+        "foundation-office",
+        "foundation-elections",
+        "foundation-press",
+        "foundation-poll",
+        "chamber-a-office",
+        "chamber-b-office",
+        "elections-D",
+        "elections-E",
+        "press-C",
+        "poll-C",
+        "press-D",
+        "poll-D",
+        "people-A",
+        "people-B",
+        "courts-A",
+        "courts-B",
+        "stories-A",
+        "stories-B",
+        "laws-A",
+        "laws-B",
+        "draft-A",
+        "draft-B",
+        "original-legislature",
+        "ink-legislature",
+        "studio-legislature",
+        "dusk-legislature",
+        "leg-original",
+        "leg-M1",
+        "leg-M2",
+        "leg-A",
+        "leg-B",
+        "leg-A-classic",
+        "foundation-legislature",
+        "original-executive",
+        "ink-executive",
+        "studio-executive",
+        "dusk-executive",
+        "exec-original",
+        "exec-a",
+        "exec-b",
+        "exec-a-classic",
+        "foundation-executive",
+        "original-night",
+        "ink-night",
+        "studio-night",
+        "dusk-night",
+        "night-original",
+        "night-a",
+        "night-b",
+        "foundation-night"
+      ],
+      "timing": {
+        "originalElections": {
+          "median": 3.8,
+          "max": 5.1,
+          "nodes": 282,
+          "heap": 19656940
+        },
+        "originalPress": {
+          "median": 1.7,
+          "max": 2.6,
+          "nodes": 44,
+          "heap": 19671060
+        },
+        "originalChamber": {
+          "median": 9.4,
+          "max": 10.6,
+          "nodes": 1565,
+          "heap": 19690388
+        },
+        "inkElections": {
+          "median": 4,
+          "max": 5.4,
+          "nodes": 172,
+          "heap": 19748604
+        },
+        "inkPress": {
+          "median": 2.1,
+          "max": 3.3,
+          "nodes": 70,
+          "heap": 19773608
+        },
+        "inkChamber": {
+          "median": 10.5,
+          "max": 14.8,
+          "nodes": 1596,
+          "heap": 19814316
+        },
+        "studioElections": {
+          "median": 4,
+          "max": 6.1,
+          "nodes": 182,
+          "heap": 19872988
+        },
+        "studioPress": {
+          "median": 2.1,
+          "max": 4,
+          "nodes": 97,
+          "heap": 19896276
+        },
+        "studioChamber": {
+          "median": 10.4,
+          "max": 15.6,
+          "nodes": 1679,
+          "heap": 20005744
+        },
+        "duskElections": {
+          "median": 4.3,
+          "max": 5.9,
+          "nodes": 209,
+          "heap": 20039248
+        },
+        "duskPress": {
+          "median": 2.1,
+          "max": 2.7,
+          "nodes": 70,
+          "heap": 20043896
+        },
+        "duskChamber": {
+          "median": 9.9,
+          "max": 14.2,
+          "nodes": 1596,
+          "heap": 20084204
+        },
+        "foundationElections": {
+          "median": 5.3,
+          "max": 10.2,
+          "nodes": 282
+        },
+        "foundationPress": {
+          "median": 2,
+          "max": 3.7,
+          "nodes": 44
+        },
+        "foundationChamber": {
+          "median": 12.3,
+          "max": 20.2,
+          "nodes": 1565
+        }
+      },
+      "laneTiming": {
+        "people-A": {
+          "median": 6.1,
+          "max": 7.7,
+          "nodes": 693,
+          "heap": 18190512
+        },
+        "people-B": {
+          "median": 6.8,
+          "max": 10.1,
+          "nodes": 693,
+          "heap": 18389284
+        },
+        "courts-A": {
+          "median": 3,
+          "max": 4.8,
+          "nodes": 257,
+          "heap": 18508800
+        },
+        "courts-B": {
+          "median": 3,
+          "max": 4.6,
+          "nodes": 257,
+          "heap": 18531708
+        },
+        "stories-A": {
+          "median": 5.6,
+          "max": 9,
+          "nodes": 453,
+          "heap": 18600356
+        },
+        "stories-B": {
+          "median": 4.8,
+          "max": 5.8,
+          "nodes": 453,
+          "heap": 18676404
+        },
+        "laws-A": {
+          "median": 3,
+          "max": 3.5,
+          "nodes": 226,
+          "heap": 18716952
+        },
+        "laws-B": {
+          "median": 3.1,
+          "max": 4.5,
+          "nodes": 226,
+          "heap": 18718372
+        },
+        "draft-A": {
+          "median": 2,
+          "max": 2.1,
+          "nodes": 69,
+          "heap": 18779560
+        },
+        "draft-B": {
+          "median": 2,
+          "max": 2.4,
+          "nodes": 69,
+          "heap": 19007792
+        },
+        "leg-original": {
+          "median": 9.9,
+          "max": 13.2,
+          "nodes": 1564,
+          "heap": 18917024
+        },
+        "leg-M1": {
+          "median": 15.1,
+          "max": 20.3,
+          "nodes": 1811,
+          "heap": 19185372
+        },
+        "leg-M2": {
+          "median": 16.1,
+          "max": 24,
+          "nodes": 1807,
+          "heap": 19198892
+        },
+        "leg-A": {
+          "median": 10.7,
+          "max": 17.6,
+          "nodes": 1596,
+          "heap": 19334448
+        },
+        "leg-B": {
+          "median": 10.8,
+          "max": 15.7,
+          "nodes": 1679,
+          "heap": 19398580
+        },
+        "exec-original": {
+          "median": 4,
+          "max": 5.9,
+          "nodes": 276,
+          "heap": 26094612
+        },
+        "exec-a": {
+          "median": 3.7,
+          "max": 4.8,
+          "nodes": 242,
+          "heap": 26169372
+        },
+        "exec-b": {
+          "median": 2.2,
+          "max": 3.5,
+          "nodes": 124,
+          "heap": 26201132
+        }
+      },
+      "actionVisibility": {
+        "ink": {
+          "buttons": 15,
+          "visible": 15,
+          "campaign": true
+        },
+        "studio": {
+          "buttons": 15,
+          "visible": 15,
+          "campaign": true
+        },
+        "dusk": {
+          "buttons": 15,
+          "visible": 15,
+          "campaign": true
+        },
+        "elections-D": {
+          "buttons": 17
+        },
+        "elections-E": {
+          "buttons": 17
+        }
+      },
+      "axe": [
+        [
+          "ink-title",
+          []
+        ],
+        [
+          "studio-title",
+          []
+        ],
+        [
+          "dusk-title",
+          []
+        ],
+        [
+          "foundation-title",
+          []
+        ],
+        [
+          "ink-office",
+          []
+        ],
+        [
+          "ink-elections",
+          []
+        ],
+        [
+          "ink-press",
+          []
+        ],
+        [
+          "ink-poll",
+          []
+        ],
+        [
+          "studio-office",
+          []
+        ],
+        [
+          "studio-elections",
+          []
+        ],
+        [
+          "studio-press",
+          []
+        ],
+        [
+          "studio-poll",
+          []
+        ],
+        [
+          "dusk-office",
+          []
+        ],
+        [
+          "dusk-elections",
+          []
+        ],
+        [
+          "dusk-press",
+          []
+        ],
+        [
+          "dusk-poll",
+          []
+        ],
+        [
+          "foundation-office",
+          []
+        ],
+        [
+          "foundation-elections",
+          []
+        ],
+        [
+          "foundation-press",
+          []
+        ],
+        [
+          "foundation-poll",
+          []
+        ],
+        [
+          "chamber-a-office",
+          []
+        ],
+        [
+          "chamber-b-office",
+          []
+        ],
+        [
+          "elections-D",
+          []
+        ],
+        [
+          "elections-E",
+          []
+        ],
+        [
+          "press-C",
+          []
+        ],
+        [
+          "poll-C",
+          []
+        ],
+        [
+          "press-D",
+          []
+        ],
+        [
+          "poll-D",
+          []
+        ],
+        [
+          "people-A",
+          []
+        ],
+        [
+          "people-B",
+          []
+        ],
+        [
+          "courts-A",
+          []
+        ],
+        [
+          "courts-B",
+          []
+        ],
+        [
+          "stories-A",
+          []
+        ],
+        [
+          "stories-B",
+          []
+        ],
+        [
+          "laws-A",
+          []
+        ],
+        [
+          "laws-B",
+          []
+        ],
+        [
+          "draft-A",
+          []
+        ],
+        [
+          "draft-B",
+          []
+        ],
+        [
+          "original-legislature",
+          []
+        ],
+        [
+          "ink-legislature",
+          []
+        ],
+        [
+          "studio-legislature",
+          []
+        ],
+        [
+          "dusk-legislature",
+          []
+        ],
+        [
+          "leg-original",
+          []
+        ],
+        [
+          "leg-M1",
+          []
+        ],
+        [
+          "leg-M2",
+          []
+        ],
+        [
+          "leg-A",
+          []
+        ],
+        [
+          "leg-B",
+          []
+        ],
+        [
+          "leg-A-classic",
+          []
+        ],
+        [
+          "foundation-legislature",
+          []
+        ],
+        [
+          "ink-executive",
+          []
+        ],
+        [
+          "studio-executive",
+          []
+        ],
+        [
+          "dusk-executive",
+          []
+        ],
+        [
+          "exec-a",
+          []
+        ],
+        [
+          "exec-b",
+          []
+        ],
+        [
+          "exec-a-classic",
+          []
+        ],
+        [
+          "foundation-executive",
+          []
+        ],
+        [
+          "ink-night",
+          []
+        ],
+        [
+          "studio-night",
+          []
+        ],
+        [
+          "dusk-night",
+          []
+        ],
+        [
+          "night-a",
+          []
+        ],
+        [
+          "night-b",
+          []
+        ],
+        [
+          "foundation-night",
+          []
+        ]
+      ],
+      "theme": {
+        "before": {
+          "theme": null,
+          "attr": null,
+          "data": [],
+          "cls": [],
+          "lanes": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "on": {
+          "theme": "foundation",
+          "attr": "foundation",
+          "lane": "theme:foundation",
+          "save": true
+        },
+        "off": {
+          "theme": null,
+          "attr": null,
+          "data": [],
+          "cls": [],
+          "save": true
+        }
+      },
+      "carry": {
+        "bill": 7,
+        "carrierId": 1549,
+        "hasCarry": true,
+        "title": 1,
+        "button": "Keep Sen. Carmen Brooks",
+        "after": {
+          "done": true,
+          "result": "Carmen Brooks will carry it in the State Senate. They sit on the committee that will hear it.",
+          "carry": 1549,
+          "visible": true
+        }
+      },
+      "openingC": {
+        "ink": {
+          "opC": false,
+          "plate": false
+        },
+        "studio": {
+          "opC": false,
+          "plate": false
+        },
+        "dusk": {
+          "opC": true,
+          "plate": true
+        },
+        "foundation": {
+          "same": true,
+          "a": {
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v6/dist/ChamberV6/Game/assets/scenes/legislative-chamber.webp\")",
+            "color": "rgb(255, 244, 217)",
+            "h": [
+              "rgb(255, 244, 217)",
+              "Georgia, \"Times New Roman\", serif"
+            ]
+          },
+          "b": {
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v6/dist/ChamberV6/Game/assets/scenes/legislative-chamber.webp\")",
+            "color": "rgb(255, 244, 217)",
+            "h": [
+              "rgb(255, 244, 217)",
+              "Georgia, \"Times New Roman\", serif"
+            ]
+          }
+        },
+        "chamber01": {
+          "same": true,
+          "xa": {
+            "body": true,
+            "chm": "a"
+          },
+          "ya": {
+            "body": true,
+            "chm": "b"
+          }
+        }
+      },
+      "lanes": {
+        "people-A": {
+          "attr": "a",
+          "display": "grid",
+          "cardDisplay": "flex",
+          "cards": 36,
+          "pts": 36,
+          "save": true,
+          "portraits": {
+            "cards": 36,
+            "portraits": 36,
+            "imgs": 36,
+            "broken": [],
+            "unique": 31,
+            "sample": [
+              "assets/portraits/cast105c.webp",
+              "assets/portraits/cast049c.webp"
+            ]
+          }
+        },
+        "people-B": {
+          "attr": "b",
+          "display": "block",
+          "cardDisplay": "grid",
+          "cards": 36,
+          "pts": 36,
+          "save": true,
+          "portraits": {
+            "cards": 36,
+            "portraits": 36,
+            "imgs": 36,
+            "broken": [],
+            "unique": 31,
+            "sample": [
+              "assets/portraits/cast105c.webp",
+              "assets/portraits/cast049c.webp"
+            ]
+          }
+        },
+        "courts-A": {
+          "attr": "a",
+          "bench": "grid",
+          "cols": "block",
+          "justices": 9,
+          "cases": 1,
+          "save": true,
+          "portraits": {
+            "cards": 9,
+            "portraits": 9,
+            "imgs": 9,
+            "broken": [],
+            "unique": 9,
+            "sample": [
+              "assets/portraits/cast114c.webp",
+              "assets/portraits/cast196c.webp"
+            ]
+          }
+        },
+        "courts-B": {
+          "attr": "b",
+          "bench": "block",
+          "cols": "grid",
+          "justices": 9,
+          "cases": 1,
+          "save": true,
+          "portraits": {
+            "cards": 9,
+            "portraits": 9,
+            "imgs": 9,
+            "broken": [],
+            "unique": 9,
+            "sample": [
+              "assets/portraits/cast114c.webp",
+              "assets/portraits/cast196c.webp"
+            ]
+          }
+        },
+        "stories-A": {
+          "attr": "a",
+          "options": 5,
+          "side": true,
+          "save": true
+        },
+        "stories-B": {
+          "attr": "b",
+          "options": 5,
+          "side": true,
+          "save": true
+        },
+        "laws-A": {
+          "attr": "a",
+          "laws": 15,
+          "details": 3,
+          "save": true
+        },
+        "laws-B": {
+          "attr": "b",
+          "laws": 15,
+          "details": 3,
+          "save": true
+        },
+        "draft-A": {
+          "attr": "a",
+          "ttl": true,
+          "tx": true,
+          "analyze": true,
+          "cmdRadius": "0px",
+          "ttlSize": "28px",
+          "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+          "save": true
+        },
+        "draft-B": {
+          "attr": "b",
+          "ttl": true,
+          "tx": true,
+          "analyze": true,
+          "cmdRadius": "0px",
+          "ttlSize": "28px",
+          "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+          "save": true
+        }
+      },
+      "refine": {
+        "leg-A": {
+          "cir": true,
+          "mastA": true,
+          "mastB": false,
+          "oldMast": false
+        },
+        "project": {
+          "label": "Project vote: color the seating plan by likely vote on Affordable Homes Act",
+          "hm": "b1",
+          "saveSame": true
+        },
+        "leg-B": {
+          "cir": true,
+          "mastA": false,
+          "mastB": true,
+          "oldMast": false
+        },
+        "classicLeg": {
+          "old": true,
+          "cir": false
+        },
+        "execA": {
+          "cir": true,
+          "a": true,
+          "b": false,
+          "record": true,
+          "standing": false,
+          "body": false
+        },
+        "execB": {
+          "cir": true,
+          "a": false,
+          "b": true,
+          "record": false,
+          "standing": true,
+          "body": true
+        },
+        "classicExec": {
+          "a": true,
+          "cir": false
+        }
+      },
+      "chamber01": {
+        "chamber-a": {
+          "theme": "chamber-a",
+          "attr": "chamber-a",
+          "body": true,
+          "chm": "a",
+          "office": true,
+          "proto": false,
+          "save": true
+        },
+        "chamber-b": {
+          "theme": "chamber-b",
+          "attr": "chamber-b",
+          "body": true,
+          "chm": "b",
+          "office": true,
+          "proto": false,
+          "save": true
+        },
+        "off": {
+          "theme": null,
+          "attr": null,
+          "body": false,
+          "chm2": null,
+          "proto": true,
+          "save": true
+        }
+      },
+      "campaign": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "cash": 27
+      },
+      "quarter": {
+        "before": 1,
+        "after": 2,
+        "autosavePrefix": true
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "initial": "studio",
+      "shots": [
+        "original-title",
+        "ink-title",
+        "studio-title",
+        "dusk-title",
+        "foundation-title",
+        "studio-portrait",
+        "original-office",
+        "original-elections",
+        "original-press",
+        "original-poll",
+        "ink-office",
+        "ink-elections",
+        "ink-press",
+        "ink-poll",
+        "studio-office",
+        "studio-elections",
+        "studio-press",
+        "studio-poll",
+        "dusk-office",
+        "dusk-elections",
+        "dusk-press",
+        "dusk-poll",
+        "foundation-office",
+        "foundation-elections",
+        "foundation-press",
+        "foundation-poll",
+        "chamber-a-office",
+        "chamber-b-office",
+        "elections-D",
+        "elections-E",
+        "press-C",
+        "poll-C",
+        "press-D",
+        "poll-D",
+        "people-A",
+        "people-B",
+        "courts-A",
+        "courts-B",
+        "stories-A",
+        "stories-B",
+        "laws-A",
+        "laws-B",
+        "draft-A",
+        "draft-B",
+        "original-legislature",
+        "ink-legislature",
+        "studio-legislature",
+        "dusk-legislature",
+        "leg-original",
+        "leg-M1",
+        "leg-M2",
+        "leg-A",
+        "leg-B",
+        "leg-A-classic",
+        "foundation-legislature",
+        "original-executive",
+        "ink-executive",
+        "studio-executive",
+        "dusk-executive",
+        "exec-original",
+        "exec-a",
+        "exec-b",
+        "exec-a-classic",
+        "foundation-executive",
+        "original-night",
+        "ink-night",
+        "studio-night",
+        "dusk-night",
+        "night-original",
+        "night-a",
+        "night-b",
+        "foundation-night"
+      ],
+      "timing": {
+        "originalElections": {
+          "median": 4.1,
+          "max": 5.2,
+          "nodes": 282,
+          "heap": 16018376
+        },
+        "originalPress": {
+          "median": 1.7,
+          "max": 2.8,
+          "nodes": 44,
+          "heap": 16032208
+        },
+        "originalChamber": {
+          "median": 9.6,
+          "max": 21.2,
+          "nodes": 1565,
+          "heap": 16054312
+        },
+        "inkElections": {
+          "median": 4,
+          "max": 5.4,
+          "nodes": 172,
+          "heap": 16113436
+        },
+        "inkPress": {
+          "median": 2.3,
+          "max": 3.9,
+          "nodes": 70,
+          "heap": 16138516
+        },
+        "inkChamber": {
+          "median": 10.6,
+          "max": 18.5,
+          "nodes": 1596,
+          "heap": 16169472
+        },
+        "studioElections": {
+          "median": 4.3,
+          "max": 5.5,
+          "nodes": 182,
+          "heap": 16237496
+        },
+        "studioPress": {
+          "median": 2.3,
+          "max": 3.7,
+          "nodes": 97,
+          "heap": 16261868
+        },
+        "studioChamber": {
+          "median": 10.5,
+          "max": 18.3,
+          "nodes": 1679,
+          "heap": 16370500
+        },
+        "duskElections": {
+          "median": 4.2,
+          "max": 5.7,
+          "nodes": 209,
+          "heap": 16407624
+        },
+        "duskPress": {
+          "median": 2,
+          "max": 2.4,
+          "nodes": 70,
+          "heap": 16412208
+        },
+        "duskChamber": {
+          "median": 10.1,
+          "max": 20,
+          "nodes": 1596,
+          "heap": 16444932
+        },
+        "foundationElections": {
+          "median": 4.7,
+          "max": 6,
+          "nodes": 282
+        },
+        "foundationPress": {
+          "median": 1.9,
+          "max": 2.7,
+          "nodes": 44
+        },
+        "foundationChamber": {
+          "median": 12.3,
+          "max": 14,
+          "nodes": 1565
+        }
+      },
+      "laneTiming": {
+        "people-A": {
+          "median": 6.5,
+          "max": 8.3,
+          "nodes": 693,
+          "heap": 15197956
+        },
+        "people-B": {
+          "median": 7.4,
+          "max": 10.5,
+          "nodes": 693,
+          "heap": 15292116
+        },
+        "courts-A": {
+          "median": 3.4,
+          "max": 4.4,
+          "nodes": 257,
+          "heap": 15387856
+        },
+        "courts-B": {
+          "median": 3.1,
+          "max": 4.6,
+          "nodes": 257,
+          "heap": 15393044
+        },
+        "stories-A": {
+          "median": 5,
+          "max": 7,
+          "nodes": 453,
+          "heap": 15449124
+        },
+        "stories-B": {
+          "median": 4.8,
+          "max": 6.4,
+          "nodes": 453,
+          "heap": 15519104
+        },
+        "laws-A": {
+          "median": 3.1,
+          "max": 4.6,
+          "nodes": 226,
+          "heap": 15565724
+        },
+        "laws-B": {
+          "median": 3.4,
+          "max": 3.8,
+          "nodes": 226,
+          "heap": 15569420
+        },
+        "draft-A": {
+          "median": 2.1,
+          "max": 2.9,
+          "nodes": 69,
+          "heap": 15635176
+        },
+        "draft-B": {
+          "median": 2.1,
+          "max": 3.3,
+          "nodes": 69,
+          "heap": 15643984
+        },
+        "leg-original": {
+          "median": 10,
+          "max": 16.9,
+          "nodes": 1564,
+          "heap": 15401868
+        },
+        "leg-M1": {
+          "median": 15.9,
+          "max": 28.5,
+          "nodes": 1811,
+          "heap": 15580860
+        },
+        "leg-M2": {
+          "median": 16.3,
+          "max": 22.3,
+          "nodes": 1807,
+          "heap": 15573168
+        },
+        "leg-A": {
+          "median": 10.6,
+          "max": 18.6,
+          "nodes": 1596,
+          "heap": 15694172
+        },
+        "leg-B": {
+          "median": 12.6,
+          "max": 19.3,
+          "nodes": 1679,
+          "heap": 15778280
+        },
+        "exec-original": {
+          "median": 3.8,
+          "max": 6,
+          "nodes": 276,
+          "heap": 22456968
+        },
+        "exec-a": {
+          "median": 3.8,
+          "max": 4.7,
+          "nodes": 242,
+          "heap": 22528728
+        },
+        "exec-b": {
+          "median": 2.4,
+          "max": 3.4,
+          "nodes": 124,
+          "heap": 22553592
+        }
+      },
+      "actionVisibility": {},
+      "axe": [],
+      "theme": {
+        "before": {
+          "theme": null,
+          "attr": null,
+          "data": [],
+          "cls": [],
+          "lanes": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "on": {
+          "theme": "foundation",
+          "attr": "foundation",
+          "lane": "theme:foundation",
+          "save": true
+        },
+        "off": {
+          "theme": null,
+          "attr": null,
+          "data": [],
+          "cls": [],
+          "save": true
+        }
+      },
+      "carry": {
+        "bill": 7,
+        "carrierId": 1549,
+        "hasCarry": true,
+        "title": 1,
+        "button": "Keep Sen. Carmen Brooks",
+        "after": {
+          "done": true,
+          "result": "Carmen Brooks will carry it in the State Senate. They sit on the committee that will hear it.",
+          "carry": 1549,
+          "visible": true
+        }
+      },
+      "openingC": {
+        "ink": {
+          "opC": false,
+          "plate": false
+        },
+        "studio": {
+          "opC": false,
+          "plate": false
+        },
+        "dusk": {
+          "opC": true,
+          "plate": true
+        },
+        "foundation": {
+          "same": true,
+          "a": {
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v6/dist/ChamberV6/Game/assets/scenes/legislative-chamber.webp\")",
+            "color": "rgb(255, 244, 217)",
+            "h": [
+              "rgb(255, 244, 217)",
+              "Georgia, \"Times New Roman\", serif"
+            ]
+          },
+          "b": {
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v6/dist/ChamberV6/Game/assets/scenes/legislative-chamber.webp\")",
+            "color": "rgb(255, 244, 217)",
+            "h": [
+              "rgb(255, 244, 217)",
+              "Georgia, \"Times New Roman\", serif"
+            ]
+          }
+        },
+        "chamber01": {
+          "same": true,
+          "xa": {
+            "body": true,
+            "chm": "a"
+          },
+          "ya": {
+            "body": true,
+            "chm": "b"
+          }
+        }
+      },
+      "lanes": {
+        "people-A": {
+          "attr": "a",
+          "display": "grid",
+          "cardDisplay": "flex",
+          "cards": 36,
+          "pts": 36,
+          "save": true,
+          "portraits": {
+            "cards": 36,
+            "portraits": 36,
+            "imgs": 36,
+            "broken": [],
+            "unique": 31,
+            "sample": [
+              "assets/portraits/cast105c.webp",
+              "assets/portraits/cast049c.webp"
+            ]
+          }
+        },
+        "people-B": {
+          "attr": "b",
+          "display": "block",
+          "cardDisplay": "grid",
+          "cards": 36,
+          "pts": 36,
+          "save": true,
+          "portraits": {
+            "cards": 36,
+            "portraits": 36,
+            "imgs": 36,
+            "broken": [],
+            "unique": 31,
+            "sample": [
+              "assets/portraits/cast105c.webp",
+              "assets/portraits/cast049c.webp"
+            ]
+          }
+        },
+        "courts-A": {
+          "attr": "a",
+          "bench": "grid",
+          "cols": "block",
+          "justices": 9,
+          "cases": 1,
+          "save": true,
+          "portraits": {
+            "cards": 9,
+            "portraits": 9,
+            "imgs": 9,
+            "broken": [],
+            "unique": 9,
+            "sample": [
+              "assets/portraits/cast114c.webp",
+              "assets/portraits/cast196c.webp"
+            ]
+          }
+        },
+        "courts-B": {
+          "attr": "b",
+          "bench": "block",
+          "cols": "grid",
+          "justices": 9,
+          "cases": 1,
+          "save": true,
+          "portraits": {
+            "cards": 9,
+            "portraits": 9,
+            "imgs": 9,
+            "broken": [],
+            "unique": 9,
+            "sample": [
+              "assets/portraits/cast114c.webp",
+              "assets/portraits/cast196c.webp"
+            ]
+          }
+        },
+        "stories-A": {
+          "attr": "a",
+          "options": 5,
+          "side": true,
+          "save": true
+        },
+        "stories-B": {
+          "attr": "b",
+          "options": 5,
+          "side": true,
+          "save": true
+        },
+        "laws-A": {
+          "attr": "a",
+          "laws": 15,
+          "details": 3,
+          "save": true
+        },
+        "laws-B": {
+          "attr": "b",
+          "laws": 15,
+          "details": 3,
+          "save": true
+        },
+        "draft-A": {
+          "attr": "a",
+          "ttl": true,
+          "tx": true,
+          "analyze": true,
+          "cmdRadius": "0px",
+          "ttlSize": "28px",
+          "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+          "save": true
+        },
+        "draft-B": {
+          "attr": "b",
+          "ttl": true,
+          "tx": true,
+          "analyze": true,
+          "cmdRadius": "0px",
+          "ttlSize": "28px",
+          "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+          "save": true
+        }
+      },
+      "refine": {
+        "leg-A": {
+          "cir": true,
+          "mastA": true,
+          "mastB": false,
+          "oldMast": false
+        },
+        "project": {
+          "label": "Project vote: color the seating plan by likely vote on Affordable Homes Act",
+          "hm": "b1",
+          "saveSame": true
+        },
+        "leg-B": {
+          "cir": true,
+          "mastA": false,
+          "mastB": true,
+          "oldMast": false
+        },
+        "classicLeg": {
+          "old": true,
+          "cir": false
+        },
+        "execA": {
+          "cir": true,
+          "a": true,
+          "b": false,
+          "record": true,
+          "standing": false,
+          "body": false
+        },
+        "execB": {
+          "cir": true,
+          "a": false,
+          "b": true,
+          "record": false,
+          "standing": true,
+          "body": true
+        },
+        "classicExec": {
+          "a": true,
+          "cir": false
+        }
+      },
+      "chamber01": {
+        "chamber-a": {
+          "theme": "chamber-a",
+          "attr": "chamber-a",
+          "body": true,
+          "chm": "a",
+          "office": true,
+          "proto": false,
+          "save": true
+        },
+        "chamber-b": {
+          "theme": "chamber-b",
+          "attr": "chamber-b",
+          "body": true,
+          "chm": "b",
+          "office": true,
+          "proto": false,
+          "save": true
+        },
+        "off": {
+          "theme": null,
+          "attr": null,
+          "body": false,
+          "chm2": null,
+          "proto": true,
+          "save": true
+        }
+      },
+      "campaign": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "cash": 27
+      },
+      "quarter": {
+        "before": 1,
+        "after": 2,
+        "autosavePrefix": true
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "initial": "ink",
+      "shots": [
+        "original-title",
+        "ink-title",
+        "studio-title",
+        "dusk-title",
+        "foundation-title",
+        "ink-portrait",
+        "original-office",
+        "original-elections",
+        "original-press",
+        "original-poll",
+        "ink-office",
+        "ink-elections",
+        "ink-press",
+        "ink-poll",
+        "studio-office",
+        "studio-elections",
+        "studio-press",
+        "studio-poll",
+        "dusk-office",
+        "dusk-elections",
+        "dusk-press",
+        "dusk-poll",
+        "foundation-office",
+        "foundation-elections",
+        "foundation-press",
+        "foundation-poll",
+        "chamber-a-office",
+        "chamber-b-office",
+        "elections-D",
+        "elections-E",
+        "press-C",
+        "poll-C",
+        "press-D",
+        "poll-D",
+        "people-A",
+        "people-B",
+        "courts-A",
+        "courts-B",
+        "stories-A",
+        "stories-B",
+        "laws-A",
+        "laws-B",
+        "draft-A",
+        "draft-B",
+        "original-legislature",
+        "ink-legislature",
+        "studio-legislature",
+        "dusk-legislature",
+        "leg-original",
+        "leg-M1",
+        "leg-M2",
+        "leg-A",
+        "leg-B",
+        "leg-A-classic",
+        "foundation-legislature",
+        "original-executive",
+        "ink-executive",
+        "studio-executive",
+        "dusk-executive",
+        "exec-original",
+        "exec-a",
+        "exec-b",
+        "exec-a-classic",
+        "foundation-executive",
+        "original-night",
+        "ink-night",
+        "studio-night",
+        "dusk-night",
+        "night-original",
+        "night-a",
+        "night-b",
+        "foundation-night"
+      ],
+      "timing": {
+        "originalElections": {
+          "median": 4.6,
+          "max": 6,
+          "nodes": 282,
+          "heap": 16007860
+        },
+        "originalPress": {
+          "median": 1.9,
+          "max": 2.6,
+          "nodes": 44,
+          "heap": 16021692
+        },
+        "originalChamber": {
+          "median": 11,
+          "max": 18.6,
+          "nodes": 1565,
+          "heap": 16042324
+        },
+        "inkElections": {
+          "median": 4.3,
+          "max": 5.6,
+          "nodes": 172,
+          "heap": 16100476
+        },
+        "inkPress": {
+          "median": 2.4,
+          "max": 2.9,
+          "nodes": 70,
+          "heap": 16125972
+        },
+        "inkChamber": {
+          "median": 11.7,
+          "max": 29.3,
+          "nodes": 1596,
+          "heap": 16156656
+        },
+        "studioElections": {
+          "median": 4.2,
+          "max": 5.4,
+          "nodes": 182,
+          "heap": 16213052
+        },
+        "studioPress": {
+          "median": 2.7,
+          "max": 4.2,
+          "nodes": 97,
+          "heap": 16237424
+        },
+        "studioChamber": {
+          "median": 10.9,
+          "max": 23.8,
+          "nodes": 1679,
+          "heap": 16355464
+        },
+        "duskElections": {
+          "median": 4.8,
+          "max": 6.2,
+          "nodes": 209,
+          "heap": 16392620
+        },
+        "duskPress": {
+          "median": 2.3,
+          "max": 3.2,
+          "nodes": 70,
+          "heap": 16397188
+        },
+        "duskChamber": {
+          "median": 10.8,
+          "max": 18.4,
+          "nodes": 1596,
+          "heap": 16425608
+        },
+        "foundationElections": {
+          "median": 4.6,
+          "max": 6,
+          "nodes": 282
+        },
+        "foundationPress": {
+          "median": 2,
+          "max": 2.7,
+          "nodes": 44
+        },
+        "foundationChamber": {
+          "median": 12.8,
+          "max": 14.9,
+          "nodes": 1565
+        }
+      },
+      "laneTiming": {
+        "people-A": {
+          "median": 5.9,
+          "max": 8.7,
+          "nodes": 693,
+          "heap": 15220680
+        },
+        "people-B": {
+          "median": 7.3,
+          "max": 9.5,
+          "nodes": 693,
+          "heap": 15319040
+        },
+        "courts-A": {
+          "median": 3.1,
+          "max": 4.4,
+          "nodes": 257,
+          "heap": 15414168
+        },
+        "courts-B": {
+          "median": 3,
+          "max": 4.6,
+          "nodes": 257,
+          "heap": 15419968
+        },
+        "stories-A": {
+          "median": 4.8,
+          "max": 8.4,
+          "nodes": 453,
+          "heap": 15476280
+        },
+        "stories-B": {
+          "median": 5,
+          "max": 6.1,
+          "nodes": 453,
+          "heap": 15546460
+        },
+        "laws-A": {
+          "median": 3.3,
+          "max": 4.8,
+          "nodes": 226,
+          "heap": 15593228
+        },
+        "laws-B": {
+          "median": 3.7,
+          "max": 5.2,
+          "nodes": 226,
+          "heap": 15593472
+        },
+        "draft-A": {
+          "median": 2.2,
+          "max": 2.8,
+          "nodes": 69,
+          "heap": 15665056
+        },
+        "draft-B": {
+          "median": 2.4,
+          "max": 4.1,
+          "nodes": 69,
+          "heap": 15673864
+        },
+        "leg-original": {
+          "median": 14.3,
+          "max": 28,
+          "nodes": 1564,
+          "heap": 15406380
+        },
+        "leg-M1": {
+          "median": 19,
+          "max": 25.8,
+          "nodes": 1811,
+          "heap": 15585408
+        },
+        "leg-M2": {
+          "median": 16.8,
+          "max": 27.2,
+          "nodes": 1807,
+          "heap": 15575672
+        },
+        "leg-A": {
+          "median": 11,
+          "max": 18.5,
+          "nodes": 1596,
+          "heap": 15698524
+        },
+        "leg-B": {
+          "median": 11.9,
+          "max": 17.4,
+          "nodes": 1679,
+          "heap": 15766760
+        },
+        "exec-original": {
+          "median": 3.4,
+          "max": 4.9,
+          "nodes": 276,
+          "heap": 22420024
+        },
+        "exec-a": {
+          "median": 4.3,
+          "max": 5.4,
+          "nodes": 242,
+          "heap": 22491820
+        },
+        "exec-b": {
+          "median": 2.8,
+          "max": 3.8,
+          "nodes": 124,
+          "heap": 22516656
+        }
+      },
+      "actionVisibility": {},
+      "axe": [],
+      "theme": {
+        "before": {
+          "theme": null,
+          "attr": null,
+          "data": [],
+          "cls": [],
+          "lanes": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "on": {
+          "theme": "foundation",
+          "attr": "foundation",
+          "lane": "theme:foundation",
+          "save": true
+        },
+        "off": {
+          "theme": null,
+          "attr": null,
+          "data": [],
+          "cls": [],
+          "save": true
+        }
+      },
+      "carry": {
+        "bill": 7,
+        "carrierId": 1549,
+        "hasCarry": true,
+        "title": 1,
+        "button": "Keep Sen. Carmen Brooks",
+        "after": {
+          "done": true,
+          "result": "Carmen Brooks will carry it in the State Senate. They sit on the committee that will hear it.",
+          "carry": 1549,
+          "visible": true
+        }
+      },
+      "openingC": {
+        "ink": {
+          "opC": false,
+          "plate": false
+        },
+        "studio": {
+          "opC": false,
+          "plate": false
+        },
+        "dusk": {
+          "opC": true,
+          "plate": true
+        },
+        "foundation": {
+          "same": true,
+          "a": {
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v6/dist/ChamberV6/Game/assets/scenes/legislative-chamber.webp\")",
+            "color": "rgb(255, 244, 217)",
+            "h": [
+              "rgb(255, 244, 217)",
+              "Georgia, \"Times New Roman\", serif"
+            ]
+          },
+          "b": {
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v6/dist/ChamberV6/Game/assets/scenes/legislative-chamber.webp\")",
+            "color": "rgb(255, 244, 217)",
+            "h": [
+              "rgb(255, 244, 217)",
+              "Georgia, \"Times New Roman\", serif"
+            ]
+          }
+        },
+        "chamber01": {
+          "same": true,
+          "xa": {
+            "body": true,
+            "chm": "a"
+          },
+          "ya": {
+            "body": true,
+            "chm": "b"
+          }
+        }
+      },
+      "lanes": {
+        "people-A": {
+          "attr": "a",
+          "display": "grid",
+          "cardDisplay": "flex",
+          "cards": 36,
+          "pts": 36,
+          "save": true,
+          "portraits": {
+            "cards": 36,
+            "portraits": 36,
+            "imgs": 36,
+            "broken": [],
+            "unique": 31,
+            "sample": [
+              "assets/portraits/cast105c.webp",
+              "assets/portraits/cast049c.webp"
+            ]
+          }
+        },
+        "people-B": {
+          "attr": "b",
+          "display": "block",
+          "cardDisplay": "grid",
+          "cards": 36,
+          "pts": 36,
+          "save": true,
+          "portraits": {
+            "cards": 36,
+            "portraits": 36,
+            "imgs": 36,
+            "broken": [],
+            "unique": 31,
+            "sample": [
+              "assets/portraits/cast105c.webp",
+              "assets/portraits/cast049c.webp"
+            ]
+          }
+        },
+        "courts-A": {
+          "attr": "a",
+          "bench": "grid",
+          "cols": "block",
+          "justices": 9,
+          "cases": 1,
+          "save": true,
+          "portraits": {
+            "cards": 9,
+            "portraits": 9,
+            "imgs": 9,
+            "broken": [],
+            "unique": 9,
+            "sample": [
+              "assets/portraits/cast114c.webp",
+              "assets/portraits/cast196c.webp"
+            ]
+          }
+        },
+        "courts-B": {
+          "attr": "b",
+          "bench": "block",
+          "cols": "grid",
+          "justices": 9,
+          "cases": 1,
+          "save": true,
+          "portraits": {
+            "cards": 9,
+            "portraits": 9,
+            "imgs": 9,
+            "broken": [],
+            "unique": 9,
+            "sample": [
+              "assets/portraits/cast114c.webp",
+              "assets/portraits/cast196c.webp"
+            ]
+          }
+        },
+        "stories-A": {
+          "attr": "a",
+          "options": 5,
+          "side": true,
+          "save": true
+        },
+        "stories-B": {
+          "attr": "b",
+          "options": 5,
+          "side": true,
+          "save": true
+        },
+        "laws-A": {
+          "attr": "a",
+          "laws": 15,
+          "details": 3,
+          "save": true
+        },
+        "laws-B": {
+          "attr": "b",
+          "laws": 15,
+          "details": 3,
+          "save": true
+        },
+        "draft-A": {
+          "attr": "a",
+          "ttl": true,
+          "tx": true,
+          "analyze": true,
+          "cmdRadius": "0px",
+          "ttlSize": "28px",
+          "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+          "save": true
+        },
+        "draft-B": {
+          "attr": "b",
+          "ttl": true,
+          "tx": true,
+          "analyze": true,
+          "cmdRadius": "0px",
+          "ttlSize": "28px",
+          "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+          "save": true
+        }
+      },
+      "refine": {
+        "leg-A": {
+          "cir": true,
+          "mastA": true,
+          "mastB": false,
+          "oldMast": false
+        },
+        "project": {
+          "label": "Project vote: color the seating plan by likely vote on Affordable Homes Act",
+          "hm": "b1",
+          "saveSame": true
+        },
+        "leg-B": {
+          "cir": true,
+          "mastA": false,
+          "mastB": true,
+          "oldMast": false
+        },
+        "classicLeg": {
+          "old": true,
+          "cir": false
+        },
+        "execA": {
+          "cir": true,
+          "a": true,
+          "b": false,
+          "record": true,
+          "standing": false,
+          "body": false
+        },
+        "execB": {
+          "cir": true,
+          "a": false,
+          "b": true,
+          "record": false,
+          "standing": true,
+          "body": true
+        },
+        "classicExec": {
+          "a": true,
+          "cir": false
+        }
+      },
+      "chamber01": {
+        "chamber-a": {
+          "theme": "chamber-a",
+          "attr": "chamber-a",
+          "body": true,
+          "chm": "a",
+          "office": true,
+          "proto": false,
+          "save": true
+        },
+        "chamber-b": {
+          "theme": "chamber-b",
+          "attr": "chamber-b",
+          "body": true,
+          "chm": "b",
+          "office": true,
+          "proto": false,
+          "save": true
+        },
+        "off": {
+          "theme": null,
+          "attr": null,
+          "body": false,
+          "chm2": null,
+          "proto": true,
+          "save": true
+        }
+      },
+      "campaign": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "cash": 27
+      },
+      "quarter": {
+        "before": 1,
+        "after": 2,
+        "autosavePrefix": true
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "dpr": 1.25,
+      "initial": "original",
+      "shots": [
+        "original-title",
+        "ink-title",
+        "studio-title",
+        "dusk-title",
+        "foundation-title",
+        "original-portrait",
+        "original-office",
+        "original-elections",
+        "original-press",
+        "original-poll",
+        "ink-office",
+        "ink-elections",
+        "ink-press",
+        "ink-poll",
+        "studio-office",
+        "studio-elections",
+        "studio-press",
+        "studio-poll",
+        "dusk-office",
+        "dusk-elections",
+        "dusk-press",
+        "dusk-poll",
+        "foundation-office",
+        "foundation-elections",
+        "foundation-press",
+        "foundation-poll",
+        "chamber-a-office",
+        "chamber-b-office",
+        "elections-D",
+        "elections-E",
+        "press-C",
+        "poll-C",
+        "press-D",
+        "poll-D",
+        "people-A",
+        "people-B",
+        "courts-A",
+        "courts-B",
+        "stories-A",
+        "stories-B",
+        "laws-A",
+        "laws-B",
+        "draft-A",
+        "draft-B",
+        "original-legislature",
+        "ink-legislature",
+        "studio-legislature",
+        "dusk-legislature",
+        "leg-original",
+        "leg-M1",
+        "leg-M2",
+        "leg-A",
+        "leg-B",
+        "leg-A-classic",
+        "foundation-legislature",
+        "original-executive",
+        "ink-executive",
+        "studio-executive",
+        "dusk-executive",
+        "exec-original",
+        "exec-a",
+        "exec-b",
+        "exec-a-classic",
+        "foundation-executive",
+        "original-night",
+        "ink-night",
+        "studio-night",
+        "dusk-night",
+        "night-original",
+        "night-a",
+        "night-b",
+        "foundation-night"
+      ],
+      "timing": {
+        "originalElections": {
+          "median": 4.9,
+          "max": 6.5,
+          "nodes": 282,
+          "heap": 15920048
+        },
+        "originalPress": {
+          "median": 1.9,
+          "max": 2.6,
+          "nodes": 44,
+          "heap": 15937240
+        },
+        "originalChamber": {
+          "median": 10.9,
+          "max": 22.6,
+          "nodes": 1565,
+          "heap": 15957820
+        },
+        "inkElections": {
+          "median": 4.5,
+          "max": 6.1,
+          "nodes": 172,
+          "heap": 16052704
+        },
+        "inkPress": {
+          "median": 2.3,
+          "max": 3.4,
+          "nodes": 70,
+          "heap": 16071368
+        },
+        "inkChamber": {
+          "median": 13.2,
+          "max": 25.9,
+          "nodes": 1596,
+          "heap": 16101908
+        },
+        "studioElections": {
+          "median": 4.5,
+          "max": 5.5,
+          "nodes": 182,
+          "heap": 16156088
+        },
+        "studioPress": {
+          "median": 2.4,
+          "max": 3.3,
+          "nodes": 97,
+          "heap": 16184024
+        },
+        "studioChamber": {
+          "median": 11,
+          "max": 23.5,
+          "nodes": 1679,
+          "heap": 16304096
+        },
+        "duskElections": {
+          "median": 5.6,
+          "max": 7,
+          "nodes": 209,
+          "heap": 16341492
+        },
+        "duskPress": {
+          "median": 2.7,
+          "max": 3.3,
+          "nodes": 70,
+          "heap": 16346060
+        },
+        "duskChamber": {
+          "median": 12.4,
+          "max": 23.8,
+          "nodes": 1596,
+          "heap": 16373520
+        },
+        "foundationElections": {
+          "median": 8,
+          "max": 9,
+          "nodes": 282
+        },
+        "foundationPress": {
+          "median": 2.4,
+          "max": 3.3,
+          "nodes": 44
+        },
+        "foundationChamber": {
+          "median": 13.7,
+          "max": 28,
+          "nodes": 1565
+        }
+      },
+      "laneTiming": {
+        "people-A": {
+          "median": 6.9,
+          "max": 18.5,
+          "nodes": 693,
+          "heap": 15191368
+        },
+        "people-B": {
+          "median": 7.6,
+          "max": 9.4,
+          "nodes": 693,
+          "heap": 15289640
+        },
+        "courts-A": {
+          "median": 3.7,
+          "max": 4.8,
+          "nodes": 257,
+          "heap": 15384204
+        },
+        "courts-B": {
+          "median": 3.3,
+          "max": 3.8,
+          "nodes": 257,
+          "heap": 15389540
+        },
+        "stories-A": {
+          "median": 10.4,
+          "max": 26.3,
+          "nodes": 453,
+          "heap": 15445656
+        },
+        "stories-B": {
+          "median": 4.7,
+          "max": 5.3,
+          "nodes": 453,
+          "heap": 15516328
+        },
+        "laws-A": {
+          "median": 3.7,
+          "max": 5.2,
+          "nodes": 226,
+          "heap": 15564064
+        },
+        "laws-B": {
+          "median": 3.6,
+          "max": 5.1,
+          "nodes": 226,
+          "heap": 15564308
+        },
+        "draft-A": {
+          "median": 2.3,
+          "max": 3.9,
+          "nodes": 69,
+          "heap": 15635744
+        },
+        "draft-B": {
+          "median": 2.3,
+          "max": 2.8,
+          "nodes": 69,
+          "heap": 15644636
+        },
+        "leg-original": {
+          "median": 10.4,
+          "max": 17.7,
+          "nodes": 1564,
+          "heap": 15378736
+        },
+        "leg-M1": {
+          "median": 17.3,
+          "max": 25.9,
+          "nodes": 1811,
+          "heap": 15557424
+        },
+        "leg-M2": {
+          "median": 16,
+          "max": 21.7,
+          "nodes": 1807,
+          "heap": 15547160
+        },
+        "leg-A": {
+          "median": 11.7,
+          "max": 16.9,
+          "nodes": 1596,
+          "heap": 15669976
+        },
+        "leg-B": {
+          "median": 14.8,
+          "max": 19.7,
+          "nodes": 1679,
+          "heap": 15739256
+        },
+        "exec-original": {
+          "median": 4.3,
+          "max": 5,
+          "nodes": 276,
+          "heap": 22369572
+        },
+        "exec-a": {
+          "median": 4.3,
+          "max": 5.8,
+          "nodes": 242,
+          "heap": 22441332
+        },
+        "exec-b": {
+          "median": 2.5,
+          "max": 2.9,
+          "nodes": 124,
+          "heap": 22466204
+        }
+      },
+      "actionVisibility": {},
+      "axe": [],
+      "theme": {
+        "before": {
+          "theme": null,
+          "attr": null,
+          "data": [],
+          "cls": [],
+          "lanes": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "on": {
+          "theme": "foundation",
+          "attr": "foundation",
+          "lane": "theme:foundation",
+          "save": true
+        },
+        "off": {
+          "theme": null,
+          "attr": null,
+          "data": [],
+          "cls": [],
+          "save": true
+        }
+      },
+      "carry": {
+        "bill": 7,
+        "carrierId": 1549,
+        "hasCarry": true,
+        "title": 1,
+        "button": "Keep Sen. Carmen Brooks",
+        "after": {
+          "done": true,
+          "result": "Carmen Brooks will carry it in the State Senate. They sit on the committee that will hear it.",
+          "carry": 1549,
+          "visible": true
+        }
+      },
+      "openingC": {
+        "ink": {
+          "opC": false,
+          "plate": false
+        },
+        "studio": {
+          "opC": false,
+          "plate": false
+        },
+        "dusk": {
+          "opC": true,
+          "plate": true
+        },
+        "foundation": {
+          "same": true,
+          "a": {
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v6/dist/ChamberV6/Game/assets/scenes/legislative-chamber.webp\")",
+            "color": "rgb(255, 244, 217)",
+            "h": [
+              "rgb(255, 244, 217)",
+              "Georgia, \"Times New Roman\", serif"
+            ]
+          },
+          "b": {
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v6/dist/ChamberV6/Game/assets/scenes/legislative-chamber.webp\")",
+            "color": "rgb(255, 244, 217)",
+            "h": [
+              "rgb(255, 244, 217)",
+              "Georgia, \"Times New Roman\", serif"
+            ]
+          }
+        },
+        "chamber01": {
+          "same": true,
+          "xa": {
+            "body": true,
+            "chm": "a"
+          },
+          "ya": {
+            "body": true,
+            "chm": "b"
+          }
+        }
+      },
+      "lanes": {
+        "people-A": {
+          "attr": "a",
+          "display": "grid",
+          "cardDisplay": "flex",
+          "cards": 36,
+          "pts": 36,
+          "save": true,
+          "portraits": {
+            "cards": 36,
+            "portraits": 36,
+            "imgs": 36,
+            "broken": [],
+            "unique": 31,
+            "sample": [
+              "assets/portraits/cast105c.webp",
+              "assets/portraits/cast049c.webp"
+            ]
+          }
+        },
+        "people-B": {
+          "attr": "b",
+          "display": "block",
+          "cardDisplay": "grid",
+          "cards": 36,
+          "pts": 36,
+          "save": true,
+          "portraits": {
+            "cards": 36,
+            "portraits": 36,
+            "imgs": 36,
+            "broken": [],
+            "unique": 31,
+            "sample": [
+              "assets/portraits/cast105c.webp",
+              "assets/portraits/cast049c.webp"
+            ]
+          }
+        },
+        "courts-A": {
+          "attr": "a",
+          "bench": "grid",
+          "cols": "block",
+          "justices": 9,
+          "cases": 1,
+          "save": true,
+          "portraits": {
+            "cards": 9,
+            "portraits": 9,
+            "imgs": 9,
+            "broken": [],
+            "unique": 9,
+            "sample": [
+              "assets/portraits/cast114c.webp",
+              "assets/portraits/cast196c.webp"
+            ]
+          }
+        },
+        "courts-B": {
+          "attr": "b",
+          "bench": "block",
+          "cols": "grid",
+          "justices": 9,
+          "cases": 1,
+          "save": true,
+          "portraits": {
+            "cards": 9,
+            "portraits": 9,
+            "imgs": 9,
+            "broken": [],
+            "unique": 9,
+            "sample": [
+              "assets/portraits/cast114c.webp",
+              "assets/portraits/cast196c.webp"
+            ]
+          }
+        },
+        "stories-A": {
+          "attr": "a",
+          "options": 5,
+          "side": true,
+          "save": true
+        },
+        "stories-B": {
+          "attr": "b",
+          "options": 5,
+          "side": true,
+          "save": true
+        },
+        "laws-A": {
+          "attr": "a",
+          "laws": 15,
+          "details": 3,
+          "save": true
+        },
+        "laws-B": {
+          "attr": "b",
+          "laws": 15,
+          "details": 3,
+          "save": true
+        },
+        "draft-A": {
+          "attr": "a",
+          "ttl": true,
+          "tx": true,
+          "analyze": true,
+          "cmdRadius": "0px",
+          "ttlSize": "28px",
+          "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+          "save": true
+        },
+        "draft-B": {
+          "attr": "b",
+          "ttl": true,
+          "tx": true,
+          "analyze": true,
+          "cmdRadius": "0px",
+          "ttlSize": "28px",
+          "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+          "save": true
+        }
+      },
+      "refine": {
+        "leg-A": {
+          "cir": true,
+          "mastA": true,
+          "mastB": false,
+          "oldMast": false
+        },
+        "project": {
+          "label": "Project vote: color the seating plan by likely vote on Affordable Homes Act",
+          "hm": "b1",
+          "saveSame": true
+        },
+        "leg-B": {
+          "cir": true,
+          "mastA": false,
+          "mastB": true,
+          "oldMast": false
+        },
+        "classicLeg": {
+          "old": true,
+          "cir": false
+        },
+        "execA": {
+          "cir": true,
+          "a": true,
+          "b": false,
+          "record": true,
+          "standing": false,
+          "body": false
+        },
+        "execB": {
+          "cir": true,
+          "a": false,
+          "b": true,
+          "record": false,
+          "standing": true,
+          "body": true
+        },
+        "classicExec": {
+          "a": true,
+          "cir": false
+        }
+      },
+      "chamber01": {
+        "chamber-a": {
+          "theme": "chamber-a",
+          "attr": "chamber-a",
+          "body": true,
+          "chm": "a",
+          "office": true,
+          "proto": false,
+          "save": true
+        },
+        "chamber-b": {
+          "theme": "chamber-b",
+          "attr": "chamber-b",
+          "body": true,
+          "chm": "b",
+          "office": true,
+          "proto": false,
+          "save": true
+        },
+        "off": {
+          "theme": null,
+          "attr": null,
+          "body": false,
+          "chm2": null,
+          "proto": true,
+          "save": true
+        }
+      },
+      "campaign": {
+        "capBefore": 4,
+        "capAfter": 3,
+        "cash": 27
+      },
+      "quarter": {
+        "before": 1,
+        "after": 2,
+        "autosavePrefix": true
+      }
+    }
+  ],
+  "errors": [],
+  "chromium": "159.0.8154.6",
+  "summary": {
+    "sizes": [
+      [
+        1280,
+        720,
+        1
+      ],
+      [
+        1440,
+        900,
+        1
+      ],
+      [
+        1920,
+        1080,
+        1
+      ],
+      [
+        2560,
+        1600,
+        1.25
+      ]
+    ],
+    "shots": 75,
+    "axeScans": 62,
+    "axeViolations": 0,
+    "carry": {
+      "bill": 7,
+      "carrierId": 1549,
+      "hasCarry": true,
+      "title": 1,
+      "button": "Keep Sen. Carmen Brooks",
+      "after": {
+        "done": true,
+        "result": "Carmen Brooks will carry it in the State Senate. They sit on the committee that will hear it.",
+        "carry": 1549,
+        "visible": true
+      }
+    },
+    "theme": {
+      "before": {
+        "theme": null,
+        "attr": null,
+        "data": [],
+        "cls": [],
+        "lanes": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "on": {
+        "theme": "foundation",
+        "attr": "foundation",
+        "lane": "theme:foundation",
+        "save": true
+      },
+      "off": {
+        "theme": null,
+        "attr": null,
+        "data": [],
+        "cls": [],
+        "save": true
+      }
+    },
+    "lanes": {
+      "people-A": {
+        "attr": "a",
+        "display": "grid",
+        "cardDisplay": "flex",
+        "cards": 36,
+        "pts": 36,
+        "save": true,
+        "portraits": {
+          "cards": 36,
+          "portraits": 36,
+          "imgs": 36,
+          "broken": [],
+          "unique": 31,
+          "sample": [
+            "assets/portraits/cast105c.webp",
+            "assets/portraits/cast049c.webp"
+          ]
+        }
+      },
+      "people-B": {
+        "attr": "b",
+        "display": "block",
+        "cardDisplay": "grid",
+        "cards": 36,
+        "pts": 36,
+        "save": true,
+        "portraits": {
+          "cards": 36,
+          "portraits": 36,
+          "imgs": 36,
+          "broken": [],
+          "unique": 31,
+          "sample": [
+            "assets/portraits/cast105c.webp",
+            "assets/portraits/cast049c.webp"
+          ]
+        }
+      },
+      "courts-A": {
+        "attr": "a",
+        "bench": "grid",
+        "cols": "block",
+        "justices": 9,
+        "cases": 1,
+        "save": true,
+        "portraits": {
+          "cards": 9,
+          "portraits": 9,
+          "imgs": 9,
+          "broken": [],
+          "unique": 9,
+          "sample": [
+            "assets/portraits/cast114c.webp",
+            "assets/portraits/cast196c.webp"
+          ]
+        }
+      },
+      "courts-B": {
+        "attr": "b",
+        "bench": "block",
+        "cols": "grid",
+        "justices": 9,
+        "cases": 1,
+        "save": true,
+        "portraits": {
+          "cards": 9,
+          "portraits": 9,
+          "imgs": 9,
+          "broken": [],
+          "unique": 9,
+          "sample": [
+            "assets/portraits/cast114c.webp",
+            "assets/portraits/cast196c.webp"
+          ]
+        }
+      },
+      "stories-A": {
+        "attr": "a",
+        "options": 5,
+        "side": true,
+        "save": true
+      },
+      "stories-B": {
+        "attr": "b",
+        "options": 5,
+        "side": true,
+        "save": true
+      },
+      "laws-A": {
+        "attr": "a",
+        "laws": 15,
+        "details": 3,
+        "save": true
+      },
+      "laws-B": {
+        "attr": "b",
+        "laws": 15,
+        "details": 3,
+        "save": true
+      },
+      "draft-A": {
+        "attr": "a",
+        "ttl": true,
+        "tx": true,
+        "analyze": true,
+        "cmdRadius": "0px",
+        "ttlSize": "28px",
+        "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+        "save": true
+      },
+      "draft-B": {
+        "attr": "b",
+        "ttl": true,
+        "tx": true,
+        "analyze": true,
+        "cmdRadius": "0px",
+        "ttlSize": "28px",
+        "txBg": "repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 25px, rgba(200, 217, 229, 0.07) 25px, rgba(200, 217, 229, 0.07) 26px)",
+        "save": true
+      }
+    },
+    "refine": {
+      "leg-A": {
+        "cir": true,
+        "mastA": true,
+        "mastB": false,
+        "oldMast": false
+      },
+      "project": {
+        "label": "Project vote: color the seating plan by likely vote on Affordable Homes Act",
+        "hm": "b1",
+        "saveSame": true
+      },
+      "leg-B": {
+        "cir": true,
+        "mastA": false,
+        "mastB": true,
+        "oldMast": false
+      },
+      "classicLeg": {
+        "old": true,
+        "cir": false
+      },
+      "execA": {
+        "cir": true,
+        "a": true,
+        "b": false,
+        "record": true,
+        "standing": false,
+        "body": false
+      },
+      "execB": {
+        "cir": true,
+        "a": false,
+        "b": true,
+        "record": false,
+        "standing": true,
+        "body": true
+      },
+      "classicExec": {
+        "a": true,
+        "cir": false
+      }
+    },
+    "laneTiming": {
+      "people-A": {
+        "median": 6.1,
+        "max": 7.7,
+        "nodes": 693,
+        "heap": 18190512
+      },
+      "people-B": {
+        "median": 6.8,
+        "max": 10.1,
+        "nodes": 693,
+        "heap": 18389284
+      },
+      "courts-A": {
+        "median": 3,
+        "max": 4.8,
+        "nodes": 257,
+        "heap": 18508800
+      },
+      "courts-B": {
+        "median": 3,
+        "max": 4.6,
+        "nodes": 257,
+        "heap": 18531708
+      },
+      "stories-A": {
+        "median": 5.6,
+        "max": 9,
+        "nodes": 453,
+        "heap": 18600356
+      },
+      "stories-B": {
+        "median": 4.8,
+        "max": 5.8,
+        "nodes": 453,
+        "heap": 18676404
+      },
+      "laws-A": {
+        "median": 3,
+        "max": 3.5,
+        "nodes": 226,
+        "heap": 18716952
+      },
+      "laws-B": {
+        "median": 3.1,
+        "max": 4.5,
+        "nodes": 226,
+        "heap": 18718372
+      },
+      "draft-A": {
+        "median": 2,
+        "max": 2.1,
+        "nodes": 69,
+        "heap": 18779560
+      },
+      "draft-B": {
+        "median": 2,
+        "max": 2.4,
+        "nodes": 69,
+        "heap": 19007792
+      },
+      "leg-original": {
+        "median": 9.9,
+        "max": 13.2,
+        "nodes": 1564,
+        "heap": 18917024
+      },
+      "leg-M1": {
+        "median": 15.1,
+        "max": 20.3,
+        "nodes": 1811,
+        "heap": 19185372
+      },
+      "leg-M2": {
+        "median": 16.1,
+        "max": 24,
+        "nodes": 1807,
+        "heap": 19198892
+      },
+      "leg-A": {
+        "median": 10.7,
+        "max": 17.6,
+        "nodes": 1596,
+        "heap": 19334448
+      },
+      "leg-B": {
+        "median": 10.8,
+        "max": 15.7,
+        "nodes": 1679,
+        "heap": 19398580
+      },
+      "exec-original": {
+        "median": 4,
+        "max": 5.9,
+        "nodes": 276,
+        "heap": 26094612
+      },
+      "exec-a": {
+        "median": 3.7,
+        "max": 4.8,
+        "nodes": 242,
+        "heap": 26169372
+      },
+      "exec-b": {
+        "median": 2.2,
+        "max": 3.5,
+        "nodes": 124,
+        "heap": 26201132
+      }
+    }
+  }
+}

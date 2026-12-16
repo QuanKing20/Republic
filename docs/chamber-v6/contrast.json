@@ -1,0 +1,853 @@
+{
+  "schema": "republic-comparison-contrast-v6",
+  "viewportSizes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "screens": [
+    {
+      "screen": "elections-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 184,
+      "glyphSamples": 217750,
+      "minRatio": 6.2,
+      "failures": []
+    },
+    {
+      "screen": "elections-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 198,
+      "glyphSamples": 177151,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "elections-B",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 197,
+      "glyphSamples": 179425,
+      "minRatio": 5.85,
+      "failures": []
+    },
+    {
+      "screen": "elections-C",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 224,
+      "glyphSamples": 182563,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "elections-D",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 212,
+      "glyphSamples": 187012,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "elections-E",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 208,
+      "glyphSamples": 182170,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "executive-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 140,
+      "glyphSamples": 211996,
+      "minRatio": 5.64,
+      "failures": []
+    },
+    {
+      "screen": "executive-a",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 106,
+      "glyphSamples": 92922,
+      "minRatio": 7.17,
+      "failures": []
+    },
+    {
+      "screen": "executive-b",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 71,
+      "glyphSamples": 52069,
+      "minRatio": 8.06,
+      "failures": []
+    },
+    {
+      "screen": "executive-a-classic",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 97,
+      "glyphSamples": 72705,
+      "minRatio": 5.56,
+      "failures": []
+    },
+    {
+      "screen": "legislature-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 159,
+      "glyphSamples": 159368,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "legislature-B",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 215,
+      "glyphSamples": 214004,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "legislature-A-classic",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 162,
+      "glyphSamples": 172295,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "press-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 63,
+      "glyphSamples": 173606,
+      "minRatio": 5.93,
+      "failures": []
+    },
+    {
+      "screen": "press-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 80,
+      "glyphSamples": 112185,
+      "minRatio": 8.5,
+      "failures": []
+    },
+    {
+      "screen": "press-B",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 89,
+      "glyphSamples": 138479,
+      "minRatio": 7.62,
+      "failures": []
+    },
+    {
+      "screen": "press-C",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 85,
+      "glyphSamples": 111181,
+      "minRatio": 9.99,
+      "failures": []
+    },
+    {
+      "screen": "poll-C",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 54,
+      "glyphSamples": 69074,
+      "minRatio": 7.6,
+      "failures": []
+    },
+    {
+      "screen": "press-D",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 54,
+      "glyphSamples": 49366,
+      "minRatio": 9.6,
+      "failures": []
+    },
+    {
+      "screen": "poll-D",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 54,
+      "glyphSamples": 49366,
+      "minRatio": 9.6,
+      "failures": []
+    },
+    {
+      "screen": "office-foundation",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 106,
+      "glyphSamples": 167550,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "office-chamber-a",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 105,
+      "glyphSamples": 160018,
+      "minRatio": 7,
+      "failures": []
+    },
+    {
+      "screen": "office-chamber-b",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 105,
+      "glyphSamples": 161413,
+      "minRatio": 7,
+      "failures": []
+    },
+    {
+      "screen": "people-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 251,
+      "glyphSamples": 246132,
+      "minRatio": 7.28,
+      "failures": []
+    },
+    {
+      "screen": "people-B-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 251,
+      "glyphSamples": 251780,
+      "minRatio": 6.68,
+      "failures": []
+    },
+    {
+      "screen": "courts-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 75,
+      "glyphSamples": 73552,
+      "minRatio": 6.87,
+      "failures": []
+    },
+    {
+      "screen": "courts-B-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 102,
+      "glyphSamples": 104799,
+      "minRatio": 5.71,
+      "failures": []
+    },
+    {
+      "screen": "stories-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 156,
+      "glyphSamples": 395774,
+      "minRatio": 7.12,
+      "failures": []
+    },
+    {
+      "screen": "stories-B-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 147,
+      "glyphSamples": 242077,
+      "minRatio": 6.21,
+      "failures": []
+    },
+    {
+      "screen": "laws-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 138,
+      "glyphSamples": 188785,
+      "minRatio": 6.19,
+      "failures": []
+    },
+    {
+      "screen": "laws-B-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 138,
+      "glyphSamples": 179794,
+      "minRatio": 5.71,
+      "failures": []
+    },
+    {
+      "screen": "draft-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 135,
+      "glyphSamples": 210056,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "draft-B-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 134,
+      "glyphSamples": 223375,
+      "minRatio": 6.5,
+      "failures": []
+    },
+    {
+      "screen": "night-original-house-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 18,
+      "glyphSamples": 17097,
+      "minRatio": 7.39,
+      "failures": []
+    },
+    {
+      "screen": "night-A-house-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 40,
+      "glyphSamples": 26566,
+      "minRatio": 6.94,
+      "failures": []
+    },
+    {
+      "screen": "night-B-house-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 70,
+      "glyphSamples": 97029,
+      "minRatio": 7.6,
+      "failures": []
+    },
+    {
+      "screen": "night-A-pres-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 47,
+      "glyphSamples": 25874,
+      "minRatio": 7.05,
+      "failures": []
+    },
+    {
+      "screen": "night-B-pres-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 61,
+      "glyphSamples": 54466,
+      "minRatio": 7.6,
+      "failures": []
+    },
+    {
+      "screen": "elections-original",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 184,
+      "glyphSamples": 280903,
+      "minRatio": 6.2,
+      "failures": []
+    },
+    {
+      "screen": "elections-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 198,
+      "glyphSamples": 200692,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "elections-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 202,
+      "glyphSamples": 211105,
+      "minRatio": 5.85,
+      "failures": []
+    },
+    {
+      "screen": "elections-C",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 224,
+      "glyphSamples": 204821,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "elections-D",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 220,
+      "glyphSamples": 257604,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "elections-E",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 209,
+      "glyphSamples": 242504,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "executive-original",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 140,
+      "glyphSamples": 252676,
+      "minRatio": 5.64,
+      "failures": []
+    },
+    {
+      "screen": "executive-a",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 106,
+      "glyphSamples": 80566,
+      "minRatio": 7.13,
+      "failures": []
+    },
+    {
+      "screen": "executive-b",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 71,
+      "glyphSamples": 63863,
+      "minRatio": 8.06,
+      "failures": []
+    },
+    {
+      "screen": "executive-a-classic",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 97,
+      "glyphSamples": 97316,
+      "minRatio": 5.56,
+      "failures": []
+    },
+    {
+      "screen": "legislature-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 159,
+      "glyphSamples": 171484,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "legislature-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 215,
+      "glyphSamples": 251120,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "legislature-A-classic",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 162,
+      "glyphSamples": 196732,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "press-original",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 63,
+      "glyphSamples": 200906,
+      "minRatio": 5.86,
+      "failures": []
+    },
+    {
+      "screen": "press-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 80,
+      "glyphSamples": 133609,
+      "minRatio": 8.5,
+      "failures": []
+    },
+    {
+      "screen": "press-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 89,
+      "glyphSamples": 174658,
+      "minRatio": 7.62,
+      "failures": []
+    },
+    {
+      "screen": "press-C",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 85,
+      "glyphSamples": 152779,
+      "minRatio": 9.99,
+      "failures": []
+    },
+    {
+      "screen": "poll-C",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 54,
+      "glyphSamples": 58196,
+      "minRatio": 9.99,
+      "failures": []
+    },
+    {
+      "screen": "press-D",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 54,
+      "glyphSamples": 62566,
+      "minRatio": 9.99,
+      "failures": []
+    },
+    {
+      "screen": "poll-D",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 54,
+      "glyphSamples": 62566,
+      "minRatio": 9.99,
+      "failures": []
+    },
+    {
+      "screen": "office-foundation",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 106,
+      "glyphSamples": 233141,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "office-chamber-a",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 105,
+      "glyphSamples": 185307,
+      "minRatio": 7,
+      "failures": []
+    },
+    {
+      "screen": "office-chamber-b",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 105,
+      "glyphSamples": 182391,
+      "minRatio": 7,
+      "failures": []
+    },
+    {
+      "screen": "people-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 251,
+      "glyphSamples": 296378,
+      "minRatio": 7.28,
+      "failures": []
+    },
+    {
+      "screen": "people-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 251,
+      "glyphSamples": 319628,
+      "minRatio": 7.28,
+      "failures": []
+    },
+    {
+      "screen": "courts-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 75,
+      "glyphSamples": 76538,
+      "minRatio": 6.87,
+      "failures": []
+    },
+    {
+      "screen": "courts-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 102,
+      "glyphSamples": 136365,
+      "minRatio": 6.87,
+      "failures": []
+    },
+    {
+      "screen": "stories-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 159,
+      "glyphSamples": 530558,
+      "minRatio": 7.06,
+      "failures": []
+    },
+    {
+      "screen": "stories-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 152,
+      "glyphSamples": 330872,
+      "minRatio": 7.06,
+      "failures": []
+    },
+    {
+      "screen": "laws-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 138,
+      "glyphSamples": 254458,
+      "minRatio": 6.19,
+      "failures": []
+    },
+    {
+      "screen": "laws-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 138,
+      "glyphSamples": 240589,
+      "minRatio": 6.19,
+      "failures": []
+    },
+    {
+      "screen": "draft-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 135,
+      "glyphSamples": 277194,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "draft-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 135,
+      "glyphSamples": 277194,
+      "minRatio": 7.18,
+      "failures": []
+    },
+    {
+      "screen": "night-original-house-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 18,
+      "glyphSamples": 17097,
+      "minRatio": 7.39,
+      "failures": []
+    },
+    {
+      "screen": "night-A-house-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 40,
+      "glyphSamples": 30625,
+      "minRatio": 6.94,
+      "failures": []
+    },
+    {
+      "screen": "night-B-house-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 70,
+      "glyphSamples": 71010,
+      "minRatio": 7.6,
+      "failures": []
+    },
+    {
+      "screen": "night-A-pres-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 47,
+      "glyphSamples": 61616,
+      "minRatio": 7.05,
+      "failures": []
+    },
+    {
+      "screen": "night-B-pres-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 61,
+      "glyphSamples": 72673,
+      "minRatio": 7.6,
+      "failures": []
+    }
+  ],
+  "failures": 0,
+  "errors": []
+}

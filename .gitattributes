@@ -6,3 +6,12 @@
 tools/qa/comparison-v5/chamber01.css -text
 tools/qa/comparison-v5/chamber-art.css -text
 tools/qa/comparison-v5/chamber-art.js -text
+
+# Byte-exact V6 lane transfers (LF preserved on checkout)
+tools/qa/comparison-v6/chamber01.css -text
+tools/qa/comparison-v6/chamber-art.css -text
+tools/qa/comparison-v6/chamber-art.js -text
+tools/qa/comparison-v6/people-courts.css -text
+tools/qa/comparison-v6/stories-laws.css -text
+tools/qa/comparison-v6/chamber-institutional.css -text
+tools/qa/comparison-v6/chamber-institutional.js -text
