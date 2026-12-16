@@ -30,6 +30,7 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - run: node tools/qa/gui/career-interface.js
       - run: node --test tests/nominee-browser.test.js
+      - run: node --test tests/office-tab-scroll.test.js
       - name: Require desktop interactions at both acceptance sizes
         run: node tools/qa/probe-desktop-acceptance.js --out=qa-report/career-interface --screenshots=qa-report/career-interface/desktop
       - if: always()

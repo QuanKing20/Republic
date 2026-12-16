@@ -1,0 +1,60 @@
+{
+  "checks": {
+    "inScreenLink": {
+      "before": {
+        "tab": "Office",
+        "top": 423,
+        "max": 879,
+        "headY": -307,
+        "focus": "body"
+      },
+      "after": {
+        "tab": "News",
+        "top": 0,
+        "max": 444,
+        "headY": null,
+        "focus": "body"
+      },
+      "ok": true
+    },
+    "railSwitch": {
+      "before": {
+        "tab": "Elections",
+        "top": 900,
+        "max": 2017,
+        "headY": null,
+        "focus": "Elections"
+      },
+      "after": {
+        "tab": "Office",
+        "top": 0,
+        "max": 879,
+        "headY": 117,
+        "focus": "Office"
+      },
+      "ok": true
+    },
+    "sameTabRender": {
+      "before": {
+        "tab": "Elections",
+        "top": 700,
+        "max": 2017,
+        "headY": null,
+        "focus": "Elections"
+      },
+      "after": {
+        "tab": "Elections",
+        "top": 700,
+        "max": 2017,
+        "headY": null,
+        "focus": "Elections"
+      },
+      "ok": true
+    },
+    "errors": [],
+    "ok": true
+  },
+  "node": "v26.14.0",
+  "chromium": "160.0.8195.19",
+  "errors": []
+}
