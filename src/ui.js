@@ -102,8 +102,6 @@ function drawerH(){const nw=dKey()!=LD?" nw":"";if(PRO!=null){const m=who(PRO);i
 function menuH(){return`<div class="pane-eyebrow">Career archive</div><h2>Save &amp; load</h2><p class="m">Saves live in this browser. Export a file to keep or move your career.</p><p><select id="sl" aria-label="Career save slot"><option>A</option><option>1</option><option>2</option><option>3</option></select> <button onclick="sv($('sl').value)">Save</button> <button class="s" onclick="ld($('sl').value)">Load</button></p><p><button class="s" onclick="exportSave()">Export file</button> <button class="s" onclick="$('imp').click()">Import file</button><input id="imp" type="file" accept=".json,application/json" hidden onchange="importSave(this)"></p><p class="m">Autosave runs every quarter in slot A.</p>`}
 let LT=null,LD=null;
 /* Shared shell variants (ST.shell: 0 current, 1 Ledger, 2 Dispatch). Presentation only: reads state, never writes G. */
-/* The shell variants load themselves (stylesheet and settings row) so index.html and menu.js, which other lanes' evidence pins, stay untouched. FB1 may promote these to explicit tags. */
-if(typeof document!=="undefined"&&document.head&&!document.getElementById("shell-css")){const l=document.createElement("link");l.id="shell-css";l.rel="stylesheet";l.href="src/shell.css";l.media="(min-width: 760px)";document.head.appendChild(l);const j=document.createElement("script");j.id="shell-js";j.src="src/shell.js";document.head.appendChild(j)}
 const SHELLS=["Current","Ledger (labelled rail, slim bars)","Dispatch (icon rail, command strip)"];
 function shellAttrs(ni){const b=document.body;if(!b)return;const v=+ST.shell||0;if(v)b.dataset.shell=v==2?"b":"a";else delete b.dataset.shell;b.dataset.off=G&&G.off!=null?G.off:"";b.dataset.open=ni?1:0}
 function shellDecH(ni){if(!(+ST.shell))return"";return`<button class="s dec" aria-label="${ni?ni+(ni==1?" decision waiting":" decisions waiting")+", open your desk":"Desk clear, open your desk"}" onclick="tab='Office';PRO=null;render()" data-t="Open your desk: ${ni?ni+" matters need a decision":"nothing is waiting"}"><b>${ni}</b><span>${ni?(ni==1?"decision waiting":"decisions waiting"):"Desk clear"}</span></button>`}
@@ -120,3 +118,15 @@ function render0(){const a=$("app"),b=$("bar");
  // visible label (it was ellipsized under the primary key at 200 % zoom) and the full wording stays on the tooltip.
  const nxtT=nxt?String(nxt.t).split(",")[0]:null, nxtFull=nxt?`Next: ${nxt.t} · ${nxt.lab}`:"Nothing scheduled";
  shellAttrs(ni);b.className="cmd";b.innerHTML=`<span class="when">${dt()}</span>${shellDecH(ni)}<span class="nx" data-t="${esc(nxtFull)}" title="${esc(nxtFull)}">${nxt?`Next: ${esc(nxtT)} · ${esc(nxt.lab)}`:"Nothing scheduled"}</span><button onclick="nq(1)" class="big">${ic("clock",16)} Advance a quarter</button><button class="s" onclick="nq(4)"${+ST.shell==2?` aria-label="Advance a year" data-t="Advance a year (Y)"`:""}>${+ST.shell==2?"+1 year":"Advance a year"}</button>`}
+/* Settings row for the shell choice: wraps setH() (defined later in menu.js) at first use, so menu.js stays untouched. */
+let shellRowDone=0;
+(function () {
+  const wrap = () => { if (shellRowDone || typeof setH !== "function" || typeof setRow !== "function") return; shellRowDone = 1; const base = setH;
+  setH = function () {
+    const html = base.apply(this, arguments), at = html.indexOf("Executive desk (preview)"), marker = at < 0 ? -1 : html.lastIndexOf('<div class="setr">', at);
+    const row = setRow("Interface shell (preview)", "Choose the navigation and status layout. Current restores the standard shell.",
+      `<select id="shell-sel" aria-label="Interface shell" onchange="stSet('shell',Number(this.value))">${SHELLS.map((s, i) => `<option value="${i}" ${(+ST.shell || 0) === i ? "selected" : ""}>${s}</option>`).join("")}</select>`);
+    return marker < 0 ? html : html.slice(0, marker) + row + html.slice(marker);
+  }; };
+  if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("DOMContentLoaded", wrap); wrap();
+})();

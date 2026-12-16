@@ -3,9 +3,9 @@
 Scope: the rail, status strip and time controls shared by every screen. Opt-in via Settings > Interface shell (`ST.shell`: 0 Current, 1 Ledger, 2 Dispatch). Default stays Current, byte-for-byte unchanged. No engine, save, spending or mobile change; `SAVE_VER` untouched (`ST` is a browser setting, not saved state).
 
 ## Files
-- `src/shell.css`: all variant styling, scoped to `body[data-shell="a|b"]`. Loaded by `ui.js` at runtime (minimum width 760 px).
-- `src/shell.js`: adds the Settings row by wrapping `setH()`.
-- `src/ui.js`: 4 small hooks (`data-key` on rail items, `shellAttrs()`, `shellDecH()`, B's `+1 year` label). `index.html` and `menu.js` are intentionally not edited because other lanes' evidence tests pin their blobs; FB1 may promote the two runtime loads to explicit tags.
+- `src/lg-paper.css` (appended block, inside `@media (min-width: 760px)`): all variant styling, scoped to `body[data-shell="a|b"]`.
+- `src/ui.js`: small hooks (`data-key` on rail items, `shellAttrs()`, `shellDecH()`, B's `+1 year` label) and the Settings row, added by wrapping `setH()` after load.
+- `index.html` and `src/menu.js` are intentionally not edited: other lanes' evidence tests pin their blobs, and `dev-toolkit-intel` requires every `src` file to be loaded from `index.html`. FB1 may move the block into its own stylesheet.
 
 ## Invariants (tested in `tests/shell-1216.test.js`)
 1. Rendering never changes `G` or consumes `rnd()` (compared before and after rendering all 15 tabs).
