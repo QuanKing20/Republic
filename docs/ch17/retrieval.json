@@ -1,0 +1,1564 @@
+{
+ "node": "v24.24.0",
+ "old": "26a7ae6a3edd20a307e16b17b6e05e200f7c895a",
+ "next": "e628573b5269884e47fdf07fd36d9d0de3f6a2bb",
+ "summary": {
+  "literal": {
+   "recall": 0.3194444444444445,
+   "complete": 5,
+   "any": 11,
+   "top": 1,
+   "misses": 73,
+   "chars": 0,
+   "medianMs": 16.5
+  },
+  "stock": {
+   "recall": 0.18055555555555555,
+   "complete": 4,
+   "any": 5,
+   "top": 4,
+   "misses": 74,
+   "chars": 1137.9166666666667,
+   "medianMs": 248.35000000000002
+  },
+  "foundation": {
+   "recall": 0.3055555555555556,
+   "complete": 7,
+   "any": 8,
+   "top": 4,
+   "misses": 70,
+   "chars": 1302.75,
+   "medianMs": 231.4
+  },
+  "hardened": {
+   "recall": 0.5763888888888888,
+   "complete": 12,
+   "any": 16,
+   "top": 9,
+   "misses": 45,
+   "chars": 906.4583333333334,
+   "medianMs": 35.2
+  }
+ },
+ "vsFoundation": {
+  "wins": 10,
+  "losses": 3,
+  "delta": 0.2708333333333333,
+  "ci": [
+   0.020833333333333332,
+   0.5208333333333334
+  ]
+ },
+ "rows": [
+  {
+   "sha": "197b67b686b328b1d21113d6c5478b67d5d0c96e",
+   "subject": "Add Legislative record election term and race audit",
+   "expected": [
+    "src/office.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 19.3,
+    "chars": 0,
+    "misses": 1
+   },
+   "stock": {
+    "files": [
+     "src/exdesk.js",
+     "src/look.js",
+     "src/menu.js",
+     "src/legview.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 398.4,
+    "chars": 1204,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/exdesk.js",
+     "src/look.js",
+     "src/office.js",
+     "src/career.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 331.3,
+    "chars": 1469,
+    "misses": 2
+   },
+   "hardened": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js",
+     "src/candidacy.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 105.6,
+    "chars": 1109,
+    "misses": 0
+   }
+  },
+  {
+   "sha": "de8b44efab727da616b8cd99600b45760076a112",
+   "subject": "Close the BL-004 duplicate the shifted election sequence exposed",
+   "expected": [
+    "src/congress.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 29.3,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/career.js",
+     "src/look.js",
+     "src/hq.js",
+     "src/scenes.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 276.1,
+    "chars": 1010,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/career.js",
+     "src/look.js",
+     "src/office.js",
+     "src/hq.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 230.3,
+    "chars": 1271,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/candidacy.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 29.7,
+    "chars": 1084,
+    "misses": 4
+   }
+  },
+  {
+   "sha": "b64aa4a4112556d5db7ef9b7405d409b12a028e4",
+   "subject": "ui: character-centered political negotiations with existing dialogue and real choices",
+   "expected": [
+    "src/screens.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 4,
+    "ms": 20.2,
+    "chars": 0,
+    "misses": 3
+   },
+   "stock": {
+    "files": [
+     "src/pface.js",
+     "src/menu.js",
+     "src/look.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 527,
+    "chars": 952,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/pface.js",
+     "src/menu.js",
+     "src/look.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 249.6,
+    "chars": 1046,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/screens.js",
+     "src/menu.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 55.4,
+    "chars": 918,
+    "misses": 2
+   }
+  },
+  {
+   "sha": "466a155014340780f381c0ffe1e47608e1ab9878",
+   "subject": "Replace legacy status strip with political dossier ribbon",
+   "expected": [
+    "src/ui.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 16,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/ui.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/menu.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 273.5,
+    "chars": 1104,
+    "misses": 0
+   },
+   "foundation": {
+    "files": [
+     "src/ui.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/menu.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 249,
+    "chars": 1222,
+    "misses": 0
+   },
+   "hardened": {
+    "files": [
+     "src/ui.js",
+     "src/exdesk.js",
+     "src/screens.js",
+     "src/menu.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 26.2,
+    "chars": 991,
+    "misses": 0
+   }
+  },
+  {
+   "sha": "6cc4dc77f182edcb547b9dd08a7195010deaf4a3",
+   "subject": "Fix campaign countdown pluralization and duplicate spaces at source",
+   "expected": [
+    "src/hq.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 13.5,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 253.6,
+    "chars": 1219,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/career.js",
+     "src/hq.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 4,
+    "ms": 213.7,
+    "chars": 1644,
+    "misses": 3
+   },
+   "hardened": {
+    "files": [
+     "src/stories.js",
+     "src/office.js",
+     "src/exdesk.js",
+     "src/help.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 27.7,
+    "chars": 1136,
+    "misses": 4
+   }
+  },
+  {
+   "sha": "c5bf1cd6b7180bf8ceda24c84b7f9de6f01e9105",
+   "subject": "Fed chair reappointment: 7 of 12 historical term-ends, deterministic draw that leaves the random stream untouched",
+   "expected": [
+    "src/macro.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 21.8,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 314.9,
+    "chars": 1264,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 213.8,
+    "chars": 1388,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/office.js",
+     "src/macro.js",
+     "src/screens.js",
+     "src/congress.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 58.9,
+    "chars": 897,
+    "misses": 1
+   }
+  },
+  {
+   "sha": "97e59ebba8716f0802636cf2efc26948ab683206",
+   "subject": "Mentee requests need a chamber; diagnostics judge stored size and administration credit",
+   "expected": [
+    "src/alliance.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/screens.js",
+     "src/office.js",
+     "src/stories.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 18.8,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/legview.js",
+     "src/contest.js",
+     "src/career.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 311.1,
+    "chars": 1306,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/legview.js",
+     "src/contest.js",
+     "src/career.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 227.8,
+    "chars": 1429,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/exdesk.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 35.7,
+    "chars": 958,
+    "misses": 4
+   }
+  },
+  {
+   "sha": "2526334f2530581945b6d8e8d311cdfd09c7c689",
+   "subject": "Integrate Freebuff measured performance caches and verification tools without conflicting save formats",
+   "expected": [
+    "src/campaign.js",
+    "src/office.js",
+    "src/politics.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 3,
+    "ms": 16.9,
+    "chars": 0,
+    "misses": 2
+   },
+   "stock": {
+    "files": [
+     "src/save-store.js",
+     "src/exec.js",
+     "src/office.js",
+     "src/career.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 3,
+    "ms": 233.3,
+    "chars": 1175,
+    "misses": 2
+   },
+   "foundation": {
+    "files": [
+     "src/save-store.js",
+     "src/exec.js",
+     "src/sim.js",
+     "src/office.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 4,
+    "ms": 246.1,
+    "chars": 1427,
+    "misses": 3
+   },
+   "hardened": {
+    "files": [
+     "src/office.js",
+     "src/exdesk.js",
+     "src/help.js",
+     "src/exec.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 1,
+    "ms": 41.9,
+    "chars": 992,
+    "misses": 0
+   }
+  },
+  {
+   "sha": "7f028f56c1f8bc80e1b4a31a5dbeedf255846314",
+   "subject": "Restore readable contrast for Stories outlet labels",
+   "expected": [
+    "src/storyui.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 10.3,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 212.1,
+    "chars": 1055,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/ui.js",
+     "src/stories.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 309.8,
+    "chars": 1297,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/stories.js",
+     "src/ui.js",
+     "src/menu.js",
+     "src/storyui.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 4,
+    "ms": 25.7,
+    "chars": 937,
+    "misses": 3
+   }
+  },
+  {
+   "sha": "6f923e58f195bc7d4a612538b81c4101624badc0",
+   "subject": "Colleagues who voted for a law remember how it turned out (ledger verdict -> remember())",
+   "expected": [
+    "src/congress.js",
+    "src/office.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 17.3,
+    "chars": 0,
+    "misses": 0
+   },
+   "stock": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 214.5,
+    "chars": 1406,
+    "misses": 0
+   },
+   "foundation": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 261,
+    "chars": 1672,
+    "misses": 0
+   },
+   "hardened": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/world.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 34.7,
+    "chars": 828,
+    "misses": 0
+   }
+  },
+  {
+   "sha": "c64651896db458db9b2d8d1b3f02c4d2312cc382",
+   "subject": "Give cross-chamber bills a floor manager in the second house",
+   "expected": [
+    "src/congress.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/help.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 14.5,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/congress.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 205.7,
+    "chars": 1458,
+    "misses": 0
+   },
+   "foundation": {
+    "files": [
+     "src/congress.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 225.5,
+    "chars": 1585,
+    "misses": 0
+   },
+   "hardened": {
+    "files": [
+     "src/congress.js",
+     "src/office.js",
+     "src/screens.js",
+     "src/help.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 33.1,
+    "chars": 834,
+    "misses": 0
+   }
+  },
+  {
+   "sha": "f6a6be4fcc1757b0ecde0685096505cdc4711d70",
+   "subject": "Correct audited accessibility defects in src/govui.js",
+   "expected": [
+    "src/govui.js"
+   ],
+   "literal": {
+    "files": [
+     "src/stories.js",
+     "src/office.js",
+     "src/screens.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 11,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/stories.js",
+     "src/grassroots.js",
+     "src/menu.js",
+     "src/crew.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 220.7,
+    "chars": 1060,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/stories.js",
+     "src/grassroots.js",
+     "src/menu.js",
+     "src/crew.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 213.9,
+    "chars": 1163,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/govui.js",
+     "src/energy.js",
+     "src/almanac.js",
+     "src/sim.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 27.3,
+    "chars": 523,
+    "misses": 0
+   }
+  },
+  {
+   "sha": "e072de08a0792408f83d1e04206fc6c0fedbdc42",
+   "subject": "Fix visually discovered schedule clipping and verify actual dossier text geometry",
+   "expected": [
+    "src/ui.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/screens.js",
+     "src/stories.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 21.2,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/congress.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 227.6,
+    "chars": 1298,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/congress.js",
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 219.7,
+    "chars": 1373,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/help.js",
+     "src/office.js",
+     "src/screens.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 30.5,
+    "chars": 948,
+    "misses": 4
+   }
+  },
+  {
+   "sha": "dbe991b6a8c9d702a551b37266b76bd9df588b61",
+   "subject": "Integrate independently reproduced duplicate-legislation repair bf6263c",
+   "expected": [
+    "src/congress.js",
+    "src/sim.js"
+   ],
+   "literal": {
+    "files": [
+     "src/screens.js",
+     "src/stories.js",
+     "src/grassroots.js",
+     "src/sim.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 4,
+    "ms": 9.6,
+    "chars": 0,
+    "misses": 3
+   },
+   "stock": {
+    "files": [],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 218.4,
+    "chars": 246,
+    "misses": 0
+   },
+   "foundation": {
+    "files": [],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 237.3,
+    "chars": 292,
+    "misses": 0
+   },
+   "hardened": {
+    "files": [
+     "src/stories.js",
+     "src/sim.js",
+     "src/screens.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 2,
+    "ms": 22.8,
+    "chars": 731,
+    "misses": 1
+   }
+  },
+  {
+   "sha": "ad5df12e0e21dab65dba7ba56ad2f6b8112c8ed6",
+   "subject": "fix: visual gate caught remaining non-player executive vector backdrop",
+   "expected": [
+    "src/govui.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/paint.js",
+     "src/congress.js",
+     "src/look.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 9,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/drafting.js",
+     "src/sim.js",
+     "src/legview.js",
+     "src/almanac.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 247.4,
+    "chars": 1233,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/drafting.js",
+     "src/sim.js",
+     "src/legview.js",
+     "src/almanac.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 212.8,
+    "chars": 1343,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/paint.js",
+     "src/scenes.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 25.8,
+    "chars": 894,
+    "misses": 4
+   }
+  },
+  {
+   "sha": "bf73d6776662f0595c228a3a4cb561bd9b1ac019",
+   "subject": "Milestone 7: Executive and Courts screens, tests for cabinet, orders, courts, budget, crises, oversight, disputes",
+   "expected": [
+    "src/courts.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/exdesk.js",
+     "src/office.js",
+     "src/stories.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 19.7,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 193.2,
+    "chars": 1250,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 262.5,
+    "chars": 1374,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/help.js",
+     "src/exdesk.js",
+     "src/govui.js",
+     "src/exec.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 32.5,
+    "chars": 1081,
+    "misses": 4
+   }
+  },
+  {
+   "sha": "9bdedb1ab506dc94e7a5ec229e8c828d06465736",
+   "subject": "Challengers read the player's law ledger; guide text; notes",
+   "expected": [
+    "src/help.js",
+    "src/mind.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/stories.js",
+     "src/exdesk.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 2,
+    "ms": 15.3,
+    "chars": 0,
+    "misses": 1
+   },
+   "stock": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 210.4,
+    "chars": 1207,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/exec.js",
+     "src/congress.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 259.8,
+    "chars": 1473,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/help.js",
+     "src/screens.js",
+     "src/office.js",
+     "src/almanac.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 1,
+    "ms": 36.3,
+    "chars": 1019,
+    "misses": 0
+   }
+  },
+  {
+   "sha": "6c8c90d2897117f8b7c03a1f4bfa7ecc7e028b37",
+   "subject": "Correct audited accessibility defects in src/screens.js",
+   "expected": [
+    "src/screens.js"
+   ],
+   "literal": {
+    "files": [
+     "src/stories.js",
+     "src/office.js",
+     "src/screens.js",
+     "src/exdesk.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 11.6,
+    "chars": 0,
+    "misses": 2
+   },
+   "stock": {
+    "files": [
+     "src/stories.js",
+     "src/grassroots.js",
+     "src/menu.js",
+     "src/crew.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 212.3,
+    "chars": 1062,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/stories.js",
+     "src/grassroots.js",
+     "src/menu.js",
+     "src/crew.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 232.5,
+    "chars": 1165,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/screens.js",
+     "src/menu.js",
+     "src/energy.js",
+     "src/help.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 61.9,
+    "chars": 441,
+    "misses": 0
+   }
+  },
+  {
+   "sha": "1f66bfd2618ad4419105705ea3fb8d857db098d0",
+   "subject": "Make community project choices reliable and exhausted crew delegation honest",
+   "expected": [
+    "src/projects.js",
+    "src/stories.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/crew.js",
+     "src/office.js"
+    ],
+    "recall": 0.5,
+    "full": 0,
+    "first": 2,
+    "ms": 13.3,
+    "chars": 0,
+    "misses": 1
+   },
+   "stock": {
+    "files": [
+     "src/crew.js",
+     "src/look.js",
+     "src/menu.js",
+     "src/almanac.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 330.3,
+    "chars": 1027,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/crew.js",
+     "src/look.js",
+     "src/menu.js",
+     "src/almanac.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 246.6,
+    "chars": 1145,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/crew.js",
+     "src/stories.js",
+     "src/projects.js",
+     "src/help.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 2,
+    "ms": 36.1,
+    "chars": 844,
+    "misses": 1
+   }
+  },
+  {
+   "sha": "356145a70a48de007ee11dc2bed1780a7d5cc11b",
+   "subject": "Story 'Wait' stays quiet for three quarters instead of re-asking every quarter",
+   "expected": [
+    "src/story.js"
+   ],
+   "literal": {
+    "files": [
+     "src/office.js",
+     "src/stories.js",
+     "src/screens.js",
+     "src/help.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 16.7,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/story.js",
+     "src/stories.js",
+     "src/grassroots.js",
+     "src/look.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 225,
+    "chars": 1146,
+    "misses": 0
+   },
+   "foundation": {
+    "files": [
+     "src/story.js",
+     "src/stories.js",
+     "src/grassroots.js",
+     "src/look.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 221.4,
+    "chars": 1247,
+    "misses": 0
+   },
+   "hardened": {
+    "files": [
+     "src/office.js",
+     "src/screens.js",
+     "src/stories.js",
+     "src/help.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 39.1,
+    "chars": 903,
+    "misses": 4
+   }
+  },
+  {
+   "sha": "2bf1487b4920e2bd101ceb868aef8267415cf480",
+   "subject": "Refine politician dossiers with framed portrait identity and neutral ideological alignment",
+   "expected": [
+    "src/screens.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 4,
+    "ms": 16.3,
+    "chars": 0,
+    "misses": 3
+   },
+   "stock": {
+    "files": [
+     "src/art.js",
+     "src/scenes.js",
+     "src/econui.js",
+     "src/govui.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 249.3,
+    "chars": 1271,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/art.js",
+     "src/scenes.js",
+     "src/econui.js",
+     "src/govui.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 211.2,
+    "chars": 1390,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/screens.js",
+     "src/help.js",
+     "src/menu.js",
+     "src/exdesk.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 1,
+    "ms": 39.4,
+    "chars": 985,
+    "misses": 0
+   }
+  },
+  {
+   "sha": "70decb8a0c2f89c62009f7f3f974000f63e5cc3d",
+   "subject": "Clarify editorial opinion hierarchy",
+   "expected": [
+    "src/ui.js"
+   ],
+   "literal": {
+    "files": [
+     "src/grassroots.js",
+     "src/encyc.js",
+     "src/ui.js",
+     "src/polling.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 5.2,
+    "chars": 0,
+    "misses": 2
+   },
+   "stock": {
+    "files": [
+     "src/world.js",
+     "src/congress.js",
+     "src/stories.js",
+     "src/look.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 284.9,
+    "chars": 979,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/world.js",
+     "src/congress.js",
+     "src/stories.js",
+     "src/look.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 253.5,
+    "chars": 1102,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/encyc.js",
+     "src/grassroots.js",
+     "src/ui.js",
+     "src/polling.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 25,
+    "chars": 650,
+    "misses": 2
+   }
+  },
+  {
+   "sha": "29dce2b4d298bfbad1fc95d31974cff2443d0450",
+   "subject": "fix: integrate verified higher-office save reload identity repair and regression",
+   "expected": [
+    "src/sim.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/screens.js",
+     "src/office.js",
+     "src/stories.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 29.7,
+    "chars": 0,
+    "misses": 4
+   },
+   "stock": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/stories.js",
+     "src/econ.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 346,
+    "chars": 1198,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/screens.js",
+     "src/look.js",
+     "src/sim.js",
+     "src/stories.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 3,
+    "ms": 192,
+    "chars": 1448,
+    "misses": 2
+   },
+   "hardened": {
+    "files": [
+     "src/office.js",
+     "src/help.js",
+     "src/menu.js",
+     "src/sim.js"
+    ],
+    "recall": 1,
+    "full": 1,
+    "first": 4,
+    "ms": 43,
+    "chars": 1157,
+    "misses": 3
+   }
+  },
+  {
+   "sha": "1a550c8801395986e831d0dea832e0abc918ece6",
+   "subject": "Stage desktop presentation delta and independently validate packaged combined candidate",
+   "expected": [
+    "src/almanac.js",
+    "src/art.js",
+    "src/screens.js"
+   ],
+   "literal": {
+    "files": [
+     "src/help.js",
+     "src/stories.js",
+     "src/office.js",
+     "src/screens.js"
+    ],
+    "recall": 0.3333333333333333,
+    "full": 0,
+    "first": 4,
+    "ms": 26.6,
+    "chars": 0,
+    "misses": 3
+   },
+   "stock": {
+    "files": [
+     "src/contest.js",
+     "src/career.js",
+     "src/menu.js",
+     "src/govui.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 309,
+    "chars": 1180,
+    "misses": 4
+   },
+   "foundation": {
+    "files": [
+     "src/contest.js",
+     "src/career.js",
+     "src/menu.js",
+     "src/govui.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 187.1,
+    "chars": 1301,
+    "misses": 4
+   },
+   "hardened": {
+    "files": [
+     "src/menu.js",
+     "src/encyc.js",
+     "src/help.js",
+     "src/stories.js"
+    ],
+    "recall": 0,
+    "full": 0,
+    "first": 0,
+    "ms": 65.8,
+    "chars": 895,
+    "misses": 4
+   }
+  }
+ ]
+}

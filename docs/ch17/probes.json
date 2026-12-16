@@ -1,0 +1,131 @@
+{
+ "base": "e628573b5269884e47fdf07fd36d9d0de3f6a2bb",
+ "node": "v24.24.0",
+ "overlap": 13,
+ "routing": [
+  {
+   "id": "discover",
+   "q": "research sources and callers",
+   "recommended": [
+    "discover"
+   ]
+  },
+  {
+   "id": "coordinate",
+   "q": "branch claim ownership",
+   "recommended": [
+    "coordinate"
+   ]
+  },
+  {
+   "id": "design",
+   "q": "design composition identity",
+   "recommended": [
+    "design"
+   ]
+  },
+  {
+   "id": "review",
+   "q": "visual screenshot critique",
+   "recommended": [
+    "review",
+    "design"
+   ]
+  },
+  {
+   "id": "play",
+   "q": "gameplay interaction browser",
+   "recommended": [
+    "play",
+    "diagnose"
+   ]
+  },
+  {
+   "id": "diagnose",
+   "q": "diagnose defect replay",
+   "recommended": [
+    "diagnose"
+   ]
+  },
+  {
+   "id": "measure",
+   "q": "performance heap latency",
+   "recommended": [
+    "measure"
+   ]
+  },
+  {
+   "id": "package",
+   "q": "package ZIP extraction",
+   "recommended": [
+    "package"
+   ]
+  },
+  {
+   "id": "integrate",
+   "q": "integration handoff stale evidence",
+   "recommended": [
+    "integrate"
+   ]
+  },
+  {
+   "id": "evaluate",
+   "q": "agent controlled trials benchmark",
+   "recommended": [
+    "evaluate"
+   ]
+  }
+ ],
+ "sameProcess": {
+  "first": "src/a.js",
+  "afterEdit": "src/a.js",
+  "expected": "src/b.js"
+ },
+ "comparisonOnly": {
+  "differentAxeFindingAccepted": true,
+  "zoomChangeAccepted": true
+ },
+ "synthetic": {
+  "visualFirst": {
+   "visualPairs": 4,
+   "visual": {
+    "pairs": 4,
+    "tasks": 2,
+    "meanDelta": 0.25,
+    "ci95": [
+     0.25,
+     0.25
+    ],
+    "higher": 4,
+    "tied": 0,
+    "lower": 0
+   }
+  },
+  "gameplayFirst": {
+   "visualPairs": 4,
+   "visual": {
+    "pairs": 4,
+    "tasks": 2,
+    "meanDelta": 0.25,
+    "ci95": [
+     0.25,
+     0.25
+    ],
+    "higher": 4,
+    "tied": 0,
+    "lower": 0
+   }
+  }
+ },
+ "gaps": [
+  "stale index",
+  "violation identity",
+  "zoom",
+  "missing browser reported available"
+ ],
+ "invalidChrome": {
+  "name": "chromium (visual demos only)",
+  "ok": true,
+  "detail": "via Playwright"
+ }
+}
