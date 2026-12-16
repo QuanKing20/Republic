@@ -1,0 +1,6714 @@
+{
+ "chamber": 13,
+ "kind": "independent determinism qualification",
+ "base": "289f388e8ce697a27a31bb7e36d9696362cd54df",
+ "runner": {
+  "node": "v26.14.0",
+  "v8": "14.6.202.34-node.58",
+  "arch": "x64",
+  "platform": "win32",
+  "execPath": "C:\\Program Files\\nodejs\\node.exe",
+  "execArgv": []
+ },
+ "generatedBy": "tools/qa/ch13-study.cjs",
+ "binaries": {
+  "20": {
+   "path": "C:/Users/dquan/AppData/Local/npm-cache/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node.exe",
+   "sha256": "56c1520ee33b801e8bdb92fb321cf2e98529735b6d12bd4a2a6dec0ac0bab937"
+  },
+  "22": {
+   "path": "C:/Users/dquan/AppData/Local/npm-cache/_npx/52027bd8fc0022aa/node_modules/node/bin/node.exe",
+   "sha256": "f691be7921d1e32d13307f3ed4ef16958d2ea36b69586c5a51043cbd220ca825"
+  },
+  "24": {
+   "path": "C:/Users/dquan/AppData/Local/npm-cache/_npx/387698761821791d/node_modules/node/bin/node.exe",
+   "sha256": "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e"
+  },
+  "26": {
+   "path": "C:/Program Files/nodejs/node.exe",
+   "sha256": "14c768f33959dd5678c37be4d8c31784f6821dedd3b7fe49831858d6d1345623"
+  },
+  "c159": {
+   "path": "C:/Users/dquan/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe",
+   "sha256": "9b5b0b9d91b08bc432f53ddf9946aaec7ab100b3f887819656c2ee63cde1757e"
+  },
+  "c160": {
+   "path": "C:/Users/dquan/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
+   "sha256": "3afe8d8c797bff8a5de8135086d3380504c6846c64ed61664289d4b0f1e373d1"
+  },
+  "playwright": {
+   "path": "C:/Users/dquan/AppData/Local/Temp/pw166/node_modules",
+   "sha256": null
+  }
+ },
+ "gateHashes": {
+  "lf": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+  "raw": "923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33",
+  "crlf": true,
+  "chars": 4657,
+  "matchesWorkLf": true
+ },
+ "work": {
+  "commit": "b6ea8344a8f8b7e6a52c5f5e40ef98b91e119461",
+  "gate": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+  "initUnequalPublished": 375
+ },
+ "mathProbes": {
+  "valuesPerRuntime": {
+   "20": 1202,
+   "22": 1202,
+   "24": 1202,
+   "26": 1202
+  },
+  "diff20vs22": [],
+  "diff22vs24": [
+   [
+    "pow",
+    3
+   ]
+  ],
+  "diff24vs26": [],
+  "diff22vs26": [
+   [
+    "pow",
+    3
+   ]
+  ],
+  "probesPow": {
+   "20": [
+    0.8412003415549252,
+    0.4204482076268573,
+    1.2250430000000003
+   ],
+   "22": [
+    0.8412003415549252,
+    0.4204482076268573,
+    1.2250430000000003
+   ],
+   "24": [
+    0.8412003415549251,
+    0.42044820762685725,
+    1.225043
+   ],
+   "26": [
+    0.8412003415549251,
+    0.42044820762685725,
+    1.225043
+   ]
+  }
+ },
+ "init": {
+  "powers": 3094,
+  "sites": {
+   "economy.js:3": 1065,
+   "justice.js:21": 102,
+   "justice.js:22": 51,
+   "econ.js:72": 900,
+   "justice.js:42": 150,
+   "justice.js:48": 50,
+   "justice.js:49": 50,
+   "justice.js:51": 100,
+   "justice.js:52": 250,
+   "justice.js:53": 150,
+   "justice.js:54": 50,
+   "energy.js:63": 100,
+   "energy.js:86": 50,
+   "politics.js:18": 5,
+   "politics.js:16": 21
+  },
+  "powerCountEqual": true,
+  "hashes": {
+   "22": "517cac40edd157ecd41ec5b3bed4879c11886576420162af24a41b9892450729",
+   "24": "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646",
+   "26": "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646"
+  },
+  "chars": {
+   "22": 648113,
+   "24": 648110,
+   "26": 648110
+  },
+  "unequalResults": {
+   "windows22vs26": 373,
+   "workLinuxPublished": 375,
+   "difference": 2
+  },
+  "firstUnequalIndex": 1,
+  "firstUnequal22": [
+   "economy.js:3",
+   0.5,
+   1.25,
+   0.4204482076268573
+  ],
+  "firstUnequal26": [
+   "economy.js:3",
+   0.5,
+   1.25,
+   0.42044820762685725
+  ],
+  "unequalBySite": {
+   "economy.js:3": 355,
+   "justice.js:21": 10,
+   "justice.js:22": 6,
+   "justice.js:52": 1,
+   "econ.js:72": 1
+  },
+  "ledger22": {
+   "rv": 2162.4817388057377,
+   "tot": 2134.7935297131485,
+   "res": 221.46178614919992,
+   "cost": 0,
+   "adm": 0,
+   "fg": 1104.8796294616711
+  },
+  "ledger26": {
+   "rv": 2162.4817388057377,
+   "tot": 2134.793529713149,
+   "res": 221.4617861491998,
+   "cost": 0,
+   "adm": 0,
+   "fg": 1104.8796294616711
+  },
+  "ledgerMatchesWork": true,
+  "saveHashesMatchWork": true,
+  "swaps": [
+   {
+    "index": 1,
+    "site": "economy.js:3",
+    "otherNative": 0.42044820762685725,
+    "used": 0.4204482076268573,
+    "after": "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646",
+    "matchesNode22": false,
+    "matchesNode26": true,
+    "stack": [
+     "at base (economy.js:3:31)",
+     "at eSa (economy.js:3:113)",
+     "at rev (economy.js:4:71)",
+     "at mk (economy.js:25:396)",
+     "at sim.js:33:48",
+     "at newGame (sim.js:33:28)"
+    ]
+   },
+   {
+    "index": 2606,
+    "site": "justice.js:21",
+    "otherNative": 0.8412003415549251,
+    "used": 0.8412003415549252,
+    "after": "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646",
+    "matchesNode22": false,
+    "matchesNode26": true,
+    "stack": [
+     "at jmc (justice.js:21:38)",
+     "at jxInit (justice.js:25:50)",
+     "at jxPre (justice.js:36:35)",
+     "at stepS (economy.js:33:2)",
+     "at econBase (econ.js:103:60)",
+     "at newGame (sim.js:40:697)"
+    ]
+   },
+   {
+    "index": 2608,
+    "site": "justice.js:22",
+    "otherNative": 0.8412003415549251,
+    "used": 0.8412003415549252,
+    "after": "517cac40edd157ecd41ec5b3bed4879c11886576420162af24a41b9892450729",
+    "matchesNode22": true,
+    "matchesNode26": false,
+    "stack": [
+     "at jsi (justice.js:22:53)",
+     "at jxInit (justice.js:25:60)",
+     "at jxPre (justice.js:36:35)",
+     "at stepS (economy.js:33:2)",
+     "at econBase (econ.js:103:60)",
+     "at newGame (sim.js:40:697)"
+    ]
+   }
+  ],
+  "targetIndex2608Site": "justice.js:22"
+ },
+ "cost": {
+  "node22": {
+   "node": "v22.24.0",
+   "v8": "12.4.254.21-node.57",
+   "arch": "x64",
+   "platform": "win32",
+   "execPath": "C:\\Users\\dquan\\AppData\\Local\\npm-cache\\_npx\\52027bd8fc0022aa\\node_modules\\node\\bin\\node.exe",
+   "execArgv": [],
+   "first": {
+    "native": "J4",
+    "binary": "J4",
+    "plain": "J3",
+    "keys": "J4"
+   },
+   "samples": 10000,
+   "counts": {
+    "native": {
+     "J4": 837,
+     "J6": 507,
+     "J1": 3417,
+     "J5": 1912,
+     "J7": 1445,
+     "J2": 1068,
+     "J3": 814
+    },
+    "binary": {
+     "J4": 837,
+     "J6": 507,
+     "J1": 3417,
+     "J5": 1912,
+     "J7": 1445,
+     "J2": 1068,
+     "J3": 814
+    },
+    "plain": {
+     "J3": 745,
+     "J6": 482,
+     "J1": 2804,
+     "J4": 881,
+     "J2": 1863,
+     "J5": 1837,
+     "J7": 1388
+    },
+    "keys": {
+     "J4": 360,
+     "J7": 1569,
+     "J1": 2759,
+     "J2": 1194,
+     "J5": 3276,
+     "J3": 528,
+     "J6": 314
+    }
+   },
+   "timesUs": {
+    "native": {
+     "min": 0.27,
+     "median": 0.29
+    },
+    "binary": {
+     "min": 0.3,
+     "median": 0.33
+    },
+    "plain": {
+     "min": 0.34,
+     "median": 0.41
+    },
+    "keys": {
+     "min": 0.11,
+     "median": 0.12
+    }
+   }
+  },
+  "node26": {
+   "node": "v26.14.0",
+   "v8": "14.6.202.34-node.58",
+   "arch": "x64",
+   "platform": "win32",
+   "execPath": "C:\\Program Files\\nodejs\\node.exe",
+   "execArgv": [],
+   "first": {
+    "native": "J3",
+    "binary": "J4",
+    "plain": "J3",
+    "keys": "J4"
+   },
+   "samples": 10000,
+   "counts": {
+    "native": {
+     "J3": 745,
+     "J6": 482,
+     "J1": 2804,
+     "J4": 881,
+     "J2": 1863,
+     "J5": 1837,
+     "J7": 1388
+    },
+    "binary": {
+     "J4": 837,
+     "J6": 507,
+     "J1": 3417,
+     "J5": 1912,
+     "J7": 1445,
+     "J2": 1068,
+     "J3": 814
+    },
+    "plain": {
+     "J3": 745,
+     "J6": 482,
+     "J1": 2804,
+     "J4": 881,
+     "J2": 1863,
+     "J5": 1837,
+     "J7": 1388
+    },
+    "keys": {
+     "J4": 360,
+     "J7": 1569,
+     "J1": 2759,
+     "J2": 1194,
+     "J5": 3276,
+     "J3": 528,
+     "J6": 314
+    }
+   },
+   "timesUs": {
+    "native": {
+     "min": 0.24,
+     "median": 0.28
+    },
+    "binary": {
+     "min": 0.26,
+     "median": 0.34
+    },
+    "plain": {
+     "min": 0.3,
+     "median": 0.32
+    },
+    "keys": {
+     "min": 0.09,
+     "median": 0.1
+    }
+   }
+  },
+  "countsMatchWork": true,
+  "work22Present": true,
+  "work26Present": true
+ },
+ "oh": {
+  "job": {
+   "strategy": "cautious",
+   "st": "OH",
+   "pt": "D",
+   "sd": 301,
+   "q": 31
+  },
+  "q15SaveHashes": {
+   "22": "d146026996c36663b9235ff826840a59b9bc71ae6893b90c4dda7808ab517b22",
+   "24": "7a193d960c1d52e95dc4d41528bf956b83e95aa0f5398e773e03e644630ea637",
+   "26": "303d0ca546538f449c3b8870fc9281d1b0f3b7db42f2cbd9038e0a9edddf2337",
+   "old26": "b0f66dccf0e504909a9cff6b8a37716855aecf49c24ec03daf33518a7ac1305c"
+  },
+  "q15Press": {
+   "22": {
+    "title": "Boris Underhill is writing about you",
+    "selected": "J4",
+    "jobs": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ]
+   },
+   "24": {
+    "title": "Boris Underhill is writing about you",
+    "selected": "J4",
+    "jobs": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ]
+   },
+   "26": {
+    "title": "Raul Reyes is writing about you",
+    "selected": "J3",
+    "jobs": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ]
+   },
+   "old26": {
+    "title": "Raul Reyes is writing about you",
+    "selected": "J3",
+    "jobs": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ]
+   }
+  },
+  "decisions15": {
+   "22": {
+    "q": 15,
+    "state": -125957658,
+    "roster": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ],
+    "pairs": [
+     [
+      "J2",
+      "J1",
+      0.05222320789471269,
+      0.5980958612635732,
+      -0.3633599231066183
+     ],
+     [
+      "J3",
+      "J2",
+      0.22576759895309806,
+      0.7628393061459064,
+      -0.29655322333797807
+     ],
+     [
+      "J4",
+      "J3",
+      0.21139537100680172,
+      0.7551344085950404,
+      -0.2906006558332592
+     ],
+     [
+      "J5",
+      "J4",
+      0.44692430295981467,
+      0.14302359870634973,
+      0.12280807174043733
+     ],
+     [
+      "J5",
+      "J2",
+      0.563126505818218,
+      0.653737046988681,
+      -0.1792878364538774
+     ],
+     [
+      "J5",
+      "J3",
+      0.9709072723053396,
+      0.042210714891552925,
+      0.5365340758534147
+     ],
+     [
+      "J6",
+      "J5",
+      0.07525255670771003,
+      0.8886729076039046,
+      -0.4151661713374779
+     ],
+     [
+      "J6",
+      "J3",
+      0.8657453809864819,
+      0.8574408257845789,
+      0.047771728858351625
+     ],
+     [
+      "J7",
+      "J5",
+      0.6306864258367568,
+      0.3959031910635531,
+      0.2573400286538526
+     ],
+     [
+      "J7",
+      "J1",
+      0.3795250386465341,
+      0.5176439604256302,
+      -0.05769786942983046
+     ],
+     [
+      "J7",
+      "J2",
+      0.5339814384933561,
+      0.5523471280466765,
+      -0.034582554018124934
+     ]
+    ],
+    "order": [
+     "J4",
+     "J3",
+     "J6",
+     "J5",
+     "J7",
+     "J2",
+     "J1"
+    ],
+    "selected": "J4",
+    "postR": 1513784564
+   },
+   "24": {
+    "q": 15,
+    "state": -125957658,
+    "roster": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ],
+    "pairs": [
+     [
+      "J2",
+      "J1",
+      0.05222320789471269,
+      0.5980958612635732,
+      -0.3633599231066183
+     ],
+     [
+      "J3",
+      "J2",
+      0.22576759895309806,
+      0.7628393061459064,
+      -0.29655322333797807
+     ],
+     [
+      "J4",
+      "J3",
+      0.21139537100680172,
+      0.7551344085950404,
+      -0.2906006558332592
+     ],
+     [
+      "J5",
+      "J4",
+      0.44692430295981467,
+      0.14302359870634973,
+      0.12280807174043733
+     ],
+     [
+      "J5",
+      "J2",
+      0.563126505818218,
+      0.653737046988681,
+      -0.1792878364538774
+     ],
+     [
+      "J5",
+      "J3",
+      0.9709072723053396,
+      0.042210714891552925,
+      0.5365340758534147
+     ],
+     [
+      "J6",
+      "J5",
+      0.07525255670771003,
+      0.8886729076039046,
+      -0.4151661713374779
+     ],
+     [
+      "J6",
+      "J3",
+      0.8657453809864819,
+      0.8574408257845789,
+      0.047771728858351625
+     ],
+     [
+      "J7",
+      "J5",
+      0.6306864258367568,
+      0.3959031910635531,
+      0.2573400286538526
+     ],
+     [
+      "J7",
+      "J1",
+      0.3795250386465341,
+      0.5176439604256302,
+      -0.05769786942983046
+     ],
+     [
+      "J7",
+      "J2",
+      0.5339814384933561,
+      0.5523471280466765,
+      -0.034582554018124934
+     ]
+    ],
+    "order": [
+     "J4",
+     "J3",
+     "J6",
+     "J5",
+     "J7",
+     "J2",
+     "J1"
+    ],
+    "selected": "J4",
+    "postR": 1513784564
+   },
+   "26": {
+    "q": 15,
+    "state": -125957658,
+    "roster": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ],
+    "pairs": [
+     [
+      "J2",
+      "J1",
+      0.05222320789471269,
+      0.5980958612635732,
+      -0.3633599231066183
+     ],
+     [
+      "J3",
+      "J1",
+      0.22576759895309806,
+      0.7628393061459064,
+      -0.2626880834950134
+     ],
+     [
+      "J3",
+      "J2",
+      0.21139537100680172,
+      0.7551344085950404,
+      -0.30178044878644866
+     ],
+     [
+      "J4",
+      "J2",
+      0.44692430295981467,
+      0.14302359870634973,
+      0.22524554672418162
+     ],
+     [
+      "J4",
+      "J1",
+      0.563126505818218,
+      0.653737046988681,
+      0.10783962398534636
+     ],
+     [
+      "J5",
+      "J1",
+      0.9709072723053396,
+      0.042210714891552925,
+      0.7695518212066963
+     ],
+     [
+      "J5",
+      "J4",
+      0.07525255670771003,
+      0.8886729076039046,
+      -0.7228697943501174
+     ],
+     [
+      "J6",
+      "J1",
+      0.8657453809864819,
+      0.8574408257845789,
+      0.2555506202951073
+     ],
+     [
+      "J6",
+      "J4",
+      0.6306864258367568,
+      0.3959031910635531,
+      0.1330898110358976
+     ],
+     [
+      "J7",
+      "J5",
+      0.3795250386465341,
+      0.5176439604256302,
+      -0.04631211827043441
+     ],
+     [
+      "J7",
+      "J2",
+      0.5339814384933561,
+      0.5523471280466765,
+      -0.034582554018124934
+     ],
+     [
+      "J7",
+      "J3",
+      0.8657709937542677,
+      0.12791016255505383,
+      0.4187095692753791
+     ]
+    ],
+    "order": [
+     "J3",
+     "J7",
+     "J2",
+     "J1",
+     "J5",
+     "J4",
+     "J6"
+    ],
+    "selected": "J3",
+    "postR": 881948894
+   },
+   "old26": {
+    "q": 15,
+    "state": -125957658,
+    "roster": [
+     [
+      "J1",
+      0.83
+     ],
+     [
+      "J2",
+      0.68
+     ],
+     [
+      "J3",
+      0.59
+     ],
+     [
+      "J4",
+      0.55
+     ],
+     [
+      "J5",
+      0.86
+     ],
+     [
+      "J6",
+      0.54
+     ],
+     [
+      "J7",
+      0.72
+     ]
+    ],
+    "pairs": [
+     [
+      "J2",
+      "J1",
+      0.05222320789471269,
+      0.5980958612635732,
+      -0.3633599231066183
+     ],
+     [
+      "J3",
+      "J1",
+      0.22576759895309806,
+      0.7628393061459064,
+      -0.2626880834950134
+     ],
+     [
+      "J3",
+      "J2",
+      0.21139537100680172,
+      0.7551344085950404,
+      -0.30178044878644866
+     ],
+     [
+      "J4",
+      "J2",
+      0.44692430295981467,
+      0.14302359870634973,
+      0.22524554672418162
+     ],
+     [
+      "J4",
+      "J1",
+      0.563126505818218,
+      0.653737046988681,
+      0.10783962398534636
+     ],
+     [
+      "J5",
+      "J1",
+      0.9709072723053396,
+      0.042210714891552925,
+      0.7695518212066963
+     ],
+     [
+      "J5",
+      "J4",
+      0.07525255670771003,
+      0.8886729076039046,
+      -0.7228697943501174
+     ],
+     [
+      "J6",
+      "J1",
+      0.8657453809864819,
+      0.8574408257845789,
+      0.2555506202951073
+     ],
+     [
+      "J6",
+      "J4",
+      0.6306864258367568,
+      0.3959031910635531,
+      0.1330898110358976
+     ],
+     [
+      "J7",
+      "J5",
+      0.3795250386465341,
+      0.5176439604256302,
+      -0.04631211827043441
+     ],
+     [
+      "J7",
+      "J2",
+      0.5339814384933561,
+      0.5523471280466765,
+      -0.034582554018124934
+     ],
+     [
+      "J7",
+      "J3",
+      0.8657709937542677,
+      0.12791016255505383,
+      0.4187095692753791
+     ]
+    ],
+    "order": [
+     "J3",
+     "J7",
+     "J2",
+     "J1",
+     "J5",
+     "J4",
+     "J6"
+    ],
+    "selected": "J3",
+    "postR": 881948894
+   }
+  },
+  "decisions27": {
+   "22": [
+    15,
+    "J5",
+    -1763611816,
+    -876011358
+   ],
+   "24": [
+    15,
+    "J5",
+    -1763611816,
+    -876011358
+   ],
+   "26": [
+    11,
+    "J6",
+    -902071055,
+    1753154019
+   ],
+   "old26": [
+    11,
+    "J6",
+    -902071055,
+    1753154019
+   ]
+  },
+  "traces": {
+   "22": [
+    {
+     "q": 0,
+     "R": 1322641906,
+     "storyR": 892597339,
+     "hash": "517cac40edd157ecd41ec5b3bed4879c11886576420162af24a41b9892450729",
+     "luis": null
+    },
+    {
+     "q": 1,
+     "R": 1205666609,
+     "storyR": -1383226056,
+     "hash": "29b3c3d75cfeaaf481b63d0160524ae4bfae32f53318d14850aa51180d2731ae",
+     "luis": null
+    },
+    {
+     "q": 2,
+     "R": 1607797188,
+     "storyR": -868365683,
+     "hash": "f2f8b8d9e4c6f7f2ec75c44922aeb577adb9e1073c84c8d3ab28e9ad39e0b728",
+     "luis": null
+    },
+    {
+     "q": 3,
+     "R": 1186268506,
+     "storyR": 1918072582,
+     "hash": "06ddf422c123e6c4cf02fef87402b2e9f6f36f0123e5dc3a9ae801c2820187f9",
+     "luis": null
+    },
+    {
+     "q": 4,
+     "R": 1467178285,
+     "storyR": -662304198,
+     "hash": "aa488d4295b2b2cc22151a37e1b4b04223cd6b59c676a906bb5cdad6f4a67bb5",
+     "luis": null
+    },
+    {
+     "q": 5,
+     "R": 485331430,
+     "storyR": -2042950835,
+     "hash": "fa64906012214a9e986fad67b76b4d3a77be4994143b91dd78920c9770f71022",
+     "luis": null
+    },
+    {
+     "q": 6,
+     "R": 1718697570,
+     "storyR": 239534154,
+     "hash": "c3cb556317a7857169cd3ad5879174527dc6d005b8a83029d36b348e038633a9",
+     "luis": null
+    },
+    {
+     "q": 7,
+     "R": 1177966777,
+     "storyR": 1645325782,
+     "hash": "f16f7b1b2e597c7dac686aad1a3c668f1c37dcafd87074021d79ccf0e7e78627",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 8,
+     "R": 1214933571,
+     "storyR": -1630827865,
+     "hash": "654bb4bbd5c6b605ccfaa641b1950574cb931d33b877f0df50c52a28190f13dd",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 9,
+     "R": 560369001,
+     "storyR": 651657124,
+     "hash": "d6412c519d940be7a415a1016afd1d6a9f5ec38dafb879670c83016033d58f89",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 10,
+     "R": 18534225,
+     "storyR": -2120543247,
+     "hash": "b34b4a9b3852a8377469efc8ebc90ed27160728e378086019728567a72c4e1c3",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 11,
+     "R": -955736330,
+     "storyR": -533835125,
+     "hash": "3d9477ef39f608a6e366b1af51a55f95668e055595cb5b40c1a79d5c6f52bee3",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 12,
+     "R": -471181157,
+     "storyR": -1282646092,
+     "hash": "efb3b5608a79b9e5b02bd40d20906f7d72eeec577b276ed5ca83bd670b2d7abd",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 13,
+     "R": 137925613,
+     "storyR": -767785719,
+     "hash": "93de1e94f3fe6e544060cc3ee6ed596fd6bfa456658fe9aeb6e30c6529d55d94",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "hash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 15,
+     "R": 372065484,
+     "storyR": 1513784564,
+     "hash": "d146026996c36663b9235ff826840a59b9bc71ae6893b90c4dda7808ab517b22",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 16,
+     "R": 849044357,
+     "storyR": 1332868070,
+     "hash": "a30656f27bc9f29b65a74597b60a551b62162982c4a1da8a914ee896aefb357b",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 17,
+     "R": -708273271,
+     "storyR": -183237261,
+     "hash": "07df8594574fa8824c332b6a94c11d5faaa738dceea248f35ee2de4edde15b28",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 18,
+     "R": -306142692,
+     "storyR": -555977346,
+     "hash": "30d7159b2bb5d3a8e30c3fdcd4f48c58bc9da1cab14528378cede2e3e5d3d331",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 19,
+     "R": 1167835636,
+     "storyR": -992658628,
+     "hash": "7f4eb6d953fb956af0b88896a28af5aecc12f72abc65c5c8a58c6b7cbe564d04",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 20,
+     "R": -991927168,
+     "storyR": -1109633925,
+     "hash": "4ba708a6db2b757caec85a7b378733e23a14d7d1904d9ab3a47e64886fd151c3",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 21,
+     "R": 752968548,
+     "storyR": 2086511219,
+     "hash": "4a266a2598df2111cb5c8fc11fe0cba125f36e871fc49a476b30973bed968e8b",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 22,
+     "R": -627678089,
+     "storyR": 74028912,
+     "hash": "25e44dd0e53b24f866653ab04d56525dd36ef3cec043b51d798168487fbbd00b",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 23,
+     "R": 865887619,
+     "storyR": 1118902258,
+     "hash": "08c37b922e70ac704512d7e243960e21634a389c7daed1781e78bb4b786d3446",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 24,
+     "R": -1045686697,
+     "storyR": -1653298113,
+     "hash": "5170fbfe178b805db6f6f2b10b123fb59d26a2546fae7d07bebf7ebf8622350d",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 25,
+     "R": 1293163189,
+     "storyR": -826308055,
+     "hash": "373aaa2132702a04548b883811da2ec837bfc82cd0d7d253e2491e98f533af1f",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 26,
+     "R": 1081941495,
+     "storyR": -1639060219,
+     "hash": "e600f5e973ca6b2f5b0ea6e0af079da6328027a5ccef5cba2dd52ac0a9f1d40c",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 27,
+     "R": -2122694655,
+     "storyR": -1763611816,
+     "hash": "e44cf16332090aee4d8980cbe2eced3f0ea2d0884a35e20d27248df82d67a6fb",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 28,
+     "R": -1006303812,
+     "storyR": -112962497,
+     "hash": "7602b027b6f3a102eab636bc2e6508204fd0243c6e65b756c2450e7da96d5249",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 29,
+     "R": -668114430,
+     "storyR": -797832267,
+     "hash": "9add2f4d14ab1e7d414c54ad08e93aa1c3f110bd124a306e66e94902293b10e5",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 30,
+     "R": -480536342,
+     "storyR": -346913091,
+     "hash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 31,
+     "R": 1649110539,
+     "storyR": 2044056189,
+     "hash": "6616f4e70c06fe963d023d22fde3d6b787c47b5809002e8cc28425658c731e9d",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    }
+   ],
+   "24": [
+    {
+     "q": 0,
+     "R": 1322641906,
+     "storyR": 892597339,
+     "hash": "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646",
+     "luis": null
+    },
+    {
+     "q": 1,
+     "R": 1205666609,
+     "storyR": -1383226056,
+     "hash": "f56d5364a130361d332da511c99afdb2e3c05ef90451e3e08a7d27581f5db313",
+     "luis": null
+    },
+    {
+     "q": 2,
+     "R": 1607797188,
+     "storyR": -868365683,
+     "hash": "5e394b71d2370a19f00456b8fe6c81f607dd54b5879ad592062ca029681c41d7",
+     "luis": null
+    },
+    {
+     "q": 3,
+     "R": 1186268506,
+     "storyR": 1918072582,
+     "hash": "c94f6207950a08be411a11a4c04c7c1b924dd6e455454ec591960adfbba194e7",
+     "luis": null
+    },
+    {
+     "q": 4,
+     "R": 1467178285,
+     "storyR": -662304198,
+     "hash": "35aeb05d19b7b4ce5ada05088929bf6ad6853b4a8af68a0d858796144c43a7a9",
+     "luis": null
+    },
+    {
+     "q": 5,
+     "R": 485331430,
+     "storyR": -2042950835,
+     "hash": "05b5c3b9952484180a323c5f4b3b2a91aad138e779313f62b8f2700a7960f797",
+     "luis": null
+    },
+    {
+     "q": 6,
+     "R": 1718697570,
+     "storyR": 239534154,
+     "hash": "62ba49aa2876f6f879ee24ebc3c0a7d4d94d6b763d0a724e9402fc7856dbfd33",
+     "luis": null
+    },
+    {
+     "q": 7,
+     "R": 1177966777,
+     "storyR": 1645325782,
+     "hash": "88e30ed68587580626d5ee96a6b91d4e65036caea21d06697a56a354f8f6b2ce",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 8,
+     "R": 1214933571,
+     "storyR": -1630827865,
+     "hash": "1cd97b3eb1eb2f3979c745d243622b842adfbe410874bf9f48e0cb4f97d57a02",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 9,
+     "R": 560369001,
+     "storyR": 651657124,
+     "hash": "e8a5c4e3510be0360b167d50454a3bea2fbce6e8794d166f4ff054341b280ee8",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 10,
+     "R": 18534225,
+     "storyR": -2120543247,
+     "hash": "a377c19834b8916735de001764eebba3819b0d5c2cb2ff6b15287a63c2c0e912",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 11,
+     "R": -955736330,
+     "storyR": -533835125,
+     "hash": "043d4b2f460e112411e1472ea3ffc7528658c1ce785464b58cc4e2dee8a28e4d",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 12,
+     "R": -471181157,
+     "storyR": -1282646092,
+     "hash": "798e547625f832fed1fe3e7249c9e4a85353bace38787673c30bcb0bae1b16ef",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 13,
+     "R": 137925613,
+     "storyR": -767785719,
+     "hash": "ee0433f72ab2587f90ab002327d9fa633bc15ccde4794c2ad8bfc933f0f179be",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "hash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 15,
+     "R": 372065484,
+     "storyR": 1513784564,
+     "hash": "7a193d960c1d52e95dc4d41528bf956b83e95aa0f5398e773e03e644630ea637",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 16,
+     "R": 849044357,
+     "storyR": 1332868070,
+     "hash": "636cb4e69cb13ffa73cbaf74c68d9e9dcf7f5e6eca99986923aec4d59b6fb6b5",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 17,
+     "R": -708273271,
+     "storyR": -183237261,
+     "hash": "f702bff37fd025b6b00ab9d2a6b86f1a872e75db8dc8456a2eae3808a208e194",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 18,
+     "R": -306142692,
+     "storyR": -555977346,
+     "hash": "0fdfd913bb60a9ff98336b836c58e71f8dd682761f85d05fcc580de47a9df271",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 19,
+     "R": 1167835636,
+     "storyR": -992658628,
+     "hash": "2ddb1c42c9fd1ffba44d4e21db28e2560002ad425eccd740931d5c9de82b7ffc",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 20,
+     "R": -991927168,
+     "storyR": -1109633925,
+     "hash": "40d1869c61c0114e22e1e6a02daa1ef0842b49582156a558da9d1c65ee700076",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 21,
+     "R": 752968548,
+     "storyR": 2086511219,
+     "hash": "08ece358c32701c92c3e0ec489079061bd24f53b2689597dd0b20db32a53a305",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 22,
+     "R": -627678089,
+     "storyR": 74028912,
+     "hash": "256be843390fe8c843435adbacbfd6c929ae7f2b906985be4677370e81df3a54",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 23,
+     "R": 865887619,
+     "storyR": 1118902258,
+     "hash": "f86f3dd5d36a50261084bf73c98438f8b585fe1784643332753518c211528f15",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 24,
+     "R": -1045686697,
+     "storyR": -1653298113,
+     "hash": "2710ee2ea3d81af07aafc8aec359cd8b0447dd5e2d0303ef6b7bdbbdd3752cec",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 25,
+     "R": 1293163189,
+     "storyR": -826308055,
+     "hash": "41d6ead4ff3579e200397ea80bbba486f834ff835844c80b2e64d3c8fd5da248",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 26,
+     "R": 1081941495,
+     "storyR": -1639060219,
+     "hash": "cb2de8991dd9b9ee607e9f40b91b92c18d4a6f8eba1d12f6a0f075d1fa5a24d9",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 27,
+     "R": -2122694655,
+     "storyR": -1763611816,
+     "hash": "dbb52da4d20e812ede669902ae80ba9c650583bddf78ea2bbf2c695ec46c7e63",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 28,
+     "R": -1006303812,
+     "storyR": -112962497,
+     "hash": "10c4e2a120d67e4a662083ba1bfb1c98d19687cab2c56748646f90b2d85a30e9",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 29,
+     "R": -668114430,
+     "storyR": -797832267,
+     "hash": "395fa19c5ddabb4d5daa8996d033f40e1d4f2063ccf955c35cdc424394635782",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 30,
+     "R": -480536342,
+     "storyR": -346913091,
+     "hash": "d71303bad00c219f3da21971bcf1a72220052d902dedcae3e8104af24b32db83",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    {
+     "q": 31,
+     "R": 1649110539,
+     "storyR": 2044056189,
+     "hash": "81c99d0a5950a0563c9ef4ba4e53fe2767893a83c176c78a530b1647ce1ba9e7",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    }
+   ],
+   "26": [
+    {
+     "q": 0,
+     "R": 1322641906,
+     "storyR": 892597339,
+     "hash": "ac162ed009b2a7f2cd07ea345f02972fa32675a954c3dfec0c9d1bfd58d7b646",
+     "luis": null
+    },
+    {
+     "q": 1,
+     "R": 1205666609,
+     "storyR": -1383226056,
+     "hash": "f56d5364a130361d332da511c99afdb2e3c05ef90451e3e08a7d27581f5db313",
+     "luis": null
+    },
+    {
+     "q": 2,
+     "R": 1607797188,
+     "storyR": -868365683,
+     "hash": "5e394b71d2370a19f00456b8fe6c81f607dd54b5879ad592062ca029681c41d7",
+     "luis": null
+    },
+    {
+     "q": 3,
+     "R": 1186268506,
+     "storyR": 1918072582,
+     "hash": "c94f6207950a08be411a11a4c04c7c1b924dd6e455454ec591960adfbba194e7",
+     "luis": null
+    },
+    {
+     "q": 4,
+     "R": 1467178285,
+     "storyR": -662304198,
+     "hash": "35aeb05d19b7b4ce5ada05088929bf6ad6853b4a8af68a0d858796144c43a7a9",
+     "luis": null
+    },
+    {
+     "q": 5,
+     "R": 485331430,
+     "storyR": -2042950835,
+     "hash": "05b5c3b9952484180a323c5f4b3b2a91aad138e779313f62b8f2700a7960f797",
+     "luis": null
+    },
+    {
+     "q": 6,
+     "R": 1718697570,
+     "storyR": 239534154,
+     "hash": "62ba49aa2876f6f879ee24ebc3c0a7d4d94d6b763d0a724e9402fc7856dbfd33",
+     "luis": null
+    },
+    {
+     "q": 7,
+     "R": 1177966777,
+     "storyR": 1645325782,
+     "hash": "88e30ed68587580626d5ee96a6b91d4e65036caea21d06697a56a354f8f6b2ce",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 8,
+     "R": 1214933571,
+     "storyR": -1630827865,
+     "hash": "1cd97b3eb1eb2f3979c745d243622b842adfbe410874bf9f48e0cb4f97d57a02",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 9,
+     "R": 560369001,
+     "storyR": 651657124,
+     "hash": "e8a5c4e3510be0360b167d50454a3bea2fbce6e8794d166f4ff054341b280ee8",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 10,
+     "R": 18534225,
+     "storyR": -2120543247,
+     "hash": "a377c19834b8916735de001764eebba3819b0d5c2cb2ff6b15287a63c2c0e912",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 11,
+     "R": -955736330,
+     "storyR": -533835125,
+     "hash": "043d4b2f460e112411e1472ea3ffc7528658c1ce785464b58cc4e2dee8a28e4d",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 12,
+     "R": -471181157,
+     "storyR": -1282646092,
+     "hash": "798e547625f832fed1fe3e7249c9e4a85353bace38787673c30bcb0bae1b16ef",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 13,
+     "R": 137925613,
+     "storyR": -767785719,
+     "hash": "ee0433f72ab2587f90ab002327d9fa633bc15ccde4794c2ad8bfc933f0f179be",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "hash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 15,
+     "R": 372065484,
+     "storyR": 881948894,
+     "hash": "303d0ca546538f449c3b8870fc9281d1b0f3b7db42f2cbd9038e0a9edddf2337",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 16,
+     "R": 849044357,
+     "storyR": -1322357004,
+     "hash": "39ced78d3c65db4ce657ea4179813d10b4cb69381af42cd6cb1f79e592dda382",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 17,
+     "R": -708273271,
+     "storyR": 1456504961,
+     "hash": "2deb78258b8e9063fe1fe26fe136a3105364a267021da52e9f9598c3f681c656",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 18,
+     "R": -306142692,
+     "storyR": 515870403,
+     "hash": "7aabcd89bbbbbc76f58c5e76766c7ac92dce25cb87b9469cd7e1bf5ff17a5f27",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 19,
+     "R": 1167835636,
+     "storyR": 455260003,
+     "hash": "1c1a7e0428b9173a1f0472de1f5de2dca5135a5d59107b22f262a9e7574ec238",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 20,
+     "R": -991927168,
+     "storyR": 1601956046,
+     "hash": "bdcba5773319dfaf373ba0e9c104c87227855d73e736e1425970c175f288989f",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 21,
+     "R": 752968548,
+     "storyR": 789203882,
+     "hash": "5273b59ed3732d8be4088c1ff8b2275145243d118e9a39559bb14af157821d8c",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 22,
+     "R": -627678089,
+     "storyR": -2046937686,
+     "hash": "85cdbd4277b36971be097a55c3816cc970a37a3105cc6ec58efc42a2f74f98d0",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 23,
+     "R": 865887619,
+     "storyR": 2100749113,
+     "hash": "5c81c266b2f48d6a63124545b5dabf80422bd334a28e7eb3b56daa44c8675e9d",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 24,
+     "R": -1045686697,
+     "storyR": -479627667,
+     "hash": "393fef87b147fc0f8a77386de85e8f166108949503ca784a73e71e09b2a65d61",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 25,
+     "R": 1293163189,
+     "storyR": 539185982,
+     "hash": "5fbb6aff38e52c459d0efab8c0b41da9df552f82e18bf69814663aa850be4d65",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 26,
+     "R": 1081941495,
+     "storyR": -209624985,
+     "hash": "0830fa7d3ca00509ddc56b94a6ecdbe4d7cbad15d08ffbc174a2a32cc7a97bb9",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 27,
+     "R": -2122694655,
+     "storyR": -902071055,
+     "hash": "bc7ab0e9d71ec76dbdf55a646092acaec90b63ff5f28a72578026b32f8406225",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 28,
+     "R": -1006303812,
+     "storyR": -1650882022,
+     "hash": "32b69eab27bcb02a64e1be382a3be227a71c59d18d1792e238c8620ce84a240d",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 29,
+     "R": -668114430,
+     "storyR": 63708494,
+     "hash": "2f00e1453734b219a82a24b3c1cb9c44ef8cd725b589aa14f26699d5c14535f0",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 30,
+     "R": -480536342,
+     "storyR": -2012715010,
+     "hash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 31,
+     "R": 434227796,
+     "storyR": 818266349,
+     "hash": "6010195c5b4064000256b8984ee7403449a2169ba1bdd1f380858bfec1ea8dcf",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    }
+   ],
+   "old26": [
+    {
+     "q": 0,
+     "R": 1322641906,
+     "storyR": 892597339,
+     "hash": "517cac40edd157ecd41ec5b3bed4879c11886576420162af24a41b9892450729",
+     "luis": null
+    },
+    {
+     "q": 1,
+     "R": 1205666609,
+     "storyR": -1383226056,
+     "hash": "29b3c3d75cfeaaf481b63d0160524ae4bfae32f53318d14850aa51180d2731ae",
+     "luis": null
+    },
+    {
+     "q": 2,
+     "R": 1607797188,
+     "storyR": -868365683,
+     "hash": "f2f8b8d9e4c6f7f2ec75c44922aeb577adb9e1073c84c8d3ab28e9ad39e0b728",
+     "luis": null
+    },
+    {
+     "q": 3,
+     "R": 1186268506,
+     "storyR": 1918072582,
+     "hash": "06ddf422c123e6c4cf02fef87402b2e9f6f36f0123e5dc3a9ae801c2820187f9",
+     "luis": null
+    },
+    {
+     "q": 4,
+     "R": 1467178285,
+     "storyR": -662304198,
+     "hash": "aa488d4295b2b2cc22151a37e1b4b04223cd6b59c676a906bb5cdad6f4a67bb5",
+     "luis": null
+    },
+    {
+     "q": 5,
+     "R": 485331430,
+     "storyR": -2042950835,
+     "hash": "fa64906012214a9e986fad67b76b4d3a77be4994143b91dd78920c9770f71022",
+     "luis": null
+    },
+    {
+     "q": 6,
+     "R": 1718697570,
+     "storyR": 239534154,
+     "hash": "c3cb556317a7857169cd3ad5879174527dc6d005b8a83029d36b348e038633a9",
+     "luis": null
+    },
+    {
+     "q": 7,
+     "R": 1177966777,
+     "storyR": 1645325782,
+     "hash": "f16f7b1b2e597c7dac686aad1a3c668f1c37dcafd87074021d79ccf0e7e78627",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 8,
+     "R": 1214933571,
+     "storyR": -1630827865,
+     "hash": "654bb4bbd5c6b605ccfaa641b1950574cb931d33b877f0df50c52a28190f13dd",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 9,
+     "R": 560369001,
+     "storyR": 651657124,
+     "hash": "d6412c519d940be7a415a1016afd1d6a9f5ec38dafb879670c83016033d58f89",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 10,
+     "R": 18534225,
+     "storyR": -2120543247,
+     "hash": "b34b4a9b3852a8377469efc8ebc90ed27160728e378086019728567a72c4e1c3",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 11,
+     "R": -955736330,
+     "storyR": -533835125,
+     "hash": "3d9477ef39f608a6e366b1af51a55f95668e055595cb5b40c1a79d5c6f52bee3",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 12,
+     "R": -471181157,
+     "storyR": -1282646092,
+     "hash": "efb3b5608a79b9e5b02bd40d20906f7d72eeec577b276ed5ca83bd670b2d7abd",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 13,
+     "R": 137925613,
+     "storyR": -767785719,
+     "hash": "93de1e94f3fe6e544060cc3ee6ed596fd6bfa456658fe9aeb6e30c6529d55d94",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "hash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 15,
+     "R": 372065484,
+     "storyR": 881948894,
+     "hash": "b0f66dccf0e504909a9cff6b8a37716855aecf49c24ec03daf33518a7ac1305c",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 16,
+     "R": 849044357,
+     "storyR": -1322357004,
+     "hash": "26d809171917503f43672817d112aa27f76066e76792c7ada2908211ab33cdc2",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 17,
+     "R": -708273271,
+     "storyR": 1456504961,
+     "hash": "99ce3768ea18a9c5f7c41c24e6d1d7fd36e1405a996fa385f8322255cae0fb38",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 18,
+     "R": -306142692,
+     "storyR": 515870403,
+     "hash": "9099d8ccf1681756011f9254bdfb20a6eff4ed5c8052baf737d596b42d2e3a7f",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 19,
+     "R": 1167835636,
+     "storyR": 455260003,
+     "hash": "da06463b717b8c5b7fdf670db41c047b0d9683af6b30737e8215a6a2d43a8d4a",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 20,
+     "R": -991927168,
+     "storyR": 1601956046,
+     "hash": "0e9efb75f7adcd4d42ba0fcbac908b7d87f3ce404990a1d81efc2eac9eab1be8",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 21,
+     "R": 752968548,
+     "storyR": 789203882,
+     "hash": "fe6c577d0337b7e7620623ae50e420e78c62ec9996cbf4d3e511d72cf3e17999",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 22,
+     "R": -627678089,
+     "storyR": -2046937686,
+     "hash": "c75a04c544986544f0972c67469402fe02c421b43a04f34f05e662c267506aa1",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 23,
+     "R": 865887619,
+     "storyR": 2100749113,
+     "hash": "a2871f2aee1632a64724c56e10c6ff21f272c0241858dc952f87b77c50c07c9a",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 24,
+     "R": -1045686697,
+     "storyR": -479627667,
+     "hash": "1f54c6e5ef6a5c6e3a9ceecda8e9a285587013988318c968284d3c9065562a16",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 25,
+     "R": 1293163189,
+     "storyR": 539185982,
+     "hash": "8fd8ec43e5ebef599c7e66cc2978862ab5c57050635164e8cf2f52ef89f977b0",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 26,
+     "R": 1081941495,
+     "storyR": -209624985,
+     "hash": "a2bdcb9f2e7a0a990c89b8f0f94e1a62d7667251738c2fe86d6e148b5e803cde",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 27,
+     "R": -2122694655,
+     "storyR": -902071055,
+     "hash": "f2ee09d18e47bdd83b729b9f6dcb6fca9b1145d2b2cf9d8953221bff3fd244b4",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 28,
+     "R": -1006303812,
+     "storyR": -1650882022,
+     "hash": "187d8ea94fd1def082c0e334d835d583d5b77bf5c3f34580873a6c04defb1fa0",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 29,
+     "R": -668114430,
+     "storyR": 63708494,
+     "hash": "f4a50b5a81397f21be52b495ada17a605bb8cb97fa436f364b0656367149b9ea",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 30,
+     "R": -480536342,
+     "storyR": -2012715010,
+     "hash": "b3027468f00fc730fdc2721531cab22297d73a7b7b3c3af9a8697467186a3478",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    {
+     "q": 31,
+     "R": 434227796,
+     "storyR": 818266349,
+     "hash": "e4dd3637c4cb2db97ace15dd4d0ec07ffe1489f0837d493d1fdbceffb1b60ee7",
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    }
+   ]
+  },
+  "q30Luis": {
+   "22": {
+    "nm": "Luis Nguyen",
+    "lv": "USH",
+    "out": {
+     "q": 23,
+     "how": "retired"
+    }
+   },
+   "24": {
+    "nm": "Luis Nguyen",
+    "lv": "USH",
+    "out": {
+     "q": 23,
+     "how": "retired"
+    }
+   },
+   "26": {
+    "nm": "Luis Nguyen",
+    "lv": "SH",
+    "out": null
+   },
+   "old26": {
+    "nm": "Luis Nguyen",
+    "lv": "SH",
+    "out": null
+   }
+  },
+  "q31RaceAtFirstMainDiffR": {
+   "22": {
+    "q": 31,
+    "R": -1757600245,
+    "ch": "USH",
+    "id": 3155,
+    "state": "MA",
+    "party": "D",
+    "ids": [
+     50146
+    ]
+   },
+   "24": {
+    "q": 31,
+    "R": -1757600245,
+    "ch": "USH",
+    "id": 3155,
+    "state": "MA",
+    "party": "D",
+    "ids": [
+     50146
+    ]
+   },
+   "26": {
+    "q": 31,
+    "R": -1757600245,
+    "ch": "USH",
+    "id": 3155,
+    "state": "MA",
+    "party": "D",
+    "ids": []
+   },
+   "old26": {
+    "q": 31,
+    "R": -1757600245,
+    "ch": "USH",
+    "id": 3155,
+    "state": "MA",
+    "party": "D",
+    "ids": []
+   }
+  },
+  "traceLengths": {
+   "22": 32,
+   "24": 32,
+   "26": 32,
+   "old26": 32
+  },
+  "actions": {
+   "22": {
+    "count": 135
+   },
+   "24": {
+    "count": null
+   },
+   "26": {
+    "count": 130
+   },
+   "old26": {
+    "count": null
+   }
+  },
+  "compare": {
+   "node22HashMismatchesWork": [],
+   "node22HashEqualCount": 32,
+   "node22DecisionsEqualWork": true,
+   "node26WindowsHashMismatchesWork": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "node26WindowsHashEqualQuarters": [
+    0,
+    1,
+    2,
+    3,
+    13,
+    14
+   ],
+   "node26WindowsRMatchesWorkAllQuarters": true,
+   "node26WindowsDecisionsEqualWork": true,
+   "q15TitlesMatchWork": {
+    "node22": true,
+    "node26": true
+   },
+   "node22vs26FirstHashDiff": 0,
+   "node22vs26FirstRDiff": 31,
+   "node22vs24FirstHashDiff": 0,
+   "node26vs24FirstHashDiff": 15,
+   "node26vs24FirstRDiff": 31,
+   "old26VsNode22FirstHashDiff": 15,
+   "old26VsWorkOldHashMismatches": [],
+   "old26RMatchesNode26AllQuarters": true,
+   "q15FirstTwoPairs": {
+    "node22": [
+     [
+      "J2",
+      "J1",
+      0.05222320789471269,
+      0.5980958612635732,
+      -0.3633599231066183
+     ],
+     [
+      "J3",
+      "J2",
+      0.22576759895309806,
+      0.7628393061459064,
+      -0.29655322333797807
+     ]
+    ],
+    "node26": [
+     [
+      "J2",
+      "J1",
+      0.05222320789471269,
+      0.5980958612635732,
+      -0.3633599231066183
+     ],
+     [
+      "J3",
+      "J1",
+      0.22576759895309806,
+      0.7628393061459064,
+      -0.2626880834950134
+     ]
+    ],
+    "sameFirstPair": true,
+    "pair1DrawsEqual": true,
+    "pair1OpponentDiffers": true
+   },
+   "q30LuisMatchesWork": {
+    "node22": true,
+    "node26": true
+   },
+   "q31RaceMatchesWorkPool": {
+    "node22": true,
+    "node26": true
+   },
+   "node22vs24FirstRDiff": -1
+  },
+  "callStream": {
+   "totalDraws22": 124680,
+   "totalDraws26": 124532,
+   "mainDraws22": 104213,
+   "mainDraws26": 104346,
+   "storyDraws22": 20467,
+   "storyDraws26": 20186,
+   "firstDifferingCallIndexIncludingStory": 39635,
+   "firstDifferingCall22": [
+    15,
+    -186025875,
+    0.7397126026917249,
+    0,
+    15
+   ],
+   "firstDifferingCall26": [
+    15,
+    1513784564,
+    0.8657709937542677,
+    1,
+    15
+   ],
+   "firstMainStreamDiffIndex": 93973,
+   "firstMainRows": [
+    {
+     "i": 93972,
+     "node22": {
+      "q": 31,
+      "preR": 705801238,
+      "value": 0.10004154359921813,
+      "depth": 0,
+      "stack": [
+       "at chamberRace (campaign.js:58:6)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)",
+       "at Object.run (C:\\Users\\dquan\\Projects\\Republic-worktrees\\determinism-independent\\tests\\harness.js:15:39)"
+      ]
+     },
+     "node26": {
+      "q": 31,
+      "preR": 705801238,
+      "value": 0.10004154359921813,
+      "depth": 0,
+      "stack": [
+       "at chamberRace (campaign.js:58:6)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)",
+       "at Object.run (C:\\Users\\dquan\\Projects\\Republic-worktrees\\determinism-independent\\tests\\harness.js:15:39)"
+      ]
+     }
+    },
+    {
+     "i": 93973,
+     "node22": {
+      "q": 31,
+      "preR": -1757600245,
+      "value": 0.13558173715136945,
+      "depth": 0,
+      "stack": [
+       "at challenger (campaign.js:38:204)",
+       "at chamberRace (campaign.js:61:11)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)"
+      ]
+     },
+     "node26": {
+      "q": 31,
+      "preR": -1757600245,
+      "value": 0.13558173715136945,
+      "depth": 0,
+      "stack": [
+       "at freshFor (campaign.js:15:88)",
+       "at challenger (campaign.js:38:274)",
+       "at chamberRace (campaign.js:61:11)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)"
+      ]
+     }
+    },
+    {
+     "i": 93974,
+     "node22": {
+      "q": 31,
+      "preR": 73965568,
+      "value": 0.26212161243893206,
+      "depth": 0,
+      "stack": [
+       "at gs (util.js:6:46)",
+       "at vs (politics.js:13:337)",
+       "at chamberRace (campaign.js:61:35)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)"
+      ]
+     },
+     "node26": {
+      "q": 31,
+      "preR": 73965568,
+      "value": 0.26212161243893206,
+      "depth": 0,
+      "stack": [
+       "at pick (util.js:6:93)",
+       "at nmem (congress.js:13:87)",
+       "at freshFor (campaign.js:16:135)",
+       "at challenger (campaign.js:38:274)",
+       "at chamberRace (campaign.js:61:11)",
+       "at campElection (career.js:153:286)"
+      ]
+     }
+    }
+   ],
+   "rMinus1757600245": {
+    "index22": 93973,
+    "index26": 93973,
+    "node22": [
+     {
+      "q": 31,
+      "preR": 705801238,
+      "value": 0.10004154359921813,
+      "depth": 0,
+      "stack": [
+       "at chamberRace (campaign.js:58:6)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)",
+       "at Object.run (C:\\Users\\dquan\\Projects\\Republic-worktrees\\determinism-independent\\tests\\harness.js:15:39)"
+      ]
+     },
+     {
+      "q": 31,
+      "preR": -1757600245,
+      "value": 0.13558173715136945,
+      "depth": 0,
+      "stack": [
+       "at challenger (campaign.js:38:204)",
+       "at chamberRace (campaign.js:61:11)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)"
+      ]
+     },
+     {
+      "q": 31,
+      "preR": 73965568,
+      "value": 0.26212161243893206,
+      "depth": 0,
+      "stack": [
+       "at gs (util.js:6:46)",
+       "at vs (politics.js:13:337)",
+       "at chamberRace (campaign.js:61:35)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)"
+      ]
+     }
+    ],
+    "node26": [
+     {
+      "q": 31,
+      "preR": 705801238,
+      "value": 0.10004154359921813,
+      "depth": 0,
+      "stack": [
+       "at chamberRace (campaign.js:58:6)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)",
+       "at Object.run (C:\\Users\\dquan\\Projects\\Republic-worktrees\\determinism-independent\\tests\\harness.js:15:39)"
+      ]
+     },
+     {
+      "q": 31,
+      "preR": -1757600245,
+      "value": 0.13558173715136945,
+      "depth": 0,
+      "stack": [
+       "at freshFor (campaign.js:15:88)",
+       "at challenger (campaign.js:38:274)",
+       "at chamberRace (campaign.js:61:11)",
+       "at campElection (career.js:153:286)",
+       "at elect (sim.js:23:10)",
+       "at tick (sim.js:16:323)"
+      ]
+     },
+     {
+      "q": 31,
+      "preR": 73965568,
+      "value": 0.26212161243893206,
+      "depth": 0,
+      "stack": [
+       "at pick (util.js:6:93)",
+       "at nmem (congress.js:13:87)",
+       "at freshFor (campaign.js:16:135)",
+       "at challenger (campaign.js:38:274)",
+       "at chamberRace (campaign.js:61:11)",
+       "at campElection (career.js:153:286)"
+      ]
+     }
+    ]
+   },
+   "q15StoryDraws": {
+    "node22": 1383,
+    "node26": 1385,
+    "firstDiffIndex": 1383,
+    "node26FirstDiff": [
+     15,
+     1513784564,
+     0.8657709937542677,
+     1,
+     15
+    ]
+   }
+  }
+ },
+ "controls": {
+  "identity": {
+   "first": "J4",
+   "comparisons": 12,
+   "storyQ30": -2012715010,
+   "retirement": null,
+   "mainQ31": 434227796,
+   "saveHash": "da85b4046ab779181d9858ee2fd2de6892f1a7df7a53461b1ddbc8b6988ba9be",
+   "matchesWork": true
+  },
+  "count": {
+   "first": "J3",
+   "comparisons": 11,
+   "storyQ30": 980699446,
+   "retirement": {
+    "q": 23,
+    "how": "retired"
+   },
+   "mainQ31": -2014021087,
+   "saveHash": "d054bb67351e333af08ea7ff2f23a2d0d1b83c55e1f30f67fed6de2055a6240d",
+   "matchesWork": true
+  }
+ },
+ "panels": {
+  "jobs": [
+   {
+    "strategy": "cautious",
+    "st": "OH",
+    "pt": "D",
+    "sd": 301,
+    "q": 64
+   },
+   {
+    "strategy": "chaos",
+    "st": "TX",
+    "pt": "R",
+    "sd": 302,
+    "q": 64
+   },
+   {
+    "strategy": "idle",
+    "st": "NE",
+    "pt": "D",
+    "sd": 303,
+    "q": 64
+   },
+   {
+    "strategy": "statesman",
+    "st": "KY",
+    "pt": "R",
+    "sd": 304,
+    "q": 64
+   },
+   {
+    "strategy": "grassroots",
+    "st": "VT",
+    "pt": "D",
+    "sd": 305,
+    "q": 64
+   }
+  ],
+  "arms": {
+   "p22": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "native",
+     "execArgv": [],
+     "ms": 6841,
+     "held": 0,
+     "won": 4,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -2017578857,
+     "save": "d36da77a247e2f3ec085822841f3cc79ee8a4c1ab87590ebc58c68872972b9dd",
+     "trace15Hash": "d146026996c36663b9235ff826840a59b9bc71ae6893b90c4dda7808ab517b22"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "native",
+     "execArgv": [],
+     "ms": 8378,
+     "held": 0,
+     "won": 4,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 19,
+     "R": -115220975,
+     "save": "bd88d8cfa0b8d6cb9ee429a6b9523b81ba2faa247b67b57529bb370675e665e6",
+     "trace15Hash": "3d3edb7e09a4bdffaab6c04aeaafd07c2ea70af7704872ab66cf7ab929467cca"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "native",
+     "execArgv": [],
+     "ms": 6244,
+     "held": 0,
+     "won": 2,
+     "lost": 6,
+     "wonOffices": [
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1941425873,
+     "save": "72c409045deea5d44ec2c510f98f8eedc386b3b17b0d9db056751b208cba9d3c",
+     "trace15Hash": "0d2c5623fe9e9b459413442a65383fb02167f4c432732e99ba6d6d73619b7dc5"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "native",
+     "execArgv": [],
+     "ms": 7817,
+     "held": 0,
+     "won": 6,
+     "lost": 3,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "ush",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "gov",
+      "seat"
+     ],
+     "cash": 23,
+     "R": -1540341329,
+     "save": "9cfc3ad0dac9ecbb3b5fc37d347927972defcc621ffd434e94e1b96666774414",
+     "trace15Hash": "b30b485722803d39c335c8b3b562adbe3106be07423519c3a364a7aedefb1bd1"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "native",
+     "execArgv": [],
+     "ms": 7803,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 375081089,
+     "save": "af3829f52cd8fb3ae930bb0798581486b0322263289bfe3540b9fef11b25f902",
+     "trace15Hash": "6c30e2bd5a2ebce117269228fd1418cce9bd369bc76a652748f4407f10d6d129"
+    }
+   ],
+   "p26": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [],
+     "ms": 5286,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -457845138,
+     "save": "534788b97c0461a0d7a3480801591146127e067097479f36fa26cf6cde076ed8",
+     "trace15Hash": "303d0ca546538f449c3b8870fc9281d1b0f3b7db42f2cbd9038e0a9edddf2337"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [],
+     "ms": 5825,
+     "held": 1,
+     "won": 3,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 17,
+     "R": 1099075089,
+     "save": "44080737b02b3bb76681f9f89e14b69b208846412363d2186f1947922e0c8866",
+     "trace15Hash": "687f033376b8a9df38e22fc27c892d0ea4c7e33a113a88b809efd4be8efd31bc"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [],
+     "ms": 4486,
+     "held": 0,
+     "won": 1,
+     "lost": 7,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1846264770,
+     "save": "c5551e278cd61d6aedc31d04b3250e98d0b1c3aeb2092b465dadb674338b5400",
+     "trace15Hash": "e6833598dd238e275e4171cfceb51528fce519668f7e44424d3bf7a7da4273e0"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [],
+     "ms": 5356,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "seat",
+      "ush"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 108,
+     "R": 1077002245,
+     "save": "ccf5db835ada62285def923351379ab931cf96d784d7d6aa0b7659e8443f02bd",
+     "trace15Hash": "a952a0dec1046d93ab09a9c0bfae641baefd0139859d53432a8baf0122af7300"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [],
+     "ms": 5710,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1958608588,
+     "save": "37a4966017b137a916f808687d31d2b95abd72d0329543deb046c4251246dfdd",
+     "trace15Hash": "544dc52ac8781986fcb8eada617706d51d00b7c42f52847d677b6dadca220352"
+    }
+   ],
+   "p24": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "node": "v24.24.0",
+     "v8": "13.6.233.17-node.66",
+     "method": "native",
+     "execArgv": [],
+     "ms": 5449,
+     "held": 0,
+     "won": 4,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -2017578857,
+     "save": "9d092eefac82aba721e66c16fcd0c7a2f03a90b557c8ed400d671e2ab620982e",
+     "trace15Hash": "7a193d960c1d52e95dc4d41528bf956b83e95aa0f5398e773e03e644630ea637"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "node": "v24.24.0",
+     "v8": "13.6.233.17-node.66",
+     "method": "native",
+     "execArgv": [],
+     "ms": 6798,
+     "held": 0,
+     "won": 4,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 19,
+     "R": -115220975,
+     "save": "cc9a6469910c0cc6311220c4371322a3d4ab15ccaedf54ae7878330ef221a3dc",
+     "trace15Hash": "687f033376b8a9df38e22fc27c892d0ea4c7e33a113a88b809efd4be8efd31bc"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "node": "v24.24.0",
+     "v8": "13.6.233.17-node.66",
+     "method": "native",
+     "execArgv": [],
+     "ms": 5163,
+     "held": 0,
+     "won": 2,
+     "lost": 6,
+     "wonOffices": [
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1941425873,
+     "save": "1585be1684c97102a0e3e8b7479fc77c5b5982ded1b590263026c2b678a965df",
+     "trace15Hash": "e6833598dd238e275e4171cfceb51528fce519668f7e44424d3bf7a7da4273e0"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "node": "v24.24.0",
+     "v8": "13.6.233.17-node.66",
+     "method": "native",
+     "execArgv": [],
+     "ms": 6708,
+     "held": 0,
+     "won": 6,
+     "lost": 3,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "ush",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "gov",
+      "seat"
+     ],
+     "cash": 23,
+     "R": -1540341329,
+     "save": "7b7c38c07afae99f5a4b10bc03c1f7af86f895207689334672bb9b04f2b7744a",
+     "trace15Hash": "0f8cff52496404655cf35e380467a5b7151bee130c3f0a0f93bcfba87eb61ff1"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "node": "v24.24.0",
+     "v8": "13.6.233.17-node.66",
+     "method": "native",
+     "execArgv": [],
+     "ms": 6871,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 375081089,
+     "save": "6a7aba340504fb15b25eb686a12f3373449448648e5b7ac82c3eac8310c49f3f",
+     "trace15Hash": "ee6b84dd71801857ace18a64d65f8018115e2d0b6809b240b64521ce0c8376c2"
+    }
+   ],
+   "pold": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 5351,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -457845138,
+     "save": "55ed7faaaaa6c8f75c073faa06786ddb110f145cdfd3228e151499dc9cc1f0af",
+     "trace15Hash": "b0f66dccf0e504909a9cff6b8a37716855aecf49c24ec03daf33518a7ac1305c"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 5901,
+     "held": 1,
+     "won": 3,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 17,
+     "R": 1099075089,
+     "save": "caba7767d5030150f4f43bf746f2a9809f411950873017beaf9e4797ac6fe7c9",
+     "trace15Hash": "3d3edb7e09a4bdffaab6c04aeaafd07c2ea70af7704872ab66cf7ab929467cca"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 4200,
+     "held": 0,
+     "won": 1,
+     "lost": 7,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1846264770,
+     "save": "d357cb8c543c36a1e688140a22ba3c3e56a0e22667ec30ca0509b78273347140",
+     "trace15Hash": "0d2c5623fe9e9b459413442a65383fb02167f4c432732e99ba6d6d73619b7dc5"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 5138,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "seat",
+      "ush"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 108,
+     "R": 1077002245,
+     "save": "a6f3272b290496e329ebf2b86e8c6a94fb908a7cf7c69133563c9c58378c146f",
+     "trace15Hash": "f0294dc9a6bcfcea038c00de1d52c2fa24baa327d2df1a33b158248e19dd7456"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "native",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 5173,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1958608588,
+     "save": "f43cd45366583a9cf8cc8c6457f97ebcd1e09c0ffc7e5de28a47fcb6679c80d6",
+     "trace15Hash": "ed310fd1315437451c3ed289bb595e9c1ce56628352b7d31eb8c3d50ac8d0e5a"
+    }
+   ],
+   "pboth": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "binary",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 4549,
+     "held": 0,
+     "won": 4,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -2017578857,
+     "save": "d36da77a247e2f3ec085822841f3cc79ee8a4c1ab87590ebc58c68872972b9dd",
+     "trace15Hash": "d146026996c36663b9235ff826840a59b9bc71ae6893b90c4dda7808ab517b22"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "binary",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 5317,
+     "held": 0,
+     "won": 4,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 19,
+     "R": -115220975,
+     "save": "bd88d8cfa0b8d6cb9ee429a6b9523b81ba2faa247b67b57529bb370675e665e6",
+     "trace15Hash": "3d3edb7e09a4bdffaab6c04aeaafd07c2ea70af7704872ab66cf7ab929467cca"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "binary",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 4121,
+     "held": 0,
+     "won": 2,
+     "lost": 6,
+     "wonOffices": [
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1941425873,
+     "save": "72c409045deea5d44ec2c510f98f8eedc386b3b17b0d9db056751b208cba9d3c",
+     "trace15Hash": "0d2c5623fe9e9b459413442a65383fb02167f4c432732e99ba6d6d73619b7dc5"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "binary",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 5256,
+     "held": 0,
+     "won": 6,
+     "lost": 3,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "ush",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "gov",
+      "seat"
+     ],
+     "cash": 23,
+     "R": -1540341329,
+     "save": "9cfc3ad0dac9ecbb3b5fc37d347927972defcc621ffd434e94e1b96666774414",
+     "trace15Hash": "b30b485722803d39c335c8b3b562adbe3106be07423519c3a364a7aedefb1bd1"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "binary",
+     "execArgv": [
+      "--no-use-std-math-pow"
+     ],
+     "ms": 5225,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 375081089,
+     "save": "af3829f52cd8fb3ae930bb0798581486b0322263289bfe3540b9fef11b25f902",
+     "trace15Hash": "6c30e2bd5a2ebce117269228fd1418cce9bd369bc76a652748f4407f10d6d129"
+    }
+   ],
+   "preverse": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "plain",
+     "execArgv": [],
+     "ms": 6518,
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -457845138,
+     "save": "55ed7faaaaa6c8f75c073faa06786ddb110f145cdfd3228e151499dc9cc1f0af",
+     "trace15Hash": "b0f66dccf0e504909a9cff6b8a37716855aecf49c24ec03daf33518a7ac1305c"
+    },
+    {
+     "job": {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "plain",
+     "execArgv": [],
+     "ms": 7721,
+     "held": 1,
+     "won": 3,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 17,
+     "R": 1099075089,
+     "save": "caba7767d5030150f4f43bf746f2a9809f411950873017beaf9e4797ac6fe7c9",
+     "trace15Hash": "3d3edb7e09a4bdffaab6c04aeaafd07c2ea70af7704872ab66cf7ab929467cca"
+    },
+    {
+     "job": {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "plain",
+     "execArgv": [],
+     "ms": 5904,
+     "held": 0,
+     "won": 1,
+     "lost": 7,
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1846264770,
+     "save": "d357cb8c543c36a1e688140a22ba3c3e56a0e22667ec30ca0509b78273347140",
+     "trace15Hash": "0d2c5623fe9e9b459413442a65383fb02167f4c432732e99ba6d6d73619b7dc5"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "plain",
+     "execArgv": [],
+     "ms": 7228,
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "seat",
+      "ush"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 108,
+     "R": 1077002245,
+     "save": "a6f3272b290496e329ebf2b86e8c6a94fb908a7cf7c69133563c9c58378c146f",
+     "trace15Hash": "f0294dc9a6bcfcea038c00de1d52c2fa24baa327d2df1a33b158248e19dd7456"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "plain",
+     "execArgv": [],
+     "ms": 7754,
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": -1958608588,
+     "save": "f43cd45366583a9cf8cc8c6457f97ebcd1e09c0ffc7e5de28a47fcb6679c80d6",
+     "trace15Hash": "ed310fd1315437451c3ed289bb595e9c1ce56628352b7d31eb8c3d50ac8d0e5a"
+    }
+   ],
+   "k22": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "keys",
+     "execArgv": [],
+     "ms": 6630,
+     "held": 0,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1949191448,
+     "save": "8f3ac42bc7149c5ca2bf44f077e612e8ff6ae498779c8537443df2bf2a7a91ca",
+     "trace15Hash": "7057ec28250ecd510877e346d00215f8575faa32c21148be5054a7409a6df69e"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 12304,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "keys",
+     "execArgv": [],
+     "ms": 6976,
+     "held": 0,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ss",
+      "ss"
+     ],
+     "cash": 24,
+     "R": 1010656957,
+     "save": "6b60dd2a067da6844a05f52708a5a0ebd026a2608c6fa64811ec2f7dd9e1ca6b",
+     "trace15Hash": "1521528bb05d816acca6c687c339fa4fb56c8e2955f481c4df29faf244aedc79"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 12305,
+      "q": 64
+     },
+     "node": "v22.24.0",
+     "v8": "12.4.254.21-node.57",
+     "method": "keys",
+     "execArgv": [],
+     "ms": 7979,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": 986357298,
+     "save": "2c88574e9469a563edc0019bb72428b01a73c0664e6b8fd372c821b57f1bd22c",
+     "trace15Hash": "c33f0790c269742daaaf63f6c0e57ce02ef5d9de5cc5f78fc22f0a77befccf5e"
+    }
+   ],
+   "k26": [
+    {
+     "job": {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "keys",
+     "execArgv": [],
+     "ms": 4436,
+     "held": 0,
+     "won": 7,
+     "lost": 1,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "R": 1949191448,
+     "save": "51317fcf8883f2cb651421af1ff9981b1b28f829948128223dba3b28a43abd04",
+     "trace15Hash": "cf1acf4addbe086bafdb9c27ff88c981981d0483cceec21ae30ea5c58f3ece58"
+    },
+    {
+     "job": {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 12304,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "keys",
+     "execArgv": [],
+     "ms": 4784,
+     "held": 0,
+     "won": 6,
+     "lost": 2,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "ss",
+      "ss"
+     ],
+     "cash": 28,
+     "R": 2138869603,
+     "save": "43173613a85efcb826ddd8e90744b56a9ec81a6f48fb222c80ef09190c7b81ae",
+     "trace15Hash": "c86bf653b49c86e50f87e743fe072d37dfbe8807cfff4b567ca8282bc030d5ac"
+    },
+    {
+     "job": {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 12305,
+      "q": 64
+     },
+     "node": "v26.14.0",
+     "v8": "14.6.202.34-node.58",
+     "method": "keys",
+     "execArgv": [],
+     "ms": 4927,
+     "held": 1,
+     "won": 6,
+     "lost": 0,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "R": -1879174764,
+     "save": "5da5867bf5957c8847b408687d365f883564284ba7ca6684894eb4688df05f98",
+     "trace15Hash": "c6f987d888ff784d1649fff53a0596543f721dd58c13de7b98d70f8dbdb7d4fa"
+    }
+   ]
+  },
+  "compare": {
+   "p22VsWork": {
+    "saveMatches": 5,
+    "RMatches": 5,
+    "outcomeMatches": 5,
+    "mismatches": []
+   },
+   "p26WindowsVsWorkLinux": {
+    "saveMatches": 0,
+    "RMatches": 5,
+    "outcomeMatches": 5,
+    "mismatches": []
+   },
+   "poldVsWork": {
+    "saveMatches": 5,
+    "RMatches": 5,
+    "outcomeMatches": 5,
+    "mismatches": []
+   },
+   "pbothVsP22": {
+    "saveMatches": 5,
+    "RMatches": 5,
+    "outcomeMatches": 5,
+    "mismatches": []
+   },
+   "preverseVsPold": {
+    "saveMatches": 5,
+    "RMatches": 5,
+    "outcomeMatches": 5,
+    "mismatches": []
+   },
+   "pbothVsWorkP22": {
+    "saveMatches": 5,
+    "RMatches": 5,
+    "outcomeMatches": 5,
+    "mismatches": []
+   },
+   "preverseVsWorkPold": {
+    "saveMatches": 5,
+    "RMatches": 5,
+    "outcomeMatches": 5,
+    "mismatches": []
+   },
+   "p24VsP22": {
+    "saveMatches": 0,
+    "RMatches": 5,
+    "outcomeMatches": 5,
+    "mismatches": []
+   },
+   "p24VsP26": {
+    "saveMatches": 0,
+    "RMatches": 0,
+    "outcomeMatches": 0,
+    "mismatches": [
+     {
+      "sd": 301,
+      "fields": [
+       "held",
+       "won",
+       "lost",
+       "wonOffices",
+       "lostOffices",
+       "R"
+      ],
+      "ours": {
+       "held": 0,
+       "won": 4,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "seat"
+       ],
+       "R": -2017578857
+      },
+      "work": {
+       "held": 1,
+       "won": 8,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [],
+       "R": -457845138
+      }
+     },
+     {
+      "sd": 302,
+      "fields": [
+       "held",
+       "won",
+       "wonOffices",
+       "cash",
+       "R"
+      ],
+      "ours": {
+       "held": 0,
+       "won": 4,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "cash": 19,
+       "R": -115220975
+      },
+      "work": {
+       "held": 1,
+       "won": 3,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "cash": 17,
+       "R": 1099075089
+      }
+     },
+     {
+      "sd": 303,
+      "fields": [
+       "won",
+       "lost",
+       "wonOffices",
+       "lostOffices",
+       "R"
+      ],
+      "ours": {
+       "won": 2,
+       "lost": 6,
+       "wonOffices": [
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "R": 1941425873
+      },
+      "work": {
+       "won": 1,
+       "lost": 7,
+       "wonOffices": [
+        "seat"
+       ],
+       "lostOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "R": 1846264770
+      }
+     },
+     {
+      "sd": 304,
+      "fields": [
+       "held",
+       "won",
+       "lost",
+       "wonOffices",
+       "lostOffices",
+       "cash",
+       "R"
+      ],
+      "ours": {
+       "held": 0,
+       "won": 6,
+       "lost": 3,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "ush",
+        "seat"
+       ],
+       "lostOffices": [
+        "ush",
+        "gov",
+        "seat"
+       ],
+       "cash": 23,
+       "R": -1540341329
+      },
+      "work": {
+       "held": 1,
+       "won": 7,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "ush",
+        "seat",
+        "seat",
+        "seat",
+        "ush"
+       ],
+       "lostOffices": [
+        "seat"
+       ],
+       "cash": 108,
+       "R": 1077002245
+      }
+     },
+     {
+      "sd": 305,
+      "fields": [
+       "R"
+      ],
+      "ours": {
+       "R": 375081089
+      },
+      "work": {
+       "R": -1958608588
+      }
+     }
+    ]
+   },
+   "p26VsP22": {
+    "saveMatches": 0,
+    "RMatches": 0,
+    "outcomeMatches": 0,
+    "mismatches": [
+     {
+      "sd": 301,
+      "fields": [
+       "held",
+       "won",
+       "lost",
+       "wonOffices",
+       "lostOffices",
+       "R"
+      ],
+      "ours": {
+       "held": 1,
+       "won": 8,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [],
+       "R": -457845138
+      },
+      "work": {
+       "held": 0,
+       "won": 4,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "seat"
+       ],
+       "R": -2017578857
+      }
+     },
+     {
+      "sd": 302,
+      "fields": [
+       "held",
+       "won",
+       "wonOffices",
+       "cash",
+       "R"
+      ],
+      "ours": {
+       "held": 1,
+       "won": 3,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "cash": 17,
+       "R": 1099075089
+      },
+      "work": {
+       "held": 0,
+       "won": 4,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "cash": 19,
+       "R": -115220975
+      }
+     },
+     {
+      "sd": 303,
+      "fields": [
+       "won",
+       "lost",
+       "wonOffices",
+       "lostOffices",
+       "R"
+      ],
+      "ours": {
+       "won": 1,
+       "lost": 7,
+       "wonOffices": [
+        "seat"
+       ],
+       "lostOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "R": 1846264770
+      },
+      "work": {
+       "won": 2,
+       "lost": 6,
+       "wonOffices": [
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "R": 1941425873
+      }
+     },
+     {
+      "sd": 304,
+      "fields": [
+       "held",
+       "won",
+       "lost",
+       "wonOffices",
+       "lostOffices",
+       "cash",
+       "R"
+      ],
+      "ours": {
+       "held": 1,
+       "won": 7,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "ush",
+        "seat",
+        "seat",
+        "seat",
+        "ush"
+       ],
+       "lostOffices": [
+        "seat"
+       ],
+       "cash": 108,
+       "R": 1077002245
+      },
+      "work": {
+       "held": 0,
+       "won": 6,
+       "lost": 3,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "ush",
+        "seat"
+       ],
+       "lostOffices": [
+        "ush",
+        "gov",
+        "seat"
+       ],
+       "cash": 23,
+       "R": -1540341329
+      }
+     },
+     {
+      "sd": 305,
+      "fields": [
+       "R"
+      ],
+      "ours": {
+       "R": -1958608588
+      },
+      "work": {
+       "R": 375081089
+      }
+     }
+    ]
+   },
+   "heldPatterns": {
+    "p22": "00001",
+    "p26": "11011",
+    "p24": "00001",
+    "pold": "11011",
+    "pboth": "00001",
+    "preverse": "11011",
+    "k22": "001",
+    "k26": "001"
+   },
+   "workHeldPatterns": {
+    "p22": "000010111101111",
+    "p26": "110110111100111",
+    "pold": "110110111100111"
+   }
+  },
+  "keysHoldout": {
+   "selectedSeeds": [
+    301,
+    12304,
+    12305
+   ],
+   "k22R": [
+    [
+     301,
+     1949191448,
+     "8f3ac42bc7149c5ca2bf44f077e612e8ff6ae498779c8537443df2bf2a7a91ca"
+    ],
+    [
+     12304,
+     1010656957,
+     "6b60dd2a067da6844a05f52708a5a0ebd026a2608c6fa64811ec2f7dd9e1ca6b"
+    ],
+    [
+     12305,
+     986357298,
+     "2c88574e9469a563edc0019bb72428b01a73c0664e6b8fd372c821b57f1bd22c"
+    ]
+   ],
+   "k26R": [
+    [
+     301,
+     1949191448,
+     "51317fcf8883f2cb651421af1ff9981b1b28f829948128223dba3b28a43abd04"
+    ],
+    [
+     12304,
+     2138869603,
+     "43173613a85efcb826ddd8e90744b56a9ec81a6f48fb222c80ef09190c7b81ae"
+    ],
+    [
+     12305,
+     -1879174764,
+     "5da5867bf5957c8847b408687d365f883564284ba7ca6684894eb4688df05f98"
+    ]
+   ],
+   "k22VsK26RDriftSeeds": [
+    12304,
+    12305
+   ],
+   "workK22RowsForSelectedSeeds": [
+    [
+     301,
+     1949191448,
+     "8f3ac42bc7149c5ca2bf44f077e612e8ff6ae498779c8537443df2bf2a7a91ca"
+    ],
+    [
+     12304,
+     1010656957,
+     "6b60dd2a067da6844a05f52708a5a0ebd026a2608c6fa64811ec2f7dd9e1ca6b"
+    ],
+    [
+     12305,
+     986357298,
+     "2c88574e9469a563edc0019bb72428b01a73c0664e6b8fd372c821b57f1bd22c"
+    ]
+   ],
+   "workK26RowsForSelectedSeeds": [
+    [
+     301,
+     1949191448,
+     "139821cafb7f06fcd41fc095fac271609b61c8d6696678dd1ce1672d27b3cc55"
+    ],
+    [
+     12304,
+     2138869603,
+     "38b19707d2d40f86d73039c2f61c01310deef53be5b1b0cc135e1f0ec0fcd929"
+    ],
+    [
+     12305,
+     -1879174764,
+     "09acf23d7e1f0bc7e0d9be3a30d352763da17615e90c3dca5252cc5fb97001a9"
+    ]
+   ],
+   "workDriftExpected": [
+    12304,
+    12305
+   ]
+  }
+ },
+ "checks": {
+  "ch12CheckOnWindows": {
+   "exit": 1,
+   "log": "checks/ch12-check-windows.log",
+   "failedGateHashOnly": true
+  },
+  "gateLogs": {
+   "20": {
+    "file": "docs/ch13/gate20.log",
+    "sha256": "78a62ee9eeb2cb6df8f032eaff29779bcc1258f7b5e1f14d197cb7caf96b656e",
+    "pass": "3",
+    "fail": "1",
+    "exit": 1
+   },
+   "22": {
+    "file": "docs/ch13/gate22.log",
+    "sha256": "b33bbe108f1d01a48e25269511a63817be55a664d2ba0fa9077388d145d2642b",
+    "pass": "3",
+    "fail": "1",
+    "exit": 1
+   },
+   "24": {
+    "file": "docs/ch13/gate24.log",
+    "sha256": "6f91ba4f3f9f7eeed66ddd52f6ae8257aeb6a9480cf3e562c2d8cb6da22cfe6d",
+    "pass": "3",
+    "fail": "1",
+    "exit": 1
+   },
+   "26": {
+    "file": "docs/ch13/gate26.log",
+    "sha256": "160211f5bcb37906db931041ac0e9b5b7f973cb69f2194728460edac9931768e",
+    "pass": "4",
+    "fail": "0",
+    "exit": 0
+   }
+  },
+  "executiveInherited": {
+   "file": "docs/ch13/executive-inherited.log",
+   "sha256": "00606b423bef97327fad560a26d982afcd1489eb2e72595c418c640b76c84594",
+   "fail": "2",
+   "pass": "20",
+   "exit": 1,
+   "failures": [
+    "the evidence was measured on this revision and names the files it measured",
+    "the evidence was measured on this revision and names the files it measured"
+   ]
+  }
+ },
+ "browser": {
+  "159": {
+   "chromium": {
+    "executablePath": "C:/Users/dquan/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe",
+    "fileSha256": "9b5b0b9d91b08bc432f53ddf9946aaec7ab100b3f887819656c2ee63cde1757e",
+    "playwrightVersion": "1.66.0",
+    "version": "159.0.8154.6"
+   },
+   "navigator": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "platform": "Win32",
+    "languages": [
+     "en-US",
+     "en"
+    ],
+    "hardwareConcurrency": 16,
+    "secureContext": true
+   },
+   "consoleErrors": [],
+   "pageErrors": [],
+   "requestsFailed": [],
+   "displayed": {
+    "title": "Republic: Political Sandbox",
+    "bodyChars": 556,
+    "hasStart": true
+   },
+   "mathDiffVsNode26": [
+    [
+     "sin",
+     2
+    ],
+    [
+     "cos",
+     2
+    ],
+    [
+     "atan",
+     2
+    ],
+    [
+     "sinh",
+     2
+    ],
+    [
+     "cosh",
+     8
+    ],
+    [
+     "tanh",
+     2
+    ],
+    [
+     "exp",
+     3
+    ],
+    [
+     "log10",
+     3
+    ],
+    [
+     "log1p",
+     3
+    ],
+    [
+     "atan2",
+     138
+    ]
+   ],
+   "mathDiffVsNode22": [
+    [
+     "pow",
+     3
+    ],
+    [
+     "sin",
+     2
+    ],
+    [
+     "cos",
+     2
+    ],
+    [
+     "atan",
+     2
+    ],
+    [
+     "sinh",
+     2
+    ],
+    [
+     "cosh",
+     8
+    ],
+    [
+     "tanh",
+     2
+    ],
+    [
+     "exp",
+     3
+    ],
+    [
+     "log10",
+     3
+    ],
+    [
+     "log1p",
+     3
+    ],
+    [
+     "atan2",
+     138
+    ]
+   ],
+   "q0": {
+    "hash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+    "chars": 648111,
+    "R": 1322641906,
+    "intro": 1,
+    "created": {
+     "q": 0,
+     "R": 1322641906,
+     "intro": 1,
+     "home": "OH",
+     "me": "QA Player",
+     "storyR": 892597339
+    }
+   },
+   "q0DiffVsNode22": {
+    "leafCount": 22,
+    "byPath": {
+     "/G/S/*/ec/hh/4/hd": 3,
+     "/G/S/*/ec/hh/2/hd": 6,
+     "/G/S/*/ec/hh/0/hd": 2,
+     "/G/S/*/ec/hh/3/hd": 3,
+     "/G/S/*/ec/hh/1/hd": 1,
+     "/G/S/*/ec/hard": 2,
+     "/G/S/*/hd": 2,
+     "/G/S/*/ec/led/tot": 1,
+     "/G/S/*/ec/led/res": 1,
+     "/G/S/*/tot": 1
+    },
+    "first": [
+     {
+      "path": "/G/S/AR/ec/hh/4/hd",
+      "a": 0.004928886343711884,
+      "b": 0.004928886343711883
+     },
+     {
+      "path": "/G/S/CA/ec/hh/2/hd",
+      "a": 0.046096814952381875,
+      "b": 0.04609681495238188
+     },
+     {
+      "path": "/G/S/CT/ec/hh/0/hd",
+      "a": 0.16387354640418278,
+      "b": 0.16387354640418275
+     },
+     {
+      "path": "/G/S/KS/ec/hh/2/hd",
+      "a": 0.04351481452707404,
+      "b": 0.043514814527074036
+     },
+     {
+      "path": "/G/S/KS/ec/hh/3/hd",
+      "a": 0.02335742645344581,
+      "b": 0.023357426453445806
+     }
+    ]
+   },
+   "q0DiffVsNode26": {
+    "leafCount": 19,
+    "byPath": {
+     "/G/S/*/ec/hh/4/hd": 3,
+     "/G/S/*/ec/hh/2/hd": 6,
+     "/G/S/*/ec/hh/0/hd": 2,
+     "/G/S/*/ec/hh/3/hd": 3,
+     "/G/S/*/ec/hh/1/hd": 1,
+     "/G/S/*/ec/hard": 2,
+     "/G/S/*/hd": 2
+    },
+    "first": [
+     {
+      "path": "/G/S/AR/ec/hh/4/hd",
+      "a": 0.004928886343711884,
+      "b": 0.004928886343711883
+     },
+     {
+      "path": "/G/S/CA/ec/hh/2/hd",
+      "a": 0.046096814952381875,
+      "b": 0.04609681495238188
+     },
+     {
+      "path": "/G/S/CT/ec/hh/0/hd",
+      "a": 0.16387354640418278,
+      "b": 0.16387354640418275
+     },
+     {
+      "path": "/G/S/KS/ec/hh/2/hd",
+      "a": 0.04351481452707404,
+      "b": 0.043514814527074036
+     },
+     {
+      "path": "/G/S/KS/ec/hh/3/hd",
+      "a": 0.02335742645344581,
+      "b": 0.023357426453445806
+     }
+    ]
+   },
+   "q0DiffVsNode24": {
+    "leafCount": 19,
+    "byPath": {
+     "/G/S/*/ec/hh/4/hd": 3,
+     "/G/S/*/ec/hh/2/hd": 6,
+     "/G/S/*/ec/hh/0/hd": 2,
+     "/G/S/*/ec/hh/3/hd": 3,
+     "/G/S/*/ec/hh/1/hd": 1,
+     "/G/S/*/ec/hard": 2,
+     "/G/S/*/hd": 2
+    },
+    "first": [
+     {
+      "path": "/G/S/AR/ec/hh/4/hd",
+      "a": 0.004928886343711884,
+      "b": 0.004928886343711883
+     },
+     {
+      "path": "/G/S/CA/ec/hh/2/hd",
+      "a": 0.046096814952381875,
+      "b": 0.04609681495238188
+     },
+     {
+      "path": "/G/S/CT/ec/hh/0/hd",
+      "a": 0.16387354640418278,
+      "b": 0.16387354640418275
+     },
+     {
+      "path": "/G/S/KS/ec/hh/2/hd",
+      "a": 0.04351481452707404,
+      "b": 0.043514814527074036
+     },
+     {
+      "path": "/G/S/KS/ec/hh/3/hd",
+      "a": 0.02335742645344581,
+      "b": 0.023357426453445806
+     }
+    ]
+   },
+   "trace": [
+    {
+     "q": 0,
+     "hash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+     "R": 1322641906,
+     "storyR": 892597339,
+     "intro": 1
+    },
+    {
+     "hash": "a12b316dbaa6493162db7a55b116330c0793f6396699d3ba3921c8ce0fa25516",
+     "chars": 936192,
+     "q": 1,
+     "R": 1205666609,
+     "storyR": -1383226056,
+     "intro": 0
+    },
+    {
+     "hash": "7c9ba51b35fe0a139caa8ca69a1a1946279ecfafc0243199b2064075e829773e",
+     "chars": 992679,
+     "q": 2,
+     "R": 2111750464,
+     "storyR": -868365683,
+     "intro": 0
+    },
+    {
+     "hash": "e27c93ca343ad7cd665be378e54348698560585f0a0e3affb36d3d8f8d06694d",
+     "chars": 1070069,
+     "q": 3,
+     "R": -2021698441,
+     "storyR": 1918072582,
+     "intro": 0
+    },
+    {
+     "hash": "b0553f94e2ba26775d347d547e802ce13c3940fa3e2bff19325a3faeaf32f806",
+     "chars": 1147916,
+     "q": 4,
+     "R": -1431989774,
+     "storyR": -662304198,
+     "intro": 0
+    },
+    {
+     "hash": "56744bc8491b833b5de9565f1a30b61e2ea0cd051a50f3897109e5c37a2e68c4",
+     "chars": 1209279,
+     "q": 5,
+     "R": -1214106486,
+     "storyR": -2042950835,
+     "intro": 0
+    },
+    {
+     "hash": "59733aad82aaa9297249562b121241f4f066126500743cb0af17a82618498326",
+     "chars": 1273660,
+     "q": 6,
+     "R": 1083531103,
+     "storyR": 239534154,
+     "intro": 0
+    },
+    {
+     "hash": "2a43beae24feaa364605504091a5d222892ddfb788b486415bc3625a7ecf8357",
+     "chars": 1362806,
+     "q": 7,
+     "R": 430070516,
+     "storyR": 99829957,
+     "intro": 0
+    },
+    {
+     "hash": "de56a6788d2217a924872527bcbae71ae8974d467df421744e75d3a284ecb9f5",
+     "chars": 1420337,
+     "q": 8,
+     "R": -868151527,
+     "storyR": -1344757877,
+     "intro": 0
+    },
+    {
+     "hash": "4095430ca73d1f1444dce496362ab15d1f84a58f57ca0a8923e836d6868c022d",
+     "chars": 1466682,
+     "q": 9,
+     "R": 316426016,
+     "storyR": 1569562782,
+     "intro": 0
+    },
+    {
+     "hash": "c395b018aafcd6b00ccd3cc4c09d3b88987143934bab752d757c77d59cc42373",
+     "chars": 1522031,
+     "q": 10,
+     "R": -1537868697,
+     "storyR": 820751815,
+     "intro": 0
+    },
+    {
+     "hash": "40ff0cd316fa4cca5beea66664aba7f93f12e3b4824ca0c34a903b134635f244",
+     "chars": 1588970,
+     "q": 11,
+     "R": -2064550873,
+     "storyR": 1008329903,
+     "intro": 0
+    },
+    {
+     "hash": "cc37b16e6e99ca36d8941b7fee31bb213c946df36e63ef3cb83616dbbc6e4b2b",
+     "chars": 1657359,
+     "q": 12,
+     "R": -275112063,
+     "storyR": 891354606,
+     "intro": 0
+    },
+    {
+     "hash": "4198243ff8cf0c946a3c3e44a5531ecd3d3c0255ac41f48fa75139a8c8ed7503",
+     "chars": 1701641,
+     "q": 13,
+     "R": -169958569,
+     "storyR": -1689022174,
+     "intro": 0
+    },
+    {
+     "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+     "chars": 1751493,
+     "q": 14,
+     "R": 1176137365,
+     "storyR": -1869938668,
+     "intro": 0,
+     "export": {
+      "label": "browser-q14",
+      "path": "C:/Users/dquan/AppData/Local/Temp/ch13/run6/browser/saves159/browser-q14-export.json",
+      "suggested": "republic-OH-Q3-2030.json",
+      "chars": 1751493,
+      "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "matchesPageState": true,
+      "q": 14,
+      "R": 1176137365,
+      "exactCopy": true
+     }
+    },
+    {
+     "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+     "chars": 1868604,
+     "q": 15,
+     "R": -620688468,
+     "storyR": -576876834,
+     "intro": 0,
+     "press": {
+      "title": "Imani Jablonski is writing about you",
+      "j": "J1",
+      "jobs": [
+       [
+        "J1",
+        0.83
+       ],
+       [
+        "J2",
+        0.68
+       ],
+       [
+        "J3",
+        0.59
+       ],
+       [
+        "J4",
+        0.55
+       ],
+       [
+        "J5",
+        0.86
+       ],
+       [
+        "J6",
+        0.54
+       ],
+       [
+        "J7",
+        0.72
+       ]
+      ]
+     },
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     },
+     "export": {
+      "label": "browser-q15",
+      "path": "C:/Users/dquan/AppData/Local/Temp/ch13/run6/browser/saves159/browser-q15-export.json",
+      "suggested": "republic-OH-Q4-2030.json",
+      "chars": 1868604,
+      "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+      "matchesPageState": true,
+      "q": 15,
+      "R": -620688468,
+      "exactCopy": true
+     }
+    }
+   ],
+   "q14": {
+    "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+    "R": 1176137365,
+    "storyR": -1869938668,
+    "export": {
+     "label": "browser-q14",
+     "path": "C:/Users/dquan/AppData/Local/Temp/ch13/run6/browser/saves159/browser-q14-export.json",
+     "suggested": "republic-OH-Q3-2030.json",
+     "chars": 1751493,
+     "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+     "matchesPageState": true,
+     "q": 14,
+     "R": 1176137365,
+     "exactCopy": true
+    }
+   },
+   "q15": {
+    "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+    "R": -620688468,
+    "storyR": -576876834,
+    "press": {
+     "title": "Imani Jablonski is writing about you",
+     "j": "J1",
+     "jobs": [
+      [
+       "J1",
+       0.83
+      ],
+      [
+       "J2",
+       0.68
+      ],
+      [
+       "J3",
+       0.59
+      ],
+      [
+       "J4",
+       0.55
+      ],
+      [
+       "J5",
+       0.86
+      ],
+      [
+       "J6",
+       0.54
+      ],
+      [
+       "J7",
+       0.72
+      ]
+     ]
+    },
+    "luis": {
+     "nm": "Luis Nguyen",
+     "lv": "SH",
+     "out": null
+    },
+    "export": {
+     "label": "browser-q15",
+     "path": "C:/Users/dquan/AppData/Local/Temp/ch13/run6/browser/saves159/browser-q15-export.json",
+     "suggested": "republic-OH-Q4-2030.json",
+     "chars": 1868604,
+     "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+     "matchesPageState": true,
+     "q": 15,
+     "R": -620688468,
+     "exactCopy": true
+    }
+   },
+   "slot1": {
+    "rawChars": 383065,
+    "textChars": 1868604,
+    "packed": true,
+    "decodedEqualsCurrent": true,
+    "currentHash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+    "decodedHash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+    "loadTextAccepted": true,
+    "restoredHash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd"
+   },
+   "importNode22Q14": {
+    "inputHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+    "after": {
+     "hash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+     "chars": 1944542,
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "intro": 1
+    },
+    "info": {
+     "importError": "",
+     "msg": "",
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    "exactRestored": true,
+    "next": {
+     "hash": "1519a3eee54e6bac15ee9d4b02bccc2ceeda4b068d7f14ec12a5b05cdefed0d9",
+     "chars": 2046498,
+     "q": 15,
+     "R": 372065484,
+     "storyR": 881948894,
+     "intro": 0,
+     "press": {
+      "title": "Raul Reyes is writing about you",
+      "j": "J3"
+     }
+    }
+   },
+   "importNode26Q14": {
+    "inputHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+    "after": {
+     "hash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+     "chars": 1944621,
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "intro": 1
+    },
+    "info": {
+     "importError": "",
+     "msg": "",
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    "exactRestored": true,
+    "next": {
+     "hash": "56b5c6284444203ef7e5ff0b75a314abd52e8391a548e54acf9682e244ad9e5e",
+     "chars": 2046557,
+     "q": 15,
+     "R": 372065484,
+     "storyR": 881948894,
+     "intro": 0,
+     "press": {
+      "title": "Raul Reyes is writing about you",
+      "j": "J3"
+     }
+    }
+   },
+   "importOwnQ14": {
+    "exactRestored": true,
+    "after": {
+     "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+     "chars": 1751493,
+     "q": 14,
+     "R": 1176137365,
+     "storyR": -1869938668,
+     "intro": 0
+    },
+    "next": {
+     "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+     "chars": 1868604,
+     "q": 15,
+     "R": -620688468,
+     "storyR": -576876834,
+     "intro": 0
+    },
+    "replaysOriginalQ15": true
+   },
+   "importNode22Q30": {
+    "inputHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+    "after": {
+     "hash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+     "chars": 2761111,
+     "q": 30,
+     "R": -480536342,
+     "storyR": -346913091,
+     "intro": 1
+    },
+    "info": {
+     "importError": "",
+     "msg": "",
+     "q": 30,
+     "R": -480536342,
+     "storyR": -346913091,
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    "exactRestored": true,
+    "next": {
+     "hash": "c6e157a9e0e032720e51df3a4850455591c4d68341691c671f4633a3e3ff04d7",
+     "chars": 2865077,
+     "q": 31,
+     "R": 795146078,
+     "storyR": 2044056189,
+     "intro": 0,
+     "luis": null
+    }
+   },
+   "badImports": [
+    {
+     "label": "bad-malformed",
+     "unchanged": true,
+     "error": "That save could not be read; your current game is untouched.",
+     "ui": {
+      "mnOn": 1,
+      "ask": null,
+      "v": "load",
+      "importError": "That save could not be read; your current game is untouched.",
+      "saveError": ""
+     }
+    },
+    {
+     "label": "bad-newer-version",
+     "unchanged": true,
+     "error": "That save is damaged.",
+     "ui": {
+      "mnOn": 1,
+      "ask": null,
+      "v": "load",
+      "importError": "That save is damaged.",
+      "saveError": ""
+     }
+    }
+   ],
+   "browserVsNodeVerdict": {
+    "q1RMatchesNode": true,
+    "firstMainRDivergenceQuarter": 2,
+    "firstMainRDivergenceQuarterVs26": 2
+   }
+  },
+  "160": {
+   "chromium": {
+    "executablePath": "C:/Users/dquan/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
+    "fileSha256": "3afe8d8c797bff8a5de8135086d3380504c6846c64ed61664289d4b0f1e373d1",
+    "playwrightVersion": "1.66.0",
+    "version": "160.0.8195.19"
+   },
+   "navigator": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
+    "platform": "Win32",
+    "languages": [
+     "en-US",
+     "en"
+    ],
+    "hardwareConcurrency": 16,
+    "secureContext": true
+   },
+   "consoleErrors": [],
+   "pageErrors": [],
+   "requestsFailed": [],
+   "displayed": {
+    "title": "Republic: Political Sandbox",
+    "bodyChars": 556,
+    "hasStart": true
+   },
+   "mathDiffVsNode26": [
+    [
+     "sin",
+     2
+    ],
+    [
+     "cos",
+     2
+    ],
+    [
+     "atan",
+     2
+    ],
+    [
+     "sinh",
+     2
+    ],
+    [
+     "cosh",
+     8
+    ],
+    [
+     "tanh",
+     2
+    ],
+    [
+     "exp",
+     3
+    ],
+    [
+     "log10",
+     3
+    ],
+    [
+     "log1p",
+     3
+    ],
+    [
+     "atan2",
+     138
+    ]
+   ],
+   "mathDiffVsNode22": [
+    [
+     "pow",
+     3
+    ],
+    [
+     "sin",
+     2
+    ],
+    [
+     "cos",
+     2
+    ],
+    [
+     "atan",
+     2
+    ],
+    [
+     "sinh",
+     2
+    ],
+    [
+     "cosh",
+     8
+    ],
+    [
+     "tanh",
+     2
+    ],
+    [
+     "exp",
+     3
+    ],
+    [
+     "log10",
+     3
+    ],
+    [
+     "log1p",
+     3
+    ],
+    [
+     "atan2",
+     138
+    ]
+   ],
+   "q0": {
+    "hash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+    "chars": 648111,
+    "R": 1322641906,
+    "intro": 1,
+    "created": {
+     "q": 0,
+     "R": 1322641906,
+     "intro": 1,
+     "home": "OH",
+     "me": "QA Player",
+     "storyR": 892597339
+    }
+   },
+   "q0DiffVsNode22": {
+    "leafCount": 22,
+    "byPath": {
+     "/G/S/*/ec/hh/4/hd": 3,
+     "/G/S/*/ec/hh/2/hd": 6,
+     "/G/S/*/ec/hh/0/hd": 2,
+     "/G/S/*/ec/hh/3/hd": 3,
+     "/G/S/*/ec/hh/1/hd": 1,
+     "/G/S/*/ec/hard": 2,
+     "/G/S/*/hd": 2,
+     "/G/S/*/ec/led/tot": 1,
+     "/G/S/*/ec/led/res": 1,
+     "/G/S/*/tot": 1
+    },
+    "first": [
+     {
+      "path": "/G/S/AR/ec/hh/4/hd",
+      "a": 0.004928886343711884,
+      "b": 0.004928886343711883
+     },
+     {
+      "path": "/G/S/CA/ec/hh/2/hd",
+      "a": 0.046096814952381875,
+      "b": 0.04609681495238188
+     },
+     {
+      "path": "/G/S/CT/ec/hh/0/hd",
+      "a": 0.16387354640418278,
+      "b": 0.16387354640418275
+     },
+     {
+      "path": "/G/S/KS/ec/hh/2/hd",
+      "a": 0.04351481452707404,
+      "b": 0.043514814527074036
+     },
+     {
+      "path": "/G/S/KS/ec/hh/3/hd",
+      "a": 0.02335742645344581,
+      "b": 0.023357426453445806
+     }
+    ]
+   },
+   "q0DiffVsNode26": {
+    "leafCount": 19,
+    "byPath": {
+     "/G/S/*/ec/hh/4/hd": 3,
+     "/G/S/*/ec/hh/2/hd": 6,
+     "/G/S/*/ec/hh/0/hd": 2,
+     "/G/S/*/ec/hh/3/hd": 3,
+     "/G/S/*/ec/hh/1/hd": 1,
+     "/G/S/*/ec/hard": 2,
+     "/G/S/*/hd": 2
+    },
+    "first": [
+     {
+      "path": "/G/S/AR/ec/hh/4/hd",
+      "a": 0.004928886343711884,
+      "b": 0.004928886343711883
+     },
+     {
+      "path": "/G/S/CA/ec/hh/2/hd",
+      "a": 0.046096814952381875,
+      "b": 0.04609681495238188
+     },
+     {
+      "path": "/G/S/CT/ec/hh/0/hd",
+      "a": 0.16387354640418278,
+      "b": 0.16387354640418275
+     },
+     {
+      "path": "/G/S/KS/ec/hh/2/hd",
+      "a": 0.04351481452707404,
+      "b": 0.043514814527074036
+     },
+     {
+      "path": "/G/S/KS/ec/hh/3/hd",
+      "a": 0.02335742645344581,
+      "b": 0.023357426453445806
+     }
+    ]
+   },
+   "q0DiffVsNode24": {
+    "leafCount": 19,
+    "byPath": {
+     "/G/S/*/ec/hh/4/hd": 3,
+     "/G/S/*/ec/hh/2/hd": 6,
+     "/G/S/*/ec/hh/0/hd": 2,
+     "/G/S/*/ec/hh/3/hd": 3,
+     "/G/S/*/ec/hh/1/hd": 1,
+     "/G/S/*/ec/hard": 2,
+     "/G/S/*/hd": 2
+    },
+    "first": [
+     {
+      "path": "/G/S/AR/ec/hh/4/hd",
+      "a": 0.004928886343711884,
+      "b": 0.004928886343711883
+     },
+     {
+      "path": "/G/S/CA/ec/hh/2/hd",
+      "a": 0.046096814952381875,
+      "b": 0.04609681495238188
+     },
+     {
+      "path": "/G/S/CT/ec/hh/0/hd",
+      "a": 0.16387354640418278,
+      "b": 0.16387354640418275
+     },
+     {
+      "path": "/G/S/KS/ec/hh/2/hd",
+      "a": 0.04351481452707404,
+      "b": 0.043514814527074036
+     },
+     {
+      "path": "/G/S/KS/ec/hh/3/hd",
+      "a": 0.02335742645344581,
+      "b": 0.023357426453445806
+     }
+    ]
+   },
+   "trace": [
+    {
+     "q": 0,
+     "hash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+     "R": 1322641906,
+     "storyR": 892597339,
+     "intro": 1
+    },
+    {
+     "hash": "a12b316dbaa6493162db7a55b116330c0793f6396699d3ba3921c8ce0fa25516",
+     "chars": 936192,
+     "q": 1,
+     "R": 1205666609,
+     "storyR": -1383226056,
+     "intro": 0
+    },
+    {
+     "hash": "7c9ba51b35fe0a139caa8ca69a1a1946279ecfafc0243199b2064075e829773e",
+     "chars": 992679,
+     "q": 2,
+     "R": 2111750464,
+     "storyR": -868365683,
+     "intro": 0
+    },
+    {
+     "hash": "e27c93ca343ad7cd665be378e54348698560585f0a0e3affb36d3d8f8d06694d",
+     "chars": 1070069,
+     "q": 3,
+     "R": -2021698441,
+     "storyR": 1918072582,
+     "intro": 0
+    },
+    {
+     "hash": "b0553f94e2ba26775d347d547e802ce13c3940fa3e2bff19325a3faeaf32f806",
+     "chars": 1147916,
+     "q": 4,
+     "R": -1431989774,
+     "storyR": -662304198,
+     "intro": 0
+    },
+    {
+     "hash": "56744bc8491b833b5de9565f1a30b61e2ea0cd051a50f3897109e5c37a2e68c4",
+     "chars": 1209279,
+     "q": 5,
+     "R": -1214106486,
+     "storyR": -2042950835,
+     "intro": 0
+    },
+    {
+     "hash": "59733aad82aaa9297249562b121241f4f066126500743cb0af17a82618498326",
+     "chars": 1273660,
+     "q": 6,
+     "R": 1083531103,
+     "storyR": 239534154,
+     "intro": 0
+    },
+    {
+     "hash": "2a43beae24feaa364605504091a5d222892ddfb788b486415bc3625a7ecf8357",
+     "chars": 1362806,
+     "q": 7,
+     "R": 430070516,
+     "storyR": 99829957,
+     "intro": 0
+    },
+    {
+     "hash": "de56a6788d2217a924872527bcbae71ae8974d467df421744e75d3a284ecb9f5",
+     "chars": 1420337,
+     "q": 8,
+     "R": -868151527,
+     "storyR": -1344757877,
+     "intro": 0
+    },
+    {
+     "hash": "4095430ca73d1f1444dce496362ab15d1f84a58f57ca0a8923e836d6868c022d",
+     "chars": 1466682,
+     "q": 9,
+     "R": 316426016,
+     "storyR": 1569562782,
+     "intro": 0
+    },
+    {
+     "hash": "c395b018aafcd6b00ccd3cc4c09d3b88987143934bab752d757c77d59cc42373",
+     "chars": 1522031,
+     "q": 10,
+     "R": -1537868697,
+     "storyR": 820751815,
+     "intro": 0
+    },
+    {
+     "hash": "40ff0cd316fa4cca5beea66664aba7f93f12e3b4824ca0c34a903b134635f244",
+     "chars": 1588970,
+     "q": 11,
+     "R": -2064550873,
+     "storyR": 1008329903,
+     "intro": 0
+    },
+    {
+     "hash": "cc37b16e6e99ca36d8941b7fee31bb213c946df36e63ef3cb83616dbbc6e4b2b",
+     "chars": 1657359,
+     "q": 12,
+     "R": -275112063,
+     "storyR": 891354606,
+     "intro": 0
+    },
+    {
+     "hash": "4198243ff8cf0c946a3c3e44a5531ecd3d3c0255ac41f48fa75139a8c8ed7503",
+     "chars": 1701641,
+     "q": 13,
+     "R": -169958569,
+     "storyR": -1689022174,
+     "intro": 0
+    },
+    {
+     "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+     "chars": 1751493,
+     "q": 14,
+     "R": 1176137365,
+     "storyR": -1869938668,
+     "intro": 0,
+     "export": {
+      "label": "browser-q14",
+      "path": "C:/Users/dquan/AppData/Local/Temp/ch13/run6/browser/saves160/browser-q14-export.json",
+      "suggested": "republic-OH-Q3-2030.json",
+      "chars": 1751493,
+      "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "matchesPageState": true,
+      "q": 14,
+      "R": 1176137365,
+      "exactCopy": true
+     }
+    },
+    {
+     "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+     "chars": 1868604,
+     "q": 15,
+     "R": -620688468,
+     "storyR": -576876834,
+     "intro": 0,
+     "press": {
+      "title": "Imani Jablonski is writing about you",
+      "j": "J1",
+      "jobs": [
+       [
+        "J1",
+        0.83
+       ],
+       [
+        "J2",
+        0.68
+       ],
+       [
+        "J3",
+        0.59
+       ],
+       [
+        "J4",
+        0.55
+       ],
+       [
+        "J5",
+        0.86
+       ],
+       [
+        "J6",
+        0.54
+       ],
+       [
+        "J7",
+        0.72
+       ]
+      ]
+     },
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     },
+     "export": {
+      "label": "browser-q15",
+      "path": "C:/Users/dquan/AppData/Local/Temp/ch13/run6/browser/saves160/browser-q15-export.json",
+      "suggested": "republic-OH-Q4-2030.json",
+      "chars": 1868604,
+      "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+      "matchesPageState": true,
+      "q": 15,
+      "R": -620688468,
+      "exactCopy": true
+     }
+    }
+   ],
+   "q14": {
+    "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+    "R": 1176137365,
+    "storyR": -1869938668,
+    "export": {
+     "label": "browser-q14",
+     "path": "C:/Users/dquan/AppData/Local/Temp/ch13/run6/browser/saves160/browser-q14-export.json",
+     "suggested": "republic-OH-Q3-2030.json",
+     "chars": 1751493,
+     "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+     "matchesPageState": true,
+     "q": 14,
+     "R": 1176137365,
+     "exactCopy": true
+    }
+   },
+   "q15": {
+    "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+    "R": -620688468,
+    "storyR": -576876834,
+    "press": {
+     "title": "Imani Jablonski is writing about you",
+     "j": "J1",
+     "jobs": [
+      [
+       "J1",
+       0.83
+      ],
+      [
+       "J2",
+       0.68
+      ],
+      [
+       "J3",
+       0.59
+      ],
+      [
+       "J4",
+       0.55
+      ],
+      [
+       "J5",
+       0.86
+      ],
+      [
+       "J6",
+       0.54
+      ],
+      [
+       "J7",
+       0.72
+      ]
+     ]
+    },
+    "luis": {
+     "nm": "Luis Nguyen",
+     "lv": "SH",
+     "out": null
+    },
+    "export": {
+     "label": "browser-q15",
+     "path": "C:/Users/dquan/AppData/Local/Temp/ch13/run6/browser/saves160/browser-q15-export.json",
+     "suggested": "republic-OH-Q4-2030.json",
+     "chars": 1868604,
+     "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+     "matchesPageState": true,
+     "q": 15,
+     "R": -620688468,
+     "exactCopy": true
+    }
+   },
+   "slot1": {
+    "rawChars": 383065,
+    "textChars": 1868604,
+    "packed": true,
+    "decodedEqualsCurrent": true,
+    "currentHash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+    "decodedHash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+    "loadTextAccepted": true,
+    "restoredHash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd"
+   },
+   "importNode22Q14": {
+    "inputHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+    "after": {
+     "hash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+     "chars": 1944542,
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "intro": 1
+    },
+    "info": {
+     "importError": "",
+     "msg": "",
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    "exactRestored": true,
+    "next": {
+     "hash": "1519a3eee54e6bac15ee9d4b02bccc2ceeda4b068d7f14ec12a5b05cdefed0d9",
+     "chars": 2046498,
+     "q": 15,
+     "R": 372065484,
+     "storyR": 881948894,
+     "intro": 0,
+     "press": {
+      "title": "Raul Reyes is writing about you",
+      "j": "J3"
+     }
+    }
+   },
+   "importNode26Q14": {
+    "inputHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+    "after": {
+     "hash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+     "chars": 1944621,
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "intro": 1
+    },
+    "info": {
+     "importError": "",
+     "msg": "",
+     "q": 14,
+     "R": 683091186,
+     "storyR": -1580537883,
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "SH",
+      "out": null
+     }
+    },
+    "exactRestored": true,
+    "next": {
+     "hash": "56b5c6284444203ef7e5ff0b75a314abd52e8391a548e54acf9682e244ad9e5e",
+     "chars": 2046557,
+     "q": 15,
+     "R": 372065484,
+     "storyR": 881948894,
+     "intro": 0,
+     "press": {
+      "title": "Raul Reyes is writing about you",
+      "j": "J3"
+     }
+    }
+   },
+   "importOwnQ14": {
+    "exactRestored": true,
+    "after": {
+     "hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+     "chars": 1751493,
+     "q": 14,
+     "R": 1176137365,
+     "storyR": -1869938668,
+     "intro": 0
+    },
+    "next": {
+     "hash": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd",
+     "chars": 1868604,
+     "q": 15,
+     "R": -620688468,
+     "storyR": -576876834,
+     "intro": 0
+    },
+    "replaysOriginalQ15": true
+   },
+   "importNode22Q30": {
+    "inputHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+    "after": {
+     "hash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+     "chars": 2761111,
+     "q": 30,
+     "R": -480536342,
+     "storyR": -346913091,
+     "intro": 1
+    },
+    "info": {
+     "importError": "",
+     "msg": "",
+     "q": 30,
+     "R": -480536342,
+     "storyR": -346913091,
+     "luis": {
+      "nm": "Luis Nguyen",
+      "lv": "USH",
+      "out": {
+       "q": 23,
+       "how": "retired"
+      }
+     }
+    },
+    "exactRestored": true,
+    "next": {
+     "hash": "c6e157a9e0e032720e51df3a4850455591c4d68341691c671f4633a3e3ff04d7",
+     "chars": 2865077,
+     "q": 31,
+     "R": 795146078,
+     "storyR": 2044056189,
+     "intro": 0,
+     "luis": null
+    }
+   },
+   "badImports": [
+    {
+     "label": "bad-malformed",
+     "unchanged": true,
+     "error": "That save could not be read; your current game is untouched.",
+     "ui": {
+      "mnOn": 1,
+      "ask": null,
+      "v": "load",
+      "importError": "That save could not be read; your current game is untouched.",
+      "saveError": ""
+     }
+    },
+    {
+     "label": "bad-newer-version",
+     "unchanged": true,
+     "error": "That save is damaged.",
+     "ui": {
+      "mnOn": 1,
+      "ask": null,
+      "v": "load",
+      "importError": "That save is damaged.",
+      "saveError": ""
+     }
+    }
+   ],
+   "browserVsNodeVerdict": {
+    "q1RMatchesNode": true,
+    "firstMainRDivergenceQuarter": 2,
+    "firstMainRDivergenceQuarterVs26": 2
+   }
+  },
+  "compare": {
+   "versionsIdentical": {
+    "q0": true,
+    "traceAll": true,
+    "math": true,
+    "q14q15Exports": true
+   },
+   "firstMainRDivergenceNode22": 2
+  }
+ },
+ "resume": {
+  "inputs": {
+   "node22q14": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+   "node26q14": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+   "node22q30": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+   "node26q30": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1"
+  },
+  "inputsMatchWork": {
+   "node22q14": true,
+   "node26q14": true,
+   "node22q30": true,
+   "node26q30Windows": false
+  },
+  "nodes": {
+   "node22": {
+    "node": "v22.24.0",
+    "runtime": {
+     "v8": "12.4.254.21-node.57",
+     "platform": "win32",
+     "execArgv": []
+    },
+    "out": [
+     {
+      "label": "node22-q14",
+      "file": "q14.json",
+      "q": 14,
+      "inputHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+      "restoredHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+      "packed": true,
+      "rawStoredHash": "a14000ac4b1b9d6e5d7d8badb9a84eaabd595e98ce2acd30d36d2b5c08054763",
+      "decodedMatches": true,
+      "reloadedPackedHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+      "tickNextHash": "9981ed2efa9839db2da37516e97b1f0d1102c018f6e74f85a2a2c716a7d1290b",
+      "uiNextHash": "e1c9a12ee59925630e38ae8e168a6fa6e38c15f6cfcbf7c16c038322cab10299",
+      "beforeR": 683091186,
+      "afterR": 372065484,
+      "beforeStoryR": -1580537883,
+      "afterStoryR": 1513784564,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [],
+      "afterPress": [
+       "J4"
+      ]
+     },
+     {
+      "label": "node26-q14",
+      "file": "q14.json",
+      "q": 14,
+      "inputHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+      "restoredHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+      "packed": true,
+      "rawStoredHash": "5f85dcee18df9fad7f3c11bd4ef4d81e6aa7e8ef832c9f6f419ae76ee711705b",
+      "decodedMatches": true,
+      "reloadedPackedHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+      "tickNextHash": "d5a11803af9363c4e3981923491cca75e74c0990e58e8e00497e4a0a52f13bc8",
+      "uiNextHash": "bcb95419738bd43b7525dbea0248adc2868fab5090994ca2cd494c791b51b3ab",
+      "beforeR": 683091186,
+      "afterR": 372065484,
+      "beforeStoryR": -1580537883,
+      "afterStoryR": 1513784564,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [],
+      "afterPress": [
+       "J4"
+      ]
+     },
+     {
+      "label": "node22-q30",
+      "file": "q30.json",
+      "q": 30,
+      "inputHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+      "restoredHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+      "packed": true,
+      "rawStoredHash": "05547c58724496f1758cb4cd4f7a7cc06a57ad820536b2970fa865a03824c955",
+      "decodedMatches": true,
+      "reloadedPackedHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+      "tickNextHash": "50ab1df709cf5bc65b994b082b31fe63aee69eb3bb831e862363dea8f36c001d",
+      "uiNextHash": "cc905a03be8a6eb544c9b8855f185d8f57211df45863e654b666f07d42ecd678",
+      "beforeR": -480536342,
+      "afterR": 795146078,
+      "beforeStoryR": -346913091,
+      "afterStoryR": 2044056189,
+      "afterLuis": null,
+      "beforePress": [
+       "J4",
+       "J5"
+      ],
+      "afterPress": [
+       "J4",
+       "J5"
+      ]
+     },
+     {
+      "label": "node26-q30",
+      "file": "q30.json",
+      "q": 30,
+      "inputHash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+      "restoredHash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+      "packed": true,
+      "rawStoredHash": "a9fe77c9a69202a52e984b8b2d8071e5518fd329ec04c7be42b9f2a1e6a34ec3",
+      "decodedMatches": true,
+      "reloadedPackedHash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+      "tickNextHash": "74bc199b4bb74f6272efc1ce3642b75d84067fb39e9394fbc7ec38a3b4efed95",
+      "uiNextHash": "56a82448d26f88d5fb130035f71e672ee3e74e56cc7e1084ebdb70dc554a13b5",
+      "beforeR": -480536342,
+      "afterR": -1950079890,
+      "beforeStoryR": -2012715010,
+      "afterStoryR": 818266349,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [
+       "J3",
+       "J6"
+      ],
+      "afterPress": [
+       "J3",
+       "J6"
+      ]
+     }
+    ]
+   },
+   "node24": {
+    "node": "v24.24.0",
+    "runtime": {
+     "v8": "13.6.233.17-node.66",
+     "platform": "win32",
+     "execArgv": []
+    },
+    "out": [
+     {
+      "label": "node22-q14",
+      "file": "q14.json",
+      "q": 14,
+      "inputHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+      "restoredHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+      "packed": true,
+      "rawStoredHash": "a14000ac4b1b9d6e5d7d8badb9a84eaabd595e98ce2acd30d36d2b5c08054763",
+      "decodedMatches": true,
+      "reloadedPackedHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+      "tickNextHash": "32ef820ae72c0a00ae993deab700cb175f1645b790290d341820a5d31e79ff21",
+      "uiNextHash": "a181f06b2c6fb564e80d97e4e4bb8521da19dbdf71f46a8b6c542cfd11098825",
+      "beforeR": 683091186,
+      "afterR": 372065484,
+      "beforeStoryR": -1580537883,
+      "afterStoryR": 1513784564,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [],
+      "afterPress": [
+       "J4"
+      ]
+     },
+     {
+      "label": "node26-q14",
+      "file": "q14.json",
+      "q": 14,
+      "inputHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+      "restoredHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+      "packed": true,
+      "rawStoredHash": "5f85dcee18df9fad7f3c11bd4ef4d81e6aa7e8ef832c9f6f419ae76ee711705b",
+      "decodedMatches": true,
+      "reloadedPackedHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+      "tickNextHash": "efd9e9fb2ade758c59915e64cc118bf4a9c014628d6be4d79c745922e84b3f26",
+      "uiNextHash": "d77e22d12dc193a933c9ffb54cfc8a753310015f7dae92b4a29ab99e0975ccbd",
+      "beforeR": 683091186,
+      "afterR": 372065484,
+      "beforeStoryR": -1580537883,
+      "afterStoryR": 1513784564,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [],
+      "afterPress": [
+       "J4"
+      ]
+     },
+     {
+      "label": "node22-q30",
+      "file": "q30.json",
+      "q": 30,
+      "inputHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+      "restoredHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+      "packed": true,
+      "rawStoredHash": "05547c58724496f1758cb4cd4f7a7cc06a57ad820536b2970fa865a03824c955",
+      "decodedMatches": true,
+      "reloadedPackedHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+      "tickNextHash": "a4a3fb82063fe23472b7ce57013513446a2a3ab60095c506b4359e912d135b8a",
+      "uiNextHash": "15858550a1c07151116cc2e237b820bd364fc87bdf98f1ef3df3c665ef63b314",
+      "beforeR": -480536342,
+      "afterR": 795146078,
+      "beforeStoryR": -346913091,
+      "afterStoryR": 2044056189,
+      "afterLuis": null,
+      "beforePress": [
+       "J4",
+       "J5"
+      ],
+      "afterPress": [
+       "J4",
+       "J5"
+      ]
+     },
+     {
+      "label": "node26-q30",
+      "file": "q30.json",
+      "q": 30,
+      "inputHash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+      "restoredHash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+      "packed": true,
+      "rawStoredHash": "a9fe77c9a69202a52e984b8b2d8071e5518fd329ec04c7be42b9f2a1e6a34ec3",
+      "decodedMatches": true,
+      "reloadedPackedHash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+      "tickNextHash": "8f622730ce9acdda63cefedd74ca5f281c2a9617ead47659961d1fe87f1d2e46",
+      "uiNextHash": "e11c1ed496f62b74a68babca7bcb7eae2f6143782e504c51779812949bc0b2d8",
+      "beforeR": -480536342,
+      "afterR": -1950079890,
+      "beforeStoryR": -2012715010,
+      "afterStoryR": 818266349,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [
+       "J3",
+       "J6"
+      ],
+      "afterPress": [
+       "J3",
+       "J6"
+      ]
+     }
+    ]
+   },
+   "node26": {
+    "node": "v26.14.0",
+    "runtime": {
+     "v8": "14.6.202.34-node.58",
+     "platform": "win32",
+     "execArgv": []
+    },
+    "out": [
+     {
+      "label": "node22-q14",
+      "file": "q14.json",
+      "q": 14,
+      "inputHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+      "restoredHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+      "packed": true,
+      "rawStoredHash": "a14000ac4b1b9d6e5d7d8badb9a84eaabd595e98ce2acd30d36d2b5c08054763",
+      "decodedMatches": true,
+      "reloadedPackedHash": "2027bc3ddd5e7937dbb1add0b96ae21fc90561db62d734b3a180adb5e8c90a61",
+      "tickNextHash": "ae97bd5c5a5393c4e313fcdb9b65517b86d402ba6436fefa3577542ad7c1fc33",
+      "uiNextHash": "636fabaad79d9b6512965e445c5837afbdafe935639f92147c86f3542b7ae1b6",
+      "beforeR": 683091186,
+      "afterR": 372065484,
+      "beforeStoryR": -1580537883,
+      "afterStoryR": 881948894,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [],
+      "afterPress": [
+       "J3"
+      ]
+     },
+     {
+      "label": "node26-q14",
+      "file": "q14.json",
+      "q": 14,
+      "inputHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+      "restoredHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+      "packed": true,
+      "rawStoredHash": "5f85dcee18df9fad7f3c11bd4ef4d81e6aa7e8ef832c9f6f419ae76ee711705b",
+      "decodedMatches": true,
+      "reloadedPackedHash": "8c467d0a22332d126ef2b236205182c1e5fb829765edbf2eed050191ef8fa072",
+      "tickNextHash": "312877ac12a570a24892450ee967acd7dda09e938db60426996494935b82a403",
+      "uiNextHash": "eda6d96c543fef3f811d12f199baebc5330d61af6e323a837622a982e113a16d",
+      "beforeR": 683091186,
+      "afterR": 372065484,
+      "beforeStoryR": -1580537883,
+      "afterStoryR": 881948894,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [],
+      "afterPress": [
+       "J3"
+      ]
+     },
+     {
+      "label": "node22-q30",
+      "file": "q30.json",
+      "q": 30,
+      "inputHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+      "restoredHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+      "packed": true,
+      "rawStoredHash": "05547c58724496f1758cb4cd4f7a7cc06a57ad820536b2970fa865a03824c955",
+      "decodedMatches": true,
+      "reloadedPackedHash": "edb1944ef5ab8ed881df3d9726438f828025cec2f3078b57f41823034ef71fd4",
+      "tickNextHash": "a4a3fb82063fe23472b7ce57013513446a2a3ab60095c506b4359e912d135b8a",
+      "uiNextHash": "15858550a1c07151116cc2e237b820bd364fc87bdf98f1ef3df3c665ef63b314",
+      "beforeR": -480536342,
+      "afterR": 795146078,
+      "beforeStoryR": -346913091,
+      "afterStoryR": 2044056189,
+      "afterLuis": null,
+      "beforePress": [
+       "J4",
+       "J5"
+      ],
+      "afterPress": [
+       "J4",
+       "J5"
+      ]
+     },
+     {
+      "label": "node26-q30",
+      "file": "q30.json",
+      "q": 30,
+      "inputHash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+      "restoredHash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+      "packed": true,
+      "rawStoredHash": "a9fe77c9a69202a52e984b8b2d8071e5518fd329ec04c7be42b9f2a1e6a34ec3",
+      "decodedMatches": true,
+      "reloadedPackedHash": "6e4a024cc4d566d2779924e87d605c5d616a5b53c7b6923387a433608d6a2ea1",
+      "tickNextHash": "8f622730ce9acdda63cefedd74ca5f281c2a9617ead47659961d1fe87f1d2e46",
+      "uiNextHash": "e11c1ed496f62b74a68babca7bcb7eae2f6143782e504c51779812949bc0b2d8",
+      "beforeR": -480536342,
+      "afterR": -1950079890,
+      "beforeStoryR": -2012715010,
+      "afterStoryR": 818266349,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [
+       "J3",
+       "J6"
+      ],
+      "afterPress": [
+       "J3",
+       "J6"
+      ]
+     }
+    ]
+   }
+  },
+  "nextQuarterAllDistinct": {
+   "node22q14": 3,
+   "node26q14": 3,
+   "node22q30": 2,
+   "node26q30": 2
+  },
+  "workComparison": {
+   "node22DirectTickMatches": [
+    true,
+    true,
+    true
+   ],
+   "node26WorkLinuxNext": [
+    "05db3b1cb7a47225d6eabf9d77c9dc262d1047d2429d63c224a92386a790d1ca",
+    "81096f92b42f49ea6bae4b074ee29762d2cab741c387809ada9de7d16346b7c3",
+    "ce17397614f25dd841bbeb2215171e112b403d76c1a0e676fb983737de9bc31f",
+    "e777116e1b452dda5d7b1aafeeff1058989e9269e261785b4b541d823381c46b"
+   ],
+   "node26WindowsDirectTick": [
+    "ae97bd5c5a5393c4e313fcdb9b65517b86d402ba6436fefa3577542ad7c1fc33",
+    "312877ac12a570a24892450ee967acd7dda09e938db60426996494935b82a403",
+    "a4a3fb82063fe23472b7ce57013513446a2a3ab60095c506b4359e912d135b8a",
+    "8f622730ce9acdda63cefedd74ca5f281c2a9617ead47659961d1fe87f1d2e46"
+   ],
+   "storyRvsWork": {
+    "node22": [
+     1513784564,
+     1513784564,
+     2044056189,
+     818266349
+    ],
+    "work22": [
+     1513784564,
+     1513784564,
+     2044056189,
+     818266349
+    ],
+    "node26": [
+     881948894,
+     881948894,
+     2044056189,
+     818266349
+    ],
+    "work26": [
+     881948894,
+     881948894,
+     2044056189,
+     818266349
+    ],
+    "byteDifferentFromWorkNode26": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  }
+ },
+ "browserResumeInNodes": {
+  "browserQ0Hash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+  "browserQ14Hash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+  "browserNextHashes": {
+   "q1": "a12b316dbaa6493162db7a55b116330c0793f6396699d3ba3921c8ce0fa25516",
+   "q15": "721856069e227a20b09b8492ebb8629b1abbbfde2f498373cefcf8eb73ff40dd"
+  },
+  "nodes": {
+   "22": {
+    "node": "v22.24.0",
+    "runtime": {
+     "v8": "12.4.254.21-node.57",
+     "platform": "win32",
+     "execArgv": []
+    },
+    "out": [
+     {
+      "label": "browser-q0",
+      "file": "browser-q0.json",
+      "q": 0,
+      "inputHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "restoredHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "packed": false,
+      "rawStoredHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "decodedMatches": true,
+      "reloadedPackedHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "tickNextHash": "227761c43b3c2fbc75cba1a10c4bcb5228e2c758a298b0bbbc819d01884585c3",
+      "uiNextHash": "826fe8884c2a2b82dc32741b6b6eb5eef02a8d25d95d662b0af1dd0433089e4b",
+      "beforeR": 1322641906,
+      "afterR": 1205666609,
+      "beforeStoryR": 892597339,
+      "afterStoryR": -1383226056,
+      "afterLuis": null,
+      "beforePress": [],
+      "afterPress": []
+     },
+     {
+      "label": "browser-q14-export",
+      "file": "browser-q14-export.json",
+      "q": 14,
+      "inputHash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "restoredHash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "packed": true,
+      "rawStoredHash": "850dd833522f9f9e913b1f1f990d444307167a2ef2928a7a93b22ba7137845c6",
+      "decodedMatches": true,
+      "reloadedPackedHash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "tickNextHash": "85afe94cec721ed9c2bbc988574f422e8934e85bcfed350a284aa67969ecd372",
+      "uiNextHash": "85afe94cec721ed9c2bbc988574f422e8934e85bcfed350a284aa67969ecd372",
+      "beforeR": 1176137365,
+      "afterR": -620688468,
+      "beforeStoryR": -1869938668,
+      "afterStoryR": -1208712504,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [],
+      "afterPress": [
+       "J1"
+      ]
+     }
+    ]
+   },
+   "24": {
+    "node": "v24.24.0",
+    "runtime": {
+     "v8": "13.6.233.17-node.66",
+     "platform": "win32",
+     "execArgv": []
+    },
+    "out": [
+     {
+      "label": "browser-q0",
+      "file": "browser-q0.json",
+      "q": 0,
+      "inputHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "restoredHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "packed": false,
+      "rawStoredHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "decodedMatches": true,
+      "reloadedPackedHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "tickNextHash": "cad3a3e244de63484a6121046666bbc4748d2b218ba83b48c24f4417a358f7b8",
+      "uiNextHash": "83eb808cce91f25fa76039578d155ab037a3b2d94e463323801c0fd28955a7c2",
+      "beforeR": 1322641906,
+      "afterR": 1205666609,
+      "beforeStoryR": 892597339,
+      "afterStoryR": -1383226056,
+      "afterLuis": null,
+      "beforePress": [],
+      "afterPress": []
+     },
+     {
+      "label": "browser-q14-export",
+      "file": "browser-q14-export.json",
+      "q": 14,
+      "inputHash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "restoredHash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "packed": true,
+      "rawStoredHash": "850dd833522f9f9e913b1f1f990d444307167a2ef2928a7a93b22ba7137845c6",
+      "decodedMatches": true,
+      "reloadedPackedHash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "tickNextHash": "468f7fa5f0952d52cd3944216c0fbc0a64452cc0f8578fb0726a225f0ac857c9",
+      "uiNextHash": "468f7fa5f0952d52cd3944216c0fbc0a64452cc0f8578fb0726a225f0ac857c9",
+      "beforeR": 1176137365,
+      "afterR": -620688468,
+      "beforeStoryR": -1869938668,
+      "afterStoryR": -1208712504,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [],
+      "afterPress": [
+       "J1"
+      ]
+     }
+    ]
+   },
+   "26": {
+    "node": "v26.14.0",
+    "runtime": {
+     "v8": "14.6.202.34-node.58",
+     "platform": "win32",
+     "execArgv": []
+    },
+    "out": [
+     {
+      "label": "browser-q0",
+      "file": "browser-q0.json",
+      "q": 0,
+      "inputHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "restoredHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "packed": false,
+      "rawStoredHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "decodedMatches": true,
+      "reloadedPackedHash": "24f1184579f9151bf73cffa9b17adad083c9a22ac512027eab889e347e0250b8",
+      "tickNextHash": "cad3a3e244de63484a6121046666bbc4748d2b218ba83b48c24f4417a358f7b8",
+      "uiNextHash": "83eb808cce91f25fa76039578d155ab037a3b2d94e463323801c0fd28955a7c2",
+      "beforeR": 1322641906,
+      "afterR": 1205666609,
+      "beforeStoryR": 892597339,
+      "afterStoryR": -1383226056,
+      "afterLuis": null,
+      "beforePress": [],
+      "afterPress": []
+     },
+     {
+      "label": "browser-q14-export",
+      "file": "browser-q14-export.json",
+      "q": 14,
+      "inputHash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "restoredHash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "packed": true,
+      "rawStoredHash": "850dd833522f9f9e913b1f1f990d444307167a2ef2928a7a93b22ba7137845c6",
+      "decodedMatches": true,
+      "reloadedPackedHash": "4abe84d35712ed46fc23bb2af8d65e2f9535ad54c619d8623d8735a11d4c016a",
+      "tickNextHash": "308f669fbd025176d428bd0deb7ab7d37f73639458308eb1c96d285654329047",
+      "uiNextHash": "308f669fbd025176d428bd0deb7ab7d37f73639458308eb1c96d285654329047",
+      "beforeR": 1176137365,
+      "afterR": -620688468,
+      "beforeStoryR": -1869938668,
+      "afterStoryR": -576876834,
+      "afterLuis": {
+       "nm": "Luis Nguyen",
+       "lv": "SH",
+       "out": null
+      },
+      "beforePress": [],
+      "afterPress": [
+       "J1"
+      ]
+     }
+    ]
+   }
+  },
+  "restoredExactlyInAllNodes": true,
+  "continuationDiffersFromBrowser": {
+   "q1": [
+    true,
+    true,
+    true
+   ],
+   "q15": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "node20": {
+  "node": "v20.20.2",
+  "v8": "11.3.244.8-node.38",
+  "held": 0,
+  "won": 4,
+  "lost": 1,
+  "R": -2017578857,
+  "saveHash": "d36da77a247e2f3ec085822841f3cc79ee8a4c1ab87590ebc58c68872972b9dd",
+  "matchesNode22": true
+ },
+ "coverage": {
+  "workPublishedPanelRows": 95,
+  "workPanelRowsRepeatedInThisStudy": 36,
+  "workPanelArmsRepeated": [
+   "p22",
+   "p26",
+   "p24",
+   "pold",
+   "pboth",
+   "preverse",
+   "k22",
+   "k26"
+  ],
+  "workPanelArmsNotRepeated": [
+   "k22 full 15",
+   "k26 full 15",
+   "offsets 12000/22000 for p22/p26/pold/pboth/p24/preverse",
+   "Work's original 95-row matrix is not repeated"
+  ],
+  "gatesRepeatedHere": false,
+  "gateLogsUsed": [
+   "20",
+   "22",
+   "24",
+   "26"
+  ],
+  "browserVersions": [
+   "159.0.8154.6",
+   "160.0.8195.19"
+  ],
+  "note": "Frozen five gate jobs repeated on Node 22/24/26 native plus 26 legacy, 26 legacy+binary, 22 plain; keys sampled at seeds 301,12304,12305; Q15/Q31 causal traces and browser flows run once per runtime."
+ },
+ "caveats": [
+  "Node 26 native saved bytes depend on the platform math library: on Windows native Node 26 matches Work Linux published trace hashes only at Q0-Q3 and Q13-Q14, and matches all Q15 interview pairs/order/R/storyR and all 32 main R states, but mismatches Work Linux hashes at Q4-Q12 and Q15-Q31 and all five Work Linux p26 panel save hashes (outcomes and R match 5/5). --no-use-std-math-pow reproduces Work Linux legacy/old trace hashes and pold saves.",
+  "Windows Node 22 matches Work Linux Node 22 hashes, Q15 decisions and frozen-panel rows where directly compared. Node 24 (not in Work's arms) uses Node 26 Math.pow and Node 22's old sort schedule (binary insertion with run detection); its outcomes/R match Node 22 5/5 on the frozen gate jobs but every saved hash differs from Node 22 and Node 26.",
+  "Chromium 159 and 160 agree with each other exactly in these flows, including math probes, Q0-Q15 traces and exports. Both differ from every Node runtime: Q0 has 19 differing leaf paths from Node 26/24 and 22 from Node 22, the first main RNG divergence is Q2, and Q15 selects J1/Imani Jablonski with story R -576876834. Importing a Node save restores its bytes exactly, but browser continuation bytes differ from Node continuation bytes even when R/story R agree; browser own export/import replays its own Q15 exactly.",
+  "Work's published init unequalResults=375; the independent Windows runs (both Work's ch12-origin.cjs and CH13's expanded init instrument) observe 373 bit-different outputs with identical save hashes, ledger and 3,094 power count. The two-count difference is consistent with platform std::pow/libm; Linux was not available for rerun.",
+  "Work's gate-hash check compares raw bytes; on this Windows CRLF checkout it fails because the raw file hashes to 923189ea... while the published LF hash 742abca3... matches LF normalization.",
+  "Work origin instrumentation covered Math.pow and three economic exponentiation sites; residual ** sites exist in src/policy.js and src/sim.js, and src/exec.js has a separate random comparator (sort(()=>rnd()-.5)); these were not part of Work's causal claim or this rerun.",
+  "No production change, threshold change, engine migration, mobile work, or deployment was made."
+ ],
+ "evidenceFiles": {
+  "initDir": "init",
+  "traceDir": "trace",
+  "panelsDir": "panels",
+  "controlsDir": "controls",
+  "resumeDir": "resume",
+  "browser159": "browser/browser159.json",
+  "browser160": "browser/browser160.json",
+  "checksDir": "checks"
+ }
+}

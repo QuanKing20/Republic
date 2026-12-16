@@ -1,0 +1,33 @@
+✔ the one-office invariant reads real state (the holdout's key check is live) (105.6459ms)
+✖ held-back careers keep the world consistent and still move (17466.592ms)
+✔ the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix) (567.3103ms)
+✔ a held-back career replays exactly on the same seed (3709.1557ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21991.8632
+
+✖ failing tests:
+
+test at tests\career-holdout.test.js:25:1
+✖ held-back careers keep the world consistent and still move (17466.592ms)
+  AssertionError [ERR_ASSERTION]: passive and noisy play is not ejected from every office (1 of 5 hold one)
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\determinism-independent\tests\career-holdout.test.js:43:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+EXIT:1

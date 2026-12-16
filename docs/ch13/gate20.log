@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: the one-office invariant reads real state (the holdout's key check is live)
+ok 1 - the one-office invariant reads real state (the holdout's key check is live)
+  ---
+  duration_ms: 100.6923
+  ...
+# Subtest: held-back careers keep the world consistent and still move
+not ok 2 - held-back careers keep the world consistent and still move
+  ---
+  duration_ms: 17652.9733
+  location: 'C:\\Users\\dquan\\Projects\\Republic-worktrees\\determinism-independent\\tests\\career-holdout.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: 'passive and noisy play is not ejected from every office (1 of 5 hold one)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\determinism-independent\tests\career-holdout.test.js:43:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)
+ok 3 - the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)
+  ---
+  duration_ms: 564.3027
+  ...
+# Subtest: a held-back career replays exactly on the same seed
+ok 4 - a held-back career replays exactly on the same seed
+  ---
+  duration_ms: 4347.4968
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22748.4059
+EXIT:1
