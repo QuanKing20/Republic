@@ -143,7 +143,7 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
    assert.equal(got.theme, th); assert.equal(got.attr, th); assert.equal(got.body, true); assert.equal(got.chm, th === "chamber-a" ? "a" : "b"); assert.equal(got.office, true, "Chamber 01 Office renders " + th); assert.equal(got.proto, false, "Chamber 01 suppresses older proto shell classes");
   }
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="theme"]').selectOption("original"); await p.click('#designs [value="apply"]');
-  assert(await p.evaluate(() => Chamber.status().theme === null && !document.body.classList.contains("chm") && document.body.getAttribute("data-chm") === null && !document.documentElement.hasAttribute("data-ch-theme") && Preview.shell === "original"), "Original removes Chamber 01 attributes and keeps the standard shell");
+  assert(await p.evaluate(() => Chamber.status().theme === null && !document.body.classList.contains("chm") && document.body.getAttribute("data-chm") === null && !document.documentElement.hasAttribute("data-ch-theme") && Preview.shell === "A" && document.body.getAttribute("data-shell") === "a"), "Original removes Chamber 01 attributes and keeps the chosen shared Ledger shell");
   // Chamber 02 Elections/Press.
   await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 21, ix: -40, start: "citizen", pri: ["edu", "hlt"], se: "comp" }); G.intro = 0; MN.on = 0; G.me.gr.sig = grSigNeed() + 50; G.cash = 60; setRun("seat"); G.cap = 4; tab = "Elections"; Preview.elections = "D"; Preview.press = "original"; render(); });
   await p.evaluate(() => { window.__s0 = saveText(); });

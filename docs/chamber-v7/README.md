@@ -2,7 +2,7 @@
 
 **Internal visual review package. No production merge, owner acceptance, production security clearance, release approval or spending.** Branch `freebuff/chamber-v7-1216` starts from released V6 `a7886c038996f8bf8387b0b150f49980ef3cb253`. It integrates the qualified shared interface alternatives and career navigation corrections into V6, preserves Opening C, earlier alternatives, gameplay, portraits and saves, and unifies the visual controls in one Designs preview.
 
-Draft PR: [PR_URL]
+Draft PR: https://github.com/QuanKing20/Republic/pull/303
 
 ## Outcome
 
@@ -76,7 +76,7 @@ Generated on the claim base `a7fea483b899b25fc5620e9e42a3676898dfa9f1` plus the 
 
 ## Single-extraction ZIP
 
-`[V7_ZIP_PATH]` — **V7_ZIP_BYTES bytes**, SHA-256 `V7_ZIP_SHA256`, manifest revision `V7_MANIFEST_REVISION`, V7_ENTRY_COUNT entries. Extract once and open `START HERE.html`. The extracted copy verified: V7_VERIFY_SUMMARY.
+`D:/Documents/Republic/Republic-worktrees/chamber-v7/dist/Republic-Chamber-V7-1216.zip` — **36,438,747 bytes**, SHA-256 `d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e`, manifest revision `05e6089ce4b47c0442fee91643a3963030562df1`, 770 entries entries. Extract once and open `START HERE.html`. Host verify assertion for the theme-original journey now expects the chosen shared Ledger shell (`Preview.shell === "A"`, `data-shell="a"`); this host tooling correction does not change the ZIP payload. The extracted copy verified: **769 hashes, 154 images, 13 fields, Opening C lock, V6 preserved, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions OK** (exit 0).
 
 ## Preserved predecessors
 

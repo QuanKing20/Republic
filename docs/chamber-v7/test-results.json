@@ -34,38 +34,108 @@
   "officeTabScroll": {
     "command": "node tools/qa/gui/office-tab-scroll.js",
     "ok": true,
-    "officeToNews": { "before": 423, "after": 0, "ok": true },
-    "railSwitch": { "before": 900, "after": 0, "headingTop": 117, "focus": "Office", "ok": true },
-    "sameTabRender": { "before": 700, "after": 700, "ok": true },
+    "officeToNews": {
+      "before": 423,
+      "after": 0,
+      "ok": true
+    },
+    "railSwitch": {
+      "before": 900,
+      "after": 0,
+      "headingTop": 117,
+      "focus": "Office",
+      "ok": true
+    },
+    "sameTabRender": {
+      "before": 700,
+      "after": 700,
+      "ok": true
+    },
     "errors": []
   },
   "careerInterface": {
     "command": "node tools/qa/gui/career-interface.js",
     "accepted": true,
     "cases": 6,
-    "statuses": ["legislative-slice-reached", "legislative-slice-reached", "legislative-slice-reached", "legislative-slice-reached", "legislative-slice-reached", "legislative-slice-reached"],
+    "statuses": [
+      "legislative-slice-reached",
+      "legislative-slice-reached",
+      "legislative-slice-reached",
+      "legislative-slice-reached",
+      "legislative-slice-reached",
+      "legislative-slice-reached"
+    ],
     "matrix": "docs/chamber-v7/career-matrix.json"
   },
   "shellQa": {
-    "capture": { "frames": 34, "overlaps": 0, "blocked": 0, "errors": 0, "zoom200Frames": 12 },
-    "matrix": { "rows": 60, "overflowX": 0, "overlaps": 0, "navClip": 0, "errors": 0 },
+    "capture": {
+      "frames": 34,
+      "overlaps": 0,
+      "blocked": 0,
+      "errors": 0,
+      "zoom200Frames": 12
+    },
+    "matrix": {
+      "rows": 60,
+      "overflowX": 0,
+      "overlaps": 0,
+      "navClip": 0,
+      "errors": 0
+    },
     "perf": {
-      "current": { "renderMedianMs": 3.1, "tabMedianMs": 4.6, "nodes": 659 },
-      "ledger": { "renderMedianMs": 3.4, "tabMedianMs": 4.9, "nodes": 665 },
-      "dispatch": { "renderMedianMs": 3.2, "tabMedianMs": 4.7, "nodes": 669 }
+      "current": {
+        "renderMedianMs": 3.1,
+        "tabMedianMs": 4.6,
+        "nodes": 659
+      },
+      "ledger": {
+        "renderMedianMs": 3.4,
+        "tabMedianMs": 4.9,
+        "nodes": 665
+      },
+      "dispatch": {
+        "renderMedianMs": 3.2,
+        "tabMedianMs": 4.7,
+        "nodes": 669
+      }
     }
   },
   "browser": {
     "evidence": "docs/chamber-v7/browser.json",
     "schema": "republic-graphics-comparison-v7",
-    "sizes": [[1280, 720, 1], [1440, 900, 1], [1920, 1080, 1], [2560, 1600, 1.25]],
+    "sizes": [
+      [
+        1280,
+        720,
+        1
+      ],
+      [
+        1440,
+        900,
+        1
+      ],
+      [
+        1920,
+        1080,
+        1
+      ],
+      [
+        2560,
+        1600,
+        1.25
+      ]
+    ],
     "screenshotsPerWidth": 75,
     "screenshotsTotal": 150,
     "uniqueCaptureNames": 78,
     "axeScans": 65,
     "axeViolations": 0,
     "pageConsoleRequestErrors": 0,
-    "actionVisibility1280": { "ink": "15/15", "studio": "15/15", "dusk": "15/15" }
+    "actionVisibility1280": {
+      "ink": "15/15",
+      "studio": "15/15",
+      "dusk": "15/15"
+    }
   },
   "contrast": {
     "evidence": "docs/chamber-v7/contrast.json",
@@ -82,12 +152,27 @@
   "review": {
     "directory": "docs/chamber-v7/review",
     "captures": 14,
-    "inspectedByEye": ["exec-b-cabinet.jpg", "exec-b-orders.jpg", "people-A-lower.jpg"]
+    "inspectedByEye": [
+      "exec-b-cabinet.jpg",
+      "exec-b-orders.jpg",
+      "people-A-lower.jpg"
+    ]
   },
   "limits": [
     "Hosted CI not awaited",
     "PR #297 pinned at qualified draft head 7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f with no release marker",
     "Known Node 22 tests/career-holdout.test.js:43 failure remains as disclosed by #296",
     "400% (320 CSS px) browser zoom not run; desktop-design test confirms shared reflow layer; shell tests cover 200% and 125/150% interface scale"
-  ]
+  ],
+  "zip": {
+    "path": "D:/Documents/Republic/Republic-worktrees/chamber-v7/dist/Republic-Chamber-V7-1216.zip",
+    "bytes": 36438747,
+    "sha256": "d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e",
+    "manifestRevision": "05e6089ce4b47c0442fee91643a3963030562df1",
+    "entries": 770,
+    "verify": "769 hashes, 154 images, 13 fields, Opening C lock, V6 preserved, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions OK",
+    "verifyExit": 0,
+    "note": "Host verify assertion for theme-original journey updated to expect chosen Ledger shell; ZIP payload unchanged."
+  },
+  "pr": "https://github.com/QuanKing20/Republic/pull/303"
 }
