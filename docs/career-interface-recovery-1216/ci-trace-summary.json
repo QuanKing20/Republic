@@ -1,0 +1,68 @@
+{
+  "source": "GitHub Actions run 49674437199 artifact 16943506668 CA-12-M0 failure-trace.zip (Playwright trace)",
+  "failedClick": {
+    "callId": "yhbp@4026",
+    "selector": ".rail nav >> internal:role=button[name=\"Office\"s] >> nth=0",
+    "start": 56942.916,
+    "performing": 56967.195,
+    "done": null,
+    "end": 61944.926,
+    "callMs": 5002,
+    "actionMs": 4978,
+    "error": "Timeout 5000ms exceeded."
+  },
+  "completedNavClicks": 30,
+  "completedNavClicksOver500ms": [
+    {
+      "callId": "yhbp@524",
+      "selector": ".rail nav >> internal:role=button[name=\"Stories\"s] >> nth=0",
+      "start": 6216.987,
+      "performing": 6252.009,
+      "done": 9989.715,
+      "end": 9990.968,
+      "callMs": 3774,
+      "actionMs": 3738,
+      "error": null
+    }
+  ],
+  "maxOtherNavActionMs": 48,
+  "maxOtherNavCallMs": 346,
+  "failedClickPostSnapshot": {
+    "dataScreenOffice": true,
+    "scrollTop2045": true,
+    "ariaCurrentPageOffice": true,
+    "modalClassPresent": false
+  },
+  "completedNavActionDurationsMs": [
+    3738,
+    48,
+    37,
+    35,
+    33,
+    33,
+    31,
+    27,
+    26,
+    26,
+    26,
+    25,
+    24,
+    24,
+    24,
+    23,
+    20,
+    20,
+    19,
+    18,
+    18,
+    18,
+    18,
+    17,
+    16,
+    16,
+    14,
+    14,
+    13,
+    12
+  ]
+}
