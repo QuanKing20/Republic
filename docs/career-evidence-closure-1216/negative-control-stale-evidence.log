@@ -1,0 +1,230 @@
+TAP version 13
+# Subtest: a failed preview puts the shipped screen back and leaves none of its flags
+ok 1 - a failed preview puts the shipped screen back and leaves none of its flags
+  ---
+  duration_ms: 1.106
+  type: 'test'
+  ...
+# Subtest: the runner injects real failures and measures real pixels
+ok 2 - the runner injects real failures and measures real pixels
+  ---
+  duration_ms: 0.344
+  type: 'test'
+  ...
+# Subtest: the evidence was measured on this revision and names the files it measured
+not ok 3 - the evidence was measured on this revision and names the files it measured
+  ---
+  duration_ms: 11.4507
+  type: 'test'
+  location: 'C:\\Users\\dquan\\Projects\\Republic-worktrees\\career-evidence-closure\\tests\\executive-optin-resilience.test.js:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    menu: src/menu.js is not the file this evidence measured
+    + actual - expected
+    
+    + 'cf7a56bdec857bf7676827ad7040f4100f76d4a5'
+    - 'f377f176f4c9e1206aa18ba0d63d24ef62f149a5'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'f377f176f4c9e1206aa18ba0d63d24ef62f149a5'
+  actual: 'cf7a56bdec857bf7676827ad7040f4100f76d4a5'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\career-evidence-closure\tests\executive-optin-resilience.test.js:55:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: all five injected failures end on the shipped screen with its flags cleared
+ok 4 - all five injected failures end on the shipped screen with its flags cleared
+  ---
+  duration_ms: 0.7335
+  type: 'test'
+  ...
+# Subtest: the desk draws on three seeds, three states and three roles
+ok 5 - the desk draws on three seeds, three states and three roles
+  ---
+  duration_ms: 0.5036
+  type: 'test'
+  ...
+# Subtest: signing and vetoing change the law book and the bill after the quarter advances
+ok 6 - signing and vetoing change the law book and the bill after the quarter advances
+  ---
+  duration_ms: 0.2934
+  type: 'test'
+  ...
+# Subtest: text over painted plates and gradients is readable, measured from pixels
+ok 7 - text over painted plates and gradients is readable, measured from pixels
+  ---
+  duration_ms: 0.6472
+  type: 'test'
+  ...
+# Subtest: the keyboard reaches the desk and its controls act when pressed
+ok 8 - the keyboard reaches the desk and its controls act when pressed
+  ---
+  duration_ms: 0.424
+  type: 'test'
+  ...
+# Subtest: the switch, the save and the law survive a reload without the preview's help
+ok 9 - the switch, the save and the law survive a reload without the preview's help
+  ---
+  duration_ms: 0.3883
+  type: 'test'
+  ...
+# Subtest: the committed captures are the ones this evidence describes
+not ok 10 - the committed captures are the ones this evidence describes
+  ---
+  duration_ms: 1.8087
+  type: 'test'
+  location: 'C:\\Users\\dquan\\Projects\\Republic-worktrees\\career-evidence-closure\\tests\\executive-optin-resilience.test.js:153:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    matrix-pres-TX is not the capture the evidence describes
+    + actual - expected
+    
+    + 'e59b5b4477f9f145df60ecfb503d47deb2d4f94b2a876116274d5c189a9f358c'
+    - 'c3458892616b833f403bcdf04fd667877aed5b5fc0ded1dfc13389957e21b678'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'c3458892616b833f403bcdf04fd667877aed5b5fc0ded1dfc13389957e21b678'
+  actual: 'e59b5b4477f9f145df60ecfb503d47deb2d4f94b2a876116274d5c189a9f358c'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\career-evidence-closure\tests\executive-optin-resilience.test.js:161:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the shipped game is untouched by the resilience work
+ok 11 - the shipped game is untouched by the resilience work
+  ---
+  duration_ms: 1.371
+  type: 'test'
+  ...
+# Subtest: the preview is a setting that starts off and is loaded with the game
+ok 12 - the preview is a setting that starts off and is loaded with the game
+  ---
+  duration_ms: 1.2434
+  type: 'test'
+  ...
+# Subtest: the adapter only draws while the setting is on and the Executive tab is open
+ok 13 - the adapter only draws while the setting is on and the Executive tab is open
+  ---
+  duration_ms: 0.5127
+  type: 'test'
+  ...
+# Subtest: the shipped desk is a derived copy that names its source and carries the reconciling helper
+ok 14 - the shipped desk is a derived copy that names its source and carries the reconciling helper
+  ---
+  duration_ms: 0.5744
+  type: 'test'
+  ...
+# Subtest: the four critic refinements are in the shipped copy
+ok 15 - the four critic refinements are in the shipped copy
+  ---
+  duration_ms: 0.8024
+  type: 'test'
+  ...
+# Subtest: the evidence was measured on this revision and names the files it measured
+not ok 16 - the evidence was measured on this revision and names the files it measured
+  ---
+  duration_ms: 11.6641
+  type: 'test'
+  location: 'C:\\Users\\dquan\\Projects\\Republic-worktrees\\career-evidence-closure\\tests\\executive-optin.test.js:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    menu: src/menu.js is not the file this evidence measured
+    + actual - expected
+    
+    + 'cf7a56bdec857bf7676827ad7040f4100f76d4a5'
+    - 'f377f176f4c9e1206aa18ba0d63d24ef62f149a5'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'f377f176f4c9e1206aa18ba0d63d24ef62f149a5'
+  actual: 'cf7a56bdec857bf7676827ad7040f4100f76d4a5'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\career-evidence-closure\tests\executive-optin.test.js:73:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the default screen is the shipped one and the switch is a real switch
+ok 17 - the default screen is the shipped one and the switch is a real switch
+  ---
+  duration_ms: 0.271
+  type: 'test'
+  ...
+# Subtest: President, Governor and observer each get the right page, at both widths
+ok 18 - President, Governor and observer each get the right page, at both widths
+  ---
+  duration_ms: 0.7936
+  type: 'test'
+  ...
+# Subtest: the desk acts, the quarters move it, and the player can leave office and come back
+ok 19 - the desk acts, the quarters move it, and the player can leave office and come back
+  ---
+  duration_ms: 0.5134
+  type: 'test'
+  ...
+# Subtest: the setting persists, a save round-trips, and the fallback is immediate
+ok 20 - the setting persists, a save round-trips, and the fallback is immediate
+  ---
+  duration_ms: 0.38
+  type: 'test'
+  ...
+# Subtest: the committed captures are the ones this evidence describes
+not ok 21 - the committed captures are the ones this evidence describes
+  ---
+  duration_ms: 5.1243
+  type: 'test'
+  location: 'C:\\Users\\dquan\\Projects\\Republic-worktrees\\career-evidence-closure\\tests\\executive-optin.test.js:148:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    gov@1920-signature is not the capture the evidence describes
+    + actual - expected
+    
+    + 'e39c8c7e38b00f530553fd1e610173e2635cc69fbec5dd31a50d9b9f53823e1e'
+    - '251a3e1ebbd841a9d2a29d0147103d2b7a71f1dd25a3660c82173737d1da61bc'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '251a3e1ebbd841a9d2a29d0147103d2b7a71f1dd25a3660c82173737d1da61bc'
+  actual: 'e39c8c7e38b00f530553fd1e610173e2635cc69fbec5dd31a50d9b9f53823e1e'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\career-evidence-closure\tests\executive-optin.test.js:156:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: nothing in the shipped game was replaced and the accepted L2 files are untouched
+ok 22 - nothing in the shipped game was replaced and the accepted L2 files are untouched
+  ---
+  duration_ms: 1.8786
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 18
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.9502

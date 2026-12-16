@@ -1,0 +1,32 @@
+Full tracked regression run: npx -y node@22 --test $(git ls-files 'tests/*.test.js')
+Head: f7174d88a118d79c466f6c512df5acab9fe35eec, Node v22.24.0, Playwright 1.66.0, Chromium 160.0.8195.19, Windows 11
+
+not ok 204 - held-back careers keep the world consistent and still move
+# tests 1792
+# suites 0
+# pass 1790
+# fail 1
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 337241.6503
+
+Failure detail:
+not ok 204 - held-back careers keep the world consistent and still move
+  ---
+  duration_ms: 53369.0804
+  type: 'test'
+  location: 'C:\\Users\\dquan\\Projects\\Republic-worktrees\\career-evidence-closure\\tests\\career-holdout.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: 'passive and noisy play is not ejected from every office (1 of 5 hold one)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+
+Skip:
+ok 1780 - a symbolic link inside a permitted folder cannot point outside it # SKIP this machine does not let a test create a symbolic link: EPERM
+
+Note: the complete test summary printed; the runner process lingered on this Windows host and was stopped after the summary.

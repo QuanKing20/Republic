@@ -1,0 +1,93 @@
+{
+  "schema": "republic-chamber-v7-tests/1",
+  "claimBase": "a7fea483b899b25fc5620e9e42a3676898dfa9f1",
+  "environment": {
+    "node": "v26.14.0",
+    "chromium": "159.0.8154.6",
+    "os": "win32"
+  },
+  "focusedSuite": {
+    "command": "node --test tests/chamber-v7.test.js tests/shell-1216-unit.test.js tests/executive-optin.test.js tests/executive-optin-resilience.test.js tests/desktop-security-closure.test.js tests/save-gov-integrity.test.js tests/autosave.test.js",
+    "tests": 50,
+    "pass": 50,
+    "fail": 0
+  },
+  "desktopDesign": {
+    "command": "node --test tests/desktop-design.test.js",
+    "tests": 9,
+    "pass": 9,
+    "fail": 0
+  },
+  "shellBrowser": {
+    "command": "node --test tests/shell-1216.test.js",
+    "tests": 27,
+    "pass": 27,
+    "fail": 0
+  },
+  "shellUnit": {
+    "command": "node --test tests/shell-1216-unit.test.js",
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "windowsNote": "src helper normalizes CRLF for the newline-sensitive lg-paper.css media-query assertion; assertions unchanged"
+  },
+  "officeTabScroll": {
+    "command": "node tools/qa/gui/office-tab-scroll.js",
+    "ok": true,
+    "officeToNews": { "before": 423, "after": 0, "ok": true },
+    "railSwitch": { "before": 900, "after": 0, "headingTop": 117, "focus": "Office", "ok": true },
+    "sameTabRender": { "before": 700, "after": 700, "ok": true },
+    "errors": []
+  },
+  "careerInterface": {
+    "command": "node tools/qa/gui/career-interface.js",
+    "accepted": true,
+    "cases": 6,
+    "statuses": ["legislative-slice-reached", "legislative-slice-reached", "legislative-slice-reached", "legislative-slice-reached", "legislative-slice-reached", "legislative-slice-reached"],
+    "matrix": "docs/chamber-v7/career-matrix.json"
+  },
+  "shellQa": {
+    "capture": { "frames": 34, "overlaps": 0, "blocked": 0, "errors": 0, "zoom200Frames": 12 },
+    "matrix": { "rows": 60, "overflowX": 0, "overlaps": 0, "navClip": 0, "errors": 0 },
+    "perf": {
+      "current": { "renderMedianMs": 3.1, "tabMedianMs": 4.6, "nodes": 659 },
+      "ledger": { "renderMedianMs": 3.4, "tabMedianMs": 4.9, "nodes": 665 },
+      "dispatch": { "renderMedianMs": 3.2, "tabMedianMs": 4.7, "nodes": 669 }
+    }
+  },
+  "browser": {
+    "evidence": "docs/chamber-v7/browser.json",
+    "schema": "republic-graphics-comparison-v7",
+    "sizes": [[1280, 720, 1], [1440, 900, 1], [1920, 1080, 1], [2560, 1600, 1.25]],
+    "screenshotsPerWidth": 75,
+    "screenshotsTotal": 150,
+    "uniqueCaptureNames": 78,
+    "axeScans": 65,
+    "axeViolations": 0,
+    "pageConsoleRequestErrors": 0,
+    "actionVisibility1280": { "ink": "15/15", "studio": "15/15", "dusk": "15/15" }
+  },
+  "contrast": {
+    "evidence": "docs/chamber-v7/contrast.json",
+    "schema": "republic-comparison-contrast-v7",
+    "screens": 76,
+    "failures": 0,
+    "errors": 0,
+    "minRatio": 5.56,
+    "minScreen": "executive-a-classic",
+    "checkedTextNodes": 9473,
+    "glyphSamples": 12256909,
+    "shellContrastTool": "not run: local python3 lacks PIL; V7 contrast tool covers actual-pixel contrast"
+  },
+  "review": {
+    "directory": "docs/chamber-v7/review",
+    "captures": 14,
+    "inspectedByEye": ["exec-b-cabinet.jpg", "exec-b-orders.jpg", "people-A-lower.jpg"]
+  },
+  "limits": [
+    "Hosted CI not awaited",
+    "PR #297 pinned at qualified draft head 7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f with no release marker",
+    "Known Node 22 tests/career-holdout.test.js:43 failure remains as disclosed by #296",
+    "400% (320 CSS px) browser zoom not run; desktop-design test confirms shared reflow layer; shell tests cover 200% and 125/150% interface scale"
+  ]
+}

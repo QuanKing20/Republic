@@ -3,6 +3,9 @@
 The accepted L2 Executive desk, shipped on the current integrated-alpha revision behind a player setting.
 Runner: `node tools/qa/art-director/integration-optin.js` · Tests: `node --test tests/executive-optin.test.js`
 
+Re-measured 2026-12-16 on the CHAMBER 09 `src/menu.js` tab-scroll correction. The measured source blobs,
+captures and exact figures are recorded in `evidence.json` and `resilience.json`.
+
 - **Base:** `chatgpt/integrated-alpha` `f933a28c250175a2d8c5ee59f637806b294396a9`.
 - **Design of record:** `tools/qa/art-director/prototypes/executive.js` at `8cb41169`, byte-unchanged (blob in the
   evidence), with its stylesheet. The shipped copy is `src/exdesk.js` / `src/exdesk.css`.
@@ -44,7 +47,7 @@ Two helpers existed only in the L2 lineage:
 | Navigation | leaving Executive removes the desk; returning draws it again |
 | Quarter | Q1 2028 → Q2 2028, desk still mounted |
 | Role transition | President → out of office → dossier; back → desk |
-| Persistence | setting survives a reload; save reloads and re-saves byte-identically (1,233,490 characters) |
+| Persistence | setting survives a reload; save reloads and re-saves byte-identically (1,244,075 characters) |
 | Fallback | switch off restores the shipped screen and clears `--exl2-top`; switch on draws it again |
 
 13 captures: shipped and preview for three roles at two widths, plus the scrolled Governor signature spread.
@@ -64,10 +67,10 @@ the swap, and restores the snapshot and clears `data-exp` / `--exl2-top` on any 
 | Restored page | `data-exp` absent, `--exl2-top` cleared, controls present, 0 undefined handlers, desk returns when the injection stops |
 | Matrix | 27/27: seeds 21/7/55 × OH/TX/NE × President/Governor/out of office; 0 px overflow, 0 boxless controls, 0 undefined handlers |
 | Legislation | President and Governor: signed bill `law` in the law book after the quarter; vetoed bill `dead` with a `veto` history entry |
-| Contrast over painted plates | 42–44 boxes photographed per frame at 1440 and 1920 (both offices); worst 4.96:1; 0 below AA |
+| Contrast over painted plates | 44–45 boxes photographed per frame at 1440 and 1920 (both offices); worst 5.27:1; 0 below AA |
 | Keyboard | Tab reaches 6 desk controls, all with a visible focus ring; Enter changes a budget step and follows a queue link to its anchor |
 | Switch | off persists to `rpsSet`, restores the shipped screen; on draws the desk again |
-| Saves | setting and career survive a reload (1,095,942 characters); a save made after a law is enacted reloads and re-saves identically (1,173,885 characters) |
+| Saves | setting and career survive a reload (1,105,241 characters); a save made after a law is enacted reloads and re-saves identically (1,183,814 characters) |
 
 How the contrast figure is obtained: the ink of every painted text node is made transparent, the node is scrolled to
 the middle of the screen with a direct `scrollTop` write, its rectangle is read again after the scroll, a hit test at
@@ -84,7 +87,7 @@ those were measurement errors and are recorded in this file's history rather tha
 3. The first runner still uses one seed and one state per role; the resilience matrix covers seeds 21/7/55 × OH/TX/NE ×
    three roles at three quarters, without the full six-quarter arc.
 4. The observer dossier always describes the *state* administration; a federal observer is not separately designed.
-5. Contrast is sampled on 42–44 painted boxes per frame, not every node; the median plate is used, with the tenth
+5. Contrast is sampled on 44–45 painted boxes per frame, not every node; the median plate is used, with the tenth
    percentile recorded, so a small darkened corner inside a large box could still be averaged out.
 6. The preflight runner and adapter from `8cb41169` are kept for provenance; they are not the shipped path.
 7. Independent artistic acceptance of this integration is still Freebuff 2's, not this lane's; nothing is merged and
