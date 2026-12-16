@@ -126,7 +126,7 @@ if (require.main === module) {
   run()
     .then((r) => {
       console.log(JSON.stringify(r, null, 2));
-      if (!r.ok) process.exitCode = 1;
+      if (!r.checks.ok) process.exitCode = 1;
     })
     .catch((e) => {
       console.error(e);
