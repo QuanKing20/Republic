@@ -343,6 +343,15 @@
       "remote": "b4887b0a971b5a0b42acd1c8fa1fa2588a9b660e",
       "note": "CHAMBER 09: hosted timeout traced to host timing over pre-existing tab-scroll defect; fixed scroll restore + browser regression; six scenarios pass; frozen holdout Node 22/26 Math.pow divergence documented; gate/seeds/bot untouched",
       "dirty": []
+    },
+    {
+      "at": "2026-12-16T20:31:51.325Z",
+      "branch": "freebuff/career-evidence-closure-1216",
+      "head": "70e785de54a8e2c041dc764785cf98d0a1bc9d21",
+      "owner": "fb2-career-evidence-closure-1216",
+      "remote": "f7174d88a118d79c466f6c512df5acab9fe35eec",
+      "note": "CHAMBER 10: regenerated Executive opt-in and resilience evidence on menu scroll correction; contracts 22/22, stale-evidence negative control 4/22 then 22/22, scroll probe/test pass, six scenarios accepted, local regression 1790/1 fail holdout, frozen gate untouched",
+      "dirty": []
     }
   ]
 }
