@@ -24,7 +24,7 @@ assert.deepEqual(m.inputs.peopleCourtsIntegration.transferred, ["src/people-cour
 assert.deepEqual(m.inputs.storiesLawsIntegration.transferred, ["src/stories-laws.css"]);
 assert.deepEqual(m.inputs.institutionalIntegration.transferred, ["src/chamber-institutional.css", "src/chamber-institutional.js"]);
 for (const [key, file, field] of [["peopleCourts", "Game/src/people-courts.css", "transferredSha256"], ["storiesLaws", "Game/src/stories-laws.css", "transferredSha256"]]) {
- const info = m.inputs[key.charAt(0).toUpperCase() + key.slice(1) + "Integration"]; assert.equal(m.sha256[file], info[field], key + " transfer hash");
+ const info = m.inputs[key + "Integration"]; assert.equal(m.sha256[file], info[field], key + " transfer hash");
 }
 assert.equal(m.sha256["Game/src/chamber-institutional.css"], m.inputs.institutionalIntegration.files["tools/qa/chamber-institutional-refinement/chamber-institutional.css"].transferredSha256);
 assert.equal(m.sha256["Game/src/chamber-institutional.js"], m.inputs.institutionalIntegration.files["tools/qa/chamber-institutional-refinement/chamber-institutional.js"].transferredSha256);
@@ -158,7 +158,7 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   // Gallery links for transferred lanes and refinement.
   await p.goto(file);
   for (const [attr, val, field, expected] of [["people", "A", "people", "A"], ["people", "B", "people", "B"], ["courts", "A", "courts", "A"], ["courts", "B", "courts", "B"], ["stories", "A", "stories", "A"], ["stories", "B", "stories", "B"], ["laws", "A", "laws", "A"], ["laws", "B", "laws", "B"], ["draft", "A", "laws", "A"], ["draft", "B", "laws", "B"], ["refine", "leg-A", "legislature", "A"], ["refine", "leg-B", "legislature", "B"], ["refine", "exec-a", "executive", "a"], ["refine", "exec-b", "executive", "b"], ["refine", "leg-A-classic", "refine", "classic"], ["refine", "exec-a-classic", "refine", "classic"]]) {
-   await p.goto(file); await p.locator(`a[data-${attr}="${val}"]`).click();
+   await p.goto(file); await p.locator(`a[data-${attr}="${val}"]`).click(); await p.waitForURL(/Game\/index\.html/); await p.waitForFunction(() => typeof Preview !== "undefined" && typeof MN !== "undefined");
    const got = await p.evaluate(f => ({ field: Preview[f], refine: Preview.refine }), field);
    assert.equal(got.field, expected, `gallery link ${attr}=${val} sets ${field}`);
    if (attr === "refine") assert.equal(got.refine, val.endsWith("classic") ? "classic" : "on", `gallery link refine=${val}`);
@@ -175,10 +175,10 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
    if (leg === "A") {
     const before = await p.evaluate(() => saveText());
     const click = await p.evaluate(() => { const b = document.querySelector(".lgx-biz-row .lgx-btn"); return b ? { text: b.textContent.trim(), aria: b.getAttribute("aria-label") } : null; });
-    if (click) { assert.ok(click.aria.includes("Project vote"), "Project vote aria-label includes visible text: " + JSON.stringify(click)); await p.locator(".lgx-biz-row .lgx-btn").first().click(); assert.match(await p.evaluate(() => HM), /^b[0-9]+$/); assert.equal(await p.evaluate(t => saveText() === t, before), "Project vote does not mutate save"); }
+    if (click) { assert.ok(click.aria.includes("Project vote"), "Project vote aria-label includes visible text: " + JSON.stringify(click)); await p.locator(".lgx-biz-row .lgx-btn").first().click(); assert.match(await p.evaluate(() => HM), /^b[0-9]+$/); assert.equal(await p.evaluate(t => saveText() === t, before), true, "Project vote does not mutate save"); }
    }
   }
-  await p.goto(file); await p.locator('a[data-refine="leg-A-classic"]').click();
+  await p.goto(file); await p.locator('a[data-refine="leg-A-classic"]').click(); await p.waitForURL(/Game\/index\.html/); await p.waitForFunction(() => typeof Preview !== "undefined" && typeof newGame !== "undefined");
   await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 42, ix: -40, se: "comp", nm: "Extract Check", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; G.off = 0; syncSeat(); G.cap = 4; MN.on = 0; tab = "Legislature"; CHV = "SH"; HM = "party"; render(); });
   assert(await p.evaluate(() => Preview.refine === "classic" && !!document.querySelector(".lgx-a-mast") && !document.querySelector(".lgx.cir-refined")), "classic gallery link restores released Legislature A");
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="refine"]').selectOption("on"); await p.click('#designs [value="apply"]');
@@ -191,7 +191,7 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
    const info = await p.evaluate(() => { const v = document.querySelector("main.view"); return { xg: v.querySelector(".xg")?.getAttribute("data-xg") || null, a: !!v.querySelector(".xg-a"), b: !!v.querySelector(".xg-b"), hero: v.querySelectorAll(".xhero").length, stexg: ST.exg, cir: !!v.querySelector(".xg.cir-exec") }; });
    if (ex === "original") assert(!info.xg && !info.a && !info.b && info.hero >= 1 && !info.cir); if (ex === "a") assert(info.a && !info.b && info.xg === "a" && info.hero === 1 && info.stexg === "a" && info.cir); if (ex === "b") assert(info.b && !info.a && info.xg === "b" && info.hero === 1 && info.stexg === "b" && info.cir);
   }
-  await p.goto(file); await p.locator('a[data-refine="exec-a-classic"]').click();
+  await p.goto(file); await p.locator('a[data-refine="exec-a-classic"]').click(); await p.waitForURL(/Game\/index\.html/); await p.waitForFunction(() => typeof Preview !== "undefined" && typeof newGame !== "undefined");
   await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 5, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; G.inbox = []; for (let i = 0; i < 13; i++) tick(1); G.en = null; G.off = 1; syncSeat(); setExec("gov", G.me); G.cap = 4; MN.on = 0; tab = "Executive"; render(); });
   assert(await p.evaluate(() => Preview.refine === "classic" && !!document.querySelector(".xg-a") && !document.querySelector(".xg.cir-exec")), "classic gallery link restores released Executive A");
   await p.evaluate(() => { Preview.refine = "on"; render(); });

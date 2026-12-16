@@ -32,7 +32,7 @@ Transferred file hashes: `people-courts.css` SHA-256 `1a25f2d2500a80ab7c4a7afeb9
 - **`carry-decision.json`** — real carry-decision click evidence preserved from the V5 fix.
 - **`review/`** — 14 supplementary 1440×900 captures (People A lower/dossier, People B lower, Courts A bench/B case, Stories A/B decision, Laws B lower/detail, Draft A analyzed, Legislature A names/B lower, Executive B cabinet/orders, etc.) reviewed after the contrast fixes.
 - **Focused regression tests:** `node --test tests/chamber-v6.test.js tests/chamber-foundation.test.js tests/chamber-follows-office.test.js tests/comparison-v4.test.js tests/comparison-v3.test.js tests/comparison-v2.test.js tests/desktop-security-closure.test.js tests/courts-judicial-classification.test.js` — **54 pass, 0 fail** (includes 8 V6 contracts: 13 fields/compare10 imports, schema v2 lane hashes/scope transforms, install fixes, builder pins, gallery safety, bundle/verify/contrast contracts, `-text` attributes).
-- **Single-extraction ZIP verification:** see final section below (recorded after the clean bundle and extraction check).
+- **Single-extraction ZIP verification:** `dist/Republic-Chamber-V6-1216.zip` — **35,054,547 bytes**, SHA-256 `726c993b3e82187da0e0c7522a1a104a77a92eec35647bb21ee0c3deebfa74e2`, manifest revision `78ce3221e1cee3e610e86d0c01a428110d0dec5d` (clean build head), 764 ZIP entries. Extracted to `qa-report/chamber-v6-extract` and checked with `node tools/qa/comparison-v6/verify.cjs qa-report/chamber-v6-extract`: **763 hashes, 142 images, 13 fields, Opening C lock, V5 preserved, People/Courts/Stories/Laws/Drafting + refinement interactions OK** (exit 0). The verifier fixes (manifest field names, gallery-link navigation waits, assertion argument order) are host tooling outside the ZIP payload.
 
 ## Independent visual findings
 
@@ -56,6 +56,10 @@ Remaining observations (not acceptance failures; owner/reviewer judgment):
 - Hosted CI has not been awaited or polled; no production merge, owner acceptance, production security clearance, spending or mobile work is claimed. Only the 4 desktop sizes above were checked (no mobile layout claim).
 - Owner choices among the A/B alternatives (and design selection) remain open; no choice is inferred.
 - V5 ZIP remains preserved untouched at `D:/Documents/Republic/Republic-worktrees/chamber-integration-foundation/dist/Republic-Chamber-Foundation-1215.zip` (`09393b0c…`).
+
+## Single-extraction ZIP
+
+`dist/Republic-Chamber-V6-1216.zip` — **35,054,547 bytes**, SHA-256 `726c993b3e82187da0e0c7522a1a104a77a92eec35647bb21ee0c3deebfa74e2`, manifest revision `78ce3221e1cee3e610e86d0c01a428110d0dec5d`, 764 entries (`START HERE.html`, `MANIFEST.json`, `SOURCES.json`, `READ ME.txt`, `Game/`, `Screens/`). Extract once and open `START HERE.html`. The extracted copy verified with **763 hashes, 142 images, 13 fields, Opening C lock, V5 preserved, People/Courts/Stories/Laws/Drafting + refinement interactions OK** (exit 0).
 
 ## Reproduction
 
