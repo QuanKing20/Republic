@@ -1,0 +1,38 @@
+✖ frozen contract and fixed arms (1.6513ms)
+✔ incomplete, duplicated, mislabeled and altered controls fail (2.7761ms)
+✔ power intervention only restores the initialization bytes at the causal site (0.0736ms)
+✔ first differing comparison uses identical random inputs and a different pair (0.1105ms)
+✔ packed reload survives transfer but the receiving runtime controls selection (0.0794ms)
+✔ both comparison schedules replay the observed selector distributions (1.9304ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.7708
+
+✖ failing tests:
+
+test at tools\qa\ch12-check.cjs:8:1
+✖ frozen contract and fixed arms (1.6513ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550'
+  - '923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\determinism-independent\tools\qa\ch12-check.cjs:10:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550',
+    expected: '923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT:1
