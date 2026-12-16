@@ -1,5 +1,6 @@
 // Shared harness for the Chamber 08 shell QA: builds the same pinned career per role and variant.
-const { chromium } = require("playwright");
+// Playwright is installed by the career-interface workflow (and by hand for local QA); without it the browser tests skip and the unit test still runs.
+let chromium = null; try { ({ chromium } = require("playwright")); } catch (e) { }
 const path = require("path");
 const ROOT = path.join(__dirname, "..", "..", "..");
 const url = "file://" + path.join(ROOT, "index.html").replace(/\\/g, "/");

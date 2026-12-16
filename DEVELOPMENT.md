@@ -1562,3 +1562,6 @@ The desktop-next-1214 lane schedules the unchanged 109 jobs from measured #242 d
 
 ## Chamber 08 shared shell (2026-12-16, branch claude/chamber-shell-1216)
 Two opt-in shells (Settings > Interface shell): A Ledger, B Dispatch. See docs/chamber-shell-1216/CONTRACT.md and REPORT.md. Default shell unchanged. Known: variants fall back to the old responsive shell under 760 css px; career-holdout test fails independent of this change.
+
+## Chamber 11 shared interface hardening (2026-12-16, branch claude/chamber-shell-hardening-1216, base 41c07b10)
+Fixed the Office desk overlap (several `.office-desk` sections pinned to one grid area; now one `.office-deskcol` wrapper), made the decision signal consistent (optional orders are "available", not a count), added a Dispatch menu pin, accent on the active destination and primary button, and 200 percent desktop zoom (shells apply from 620 px, rail scrolls). The Playwright dependency boundary follows the nominee-browser convention: browser tests skip without Playwright and run in `career-interface`; `tests/shell-1216-unit.test.js` always runs. Details, measurements and limits: `docs/chamber-shell-1216/CH11-HARDENING.md`; screenshots `qa/shell-1216/ch11/`; harness `tools/qa/shell-1216/capture.cjs`. Known: `career-holdout` fails on the base independently; hosted CI not awaited.

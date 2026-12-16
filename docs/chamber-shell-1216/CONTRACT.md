@@ -3,7 +3,7 @@
 Scope: the rail, status strip and time controls shared by every screen. Opt-in via Settings > Interface shell (`ST.shell`: 0 Current, 1 Ledger, 2 Dispatch). Default stays Current, byte-for-byte unchanged. No engine, save, spending or mobile change; `SAVE_VER` untouched (`ST` is a browser setting, not saved state).
 
 ## Files
-- `src/lg-paper.css` (appended block, inside `@media (min-width: 760px)`): all variant styling, scoped to `body[data-shell="a|b"]`.
+- `src/lg-paper.css` (appended block, inside `@media (min-width: 620px)` since Chamber 11): all variant styling, scoped to `body[data-shell="a|b"]`.
 - `src/ui.js`: small hooks (`data-key` on rail items, `shellAttrs()`, `shellDecH()`, B's `+1 year` label) and the Settings row, added by wrapping `setH()` after load.
 - `index.html` and `src/menu.js` are intentionally not edited: other lanes' evidence tests pin their blobs, and `dev-toolkit-intel` requires every `src` file to be loaded from `index.html`. FB1 may move the block into its own stylesheet.
 
@@ -39,3 +39,9 @@ Render cost, 40 renders, Office tab, 1440x900 (`perf.json`): median 5.6 / 5.2 / 
 
 ## Reproduce
 `node --test tests/shell-1216.test.js`; `node tools/qa/shell-1216/matrix.cjs --tabs=Office,People --roles=governor --variants=0,1,2`; `perf.cjs`; `contrast.cjs`. Play it: open `index.html`, start a career, Settings > Interface shell.
+
+## Chamber 11 amendments (see CH11-HARDENING.md)
+- Shells apply from 620 css px (200 percent zoom on a 1280 window), not 760.
+- Invariant 7: no two blocks of the Office overlap and every desk control is hit-testable (4 sizes, 5 roles, 200 percent zoom), checked with a negative control.
+- Invariant 8: every destination is reachable at 200 percent zoom (the rail scrolls); the active destination and the primary button use the role accent; the chip shows icon + real count.
+- Dispatch has a pin to keep the menu open (`ST.rail`); 1700 px and wider open it by default.
