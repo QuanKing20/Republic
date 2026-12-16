@@ -1224,6 +1224,7 @@ body:before{background:none}
 .shell .view[data-screen="Office"] .office-sec-head h2{font:600 calc(22px*var(--ts))/1.2 var(--serif);margin:0;letter-spacing:0;text-transform:none;color:#f1e6d0}
 .shell .view[data-screen="Office"] .office-sec-head h3{font:600 calc(15px*var(--ts))/1.2 var(--sans);margin:0;letter-spacing:.02em;text-transform:none;color:#e7edf3}
 .shell .view[data-screen="Office"] .office-sec-head>button,.shell .view[data-screen="Office"] .office-sec-head>.s{margin-left:auto}
+.shell .view[data-screen="Office"] .office-avail{align-self:center;font:600 calc(12.5px*var(--ts))/1 var(--sans);color:#c9d3dd;border:1px solid #4a5662;border-radius:20px;padding:5px 11px;white-space:nowrap;margin-left:auto;order:2}
 .shell .view[data-screen="Office"] .office-count{font:600 calc(20px*var(--ts))/1 var(--serif);color:#f0d6a0;border:1px solid #806c45;border-radius:20px;padding:4px 12px;background:#241f18}
 .shell .view[data-screen="Office"] .office-desk-note{margin-left:auto;color:#95a3b1;font-size:calc(12px*var(--ts))}
 .shell .view[data-screen="Office"] .office-desk .it{background:#182430;border:1px solid #33404d;border-left-width:4px;border-radius:5px;margin:8px 0;padding:12px 14px}
@@ -1364,6 +1365,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .report-hero .report-issue{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
 .report-hero .report-issue small{color:#ecd9ad}
 
+/* The sections of the desk stack in one wrapper: a column of their own beside the reading column, one flow in a single column. */
+.shell .view[data-screen="Office"] .office-deskcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.shell .view[data-screen="Office"] .office-deskcol>*{margin:0;min-width:0}
 /* The Office uses its container's width, not the window's. At very wide sizes the
    desk keeps the primary column while the duties, briefing and rail form a
    second reading column, so a 2560px monitor shows work instead of stretched text. */
@@ -1371,8 +1375,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 @container view (min-width:1300px){
  .shell .view[data-screen="Office"] .office-front{gap:18px 20px;grid-template-columns:minmax(0,1fr) minmax(340px,380px)}
  .shell .view[data-screen="Office"] .office-main{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px 18px;align-items:start}
- .shell .view[data-screen="Office"] .office-desk{grid-column:1;grid-row:1 / span 6}
- .shell .view[data-screen="Office"] .office-main > :not(.office-desk){grid-column:2}
+ .shell .view[data-screen="Office"] .office-deskcol{grid-column:1;grid-row:1 / span 6}
+ .shell .view[data-screen="Office"] .office-main > :not(.office-deskcol){grid-column:2}
  .shell .view[data-screen="Office"] .office-head-id{max-width:52ch}
  .shell .view[data-screen="Office"] .office-head h1{font-size:calc(clamp(38px,2.4vw,52px)*var(--ts))}
 }

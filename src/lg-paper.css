@@ -249,10 +249,10 @@ main.view .lgs.lgs-M2 .bc .path .pk { color:#493b23 !important; }
 .lgs .lg-star { color: inherit; opacity: 1; }
 
 /* ===== Chamber 08 shared shell variants (docs/chamber-shell-1216/CONTRACT.md); opt-in, scoped to body[data-shell] ===== */
-@media (min-width: 760px) {
+@media (min-width: 620px) {
 /* Shared interface shell variants (Chamber 08). Opt-in: nothing here applies unless <body data-shell="a|b"> is set
    by Settings > Interface shell. Presentation only. Design contract: docs/chamber-shell-1216/CONTRACT.md.
-   Linked last. Loaded from 760 px up; narrower windows keep the existing responsive shell. */
+   Linked last. Applies from 620 px up (200 percent zoom on a 1280 px window); narrower windows keep the existing responsive shell. */
 
 /* ---- role-aware accent: one hue family per office, so the chrome says who you are before you read a word ---- */
 body[data-shell] { --sh-acc: #b9c3cf; --sh-acc-ink: #10151b; --sh-acc-dim: #b9c3cf24; --sh-line: #34404d; --sh-text: #e6ebf1; --sh-mute: #a9b6c3; }
@@ -275,11 +275,29 @@ body[data-shell] .cmd button:focus-visible,
 body[data-shell] .dossier-metric:focus-visible,
 body[data-shell] .dossier-guide:focus-visible { outline: 2px solid var(--sh-acc); outline-offset: 2px; }
 
-/* the decision chip lives in the command bar */
-body[data-shell] .cmd .dec { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 5px; min-block-size: 36px; color: var(--sh-text); }
-body[data-shell] .cmd .dec b { display: inline-grid; place-items: center; min-inline-size: 26px; block-size: 26px; padding: 0 6px; border-radius: 13px; font: 700 14px/1 var(--sans); background: #2b3541; color: #fff; }
-body[data-shell][data-open="1"] .cmd .dec b { background: var(--sh-acc); color: var(--sh-acc-ink); }
+/* the active destination wears the role accent: these selectors out-rank the older `.shell .rail .nv.on` (grey plate, gold edge) */
+body[data-shell="a"] .shell .rail .nv.on { background: var(--sh-acc-dim); color: #fff; border-left-color: transparent; box-shadow: inset 3px 0 0 var(--sh-acc); font-weight: 650; }
+body[data-shell="a"] .shell .rail .nv.on .ic { color: var(--sh-acc); }
+body[data-shell="b"] .shell .rail .nv.on { background: var(--sh-acc); color: var(--sh-acc-ink); border-left-color: transparent; box-shadow: 0 0 0 1px #ffffff40 inset; font-weight: 700; }
+body[data-shell="b"] .shell .rail .nv.on .ic { color: var(--sh-acc-ink); }
+body[data-shell] .shell .rail .nv.on:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* primary and secondary time controls take the role accent; the id selector out-ranks the older gold `.cmd .big` skin */
+body[data-shell] #bar.cmd > button.big:not(:disabled) { background: var(--sh-acc); color: var(--sh-acc-ink); border-color: #ffffff55; }
+body[data-shell] #bar.cmd > button.big:not(:disabled):hover { background: var(--sh-acc); filter: brightness(1.08); }
+body[data-shell] #bar.cmd > button.big svg { color: inherit; }
+body[data-shell] #bar.cmd > button { transition: filter .12s; }
+body[data-shell] #bar.cmd > button.s:not(.dec):not(:disabled):hover { border-color: var(--sh-acc); color: #fff; }
+body[data-shell] #bar.cmd > button.dec:hover { border-color: var(--sh-acc); }
+/* the decision chip lives in the command bar: a letter icon, the count, and (when there is room) the words.
+   Idle it is a quiet outline; with work waiting it takes the role accent so it reads as the one thing to act on. */
+body[data-shell] .cmd .dec { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 11px; min-block-size: 36px; color: var(--sh-mute); }
+body[data-shell] .cmd .dec svg { flex: none; opacity: .85; }
+body[data-shell] .cmd .dec b { display: inline-grid; place-items: center; min-inline-size: 22px; block-size: 22px; padding: 0 6px; border-radius: 11px; font: 700 13px/1 var(--sans); background: #2b3541; color: #fff; font-variant-numeric: tabular-nums; }
 body[data-shell] .cmd .dec span { font-size: 13px; font-weight: 600; white-space: nowrap; }
+body[data-shell][data-open="1"] .cmd .dec { color: var(--sh-text); border-color: var(--sh-acc) !important; background: var(--sh-acc-dim) !important; }
+body[data-shell][data-open="1"] .cmd .dec b { background: var(--sh-acc); color: var(--sh-acc-ink); }
+body[data-shell][data-open="1"] .cmd .dec svg { color: var(--sh-acc); opacity: 1; }
 
 /* =====================================================================================================
    A · LEDGER — a labelled, grouped rail; two slim bars (56 px above, 52 px below); plate-shaped controls;
@@ -291,7 +309,7 @@ body[data-shell="a"] .rail .brand { padding: 2px 6px 8px; gap: 9px; border-botto
 body[data-shell="a"] .rail .brand .seal { width: 28px; height: 28px; flex: none; }
 body[data-shell="a"] .rail .brand h1 { font: 700 15px/1.1 var(--serif); letter-spacing: .2em; }
 body[data-shell="a"] .rail .brand small { display: none; }
-body[data-shell="a"] .rail nav { gap: 0; padding-block: 2px; }
+body[data-shell="a"] .rail nav { gap: 0; padding-block: 2px; overflow-y: auto; min-block-size: 0; scrollbar-width: thin; }
 body[data-shell="a"] .rail .ng { margin: 7px 6px 2px; padding: 0; font: italic 600 12px/1.2 var(--serif); letter-spacing: .08em; text-transform: none; color: var(--sh-acc); opacity: .95; display: flex; align-items: center; gap: 8px; }
 body[data-shell="a"] .rail .ng::after { content: ""; flex: 1; height: 1px; background: var(--sh-line); }
 body[data-shell="a"] .rail .ng:first-child { margin-top: 3px; }
@@ -343,7 +361,7 @@ body[data-shell="b"] .rail .brand { padding: 4px 4px 8px; gap: 10px; margin-bott
 body[data-shell="b"] .rail .brand .seal { width: 30px; height: 30px; flex: none; }
 body[data-shell="b"] .rail .brand h1 { font: 800 14px/1.1 var(--sans); letter-spacing: .24em; white-space: nowrap; }
 body[data-shell="b"] .rail .brand small { display: none; }
-body[data-shell="b"] .rail nav { gap: 1px; overflow: hidden; }
+body[data-shell="b"] .rail nav { gap: 1px; overflow-x: hidden; overflow-y: auto; min-block-size: 0; scrollbar-width: thin; }
 body[data-shell="b"] .rail .ng { height: 1px; margin: 6px 6px; padding: 0; font-size: 0; background: var(--sh-line); overflow: hidden; }
 body[data-shell="b"] .rail:hover .ng, body[data-shell="b"] .rail:focus-within .ng { height: auto; background: none; font: 700 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--sh-acc); margin: 8px 8px 2px; }
 body[data-shell="b"] .nv { min-block-size: 38px; padding: 0 11px; gap: 14px; border: 0; border-radius: 19px; color: #bcc7d2; font: 600 14px/1 var(--sans); white-space: nowrap; position: relative; }
@@ -353,7 +371,9 @@ body[data-shell="b"] .nv.on { background: var(--sh-acc); color: var(--sh-acc-ink
 body[data-shell="b"] .nv.on svg { color: var(--sh-acc-ink); }
 body[data-shell="b"] .nv .nb { position: absolute; top: 2px; left: 25px; margin: 0; min-width: 17px; height: 17px; background: #fff; color: #10151b; font-size: 12px; box-shadow: 0 0 0 2px #0a0d12; }
 body[data-shell="b"] .rail:hover .nv .nb, body[data-shell="b"] .rail:focus-within .nv .nb { position: static; margin-left: auto; box-shadow: none; background: var(--sh-acc); }
-body[data-shell="b"] .rail .foot { gap: 1px; padding-top: 6px; margin-top: 4px; overflow: hidden; }
+body[data-shell="b"] .rail .foot { gap: 1px; padding-top: 6px; margin-top: 4px; overflow: hidden; flex: none; border-top: 1px solid var(--sh-line); }
+body[data-shell="b"] .rail .nv.rail-pin { color: var(--sh-mute); }
+body[data-shell="b"] .rail .nv.rail-pin[aria-pressed="true"] svg { color: var(--sh-acc); }
 body[data-shell="b"] .rail .foot .nv { min-block-size: 34px; }
 
 /* B · status strip: stats left, time controls right, 52 px */
@@ -387,6 +407,19 @@ body[data-shell="b"] #bar.cmd .nx { order: 1 } body[data-shell="b"] #bar.cmd .wh
 /* the scroll column keeps the full height: nothing sits under it */
 body[data-shell="b"]:has(.shell) > #bar { margin-inline-start: 0; }
 
+/* B · the rail kept open (pin button, remembered in settings): names always visible and the content column makes room.
+   data-rail is "open" (pinned), "shut" (collapsed to icons) or "auto" (wide windows open it, narrower ones open it on hover). */
+body[data-shell="b"][data-rail="open"] { --rw: 218px; }
+body[data-shell="b"][data-rail="open"] .rail { width: 218px; }
+body[data-shell="b"][data-rail="open"] .rail .ng { height: auto; background: none; font: 700 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--sh-acc); margin: 8px 8px 2px; }
+body[data-shell="b"][data-rail="open"] .rail .nv .nb { position: static; margin-left: auto; box-shadow: none; background: var(--sh-acc); }
+@media (min-width: 1700px) {
+  body[data-shell="b"]:not([data-rail="shut"]) { --rw: 218px; }
+  body[data-shell="b"]:not([data-rail="shut"]) .rail { width: 218px; }
+  body[data-shell="b"]:not([data-rail="shut"]) .rail .ng { height: auto; background: none; font: 700 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--sh-acc); margin: 8px 8px 2px; }
+  body[data-shell="b"]:not([data-rail="shut"]) .rail .nv .nb { position: static; margin-left: auto; box-shadow: none; background: var(--sh-acc); }
+}
+
 @media (max-width: 1599px) {
   body[data-shell="b"] .cmd .dec span { display: none; }
   body[data-shell="b"] .cmd .dec { padding: 4px 5px; }
@@ -399,9 +432,10 @@ body[data-shell="b"]:has(.shell) > #bar { margin-inline-start: 0; }
   body[data-shell="a"] { --rw: 184px; }
   body[data-shell="a"] .shell .dossier-identity .sub { display: none; }
   body[data-shell="a"] .shell .dossier-ribbon { gap: 8px; padding-inline: 10px; }
-  body[data-shell="b"] { --sh-clu: 420px; }
+  body[data-shell="b"] { --sh-clu: 480px; }
   body[data-shell="b"] .shell .dossier-identity .sub { display: none; }
-  body[data-shell="b"] .shell .dossier-ribbon { grid-template-columns: minmax(150px, auto) minmax(0, 1fr) auto; gap: 6px; }
+  body[data-shell="b"] .shell .dossier-ribbon { grid-template-columns: minmax(40px, auto) minmax(0, 1fr) auto; gap: 6px; }
+  body[data-shell="b"] .shell .dossier-identity h2 { display: none; }   /* the portrait stays; the Office header and the dossier carry the name */
   body[data-shell="b"] .shell .dossier-resources { gap: 3px; }
   body[data-shell="b"] .shell .dossier-metric { padding-inline: 6px; }
   body[data-shell="b"] #bar.cmd { gap: 6px; }
@@ -414,6 +448,37 @@ body[data-shell="b"]:has(.shell) > #bar { margin-inline-start: 0; }
   body[data-shell="a"] { --rw: 60px; }
   body[data-shell="a"] .rail .brand h1, body[data-shell="a"] .rail .ng, body[data-shell="a"] .nv span:not(.nb), body[data-shell="a"] .nv::after { display: none; }
   body[data-shell="a"] .rail .foot { flex-direction: column; }
+}
+/* ---- 200 percent browser zoom on a desktop (1280 px = 640 css px, 1440 px = 720 css px, 1920 px = 960 css px).
+   This is a desktop accessibility case, not a phone layout: the rail stays an icon column that scrolls, labels shrink to
+   sentence case so they are not cut, and the one-line "Next:" hint gives way to the controls. ---- */
+@media (max-width: 960px) {
+  body[data-shell] .cmd .nx { display: none !important; }
+  body[data-shell] .dossier-label { text-transform: none; letter-spacing: 0; font-size: max(12px, .75rem); }
+  body[data-shell="a"] .shell .dossier-metric { padding-inline: 8px; }
+  body[data-shell="a"] .shell .dossier-ribbon { grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; }
+  body[data-shell="a"] #bar.cmd { gap: 8px; padding-inline: 10px; }
+  body[data-shell="a"] #bar.cmd > button { padding-inline: 12px; }
+  body[data-shell="b"] .shell .dossier-ribbon { padding-inline-end: 14px; }
+}
+@media (max-width: 700px) {
+  body[data-shell] .dossier-label { white-space: normal; text-overflow: clip; line-height: 1.1; overflow-wrap: anywhere; }
+  body[data-shell="b"] #bar.cmd { gap: 6px; }
+  body[data-shell="b"] #bar.cmd > button.s:not(.dec) { padding-inline: 10px; }
+}
+@media (max-height: 600px) {
+  body[data-shell] .rail { padding-block: 6px; }
+  body[data-shell] .rail .brand { padding-block: 0 4px; margin: 0; }
+  body[data-shell] .rail .brand h1 { display: none; }
+  body[data-shell] .rail .nv { min-block-size: 30px; }
+  body[data-shell] .rail .ng { margin-block: 3px; }
+  body[data-shell] .rail .foot .nv { min-block-size: 30px; padding-block: 3px; }
+}
+@media (max-height: 420px) {
+  /* 200 percent zoom on a 1280x720 window leaves 360 css px: the register keeps its metrics and controls; the name and the
+     Guide button (H key, and How to Play on the rail) give way so the work keeps more than half the height. */
+  body[data-shell="a"] .shell .dossier-identity, body[data-shell="a"] .shell .dossier-guide { display: none; }
+  body[data-shell="a"] .shell .dossier-ribbon { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { body[data-shell="b"] .rail { transition: none; } }
 

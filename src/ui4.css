@@ -180,7 +180,7 @@
 @media(min-width:1600px){
   .shell .view[data-screen="Office"] .office-front{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr)}
   .shell .view[data-screen="Office"] .office-main{display:block}
-  .shell .view[data-screen="Office"] .office-desk{grid-column:auto;grid-row:auto}
+  .shell .view[data-screen="Office"] .office-deskcol{grid-column:auto;grid-row:auto;gap:18px;margin-bottom:18px}
   .shell .view[data-screen="Office"] .office-main>.c,.shell .view[data-screen="Office"] .office-main>.doc{margin-bottom:18px}
 }
 /* The Executive tab paints its own room hero; a second identical picture band above it
