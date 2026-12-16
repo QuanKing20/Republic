@@ -1,0 +1,219 @@
+[
+ {
+  "pr": "#293",
+  "text": "Office tab scroll position after navigation",
+  "symbol": "restore",
+  "file": "src/menu.js",
+  "line": "68",
+  "foundation": {
+   "place": 0,
+   "anchor": false,
+   "files": [
+    "src/screens.js",
+    "src/look.js",
+    "src/ui.js",
+    "src/stories.js"
+   ]
+  },
+  "hardened": {
+   "place": 1,
+   "anchor": false,
+   "files": [
+    "src/menu.js",
+    "src/help.js",
+    "src/office.js",
+    "src/screens.js"
+   ]
+  },
+  "identifier": {
+   "place": 1,
+   "anchor": true,
+   "files": [
+    "src/menu.js",
+    "src/exview.js",
+    "src/help.js",
+    "src/office.js"
+   ]
+  }
+ },
+ {
+  "pr": "#275",
+  "text": "fundraising after primary defeat",
+  "symbol": "fund",
+  "file": "src/sim.js",
+  "line": "148",
+  "foundation": {
+   "place": 0,
+   "anchor": false,
+   "files": [
+    "src/contest.js",
+    "src/career.js",
+    "src/hq.js",
+    "src/menu.js"
+   ]
+  },
+  "hardened": {
+   "place": 0,
+   "anchor": false,
+   "files": [
+    "src/hq.js",
+    "src/career.js",
+    "src/help.js",
+    "src/encyc.js"
+   ]
+  },
+  "identifier": {
+   "place": 0,
+   "anchor": false,
+   "files": [
+    "src/hq.js",
+    "src/career.js",
+    "src/help.js",
+    "src/encyc.js"
+   ]
+  }
+ },
+ {
+  "pr": "#295",
+  "text": "journalist selection for interviews",
+  "symbol": "intTick",
+  "file": "src/story.js",
+  "line": "137",
+  "foundation": {
+   "place": 0,
+   "anchor": false,
+   "files": []
+  },
+  "hardened": {
+   "place": 3,
+   "anchor": false,
+   "files": [
+    "src/grassroots.js",
+    "src/menu.js",
+    "src/story.js",
+    "src/drafting.js"
+   ]
+  },
+  "identifier": {
+   "place": 1,
+   "anchor": true,
+   "files": [
+    "src/story.js",
+    "src/grassroots.js",
+    "src/menu.js",
+    "src/drafting.js"
+   ]
+  }
+ },
+ {
+  "pr": "#295",
+  "text": "comeback candidate in House elections",
+  "symbol": "challenger",
+  "file": "src/campaign.js",
+  "line": "38",
+  "foundation": {
+   "place": 0,
+   "anchor": false,
+   "files": [
+    "src/career.js",
+    "src/look.js",
+    "src/hq.js",
+    "src/scenes.js"
+   ]
+  },
+  "hardened": {
+   "place": 4,
+   "anchor": false,
+   "files": [
+    "src/encyc.js",
+    "src/screens.js",
+    "src/help.js",
+    "src/campaign.js"
+   ]
+  },
+  "identifier": {
+   "place": 2,
+   "anchor": true,
+   "files": [
+    "src/encyc.js",
+    "src/campaign.js",
+    "src/candidacy.js",
+    "src/help.js"
+   ]
+  }
+ },
+ {
+  "pr": "#299",
+  "text": "executive staffing shifts between departments",
+  "symbol": "exAct",
+  "file": "src/exec.js",
+  "line": "111",
+  "foundation": {
+   "place": 0,
+   "anchor": false,
+   "files": [
+    "src/govui.js",
+    "src/look.js",
+    "src/menu.js",
+    "src/almanac.js"
+   ]
+  },
+  "hardened": {
+   "place": 2,
+   "anchor": false,
+   "files": [
+    "src/exdesk.js",
+    "src/exec.js",
+    "src/stories.js",
+    "src/screens.js"
+   ]
+  },
+  "identifier": {
+   "place": 2,
+   "anchor": true,
+   "files": [
+    "src/exdesk.js",
+    "src/exec.js",
+    "src/help.js",
+    "src/stories.js"
+   ]
+  }
+ },
+ {
+  "pr": "#299",
+  "text": "packed slot decode before save restore",
+  "symbol": "slotText",
+  "file": "src/sim.js",
+  "line": "107",
+  "foundation": {
+   "place": 3,
+   "anchor": false,
+   "files": [
+    "src/pack.js",
+    "src/look.js",
+    "src/sim.js",
+    "src/stories.js"
+   ]
+  },
+  "hardened": {
+   "place": 4,
+   "anchor": false,
+   "files": [
+    "src/pack.js",
+    "src/save-browser.js",
+    "src/save-store.js",
+    "src/sim.js"
+   ]
+  },
+  "identifier": {
+   "place": 3,
+   "anchor": false,
+   "files": [
+    "src/pack.js",
+    "src/save-browser.js",
+    "src/sim.js",
+    "src/save-store.js"
+   ]
+  }
+ }
+]

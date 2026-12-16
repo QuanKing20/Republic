@@ -1,0 +1,366 @@
+{
+ "defect": {
+  "verification": {
+   "mode": "reproduced",
+   "kind": "defect",
+   "detail": "replayed both revisions twice plus the reduced case"
+  },
+  "status": "specific replay fixed",
+  "signature": "SIG:lg-context-counts-federal(2 of 2)",
+  "reduced": [
+   "new-game",
+   "enact-federal-laws"
+  ]
+ },
+ "offline": {
+  "verification": {
+   "mode": "consistency-only",
+   "warning": "Not reproduced. Evidence could have been invented."
+  },
+  "status": "specific replay fixed",
+  "signature": "SIG:lg-context-counts-federal(2 of 2)",
+  "reduced": [
+   "new-game",
+   "enact-federal-laws"
+  ]
+ },
+ "visual": {
+  "verification": {
+   "mode": "reproduced",
+   "kind": "visual",
+   "browser": "158.0.8127.0",
+   "recordedBrowser": "158.0.8127.0"
+  },
+  "status": "measurement only",
+  "ownerDecision": "pending",
+  "changes": [
+   {
+    "w": 1280,
+    "h": 720,
+    "changedPercent": 18.03,
+    "pollTop": [
+     942,
+     270
+    ],
+    "fundingVisible": [
+     true,
+     false
+    ],
+    "regressions": [],
+    "accessibility": [
+     {
+      "violations": 0,
+      "manual": [
+       "color-contrast"
+      ]
+     },
+     {
+      "violations": 0,
+      "manual": [
+       "color-contrast"
+      ]
+     }
+    ]
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "changedPercent": 26.06,
+    "pollTop": [
+     888,
+     266
+    ],
+    "fundingVisible": [
+     true,
+     true
+    ],
+    "regressions": [
+     "p95"
+    ],
+    "accessibility": [
+     {
+      "violations": 0,
+      "manual": [
+       "color-contrast"
+      ]
+     },
+     {
+      "violations": 0,
+      "manual": [
+       "color-contrast"
+      ]
+     }
+    ]
+   },
+   {
+    "w": 1920,
+    "h": 1080,
+    "changedPercent": 27.67,
+    "pollTop": [
+     876,
+     270
+    ],
+    "fundingVisible": [
+     true,
+     true
+    ],
+    "regressions": [],
+    "accessibility": [
+     {
+      "violations": 0,
+      "manual": [
+       "color-contrast"
+      ]
+     },
+     {
+      "violations": 0,
+      "manual": [
+       "color-contrast"
+      ]
+     }
+    ]
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "changedPercent": 27.47,
+    "pollTop": [
+     1179,
+     363
+    ],
+    "fundingVisible": [
+     true,
+     true
+    ],
+    "regressions": [],
+    "accessibility": [
+     {
+      "violations": 0,
+      "manual": [
+       "color-contrast"
+      ]
+     },
+     {
+      "violations": 0,
+      "manual": [
+       "color-contrast"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "stats1440": [
+  {
+   "median": 24.6,
+   "p95": 38.5,
+   "heap": 6087680
+  },
+  {
+   "median": 15,
+   "p95": 84.2,
+   "heap": 6036476
+  }
+ ],
+ "repeat1440": [
+  {
+   "median": 25.3,
+   "p95": 95.7,
+   "heap": 6085696
+  },
+  {
+   "median": 16.1,
+   "p95": 19.3,
+   "heap": 6037604
+  }
+ ],
+ "pack": {
+  "revision": "e628573b5269884e47fdf07fd36d9d0de3f6a2bb",
+  "count": 588,
+  "sha256": "cfc7f4aa6ad27de56212c46856bb5e9c7013d53b147d24de46145432d3e84d04",
+  "status": "structure only; browser acceptance required"
+ },
+ "manifests": {
+  "verify-law": {
+   "receipt": "a14c603d89d45893dccf126405d492442088d887a558a55dab86de3f6ae995d1",
+   "manifest": {
+    "runner": "e628573b5269884e47fdf07fd36d9d0de3f6a2bb",
+    "plan": {
+     "schema": 1,
+     "kind": "defect",
+     "task": "verify-law",
+     "base": "e496023aa9db06eb41ad70542201b7758d649736",
+     "head": "e86f128eecce4b332b80a79f1ab75038f88b9dc3",
+     "variant": "lg-federal-overcount",
+     "baseTree": "978e117f8fed78fc31ce855adee877358d69831b",
+     "headTree": "a760264c3b6a07a3c2cff9c00f64c48fa56affac",
+     "harness": "9706b51a244a4967f0fe2d60b30a066dfcebf7a1051a49169f67d821e51fbd86"
+    },
+    "files": {
+     "observations.json": "6fa01e40c0fa4d1dd8963f3d74ab99852233c59cb6ff70f146a884f6326a0f09"
+    },
+    "summary": {
+     "status": "specific replay fixed",
+     "signature": "SIG:lg-context-counts-federal(2 of 2)",
+     "reduced": [
+      "new-game",
+      "enact-federal-laws"
+     ]
+    }
+   }
+  },
+  "verify-election": {
+   "receipt": "e1457e4cf423d89b680b6506cd6b7923b0b6da1a737bc33979323bb7cd7d27d7",
+   "manifest": {
+    "runner": "e628573b5269884e47fdf07fd36d9d0de3f6a2bb",
+    "plan": {
+     "schema": 1,
+     "kind": "visual",
+     "task": "verify-election",
+     "base": "b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa",
+     "head": "f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f",
+     "variant": "C",
+     "baseTree": "ede3b5352667278dcb3ae9043a2c16721af19bb1",
+     "headTree": "4b010db829945f60ec27d20c00cb896fbf42d93c",
+     "harness": "9706b51a244a4967f0fe2d60b30a066dfcebf7a1051a49169f67d821e51fbd86"
+    },
+    "files": {
+     "observations.json": "ccd8a151e6509b485574f1925c50a318b7fc9db0de4fffeab8293f75d501d8bd",
+     "gallery.html": "fb7e700cb012c37d918d8ccbdbaf7d85b554066c443aaaedcba8a7bc4565643c",
+     "base1280.png": "7a52eccc5f22a6fcaf74e88c435fd2c74862e46ae619e32106eb5b4d0ee446c7",
+     "head1280.png": "4a93fea8e259f540f14c24677d766605c884428725a068a2c3918cc76b6be67b",
+     "diff1280.png": "419ae0597bb878138a0194dd321c6544c548ce2ec32b23a3fadf5d8c11fe79a9",
+     "base1440.png": "3c764c4499b2c2c5f1a67f48d1071dc2109532460d6bcd2df256cf49f4693afa",
+     "head1440.png": "084bb3e6e8de4fdbcab2886abcdaf9d1a809ec21022ebd45ee60c2a724df1053",
+     "diff1440.png": "6520e721bebf41a3fcb9b4250aabba2fcb2410b667dda0a0b5e5710a8d1b3371",
+     "base1920.png": "63f4c13c1bdb9c0d3c7e5bf17a8cbd0cd4e555b330c42e2a96839f1f551dcd79",
+     "head1920.png": "108f540999953a83fafc771aeb469277aad71e528479c7f811462f79447f5d46",
+     "diff1920.png": "e70a819bf2e6d067c532ecc1732c0c306a9ca67b0f3d96ed53ee06f30a1bf237",
+     "base2560.png": "a9f4fcd0804069ffb1165707f30e053f78916152832acff1081a07eee7f6c9f1",
+     "head2560.png": "8736d7db1a2fc6d07af765c84b31cc7db6b51f2facc92a53815ac1c1b5ff5538",
+     "diff2560.png": "c0d4d6605d191fa12c4899e6676545ed8a85043413851e06d754015642c26020"
+    },
+    "summary": {
+     "status": "measurement only",
+     "ownerDecision": "pending",
+     "changes": [
+      {
+       "w": 1280,
+       "h": 720,
+       "changedPercent": 18.03,
+       "pollTop": [
+        942,
+        270
+       ],
+       "fundingVisible": [
+        true,
+        false
+       ],
+       "regressions": [],
+       "accessibility": [
+        {
+         "violations": 0,
+         "manual": [
+          "color-contrast"
+         ]
+        },
+        {
+         "violations": 0,
+         "manual": [
+          "color-contrast"
+         ]
+        }
+       ]
+      },
+      {
+       "w": 1440,
+       "h": 900,
+       "changedPercent": 26.06,
+       "pollTop": [
+        888,
+        266
+       ],
+       "fundingVisible": [
+        true,
+        true
+       ],
+       "regressions": [
+        "p95"
+       ],
+       "accessibility": [
+        {
+         "violations": 0,
+         "manual": [
+          "color-contrast"
+         ]
+        },
+        {
+         "violations": 0,
+         "manual": [
+          "color-contrast"
+         ]
+        }
+       ]
+      },
+      {
+       "w": 1920,
+       "h": 1080,
+       "changedPercent": 27.67,
+       "pollTop": [
+        876,
+        270
+       ],
+       "fundingVisible": [
+        true,
+        true
+       ],
+       "regressions": [],
+       "accessibility": [
+        {
+         "violations": 0,
+         "manual": [
+          "color-contrast"
+         ]
+        },
+        {
+         "violations": 0,
+         "manual": [
+          "color-contrast"
+         ]
+        }
+       ]
+      },
+      {
+       "w": 2560,
+       "h": 1600,
+       "changedPercent": 27.47,
+       "pollTop": [
+        1179,
+        363
+       ],
+       "fundingVisible": [
+        true,
+        true
+       ],
+       "regressions": [],
+       "accessibility": [
+        {
+         "violations": 0,
+         "manual": [
+          "color-contrast"
+         ]
+        },
+        {
+         "violations": 0,
+         "manual": [
+          "color-contrast"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
