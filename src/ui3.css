@@ -1224,7 +1224,8 @@ body:before{background:none}
 .shell .view[data-screen="Office"] .office-sec-head h2{font:600 calc(22px*var(--ts))/1.2 var(--serif);margin:0;letter-spacing:0;text-transform:none;color:#f1e6d0}
 .shell .view[data-screen="Office"] .office-sec-head h3{font:600 calc(15px*var(--ts))/1.2 var(--sans);margin:0;letter-spacing:.02em;text-transform:none;color:#e7edf3}
 .shell .view[data-screen="Office"] .office-sec-head>button,.shell .view[data-screen="Office"] .office-sec-head>.s{margin-left:auto}
-.shell .view[data-screen="Office"] .office-avail{align-self:center;font:600 calc(12.5px*var(--ts))/1 var(--sans);color:#c9d3dd;border:1px solid #4a5662;border-radius:20px;padding:5px 11px;white-space:nowrap;margin-left:auto;order:2}
+.shell .view[data-screen="Office"] .office-count.office-avail::after{content:" available";font:600 calc(12.5px*var(--ts))/1 var(--sans)}
+.shell .view[data-screen="Office"] .office-count.office-avail{background:transparent;font:600 calc(12.5px*var(--ts))/1 var(--sans);align-self:center;font:600 calc(12.5px*var(--ts))/1 var(--sans);color:#c9d3dd;border:1px solid #4a5662;border-radius:20px;padding:5px 11px;white-space:nowrap;margin-left:auto;order:2}
 .shell .view[data-screen="Office"] .office-count{font:600 calc(20px*var(--ts))/1 var(--serif);color:#f0d6a0;border:1px solid #806c45;border-radius:20px;padding:4px 12px;background:#241f18}
 .shell .view[data-screen="Office"] .office-desk-note{margin-left:auto;color:#95a3b1;font-size:calc(12px*var(--ts))}
 .shell .view[data-screen="Office"] .office-desk .it{background:#182430;border:1px solid #33404d;border-left-width:4px;border-radius:5px;margin:8px 0;padding:12px 14px}

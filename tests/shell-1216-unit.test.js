@@ -42,8 +42,8 @@ test("optional orders are not counted as waiting decisions, so the chip, the bad
   const g = governor();
   assert.equal(g.run("officeWork().total"), 0, "nothing awaits an answer in this fixture");
   const h = g.run("officeExecDeskH()");
-  assert.match(h, /What only you can sign/); assert.doesNotMatch(h, /class="office-count"/, "no round decision badge on an optional list");
-  assert.doesNotMatch(h, /decisions waiting/); assert.match(h, /\d+ available/);
+  assert.match(h, /What only you can sign/); assert.doesNotMatch(h, /decisions waiting/, "the badge must not claim waiting decisions");
+  assert.match(h, /class="office-count office-avail"[^>]*aria-label="\d+ orders available to sign; none is required"/, "the count (read by the art preview gate) is labelled as optional");
 });
 
 test("shell chrome: the zoom gate, the pin button and the accent overrides exist", () => {

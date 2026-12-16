@@ -12,7 +12,7 @@ Evidence of the defect: `qa/shell-1216/s-governor-Office-v2-1440x900.jpg` (PR 29
 **Negative control.** `tests/shell-1216.test.js` re-applies the old pinning with an injected style and requires the geometry check to report an overlap or a covered control; the unit test requires two top-level desk sections before wrapping and none after.
 
 ## 2. One decision signal that tells the truth
-The governor's optional order list carried a round count badge ("2") while the command chip and rail said 0 decisions. Orders are offers, not waiting decisions, and `officeWork().total` correctly excludes them. The badge is now a quiet "2 available" label with a tooltip saying so; the chip, the rail badge and the desk now agree.
+The governor's optional order list carried a round count badge ("2") while the command chip and rail said 0 decisions. Orders are offers, not waiting decisions, and `officeWork().total` correctly excludes them. The badge stays (the art-preview gate reads it) but is relabelled "N available" with an aria-label and tooltip saying none is required; the chip, the rail badge and the desk now agree.
 
 ## 3. Navigation discoverability (Dispatch)
 - A **Keep menu open / Collapse menu** button in the rail footer (aria-pressed, tooltip, remembered as `ST.rail`: 1 open, 0 collapsed, unset = automatic). Open shows all 15 destination names and group headings and moves the content column over (no overlay).
