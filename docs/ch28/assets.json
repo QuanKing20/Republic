@@ -1,0 +1,179 @@
+{
+  "sd": 660239,
+  "inventory": {
+    "exp": {
+      "unique": 49722,
+      "different": 3203
+    },
+    "log": {
+      "unique": 20960,
+      "different": 347
+    },
+    "log10": {
+      "unique": 4511,
+      "different": 688
+    },
+    "sin": {
+      "unique": 129960,
+      "different": 4338
+    },
+    "cos": {
+      "unique": 0,
+      "different": 0
+    },
+    "sqrt": {
+      "unique": 659,
+      "different": 0
+    },
+    "tanh": {
+      "unique": 3463,
+      "different": 4
+    }
+  },
+  "arms": [
+    {
+      "use": [],
+      "portraits": true,
+      "misses": {},
+      "residuals": [
+        {
+          "q": 1,
+          "fields": [
+            {
+              "path": "G.S.AK.ec.hh[3].hd",
+              "a": "0.010764260370223896",
+              "b": "0.010764260370223898"
+            },
+            {
+              "path": "G.S.AZ.ec.hh[3].hd",
+              "a": "0.033712316954661696",
+              "b": "0.03371231695466169"
+            }
+          ]
+        },
+        {
+          "q": 25,
+          "fields": [
+            {
+              "path": "G.S.AL.pop",
+              "a": "5.273997430996544",
+              "b": "5.273997430996545"
+            },
+            {
+              "path": "G.S.AL.u",
+              "a": "3.5200868274485253",
+              "b": "3.5200868274485297"
+            }
+          ]
+        }
+      ],
+      "hashMatches": 0,
+      "firstByteMismatch": 0,
+      "firstRngMismatch": 25,
+      "q25": {
+        "q": 25,
+        "sha": "de2a63df20ba16e277ed3d9ad860e7e3180fe008596912197c9cbd02951264d2",
+        "rng": [
+          -1541075708,
+          -1232353870
+        ],
+        "exact": false,
+        "streams": false
+      },
+      "q32": {
+        "q": 32,
+        "sha": "d4142a6fb65545445e6b7caa4601dd439f285b475e7f4f8494ca5c9edda64d94",
+        "rng": [
+          1848583689,
+          170693640
+        ],
+        "exact": false,
+        "streams": false
+      }
+    },
+    {
+      "use": [
+        "exp",
+        "log",
+        "log10",
+        "sin"
+      ],
+      "portraits": true,
+      "misses": {
+        "exp": 0,
+        "log": 0,
+        "log10": 0,
+        "sin": 0
+      },
+      "residuals": [],
+      "hashMatches": 33,
+      "firstByteMismatch": null,
+      "firstRngMismatch": null,
+      "q25": {
+        "q": 25,
+        "sha": "efd7915d7935190563bd2ebc6e34e990f4426c55d7aec747e1c5083532498202",
+        "rng": [
+          1242031760,
+          -1232353870
+        ],
+        "exact": true,
+        "streams": true
+      },
+      "q32": {
+        "q": 32,
+        "sha": "c0118e13872216f1155d93846207b4792b7674eef08c4a769056e44f18b60f8b",
+        "rng": [
+          1212502516,
+          -1469048582
+        ],
+        "exact": true,
+        "streams": true
+      }
+    },
+    {
+      "use": [
+        "exp",
+        "log",
+        "log10",
+        "sin",
+        "cos",
+        "sqrt",
+        "tanh"
+      ],
+      "portraits": true,
+      "misses": {
+        "exp": 0,
+        "log": 0,
+        "log10": 0,
+        "sin": 0,
+        "cos": 0,
+        "sqrt": 0,
+        "tanh": 0
+      },
+      "residuals": [],
+      "hashMatches": 33,
+      "firstByteMismatch": null,
+      "firstRngMismatch": null,
+      "q25": {
+        "q": 25,
+        "sha": "efd7915d7935190563bd2ebc6e34e990f4426c55d7aec747e1c5083532498202",
+        "rng": [
+          1242031760,
+          -1232353870
+        ],
+        "exact": true,
+        "streams": true
+      },
+      "q32": {
+        "q": 32,
+        "sha": "c0118e13872216f1155d93846207b4792b7674eef08c4a769056e44f18b60f8b",
+        "rng": [
+          1212502516,
+          -1469048582
+        ],
+        "exact": true,
+        "streams": true
+      }
+    }
+  ]
+}
