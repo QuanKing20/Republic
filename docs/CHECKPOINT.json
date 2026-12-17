@@ -343,6 +343,15 @@
       "remote": "d4d6578bf5d14888f7b05d4e60cbbf5268245353",
       "note": "CHAMBER 07 V6 consolidated integration published: #288 People/Courts, CH05 Stories/Laws/Drafting, #291 refinements; 13-field Designs compare10; browser 4 sizes/144 captures/62 axe 0/0 errors, contrast 76 screens 0 failures, 54 tests; V6 ZIP 35,054,547 bytes SHA-256 726c993b3e82187da0e0c7522a1a104a77a92eec35647bb21ee0c3deebfa74e2 manifest 78ce3221e; extracted verify 763 hashes/142 images OK",
       "dirty": []
+    },
+    {
+      "at": "2026-12-17T08:18:05.997Z",
+      "branch": "freebuff/career-behavior-1217",
+      "head": "e074f1d3de0ba4aa7225beaf92eb0990c3087e36",
+      "owner": "fb2-career-behavior-1217",
+      "remote": "4109c88b3394b982f7570c3e01b859bf62c63c04",
+      "note": "CH26 checkpoint: holdout baseline reproduced (Node22 1/5 fail, Node26 4/5 pass); 30 new-seed careers x2 runtimes; diagnosis published; ELX=1 explicit candidate passes holdout but not adopted; no production changes",
+      "dirty": []
     }
   ]
 }
