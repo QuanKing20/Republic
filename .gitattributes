@@ -24,3 +24,6 @@ src/ui3.css -text
 src/ui4.css -text
 src/menu.js -text
 index.html -text
+# Byte-exact CH19 national screen transfers (LF preserved on Windows and Linux checkouts)
+src/natview.js -text
+src/natview.css -text

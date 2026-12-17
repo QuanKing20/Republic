@@ -1,0 +1,1078 @@
+{
+  "schema": "republic-comparison-zoom-v8",
+  "emulation": "200% zoom: CSS viewport = half desktop size, deviceScaleFactor 2",
+  "sizes": [
+    [
+      1280,
+      720,
+      2
+    ],
+    [
+      1440,
+      900,
+      2
+    ],
+    [
+      1920,
+      1080,
+      2
+    ],
+    [
+      2560,
+      1600,
+      2
+    ]
+  ],
+  "screens": [
+    {
+      "screen": "original-Office",
+      "mode": "original",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Legislature",
+      "mode": "original",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Elections",
+      "mode": "original",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Press",
+      "mode": "original",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-State",
+      "mode": "A",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Economy",
+      "mode": "A",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Energy",
+      "mode": "A",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Justice",
+      "mode": "A",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-History",
+      "mode": "A",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-State",
+      "mode": "B",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Economy",
+      "mode": "B",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Energy",
+      "mode": "B",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Justice",
+      "mode": "B",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-History",
+      "mode": "B",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docScrollW": 640,
+      "innerW": 640,
+      "docOverflow": false,
+      "mainScrollW": 580,
+      "mainClientW": 580,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "designs-dialog",
+      "mode": "original",
+      "size": [
+        1280,
+        720,
+        2
+      ],
+      "docOverflow": false,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "dialog": {
+        "open": true,
+        "left": 80,
+        "right": 560,
+        "top": 18,
+        "bottom": 342,
+        "vw": 640,
+        "vh": 360,
+        "scrollH": 1486,
+        "clientH": 322,
+        "fitsX": true
+      }
+    },
+    {
+      "screen": "original-Office",
+      "mode": "original",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Legislature",
+      "mode": "original",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Elections",
+      "mode": "original",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Press",
+      "mode": "original",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-State",
+      "mode": "A",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Economy",
+      "mode": "A",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Energy",
+      "mode": "A",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Justice",
+      "mode": "A",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-History",
+      "mode": "A",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-State",
+      "mode": "B",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Economy",
+      "mode": "B",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Energy",
+      "mode": "B",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Justice",
+      "mode": "B",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-History",
+      "mode": "B",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docScrollW": 720,
+      "innerW": 720,
+      "docOverflow": false,
+      "mainScrollW": 660,
+      "mainClientW": 660,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "designs-dialog",
+      "mode": "original",
+      "size": [
+        1440,
+        900,
+        2
+      ],
+      "docOverflow": false,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "dialog": {
+        "open": true,
+        "left": 120,
+        "right": 600,
+        "top": 23,
+        "bottom": 428,
+        "vw": 720,
+        "vh": 450,
+        "scrollH": 1486,
+        "clientH": 403,
+        "fitsX": true
+      }
+    },
+    {
+      "screen": "original-Office",
+      "mode": "original",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Legislature",
+      "mode": "original",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Elections",
+      "mode": "original",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Press",
+      "mode": "original",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-State",
+      "mode": "A",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Economy",
+      "mode": "A",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Energy",
+      "mode": "A",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Justice",
+      "mode": "A",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-History",
+      "mode": "A",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-State",
+      "mode": "B",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Economy",
+      "mode": "B",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Energy",
+      "mode": "B",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Justice",
+      "mode": "B",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-History",
+      "mode": "B",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docScrollW": 960,
+      "innerW": 960,
+      "docOverflow": false,
+      "mainScrollW": 900,
+      "mainClientW": 900,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "designs-dialog",
+      "mode": "original",
+      "size": [
+        1920,
+        1080,
+        2
+      ],
+      "docOverflow": false,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "dialog": {
+        "open": true,
+        "left": 240,
+        "right": 720,
+        "top": 27,
+        "bottom": 513,
+        "vw": 960,
+        "vh": 540,
+        "scrollH": 1486,
+        "clientH": 484,
+        "fitsX": true
+      }
+    },
+    {
+      "screen": "original-Office",
+      "mode": "original",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Legislature",
+      "mode": "original",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Elections",
+      "mode": "original",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "original-Press",
+      "mode": "original",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-State",
+      "mode": "A",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Economy",
+      "mode": "A",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Energy",
+      "mode": "A",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-Justice",
+      "mode": "A",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-A-History",
+      "mode": "A",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-State",
+      "mode": "B",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Economy",
+      "mode": "B",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Energy",
+      "mode": "B",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-Justice",
+      "mode": "B",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "national-B-History",
+      "mode": "B",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docScrollW": 1280,
+      "innerW": 1280,
+      "docOverflow": false,
+      "mainScrollW": 1096,
+      "mainClientW": 1096,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "sample": []
+    },
+    {
+      "screen": "designs-dialog",
+      "mode": "original",
+      "size": [
+        2560,
+        1600,
+        2
+      ],
+      "docOverflow": false,
+      "mainOverflow": false,
+      "clippedControls": 0,
+      "dialog": {
+        "open": true,
+        "left": 400,
+        "right": 880,
+        "top": 40,
+        "bottom": 760,
+        "vw": 1280,
+        "vh": 800,
+        "scrollH": 1486,
+        "clientH": 718,
+        "fitsX": true
+      }
+    }
+  ],
+  "failures": 0,
+  "errors": []
+}

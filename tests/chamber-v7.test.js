@@ -5,11 +5,11 @@ const root = path.join(__dirname, "..");
 const read = p => fs.readFileSync(path.join(root, p), "utf8");
 const integrity = require("../tools/qa/source-integrity");
 
-test("V7 integrates the exact qualified shell and career-navigation sources without touching V6/V5 tooling", () => {
+test("V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling", () => {
   for (const f of ["tools/qa/comparison-v5/build.py", "tools/qa/comparison-v6/build.py", "tools/qa/comparison-v7/build.py"]) assert.ok(fs.existsSync(path.join(root, f)), f + " present");
   assert.equal(integrity.manifest.schema, "republic.source-integrity/1");
   assert.equal(integrity.manifest.base, "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b");
-  const pinned = ["src/lg-paper.css", "src/ui.js", "src/screens.js", "src/ui3.css", "src/ui4.css", "src/menu.js", "index.html"];
+  const pinned = ["src/lg-paper.css", "src/ui.js", "src/screens.js", "src/ui3.css", "src/ui4.css", "src/menu.js", "index.html", "src/natview.js", "src/natview.css"];
   assert.deepEqual(Object.keys(integrity.manifest.files).sort(), [...pinned].sort(), "every V7 pinned source has exactly one manifest entry");
   for (const [f, entry] of Object.entries(integrity.manifest.files)) {
     const result = integrity.verify(fs.readFileSync(path.join(root, f)), entry, f);
