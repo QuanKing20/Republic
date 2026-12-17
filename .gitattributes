@@ -34,3 +34,12 @@ tools/qa/comparison-v8_1/*.cjs -text
 tools/qa/comparison-v8_1/*.html -text
 tools/qa/comparison-v8_1/*.py -text
 tools/qa/comparison-v8_1/*.json -text
+# V8.2 comparison tooling text transfers (LF preserved for pinned blob checks on Windows and Linux)
+tools/qa/comparison-v8_2/*.css -text
+tools/qa/comparison-v8_2/*.js -text
+tools/qa/comparison-v8_2/*.cjs -text
+tools/qa/comparison-v8_2/*.html -text
+tools/qa/comparison-v8_2/*.py -text
+tools/qa/comparison-v8_2/*.json -text
+tools/qa/ch37/*.cjs -text
+tools/qa/ch37/*.js -text
