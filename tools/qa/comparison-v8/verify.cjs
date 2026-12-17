@@ -139,7 +139,7 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="theme"]').selectOption("foundation"); await p.click('#designs [value="apply"]');
   assert(await p.evaluate(() => document.documentElement.getAttribute("data-ch-theme") === "foundation" && Chamber.status().theme === "foundation"), "dialog applies theme");
   // CH19 national screens in the extracted build: Designs field, Settings sync and ?nat override.
-  await p.evaluate(() => { newGame({ st:"OH", pt:"D", sd:42, ix:-40, se:"comp", nm:"National Check", age:36, bg:"teacher", pri:["edu","hlt"], start:"office" }); G.intro=0; G.inbox=[]; G.off=0; syncSeat(); for (let i=0;i<13;i++) tick(1); G.cap=4; MN.on=0; tab="State"; Preview.theme="original"; Preview.national="original"; render(); });
+  await p.evaluate(() => { newGame({ st:"OH", pt:"D", sd:42, ix:-40, se:"comp", nm:"National Check", age:36, bg:"teacher", pri:["edu","hlt"], start:"office" }); G.intro=0; G.inbox=[]; G.off=0; syncSeat(); for (let i=0;i<6;i++) tick(1); G.cap=4; MN.on=0; tab="State"; Preview.theme="original"; Preview.national="original"; render(); });
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="national"]').selectOption("A"); await p.click('#designs [value="apply"]');
   assert(await p.evaluate(() => Preview.national === "A" && ST.nat === 1 && !!document.querySelector(".nv-head")), "extracted Designs National A renders");
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="national"]').selectOption("B"); await p.click('#designs [value="apply"]');
@@ -161,7 +161,7 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="national"]').selectOption("original"); await p.click('#designs [value="apply"]');
   assert(await p.evaluate(() => Preview.national === "original" && ST.nat === 0 && !document.querySelector(".nv-head")), "extracted Designs Original restores standard screen");
   await p.goto(game + "?nat=2&look=original");
-  await p.evaluate(() => { newGame({ st:"OH", pt:"D", sd:42, ix:-40, se:"comp", nm:"National Check", age:36, bg:"teacher", pri:["edu","hlt"], start:"office" }); G.intro=0; G.inbox=[]; G.off=0; syncSeat(); for (let i=0;i<13;i++) tick(1); G.cap=4; MN.on=0; tab="State"; render(); });
+  await p.evaluate(() => { newGame({ st:"OH", pt:"D", sd:42, ix:-40, se:"comp", nm:"National Check", age:36, bg:"teacher", pri:["edu","hlt"], start:"office" }); G.intro=0; G.inbox=[]; G.off=0; syncSeat(); for (let i=0;i<6;i++) tick(1); G.cap=4; MN.on=0; tab="State"; render(); });
   assert(await p.evaluate(() => Preview.national === "B" && ST.nat === 2 && !!document.querySelector(".nv-tilemap")), "extracted ?nat=2 opens National B");
   await p.goto(game + "?look=dusk");
   // Real carry decision click.
