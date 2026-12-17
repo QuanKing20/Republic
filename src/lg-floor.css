@@ -248,7 +248,7 @@
 .shell .view[data-screen="Legislature"] .career-tasks .career-task button{justify-self:end;align-self:center}
 .view[data-screen="Legislature"] .career-brief-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:10px 18px}
 .view[data-screen="Legislature"] .career-brief-head h3{font-size:20px;margin:2px 0 0}
-.view[data-screen="Legislature"] .career-brief-head p{display:none}
+.view[data-screen="Legislature"] .career-brief-head p{margin:2px 0 0;font-size:12.5px;line-height:1.35}
 .view[data-screen="Legislature"] .career-brief-stat{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:2px 6px;text-align:right}
 .view[data-screen="Legislature"] .career-brief-stat small+b{margin-left:14px}
 .view[data-screen="Legislature"] .career-tasks{padding:0 18px 8px}

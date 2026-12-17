@@ -4,7 +4,7 @@ Base `e18805c0`, branch `claude/chamber-playability-1217`. Played Elections, Pre
 
 ## The three defects fixed
 1. **Elections: campaign strategy tiles collapsed.** `ui4.css` gives `.career-task` a two-column grid, so in the narrow tile the text column shrank to about 60 px ("Field organization" wrapped to nine lines) and the button floated mid-tile. Now text on top, button beneath, tiles 120 px shorter. See `tile-before-after-1440.png`, `before-Elections-*`.
-2. **Legislature: the chamber floor was pushed below the fold.** A 235 px agenda (paragraph plus stacked stats) sat above the hemicycle. The agenda head is now one 50 px row (title left, counts right); the floor starts about 65 px higher (more at 1080). The "a vote or signature is never guaranteed" sentence is hidden in this card; it is repeated in the guide.
+2. **Legislature: the chamber floor was pushed below the fold.** A 235 px agenda (paragraph plus stacked stats) sat above the hemicycle. The agenda head is now a compact band (about 100 px with the guidance line kept) (title left, counts right); the floor starts about 65 px higher (more at 1080). The guidance sentence stays visible in a compact line (an earlier revision hid it and wrongly said the guide repeats it; the CH29 review found it does not).
 3. **Press: the wire was a run-on strip and the lead story started below the fold.** Two wire items shared a line with no separation; now two columns, one item per cell. The edition banner and masthead are shorter, so the lead headline and its first paragraph are visible at 1440x900 (before: cut off mid-headline).
 Also: name links that act as buttons were 20 px high; raised to 24 px (WCAG 2.2 target size minimum).
 
