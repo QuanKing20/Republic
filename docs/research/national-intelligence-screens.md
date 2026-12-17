@@ -22,11 +22,14 @@ Status: design research for presentation only. No institution is newly simulated
 - **History.** A lane timeline (one lane per kind, dot size by weight, ring when the player is involved) over the existing searchable record; selecting a dot opens it with linked people and state. The career tab adds a milestone chain above the existing record.
 
 ## Simplifications and limits (documented, not hidden)
-- Convictions in the Justice flow are arrests times the model's conviction share; the model has no per-category conviction count.
-- Prison is a stock (people held now), the other stages are yearly flows; the caption says so.
+- Chamber 19: the Justice flow now contains only yearly counts (offenses, arrests, convictions, prison admissions). Convictions per kind are arrests times the state's conviction share, which sums exactly to the model's `cvA`; admissions per kind split the model's total `adm` by convictions weighted by each kind's sentencing share (the model keeps only the total), and the caption says the split is estimated. The prison population is a stock and is drawn separately (`nvStock`) against beds, with the yearly admissions and releases that move it. It is no longer a fourth stage of the flow.
 - The household-strain list uses the model's hardship share, not a published poverty statistic.
 - The timeline shows the last 48 quarters of the live record; archived landmarks beyond that appear only in the list.
-- Selecting a state in History still calls `alState`, which (as in the shipped screen) creates that state's legislature record on first view. All other rendering is read-only (`tests/natview.test.js`).
+- Chamber 19: History is now a pure read. The shipped helpers `alInit`, `alLeg`, `alLaws` and `alBlocs` create `G.al` (stamped with the quarter the player first opened the screen), a state's legislature record, an empty lawbook entry and a bloc cache. The new History uses read-only equivalents (`nvAl`, `nvAlState`, `nvBlocs`, `nvStateH`) and shows an empty state until the record exists; `tests/natview-hardening.test.js` compares the saved JSON before and after every navigation. The shipped `vHist0`/`alState` still mutate; they are untouched.
 
 ## Verification status
 Automated: `tests/natview.test.js` (13 tests). Browser: `tools/qa/chamber-16/matrix.cjs` (60 frames per variant) and `a11y.cjs`. Hosted CI and screen readers not run.
+
+
+## Chamber 19 verification
+Pixel contrast (text rendered transparent, real background sampled): 120 frames (two variants x four desktop sizes x three roles x five screens), 12,500 text boxes, worst ratio 3.3:1 (a 3:1 graphic swatch), 0 findings. Interactions 9/9, keyboard and zoom 17/17. See `qa/chamber-19/REPORT.md`.
