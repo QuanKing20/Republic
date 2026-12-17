@@ -87,7 +87,7 @@ assert sources['ch19Integration']['ch27Integration']['pr'] == 312 and sources['c
 assert sources['ch19Integration']['ch27Integration']['releaseMarker'] is False
 assert sources['ch19Integration']['ch27Integration']['guidanceText'] == 'Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed.'
 assert sources['lanes']['national']['status'] == 'integrated_in_preview' and sources['lanes']['national']['pr'] == 306 and sources['lanes']['national']['head'] == sources['pins']['ch19']
-assert len(sources['graphicsReviewFixes']) == 5 and sources['graphicsReviewFixes'][0]['id'] == 'executive-selection-hierarchy' and sources['graphicsReviewFixes'][2]['id'] == 'dispatch-rail-focus-overlay' and sources['graphicsReviewFixes'][4]['id'] == 'designs-dialog-auto-zoom'
+assert [f['id'] for f in sources['graphicsReviewFixes']] == ['executive-selection-hierarchy', 'people-office-overlap', 'dispatch-rail-focus-overlay', 'dispatch-rail-pin-accessible-name', 'designs-dialog-auto-zoom', 'v82-perf-identity', 'v82-overlay-scope']
 assert sources['chamber01Integration']['pr'] == 287 and sources['chamber01Integration']['status'] == 'integrated_in_preview'
 assert sources['chamber02Integration']['pr'] == 289 and sources['chamber02Integration']['status'] == 'integrated_in_preview'
 assert sources['peopleCourtsIntegration']['pr'] == 288 and sources['peopleCourtsIntegration']['status'] == 'integrated_in_preview'
@@ -114,15 +114,16 @@ assert hashlib.sha256(assets['Game/src/natview.css']).hexdigest() == sources['so
 assert hashlib.sha256(assets['Game/src/lg-floor.css']).hexdigest() == sources['ch19Integration']['ch27Integration']['packagedCssSha256']
 for _k, _f in [('chamber-office-national.css', 'Game/src/chamber-office-national.css'), ('chamber-office-national.js', 'Game/src/chamber-office-national.js')]:
  assert hashlib.sha256(assets[_f]).hexdigest() == sources['ch34Integration']['overlaySha256'][_k]
- assert _f in assets['Game/index.html'].decode(), 'overlay not wired: ' + _f
+ assert _f.replace('Game/', '') in assets['Game/index.html'].decode(), 'overlay not wired: ' + _f
 _lg = assets['Game/src/lg-floor.css'].decode('utf8')
 assert 'CH27/CH29: playability corrections' in _lg and '.career-brief-head p{display:none}' not in _lg
 assert not any(('old-save.js' in k or 'courts-judicial-classification' in k or 'desktop-security-closure.test' in k) for k in assets)
-assets['READ ME.txt'] = f"""Republic | Chamber consolidated V8.1 | {head}
+assets['READ ME.txt'] = f"""Republic | Chamber consolidated V8.2 | {head}
 Extract the entire ZIP once. Open START HERE.html in desktop Chrome or Edge.
 Click a screenshot to enlarge it. Choose Play suggested dark or a preset.
 Use Designs or Alt+G to compare during play without reloading.
 Design groups retained: Opening (Civic/Gazette/Chamber), Navigation (A Ledger, B Dispatch shared shell; earlier slate/top-nav prototypes), Elections (A/B/C/D/E), Press (Print/Broadcast/C/D), Legislature (Original/M1/M2/A/B), Executive (Original/A/B), Election night (Original/A/B), Chamber layer (Foundation/Chamber 01 A/B), People (Original/A/B), Courts (Original/A/B), Stories (Original/A/B), Laws & Draft (Original/A/B), Refinement (On/Classic A/B), National screens (Original/A/B).
+New in V8.2 (reviewed CH34 draft #320 overlay, head 7329462a; no release marker; no hosted checks): under the foundation theme the Office rail balance and whole-sentence/clamped paper excerpts replace the 150-character cut, and Nation, Economy, Energy, Justice and History get optional painted headers from existing approved plates when National A/B is already chosen. Every preset and the default national screens stay Original, and the unique Legislature guidance warning is preserved. The CH37 Energy band offset correction (86px) avoids title/pictogram overlap at 2560 auto-zoom.
 New in V8: the CH19 national intelligence screens (PR #306 draft head b0e8203a; no release marker published), refined by CH22 (PR #309 draft head 055c5c4b; no release marker published): Economy wide layout and value labels, Justice attrition table, History keyboard navigation and Nation spacing. Nation, Economy, Energy, Justice and History can be redrawn in A (Atlas, ledger, pipeline, timeline) or B (as A, with an equal-area state tile map). They are off by default, every V7 preset keeps National screens Original, and Designs and Settings share ST.nat. Rendering only reads the model. Two minimal V8 accessibility label fixes (metric rows and tile map) and the .nv-b scope fix are recorded over the exact CH22 source.
 V8 source integrity: tests/chamber-v7.test.js pins canonical LF SHA-256 and Git blob hashes with -text attributes so fresh Windows and Linux checkouts preserve the same blobs; complete CRLF checkouts are accepted and canonicalized, while mixed line endings, lone CR, invalid UTF-8, tampered content and wrong blob pins are rejected. The three CH19 hooks over V7 ui.js, menu.js and index.html are the recorded minimal deltas; V7 base hashes are preserved in the manifest.
 Opening C from exact #266 is byte-locked: opening.css, opening.js and legislative-chamber.webp are unchanged.
