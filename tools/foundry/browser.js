@@ -56,7 +56,8 @@ async function shot(browser,dir,source,side,[width,height],variant){
   await p.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
   const audit=await p.evaluate(async()=>{
    const r=await axe.run(".elw",{preload:false,runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});
-   return {version:axe.version,violations:r.violations.map(x=>[x.id,x.nodes.length,x.nodes[0].target]),incomplete:r.incomplete.map(x=>x.id),passed:r.passes.length};
+   const findings=list=>list.map(x=>[x.id,x.nodes.length,x.nodes.map(node=>node.target)]);
+   return {version:axe.version,violations:findings(r.violations),incomplete:findings(r.incomplete),passed:r.passes.length};
   });
   const button=p.locator('.elw button[onclick="fund()"]:visible').first();
   await button.focus();
@@ -67,8 +68,15 @@ async function shot(browser,dir,source,side,[width,height],variant){
   return {width,height,stats,measure,audit,focus,action,errors,before:hash(before),after:hash(after)};
  }finally{await p.close()}
 }
+// Resolve the same binary in doctor and capture. Never launch an override during diagnosis.
+function chromiumPath(){
+ const file=process.env.CHROME??require("playwright").chromium.executablePath();
+ check(file&&fs.statSync(file).isFile()&&(process.platform!=="win32"||/\.exe$/i.test(file)),"Expected Chromium executable");
+ fs.accessSync(file,fs.constants.X_OK);
+ return path.resolve(file);
+}
 async function capture(dir,plan){
- const b=await require("playwright").chromium.launch({executablePath:process.env.CHROME,args:["--disable-gpu"]});
+ const b=await require("playwright").chromium.launch({executablePath:chromiumPath(),args:["--disable-gpu"]});
  const rows={browser:b.version(),base:[],head:[]};
  try{
   for(const side of ["base","head"]){
@@ -79,4 +87,4 @@ async function capture(dir,plan){
   return rows;
  }finally{await b.close()}
 }
-module.exports={sizes,pixels,capture};
+module.exports={sizes,pixels,capture,chromiumPath};

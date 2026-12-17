@@ -23,15 +23,29 @@ function proof(rows,variant){
  check(Array.isArray(rows.sources)&&rows.sources.length===2&&rows.sources.every(s=>/^[a-f0-9]{20}$/.test(s)),"Invalid source record");
  return {status:"specific replay fixed",signature:rows.repeated,reduced:rows.steps};
 }
+// A rule or node may be reported in any order. Preserve multiplicity and
+// frame/shadow selector order WITHIN each target. Reject truncated captures.
+function findings(list){
+ check(Array.isArray(list),"Missing accessibility evidence");
+ const selector=x=>typeof x==="string"?x.length>0:Array.isArray(x)&&x.length>0&&x.every(selector);
+ return list.map(row=>{
+  check(Array.isArray(row)&&row.length===3,"Invalid accessibility finding");
+  const [rule,count,targets]=row;
+  check(typeof rule==="string"&&rule.length&&Array.isArray(targets)&&count===targets.length&&count>0&&
+   targets.every(t=>Array.isArray(t)&&selector(t)),"Invalid accessibility targets");
+  return JSON.stringify([rule,count,targets.map(t=>JSON.stringify(t)).sort()]);
+ }).sort();
+}
 function validateRow(r,variant,w,h){
  const {stats:s,measure:m,audit:a}=r;
- check(r.width===w&&r.height===h&&same(m.viewport,[w,h])&&m.dpr===1&&m.mode===variant&&Number(m.zoom)>0,"Wrong capture");
+ check(r.width===w&&r.height===h&&same(m.viewport,[w,h])&&m.dpr===1&&m.mode===variant&&typeof m.zoom==="string"&&Number.isFinite(Number(m.zoom))&&Number(m.zoom)>0,"Wrong capture");
  check(r.focus===true&&same(r.errors,[])&&r.before===r.after&&/^[a-f0-9]{64}$/.test(r.before),"Focus, offline, or save check failed");
  check(m.cap===4&&m.cash===0&&m.q===1&&m.phase==="prim"&&m.pollText>0&&m.overflow===0&&
   r.action.cap===m.cap-1&&Number.isFinite(r.action.cash)&&r.action.cash>m.cash,"Gameplay or layout mismatch");
  check([s.heap,s.median,s.p95,m.pollY,m.fundY,m.fundBottom,m.headlineY,m.fieldSize,m.fold].every(v=>Number.isFinite(v)&&v>0)&&
   s.p95>=s.median&&m.fold<=h&&m.fundBottom>=m.fundY,"Missing numeric measurement");
- check(a.version&&a.passed>0&&Array.isArray(a.violations)&&Array.isArray(a.incomplete),"Missing accessibility evidence");
+ check(typeof a.version==="string"&&a.version&&Number.isSafeInteger(a.passed)&&a.passed>0,"Missing accessibility evidence");
+ findings(a.violations);findings(a.incomplete);
 }
 function compare(dir,rows,variant,write=false){
  check(typeof rows.browser==="string"&&rows.browser&&[rows.base,rows.head].every(v=>Array.isArray(v)&&v.length===sizes.length),"Incomplete matrix");
@@ -47,7 +61,7 @@ function compare(dir,rows,variant,write=false){
   const regressions=["median","p95","heap"].filter(k=>c.stats[k]>1.1*b.stats[k]);
   return {w,h,changedPercent:+(100*changed/(w*h)).toFixed(2),pollTop:[b.measure.pollY,c.measure.pollY],
    fundingVisible:[b,c].map(r=>r.measure.fundBottom<=r.measure.fold),regressions,
-   accessibility:[b,c].map(r=>({violations:r.audit.violations.length,manual:r.audit.incomplete}))};
+   accessibility:[b,c].map(r=>({violations:r.audit.violations.length,manual:r.audit.incomplete.map(x=>x[0])}))};
  });
  return {status:"measurement only",ownerDecision:"pending",changes};
 }
@@ -74,7 +88,7 @@ function inspect(dir,expected,receipt){
  const result=expected.kind==="defect"?proof(rows,expected.variant):compare(dir,rows,expected.variant);
  check(same(result,m.summary),"Misleading summary");
  if(expected.kind==="visual")check(read(dir,"gallery.html").toString()===gallery(result),"Misleading gallery");
- return result;
+ return {...result,runner:m.runner};
 }
 // Independent reproduction. inspect() proves the folder is internally consistent; this proves the evidence is true by
 // running the same workflow again from the plan alone and comparing. Layout numbers may move with the browser build,
@@ -83,13 +97,18 @@ const TOL={px:16,pollText:0.1,changed:2.5};
 function near(a,b,t){return Math.abs(a-b)<=t}
 function sameVisualRow(a,b,variant,where){
  const m=a.measure,n=b.measure,bad=[];
- for(const k of ["mode","q","phase","fieldSize","cap","cash","overflow","dpr"])if(m[k]!==n[k])bad.push(k);
+ for(const k of ["zoom","mode","q","phase","fieldSize","cap","cash","overflow","dpr"])if(m[k]!==n[k])bad.push(k);
  if(!same(m.viewport,n.viewport))bad.push("viewport");
  for(const k of ["pollY","fundY","fundBottom","headlineY","fold"])if(!near(m[k],n[k],TOL.px))bad.push(k);
  if(!near(m.pollText,n.pollText,Math.max(8,TOL.pollText*m.pollText)))bad.push("pollText");
  if(a.before!==b.before||a.after!==b.after)bad.push("save hash");
  if(!same(a.action,b.action))bad.push("action");
- if(a.audit.violations.length!==b.audit.violations.length||!same(a.audit.incomplete,b.audit.incomplete))bad.push("accessibility");
+ if(a.audit.version!==b.audit.version)bad.push("axe version");
+ if(a.audit.passed!==b.audit.passed)bad.push("accessibility passes");
+ for(const k of ["violations","incomplete"]){
+  try{if(!same(findings(a.audit[k]),findings(b.audit[k])))bad.push("accessibility "+k)}
+  catch{bad.push("invalid accessibility "+k)}
+ }
  if((a.measure.fundBottom<=a.measure.fold)!==(b.measure.fundBottom<=b.measure.fold))bad.push("funding above fold");
  check(!bad.length,"Reproduction differs at "+where+": "+bad.join(", "));
 }
@@ -98,18 +117,19 @@ async function reproduce(dir,plan){
  if(plan.kind==="defect"){
   const fresh=JSON.parse(JSON.stringify(await diagnose(plan)));
   check(same(fresh,rows),"Replay does not reproduce the recorded observations");
-  return {mode:"reproduced",kind:"defect",detail:"replayed both revisions twice plus the reduced case"};
+  return {mode:"reproduced",kind:"defect",detail:"base full twice, minimization and reduced replay, head full once and reduced once"};
  }
  const os=require("node:os"),{capture}=require("./browser"),tmp=fs.mkdtempSync(path.join(os.tmpdir(),"foundry-repro-"));
  try{
   const fresh=await capture(tmp,plan);
+  check(rows.browser===fresh.browser,"Browser version mismatch: recapture with the same Chromium build");
   for(const side of ["base","head"])sizes.forEach(([w],i)=>sameVisualRow(rows[side][i],fresh[side][i],plan.variant,side+" "+w));
   const summary=compare(tmp,fresh,plan.variant,true);
   const rec=JSON.parse(read(dir,"manifest.json")).summary;
   summary.changes.forEach((c,i)=>{
    check(near(c.changedPercent,rec.changes[i].changedPercent,TOL.changed)&&same(c.fundingVisible,rec.changes[i].fundingVisible),"Reproduced pixel change or funding visibility differs at "+c.w);
   });
-  return {mode:"reproduced",kind:"visual",browser:fresh.browser,recordedBrowser:rows.browser};
+  return {mode:"reproduced",kind:"visual",browser:fresh.browser,recordedBrowser:rows.browser,detail:"Gameplay, zoom and axe checked. Geometry and changed pixel percentage within tolerances. No timing or exact screenshot reproduction claim."};
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 }
 async function run(plan){

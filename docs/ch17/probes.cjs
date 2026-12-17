@@ -8,8 +8,14 @@ const {rankFiles}=require("../../tools/foundry/rank");
 const {schedule,score}=require("../../tools/foundry/study");
 const {scope}=require("../../tools/foundry");
 const foundation="26a7ae6a3edd20a307e16b17b6e05e200f7c895a",review="f226f26173410c3bd4a6500df1f9a3903f2a217a",base="e628573b5269884e47fdf07fd36d9d0de3f6a2bb";
-assert.equal(git("diff","--name-only",base,"--","tools","src","skills","tests","docs/foundry"),"");
-const info={base,node:process.version};
+const candidate=process.argv.find(s=>s.startsWith("--candidate="))?.slice(12);
+if(candidate){
+ assert.match(candidate,/^[a-f0-9]{40}$/);
+ assert.equal(git("rev-parse","HEAD"),candidate);
+ assert.equal(git("status","--porcelain"),"");
+ scope(base,candidate);
+}else assert.equal(git("diff","--name-only",base,"--","tools","src","skills","tests","docs/foundry"),"");
+const info={base,candidate,node:process.version};
 const diff=scope(foundation,base,review);
 assert(diff.overlap.includes("docs/foundry-review/REPORT.md"));
 assert.throws(()=>scope(base,foundation));
@@ -36,9 +42,9 @@ try{
  info.sameProcess={first,afterEdit:rankFiles(tmp,"probeabc")[0].file,expected:"src/b.js"};
 }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 const row=structuredClone(require("../foundry/results/election-proof/observations.json").head[0]);
-row.audit.violations=[["contrast",1,"heading"]];
+row.audit.incomplete=[];row.audit.violations=[["contrast",1,[["heading"]]]];
 const altered=structuredClone(row);
-altered.audit.violations=[["label",9,"button"]];
+altered.audit.violations=[["label",1,[["heading"]]]];
 function accepted(b){try{sameVisualRow(row,b,"C","example");return true}catch{return false}}
 assert(accepted(row));
 assert(!accepted({...row,measure:{...row.measure,fundBottom:row.measure.fold-1}}));

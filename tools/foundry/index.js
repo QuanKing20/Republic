@@ -45,7 +45,7 @@ async function command(cmd,...args){
  switch(cmd){
  case undefined:case "help":return help;
  case "brief":return brief(args.join(" ")).text;
- case "skill":return skill(a);
+ case "skill":check(data.skills.some(s=>s.id===a),"Unknown skill. Run node tools/foundry skills");return skill(a);
  case "doctor":return require("./doctor").doctor();
  case "skills":return data.skills.map(s=>s.id+" — "+s.trigger).join("\n");
  case "atlas":return atlas(a);
@@ -53,16 +53,17 @@ async function command(cmd,...args){
  case "preflight":return preflight(a,b,c);
  case "demo":case "check-demo":
   check(Object.hasOwn(demos,a),"Unknown demo: use visual or defect");
-  return command(cmd==="demo"?"run":"verify",a,b,...demos[a],c,...args.slice(3));
- case "run":return ev.run(ev.planFor(...args));
+  return command(cmd==="demo"?"run":"verify",a,b,...demos[a],...args.slice(2));
+ case "run":check(args.length===5,"run needs: KIND ID BASE HEAD VARIANT");return ev.run(ev.planFor(...args));
  case "verify":{
-  clean();
+  const verifier=clean();
   const offline=args[args.length-1]==="--offline",rest=offline?args.slice(0,-1):args;
   check(rest.length===6,"verify needs: KIND ID BASE HEAD VARIANT TRUSTED_RECEIPT [--offline]");
   const plan=ev.planFor(...rest.slice(0,5)),dir=folder(b),result=ev.inspect(dir,plan,rest[5]);
   // Default: run the workflow again and compare. --offline checks internal consistency only and says so.
   const proof=offline?{mode:"consistency-only",warning:"Not reproduced. Evidence could have been invented."}:await ev.reproduce(dir,plan);
-  return {verification:proof,...result};
+  check(clean()===verifier,"Verifier moved");
+  return {verification:proof,receipt:rest[5],verifier,plan,...result};
  }
  case "pack":return require("./package").pack(a,b);
  case "benchmark":clean();return require("./bench").compare();
@@ -70,11 +71,11 @@ async function command(cmd,...args){
   const p=input(a);return {digest:p.digest,trials:require("./study").schedule(p.value)};
  }
  case "score":{
-  check(args.length===4,"Both external hashes required");
+  check(args.length===4,"score needs: PLAN PLAN_HASH SCORES SCORES_HASH (both external hashes required)");
   return require("./study").score(input(a,b).value,input(c,d).value,(trial,receipt)=>
    input(path.join(path.dirname(c),trial+".json"),receipt).value);
  }
- default:throw Error(help);
+ default:throw Error("Unknown command. Run node tools/foundry help");
  }
 }
 if(require.main===module)command(...process.argv.slice(2)).then(v=>console.log(typeof v==="string"?v:JSON.stringify(v,null,2))).catch(e=>{

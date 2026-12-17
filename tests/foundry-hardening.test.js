@@ -26,7 +26,7 @@ const fs = require("node:fs"), path = require("node:path"), os = require("node:o
 const ev = require("../tools/foundry/evidence"), core = require("../tools/foundry/core"), { demos } = require("../tools/foundry");
 const row = () => ({ width: 1280, height: 720, stats: { heap: 1, median: 1, p95: 2 }, before: "a".repeat(64), after: "a".repeat(64), action: { cap: 3, cash: 12 }, errors: [], focus: true,
   measure: { viewport: [1280, 720], dpr: 1, zoom: "1", mode: "C", q: 1, phase: "prim", pollY: 270, fundY: 640, fundBottom: 690, headlineY: 12, fieldSize: 1, pollText: 300, overflow: 0, cap: 4, cash: 0, fold: 649 },
-  audit: { version: "x", passed: 1, incomplete: ["color-contrast"], violations: [] } });
+  audit: { version: "x", passed: 1, incomplete: [["color-contrast", 1, [[".elw"]]]], violations: [] } });
 test("visual reproduction compares identities exactly and positions within a tolerance", () => {
   const a = row(), same = (mut) => { const b = JSON.parse(JSON.stringify(a)); mut(b); ev.sameVisualRow(a, b, "C", "t"); };
   same(b => { b.measure.pollY += 7; b.measure.fundY += 7; b.measure.fundBottom += 7; });            // browser-build drift passes
@@ -142,4 +142,75 @@ test("every command in every skill exists; skills are task procedures, not fixed
   }
   assert.ok(demoLines.length <= 5);
   for (const dir of ["discover", "coordinate"]) assert.ok(!/foundry demo /.test(fs.readFileSync(path.join(root, "skills", dir, "SKILL.md"), "utf8")));
+});
+
+test("CH21: reordered rules and nodes pass, altered findings, zoom or versions fail", () => {
+  const a = row();
+  a.audit.violations = [["contrast", 2, [["#one"], ["iframe", "#two"]]], ["label", 1, [["input"]]]];
+  const compare = b => ev.sameVisualRow(a, b, "C", "1280");
+  const reordered = structuredClone(a);
+  reordered.audit.violations[0][2].reverse();
+  reordered.audit.violations.reverse();
+  compare(reordered);
+  for (const [pattern, change] of [
+    [/violations/, b => b.audit.violations[0][0] = "link-name"],
+    [/violations/, b => b.audit.violations[0][2][1].reverse()],
+    [/violations/, b => b.audit.violations[0][1]++],
+    [/violations/, b => b.audit.violations[0] = ["contrast", 1, [["#one"]]]],
+    [/incomplete/, b => b.audit.incomplete[0][2][0][0] = ".other"],
+    [/passes/, b => b.audit.passed++],
+    [/axe version/, b => b.audit.version = "other"],
+    [/zoom/, b => b.measure.zoom = "1.25"]
+  ]) {
+    const b = structuredClone(a);
+    change(b);
+    assert.throws(() => compare(b), pattern);
+  }
+  const truncated = structuredClone(a);
+  truncated.audit.violations[0][2].pop();
+  assert.throws(() => ev.validateRow(truncated, "C", 1280, 720), /accessibility targets/);
+});
+
+test("CH21: equal length dirty edits, restored timestamps, renames and worktree switches", t => {
+  const { rankFiles } = require("../tools/foundry/rank");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "foundry-cache-"));
+  t.after(() => fs.rmSync(root, {recursive:true, force:true}));
+  const file = (lane, name) => path.join(root, lane, "src", name + ".js");
+  const hit = lane => rankFiles(path.join(root,lane), "needle").map(r => r.file);
+  for (const lane of ["one","two"]) fs.mkdirSync(path.dirname(file(lane,"a")), {recursive:true});
+  function write(lane,name,value) {
+    fs.writeFileSync(file(lane,name), value);
+    fs.utimesSync(file(lane,name), 10000, 10000);
+  }
+  write("one","a","needle"); write("one","b","absent");
+  assert.deepEqual(hit("one"), ["src/a.js"]);
+  write("one","a","absent"); write("one","b","needle");
+  assert.deepEqual(hit("one"), ["src/b.js"]);
+  fs.renameSync(file("one","b"),file("one","c"));
+  assert.deepEqual(hit("one"), ["src/c.js"]);
+  write("two","a","needle");
+  assert.deepEqual(hit("two"), ["src/a.js"]);
+  assert.deepEqual(hit("one"), ["src/c.js"]);
+});
+
+test("CH21: browser override cannot silently fall back or launch during doctor", () => {
+  const old = process.env.CHROME;
+  const status = () => require("../tools/foundry/doctor").doctor().checks.find(x => x.name.startsWith("chromium"));
+  try {
+    for (const value of ["",os.tmpdir(),path.join(os.tmpdir(),"absent-"+process.pid)]) {
+      process.env.CHROME = value;
+      assert.equal(status().ok,false);
+    }
+    process.env.CHROME = process.execPath; // executable fixture only
+    assert.equal(status().ok,true);
+    assert.match(status().detail,/launch untested/);
+  } finally {
+    if (old === undefined) delete process.env.CHROME;
+    else process.env.CHROME = old;
+  }
+});
+
+test("CH21: coordination distinguishes claim, resume and release", () => {
+  const guide = require("../tools/foundry/knowledge").skill("coordinate");
+  assert.match(guide,/--claim=OWNER[\s\S]*Returning owners[\s\S]*--verify --owner=OWNER[\s\S]*preflight BASE BRANCH OWNER[\s\S]*--owner=OWNER --note=.*--files=a,b --push[\s\S]*--owner=OWNER --release/);
 });

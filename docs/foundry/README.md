@@ -26,6 +26,7 @@ Replace uppercase inputs. ID is a fresh lowercase run name beginning with a lett
 
 ~~~sh
 node tools/foundry skill coordinate
+# First claim the lane or verify the returning owner as described by coordinate.
 node tools/foundry preflight BASE BRANCH OWNER
 node tools/foundry scope BASE HEAD OTHER
 node tools/foundry atlas reference-desk
@@ -46,6 +47,10 @@ node tools/foundry pack package-check HEAD
 ## What a receipt proves
 
 Supply full lowercase 40-character commits from outside the bundle. Run returns a runner, directory, summary and SHA-256 of manifest.json. Record the receipt in a trusted independent log before transfer. Verify compares the chosen task, trees, variant, tooling, skills and knowledge with the manifest, rehashes the complete inventory and derives the summary again, then **runs the workflow again from the plan and compares**: the defect replay must produce identical observations (about 2 s) and the visual capture must match on identities exactly and on positions within 16 px (about 15 s, needs Chromium). `--offline` skips reproduction and says `consistency-only`; such a result does not show the evidence is true. Evidence issued by an older tool revision is refused as stale and must be re-run. A new runner with identical harness inputs can inspect historical evidence. Check the runner against the published ledger too. Dependencies and OS are not attested. Hashing a forged manifest yourself gives no authenticity. An independent reviewer should reproduce consequential claims from source. Never accept a green job or model verdict as proof of playability.
+
+The verifier reports the capture runner, verifier revision, supplied digest and plan separately. Defect replay runs the full base twice, minimizes it, replays the reduced base and checks the full and reduced head once each. Visual replay requires matching browser and axe versions, body zoom, pass count and complete violation and incomplete rule IDs, counts and node targets. Rule and node order may vary. Selector paths remain ordered. Reissue older captures. Timing and heap are recorded observations. Pixel comparison checks changed area within 2.5 percentage points. It does not authenticate individual pixels. Use an isolated trusted checkout without concurrent writes.
+
+Doctor checks for an executable file at CHROME if set, otherwise Playwright's Chromium path. It never starts the binary. Run a visual demo with a trusted executable for launch confirmation. The negative controls require a fresh disposable full worktree, historical demo commits, symlink privileges, reviewed browser dependencies and a new external output path. Missing prerequisites or any unexpected failure reason must fail the run.
 
 Extend [knowledge.json](knowledge.json) by reviewed PR. Record an incident, exact source commit, paths, searchable terms, counterexample and bounded lesson. Confirm each source with git show and rerun the relevant control. For atlas records pin real image files with a strength and a risk. All entries currently require pending approval. Record owner decisions in the ledger and review the schema before changing that gate. Add a new skill under skills/NAME/SKILL.md with trigger, inputs, command, output, positive and negative examples and scope. To add a scenario register the trusted adapter and its exact invariants, supply a failing fixture and control, then test missing, stale and misleading outputs. Never read executable commands from a task report.
 

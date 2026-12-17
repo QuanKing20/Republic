@@ -96,7 +96,7 @@
       "id": "elimination",
       "tags": "campaign funding fundraising holdout career primary bot action elections",
       "pr": 275,
-      "rev": "e917ea08a9c752e25882e687a5e681459526a57c",
+      "rev": "8df1c03530932bbf6ffe3097adaea0cd8afcdbff",
       "note": "An eliminated contest can remain in bot.state. Check inRace, filing and visible buttons before classifying fund().",
       "paths": [
         "src/career.js",
@@ -108,7 +108,7 @@
       "id": "expiry",
       "tags": "late filing campaign stale prompt deadline election inbox",
       "pr": 267,
-      "rev": "bb75ba218fd497dfd9bb4330200fe9c8b09316b9",
+      "rev": "6c0f440ebee8b19823a8f3c4608f343927f292d5",
       "note": "Check expired prompts with live competing campaigns. Preserve refused action reasons across render.",
       "paths": [
         "src/office.js",
@@ -119,7 +119,7 @@
       "id": "chart",
       "tags": "press news polling poll watch graph unopposed",
       "pr": 269,
-      "rev": "fe9540c76d124f816c214890d344476cb5b57707",
+      "rev": "21bfc388592fd15235664452c505ef93a66dc6b0",
       "note": "A one-person field can carry an opponent residual. Use actual field size and mark estimates.",
       "paths": [
         "src/pollwatch.js",
@@ -130,7 +130,7 @@
       "id": "archive",
       "tags": "zip packaging save import offline distribution",
       "pr": 271,
-      "rev": "492597cce11ba748ed824009bbaba12601126968",
+      "rev": "f9ecace09d28d9ac49375357490f96dae489969f",
       "note": "Isolate slot keys and verify after extraction. A launcher alone cannot prove load safety.",
       "paths": [
         "src/sim.js",
@@ -141,7 +141,7 @@
       "id": "theme",
       "tags": "graphics typography menu shell design navigation contrast",
       "pr": 268,
-      "rev": "fb858015070153dd48ec737e30707c445f654cdf",
+      "rev": "841bf2c7f72db3df2747d9a8f57d4dcb7e01c004",
       "note": "Check the rightmost control at narrow desktop widths and compare zoomed body width to viewport.",
       "paths": [
         "src/ui.js",
@@ -152,7 +152,7 @@
       "id": "ledger",
       "tags": "law ledger state effect confound federal competing",
       "pr": 271,
-      "rev": "492597cce11ba748ed824009bbaba12601126968",
+      "rev": "f9ecace09d28d9ac49375357490f96dae489969f",
       "note": "Federal changes bind both comparison groups. Replay lg-federal-overcount before changing attribution.",
       "paths": [
         "src/office.js",
