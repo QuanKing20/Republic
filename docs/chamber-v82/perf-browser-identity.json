@@ -1,0 +1,46 @@
+{
+  "schema": "republic-ch37-p2-identity/1",
+  "note": "perf-browser runs on source worktree roots; V8.2 production src is unchanged from V8.1",
+  "builds": {
+    "V7": {
+      "worktree": "D:/Documents/Republic/Republic-worktrees/chamber-v7",
+      "head": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+      "files": {
+        "src/screens.js": "dc67acf92ddd7118c19c06346605e026f6b86725653dddc4a5e33300552301f3",
+        "src/lg-floor.css": "884223f6548b9588450c6001b11d14a1685b0f70aca57941038544d21a861c61",
+        "src/natview.js": null,
+        "index.html": "b3445d744090c1cb7cabdd0154eea70ce7ee46ee49695c24bdd14f95d27fff2f"
+      }
+    },
+    "V8": {
+      "worktree": "D:/Documents/Republic/Republic-worktrees/chamber-v8-final",
+      "head": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+      "files": {
+        "src/screens.js": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+        "src/lg-floor.css": "884223f6548b9588450c6001b11d14a1685b0f70aca57941038544d21a861c61",
+        "src/natview.js": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+        "index.html": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b"
+      }
+    },
+    "V81": {
+      "worktree": "D:/Documents/Republic/Republic-worktrees/chamber-v8-playability",
+      "head": "3bdc07f2b96939666c4f3e64745ba74b1f03846b",
+      "files": {
+        "src/screens.js": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+        "src/lg-floor.css": "e42d84521281970cc32c6a5d1dc053e2e73c80e7ef71412985443fe43b0e2254",
+        "src/natview.js": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+        "index.html": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b"
+      }
+    },
+    "V82": {
+      "worktree": "D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence",
+      "head": "ce3b957e0635fa5ed78e90e3762095f38fc854b8",
+      "files": {
+        "src/screens.js": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+        "src/lg-floor.css": "e42d84521281970cc32c6a5d1dc053e2e73c80e7ef71412985443fe43b0e2254",
+        "src/natview.js": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+        "index.html": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b"
+      }
+    }
+  }
+}
