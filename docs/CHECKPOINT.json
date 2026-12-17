@@ -364,6 +364,19 @@
         "?? tools/qa/ch20-study.cjs",
         "?? tools/qa/ch20-vectors.cjs"
       ]
+    },
+    {
+      "at": "2026-12-17T07:44:18.277Z",
+      "branch": "freebuff/portable-simulation-corrections-1217",
+      "head": "ff9c9f8aa891cbc363e5b64ddc5e3c1b1170a277",
+      "owner": "fb2-portable-corrections-1217",
+      "remote": "ff9c9f8aa891cbc363e5b64ddc5e3c1b1170a277",
+      "note": "CH23 isolated portable corrections: double-double arithmetic, strict event identity and browser module",
+      "dirty": [
+        "?? docs/ch23/",
+        "?? tools/qa/ch23-check.cjs",
+        "?? tools/qa/ch23/"
+      ]
     }
   ]
 }
