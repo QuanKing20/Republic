@@ -1,0 +1,78 @@
+{
+  "node": "v24.24.0",
+  "sd": 520219,
+  "arms": [
+    {
+      "limit": 0,
+      "matched": 33,
+      "medianMs": 384.4911254999997,
+      "p95Ms": 1128.8157440000004,
+      "stats": {
+        "exp": {
+          "calls": 47265,
+          "hits": 0
+        },
+        "log": {
+          "calls": 28724,
+          "hits": 0
+        },
+        "log10": {
+          "calls": 25670,
+          "hits": 0
+        },
+        "sin": {
+          "calls": 2009962,
+          "hits": 0
+        },
+        "cos": {
+          "calls": 0,
+          "hits": 0
+        },
+        "sqrt": {
+          "calls": 20999,
+          "hits": 0
+        },
+        "tanh": {
+          "calls": 5732,
+          "hits": 0
+        }
+      }
+    },
+    {
+      "limit": 4096,
+      "matched": 33,
+      "medianMs": 165.300115,
+      "p95Ms": 330.520875000002,
+      "stats": {
+        "exp": {
+          "calls": 47265,
+          "hits": 7599
+        },
+        "log": {
+          "calls": 28724,
+          "hits": 12351
+        },
+        "log10": {
+          "calls": 25670,
+          "hits": 20111
+        },
+        "sin": {
+          "calls": 2009962,
+          "hits": 1705285
+        },
+        "cos": {
+          "calls": 0,
+          "hits": 0
+        },
+        "sqrt": {
+          "calls": 20999,
+          "hits": 20255
+        },
+        "tanh": {
+          "calls": 5732,
+          "hits": 198
+        }
+      }
+    }
+  ]
+}
