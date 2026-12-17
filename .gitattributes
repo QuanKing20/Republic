@@ -27,3 +27,10 @@ index.html -text
 # Byte-exact CH19 national screen transfers (LF preserved on Windows and Linux checkouts)
 src/natview.js -text
 src/natview.css -text
+# V8.1 comparison tooling text transfers (LF preserved for pinned blob checks on Windows and Linux)
+tools/qa/comparison-v8_1/*.css -text
+tools/qa/comparison-v8_1/*.js -text
+tools/qa/comparison-v8_1/*.cjs -text
+tools/qa/comparison-v8_1/*.html -text
+tools/qa/comparison-v8_1/*.py -text
+tools/qa/comparison-v8_1/*.json -text
