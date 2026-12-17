@@ -9,10 +9,11 @@ Read AGENTS.md and live #63 and #65 first. Run commands from the repository root
 **Inputs** — Base SHA, new branch name and owner label from #65.
 
 **Steps**
-1. Read #63 and #65 for an existing owner. If one exists, stop and coordinate.
-2. `node tools/foundry preflight BASE BRANCH OWNER` — clean tree, ancestry and published ownership in one call.
-3. `node tools/foundry scope BASE HEAD [OTHER]` — changed paths and overlap with another branch; overlap on disjoint-looking paths still needs a human look.
-4. Claim with `node tools/checkpoint.js --claim=OWNER` (add `--new` only for an unpublished branch); checkpoint with `--files=a,b --push`; end with `--release` and post the final SHA on #65.
+1. Confirm the assigned branch, base and owner on #65. Check git status and origin. Stop for a competing claim, unexpected tip or unrelated edits.
+2. New writer on an existing unclaimed lane runs `node tools/checkpoint.js --claim=OWNER` (append `--new` only for an unpublished branch). Returning owners skip claiming and first run `node tools/checkpoint.js --verify --owner=OWNER` in the same worktree. Stop if verification fails. Preserve any pending edits for recovery.
+3. On a clean claimed lane run `node tools/foundry preflight BASE BRANCH OWNER`. Inspect overlap with `node tools/foundry scope BASE HEAD OTHER` using full SHAs. Review semantic conflicts separately.
+4. After reviewing paths, run `node tools/checkpoint.js --owner=OWNER --note="Describe verified progress" --files=a,b --push` with actual paths. Confirm with `node tools/checkpoint.js --verify --owner=OWNER`.
+5. On a clean fully published branch run `node tools/checkpoint.js --owner=OWNER --release`. Verify the new remote SHA and report it on #63 and #65.
 
 **Output** — Local revision, scoped changes and verified remote ownership. Record what was tested and what remains open.
 

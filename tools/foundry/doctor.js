@@ -17,8 +17,9 @@ function doctor(){
  add("python 3 (pack only)",!!py||!!process.env.PYTHON,py||process.env.PYTHON||"missing","Install Python 3 or set PYTHON");
  add("playwright (visual demos only)",resolves("playwright"),resolves("playwright")?"found":"missing","npm install --no-save playwright  (or set NODE_PATH to a folder that has it)");
  add("axe-core (visual demos only)",resolves("axe-core/axe.min.js"),resolves("axe-core/axe.min.js")?"found":"missing","npm install --no-save axe-core@4.14.1");
- const chrome=process.env.CHROME&&fs.existsSync(process.env.CHROME);
- add("chromium (visual demos only)",!!chrome||resolves("playwright"),chrome?process.env.CHROME:"via Playwright","npx playwright install chromium, or set CHROME to a Chromium executable");
+ let chrome;
+ try{chrome=require("./browser").chromiumPath()}catch{}
+ add("chromium (visual demos only)",!!chrome,chrome?"executable present (launch untested)":process.env.CHROME!==undefined?"invalid CHROME override":"Playwright binary unavailable","Install Chromium or set CHROME to a usable Chromium executable");
  add("platform",true,process.platform+" "+process.arch,"");
  const core=rows.filter(r=>["node","git","tar"].includes(r.name));
  return {ready:{brief:core.every(r=>r.ok),verifyDefect:rows.filter(r=>["node","git","full history","clean tree"].includes(r.name)).every(r=>r.ok),

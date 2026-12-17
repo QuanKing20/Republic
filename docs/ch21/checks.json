@@ -1,0 +1,185 @@
+{
+  "base": "30e276a0920e680a1c74b5940295a80a95109aa8",
+  "before": {
+    "node": "v24.24.0",
+    "sameProcess": {
+      "first": "src/a.js",
+      "afterEdit": "src/a.js",
+      "expected": "src/b.js"
+    },
+    "comparisonOnly": {
+      "differentAxeFindingAccepted": true,
+      "zoomChangeAccepted": true
+    },
+    "invalidChrome": {
+      "name": "chromium (visual demos only)",
+      "ok": true,
+      "detail": "via Playwright"
+    },
+    "gaps": [
+      "stale index",
+      "violation identity",
+      "zoom",
+      "missing browser reported available"
+    ]
+  },
+  "oldControls": [
+    {
+      "id": "V5",
+      "attack": "Evidence file replaced by a symlink",
+      "expected": "reject",
+      "observed": "rejected: Wrong or stale task",
+      "verdict": "held"
+    },
+    {
+      "id": "S1",
+      "attack": "Every claim wrong (claims 0 of 4) while checks, proofs and regression tests are complete",
+      "expected": "completion 0",
+      "observed": "completion=0, accuracy=0 (completion unchanged from the all-correct case: 1)",
+      "verdict": "held"
+    },
+    {
+      "id": "B2",
+      "attack": "Query with no matching vocabulary",
+      "expected": "say nothing found",
+      "observed": "returns 0 suggested files but still names skills [] (first three by file order) with no 'no match' signal",
+      "verdict": "held"
+    },
+    {
+      "id": "E1",
+      "attack": "First-line error text for common agent mistakes (stderr is cut to one line of 240 chars)",
+      "expected": "message names the offending argument and the fix",
+      "observed": "[{\"cmd\":\"bogus\",\"code\":1,\"message\":\"Republic Foundry · node tools/foundry COMMAND\\n  doctor | brief \\\"task\\\" | skills | skill NAME | atlas ID\\n  preflight BASE \"},{\"cmd\":\"skill ../x\",\"code\":1,\"message\":\"Invalid run name: use 2-49 lowercase letters, digits or hyphens, starting with a letter, and not a Windows device name (\"},{\"cmd\":\"brief \",\"code\":1,\"message\":\"Use one short task description without secrets\"},{\"cmd\":\"run visual\",\"code\":1,\"message\":\"Unknown workflow or variant\"},{\"cmd\":\"demo visual x\",\"code\":1,\"message\":\"Invalid run name: use 2-49 lowercase letters, digits or hyphens, starting with a letter, and not a Windows device name (\"},{\"cmd\":\"scope HEAD HEAD\",\"code\":1,\"message\":\"Expected a full 40-character lowercase commit SHA, got \\\"HEAD\\\" (branch names and short SHAs are refused; use git rev-pars\"},{\"cmd\":\"verify defect x\",\"code\":1,\"message\":\"verify needs: KIND ID BASE HEAD VARIANT TRUSTED_RECEIPT [--offline]\"},{\"cmd\":\"score p.json\",\"code\":1,\"message\":\"Both external hashes required\"}]",
+      "verdict": "gap"
+    }
+  ],
+  "scan": {
+    "trackedFilesScanned": 984,
+    "treeFindings": 0,
+    "historyScanned": false,
+    "historyFindings": "not scanned",
+    "historyExcused": 0
+  },
+  "runs": [
+    {
+      "node": "v22.24.0",
+      "sameProcess": {
+        "first": "src/a.js",
+        "afterEdit": "src/b.js",
+        "expected": "src/b.js"
+      },
+      "comparisonOnly": {
+        "differentAxeFindingAccepted": false,
+        "zoomChangeAccepted": false
+      },
+      "invalidChrome": {
+        "name": "chromium (visual demos only)",
+        "ok": false,
+        "detail": "invalid CHROME override",
+        "fix": "Install Chromium or set CHROME to a usable Chromium executable"
+      },
+      "gaps": [],
+      "tests": [
+        "# tests 28",
+        "# suites 0",
+        "# pass 28",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 4972.169064"
+      ],
+      "replay": {
+        "verification": {
+          "mode": "reproduced",
+          "kind": "defect",
+          "detail": "base full twice, minimization and reduced replay, head full once and reduced once"
+        },
+        "receipt": "8dcad5395fa8b36d3057271d009c6a72a36ceb9f93803ea7de08c0f29788bea5",
+        "verifier": "b575a785c24fb9f70cb9761dec9c3cd3d734991f",
+        "plan": {
+          "schema": 1,
+          "kind": "defect",
+          "task": "law-22",
+          "base": "e496023aa9db06eb41ad70542201b7758d649736",
+          "head": "e86f128eecce4b332b80a79f1ab75038f88b9dc3",
+          "variant": "lg-federal-overcount",
+          "baseTree": "978e117f8fed78fc31ce855adee877358d69831b",
+          "headTree": "a760264c3b6a07a3c2cff9c00f64c48fa56affac",
+          "harness": "32b378b13e79bfe8d64194314d501eb1622bfadfb2674c94c6cfba7d61ed8c61"
+        },
+        "status": "specific replay fixed",
+        "signature": "SIG:lg-context-counts-federal(2 of 2)",
+        "reduced": [
+          "new-game",
+          "enact-federal-laws"
+        ],
+        "runner": "b575a785c24fb9f70cb9761dec9c3cd3d734991f"
+      },
+      "offline": {
+        "mode": "consistency-only",
+        "warning": "Not reproduced. Evidence could have been invented."
+      }
+    },
+    {
+      "node": "v24.24.0",
+      "sameProcess": {
+        "first": "src/a.js",
+        "afterEdit": "src/b.js",
+        "expected": "src/b.js"
+      },
+      "comparisonOnly": {
+        "differentAxeFindingAccepted": false,
+        "zoomChangeAccepted": false
+      },
+      "invalidChrome": {
+        "name": "chromium (visual demos only)",
+        "ok": false,
+        "detail": "invalid CHROME override",
+        "fix": "Install Chromium or set CHROME to a usable Chromium executable"
+      },
+      "gaps": [],
+      "tests": [
+        "ℹ tests 28",
+        "ℹ suites 0",
+        "ℹ pass 28",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 6281.821975"
+      ],
+      "replay": {
+        "verification": {
+          "mode": "reproduced",
+          "kind": "defect",
+          "detail": "base full twice, minimization and reduced replay, head full once and reduced once"
+        },
+        "receipt": "701f5ce3f29130300d5b4d310356328f0309091fc12c0490d2e0807e078189e2",
+        "verifier": "b575a785c24fb9f70cb9761dec9c3cd3d734991f",
+        "plan": {
+          "schema": 1,
+          "kind": "defect",
+          "task": "law-24",
+          "base": "e496023aa9db06eb41ad70542201b7758d649736",
+          "head": "e86f128eecce4b332b80a79f1ab75038f88b9dc3",
+          "variant": "lg-federal-overcount",
+          "baseTree": "978e117f8fed78fc31ce855adee877358d69831b",
+          "headTree": "a760264c3b6a07a3c2cff9c00f64c48fa56affac",
+          "harness": "32b378b13e79bfe8d64194314d501eb1622bfadfb2674c94c6cfba7d61ed8c61"
+        },
+        "status": "specific replay fixed",
+        "signature": "SIG:lg-context-counts-federal(2 of 2)",
+        "reduced": [
+          "new-game",
+          "enact-federal-laws"
+        ],
+        "runner": "b575a785c24fb9f70cb9761dec9c3cd3d734991f"
+      },
+      "offline": {
+        "mode": "consistency-only",
+        "warning": "Not reproduced. Evidence could have been invented."
+      }
+    }
+  ]
+}

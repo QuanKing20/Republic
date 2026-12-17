@@ -2,19 +2,28 @@
 // File ranking for task briefs: inverse-document-frequency weighted term counts plus a file-name match.
 // Independent review (docs/foundry-review/REPORT.md): on a fresh 60-case holdout this reached recall@4 0.55 against
 // 0.30 for the dependency-map search and 0.20 for raw occurrence counts, in about 10 ms and no dependency map.
-const {fs,path}=require("./core");
+const {fs,path,hash}=require("./core");
 const tok=s=>s.toLowerCase().match(/[a-z0-9_$]{2,}/g)||[];
-const cache=new Map();
+// Keep one worktree. Recheck bytes on every query, even on equal-size edits
+// with restored mtimes. Reuse term frequencies only for identical input.
+let cache;
 function corpus(root){
- const dir=path.join(root,"src");
- const names=fs.readdirSync(dir).filter(n=>n.endsWith(".js")).sort(),key=dir+":"+names.length;
- if(cache.has(key))return cache.get(key);
- const text={},df={};
+ const dir=path.resolve(root,"src");
+ const names=fs.readdirSync(dir).filter(n=>n.endsWith(".js")).sort();
+ const raw=Object.create(null),text=Object.create(null),df=Object.create(null);
+ let unchanged=cache?.dir===dir&&cache.names.length===names.length;
  for(const n of names){
-  text[n]=fs.readFileSync(path.join(dir,n),"utf8").toLowerCase();
+  const file=path.join(dir,n);
+  if(!fs.lstatSync(file).isFile())throw Error("Expected regular source file");
+  const bytes=fs.readFileSync(file);raw[n]=hash(bytes);text[n]=bytes;
+  if(unchanged&&cache.raw[n]!==raw[n])unchanged=false;
+ }
+ if(unchanged)return cache;
+ for(const n of names){
+  text[n]=text[n].toString("utf8").toLowerCase();
   for(const t of new Set(text[n].match(/[a-z0-9_$]{2,}/g)||[]))df[t]=(df[t]||0)+1;
  }
- const c={names,text,df};cache.set(key,c);return c;
+ cache={dir,names,text,raw,df};return cache;
 }
 const count=(hay,needle)=>{let n=0,i=hay.indexOf(needle);while(i>=0){n++;i=hay.indexOf(needle,i+needle.length)}return n};
 function rankFiles(root,query,limit=4){
