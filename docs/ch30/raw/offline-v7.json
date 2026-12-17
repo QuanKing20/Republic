@@ -1,0 +1,44 @@
+{
+ "extract": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch30\\v7\\extract",
+ "offline": true,
+ "node": "v26.14.0",
+ "browser": "159.0.8154.6",
+ "gallery": {
+  "title": "Republic • Chamber consolidated V7",
+  "images": 44,
+  "emptySrcImages": 1,
+  "loadedImages": 43,
+  "brokenImages": [],
+  "gameLinks": 44,
+  "scrollWidth": 1440,
+  "innerWidth": 1440
+ },
+ "game": {
+  "globals": {
+   "newGame": "function",
+   "saveText": "function",
+   "loadText": "function",
+   "render": "function"
+  },
+  "bodyText": 4594,
+  "t0": {
+   "len": 648203,
+   "head": "{\"app\":\"republic\",\"v\":11,\"G\":{\"S\":{\"AL\":"
+  },
+  "loadStart": true,
+  "sameAfterStart": true,
+  "t1": {
+   "len": 939089,
+   "sameAsT0": false
+  },
+  "loadAfterTick": true,
+  "sameAfterTick": true,
+  "legacyLoaded": true,
+  "legacySaveLen": 953528,
+  "legacyMe": "Tester",
+  "legacyReload": true
+ },
+ "errors": [],
+ "httpRequests": [],
+ "ok": true
+}

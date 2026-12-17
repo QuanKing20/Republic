@@ -1,0 +1,251 @@
+{
+ "when": "2026-12-17T19:41:57.849Z",
+ "heads": {
+  "V7": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+  "V8": "156f6d1efd98c27453448afc173e7e9ff5dcf71f"
+ },
+ "builds": {
+  "V7": {
+   "counts": {
+    "total": 13,
+    "success": 7,
+    "failure": 1,
+    "skipped": 5,
+    "running": 0
+   },
+   "runs": [
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909983",
+     "id": 49925909983,
+     "name": "exhaustive-system-audit",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909996",
+     "id": 49925909996,
+     "name": "installed-stack-verification",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909857",
+     "id": 49925909857,
+     "name": "legislative-comparison",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909948",
+     "id": 49925909948,
+     "name": "deep-graphics",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925910007",
+     "id": 49925910007,
+     "name": "alpha-endurance",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909823",
+     "id": 49925909823,
+     "name": "repository-audit",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909825",
+     "id": 49925909825,
+     "name": "visual-studio",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909811",
+     "id": 49925909811,
+     "name": "executive-design-lock",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909786",
+     "id": 49925909786,
+     "name": "portrait-preview",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925910124",
+     "id": 49925910124,
+     "name": "qa",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925910037",
+     "id": 49925910037,
+     "name": "windows-compatibility",
+     "status": "completed"
+    },
+    {
+     "conclusion": "failure",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909848",
+     "id": 49925909848,
+     "name": "tests",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909807",
+     "id": 49925909807,
+     "name": "career-interface",
+     "status": "completed"
+    }
+   ]
+  },
+  "V8": {
+   "counts": {
+    "total": 11,
+    "success": 5,
+    "failure": 1,
+    "skipped": 5,
+    "running": 0
+   },
+   "runs": [
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007938958",
+     "id": 50007938958,
+     "name": "exhaustive-system-audit",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007938976",
+     "id": 50007938976,
+     "name": "legislative-comparison",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939015",
+     "id": 50007939015,
+     "name": "deep-graphics",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939232",
+     "id": 50007939232,
+     "name": "alpha-endurance",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007938956",
+     "id": 50007938956,
+     "name": "installed-stack-verification",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939110",
+     "id": 50007939110,
+     "name": "repository-audit",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939009",
+     "id": 50007939009,
+     "name": "qa",
+     "status": "completed"
+    },
+    {
+     "conclusion": "failure",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939137",
+     "id": 50007939137,
+     "name": "tests",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939012",
+     "id": 50007939012,
+     "name": "windows-compatibility",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939255",
+     "id": 50007939255,
+     "name": "career-interface",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007938992",
+     "id": 50007938992,
+     "name": "visual-studio",
+     "status": "completed"
+    }
+   ]
+  }
+ },
+ "failedRuns": {
+  "V7": {
+   "run": 49925909848,
+   "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909848",
+   "jobs": [
+    {
+     "name": "Regression shard 3/4",
+     "job_id": 153876801930,
+     "failure": "V7 integrates the exact qualified shell and career-navigation sources without touching V6/V5 tooling; src/lg-paper.css must match its pinned source expected 2d27f4c604940b63024746e73be5d66fd724beb7c1686424957f036b493acc2e actual 9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7"
+    },
+    {
+     "name": "Regression shard 4/4",
+     "job_id": 153876801907,
+     "failure": "frozen tests/career-holdout.test.js:43 Node 22, passive and noisy play is not ejected from every office (1 of 5 hold one)"
+    }
+   ]
+  },
+  "V8": {
+   "run": 50007939137,
+   "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939137",
+   "jobs": [
+    {
+     "name": "Regression shard 1/4",
+     "failure": "frozen tests/career-holdout.test.js:43 Node 22, passive and noisy play is not ejected from every office (1 of 5 hold one)"
+    }
+   ]
+  }
+ }
+}

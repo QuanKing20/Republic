@@ -1,0 +1,483 @@
+{
+ "schema": "republic-rubric-v1-scorecard-ch30",
+ "rubricVersion": "v1.0",
+ "reviewer": "FB2 authored the CH26 career diagnosis (probe only) and this CH30 bench; FB2 did not author the V7/V8 packages, verify tools or inherited tests. All grades are provisional author-reported evidence, independentlyVerifiedCoverage 0/100.",
+ "builds": {
+  "V7": {
+   "build": "V7",
+   "release": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+   "manifest": "05e6089ce4b47c0442fee91643a3963030562df1",
+   "zip": {
+    "size": 36438747,
+    "sha256": "d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e",
+    "publishedMatch": true
+   },
+   "grades": {
+    "G1": {
+     "weight": 8,
+     "grade": 2,
+     "earned": 4,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Usable progression: 189/190 (V7) and 190/190 common tests pass, career-progression/gate/coverage/continuity/dual-office/endurance-200 pass, natural panel 30/30 invariants and late paths reach President/U.S. Senate. Required frozen holdout fails on Node 22 (3/4, line 43: 1 of 5 hold one); Node 26 4/4. Grade 3 target requires all frozen gates, so capped at 2.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json",
+      "logs/holdout-node22-v7.log",
+      "logs/holdout-node22-v8.log"
+     ]
+    },
+    "G2": {
+     "weight": 7,
+     "grade": 3,
+     "earned": 5.25,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Representative campaign/legislation/executive/personal decisions pass: election-consequence 3, record-term 4, office-decisions 7, e2e-legislation-slice 3, governor-approval-integration 2, courts-jurisdiction-decisions 2; shipped verify.cjs exercises real Carry Keep, Sign/Veto act records, bill analysis, dossiers and options with save purity. Grade 4 multi-quarter counterfactual/independent panel not demonstrated.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "G3": {
+     "weight": 6,
+     "grade": 2,
+     "earned": 3,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Distinct trajectories (21/30), zero crashes/errors, no softlock (30/30 reach Q64, invariants 30/30, save roundtrip 30/30); strategic 11/12 vs passive/noisy 9/18 held. Material challenge shortfall: idle holds office 3/6 and chaos 5/6 (CH26 diagnosis: weak approval weight and declared-by-default auto-candidacy); no independent playtest variety for grade 4.",
+     "evidence": [
+      "raw/panel-v7.json",
+      "raw/panel-v8.json"
+     ]
+    },
+    "S1": {
+     "weight": 6,
+     "grade": 3,
+     "earned": 4.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "All preregistered invariant files pass on both builds: election-integrity 2, seat-integrity 5, bill-integrity 8, sim-lane-fiscal 40, govlimits 8, govterms 3, courts-justice-state 2, courts-justice-lifecycle 5, courts-jurisdiction-decisions 2, justice-baselines 1; holdout world-consistency and panel invariants 30/30 pass. No independent mutation/expanded edge controls for grade 4.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json"
+     ]
+    },
+    "R1": {
+     "weight": 6,
+     "grade": 3,
+     "earned": 4.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "All save/recovery files pass: autosave 4, save-gov-integrity 10, release-import 4, import-confirmation 3, nominee-save 7, desktop-security-closure 5; package verify save purity; offline save/load exact at start and after a quarter; legacy legacy-264.json loads and reloads offline; panel Q64 roundtrip 30/30 per build. No repeated cross-host/adversarial recovery holdouts for grade 4.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/offline-v7.json",
+      "raw/offline-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "R2": {
+     "weight": 5,
+     "grade": 2,
+     "earned": 2.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Most required checks green (V7 7/13 workflows success, V8 5/11; package verify exit 0; 29/30 and 34/35 local files exit 0; no crash/broken action/state corruption found), but required exact-head gates are red on both (frozen Node 22 holdout). V7 also has a second hosted failure: source-pin assertion src/lg-paper.css expected 2d27f4c6 actual 9dcf9d89 (Windows CRLF local pass; Linux hosted fail). Grade 3 requires all applicable required checks pass.",
+     "evidence": [
+      "raw/hosted.json",
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "logs/holdout-node22-v7.log",
+      "logs/holdout-node22-v8.log",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "D1": {
+     "weight": 3,
+     "grade": 3,
+     "earned": 2.25,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Fresh single extraction into a clean temp directory; offline Chromium file:// START HERE gallery loaded 43/43 (V7) and 49/49 (V8) images with src (1 empty lightbox placeholder each), 0 HTTP requests, 0 errors; Game save/load exact; shipped verify.cjs exit 0 including packaged controls; legacy import verified offline. Grade 4 independent clean-machine/path edge cases not run.",
+     "evidence": [
+      "raw/offline-v7.json",
+      "raw/offline-v8.json",
+      "raw/pkg-v7.json",
+      "raw/pkg-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "D2": {
+     "weight": 2,
+     "grade": 2,
+     "earned": 1,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "ZIP size/SHA-256 match published, 769/769 manifest hashes match, revision exists, shipped verify.cjs exit 0 and rejects corrupt payload. Source pins are not platform-reproducible: hosted Linux exact-head source-integrity assertion fails (src/lg-paper.css expected CRLF hash 2d27f4c6, LF checkout actual 9dcf9d89); Windows local passes only because of CRLF checkout. Material shortfall against grade 3 source pins reproducible.",
+     "evidence": [
+      "raw/pkg-v7.json",
+      "raw/pkg-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log",
+      "logs/verify-v7-neg.log",
+      "logs/verify-v8-neg.log",
+      "raw/hosted.json"
+     ]
+    }
+   },
+   "totals": {
+    "totalWeight": 100,
+    "ratedWeight": 43,
+    "earned": 27,
+    "observedPercentOfRated": 62.7906976744186,
+    "possibleWholeIndexInterval": [
+     27,
+     84
+    ],
+    "independentlyVerifiedCoverage": 0,
+    "ratedCoverage": 43,
+    "unratedWeight": 57
+   },
+   "categories": {
+    "Gameplay": {
+     "totalWeight": 25,
+     "ratedWeight": 21,
+     "earned": 12.25,
+     "earnedPossible": "12.25/21 rated",
+     "ratingOnRated": 0.5833333333333334,
+     "complete": false,
+     "unrated": [
+      "G4"
+     ]
+    },
+    "Simulation": {
+     "totalWeight": 15,
+     "ratedWeight": 6,
+     "earned": 4.5,
+     "earnedPossible": "4.5/6 rated",
+     "ratingOnRated": 0.75,
+     "complete": false,
+     "unrated": [
+      "S2",
+      "S3"
+     ]
+    },
+    "ReliabilitySecurity": {
+     "totalWeight": 15,
+     "ratedWeight": 11,
+     "earned": 7,
+     "earnedPossible": "7/11 rated",
+     "ratingOnRated": 0.6363636363636364,
+     "complete": false,
+     "unrated": [
+      "R3"
+     ]
+    },
+    "Distribution": {
+     "totalWeight": 5,
+     "ratedWeight": 5,
+     "earned": 3.25,
+     "earnedPossible": "3.25/5 rated",
+     "ratingOnRated": 0.65,
+     "complete": true,
+     "unrated": []
+    },
+    "Visuals": {
+     "totalWeight": 25,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+     ]
+    },
+    "UXAccessibility": {
+     "totalWeight": 10,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "U1",
+      "U2"
+     ]
+    },
+    "Performance": {
+     "totalWeight": 5,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "P1",
+      "P2"
+     ]
+    }
+   },
+   "knownFailures": [
+    "Node 22 frozen career-holdout.test.js:43 fails 1 of 5 hold one (local and hosted shard 4/4)",
+    "Hosted shard 3/4 source-pin assertion src/lg-paper.css expected 2d27f4c6 actual 9dcf9d89"
+   ],
+   "releaseGate": "BLOCKED / internal review only: frozen holdout red, rubric coverage 43/100 provisional, independent review and owner approval absent"
+  },
+  "V8": {
+   "build": "V8",
+   "release": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+   "manifest": "3de1d4840793c3c0375c2f729e833a5b6eb2f183",
+   "zip": {
+    "size": 38243420,
+    "sha256": "86523598d02513f4dd701e6314dbab1aff9b5dbe9f6778339faa5f54fad9e488",
+    "publishedMatch": true
+   },
+   "grades": {
+    "G1": {
+     "weight": 8,
+     "grade": 2,
+     "earned": 4,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Usable progression: 189/190 (V7) and 190/190 common tests pass, career-progression/gate/coverage/continuity/dual-office/endurance-200 pass, natural panel 30/30 invariants and late paths reach President/U.S. Senate. Required frozen holdout fails on Node 22 (3/4, line 43: 1 of 5 hold one); Node 26 4/4. Grade 3 target requires all frozen gates, so capped at 2.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json",
+      "logs/holdout-node22-v7.log",
+      "logs/holdout-node22-v8.log"
+     ]
+    },
+    "G2": {
+     "weight": 7,
+     "grade": 3,
+     "earned": 5.25,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Representative campaign/legislation/executive/personal decisions pass: election-consequence 3, record-term 4, office-decisions 7, e2e-legislation-slice 3, governor-approval-integration 2, courts-jurisdiction-decisions 2; shipped verify.cjs exercises real Carry Keep, Sign/Veto act records, bill analysis, dossiers and options with save purity. Grade 4 multi-quarter counterfactual/independent panel not demonstrated.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "G3": {
+     "weight": 6,
+     "grade": 2,
+     "earned": 3,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Distinct trajectories (21/30), zero crashes/errors, no softlock (30/30 reach Q64, invariants 30/30, save roundtrip 30/30); strategic 11/12 vs passive/noisy 9/18 held. Material challenge shortfall: idle holds office 3/6 and chaos 5/6 (CH26 diagnosis: weak approval weight and declared-by-default auto-candidacy); no independent playtest variety for grade 4.",
+     "evidence": [
+      "raw/panel-v7.json",
+      "raw/panel-v8.json"
+     ]
+    },
+    "S1": {
+     "weight": 6,
+     "grade": 3,
+     "earned": 4.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "All preregistered invariant files pass on both builds: election-integrity 2, seat-integrity 5, bill-integrity 8, sim-lane-fiscal 40, govlimits 8, govterms 3, courts-justice-state 2, courts-justice-lifecycle 5, courts-jurisdiction-decisions 2, justice-baselines 1; holdout world-consistency and panel invariants 30/30 pass. No independent mutation/expanded edge controls for grade 4.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json"
+     ]
+    },
+    "R1": {
+     "weight": 6,
+     "grade": 3,
+     "earned": 4.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "All save/recovery files pass: autosave 4, save-gov-integrity 10, release-import 4, import-confirmation 3, nominee-save 7, desktop-security-closure 5; package verify save purity; offline save/load exact at start and after a quarter; legacy legacy-264.json loads and reloads offline; panel Q64 roundtrip 30/30 per build. No repeated cross-host/adversarial recovery holdouts for grade 4.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/offline-v7.json",
+      "raw/offline-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "R2": {
+     "weight": 5,
+     "grade": 2,
+     "earned": 2.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Most required checks green (V7 7/13 workflows success, V8 5/11; package verify exit 0; 29/30 and 34/35 local files exit 0; no crash/broken action/state corruption found), but required exact-head gates are red on both (frozen Node 22 holdout). V7 also has a second hosted failure: source-pin assertion src/lg-paper.css expected 2d27f4c6 actual 9dcf9d89 (Windows CRLF local pass; Linux hosted fail). Grade 3 requires all applicable required checks pass.",
+     "evidence": [
+      "raw/hosted.json",
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "logs/holdout-node22-v7.log",
+      "logs/holdout-node22-v8.log",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "D1": {
+     "weight": 3,
+     "grade": 3,
+     "earned": 2.25,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Fresh single extraction into a clean temp directory; offline Chromium file:// START HERE gallery loaded 43/43 (V7) and 49/49 (V8) images with src (1 empty lightbox placeholder each), 0 HTTP requests, 0 errors; Game save/load exact; shipped verify.cjs exit 0 including packaged controls; legacy import verified offline. Grade 4 independent clean-machine/path edge cases not run.",
+     "evidence": [
+      "raw/offline-v7.json",
+      "raw/offline-v8.json",
+      "raw/pkg-v7.json",
+      "raw/pkg-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "D2": {
+     "weight": 2,
+     "grade": 3,
+     "earned": 1.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "ZIP size/SHA-256 match published, 783/783 manifest hashes match, revision exists, shipped verify.cjs exit 0 and rejects corrupt payload, source-integrity accepts LF/CRLF and hosted exact-head source-integrity failure cleared; build patches and generated files match documented build.py. Grade 4 independent rebuild/path controls not run.",
+     "evidence": [
+      "raw/pkg-v7.json",
+      "raw/pkg-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log",
+      "logs/verify-v7-neg.log",
+      "logs/verify-v8-neg.log",
+      "raw/hosted.json"
+     ]
+    }
+   },
+   "totals": {
+    "totalWeight": 100,
+    "ratedWeight": 43,
+    "earned": 27.5,
+    "observedPercentOfRated": 63.95348837209303,
+    "possibleWholeIndexInterval": [
+     27.5,
+     84.5
+    ],
+    "independentlyVerifiedCoverage": 0,
+    "ratedCoverage": 43,
+    "unratedWeight": 57
+   },
+   "categories": {
+    "Gameplay": {
+     "totalWeight": 25,
+     "ratedWeight": 21,
+     "earned": 12.25,
+     "earnedPossible": "12.25/21 rated",
+     "ratingOnRated": 0.5833333333333334,
+     "complete": false,
+     "unrated": [
+      "G4"
+     ]
+    },
+    "Simulation": {
+     "totalWeight": 15,
+     "ratedWeight": 6,
+     "earned": 4.5,
+     "earnedPossible": "4.5/6 rated",
+     "ratingOnRated": 0.75,
+     "complete": false,
+     "unrated": [
+      "S2",
+      "S3"
+     ]
+    },
+    "ReliabilitySecurity": {
+     "totalWeight": 15,
+     "ratedWeight": 11,
+     "earned": 7,
+     "earnedPossible": "7/11 rated",
+     "ratingOnRated": 0.6363636363636364,
+     "complete": false,
+     "unrated": [
+      "R3"
+     ]
+    },
+    "Distribution": {
+     "totalWeight": 5,
+     "ratedWeight": 5,
+     "earned": 3.75,
+     "earnedPossible": "3.75/5 rated",
+     "ratingOnRated": 0.75,
+     "complete": true,
+     "unrated": []
+    },
+    "Visuals": {
+     "totalWeight": 25,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+     ]
+    },
+    "UXAccessibility": {
+     "totalWeight": 10,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "U1",
+      "U2"
+     ]
+    },
+    "Performance": {
+     "totalWeight": 5,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "P1",
+      "P2"
+     ]
+    }
+   },
+   "knownFailures": [
+    "Node 22 frozen career-holdout.test.js:43 fails 1 of 5 hold one (local and hosted shard 1/4)"
+   ],
+   "releaseGate": "BLOCKED / internal review only: frozen holdout red, rubric coverage 43/100 provisional, independent review and owner approval absent"
+  }
+ },
+ "delta": {
+  "commonRatedCriteria": [
+   "G1",
+   "G2",
+   "G3",
+   "S1",
+   "R1",
+   "R2",
+   "D1",
+   "D2"
+  ],
+  "commonRatedWeight": 43,
+  "gradeDeltas": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 0,
+   "S1": 0,
+   "R1": 0,
+   "R2": 0,
+   "D1": 0,
+   "D2": 1
+  },
+  "earnedDelta": 0.5,
+  "observedPercentOfRatedDelta": 1.1627906976744187
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "when": "2026-12-17T19:38:06.975Z",
+ "zip": {
+  "path": "D:/Documents/Republic/Republic-worktrees/chamber-v7/dist/Republic-Chamber-V7-1216.zip",
+  "size": 36438747,
+  "sha256": "d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e",
+  "expectedSize": 36438747,
+  "expectedSha256": "d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e",
+  "match": true
+ },
+ "ref": {
+  "requested": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+  "resolved": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b"
+ },
+ "manifest": {
+  "schema": "republic-graphics-comparison-v7",
+  "revision": "05e6089ce4b47c0442fee91643a3963030562df1",
+  "expectedRevision": "05e6089ce4b47c0442fee91643a3963030562df1",
+  "revisionMatch": true,
+  "entry": "START HERE.html",
+  "payloadFiles": 770,
+  "recordedHashes": 769,
+  "extractedFiles": 770,
+  "mismatched": [],
+  "nestedZips": [],
+  "unrecorded": [
+   "MANIFEST.json"
+  ],
+  "revisionCommitExists": true
+ },
+ "sources": {
+  "schema": "republic-graphics-comparison-v7",
+  "name": "Chamber Consolidated V7",
+  "status": "internal_consolidated_preview",
+  "base": "v6",
+  "predecessor": "a7886c038996f8bf8387b0b150f49980ef3cb253",
+  "pins": 27,
+  "pending": {
+   "295": {
+    "pr": 295,
+    "status": "not_imported",
+    "reason": "Experimental CH12 simulation rulesets are excluded from V7 per the assignment."
+   },
+   "299": {
+    "pr": 299,
+    "status": "not_imported",
+    "reason": "Experimental CH14 simulation rulesets are excluded from V7 per the assignment."
+   }
+  }
+ },
+ "gitEquivalence": {
+  "tree": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch30\\ref-v7-tree",
+  "ref": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+  "checked": 616,
+  "exact": 582,
+  "crlfOnly": 2,
+  "contentDiff": [
+   {
+    "file": "index.html",
+    "got": "eb3cb5bd030835134f30e714028c591200c809be23a42337dcb51101f720e7ab",
+    "git": "b3445d744090c1cb7cabdd0154eea70ce7ee46ee49695c24bdd14f95d27fff2f"
+   },
+   {
+    "file": "src/menu.js",
+    "got": "a119cfbbe91d83f9aec9483b742a69695517e1ba7aa8ecbf25c97655e1c7f663",
+    "git": "71f68e0c2870d1cfeb18ba0cd8d40ef5faf8d1e643eaa3044aa369cd124b2291"
+   },
+   {
+    "file": "src/save-browser.js",
+    "got": "d5bd338c604ed5b4d7b6c6c7f628454d58f66d846d367a2c2d804645bfb29605",
+    "git": "3613cacf93260363cbef220562a0e197807d60e43b5ff6bd56931f2c3c77ec7a"
+   },
+   {
+    "file": "src/sim.js",
+    "got": "e55b76e5d9cbf465a0991c2fc5cd7010c3eac50276858e820e3ded8724ff9739",
+    "git": "44fdd0e1bbdf9576396e812b0c7f0828fb1ff953d587961f9164cfbf95c226f9"
+   },
+   {
+    "file": "src/ui.js",
+    "got": "474c50e268cd4da4ab478b425e15c8026d1e8fd57bb91884d341982a88416d41",
+    "git": "d4ed21fa9f949ad6f000f437e4a52345a3d00f0b00e84991dd49c566be07bd1a"
+   }
+  ],
+  "absent": [
+   "HOW_TO_PLAY.txt",
+   "src/capture.js",
+   "src/chamber-adapter.js",
+   "src/chamber-art.css",
+   "src/chamber-art.js",
+   "src/chamber-foundation.css",
+   "src/chamber-institutional.css",
+   "src/chamber-institutional.js",
+   "src/chamber-lanes.js",
+   "src/chamber01.css",
+   "src/comparison-v7.css",
+   "src/elections.css",
+   "src/elections.js",
+   "src/exgov.css",
+   "src/exgov.js",
+   "src/install.js",
+   "src/legislature.css",
+   "src/legislature.js",
+   "src/media.css",
+   "src/media.js",
+   "src/opening.css",
+   "src/opening.js",
+   "src/people-courts.css",
+   "src/preview.css",
+   "src/preview.js",
+   "src/proto.css",
+   "src/stories-laws.css"
+  ]
+ }
+}

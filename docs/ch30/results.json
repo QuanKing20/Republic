@@ -1,0 +1,2049 @@
+{
+ "schema": "republic-rubric-v1-ch30-technical-baseline",
+ "when": "2026-12-17T19:47:00.442Z",
+ "branch": "freebuff/rubric-gameplay-baseline-1217",
+ "base": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+ "rubricVersion": "v1.0",
+ "scope": "Technical gameplay/reliability/distribution baseline (G1-G3, S1, R1-R2, D1-D2); visuals/UX/performance are other lanes and U here",
+ "authorshipConflict": "FB2 authored the CH26 career diagnosis (probe only) and this CH30 bench; FB2 did not author the V7/V8 packages, verify tools or inherited tests. All grades are provisional author-reported evidence, independentlyVerifiedCoverage 0/100.",
+ "packages": {
+  "V7": {
+   "when": "2026-12-17T19:38:06.975Z",
+   "zip": {
+    "path": "D:/Documents/Republic/Republic-worktrees/chamber-v7/dist/Republic-Chamber-V7-1216.zip",
+    "size": 36438747,
+    "sha256": "d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e",
+    "expectedSize": 36438747,
+    "expectedSha256": "d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e",
+    "match": true
+   },
+   "ref": {
+    "requested": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+    "resolved": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b"
+   },
+   "manifest": {
+    "schema": "republic-graphics-comparison-v7",
+    "revision": "05e6089ce4b47c0442fee91643a3963030562df1",
+    "expectedRevision": "05e6089ce4b47c0442fee91643a3963030562df1",
+    "revisionMatch": true,
+    "entry": "START HERE.html",
+    "payloadFiles": 770,
+    "recordedHashes": 769,
+    "extractedFiles": 770,
+    "mismatched": [],
+    "nestedZips": [],
+    "unrecorded": [
+     "MANIFEST.json"
+    ],
+    "revisionCommitExists": true
+   },
+   "sources": {
+    "schema": "republic-graphics-comparison-v7",
+    "name": "Chamber Consolidated V7",
+    "status": "internal_consolidated_preview",
+    "base": "v6",
+    "predecessor": "a7886c038996f8bf8387b0b150f49980ef3cb253",
+    "pins": 27,
+    "pending": {
+     "295": {
+      "pr": 295,
+      "status": "not_imported",
+      "reason": "Experimental CH12 simulation rulesets are excluded from V7 per the assignment."
+     },
+     "299": {
+      "pr": 299,
+      "status": "not_imported",
+      "reason": "Experimental CH14 simulation rulesets are excluded from V7 per the assignment."
+     }
+    }
+   },
+   "gitEquivalence": {
+    "tree": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch30\\ref-v7-tree",
+    "ref": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+    "checked": 616,
+    "exact": 582,
+    "crlfOnly": 2,
+    "contentDiff": [
+     {
+      "file": "index.html",
+      "got": "eb3cb5bd030835134f30e714028c591200c809be23a42337dcb51101f720e7ab",
+      "git": "b3445d744090c1cb7cabdd0154eea70ce7ee46ee49695c24bdd14f95d27fff2f"
+     },
+     {
+      "file": "src/menu.js",
+      "got": "a119cfbbe91d83f9aec9483b742a69695517e1ba7aa8ecbf25c97655e1c7f663",
+      "git": "71f68e0c2870d1cfeb18ba0cd8d40ef5faf8d1e643eaa3044aa369cd124b2291"
+     },
+     {
+      "file": "src/save-browser.js",
+      "got": "d5bd338c604ed5b4d7b6c6c7f628454d58f66d846d367a2c2d804645bfb29605",
+      "git": "3613cacf93260363cbef220562a0e197807d60e43b5ff6bd56931f2c3c77ec7a"
+     },
+     {
+      "file": "src/sim.js",
+      "got": "e55b76e5d9cbf465a0991c2fc5cd7010c3eac50276858e820e3ded8724ff9739",
+      "git": "44fdd0e1bbdf9576396e812b0c7f0828fb1ff953d587961f9164cfbf95c226f9"
+     },
+     {
+      "file": "src/ui.js",
+      "got": "474c50e268cd4da4ab478b425e15c8026d1e8fd57bb91884d341982a88416d41",
+      "git": "d4ed21fa9f949ad6f000f437e4a52345a3d00f0b00e84991dd49c566be07bd1a"
+     }
+    ],
+    "absent": [
+     "HOW_TO_PLAY.txt",
+     "src/capture.js",
+     "src/chamber-adapter.js",
+     "src/chamber-art.css",
+     "src/chamber-art.js",
+     "src/chamber-foundation.css",
+     "src/chamber-institutional.css",
+     "src/chamber-institutional.js",
+     "src/chamber-lanes.js",
+     "src/chamber01.css",
+     "src/comparison-v7.css",
+     "src/elections.css",
+     "src/elections.js",
+     "src/exgov.css",
+     "src/exgov.js",
+     "src/install.js",
+     "src/legislature.css",
+     "src/legislature.js",
+     "src/media.css",
+     "src/media.js",
+     "src/opening.css",
+     "src/opening.js",
+     "src/people-courts.css",
+     "src/preview.css",
+     "src/preview.js",
+     "src/proto.css",
+     "src/stories-laws.css"
+    ]
+   }
+  },
+  "V8": {
+   "when": "2026-12-17T19:38:07.802Z",
+   "zip": {
+    "path": "D:/Documents/Republic/Republic-worktrees/chamber-v8-final/dist/Republic-Chamber-V8-Final-1217.zip",
+    "size": 38243420,
+    "sha256": "86523598d02513f4dd701e6314dbab1aff9b5dbe9f6778339faa5f54fad9e488",
+    "expectedSize": 38243420,
+    "expectedSha256": "86523598d02513f4dd701e6314dbab1aff9b5dbe9f6778339faa5f54fad9e488",
+    "match": true
+   },
+   "ref": {
+    "requested": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+    "resolved": "156f6d1efd98c27453448afc173e7e9ff5dcf71f"
+   },
+   "manifest": {
+    "schema": "republic-graphics-comparison-v8",
+    "revision": "3de1d4840793c3c0375c2f729e833a5b6eb2f183",
+    "expectedRevision": "3de1d4840793c3c0375c2f729e833a5b6eb2f183",
+    "revisionMatch": true,
+    "entry": "START HERE.html",
+    "payloadFiles": 784,
+    "recordedHashes": 783,
+    "extractedFiles": 784,
+    "mismatched": [],
+    "nestedZips": [],
+    "unrecorded": [
+     "MANIFEST.json"
+    ],
+    "revisionCommitExists": true
+   },
+   "sources": {
+    "schema": "republic-graphics-comparison-v8",
+    "name": "Chamber Consolidated V8",
+    "status": "internal_consolidated_preview",
+    "base": "v7",
+    "predecessor": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+    "pins": 31,
+    "pending": {
+     "295": {
+      "pr": 295,
+      "status": "not_imported",
+      "reason": "Experimental CH12 simulation rulesets are excluded from V7 per the assignment."
+     },
+     "299": {
+      "pr": 299,
+      "status": "not_imported",
+      "reason": "Experimental CH14 simulation rulesets are excluded from V7 per the assignment."
+     }
+    }
+   },
+   "gitEquivalence": {
+    "tree": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch30\\ref-v8-tree",
+    "ref": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+    "checked": 618,
+    "exact": 580,
+    "crlfOnly": 6,
+    "contentDiff": [
+     {
+      "file": "index.html",
+      "got": "9d057877d978d8bbd3492bcf25b18cb774c35b25f053cce889462ad04252216d",
+      "git": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b"
+     },
+     {
+      "file": "src/menu.js",
+      "got": "f8eda5ce8808d8e5dd7d1272517645b616055b943aa96cee5fd328659f67faba",
+      "git": "9cf79804aa7af5173a4507b3b1f5c264ab4101afaa6c02c04e748246a00706b7"
+     },
+     {
+      "file": "src/save-browser.js",
+      "got": "d5bd338c604ed5b4d7b6c6c7f628454d58f66d846d367a2c2d804645bfb29605",
+      "git": "3613cacf93260363cbef220562a0e197807d60e43b5ff6bd56931f2c3c77ec7a"
+     },
+     {
+      "file": "src/sim.js",
+      "got": "e55b76e5d9cbf465a0991c2fc5cd7010c3eac50276858e820e3ded8724ff9739",
+      "git": "44fdd0e1bbdf9576396e812b0c7f0828fb1ff953d587961f9164cfbf95c226f9"
+     },
+     {
+      "file": "src/ui.js",
+      "got": "a0668e43789e96ff03d17914ef3c3bd6e15bfa18de6ee111a1dc4d705eb86009",
+      "git": "136bbc2ebf17fb3487bbe59a61f018214993f77a1a7b94ee643a2cca38f3e6be"
+     }
+    ],
+    "absent": [
+     "HOW_TO_PLAY.txt",
+     "src/capture.js",
+     "src/chamber-adapter.js",
+     "src/chamber-art.css",
+     "src/chamber-art.js",
+     "src/chamber-foundation.css",
+     "src/chamber-institutional.css",
+     "src/chamber-institutional.js",
+     "src/chamber-lanes.js",
+     "src/chamber01.css",
+     "src/comparison-v8.css",
+     "src/elections.css",
+     "src/elections.js",
+     "src/exgov.css",
+     "src/exgov.js",
+     "src/install.js",
+     "src/legislature.css",
+     "src/legislature.js",
+     "src/media.css",
+     "src/media.js",
+     "src/opening.css",
+     "src/opening.js",
+     "src/people-courts.css",
+     "src/preview.css",
+     "src/preview.js",
+     "src/proto.css",
+     "src/stories-laws.css"
+    ]
+   }
+  }
+ },
+ "offline": {
+  "V7": {
+   "extract": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch30\\v7\\extract",
+   "offline": true,
+   "node": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "gallery": {
+    "title": "Republic • Chamber consolidated V7",
+    "images": 44,
+    "emptySrcImages": 1,
+    "loadedImages": 43,
+    "brokenImages": [],
+    "gameLinks": 44,
+    "scrollWidth": 1440,
+    "innerWidth": 1440
+   },
+   "game": {
+    "globals": {
+     "newGame": "function",
+     "saveText": "function",
+     "loadText": "function",
+     "render": "function"
+    },
+    "bodyText": 4594,
+    "t0": {
+     "len": 648203,
+     "head": "{\"app\":\"republic\",\"v\":11,\"G\":{\"S\":{\"AL\":"
+    },
+    "loadStart": true,
+    "sameAfterStart": true,
+    "t1": {
+     "len": 939089,
+     "sameAsT0": false
+    },
+    "loadAfterTick": true,
+    "sameAfterTick": true,
+    "legacyLoaded": true,
+    "legacySaveLen": 953528,
+    "legacyMe": "Tester",
+    "legacyReload": true
+   },
+   "errors": [],
+   "httpRequests": [],
+   "ok": true
+  },
+  "V8": {
+   "extract": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch30\\v8\\extract",
+   "offline": true,
+   "node": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "gallery": {
+    "title": "Republic • Chamber consolidated V8",
+    "images": 50,
+    "emptySrcImages": 1,
+    "loadedImages": 49,
+    "brokenImages": [],
+    "gameLinks": 50,
+    "scrollWidth": 1440,
+    "innerWidth": 1440
+   },
+   "game": {
+    "globals": {
+     "newGame": "function",
+     "saveText": "function",
+     "loadText": "function",
+     "render": "function"
+    },
+    "bodyText": 4594,
+    "t0": {
+     "len": 648203,
+     "head": "{\"app\":\"republic\",\"v\":11,\"G\":{\"S\":{\"AL\":"
+    },
+    "loadStart": true,
+    "sameAfterStart": true,
+    "t1": {
+     "len": 939089,
+     "sameAsT0": false
+    },
+    "loadAfterTick": true,
+    "sameAfterTick": true,
+    "legacyLoaded": true,
+    "legacySaveLen": 953528,
+    "legacyMe": "Tester",
+    "legacyReload": true
+   },
+   "errors": [],
+   "httpRequests": [],
+   "ok": true
+  }
+ },
+ "tests": {
+  "V7": {
+   "totals": {
+    "tests": 190,
+    "pass": 189,
+    "fail": 1,
+    "failedFiles": [
+     "career-holdout-node22"
+    ]
+   },
+   "meta": {
+    "when": "2026-12-17T19:38:04.339Z",
+    "repo": "C:\\Users\\dquan\\Projects\\Republic-worktrees\\ch30-v7-ref",
+    "build": "v7",
+    "head": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+    "node": "v26.14.0",
+    "node22": "C:/Users/dquan/AppData/Local/npm-cache/_npx/52027bd8fc0022aa/node_modules/node/bin/node.exe",
+    "files": 30
+   },
+   "failed": [
+    {
+     "label": "career-holdout-node22",
+     "notOk": [
+      "held-back careers keep the world consistent and still move"
+     ],
+     "tail": "nt and still move\nnot ok 2 - held-back careers keep the world consistent and still move\n  ---\n  duration_ms: 25588.4113\n  type: 'test'\n  location: 'C:\\\\Users\\\\dquan\\\\Projects\\\\Republic-worktrees\\\\ch30-v7-ref\\\\tests\\\\career-holdout.test.js:25:1'\n  failureType: 'testCodeFailure'\n  error: 'passive and noisy play is not ejected from every office (1 of 5 hold one)'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (C:\\Users\\dquan\\Projects\\Republic-worktrees\\ch30-v7-ref\\tests\\career-holdout.test.js:43:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)\nok 3 - the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)\n  ---\n  duration_ms: 860.0468\n  type: 'test'\n  ...\n# Subtest: a held-back career replays exactly on the same seed\nok 4 - a held-back career replays exactly on the same seed\n  ---\n  duration_ms: 6063.4644\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 3\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33689.7784\n\n"
+    }
+   ],
+   "files": [
+    {
+     "label": "career-progression",
+     "node": "v26.14.0",
+     "tests": 12,
+     "pass": 12,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 23090
+    },
+    {
+     "label": "career-gate",
+     "node": "v26.14.0",
+     "tests": 27,
+     "pass": 27,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 128
+    },
+    {
+     "label": "career-coverage",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 5334
+    },
+    {
+     "label": "career-continuity",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 322
+    },
+    {
+     "label": "career-dual-office",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 15318
+    },
+    {
+     "label": "career-endurance-200",
+     "node": "v26.14.0",
+     "tests": 1,
+     "pass": 1,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 7332
+    },
+    {
+     "label": "election-consequence",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 1191
+    },
+    {
+     "label": "record-term",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 821
+    },
+    {
+     "label": "office-decisions",
+     "node": "v26.14.0",
+     "tests": 7,
+     "pass": 7,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 592
+    },
+    {
+     "label": "e2e-legislation-slice",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 2682
+    },
+    {
+     "label": "governor-approval-integration",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 378
+    },
+    {
+     "label": "courts-jurisdiction-decisions",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 1113
+    },
+    {
+     "label": "election-integrity",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 272
+    },
+    {
+     "label": "seat-integrity",
+     "node": "v26.14.0",
+     "tests": 5,
+     "pass": 5,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 15017
+    },
+    {
+     "label": "bill-integrity",
+     "node": "v26.14.0",
+     "tests": 8,
+     "pass": 8,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 3114
+    },
+    {
+     "label": "sim-lane-fiscal",
+     "node": "v26.14.0",
+     "tests": 40,
+     "pass": 40,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 7495
+    },
+    {
+     "label": "govlimits",
+     "node": "v26.14.0",
+     "tests": 8,
+     "pass": 8,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 4466
+    },
+    {
+     "label": "govterms",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 50277
+    },
+    {
+     "label": "courts-justice-state",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 161
+    },
+    {
+     "label": "courts-justice-lifecycle",
+     "node": "v26.14.0",
+     "tests": 5,
+     "pass": 5,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 10576
+    },
+    {
+     "label": "justice-baselines",
+     "node": "v26.14.0",
+     "tests": 1,
+     "pass": 1,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 266
+    },
+    {
+     "label": "autosave",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 919
+    },
+    {
+     "label": "save-gov-integrity",
+     "node": "v26.14.0",
+     "tests": 10,
+     "pass": 10,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 571
+    },
+    {
+     "label": "release-import",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 552
+    },
+    {
+     "label": "import-confirmation",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 369
+    },
+    {
+     "label": "nominee-save",
+     "node": "v26.14.0",
+     "tests": 7,
+     "pass": 7,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 6073
+    },
+    {
+     "label": "desktop-security-closure",
+     "node": "v26.14.0",
+     "tests": 5,
+     "pass": 5,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 756
+    },
+    {
+     "label": "chamber-v7",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 155
+    },
+    {
+     "label": "career-holdout-node26",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 23777
+    },
+    {
+     "label": "career-holdout-node22",
+     "node": "v22.24.0",
+     "tests": 4,
+     "pass": 3,
+     "fail": 1,
+     "skipped": 0,
+     "exit": 1,
+     "ms": 33986
+    }
+   ]
+  },
+  "V8": {
+   "totals": {
+    "tests": 221,
+    "pass": 220,
+    "fail": 1,
+    "failedFiles": [
+     "career-holdout-node22"
+    ]
+   },
+   "meta": {
+    "when": "2026-12-17T19:38:10.005Z",
+    "repo": "C:\\Users\\dquan\\Projects\\Republic-worktrees\\ch30-v8-ref",
+    "build": "v8",
+    "head": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+    "node": "v26.14.0",
+    "node22": "C:/Users/dquan/AppData/Local/npm-cache/_npx/52027bd8fc0022aa/node_modules/node/bin/node.exe",
+    "files": 35
+   },
+   "failed": [
+    {
+     "label": "career-holdout-node22",
+     "notOk": [
+      "held-back careers keep the world consistent and still move"
+     ],
+     "tail": "nt and still move\nnot ok 2 - held-back careers keep the world consistent and still move\n  ---\n  duration_ms: 25409.4758\n  type: 'test'\n  location: 'C:\\\\Users\\\\dquan\\\\Projects\\\\Republic-worktrees\\\\ch30-v8-ref\\\\tests\\\\career-holdout.test.js:25:1'\n  failureType: 'testCodeFailure'\n  error: 'passive and noisy play is not ejected from every office (1 of 5 hold one)'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (C:\\Users\\dquan\\Projects\\Republic-worktrees\\ch30-v8-ref\\tests\\career-holdout.test.js:43:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)\nok 3 - the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)\n  ---\n  duration_ms: 652.2661\n  type: 'test'\n  ...\n# Subtest: a held-back career replays exactly on the same seed\nok 4 - a held-back career replays exactly on the same seed\n  ---\n  duration_ms: 4870.9492\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 3\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 32113.7192\n\n"
+    }
+   ],
+   "files": [
+    {
+     "label": "career-progression",
+     "node": "v26.14.0",
+     "tests": 12,
+     "pass": 12,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 23338
+    },
+    {
+     "label": "career-gate",
+     "node": "v26.14.0",
+     "tests": 27,
+     "pass": 27,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 126
+    },
+    {
+     "label": "career-coverage",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 5264
+    },
+    {
+     "label": "career-continuity",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 342
+    },
+    {
+     "label": "career-dual-office",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 15280
+    },
+    {
+     "label": "career-endurance-200",
+     "node": "v26.14.0",
+     "tests": 1,
+     "pass": 1,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 7362
+    },
+    {
+     "label": "election-consequence",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 1172
+    },
+    {
+     "label": "record-term",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 764
+    },
+    {
+     "label": "office-decisions",
+     "node": "v26.14.0",
+     "tests": 7,
+     "pass": 7,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 648
+    },
+    {
+     "label": "e2e-legislation-slice",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 2607
+    },
+    {
+     "label": "governor-approval-integration",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 409
+    },
+    {
+     "label": "courts-jurisdiction-decisions",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 1161
+    },
+    {
+     "label": "election-integrity",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 272
+    },
+    {
+     "label": "seat-integrity",
+     "node": "v26.14.0",
+     "tests": 5,
+     "pass": 5,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 15025
+    },
+    {
+     "label": "bill-integrity",
+     "node": "v26.14.0",
+     "tests": 8,
+     "pass": 8,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 3368
+    },
+    {
+     "label": "sim-lane-fiscal",
+     "node": "v26.14.0",
+     "tests": 40,
+     "pass": 40,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 7255
+    },
+    {
+     "label": "govlimits",
+     "node": "v26.14.0",
+     "tests": 8,
+     "pass": 8,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 4358
+    },
+    {
+     "label": "govterms",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 50295
+    },
+    {
+     "label": "courts-justice-state",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 151
+    },
+    {
+     "label": "courts-justice-lifecycle",
+     "node": "v26.14.0",
+     "tests": 5,
+     "pass": 5,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 10759
+    },
+    {
+     "label": "justice-baselines",
+     "node": "v26.14.0",
+     "tests": 1,
+     "pass": 1,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 332
+    },
+    {
+     "label": "autosave",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 863
+    },
+    {
+     "label": "save-gov-integrity",
+     "node": "v26.14.0",
+     "tests": 10,
+     "pass": 10,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 415
+    },
+    {
+     "label": "release-import",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 694
+    },
+    {
+     "label": "import-confirmation",
+     "node": "v26.14.0",
+     "tests": 3,
+     "pass": 3,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 332
+    },
+    {
+     "label": "nominee-save",
+     "node": "v26.14.0",
+     "tests": 7,
+     "pass": 7,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 5946
+    },
+    {
+     "label": "desktop-security-closure",
+     "node": "v26.14.0",
+     "tests": 5,
+     "pass": 5,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 774
+    },
+    {
+     "label": "chamber-v7",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 183
+    },
+    {
+     "label": "chamber-v8",
+     "node": "v26.14.0",
+     "tests": 5,
+     "pass": 5,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 195
+    },
+    {
+     "label": "natview-hardening",
+     "node": "v26.14.0",
+     "tests": 9,
+     "pass": 9,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 3234
+    },
+    {
+     "label": "natview-v8-a11y",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 314
+    },
+    {
+     "label": "natview-v8-compat",
+     "node": "v26.14.0",
+     "tests": 2,
+     "pass": 2,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 140
+    },
+    {
+     "label": "natview",
+     "node": "v26.14.0",
+     "tests": 13,
+     "pass": 13,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 4005
+    },
+    {
+     "label": "career-holdout-node26",
+     "node": "v26.14.0",
+     "tests": 4,
+     "pass": 4,
+     "fail": 0,
+     "skipped": 0,
+     "exit": 0,
+     "ms": 22779
+    },
+    {
+     "label": "career-holdout-node22",
+     "node": "v22.24.0",
+     "tests": 4,
+     "pass": 3,
+     "fail": 1,
+     "skipped": 0,
+     "exit": 1,
+     "ms": 32184
+    }
+   ]
+  }
+ },
+ "panel": {
+  "V7": {
+   "meta": {
+    "when": "2026-12-17T19:46:18.159Z",
+    "repo": "C:\\Users\\dquan\\Projects\\Republic-worktrees\\ch30-v7-ref",
+    "head": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+    "node": "v26.14.0",
+    "q": 64,
+    "jobs": 30,
+    "strategies": [
+     "statesman",
+     "grassroots",
+     "cautious",
+     "chaos",
+     "idle"
+    ],
+    "seeds": [
+     [
+      "OH",
+      "D",
+      401
+     ],
+     [
+      "TX",
+      "R",
+      402
+     ],
+     [
+      "NE",
+      "D",
+      403
+     ],
+     [
+      "KY",
+      "R",
+      404
+     ],
+     [
+      "VT",
+      "D",
+      405
+     ],
+     [
+      "CA",
+      "D",
+      406
+     ]
+    ],
+    "workers": 4
+   },
+   "completed": 30,
+   "failed": 0,
+   "held": 20,
+   "passiveNoisyHeld": 9,
+   "passiveNoisyN": 18,
+   "strategicHeld": 11,
+   "strategicN": 12,
+   "invariantsOk": 30,
+   "distinctTrajectories": 21,
+   "by": {
+    "statesman": {
+     "n": 6,
+     "completed": 6,
+     "held": 5,
+     "top": [
+      "State House",
+      "State House",
+      "U.S. House",
+      "U.S. Senate",
+      "U.S. Senate",
+      "President"
+     ],
+     "won": 30,
+     "lost": 11,
+     "elections": 41,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    },
+    "grassroots": {
+     "n": 6,
+     "completed": 6,
+     "held": 6,
+     "top": [
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House"
+     ],
+     "won": 32,
+     "lost": 3,
+     "elections": 35,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    },
+    "cautious": {
+     "n": 6,
+     "completed": 6,
+     "held": 1,
+     "top": [
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House"
+     ],
+     "won": 13,
+     "lost": 8,
+     "elections": 21,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    },
+    "chaos": {
+     "n": 6,
+     "completed": 6,
+     "held": 5,
+     "top": [
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House"
+     ],
+     "won": 33,
+     "lost": 8,
+     "elections": 41,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    },
+    "idle": {
+     "n": 6,
+     "completed": 6,
+     "held": 3,
+     "top": [
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House"
+     ],
+     "won": 17,
+     "lost": 31,
+     "elections": 48,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    }
+   }
+  },
+  "V8": {
+   "meta": {
+    "when": "2026-12-17T19:46:52.070Z",
+    "repo": "C:\\Users\\dquan\\Projects\\Republic-worktrees\\ch30-v8-ref",
+    "head": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+    "node": "v26.14.0",
+    "q": 64,
+    "jobs": 30,
+    "strategies": [
+     "statesman",
+     "grassroots",
+     "cautious",
+     "chaos",
+     "idle"
+    ],
+    "seeds": [
+     [
+      "OH",
+      "D",
+      401
+     ],
+     [
+      "TX",
+      "R",
+      402
+     ],
+     [
+      "NE",
+      "D",
+      403
+     ],
+     [
+      "KY",
+      "R",
+      404
+     ],
+     [
+      "VT",
+      "D",
+      405
+     ],
+     [
+      "CA",
+      "D",
+      406
+     ]
+    ],
+    "workers": 4
+   },
+   "completed": 30,
+   "failed": 0,
+   "held": 20,
+   "passiveNoisyHeld": 9,
+   "passiveNoisyN": 18,
+   "strategicHeld": 11,
+   "strategicN": 12,
+   "invariantsOk": 30,
+   "distinctTrajectories": 21,
+   "by": {
+    "statesman": {
+     "n": 6,
+     "completed": 6,
+     "held": 5,
+     "top": [
+      "State House",
+      "State House",
+      "U.S. House",
+      "U.S. Senate",
+      "U.S. Senate",
+      "President"
+     ],
+     "won": 30,
+     "lost": 11,
+     "elections": 41,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    },
+    "grassroots": {
+     "n": 6,
+     "completed": 6,
+     "held": 6,
+     "top": [
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House"
+     ],
+     "won": 32,
+     "lost": 3,
+     "elections": 35,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    },
+    "cautious": {
+     "n": 6,
+     "completed": 6,
+     "held": 1,
+     "top": [
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House"
+     ],
+     "won": 13,
+     "lost": 8,
+     "elections": 21,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    },
+    "chaos": {
+     "n": 6,
+     "completed": 6,
+     "held": 5,
+     "top": [
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House"
+     ],
+     "won": 33,
+     "lost": 8,
+     "elections": 41,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    },
+    "idle": {
+     "n": 6,
+     "completed": 6,
+     "held": 3,
+     "top": [
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House",
+      "State House"
+     ],
+     "won": 17,
+     "lost": 31,
+     "elections": 48,
+     "errors": 0,
+     "crashed": 0,
+     "roundTripOk": 6
+    }
+   }
+  }
+ },
+ "hosted": {
+  "V7": {
+   "counts": {
+    "total": 13,
+    "success": 7,
+    "failure": 1,
+    "skipped": 5,
+    "running": 0
+   },
+   "runs": [
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909983",
+     "id": 49925909983,
+     "name": "exhaustive-system-audit",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909996",
+     "id": 49925909996,
+     "name": "installed-stack-verification",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909857",
+     "id": 49925909857,
+     "name": "legislative-comparison",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909948",
+     "id": 49925909948,
+     "name": "deep-graphics",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925910007",
+     "id": 49925910007,
+     "name": "alpha-endurance",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909823",
+     "id": 49925909823,
+     "name": "repository-audit",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909825",
+     "id": 49925909825,
+     "name": "visual-studio",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909811",
+     "id": 49925909811,
+     "name": "executive-design-lock",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909786",
+     "id": 49925909786,
+     "name": "portrait-preview",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925910124",
+     "id": 49925910124,
+     "name": "qa",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925910037",
+     "id": 49925910037,
+     "name": "windows-compatibility",
+     "status": "completed"
+    },
+    {
+     "conclusion": "failure",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909848",
+     "id": 49925909848,
+     "name": "tests",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/49925909807",
+     "id": 49925909807,
+     "name": "career-interface",
+     "status": "completed"
+    }
+   ]
+  },
+  "V8": {
+   "counts": {
+    "total": 11,
+    "success": 5,
+    "failure": 1,
+    "skipped": 5,
+    "running": 0
+   },
+   "runs": [
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007938958",
+     "id": 50007938958,
+     "name": "exhaustive-system-audit",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007938976",
+     "id": 50007938976,
+     "name": "legislative-comparison",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939015",
+     "id": 50007939015,
+     "name": "deep-graphics",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939232",
+     "id": 50007939232,
+     "name": "alpha-endurance",
+     "status": "completed"
+    },
+    {
+     "conclusion": "skipped",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007938956",
+     "id": 50007938956,
+     "name": "installed-stack-verification",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939110",
+     "id": 50007939110,
+     "name": "repository-audit",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939009",
+     "id": 50007939009,
+     "name": "qa",
+     "status": "completed"
+    },
+    {
+     "conclusion": "failure",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939137",
+     "id": 50007939137,
+     "name": "tests",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939012",
+     "id": 50007939012,
+     "name": "windows-compatibility",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007939255",
+     "id": 50007939255,
+     "name": "career-interface",
+     "status": "completed"
+    },
+    {
+     "conclusion": "success",
+     "head_sha": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+     "html_url": "https://github.com/QuanKing20/Republic/actions/runs/50007938992",
+     "id": 50007938992,
+     "name": "visual-studio",
+     "status": "completed"
+    }
+   ]
+  }
+ },
+ "scorecards": {
+  "V7": {
+   "build": "V7",
+   "release": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+   "manifest": "05e6089ce4b47c0442fee91643a3963030562df1",
+   "zip": {
+    "size": 36438747,
+    "sha256": "d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e",
+    "publishedMatch": true
+   },
+   "grades": {
+    "G1": {
+     "weight": 8,
+     "grade": 2,
+     "earned": 4,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Usable progression: 189/190 (V7) and 190/190 common tests pass, career-progression/gate/coverage/continuity/dual-office/endurance-200 pass, natural panel 30/30 invariants and late paths reach President/U.S. Senate. Required frozen holdout fails on Node 22 (3/4, line 43: 1 of 5 hold one); Node 26 4/4. Grade 3 target requires all frozen gates, so capped at 2.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json",
+      "logs/holdout-node22-v7.log",
+      "logs/holdout-node22-v8.log"
+     ]
+    },
+    "G2": {
+     "weight": 7,
+     "grade": 3,
+     "earned": 5.25,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Representative campaign/legislation/executive/personal decisions pass: election-consequence 3, record-term 4, office-decisions 7, e2e-legislation-slice 3, governor-approval-integration 2, courts-jurisdiction-decisions 2; shipped verify.cjs exercises real Carry Keep, Sign/Veto act records, bill analysis, dossiers and options with save purity. Grade 4 multi-quarter counterfactual/independent panel not demonstrated.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "G3": {
+     "weight": 6,
+     "grade": 2,
+     "earned": 3,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Distinct trajectories (21/30), zero crashes/errors, no softlock (30/30 reach Q64, invariants 30/30, save roundtrip 30/30); strategic 11/12 vs passive/noisy 9/18 held. Material challenge shortfall: idle holds office 3/6 and chaos 5/6 (CH26 diagnosis: weak approval weight and declared-by-default auto-candidacy); no independent playtest variety for grade 4.",
+     "evidence": [
+      "raw/panel-v7.json",
+      "raw/panel-v8.json"
+     ]
+    },
+    "S1": {
+     "weight": 6,
+     "grade": 3,
+     "earned": 4.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "All preregistered invariant files pass on both builds: election-integrity 2, seat-integrity 5, bill-integrity 8, sim-lane-fiscal 40, govlimits 8, govterms 3, courts-justice-state 2, courts-justice-lifecycle 5, courts-jurisdiction-decisions 2, justice-baselines 1; holdout world-consistency and panel invariants 30/30 pass. No independent mutation/expanded edge controls for grade 4.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json"
+     ]
+    },
+    "R1": {
+     "weight": 6,
+     "grade": 3,
+     "earned": 4.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "All save/recovery files pass: autosave 4, save-gov-integrity 10, release-import 4, import-confirmation 3, nominee-save 7, desktop-security-closure 5; package verify save purity; offline save/load exact at start and after a quarter; legacy legacy-264.json loads and reloads offline; panel Q64 roundtrip 30/30 per build. No repeated cross-host/adversarial recovery holdouts for grade 4.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/offline-v7.json",
+      "raw/offline-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "R2": {
+     "weight": 5,
+     "grade": 2,
+     "earned": 2.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Most required checks green (V7 7/13 workflows success, V8 5/11; package verify exit 0; 29/30 and 34/35 local files exit 0; no crash/broken action/state corruption found), but required exact-head gates are red on both (frozen Node 22 holdout). V7 also has a second hosted failure: source-pin assertion src/lg-paper.css expected 2d27f4c6 actual 9dcf9d89 (Windows CRLF local pass; Linux hosted fail). Grade 3 requires all applicable required checks pass.",
+     "evidence": [
+      "raw/hosted.json",
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "logs/holdout-node22-v7.log",
+      "logs/holdout-node22-v8.log",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "D1": {
+     "weight": 3,
+     "grade": 3,
+     "earned": 2.25,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Fresh single extraction into a clean temp directory; offline Chromium file:// START HERE gallery loaded 43/43 (V7) and 49/49 (V8) images with src (1 empty lightbox placeholder each), 0 HTTP requests, 0 errors; Game save/load exact; shipped verify.cjs exit 0 including packaged controls; legacy import verified offline. Grade 4 independent clean-machine/path edge cases not run.",
+     "evidence": [
+      "raw/offline-v7.json",
+      "raw/offline-v8.json",
+      "raw/pkg-v7.json",
+      "raw/pkg-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "D2": {
+     "weight": 2,
+     "grade": 2,
+     "earned": 1,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "ZIP size/SHA-256 match published, 769/769 manifest hashes match, revision exists, shipped verify.cjs exit 0 and rejects corrupt payload. Source pins are not platform-reproducible: hosted Linux exact-head source-integrity assertion fails (src/lg-paper.css expected CRLF hash 2d27f4c6, LF checkout actual 9dcf9d89); Windows local passes only because of CRLF checkout. Material shortfall against grade 3 source pins reproducible.",
+     "evidence": [
+      "raw/pkg-v7.json",
+      "raw/pkg-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log",
+      "logs/verify-v7-neg.log",
+      "logs/verify-v8-neg.log",
+      "raw/hosted.json"
+     ]
+    }
+   },
+   "totals": {
+    "totalWeight": 100,
+    "ratedWeight": 43,
+    "earned": 27,
+    "observedPercentOfRated": 62.7906976744186,
+    "possibleWholeIndexInterval": [
+     27,
+     84
+    ],
+    "independentlyVerifiedCoverage": 0,
+    "ratedCoverage": 43,
+    "unratedWeight": 57
+   },
+   "categories": {
+    "Gameplay": {
+     "totalWeight": 25,
+     "ratedWeight": 21,
+     "earned": 12.25,
+     "earnedPossible": "12.25/21 rated",
+     "ratingOnRated": 0.5833333333333334,
+     "complete": false,
+     "unrated": [
+      "G4"
+     ]
+    },
+    "Simulation": {
+     "totalWeight": 15,
+     "ratedWeight": 6,
+     "earned": 4.5,
+     "earnedPossible": "4.5/6 rated",
+     "ratingOnRated": 0.75,
+     "complete": false,
+     "unrated": [
+      "S2",
+      "S3"
+     ]
+    },
+    "ReliabilitySecurity": {
+     "totalWeight": 15,
+     "ratedWeight": 11,
+     "earned": 7,
+     "earnedPossible": "7/11 rated",
+     "ratingOnRated": 0.6363636363636364,
+     "complete": false,
+     "unrated": [
+      "R3"
+     ]
+    },
+    "Distribution": {
+     "totalWeight": 5,
+     "ratedWeight": 5,
+     "earned": 3.25,
+     "earnedPossible": "3.25/5 rated",
+     "ratingOnRated": 0.65,
+     "complete": true,
+     "unrated": []
+    },
+    "Visuals": {
+     "totalWeight": 25,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+     ]
+    },
+    "UXAccessibility": {
+     "totalWeight": 10,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "U1",
+      "U2"
+     ]
+    },
+    "Performance": {
+     "totalWeight": 5,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "P1",
+      "P2"
+     ]
+    }
+   },
+   "knownFailures": [
+    "Node 22 frozen career-holdout.test.js:43 fails 1 of 5 hold one (local and hosted shard 4/4)",
+    "Hosted shard 3/4 source-pin assertion src/lg-paper.css expected 2d27f4c6 actual 9dcf9d89"
+   ],
+   "releaseGate": "BLOCKED / internal review only: frozen holdout red, rubric coverage 43/100 provisional, independent review and owner approval absent"
+  },
+  "V8": {
+   "build": "V8",
+   "release": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+   "manifest": "3de1d4840793c3c0375c2f729e833a5b6eb2f183",
+   "zip": {
+    "size": 38243420,
+    "sha256": "86523598d02513f4dd701e6314dbab1aff9b5dbe9f6778339faa5f54fad9e488",
+    "publishedMatch": true
+   },
+   "grades": {
+    "G1": {
+     "weight": 8,
+     "grade": 2,
+     "earned": 4,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Usable progression: 189/190 (V7) and 190/190 common tests pass, career-progression/gate/coverage/continuity/dual-office/endurance-200 pass, natural panel 30/30 invariants and late paths reach President/U.S. Senate. Required frozen holdout fails on Node 22 (3/4, line 43: 1 of 5 hold one); Node 26 4/4. Grade 3 target requires all frozen gates, so capped at 2.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json",
+      "logs/holdout-node22-v7.log",
+      "logs/holdout-node22-v8.log"
+     ]
+    },
+    "G2": {
+     "weight": 7,
+     "grade": 3,
+     "earned": 5.25,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Representative campaign/legislation/executive/personal decisions pass: election-consequence 3, record-term 4, office-decisions 7, e2e-legislation-slice 3, governor-approval-integration 2, courts-jurisdiction-decisions 2; shipped verify.cjs exercises real Carry Keep, Sign/Veto act records, bill analysis, dossiers and options with save purity. Grade 4 multi-quarter counterfactual/independent panel not demonstrated.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "G3": {
+     "weight": 6,
+     "grade": 2,
+     "earned": 3,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Distinct trajectories (21/30), zero crashes/errors, no softlock (30/30 reach Q64, invariants 30/30, save roundtrip 30/30); strategic 11/12 vs passive/noisy 9/18 held. Material challenge shortfall: idle holds office 3/6 and chaos 5/6 (CH26 diagnosis: weak approval weight and declared-by-default auto-candidacy); no independent playtest variety for grade 4.",
+     "evidence": [
+      "raw/panel-v7.json",
+      "raw/panel-v8.json"
+     ]
+    },
+    "S1": {
+     "weight": 6,
+     "grade": 3,
+     "earned": 4.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "All preregistered invariant files pass on both builds: election-integrity 2, seat-integrity 5, bill-integrity 8, sim-lane-fiscal 40, govlimits 8, govterms 3, courts-justice-state 2, courts-justice-lifecycle 5, courts-jurisdiction-decisions 2, justice-baselines 1; holdout world-consistency and panel invariants 30/30 pass. No independent mutation/expanded edge controls for grade 4.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json"
+     ]
+    },
+    "R1": {
+     "weight": 6,
+     "grade": 3,
+     "earned": 4.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "All save/recovery files pass: autosave 4, save-gov-integrity 10, release-import 4, import-confirmation 3, nominee-save 7, desktop-security-closure 5; package verify save purity; offline save/load exact at start and after a quarter; legacy legacy-264.json loads and reloads offline; panel Q64 roundtrip 30/30 per build. No repeated cross-host/adversarial recovery holdouts for grade 4.",
+     "evidence": [
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "raw/offline-v7.json",
+      "raw/offline-v8.json",
+      "raw/panel-v7.json",
+      "raw/panel-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "R2": {
+     "weight": 5,
+     "grade": 2,
+     "earned": 2.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Most required checks green (V7 7/13 workflows success, V8 5/11; package verify exit 0; 29/30 and 34/35 local files exit 0; no crash/broken action/state corruption found), but required exact-head gates are red on both (frozen Node 22 holdout). V7 also has a second hosted failure: source-pin assertion src/lg-paper.css expected 2d27f4c6 actual 9dcf9d89 (Windows CRLF local pass; Linux hosted fail). Grade 3 requires all applicable required checks pass.",
+     "evidence": [
+      "raw/hosted.json",
+      "raw/tests-v7.json",
+      "raw/tests-v8.json",
+      "logs/holdout-node22-v7.log",
+      "logs/holdout-node22-v8.log",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "D1": {
+     "weight": 3,
+     "grade": 3,
+     "earned": 2.25,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "Fresh single extraction into a clean temp directory; offline Chromium file:// START HERE gallery loaded 43/43 (V7) and 49/49 (V8) images with src (1 empty lightbox placeholder each), 0 HTTP requests, 0 errors; Game save/load exact; shipped verify.cjs exit 0 including packaged controls; legacy import verified offline. Grade 4 independent clean-machine/path edge cases not run.",
+     "evidence": [
+      "raw/offline-v7.json",
+      "raw/offline-v8.json",
+      "raw/pkg-v7.json",
+      "raw/pkg-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log"
+     ]
+    },
+    "D2": {
+     "weight": 2,
+     "grade": 3,
+     "earned": 1.5,
+     "status": "provisional (author-reported; not independently verified)",
+     "rationale": "ZIP size/SHA-256 match published, 783/783 manifest hashes match, revision exists, shipped verify.cjs exit 0 and rejects corrupt payload, source-integrity accepts LF/CRLF and hosted exact-head source-integrity failure cleared; build patches and generated files match documented build.py. Grade 4 independent rebuild/path controls not run.",
+     "evidence": [
+      "raw/pkg-v7.json",
+      "raw/pkg-v8.json",
+      "logs/verify-v7.log",
+      "logs/verify-v8.log",
+      "logs/verify-v7-neg.log",
+      "logs/verify-v8-neg.log",
+      "raw/hosted.json"
+     ]
+    }
+   },
+   "totals": {
+    "totalWeight": 100,
+    "ratedWeight": 43,
+    "earned": 27.5,
+    "observedPercentOfRated": 63.95348837209303,
+    "possibleWholeIndexInterval": [
+     27.5,
+     84.5
+    ],
+    "independentlyVerifiedCoverage": 0,
+    "ratedCoverage": 43,
+    "unratedWeight": 57
+   },
+   "categories": {
+    "Gameplay": {
+     "totalWeight": 25,
+     "ratedWeight": 21,
+     "earned": 12.25,
+     "earnedPossible": "12.25/21 rated",
+     "ratingOnRated": 0.5833333333333334,
+     "complete": false,
+     "unrated": [
+      "G4"
+     ]
+    },
+    "Simulation": {
+     "totalWeight": 15,
+     "ratedWeight": 6,
+     "earned": 4.5,
+     "earnedPossible": "4.5/6 rated",
+     "ratingOnRated": 0.75,
+     "complete": false,
+     "unrated": [
+      "S2",
+      "S3"
+     ]
+    },
+    "ReliabilitySecurity": {
+     "totalWeight": 15,
+     "ratedWeight": 11,
+     "earned": 7,
+     "earnedPossible": "7/11 rated",
+     "ratingOnRated": 0.6363636363636364,
+     "complete": false,
+     "unrated": [
+      "R3"
+     ]
+    },
+    "Distribution": {
+     "totalWeight": 5,
+     "ratedWeight": 5,
+     "earned": 3.75,
+     "earnedPossible": "3.75/5 rated",
+     "ratingOnRated": 0.75,
+     "complete": true,
+     "unrated": []
+    },
+    "Visuals": {
+     "totalWeight": 25,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+     ]
+    },
+    "UXAccessibility": {
+     "totalWeight": 10,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "U1",
+      "U2"
+     ]
+    },
+    "Performance": {
+     "totalWeight": 5,
+     "ratedWeight": 0,
+     "earned": 0,
+     "ratingOnRated": null,
+     "complete": false,
+     "unrated": [
+      "P1",
+      "P2"
+     ]
+    }
+   },
+   "knownFailures": [
+    "Node 22 frozen career-holdout.test.js:43 fails 1 of 5 hold one (local and hosted shard 1/4)"
+   ],
+   "releaseGate": "BLOCKED / internal review only: frozen holdout red, rubric coverage 43/100 provisional, independent review and owner approval absent"
+  }
+ },
+ "delta": {
+  "commonRatedCriteria": [
+   "G1",
+   "G2",
+   "G3",
+   "S1",
+   "R1",
+   "R2",
+   "D1",
+   "D2"
+  ],
+  "commonRatedWeight": 43,
+  "gradeDeltas": {
+   "G1": 0,
+   "G2": 0,
+   "G3": 0,
+   "S1": 0,
+   "R1": 0,
+   "R2": 0,
+   "D1": 0,
+   "D2": 1
+  },
+  "earnedDelta": 0.5,
+  "observedPercentOfRatedDelta": 1.1627906976744187
+ }
+}

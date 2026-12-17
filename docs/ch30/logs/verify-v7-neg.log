@@ -1,0 +1,27 @@
+node:internal/assert/utils:146
+  throw error;
+  ^
+
+AssertionError [ERR_ASSERTION]: Game/HOW_TO_PLAY.txt
++ actual - expected
+
++ '18664463fdd9e46e62f43ec567a4b437a997e8386b388f70a37799e545530375'
+- '4074419c1661d72ab79d2d5e9a6fdfdeaf245343a6ed0e5d6ae5153b570b80c6'
+
+    at Object.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\rubric-gameplay\tools\qa\comparison-v7\verify.cjs:48:9)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '18664463fdd9e46e62f43ec567a4b437a997e8386b388f70a37799e545530375',
+  expected: '4074419c1661d72ab79d2d5e9a6fdfdeaf245343a6ed0e5d6ae5153b570b80c6',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0
