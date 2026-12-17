@@ -42,7 +42,14 @@ The check confirms `git rev-parse HEAD:<path>` equals the pinned commit blob for
 | Fresh Linux-style clone (`core.autocrlf=false`) | checked out `w/lf attr/-text`; `lg-paper.css` SHA-256 `9dcf...`; 8/8 pass |
 | `node tools/ci/shard.js verify --of=4` | 230 files, each in exactly one shard |
 
-Evidence details are in `docs/chamber-v8/source-integrity-evidence.json`. Hosted Linux rerun is not claimed in this file; the PR records the hosted results.
+Evidence details are in `docs/chamber-v8/source-integrity-evidence.json`.
+
+### Hosted PR #305 results (head `2b0f1f5b508263bb41ef36eeebf754868af2402f`, tests run `49992446972`)
+
+- Ubuntu Linux regression: shard 1/4 passed (includes all four V8 guard tests, ok 63-66), shard 2/4 passed and shard 4/4 passed. Shard 3/4 had 384 pass and 1 fail: the pre-existing frozen `tests/career-holdout.test.js:43` Node 22 failure (`passive and noisy play is not ejected from every office (1 of 5 hold one)`). The hosted `test` gate is red only from that known holdout; it was not weakened.
+- The hosted V7 source-integrity failure is gone: `tests/chamber-v7.test.js` passed on Ubuntu (shard 3 log `ok 46 - V7 integrates the exact qualified shell and career-navigation sources without touching V6/V5 tooling`; the `src/lg-paper.css` assertion passed with the LF checkout).
+- Windows compatibility passed (5m35s), quick QA passed (5m2s), desktop-package passed (2m44s), Studio/page/storage/server passed, in-game fault report passed and inventory passed.
+- Hosted `test` gate remains red only on the disclosed frozen holdout; no production merge or V8 package is claimed.
 
 ## Preserved
 
