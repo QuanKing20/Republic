@@ -38,6 +38,15 @@ const out = process.argv[2] || "qa/chamber-19/interact.json";
   for (const k of ["Laws", "Courts", "Everything"]) { await p.click(`.nv-filters .nv-tabs button:has-text("${k}")`); await p.waitForTimeout(80); }
   await p.fill("#al-q", "act"); await p.waitForTimeout(80); await p.fill("#al-q", "");
   const dots = await p.$$(".nv-ev"); if (dots.length) { await dots[0].focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(80); }
+  if (dots.length > 2) {
+    const roving = await p.evaluate(() => document.querySelectorAll(".nv-ev[tabindex='0']").length); ok("timeline is one tab stop (roving tabindex)", roving === 1, { roving });
+    await p.locator(".nv-ev").first().focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(120);
+    const a = await p.evaluate(() => NVEV); await p.keyboard.press("ArrowRight"); await p.waitForTimeout(120);
+    const b2 = await p.evaluate(() => ({ ev: NVEV, focus: document.activeElement && document.activeElement.id }));
+    ok("ArrowRight moves the selection and the focus to the next event", b2.ev !== a && b2.focus === "nvev-" + b2.ev, { a, ...b2 });
+    await p.keyboard.press("End"); await p.waitForTimeout(120); const last = await p.evaluate(() => NVLIST[NVLIST.length - 1] === NVEV); ok("End jumps to the last event", last);
+    await p.click(".nv-evnav button:first-child"); await p.waitForTimeout(100); ok("Earlier button steps back", await p.evaluate(() => NVLIST.indexOf(NVEV) === NVLIST.length - 2));
+  }
   await p.click('.nv-tabs button:has-text("Your career")'); await p.waitForTimeout(100); await p.click('.nv-tabs button:has-text("The world")'); await p.waitForTimeout(100);
   ok("History navigation does not change G, R or DR", (await snap()) === before);
   ok("no page errors during the run", errs.length === 0, { errs });
