@@ -1,0 +1,3029 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fixture": {
+    "quarter": 8,
+    "state": "OH",
+    "party": "D",
+    "seed": 42,
+    "sha256": "a45a8a1ba85116776fe073c51fa3edccda4dd82beef44f7ea0576cd331ae7001"
+  },
+  "rounds": 20,
+  "builds": [
+    {
+      "revision": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+      "metrics": {
+        "Legislature": {
+          "renderMs": {
+            "p50": 4.7,
+            "p95": 6.2
+          },
+          "layoutMs": {
+            "p50": 4.4,
+            "p95": 6.5
+          },
+          "imageMs": {
+            "p50": 2.6,
+            "p95": 3.4
+          },
+          "frameMs": {
+            "p50": 33.7,
+            "p95": 37.9
+          }
+        },
+        "People": {
+          "renderMs": {
+            "p50": 2.9,
+            "p95": 4.1
+          },
+          "layoutMs": {
+            "p50": 7.6,
+            "p95": 10.2
+          },
+          "imageMs": {
+            "p50": 2.6,
+            "p95": 4.7
+          },
+          "frameMs": {
+            "p50": 33.6,
+            "p95": 45
+          }
+        },
+        "Elections": {
+          "renderMs": {
+            "p50": 2.2,
+            "p95": 2.9
+          },
+          "layoutMs": {
+            "p50": 6.4,
+            "p95": 8.4
+          },
+          "imageMs": {
+            "p50": 1.9,
+            "p95": 8.1
+          },
+          "frameMs": {
+            "p50": 33.2,
+            "p95": 49.8
+          }
+        },
+        "State": {
+          "renderMs": {
+            "p50": 2.3,
+            "p95": 3.5
+          },
+          "layoutMs": {
+            "p50": 4.9,
+            "p95": 6.4
+          },
+          "imageMs": {
+            "p50": 1.6,
+            "p95": 15.3
+          },
+          "frameMs": {
+            "p50": 33.3,
+            "p95": 49.7
+          }
+        }
+      },
+      "rows": [
+        {
+          "screen": "Legislature",
+          "round": 0,
+          "renderMs": 21.599999964237213,
+          "layoutMs": 11.600000023841858,
+          "imageMs": 7.699999988079071,
+          "frameMs": 53.09999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 0,
+          "renderMs": 7.599999964237213,
+          "layoutMs": 15.900000035762787,
+          "imageMs": 253.5999999642372,
+          "frameMs": 300.0999999642372,
+          "visibleImages": 13,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 0,
+          "renderMs": 8.199999988079071,
+          "layoutMs": 23.100000023841858,
+          "imageMs": 26.599999964237213,
+          "frameMs": 82.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 0,
+          "renderMs": 7,
+          "layoutMs": 25.799999952316284,
+          "imageMs": 20.5,
+          "frameMs": 83.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 1,
+          "renderMs": 4.100000023841858,
+          "layoutMs": 10.199999988079071,
+          "imageMs": 4.199999988079071,
+          "frameMs": 33.60000002384186,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 1,
+          "renderMs": 2.900000035762787,
+          "layoutMs": 6.699999988079071,
+          "imageMs": 1.899999976158142,
+          "frameMs": 32.60000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 1,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 5,
+          "imageMs": 1.699999988079071,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 1,
+          "renderMs": 5.800000011920929,
+          "layoutMs": 4.5,
+          "imageMs": 3.399999976158142,
+          "frameMs": 35.09999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 2,
+          "renderMs": 3.399999976158142,
+          "layoutMs": 8,
+          "imageMs": 2,
+          "frameMs": 32.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 2,
+          "renderMs": 3.5,
+          "layoutMs": 4.700000047683716,
+          "imageMs": 1.5999999642372131,
+          "frameMs": 32.700000047683716,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 2,
+          "renderMs": 6.199999988079071,
+          "layoutMs": 5.899999976158142,
+          "imageMs": 2.800000011920929,
+          "frameMs": 34.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 2,
+          "renderMs": 3,
+          "layoutMs": 8.399999976158142,
+          "imageMs": 3.699999988079071,
+          "frameMs": 35.39999997615814,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 3,
+          "renderMs": 3,
+          "layoutMs": 6.399999976158142,
+          "imageMs": 16.100000023841858,
+          "frameMs": 46.59999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 3,
+          "renderMs": 6,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 2.600000023841858,
+          "frameMs": 33.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 3,
+          "renderMs": 3,
+          "layoutMs": 7.5,
+          "imageMs": 3.300000011920929,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 3,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 7.899999976158142,
+          "imageMs": 7.900000035762787,
+          "frameMs": 50.299999952316284,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 4,
+          "renderMs": 4.600000023841858,
+          "layoutMs": 4.300000011920929,
+          "imageMs": 2.5,
+          "frameMs": 32.90000003576279,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 4,
+          "renderMs": 2.899999976158142,
+          "layoutMs": 8.100000023841858,
+          "imageMs": 2.699999988079071,
+          "frameMs": 34.89999997615814,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 4,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 6.300000011920929,
+          "imageMs": 1.800000011920929,
+          "frameMs": 31.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 4,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 5,
+          "imageMs": 1.5,
+          "frameMs": 33.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 5,
+          "renderMs": 3.199999988079071,
+          "layoutMs": 7.300000011920929,
+          "imageMs": 2.600000023841858,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 5,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 6.199999988079071,
+          "imageMs": 1.800000011920929,
+          "frameMs": 33,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 5,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 1.600000023841858,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 5,
+          "renderMs": 4.599999964237213,
+          "layoutMs": 4.300000011920929,
+          "imageMs": 2.5,
+          "frameMs": 35,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 6,
+          "renderMs": 2.5,
+          "layoutMs": 8.400000035762787,
+          "imageMs": 2.399999976158142,
+          "frameMs": 31.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 6,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 4.899999976158142,
+          "imageMs": 1.699999988079071,
+          "frameMs": 35.09999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 6,
+          "renderMs": 12,
+          "layoutMs": 10.399999976158142,
+          "imageMs": 5.400000035762787,
+          "frameMs": 49.39999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 6,
+          "renderMs": 5.699999988079071,
+          "layoutMs": 15.399999976158142,
+          "imageMs": 4.700000047683716,
+          "frameMs": 32.59999996423721,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 7,
+          "renderMs": 3.800000011920929,
+          "layoutMs": 8.399999976158142,
+          "imageMs": 2.400000035762787,
+          "frameMs": 32.60000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 7,
+          "renderMs": 5.100000023841858,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 2.600000023841858,
+          "frameMs": 34.90000003576279,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 7,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 10,
+          "imageMs": 2.800000011920929,
+          "frameMs": 48.19999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 7,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 8.400000035762787,
+          "imageMs": 2.5,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 8,
+          "renderMs": 5,
+          "layoutMs": 4.399999976158142,
+          "imageMs": 2.900000035762787,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 8,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 9.300000011920929,
+          "imageMs": 2.800000011920929,
+          "frameMs": 33.60000002384186,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 8,
+          "renderMs": 2.5,
+          "layoutMs": 7.799999952316284,
+          "imageMs": 1.9000000357627869,
+          "frameMs": 33.39999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 8,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 5.199999988079071,
+          "imageMs": 1.699999988079071,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 9,
+          "renderMs": 3.399999976158142,
+          "layoutMs": 7.5,
+          "imageMs": 2.699999988079071,
+          "frameMs": 33,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 9,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 6.799999952316284,
+          "imageMs": 13.900000035762787,
+          "frameMs": 49.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 9,
+          "renderMs": 2.5,
+          "layoutMs": 5.199999988079071,
+          "imageMs": 15.300000011920929,
+          "frameMs": 49.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 9,
+          "renderMs": 4.699999988079071,
+          "layoutMs": 4.599999964237213,
+          "imageMs": 2.600000023841858,
+          "frameMs": 33.59999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 10,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 6.199999988079071,
+          "imageMs": 1.899999976158142,
+          "frameMs": 34.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 10,
+          "renderMs": 2.299999952316284,
+          "layoutMs": 4.700000047683716,
+          "imageMs": 1.5,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 10,
+          "renderMs": 4.399999976158142,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 2.800000011920929,
+          "frameMs": 32.09999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 10,
+          "renderMs": 2.899999976158142,
+          "layoutMs": 8.200000047683716,
+          "imageMs": 2.5,
+          "frameMs": 33.89999997615814,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 11,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 4.800000011920929,
+          "imageMs": 1.5999999642372131,
+          "frameMs": 32.39999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 11,
+          "renderMs": 4.300000011920929,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 2.699999988079071,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 11,
+          "renderMs": 2.800000011920929,
+          "layoutMs": 7.400000035762787,
+          "imageMs": 2.5,
+          "frameMs": 34.200000047683716,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 11,
+          "renderMs": 1.9000000357627869,
+          "layoutMs": 6.399999976158142,
+          "imageMs": 2,
+          "frameMs": 32.40000003576279,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 12,
+          "renderMs": 4.5,
+          "layoutMs": 4,
+          "imageMs": 2.5,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 12,
+          "renderMs": 2.599999964237213,
+          "layoutMs": 7.400000035762787,
+          "imageMs": 2.5,
+          "frameMs": 34.59999996423721,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 12,
+          "renderMs": 2,
+          "layoutMs": 6.300000011920929,
+          "imageMs": 1.899999976158142,
+          "frameMs": 32.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 12,
+          "renderMs": 2.400000035762787,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 1.600000023841858,
+          "frameMs": 32.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 13,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 7.400000035762787,
+          "imageMs": 2.699999988079071,
+          "frameMs": 35,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 13,
+          "renderMs": 2.200000047683716,
+          "layoutMs": 6.699999988079071,
+          "imageMs": 1.800000011920929,
+          "frameMs": 32.200000047683716,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 13,
+          "renderMs": 2.299999952316284,
+          "layoutMs": 5.100000023841858,
+          "imageMs": 1.800000011920929,
+          "frameMs": 32.59999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 13,
+          "renderMs": 4.600000023841858,
+          "layoutMs": 4.5,
+          "imageMs": 2.399999976158142,
+          "frameMs": 34.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 14,
+          "renderMs": 2.5,
+          "layoutMs": 6.699999988079071,
+          "imageMs": 2.100000023841858,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 14,
+          "renderMs": 2.100000023841858,
+          "layoutMs": 5.899999976158142,
+          "imageMs": 1.5,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 14,
+          "renderMs": 5.600000023841858,
+          "layoutMs": 5.899999976158142,
+          "imageMs": 2.5,
+          "frameMs": 34.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 14,
+          "renderMs": 2.900000035762787,
+          "layoutMs": 7.5,
+          "imageMs": 2.399999976158142,
+          "frameMs": 31.5,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 15,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 4.5,
+          "imageMs": 1.5,
+          "frameMs": 34.09999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 15,
+          "renderMs": 4.300000011920929,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 2.899999976158142,
+          "frameMs": 37.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 15,
+          "renderMs": 2.899999976158142,
+          "layoutMs": 7.800000011920929,
+          "imageMs": 16.600000023841858,
+          "frameMs": 45,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 15,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 7.099999964237213,
+          "imageMs": 8.100000023841858,
+          "frameMs": 49.799999952316284,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 16,
+          "renderMs": 5.300000011920929,
+          "layoutMs": 4.100000023841858,
+          "imageMs": 2.5,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 16,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 7.200000047683716,
+          "imageMs": 2.399999976158142,
+          "frameMs": 32.89999997615814,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 16,
+          "renderMs": 2,
+          "layoutMs": 6,
+          "imageMs": 1.7000000476837158,
+          "frameMs": 33,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 16,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 5.100000023841858,
+          "imageMs": 12.399999976158142,
+          "frameMs": 50.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 17,
+          "renderMs": 3,
+          "layoutMs": 7.600000023841858,
+          "imageMs": 2.299999952316284,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 17,
+          "renderMs": 2,
+          "layoutMs": 6.199999988079071,
+          "imageMs": 2,
+          "frameMs": 33.59999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 17,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 4.600000023841858,
+          "imageMs": 1.5,
+          "frameMs": 33.90000003576279,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 17,
+          "renderMs": 4.400000035762787,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 2.399999976158142,
+          "frameMs": 32,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 18,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 6.300000011920929,
+          "imageMs": 1.800000011920929,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 18,
+          "renderMs": 2.299999952316284,
+          "layoutMs": 5.100000023841858,
+          "imageMs": 1.5,
+          "frameMs": 33.39999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 18,
+          "renderMs": 4.300000011920929,
+          "layoutMs": 4.800000011920929,
+          "imageMs": 2.5,
+          "frameMs": 34.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 18,
+          "renderMs": 2.5,
+          "layoutMs": 7.299999952316284,
+          "imageMs": 2.400000035762787,
+          "frameMs": 32.89999997615814,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 19,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 4.400000035762787,
+          "imageMs": 1.399999976158142,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 19,
+          "renderMs": 5.300000011920929,
+          "layoutMs": 6.5,
+          "imageMs": 2.900000035762787,
+          "frameMs": 32,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 19,
+          "renderMs": 3,
+          "layoutMs": 8.200000047683716,
+          "imageMs": 2.5,
+          "frameMs": 34,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 19,
+          "renderMs": 2,
+          "layoutMs": 6.300000011920929,
+          "imageMs": 2.199999988079071,
+          "frameMs": 34.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 20,
+          "renderMs": 5.199999988079071,
+          "layoutMs": 4.100000023841858,
+          "imageMs": 2.399999976158142,
+          "frameMs": 31.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 20,
+          "renderMs": 3,
+          "layoutMs": 8,
+          "imageMs": 2.5,
+          "frameMs": 33.80000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 20,
+          "renderMs": 2,
+          "layoutMs": 6.099999964237213,
+          "imageMs": 1.800000011920929,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 20,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 4.800000011920929,
+          "imageMs": 1.5,
+          "frameMs": 33.299999952316284,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        }
+      ],
+      "errors": []
+    },
+    {
+      "revision": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+      "metrics": {
+        "Legislature": {
+          "renderMs": {
+            "p50": 4.6,
+            "p95": 6
+          },
+          "layoutMs": {
+            "p50": 4.3,
+            "p95": 5.2
+          },
+          "imageMs": {
+            "p50": 2.4,
+            "p95": 3.2
+          },
+          "frameMs": {
+            "p50": 33.1,
+            "p95": 34.2
+          }
+        },
+        "People": {
+          "renderMs": {
+            "p50": 2.7,
+            "p95": 3
+          },
+          "layoutMs": {
+            "p50": 7.6,
+            "p95": 8.1
+          },
+          "imageMs": {
+            "p50": 2.5,
+            "p95": 3.2
+          },
+          "frameMs": {
+            "p50": 33.8,
+            "p95": 35.8
+          }
+        },
+        "Elections": {
+          "renderMs": {
+            "p50": 2.1,
+            "p95": 2.5
+          },
+          "layoutMs": {
+            "p50": 6.4,
+            "p95": 6.7
+          },
+          "imageMs": {
+            "p50": 2,
+            "p95": 7.3
+          },
+          "frameMs": {
+            "p50": 33.5,
+            "p95": 34.8
+          }
+        },
+        "State": {
+          "renderMs": {
+            "p50": 2.4,
+            "p95": 3.1
+          },
+          "layoutMs": {
+            "p50": 4.8,
+            "p95": 5.3
+          },
+          "imageMs": {
+            "p50": 1.6,
+            "p95": 13.5
+          },
+          "frameMs": {
+            "p50": 33.2,
+            "p95": 49.5
+          }
+        }
+      },
+      "rows": [
+        {
+          "screen": "Legislature",
+          "round": 0,
+          "renderMs": 13.200000047683716,
+          "layoutMs": 10.699999988079071,
+          "imageMs": 7.099999964237213,
+          "frameMs": 41.60000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 0,
+          "renderMs": 5.300000011920929,
+          "layoutMs": 13.399999976158142,
+          "imageMs": 171.30000001192093,
+          "frameMs": 199.9000000357628,
+          "visibleImages": 13,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 0,
+          "renderMs": 7.900000035762787,
+          "layoutMs": 19.299999952316284,
+          "imageMs": 13.400000035762787,
+          "frameMs": 65.90000003576279,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 0,
+          "renderMs": 3.699999988079071,
+          "layoutMs": 16,
+          "imageMs": 17.30000001192093,
+          "frameMs": 67.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 1,
+          "renderMs": 2.700000047683716,
+          "layoutMs": 7.599999964237213,
+          "imageMs": 2.5,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 1,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 6.5,
+          "imageMs": 1.800000011920929,
+          "frameMs": 33,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 1,
+          "renderMs": 2.5,
+          "layoutMs": 5.100000023841858,
+          "imageMs": 1.699999988079071,
+          "frameMs": 32.700000047683716,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 1,
+          "renderMs": 5.5,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 3.199999988079071,
+          "frameMs": 34.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 2,
+          "renderMs": 2.5,
+          "layoutMs": 6.600000023841858,
+          "imageMs": 2,
+          "frameMs": 33.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 2,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 5.300000011920929,
+          "imageMs": 2.5,
+          "frameMs": 32.09999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 2,
+          "renderMs": 5.300000011920929,
+          "layoutMs": 4.399999976158142,
+          "imageMs": 2.399999976158142,
+          "frameMs": 33.09999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 2,
+          "renderMs": 3,
+          "layoutMs": 8.600000023841858,
+          "imageMs": 2.600000023841858,
+          "frameMs": 34.200000047683716,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 3,
+          "renderMs": 2.5,
+          "layoutMs": 4.600000023841858,
+          "imageMs": 13.099999964237213,
+          "frameMs": 49.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 3,
+          "renderMs": 5.100000023841858,
+          "layoutMs": 5.199999988079071,
+          "imageMs": 3,
+          "frameMs": 34,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 3,
+          "renderMs": 2.899999976158142,
+          "layoutMs": 7.400000035762787,
+          "imageMs": 2.299999952316284,
+          "frameMs": 32.69999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 3,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 7.399999976158142,
+          "imageMs": 5.400000035762787,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 4,
+          "renderMs": 4.600000023841858,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 2.400000035762787,
+          "frameMs": 32.700000047683716,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 4,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 7.5,
+          "imageMs": 2.5,
+          "frameMs": 32.69999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 4,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 6.5,
+          "imageMs": 2.100000023841858,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 4,
+          "renderMs": 2.5,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 1.600000023841858,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 5,
+          "renderMs": 2.700000047683716,
+          "layoutMs": 7.099999964237213,
+          "imageMs": 2.699999988079071,
+          "frameMs": 33.80000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 5,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 6.200000047683716,
+          "imageMs": 2,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 5,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 5.800000011920929,
+          "imageMs": 1.7999999523162842,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 5,
+          "renderMs": 6,
+          "layoutMs": 4.399999976158142,
+          "imageMs": 2.400000035762787,
+          "frameMs": 33.09999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 6,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 6.699999988079071,
+          "imageMs": 1.9000000357627869,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 6,
+          "renderMs": 2.100000023841858,
+          "layoutMs": 4.799999952316284,
+          "imageMs": 1.600000023841858,
+          "frameMs": 32.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 6,
+          "renderMs": 4.699999988079071,
+          "layoutMs": 5,
+          "imageMs": 2.699999988079071,
+          "frameMs": 32.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 6,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 8,
+          "imageMs": 2.5,
+          "frameMs": 33.80000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 7,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 1.899999976158142,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 7,
+          "renderMs": 4.899999976158142,
+          "layoutMs": 4.700000047683716,
+          "imageMs": 2.699999988079071,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 7,
+          "renderMs": 3.299999952316284,
+          "layoutMs": 7.900000035762787,
+          "imageMs": 2.599999964237213,
+          "frameMs": 34.59999996423721,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 7,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 6.700000047683716,
+          "imageMs": 1.899999976158142,
+          "frameMs": 31.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 8,
+          "renderMs": 6.600000023841858,
+          "layoutMs": 4.599999964237213,
+          "imageMs": 2.5,
+          "frameMs": 34,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 8,
+          "renderMs": 2.800000011920929,
+          "layoutMs": 8.099999964237213,
+          "imageMs": 2.5,
+          "frameMs": 34.39999997615814,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 8,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 6.600000023841858,
+          "imageMs": 1.899999976158142,
+          "frameMs": 31.399999976158142,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 8,
+          "renderMs": 3.300000011920929,
+          "layoutMs": 5,
+          "imageMs": 1.899999976158142,
+          "frameMs": 33.59999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 9,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 7.699999988079071,
+          "imageMs": 3.199999988079071,
+          "frameMs": 35.80000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 9,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 6.699999988079071,
+          "imageMs": 7.300000011920929,
+          "frameMs": 47.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 9,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 4.899999976158142,
+          "imageMs": 13.5,
+          "frameMs": 49.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 9,
+          "renderMs": 4.600000023841858,
+          "layoutMs": 4.899999976158142,
+          "imageMs": 2.5,
+          "frameMs": 33.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 10,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 6.400000035762787,
+          "imageMs": 2,
+          "frameMs": 32.60000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 10,
+          "renderMs": 2.299999952316284,
+          "layoutMs": 4.600000023841858,
+          "imageMs": 1.5,
+          "frameMs": 32.799999952316284,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 10,
+          "renderMs": 4.600000023841858,
+          "layoutMs": 4,
+          "imageMs": 2.399999976158142,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 10,
+          "renderMs": 2.599999964237213,
+          "layoutMs": 7.400000035762787,
+          "imageMs": 2.399999976158142,
+          "frameMs": 33.799999952316284,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 11,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 1.5,
+          "frameMs": 33.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 11,
+          "renderMs": 4.199999988079071,
+          "layoutMs": 4.300000011920929,
+          "imageMs": 2.399999976158142,
+          "frameMs": 33.39999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 11,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 7.200000047683716,
+          "imageMs": 2.599999964237213,
+          "frameMs": 32.19999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 11,
+          "renderMs": 1.800000011920929,
+          "layoutMs": 6.100000023841858,
+          "imageMs": 1.7999999523162842,
+          "frameMs": 34.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 12,
+          "renderMs": 4.700000047683716,
+          "layoutMs": 4.5,
+          "imageMs": 2.299999952316284,
+          "frameMs": 32.40000003576279,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 12,
+          "renderMs": 2.599999964237213,
+          "layoutMs": 7.5,
+          "imageMs": 2.600000023841858,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 12,
+          "renderMs": 1.699999988079071,
+          "layoutMs": 6.300000011920929,
+          "imageMs": 2,
+          "frameMs": 34.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 12,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 4.800000011920929,
+          "imageMs": 1.5999999642372131,
+          "frameMs": 32.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 13,
+          "renderMs": 3,
+          "layoutMs": 7.799999952316284,
+          "imageMs": 2.400000035762787,
+          "frameMs": 32,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 13,
+          "renderMs": 2,
+          "layoutMs": 6.600000023841858,
+          "imageMs": 2,
+          "frameMs": 33.90000003576279,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 13,
+          "renderMs": 2.400000035762787,
+          "layoutMs": 4.599999964237213,
+          "imageMs": 1.600000023841858,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 13,
+          "renderMs": 4.600000023841858,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 3.400000035762787,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 14,
+          "renderMs": 2.200000047683716,
+          "layoutMs": 6.199999988079071,
+          "imageMs": 2.599999964237213,
+          "frameMs": 32.700000047683716,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 14,
+          "renderMs": 3.099999964237213,
+          "layoutMs": 5,
+          "imageMs": 1.4000000357627869,
+          "frameMs": 33.799999952316284,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 14,
+          "renderMs": 4.300000011920929,
+          "layoutMs": 5.5,
+          "imageMs": 2.400000035762787,
+          "frameMs": 32.60000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 14,
+          "renderMs": 2.799999952316284,
+          "layoutMs": 7.5,
+          "imageMs": 2.400000035762787,
+          "frameMs": 34.09999996423721,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 15,
+          "renderMs": 2.100000023841858,
+          "layoutMs": 4.399999976158142,
+          "imageMs": 1.5,
+          "frameMs": 33.40000003576279,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 15,
+          "renderMs": 4.5,
+          "layoutMs": 4.299999952316284,
+          "imageMs": 2.300000011920929,
+          "frameMs": 32.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 15,
+          "renderMs": 2.5,
+          "layoutMs": 7.900000035762787,
+          "imageMs": 15.800000011920929,
+          "frameMs": 49.90000003576279,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 15,
+          "renderMs": 2.200000047683716,
+          "layoutMs": 6.599999964237213,
+          "imageMs": 8,
+          "frameMs": 34.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 16,
+          "renderMs": 4.699999988079071,
+          "layoutMs": 4.099999964237213,
+          "imageMs": 2.300000011920929,
+          "frameMs": 32.299999952316284,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 16,
+          "renderMs": 3,
+          "layoutMs": 7.800000011920929,
+          "imageMs": 2.699999988079071,
+          "frameMs": 33,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 16,
+          "renderMs": 2,
+          "layoutMs": 6.199999988079071,
+          "imageMs": 1.9000000357627869,
+          "frameMs": 34.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 16,
+          "renderMs": 2.800000011920929,
+          "layoutMs": 5.199999988079071,
+          "imageMs": 13.600000023841858,
+          "frameMs": 48.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 17,
+          "renderMs": 2.200000047683716,
+          "layoutMs": 7.5,
+          "imageMs": 3.199999988079071,
+          "frameMs": 34.30000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 17,
+          "renderMs": 2,
+          "layoutMs": 6,
+          "imageMs": 2.199999988079071,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 17,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 4.800000011920929,
+          "imageMs": 1.5,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 17,
+          "renderMs": 5.199999988079071,
+          "layoutMs": 4.300000011920929,
+          "imageMs": 2.300000011920929,
+          "frameMs": 34.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 18,
+          "renderMs": 2,
+          "layoutMs": 6.200000047683716,
+          "imageMs": 1.7999999523162842,
+          "frameMs": 32.700000047683716,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 18,
+          "renderMs": 2.100000023841858,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 1.399999976158142,
+          "frameMs": 32.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 18,
+          "renderMs": 4.100000023841858,
+          "layoutMs": 4.100000023841858,
+          "imageMs": 2.299999952316284,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 18,
+          "renderMs": 2.5,
+          "layoutMs": 7.600000023841858,
+          "imageMs": 2.5,
+          "frameMs": 33.80000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 19,
+          "renderMs": 2.100000023841858,
+          "layoutMs": 4.800000011920929,
+          "imageMs": 1.5,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 19,
+          "renderMs": 4.5,
+          "layoutMs": 4.299999952316284,
+          "imageMs": 2.400000035762787,
+          "frameMs": 32.59999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 19,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 7.800000011920929,
+          "imageMs": 2.599999964237213,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 19,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 6.100000023841858,
+          "imageMs": 2.100000023841858,
+          "frameMs": 34.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 20,
+          "renderMs": 4.5,
+          "layoutMs": 4.099999964237213,
+          "imageMs": 2.5,
+          "frameMs": 33,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 20,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 7.399999976158142,
+          "imageMs": 2.5,
+          "frameMs": 32.80000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 20,
+          "renderMs": 1.9000000357627869,
+          "layoutMs": 6.299999952316284,
+          "imageMs": 1.800000011920929,
+          "frameMs": 33.60000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 20,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 4.800000011920929,
+          "imageMs": 1.699999988079071,
+          "frameMs": 32.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        }
+      ],
+      "errors": []
+    },
+    {
+      "revision": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+      "metrics": {
+        "Legislature": {
+          "renderMs": {
+            "p50": 4.8,
+            "p95": 5.8
+          },
+          "layoutMs": {
+            "p50": 4.4,
+            "p95": 5
+          },
+          "imageMs": {
+            "p50": 2.5,
+            "p95": 3
+          },
+          "frameMs": {
+            "p50": 33.2,
+            "p95": 34
+          }
+        },
+        "People": {
+          "renderMs": {
+            "p50": 2.7,
+            "p95": 3.2
+          },
+          "layoutMs": {
+            "p50": 7.6,
+            "p95": 8.8
+          },
+          "imageMs": {
+            "p50": 2.5,
+            "p95": 4
+          },
+          "frameMs": {
+            "p50": 33.5,
+            "p95": 36.3
+          }
+        },
+        "Elections": {
+          "renderMs": {
+            "p50": 2.1,
+            "p95": 3
+          },
+          "layoutMs": {
+            "p50": 6.5,
+            "p95": 6.9
+          },
+          "imageMs": {
+            "p50": 1.9,
+            "p95": 6.3
+          },
+          "frameMs": {
+            "p50": 33.2,
+            "p95": 34.3
+          }
+        },
+        "State": {
+          "renderMs": {
+            "p50": 2.4,
+            "p95": 2.9
+          },
+          "layoutMs": {
+            "p50": 4.7,
+            "p95": 5.9
+          },
+          "imageMs": {
+            "p50": 1.6,
+            "p95": 12.2
+          },
+          "frameMs": {
+            "p50": 33.3,
+            "p95": 49.4
+          }
+        }
+      },
+      "rows": [
+        {
+          "screen": "Legislature",
+          "round": 0,
+          "renderMs": 64.10000002384186,
+          "layoutMs": 13.5,
+          "imageMs": 21,
+          "frameMs": 120.39999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 0,
+          "renderMs": 5.199999988079071,
+          "layoutMs": 14.800000011920929,
+          "imageMs": 27.600000023841858,
+          "frameMs": 67.30000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 0,
+          "renderMs": 9.699999988079071,
+          "layoutMs": 20.80000001192093,
+          "imageMs": 10.599999964237213,
+          "frameMs": 65.59999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 0,
+          "renderMs": 3.600000023841858,
+          "layoutMs": 15.5,
+          "imageMs": 13.199999988079071,
+          "frameMs": 49.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 1,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 7.399999976158142,
+          "imageMs": 2.5,
+          "frameMs": 34.80000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 1,
+          "renderMs": 2.5,
+          "layoutMs": 6.699999988079071,
+          "imageMs": 1.800000011920929,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 1,
+          "renderMs": 2.5,
+          "layoutMs": 4.900000035762787,
+          "imageMs": 1.5999999642372131,
+          "frameMs": 31.900000035762787,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 1,
+          "renderMs": 5.5,
+          "layoutMs": 4.799999952316284,
+          "imageMs": 2.700000047683716,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 2,
+          "renderMs": 3,
+          "layoutMs": 6.800000011920929,
+          "imageMs": 1.899999976158142,
+          "frameMs": 33.09999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 2,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 4.800000011920929,
+          "imageMs": 1.5,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 2,
+          "renderMs": 6.300000011920929,
+          "layoutMs": 4.399999976158142,
+          "imageMs": 2.399999976158142,
+          "frameMs": 33,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 2,
+          "renderMs": 2.800000011920929,
+          "layoutMs": 7.699999988079071,
+          "imageMs": 2.5,
+          "frameMs": 33.5,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 3,
+          "renderMs": 2.5,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 12.199999988079071,
+          "frameMs": 49.39999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 3,
+          "renderMs": 4.800000011920929,
+          "layoutMs": 4.5,
+          "imageMs": 2.5,
+          "frameMs": 34,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 3,
+          "renderMs": 3.199999988079071,
+          "layoutMs": 7.599999964237213,
+          "imageMs": 2.400000035762787,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 3,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 6.800000011920929,
+          "imageMs": 6,
+          "frameMs": 32.39999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 4,
+          "renderMs": 5.200000047683716,
+          "layoutMs": 4.299999952316284,
+          "imageMs": 2.400000035762787,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 4,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 7.599999964237213,
+          "imageMs": 2.400000035762787,
+          "frameMs": 33.80000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 4,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 6.399999976158142,
+          "imageMs": 1.800000011920929,
+          "frameMs": 32.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 4,
+          "renderMs": 2.599999964237213,
+          "layoutMs": 5,
+          "imageMs": 2,
+          "frameMs": 34.59999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 5,
+          "renderMs": 2.5,
+          "layoutMs": 7,
+          "imageMs": 3,
+          "frameMs": 32.39999997615814,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 5,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 6.200000047683716,
+          "imageMs": 1.7999999523162842,
+          "frameMs": 34.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 5,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 1.4000000357627869,
+          "frameMs": 31.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 5,
+          "renderMs": 4.900000035762787,
+          "layoutMs": 5,
+          "imageMs": 2.699999988079071,
+          "frameMs": 34,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 6,
+          "renderMs": 3,
+          "layoutMs": 6.800000011920929,
+          "imageMs": 2,
+          "frameMs": 33.60000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 6,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 4.900000035762787,
+          "imageMs": 1.5,
+          "frameMs": 32.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 6,
+          "renderMs": 4.700000047683716,
+          "layoutMs": 4.399999976158142,
+          "imageMs": 2.5,
+          "frameMs": 32.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 6,
+          "renderMs": 2.5,
+          "layoutMs": 8.5,
+          "imageMs": 2.600000023841858,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 7,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 4.5,
+          "imageMs": 1.5,
+          "frameMs": 34,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 7,
+          "renderMs": 5.399999976158142,
+          "layoutMs": 5.300000011920929,
+          "imageMs": 2.5,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 7,
+          "renderMs": 2.800000011920929,
+          "layoutMs": 8.799999952316284,
+          "imageMs": 3.600000023841858,
+          "frameMs": 35,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 7,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 6.800000011920929,
+          "imageMs": 2.100000023841858,
+          "frameMs": 31.899999976158142,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 8,
+          "renderMs": 4.800000011920929,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 2.400000035762787,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 8,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 8.800000011920929,
+          "imageMs": 2.599999964237213,
+          "frameMs": 33.5,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 8,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 6.700000047683716,
+          "imageMs": 1.7999999523162842,
+          "frameMs": 33,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 8,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 5.899999976158142,
+          "imageMs": 1.9000000357627869,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 9,
+          "renderMs": 2.799999952316284,
+          "layoutMs": 7.5,
+          "imageMs": 3.600000023841858,
+          "frameMs": 36.299999952316284,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 9,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 6.5,
+          "imageMs": 8,
+          "frameMs": 46.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 9,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 5,
+          "imageMs": 11.400000035762787,
+          "frameMs": 33.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 9,
+          "renderMs": 4.800000011920929,
+          "layoutMs": 4.399999976158142,
+          "imageMs": 2.5,
+          "frameMs": 33,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 10,
+          "renderMs": 2.200000047683716,
+          "layoutMs": 6,
+          "imageMs": 2.199999988079071,
+          "frameMs": 33.200000047683716,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 10,
+          "renderMs": 3.299999952316284,
+          "layoutMs": 4.5,
+          "imageMs": 1.5,
+          "frameMs": 33,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 10,
+          "renderMs": 4.400000035762787,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 2.300000011920929,
+          "frameMs": 35,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 10,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 7.199999988079071,
+          "imageMs": 2.400000035762787,
+          "frameMs": 32.80000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 11,
+          "renderMs": 2.400000035762787,
+          "layoutMs": 4.299999952316284,
+          "imageMs": 1.4000000357627869,
+          "frameMs": 32.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 11,
+          "renderMs": 4.299999952316284,
+          "layoutMs": 4.300000011920929,
+          "imageMs": 2.5,
+          "frameMs": 33.59999996423721,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 11,
+          "renderMs": 2.899999976158142,
+          "layoutMs": 7.800000011920929,
+          "imageMs": 2.600000023841858,
+          "frameMs": 33.09999996423721,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 11,
+          "renderMs": 1.800000011920929,
+          "layoutMs": 6.899999976158142,
+          "imageMs": 1.800000011920929,
+          "frameMs": 32.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 12,
+          "renderMs": 5.800000011920929,
+          "layoutMs": 4.099999964237213,
+          "imageMs": 3.100000023841858,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 12,
+          "renderMs": 3,
+          "layoutMs": 7.300000011920929,
+          "imageMs": 2.400000035762787,
+          "frameMs": 33.200000047683716,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 12,
+          "renderMs": 2,
+          "layoutMs": 6.399999976158142,
+          "imageMs": 1.800000011920929,
+          "frameMs": 34.299999952316284,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 12,
+          "renderMs": 2.900000035762787,
+          "layoutMs": 5.300000011920929,
+          "imageMs": 1.699999988079071,
+          "frameMs": 32,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 13,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 7.5,
+          "imageMs": 2.400000035762787,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 13,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 6.5,
+          "imageMs": 2,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 13,
+          "renderMs": 2.099999964237213,
+          "layoutMs": 6.199999988079071,
+          "imageMs": 1.5,
+          "frameMs": 33.299999952316284,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 13,
+          "renderMs": 4.600000023841858,
+          "layoutMs": 4.5,
+          "imageMs": 2.399999976158142,
+          "frameMs": 33.60000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 14,
+          "renderMs": 2.899999976158142,
+          "layoutMs": 6.199999988079071,
+          "imageMs": 1.800000011920929,
+          "frameMs": 32,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 14,
+          "renderMs": 2.100000023841858,
+          "layoutMs": 4.5,
+          "imageMs": 1.699999988079071,
+          "frameMs": 33.40000003576279,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 14,
+          "renderMs": 4.399999976158142,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 2.600000023841858,
+          "frameMs": 33.799999952316284,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 14,
+          "renderMs": 2.600000023841858,
+          "layoutMs": 7.800000011920929,
+          "imageMs": 2.5,
+          "frameMs": 34,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 15,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 1.600000023841858,
+          "frameMs": 33.10000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 15,
+          "renderMs": 4.899999976158142,
+          "layoutMs": 4.100000023841858,
+          "imageMs": 2.399999976158142,
+          "frameMs": 33.89999997615814,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 15,
+          "renderMs": 2.799999952316284,
+          "layoutMs": 7.900000035762787,
+          "imageMs": 18.30000001192093,
+          "frameMs": 49.59999996423721,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 15,
+          "renderMs": 2.100000023841858,
+          "layoutMs": 6.899999976158142,
+          "imageMs": 6.300000011920929,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 16,
+          "renderMs": 5,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 2.600000023841858,
+          "frameMs": 32.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 16,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 7.400000035762787,
+          "imageMs": 2.5,
+          "frameMs": 33.5,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 16,
+          "renderMs": 1.800000011920929,
+          "layoutMs": 6.300000011920929,
+          "imageMs": 1.899999976158142,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 16,
+          "renderMs": 2.399999976158142,
+          "layoutMs": 5,
+          "imageMs": 13.600000023841858,
+          "frameMs": 50.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "People",
+          "round": 17,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 7.099999964237213,
+          "imageMs": 2.400000035762787,
+          "frameMs": 32.69999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 17,
+          "renderMs": 2,
+          "layoutMs": 6.600000023841858,
+          "imageMs": 2,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 17,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 4.799999952316284,
+          "imageMs": 1.4000000357627869,
+          "frameMs": 34.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 17,
+          "renderMs": 4.199999988079071,
+          "layoutMs": 4.5,
+          "imageMs": 3,
+          "frameMs": 31.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "Elections",
+          "round": 18,
+          "renderMs": 2.100000023841858,
+          "layoutMs": 6.299999952316284,
+          "imageMs": 1.800000011920929,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 18,
+          "renderMs": 2.300000011920929,
+          "layoutMs": 4.600000023841858,
+          "imageMs": 1.5,
+          "frameMs": 34.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 18,
+          "renderMs": 4.400000035762787,
+          "layoutMs": 4.699999988079071,
+          "imageMs": 2.600000023841858,
+          "frameMs": 33,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 18,
+          "renderMs": 2.5,
+          "layoutMs": 7.600000023841858,
+          "imageMs": 2.5,
+          "frameMs": 32.30000001192093,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "State",
+          "round": 19,
+          "renderMs": 2.200000047683716,
+          "layoutMs": 4.5,
+          "imageMs": 1.699999988079071,
+          "frameMs": 33.30000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        },
+        {
+          "screen": "Legislature",
+          "round": 19,
+          "renderMs": 4.399999976158142,
+          "layoutMs": 4.199999988079071,
+          "imageMs": 2.400000035762787,
+          "frameMs": 33.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 19,
+          "renderMs": 2.599999964237213,
+          "layoutMs": 7.900000035762787,
+          "imageMs": 2.699999988079071,
+          "frameMs": 33.69999998807907,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 19,
+          "renderMs": 2,
+          "layoutMs": 6.300000011920929,
+          "imageMs": 1.9000000357627869,
+          "frameMs": 33.5,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "Legislature",
+          "round": 20,
+          "renderMs": 5.199999988079071,
+          "layoutMs": 4.400000035762787,
+          "imageMs": 2.599999964237213,
+          "frameMs": 32.80000001192093,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 913
+        },
+        {
+          "screen": "People",
+          "round": 20,
+          "renderMs": 4.399999976158142,
+          "layoutMs": 10.600000023841858,
+          "imageMs": 4,
+          "frameMs": 34.59999996423721,
+          "visibleImages": 5,
+          "decodeFailures": 0,
+          "nodes": 687
+        },
+        {
+          "screen": "Elections",
+          "round": 20,
+          "renderMs": 2.699999988079071,
+          "layoutMs": 7.5,
+          "imageMs": 2,
+          "frameMs": 32.19999998807907,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 485
+        },
+        {
+          "screen": "State",
+          "round": 20,
+          "renderMs": 2.199999988079071,
+          "layoutMs": 4.700000047683716,
+          "imageMs": 1.5999999642372131,
+          "frameMs": 33.60000002384186,
+          "visibleImages": 1,
+          "decodeFailures": 0,
+          "nodes": 323
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
