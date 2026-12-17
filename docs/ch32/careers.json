@@ -1,0 +1,8328 @@
+{
+ "base": "5b7e875f791320e5613962651e657c2639ab53d7",
+ "driver": "054199f68d756fe766f1337349eabcfae6dbda7ac02b1ededdcb2b87aca47785",
+ "node": "v24.24.0",
+ "v8": "13.6.233.17-node.66",
+ "platform": "linux",
+ "arch": "x64",
+ "playwright": "1.62.1",
+ "rules": "d54410c06bca3503e8f0b381c5cfa28ca52c86376513a80ac175803bfb421fe1",
+ "rows": [
+  {
+   "job": {
+    "st": "PA",
+    "pt": "D",
+    "strategy": "cautious",
+    "sd": 520219,
+    "q": 32,
+    "parity": true
+   },
+   "direct": [
+    {
+     "node": {
+      "q": 0,
+      "rng": [
+       1214349506,
+       1057772728
+      ],
+      "step": 0.0006279999997786945,
+      "serialize": 12.464856000000509,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 700385,
+      "sha256": "488d1fbacc51bc84b28850684664f08e88decee0fbafbf838529264d8ea6f14e"
+     },
+     "browser": {
+      "q": 0,
+      "rng": [
+       1214349506,
+       1057772728
+      ],
+      "step": 0,
+      "serialize": 11.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 700385,
+      "sha256": "488d1fbacc51bc84b28850684664f08e88decee0fbafbf838529264d8ea6f14e"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 1,
+      "rng": [
+       401597342,
+       1437174407
+      ],
+      "step": 470.44086100000004,
+      "serialize": 13.702802000000702,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 989862,
+      "sha256": "ec6382c907601d84ebfc5187de5d789c507741402a3c4901391fd16d3c66313a"
+     },
+     "browser": {
+      "q": 1,
+      "rng": [
+       401597342,
+       1437174407
+      ],
+      "step": 250.59999999997672,
+      "serialize": 9.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 989862,
+      "sha256": "ec6382c907601d84ebfc5187de5d789c507741402a3c4901391fd16d3c66313a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 2,
+      "rng": [
+       1443139891,
+       -511366703
+      ],
+      "step": 135.75970099999995,
+      "serialize": 10.459514999999556,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1048967,
+      "sha256": "55b1fe87642da93ffb545b511d81915caedd3745a35a1b93c6e5fcba5be46035"
+     },
+     "browser": {
+      "q": 2,
+      "rng": [
+       1443139891,
+       -511366703
+      ],
+      "step": 93.90000000002328,
+      "serialize": 8.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1048967,
+      "sha256": "55b1fe87642da93ffb545b511d81915caedd3745a35a1b93c6e5fcba5be46035"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 3,
+      "rng": [
+       1149493603,
+       1451412301
+      ],
+      "step": 125.68671199999972,
+      "serialize": 11.84255899999971,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1128691,
+      "sha256": "a653bdfe69067a9eb92d1112367513f6690e9c10953990a925ec64f448bdf7cd"
+     },
+     "browser": {
+      "q": 3,
+      "rng": [
+       1149493603,
+       1451412301
+      ],
+      "step": 93.40000000002328,
+      "serialize": 11.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1128691,
+      "sha256": "a653bdfe69067a9eb92d1112367513f6690e9c10953990a925ec64f448bdf7cd"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 4,
+      "rng": [
+       -769657013,
+       1966272674
+      ],
+      "step": 216.08103599999959,
+      "serialize": 16.414216999999553,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1203139,
+      "sha256": "b1b17f9098f67eb50cb82263ad8cd9ff7c71bfa969ed564cee2e879296c7e9d0"
+     },
+     "browser": {
+      "q": 4,
+      "rng": [
+       -769657013,
+       1966272674
+      ],
+      "step": 146.30000000004657,
+      "serialize": 14.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1203139,
+      "sha256": "b1b17f9098f67eb50cb82263ad8cd9ff7c71bfa969ed564cee2e879296c7e9d0"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 5,
+      "rng": [
+       -1687562671,
+       1849297377
+      ],
+      "step": 277.5887210000001,
+      "serialize": 16.35083500000019,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1284011,
+      "sha256": "b0351ca3a1771d9b1524cdd11b20a951b00e371f2cd9e001dfc0ac9624e025e4"
+     },
+     "browser": {
+      "q": 5,
+      "rng": [
+       -1687562671,
+       1849297377
+      ],
+      "step": 161.30000000004657,
+      "serialize": 14.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1284011,
+      "sha256": "b0351ca3a1771d9b1524cdd11b20a951b00e371f2cd9e001dfc0ac9624e025e4"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 6,
+      "rng": [
+       1433734179,
+       -1930809546
+      ],
+      "step": 188.00367800000004,
+      "serialize": 14.93127800000002,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1355481,
+      "sha256": "33e7d0ef1e3383aaa0f49e2f9234af820a92c94df6102fabe77d605f05325cfb"
+     },
+     "browser": {
+      "q": 6,
+      "rng": [
+       1433734179,
+       -1930809546
+      ],
+      "step": 119.40000000002328,
+      "serialize": 12.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1355481,
+      "sha256": "33e7d0ef1e3383aaa0f49e2f9234af820a92c94df6102fabe77d605f05325cfb"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 7,
+      "rng": [
+       1088744453,
+       1088664607
+      ],
+      "step": 831.4058689999993,
+      "serialize": 33.0730650000005,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": false,
+        "q": 7
+       }
+      ],
+      "off": -1,
+      "change": {
+       "from": 0,
+       "to": -1
+      },
+      "utf8": 1467650,
+      "sha256": "0ec693126c05d4dfcf37dc1758be9ab779fc841259f1c8989af37da87de198bb"
+     },
+     "browser": {
+      "q": 7,
+      "rng": [
+       1088744453,
+       1088664607
+      ],
+      "step": 494.69999999995343,
+      "serialize": 13.5,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": false,
+        "q": 7
+       }
+      ],
+      "off": -1,
+      "change": {
+       "from": 0,
+       "to": -1
+      },
+      "utf8": 1467650,
+      "sha256": "0ec693126c05d4dfcf37dc1758be9ab779fc841259f1c8989af37da87de198bb"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 8,
+      "rng": [
+       -442513478,
+       1603524980
+      ],
+      "step": 276.2299630000016,
+      "serialize": 18.035291000000143,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1570859,
+      "sha256": "8ef2a17064120c22f03a83c281eff325345f9744b3d36c5ba383cdcc61a25df4"
+     },
+     "browser": {
+      "q": 8,
+      "rng": [
+       -442513478,
+       1603524980
+      ],
+      "step": 197.89999999990687,
+      "serialize": 21,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1570859,
+      "sha256": "8ef2a17064120c22f03a83c281eff325345f9744b3d36c5ba383cdcc61a25df4"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 9,
+      "rng": [
+       1614511923,
+       854714013
+      ],
+      "step": 653.0431759999992,
+      "serialize": 21.58810099999937,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1640496,
+      "sha256": "be809c98458feec9940ecb895bdac663d37d11c96b5f417ff66582e038d20c1a"
+     },
+     "browser": {
+      "q": 9,
+      "rng": [
+       1614511923,
+       854714013
+      ],
+      "step": 392.39999999990687,
+      "serialize": 14.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1640496,
+      "sha256": "be809c98458feec9940ecb895bdac663d37d11c96b5f417ff66582e038d20c1a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 10,
+      "rng": [
+       1463900629,
+       -1093827097
+      ],
+      "step": 592.6278839999995,
+      "serialize": 26.612444999998843,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1747965,
+      "sha256": "9b42e462ab2cff129d6598b915e7f907e63f427a94524b312d78dce97f3e6d54"
+     },
+     "browser": {
+      "q": 10,
+      "rng": [
+       1463900629,
+       -1093827097
+      ],
+      "step": 260.79999999993015,
+      "serialize": 15.300000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1747965,
+      "sha256": "9b42e462ab2cff129d6598b915e7f907e63f427a94524b312d78dce97f3e6d54"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 11,
+      "rng": [
+       1817242611,
+       -1346261088
+      ],
+      "step": 551.5198069999988,
+      "serialize": 23.845674000000145,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1821097,
+      "sha256": "e4ceca7c2317739b5b2b839190a7a9dd69dd46d6d106bdbdecd075c3e296e234"
+     },
+     "browser": {
+      "q": 11,
+      "rng": [
+       1817242611,
+       -1346261088
+      ],
+      "step": 307.80000000004657,
+      "serialize": 24.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1821097,
+      "sha256": "e4ceca7c2317739b5b2b839190a7a9dd69dd46d6d106bdbdecd075c3e296e234"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 12,
+      "rng": [
+       -1034051557,
+       -831400715
+      ],
+      "step": 450.0680169999996,
+      "serialize": 22.87936499999887,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1885910,
+      "sha256": "521b926cfc2ff03fac3671f55b6b59f9893ed572c7efe4daec7d1b1dd87904e3"
+     },
+     "browser": {
+      "q": 12,
+      "rng": [
+       -1034051557,
+       -831400715
+      ],
+      "step": 250.80000000004657,
+      "serialize": 19,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1885910,
+      "sha256": "521b926cfc2ff03fac3671f55b6b59f9893ed572c7efe4daec7d1b1dd87904e3"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 13,
+      "rng": [
+       1094491341,
+       -1516270485
+      ],
+      "step": 484.0311039999997,
+      "serialize": 24.45118999999977,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1973196,
+      "sha256": "f9747a51bc076d5178210568ef7c6a0c03a5a71deaa8257122c0f1bdfc7ca355"
+     },
+     "browser": {
+      "q": 13,
+      "rng": [
+       1094491341,
+       -1516270485
+      ],
+      "step": 225.60000000009313,
+      "serialize": 41.09999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1973196,
+      "sha256": "f9747a51bc076d5178210568ef7c6a0c03a5a71deaa8257122c0f1bdfc7ca355"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 14,
+      "rng": [
+       1240857132,
+       -1633245782
+      ],
+      "step": 448.5735359999999,
+      "serialize": 34.02840400000059,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2031212,
+      "sha256": "f09fee0bc0cbfc3524ee9a806ee0e2de47cdd46a4388f61d28541942ca7c9334"
+     },
+     "browser": {
+      "q": 14,
+      "rng": [
+       1240857132,
+       -1633245782
+      ],
+      "step": 234.90000000002328,
+      "serialize": 17.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2031212,
+      "sha256": "f09fee0bc0cbfc3524ee9a806ee0e2de47cdd46a4388f61d28541942ca7c9334"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 15,
+      "rng": [
+       1117996197,
+       43463234
+      ],
+      "step": 1075.8922740000016,
+      "serialize": 52.18364400000064,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2133588,
+      "sha256": "2a386e7b9ae2bd6b57e8b97678564d1d405cc53b98c8130f1bf4f1ae09d8c7be"
+     },
+     "browser": {
+      "q": 15,
+      "rng": [
+       1117996197,
+       43463234
+      ],
+      "step": 544.5,
+      "serialize": 25.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2133588,
+      "sha256": "2a386e7b9ae2bd6b57e8b97678564d1d405cc53b98c8130f1bf4f1ae09d8c7be"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 16,
+      "rng": [
+       -1282378795,
+       -991417721
+      ],
+      "step": 277.45200099999784,
+      "serialize": 40.71745799999917,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2200787,
+      "sha256": "b8cc803a6847ce56ea8acd411c06f147d3446a66ea48712a5d7b23c4d8095297"
+     },
+     "browser": {
+      "q": 16,
+      "rng": [
+       -1282378795,
+       -991417721
+      ],
+      "step": 155.30000000004657,
+      "serialize": 27.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2200787,
+      "sha256": "b8cc803a6847ce56ea8acd411c06f147d3446a66ea48712a5d7b23c4d8095297"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 17,
+      "rng": [
+       1895282952,
+       1355008465
+      ],
+      "step": 252.3969810000017,
+      "serialize": 35.01329899999837,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2269815,
+      "sha256": "8288ad72ac6fc282f16ffcf85e8a677764b5c3c2fec214de98b6fc23d73c559f"
+     },
+     "browser": {
+      "q": 17,
+      "rng": [
+       1895282952,
+       1355008465
+      ],
+      "step": 185.29999999993015,
+      "serialize": 39.5,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2269815,
+      "sha256": "8288ad72ac6fc282f16ffcf85e8a677764b5c3c2fec214de98b6fc23d73c559f"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 18,
+      "rng": [
+       -1606330283,
+       -593532645
+      ],
+      "step": 214.24376199999824,
+      "serialize": 30.874196000000666,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2328116,
+      "sha256": "31e679235b104c410928ff4f8e8aa4bde73b04e23bba3fca07db9f71a0560f39"
+     },
+     "browser": {
+      "q": 18,
+      "rng": [
+       -1606330283,
+       -593532645
+      ],
+      "step": 110.29999999993015,
+      "serialize": 23.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2328116,
+      "sha256": "31e679235b104c410928ff4f8e8aa4bde73b04e23bba3fca07db9f71a0560f39"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 19,
+      "rng": [
+       -797823622,
+       -86248572
+      ],
+      "step": 265.33221499999854,
+      "serialize": 31.45673800000077,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2354329,
+      "sha256": "e6392befaeccb9b6c8315cf94a92b339eed14b34867f8913c74e681d1fd0b0ef"
+     },
+     "browser": {
+      "q": 19,
+      "rng": [
+       -797823622,
+       -86248572
+      ],
+      "step": 157.79999999993015,
+      "serialize": 24.70000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2354329,
+      "sha256": "e6392befaeccb9b6c8315cf94a92b339eed14b34867f8913c74e681d1fd0b0ef"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 20,
+      "rng": [
+       1213743979,
+       364670604
+      ],
+      "step": 194.68840199999977,
+      "serialize": 43.67991499999698,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2393539,
+      "sha256": "941de192be5c300728acd7f88e97d987ceefd26999526ef0b04de4a886d114df"
+     },
+     "browser": {
+      "q": 20,
+      "rng": [
+       1213743979,
+       364670604
+      ],
+      "step": 107.70000000006985,
+      "serialize": 30.399999999906868,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2393539,
+      "sha256": "941de192be5c300728acd7f88e97d987ceefd26999526ef0b04de4a886d114df"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 21,
+      "rng": [
+       999191488,
+       2143202317
+      ],
+      "step": 387.2244219999993,
+      "serialize": 37.22531199999867,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2427788,
+      "sha256": "42ce6a4cecd7c5cd20f7202c4bbf95ad3cd89072e86ee2c76401f15ec97d80b5"
+     },
+     "browser": {
+      "q": 21,
+      "rng": [
+       999191488,
+       2143202317
+      ],
+      "step": 204.70000000006985,
+      "serialize": 25.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2427788,
+      "sha256": "42ce6a4cecd7c5cd20f7202c4bbf95ad3cd89072e86ee2c76401f15ec97d80b5"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 22,
+      "rng": [
+       -1934527274,
+       -437174463
+      ],
+      "step": 390.20136600000114,
+      "serialize": 33.40588000000207,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2447677,
+      "sha256": "a571976653068c7e761e021c5329f89434d44fb563763a10be60d212820f6e91"
+     },
+     "browser": {
+      "q": 22,
+      "rng": [
+       -1934527274,
+       -437174463
+      ],
+      "step": 181.90000000002328,
+      "serialize": 22.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2447677,
+      "sha256": "a571976653068c7e761e021c5329f89434d44fb563763a10be60d212820f6e91"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 23,
+      "rng": [
+       -801293169,
+       167686804
+      ],
+      "step": 1207.7769530000005,
+      "serialize": 37.22122099999979,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2532304,
+      "sha256": "c398e4f2bcc2779921d20d2ab2ac437a5b8748bc027b91c2b51efff71fff85b8"
+     },
+     "browser": {
+      "q": 23,
+      "rng": [
+       -801293169,
+       167686804
+      ],
+      "step": 668.7000000000698,
+      "serialize": 50,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2532304,
+      "sha256": "c398e4f2bcc2779921d20d2ab2ac437a5b8748bc027b91c2b51efff71fff85b8"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 24,
+      "rng": [
+       -362195796,
+       -1780854306
+      ],
+      "step": 252.22003899999982,
+      "serialize": 66.7042279999987,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2551301,
+      "sha256": "0b7d2583d5e8aa094eae2221fb4cd62e065448f93f194335ab28276ae31d498b"
+     },
+     "browser": {
+      "q": 24,
+      "rng": [
+       -362195796,
+       -1780854306
+      ],
+      "step": 303.70000000006985,
+      "serialize": 195.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2551301,
+      "sha256": "0b7d2583d5e8aa094eae2221fb4cd62e065448f93f194335ab28276ae31d498b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 25,
+      "rng": [
+       -1016760366,
+       54042304
+      ],
+      "step": 422.6766239999997,
+      "serialize": 35.17409499999849,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2576188,
+      "sha256": "e9226f35d4dda749fd73aab176d220a0786ef6923b1afa098baad3735914bc34"
+     },
+     "browser": {
+      "q": 25,
+      "rng": [
+       -1016760366,
+       54042304
+      ],
+      "step": 216.09999999997672,
+      "serialize": 25.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2576188,
+      "sha256": "e9226f35d4dda749fd73aab176d220a0786ef6923b1afa098baad3735914bc34"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 26,
+      "rng": [
+       283877768,
+       -830227357
+      ],
+      "step": 457.48310299999866,
+      "serialize": 78.18883500000084,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2607819,
+      "sha256": "cbf85a01457f4d87877a3873ddde5f1a36720d66886fe4cc2e850b3f4c312211"
+     },
+     "browser": {
+      "q": 26,
+      "rng": [
+       283877768,
+       -830227357
+      ],
+      "step": 228.30000000004657,
+      "serialize": 26.899999999906868,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2607819,
+      "sha256": "cbf85a01457f4d87877a3873ddde5f1a36720d66886fe4cc2e850b3f4c312211"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 27,
+      "rng": [
+       -1401322254,
+       -131119693
+      ],
+      "step": 394.81167699999787,
+      "serialize": 71.58729099999982,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2636375,
+      "sha256": "5a4a003cd8fb164a7b4e3278924afdcd72c0d09e085f2c8bf2972de661778970"
+     },
+     "browser": {
+      "q": 27,
+      "rng": [
+       -1401322254,
+       -131119693
+      ],
+      "step": 204.19999999995343,
+      "serialize": 28.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2636375,
+      "sha256": "5a4a003cd8fb164a7b4e3278924afdcd72c0d09e085f2c8bf2972de661778970"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 28,
+      "rng": [
+       -465847905,
+       951635153
+      ],
+      "step": 471.9975510000004,
+      "serialize": 32.55973299999823,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2663490,
+      "sha256": "b3dc2971f40adc23998b32381ca6944cba1118a77e6b734e3a0a51e75f93b810"
+     },
+     "browser": {
+      "q": 28,
+      "rng": [
+       -465847905,
+       951635153
+      ],
+      "step": 213.59999999997672,
+      "serialize": 26.70000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2663490,
+      "sha256": "b3dc2971f40adc23998b32381ca6944cba1118a77e6b734e3a0a51e75f93b810"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 29,
+      "rng": [
+       462964850,
+       -932964760
+      ],
+      "step": 383.36633399999846,
+      "serialize": 30.561381999999867,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2687123,
+      "sha256": "33d76f7d447df3123b95fcdd194139bd7f77dad657b79dca15002b0f0a9ebae5"
+     },
+     "browser": {
+      "q": 29,
+      "rng": [
+       462964850,
+       -932964760
+      ],
+      "step": 219.19999999995343,
+      "serialize": 34,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2687123,
+      "sha256": "33d76f7d447df3123b95fcdd194139bd7f77dad657b79dca15002b0f0a9ebae5"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 30,
+      "rng": [
+       -1820434845,
+       1349520229
+      ],
+      "step": 452.88733899999716,
+      "serialize": 47.79323600000134,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2717168,
+      "sha256": "d702a9ef5c9bb6bd4de554d9d3bc7b0cde194201b4bf35a47721b01865a04d02"
+     },
+     "browser": {
+      "q": 30,
+      "rng": [
+       -1820434845,
+       1349520229
+      ],
+      "step": 245.19999999995343,
+      "serialize": 50.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2717168,
+      "sha256": "d702a9ef5c9bb6bd4de554d9d3bc7b0cde194201b4bf35a47721b01865a04d02"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 31,
+      "rng": [
+       -109313876,
+       -234771802
+      ],
+      "step": 1165.405620999998,
+      "serialize": 59.30413199999748,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2849083,
+      "sha256": "b80ff32db143673bf3ca72198833d15afd73f92c535b16611461a0c35e8985ec"
+     },
+     "browser": {
+      "q": 31,
+      "rng": [
+       -109313876,
+       -234771802
+      ],
+      "step": 604,
+      "serialize": 39.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2849083,
+      "sha256": "b80ff32db143673bf3ca72198833d15afd73f92c535b16611461a0c35e8985ec"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 32,
+      "rng": [
+       954042867,
+       216147374
+      ],
+      "step": 394.19620900000155,
+      "serialize": 34.148269999997865,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2922308,
+      "sha256": "5629fcfd5701a92c5581e6610f649ce81b54dc72a136e7380f27d58dff703449"
+     },
+     "browser": {
+      "q": 32,
+      "rng": [
+       954042867,
+       216147374
+      ],
+      "step": 175,
+      "serialize": 73,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2922308,
+      "sha256": "5629fcfd5701a92c5581e6610f649ce81b54dc72a136e7380f27d58dff703449"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    }
+   ],
+   "browserToNode": [
+    {
+     "q": 16,
+     "rng": [
+      -1282378795,
+      -991417721
+     ],
+     "step": 0.0005059999966761097,
+     "serialize": 30.431021000003966,
+     "loadMs": 91.23584500000288,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2200787,
+     "sha256": "b8cc803a6847ce56ea8acd411c06f147d3446a66ea48712a5d7b23c4d8095297",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      1895282952,
+      1355008465
+     ],
+     "step": 488.28086500000063,
+     "serialize": 28.25576000000001,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2269815,
+     "sha256": "8288ad72ac6fc282f16ffcf85e8a677764b5c3c2fec214de98b6fc23d73c559f",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -1606330283,
+      -593532645
+     ],
+     "step": 220.79008199999953,
+     "serialize": 34.04882899999939,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2328116,
+     "sha256": "31e679235b104c410928ff4f8e8aa4bde73b04e23bba3fca07db9f71a0560f39",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -797823622,
+      -86248572
+     ],
+     "step": 264.47485099999903,
+     "serialize": 38.50696800000151,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2354329,
+     "sha256": "e6392befaeccb9b6c8315cf94a92b339eed14b34867f8913c74e681d1fd0b0ef",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "nodeToBrowser": [
+    {
+     "q": 16,
+     "rng": [
+      -1282378795,
+      -991417721
+     ],
+     "step": 0,
+     "serialize": 33.09999999997672,
+     "loadMs": 59.800000000046566,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2200787,
+     "sha256": "b8cc803a6847ce56ea8acd411c06f147d3446a66ea48712a5d7b23c4d8095297",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      1895282952,
+      1355008465
+     ],
+     "step": 351.19999999995343,
+     "serialize": 53.40000000002328,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2269815,
+     "sha256": "8288ad72ac6fc282f16ffcf85e8a677764b5c3c2fec214de98b6fc23d73c559f",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -1606330283,
+      -593532645
+     ],
+     "step": 124.59999999997672,
+     "serialize": 25.29999999993015,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2328116,
+     "sha256": "31e679235b104c410928ff4f8e8aa4bde73b04e23bba3fca07db9f71a0560f39",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -797823622,
+      -86248572
+     ],
+     "step": 130.90000000002328,
+     "serialize": 27,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2354329,
+     "sha256": "e6392befaeccb9b6c8315cf94a92b339eed14b34867f8913c74e681d1fd0b0ef",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "pass": true,
+   "wallMs": 36942.038
+  },
+  {
+   "job": {
+    "st": "AZ",
+    "pt": "R",
+    "strategy": "chaos",
+    "sd": 660239,
+    "q": 32,
+    "parity": true
+   },
+   "direct": [
+    {
+     "node": {
+      "q": 0,
+      "rng": [
+       282674001,
+       162600036
+      ],
+      "step": 0.0006470000007539056,
+      "serialize": 6.4085139999951934,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 630277,
+      "sha256": "48ab91f8914250243bd9e783069d92496997326d58a7be7acc0099686078b3fb"
+     },
+     "browser": {
+      "q": 0,
+      "rng": [
+       282674001,
+       162600036
+      ],
+      "step": 0,
+      "serialize": 6.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 630277,
+      "sha256": "48ab91f8914250243bd9e783069d92496997326d58a7be7acc0099686078b3fb"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 1,
+      "rng": [
+       -1936784497,
+       1989920346
+      ],
+      "step": 277.8726150000002,
+      "serialize": 9.944440999999642,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 922531,
+      "sha256": "1e0b318fe48cf610171960986fce332e7c746d68d61e461139cb79805f6a6071"
+     },
+     "browser": {
+      "q": 1,
+      "rng": [
+       -1936784497,
+       1989920346
+      ],
+      "step": 202.30000000004657,
+      "serialize": 7.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 922531,
+      "sha256": "1e0b318fe48cf610171960986fce332e7c746d68d61e461139cb79805f6a6071"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 2,
+      "rng": [
+       -22794090,
+       1241109379
+      ],
+      "step": 138.5078130000038,
+      "serialize": 9.4382689999984,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1002294,
+      "sha256": "131cf3f1dafdaf9d6ac86900695168cea189af28b0669e32955a450eaea37eb5"
+     },
+     "browser": {
+      "q": 2,
+      "rng": [
+       -22794090,
+       1241109379
+      ],
+      "step": 112.90000000002328,
+      "serialize": 8.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1002294,
+      "sha256": "131cf3f1dafdaf9d6ac86900695168cea189af28b0669e32955a450eaea37eb5"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 3,
+      "rng": [
+       251454095,
+       -1339267401
+      ],
+      "step": 224.56753200000094,
+      "serialize": 12.176459000002069,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1103753,
+      "sha256": "02a85646fef66c2a981fe90f0c8374ccdbe154fdfd612d16004433fdaea344ba"
+     },
+     "browser": {
+      "q": 3,
+      "rng": [
+       251454095,
+       -1339267401
+      ],
+      "step": 199.90000000002328,
+      "serialize": 11.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1103753,
+      "sha256": "02a85646fef66c2a981fe90f0c8374ccdbe154fdfd612d16004433fdaea344ba"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 4,
+      "rng": [
+       -862520657,
+       -1456242698
+      ],
+      "step": 212.45680500000162,
+      "serialize": 14.565429999995104,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1181835,
+      "sha256": "69552ae014ab50d0151326e7fd6e619a599054656174f2846144caabf908ba34"
+     },
+     "browser": {
+      "q": 4,
+      "rng": [
+       -862520657,
+       -1456242698
+      ],
+      "step": 157,
+      "serialize": 12.399999999906868,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1181835,
+      "sha256": "69552ae014ab50d0151326e7fd6e619a599054656174f2846144caabf908ba34"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 5,
+      "rng": [
+       675398868,
+       -941382325
+      ],
+      "step": 147.3924010000046,
+      "serialize": 13.870625000003201,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1243055,
+      "sha256": "1b9aa4e36819885880a8671752dd604912846373cb33d210d2fd4092074c5484"
+     },
+     "browser": {
+      "q": 5,
+      "rng": [
+       675398868,
+       -941382325
+      ],
+      "step": 107.5,
+      "serialize": 18.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1243055,
+      "sha256": "1b9aa4e36819885880a8671752dd604912846373cb33d210d2fd4092074c5484"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 6,
+      "rng": [
+       494482374,
+       773208191
+      ],
+      "step": 188.1878099999958,
+      "serialize": 14.82386000000406,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1354291,
+      "sha256": "3d6f70f27e63453dc585a55b63e89213e306a0f9ad67901979e104452e1f2b9c"
+     },
+     "browser": {
+      "q": 6,
+      "rng": [
+       494482374,
+       773208191
+      ],
+      "step": 127.40000000002328,
+      "serialize": 13.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1354291,
+      "sha256": "3d6f70f27e63453dc585a55b63e89213e306a0f9ad67901979e104452e1f2b9c"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 7,
+      "rng": [
+       300431969,
+       2088998925
+      ],
+      "step": 639.7954930000051,
+      "serialize": 25.439628000000084,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": true,
+        "q": 7
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 1451274,
+      "sha256": "f8b52bec38321eb5919a212a14ba0f14edc2bbb691e541121d3ca176c58c0c3a"
+     },
+     "browser": {
+      "q": 7,
+      "rng": [
+       300431969,
+       2088998925
+      ],
+      "step": 454.80000000004657,
+      "serialize": 36.09999999997672,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": true,
+        "q": 7
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 1451274,
+      "sha256": "f8b52bec38321eb5919a212a14ba0f14edc2bbb691e541121d3ca176c58c0c3a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 8,
+      "rng": [
+       -565354295,
+       572893594
+      ],
+      "step": 264.2406269999992,
+      "serialize": 26.398309999996854,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1537482,
+      "sha256": "b808b61758a4134955619e49ca6ce1b08a8181825f57846a7b93dbde7b77d425"
+     },
+     "browser": {
+      "q": 8,
+      "rng": [
+       -565354295,
+       572893594
+      ],
+      "step": 175.40000000002328,
+      "serialize": 14.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1537482,
+      "sha256": "b808b61758a4134955619e49ca6ce1b08a8181825f57846a7b93dbde7b77d425"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 9,
+      "rng": [
+       -772330486,
+       1655648440
+      ],
+      "step": 297.98477800000546,
+      "serialize": 21.995875000000524,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1604214,
+      "sha256": "3153a0ec196d5dfa068e1c019c99e9da470ca2d122ec2c43115f554c236d21c0"
+     },
+     "browser": {
+      "q": 9,
+      "rng": [
+       -772330486,
+       1655648440
+      ],
+      "step": 164.30000000004657,
+      "serialize": 23.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1604214,
+      "sha256": "3153a0ec196d5dfa068e1c019c99e9da470ca2d122ec2c43115f554c236d21c0"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 10,
+      "rng": [
+       -1930848332,
+       -292892670
+      ],
+      "step": 214.81839899999613,
+      "serialize": 24.443381999997655,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1685467,
+      "sha256": "3e9d1dc54fcc6a443fef1908ea3935b360701190363d99f6073a69ea6f9b9934"
+     },
+     "browser": {
+      "q": 10,
+      "rng": [
+       -1930848332,
+       -292892670
+      ],
+      "step": 134.70000000006985,
+      "serialize": 21.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1685467,
+      "sha256": "3e9d1dc54fcc6a443fef1908ea3935b360701190363d99f6073a69ea6f9b9934"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 11,
+      "rng": [
+       1855920185,
+       406214994
+      ],
+      "step": 225.38140799999383,
+      "serialize": 28.27140700000018,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1760801,
+      "sha256": "19d981c9e3f57c19b1665aa4ea7b929876fcde4f47f5268a11907edb3e3bccbb"
+     },
+     "browser": {
+      "q": 11,
+      "rng": [
+       1855920185,
+       406214994
+      ],
+      "step": 124.19999999995343,
+      "serialize": 16.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1760801,
+      "sha256": "19d981c9e3f57c19b1665aa4ea7b929876fcde4f47f5268a11907edb3e3bccbb"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 12,
+      "rng": [
+       -849008192,
+       2056864313
+      ],
+      "step": 214.28094299999793,
+      "serialize": 23.50757799999701,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1860828,
+      "sha256": "6460347373e22cc5925c1d44755ed14aa9af659915ccd1601a98e096421da264"
+     },
+     "browser": {
+      "q": 12,
+      "rng": [
+       -849008192,
+       2056864313
+      ],
+      "step": 136,
+      "serialize": 18,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1860828,
+      "sha256": "6460347373e22cc5925c1d44755ed14aa9af659915ccd1601a98e096421da264"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 13,
+      "rng": [
+       -999619486,
+       -1155348137
+      ],
+      "step": 362.5128889999978,
+      "serialize": 25.54116300000169,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1899665,
+      "sha256": "f9fbb702ea21fdaca5e046f81b301e02e83778a2f1c4c44e07be82cfe6f459e4"
+     },
+     "browser": {
+      "q": 13,
+      "rng": [
+       -999619486,
+       -1155348137
+      ],
+      "step": 142.80000000004657,
+      "serialize": 18.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1899665,
+      "sha256": "f9fbb702ea21fdaca5e046f81b301e02e83778a2f1c4c44e07be82cfe6f459e4"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 14,
+      "rng": [
+       -510818810,
+       -1904159104
+      ],
+      "step": 191.95862400000624,
+      "serialize": 21.110366000000795,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1981420,
+      "sha256": "6f5e5bb6e3fd706ad870046b773aecc2769e728f833afc4a60d038db87ceca96"
+     },
+     "browser": {
+      "q": 14,
+      "rng": [
+       -510818810,
+       -1904159104
+      ],
+      "step": 112,
+      "serialize": 27.100000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1981420,
+      "sha256": "6f5e5bb6e3fd706ad870046b773aecc2769e728f833afc4a60d038db87ceca96"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 15,
+      "rng": [
+       739718619,
+       596209173
+      ],
+      "step": 692.2953330000018,
+      "serialize": 30.721902999997837,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2030,
+        "office": "seat",
+        "title": "2030 State legislative seat election",
+        "won": true,
+        "q": 15
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2064662,
+      "sha256": "ca4b904bcc373dd332a917481870e0a85d23f13e4f3777c2f210d34be6caf762"
+     },
+     "browser": {
+      "q": 15,
+      "rng": [
+       739718619,
+       596209173
+      ],
+      "step": 297,
+      "serialize": 24.800000000046566,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2030,
+        "office": "seat",
+        "title": "2030 State legislative seat election",
+        "won": true,
+        "q": 15
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2064662,
+      "sha256": "ca4b904bcc373dd332a917481870e0a85d23f13e4f3777c2f210d34be6caf762"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 16,
+      "rng": [
+       434250528,
+       -1984167607
+      ],
+      "step": 272.49991299999965,
+      "serialize": 23.568610999995144,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2136999,
+      "sha256": "e0eec89befa23d03a133bc4d8c75e49248e851536a53619c4656ea2a55770e09"
+     },
+     "browser": {
+      "q": 16,
+      "rng": [
+       434250528,
+       -1984167607
+      ],
+      "step": 147.5,
+      "serialize": 21.300000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2136999,
+      "sha256": "e0eec89befa23d03a133bc4d8c75e49248e851536a53619c4656ea2a55770e09"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 17,
+      "rng": [
+       -1002761006,
+       -269577091
+      ],
+      "step": 215.2880109999969,
+      "serialize": 24.89566300000297,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2213357,
+      "sha256": "46b7e00bfa381c64cb6c70e149424bda78683150e60eb8806ca2c3fe941da468"
+     },
+     "browser": {
+      "q": 17,
+      "rng": [
+       -1002761006,
+       -269577091
+      ],
+      "step": 125.60000000009313,
+      "serialize": 29.399999999906868,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2213357,
+      "sha256": "46b7e00bfa381c64cb6c70e149424bda78683150e60eb8806ca2c3fe941da468"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 18,
+      "rng": [
+       -521536630,
+       2076849095
+      ],
+      "step": 161.51206500000262,
+      "serialize": 28.17394900000363,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2285839,
+      "sha256": "2cc29a2a4a5af82d18c387caa418ef6ffeae58b579169dc2ff91d9d92331790c"
+     },
+     "browser": {
+      "q": 18,
+      "rng": [
+       -521536630,
+       2076849095
+      ],
+      "step": 102.10000000009313,
+      "serialize": 22.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2285839,
+      "sha256": "2cc29a2a4a5af82d18c387caa418ef6ffeae58b579169dc2ff91d9d92331790c"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 19,
+      "rng": [
+       151511337,
+       425285070
+      ],
+      "step": 220.07471200000145,
+      "serialize": 30.463958000000275,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2349516,
+      "sha256": "9b6f34ef0b122e0cbab8e2f27d7e6bb93c0ba24e3044ed895f0e604e8f4c7d08"
+     },
+     "browser": {
+      "q": 19,
+      "rng": [
+       151511337,
+       425285070
+      ],
+      "step": 111.39999999990687,
+      "serialize": 25.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2349516,
+      "sha256": "9b6f34ef0b122e0cbab8e2f27d7e6bb93c0ba24e3044ed895f0e604e8f4c7d08"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 20,
+      "rng": [
+       1707914259,
+       1571981113
+      ],
+      "step": 177.02394999999524,
+      "serialize": 30.048252000000502,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2388889,
+      "sha256": "ec21a115a1ae94ecc7f5246c2ff1386b7874cc3dfb1aab8a7e69795b3392e693"
+     },
+     "browser": {
+      "q": 20,
+      "rng": [
+       1707914259,
+       1571981113
+      ],
+      "step": 102,
+      "serialize": 23.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2388889,
+      "sha256": "ec21a115a1ae94ecc7f5246c2ff1386b7874cc3dfb1aab8a7e69795b3392e693"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 21,
+      "rng": [
+       86655434,
+       -440501194
+      ],
+      "step": 204.90577900000062,
+      "serialize": 42.61357699999644,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2445970,
+      "sha256": "7ed1d412c965ffc3b629ae41da9a71a988439b6cbb7bda7b8bf324251d604aa7"
+     },
+     "browser": {
+      "q": 21,
+      "rng": [
+       86655434,
+       -440501194
+      ],
+      "step": 121.5,
+      "serialize": 29.600000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2445970,
+      "sha256": "7ed1d412c965ffc3b629ae41da9a71a988439b6cbb7bda7b8bf324251d604aa7"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 22,
+      "rng": [
+       -519120539,
+       1018324534
+      ],
+      "step": 184.2992180000001,
+      "serialize": 36.026717000000644,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2469207,
+      "sha256": "eb6a4acbbd5a076d2b742833c603e4b0a8a9212e4fc5d1c1157f983fb5a61343"
+     },
+     "browser": {
+      "q": 22,
+      "rng": [
+       -519120539,
+       1018324534
+      ],
+      "step": 119.30000000004657,
+      "serialize": 27.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2469207,
+      "sha256": "eb6a4acbbd5a076d2b742833c603e4b0a8a9212e4fc5d1c1157f983fb5a61343"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 23,
+      "rng": [
+       -2118962572,
+       -110802818
+      ],
+      "step": 657.7215140000044,
+      "serialize": 31.555140999997093,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2540299,
+      "sha256": "8cb7b3c670910d20a114b57f1131f94f1cea441884686b5e6e6db90e3f248e9b"
+     },
+     "browser": {
+      "q": 23,
+      "rng": [
+       -2118962572,
+       -110802818
+      ],
+      "step": 470.80000000004657,
+      "serialize": 37.699999999953434,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2540299,
+      "sha256": "8cb7b3c670910d20a114b57f1131f94f1cea441884686b5e6e6db90e3f248e9b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 24,
+      "rng": [
+       -134369374,
+       -2123285125
+      ],
+      "step": 227.93382700000075,
+      "serialize": 50.028212000004714,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2579247,
+      "sha256": "3f34875a8a6b65953fa6d495cd156fc17c496ad6ae3e99e87d52fcdf0c710502"
+     },
+     "browser": {
+      "q": 24,
+      "rng": [
+       -134369374,
+       -2123285125
+      ],
+      "step": 107,
+      "serialize": 98.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2579247,
+      "sha256": "3f34875a8a6b65953fa6d495cd156fc17c496ad6ae3e99e87d52fcdf0c710502"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 25,
+      "rng": [
+       1242031760,
+       -1232353870
+      ],
+      "step": 177.76994700000068,
+      "serialize": 36.89457000000402,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2619633,
+      "sha256": "efd7915d7935190563bd2ebc6e34e990f4426c55d7aec747e1c5083532498202"
+     },
+     "browser": {
+      "q": 25,
+      "rng": [
+       1242031760,
+       -1232353870
+      ],
+      "step": 131.79999999993015,
+      "serialize": 31.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2619633,
+      "sha256": "efd7915d7935190563bd2ebc6e34e990f4426c55d7aec747e1c5083532498202"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 26,
+      "rng": [
+       -767119750,
+       -533246206
+      ],
+      "step": 157.26683100000082,
+      "serialize": 30.90340699999797,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2679798,
+      "sha256": "779f5c9910b5c004e9222cfbd8d611617cc5f587f7f26833981e2ff0d802e0bb"
+     },
+     "browser": {
+      "q": 26,
+      "rng": [
+       -767119750,
+       -533246206
+      ],
+      "step": 83.79999999993015,
+      "serialize": 29.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2679798,
+      "sha256": "779f5c9910b5c004e9222cfbd8d611617cc5f587f7f26833981e2ff0d802e0bb"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 27,
+      "rng": [
+       530187587,
+       -25962133
+      ],
+      "step": 242.80475800000568,
+      "serialize": 42.99387099999876,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2682952,
+      "sha256": "9cd29c7786778af1855800e24ab09f9a3d74024aacd283daf8cb779a55fab904"
+     },
+     "browser": {
+      "q": 27,
+      "rng": [
+       530187587,
+       -25962133
+      ],
+      "step": 135.09999999997672,
+      "serialize": 30.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2682952,
+      "sha256": "9cd29c7786778af1855800e24ab09f9a3d74024aacd283daf8cb779a55fab904"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 28,
+      "rng": [
+       1299898042,
+       985275216
+      ],
+      "step": 182.63852799999586,
+      "serialize": 40.01768799999991,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2728946,
+      "sha256": "ac708ae7388793aea9455393624f3830cd62b96719f01160fef80fa2bf596b91"
+     },
+     "browser": {
+      "q": 28,
+      "rng": [
+       1299898042,
+       985275216
+      ],
+      "step": 104.5,
+      "serialize": 31.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2728946,
+      "sha256": "ac708ae7388793aea9455393624f3830cd62b96719f01160fef80fa2bf596b91"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 29,
+      "rng": [
+       -1697761917,
+       -1027207091
+      ],
+      "step": 177.65962099999888,
+      "serialize": 51.91532200000074,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2773438,
+      "sha256": "4772ce0edbeb9e1fe83b4f9d0e99b5b883ec0aa86358257e47552bdc03680b88"
+     },
+     "browser": {
+      "q": 29,
+      "rng": [
+       -1697761917,
+       -1027207091
+      ],
+      "step": 98.09999999997672,
+      "serialize": 32.70000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2773438,
+      "sha256": "4772ce0edbeb9e1fe83b4f9d0e99b5b883ec0aa86358257e47552bdc03680b88"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 30,
+      "rng": [
+       -502277277,
+       -1776018058
+      ],
+      "step": 158.57998300000327,
+      "serialize": 35.582588999997824,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2789339,
+      "sha256": "523eb9d4d6d0ddbbfcfc6e785bd4f41a1b0876f8a2507b45b20bf3982be0577a"
+     },
+     "browser": {
+      "q": 30,
+      "rng": [
+       -502277277,
+       -1776018058
+      ],
+      "step": 71.40000000002328,
+      "serialize": 30.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2789339,
+      "sha256": "523eb9d4d6d0ddbbfcfc6e785bd4f41a1b0876f8a2507b45b20bf3982be0577a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 31,
+      "rng": [
+       -621479388,
+       1934987459
+      ],
+      "step": 479.39226999999664,
+      "serialize": 54.82289100000344,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2886049,
+      "sha256": "28bc1d44ffe6c7a44d1a502a06583beefa7d8e78ee1d4d23ccf7d631a8f1577f"
+     },
+     "browser": {
+      "q": 31,
+      "rng": [
+       -621479388,
+       1934987459
+      ],
+      "step": 296.79999999993015,
+      "serialize": 38.59999999997672,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2886049,
+      "sha256": "28bc1d44ffe6c7a44d1a502a06583beefa7d8e78ee1d4d23ccf7d631a8f1577f"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 32,
+      "rng": [
+       1212502516,
+       -1469048582
+      ],
+      "step": 247.16563999999926,
+      "serialize": 71.15047500000219,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2919961,
+      "sha256": "c0118e13872216f1155d93846207b4792b7674eef08c4a769056e44f18b60f8b"
+     },
+     "browser": {
+      "q": 32,
+      "rng": [
+       1212502516,
+       -1469048582
+      ],
+      "step": 138.09999999997672,
+      "serialize": 30.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2919961,
+      "sha256": "c0118e13872216f1155d93846207b4792b7674eef08c4a769056e44f18b60f8b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    }
+   ],
+   "browserToNode": [
+    {
+     "q": 16,
+     "rng": [
+      434250528,
+      -1984167607
+     ],
+     "step": 0.00024900000425986946,
+     "serialize": 25.815374999998312,
+     "loadMs": 72.58812700000271,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2136999,
+     "sha256": "e0eec89befa23d03a133bc4d8c75e49248e851536a53619c4656ea2a55770e09",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      -1002761006,
+      -269577091
+     ],
+     "step": 448.89564500000415,
+     "serialize": 31.953864999995858,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2213357,
+     "sha256": "46b7e00bfa381c64cb6c70e149424bda78683150e60eb8806ca2c3fe941da468",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -521536630,
+      2076849095
+     ],
+     "step": 174.81254099999933,
+     "serialize": 29.202058999995643,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2285839,
+     "sha256": "2cc29a2a4a5af82d18c387caa418ef6ffeae58b579169dc2ff91d9d92331790c",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      151511337,
+      425285070
+     ],
+     "step": 221.628300999997,
+     "serialize": 37.4746610000002,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2349516,
+     "sha256": "9b6f34ef0b122e0cbab8e2f27d7e6bb93c0ba24e3044ed895f0e604e8f4c7d08",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "nodeToBrowser": [
+    {
+     "q": 16,
+     "rng": [
+      434250528,
+      -1984167607
+     ],
+     "step": 0,
+     "serialize": 214.59999999997672,
+     "loadMs": 55.40000000002328,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2136999,
+     "sha256": "e0eec89befa23d03a133bc4d8c75e49248e851536a53619c4656ea2a55770e09",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      -1002761006,
+      -269577091
+     ],
+     "step": 419.80000000004657,
+     "serialize": 149.29999999993015,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2213357,
+     "sha256": "46b7e00bfa381c64cb6c70e149424bda78683150e60eb8806ca2c3fe941da468",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -521536630,
+      2076849095
+     ],
+     "step": 158.5,
+     "serialize": 40.59999999997672,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2285839,
+     "sha256": "2cc29a2a4a5af82d18c387caa418ef6ffeae58b579169dc2ff91d9d92331790c",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      151511337,
+      425285070
+     ],
+     "step": 266.69999999995343,
+     "serialize": 39.20000000006985,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2349516,
+     "sha256": "9b6f34ef0b122e0cbab8e2f27d7e6bb93c0ba24e3044ed895f0e604e8f4c7d08",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "pass": true,
+   "wallMs": 28593.048
+  },
+  {
+   "job": {
+    "st": "WI",
+    "pt": "D",
+    "strategy": "grassroots",
+    "sd": 739391,
+    "q": 64,
+    "parity": true
+   },
+   "direct": [
+    {
+     "node": {
+      "q": 0,
+      "rng": [
+       236380647,
+       -550561490
+      ],
+      "step": 0.00040099999750964344,
+      "serialize": 34.19219699999667,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 653176,
+      "sha256": "c14cc8fbb33ba6b04b8ca67b25e1c42a52ef71f4234f4c23147d325f4e73af49"
+     },
+     "browser": {
+      "q": 0,
+      "rng": [
+       236380647,
+       -550561490
+      ],
+      "step": 0,
+      "serialize": 26.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 653176,
+      "sha256": "c14cc8fbb33ba6b04b8ca67b25e1c42a52ef71f4234f4c23147d325f4e73af49"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 1,
+      "rng": [
+       -1208207187,
+       -171159811
+      ],
+      "step": 577.0324999999866,
+      "serialize": 16.94075100000191,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 946700,
+      "sha256": "b957443cbb934fdf4414c835b9a11c7eb5b798ba2919528193a74ae1fbeb071b"
+     },
+     "browser": {
+      "q": 1,
+      "rng": [
+       -1208207187,
+       -171159811
+      ],
+      "step": 364.89999999990687,
+      "serialize": 19.100000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 946700,
+      "sha256": "b957443cbb934fdf4414c835b9a11c7eb5b798ba2919528193a74ae1fbeb071b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 2,
+      "rng": [
+       -1494277175,
+       -927547078
+      ],
+      "step": 298.9504939999897,
+      "serialize": 17.72924499999499,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1022950,
+      "sha256": "3b46ea0ecdf4b8adeedf2c7b2f7c4cacab31ebbc43cefe261feb79a312369c69"
+     },
+     "browser": {
+      "q": 2,
+      "rng": [
+       -1494277175,
+       -927547078
+      ],
+      "step": 195,
+      "serialize": 13.600000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1022950,
+      "sha256": "3b46ea0ecdf4b8adeedf2c7b2f7c4cacab31ebbc43cefe261feb79a312369c69"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 3,
+      "rng": [
+       2123396651,
+       723102241
+      ],
+      "step": 332.8168900000019,
+      "serialize": 23.711152000003494,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1099498,
+      "sha256": "9b9ebffbf06fc6b9e798f1080453635e92b84c6bcc6a2a641c3cd2866fdc6ec3"
+     },
+     "browser": {
+      "q": 3,
+      "rng": [
+       2123396651,
+       723102241
+      ],
+      "step": 206.19999999995343,
+      "serialize": 26.300000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1099498,
+      "sha256": "9b9ebffbf06fc6b9e798f1080453635e92b84c6bcc6a2a641c3cd2866fdc6ec3"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 4,
+      "rng": [
+       2130058245,
+       -25708726
+      ],
+      "step": 371.5366789999971,
+      "serialize": 22.13962000000174,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1181585,
+      "sha256": "cb88de7708ba061962616cb45559dcfaa9d91f6800147015ce6017cb0bcdd4bd"
+     },
+     "browser": {
+      "q": 4,
+      "rng": [
+       2130058245,
+       -25708726
+      ],
+      "step": 154.90000000002328,
+      "serialize": 12.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1181585,
+      "sha256": "cb88de7708ba061962616cb45559dcfaa9d91f6800147015ce6017cb0bcdd4bd"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 5,
+      "rng": [
+       -1928542366,
+       -966343284
+      ],
+      "step": 332.0807139999961,
+      "serialize": 32.95738400000846,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1240329,
+      "sha256": "19bc77c4049e9b8d9ef649b2ad3ae358fa327bf14b7220e10500ae81f37a2499"
+     },
+     "browser": {
+      "q": 5,
+      "rng": [
+       -1928542366,
+       -966343284
+      ],
+      "step": 224.30000000004657,
+      "serialize": 19.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1240329,
+      "sha256": "19bc77c4049e9b8d9ef649b2ad3ae358fa327bf14b7220e10500ae81f37a2499"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 6,
+      "rng": [
+       56965538,
+       1308565405
+      ],
+      "step": 341.16629999999714,
+      "serialize": 24.306586000006064,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1292881,
+      "sha256": "b46ccda24c605056cb9deb268a66fbccfba9d0bd29552cb6edb15acca9901620"
+     },
+     "browser": {
+      "q": 6,
+      "rng": [
+       56965538,
+       1308565405
+      ],
+      "step": 170.19999999995343,
+      "serialize": 15,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1292881,
+      "sha256": "b46ccda24c605056cb9deb268a66fbccfba9d0bd29552cb6edb15acca9901620"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 7,
+      "rng": [
+       166553812,
+       -215116226
+      ],
+      "step": 881.3535730000003,
+      "serialize": 28.72777599999972,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1405091,
+      "sha256": "9ea115da3e87590de15fc1ce142ace47275ecfec910f1ad37de8b81a3a5444d5"
+     },
+     "browser": {
+      "q": 7,
+      "rng": [
+       166553812,
+       -215116226
+      ],
+      "step": 491.5,
+      "serialize": 13.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1405091,
+      "sha256": "9ea115da3e87590de15fc1ce142ace47275ecfec910f1ad37de8b81a3a5444d5"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 8,
+      "rng": [
+       413827594,
+       1499474290
+      ],
+      "step": 354.9557399999903,
+      "serialize": 33.98136799999338,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1464949,
+      "sha256": "90c260b910fa4dec32668f95031e6e3052ab9b13938f14cee9affc8a2b6ed937"
+     },
+     "browser": {
+      "q": 8,
+      "rng": [
+       413827594,
+       1499474290
+      ],
+      "step": 244.20000000006985,
+      "serialize": 18.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1464949,
+      "sha256": "90c260b910fa4dec32668f95031e6e3052ab9b13938f14cee9affc8a2b6ed937"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 9,
+      "rng": [
+       703228379,
+       -1336667278
+      ],
+      "step": 328.73395199999504,
+      "serialize": 39.12706299999263,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1521058,
+      "sha256": "830e90533ff65fd6f156069534740b5243683f94d3b40adc245d2b3655314410"
+     },
+     "browser": {
+      "q": 9,
+      "rng": [
+       703228379,
+       -1336667278
+      ],
+      "step": 310.80000000004657,
+      "serialize": 44,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1521058,
+      "sha256": "830e90533ff65fd6f156069534740b5243683f94d3b40adc245d2b3655314410"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 10,
+      "rng": [
+       435641788,
+       -1716983663
+      ],
+      "step": 384.7426179999893,
+      "serialize": 35.156755999996676,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1581456,
+      "sha256": "46bc8cedd7453be7e48c332c0d93b53f670bcf948cf72c71648797ad497d988a"
+     },
+     "browser": {
+      "q": 10,
+      "rng": [
+       435641788,
+       -1716983663
+      ],
+      "step": 224.09999999997672,
+      "serialize": 18.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1581456,
+      "sha256": "46bc8cedd7453be7e48c332c0d93b53f670bcf948cf72c71648797ad497d988a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 11,
+      "rng": [
+       -971064546,
+       941572208
+      ],
+      "step": 401.2320929999987,
+      "serialize": 42.37036300000909,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1620847,
+      "sha256": "835e43824933c523528610b1d1111c9f628cbc6518cb3064716cd4f612f6cd6a"
+     },
+     "browser": {
+      "q": 11,
+      "rng": [
+       -971064546,
+       941572208
+      ],
+      "step": 200.69999999995343,
+      "serialize": 20,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1620847,
+      "sha256": "835e43824933c523528610b1d1111c9f628cbc6518cb3064716cd4f612f6cd6a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 12,
+      "rng": [
+       -968648455,
+       128820044
+      ],
+      "step": 324.50587199999427,
+      "serialize": 42.88000999999349,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1671099,
+      "sha256": "beeaf4f08ec2e64bd2f424b70e58e61489014810e1532b439c661266b996c6cb"
+     },
+     "browser": {
+      "q": 12,
+      "rng": [
+       -968648455,
+       128820044
+      ],
+      "step": 184.19999999995343,
+      "serialize": 20.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1671099,
+      "sha256": "beeaf4f08ec2e64bd2f424b70e58e61489014810e1532b439c661266b996c6cb"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 13,
+      "rng": [
+       825035858,
+       1147633693
+      ],
+      "step": 290.4332890000078,
+      "serialize": 44.369770999997854,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1744051,
+      "sha256": "2ee0cb8ecc7fe3620f72f79654033d3ec5a2f51a3b221ad680c0d0e208234eff"
+     },
+     "browser": {
+      "q": 13,
+      "rng": [
+       825035858,
+       1147633693
+      ],
+      "step": 148.69999999995343,
+      "serialize": 21.100000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1744051,
+      "sha256": "2ee0cb8ecc7fe3620f72f79654033d3ec5a2f51a3b221ad680c0d0e208234eff"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 14,
+      "rng": [
+       373201976,
+       -936366111
+      ],
+      "step": 287.41227299999446,
+      "serialize": 48.58461900000111,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1798255,
+      "sha256": "0fdfe3433834768b6d0dde3aa19bdf0a2016fd47eca00f55b7b0017666b63000"
+     },
+     "browser": {
+      "q": 14,
+      "rng": [
+       373201976,
+       -936366111
+      ],
+      "step": 157.80000000004657,
+      "serialize": 20.399999999906868,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1798255,
+      "sha256": "0fdfe3433834768b6d0dde3aa19bdf0a2016fd47eca00f55b7b0017666b63000"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 15,
+      "rng": [
+       1705249293,
+       -1531234987
+      ],
+      "step": 983.2204199999978,
+      "serialize": 34.51580500000273,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": {
+       "from": -1,
+       "to": 0
+      },
+      "utf8": 1905629,
+      "sha256": "2d4ea4efe441d684ed35f0a1446bf890793f30bc530121184b21051d7afb609a"
+     },
+     "browser": {
+      "q": 15,
+      "rng": [
+       1705249293,
+       -1531234987
+      ],
+      "step": 555.4000000000233,
+      "serialize": 26.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": {
+       "from": -1,
+       "to": 0
+      },
+      "utf8": 1905629,
+      "sha256": "2d4ea4efe441d684ed35f0a1446bf890793f30bc530121184b21051d7afb609a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 16,
+      "rng": [
+       -1477572663,
+       183355529
+      ],
+      "step": 484.8849390000105,
+      "serialize": 35.97055399999954,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2000452,
+      "sha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174"
+     },
+     "browser": {
+      "q": 16,
+      "rng": [
+       -1477572663,
+       183355529
+      ],
+      "step": 283.5999999999767,
+      "serialize": 23.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2000452,
+      "sha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 17,
+      "rng": [
+       443994044,
+       1834004848
+      ],
+      "step": 298.09474000000046,
+      "serialize": 49.850846000001184,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2057007,
+      "sha256": "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41"
+     },
+     "browser": {
+      "q": 17,
+      "rng": [
+       443994044,
+       1834004848
+      ],
+      "step": 188.19999999995343,
+      "serialize": 30.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2057007,
+      "sha256": "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 18,
+      "rng": [
+       -2042136339,
+       2093100433
+      ],
+      "step": 289.99889500001154,
+      "serialize": 61.29022100000293,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2137200,
+      "sha256": "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6"
+     },
+     "browser": {
+      "q": 18,
+      "rng": [
+       -2042136339,
+       2093100433
+      ],
+      "step": 157.19999999995343,
+      "serialize": 29.70000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2137200,
+      "sha256": "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 19,
+      "rng": [
+       -1327876075,
+       1400654363
+      ],
+      "step": 580.5376370000013,
+      "serialize": 31.95166099999915,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2187539,
+      "sha256": "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f"
+     },
+     "browser": {
+      "q": 19,
+      "rng": [
+       -1327876075,
+       1400654363
+      ],
+      "step": 283.19999999995343,
+      "serialize": 30.600000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2187539,
+      "sha256": "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 20,
+      "rng": [
+       1492198187,
+       1915514736
+      ],
+      "step": 300.94287699999404,
+      "serialize": 32.067127000002074,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2281559,
+      "sha256": "97452196fa19ce6670cd7487ab1f713b5be807955e392756574d5200e3385b8e"
+     },
+     "browser": {
+      "q": 20,
+      "rng": [
+       1492198187,
+       1915514736
+      ],
+      "step": 193.20000000006985,
+      "serialize": 25.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2281559,
+      "sha256": "97452196fa19ce6670cd7487ab1f713b5be807955e392756574d5200e3385b8e"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 21,
+      "rng": [
+       -1945473851,
+       -1232756517
+      ],
+      "step": 338.23497900000075,
+      "serialize": 36.91569400001026,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2324127,
+      "sha256": "f4f8d150a9092c45a85b2127aa3330378ad1434b0f2c665f4a23e122e3b511d6"
+     },
+     "browser": {
+      "q": 21,
+      "rng": [
+       -1945473851,
+       -1232756517
+      ],
+      "step": 146.29999999993015,
+      "serialize": 30.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2324127,
+      "sha256": "f4f8d150a9092c45a85b2127aa3330378ad1434b0f2c665f4a23e122e3b511d6"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 22,
+      "rng": [
+       -663319114,
+       -1349731814
+      ],
+      "step": 389.9158160000079,
+      "serialize": 36.76392700000724,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2383846,
+      "sha256": "fefe1ebdc93a297cad1c809ebc3604bb8f9b99c85eee1f498538d01a29337c39"
+     },
+     "browser": {
+      "q": 22,
+      "rng": [
+       -663319114,
+       -1349731814
+      ],
+      "step": 178.80000000004657,
+      "serialize": 32.70000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2383846,
+      "sha256": "fefe1ebdc93a297cad1c809ebc3604bb8f9b99c85eee1f498538d01a29337c39"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 23,
+      "rng": [
+       -1354661201,
+       894871675
+      ],
+      "step": 913.2273260000075,
+      "serialize": 46.59462699999858,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2535305,
+      "sha256": "1adea38492575d2cb6239433f4da58f6e49a3d83e19b2a91f0d008f062365907"
+     },
+     "browser": {
+      "q": 23,
+      "rng": [
+       -1354661201,
+       894871675
+      ],
+      "step": 431.5,
+      "serialize": 31.5,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2535305,
+      "sha256": "1adea38492575d2cb6239433f4da58f6e49a3d83e19b2a91f0d008f062365907"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 24,
+      "rng": [
+       212648818,
+       146060708
+      ],
+      "step": 353.35704099999566,
+      "serialize": 61.314191000012215,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2593359,
+      "sha256": "2ca178d724fe2f4ed245c7c70f82c3a4cb35c53729b981d824502aa7737b5d44"
+     },
+     "browser": {
+      "q": 24,
+      "rng": [
+       212648818,
+       146060708
+      ],
+      "step": 267.80000000004657,
+      "serialize": 56.89999999990687,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2593359,
+      "sha256": "2ca178d724fe2f4ed245c7c70f82c3a4cb35c53729b981d824502aa7737b5d44"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 25,
+      "rng": [
+       629931997,
+       1228815554
+      ],
+      "step": 267.585539000007,
+      "serialize": 63.73613699999987,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2646155,
+      "sha256": "e2a0a84140ec4919c5b646095ef8292053b52bf3a416dafbceb950cfeda66cd2"
+     },
+     "browser": {
+      "q": 25,
+      "rng": [
+       629931997,
+       1228815554
+      ],
+      "step": 215.90000000002328,
+      "serialize": 90,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2646155,
+      "sha256": "e2a0a84140ec4919c5b646095ef8292053b52bf3a416dafbceb950cfeda66cd2"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 26,
+      "rng": [
+       369921706,
+       352122193
+      ],
+      "step": 385.0478299999959,
+      "serialize": 51.57455000000482,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2683536,
+      "sha256": "cf1dd54efcc16936b152ca5c38825841707f660ce2aff9d8cc1f98e322b144d1"
+     },
+     "browser": {
+      "q": 26,
+      "rng": [
+       369921706,
+       352122193
+      ],
+      "step": 114.09999999997672,
+      "serialize": 30.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2683536,
+      "sha256": "cf1dd54efcc16936b152ca5c38825841707f660ce2aff9d8cc1f98e322b144d1"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 27,
+      "rng": [
+       1482981752,
+       -626393865
+      ],
+      "step": 273.847437000004,
+      "serialize": 40.50572000000102,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2731743,
+      "sha256": "71a294d6ce6cbbc86a140e32200dc4c3f81e9e253b505277c19279d1587cb26f"
+     },
+     "browser": {
+      "q": 27,
+      "rng": [
+       1482981752,
+       -626393865
+      ],
+      "step": 121.79999999993015,
+      "serialize": 31.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2731743,
+      "sha256": "71a294d6ce6cbbc86a140e32200dc4c3f81e9e253b505277c19279d1587cb26f"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 28,
+      "rng": [
+       -1684687604,
+       960314257
+      ],
+      "step": 330.3835110000073,
+      "serialize": 43.10629799999879,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2828175,
+      "sha256": "8c5ad66c4ded225d695d535eeabe90135c35bc25f65e9e36f3f949341dd8ef87"
+     },
+     "browser": {
+      "q": 28,
+      "rng": [
+       -1684687604,
+       960314257
+      ],
+      "step": 235.39999999990687,
+      "serialize": 41,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2828175,
+      "sha256": "8c5ad66c4ded225d695d535eeabe90135c35bc25f65e9e36f3f949341dd8ef87"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 29,
+      "rng": [
+       -1338921922,
+       1539115827
+      ],
+      "step": 235.70158900000388,
+      "serialize": 71.16797000000952,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2842110,
+      "sha256": "5e58a13e9c4e6cabe63590b993487d148a7b83688d761c200a727b7d5d600324"
+     },
+     "browser": {
+      "q": 29,
+      "rng": [
+       -1338921922,
+       1539115827
+      ],
+      "step": 122.10000000009313,
+      "serialize": 42.39999999990687,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2842110,
+      "sha256": "5e58a13e9c4e6cabe63590b993487d148a7b83688d761c200a727b7d5d600324"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 30,
+      "rng": [
+       63538909,
+       -225177992
+      ],
+      "step": 237.84560100000817,
+      "serialize": 65.5776909999986,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2887002,
+      "sha256": "55c6b956c482168008f2b331751eeecf6f8700ec413d2522372d96a224c1deed"
+     },
+     "browser": {
+      "q": 30,
+      "rng": [
+       63538909,
+       -225177992
+      ],
+      "step": 163.90000000002328,
+      "serialize": 36.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2887002,
+      "sha256": "55c6b956c482168008f2b331751eeecf6f8700ec413d2522372d96a224c1deed"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 31,
+      "rng": [
+       -1358130748,
+       -1880987520
+      ],
+      "step": 647.5359610000014,
+      "serialize": 71.81124799999816,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2998248,
+      "sha256": "4f326b1aa310c20378bb218e90e9e8c2208c25d58025066619c5be117f9731ca"
+     },
+     "browser": {
+      "q": 31,
+      "rng": [
+       -1358130748,
+       -1880987520
+      ],
+      "step": 348,
+      "serialize": 50.39999999990687,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 2998248,
+      "sha256": "4f326b1aa310c20378bb218e90e9e8c2208c25d58025066619c5be117f9731ca"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 32,
+      "rng": [
+       -268714308,
+       841509548
+      ],
+      "step": 304.0537550000008,
+      "serialize": 69.4599739999976,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3047186,
+      "sha256": "64180d51df36c3c980a0a0eb409fe66f7f6ed887cb9d3f2129221f9da35ec55b"
+     },
+     "browser": {
+      "q": 32,
+      "rng": [
+       -268714308,
+       841509548
+      ],
+      "step": 183.09999999997672,
+      "serialize": 61,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3047186,
+      "sha256": "64180d51df36c3c980a0a0eb409fe66f7f6ed887cb9d3f2129221f9da35ec55b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 33,
+      "rng": [
+       -930855178,
+       1228487527
+      ],
+      "step": 276.70161299999745,
+      "serialize": 75.88273499999195,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3084114,
+      "sha256": "d3d3deacadce231eed23d789f4f00128f6d3e06e5485fc4bbc91766841177bf9"
+     },
+     "browser": {
+      "q": 33,
+      "rng": [
+       -930855178,
+       1228487527
+      ],
+      "step": 212.09999999997672,
+      "serialize": 67.40000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3084114,
+      "sha256": "d3d3deacadce231eed23d789f4f00128f6d3e06e5485fc4bbc91766841177bf9"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 34,
+      "rng": [
+       -589334999,
+       1111512230
+      ],
+      "step": 410.76364200000535,
+      "serialize": 45.078813999993145,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3120799,
+      "sha256": "6a29f3c88b18c08cd68af4fd9da20ade7b7fb5215da56f739b368b3a90ebc947"
+     },
+     "browser": {
+      "q": 34,
+      "rng": [
+       -589334999,
+       1111512230
+      ],
+      "step": 254.40000000002328,
+      "serialize": 52.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3120799,
+      "sha256": "6a29f3c88b18c08cd68af4fd9da20ade7b7fb5215da56f739b368b3a90ebc947"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 35,
+      "rng": [
+       -668428796,
+       1810619894
+      ],
+      "step": 271.81385600000795,
+      "serialize": 60.47386899999401,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3131785,
+      "sha256": "805b6579a7adf73033dc55036b6dd4b52ae65a299ed2cc4fcebf70e9af350473"
+     },
+     "browser": {
+      "q": 35,
+      "rng": [
+       -668428796,
+       1810619894
+      ],
+      "step": 117.59999999997672,
+      "serialize": 37.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3131785,
+      "sha256": "805b6579a7adf73033dc55036b6dd4b52ae65a299ed2cc4fcebf70e9af350473"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 36,
+      "rng": [
+       -1835437648,
+       1061808927
+      ],
+      "step": 221.14661100000376,
+      "serialize": 43.64838699999382,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3131115,
+      "sha256": "a723154129cd16a232b8dab18d6cd6f1325dfcc3618ebb77803bef37d8bc9003"
+     },
+     "browser": {
+      "q": 36,
+      "rng": [
+       -1835437648,
+       1061808927
+      ],
+      "step": 123,
+      "serialize": 49.09999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3131115,
+      "sha256": "a723154129cd16a232b8dab18d6cd6f1325dfcc3618ebb77803bef37d8bc9003"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 37,
+      "rng": [
+       1045247014,
+       2144563773
+      ],
+      "step": 234.81480900000315,
+      "serialize": 83.76292200000898,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3145162,
+      "sha256": "d1a13a0a85c678857d53f1eb32801d41faf4d8435cd2bb07cb3f2856856adf45"
+     },
+     "browser": {
+      "q": 37,
+      "rng": [
+       1045247014,
+       2144563773
+      ],
+      "step": 184.59999999997672,
+      "serialize": 45.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3145162,
+      "sha256": "d1a13a0a85c678857d53f1eb32801d41faf4d8435cd2bb07cb3f2856856adf45"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 38,
+      "rng": [
+       2146485257,
+       1395752806
+      ],
+      "step": 275.3513190000085,
+      "serialize": 57.376885999998194,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3195745,
+      "sha256": "cb6d359113e8de18ba29dcb787d09ab65ce93c95f2459500f91ba828c9198052"
+     },
+     "browser": {
+      "q": 38,
+      "rng": [
+       2146485257,
+       1395752806
+      ],
+      "step": 155.29999999993015,
+      "serialize": 51.90000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3195745,
+      "sha256": "cb6d359113e8de18ba29dcb787d09ab65ce93c95f2459500f91ba828c9198052"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 39,
+      "rng": [
+       -1173107501,
+       -1967070938
+      ],
+      "step": 834.8234410000005,
+      "serialize": 77.6489789999905,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2036,
+        "office": "seat",
+        "title": "2036 State legislative seat election",
+        "won": true,
+        "q": 39
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 3269094,
+      "sha256": "7a8dec47f729060d6b8b2b8f5016af534227c9d11bda35030cf1994900423dd3"
+     },
+     "browser": {
+      "q": 39,
+      "rng": [
+       -1173107501,
+       -1967070938
+      ],
+      "step": 491.5,
+      "serialize": 53,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2036,
+        "office": "seat",
+        "title": "2036 State legislative seat election",
+        "won": true,
+        "q": 39
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 3269094,
+      "sha256": "7a8dec47f729060d6b8b2b8f5016af534227c9d11bda35030cf1994900423dd3"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 40,
+      "rng": [
+       -975537022,
+       -948257289
+      ],
+      "step": 264.50650199998927,
+      "serialize": 69.10578899999382,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3267837,
+      "sha256": "f58e3b04eaf0a81f516e48e1aaa2d399433f4b0d2471140f7f5df448a5884bf7"
+     },
+     "browser": {
+      "q": 40,
+      "rng": [
+       -975537022,
+       -948257289
+      ],
+      "step": 162.39999999990687,
+      "serialize": 51.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3267837,
+      "sha256": "f58e3b04eaf0a81f516e48e1aaa2d399433f4b0d2471140f7f5df448a5884bf7"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 41,
+      "rng": [
+       -1197665813,
+       -433396916
+      ],
+      "step": 256.24698100000387,
+      "serialize": 51.686026999988826,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3321365,
+      "sha256": "33b301a938f09c79a753926b65ec33976322189b1eed90ffb359cfcfba6d8366"
+     },
+     "browser": {
+      "q": 41,
+      "rng": [
+       -1197665813,
+       -433396916
+      ],
+      "step": 135.70000000006985,
+      "serialize": 52.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3321365,
+      "sha256": "33b301a938f09c79a753926b65ec33976322189b1eed90ffb359cfcfba6d8366"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 42,
+      "rng": [
+       -517956252,
+       -1814043553
+      ],
+      "step": 222.93047500000102,
+      "serialize": 52.052999999999884,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3344982,
+      "sha256": "25eb8661f734ae1d1f107d827fb9a0f2a963b20b5b1bde331ef7be1ec2858c5a"
+     },
+     "browser": {
+      "q": 42,
+      "rng": [
+       -517956252,
+       -1814043553
+      ],
+      "step": 144.90000000002328,
+      "serialize": 52.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3344982,
+      "sha256": "25eb8661f734ae1d1f107d827fb9a0f2a963b20b5b1bde331ef7be1ec2858c5a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 43,
+      "rng": [
+       -2052544980,
+       -227335431
+      ],
+      "step": 282.49297999999544,
+      "serialize": 74.27774300001329,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3364307,
+      "sha256": "62128d9ffe43835c6978b439404fb11973b2e1ca34a2cc09f5da25ea3acf2406"
+     },
+     "browser": {
+      "q": 43,
+      "rng": [
+       -2052544980,
+       -227335431
+      ],
+      "step": 246.70000000006985,
+      "serialize": 66.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3364307,
+      "sha256": "62128d9ffe43835c6978b439404fb11973b2e1ca34a2cc09f5da25ea3acf2406"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 44,
+      "rng": [
+       -1779211501,
+       791478218
+      ],
+      "step": 342.85256599998684,
+      "serialize": 102.71284900000319,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3401691,
+      "sha256": "71aec987b9799c06071f0abd1cd6ec4ae14694c265794125c89d3db2f183a3e4"
+     },
+     "browser": {
+      "q": 44,
+      "rng": [
+       -1779211501,
+       791478218
+      ],
+      "step": 185.29999999993015,
+      "serialize": 50.300000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3401691,
+      "sha256": "71aec987b9799c06071f0abd1cd6ec4ae14694c265794125c89d3db2f183a3e4"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 45,
+      "rng": [
+       127202606,
+       1746350670
+      ],
+      "step": 361.75830800000404,
+      "serialize": 72.29162400000496,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3462951,
+      "sha256": "4b53dff3a1980fb479bf1a29c800fd4d7b67548722fe47365bbea5dc09196e8b"
+     },
+     "browser": {
+      "q": 45,
+      "rng": [
+       127202606,
+       1746350670
+      ],
+      "step": 175.19999999995343,
+      "serialize": 54,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3462951,
+      "sha256": "4b53dff3a1980fb479bf1a29c800fd4d7b67548722fe47365bbea5dc09196e8b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 46,
+      "rng": [
+       -1802855107,
+       -1465861780
+      ],
+      "step": 426.40295399999013,
+      "serialize": 63.138388999999734,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3486226,
+      "sha256": "4a2b01374d31f0b9d0eb8e45594afe325692e464d7cbcc6bdaa5c59580db026a"
+     },
+     "browser": {
+      "q": 46,
+      "rng": [
+       -1802855107,
+       -1465861780
+      ],
+      "step": 292.19999999995343,
+      "serialize": 63.300000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3486226,
+      "sha256": "4a2b01374d31f0b9d0eb8e45594afe325692e464d7cbcc6bdaa5c59580db026a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 47,
+      "rng": [
+       -459900693,
+       1538459773
+      ],
+      "step": 695.8987979999947,
+      "serialize": 49.56499700000859,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2038,
+        "office": "seat",
+        "title": "2038 State legislative seat election",
+        "won": true,
+        "q": 47
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 3551540,
+      "sha256": "54d46bcb97c75f043f179f138216e694c414601b48a69b80a3868238f271b318"
+     },
+     "browser": {
+      "q": 47,
+      "rng": [
+       -459900693,
+       1538459773
+      ],
+      "step": 403.5999999999767,
+      "serialize": 50.60000000009313,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2038,
+        "office": "seat",
+        "title": "2038 State legislative seat election",
+        "won": true,
+        "q": 47
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 3551540,
+      "sha256": "54d46bcb97c75f043f179f138216e694c414601b48a69b80a3868238f271b318"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 48,
+      "rng": [
+       723762144,
+       2053320146
+      ],
+      "step": 331.9451330000011,
+      "serialize": 69.6641110000055,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3608727,
+      "sha256": "0f10e4667d01d6e458b8986f2e80ac94eaff187dd1cd50214316adff8e2da661"
+     },
+     "browser": {
+      "q": 48,
+      "rng": [
+       723762144,
+       2053320146
+      ],
+      "step": 185.29999999993015,
+      "serialize": 52.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3608727,
+      "sha256": "0f10e4667d01d6e458b8986f2e80ac94eaff187dd1cd50214316adff8e2da661"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 49,
+      "rng": [
+       204656268,
+       672673509
+      ],
+      "step": 268.5187200000073,
+      "serialize": 76.42773399999714,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3653314,
+      "sha256": "f1f364ab10294e154cefe04ce3c12bbe07348d9a6c9b18ed5a60cd9ddea91a01"
+     },
+     "browser": {
+      "q": 49,
+      "rng": [
+       204656268,
+       672673509
+      ],
+      "step": 138,
+      "serialize": 51.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3653314,
+      "sha256": "f1f364ab10294e154cefe04ce3c12bbe07348d9a6c9b18ed5a60cd9ddea91a01"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 50,
+      "rng": [
+       -709918593,
+       -267961049
+      ],
+      "step": 265.6710549999989,
+      "serialize": 88.61371000000509,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3685538,
+      "sha256": "1826c7bf04677beb4aeefa519f25a833590db420d15c8d47c92cc4b220da4472"
+     },
+     "browser": {
+      "q": 50,
+      "rng": [
+       -709918593,
+       -267961049
+      ],
+      "step": 148.19999999995343,
+      "serialize": 48.40000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3685538,
+      "sha256": "1826c7bf04677beb4aeefa519f25a833590db420d15c8d47c92cc4b220da4472"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 51,
+      "rng": [
+       -740223793,
+       2070888837
+      ],
+      "step": 355.7938839999988,
+      "serialize": 84.90488499999628,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3697641,
+      "sha256": "a3ff5f987f8d2faa19af059e9fe745ae2f5ab637dccb1e6bd45cf0ae951295fe"
+     },
+     "browser": {
+      "q": 51,
+      "rng": [
+       -740223793,
+       2070888837
+      ],
+      "step": 373.89999999990687,
+      "serialize": 87.30000000004657,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3697641,
+      "sha256": "a3ff5f987f8d2faa19af059e9fe745ae2f5ab637dccb1e6bd45cf0ae951295fe"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 52,
+      "rng": [
+       -508102611,
+       -1205264810
+      ],
+      "step": 283.41624600000796,
+      "serialize": 64.96232400000736,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3728770,
+      "sha256": "29d6cfe51ec41c265d689744a3aab0f7562011746b3e04c076941625b0e90093"
+     },
+     "browser": {
+      "q": 52,
+      "rng": [
+       -508102611,
+       -1205264810
+      ],
+      "step": 204.5,
+      "serialize": 60.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3728770,
+      "sha256": "29d6cfe51ec41c265d689744a3aab0f7562011746b3e04c076941625b0e90093"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 53,
+      "rng": [
+       -1817231751,
+       -690404437
+      ],
+      "step": 284.7407579999999,
+      "serialize": 133.0319809999928,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3792864,
+      "sha256": "20a6a721c4ab8fc3dd1a26e74b17001c6002c34025f71f95e0f0d8589abe7d4f"
+     },
+     "browser": {
+      "q": 53,
+      "rng": [
+       -1817231751,
+       -690404437
+      ],
+      "step": 253.09999999997672,
+      "serialize": 63.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3792864,
+      "sha256": "20a6a721c4ab8fc3dd1a26e74b17001c6002c34025f71f95e0f0d8589abe7d4f"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 54,
+      "rng": [
+       1649830781,
+       1840269040
+      ],
+      "step": 267.0046629999997,
+      "serialize": 62.31991399999242,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3816517,
+      "sha256": "251024fe00e2eb4f612b0dbf972af100d494d53b2f369f2e4df35047229df1cb"
+     },
+     "browser": {
+      "q": 54,
+      "rng": [
+       1649830781,
+       1840269040
+      ],
+      "step": 165.5,
+      "serialize": 55.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3816517,
+      "sha256": "251024fe00e2eb4f612b0dbf972af100d494d53b2f369f2e4df35047229df1cb"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 55,
+      "rng": [
+       -353971243,
+       -1447706410
+      ],
+      "step": 1165.275594000006,
+      "serialize": 88.69705000000249,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2040,
+        "office": "seat",
+        "title": "2040 State legislative seat election",
+        "won": true,
+        "q": 55
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 3886081,
+      "sha256": "772004319776b21574fe10f1fd7a5f0f42a1a5e09ce504ecdae765626bd1bd74"
+     },
+     "browser": {
+      "q": 55,
+      "rng": [
+       -353971243,
+       -1447706410
+      ],
+      "step": 516.8999999999069,
+      "serialize": 50,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2040,
+        "office": "seat",
+        "title": "2040 State legislative seat election",
+        "won": true,
+        "q": 55
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 3886081,
+      "sha256": "772004319776b21574fe10f1fd7a5f0f42a1a5e09ce504ecdae765626bd1bd74"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 56,
+      "rng": [
+       -65485164,
+       -1628622904
+      ],
+      "step": 413.2209419999999,
+      "serialize": 159.17947499999718,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3948713,
+      "sha256": "7f0abd97f5ab30b716c484cd3be5bb5a0ddbaed1cca57bec62638cb24a5b6891"
+     },
+     "browser": {
+      "q": 56,
+      "rng": [
+       -65485164,
+       -1628622904
+      ],
+      "step": 342.30000000004657,
+      "serialize": 95.80000000004657,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3948713,
+      "sha256": "7f0abd97f5ab30b716c484cd3be5bb5a0ddbaed1cca57bec62638cb24a5b6891"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 57,
+      "rng": [
+       848174991,
+       -481926861
+      ],
+      "step": 237.69530400000804,
+      "serialize": 108.73308299999917,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3967171,
+      "sha256": "f1a8554d9022be54f5e78cba3e66ccd7c7cbeee252cbe2816842161404401b06"
+     },
+     "browser": {
+      "q": 57,
+      "rng": [
+       848174991,
+       -481926861
+      ],
+      "step": 159.30000000004657,
+      "serialize": 102,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3967171,
+      "sha256": "f1a8554d9022be54f5e78cba3e66ccd7c7cbeee252cbe2816842161404401b06"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 58,
+      "rng": [
+       1453036258,
+       -2054397089
+      ],
+      "step": 308.77732399999513,
+      "serialize": 124.7112189999898,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3989789,
+      "sha256": "da2ce48479d3ee0cc84a94fd63da561759a96c7244ee67d0447bfe566557cc5c"
+     },
+     "browser": {
+      "q": 58,
+      "rng": [
+       1453036258,
+       -2054397089
+      ],
+      "step": 161.79999999993015,
+      "serialize": 52.70000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3989789,
+      "sha256": "da2ce48479d3ee0cc84a94fd63da561759a96c7244ee67d0447bfe566557cc5c"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 59,
+      "rng": [
+       1719708143,
+       -1987125095
+      ],
+      "step": 277.7021010000026,
+      "serialize": 139.30821200000355,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4030890,
+      "sha256": "12e7adeba81b6280c350af24cd2b7106b0b7b7203116992c8619d0df5132f9f0"
+     },
+     "browser": {
+      "q": 59,
+      "rng": [
+       1719708143,
+       -1987125095
+      ],
+      "step": 142.79999999993015,
+      "serialize": 55.40000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4030890,
+      "sha256": "12e7adeba81b6280c350af24cd2b7106b0b7b7203116992c8619d0df5132f9f0"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 60,
+      "rng": [
+       1662428540,
+       -1472264722
+      ],
+      "step": 264.92686000000685,
+      "serialize": 86.99924100001226,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4056775,
+      "sha256": "03596143ce05453bbad4effd916b37906a6f226d02041f5fda112e671fe1475c"
+     },
+     "browser": {
+      "q": 60,
+      "rng": [
+       1662428540,
+       -1472264722
+      ],
+      "step": 132.89999999990687,
+      "serialize": 51.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4056775,
+      "sha256": "03596143ce05453bbad4effd916b37906a6f226d02041f5fda112e671fe1475c"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 61,
+      "rng": [
+       -605818555,
+       -1021345546
+      ],
+      "step": 337.2410760000057,
+      "serialize": 66.87448500000755,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4091858,
+      "sha256": "52f7ca82a14986a7ac49187d646e9929ddb10599953c17edae339bed41d628a9"
+     },
+     "browser": {
+      "q": 61,
+      "rng": [
+       -605818555,
+       -1021345546
+      ],
+      "step": 159.09999999997672,
+      "serialize": 66.30000000004657,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4091858,
+      "sha256": "52f7ca82a14986a7ac49187d646e9929ddb10599953c17edae339bed41d628a9"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 62,
+      "rng": [
+       -737946452,
+       -792555161
+      ],
+      "step": 282.85393800001475,
+      "serialize": 55.90614099998493,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4137414,
+      "sha256": "040dc6677cb220809ab7609bcdb50653f574da4b55687958754d91c9d009a01b"
+     },
+     "browser": {
+      "q": 62,
+      "rng": [
+       -737946452,
+       -792555161
+      ],
+      "step": 232.30000000004657,
+      "serialize": 67.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4137414,
+      "sha256": "040dc6677cb220809ab7609bcdb50653f574da4b55687958754d91c9d009a01b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 63,
+      "rng": [
+       -365931796,
+       -1304999443
+      ],
+      "step": 918.9042849999969,
+      "serialize": 102.5793850000191,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2042,
+        "office": "seat",
+        "title": "2042 State legislative seat election",
+        "won": true,
+        "q": 63
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 4247102,
+      "sha256": "631a8cd2f60e3c56bdfb8e81c8036477e1205813165d2aedb3b8f1a58e36c926"
+     },
+     "browser": {
+      "q": 63,
+      "rng": [
+       -365931796,
+       -1304999443
+      ],
+      "step": 461.19999999995343,
+      "serialize": 67.5,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2042,
+        "office": "seat",
+        "title": "2042 State legislative seat election",
+        "won": true,
+        "q": 63
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 4247102,
+      "sha256": "631a8cd2f60e3c56bdfb8e81c8036477e1205813165d2aedb3b8f1a58e36c926"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 64,
+      "rng": [
+       163166471,
+       1609321216
+      ],
+      "step": 367.4537629999977,
+      "serialize": 83.8626070000173,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4269713,
+      "sha256": "a2245ecf429e471956e061d2ebecf64b8882857a84a90e80090e4b3b7c4a630a"
+     },
+     "browser": {
+      "q": 64,
+      "rng": [
+       163166471,
+       1609321216
+      ],
+      "step": 238.30000000004657,
+      "serialize": 93.40000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 4269713,
+      "sha256": "a2245ecf429e471956e061d2ebecf64b8882857a84a90e80090e4b3b7c4a630a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    }
+   ],
+   "browserToNode": [
+    {
+     "q": 16,
+     "rng": [
+      -1477572663,
+      183355529
+     ],
+     "step": 0.000307999987853691,
+     "serialize": 35.26630899999873,
+     "loadMs": 108.13727600002312,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2000452,
+     "sha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      443994044,
+      1834004848
+     ],
+     "step": 757.7423340000096,
+     "serialize": 43.91017499999725,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2057007,
+     "sha256": "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -2042136339,
+      2093100433
+     ],
+     "step": 300.03351300000213,
+     "serialize": 42.6367559999926,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2137200,
+     "sha256": "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -1327876075,
+      1400654363
+     ],
+     "step": 557.398818000016,
+     "serialize": 45.63565099998959,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2187539,
+     "sha256": "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "nodeToBrowser": [
+    {
+     "q": 16,
+     "rng": [
+      -1477572663,
+      183355529
+     ],
+     "step": 0,
+     "serialize": 67.59999999997672,
+     "loadMs": 62.90000000002328,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2000452,
+     "sha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      443994044,
+      1834004848
+     ],
+     "step": 438,
+     "serialize": 35.199999999953434,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2057007,
+     "sha256": "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -2042136339,
+      2093100433
+     ],
+     "step": 290.29999999993015,
+     "serialize": 71.80000000004657,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2137200,
+     "sha256": "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -1327876075,
+      1400654363
+     ],
+     "step": 315.0999999999767,
+     "serialize": 43.29999999993015,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "change": null,
+     "utf8": 2187539,
+     "sha256": "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "pass": true,
+   "wallMs": 77734.242
+  },
+  {
+   "job": {
+    "st": "CO",
+    "pt": "R",
+    "strategy": "cautious",
+    "sd": 818341,
+    "q": 32,
+    "parity": true
+   },
+   "direct": [
+    {
+     "node": {
+      "q": 0,
+      "rng": [
+       1892269125,
+       833528763
+      ],
+      "step": 0.0003759999817702919,
+      "serialize": 17.442649000004167,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 634845,
+      "sha256": "45d5cd6ddc5c30e11bb0e9fde0ae0a6da0047d9470d787b16372a9ec8849641b"
+     },
+     "browser": {
+      "q": 0,
+      "rng": [
+       1892269125,
+       833528763
+      ],
+      "step": 0,
+      "serialize": 16.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 634845,
+      "sha256": "45d5cd6ddc5c30e11bb0e9fde0ae0a6da0047d9470d787b16372a9ec8849641b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 1,
+      "rng": [
+       92912,
+       -1442294632
+      ],
+      "step": 490.40281400000094,
+      "serialize": 17.262392000004184,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 930420,
+      "sha256": "873da3114926e4693b8a3eacce166984ca2720b66bdabba01c02849e5d50afa0"
+     },
+     "browser": {
+      "q": 1,
+      "rng": [
+       92912,
+       -1442294632
+      ],
+      "step": 270.5999999999767,
+      "serialize": 9.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 930420,
+      "sha256": "873da3114926e4693b8a3eacce166984ca2720b66bdabba01c02849e5d50afa0"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 2,
+      "rng": [
+       -2068754292,
+       -927434259
+      ],
+      "step": 163.4069909999962,
+      "serialize": 18.322543000016594,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 989636,
+      "sha256": "8df766351c093f6c204dba21fafe3e1c932b93e0f13b542aca2c665278632a00"
+     },
+     "browser": {
+      "q": 2,
+      "rng": [
+       -2068754292,
+       -927434259
+      ],
+      "step": 100.79999999993015,
+      "serialize": 11.70000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 989636,
+      "sha256": "8df766351c093f6c204dba21fafe3e1c932b93e0f13b542aca2c665278632a00"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 3,
+      "rng": [
+       -1858447304,
+       -1044409556
+      ],
+      "step": 184.67690399999265,
+      "serialize": 15.272054000000935,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1083398,
+      "sha256": "e30b22e74bf42b6bd9fcc66cb50f27b08b9ad7dd47c2ad76c471c49949386a13"
+     },
+     "browser": {
+      "q": 3,
+      "rng": [
+       -1858447304,
+       -1044409556
+      ],
+      "step": 183.90000000002328,
+      "serialize": 17.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1083398,
+      "sha256": "e30b22e74bf42b6bd9fcc66cb50f27b08b9ad7dd47c2ad76c471c49949386a13"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 4,
+      "rng": [
+       1837405613,
+       1869911103
+      ],
+      "step": 201.9343640000152,
+      "serialize": 21.379695000010543,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1154436,
+      "sha256": "4a52d5fc80926c6d69af2026f28b65d0ae300d794a17f2de9ec087a503af3427"
+     },
+     "browser": {
+      "q": 4,
+      "rng": [
+       1837405613,
+       1869911103
+      ],
+      "step": 147,
+      "serialize": 21.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1154436,
+      "sha256": "4a52d5fc80926c6d69af2026f28b65d0ae300d794a17f2de9ec087a503af3427"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 5,
+      "rng": [
+       -216288991,
+       -78630007
+      ],
+      "step": 298.1319840000069,
+      "serialize": 19.646771999978228,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1223979,
+      "sha256": "882fa076914711ba8ebe4ed2b8585cb850bce0631f77f47a67c9db8210f8ef50"
+     },
+     "browser": {
+      "q": 5,
+      "rng": [
+       -216288991,
+       -78630007
+      ],
+      "step": 184.60000000009313,
+      "serialize": 17.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1223979,
+      "sha256": "882fa076914711ba8ebe4ed2b8585cb850bce0631f77f47a67c9db8210f8ef50"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 6,
+      "rng": [
+       -333264288,
+       -2027171117
+      ],
+      "step": 358.7169999999751,
+      "serialize": 22.54520299998694,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1299459,
+      "sha256": "a7f1b72cfe5599f0d41d39023bd2e0df0a6af18ed597ae5c8c25726233c06dd9"
+     },
+     "browser": {
+      "q": 6,
+      "rng": [
+       -333264288,
+       -2027171117
+      ],
+      "step": 168.80000000004657,
+      "serialize": 16.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1299459,
+      "sha256": "a7f1b72cfe5599f0d41d39023bd2e0df0a6af18ed597ae5c8c25726233c06dd9"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 7,
+      "rng": [
+       1549108811,
+       -23179816
+      ],
+      "step": 828.5116269999999,
+      "serialize": 33.058331000007456,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": false,
+        "q": 7
+       }
+      ],
+      "off": -1,
+      "change": {
+       "from": 0,
+       "to": -1
+      },
+      "utf8": 1403783,
+      "sha256": "dc358aa2ae59f8f9c656d6064a682fca630bc1bf48d4933360ecc1e14bbd4f94"
+     },
+     "browser": {
+      "q": 7,
+      "rng": [
+       1549108811,
+       -23179816
+      ],
+      "step": 553.6999999999534,
+      "serialize": 27.400000000023283,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": false,
+        "q": 7
+       }
+      ],
+      "off": -1,
+      "change": {
+       "from": 0,
+       "to": -1
+      },
+      "utf8": 1403783,
+      "sha256": "dc358aa2ae59f8f9c656d6064a682fca630bc1bf48d4933360ecc1e14bbd4f94"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 8,
+      "rng": [
+       -651866290,
+       -140155113
+      ],
+      "step": 279.0612309999997,
+      "serialize": 33.05497800000012,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1465606,
+      "sha256": "1281d172fb3583348c7cf0cbdaaa0c15ac180a94943c868f48cf94d2d43588a8"
+     },
+     "browser": {
+      "q": 8,
+      "rng": [
+       -651866290,
+       -140155113
+      ],
+      "step": 164.79999999993015,
+      "serialize": 25,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1465606,
+      "sha256": "1281d172fb3583348c7cf0cbdaaa0c15ac180a94943c868f48cf94d2d43588a8"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 9,
+      "rng": [
+       773323441,
+       -257130410
+      ],
+      "step": 283.7979849999829,
+      "serialize": 33.42976600001566,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1527855,
+      "sha256": "2be5949ff808ce8ce4e7f140dbc464ab992d88252ecc34c4c5cb2a14bb1e496e"
+     },
+     "browser": {
+      "q": 9,
+      "rng": [
+       773323441,
+       -257130410
+      ],
+      "step": 172.70000000006985,
+      "serialize": 22.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1527855,
+      "sha256": "2be5949ff808ce8ce4e7f140dbc464ab992d88252ecc34c4c5cb2a14bb1e496e"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 10,
+      "rng": [
+       2006689581,
+       2025354579
+      ],
+      "step": 261.2573249999841,
+      "serialize": 29.103745000000345,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1621168,
+      "sha256": "e3ab0c6550e04c40b27a38be488995e0e5b30b9f42df70cfdb988693e59a5d33"
+     },
+     "browser": {
+      "q": 10,
+      "rng": [
+       2006689581,
+       2025354579
+      ],
+      "step": 185.59999999997672,
+      "serialize": 22.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1621168,
+      "sha256": "e3ab0c6550e04c40b27a38be488995e0e5b30b9f42df70cfdb988693e59a5d33"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 11,
+      "rng": [
+       -39428723,
+       949261327
+      ],
+      "step": 442.6761010000191,
+      "serialize": 26.488679000001866,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1678292,
+      "sha256": "099494ffdaae7e05b8ab2ee7c8d4460ab75908847d5c0d5e88e6e472993d95dc"
+     },
+     "browser": {
+      "q": 11,
+      "rng": [
+       -39428723,
+       949261327
+      ],
+      "step": 199,
+      "serialize": 26.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1678292,
+      "sha256": "099494ffdaae7e05b8ab2ee7c8d4460ab75908847d5c0d5e88e6e472993d95dc"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 12,
+      "rng": [
+       959986823,
+       -431385310
+      ],
+      "step": 281.8771699999925,
+      "serialize": 27.35504300001776,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1776675,
+      "sha256": "4dc23a16348b30f651ed6d33bfdb715822a8921128355eb299ab9959ada0a4a1"
+     },
+     "browser": {
+      "q": 12,
+      "rng": [
+       959986823,
+       -431385310
+      ],
+      "step": 170.40000000002328,
+      "serialize": 18.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1776675,
+      "sha256": "4dc23a16348b30f651ed6d33bfdb715822a8921128355eb299ab9959ada0a4a1"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 13,
+      "rng": [
+       1569093593,
+       -2098101935
+      ],
+      "step": 307.66575599997304,
+      "serialize": 31.861518999998225,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1847245,
+      "sha256": "c06059e03d8e95a8009cce5016d0f322614ee4bd6504148a906c9e296a187b6d"
+     },
+     "browser": {
+      "q": 13,
+      "rng": [
+       1569093593,
+       -2098101935
+      ],
+      "step": 186.20000000006985,
+      "serialize": 22.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1847245,
+      "sha256": "c06059e03d8e95a8009cce5016d0f322614ee4bd6504148a906c9e296a187b6d"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 14,
+      "rng": [
+       147234659,
+       1952007670
+      ],
+      "step": 254.06618500000332,
+      "serialize": 35.067901000002166,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1882846,
+      "sha256": "de79e1146aca90ef16037725307784efa57ee4fa17c4bb526b58a3a15612a43b"
+     },
+     "browser": {
+      "q": 14,
+      "rng": [
+       147234659,
+       1952007670
+      ],
+      "step": 137.10000000009313,
+      "serialize": 24.899999999906868,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1882846,
+      "sha256": "de79e1146aca90ef16037725307784efa57ee4fa17c4bb526b58a3a15612a43b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 15,
+      "rng": [
+       1329585388,
+       -530791916
+      ],
+      "step": 620.822428000014,
+      "serialize": 33.39407300000312,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1993648,
+      "sha256": "829b8fbb90989548a5f91fd4b3eee96015c00bf3e473e6d9b84fae114364004a"
+     },
+     "browser": {
+      "q": 15,
+      "rng": [
+       1329585388,
+       -530791916
+      ],
+      "step": 337.9000000000233,
+      "serialize": 24.5,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 1993648,
+      "sha256": "829b8fbb90989548a5f91fd4b3eee96015c00bf3e473e6d9b84fae114364004a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 16,
+      "rng": [
+       -333800440,
+       168315748
+      ],
+      "step": 270.4781630000216,
+      "serialize": 34.27668900002027,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2059685,
+      "sha256": "a4b51453b2181f5a6a2c0d665c4e436b86add1d96b373812d852e0d4d113d54c"
+     },
+     "browser": {
+      "q": 16,
+      "rng": [
+       -333800440,
+       168315748
+      ],
+      "step": 150.40000000002328,
+      "serialize": 24.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2059685,
+      "sha256": "a4b51453b2181f5a6a2c0d665c4e436b86add1d96b373812d852e0d4d113d54c"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 17,
+      "rng": [
+       -962305313,
+       -580495219
+      ],
+      "step": 204.71931200000108,
+      "serialize": 28.66625199999544,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2134465,
+      "sha256": "5f5af0d1b2cd4f285bef44cabadf47fcdb76f11b20da91324ebbd7ccca7780b2"
+     },
+     "browser": {
+      "q": 17,
+      "rng": [
+       -962305313,
+       -580495219
+      ],
+      "step": 264.19999999995343,
+      "serialize": 28.100000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2134465,
+      "sha256": "5f5af0d1b2cd4f285bef44cabadf47fcdb76f11b20da91324ebbd7ccca7780b2"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 18,
+      "rng": [
+       1015626291,
+       216189639
+      ],
+      "step": 270.40708400000585,
+      "serialize": 30.56787699999404,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2207847,
+      "sha256": "3509173837591a134df610c30596fb42b9c425cbc5cb5de73667b9dda0acda49"
+     },
+     "browser": {
+      "q": 18,
+      "rng": [
+       1015626291,
+       216189639
+      ],
+      "step": 189.19999999995343,
+      "serialize": 31.5,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2207847,
+      "sha256": "3509173837591a134df610c30596fb42b9c425cbc5cb5de73667b9dda0acda49"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 19,
+      "rng": [
+       -1038068313,
+       460132624
+      ],
+      "step": 277.0437770000135,
+      "serialize": 41.310404000018025,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2276121,
+      "sha256": "8fca6eb1c7315afa3cdda74004282734690b6c0179a340747a3acfb9df2ce883"
+     },
+     "browser": {
+      "q": 19,
+      "rng": [
+       -1038068313,
+       460132624
+      ],
+      "step": 133.89999999990687,
+      "serialize": 34.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2276121,
+      "sha256": "8fca6eb1c7315afa3cdda74004282734690b6c0179a340747a3acfb9df2ce883"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 20,
+      "rng": [
+       416511912,
+       911051800
+      ],
+      "step": 236.62391600001138,
+      "serialize": 34.435261999984505,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2336555,
+      "sha256": "ec18506e93c6f01841d37b0a15dd6c6779dac89647ab6d2439e1530ad82185b2"
+     },
+     "browser": {
+      "q": 20,
+      "rng": [
+       416511912,
+       911051800
+      ],
+      "step": 182,
+      "serialize": 43.10000000009313,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2336555,
+      "sha256": "ec18506e93c6f01841d37b0a15dd6c6779dac89647ab6d2439e1530ad82185b2"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 21,
+      "rng": [
+       705912697,
+       -1861148571
+      ],
+      "step": 359.8674849999952,
+      "serialize": 48.317654000013135,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2413700,
+      "sha256": "19ee9c2cea83ea100bce6224d6cda02ad839d4a49ba5e5497b374020642fa40c"
+     },
+     "browser": {
+      "q": 21,
+      "rng": [
+       705912697,
+       -1861148571
+      ],
+      "step": 190.40000000002328,
+      "serialize": 32.90000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2413700,
+      "sha256": "19ee9c2cea83ea100bce6224d6cda02ad839d4a49ba5e5497b374020642fa40c"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 22,
+      "rng": [
+       -2035982474,
+       1685007758
+      ],
+      "step": 221.2243240000098,
+      "serialize": 37.20971099997405,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2452593,
+      "sha256": "45f821b8e852c0636ac268e0cec795486222b2ee199737eb3f79bb0bb83a57a3"
+     },
+     "browser": {
+      "q": 22,
+      "rng": [
+       -2035982474,
+       1685007758
+      ],
+      "step": 130.39999999990687,
+      "serialize": 31.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2452593,
+      "sha256": "45f821b8e852c0636ac268e0cec795486222b2ee199737eb3f79bb0bb83a57a3"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 23,
+      "rng": [
+       -258762869,
+       -173532458
+      ],
+      "step": 974.1789580000041,
+      "serialize": 71.06654999998864,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2555467,
+      "sha256": "cc4f07bb6fe556b333bd804d518ceb011a72ac0a86c0209e6c9bcc7f54c639dd"
+     },
+     "browser": {
+      "q": 23,
+      "rng": [
+       -258762869,
+       -173532458
+      ],
+      "step": 525,
+      "serialize": 35.09999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2555467,
+      "sha256": "cc4f07bb6fe556b333bd804d518ceb011a72ac0a86c0209e6c9bcc7f54c639dd"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 24,
+      "rng": [
+       1413700644,
+       -290507755
+      ],
+      "step": 268.7288769999868,
+      "serialize": 49.24324599999818,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2611652,
+      "sha256": "bec5edd452c436d179ea2fd84e452be566b4581c0fa28e52f5690dffd215c394"
+     },
+     "browser": {
+      "q": 24,
+      "rng": [
+       1413700644,
+       -290507755
+      ],
+      "step": 160.80000000004657,
+      "serialize": 42.5,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2611652,
+      "sha256": "bec5edd452c436d179ea2fd84e452be566b4581c0fa28e52f5690dffd215c394"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 25,
+      "rng": [
+       2015231114,
+       -351118155
+      ],
+      "step": 242.70221899999888,
+      "serialize": 57.10720099997707,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2635198,
+      "sha256": "62837e8c2f6c5511830652e3243c4a8d397df8f3f0a18298feb36144713098c4"
+     },
+     "browser": {
+      "q": 25,
+      "rng": [
+       2015231114,
+       -351118155
+      ],
+      "step": 168.59999999997672,
+      "serialize": 87.40000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2635198,
+      "sha256": "62837e8c2f6c5511830652e3243c4a8d397df8f3f0a18298feb36144713098c4"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 26,
+      "rng": [
+       -595450866,
+       1363472361
+      ],
+      "step": 234.05039700001362,
+      "serialize": 59.291396999993594,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2645749,
+      "sha256": "530e49e4e28ce6a2c8a58c856519d24619934fea78d3b72af79f57f20d9a9f1d"
+     },
+     "browser": {
+      "q": 26,
+      "rng": [
+       -595450866,
+       1363472361
+      ],
+      "step": 283.5,
+      "serialize": 46.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2645749,
+      "sha256": "530e49e4e28ce6a2c8a58c856519d24619934fea78d3b72af79f57f20d9a9f1d"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 27,
+      "rng": [
+       581550377,
+       2062580025
+      ],
+      "step": 230.57204200001433,
+      "serialize": 45.68821100000059,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2677351,
+      "sha256": "8b17fe17f027411492f168bf4bed394e9fd6d04a57c714da7d0b3233576cc369"
+     },
+     "browser": {
+      "q": 27,
+      "rng": [
+       581550377,
+       2062580025
+      ],
+      "step": 120.70000000006985,
+      "serialize": 35.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2677351,
+      "sha256": "8b17fe17f027411492f168bf4bed394e9fd6d04a57c714da7d0b3233576cc369"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 28,
+      "rng": [
+       1460659829,
+       1377710255
+      ],
+      "step": 324.0947589999996,
+      "serialize": 41.058388000004925,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2702498,
+      "sha256": "2ec42e1ae01d616f1d741dbfd903dd1a6a0292ad1a574eb924651b4ca15d1db6"
+     },
+     "browser": {
+      "q": 28,
+      "rng": [
+       1460659829,
+       1377710255
+      ],
+      "step": 140.29999999993015,
+      "serialize": 37.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2702498,
+      "sha256": "2ec42e1ae01d616f1d741dbfd903dd1a6a0292ad1a574eb924651b4ca15d1db6"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 29,
+      "rng": [
+       1133377544,
+       1196793761
+      ],
+      "step": 260.9447779999755,
+      "serialize": 46.75519900000654,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2732527,
+      "sha256": "19a6eb31bfc2938efd13b510da51ac8dc38b6b0b2fabd6b7a85d1da3c0e61760"
+     },
+     "browser": {
+      "q": 29,
+      "rng": [
+       1133377544,
+       1196793761
+      ],
+      "step": 221.59999999997672,
+      "serialize": 40.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2732527,
+      "sha256": "19a6eb31bfc2938efd13b510da51ac8dc38b6b0b2fabd6b7a85d1da3c0e61760"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 30,
+      "rng": [
+       -638492575,
+       447982794
+      ],
+      "step": 227.42262000002665,
+      "serialize": 40.393608000013046,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2753808,
+      "sha256": "d294990d241e43b4ef297b6d4ed84d22e3841f4e4636f9970641c94f645693e0"
+     },
+     "browser": {
+      "q": 30,
+      "rng": [
+       -638492575,
+       447982794
+      ],
+      "step": 115,
+      "serialize": 41.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2753808,
+      "sha256": "d294990d241e43b4ef297b6d4ed84d22e3841f4e4636f9970641c94f645693e0"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 31,
+      "rng": [
+       -1190130465,
+       -358107776
+      ],
+      "step": 733.7713919999951,
+      "serialize": 48.61217999999644,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2881128,
+      "sha256": "2b732b57ffb03d4c827afad1031e3d3eb81268840cbc2f5afe7e701cdd12245b"
+     },
+     "browser": {
+      "q": 31,
+      "rng": [
+       -1190130465,
+       -358107776
+      ],
+      "step": 371.69999999995343,
+      "serialize": 46.70000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2881128,
+      "sha256": "2b732b57ffb03d4c827afad1031e3d3eb81268840cbc2f5afe7e701cdd12245b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 32,
+      "rng": [
+       775979336,
+       1924377213
+      ],
+      "step": 312.07992899999954,
+      "serialize": 53.51915000000736,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2941489,
+      "sha256": "6a8cdbf0da97158915d56891aaab55f456ae975b2f466f75c9bc86a35937b576"
+     },
+     "browser": {
+      "q": 32,
+      "rng": [
+       775979336,
+       1924377213
+      ],
+      "step": 142.20000000006985,
+      "serialize": 33.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2941489,
+      "sha256": "6a8cdbf0da97158915d56891aaab55f456ae975b2f466f75c9bc86a35937b576"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    }
+   ],
+   "browserToNode": [
+    {
+     "q": 16,
+     "rng": [
+      -333800440,
+      168315748
+     ],
+     "step": 0.0002749999985098839,
+     "serialize": 34.69491099999868,
+     "loadMs": 70.75767799999448,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2059685,
+     "sha256": "a4b51453b2181f5a6a2c0d665c4e436b86add1d96b373812d852e0d4d113d54c",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      -962305313,
+      -580495219
+     ],
+     "step": 503.246776999993,
+     "serialize": 42.65932800000883,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2134465,
+     "sha256": "5f5af0d1b2cd4f285bef44cabadf47fcdb76f11b20da91324ebbd7ccca7780b2",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      1015626291,
+      216189639
+     ],
+     "step": 310.1815249999927,
+     "serialize": 37.86852300001192,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2207847,
+     "sha256": "3509173837591a134df610c30596fb42b9c425cbc5cb5de73667b9dda0acda49",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -1038068313,
+      460132624
+     ],
+     "step": 259.46779699999024,
+     "serialize": 42.75956100001349,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2276121,
+     "sha256": "8fca6eb1c7315afa3cdda74004282734690b6c0179a340747a3acfb9df2ce883",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "nodeToBrowser": [
+    {
+     "q": 16,
+     "rng": [
+      -333800440,
+      168315748
+     ],
+     "step": 0,
+     "serialize": 45.59999999997672,
+     "loadMs": 75.09999999997672,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2059685,
+     "sha256": "a4b51453b2181f5a6a2c0d665c4e436b86add1d96b373812d852e0d4d113d54c",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      -962305313,
+      -580495219
+     ],
+     "step": 445.4000000000233,
+     "serialize": 35.699999999953434,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2134465,
+     "sha256": "5f5af0d1b2cd4f285bef44cabadf47fcdb76f11b20da91324ebbd7ccca7780b2",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      1015626291,
+      216189639
+     ],
+     "step": 188.80000000004657,
+     "serialize": 31.5,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2207847,
+     "sha256": "3509173837591a134df610c30596fb42b9c425cbc5cb5de73667b9dda0acda49",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -1038068313,
+      460132624
+     ],
+     "step": 203.29999999993015,
+     "serialize": 37.5,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2276121,
+     "sha256": "8fca6eb1c7315afa3cdda74004282734690b6c0179a340747a3acfb9df2ce883",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "pass": true,
+   "wallMs": 34052.672
+  },
+  {
+   "job": {
+    "st": "GA",
+    "pt": "D",
+    "strategy": "chaos",
+    "sd": 928621,
+    "q": 32,
+    "parity": true
+   },
+   "direct": [
+    {
+     "node": {
+      "q": 0,
+      "rng": [
+       -52244229,
+       1996313895
+      ],
+      "step": 0.00036100001307204366,
+      "serialize": 9.123361000005389,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 693184,
+      "sha256": "e9352497bbf6c890e3a7fd5e36139c5d288a9fdca01a46824b0e1a2358c4c352"
+     },
+     "browser": {
+      "q": 0,
+      "rng": [
+       -52244229,
+       1996313895
+      ],
+      "step": 0,
+      "serialize": 11.300000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 693184,
+      "sha256": "e9352497bbf6c890e3a7fd5e36139c5d288a9fdca01a46824b0e1a2358c4c352"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 1,
+      "rng": [
+       767169529,
+       -2111075313
+      ],
+      "step": 542.090028000006,
+      "serialize": 14.019991999986814,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 995343,
+      "sha256": "023b925c27d5ac6067f82393a6ac1da2443522921e7c49bc49456e7ac6274901"
+     },
+     "browser": {
+      "q": 1,
+      "rng": [
+       767169529,
+       -2111075313
+      ],
+      "step": 338.9000000000233,
+      "serialize": 13.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 995343,
+      "sha256": "023b925c27d5ac6067f82393a6ac1da2443522921e7c49bc49456e7ac6274901"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 2,
+      "rng": [
+       545040738,
+       -396484797
+      ],
+      "step": 247.93204300000798,
+      "serialize": 17.36443600000348,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1070826,
+      "sha256": "b49d5bb6ff24fc3464425b36c66bbde98f959f93c8cc13567ccc9a4a86b57d71"
+     },
+     "browser": {
+      "q": 2,
+      "rng": [
+       545040738,
+       -396484797
+      ],
+      "step": 311.20000000006985,
+      "serialize": 29,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1070826,
+      "sha256": "b49d5bb6ff24fc3464425b36c66bbde98f959f93c8cc13567ccc9a4a86b57d71"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 3,
+      "rng": [
+       -933183093,
+       1758117798
+      ],
+      "step": 293.86339000001317,
+      "serialize": 29.439855000004172,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1158719,
+      "sha256": "3a0e2f6b207197ed0bd8cb21744ee858f31085fe7121eb9b20a9c1f9f2f20268"
+     },
+     "browser": {
+      "q": 3,
+      "rng": [
+       -933183093,
+       1758117798
+      ],
+      "step": 194.69999999995343,
+      "serialize": 18.70000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1158719,
+      "sha256": "3a0e2f6b207197ed0bd8cb21744ee858f31085fe7121eb9b20a9c1f9f2f20268"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 4,
+      "rng": [
+       1856585969,
+       -1518035849
+      ],
+      "step": 255.68057200001203,
+      "serialize": 18.41014500000165,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1249391,
+      "sha256": "d39fd4c6ba82836368b1359c04bb761d178afa8b61b78adb4c87a926391eebcc"
+     },
+     "browser": {
+      "q": 4,
+      "rng": [
+       1856585969,
+       -1518035849
+      ],
+      "step": 154.90000000002328,
+      "serialize": 20.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1249391,
+      "sha256": "d39fd4c6ba82836368b1359c04bb761d178afa8b61b78adb4c87a926391eebcc"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 5,
+      "rng": [
+       -964402999,
+       1742050492
+      ],
+      "step": 220.0585200000205,
+      "serialize": 21.103554000001168,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1314466,
+      "sha256": "d734e0a50e3a300302ed06024bb1134db48e84ba761321897e4ba35a17bee06f"
+     },
+     "browser": {
+      "q": 5,
+      "rng": [
+       -964402999,
+       1742050492
+      ],
+      "step": 123,
+      "serialize": 62.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1314466,
+      "sha256": "d734e0a50e3a300302ed06024bb1134db48e84ba761321897e4ba35a17bee06f"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 6,
+      "rng": [
+       -1705637666,
+       -1661985549
+      ],
+      "step": 280.3287110000092,
+      "serialize": 28.05580599998939,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1410581,
+      "sha256": "e2433c3d05638121beaf0840adb40704baf0bf5b50d970c0e7481bb06bb0518a"
+     },
+     "browser": {
+      "q": 6,
+      "rng": [
+       -1705637666,
+       -1661985549
+      ],
+      "step": 169.19999999995343,
+      "serialize": 17.100000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1410581,
+      "sha256": "e2433c3d05638121beaf0840adb40704baf0bf5b50d970c0e7481bb06bb0518a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 7,
+      "rng": [
+       303375094,
+       917476525
+      ],
+      "step": 1163.800469000009,
+      "serialize": 53.65767399998731,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": true,
+        "q": 7
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 1534809,
+      "sha256": "4d2406a96fa5c20f6191b24ba0e2b35d5125f5324e9a6005ec31b8d1e02bebec"
+     },
+     "browser": {
+      "q": 7,
+      "rng": [
+       303375094,
+       917476525
+      ],
+      "step": 622.5,
+      "serialize": 17.5,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": true,
+        "q": 7
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 1534809,
+      "sha256": "4d2406a96fa5c20f6191b24ba0e2b35d5125f5324e9a6005ec31b8d1e02bebec"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 8,
+      "rng": [
+       1336426637,
+       -1286829373
+      ],
+      "step": 341.9658150000032,
+      "serialize": 23.620125000015832,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1611656,
+      "sha256": "13cf1e4346b164c05f90c728b4753610d26046c92c208bbc36a22cf05b11df96"
+     },
+     "browser": {
+      "q": 8,
+      "rng": [
+       1336426637,
+       -1286829373
+      ],
+      "step": 178.5,
+      "serialize": 21.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1611656,
+      "sha256": "13cf1e4346b164c05f90c728b4753610d26046c92c208bbc36a22cf05b11df96"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 9,
+      "rng": [
+       -517868076,
+       -771969000
+      ],
+      "step": 426.6718830000027,
+      "serialize": 52.943479999987176,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1690921,
+      "sha256": "4aec8d5e32cdfe10eaae161c2239440beb5526c2489ff531751be49f854d2e1c"
+     },
+     "browser": {
+      "q": 9,
+      "rng": [
+       -517868076,
+       -771969000
+      ],
+      "step": 204.90000000002328,
+      "serialize": 22.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1690921,
+      "sha256": "4aec8d5e32cdfe10eaae161c2239440beb5526c2489ff531751be49f854d2e1c"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 10,
+      "rng": [
+       -2041549707,
+       -257108627
+      ],
+      "step": 388.8028500000073,
+      "serialize": 29.581476999999722,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1768320,
+      "sha256": "d88a2da152ccec374f6cf61bf276dc7ae55f0d5a688a97e5f502e54c95a86b7b"
+     },
+     "browser": {
+      "q": 10,
+      "rng": [
+       -2041549707,
+       -257108627
+      ],
+      "step": 210.90000000002328,
+      "serialize": 24.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1768320,
+      "sha256": "d88a2da152ccec374f6cf61bf276dc7ae55f0d5a688a97e5f502e54c95a86b7b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 11,
+      "rng": [
+       -1560325331,
+       -1893520052
+      ],
+      "step": 335.22032399999443,
+      "serialize": 29.626557999989018,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1882541,
+      "sha256": "ca8598afe9185bd552d89adcfc336b02ef04d229b7dd6c588ee74eeb87ecd2d2"
+     },
+     "browser": {
+      "q": 11,
+      "rng": [
+       -1560325331,
+       -1893520052
+      ],
+      "step": 149.69999999995343,
+      "serialize": 25.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1882541,
+      "sha256": "ca8598afe9185bd552d89adcfc336b02ef04d229b7dd6c588ee74eeb87ecd2d2"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 12,
+      "rng": [
+       -1200321755,
+       1020800607
+      ],
+      "step": 285.2259339999873,
+      "serialize": 27.620404000015697,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1974616,
+      "sha256": "a5c6c38fad0c6c9abb5960dd541b06b96c1954364d29e654b28c2bab37ec0d66"
+     },
+     "browser": {
+      "q": 12,
+      "rng": [
+       -1200321755,
+       1020800607
+      ],
+      "step": 159.69999999995343,
+      "serialize": 23.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 1974616,
+      "sha256": "a5c6c38fad0c6c9abb5960dd541b06b96c1954364d29e654b28c2bab37ec0d66"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 13,
+      "rng": [
+       -734249979,
+       -1559576173
+      ],
+      "step": 262.4037499999977,
+      "serialize": 30.684998000011547,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2019502,
+      "sha256": "3ed417f97d737da9b1eca5cd3ff349709174d95f7142cae4c2529a90c357945a"
+     },
+     "browser": {
+      "q": 13,
+      "rng": [
+       -734249979,
+       -1559576173
+      ],
+      "step": 128.40000000002328,
+      "serialize": 26.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2019502,
+      "sha256": "3ed417f97d737da9b1eca5cd3ff349709174d95f7142cae4c2529a90c357945a"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 14,
+      "rng": [
+       -1344271455,
+       155014343
+      ],
+      "step": 278.68057299999055,
+      "serialize": 37.30068099999335,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2095708,
+      "sha256": "34444d75cc92ecd57c9cfc5abd28c10425c4650ea76504acea7974b9926f8873"
+     },
+     "browser": {
+      "q": 14,
+      "rng": [
+       -1344271455,
+       155014343
+      ],
+      "step": 202.90000000002328,
+      "serialize": 32.90000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2095708,
+      "sha256": "34444d75cc92ecd57c9cfc5abd28c10425c4650ea76504acea7974b9926f8873"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 15,
+      "rng": [
+       -804991520,
+       -1831408267
+      ],
+      "step": 1054.0241899999965,
+      "serialize": 34.6728979999898,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2030,
+        "office": "seat",
+        "title": "2030 State legislative seat election",
+        "won": false,
+        "q": 15
+       }
+      ],
+      "off": -1,
+      "change": {
+       "from": 0,
+       "to": -1
+      },
+      "utf8": 2170252,
+      "sha256": "590819e9f1dd0ebe9b96a99d04ae4779840d4a4c4afe28f19913a5156f8110a8"
+     },
+     "browser": {
+      "q": 15,
+      "rng": [
+       -804991520,
+       -1831408267
+      ],
+      "step": 553.5999999999767,
+      "serialize": 34.59999999997672,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2030,
+        "office": "seat",
+        "title": "2030 State legislative seat election",
+        "won": false,
+        "q": 15
+       }
+      ],
+      "off": -1,
+      "change": {
+       "from": 0,
+       "to": -1
+      },
+      "utf8": 2170252,
+      "sha256": "590819e9f1dd0ebe9b96a99d04ae4779840d4a4c4afe28f19913a5156f8110a8"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 16,
+      "rng": [
+       998685184,
+       955029998
+      ],
+      "step": 405.576155000017,
+      "serialize": 88.05706099999952,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2231116,
+      "sha256": "8f1dd1de7a21c5bc64470a7c8989c622ce27a30506bf8307e1c2419a528c81ad"
+     },
+     "browser": {
+      "q": 16,
+      "rng": [
+       998685184,
+       955029998
+      ],
+      "step": 193.29999999993015,
+      "serialize": 29.100000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2231116,
+      "sha256": "8f1dd1de7a21c5bc64470a7c8989c622ce27a30506bf8307e1c2419a528c81ad"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 17,
+      "rng": [
+       1017168581,
+       -1057452309
+      ],
+      "step": 702.014462000021,
+      "serialize": 36.83277300000191,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2268015,
+      "sha256": "0e6002a4065a92f056dffb139bbad154362ac4d23566d5f5b4d30fc7c75ad096"
+     },
+     "browser": {
+      "q": 17,
+      "rng": [
+       1017168581,
+       -1057452309
+      ],
+      "step": 249.09999999997672,
+      "serialize": 36.10000000009313,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2268015,
+      "sha256": "0e6002a4065a92f056dffb139bbad154362ac4d23566d5f5b4d30fc7c75ad096"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 18,
+      "rng": [
+       -991982929,
+       2041115641
+      ],
+      "step": 484.3362650000199,
+      "serialize": 35.540617999999085,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2326039,
+      "sha256": "ca7651c3f025f103eba1a52c9357fa27d834073befe44ac09a61a90b2d3d4ebe"
+     },
+     "browser": {
+      "q": 18,
+      "rng": [
+       -991982929,
+       2041115641
+      ],
+      "step": 357.70000000006985,
+      "serialize": 33.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2326039,
+      "sha256": "ca7651c3f025f103eba1a52c9357fa27d834073befe44ac09a61a90b2d3d4ebe"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 19,
+      "rng": [
+       1305654660,
+       1476551965
+      ],
+      "step": 389.8691439999966,
+      "serialize": 35.19877099999576,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2393234,
+      "sha256": "5eb137e4857abb364fc2d290fb69ea51f1e9042a1f9dbd37318a80bdcf458005"
+     },
+     "browser": {
+      "q": 19,
+      "rng": [
+       1305654660,
+       1476551965
+      ],
+      "step": 167.29999999993015,
+      "serialize": 36.90000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2393234,
+      "sha256": "5eb137e4857abb364fc2d290fb69ea51f1e9042a1f9dbd37318a80bdcf458005"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 20,
+      "rng": [
+       -1587766511,
+       727740998
+      ],
+      "step": 340.25895699998364,
+      "serialize": 43.16092100000242,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2461001,
+      "sha256": "c9d11433ed38e7c0ce18a86ad3920cb683549831551d181001b1cce42e070702"
+     },
+     "browser": {
+      "q": 20,
+      "rng": [
+       -1587766511,
+       727740998
+      ],
+      "step": 226.90000000002328,
+      "serialize": 34.5,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2461001,
+      "sha256": "c9d11433ed38e7c0ce18a86ad3920cb683549831551d181001b1cce42e070702"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 21,
+      "rng": [
+       -1858683899,
+       1178660174
+      ],
+      "step": 403.1842910000123,
+      "serialize": 50.82531200000085,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2512306,
+      "sha256": "a5c6294e524927412a0288e358e7d4194b14a8e808cce9b6295e7dde221cfe7b"
+     },
+     "browser": {
+      "q": 21,
+      "rng": [
+       -1858683899,
+       1178660174
+      ],
+      "step": 149.20000000006985,
+      "serialize": 37.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2512306,
+      "sha256": "a5c6294e524927412a0288e358e7d4194b14a8e808cce9b6295e7dde221cfe7b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 22,
+      "rng": [
+       731685272,
+       -1465657803
+      ],
+      "step": 369.4300809999986,
+      "serialize": 59.5696529999841,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2599679,
+      "sha256": "7c08005b8bd36903e707bf11875c031d1cfb23f6dc2ea100c9fbd1945bc7ed5d"
+     },
+     "browser": {
+      "q": 22,
+      "rng": [
+       731685272,
+       -1465657803
+      ],
+      "step": 177.30000000004657,
+      "serialize": 24.399999999906868,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "change": null,
+      "utf8": 2599679,
+      "sha256": "7c08005b8bd36903e707bf11875c031d1cfb23f6dc2ea100c9fbd1945bc7ed5d"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 23,
+      "rng": [
+       1425822004,
+       -612608048
+      ],
+      "step": 1196.4861010000168,
+      "serialize": 42.15940299999784,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "change": {
+       "from": -1,
+       "to": 0
+      },
+      "utf8": 2679898,
+      "sha256": "8383c842350dd5a5171f75048c556b62b29bab772ba11b042ed3889ea339429b"
+     },
+     "browser": {
+      "q": 23,
+      "rng": [
+       1425822004,
+       -612608048
+      ],
+      "step": 558.0999999999767,
+      "serialize": 57.59999999997672,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "change": {
+       "from": -1,
+       "to": 0
+      },
+      "utf8": 2679898,
+      "sha256": "8383c842350dd5a5171f75048c556b62b29bab772ba11b042ed3889ea339429b"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 24,
+      "rng": [
+       -1746092855,
+       -1929313488
+      ],
+      "step": 286.9256400000013,
+      "serialize": 46.9998369999812,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2731775,
+      "sha256": "6cc67caf300f655ce77e4f6d4235e204ef68863c5d1ecd1a7be834ecfd1ea566"
+     },
+     "browser": {
+      "q": 24,
+      "rng": [
+       -1746092855,
+       -1929313488
+      ],
+      "step": 287.9000000000233,
+      "serialize": 38.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2731775,
+      "sha256": "6cc67caf300f655ce77e4f6d4235e204ef68863c5d1ecd1a7be834ecfd1ea566"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 25,
+      "rng": [
+       47591458,
+       985007171
+      ],
+      "step": 257.33576200000243,
+      "serialize": 46.68959399999585,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2748187,
+      "sha256": "f80a3e01ad5b94e61a13a832dff941daf44e05085f8a742e900f3cb9007ffb06"
+     },
+     "browser": {
+      "q": 25,
+      "rng": [
+       47591458,
+       985007171
+      ],
+      "step": 155.90000000002328,
+      "serialize": 30.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2748187,
+      "sha256": "f80a3e01ad5b94e61a13a832dff941daf44e05085f8a742e900f3cb9007ffb06"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 26,
+      "rng": [
+       1186711201,
+       -1723252003
+      ],
+      "step": 267.3884399999806,
+      "serialize": 45.377863000001526,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2792742,
+      "sha256": "0c0288e240ce2cdca975dd8e35e4b2e75857660eed19e0eb0216ed7158322ecd"
+     },
+     "browser": {
+      "q": 26,
+      "rng": [
+       1186711201,
+       -1723252003
+      ],
+      "step": 219.80000000004657,
+      "serialize": 56.90000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2792742,
+      "sha256": "0c0288e240ce2cdca975dd8e35e4b2e75857660eed19e0eb0216ed7158322ecd"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 27,
+      "rng": [
+       787911419,
+       -1479309018
+      ],
+      "step": 416.1622849999985,
+      "serialize": 52.836167000001296,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2851738,
+      "sha256": "903dfc7e58c9e91bb1da77816543a9cde900e4293b7f7120801bb54c85010474"
+     },
+     "browser": {
+      "q": 27,
+      "rng": [
+       787911419,
+       -1479309018
+      ],
+      "step": 184.10000000009313,
+      "serialize": 42.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2851738,
+      "sha256": "903dfc7e58c9e91bb1da77816543a9cde900e4293b7f7120801bb54c85010474"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 28,
+      "rng": [
+       1505502480,
+       867117168
+      ],
+      "step": 228.58593299999484,
+      "serialize": 40.955546999990474,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2889817,
+      "sha256": "2b8ddfd9e00edea10ac585b55a752b37d3cf3b8f6652e5b4b2e6ebe0fac3d559"
+     },
+     "browser": {
+      "q": 28,
+      "rng": [
+       1505502480,
+       867117168
+      ],
+      "step": 129.10000000009313,
+      "serialize": 42,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2889817,
+      "sha256": "2b8ddfd9e00edea10ac585b55a752b37d3cf3b8f6652e5b4b2e6ebe0fac3d559"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 29,
+      "rng": [
+       -619709621,
+       968025159
+      ],
+      "step": 257.4140250000055,
+      "serialize": 47.7240720000118,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2937372,
+      "sha256": "1296f4d64d80c9c54abe50c343e8e2390197eec9a656377cd2969aaf89109a27"
+     },
+     "browser": {
+      "q": 29,
+      "rng": [
+       -619709621,
+       968025159
+      ],
+      "step": 165.30000000004657,
+      "serialize": 40.40000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2937372,
+      "sha256": "1296f4d64d80c9c54abe50c343e8e2390197eec9a656377cd2969aaf89109a27"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 30,
+      "rng": [
+       -1616709076,
+       1099238350
+      ],
+      "step": 281.93676099998993,
+      "serialize": 63.56356099998811,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2960569,
+      "sha256": "df1a090c2c5420a568766602675d2a2a684a6f9c6ed561087515f3da7b894548"
+     },
+     "browser": {
+      "q": 30,
+      "rng": [
+       -1616709076,
+       1099238350
+      ],
+      "step": 291,
+      "serialize": 49.40000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 2960569,
+      "sha256": "df1a090c2c5420a568766602675d2a2a684a6f9c6ed561087515f3da7b894548"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 31,
+      "rng": [
+       1753552218,
+       -293230090
+      ],
+      "step": 1287.377180999989,
+      "serialize": 41.97425500000827,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 3078396,
+      "sha256": "6dc80580c7ed1ab80942a0f31213cc7b08b2ef0a77e9d7f82b951d61448cdcae"
+     },
+     "browser": {
+      "q": 31,
+      "rng": [
+       1753552218,
+       -293230090
+      ],
+      "step": 447.89999999990687,
+      "serialize": 31.400000000023283,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "change": null,
+      "utf8": 3078396,
+      "sha256": "6dc80580c7ed1ab80942a0f31213cc7b08b2ef0a77e9d7f82b951d61448cdcae"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    },
+    {
+     "node": {
+      "q": 32,
+      "rng": [
+       -492880683,
+       1669548914
+      ],
+      "step": 232.29286200000206,
+      "serialize": 36.32889199999045,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3140456,
+      "sha256": "1912a20084e9bf662b844996ff3baa092e61b5524c2e3c185811ef8985c3a652"
+     },
+     "browser": {
+      "q": 32,
+      "rng": [
+       -492880683,
+       1669548914
+      ],
+      "step": 114.80000000004657,
+      "serialize": 32.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "change": null,
+      "utf8": 3140456,
+      "sha256": "1912a20084e9bf662b844996ff3baa092e61b5524c2e3c185811ef8985c3a652"
+     },
+     "bytes": true,
+     "rng": true,
+     "outcomes": true
+    }
+   ],
+   "browserToNode": [
+    {
+     "q": 16,
+     "rng": [
+      998685184,
+      955029998
+     ],
+     "step": 0.00037300001713447273,
+     "serialize": 22.477478000015253,
+     "loadMs": 53.14628200000152,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2231116,
+     "sha256": "8f1dd1de7a21c5bc64470a7c8989c622ce27a30506bf8307e1c2419a528c81ad",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      1017168581,
+      -1057452309
+     ],
+     "step": 481.7609869999869,
+     "serialize": 25.996671000000788,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2268015,
+     "sha256": "0e6002a4065a92f056dffb139bbad154362ac4d23566d5f5b4d30fc7c75ad096",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -991982929,
+      2041115641
+     ],
+     "step": 366.560765000002,
+     "serialize": 28.06002200001967,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2326039,
+     "sha256": "ca7651c3f025f103eba1a52c9357fa27d834073befe44ac09a61a90b2d3d4ebe",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      1305654660,
+      1476551965
+     ],
+     "step": 299.6526930000109,
+     "serialize": 29.478040999994846,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2393234,
+     "sha256": "5eb137e4857abb364fc2d290fb69ea51f1e9042a1f9dbd37318a80bdcf458005",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "nodeToBrowser": [
+    {
+     "q": 16,
+     "rng": [
+      998685184,
+      955029998
+     ],
+     "step": 0,
+     "serialize": 35.29999999993015,
+     "loadMs": 56.5,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2231116,
+     "sha256": "8f1dd1de7a21c5bc64470a7c8989c622ce27a30506bf8307e1c2419a528c81ad",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      1017168581,
+      -1057452309
+     ],
+     "step": 343,
+     "serialize": 24.79999999993015,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2268015,
+     "sha256": "0e6002a4065a92f056dffb139bbad154362ac4d23566d5f5b4d30fc7c75ad096",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -991982929,
+      2041115641
+     ],
+     "step": 229.90000000002328,
+     "serialize": 30.20000000006985,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2326039,
+     "sha256": "ca7651c3f025f103eba1a52c9357fa27d834073befe44ac09a61a90b2d3d4ebe",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      1305654660,
+      1476551965
+     ],
+     "step": 186.89999999990687,
+     "serialize": 27.400000000023283,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "change": null,
+     "utf8": 2393234,
+     "sha256": "5eb137e4857abb364fc2d290fb69ea51f1e9042a1f9dbd37318a80bdcf458005",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     }
+    }
+   ],
+   "pass": true,
+   "wallMs": 38662.611
+  }
+ ],
+ "contract": {
+  "rule": "ch32-experiment-1",
+  "counts": {
+   "round": 489,
+   "min": 199,
+   "pow": 30,
+   "max": 396,
+   "abs": 306,
+   "floor": 143,
+   "sqrt": 11,
+   "sign": 8,
+   "sin": 19,
+   "ceil": 16,
+   "PI": 10,
+   "cos": 10,
+   "exp": 21,
+   "log10": 5,
+   "log": 9,
+   "tanh": 2,
+   "imul": 5
+  },
+  "catalog": "c723279d0314da7d3743e4a611382a5bc788c2844d160b34a317020074d33d72",
+  "math": "32b30697c407067d2239cc1db6134b10a183aef96203d2f92b8326b7e86898cb",
+  "adapter": "8c1ebbe829ea7c2a80bdeceb3eaf68a30b66c2b52a4342ff791e57dedc2dc688"
+ },
+ "adapter": {
+  "changed": [
+   "policy.js",
+   "economy.js",
+   "econ.js",
+   "justice.js",
+   "energy.js",
+   "politics.js",
+   "office.js",
+   "alliance.js",
+   "sim.js",
+   "art.js",
+   "exec.js",
+   "courts.js",
+   "story.js",
+   "stories.js"
+  ],
+  "sha256": "72b83f4657d4582a7e2cde6f3f953e7706d3478675d2fe479d1cdaab1ffefd29"
+ },
+ "browser": "158.0.8127.0"
+}
