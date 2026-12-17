@@ -1,0 +1,13 @@
+✔ corrected rules module is self-contained UMD and synchronous for browser use (2.3063ms)
+✔ corrected arithmetic handles confirmed domain and accuracy weaknesses (1.9297ms)
+✔ event identity and selection validation fail closed with canonical typed keys (6.1944ms)
+✔ published CH23 evidence passes integrity, cross-runtime and browser invariants (4.6705ms)
+✔ negative controls reject altered, mislabeled and relaxed CH23 evidence (64.5723ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141.4848
