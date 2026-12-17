@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: equal weights have canonical order, zero has no tickets, and ties in legacy retain order
+ok 1 - equal weights have canonical order, zero has no tickets, and ties in legacy retain order
+  ---
+  duration_ms: 4.9394
+  type: 'test'
+  ...
+# Subtest: unrelated events, order changes and retries cannot perturb a keyed choice
+ok 2 - unrelated events, order changes and retries cannot perturb a keyed choice
+  ---
+  duration_ms: 2.8844
+  type: 'test'
+  ...
+# Subtest: unsigned or stale provenance fails closed against the independent receipt
+ok 3 - unsigned or stale provenance fails closed against the independent receipt
+  ---
+  duration_ms: 0.9038
+  type: 'test'
+  ...
+# Subtest: restricted arithmetic and adapter failures never fall back silently
+ok 4 - restricted arithmetic and adapter failures never fall back silently
+  ---
+  duration_ms: 0.7048
+  type: 'test'
+  ...
+# Subtest: full evidence matrix and negative controls
+not ok 5 - full evidence matrix and negative controls
+  ---
+  duration_ms: 0.6327
+  type: 'test'
+  location: 'C:\\Users\\dquan\\Projects\\Republic-worktrees\\ruleset-qualification\\tools\\qa\\ch14\\check.cjs:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550'
+    - '923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33'
+  actual: '742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550'
+  operator: 'strictEqual'
+  stack: |-
+    C:\Users\dquan\Projects\Republic-worktrees\ruleset-qualification\tools\qa\ch14\check.cjs:49:11
+    Array.map (<anonymous>)
+    check (C:\Users\dquan\Projects\Republic-worktrees\ruleset-qualification\tools\qa\ch14\check.cjs:46:23)
+    TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\ruleset-qualification\tools\qa\ch14\check.cjs:79:2)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: real shift fixture separates a donor change from RNG count
+ok 6 - real shift fixture separates a donor change from RNG count
+  ---
+  duration_ms: 0.1613
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.6239
+EXIT:1

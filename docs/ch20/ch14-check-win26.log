@@ -1,0 +1,43 @@
+✔ equal weights have canonical order, zero has no tickets, and ties in legacy retain order (3.7532ms)
+✔ unrelated events, order changes and retries cannot perturb a keyed choice (2.5951ms)
+✔ unsigned or stale provenance fails closed against the independent receipt (0.588ms)
+✔ restricted arithmetic and adapter failures never fall back silently (0.5202ms)
+✖ full evidence matrix and negative controls (0.5785ms)
+✔ real shift fixture separates a donor change from RNG count (0.0905ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.3925
+
+✖ failing tests:
+
+test at tools\qa\ch14\check.cjs:78:1
+✖ full evidence matrix and negative controls (0.5785ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550'
+  - '923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33'
+  
+      at C:\Users\dquan\Projects\Republic-worktrees\ruleset-qualification\tools\qa\ch14\check.cjs:49:11
+      at Array.map (<anonymous>)
+      at check (C:\Users\dquan\Projects\Republic-worktrees\ruleset-qualification\tools\qa\ch14\check.cjs:46:23)
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\ruleset-qualification\tools\qa\ch14\check.cjs:79:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550',
+    expected: '923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT:1
