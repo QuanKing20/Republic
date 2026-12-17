@@ -80,11 +80,11 @@ V8.2 production source is unchanged from V8.1 (only the comparison overlay, docs
 
 ## Single-extraction V8.2 ZIP
 
-- **Windows path:** `ZIP_PATH_PENDING`
-- **Size:** `ZIP_BYTES_PENDING` bytes
-- **SHA-256:** `ZIP_SHA_PENDING`
-- **Manifest revision:** `ZIP_REV_PENDING` (V8.2 code/evidence commit; the final branch commit changes docs only, not the payload)
-- **Contents and fresh extraction verification:** `EXTRACT_PENDING`
+- **Windows path:** `D:\Documents\Republic\Republic-worktrees\chamber-v82-coherence\dist\Republic-Chamber-V8.2-1217.zip`
+- **Size:** 38,302,489 bytes
+- **SHA-256:** `01cca02b7d2d5168bbc35dd6f873497d7688bf37484b1c8c5dbdc1f37b34c385`
+- **Manifest revision:** `416f86039bf3705cf3de39832d55b943bdce55dc` (V8.2 code/evidence commit; the final branch commit changes docs only, not the payload)
+- **Contents and fresh extraction verification:** 786 payload files (785 SHA-256 entries in `MANIFEST.json` plus the manifest itself), `SOURCES.json`, `START HERE.html`, `READ ME.txt`, `Game/`, `Screens/`. Extracting the ZIP to an empty directory and running `node tools/qa/comparison-v8_2/verify.cjs <extract>` exited 0: all 785 hashes, every pin including `ch34base`/`ch34`, V8.2 gallery images and links, 14 fields, Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, CH34/V8.2 overlay wiring, Office balance/excerpts, painted National A headers, default national original, Energy title clearance and 0 page errors. Extraction was run on commit `416f8603`; the following commit changes this README only.
 
 The frozen V7 ZIP (`../chamber-v7/dist/Republic-Chamber-V7-1216.zip`, SHA-256 `d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e`), V8 ZIP (`../chamber-v8-final/dist/Republic-Chamber-V8-Final-1217.zip`, SHA-256 `86523598d02513f4dd701e6314dbab1aff9b5dbe9f6778339faa5f54fad9e488`) and V8.1 ZIP (`../chamber-v8-playability/dist/Republic-Chamber-V8.1-1217.zip`, SHA-256 `8a6de568960a9e61e3089149a7765000876d2e3963144cc7885f796f289a48f1`) remain untouched.
 
