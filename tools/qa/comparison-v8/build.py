@@ -39,7 +39,8 @@ pins = {
  'v5': 'db53b58f72a5ec0a0b09a1e314c99d9ba6044775',
  'v7r': 'e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b',
  '301': 'a0b8577ee60a0455a6e707a6938f8d9ae90d0b80',
- 'ch19': 'b0e8203a6519f23cc7668857ae49bd101a2be53a'}
+ 'ch19': 'b0e8203a6519f23cc7668857ae49bd101a2be53a',
+ 'ch22': '055c5c4ba0ca571cbecc894db7a48113a9994a49'}
 security_files = ['tests/courts-judicial-classification.test.js', 'tests/desktop-security-closure.test.js', 'tools/qa/save/old-save.js']
 pending = {
  '295': {'pr': 295, 'status': 'not_imported',
@@ -184,24 +185,24 @@ if changed('294', '297', ['src', 'index.html']) != {'src/lg-paper.css', 'src/scr
  raise ValueError('Unexpected #297 runtime scope')
 for f, entry in manifest['files'].items():
  verify_manifest_file(f, f)
-# natview.css carries one recorded V8 scope fix (.nv-b scoped under .nvr); verify it reverses exactly to the CH19 blob.
+# natview.css carries one recorded V8 scope fix (.nv-b scoped under .nvr); verify it reverses exactly to the CH22 blob.
 _css = Path('src/natview.css').read_text(encoding='utf8').replace('\r\n', '\n')
 _css_old = _css.replace('.nvr .nv-b{', '.nv-b{').replace('.nvr .nv-b i{', '.nv-b i{')
-if _css_old == _css: raise ValueError('CH19 natview.css scope deltas missing')
-_css_entry = manifest['files']['src/natview.css']['ch19']
+if _css_old == _css: raise ValueError('CH22 natview.css scope deltas missing')
+_css_entry = manifest['files']['src/natview.css']['ch22']
 _css_raw = _css_old.encode()
 if sha(_css_raw) != _css_entry['lfSha256'] or hashlib.sha1(b'blob ' + str(len(_css_raw)).encode() + b'\0' + _css_raw).hexdigest() != _css_entry['gitBlob']:
- raise ValueError('natview.css does not reverse to the exact CH19 blob')
-# natview.js carries one recorded V8 accessibility fix; verify it reverses exactly to the CH19 blob.
+ raise ValueError('natview.css does not reverse to the exact CH22 blob')
+# natview.js carries one recorded V8 accessibility fix; verify it reverses exactly to the CH22 blob.
 _nat = Path('src/natview.js').read_text(encoding='utf8').replace('\r\n', '\n')
 _nat_old = _nat.replace('aria-label="${esc(NVM[k][0]+" "+NVM[k][2](v)+(rk? " "+nvOrd(rk.hi)+" highest of "+rk.n:"")+". Show on the map")}"><span class="nv-ml">${esc(NVM[k][0])}</span> <b>${esc(NVM[k][2](v))}</b> <span class="nv-mr">', 'aria-label="${esc(NVM[k][0]+": "+NVM[k][2](v)+(rk?", "+nvOrd(rk.hi)+" highest of "+rk.n:"")+". Show on the map")}"><span class="nv-ml">${esc(NVM[k][0])}</span><b>${esc(NVM[k][2](v))}</b><span class="nv-mr">')
 _nat_old = _nat_old.replace('''aria-label="${esc(id+" "+sh(id)+" · "+sn(id))}" onclick="selSt('${id}')"''', '''aria-label="${esc(sn(id)+": "+sh(id))}" onclick="selSt('${id}')"''')
 _nat_old = _nat_old.replace('</text> <text class="nv-tv', '</text><text class="nv-tv')
-if _nat_old == _nat: raise ValueError('CH19 natview accessibility deltas missing')
-_nat_entry = manifest['files']['src/natview.js']['ch19']
+if _nat_old == _nat: raise ValueError('CH22 natview accessibility deltas missing')
+_nat_entry = manifest['files']['src/natview.js']['ch22']
 _nat_raw = _nat_old.encode()
 if sha(_nat_raw) != _nat_entry['lfSha256'] or hashlib.sha1(b'blob ' + str(len(_nat_raw)).encode() + b'\0' + _nat_raw).hexdigest() != _nat_entry['gitBlob']:
- raise ValueError('natview.js does not reverse to the exact CH19 blob')
+ raise ValueError('natview.js does not reverse to the exact CH22 blob')
 # Verify the recorded CH19 hook delta reverses exactly to the pinned V7 base for the three edited files.
 _ui = Path('src/ui.js').read_text(encoding='utf8').replace('\r\n', '\n').split('\n')
 _idx = [i for i, line in enumerate(_ui) if line.startswith(' const nv_=(t,f)=>')]
@@ -221,6 +222,11 @@ if changed('301', 'ch19', ['src', 'index.html']) != {'src/natview.js', 'src/natv
  raise ValueError('Unexpected CH19 runtime scope')
 if '\"action\":\"release\"' in sp.check_output(['git', 'show', '-s', '--format=%s', pins['ch19']], text=True):
  raise ValueError('CH19 release marker status changed; review before build')
+if commit('ch22') != pins['ch22']: raise ValueError('Unexpected CH22 head')
+if changed('ch19', 'ch22', ['src', 'index.html']) != {'src/natview.js', 'src/natview.css'}:
+ raise ValueError('Unexpected CH22 runtime scope')
+if '\"action\":\"release\"' in sp.check_output(['git', 'show', '-s', '--format=%s', pins['ch22']], text=True):
+ raise ValueError('CH22 release marker status changed; review before build')
 release(296, 'freebuff/career-evidence-closure-1216')
 if changed('293', '296', ['src', 'index.html']): raise ValueError('Unexpected #296 runtime scope')
 closure = sp.check_output(['git', 'ls-tree', '-r', '--name-only', pins['296'], '--',
@@ -228,6 +234,7 @@ closure = sp.check_output(['git', 'ls-tree', '-r', '--name-only', pins['296'], '
 closure = [p.strip() for p in closure if p.strip()]
 for f in closure:
  if f == 'src/menu.js': continue  # V8 adds only the recorded CH19 hooks over the pinned V7 base
+ if f.startswith('QA/screenshots/art-executive-optin/'): continue  # refreshed on V8 sources; tests/executive-optin*.test.js verify the recorded hashes
  if not Path(f).is_file() or sp.run(['git', 'diff', '--quiet', pins['296'], '--', f]).returncode != 0:
   raise ValueError('Branch closure file differs from #296: ' + f)
 release('v6', 'freebuff/chamber-v6-1216')
@@ -287,7 +294,8 @@ sources = {
   'v7': 'V7 branch claim commit (base for the consolidated revision)',
   'v7r': 'Released V7 consolidated preview head e1c3474e (base of V8); V7 tooling and ZIP preserved',
   '301': 'Published CH19 base national intelligence screens (dossier successor)',
-  'ch19': 'CH19 scoped national-screen hardening and source transfer (PR #306 draft; no release marker; hosted failures match base)'
+  'ch19': 'CH19 scoped national-screen hardening and source transfer (PR #306 draft; no release marker; hosted failures match base)',
+  'ch22': 'CH22 national-screen visual refinement (PR #309 draft; no release marker; scoped to natview.js/css, tests and QA)'
  },
  'pending': pending,
  'securityClosure': {
@@ -325,7 +333,7 @@ sources = {
   {'file': 'src/comparison-v8.css', 'scope': '.lgx .lgx-panel > :not(summary)', 'reason': 'Render-bound panel bodies, not the whole <details>, so every summary stays in the accessibility tree.'},
   {'file': 'src/comparison-v8.css', 'scope': 'Elections at max-width 1366px', 'reason': 'Put the campaign desk first at 1280x720 so primary controls sit above the fixed command bar.'}
  ],
- 'namespace': {'preview': 'republic.compare12.', 'previousPreviews': ['republic.compare12.', 'republic.compare10.', 'republic.compare09.', 'republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.'], 'normalGame': 'unchanged'},
+ 'namespace': {'preview': 'republic.compare12.', 'previousPreviews': ['republic.compare11.', 'republic.compare10.', 'republic.compare09.', 'republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.'], 'normalGame': 'unchanged'},
  'chamber01Integration': {
   'pr': 287, 'head': pins['287'], 'status': 'integrated_in_preview', 'source': 'chamber/chamber.css and docs/chamber-01/README.md',
   'transferred': ['src/chamber01.css'], 'treatments': lanes['theme']['treatments'],
@@ -396,12 +404,13 @@ sources = {
   'a11yFix': manifest['ch19Integration']['a11yFix'],
   'cssScopeFix': manifest['ch19Integration']['cssScopeFix'],
   'themeCompatibilityFix': manifest['ch19Integration']['themeCompatibilityFix'],
+  'ch22Integration': manifest['ch19Integration']['ch22Integration'],
   'controls': {
    'settings': 'ST.nat (0 original / 1 A / 2 B) exposed by Settings #nat-view via stSet("nat", Number(value)).',
    'designs': 'National screens field maps original/A/B to ST.nat 0/1/2; install.js adopts Settings changes before draw and writes Designs changes through stSet("nat", n, 1).',
    'url': '?nat=1|2 is honored by CH19 nvUrl(); Preview also maps ?nat=1|2 or ?national=A|B.'
   },
-  'review': ['Only src/natview.js and src/natview.css are transferred from CH19; natview.js carries two recorded V8 accessibility label fixes (metric rows and B tile map) and natview.css scopes .nv-b under .nvr so National B bars do not collide with Night view .nv-b, both reversing exactly to the CH19 blobs; the rest of CH19 is research, tests and QA tooling.', 'The V8 preview excludes .nvr subtrees from generic Foundation button rules in chamber-foundation.css, matching the earlier .xg Executive workspace exclusion; CH19 screens now pass contrast under the Foundation theme.', 'Hooks in ui.js, menu.js and index.html are the recorded minimal deltas over pinned V7 sources; V7 hashes are preserved under manifest v7 and verified by reverse transform.', 'National screens remain off by default and every V7 preset preserves national original.', 'CH19 screens are pure reads; rendering creates no people, consumes no rnd() and does not mutate G.', 'No experimental simulation rulesets (#295/#299) or base-failure test changes are imported.']
+  'review': ['Only src/natview.js and src/natview.css are transferred from CH19 and refined by CH22 (PR #309 draft, no release marker); natview.js carries two recorded V8 accessibility label fixes (metric rows and B tile map) and natview.css scopes .nv-b under .nvr so National B bars do not collide with Night view .nv-b, both reversing exactly to the CH22 blobs; the rest of CH19/CH22 is research, tests and QA tooling.', 'The V8 preview excludes .nvr subtrees from generic Foundation button rules in chamber-foundation.css, matching the earlier .xg Executive workspace exclusion; CH19 screens now pass contrast under the Foundation theme.', 'Hooks in ui.js, menu.js and index.html are the recorded minimal deltas over pinned V7 sources; V7 hashes are preserved under manifest v7 and verified by reverse transform.', 'National screens remain off by default and every V7 preset preserves national original.', 'CH19 screens are pure reads; rendering creates no people, consumes no rnd() and does not mutate G.', 'No experimental simulation rulesets (#295/#299) or base-failure test changes are imported.']
  },
  'careerNavigationIntegration': {
   'pr': 293, 'head': pins['293'], 'branch': 'freebuff/career-interface-recovery-1216', 'status': 'integrated_on_branch',

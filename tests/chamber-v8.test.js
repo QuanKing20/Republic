@@ -4,6 +4,7 @@ const test = require("node:test"), assert = require("node:assert/strict"), fs = 
 const root = path.join(__dirname, "..");
 const integrity = require("../tools/qa/source-integrity");
 const CH19 = "b0e8203a6519f23cc7668857ae49bd101a2be53a";
+const CH22 = "055c5c4ba0ca571cbecc894db7a48113a9994a49";
 const V7 = "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b";
 
 test("V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source", () => {
@@ -51,14 +52,22 @@ test("V8 source-integrity manifest records the exact upstream pins and the three
   }
   {
     const css = integrity.manifest.files["src/natview.css"];
-    assert.equal(css.upstream.base, CH19, "natview.css records CH19 base");
+    assert.equal(css.upstream.base, CH22, "natview.css records CH22 base");
+    assert.equal(css.ch22.gitBlob, "a3440f401b5c64fa463dd1ab0639ccc85c9a28a8", "natview.css preserves exact CH22 blob");
+    assert.equal(css.ch22.lfSha256, "432ab2840b384d786c9dcaed3059044cb3a42abc41882dd3b5318ad0bec90dc6", "natview.css preserves exact CH22 LF hash");
+    assert.equal(css.ch22.upstream.commit, CH22, "natview.css CH22 upstream commit pin");
+    assert.equal(css.ch22.upstream.pr, 309, "natview.css CH22 PR pin");
     assert.equal(css.ch19.gitBlob, "8af96b90f968c86e1eee0db0a641430d3322258d", "natview.css preserves exact CH19 blob");
     assert.equal(css.ch19.lfSha256, "3fb70c03de30cfd3aa0039893e09c3f74a48f5453bd7084f933b4b5d3a9247b6", "natview.css preserves exact CH19 LF hash");
     assert.equal(css.ch19.upstream.commit, CH19, "natview.css CH19 upstream commit pin");
     assert.equal(css.ch19.upstream.pr, 306, "natview.css CH19 PR pin");
     assert.equal(css.v7, undefined, "natview.css carries no V7 hook delta");
     const js = integrity.manifest.files["src/natview.js"];
-    assert.equal(js.upstream.base, CH19, "natview.js records CH19 base");
+    assert.equal(js.upstream.base, CH22, "natview.js records CH22 base");
+    assert.equal(js.ch22.gitBlob, "6d4cbdd02906e24fb6c0242707b468421f5d3f58", "natview.js preserves exact CH22 blob");
+    assert.equal(js.ch22.lfSha256, "c06ddb6aabb89eb4a688797f5ddfbfe2f6caeec9f0951cfe1e82dc63cdb945d7", "natview.js preserves exact CH22 LF hash");
+    assert.equal(js.ch22.upstream.commit, CH22, "natview.js CH22 upstream commit pin");
+    assert.equal(js.ch22.upstream.pr, 309, "natview.js CH22 PR pin");
     assert.equal(js.ch19.gitBlob, "4e1d373fc3d12232049da15f178201e170369972", "natview.js preserves exact CH19 blob");
     assert.equal(js.ch19.lfSha256, "539e4ab5e28eaab0f82ada47e1347adc230feb78e7c0a588f7e04b3665368d84", "natview.js preserves exact CH19 LF hash");
     assert.equal(js.ch19.upstream.commit, CH19, "natview.js CH19 upstream commit pin");
@@ -71,6 +80,11 @@ test("V8 source-integrity manifest records the exact upstream pins and the three
   assert.equal(integrity.manifest.ch19Integration.cssScopeFix.file, "src/natview.css");
   assert.equal(integrity.manifest.ch19Integration.cssScopeFix.preserved.gitBlob, "8af96b90f968c86e1eee0db0a641430d3322258d");
   assert.equal(integrity.manifest.ch19Integration.themeCompatibilityFix.file, "tools/qa/comparison-v8/chamber-foundation.css");
+  assert.equal(integrity.manifest.ch19Integration.ch22Integration.commit, CH22);
+  assert.equal(integrity.manifest.ch19Integration.ch22Integration.pr, 309);
+  assert.equal(integrity.manifest.ch19Integration.ch22Integration.releaseMarker, false);
+  assert.equal(integrity.manifest.ch19Integration.ch22Integration.preserved["src/natview.js"].gitBlob, "6d4cbdd02906e24fb6c0242707b468421f5d3f58");
+  assert.equal(integrity.manifest.ch19Integration.ch22Integration.preserved["src/natview.css"].gitBlob, "a3440f401b5c64fa463dd1ab0639ccc85c9a28a8");
   const build = fs.readFileSync(path.join(root, "tools/qa/comparison-v7/build.py"), "utf8");
   for (const commit of Object.values(unchanged)) assert.ok(build.includes("'" + commit + "'"), "V7 build pin " + commit);
   assert.ok(build.includes("b6ea8344a8f8b7e6a52c5f5e40ef98b91e119461"), "V7 menu upstream pin recorded in the preserved V7 build");
@@ -122,9 +136,9 @@ test("V8 CH19 changes only the recorded hooks relative to the pinned V7 base in 
   const natBase = Buffer.from(nat.replace(natNew, natOld)
     .replace('aria-label="${esc(id+" "+sh(id)+" · "+sn(id))}" onclick="selSt(\'${id}\')"', 'aria-label="${esc(sn(id)+": "+sh(id))}" onclick="selSt(\'${id}\')"')
     .replace('</text> <text class="nv-tv', '</text><text class="nv-tv'), "utf8");
-  const ch19 = integrity.manifest.files["src/natview.js"].ch19;
-  assert.equal(integrity.sha256(natBase), ch19.lfSha256, "natview.js reversed fix equals exact CH19 LF hash");
-  assert.equal(integrity.gitBlob(natBase), ch19.gitBlob, "natview.js reversed fix equals exact CH19 Git blob");
+  const ch22 = integrity.manifest.files["src/natview.js"].ch22;
+  assert.equal(integrity.sha256(natBase), ch22.lfSha256, "natview.js reversed fix equals exact CH22 LF hash");
+  assert.equal(integrity.gitBlob(natBase), ch22.gitBlob, "natview.js reversed fix equals exact CH22 Git blob");
 
   // CH19 natview.css: the .nv-b bar selectors are scoped under .nvr; reverse to the exact CH19 blob.
   const natCssText = text("src/natview.css");
@@ -132,9 +146,9 @@ test("V8 CH19 changes only the recorded hooks relative to the pinned V7 base in 
   assert.equal(natCssText.split(".nvr .nv-b i{").length, 2, "natview.css scopes the bar fill selector under .nvr");
   assert.equal(/(^|[},])\s*\.nv-b(?![a-zA-Z0-9_-])/.test(natCssText), false, "natview.css has no global .nv-b selector");
   const cssBase = Buffer.from(natCssText.replace(".nvr .nv-b{", ".nv-b{").replace(".nvr .nv-b i{", ".nv-b i{"), "utf8");
-  const ch19Css = integrity.manifest.files["src/natview.css"].ch19;
-  assert.equal(integrity.sha256(cssBase), ch19Css.lfSha256, "natview.css reversed scope fix equals exact CH19 LF hash");
-  assert.equal(integrity.gitBlob(cssBase), ch19Css.gitBlob, "natview.css reversed scope fix equals exact CH19 Git blob");
+  const ch22Css = integrity.manifest.files["src/natview.css"].ch22;
+  assert.equal(integrity.sha256(cssBase), ch22Css.lfSha256, "natview.css reversed scope fix equals exact CH22 LF hash");
+  assert.equal(integrity.gitBlob(cssBase), ch22Css.gitBlob, "natview.css reversed scope fix equals exact CH22 Git blob");
 });
 
 test("V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob", () => {

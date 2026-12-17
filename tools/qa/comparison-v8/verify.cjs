@@ -4,7 +4,7 @@ const assert = require("assert/strict"), fs = require("fs"), path = require("pat
 const root = path.resolve(process.argv[2]), m = JSON.parse(fs.readFileSync(path.join(root, "MANIFEST.json")));
 assert.equal(m.schema, "republic-graphics-comparison-v8");
 assert.match(m.revision, /^[0-9a-f]{40}$/);
-for (const [k, v] of [["286", "d8ba303724e1a4ecb9200b8ad5a18474b6da8274"], ["266", "9c2b61e0a7c558863b8dfaa62545a84e3a303156"], ["283", "aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df"], ["281", "c0f9bac6d27e95f2192f725cfd7cf8c4e6f2de96"], ["284", "79e732ca06a77dc5ec2020216ad8f72ecd5db10e"], ["285", "f0adfc9834b11cdc342d61ab4e2223da0193254e"], ["287", "529e9109adaa7ffd057e1694889d9330bdd1f69c"], ["289", "839fbfa1567f5dee7275219ed57f3c6d14489b67"], ["288", "eed83de2ff525ec22c005cbb52bfbbb640afafc2"], ["ch05", "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf"], ["291", "86cba824b1a40a801fd003c285edb5bb4aa4e2c1"], ["v5", "db53b58f72a5ec0a0b09a1e314c99d9ba6044775"], ["v6", "a7886c038996f8bf8387b0b150f49980ef3cb253"], ["294", "41c07b10601ee0aa509d675022e508b6ee922e45"], ["297", "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f"], ["293", "b6ea8344a8f8b7e6a52c5f5e40ef98b91e119461"], ["296", "57a8a2055a306a78dde3646d87a11ba229951bb7"], ["v7r", "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b"], ["301", "a0b8577ee60a0455a6e707a6938f8d9ae90d0b80"], ["ch19", "b0e8203a6519f23cc7668857ae49bd101a2be53a"]]) assert.equal(m.inputs.pins[k], v, "pin " + k);
+for (const [k, v] of [["286", "d8ba303724e1a4ecb9200b8ad5a18474b6da8274"], ["266", "9c2b61e0a7c558863b8dfaa62545a84e3a303156"], ["283", "aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df"], ["281", "c0f9bac6d27e95f2192f725cfd7cf8c4e6f2de96"], ["284", "79e732ca06a77dc5ec2020216ad8f72ecd5db10e"], ["285", "f0adfc9834b11cdc342d61ab4e2223da0193254e"], ["287", "529e9109adaa7ffd057e1694889d9330bdd1f69c"], ["289", "839fbfa1567f5dee7275219ed57f3c6d14489b67"], ["288", "eed83de2ff525ec22c005cbb52bfbbb640afafc2"], ["ch05", "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf"], ["291", "86cba824b1a40a801fd003c285edb5bb4aa4e2c1"], ["v5", "db53b58f72a5ec0a0b09a1e314c99d9ba6044775"], ["v6", "a7886c038996f8bf8387b0b150f49980ef3cb253"], ["294", "41c07b10601ee0aa509d675022e508b6ee922e45"], ["297", "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f"], ["293", "b6ea8344a8f8b7e6a52c5f5e40ef98b91e119461"], ["296", "57a8a2055a306a78dde3646d87a11ba229951bb7"], ["v7r", "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b"], ["301", "a0b8577ee60a0455a6e707a6938f8d9ae90d0b80"], ["ch19", "b0e8203a6519f23cc7668857ae49bd101a2be53a"], ["ch22", "055c5c4ba0ca571cbecc894db7a48113a9994a49"]]) assert.equal(m.inputs.pins[k], v, "pin " + k);
 assert.equal(m.inputs.securityClosure.pr, 284); assert.equal(m.inputs.securityClosure.status, "integrated_on_branch");
 assert.deepEqual(m.inputs.securityClosure.files, ["tests/courts-judicial-classification.test.js", "tests/desktop-security-closure.test.js", "tools/qa/save/old-save.js"]);
 assert.equal(m.inputs.carryFix.pr, 285); assert.equal(m.inputs.carryFix.status, "integrated_on_branch"); assert.equal(m.inputs.carryFix.file, "src/screens.js");
@@ -20,6 +20,7 @@ assert.equal(m.inputs.sourceIntegrity.chamber, 18); assert.equal(m.inputs.source
 assert.equal(m.inputs.sourceIntegrity.files["src/natview.js"].ch19.gitBlob, "4e1d373fc3d12232049da15f178201e170369972");
 assert.equal(m.inputs.sourceIntegrity.files["src/lg-paper.css"].lfSha256, "9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7");
 assert.equal(m.inputs.ch19Integration.pr, 306); assert.equal(m.inputs.ch19Integration.head, "b0e8203a6519f23cc7668857ae49bd101a2be53a"); assert.equal(m.inputs.ch19Integration.status, "integrated_in_preview");
+assert.equal(m.inputs.ch19Integration.ch22Integration.pr, 309); assert.equal(m.inputs.ch19Integration.ch22Integration.commit, "055c5c4ba0ca571cbecc894db7a48113a9994a49"); assert.equal(m.inputs.ch19Integration.ch22Integration.releaseMarker, false);
 assert.equal(m.inputs.ch19Integration.a11yFix.file, "src/natview.js"); assert.equal(m.inputs.ch19Integration.a11yFix.defects.length, 2); assert.equal(m.inputs.ch19Integration.a11yFix.preserved.lfSha256, "539e4ab5e28eaab0f82ada47e1347adc230feb78e7c0a588f7e04b3665368d84");
 assert.deepEqual(m.inputs.ch19Integration.sources, ["src/natview.js", "src/natview.css"]);
 assert.equal(m.inputs.graphicsReviewFixes.length, 5); assert.equal(m.inputs.graphicsReviewFixes[0].id, "executive-selection-hierarchy"); assert.equal(m.inputs.graphicsReviewFixes[1].id, "people-office-overlap"); assert.equal(m.inputs.graphicsReviewFixes[2].id, "dispatch-rail-focus-overlay"); assert.equal(m.inputs.graphicsReviewFixes[3].id, "dispatch-rail-pin-accessible-name"); assert.equal(m.inputs.graphicsReviewFixes[4].id, "designs-dialog-auto-zoom");
@@ -138,15 +139,29 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="theme"]').selectOption("foundation"); await p.click('#designs [value="apply"]');
   assert(await p.evaluate(() => document.documentElement.getAttribute("data-ch-theme") === "foundation" && Chamber.status().theme === "foundation"), "dialog applies theme");
   // CH19 national screens in the extracted build: Designs field, Settings sync and ?nat override.
-  await p.evaluate(() => { newGame({ st:"OH", pt:"D", sd:42, ix:-40, se:"comp", nm:"National Check", age:36, bg:"teacher", pri:["edu","hlt"], start:"office" }); G.intro=0; G.inbox=[]; G.off=0; syncSeat(); tick(1); G.cap=4; MN.on=0; tab="State"; Preview.theme="original"; Preview.national="original"; render(); });
+  await p.evaluate(() => { newGame({ st:"OH", pt:"D", sd:42, ix:-40, se:"comp", nm:"National Check", age:36, bg:"teacher", pri:["edu","hlt"], start:"office" }); G.intro=0; G.inbox=[]; G.off=0; syncSeat(); for (let i=0;i<6;i++) tick(1); G.cap=4; MN.on=0; tab="State"; Preview.theme="original"; Preview.national="original"; render(); });
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="national"]').selectOption("A"); await p.click('#designs [value="apply"]');
   assert(await p.evaluate(() => Preview.national === "A" && ST.nat === 1 && !!document.querySelector(".nv-head")), "extracted Designs National A renders");
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="national"]').selectOption("B"); await p.click('#designs [value="apply"]');
   assert(await p.evaluate(() => Preview.national === "B" && ST.nat === 2 && document.querySelectorAll(".nv-tile").length === 50), "extracted Designs National B tile map renders");
+  await p.keyboard.press("Alt+g"); await p.locator('#designs [name="national"]').selectOption("A"); await p.click('#designs [value="apply"]');
+  await p.evaluate(() => { tab = "Economy"; render(); });
+  assert(await p.evaluate(() => document.querySelectorAll(".nv-bv").length >= 3), "CH22 Economy bar value labels render");
+  await p.evaluate(() => { tab = "Justice"; render(); });
+  assert(await p.evaluate(() => !!document.querySelector(".nv-attr") && /Of every 100 offenses/.test(document.querySelector(".nv-attr").textContent) && document.querySelectorAll(".nv-attr tbody tr").length === 4), "CH22 Justice attrition table renders");
+  await p.evaluate(() => { tab = "History"; HSUB = "world"; render(); });
+  const hist = await p.evaluate(() => ({ stops: document.querySelectorAll(".nv-ev[tabindex='0']").length, evs: document.querySelectorAll(".nv-ev").length }));
+  assert.equal(hist.stops, 1, "CH22 History roving tab stop: " + JSON.stringify(hist));
+  if (hist.evs > 1) {
+   await p.locator(".nv-ev").first().focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(100);
+   const a = await p.evaluate(() => NVEV); await p.keyboard.press("ArrowRight"); await p.waitForTimeout(100);
+   const b = await p.evaluate(() => ({ ev: NVEV, focus: document.activeElement && document.activeElement.id }));
+   assert.ok(b.ev !== a && b.focus === "nvev-" + b.ev, "CH22 History arrow navigation: " + JSON.stringify({ a, b }));
+  }
   await p.keyboard.press("Alt+g"); await p.locator('#designs [name="national"]').selectOption("original"); await p.click('#designs [value="apply"]');
   assert(await p.evaluate(() => Preview.national === "original" && ST.nat === 0 && !document.querySelector(".nv-head")), "extracted Designs Original restores standard screen");
   await p.goto(game + "?nat=2&look=original");
-  await p.evaluate(() => { newGame({ st:"OH", pt:"D", sd:42, ix:-40, se:"comp", nm:"National Check", age:36, bg:"teacher", pri:["edu","hlt"], start:"office" }); G.intro=0; G.inbox=[]; G.off=0; syncSeat(); tick(1); G.cap=4; MN.on=0; tab="State"; render(); });
+  await p.evaluate(() => { newGame({ st:"OH", pt:"D", sd:42, ix:-40, se:"comp", nm:"National Check", age:36, bg:"teacher", pri:["edu","hlt"], start:"office" }); G.intro=0; G.inbox=[]; G.off=0; syncSeat(); for (let i=0;i<6;i++) tick(1); G.cap=4; MN.on=0; tab="State"; render(); });
   assert(await p.evaluate(() => Preview.national === "B" && ST.nat === 2 && !!document.querySelector(".nv-tilemap")), "extracted ?nat=2 opens National B");
   await p.goto(game + "?look=dusk");
   // Real carry decision click.
@@ -286,6 +301,6 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   }
   await p.keyboard.press("Escape");
   assert.deepEqual(errors, [], "errors: " + errors.slice(0, 4).join(" | "));
-  console.log(m.revision, Object.keys(m.sha256).length, "hashes, V8 images, 14 fields, Opening C lock, V7/V6/V5 preserved, CH19 national screens, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions OK");
+  console.log(m.revision, Object.keys(m.sha256).length, "hashes, V8 images, 14 fields, Opening C lock, V7/V6/V5 preserved, CH19/CH22 national screens, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions OK");
  } finally { await b.close(); }
 })().catch(e => { console.error(e.stack || e); process.exitCode = 1; });
