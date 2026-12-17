@@ -91,201 +91,201 @@
       ],
       "timing": {
         "originalElections": {
-          "median": 4.1,
-          "max": 4.8,
+          "median": 5,
+          "max": 7.6,
           "nodes": 282,
-          "heap": 20008864
+          "heap": 20020280
         },
         "originalPress": {
-          "median": 1.7,
-          "max": 2,
+          "median": 2,
+          "max": 2.6,
           "nodes": 44,
-          "heap": 20023008
+          "heap": 20035396
         },
         "originalChamber": {
-          "median": 8.8,
-          "max": 12.4,
+          "median": 11.7,
+          "max": 19.2,
           "nodes": 1565,
-          "heap": 20042448
+          "heap": 20053864
         },
         "inkElections": {
-          "median": 4,
-          "max": 6.5,
+          "median": 5.4,
+          "max": 6.3,
           "nodes": 172,
-          "heap": 20100124
+          "heap": 20111348
         },
         "inkPress": {
-          "median": 2.9,
-          "max": 4,
+          "median": 3.8,
+          "max": 4.6,
           "nodes": 70,
-          "heap": 20134604
+          "heap": 20145772
         },
         "inkChamber": {
-          "median": 10.1,
-          "max": 15.4,
+          "median": 11.3,
+          "max": 17.7,
           "nodes": 1596,
-          "heap": 20165232
+          "heap": 20176384
         },
         "studioElections": {
-          "median": 4.6,
-          "max": 5.9,
+          "median": 5.8,
+          "max": 8.6,
           "nodes": 182,
-          "heap": 20222208
+          "heap": 20233296
         },
         "studioPress": {
-          "median": 3.1,
-          "max": 3.9,
+          "median": 3.8,
+          "max": 5.9,
           "nodes": 97,
-          "heap": 20245088
+          "heap": 20256176
         },
         "studioChamber": {
-          "median": 10.9,
-          "max": 14.7,
+          "median": 11.6,
+          "max": 21.4,
           "nodes": 1679,
-          "heap": 20366340
+          "heap": 20375712
         },
         "duskElections": {
-          "median": 4.7,
-          "max": 5.4,
+          "median": 5.2,
+          "max": 6.9,
           "nodes": 209,
-          "heap": 20404184
+          "heap": 20413532
         },
         "duskPress": {
-          "median": 2.7,
-          "max": 3.1,
+          "median": 3,
+          "max": 4.3,
           "nodes": 70,
-          "heap": 20408832
+          "heap": 20420952
         },
         "duskChamber": {
-          "median": 9.7,
-          "max": 15.7,
+          "median": 10.8,
+          "max": 17.2,
           "nodes": 1596,
-          "heap": 20420264
+          "heap": 20432276
         },
         "foundationElections": {
-          "median": 4.7,
-          "max": 7.6,
+          "median": 5.9,
+          "max": 10.5,
           "nodes": 282
         },
         "foundationPress": {
-          "median": 2.1,
-          "max": 2.7,
+          "median": 2.8,
+          "max": 3.6,
           "nodes": 44
         },
         "foundationChamber": {
-          "median": 14.2,
-          "max": 22.7,
+          "median": 13.1,
+          "max": 21.2,
           "nodes": 1565
         }
       },
       "laneTiming": {
         "people-A": {
-          "median": 6.9,
-          "max": 8.6,
+          "median": 6.2,
+          "max": 8.2,
           "nodes": 693,
-          "heap": 18597356
+          "heap": 18619112
         },
         "people-B": {
-          "median": 10.7,
-          "max": 18,
+          "median": 8,
+          "max": 13,
           "nodes": 693,
-          "heap": 18809424
+          "heap": 18828996
         },
         "courts-A": {
-          "median": 3.7,
-          "max": 4.8,
+          "median": 3.8,
+          "max": 4.5,
           "nodes": 257,
-          "heap": 18926672
+          "heap": 18947516
         },
         "courts-B": {
-          "median": 3.3,
-          "max": 3.8,
+          "median": 3.9,
+          "max": 4.5,
           "nodes": 257,
-          "heap": 18946192
+          "heap": 18967652
         },
         "stories-A": {
-          "median": 5.9,
-          "max": 10.4,
+          "median": 7.8,
+          "max": 13.6,
           "nodes": 453,
-          "heap": 19013100
+          "heap": 19035076
         },
         "stories-B": {
-          "median": 5.2,
+          "median": 4.8,
           "max": 6.2,
           "nodes": 453,
-          "heap": 19093816
+          "heap": 19114356
         },
         "laws-A": {
-          "median": 7.1,
-          "max": 8.1,
+          "median": 5.9,
+          "max": 7,
           "nodes": 226,
-          "heap": 19136748
+          "heap": 19156640
         },
         "laws-B": {
-          "median": 3.8,
-          "max": 8,
+          "median": 4.4,
+          "max": 6.8,
           "nodes": 226,
-          "heap": 19142184
+          "heap": 19160148
         },
         "draft-A": {
-          "median": 2.3,
-          "max": 2.7,
+          "median": 2.8,
+          "max": 3.2,
           "nodes": 69,
-          "heap": 19203212
+          "heap": 19219556
         },
         "draft-B": {
           "median": 2.3,
-          "max": 3.1,
+          "max": 3.8,
           "nodes": 69,
-          "heap": 19431748
+          "heap": 19448920
         },
         "leg-original": {
-          "median": 8.5,
-          "max": 11,
+          "median": 11,
+          "max": 12.3,
           "nodes": 1564,
-          "heap": 19254660
+          "heap": 19282164
         },
         "leg-M1": {
-          "median": 14.3,
-          "max": 22.4,
+          "median": 16.7,
+          "max": 34.9,
           "nodes": 1811,
-          "heap": 19518736
+          "heap": 19530880
         },
         "leg-M2": {
-          "median": 14.4,
-          "max": 22.2,
+          "median": 17.3,
+          "max": 22.9,
           "nodes": 1807,
-          "heap": 19536480
+          "heap": 19548584
         },
         "leg-A": {
-          "median": 9.8,
-          "max": 17.7,
+          "median": 11,
+          "max": 16.7,
           "nodes": 1596,
-          "heap": 19671120
+          "heap": 19682388
         },
         "leg-B": {
-          "median": 11.5,
-          "max": 16.9,
+          "median": 12.5,
+          "max": 19.4,
           "nodes": 1679,
-          "heap": 19738560
+          "heap": 19749324
         },
         "exec-original": {
-          "median": 3.9,
-          "max": 4.7,
+          "median": 4.8,
+          "max": 5.5,
           "nodes": 276,
-          "heap": 26468384
+          "heap": 26481632
         },
         "exec-a": {
-          "median": 3.4,
-          "max": 4.4,
+          "median": 4.5,
+          "max": 5.2,
           "nodes": 242,
-          "heap": 26527744
+          "heap": 26543624
         },
         "exec-b": {
           "median": 2.1,
-          "max": 2.3,
+          "max": 2.6,
           "nodes": 124,
-          "heap": 26557068
+          "heap": 26567276
         }
       },
       "actionVisibility": {
@@ -662,7 +662,7 @@
         "foundation": {
           "same": true,
           "a": {
-            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8-final/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
             "color": "rgb(255, 244, 217)",
             "h": [
               "rgb(255, 244, 217)",
@@ -670,7 +670,7 @@
             ]
           },
           "b": {
-            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8-final/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
             "color": "rgb(255, 244, 217)",
             "h": [
               "rgb(255, 244, 217)",
@@ -1059,201 +1059,201 @@
       ],
       "timing": {
         "originalElections": {
-          "median": 3.8,
-          "max": 5.1,
+          "median": 4.3,
+          "max": 5.8,
           "nodes": 282,
-          "heap": 16326024
+          "heap": 16340544
         },
         "originalPress": {
-          "median": 1.7,
-          "max": 2.1,
+          "median": 1.8,
+          "max": 2.5,
           "nodes": 44,
-          "heap": 16339864
+          "heap": 16354384
         },
         "originalChamber": {
-          "median": 8.9,
-          "max": 15.1,
+          "median": 10,
+          "max": 15.8,
           "nodes": 1565,
-          "heap": 16360892
+          "heap": 16374156
         },
         "inkElections": {
-          "median": 4.2,
-          "max": 5.4,
+          "median": 5.4,
+          "max": 10.8,
           "nodes": 172,
-          "heap": 16418256
+          "heap": 16431520
         },
         "inkPress": {
-          "median": 2.8,
-          "max": 4.5,
+          "median": 3.5,
+          "max": 4.1,
           "nodes": 70,
-          "heap": 16443372
+          "heap": 16457068
         },
         "inkChamber": {
-          "median": 10.7,
-          "max": 16.9,
+          "median": 11.7,
+          "max": 23.6,
           "nodes": 1596,
-          "heap": 16483220
+          "heap": 16496900
         },
         "studioElections": {
-          "median": 4,
-          "max": 5,
+          "median": 5,
+          "max": 5.6,
           "nodes": 182,
-          "heap": 16543844
+          "heap": 16557596
         },
         "studioPress": {
-          "median": 2.8,
-          "max": 5.1,
+          "median": 3.5,
+          "max": 4.5,
           "nodes": 97,
-          "heap": 16568268
+          "heap": 16582020
         },
         "studioChamber": {
-          "median": 10.7,
-          "max": 26.4,
+          "median": 12,
+          "max": 19.8,
           "nodes": 1679,
-          "heap": 16685208
+          "heap": 16699096
         },
         "duskElections": {
-          "median": 4.3,
-          "max": 6,
+          "median": 5.6,
+          "max": 9.7,
           "nodes": 209,
-          "heap": 16726048
+          "heap": 16740012
         },
         "duskPress": {
-          "median": 2.9,
-          "max": 4.3,
+          "median": 3.3,
+          "max": 5.5,
           "nodes": 70,
-          "heap": 16732456
+          "heap": 16746404
         },
         "duskChamber": {
-          "median": 9.8,
-          "max": 15.7,
+          "median": 13.3,
+          "max": 27.7,
           "nodes": 1596,
-          "heap": 16736284
+          "heap": 16751060
         },
         "foundationElections": {
-          "median": 4.7,
-          "max": 5.6,
+          "median": 8.8,
+          "max": 24,
           "nodes": 282
         },
         "foundationPress": {
-          "median": 2.2,
-          "max": 3.3,
+          "median": 7.5,
+          "max": 10.1,
           "nodes": 44
         },
         "foundationChamber": {
-          "median": 12.4,
-          "max": 19.4,
+          "median": 19.5,
+          "max": 23.1,
           "nodes": 1565
         }
       },
       "laneTiming": {
         "people-A": {
-          "median": 6.6,
-          "max": 14.3,
+          "median": 6.5,
+          "max": 7,
           "nodes": 693,
-          "heap": 15597652
+          "heap": 15618072
         },
         "people-B": {
-          "median": 7.2,
-          "max": 15.2,
+          "median": 8.6,
+          "max": 11.2,
           "nodes": 693,
-          "heap": 15690076
+          "heap": 15713116
         },
         "courts-A": {
-          "median": 3.2,
-          "max": 3.5,
+          "median": 3.3,
+          "max": 3.9,
           "nodes": 257,
-          "heap": 15780944
+          "heap": 15802664
         },
         "courts-B": {
-          "median": 3.3,
-          "max": 4.7,
+          "median": 4,
+          "max": 4.5,
           "nodes": 257,
-          "heap": 15788356
+          "heap": 15808980
         },
         "stories-A": {
-          "median": 5.1,
-          "max": 7.4,
+          "median": 6.4,
+          "max": 8.6,
           "nodes": 453,
-          "heap": 15845308
+          "heap": 15865708
         },
         "stories-B": {
-          "median": 5.3,
-          "max": 5.8,
+          "median": 5.8,
+          "max": 7.1,
           "nodes": 453,
-          "heap": 15916096
+          "heap": 15937140
         },
         "laws-A": {
-          "median": 4.3,
-          "max": 6.1,
+          "median": 3.7,
+          "max": 4.2,
           "nodes": 226,
-          "heap": 15962672
+          "heap": 15983680
         },
         "laws-B": {
-          "median": 3.3,
-          "max": 4,
+          "median": 3.5,
+          "max": 4.5,
           "nodes": 226,
-          "heap": 15966452
+          "heap": 15987460
         },
         "draft-A": {
-          "median": 2,
-          "max": 2.5,
+          "median": 2.4,
+          "max": 3.1,
           "nodes": 69,
-          "heap": 16026328
+          "heap": 16055500
         },
         "draft-B": {
-          "median": 2.2,
-          "max": 2.5,
+          "median": 2.4,
+          "max": 3,
           "nodes": 69,
-          "heap": 16035220
+          "heap": 16064308
         },
         "leg-original": {
-          "median": 13.6,
-          "max": 25.4,
+          "median": 11.9,
+          "max": 23,
           "nodes": 1564,
-          "heap": 15724288
+          "heap": 15738988
         },
         "leg-M1": {
-          "median": 18.8,
-          "max": 21.6,
+          "median": 16.7,
+          "max": 22.2,
           "nodes": 1811,
-          "heap": 15902348
+          "heap": 15916792
         },
         "leg-M2": {
-          "median": 16.8,
-          "max": 23.2,
+          "median": 16,
+          "max": 22.9,
           "nodes": 1807,
-          "heap": 15897396
+          "heap": 15912236
         },
         "leg-A": {
-          "median": 12,
-          "max": 20.4,
+          "median": 11.7,
+          "max": 19.4,
           "nodes": 1596,
-          "heap": 16018052
+          "heap": 16032700
         },
         "leg-B": {
-          "median": 10.4,
-          "max": 17.2,
+          "median": 11.7,
+          "max": 18.1,
           "nodes": 1679,
-          "heap": 16086936
+          "heap": 16101688
         },
         "exec-original": {
-          "median": 4,
-          "max": 5.6,
+          "median": 5.9,
+          "max": 8.2,
           "nodes": 276,
-          "heap": 22800180
+          "heap": 22793292
         },
         "exec-a": {
-          "median": 3.5,
-          "max": 4.8,
+          "median": 6.1,
+          "max": 7.1,
           "nodes": 242,
-          "heap": 22857232
+          "heap": 22850656
         },
         "exec-b": {
-          "median": 2.2,
-          "max": 2.6,
+          "median": 3.2,
+          "max": 4,
           "nodes": 124,
-          "heap": 22880596
+          "heap": 22875016
         }
       },
       "actionVisibility": {},
@@ -1314,7 +1314,7 @@
         "foundation": {
           "same": true,
           "a": {
-            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8-final/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
             "color": "rgb(255, 244, 217)",
             "h": [
               "rgb(255, 244, 217)",
@@ -1322,7 +1322,7 @@
             ]
           },
           "b": {
-            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8-final/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
             "color": "rgb(255, 244, 217)",
             "h": [
               "rgb(255, 244, 217)",
@@ -1711,201 +1711,201 @@
       ],
       "timing": {
         "originalElections": {
-          "median": 4.4,
-          "max": 5.1,
+          "median": 7.9,
+          "max": 16.4,
           "nodes": 282,
-          "heap": 16343936
+          "heap": 16334484
         },
         "originalPress": {
-          "median": 1.7,
-          "max": 2.2,
+          "median": 4.3,
+          "max": 14.6,
           "nodes": 44,
-          "heap": 16357776
+          "heap": 16348340
         },
         "originalChamber": {
-          "median": 9.2,
-          "max": 15.9,
+          "median": 14.9,
+          "max": 43,
           "nodes": 1565,
-          "heap": 16378372
+          "heap": 16369004
         },
         "inkElections": {
-          "median": 4.4,
-          "max": 7.3,
+          "median": 5.9,
+          "max": 8.3,
           "nodes": 172,
-          "heap": 16435664
+          "heap": 16426484
         },
         "inkPress": {
-          "median": 2.9,
-          "max": 5,
+          "median": 3.9,
+          "max": 6.5,
           "nodes": 70,
-          "heap": 16461212
+          "heap": 16451984
         },
         "inkChamber": {
-          "median": 11.2,
-          "max": 26.1,
+          "median": 18.2,
+          "max": 28.4,
           "nodes": 1596,
-          "heap": 16491880
+          "heap": 16482476
         },
         "studioElections": {
-          "median": 4.3,
-          "max": 5.3,
+          "median": 8.4,
+          "max": 9.8,
           "nodes": 182,
-          "heap": 16548796
+          "heap": 16539392
         },
         "studioPress": {
-          "median": 3.1,
-          "max": 4.6,
+          "median": 4.7,
+          "max": 6.3,
           "nodes": 97,
-          "heap": 16572776
+          "heap": 16563440
         },
         "studioChamber": {
-          "median": 11.4,
-          "max": 21.6,
+          "median": 19.5,
+          "max": 48.2,
           "nodes": 1679,
-          "heap": 16701608
+          "heap": 16692500
         },
         "duskElections": {
-          "median": 5.5,
-          "max": 6.7,
+          "median": 6.2,
+          "max": 19.6,
           "nodes": 209,
-          "heap": 16736952
+          "heap": 16727780
         },
         "duskPress": {
-          "median": 2.9,
-          "max": 3.8,
+          "median": 5,
+          "max": 7.6,
           "nodes": 70,
-          "heap": 16743344
+          "heap": 16732364
         },
         "duskChamber": {
-          "median": 11,
-          "max": 20,
+          "median": 14.1,
+          "max": 29.7,
           "nodes": 1596,
-          "heap": 16747280
+          "heap": 16736264
         },
         "foundationElections": {
-          "median": 4.6,
-          "max": 6.3,
+          "median": 10.3,
+          "max": 11.5,
           "nodes": 282
         },
         "foundationPress": {
-          "median": 2.1,
-          "max": 3.1,
+          "median": 4.8,
+          "max": 5.5,
           "nodes": 44
         },
         "foundationChamber": {
-          "median": 12.4,
-          "max": 17.3,
+          "median": 20.5,
+          "max": 42.1,
           "nodes": 1565
         }
       },
       "laneTiming": {
         "people-A": {
-          "median": 6.6,
-          "max": 10.5,
+          "median": 10.5,
+          "max": 15.9,
           "nodes": 693,
-          "heap": 15602124
+          "heap": 15587968
         },
         "people-B": {
-          "median": 7.2,
-          "max": 8.5,
+          "median": 10.8,
+          "max": 16.8,
           "nodes": 693,
-          "heap": 15700412
+          "heap": 15690884
         },
         "courts-A": {
-          "median": 3.2,
-          "max": 3.7,
+          "median": 5.2,
+          "max": 6.5,
           "nodes": 257,
-          "heap": 15791492
+          "heap": 15782012
         },
         "courts-B": {
-          "median": 3.2,
-          "max": 5.2,
+          "median": 4.4,
+          "max": 5.9,
           "nodes": 257,
-          "heap": 15797668
+          "heap": 15788260
         },
         "stories-A": {
-          "median": 5.5,
-          "max": 7.2,
+          "median": 7.6,
+          "max": 9.9,
           "nodes": 453,
-          "heap": 15855088
+          "heap": 15845156
         },
         "stories-B": {
-          "median": 5,
-          "max": 6.3,
+          "median": 8.1,
+          "max": 9.5,
           "nodes": 453,
-          "heap": 15926212
+          "heap": 15911960
         },
         "laws-A": {
-          "median": 3.4,
-          "max": 5,
+          "median": 6.8,
+          "max": 9,
           "nodes": 226,
-          "heap": 15972900
+          "heap": 15958648
         },
         "laws-B": {
-          "median": 3.4,
-          "max": 5.6,
+          "median": 7.2,
+          "max": 8.5,
           "nodes": 226,
-          "heap": 15973144
+          "heap": 15958752
         },
         "draft-A": {
-          "median": 2.2,
-          "max": 3,
+          "median": 4,
+          "max": 4.6,
           "nodes": 69,
-          "heap": 16044720
+          "heap": 16030384
         },
         "draft-B": {
-          "median": 2,
-          "max": 2.9,
+          "median": 4.3,
+          "max": 6.1,
           "nodes": 69,
-          "heap": 16053612
+          "heap": 16039360
         },
         "leg-original": {
-          "median": 9.9,
-          "max": 15.1,
+          "median": 15,
+          "max": 15.8,
           "nodes": 1564,
-          "heap": 15724796
+          "heap": 15726392
         },
         "leg-M1": {
-          "median": 15.6,
-          "max": 21.5,
+          "median": 23.5,
+          "max": 39,
           "nodes": 1811,
-          "heap": 15902620
+          "heap": 15905308
         },
         "leg-M2": {
-          "median": 15.4,
-          "max": 22.9,
+          "median": 32.4,
+          "max": 53.5,
           "nodes": 1807,
-          "heap": 15898064
+          "heap": 15900776
         },
         "leg-A": {
-          "median": 10.4,
-          "max": 17.9,
+          "median": 15.3,
+          "max": 27.2,
           "nodes": 1596,
-          "heap": 16018684
+          "heap": 16025804
         },
         "leg-B": {
-          "median": 12.1,
-          "max": 19.3,
+          "median": 16.6,
+          "max": 23.5,
           "nodes": 1679,
-          "heap": 16089084
+          "heap": 16079240
         },
         "exec-original": {
-          "median": 3.9,
-          "max": 5.8,
+          "median": 12.3,
+          "max": 16,
           "nodes": 276,
-          "heap": 22794320
+          "heap": 22770380
         },
         "exec-a": {
-          "median": 3.7,
-          "max": 4.4,
+          "median": 6.6,
+          "max": 7.9,
           "nodes": 242,
-          "heap": 22851392
+          "heap": 22827452
         },
         "exec-b": {
-          "median": 2.2,
-          "max": 3.4,
+          "median": 3,
+          "max": 5.4,
           "nodes": 124,
-          "heap": 22874888
+          "heap": 22850816
         }
       },
       "actionVisibility": {},
@@ -1966,7 +1966,7 @@
         "foundation": {
           "same": true,
           "a": {
-            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8-final/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
             "color": "rgb(255, 244, 217)",
             "h": [
               "rgb(255, 244, 217)",
@@ -1974,7 +1974,7 @@
             ]
           },
           "b": {
-            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8-final/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
             "color": "rgb(255, 244, 217)",
             "h": [
               "rgb(255, 244, 217)",
@@ -2363,201 +2363,201 @@
       ],
       "timing": {
         "originalElections": {
-          "median": 4.2,
-          "max": 4.9,
+          "median": 7.2,
+          "max": 14.5,
           "nodes": 282,
-          "heap": 16247392
+          "heap": 16256996
         },
         "originalPress": {
-          "median": 1.7,
-          "max": 2.2,
+          "median": 5.5,
+          "max": 7.6,
           "nodes": 44,
-          "heap": 16264592
+          "heap": 16274196
         },
         "originalChamber": {
-          "median": 10,
-          "max": 20.4,
+          "median": 13.3,
+          "max": 25,
           "nodes": 1565,
-          "heap": 16285172
+          "heap": 16293952
         },
         "inkElections": {
-          "median": 5.4,
-          "max": 6.9,
+          "median": 7.1,
+          "max": 8.7,
           "nodes": 172,
-          "heap": 16380656
+          "heap": 16389508
         },
         "inkPress": {
-          "median": 2.9,
-          "max": 5.5,
+          "median": 3.7,
+          "max": 5.8,
           "nodes": 70,
-          "heap": 16398968
+          "heap": 16408252
         },
         "inkChamber": {
-          "median": 11,
-          "max": 22.3,
+          "median": 18.8,
+          "max": 35,
           "nodes": 1596,
-          "heap": 16429708
+          "heap": 16438684
         },
         "studioElections": {
-          "median": 5,
-          "max": 10.3,
+          "median": 6.7,
+          "max": 11.9,
           "nodes": 182,
-          "heap": 16486512
+          "heap": 16495548
         },
         "studioPress": {
-          "median": 3.3,
-          "max": 5.8,
+          "median": 6.4,
+          "max": 7.9,
           "nodes": 97,
-          "heap": 16514896
+          "heap": 16523484
         },
         "studioChamber": {
-          "median": 14,
-          "max": 23.9,
+          "median": 19.3,
+          "max": 37.2,
           "nodes": 1679,
-          "heap": 16640640
+          "heap": 16649412
         },
         "duskElections": {
-          "median": 5.1,
-          "max": 8.1,
+          "median": 6.7,
+          "max": 10.8,
           "nodes": 209,
-          "heap": 16676032
+          "heap": 16684924
         },
         "duskPress": {
-          "median": 2.9,
-          "max": 4.3,
+          "median": 5.6,
+          "max": 6.2,
           "nodes": 70,
-          "heap": 16680600
+          "heap": 16689492
         },
         "duskChamber": {
-          "median": 11,
-          "max": 22.8,
+          "median": 15,
+          "max": 28.1,
           "nodes": 1596,
-          "heap": 16684392
+          "heap": 16694256
         },
         "foundationElections": {
-          "median": 5.1,
-          "max": 6.2,
+          "median": 8.8,
+          "max": 12.8,
           "nodes": 282
         },
         "foundationPress": {
-          "median": 3.1,
-          "max": 5.5,
+          "median": 2.9,
+          "max": 5.4,
           "nodes": 44
         },
         "foundationChamber": {
-          "median": 12.5,
-          "max": 17.9,
+          "median": 16.4,
+          "max": 24.9,
           "nodes": 1565
         }
       },
       "laneTiming": {
         "people-A": {
-          "median": 6.3,
-          "max": 13.2,
+          "median": 13.6,
+          "max": 16.9,
           "nodes": 693,
-          "heap": 15567500
+          "heap": 15571704
         },
         "people-B": {
-          "median": 7.3,
-          "max": 11.3,
+          "median": 12.9,
+          "max": 17.3,
           "nodes": 693,
-          "heap": 15665628
+          "heap": 15669984
         },
         "courts-A": {
-          "median": 3.2,
-          "max": 4,
+          "median": 5.5,
+          "max": 7.8,
           "nodes": 257,
-          "heap": 15756564
+          "heap": 15765908
         },
         "courts-B": {
-          "median": 3.4,
-          "max": 4.2,
+          "median": 6.4,
+          "max": 8.5,
           "nodes": 257,
-          "heap": 15762884
+          "heap": 15772432
         },
         "stories-A": {
-          "median": 5.4,
-          "max": 6.9,
+          "median": 12.4,
+          "max": 17.5,
           "nodes": 453,
-          "heap": 15820112
+          "heap": 15829380
         },
         "stories-B": {
-          "median": 5.4,
-          "max": 7.4,
+          "median": 16,
+          "max": 22.3,
           "nodes": 453,
-          "heap": 15891436
+          "heap": 15900632
         },
         "laws-A": {
-          "median": 3.3,
-          "max": 4.1,
+          "median": 6.2,
+          "max": 8.5,
           "nodes": 226,
-          "heap": 15938708
+          "heap": 15946716
         },
         "laws-B": {
-          "median": 3.3,
-          "max": 4.9,
+          "median": 5.7,
+          "max": 7.9,
           "nodes": 226,
-          "heap": 15938868
+          "heap": 15946876
         },
         "draft-A": {
-          "median": 2.1,
-          "max": 2.5,
+          "median": 6.3,
+          "max": 8.4,
           "nodes": 69,
-          "heap": 16010536
+          "heap": 16013936
         },
         "draft-B": {
-          "median": 2.2,
-          "max": 4,
+          "median": 4.5,
+          "max": 6.8,
           "nodes": 69,
-          "heap": 16019512
+          "heap": 16022744
         },
         "leg-original": {
-          "median": 11.2,
-          "max": 21.2,
+          "median": 10.3,
+          "max": 16.8,
           "nodes": 1564,
-          "heap": 15700372
+          "heap": 15707968
         },
         "leg-M1": {
-          "median": 17.4,
-          "max": 28.4,
+          "median": 18.2,
+          "max": 24.8,
           "nodes": 1811,
-          "heap": 15878296
+          "heap": 15886840
         },
         "leg-M2": {
-          "median": 15.9,
-          "max": 26.2,
+          "median": 18.6,
+          "max": 26.7,
           "nodes": 1807,
-          "heap": 15873680
+          "heap": 15882316
         },
         "leg-A": {
-          "median": 11.2,
-          "max": 17.1,
+          "median": 11.6,
+          "max": 17.9,
           "nodes": 1596,
-          "heap": 15993980
+          "heap": 16002956
         },
         "leg-B": {
-          "median": 10.8,
-          "max": 17.8,
+          "median": 15,
+          "max": 25.4,
           "nodes": 1679,
-          "heap": 16047608
+          "heap": 16057760
         },
         "exec-original": {
-          "median": 3.6,
-          "max": 4.8,
+          "median": 5.5,
+          "max": 6.8,
           "nodes": 276,
-          "heap": 22736996
+          "heap": 22747864
         },
         "exec-a": {
-          "median": 3.4,
-          "max": 4.5,
+          "median": 4.2,
+          "max": 6.3,
           "nodes": 242,
-          "heap": 22794068
+          "heap": 22804936
         },
         "exec-b": {
-          "median": 2.2,
-          "max": 3.8,
+          "median": 2.5,
+          "max": 3.1,
           "nodes": 124,
-          "heap": 22818656
+          "heap": 22828300
         }
       },
       "actionVisibility": {},
@@ -2618,7 +2618,7 @@
         "foundation": {
           "same": true,
           "a": {
-            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8-final/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
             "color": "rgb(255, 244, 217)",
             "h": [
               "rgb(255, 244, 217)",
@@ -2626,7 +2626,7 @@
             ]
           },
           "b": {
-            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
+            "bg": "linear-gradient(90deg, rgba(9, 14, 22, 0.97) 1%, rgba(9, 14, 22, 0.85) 28%, rgba(12, 18, 26, 0.467) 60%, rgba(20, 21, 34, 0.08)), linear-gradient(0deg, rgb(7, 13, 23) 0%, rgba(0, 0, 0, 0) 43%, rgba(16, 32, 42, 0.05) 73%, rgba(14, 24, 37, 0.65)), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v8-final/dist/ChamberV8/Game/assets/scenes/legislative-chamber.webp\")",
             "color": "rgb(255, 244, 217)",
             "h": [
               "rgb(255, 244, 217)",
@@ -3161,112 +3161,112 @@
     },
     "laneTiming": {
       "people-A": {
-        "median": 6.9,
-        "max": 8.6,
+        "median": 6.2,
+        "max": 8.2,
         "nodes": 693,
-        "heap": 18597356
+        "heap": 18619112
       },
       "people-B": {
-        "median": 10.7,
-        "max": 18,
+        "median": 8,
+        "max": 13,
         "nodes": 693,
-        "heap": 18809424
+        "heap": 18828996
       },
       "courts-A": {
-        "median": 3.7,
-        "max": 4.8,
+        "median": 3.8,
+        "max": 4.5,
         "nodes": 257,
-        "heap": 18926672
+        "heap": 18947516
       },
       "courts-B": {
-        "median": 3.3,
-        "max": 3.8,
+        "median": 3.9,
+        "max": 4.5,
         "nodes": 257,
-        "heap": 18946192
+        "heap": 18967652
       },
       "stories-A": {
-        "median": 5.9,
-        "max": 10.4,
+        "median": 7.8,
+        "max": 13.6,
         "nodes": 453,
-        "heap": 19013100
+        "heap": 19035076
       },
       "stories-B": {
-        "median": 5.2,
+        "median": 4.8,
         "max": 6.2,
         "nodes": 453,
-        "heap": 19093816
+        "heap": 19114356
       },
       "laws-A": {
-        "median": 7.1,
-        "max": 8.1,
+        "median": 5.9,
+        "max": 7,
         "nodes": 226,
-        "heap": 19136748
+        "heap": 19156640
       },
       "laws-B": {
-        "median": 3.8,
-        "max": 8,
+        "median": 4.4,
+        "max": 6.8,
         "nodes": 226,
-        "heap": 19142184
+        "heap": 19160148
       },
       "draft-A": {
-        "median": 2.3,
-        "max": 2.7,
+        "median": 2.8,
+        "max": 3.2,
         "nodes": 69,
-        "heap": 19203212
+        "heap": 19219556
       },
       "draft-B": {
         "median": 2.3,
-        "max": 3.1,
+        "max": 3.8,
         "nodes": 69,
-        "heap": 19431748
+        "heap": 19448920
       },
       "leg-original": {
-        "median": 8.5,
-        "max": 11,
+        "median": 11,
+        "max": 12.3,
         "nodes": 1564,
-        "heap": 19254660
+        "heap": 19282164
       },
       "leg-M1": {
-        "median": 14.3,
-        "max": 22.4,
+        "median": 16.7,
+        "max": 34.9,
         "nodes": 1811,
-        "heap": 19518736
+        "heap": 19530880
       },
       "leg-M2": {
-        "median": 14.4,
-        "max": 22.2,
+        "median": 17.3,
+        "max": 22.9,
         "nodes": 1807,
-        "heap": 19536480
+        "heap": 19548584
       },
       "leg-A": {
-        "median": 9.8,
-        "max": 17.7,
+        "median": 11,
+        "max": 16.7,
         "nodes": 1596,
-        "heap": 19671120
+        "heap": 19682388
       },
       "leg-B": {
-        "median": 11.5,
-        "max": 16.9,
+        "median": 12.5,
+        "max": 19.4,
         "nodes": 1679,
-        "heap": 19738560
+        "heap": 19749324
       },
       "exec-original": {
-        "median": 3.9,
-        "max": 4.7,
+        "median": 4.8,
+        "max": 5.5,
         "nodes": 276,
-        "heap": 26468384
+        "heap": 26481632
       },
       "exec-a": {
-        "median": 3.4,
-        "max": 4.4,
+        "median": 4.5,
+        "max": 5.2,
         "nodes": 242,
-        "heap": 26527744
+        "heap": 26543624
       },
       "exec-b": {
         "median": 2.1,
-        "max": 2.3,
+        "max": 2.6,
         "nodes": 124,
-        "heap": 26557068
+        "heap": 26567276
       }
     },
     "national": {

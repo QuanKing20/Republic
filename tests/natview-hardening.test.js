@@ -75,3 +75,43 @@ test("Tile map: every tile's text reaches 4.5:1 with its better ink", () => {
     assert.ok(best >= 4.5, `fill ${f} best ink ratio ${best.toFixed(2)}`);
   }
 });
+
+test("Justice: the attrition table is computed from the same yearly counts", () => {
+  const g = mk();
+  const h = g.run("nvFlow(G.S.OH,G.S.OH.jx)");
+  assert.match(h, /Of every 100 offenses/);
+  const rows = (h.match(/<tr><th scope="row"><i style/g) || []).length;
+  assert.equal(rows, 4, "three kinds and the total");
+  const pct = g.run("(()=>{const r=nvFlowRows(G.S.OH,G.S.OH.jx).rows;const o=r.reduce((a,x)=>a+x.off,0),a=r.reduce((a,x)=>a+x.ar,0);return Math.round(a/o*100)})()");
+  assert.ok(h.includes(`<b>${pct}</b>`), "the total arrest share " + pct + " is printed");
+});
+
+test("History: timeline keeps one tab stop and steps through events in time order", () => {
+  const g = mk();
+  g.run("HSUB='world';ALF='all';ALW=1");
+  const h = g.run("nvHist()");
+  assert.equal((h.match(/class="nv-ev[ "][^>]*tabindex="0"/g) || []).length, 1, "roving tabindex: exactly one dot is a tab stop");
+  const L = g.run("NVLIST");
+  assert.ok(L.length >= 3, "events listed " + L.length);
+  const times = g.run("NVLIST.map(i=>G.al.ev.find(e=>e.i===i).q)");
+  assert.deepEqual(times, times.slice().sort((a, b) => a - b), "time order");
+  g.run(`NVEV=${L[0]}`);
+  g.run("nvStepEv(1)");
+  assert.equal(g.run("NVEV"), L[1]);
+  g.run("nvStepEv('last')");
+  assert.equal(g.run("NVEV"), L[L.length - 1]);
+  g.run("nvStepEv(1)");
+  assert.equal(g.run("NVEV"), L[L.length - 1], "stays at the end");
+  const before = state(g);
+  g.run("nvStepEv(-1);nvHist()");
+  assert.equal(state(g), before, "stepping changes only UI state");
+});
+
+test("Economy: bar values leave headroom under the panel title", () => {
+  const g = mk();
+  const svg = g.run("nvEco()").match(/<svg class="nv-stack"[\s\S]*?<\/svg>/)[0];
+  const title = +svg.match(/<text class="nv-pl" x="[\d.]+" y="([\d.]+)"/)[1];
+  const ys = [...svg.matchAll(/<text class="nv-bv" x="[\d.]+" y="([\d.]+)"/g)].map(m => +m[1]);
+  assert.ok(ys.length >= 3, "bar values printed: " + ys.length);
+  for (const y of ys) assert.ok(y - title > 10, `value label y ${y} clears the title at ${title}`);
+});

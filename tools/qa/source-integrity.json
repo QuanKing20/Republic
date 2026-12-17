@@ -109,13 +109,23 @@
       }
     },
     "src/natview.js": {
-      "lfSha256": "d013de9351177587e06c8d517c761393709e8217913809123eaa15ced679b6a9",
-      "gitBlob": "c9dbcf533e4f480794dc041f07659c64bebcd17f",
-      "crlfSha256": "3eb48718cc09011561df6fc4a0a676c2108789a178a5051db329e45b0d3ebdd2",
+      "lfSha256": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+      "gitBlob": "e66bb054bc37f9dc7b2687214220dbc14131c033",
+      "crlfSha256": "0d0a3c565e5382a46038b459cd082317857ca764bed92ba4a1443ea66684b11d",
       "upstream": {
         "pr": "v8",
-        "base": "b0e8203a6519f23cc7668857ae49bd101a2be53a",
-        "note": "CH19 source plus two minimal accessibility fixes: .nv-mrow visible spacing/accessible name and .nv-tile equal-area button text/accessible name (WCAG 2.5.3)."
+        "base": "055c5c4ba0ca571cbecc894db7a48113a9994a49",
+        "note": "CH22 refinement over CH19 plus two minimal V8 accessibility fixes: .nv-mrow visible spacing/accessible name and .nv-tile equal-area button text/accessible name (WCAG 2.5.3)."
+      },
+      "ch22": {
+        "lfSha256": "c06ddb6aabb89eb4a688797f5ddfbfe2f6caeec9f0951cfe1e82dc63cdb945d7",
+        "gitBlob": "6d4cbdd02906e24fb6c0242707b468421f5d3f58",
+        "crlfSha256": "6ff5e450f678421c8093093c7ed8edc8e2ab3a5a25f593b29f1ca4fd8d0b3445",
+        "upstream": {
+          "pr": 309,
+          "commit": "055c5c4ba0ca571cbecc894db7a48113a9994a49",
+          "branch": "claude/chamber-national-refine-1217"
+        }
       },
       "ch19": {
         "lfSha256": "539e4ab5e28eaab0f82ada47e1347adc230feb78e7c0a588f7e04b3665368d84",
@@ -129,13 +139,23 @@
       }
     },
     "src/natview.css": {
-      "lfSha256": "f2b263f5e56914fa0fad6a017969eb951f3cfec6cc419d5e632d1d8b6c2a4a04",
-      "gitBlob": "e7cbdb0fec1ce4ed86de10a87adb0d115903db81",
-      "crlfSha256": "b8a5fbe01a7d5e9b4e00dfedf84b2100b4b11d3f39696022bb6b036131e8544a",
+      "lfSha256": "9014e9a974a393613249600deef0ce8db9a9f1b679155e0e03e0eff27a498a21",
+      "gitBlob": "a6e54b4a20f974f62aba5cb0029d9cd15557bc7a",
+      "crlfSha256": "7e697a4ffa39e7d4e6e4b7a95aa8b94d81d8b0eb1a37a974c7f8b4a76d329c66",
       "upstream": {
         "pr": "v8",
-        "base": "b0e8203a6519f23cc7668857ae49bd101a2be53a",
-        "note": "CH19 source plus one minimal scope fix: .nv-b bar selectors scoped under .nvr so National B bars do not collide with the Night view .nv-b dialog."
+        "base": "055c5c4ba0ca571cbecc894db7a48113a9994a49",
+        "note": "CH22 refinement over CH19 plus one minimal scope fix: .nv-b bar selectors scoped under .nvr so National B bars do not collide with the Night view .nv-b dialog."
+      },
+      "ch22": {
+        "lfSha256": "432ab2840b384d786c9dcaed3059044cb3a42abc41882dd3b5318ad0bec90dc6",
+        "gitBlob": "a3440f401b5c64fa463dd1ab0639ccc85c9a28a8",
+        "crlfSha256": "176ea7b99aefa8014f50988c8c5e040dbfdf9c0a9e7dc762fbeee8b738ef5291",
+        "upstream": {
+          "pr": 309,
+          "commit": "055c5c4ba0ca571cbecc894db7a48113a9994a49",
+          "branch": "claude/chamber-national-refine-1217"
+        }
       },
       "ch19": {
         "lfSha256": "3fb70c03de30cfd3aa0039893e09c3f74a48f5453bd7084f933b4b5d3a9247b6",
@@ -153,7 +173,7 @@
     "pr": 306,
     "commit": "b0e8203a6519f23cc7668857ae49bd101a2be53a",
     "branch": "claude/chamber-national-hardening-1217",
-    "status": "integrated_in_preview_with_v8_integration_fixes",
+    "status": "integrated_in_preview_with_ch22_refinement_and_v8_fixes",
     "a11yFix": {
       "file": "src/natview.js",
       "defects": [
@@ -181,6 +201,24 @@
       "file": "tools/qa/comparison-v8/chamber-foundation.css",
       "defect": "Under the Foundation theme, generic .view button rules in chamber-foundation.css outranked CH19 national button styles and painted metric rows and controls with brass background and muted text, failing contrast.",
       "fix": "Excluded .nvr subtrees from the generic Foundation button rules, matching the earlier .xg Executive workspace exclusion."
+    },
+    "ch22Integration": {
+      "pr": 309,
+      "commit": "055c5c4ba0ca571cbecc894db7a48113a9994a49",
+      "branch": "claude/chamber-national-refine-1217",
+      "status": "integrated_in_preview_with_v8_fixes",
+      "scope": "Economy wide layout and value labels, Justice attrition table, History keyboard navigation and Nation spacing; transferred src/natview.js, src/natview.css, tests/natview-hardening.test.js, tools/qa/chamber-16/a11y.cjs, tools/qa/chamber-19/interact.cjs and qa/chamber-22 only. V8 accessibility and .nv-b scope fixes remain applied over the CH22 base.",
+      "preserved": {
+        "src/natview.js": {
+          "lfSha256": "c06ddb6aabb89eb4a688797f5ddfbfe2f6caeec9f0951cfe1e82dc63cdb945d7",
+          "gitBlob": "6d4cbdd02906e24fb6c0242707b468421f5d3f58"
+        },
+        "src/natview.css": {
+          "lfSha256": "432ab2840b384d786c9dcaed3059044cb3a42abc41882dd3b5318ad0bec90dc6",
+          "gitBlob": "a3440f401b5c64fa463dd1ab0639ccc85c9a28a8"
+        }
+      },
+      "releaseMarker": false
     },
     "releaseMarker": false
   }
