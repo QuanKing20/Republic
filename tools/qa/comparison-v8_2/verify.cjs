@@ -324,7 +324,7 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   const ch27p = await p.evaluate(() => { const items = [...document.querySelectorAll(".ticker>span")].map(e => e.getBoundingClientRect()), tk = document.querySelector(".ticker"), lead = document.querySelector(".press-lead-title h3").getBoundingClientRect(); return { grid: getComputedStyle(tk).display, cols: new Set(items.map(i => Math.round(i.left))).size, n: items.length, leadBottom: lead.bottom }; });
   assert.ok(ch27p.grid === "grid" && ch27p.cols === 2 && ch27p.n >= 2 && ch27p.leadBottom <= 800, "CH27 Press layout " + JSON.stringify(ch27p));
   // CH37: extracted package keeps the V8.2 overlay wiring and the unique guidance visible; default national stays original.
-  assert.equal(await p.evaluate(() => Preview.presets.every(p => p[Preview.fields.indexOf("national")] === "original")), true, "presets keep national original");
+  assert.equal(await p.evaluate(() => Object.values(Preview.presets).every(p => p[Preview.fields.indexOf("national")] === "original")), true, "presets keep national original");
   assert.equal(await p.evaluate(() => typeof officePressH === "function" && /excerpt/.test(officePressH.toString())), true, "CH37 overlay wraps officePressH in the extracted package");
   const ch37 = await p.evaluate(() => {
    const out = { theme: document.documentElement.getAttribute("data-ch-theme") };
