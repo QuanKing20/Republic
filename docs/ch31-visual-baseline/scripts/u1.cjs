@@ -1,0 +1,20 @@
+const fs=require("fs"),path=require("path"),{pathToFileURL}=require("url"),{chromium}=require("playwright");
+const [label,root,out]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
+(async()=>{const b=await chromium.launch({args:["--disable-gpu"]});const p=await(await b.newContext({viewport:{width:1440,height:900},offline:true})).newPage();p.setDefaultTimeout(8000);
+const errs=[];p.on("pageerror",e=>errs.push(e.message));
+await p.goto(pathToFileURL(path.join(root,"index.html")).href);await p.waitForTimeout(1200);
+const res=[];const T=async(n,f)=>{try{await f();res.push([n,"pass"])}catch(e){res.push([n,"FAIL "+e.message.split("\n")[0]])}};
+const btns=async()=>p.evaluate(()=>[...document.querySelectorAll("button,[role=button],a,[role=tab]")].filter(e=>e.offsetParent).map(e=>(e.innerText||e.getAttribute("aria-label")||"").trim().replace(/\s+/g," ").slice(0,40)).filter(Boolean));
+await T("T1 find New career and open creator",async()=>{await p.getByText("New career").first().click();await p.waitForTimeout(600);await p.screenshot({path:out+"/t1.png"})});
+console.log(label,"creator buttons:",JSON.stringify((await btns()).slice(0,40)));
+// walk wizard: press primary continue-like buttons until the game shell appears
+let steps=0;await T("T2 complete character creation using visible controls",async()=>{await p.getByRole("button",{name:"Portrait 8"}).click();await p.waitForTimeout(300);for(;steps<14;steps++){if(await p.locator(".shell > .main, nav.rail, .rail").first().isVisible().catch(()=>false)&&await p.evaluate(()=>typeof G!=="undefined"&&G&&G.me&&!MN.on).catch(()=>false))return;
+ const nm=p.locator("input:not([type=range]):not([type=checkbox]):not([type=radio])").first();if(await nm.isVisible().catch(()=>false)&&!(await nm.inputValue()))await nm.fill("Alex Rivera");
+ const nxt=p.getByRole("button",{name:/→\s*$|Begin|Start career|Play/}).last();
+ if(!(await nxt.isVisible().catch(()=>false)))throw new Error("no continue control at step "+steps+": "+JSON.stringify((await btns()).slice(0,20)));await nxt.click();await p.waitForTimeout(500);await p.screenshot({path:out+`/w${steps}.png`})}throw new Error("wizard >14 steps")});
+await p.waitForTimeout(800);await p.screenshot({path:out+"/t2-after.png"});
+await T("T3 open People screen via navigation",async()=>{await p.getByRole("button",{name:/People/}).first().click();await p.waitForTimeout(500);if(!(await p.locator("main").innerText()).match(/colleagues|People|Who/i))throw new Error("no people content")});
+await T("T4 open Laws/Drafting via navigation",async()=>{await p.getByRole("button",{name:/Draft/}).first().click();await p.waitForTimeout(500);await p.screenshot({path:out+"/t4.png"})});
+await T("T5 advance one quarter",async()=>{const gq=()=>p.evaluate(()=>(document.body.innerText.match(/Q[1-4] \d{4}/)||[""])[0]);const q0=await gq();await p.getByRole("button",{name:/Advance a quarter/}).first().click();await p.waitForTimeout(1200);const q1=await gq();if(q0===q1)throw new Error("visible quarter label unchanged ("+q0+"); possible interrupt: "+(await p.locator("dialog[open],.modal").first().innerText().catch(()=>"none")).slice(0,80))});
+await T("T6 open Guide/help",async()=>{await p.getByRole("button",{name:/Guide/}).first().click();await p.waitForTimeout(500);await p.screenshot({path:out+"/t6.png"})});
+console.log(label,JSON.stringify(res,null,1),"pageerrors",errs.length);await b.close()})();
