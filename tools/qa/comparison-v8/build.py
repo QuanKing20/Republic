@@ -589,7 +589,7 @@ s = patch(s, 'class="nb" aria-hidden="true">${ni}</span>', 'class="nb" aria-hidd
 s = patch(s, '<div class="foot">', '<div class="foot"><button class="nv looks" onclick="Preview.open()" aria-label="Designs" title="Designs (Alt+G)">◈ <span>Designs</span></button>')
 write(src / 'ui.js', s)
 # V6 preview, adapter boundary, foundation styles and pinned Chamber lane transfers.
-for name in ['preview.js', 'preview.css', 'install.js', 'comparison-v8.css', 'chamber-adapter.js', 'chamber-foundation.css', 'chamber01.css', 'chamber-art.css', 'chamber-art.js', 'people-courts.css', 'stories-laws.css', 'chamber-institutional.css', 'chamber-institutional.js']:
+for name in ['preview.js', 'preview.css', 'install.js', 'comparison-v8.css', 'chamber-adapter.js', 'chamber-foundation.css', 'chamber01.css', 'chamber-art.css', 'chamber-art.js', 'people-courts.css', 'stories-laws.css', 'chamber-institutional.css', 'chamber-institutional.js', 'chamber-office-national.css', 'chamber-office-national.js']:
  shutil.copyfile(here / name, src / name)
 if sha((src / 'chamber01.css').read_bytes()) != lanes['theme']['transferred']['sha256']: raise ValueError('Copied Chamber 01 CSS hash mismatch')
 for f, info in lanes['art']['files'].items():
@@ -602,10 +602,10 @@ write(src / 'chamber-lanes.js', 'const CHAMBER_LANES = ' + json.dumps(lanes) + '
 html = blob(274, 'index.html')
 html = patch(html, '<link rel="stylesheet" href="src/exdesk.css">', '<link rel="stylesheet" href="src/exdesk.css">\n<link rel="stylesheet" href="src/exgov.css">\n<link rel="stylesheet" href="src/natview.css">')
 html = patch(html, '<script src="src/almanac.js"></script>', '<script src="src/almanac.js"></script>\n<script src="src/natview.js"></script>')
-html = patch(html, '</head>', ''.join('<link rel="stylesheet" href="src/' + n + '.css">\n' for n in ['proto', 'opening', 'elections', 'media', 'night', 'chamber-foundation', 'chamber01', 'chamber-art', 'people-courts', 'stories-laws', 'chamber-institutional', 'preview', 'comparison-v8']) + '<script src="src/chamber-lanes.js"></script>\n<script src="src/preview.js"></script></head>')
+html = patch(html, '</head>', ''.join('<link rel="stylesheet" href="src/' + n + '.css">\n' for n in ['proto', 'opening', 'elections', 'media', 'night', 'chamber-foundation', 'chamber01', 'chamber-art', 'people-courts', 'stories-laws', 'chamber-institutional', 'chamber-office-national', 'preview', 'comparison-v8']) + '<script src="src/chamber-lanes.js"></script>\n<script src="src/preview.js"></script></head>')
 html = patch(html, '<script src="src/exview.js"></script>', '<script src="src/exview.js"></script>\n<script src="src/exgov.js"></script>')
 html = patch(html, '<script src="src/hq.js"></script>', '<script src="src/hq.js"></script>\n<script src="src/nightview.js"></script>')
-html = patch(html, '<script src="src/main.js">', ''.join('<script src="src/' + n + '.js"></script>\n' for n in ['opening', 'elections', 'media', 'chamber-adapter', 'install', 'chamber-institutional', 'chamber-art']) + '<script src="src/main.js">')
+html = patch(html, '<script src="src/main.js">', ''.join('<script src="src/' + n + '.js"></script>\n' for n in ['opening', 'elections', 'media', 'chamber-adapter', 'install', 'chamber-institutional', 'chamber-art', 'chamber-office-national']) + '<script src="src/main.js">')
 html = patch(html, '<script src="src/opening.js">', '<script src="src/capture.js"></script><script src="src/opening.js">')
 write(src / 'capture.js', 'Preview.base={menuScreen,stepH,pvH,navH,pfGridH};')
 write(game / 'index.html', html)
