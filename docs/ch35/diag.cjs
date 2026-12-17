@@ -3,6 +3,8 @@
 // call-site observations and Arizona/Wisconsin diagnostics. QA only.
 const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
 const { hash } = require("../../tools/qa/ch20-lib.cjs");
+const harness = require("../../tests/harness.js");
+const originalHarnessLoad = harness.load;
 process.argv.push("--ch32");
 const driver = require("../ch28/run.cjs");
 const parity = require("../../tools/qa/ch32/adapter.cjs");
@@ -84,7 +86,7 @@ function sites(jobIndex, arm, qTarget) {
 }
 function menu() {
   const adapter = require("../../tools/qa/ch32/adapter.cjs");
-  const g = adapter.loadVM(require("../../tests/harness").load);
+  const g = adapter.loadVM(originalHarnessLoad);
   const counts = {};
   for (let ms = 0; ms < 256; ms++) {
     g.ctx.Date = { now: () => ms };

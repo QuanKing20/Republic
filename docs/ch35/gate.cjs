@@ -33,10 +33,10 @@ function runGate(label, nodeExe, experimental) {
   const out = (r.stdout || "") + (r.stderr || "");
   const file = path.join(logs, `gate-${label}.log`);
   fs.writeFileSync(file, out);
-  const pass = Number((out.match(/^# pass (\d+)/m) || [])[1] ?? NaN);
-  const fail = Number((out.match(/^# fail (\d+)/m) || [])[1] ?? NaN);
+  const pass = Number((out.match(/^(?:#|ℹ)\s*pass\s+(\d+)/m) || [])[1] ?? NaN);
+  const fail = Number((out.match(/^(?:#|ℹ)\s*fail\s+(\d+)/m) || [])[1] ?? NaN);
   const row = { label, node: execFileSync(nodeExe, ["--version"], { encoding: "utf8" }).trim(), experimental, exitCode: r.status, signal: r.signal,
-    pass, fail, log: path.relative(root, file), summary: out.split(/\r?\n/).filter(l => /^# (tests|pass|fail)|not ok|^ok /.test(l)).slice(0, 12) };
+    pass, fail, log: path.relative(root, file), summary: out.split(/\r?\n/).filter(l => /^(?:#|ℹ)\s*(tests|pass|fail)|not ok|^ok /.test(l)).slice(0, 12) };
   gate.runs.push(row);
   console.log(JSON.stringify(row));
   return row;

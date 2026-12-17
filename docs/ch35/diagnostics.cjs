@@ -64,7 +64,7 @@ try {
   startupOut = execFileSync(node26, [path.join(root, "docs/ch33/startup.cjs")], { cwd: root, env, encoding: "utf8", timeout: 600000 });
 } catch (e) { startupOut = String(e.stdout || "") + String(e.stderr || ""); }
 saveLog("ch33-startup.log", startupOut);
-const startupCounts = startupOut.split(/\r?\n/).filter(l => l.trim().startsWith("{")).map(l => JSON.parse(l.trim()));
+const startupCounts = startupOut.split(/\r?\n/).filter(l => l.trim().startsWith("{")).map(l => Function("return (" + l.trim() + ")")());
 const wi = {
   q0: Object.fromEntries(Object.entries(wiQ0).map(([k, v]) => [k, { sha256: v.sha256, utf8: v.utf8, rng: v.rng, sinCalls: v.stats.sin.calls, sinHits: v.stats.sin.hits, log10Calls: v.stats.log10.calls }])),
   trials: wiRows,

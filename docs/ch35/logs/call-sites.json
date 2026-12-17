@@ -1,0 +1,31 @@
+{
+ "node26": {
+  "job": "PA",
+  "arm": "A",
+  "runtime": "v26.14.0",
+  "q": 23,
+  "sha256": "c398e4f2bcc2779921d20d2ab2ac437a5b8748bc027b91c2b51efff71fff85b8",
+  "counts": {
+   "sin@art.js:44": 52897,
+   "sin@politics.js:14": 141805,
+   "log10@politics.js:13": 3102,
+   "log10@contest.js:95": 5818,
+   "log10@contest.js:13": 1708
+  }
+ },
+ "node22": {
+  "job": "PA",
+  "arm": "A",
+  "runtime": "v22.24.0",
+  "q": 23,
+  "sha256": "c398e4f2bcc2779921d20d2ab2ac437a5b8748bc027b91c2b51efff71fff85b8",
+  "counts": {
+   "sin@art.js:44": 55097,
+   "sin@politics.js:14": 144005,
+   "log10@politics.js:13": 3102,
+   "log10@contest.js:95": 8018,
+   "log10@contest.js:13": 1708
+  }
+ },
+ "identicalSaveSha256": true
+}

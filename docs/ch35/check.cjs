@@ -62,10 +62,10 @@ test("published CH32/CH33 source receipts and frozen gate match canonical LF byt
   assert.equal(runs.length, 20);
   assert.equal(runs[0].base, "f3aa0c1a3298bbd8ee1582f93106906527fd375b");
   for (const r of runs) {
-    assert.equal(r.identity["docs/ch33/run.cjs"], expected["docs/ch33/run.cjs"]);
-    assert.equal(r.identity["docs/ch33/cache.cjs"], expected["docs/ch33/cache.cjs"]);
-    assert.equal(r.identity["docs/ch32/careers.json"], expected["docs/ch32/careers.json"]);
-    assert.equal(r.identity["docs/ch28/run.cjs"], expected["docs/ch28/run.cjs"]);
+    assert.equal(r.identity["run.cjs"], expected["docs/ch33/run.cjs"]);
+    assert.equal(r.identity["cache.cjs"], expected["docs/ch33/cache.cjs"]);
+    assert.equal(r.identity["../ch32/careers.json"], expected["docs/ch32/careers.json"]);
+    assert.equal(r.identity["../ch28/run.cjs"], expected["docs/ch28/run.cjs"]);
   }
   const diff = require("node:child_process").execFileSync("git", ["diff", "--name-only", "f65e43133ddf8468802c5e3e154075a0aef0a68e", "--", "src", "assets", "index.html", "tests", "tools", "workflows", ".github"], { cwd: root, encoding: "utf8" }).trim();
   assert.equal(diff, "", "protected paths changed");
@@ -89,7 +89,7 @@ test("CH35 raw evidence validates across Node 26/22, arms and hosts", () => {
 test("tampered or incomplete CH35 receipts fail at intended controls", () => {
   const cases = [
     [r => r.pop(), /missing Node 26 trial/],
-    [r => { const t = r.filter(x => x.job === "PA" && x.runtime === "v26.14.0").sort((a, b) => a.at.localeCompare(b.at)); [t[0].at, t[3].at] = [t[3].at, t[0].at]; }, /trial order/],
+    [r => { const t = r.filter(x => x.job === "PA" && x.runtime === "v26.14.0").sort((a, b) => a.at.localeCompare(b.at)); [t[0].at, t[1].at] = [t[1].at, t[0].at]; }, /trial order/],
     [r => { r[0].identity["docs/ch33/cache.cjs"].lf = "0".repeat(64); }, /source receipt/],
     [r => { r[0].node.samples.pop(); }, /sample count/],
     [r => { const t = r.find(x => x.arm === "B"); t.chrome.stats.sin.peak = 4097; }, /cache bounds/],

@@ -1,0 +1,90 @@
+{
+ "path": "tests/career-holdout.test.js",
+ "base": "f65e43133ddf8468802c5e3e154075a0aef0a68e",
+ "hashes": {
+  "checkoutRaw": "923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33",
+  "checkoutLF": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+  "gitBlobLF": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+  "gitBlobRaw": "923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33"
+ },
+ "expected": {
+  "pinLF": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+  "pinRaw": "923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33"
+ },
+ "protectedDiff": "",
+ "runs": [
+  {
+   "label": "original-node22",
+   "node": "v22.24.0",
+   "experimental": false,
+   "exitCode": 1,
+   "signal": null,
+   "pass": 3,
+   "fail": 1,
+   "log": "docs\\ch35\\logs\\gate-original-node22.log",
+   "summary": [
+    "ok 1 - the one-office invariant reads real state (the holdout's key check is live)",
+    "not ok 2 - held-back careers keep the world consistent and still move",
+    "ok 3 - the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)",
+    "ok 4 - a held-back career replays exactly on the same seed",
+    "# tests 4",
+    "# pass 3",
+    "# fail 1"
+   ]
+  },
+  {
+   "label": "original-node26",
+   "node": "v26.14.0",
+   "experimental": false,
+   "exitCode": 0,
+   "signal": null,
+   "pass": 4,
+   "fail": 0,
+   "log": "docs\\ch35\\logs\\gate-original-node26.log",
+   "summary": [
+    "ℹ tests 4",
+    "ℹ pass 4",
+    "ℹ fail 0"
+   ]
+  },
+  {
+   "label": "experimental-node22",
+   "node": "v22.24.0",
+   "experimental": true,
+   "exitCode": 0,
+   "signal": null,
+   "pass": 4,
+   "fail": 0,
+   "log": "docs\\ch35\\logs\\gate-experimental-node22.log",
+   "summary": [
+    "ok 1 - the one-office invariant reads real state (the holdout's key check is live)",
+    "ok 2 - held-back careers keep the world consistent and still move",
+    "ok 3 - the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)",
+    "ok 4 - a held-back career replays exactly on the same seed",
+    "# tests 4",
+    "# pass 4",
+    "# fail 0"
+   ]
+  },
+  {
+   "label": "experimental-node26",
+   "node": "v26.14.0",
+   "experimental": true,
+   "exitCode": 0,
+   "signal": null,
+   "pass": 4,
+   "fail": 0,
+   "log": "docs\\ch35\\logs\\gate-experimental-node26.log",
+   "summary": [
+    "ℹ tests 4",
+    "ℹ pass 4",
+    "ℹ fail 0"
+   ]
+  }
+ ],
+ "assessment": {
+  "original": "Unchanged frozen gate on original game: Node 22 fails as in CH23 baseline; Node 26 passes. No assertion weakened.",
+  "experimental": "Separate QA-only run of the same unchanged gate with CH23+CH32 adapter preloaded. Not a production pass; adapter is not wired into production and does not change tests.",
+  "productionPass": false
+ }
+}
