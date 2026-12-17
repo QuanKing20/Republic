@@ -33,7 +33,13 @@
 
 ## Single-extraction ZIP
 
-ZIP path, size, SHA-256 and manifest revision are recorded in the final handoff and in `DEVELOPMENT.md` / `docs/COMPLETION.md`.
+- **Windows path:** `D:\Documents\Republic\Republic-worktrees\chamber-v8-final\dist\Republic-Chamber-V8-Final-1217.zip`
+- **Size:** 38,243,420 bytes
+- **SHA-256:** `86523598d02513f4dd701e6314dbab1aff9b5dbe9f6778339faa5f54fad9e488`
+- **Manifest revision:** `3de1d4840793c3c0375c2f729e833a5b6eb2f183`
+- **Contents:** 784 payload files, 783 recorded hashes, 162 screenshots, one `START HERE.html`, one `MANIFEST.json`, one `SOURCES.json`, and one `Game/` folder. No nested ZIP.
+- **Extracted verification:** fresh extraction passed 783 hashes, 14 Designs fields, Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, shell/Executive hierarchy, People/Courts/Stories/Laws/Drafting and refinement interactions (exit 0).
+- **Representative screenshots:** `docs/chamber-v8/review/national-A-economy.jpg`, `national-A-justice.jpg`, `national-A-history.jpg`, `national-A-nation.jpg`, `national-B-nation.jpg`; CH22 before/after captures in `qa/chamber-22/after/` (`Economy-1440.jpg`, `History-1440.jpg`, `Justice-1440.jpg`, `State-1440.jpg`); ZIP copies under `Screens/1440-national-A-*.jpg` and `Screens/1440-national-B-nation.jpg`. The Economy, Justice and History review captures were inspected.
 
 ## Reproduction
 
