@@ -1,0 +1,670 @@
+[
+ {
+  "i": 20,
+  "arm": 0,
+  "reset": false,
+  "load": {
+   "same": true,
+   "paths": [],
+   "live": "9e1ab33efb29756ee551ac45ebc01134b98782a7e8f04a8403a113993b25f647",
+   "reload": "9e1ab33efb29756ee551ac45ebc01134b98782a7e8f04a8403a113993b25f647",
+   "streams": [
+    [
+     1652522913,
+     1610451938
+    ],
+    [
+     1652522913,
+     1610451938
+    ]
+   ]
+  },
+  "filings": [
+   {
+    "before": [
+     "SH",
+     "SH",
+     [
+      "USH"
+     ],
+     4,
+     129
+    ],
+    "ok": false,
+    "after": [
+     4,
+     129
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     4,
+     129
+    ],
+    "ok": true,
+    "after": [
+     4,
+     130
+    ]
+   },
+   {
+    "before": [
+     "SH",
+     "SH",
+     [
+      "USH"
+     ],
+     3,
+     146
+    ],
+    "ok": false,
+    "after": [
+     3,
+     146
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     3,
+     147
+    ],
+    "ok": true,
+    "after": [
+     3,
+     148
+    ]
+   }
+  ],
+  "afterActions": {
+   "same": false,
+   "paths": [
+    "$.G.cap",
+    "$.G.fl",
+    "$.G.met.1316",
+    "$.G.met.1433",
+    "$.G.bid",
+    "$.G.USH.256.rel"
+   ],
+   "live": "588afdb9abf5b4775c2d8ba03b8096089db6460dd5137d95042e5100edd9fa7d",
+   "reload": "ef2b2804d408de9a3646277be6c24dcb37383e02dae98f3d3234232a4c3ebedd",
+   "streams": [
+    [
+     1020687243,
+     1610451938
+    ],
+    [
+     1020687243,
+     1610451938
+    ]
+   ]
+  },
+  "afterTick": {
+   "same": false,
+   "paths": [
+    "$.G.bid",
+    "$.G.USH.256.rel",
+    "$.G.USH.256.mem.0",
+    "$.G.USH.351.rel",
+    "$.G.USH.351.mem.0",
+    "$.G.bills.32.id"
+   ],
+   "live": "9d35968690edcc0dfa6c312733022a0fcc6b10ef18adc05e12e10dfc205bfdd6",
+   "reload": "f3d2a3ab0052a113cc7454942b4f563abcfa9a91b98b84b75bb3961b93786dd6",
+   "streams": [
+    [
+     -664512779,
+     1557417838
+    ],
+    [
+     -664512779,
+     1557417838
+    ]
+   ]
+  },
+  "later": [
+   {
+    "same": false,
+    "paths": [
+     "$.G.bid",
+     "$.G.USH.234.rel",
+     "$.G.USH.234.mem.0",
+     "$.G.USH.256.rel",
+     "$.G.USH.256.mem.0",
+     "$.G.USH.281.rel"
+    ],
+    "live": "4db7bdd0f01ea79c9c668eb7e32f168e781305eccb30a435051083b23498f389",
+    "reload": "d73edb9ae018d5bdc3668fcb0698ef7595f7c30c775f3a4461b54d6b8b962a56",
+    "streams": [
+     [
+      958888,
+      -1086900139
+     ],
+     [
+      958888,
+      -1086900139
+     ]
+    ]
+   },
+   {
+    "same": false,
+    "paths": [
+     "$.G.S.AL.w",
+     "$.G.S.AL.u",
+     "$.G.S.AL.inv",
+     "$.G.S.AL.h",
+     "$.G.S.AL.pov",
+     "$.G.S.AL.mood"
+    ],
+    "live": "4578b87ee874c5f8f6d84353b31c2b2f703882fb34732a20163f1998fec190cf",
+    "reload": "d85eb9f6eced3ff9cf2f3b1fd340cf4b3ea21775f6801e041deaf9a7d1fe904a",
+    "streams": [
+     [
+      -1981218219,
+      -459309972
+     ],
+     [
+      -1981218219,
+      -459309972
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "arm": 0,
+  "reset": true,
+  "load": {
+   "same": true,
+   "paths": [],
+   "live": "9e1ab33efb29756ee551ac45ebc01134b98782a7e8f04a8403a113993b25f647",
+   "reload": "9e1ab33efb29756ee551ac45ebc01134b98782a7e8f04a8403a113993b25f647",
+   "streams": [
+    [
+     1652522913,
+     1610451938
+    ],
+    [
+     1652522913,
+     1610451938
+    ]
+   ]
+  },
+  "filings": [
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     4,
+     129
+    ],
+    "ok": true,
+    "after": [
+     4,
+     130
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     4,
+     129
+    ],
+    "ok": true,
+    "after": [
+     4,
+     130
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     3,
+     147
+    ],
+    "ok": true,
+    "after": [
+     3,
+     148
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     3,
+     147
+    ],
+    "ok": true,
+    "after": [
+     3,
+     148
+    ]
+   }
+  ],
+  "afterActions": {
+   "same": true,
+   "paths": [],
+   "live": "ef2b2804d408de9a3646277be6c24dcb37383e02dae98f3d3234232a4c3ebedd",
+   "reload": "ef2b2804d408de9a3646277be6c24dcb37383e02dae98f3d3234232a4c3ebedd",
+   "streams": [
+    [
+     1020687243,
+     1610451938
+    ],
+    [
+     1020687243,
+     1610451938
+    ]
+   ]
+  },
+  "afterTick": {
+   "same": true,
+   "paths": [],
+   "live": "f3d2a3ab0052a113cc7454942b4f563abcfa9a91b98b84b75bb3961b93786dd6",
+   "reload": "f3d2a3ab0052a113cc7454942b4f563abcfa9a91b98b84b75bb3961b93786dd6",
+   "streams": [
+    [
+     -664512779,
+     1557417838
+    ],
+    [
+     -664512779,
+     1557417838
+    ]
+   ]
+  },
+  "later": [
+   {
+    "same": true,
+    "paths": [],
+    "live": "d73edb9ae018d5bdc3668fcb0698ef7595f7c30c775f3a4461b54d6b8b962a56",
+    "reload": "d73edb9ae018d5bdc3668fcb0698ef7595f7c30c775f3a4461b54d6b8b962a56",
+    "streams": [
+     [
+      958888,
+      -1086900139
+     ],
+     [
+      958888,
+      -1086900139
+     ]
+    ]
+   },
+   {
+    "same": true,
+    "paths": [],
+    "live": "d85eb9f6eced3ff9cf2f3b1fd340cf4b3ea21775f6801e041deaf9a7d1fe904a",
+    "reload": "d85eb9f6eced3ff9cf2f3b1fd340cf4b3ea21775f6801e041deaf9a7d1fe904a",
+    "streams": [
+     [
+      -1981218219,
+      -459309972
+     ],
+     [
+      -1981218219,
+      -459309972
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "arm": 2,
+  "reset": false,
+  "load": {
+   "same": true,
+   "paths": [],
+   "live": "98908986dec31fbc27b587230721a9bf984774564cb15a28cea055cd07d08ff0",
+   "reload": "98908986dec31fbc27b587230721a9bf984774564cb15a28cea055cd07d08ff0",
+   "streams": [
+    [
+     1652522913,
+     1610451938
+    ],
+    [
+     1652522913,
+     1610451938
+    ]
+   ]
+  },
+  "filings": [
+   {
+    "before": [
+     "SH",
+     "SH",
+     [
+      "USH"
+     ],
+     4,
+     129
+    ],
+    "ok": false,
+    "after": [
+     4,
+     129
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     4,
+     129
+    ],
+    "ok": true,
+    "after": [
+     4,
+     130
+    ]
+   },
+   {
+    "before": [
+     "SH",
+     "SH",
+     [
+      "USH"
+     ],
+     3,
+     146
+    ],
+    "ok": false,
+    "after": [
+     3,
+     146
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     3,
+     147
+    ],
+    "ok": true,
+    "after": [
+     3,
+     148
+    ]
+   }
+  ],
+  "afterActions": {
+   "same": false,
+   "paths": [
+    "$.G.cap",
+    "$.G.fl",
+    "$.G.met.1316",
+    "$.G.met.1433",
+    "$.G.bid",
+    "$.G.USH.256.rel"
+   ],
+   "live": "21f1a87071ca5615f25aa21d475c92e4e6a1d653711813a4a5bd2471d5c02e0e",
+   "reload": "17d278180ac67c5fbaedeecc7bd2e075c6506921e9b4ba8812122b069bfeb537",
+   "streams": [
+    [
+     1020687243,
+     1610451938
+    ],
+    [
+     1020687243,
+     1610451938
+    ]
+   ]
+  },
+  "afterTick": {
+   "same": false,
+   "paths": [
+    "$.G.bid",
+    "$.G.USH.256.rel",
+    "$.G.USH.256.mem.0",
+    "$.G.USH.351.rel",
+    "$.G.USH.351.mem.0",
+    "$.G.bills.32.id"
+   ],
+   "live": "adf0f20fe9273f33e542c76127a030fa8d8f837d9d5204bd013fa54542fef51c",
+   "reload": "4eb019e0eb727c3c21e81e5214411756270aeef090af91f1a8e1332276f67d64",
+   "streams": [
+    [
+     -664512779,
+     1557417838
+    ],
+    [
+     -664512779,
+     1557417838
+    ]
+   ]
+  },
+  "later": [
+   {
+    "same": false,
+    "paths": [
+     "$.G.bid",
+     "$.G.USH.234.rel",
+     "$.G.USH.234.mem.0",
+     "$.G.USH.256.rel",
+     "$.G.USH.256.mem.0",
+     "$.G.USH.281.rel"
+    ],
+    "live": "f4e93b5637e06ea0417be6280390e641a9092b0739348cb6974609c3145dbb04",
+    "reload": "0fc122f8c33c5b90be9f33cf2b4a387960365a0010d96fb1c17992dd29fba296",
+    "streams": [
+     [
+      958888,
+      -1086900139
+     ],
+     [
+      958888,
+      -1086900139
+     ]
+    ]
+   },
+   {
+    "same": false,
+    "paths": [
+     "$.G.S.AL.w",
+     "$.G.S.AL.u",
+     "$.G.S.AL.inv",
+     "$.G.S.AL.h",
+     "$.G.S.AL.pov",
+     "$.G.S.AL.mood"
+    ],
+    "live": "c7b1a6f78f1b6dd9994c400fc398fdf7a5f244bc74f2b39d464f6724cbe4bbd0",
+    "reload": "22c23ec6211377f426c0e482be3708414b061c1bcd296f504d33ea7d7f460109",
+    "streams": [
+     [
+      -1981218219,
+      -459309972
+     ],
+     [
+      -1981218219,
+      -459309972
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "arm": 2,
+  "reset": true,
+  "load": {
+   "same": true,
+   "paths": [],
+   "live": "98908986dec31fbc27b587230721a9bf984774564cb15a28cea055cd07d08ff0",
+   "reload": "98908986dec31fbc27b587230721a9bf984774564cb15a28cea055cd07d08ff0",
+   "streams": [
+    [
+     1652522913,
+     1610451938
+    ],
+    [
+     1652522913,
+     1610451938
+    ]
+   ]
+  },
+  "filings": [
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     4,
+     129
+    ],
+    "ok": true,
+    "after": [
+     4,
+     130
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     4,
+     129
+    ],
+    "ok": true,
+    "after": [
+     4,
+     130
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     3,
+     147
+    ],
+    "ok": true,
+    "after": [
+     3,
+     148
+    ]
+   },
+   {
+    "before": [
+     "",
+     "USH",
+     [
+      "USH"
+     ],
+     3,
+     147
+    ],
+    "ok": true,
+    "after": [
+     3,
+     148
+    ]
+   }
+  ],
+  "afterActions": {
+   "same": true,
+   "paths": [],
+   "live": "17d278180ac67c5fbaedeecc7bd2e075c6506921e9b4ba8812122b069bfeb537",
+   "reload": "17d278180ac67c5fbaedeecc7bd2e075c6506921e9b4ba8812122b069bfeb537",
+   "streams": [
+    [
+     1020687243,
+     1610451938
+    ],
+    [
+     1020687243,
+     1610451938
+    ]
+   ]
+  },
+  "afterTick": {
+   "same": true,
+   "paths": [],
+   "live": "4eb019e0eb727c3c21e81e5214411756270aeef090af91f1a8e1332276f67d64",
+   "reload": "4eb019e0eb727c3c21e81e5214411756270aeef090af91f1a8e1332276f67d64",
+   "streams": [
+    [
+     -664512779,
+     1557417838
+    ],
+    [
+     -664512779,
+     1557417838
+    ]
+   ]
+  },
+  "later": [
+   {
+    "same": true,
+    "paths": [],
+    "live": "0fc122f8c33c5b90be9f33cf2b4a387960365a0010d96fb1c17992dd29fba296",
+    "reload": "0fc122f8c33c5b90be9f33cf2b4a387960365a0010d96fb1c17992dd29fba296",
+    "streams": [
+     [
+      958888,
+      -1086900139
+     ],
+     [
+      958888,
+      -1086900139
+     ]
+    ]
+   },
+   {
+    "same": true,
+    "paths": [],
+    "live": "22c23ec6211377f426c0e482be3708414b061c1bcd296f504d33ea7d7f460109",
+    "reload": "22c23ec6211377f426c0e482be3708414b061c1bcd296f504d33ea7d7f460109",
+    "streams": [
+     [
+      -1981218219,
+      -459309972
+     ],
+     [
+      -1981218219,
+      -459309972
+     ]
+    ]
+   }
+  ]
+ }
+]
