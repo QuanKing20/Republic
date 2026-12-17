@@ -1,0 +1,79 @@
+{
+  "schema": "republic.source-integrity/1",
+  "chamber": 18,
+  "base": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+  "canonical": "Exact LF Git blob. A complete CRLF checkout translation is accepted; mixed line endings, lone CR, invalid UTF-8 and any content change are rejected.",
+  "files": {
+    "src/lg-paper.css": {
+      "lfSha256": "9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7",
+      "gitBlob": "ee705e6763b66f6f673aae4f8ccdbb8dc9825470",
+      "crlfSha256": "2d27f4c604940b63024746e73be5d66fd724beb7c1686424957f036b493acc2e",
+      "upstream": {
+        "pr": 297,
+        "commit": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "branch": "claude/chamber-shell-hardening-1216"
+      }
+    },
+    "src/ui.js": {
+      "lfSha256": "b675aec7032612cf0b556a493f6968b900bec7fa08ca6c45f999a2a70a2dbaeb",
+      "gitBlob": "0c707343d42d803b1136753f834c301c2b128dc6",
+      "crlfSha256": "d4ed21fa9f949ad6f000f437e4a52345a3d00f0b00e84991dd49c566be07bd1a",
+      "upstream": {
+        "pr": 297,
+        "commit": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "branch": "claude/chamber-shell-hardening-1216"
+      }
+    },
+    "src/screens.js": {
+      "lfSha256": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+      "gitBlob": "d589777379c81e39f206f773bd8db9aa3818bc75",
+      "crlfSha256": "dc67acf92ddd7118c19c06346605e026f6b86725653dddc4a5e33300552301f3",
+      "upstream": {
+        "pr": 297,
+        "commit": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "branch": "claude/chamber-shell-hardening-1216"
+      }
+    },
+    "src/ui3.css": {
+      "lfSha256": "a08bdfa3930a4dff1cfe7a7c272b9ebd56f97ab98ba83a2a3800344e6637be4c",
+      "gitBlob": "e6da8334a4e7436e0e31caef174cea99c1d345da",
+      "crlfSha256": "e5e65cb2c71791fe5b374eb2a42ebebaf3f90103b9e830859a03c015ee6d2bd1",
+      "upstream": {
+        "pr": 297,
+        "commit": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "branch": "claude/chamber-shell-hardening-1216"
+      }
+    },
+    "src/ui4.css": {
+      "lfSha256": "94d7482873eb666377c89adec5b0005a7b1c648ec6a883cb8c3d10d4664b5c3b",
+      "gitBlob": "0fa74b0462ba21bdcb3f03c09f532a3953f41b5b",
+      "crlfSha256": "252c2f3f5f8809d4f9f93408bb339b9164dc0fa893588d8d27560b562883cbc4",
+      "upstream": {
+        "pr": 297,
+        "commit": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "branch": "claude/chamber-shell-hardening-1216"
+      }
+    },
+    "src/menu.js": {
+      "lfSha256": "9b8c248a37e6af19445a84ba1c5eebfc7ef25b0e24316a1e0d1202ac9a9f129c",
+      "gitBlob": "cf7a56bdec857bf7676827ad7040f4100f76d4a5",
+      "crlfSha256": "71f68e0c2870d1cfeb18ba0cd8d40ef5faf8d1e643eaa3044aa369cd124b2291",
+      "upstream": {
+        "pr": 293,
+        "commit": "b6ea8344a8f8b7e6a52c5f5e40ef98b91e119461",
+        "branch": "freebuff/career-interface-recovery-1216"
+      }
+    },
+    "index.html": {
+      "lfSha256": "5f6b8d061deaafc5d0d6210e15a1717cfe9dcc642154466827e2d4b983fd6825",
+      "gitBlob": "c0800264b9199abf23cf48f900d8cb5afd57118a",
+      "crlfSha256": "b3445d744090c1cb7cabdd0154eea70ce7ee46ee49695c24bdd14f95d27fff2f",
+      "upstream": {
+        "pr": "v7",
+        "commit": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+        "branch": "freebuff/chamber-v7-1216",
+        "note": "V7 base and exact V6 release a7886c038996f8bf8387b0b150f49980ef3cb253 have the same index.html blob."
+      }
+    }
+  }
+}

@@ -15,3 +15,12 @@ tools/qa/comparison-v6/people-courts.css -text
 tools/qa/comparison-v6/stories-laws.css -text
 tools/qa/comparison-v6/chamber-institutional.css -text
 tools/qa/comparison-v6/chamber-institutional.js -text
+
+# Byte-exact V7 source transfers (LF preserved on Windows and Linux checkouts)
+src/lg-paper.css -text
+src/ui.js -text
+src/screens.js -text
+src/ui3.css -text
+src/ui4.css -text
+src/menu.js -text
+index.html -text
