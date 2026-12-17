@@ -1,0 +1,411 @@
+{
+  "sd": 660239,
+  "inventory": {
+    "exp": {
+      "unique": 49722,
+      "different": 3203
+    },
+    "log": {
+      "unique": 20960,
+      "different": 347
+    },
+    "log10": {
+      "unique": 4511,
+      "different": 688
+    },
+    "sin": {
+      "unique": 129961,
+      "different": 4337
+    },
+    "cos": {
+      "unique": 0,
+      "different": 0
+    },
+    "sqrt": {
+      "unique": 659,
+      "different": 0
+    },
+    "tanh": {
+      "unique": 3463,
+      "different": 4
+    }
+  },
+  "arms": [
+    {
+      "use": [],
+      "misses": {},
+      "residuals": [
+        {
+          "q": 1,
+          "fields": [
+            {
+              "path": "G.S.AK.ec.hh[3].hd",
+              "a": "0.010764260370223896",
+              "b": "0.010764260370223898"
+            },
+            {
+              "path": "G.S.AZ.ec.hh[3].hd",
+              "a": "0.033712316954661696",
+              "b": "0.03371231695466169"
+            }
+          ]
+        },
+        {
+          "q": 25,
+          "fields": [
+            {
+              "path": "G.S.AL.pop",
+              "a": "5.273997430996544",
+              "b": "5.273997430996545"
+            },
+            {
+              "path": "G.S.AL.u",
+              "a": "3.5200868274485253",
+              "b": "3.5200868274485297"
+            }
+          ]
+        }
+      ],
+      "hashMatches": 0,
+      "firstByteMismatch": 0,
+      "firstRngMismatch": 25,
+      "q25": {
+        "q": 25,
+        "sha": "be17a612c65ddaef1e90faef8f18822d96c69e466218329842b9363be547be84",
+        "rng": [
+          -1541075708,
+          -1232353870
+        ],
+        "exact": false,
+        "streams": false
+      },
+      "q32": {
+        "q": 32,
+        "sha": "180d0d81d9479f8ee5b1d97788e1af52caa6be4b38ef73a9f8509f4b4b90c34c",
+        "rng": [
+          1848583689,
+          170693640
+        ],
+        "exact": false,
+        "streams": false
+      }
+    },
+    {
+      "use": [
+        "sin"
+      ],
+      "misses": {
+        "sin": 497
+      },
+      "residuals": [
+        {
+          "q": 1,
+          "fields": [
+            {
+              "path": "G.S.AK.ec.hh[3].hd",
+              "a": "0.010764260370223896",
+              "b": "0.010764260370223898"
+            },
+            {
+              "path": "G.S.AZ.ec.hh[3].hd",
+              "a": "0.033712316954661696",
+              "b": "0.03371231695466169"
+            }
+          ]
+        },
+        {
+          "q": 25,
+          "fields": [
+            {
+              "path": "G.S.AL.pov",
+              "a": "9.629383095704979",
+              "b": "9.629383095704975"
+            },
+            {
+              "path": "G.S.AL.hist[24][3]",
+              "a": "9.629383095704979",
+              "b": "9.629383095704975"
+            }
+          ]
+        }
+      ],
+      "hashMatches": 0,
+      "firstByteMismatch": 0,
+      "firstRngMismatch": null,
+      "q25": {
+        "q": 25,
+        "sha": "574dd79b43cefe659e1d53af85ee417e3a839b0fd8a719302695528f79d42c63",
+        "rng": [
+          1242031760,
+          -1232353870
+        ],
+        "exact": false,
+        "streams": true
+      },
+      "q32": {
+        "q": 32,
+        "sha": "a12a9a0317f329e6f790ef0de9168848ade19e1ae087dc7275fdfbba09dc7ab6",
+        "rng": [
+          1212502516,
+          -1469048582
+        ],
+        "exact": false,
+        "streams": true
+      }
+    },
+    {
+      "use": [
+        "exp"
+      ],
+      "misses": {
+        "exp": 22127
+      },
+      "residuals": [
+        {
+          "q": 1,
+          "fields": [
+            {
+              "path": "G.S.CO.en.rb",
+              "a": "39005.1389685681",
+              "b": "39005.13896856752"
+            },
+            {
+              "path": "G.S.CO.en.base",
+              "a": "10.206757489765092",
+              "b": "10.206757489765021"
+            }
+          ]
+        },
+        {
+          "q": 25,
+          "fields": [
+            {
+              "path": "G.S.AL.pop",
+              "a": "5.273997430996544",
+              "b": "5.273997430996545"
+            },
+            {
+              "path": "G.S.AL.u",
+              "a": "3.5200868274485253",
+              "b": "3.5200868274485297"
+            }
+          ]
+        }
+      ],
+      "hashMatches": 1,
+      "firstByteMismatch": 1,
+      "firstRngMismatch": 25,
+      "q25": {
+        "q": 25,
+        "sha": "93bae510f61518cf1dd7b2f6fd4d084e1ddb8fce6444cdd0864f995d6ddebb6d",
+        "rng": [
+          -1541075708,
+          -1232353870
+        ],
+        "exact": false,
+        "streams": false
+      },
+      "q32": {
+        "q": 32,
+        "sha": "498accb1219e95422f0320b0e0ee6c23264fc43b43bde469fa2b08b5efbfb37e",
+        "rng": [
+          1848583689,
+          170693640
+        ],
+        "exact": false,
+        "streams": false
+      }
+    },
+    {
+      "use": [
+        "exp",
+        "log",
+        "log10"
+      ],
+      "misses": {
+        "exp": 21908,
+        "log": 10854,
+        "log10": 646
+      },
+      "residuals": [
+        {
+          "q": 1,
+          "fields": [
+            {
+              "path": "G.S.CO.en.rb",
+              "a": "39005.1389685681",
+              "b": "39005.13896856752"
+            },
+            {
+              "path": "G.S.CO.en.base",
+              "a": "10.206757489765092",
+              "b": "10.206757489765021"
+            }
+          ]
+        },
+        {
+          "q": 25,
+          "fields": [
+            {
+              "path": "G.S.AL.pop",
+              "a": "5.273997430996544",
+              "b": "5.273997430996545"
+            },
+            {
+              "path": "G.S.AL.u",
+              "a": "3.5200868274485253",
+              "b": "3.5200868274485297"
+            }
+          ]
+        }
+      ],
+      "hashMatches": 1,
+      "firstByteMismatch": 1,
+      "firstRngMismatch": 25,
+      "q25": {
+        "q": 25,
+        "sha": "4503287b99db68cc591d95072d39646894546dc745cdbde33d14a5848a1759dd",
+        "rng": [
+          -1541075708,
+          -1232353870
+        ],
+        "exact": false,
+        "streams": false
+      },
+      "q32": {
+        "q": 32,
+        "sha": "ff0eccc459f31589acaa355657488493616fad3eda8a15a417283d054115c934",
+        "rng": [
+          1848583689,
+          170693640
+        ],
+        "exact": false,
+        "streams": false
+      }
+    },
+    {
+      "use": [
+        "exp",
+        "log",
+        "log10",
+        "sin"
+      ],
+      "misses": {
+        "exp": 0,
+        "log": 0,
+        "log10": 0,
+        "sin": 497
+      },
+      "residuals": [
+        {
+          "q": 1,
+          "fields": [
+            {
+              "path": "G.pf",
+              "a": "<missing>",
+              "b": "<present>"
+            }
+          ]
+        },
+        {
+          "q": 25,
+          "fields": [
+            {
+              "path": "G.pf",
+              "a": "<missing>",
+              "b": "<present>"
+            }
+          ]
+        }
+      ],
+      "hashMatches": 1,
+      "firstByteMismatch": 1,
+      "firstRngMismatch": null,
+      "q25": {
+        "q": 25,
+        "sha": "40f281e8b306800adacaee7523d613f8f9ed680743f24cfa96c5ad2e28a55dbc",
+        "rng": [
+          1242031760,
+          -1232353870
+        ],
+        "exact": false,
+        "streams": true
+      },
+      "q32": {
+        "q": 32,
+        "sha": "db415faf35bd8ea46638bfcc2179689610529ab7b31ca96d5838a054929eabc4",
+        "rng": [
+          1212502516,
+          -1469048582
+        ],
+        "exact": false,
+        "streams": true
+      }
+    },
+    {
+      "use": [
+        "exp",
+        "log",
+        "log10",
+        "sin",
+        "cos",
+        "sqrt",
+        "tanh"
+      ],
+      "misses": {
+        "exp": 0,
+        "log": 0,
+        "log10": 0,
+        "sin": 497,
+        "cos": 372,
+        "sqrt": 0,
+        "tanh": 0
+      },
+      "residuals": [
+        {
+          "q": 1,
+          "fields": [
+            {
+              "path": "G.pf",
+              "a": "<missing>",
+              "b": "<present>"
+            }
+          ]
+        },
+        {
+          "q": 25,
+          "fields": [
+            {
+              "path": "G.pf",
+              "a": "<missing>",
+              "b": "<present>"
+            }
+          ]
+        }
+      ],
+      "hashMatches": 1,
+      "firstByteMismatch": 1,
+      "firstRngMismatch": null,
+      "q25": {
+        "q": 25,
+        "sha": "40f281e8b306800adacaee7523d613f8f9ed680743f24cfa96c5ad2e28a55dbc",
+        "rng": [
+          1242031760,
+          -1232353870
+        ],
+        "exact": false,
+        "streams": true
+      },
+      "q32": {
+        "q": 32,
+        "sha": "db415faf35bd8ea46638bfcc2179689610529ab7b31ca96d5838a054929eabc4",
+        "rng": [
+          1212502516,
+          -1469048582
+        ],
+        "exact": false,
+        "streams": true
+      }
+    }
+  ]
+}

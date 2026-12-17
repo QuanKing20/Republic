@@ -10,7 +10,7 @@ const jobs=[["PA","D","cautious",520219,32],["AZ","R","chaos",660239,32],["WI","
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const git=(...a)=>execFileSync("git",a,{cwd:root,encoding:"utf8"}).trim();
 const verify=()=>assert.equal(git("diff","--name-only",base,"--","src","assets","index.html","tests","tools"),"");
-const out=path.resolve(process.argv[2]),tmp=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"ch28-"));
+const out=path.resolve(process.argv[2]||"."),tmp=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"ch28-"));
 const write=(f,v)=>fs.writeFileSync(path.join(out,f),JSON.stringify(v,null,1)+"\n",{flag:"wx"});
 const ms=t=>+(performance.now()-t).toFixed(3);
 const result={base,driver:hash(fs.readFileSync(__filename)),node:process.version,v8:process.versions.v8,platform:process.platform,arch:process.arch,
@@ -90,11 +90,12 @@ function bundle(){
  window.ch28Start=(job,input)=>{window.ch28Step=(${player.toString()})(job,Bot,STRATEGIES,input)};
  })();`;
 }
-async function web(browser,job,input,fn){
+async function web(browser,job,input,fn,init){
  const ctx=await browser.newContext({offline:true,serviceWorkers:"block",viewport:{width:1440,height:900}});
  const errors=[];
  try{
   const p=await ctx.newPage();
+  if(init)await p.addInitScript(init);
   p.on("pageerror",e=>errors.push(e.message));
   p.on("request",r=>{if(/^https?:/.test(r.url()))errors.push("external request")});
   await p.addInitScript({content:read("tools/qa/ch23/rules.cjs")+
@@ -102,7 +103,7 @@ async function web(browser,job,input,fn){
   await p.goto(pathToFileURL(path.join(tmp,"index.html")).href);
   await p.addScriptTag({content:bundle()});
   await p.evaluate(([j,s])=>window.ch28Start(j,s),[job,input]);
-  await fn((q,a)=>p.evaluate(([n,b])=>window.ch28Step(n,b),[q,a]));
+  await fn((q,a)=>p.evaluate(([n,b])=>window.ch28Step(n,b),[q,a]),p);
   assert.deepEqual(errors,[]);
  }finally{await ctx.close()}
 }
@@ -146,7 +147,8 @@ async function career(browser,job,row){
  await web(browser,job,keep[0][0].text,async b=>{row.nodeToBrowser=await resume(b,0)});
  row.pass=!row.firstMismatch&&row.direct.length===job.q+1&&[row.browserToNode,row.nodeToBrowser].every(a=>a.length===4&&a.every(x=>equal(x.vsSource)&&equal(x.vsLocal)));
 }
-(async()=>{
+if(require.main!==module)module.exports={verify,prepare,web,node,tmp,jobs};
+else (async()=>{
  verify();fs.mkdirSync(out);prepare();
  const browser=await chromium.launch({executablePath:process.env.CHROME,args:["--disable-gpu"]});
  try{
