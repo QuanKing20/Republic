@@ -1,0 +1,8373 @@
+{
+ "base": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
+ "node": "v24.24.0",
+ "platform": "linux",
+ "rule": "637dbf9651f16be0b1089f45253f55922aa2016e7d93f16714860d267e7c7846",
+ "runner": "0b80e49d3627d27ab5035687c39c13bebaebd613df701512ed7158d2794803a8",
+ "stats": {
+  "idle": {
+   "a": {
+    "held": 4,
+    "safeHeld": 2,
+    "wins": 24,
+    "races": 36,
+    "defenses": 26,
+    "exposed": 21,
+    "flips": 1,
+    "meanCost": 0.938,
+    "distinct": 5
+   },
+   "b": {
+    "held": 3,
+    "safeHeld": 2,
+    "wins": 22,
+    "races": 36,
+    "defenses": 25,
+    "exposed": 20,
+    "flips": 1,
+    "meanCost": 0.9,
+    "distinct": 5
+   },
+   "changed": [
+    361741
+   ]
+  },
+  "chaos": {
+   "a": {
+    "held": 5,
+    "safeHeld": 2,
+    "wins": 28,
+    "races": 35,
+    "defenses": 29,
+    "exposed": 10,
+    "flips": 0,
+    "meanCost": 0.517,
+    "distinct": 5
+   },
+   "b": {
+    "held": 5,
+    "safeHeld": 2,
+    "wins": 28,
+    "races": 35,
+    "defenses": 29,
+    "exposed": 10,
+    "flips": 0,
+    "meanCost": 0.517,
+    "distinct": 5
+   },
+   "changed": []
+  },
+  "cautious": {
+   "a": {
+    "held": 4,
+    "safeHeld": 2,
+    "wins": 24,
+    "races": 26,
+    "defenses": 26,
+    "exposed": 13,
+    "flips": 0,
+    "meanCost": 0.721,
+    "distinct": 2
+   },
+   "b": {
+    "held": 4,
+    "safeHeld": 2,
+    "wins": 24,
+    "races": 26,
+    "defenses": 26,
+    "exposed": 13,
+    "flips": 0,
+    "meanCost": 0.721,
+    "distinct": 2
+   },
+   "changed": []
+  },
+  "statesman": {
+   "a": {
+    "held": 6,
+    "safeHeld": 2,
+    "wins": 27,
+    "races": 32,
+    "defenses": 15,
+    "exposed": 9,
+    "flips": 2,
+    "meanCost": 1.208,
+    "distinct": 6
+   },
+   "b": {
+    "held": 5,
+    "safeHeld": 2,
+    "wins": 27,
+    "races": 34,
+    "defenses": 20,
+    "exposed": 14,
+    "flips": 3,
+    "meanCost": 1.406,
+    "distinct": 6
+   },
+   "changed": [
+    361717,
+    361729
+   ]
+  },
+  "all": {
+   "a": {
+    "held": 19,
+    "safeHeld": 8,
+    "wins": 103,
+    "races": 129,
+    "defenses": 96,
+    "exposed": 53,
+    "flips": 3,
+    "meanCost": 0.794,
+    "distinct": 16
+   },
+   "b": {
+    "held": 17,
+    "safeHeld": 8,
+    "wins": 101,
+    "races": 131,
+    "defenses": 100,
+    "exposed": 57,
+    "flips": 4,
+    "meanCost": 0.844,
+    "distinct": 16
+   },
+   "changed": [
+    361717,
+    361729,
+    361741
+   ]
+  }
+ },
+ "rows": [
+  {
+   "i": 0,
+   "job": {
+    "st": "PA",
+    "pt": "D",
+    "sd": 361703,
+    "strategy": "idle",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 1.3680732376972164,
+      "approval": 47,
+      "a": 0.5160134508474101,
+      "b": 0.5035134508474102,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 1.2448236639244432,
+      "approval": 46,
+      "a": 0.5260188371672624,
+      "b": 0.5135188371672623,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 0.8097067538747514,
+      "approval": 45,
+      "a": 0.48761457204733843,
+      "b": 0.4751145720473384,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -0.16751584700719013,
+      "approval": 46,
+      "a": 0.5983893023565285,
+      "b": 0.5921393023565286,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -0.28971634259392065,
+      "approval": 46,
+      "a": 0.4695015921300849,
+      "b": 0.4695015921300849,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      23,
+      -1
+     ],
+     [
+      31,
+      0
+     ],
+     [
+      47,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "e88738b90678c77f6f7b2c915390edfe02f7438e45cf8022e3fb524987de0c0a",
+     "3d3fe9b07f7d14b7ade48f9420fe86667b4fbdf12482a069f9cb5c0d2649de61"
+    ],
+    "initial": "5495d894b5278cda1e2c4b7611ca045b554754c0de61f230ed279e623dfe2303",
+    "continuation": [
+     {
+      "live": "25888524cf3f4517e4ef0477647e12898fcf361144407d3a83e3da733230befc",
+      "replay": "25888524cf3f4517e4ef0477647e12898fcf361144407d3a83e3da733230befc"
+     },
+     {
+      "live": "fb4b1175b0dd0563dccda305447a264db97066489905de203c9bee387b176249",
+      "replay": "fb4b1175b0dd0563dccda305447a264db97066489905de203c9bee387b176249"
+     },
+     {
+      "live": "1665d8378430beca52e8aedba0eed4cd33f0879cbed2a2f5b40455d7b9f2fd3e",
+      "replay": "1665d8378430beca52e8aedba0eed4cd33f0879cbed2a2f5b40455d7b9f2fd3e"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 1.3680732376972164,
+      "approval": 47,
+      "a": 0.5160134508474101,
+      "b": 0.5035134508474102,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 1.2448236639244432,
+      "approval": 46,
+      "a": 0.5260188371672624,
+      "b": 0.5135188371672623,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 0.8097067538747514,
+      "approval": 45,
+      "a": 0.48761457204733843,
+      "b": 0.4751145720473384,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -0.16751584700719013,
+      "approval": 46,
+      "a": 0.5983893023565285,
+      "b": 0.5921393023565286,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -0.28971634259392065,
+      "approval": 46,
+      "a": 0.4695015921300849,
+      "b": 0.4695015921300849,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      23,
+      -1
+     ],
+     [
+      31,
+      0
+     ],
+     [
+      47,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "f7c7e341ffaf4abb24dc90b280c1ed48b96173c5dc983503c01c26337546b860",
+     "b7d527baaf71fc84c3f40e6114780882edb30050e8a1eead59220543c533f1f8"
+    ],
+    "initial": "5495d894b5278cda1e2c4b7611ca045b554754c0de61f230ed279e623dfe2303",
+    "continuation": [
+     {
+      "live": "cdfb5924ddfca7f1646c23b38829fcbdf50114bb047343040be41871c5363f5b",
+      "replay": "cdfb5924ddfca7f1646c23b38829fcbdf50114bb047343040be41871c5363f5b"
+     },
+     {
+      "live": "6ece680f5f44a8f24a2437c6a7d1057b39f968a8e5524e40f3604f9e8d380a46",
+      "replay": "6ece680f5f44a8f24a2437c6a7d1057b39f968a8e5524e40f3604f9e8d380a46"
+     },
+     {
+      "live": "12a7e42cfb307f152c16b8a50d33a60f6c8caee907f922d2f1f78bfeda1df677",
+      "replay": "12a7e42cfb307f152c16b8a50d33a60f6c8caee907f922d2f1f78bfeda1df677"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   }
+  },
+  {
+   "i": 1,
+   "job": {
+    "st": "PA",
+    "pt": "D",
+    "sd": 361703,
+    "strategy": "chaos",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 1,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 1.3680732376972164,
+      "approval": 47,
+      "a": 0.5526410908720165,
+      "b": 0.5526410908720165,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 1,
+      "repair": 5,
+      "laws": 0,
+      "points": 0,
+      "lean": 1.1703829950053195,
+      "approval": 47,
+      "a": 0.5630179512637102,
+      "b": 0.5630179512637102,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 2,
+      "repair": 3,
+      "laws": 2,
+      "points": 0,
+      "lean": 0.740598142785574,
+      "approval": 49,
+      "a": 0.5575615047733098,
+      "b": 0.5575615047733098,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 3,
+      "repair": 0,
+      "laws": 1,
+      "points": 2.5,
+      "lean": 0.3301127354247446,
+      "approval": 38,
+      "a": 0.5255017106010147,
+      "b": 0.5005017106010147,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 1,
+      "repair": 4,
+      "laws": 0,
+      "points": 0,
+      "lean": -0.08018214941435053,
+      "approval": 36,
+      "a": 0.5200100526871168,
+      "b": 0.5200100526871168,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 2,
+      "repair": 2,
+      "laws": 1,
+      "points": 1.25,
+      "lean": -0.5504418646585245,
+      "approval": 33,
+      "a": 0.5312098017831708,
+      "b": 0.5187098017831707,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "9f257fdcf3e67fefdff89854304d6b9836d0c555357c5eff4be2aab3a53de6e5",
+     "e9d2f6dfac19510557b26ad5f9af4ac200cbbdbdae10aced5448306085cd7c86"
+    ],
+    "initial": "5495d894b5278cda1e2c4b7611ca045b554754c0de61f230ed279e623dfe2303",
+    "continuation": [
+     {
+      "live": "cd943517cf3c2c64fe53ef316b0a8be8ba2e9970ba630092b1188621bba27c42",
+      "replay": "cd943517cf3c2c64fe53ef316b0a8be8ba2e9970ba630092b1188621bba27c42"
+     },
+     {
+      "live": "3f8887235a06fe9b509698a1c0b10e341e9d529f96ff52357d4ff224ff93d1a7",
+      "replay": "3f8887235a06fe9b509698a1c0b10e341e9d529f96ff52357d4ff224ff93d1a7"
+     },
+     {
+      "live": "60b7703392d0b296e9aacfd4fa705bb83c1e342c6624bb01713b0bbffefe685a",
+      "replay": "60b7703392d0b296e9aacfd4fa705bb83c1e342c6624bb01713b0bbffefe685a"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 14,
+     "enacted": 0,
+     "died": 0,
+     "tried": 24
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 1,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 1.3680732376972164,
+      "approval": 47,
+      "a": 0.5526410908720165,
+      "b": 0.5526410908720165,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 1,
+      "repair": 5,
+      "laws": 0,
+      "points": 0,
+      "lean": 1.1703829950053195,
+      "approval": 47,
+      "a": 0.5630179512637102,
+      "b": 0.5630179512637102,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 2,
+      "repair": 3,
+      "laws": 2,
+      "points": 0,
+      "lean": 0.740598142785574,
+      "approval": 49,
+      "a": 0.5575615047733098,
+      "b": 0.5575615047733098,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 3,
+      "repair": 0,
+      "laws": 1,
+      "points": 2.5,
+      "lean": 0.3301127354247446,
+      "approval": 38,
+      "a": 0.5255017106010147,
+      "b": 0.5005017106010147,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 1,
+      "repair": 4,
+      "laws": 0,
+      "points": 0,
+      "lean": -0.08018214941435053,
+      "approval": 36,
+      "a": 0.5200100526871168,
+      "b": 0.5200100526871168,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 2,
+      "repair": 2,
+      "laws": 1,
+      "points": 1.25,
+      "lean": -0.5504418646585245,
+      "approval": 33,
+      "a": 0.5312098017831708,
+      "b": 0.5187098017831707,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "9f257fdcf3e67fefdff89854304d6b9836d0c555357c5eff4be2aab3a53de6e5",
+     "1f88291434c1fde91bef8dfb096dc1210c3f32bd74030e7400f70fc50284a713"
+    ],
+    "initial": "5495d894b5278cda1e2c4b7611ca045b554754c0de61f230ed279e623dfe2303",
+    "continuation": [
+     {
+      "live": "cd943517cf3c2c64fe53ef316b0a8be8ba2e9970ba630092b1188621bba27c42",
+      "replay": "cd943517cf3c2c64fe53ef316b0a8be8ba2e9970ba630092b1188621bba27c42"
+     },
+     {
+      "live": "3f8887235a06fe9b509698a1c0b10e341e9d529f96ff52357d4ff224ff93d1a7",
+      "replay": "3f8887235a06fe9b509698a1c0b10e341e9d529f96ff52357d4ff224ff93d1a7"
+     },
+     {
+      "live": "60b7703392d0b296e9aacfd4fa705bb83c1e342c6624bb01713b0bbffefe685a",
+      "replay": "60b7703392d0b296e9aacfd4fa705bb83c1e342c6624bb01713b0bbffefe685a"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 14,
+     "enacted": 0,
+     "died": 0,
+     "tried": 24
+    }
+   }
+  },
+  {
+   "i": 2,
+   "job": {
+    "st": "PA",
+    "pt": "D",
+    "sd": 361703,
+    "strategy": "cautious",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 1.3680732376972164,
+      "approval": 48,
+      "a": 0.5273682613121358,
+      "b": 0.5148682613121358,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": 0.9747400013362939,
+      "approval": 46,
+      "a": 0.5502985501124774,
+      "b": 0.5502985501124774,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": 0.6770666374923612,
+      "approval": 49,
+      "a": 0.5849569588873207,
+      "b": 0.5849569588873207,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.875,
+      "lean": 0.21374703306760146,
+      "approval": 51,
+      "a": 0.5466310105530865,
+      "b": 0.5278810105530866,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": -0.1215163884818603,
+      "approval": 55,
+      "a": 0.5602833125671693,
+      "b": 0.5602833125671693,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": -0.5139056738833014,
+      "approval": 58,
+      "a": 0.6283238483013348,
+      "b": 0.6283238483013348,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "6ce41e20387898cc16619c2b9ecd7ec55e866c4e60d521196777e52fbe651ece",
+     "aaec5a9f825d5798b72d558723f5bddec60815213c214b52fea4c8ca2ab0cf5d"
+    ],
+    "initial": "5495d894b5278cda1e2c4b7611ca045b554754c0de61f230ed279e623dfe2303",
+    "continuation": [
+     {
+      "live": "7642729be17cbb37710203b6bc4d535684bef598c9a1712420b6997b7e0c05db",
+      "replay": "7642729be17cbb37710203b6bc4d535684bef598c9a1712420b6997b7e0c05db"
+     },
+     {
+      "live": "56d60925157022659272b7064225a01a0435099f94c404f03eea10a7d9d6a77e",
+      "replay": "56d60925157022659272b7064225a01a0435099f94c404f03eea10a7d9d6a77e"
+     },
+     {
+      "live": "d3f37ce00a68feb69e285d72b92a4bc1b477b9a7ff58255babbdc9618a56a71a",
+      "replay": "d3f37ce00a68feb69e285d72b92a4bc1b477b9a7ff58255babbdc9618a56a71a"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 12,
+     "enacted": 0,
+     "died": 0,
+     "tried": 12
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 1.3680732376972164,
+      "approval": 48,
+      "a": 0.5273682613121358,
+      "b": 0.5148682613121358,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": 0.9747400013362939,
+      "approval": 46,
+      "a": 0.5502985501124774,
+      "b": 0.5502985501124774,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": 0.6770666374923612,
+      "approval": 49,
+      "a": 0.5849569588873207,
+      "b": 0.5849569588873207,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.875,
+      "lean": 0.21374703306760146,
+      "approval": 51,
+      "a": 0.5466310105530865,
+      "b": 0.5278810105530866,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": -0.1215163884818603,
+      "approval": 55,
+      "a": 0.5602833125671693,
+      "b": 0.5602833125671693,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": -0.5139056738833014,
+      "approval": 58,
+      "a": 0.6283238483013348,
+      "b": 0.6283238483013348,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "bc9eb2c43d357556a99614f8efdcedb28700145b56cd1071d17b6e65fff37912",
+     "ba9eb64e73471ed85216850ed6e817b0e4ab29a333b8f82d69a285ac07ef5826"
+    ],
+    "initial": "5495d894b5278cda1e2c4b7611ca045b554754c0de61f230ed279e623dfe2303",
+    "continuation": [
+     {
+      "live": "4c2245f11c028e0561a6ab151a81598804f82a07e910fba9677788f1ce94403f",
+      "replay": "4c2245f11c028e0561a6ab151a81598804f82a07e910fba9677788f1ce94403f"
+     },
+     {
+      "live": "ffef17e02507a785227b28076068d6761a87e99ff70cdd33c473926d782df480",
+      "replay": "ffef17e02507a785227b28076068d6761a87e99ff70cdd33c473926d782df480"
+     },
+     {
+      "live": "1a889af47fd62b0cd48e910884673cd198d271d3adcc0370da8b6c34c0dcb30d",
+      "replay": "1a889af47fd62b0cd48e910884673cd198d271d3adcc0370da8b6c34c0dcb30d"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 12,
+     "enacted": 0,
+     "died": 0,
+     "tried": 12
+    }
+   }
+  },
+  {
+   "i": 3,
+   "job": {
+    "st": "PA",
+    "pt": "D",
+    "sd": 361703,
+    "strategy": "statesman",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 1.3680732376972164,
+      "approval": 53,
+      "a": 0.5697843339401591,
+      "b": 0.5697843339401591,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 4,
+      "repair": 3,
+      "laws": 1,
+      "points": 1.875,
+      "lean": 0.8955398676549966,
+      "approval": 50,
+      "a": 0.6042601099342422,
+      "b": 0.5855101099342422,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 6,
+      "repair": 5,
+      "laws": 1,
+      "points": 2.5,
+      "lean": 0.391873885701033,
+      "approval": 31,
+      "a": 0.5292171080639382,
+      "b": 0.5042171080639382,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "ss",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "uss",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      31,
+      3
+     ],
+     [
+      39,
+      5
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "8b3c0589c0b2407d2cbc6489747d982aa329a24ce7e7c6f64f004d5c9df75aff",
+     "c7c9dc45c9280d0cca74d9f45da9b5ac4c2644353f073718b1f0f9ce87f80161"
+    ],
+    "initial": "4651dbccce835d9e0c54b7767ce6ca1d0e67b6938867ee60c336294eef83157d",
+    "continuation": [
+     {
+      "live": "1f1bff59ff816801baa1f5d99f23c27af487beeb4662299ecb472a80adb0c8a8",
+      "replay": "1f1bff59ff816801baa1f5d99f23c27af487beeb4662299ecb472a80adb0c8a8"
+     },
+     {
+      "live": "33930406e9bec1183cb290d7f3f68f1df0c7565235d56d9002a19e5233e4f769",
+      "replay": "33930406e9bec1183cb290d7f3f68f1df0c7565235d56d9002a19e5233e4f769"
+     },
+     {
+      "live": "b7a30da27876e282ba7ced052381d238eb1e6dba38b6182f6f42a1a5db7024f5",
+      "replay": "b7a30da27876e282ba7ced052381d238eb1e6dba38b6182f6f42a1a5db7024f5"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "ss",
+      true
+     ],
+     [
+      39,
+      "uss",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 8,
+     "enacted": 0,
+     "died": 0,
+     "tried": 13
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 1.3680732376972164,
+      "approval": 53,
+      "a": 0.5697843339401591,
+      "b": 0.5697843339401591,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 4,
+      "repair": 3,
+      "laws": 1,
+      "points": 1.875,
+      "lean": 0.8955398676549966,
+      "approval": 50,
+      "a": 0.6042601099342422,
+      "b": 0.5855101099342422,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 6,
+      "repair": 5,
+      "laws": 1,
+      "points": 2.5,
+      "lean": 0.391873885701033,
+      "approval": 31,
+      "a": 0.5292171080639382,
+      "b": 0.5042171080639382,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "ss",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "uss",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      31,
+      3
+     ],
+     [
+      39,
+      5
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "a67da0af5d4d5f17587ceaa631ba70512e7f934b5d780d011309468866c0948d",
+     "9a0ecc3e37ec21753e0537ce09cf2149b3df07f42409ea7099a16eb6aba14fed"
+    ],
+    "initial": "4651dbccce835d9e0c54b7767ce6ca1d0e67b6938867ee60c336294eef83157d",
+    "continuation": [
+     {
+      "live": "7db3ffc21bb83c190c8c726b190470ff0157ff1011da06aeb2ca01a7edf68baa",
+      "replay": "7db3ffc21bb83c190c8c726b190470ff0157ff1011da06aeb2ca01a7edf68baa"
+     },
+     {
+      "live": "0ba2818340d586b5f9f99a77ea1123b6b14e32f6740be446d2aac5bb804f15c1",
+      "replay": "0ba2818340d586b5f9f99a77ea1123b6b14e32f6740be446d2aac5bb804f15c1"
+     },
+     {
+      "live": "60e88ab10b639d710f99e00e4d15e6f1909f672a99ca151eaf8ab839f2293879",
+      "replay": "60e88ab10b639d710f99e00e4d15e6f1909f672a99ca151eaf8ab839f2293879"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "ss",
+      true
+     ],
+     [
+      39,
+      "uss",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 8,
+     "enacted": 0,
+     "died": 0,
+     "tried": 13
+    }
+   }
+  },
+  {
+   "i": 4,
+   "job": {
+    "st": "NC",
+    "pt": "R",
+    "sd": 361717,
+    "strategy": "idle",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 0.5578582286864016,
+      "approval": 48,
+      "a": 0.4866255951673014,
+      "b": 0.47412559516730146,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 3.090769918335737,
+      "approval": 48,
+      "a": 0.47231294579894145,
+      "b": 0.46606294579894136,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      39,
+      0
+     ],
+     [
+      47,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "fb6194487cb60912fcfc3b79b9c78e042fdf2dd509e8fe4843d213f03e662bba",
+     "79ead8359b8a1298d3598bb40c343066730a23a31e0e302f3a400d2461425161"
+    ],
+    "initial": "b9a134aa68d0718ed6cfc1a1d8befbf872d2b1e8714b3fd0cf118edae0ad5f87",
+    "continuation": [
+     {
+      "live": "a7358580fedf45c6135dcefff6ca8c907d4c9f95bb957f70d3cd31e07a6ee39b",
+      "replay": "a7358580fedf45c6135dcefff6ca8c907d4c9f95bb957f70d3cd31e07a6ee39b"
+     },
+     {
+      "live": "31538723a6e1a7bb6c0c48268a942b13fe5ae22f531dc63fb90886cbd5d70fde",
+      "replay": "31538723a6e1a7bb6c0c48268a942b13fe5ae22f531dc63fb90886cbd5d70fde"
+     },
+     {
+      "live": "04b97c96898723a6a6568404314735eda2bcc329882c8d103da8eec1daed717e",
+      "replay": "04b97c96898723a6a6568404314735eda2bcc329882c8d103da8eec1daed717e"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ],
+     [
+      15,
+      "seat",
+      false
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      false
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 0.5578582286864016,
+      "approval": 48,
+      "a": 0.4866255951673014,
+      "b": 0.47412559516730146,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 3.090769918335737,
+      "approval": 48,
+      "a": 0.47231294579894145,
+      "b": 0.46606294579894136,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      39,
+      0
+     ],
+     [
+      47,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "094f56b304f15288032813144beef543a1d828307031ab41e382bad947729b0c",
+     "8ae2ba25dc6534e16b5dc0085cf9b792d4e4c382e00239564cc0511b1b377bc3"
+    ],
+    "initial": "b9a134aa68d0718ed6cfc1a1d8befbf872d2b1e8714b3fd0cf118edae0ad5f87",
+    "continuation": [
+     {
+      "live": "42eae379ae9ec32d0f44bbd1d4cb7114ebd58849ecdf813a2d7548a0c7e4d70f",
+      "replay": "42eae379ae9ec32d0f44bbd1d4cb7114ebd58849ecdf813a2d7548a0c7e4d70f"
+     },
+     {
+      "live": "bb99c36faa5c465be194004382fef376468d4a0908477111b63c724fa6217139",
+      "replay": "bb99c36faa5c465be194004382fef376468d4a0908477111b63c724fa6217139"
+     },
+     {
+      "live": "feb6fb68bad6a65e77689d2c95f166216d64d7bd565b8c40e279792395086e38",
+      "replay": "feb6fb68bad6a65e77689d2c95f166216d64d7bd565b8c40e279792395086e38"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ],
+     [
+      15,
+      "seat",
+      false
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      false
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   }
+  },
+  {
+   "i": 5,
+   "job": {
+    "st": "NC",
+    "pt": "R",
+    "sd": 361717,
+    "strategy": "chaos",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 1,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 0.5578582286864016,
+      "approval": 47,
+      "a": 0.5072606354567967,
+      "b": 0.5072606354567967,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 0.8351901285472754,
+      "approval": 45,
+      "a": 0.5711784939369544,
+      "b": 0.5711784939369544,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 3,
+      "laws": 0,
+      "points": 0,
+      "lean": 1.3392748099501672,
+      "approval": 45,
+      "a": 0.4842660757063455,
+      "b": 0.4842660757063455,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 2,
+      "repair": 2,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -35.28979962202239,
+      "approval": 41,
+      "a": 0.7696103431010305,
+      "b": 0.7633603431010305,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 2,
+      "repair": 2,
+      "laws": 0,
+      "points": 1.875,
+      "lean": -34.78855656459912,
+      "approval": 37,
+      "a": 0.709526087544252,
+      "b": 0.690776087544252,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 1,
+      "repair": 0,
+      "laws": 2,
+      "points": 0.625,
+      "lean": -34.14375210460725,
+      "approval": 41,
+      "a": 0.7776323977933968,
+      "b": 0.7713823977933968,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      23,
+      -1
+     ],
+     [
+      26,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "bd2f35e2c01833b530c5f59f826e82933faa28ce6e9e66335a114d70a9a42cfb",
+     "f72e12abdcb7cad8b2e2c7c5281b42ccde558be6d7b244e3febf76c2ee8d220b"
+    ],
+    "initial": "b9a134aa68d0718ed6cfc1a1d8befbf872d2b1e8714b3fd0cf118edae0ad5f87",
+    "continuation": [
+     {
+      "live": "b88e1660be23add21104dba433b414f9103662fcbedbbf3eda36232fa077d47b",
+      "replay": "b88e1660be23add21104dba433b414f9103662fcbedbbf3eda36232fa077d47b"
+     },
+     {
+      "live": "59778d00e28212680a447fbb8fa835251085e2833db0618067fb41a1e3597bf0",
+      "replay": "59778d00e28212680a447fbb8fa835251085e2833db0618067fb41a1e3597bf0"
+     },
+     {
+      "live": "9daf4485858baee1cccf079a22b4bd1d81dc343977ecbe2a9b7e2ba16f369312",
+      "replay": "9daf4485858baee1cccf079a22b4bd1d81dc343977ecbe2a9b7e2ba16f369312"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 11,
+     "enacted": 0,
+     "died": 0,
+     "tried": 22
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 1,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 0.5578582286864016,
+      "approval": 47,
+      "a": 0.5072606354567967,
+      "b": 0.5072606354567967,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 0.8351901285472754,
+      "approval": 45,
+      "a": 0.5711784939369544,
+      "b": 0.5711784939369544,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 3,
+      "laws": 0,
+      "points": 0,
+      "lean": 1.3392748099501672,
+      "approval": 45,
+      "a": 0.4842660757063455,
+      "b": 0.4842660757063455,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 2,
+      "repair": 2,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -35.28979962202239,
+      "approval": 41,
+      "a": 0.7696103431010305,
+      "b": 0.7633603431010305,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 2,
+      "repair": 2,
+      "laws": 0,
+      "points": 1.875,
+      "lean": -34.78855656459912,
+      "approval": 37,
+      "a": 0.709526087544252,
+      "b": 0.690776087544252,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 1,
+      "repair": 0,
+      "laws": 2,
+      "points": 0.625,
+      "lean": -34.14375210460725,
+      "approval": 41,
+      "a": 0.7776323977933968,
+      "b": 0.7713823977933968,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      23,
+      -1
+     ],
+     [
+      26,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "bd2f35e2c01833b530c5f59f826e82933faa28ce6e9e66335a114d70a9a42cfb",
+     "ba773cfcbc2aebc435b26e8f91018c745751ae801eaa19cf88ac35aa9de6771d"
+    ],
+    "initial": "b9a134aa68d0718ed6cfc1a1d8befbf872d2b1e8714b3fd0cf118edae0ad5f87",
+    "continuation": [
+     {
+      "live": "b88e1660be23add21104dba433b414f9103662fcbedbbf3eda36232fa077d47b",
+      "replay": "b88e1660be23add21104dba433b414f9103662fcbedbbf3eda36232fa077d47b"
+     },
+     {
+      "live": "59778d00e28212680a447fbb8fa835251085e2833db0618067fb41a1e3597bf0",
+      "replay": "59778d00e28212680a447fbb8fa835251085e2833db0618067fb41a1e3597bf0"
+     },
+     {
+      "live": "9daf4485858baee1cccf079a22b4bd1d81dc343977ecbe2a9b7e2ba16f369312",
+      "replay": "9daf4485858baee1cccf079a22b4bd1d81dc343977ecbe2a9b7e2ba16f369312"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 11,
+     "enacted": 0,
+     "died": 0,
+     "tried": 22
+    }
+   }
+  },
+  {
+   "i": 6,
+   "job": {
+    "st": "NC",
+    "pt": "R",
+    "sd": 361717,
+    "strategy": "cautious",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": 0.5578582286864016,
+      "approval": 49,
+      "a": 0.487622306578391,
+      "b": 0.4688723065783911,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "69f0f1bcfb5ef347bb9425f22a68b92786fb333323c0e20d4a22bba37440bb76",
+     "477441545f77141505fc4f5aafc40051ea96af4897da377c9d8f29384446c4d2"
+    ],
+    "initial": "b9a134aa68d0718ed6cfc1a1d8befbf872d2b1e8714b3fd0cf118edae0ad5f87",
+    "continuation": [
+     {
+      "live": "630b8448806953eadb6456b34cc03c7f07df7b0c8ef7d34fa1fd8e33c7bbef3a",
+      "replay": "630b8448806953eadb6456b34cc03c7f07df7b0c8ef7d34fa1fd8e33c7bbef3a"
+     },
+     {
+      "live": "989866eb48102539cccc2d12fc7badbc28f1eb34acfd41fbc5e7657d1010b20d",
+      "replay": "989866eb48102539cccc2d12fc7badbc28f1eb34acfd41fbc5e7657d1010b20d"
+     },
+     {
+      "live": "c336178da94ed2771f51d9c889200a8e37263f1b1681c351888f750ab4954ab5",
+      "replay": "c336178da94ed2771f51d9c889200a8e37263f1b1681c351888f750ab4954ab5"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 2,
+     "enacted": 0,
+     "died": 0,
+     "tried": 2
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": 0.5578582286864016,
+      "approval": 49,
+      "a": 0.487622306578391,
+      "b": 0.4688723065783911,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "6139e8cf152fcde33c2089ea8d68247385e93348b4155c36ee5cae98b744a3cc",
+     "02a4c5cdd23aa511f56e59fc2307051918b4c826f8205d4a5dadabc6bf7c0036"
+    ],
+    "initial": "b9a134aa68d0718ed6cfc1a1d8befbf872d2b1e8714b3fd0cf118edae0ad5f87",
+    "continuation": [
+     {
+      "live": "ce9dc84bb0d8d16372fdab0e06e10129cd2fb92667cc043becddf14431cd6030",
+      "replay": "ce9dc84bb0d8d16372fdab0e06e10129cd2fb92667cc043becddf14431cd6030"
+     },
+     {
+      "live": "db54dc6d21e2a3206e0948426030448e80759eb8b83f9cff0cdfcc8e28f16309",
+      "replay": "db54dc6d21e2a3206e0948426030448e80759eb8b83f9cff0cdfcc8e28f16309"
+     },
+     {
+      "live": "82dbe8e0d4f198c2c378a8921ea02fcfe8e0437c6b736d3718f07110d24173fc",
+      "replay": "82dbe8e0d4f198c2c378a8921ea02fcfe8e0437c6b736d3718f07110d24173fc"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 2,
+     "enacted": 0,
+     "died": 0,
+     "tried": 2
+    }
+   }
+  },
+  {
+   "i": 7,
+   "job": {
+    "st": "NC",
+    "pt": "R",
+    "sd": 361717,
+    "strategy": "statesman",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 2,
+      "repair": 1,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 0.5578582286864016,
+      "approval": 49,
+      "a": 0.5523943441897803,
+      "b": 0.5398943441897802,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 7,
+      "repair": 4,
+      "laws": 0,
+      "points": 2.5,
+      "lean": 1.190010846604729,
+      "approval": 32,
+      "a": 0.5199365528748414,
+      "b": 0.4949365528748415,
+      "winA": true,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 3,
+      "repair": 2,
+      "laws": 0,
+      "points": 1.875,
+      "lean": 1.824217072593184,
+      "approval": 30,
+      "a": 0.5458078409291425,
+      "b": 0.5270578409291424,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "ss",
+      "yr": 2034,
+      "won": false,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "ss",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      31,
+      -1
+     ],
+     [
+      39,
+      0
+     ],
+     [
+      47,
+      3
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "7bce773eb77b93923b120fac07a3a38ec638887e9123666a30f0897a962277dd",
+     "af98a82cfaad1cb35f030292fc230b05c1261901351f89606e3a8a9a1cc2e4de"
+    ],
+    "initial": "130ed684e5f55f74bfec3d1de6ac021b617373c7d5bd8b19cc4b2b3ea2ae9f31",
+    "continuation": [
+     {
+      "live": "3b046fc6e35acbeb8e0044159949825046ccfd3a166b749782d01ec69abcbc4b",
+      "replay": "3b046fc6e35acbeb8e0044159949825046ccfd3a166b749782d01ec69abcbc4b"
+     },
+     {
+      "live": "7fb9abd32f720b372bd5fb637e0cde86e4eda75623ded6b47040f366a75a51ad",
+      "replay": "7fb9abd32f720b372bd5fb637e0cde86e4eda75623ded6b47040f366a75a51ad"
+     },
+     {
+      "live": "5bc84d399922e4874ce73005ba2aa7b959d2c3c9d270bbb736f4910eee500668",
+      "replay": "5bc84d399922e4874ce73005ba2aa7b959d2c3c9d270bbb736f4910eee500668"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "ss",
+      false
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "ss",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 8,
+     "enacted": 0,
+     "died": 0,
+     "tried": 8
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 2,
+      "repair": 1,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 0.5578582286864016,
+      "approval": 49,
+      "a": 0.5523943441897803,
+      "b": 0.5398943441897802,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 7,
+      "repair": 4,
+      "laws": 0,
+      "points": 2.5,
+      "lean": 1.190010846604729,
+      "approval": 32,
+      "a": 0.5199365528748414,
+      "b": 0.4949365528748415,
+      "winA": true,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 2,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": -15.057013309800858,
+      "approval": 30,
+      "a": 0.6149859392930092,
+      "b": 0.5962359392930092,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 4,
+      "repair": 0,
+      "laws": 0,
+      "points": 2.5,
+      "lean": -14.753390800438682,
+      "approval": 22,
+      "a": 0.6357112036212896,
+      "b": 0.6107112036212896,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 3,
+      "repair": 1,
+      "laws": 0,
+      "points": 2.5,
+      "lean": -14.462326830358105,
+      "approval": 17,
+      "a": 0.5426532353651585,
+      "b": 0.5176532353651585,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 5,
+      "repair": 2,
+      "laws": 0,
+      "points": 2.5,
+      "lean": -13.865318726844015,
+      "approval": 6,
+      "a": 0.6387277532621294,
+      "b": 0.6137277532621294,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      15,
+      -1
+     ],
+     [
+      20,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1fb8ea4e39e407cfe923f1ce754fe042261df55af51199256a5cdc39ea4d53e2",
+     "8e8fe89a73e1e6fdce0033084e86363e0b4fe3f3b7a57ed7390168f722d37827"
+    ],
+    "initial": "130ed684e5f55f74bfec3d1de6ac021b617373c7d5bd8b19cc4b2b3ea2ae9f31",
+    "continuation": [
+     {
+      "live": "f02c13d25642639a5ea06b4bf30890fd32e70bfbc4f2281cb4573c611e5e57f2",
+      "replay": "f02c13d25642639a5ea06b4bf30890fd32e70bfbc4f2281cb4573c611e5e57f2"
+     },
+     {
+      "live": "195d31405a4270579634785f705977ebc23823dbeb1e3e7c30bbb784cf150062",
+      "replay": "195d31405a4270579634785f705977ebc23823dbeb1e3e7c30bbb784cf150062"
+     },
+     {
+      "live": "648956d7d19516d8bfb6c27d7617ff6bf6210bd24f38a8b411d18bd3fbf9ee7c",
+      "replay": "648956d7d19516d8bfb6c27d7617ff6bf6210bd24f38a8b411d18bd3fbf9ee7c"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      false
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 8,
+     "enacted": 0,
+     "died": 0,
+     "tried": 9
+    }
+   }
+  },
+  {
+   "i": 8,
+   "job": {
+    "st": "MI",
+    "pt": "R",
+    "sd": 361729,
+    "strategy": "idle",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.5707236004766418,
+      "approval": 48,
+      "a": 0.5114202970999896,
+      "b": 0.5114202970999896,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": -1.1354999710159719,
+      "approval": 46,
+      "a": 0.48871964986204763,
+      "b": 0.47621964986204757,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 1.336004225955683,
+      "approval": 47,
+      "a": 0.5787278843318268,
+      "b": 0.5724778843318268,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      15,
+      -1
+     ],
+     [
+      39,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "dc59e2fd015d4342ce92e3f550e2b1bc00014d98dba81b49b1a8a6624a91a030",
+     "083026ca31a84ba946fdd3f7414416714c9c91bc5a5c7262a7380337de6bab8f"
+    ],
+    "initial": "cc2b3be4d00c38c785abbfe23392da3d085f376c962fe9f0e2ffa73ebe196de8",
+    "continuation": [
+     {
+      "live": "0d5bbd9a119d2a5099ca036acdc35002b9091aa7b1d55af39eef3e4cc9b1cc46",
+      "replay": "0d5bbd9a119d2a5099ca036acdc35002b9091aa7b1d55af39eef3e4cc9b1cc46"
+     },
+     {
+      "live": "0b0a080a72a9841a6dc8132e9374067bb66febfe70128386fbd42557c67726fd",
+      "replay": "0b0a080a72a9841a6dc8132e9374067bb66febfe70128386fbd42557c67726fd"
+     },
+     {
+      "live": "be2a7deb09b4c50773afce1bda8de4ba8c9d591e63b807fd244aa395850615a2",
+      "replay": "be2a7deb09b4c50773afce1bda8de4ba8c9d591e63b807fd244aa395850615a2"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      false
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      false
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.5707236004766418,
+      "approval": 48,
+      "a": 0.5114202970999896,
+      "b": 0.5114202970999896,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": -1.1354999710159719,
+      "approval": 46,
+      "a": 0.48871964986204763,
+      "b": 0.47621964986204757,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 1.336004225955683,
+      "approval": 47,
+      "a": 0.5787278843318268,
+      "b": 0.5724778843318268,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      15,
+      -1
+     ],
+     [
+      39,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "3142c3088de1565ff6446aed4c455a70fb7963fd482a9d31572b0a0a03a98ab1",
+     "3eb6f46ae2b1ae26ca7328f1fc3823107dbb2e42733d8afde6473aa6459a05c7"
+    ],
+    "initial": "cc2b3be4d00c38c785abbfe23392da3d085f376c962fe9f0e2ffa73ebe196de8",
+    "continuation": [
+     {
+      "live": "78e15b874cb486c1200db8f19b196e7ef49ae98e34f04928cb78234f6be7853a",
+      "replay": "78e15b874cb486c1200db8f19b196e7ef49ae98e34f04928cb78234f6be7853a"
+     },
+     {
+      "live": "26bf8964d449e6d930a498c185d98fe87d5fdbe532acb3c9e4502e19ebf173b4",
+      "replay": "26bf8964d449e6d930a498c185d98fe87d5fdbe532acb3c9e4502e19ebf173b4"
+     },
+     {
+      "live": "cae405b120add7bacb739274c9cd07e2cf3f27e86eb063f272f18f30e2d5ae79",
+      "replay": "cae405b120add7bacb739274c9cd07e2cf3f27e86eb063f272f18f30e2d5ae79"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      false
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      false
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   }
+  },
+  {
+   "i": 9,
+   "job": {
+    "st": "MI",
+    "pt": "R",
+    "sd": 361729,
+    "strategy": "chaos",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "pres",
+      "yr": 2028,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 23,
+      "k": "pres",
+      "yr": 2032,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": false,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 1,
+      "laws": 0,
+      "points": 0,
+      "lean": 11.589588786325912,
+      "approval": 52,
+      "a": 0.4950032408637547,
+      "b": 0.4950032408637547,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      24,
+      0
+     ],
+     [
+      31,
+      -1
+     ],
+     [
+      39,
+      0
+     ],
+     [
+      47,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1a26cbc2a9e91be1abbb4ff489dbeb899ff15e1ec67a06dcf237aa7010f3f582",
+     "21a4691d5a145090f93d8e86b603d6fb934065075a9c823fd238cd65b529d438"
+    ],
+    "initial": "cc2b3be4d00c38c785abbfe23392da3d085f376c962fe9f0e2ffa73ebe196de8",
+    "continuation": [
+     {
+      "live": "658a7719c231b2cfb70d5197ec25e5bb3daed82a0092236ffdc39f3cce3a627a",
+      "replay": "658a7719c231b2cfb70d5197ec25e5bb3daed82a0092236ffdc39f3cce3a627a"
+     },
+     {
+      "live": "7145a5ad200f325a9bf47cffd78b7b0470296c11ce4f32251706f30865ca7bcc",
+      "replay": "7145a5ad200f325a9bf47cffd78b7b0470296c11ce4f32251706f30865ca7bcc"
+     },
+     {
+      "live": "fdb1f9d8d904011e8f67a087494e285c4409c98fc795b81af37fd5cdf06aa6a3",
+      "replay": "fdb1f9d8d904011e8f67a087494e285c4409c98fc795b81af37fd5cdf06aa6a3"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "pres",
+      false
+     ],
+     [
+      23,
+      "pres",
+      false
+     ],
+     [
+      31,
+      "seat",
+      false
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 10,
+     "enacted": 0,
+     "died": 0,
+     "tried": 13
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "pres",
+      "yr": 2028,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 23,
+      "k": "pres",
+      "yr": 2032,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": false,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 1,
+      "laws": 0,
+      "points": 0,
+      "lean": 11.589588786325912,
+      "approval": 52,
+      "a": 0.4950032408637547,
+      "b": 0.4950032408637547,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      24,
+      0
+     ],
+     [
+      31,
+      -1
+     ],
+     [
+      39,
+      0
+     ],
+     [
+      47,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1a26cbc2a9e91be1abbb4ff489dbeb899ff15e1ec67a06dcf237aa7010f3f582",
+     "21a4691d5a145090f93d8e86b603d6fb934065075a9c823fd238cd65b529d438"
+    ],
+    "initial": "cc2b3be4d00c38c785abbfe23392da3d085f376c962fe9f0e2ffa73ebe196de8",
+    "continuation": [
+     {
+      "live": "658a7719c231b2cfb70d5197ec25e5bb3daed82a0092236ffdc39f3cce3a627a",
+      "replay": "658a7719c231b2cfb70d5197ec25e5bb3daed82a0092236ffdc39f3cce3a627a"
+     },
+     {
+      "live": "7145a5ad200f325a9bf47cffd78b7b0470296c11ce4f32251706f30865ca7bcc",
+      "replay": "7145a5ad200f325a9bf47cffd78b7b0470296c11ce4f32251706f30865ca7bcc"
+     },
+     {
+      "live": "fdb1f9d8d904011e8f67a087494e285c4409c98fc795b81af37fd5cdf06aa6a3",
+      "replay": "fdb1f9d8d904011e8f67a087494e285c4409c98fc795b81af37fd5cdf06aa6a3"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "pres",
+      false
+     ],
+     [
+      23,
+      "pres",
+      false
+     ],
+     [
+      31,
+      "seat",
+      false
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 10,
+     "enacted": 0,
+     "died": 0,
+     "tried": 13
+    }
+   }
+  },
+  {
+   "i": 10,
+   "job": {
+    "st": "MI",
+    "pt": "R",
+    "sd": 361729,
+    "strategy": "cautious",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.5707236004766418,
+      "approval": 49,
+      "a": 0.5336947857671913,
+      "b": 0.5336947857671913,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": -0.7815455155499621,
+      "approval": 50,
+      "a": 0.5359907588981505,
+      "b": 0.5359907588981505,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.25,
+      "lean": -0.27040140392318057,
+      "approval": 50,
+      "a": 0.550172300190868,
+      "b": 0.5376723001908681,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0.625,
+      "lean": 0.541567316823046,
+      "approval": 50,
+      "a": 0.5209321283405315,
+      "b": 0.5146821283405316,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": 0.9457823071436615,
+      "approval": 50,
+      "a": 0.5305981915365943,
+      "b": 0.5305981915365943,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.875,
+      "lean": 1.4507378629170016,
+      "approval": 52,
+      "a": 0.528167126592027,
+      "b": 0.509417126592027,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "173e09a1e3f2b62949992bcdf144e109873cfda334b99c55b59e70184ef8ffe7",
+     "6ea358868ede2d230c0dd1e89b8c2f1022ceb80bd111f5cf8d5487973e908ae8"
+    ],
+    "initial": "cc2b3be4d00c38c785abbfe23392da3d085f376c962fe9f0e2ffa73ebe196de8",
+    "continuation": [
+     {
+      "live": "8de76ccbfb55740d5eebdc3018c998ec4061e28c793f3faae81c47f650b213d0",
+      "replay": "8de76ccbfb55740d5eebdc3018c998ec4061e28c793f3faae81c47f650b213d0"
+     },
+     {
+      "live": "7077244792f2f2c937870b00ab6c371bf89d520afbe2dd82eca41f9f7cea594b",
+      "replay": "7077244792f2f2c937870b00ab6c371bf89d520afbe2dd82eca41f9f7cea594b"
+     },
+     {
+      "live": "6cc32c96d5054be45486e10f5c64ae22d343d3cbdca3436f3d1599b359ad04ec",
+      "replay": "6cc32c96d5054be45486e10f5c64ae22d343d3cbdca3436f3d1599b359ad04ec"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 12,
+     "enacted": 0,
+     "died": 0,
+     "tried": 12
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.5707236004766418,
+      "approval": 49,
+      "a": 0.5336947857671913,
+      "b": 0.5336947857671913,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": -0.7815455155499621,
+      "approval": 50,
+      "a": 0.5359907588981505,
+      "b": 0.5359907588981505,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.25,
+      "lean": -0.27040140392318057,
+      "approval": 50,
+      "a": 0.550172300190868,
+      "b": 0.5376723001908681,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0.625,
+      "lean": 0.541567316823046,
+      "approval": 50,
+      "a": 0.5209321283405315,
+      "b": 0.5146821283405316,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": 0.9457823071436615,
+      "approval": 50,
+      "a": 0.5305981915365943,
+      "b": 0.5305981915365943,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.875,
+      "lean": 1.4507378629170016,
+      "approval": 52,
+      "a": 0.528167126592027,
+      "b": 0.509417126592027,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "f202322e3be2d87209b67bfa88f122c0543e73935c514777e51e0886fcf46c63",
+     "decb8ae8bd241d7deb87cd8538e70bc9b98e3be46c128eb99f06e86cb84ad5d1"
+    ],
+    "initial": "cc2b3be4d00c38c785abbfe23392da3d085f376c962fe9f0e2ffa73ebe196de8",
+    "continuation": [
+     {
+      "live": "6e641a78cbd8d264ba14d408bc33948f790ded5d4af517d692ccfd2ffd4d85a2",
+      "replay": "6e641a78cbd8d264ba14d408bc33948f790ded5d4af517d692ccfd2ffd4d85a2"
+     },
+     {
+      "live": "c2d19b1e6a81f1f8e9ad2d3a2880f1940b6ee6a5ddf497ea6fbd721d197bb900",
+      "replay": "c2d19b1e6a81f1f8e9ad2d3a2880f1940b6ee6a5ddf497ea6fbd721d197bb900"
+     },
+     {
+      "live": "46b55b56a6e39c86c637bb08ab9a0ab9646135d6fc84ef5dae56f4df7601eb10",
+      "replay": "46b55b56a6e39c86c637bb08ab9a0ab9646135d6fc84ef5dae56f4df7601eb10"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 12,
+     "enacted": 0,
+     "died": 0,
+     "tried": 12
+    }
+   }
+  },
+  {
+   "i": 11,
+   "job": {
+    "st": "MI",
+    "pt": "R",
+    "sd": 361729,
+    "strategy": "statesman",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 2,
+      "repair": 1,
+      "laws": 0,
+      "points": 1.25,
+      "lean": -1.5707236004766418,
+      "approval": 46,
+      "a": 0.5124802571186825,
+      "b": 0.49998025711868255,
+      "winA": true,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "ss",
+      "yr": 2030,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 23,
+      "k": "ush",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 31,
+      "k": "uss",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      15,
+      -1
+     ],
+     [
+      20,
+      0
+     ],
+     [
+      23,
+      4
+     ],
+     [
+      31,
+      5
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "21dab70c334e9ba3a997866eda005674de9688c91878985bdab0efc93b451f2d",
+     "f12ba9ec5cfab5a003634d1c4bf0d64934b2911098492c2320898bb8beb02413"
+    ],
+    "initial": "13ba40ff9e0a9a949577ccfe70b1407f79c267cc8fe6c7998f24e2c33f322fa4",
+    "continuation": [
+     {
+      "live": "cb9c082fb6cef9ea08746ddb6081b70f2d82ed9d95244f77e970f2bcd2999a39",
+      "replay": "cb9c082fb6cef9ea08746ddb6081b70f2d82ed9d95244f77e970f2bcd2999a39"
+     },
+     {
+      "live": "1bd67f6fd2d7d7a7a27581c0ed216c969a87ecc07de607d3ffb3fe285729a470",
+      "replay": "1bd67f6fd2d7d7a7a27581c0ed216c969a87ecc07de607d3ffb3fe285729a470"
+     },
+     {
+      "live": "32e8f5fee65bb4c33c3b443b04e6647d6cc1de35ff8e84d607a642164ee33e53",
+      "replay": "32e8f5fee65bb4c33c3b443b04e6647d6cc1de35ff8e84d607a642164ee33e53"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "ss",
+      false
+     ],
+     [
+      23,
+      "ush",
+      true
+     ],
+     [
+      31,
+      "uss",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 10,
+     "enacted": 0,
+     "died": 0,
+     "tried": 10
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 2,
+      "repair": 1,
+      "laws": 0,
+      "points": 1.25,
+      "lean": -1.5707236004766418,
+      "approval": 46,
+      "a": 0.5124802571186825,
+      "b": 0.49998025711868255,
+      "winA": true,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": false,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 2,
+      "repair": 2,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 0.53520478211284,
+      "approval": 46,
+      "a": 0.511826467369698,
+      "b": 0.5055764673696979,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "ush",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": false,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 6,
+      "repair": 5,
+      "laws": 0,
+      "points": 2.5,
+      "lean": 1.361521936683383,
+      "approval": 16,
+      "a": 0.5144664353805106,
+      "b": 0.4894664353805107,
+      "winA": true,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      23,
+      0
+     ],
+     [
+      39,
+      4
+     ],
+     [
+      47,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "aa1debb0d9f657cb73d0402d89ee2623a99d19f5e978f065891af503207f71ec",
+     "9a2918d0ca481d9f6aec53c26a45eff6d011329d25daaa4ef9154e220711b7a9"
+    ],
+    "initial": "13ba40ff9e0a9a949577ccfe70b1407f79c267cc8fe6c7998f24e2c33f322fa4",
+    "continuation": [
+     {
+      "live": "dba5c72d2b4b8ac911cde618db663c392a39bd9ba2effbd3a320f8935aa0a33d",
+      "replay": "dba5c72d2b4b8ac911cde618db663c392a39bd9ba2effbd3a320f8935aa0a33d"
+     },
+     {
+      "live": "fb90afa04ebc981bff36e052c2b5de53cda0ce069d18439445692566ca416f85",
+      "replay": "fb90afa04ebc981bff36e052c2b5de53cda0ce069d18439445692566ca416f85"
+     },
+     {
+      "live": "dc7acda57a2ba80ddf0ddf6747b990576d5d93c567f919d4e3825cdca14fe758",
+      "replay": "dc7acda57a2ba80ddf0ddf6747b990576d5d93c567f919d4e3825cdca14fe758"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ],
+     [
+      15,
+      "seat",
+      false
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "ush",
+      true
+     ],
+     [
+      47,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 6,
+     "enacted": 0,
+     "died": 0,
+     "tried": 10
+    }
+   }
+  },
+  {
+   "i": 12,
+   "job": {
+    "st": "AZ",
+    "pt": "D",
+    "sd": 361741,
+    "strategy": "idle",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.7862244710971555,
+      "approval": 46,
+      "a": 0.4717806633822612,
+      "b": 0.4717806633822612,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -0.8720872761256014,
+      "approval": 47,
+      "a": 0.5087775185767742,
+      "b": 0.5025275185767741,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 2.5,
+      "lean": -0.33510645321504673,
+      "approval": 48,
+      "a": 0.5108339725551834,
+      "b": 0.48583397255518335,
+      "winA": true,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 0.5218602418300743,
+      "approval": 47,
+      "a": 0.4813899327359045,
+      "b": 0.4751399327359045,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      39,
+      -1
+     ],
+     [
+      47,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "d0302c78bb3faf7e63eae8dd32fb6619e6f74c6ba6a6ae8aca5eeb1c38dc672d",
+     "b26ed79b3b79e6b8d6024f4563bec99457d27b79cf99507a940450925a350081"
+    ],
+    "initial": "764a049f070b051a0e100060424f6cb5428395b7af969e539d951eed4bb0f68a",
+    "continuation": [
+     {
+      "live": "788109764cbd5a2f317ea89cfe43a64269878a4889d9f90750b4b42b184df7f3",
+      "replay": "788109764cbd5a2f317ea89cfe43a64269878a4889d9f90750b4b42b184df7f3"
+     },
+     {
+      "live": "934a632635d9c03cc4d8389639633e8483116b15461699c3b1b448311c850a67",
+      "replay": "934a632635d9c03cc4d8389639633e8483116b15461699c3b1b448311c850a67"
+     },
+     {
+      "live": "83411c7269a118e88cf9fe080961b5c7cc38411f250583ab6a6ee2ea2520bc1c",
+      "replay": "83411c7269a118e88cf9fe080961b5c7cc38411f250583ab6a6ee2ea2520bc1c"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      false
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.7862244710971555,
+      "approval": 46,
+      "a": 0.4717806633822612,
+      "b": 0.4717806633822612,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -0.8720872761256014,
+      "approval": 47,
+      "a": 0.5087775185767742,
+      "b": 0.5025275185767741,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 2.5,
+      "lean": -0.33510645321504673,
+      "approval": 48,
+      "a": 0.5108339725551834,
+      "b": 0.48583397255518335,
+      "winA": true,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": false,
+      "party": "D",
+      "nominated": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": false,
+      "party": "D",
+      "nominated": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      31,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1dd260c0f7ae7c40e0785b2921a06981cb4746c60c4205826d5b8f8fc3a9dc8a",
+     "b71d1bc87863108443c3b7f60020d86bcfe8a145cf10bd308ffd1ca21635afdc"
+    ],
+    "initial": "764a049f070b051a0e100060424f6cb5428395b7af969e539d951eed4bb0f68a",
+    "continuation": [
+     {
+      "live": "ed00c79c2d3affdb83c8a185582ef3f0475546c6611614813bf79d1748d65796",
+      "replay": "ed00c79c2d3affdb83c8a185582ef3f0475546c6611614813bf79d1748d65796"
+     },
+     {
+      "live": "a4423cac3a240976587d93233197ef5c516230751cc5580218b8575d4fa22026",
+      "replay": "a4423cac3a240976587d93233197ef5c516230751cc5580218b8575d4fa22026"
+     },
+     {
+      "live": "1d4a51691ba2173a48f54bceb353ff2db53e4b147d6fd44375a740245eccff28",
+      "replay": "1d4a51691ba2173a48f54bceb353ff2db53e4b147d6fd44375a740245eccff28"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      false
+     ],
+     [
+      39,
+      "seat",
+      false
+     ],
+     [
+      47,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   }
+  },
+  {
+   "i": 13,
+   "job": {
+    "st": "AZ",
+    "pt": "D",
+    "sd": 361741,
+    "strategy": "chaos",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.7862244710971555,
+      "approval": 51,
+      "a": 0.5305163310653371,
+      "b": 0.5305163310653371,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 2,
+      "repair": 0,
+      "laws": 0,
+      "points": 2.5,
+      "lean": -0.9223119337570806,
+      "approval": 44,
+      "a": 0.5448007498127856,
+      "b": 0.5198007498127857,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 1,
+      "repair": 6,
+      "laws": 0,
+      "points": 0,
+      "lean": -0.09425911859543523,
+      "approval": 41,
+      "a": 0.4695395389685102,
+      "b": 0.4695395389685102,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 1,
+      "repair": 1,
+      "laws": 0,
+      "points": 0,
+      "lean": 0.9481842559163507,
+      "approval": 40,
+      "a": 0.55440697299869,
+      "b": 0.55440697299869,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 1,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": 1.5114611512335996,
+      "approval": 36,
+      "a": 0.5273864739796331,
+      "b": 0.5086364739796331,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      23,
+      -1
+     ],
+     [
+      31,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "727cb42b608d46cd8a73236274417024eff4403de66e5d6384696a2d2f808be9",
+     "66bf672d0aba532a03a752c709199243ec38183458703ee9ab924b76e6a8e9be"
+    ],
+    "initial": "764a049f070b051a0e100060424f6cb5428395b7af969e539d951eed4bb0f68a",
+    "continuation": [
+     {
+      "live": "70ef1745d44d4478d8c1eda37c758db99ff82df36c5d18f02e4570f6941f6667",
+      "replay": "70ef1745d44d4478d8c1eda37c758db99ff82df36c5d18f02e4570f6941f6667"
+     },
+     {
+      "live": "c39acbb7285d3880ca306cfe1557948da70f064c73403a0ab9c4f5b534548c91",
+      "replay": "c39acbb7285d3880ca306cfe1557948da70f064c73403a0ab9c4f5b534548c91"
+     },
+     {
+      "live": "c61d81b04a1a78191f0df89cb48c4d998ff330e686c307bfaa22746d8a2d827a",
+      "replay": "c61d81b04a1a78191f0df89cb48c4d998ff330e686c307bfaa22746d8a2d827a"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 10,
+     "enacted": 0,
+     "died": 0,
+     "tried": 18
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.7862244710971555,
+      "approval": 51,
+      "a": 0.5305163310653371,
+      "b": 0.5305163310653371,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 2,
+      "repair": 0,
+      "laws": 0,
+      "points": 2.5,
+      "lean": -0.9223119337570806,
+      "approval": 44,
+      "a": 0.5448007498127856,
+      "b": 0.5198007498127857,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 1,
+      "repair": 6,
+      "laws": 0,
+      "points": 0,
+      "lean": -0.09425911859543523,
+      "approval": 41,
+      "a": 0.4695395389685102,
+      "b": 0.4695395389685102,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 1,
+      "repair": 1,
+      "laws": 0,
+      "points": 0,
+      "lean": 0.9481842559163507,
+      "approval": 40,
+      "a": 0.55440697299869,
+      "b": 0.55440697299869,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 1,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": 1.5114611512335996,
+      "approval": 36,
+      "a": 0.5273864739796331,
+      "b": 0.5086364739796331,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      23,
+      -1
+     ],
+     [
+      31,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "2a4ff3b5f52590836e4c017822713bd16b4f8fb96ee1d46c03a3a03244e8db66",
+     "42bc3fe6e0fc32e4cadbb670e2a7e28a4c13eba2ae3f51006858fe1401040b01"
+    ],
+    "initial": "764a049f070b051a0e100060424f6cb5428395b7af969e539d951eed4bb0f68a",
+    "continuation": [
+     {
+      "live": "068be9dbd606384c3d80b6a6d2a7a58d3e20de37cec69dceb75779cb1ae5c086",
+      "replay": "068be9dbd606384c3d80b6a6d2a7a58d3e20de37cec69dceb75779cb1ae5c086"
+     },
+     {
+      "live": "eeea06fff58dc7c90070137a7389ce085fbdc16b88de59b7fbce1208208deb91",
+      "replay": "eeea06fff58dc7c90070137a7389ce085fbdc16b88de59b7fbce1208208deb91"
+     },
+     {
+      "live": "b4f1e487e8428225b8b8c807129c89c4ba9acb3127ddc3e3bf2e8fe412da0204",
+      "replay": "b4f1e487e8428225b8b8c807129c89c4ba9acb3127ddc3e3bf2e8fe412da0204"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      false
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 10,
+     "enacted": 0,
+     "died": 0,
+     "tried": 18
+    }
+   }
+  },
+  {
+   "i": 14,
+   "job": {
+    "st": "AZ",
+    "pt": "D",
+    "sd": 361741,
+    "strategy": "cautious",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.7862244710971555,
+      "approval": 49,
+      "a": 0.486057204695011,
+      "b": 0.486057204695011,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1086773029f6d7a644dcdc4405b105e5f8cb7571f28817e9ce31219656c318b2",
+     "cabcb18ef53691f09cb755fdd4bb4bffcbeb76e7491aec2daf349101116a8336"
+    ],
+    "initial": "764a049f070b051a0e100060424f6cb5428395b7af969e539d951eed4bb0f68a",
+    "continuation": [
+     {
+      "live": "1465bb39d753a4cdc48b22e12e4b3ea4a0d57799c16124ed8599942d6739e1ff",
+      "replay": "1465bb39d753a4cdc48b22e12e4b3ea4a0d57799c16124ed8599942d6739e1ff"
+     },
+     {
+      "live": "5198d69300d1fd3b0ff8d132bdce110cb73b0537cd434de02e04b08f04a1857c",
+      "replay": "5198d69300d1fd3b0ff8d132bdce110cb73b0537cd434de02e04b08f04a1857c"
+     },
+     {
+      "live": "dd11b9e7acf3468c386cf3081642893628644e95e7a47c47dfd3421138c93cb0",
+      "replay": "dd11b9e7acf3468c386cf3081642893628644e95e7a47c47dfd3421138c93cb0"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 2,
+     "enacted": 0,
+     "died": 0,
+     "tried": 2
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.7862244710971555,
+      "approval": 49,
+      "a": 0.486057204695011,
+      "b": 0.486057204695011,
+      "winA": false,
+      "winB": false,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1086773029f6d7a644dcdc4405b105e5f8cb7571f28817e9ce31219656c318b2",
+     "cabcb18ef53691f09cb755fdd4bb4bffcbeb76e7491aec2daf349101116a8336"
+    ],
+    "initial": "764a049f070b051a0e100060424f6cb5428395b7af969e539d951eed4bb0f68a",
+    "continuation": [
+     {
+      "live": "1465bb39d753a4cdc48b22e12e4b3ea4a0d57799c16124ed8599942d6739e1ff",
+      "replay": "1465bb39d753a4cdc48b22e12e4b3ea4a0d57799c16124ed8599942d6739e1ff"
+     },
+     {
+      "live": "5198d69300d1fd3b0ff8d132bdce110cb73b0537cd434de02e04b08f04a1857c",
+      "replay": "5198d69300d1fd3b0ff8d132bdce110cb73b0537cd434de02e04b08f04a1857c"
+     },
+     {
+      "live": "dd11b9e7acf3468c386cf3081642893628644e95e7a47c47dfd3421138c93cb0",
+      "replay": "dd11b9e7acf3468c386cf3081642893628644e95e7a47c47dfd3421138c93cb0"
+     }
+    ],
+    "held": false,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 2,
+     "enacted": 0,
+     "died": 0,
+     "tried": 2
+    }
+   }
+  },
+  {
+   "i": 15,
+   "job": {
+    "st": "AZ",
+    "pt": "D",
+    "sd": 361741,
+    "strategy": "statesman",
+    "se": "comp"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 1,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.7862244710971555,
+      "approval": 50,
+      "a": 0.49651689943785876,
+      "b": 0.49651689943785876,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 3,
+      "laws": 0,
+      "points": 0,
+      "lean": -0.6280378421575715,
+      "approval": 51,
+      "a": 0.5875250279543045,
+      "b": 0.5875250279543045,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 4,
+      "repair": 2,
+      "laws": 0,
+      "points": 2.5,
+      "lean": 0.17881194601366768,
+      "approval": 40,
+      "a": 0.5569124186684768,
+      "b": 0.5319124186684768,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 3,
+      "repair": 1,
+      "laws": 0,
+      "points": 2.5,
+      "lean": 0.6052069711132954,
+      "approval": 33,
+      "a": 0.5694263243967561,
+      "b": 0.5444263243967561,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 3,
+      "repair": 1,
+      "laws": 1,
+      "points": 1.875,
+      "lean": 1.1329218112451072,
+      "approval": 31,
+      "a": 0.580132726147763,
+      "b": 0.561382726147763,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      15,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1b4e91eb40f4e903013e3695ef574d5bd871d182923556a083aa51a5c106f18a",
+     "19b2347c502dbad57792c66856fcc474dc2f5e097ed985227e951030af4c55bf"
+    ],
+    "initial": "f8bea80d881baa2babd7256396c6642ff262ab19a0b51efcaecd7c839c3febed",
+    "continuation": [
+     {
+      "live": "0538f8a94a346ccab4cebd66a7a1179ec47c65aeaa883013efbcaa8f6b2cca6e",
+      "replay": "0538f8a94a346ccab4cebd66a7a1179ec47c65aeaa883013efbcaa8f6b2cca6e"
+     },
+     {
+      "live": "c4b50f7b83d3851b3e31e1e378db1cd557f242865f21d7ca7be3d4498e3aee75",
+      "replay": "c4b50f7b83d3851b3e31e1e378db1cd557f242865f21d7ca7be3d4498e3aee75"
+     },
+     {
+      "live": "9256f58c6165233b8c353df717677c2c0d1455e7c3b4f61dcaf9cf4ceff04cd9",
+      "replay": "9256f58c6165233b8c353df717677c2c0d1455e7c3b4f61dcaf9cf4ceff04cd9"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 9,
+     "enacted": 0,
+     "died": 0,
+     "tried": 9
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": false,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 1,
+      "laws": 0,
+      "points": 0,
+      "lean": -1.7862244710971555,
+      "approval": 50,
+      "a": 0.49651689943785876,
+      "b": 0.49651689943785876,
+      "winA": false,
+      "winB": false,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 3,
+      "laws": 0,
+      "points": 0,
+      "lean": -0.6280378421575715,
+      "approval": 51,
+      "a": 0.5875250279543045,
+      "b": 0.5875250279543045,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 4,
+      "repair": 2,
+      "laws": 0,
+      "points": 2.5,
+      "lean": 0.17881194601366768,
+      "approval": 40,
+      "a": 0.5569124186684768,
+      "b": 0.5319124186684768,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 3,
+      "repair": 1,
+      "laws": 0,
+      "points": 2.5,
+      "lean": 0.6052069711132954,
+      "approval": 33,
+      "a": 0.5516470763866104,
+      "b": 0.5266470763866103,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 2,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.25,
+      "lean": 1.3609539733088623,
+      "approval": 33,
+      "a": 0.5738231003768876,
+      "b": 0.5613231003768875,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      15,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "e306ba969cb9ff819a85146e018967dc532db9f494b30dc06c7d3020d9c1188f",
+     "d2e8f710c928924a2baeb07908cb9060ff25fdd131d3fd4092aca2cc2638e7a5"
+    ],
+    "initial": "f8bea80d881baa2babd7256396c6642ff262ab19a0b51efcaecd7c839c3febed",
+    "continuation": [
+     {
+      "live": "9e4da1c5a0f1b24814bffea717dbb16fba57ef6c428329c97eb57cb35c489089",
+      "replay": "9e4da1c5a0f1b24814bffea717dbb16fba57ef6c428329c97eb57cb35c489089"
+     },
+     {
+      "live": "f9ed411c64ffd0d1b02f330de6342c209787144d81aa2fc777f2f49842b29648",
+      "replay": "f9ed411c64ffd0d1b02f330de6342c209787144d81aa2fc777f2f49842b29648"
+     },
+     {
+      "live": "d7580849fa025215f9a2f12ecad4442986165e1a4905f598dd32d3317f447506",
+      "replay": "d7580849fa025215f9a2f12ecad4442986165e1a4905f598dd32d3317f447506"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      false
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 9,
+     "enacted": 0,
+     "died": 0,
+     "tried": 9
+    }
+   }
+  },
+  {
+   "i": 16,
+   "job": {
+    "st": "MA",
+    "pt": "D",
+    "sd": 361753,
+    "strategy": "idle",
+    "se": "safe"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 19.14112560971183,
+      "approval": 47,
+      "a": 0.6070219212970749,
+      "b": 0.6007719212970748,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 19.406449727686205,
+      "approval": 45,
+      "a": 0.6483361993823372,
+      "b": 0.6420861993823372,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": 19.83107063998942,
+      "approval": 44,
+      "a": 0.6349766019625581,
+      "b": 0.6162266019625581,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 20.267220952306022,
+      "approval": 44,
+      "a": 0.6607237546651951,
+      "b": 0.648223754665195,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 2.5,
+      "lean": 20.883944359491657,
+      "approval": 44,
+      "a": 0.6025109304623026,
+      "b": 0.5775109304623026,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 21.271645820126945,
+      "approval": 46,
+      "a": 0.6815294662393339,
+      "b": 0.6752794662393339,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "e2345a7d4c8e13be9389e6fc3f2dfb0f0e201f7ebeb61d10e5549f732b71fe70",
+     "fa326f4cf0cfef3b926beb1ae1213f7373c4fc035a0a88dc5e477b6c23ba8a97"
+    ],
+    "initial": "6b13bd88c3245d0210e63f43ec0dac6e652b5e83f630e9ddb0d6c5be4d380e5e",
+    "continuation": [
+     {
+      "live": "64fd985c2c016ed4208beffa90d568c8e5d809c41560949a7131299931a33e2f",
+      "replay": "64fd985c2c016ed4208beffa90d568c8e5d809c41560949a7131299931a33e2f"
+     },
+     {
+      "live": "afc72634ab0338320cd552e05fb4b55d1762b49013371242fbeecc194191ba90",
+      "replay": "afc72634ab0338320cd552e05fb4b55d1762b49013371242fbeecc194191ba90"
+     },
+     {
+      "live": "a456654036e344ae7c9eaf148300c7a0225faeb9cca10316fbfcdcb324820b18",
+      "replay": "a456654036e344ae7c9eaf148300c7a0225faeb9cca10316fbfcdcb324820b18"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 19.14112560971183,
+      "approval": 47,
+      "a": 0.6070219212970749,
+      "b": 0.6007719212970748,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 19.406449727686205,
+      "approval": 45,
+      "a": 0.6483361993823372,
+      "b": 0.6420861993823372,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": 19.83107063998942,
+      "approval": 44,
+      "a": 0.6349766019625581,
+      "b": 0.6162266019625581,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": 20.267220952306022,
+      "approval": 44,
+      "a": 0.6607237546651951,
+      "b": 0.648223754665195,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 2.5,
+      "lean": 20.883944359491657,
+      "approval": 44,
+      "a": 0.6025109304623026,
+      "b": 0.5775109304623026,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 21.271645820126945,
+      "approval": 46,
+      "a": 0.6815294662393339,
+      "b": 0.6752794662393339,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "87673bf94a74e234239d9b376c1474c6a712d9593585068af9b0a23547c1fdd5",
+     "e8dcdee9c2564dd5b9c70c1998c1e673c88ef15994d8ebc88d6e5dab63003562"
+    ],
+    "initial": "6b13bd88c3245d0210e63f43ec0dac6e652b5e83f630e9ddb0d6c5be4d380e5e",
+    "continuation": [
+     {
+      "live": "f38f82ddf9bc37d9b352441a496dd65aeec0389ca4339499195eacd5a793eb2c",
+      "replay": "f38f82ddf9bc37d9b352441a496dd65aeec0389ca4339499195eacd5a793eb2c"
+     },
+     {
+      "live": "011646e0f768321018abd90d0b0630d3febdda3b2d5b840fe20c9ade8e0ad9cd",
+      "replay": "011646e0f768321018abd90d0b0630d3febdda3b2d5b840fe20c9ade8e0ad9cd"
+     },
+     {
+      "live": "a205136dbb25f7b82d438f8ccead62776194663f9375fac73a8b66b1dd266dbc",
+      "replay": "a205136dbb25f7b82d438f8ccead62776194663f9375fac73a8b66b1dd266dbc"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   }
+  },
+  {
+   "i": 17,
+   "job": {
+    "st": "MA",
+    "pt": "D",
+    "sd": 361753,
+    "strategy": "chaos",
+    "se": "safe"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 19.14112560971183,
+      "approval": 49,
+      "a": 0.6777657002974243,
+      "b": 0.6777657002974243,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 2,
+      "repair": 3,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 19.417000610237093,
+      "approval": 45,
+      "a": 0.6096508049111071,
+      "b": 0.6034008049111071,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 3,
+      "laws": 3,
+      "points": 0,
+      "lean": 19.94841622629211,
+      "approval": 57,
+      "a": 0.703407988613938,
+      "b": 0.703407988613938,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 3,
+      "repair": 0,
+      "laws": 2,
+      "points": 2.5,
+      "lean": 20.401604576958423,
+      "approval": 51,
+      "a": 0.668974672587325,
+      "b": 0.643974672587325,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 5,
+      "laws": 0,
+      "points": 0,
+      "lean": 20.909008555114347,
+      "approval": 50,
+      "a": 0.7415141822252059,
+      "b": 0.7415141822252059,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 1,
+      "repair": 3,
+      "laws": 2,
+      "points": 0,
+      "lean": 21.531826663888136,
+      "approval": 54,
+      "a": 0.7445973872450157,
+      "b": 0.7445973872450157,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "7f39bcf7cd99925dd03e733767da72b106e4ab2efb22b1d0c1339444671c8252",
+     "4f8ca91cd4c63e922218f3f52ad3e7dbbce242fc54e4954d33d90920b567860a"
+    ],
+    "initial": "6b13bd88c3245d0210e63f43ec0dac6e652b5e83f630e9ddb0d6c5be4d380e5e",
+    "continuation": [
+     {
+      "live": "a067c0072848bf9bc803369187c5c8728ab13ea0586b9b34813dc430d0ee81f6",
+      "replay": "a067c0072848bf9bc803369187c5c8728ab13ea0586b9b34813dc430d0ee81f6"
+     },
+     {
+      "live": "8b314ed735fec36294fa5e3b9df71725ff1da2e6cd15568738a9c3afbb4a7d00",
+      "replay": "8b314ed735fec36294fa5e3b9df71725ff1da2e6cd15568738a9c3afbb4a7d00"
+     },
+     {
+      "live": "3a662d5262f8ebb77704b4b10526a7ad9adf541bc74193484684f1493ecda4c1",
+      "replay": "3a662d5262f8ebb77704b4b10526a7ad9adf541bc74193484684f1493ecda4c1"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 14,
+     "enacted": 0,
+     "died": 0,
+     "tried": 22
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 2,
+      "laws": 0,
+      "points": 0,
+      "lean": 19.14112560971183,
+      "approval": 49,
+      "a": 0.6777657002974243,
+      "b": 0.6777657002974243,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 2,
+      "repair": 3,
+      "laws": 0,
+      "points": 0.625,
+      "lean": 19.417000610237093,
+      "approval": 45,
+      "a": 0.6096508049111071,
+      "b": 0.6034008049111071,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 3,
+      "laws": 3,
+      "points": 0,
+      "lean": 19.94841622629211,
+      "approval": 57,
+      "a": 0.703407988613938,
+      "b": 0.703407988613938,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 3,
+      "repair": 0,
+      "laws": 2,
+      "points": 2.5,
+      "lean": 20.401604576958423,
+      "approval": 51,
+      "a": 0.668974672587325,
+      "b": 0.643974672587325,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 5,
+      "laws": 0,
+      "points": 0,
+      "lean": 20.909008555114347,
+      "approval": 50,
+      "a": 0.7415141822252059,
+      "b": 0.7415141822252059,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 1,
+      "broken": 1,
+      "repair": 3,
+      "laws": 2,
+      "points": 0,
+      "lean": 21.531826663888136,
+      "approval": 54,
+      "a": 0.7445973872450157,
+      "b": 0.7445973872450157,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "3add411c77a0ab61f422a48e311444d4f888f4434fa4fc95f34f738f7d19a008",
+     "dbf432c2c1b984aaa15e36ecaf34adee1cd609c4eaf41feee114c5010eeea554"
+    ],
+    "initial": "6b13bd88c3245d0210e63f43ec0dac6e652b5e83f630e9ddb0d6c5be4d380e5e",
+    "continuation": [
+     {
+      "live": "19b4c496457102168b3a4364c7a94be72f25316a167cda314130b0da942b83a0",
+      "replay": "19b4c496457102168b3a4364c7a94be72f25316a167cda314130b0da942b83a0"
+     },
+     {
+      "live": "9ad5d74a5d6803cd2094a394864f43d8e2c936f9621a4db0693cb7a667d8820f",
+      "replay": "9ad5d74a5d6803cd2094a394864f43d8e2c936f9621a4db0693cb7a667d8820f"
+     },
+     {
+      "live": "86e297b57051931a37613128798cee88e663842ba415159e665cc0c42ddcc0f7",
+      "replay": "86e297b57051931a37613128798cee88e663842ba415159e665cc0c42ddcc0f7"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 14,
+     "enacted": 0,
+     "died": 0,
+     "tried": 22
+    }
+   }
+  },
+  {
+   "i": 18,
+   "job": {
+    "st": "MA",
+    "pt": "D",
+    "sd": 361753,
+    "strategy": "cautious",
+    "se": "safe"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": 19.14112560971183,
+      "approval": 49,
+      "a": 0.6190420338494544,
+      "b": 0.6002920338494545,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.875,
+      "lean": 19.637319379807533,
+      "approval": 51,
+      "a": 0.7146944236838199,
+      "b": 0.6959444236838199,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0.625,
+      "lean": 19.914295112695626,
+      "approval": 56,
+      "a": 0.6609493763229974,
+      "b": 0.6546993763229975,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.25,
+      "lean": 20.307488439944652,
+      "approval": 55,
+      "a": 0.5880354424731141,
+      "b": 0.5755354424731141,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": 20.804571412620213,
+      "approval": 56,
+      "a": 0.6031681442084094,
+      "b": 0.6031681442084094,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": 21.15466556745589,
+      "approval": 58,
+      "a": 0.7351190788356716,
+      "b": 0.7351190788356716,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "2a7dbe509191e007774fd42368a13535b85d73ef153c0c718b961f044eed767d",
+     "3769c228a43288e60b9ab293b934df3121e08ee1cd39b1dca4021e2080527d2d"
+    ],
+    "initial": "6b13bd88c3245d0210e63f43ec0dac6e652b5e83f630e9ddb0d6c5be4d380e5e",
+    "continuation": [
+     {
+      "live": "22cfb48cad9d047d7638d4843095882db10bd1ef0473fa817e190b1655b94121",
+      "replay": "22cfb48cad9d047d7638d4843095882db10bd1ef0473fa817e190b1655b94121"
+     },
+     {
+      "live": "a55bfe800bc10deef908b4ae8dc0e3b3ceebe3798ec4bce6983315ca29016077",
+      "replay": "a55bfe800bc10deef908b4ae8dc0e3b3ceebe3798ec4bce6983315ca29016077"
+     },
+     {
+      "live": "a359f44574f90aecffe01fc0a8557c1faf7a5ae51f323422425c001cfe210f39",
+      "replay": "a359f44574f90aecffe01fc0a8557c1faf7a5ae51f323422425c001cfe210f39"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 12,
+     "enacted": 0,
+     "died": 0,
+     "tried": 12
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": 19.14112560971183,
+      "approval": 49,
+      "a": 0.6190420338494544,
+      "b": 0.6002920338494545,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.875,
+      "lean": 19.637319379807533,
+      "approval": 51,
+      "a": 0.7146944236838199,
+      "b": 0.6959444236838199,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0.625,
+      "lean": 19.914295112695626,
+      "approval": 56,
+      "a": 0.6609493763229974,
+      "b": 0.6546993763229975,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.25,
+      "lean": 20.307488439944652,
+      "approval": 55,
+      "a": 0.5880354424731141,
+      "b": 0.5755354424731141,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": 20.804571412620213,
+      "approval": 56,
+      "a": 0.6031681442084094,
+      "b": 0.6031681442084094,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": 21.15466556745589,
+      "approval": 58,
+      "a": 0.7351190788356716,
+      "b": 0.7351190788356716,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "7b3a290badcea18c5e5c7b3de782a3ac66b8b74953ac2bb83706eb3832464a9f",
+     "978d40786a6085e0d2dbac2c49e31f33892588e0a8ca5cc475744363e42cc561"
+    ],
+    "initial": "6b13bd88c3245d0210e63f43ec0dac6e652b5e83f630e9ddb0d6c5be4d380e5e",
+    "continuation": [
+     {
+      "live": "490ee40867fc5e61301398a7acd7aa99e30533bb4848fc93f4228b03cf30a1d0",
+      "replay": "490ee40867fc5e61301398a7acd7aa99e30533bb4848fc93f4228b03cf30a1d0"
+     },
+     {
+      "live": "95a93b855472a40715ff5f80543ef17f55a25d4301beb46f58612cd8a646fcc4",
+      "replay": "95a93b855472a40715ff5f80543ef17f55a25d4301beb46f58612cd8a646fcc4"
+     },
+     {
+      "live": "97557f6aac60dac33e38c8cce951c0c8f8c5e89240f8ead02944143ebb4449b8",
+      "replay": "97557f6aac60dac33e38c8cce951c0c8f8c5e89240f8ead02944143ebb4449b8"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 12,
+     "enacted": 0,
+     "died": 0,
+     "tried": 12
+    }
+   }
+  },
+  {
+   "i": 19,
+   "job": {
+    "st": "MA",
+    "pt": "D",
+    "sd": 361753,
+    "strategy": "statesman",
+    "se": "safe"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 4,
+      "laws": 0,
+      "points": 0,
+      "lean": 19.14112560971183,
+      "approval": 53,
+      "a": 0.7003922200704055,
+      "b": 0.7003922200704055,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 4,
+      "repair": 7,
+      "laws": 2,
+      "points": 0,
+      "lean": 19.723522063666106,
+      "approval": 56,
+      "a": 0.7393798371787763,
+      "b": 0.7393798371787763,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "ss",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 31,
+      "k": "uss",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "pres",
+      "yr": 2036,
+      "won": false,
+      "party": "D",
+      "nominated": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      23,
+      3
+     ],
+     [
+      31,
+      5
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "eea6fb57243ada8f94627aa30774e1815a515e1f819e82cfc80b9dcf4392a26d",
+     "8808e0e8f4ada9c8c0b72dbc9f648904ec59be840894d8f776fe49600af6a795"
+    ],
+    "initial": "c94ae9e70105616dd1dc6a385cd0d87b8814f780059176b1b97f38517c202ff8",
+    "continuation": [
+     {
+      "live": "1717fe439590f5c866f0134a5d3ce4a9e0452fb3d7dc1b6e63ea77d81d058f84",
+      "replay": "1717fe439590f5c866f0134a5d3ce4a9e0452fb3d7dc1b6e63ea77d81d058f84"
+     },
+     {
+      "live": "e1371fc134d2ddd968c0678af54bd7cf5ea15f247436c24416bb3fe175d9ba69",
+      "replay": "e1371fc134d2ddd968c0678af54bd7cf5ea15f247436c24416bb3fe175d9ba69"
+     },
+     {
+      "live": "c733e0338523c677256d16ca960cff358de752dffa79835ba8dd25b6b47193a5",
+      "replay": "c733e0338523c677256d16ca960cff358de752dffa79835ba8dd25b6b47193a5"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "ss",
+      true
+     ],
+     [
+      31,
+      "uss",
+      true
+     ],
+     [
+      39,
+      "pres",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 5,
+     "enacted": 0,
+     "died": 0,
+     "tried": 17
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 4,
+      "laws": 0,
+      "points": 0,
+      "lean": 19.14112560971183,
+      "approval": 53,
+      "a": 0.7003922200704055,
+      "b": 0.7003922200704055,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "D",
+      "nominated": true,
+      "letters": 0,
+      "broken": 4,
+      "repair": 7,
+      "laws": 2,
+      "points": 0,
+      "lean": 19.723522063666106,
+      "approval": 56,
+      "a": 0.7393798371787763,
+      "b": 0.7393798371787763,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "ss",
+      "yr": 2032,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 31,
+      "k": "uss",
+      "yr": 2034,
+      "won": true,
+      "party": "D",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "pres",
+      "yr": 2036,
+      "won": false,
+      "party": "D",
+      "nominated": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      23,
+      3
+     ],
+     [
+      31,
+      5
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "eea6fb57243ada8f94627aa30774e1815a515e1f819e82cfc80b9dcf4392a26d",
+     "30cc571e5f27e0a8e2be7feef97219743c491c95b7b43bdc1166d19727284563"
+    ],
+    "initial": "c94ae9e70105616dd1dc6a385cd0d87b8814f780059176b1b97f38517c202ff8",
+    "continuation": [
+     {
+      "live": "1717fe439590f5c866f0134a5d3ce4a9e0452fb3d7dc1b6e63ea77d81d058f84",
+      "replay": "1717fe439590f5c866f0134a5d3ce4a9e0452fb3d7dc1b6e63ea77d81d058f84"
+     },
+     {
+      "live": "e1371fc134d2ddd968c0678af54bd7cf5ea15f247436c24416bb3fe175d9ba69",
+      "replay": "e1371fc134d2ddd968c0678af54bd7cf5ea15f247436c24416bb3fe175d9ba69"
+     },
+     {
+      "live": "c733e0338523c677256d16ca960cff358de752dffa79835ba8dd25b6b47193a5",
+      "replay": "c733e0338523c677256d16ca960cff358de752dffa79835ba8dd25b6b47193a5"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "ss",
+      true
+     ],
+     [
+      31,
+      "uss",
+      true
+     ],
+     [
+      39,
+      "pres",
+      false
+     ]
+    ],
+    "bills": {
+     "filed": 5,
+     "enacted": 0,
+     "died": 0,
+     "tried": 17
+    }
+   }
+  },
+  {
+   "i": 20,
+   "job": {
+    "st": "OK",
+    "pt": "R",
+    "sd": 361769,
+    "strategy": "idle",
+    "se": "safe"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -18.04080996557499,
+      "approval": 48,
+      "a": 0.5983392533242502,
+      "b": 0.5983392533242502,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -17.620483561189722,
+      "approval": 46,
+      "a": 0.5504757292653795,
+      "b": 0.5504757292653795,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": -17.117206002011773,
+      "approval": 45,
+      "a": 0.5808583573177883,
+      "b": 0.5683583573177883,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": -16.374192110624975,
+      "approval": 45,
+      "a": 0.5859081387008853,
+      "b": 0.5671581387008854,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -15.94747803164075,
+      "approval": 44,
+      "a": 0.6264621781962363,
+      "b": 0.6202121781962364,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": -15.283498550321784,
+      "approval": 44,
+      "a": 0.6289030089460947,
+      "b": 0.6164030089460948,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "fccc32256915203828a300bd608b890303958bf8ca2aa8e0bf42933a48500655",
+     "db6f4372396c6cc77308903373b84af014f31a112f8b5c69aba7d2c9b05604d1"
+    ],
+    "initial": "1eeb554ca44faa2de6fd1d4a38a584af04df91accd57b4b6041afbce4488ed05",
+    "continuation": [
+     {
+      "live": "cabd7d60969f7d396b0c50e2e7251403f832b3fcb31517d6bba1db32ae9199b9",
+      "replay": "cabd7d60969f7d396b0c50e2e7251403f832b3fcb31517d6bba1db32ae9199b9"
+     },
+     {
+      "live": "8c638f856eb40492c49d5d89342ac79414eb776e46534eff8f7e3172984e4847",
+      "replay": "8c638f856eb40492c49d5d89342ac79414eb776e46534eff8f7e3172984e4847"
+     },
+     {
+      "live": "d162fa847ba109d10e3b2900b39ec5a97b105bbddc69d952799042e9dcbdf71a",
+      "replay": "d162fa847ba109d10e3b2900b39ec5a97b105bbddc69d952799042e9dcbdf71a"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -18.04080996557499,
+      "approval": 48,
+      "a": 0.5983392533242502,
+      "b": 0.5983392533242502,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -17.620483561189722,
+      "approval": 46,
+      "a": 0.5543165447731525,
+      "b": 0.5543165447731525,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": -17.164449493292597,
+      "approval": 44,
+      "a": 0.5809279090044646,
+      "b": 0.5684279090044646,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -16.45792488568823,
+      "approval": 44,
+      "a": 0.6173009788763775,
+      "b": 0.6110509788763774,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.25,
+      "lean": -15.878086644708057,
+      "approval": 43,
+      "a": 0.5962217121769289,
+      "b": 0.5837217121769289,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -15.179605422563728,
+      "approval": 43,
+      "a": 0.6345213188699665,
+      "b": 0.6282713188699665,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "2265008c57c609d30400e7ad3fb29b7a334a29f0fc094629401e8ef1add665b0",
+     "be2157cc8030ad30cbf72e8a19bf3a37fffa3a033289f18bf252459125c36223"
+    ],
+    "initial": "1eeb554ca44faa2de6fd1d4a38a584af04df91accd57b4b6041afbce4488ed05",
+    "continuation": [
+     {
+      "live": "1e7a294228c4b6aedfc8cdc6824a7b2e8f1a7503dba806c6604785d5ddd60b10",
+      "replay": "1e7a294228c4b6aedfc8cdc6824a7b2e8f1a7503dba806c6604785d5ddd60b10"
+     },
+     {
+      "live": "80f2af9ce464f00a9007528b541bb6af0fc843b495277fff06eade9a09512811",
+      "replay": "80f2af9ce464f00a9007528b541bb6af0fc843b495277fff06eade9a09512811"
+     },
+     {
+      "live": "f0f476d281edc8a4d4b4051e20f5fcba262b8e0402107232058326f155672de6",
+      "replay": "f0f476d281edc8a4d4b4051e20f5fcba262b8e0402107232058326f155672de6"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 0,
+     "enacted": 0,
+     "died": 0,
+     "tried": 0
+    }
+   }
+  },
+  {
+   "i": 21,
+   "job": {
+    "st": "OK",
+    "pt": "R",
+    "sd": 361769,
+    "strategy": "chaos",
+    "se": "safe"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "pres",
+      "yr": 2028,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 1,
+      "laws": 0,
+      "points": 0,
+      "lean": -36.22506738201406,
+      "approval": 47,
+      "a": 0.6952180619093236,
+      "b": 0.6952180619093236,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 1,
+      "repair": 1,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -36.663780204892795,
+      "approval": 45,
+      "a": 0.6387159210449782,
+      "b": 0.6324659210449783,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 5,
+      "laws": 1,
+      "points": 0,
+      "lean": -36.968900697502946,
+      "approval": 48,
+      "a": 0.7404241349187551,
+      "b": 0.7404241349187551,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": -37.51421514920582,
+      "approval": 48,
+      "a": 0.7485427533481337,
+      "b": 0.7485427533481337,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 1,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": -37.935470473730646,
+      "approval": 49,
+      "a": 0.8009501295838011,
+      "b": 0.8009501295838011,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      14,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "3798a278c471ba8254e122c86511fa75906307c2e14c3279f9ecf194e5fd5113",
+     "1b62ddc144906937dd68eb2ab5539a64ea5df85357c32c9b1c8284d837a5e2d2"
+    ],
+    "initial": "1eeb554ca44faa2de6fd1d4a38a584af04df91accd57b4b6041afbce4488ed05",
+    "continuation": [
+     {
+      "live": "fc54ee00f931c953c593e85567cea85b91a4ef1be2b734ee092e80de722186e5",
+      "replay": "fc54ee00f931c953c593e85567cea85b91a4ef1be2b734ee092e80de722186e5"
+     },
+     {
+      "live": "4be4a588532591fe4bc25333fa351ae53f726525d0a4806471a189bb991ce1c6",
+      "replay": "4be4a588532591fe4bc25333fa351ae53f726525d0a4806471a189bb991ce1c6"
+     },
+     {
+      "live": "cf8204eca80e6dbbbe655f37c67342ff71e15de41a777bef87ddefda20d37f9f",
+      "replay": "cf8204eca80e6dbbbe655f37c67342ff71e15de41a777bef87ddefda20d37f9f"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "pres",
+      false
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 13,
+     "enacted": 0,
+     "died": 0,
+     "tried": 21
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "pres",
+      "yr": 2028,
+      "won": false,
+      "party": "R",
+      "nominated": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 1,
+      "laws": 0,
+      "points": 0,
+      "lean": -36.22506738201406,
+      "approval": 47,
+      "a": 0.6952180619093236,
+      "b": 0.6952180619093236,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 1,
+      "repair": 1,
+      "laws": 0,
+      "points": 0.625,
+      "lean": -36.663780204892795,
+      "approval": 45,
+      "a": 0.6387159210449782,
+      "b": 0.6324659210449783,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 5,
+      "laws": 1,
+      "points": 0,
+      "lean": -36.968900697502946,
+      "approval": 48,
+      "a": 0.7404241349187551,
+      "b": 0.7404241349187551,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": -37.51421514920582,
+      "approval": 48,
+      "a": 0.7485427533481337,
+      "b": 0.7485427533481337,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 1,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": -37.935470473730646,
+      "approval": 49,
+      "a": 0.8009501295838011,
+      "b": 0.8009501295838011,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      14,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "3798a278c471ba8254e122c86511fa75906307c2e14c3279f9ecf194e5fd5113",
+     "1b62ddc144906937dd68eb2ab5539a64ea5df85357c32c9b1c8284d837a5e2d2"
+    ],
+    "initial": "1eeb554ca44faa2de6fd1d4a38a584af04df91accd57b4b6041afbce4488ed05",
+    "continuation": [
+     {
+      "live": "fc54ee00f931c953c593e85567cea85b91a4ef1be2b734ee092e80de722186e5",
+      "replay": "fc54ee00f931c953c593e85567cea85b91a4ef1be2b734ee092e80de722186e5"
+     },
+     {
+      "live": "4be4a588532591fe4bc25333fa351ae53f726525d0a4806471a189bb991ce1c6",
+      "replay": "4be4a588532591fe4bc25333fa351ae53f726525d0a4806471a189bb991ce1c6"
+     },
+     {
+      "live": "cf8204eca80e6dbbbe655f37c67342ff71e15de41a777bef87ddefda20d37f9f",
+      "replay": "cf8204eca80e6dbbbe655f37c67342ff71e15de41a777bef87ddefda20d37f9f"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "pres",
+      false
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 13,
+     "enacted": 0,
+     "died": 0,
+     "tried": 21
+    }
+   }
+  },
+  {
+   "i": 22,
+   "job": {
+    "st": "OK",
+    "pt": "R",
+    "sd": 361769,
+    "strategy": "cautious",
+    "se": "safe"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -18.04080996557499,
+      "approval": 49,
+      "a": 0.5870392994911159,
+      "b": 0.5870392994911159,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": -17.439287526420195,
+      "approval": 47,
+      "a": 0.5820830902296193,
+      "b": 0.5633330902296194,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0.625,
+      "lean": -17.034952314345976,
+      "approval": 50,
+      "a": 0.6305509009981132,
+      "b": 0.6243009009981133,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": -16.50728769508551,
+      "approval": 54,
+      "a": 0.597433283538725,
+      "b": 0.597433283538725,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": -16.043049784976866,
+      "approval": 54,
+      "a": 0.5833062991801692,
+      "b": 0.5833062991801692,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.875,
+      "lean": -15.589568638265009,
+      "approval": 53,
+      "a": 0.6197951034612916,
+      "b": 0.6010451034612916,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "83648ac7497012209263fb2a6ca621cddb9692cce6d15666fe7dc172c21d896e",
+     "269308e69b078d2ebf670777cae9eff19e9bc8c5136017e3d3ec9d5daf7c6836"
+    ],
+    "initial": "1eeb554ca44faa2de6fd1d4a38a584af04df91accd57b4b6041afbce4488ed05",
+    "continuation": [
+     {
+      "live": "c11458c705b86d741836ca7868d0a55fc2fb37e9d99fe208fa6dacda5038201b",
+      "replay": "c11458c705b86d741836ca7868d0a55fc2fb37e9d99fe208fa6dacda5038201b"
+     },
+     {
+      "live": "454e38fb3ae721fcd813664f44087820790af9091fd493cd11c8cab275ad252e",
+      "replay": "454e38fb3ae721fcd813664f44087820790af9091fd493cd11c8cab275ad252e"
+     },
+     {
+      "live": "735e6e099f4a49a03441ab7a6f5d85d01f3254c4185f6fd1e545ca4589bc63fe",
+      "replay": "735e6e099f4a49a03441ab7a6f5d85d01f3254c4185f6fd1e545ca4589bc63fe"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 12,
+     "enacted": 0,
+     "died": 0,
+     "tried": 12
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 1,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 0,
+      "lean": -18.04080996557499,
+      "approval": 49,
+      "a": 0.5870392994911159,
+      "b": 0.5870392994911159,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "seat",
+      "yr": 2030,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 4,
+      "broken": 0,
+      "repair": 0,
+      "laws": 0,
+      "points": 1.875,
+      "lean": -17.439287526420195,
+      "approval": 47,
+      "a": 0.5820830902296193,
+      "b": 0.5633330902296194,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0.625,
+      "lean": -17.034952314345976,
+      "approval": 50,
+      "a": 0.6305509009981132,
+      "b": 0.6243009009981133,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 31,
+      "k": "seat",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 3,
+      "broken": 0,
+      "repair": 0,
+      "laws": 2,
+      "points": 0,
+      "lean": -16.50728769508551,
+      "approval": 54,
+      "a": 0.597433283538725,
+      "b": 0.597433283538725,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 39,
+      "k": "seat",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 2,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 0,
+      "lean": -16.043049784976866,
+      "approval": 54,
+      "a": 0.5833062991801692,
+      "b": 0.5833062991801692,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 47,
+      "k": "seat",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 5,
+      "broken": 0,
+      "repair": 0,
+      "laws": 1,
+      "points": 1.875,
+      "lean": -15.589568638265009,
+      "approval": 53,
+      "a": 0.6197951034612916,
+      "b": 0.6010451034612916,
+      "winA": true,
+      "winB": true,
+      "three": false
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1ad5684d8fb81939e7d0724e3afeea183fbf58c9aa2edbee7af9cafae9e32db6",
+     "ec9585a75309f2d20e7dfe2f1ffa0455ed9e5c51cff0c770f93936673cea534d"
+    ],
+    "initial": "1eeb554ca44faa2de6fd1d4a38a584af04df91accd57b4b6041afbce4488ed05",
+    "continuation": [
+     {
+      "live": "6fe5ce83f78015875c8e820155bb16701e9c096ca4b18b36563479836011519d",
+      "replay": "6fe5ce83f78015875c8e820155bb16701e9c096ca4b18b36563479836011519d"
+     },
+     {
+      "live": "8aaf7a38c15fb2a22e0e1f3f7cfd235cbabe0204bb8e4639fbee58a5352b122b",
+      "replay": "8aaf7a38c15fb2a22e0e1f3f7cfd235cbabe0204bb8e4639fbee58a5352b122b"
+     },
+     {
+      "live": "bc155545e4051612b592e5f98f6b47a0a9a144483cf9e3e80f30903a7563778a",
+      "replay": "bc155545e4051612b592e5f98f6b47a0a9a144483cf9e3e80f30903a7563778a"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "seat",
+      true
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "seat",
+      true
+     ],
+     [
+      39,
+      "seat",
+      true
+     ],
+     [
+      47,
+      "seat",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 12,
+     "enacted": 0,
+     "died": 0,
+     "tried": 12
+    }
+   }
+  },
+  {
+   "i": 23,
+   "job": {
+    "st": "OK",
+    "pt": "R",
+    "sd": 361769,
+    "strategy": "statesman",
+    "se": "safe"
+   },
+   "a": {
+    "on": false,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 4,
+      "laws": 0,
+      "points": 0,
+      "lean": -18.04080996557499,
+      "approval": 51,
+      "a": 0.6555718127409857,
+      "b": 0.6555718127409857,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "ush",
+      "yr": 2030,
+      "won": false,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 31,
+      "k": "ss",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "ush",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "uss",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      15,
+      -1
+     ],
+     [
+      23,
+      0
+     ],
+     [
+      31,
+      3
+     ],
+     [
+      39,
+      4
+     ],
+     [
+      47,
+      5
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1ab2d2d0152e26a3304b917405c7458b44896327b5f33aedbc7e639ebb03cffb",
+     "d4ba9194e277720fc1bd72dc734b9230160a3da116c59324418b41ab207d2413"
+    ],
+    "initial": "f982f8639600b39e15ec2c64c3a512289bacf21d91ed2aee53027a8f35aac649",
+    "continuation": [
+     {
+      "live": "2f0d31b04b8a436d5e32ac0b605c06cef9bbe581e0ad7bd901f00b9fb740d367",
+      "replay": "2f0d31b04b8a436d5e32ac0b605c06cef9bbe581e0ad7bd901f00b9fb740d367"
+     },
+     {
+      "live": "479cb24dfe69d082678b3e6e2807b6b3ba2d245e36f3e13469c2861bf183bac2",
+      "replay": "479cb24dfe69d082678b3e6e2807b6b3ba2d245e36f3e13469c2861bf183bac2"
+     },
+     {
+      "live": "259266decc1ce936726b98f4dec1dd3d1dff291f3212e0b578dc9c230d5703f7",
+      "replay": "259266decc1ce936726b98f4dec1dd3d1dff291f3212e0b578dc9c230d5703f7"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "ush",
+      false
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "ss",
+      true
+     ],
+     [
+      39,
+      "ush",
+      true
+     ],
+     [
+      47,
+      "uss",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 13,
+     "enacted": 0,
+     "died": 0,
+     "tried": 13
+    }
+   },
+   "b": {
+    "on": true,
+    "races": [
+     {
+      "q": 7,
+      "k": "seat",
+      "yr": 2028,
+      "won": true,
+      "party": "R",
+      "nominated": true,
+      "letters": 0,
+      "broken": 0,
+      "repair": 4,
+      "laws": 0,
+      "points": 0,
+      "lean": -18.04080996557499,
+      "approval": 51,
+      "a": 0.6555718127409857,
+      "b": 0.6555718127409857,
+      "winA": true,
+      "winB": true,
+      "three": false
+     },
+     {
+      "q": 15,
+      "k": "ush",
+      "yr": 2030,
+      "won": false,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 23,
+      "k": "seat",
+      "yr": 2032,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 31,
+      "k": "ss",
+      "yr": 2034,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 39,
+      "k": "ush",
+      "yr": 2036,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     },
+     {
+      "q": 47,
+      "k": "uss",
+      "yr": 2038,
+      "won": true,
+      "party": "R",
+      "nominated": true
+     }
+    ],
+    "office": [
+     [
+      1,
+      0
+     ],
+     [
+      15,
+      -1
+     ],
+     [
+      23,
+      0
+     ],
+     [
+      31,
+      3
+     ],
+     [
+      39,
+      4
+     ],
+     [
+      47,
+      5
+     ]
+    ],
+    "checks": 48,
+    "saves": [
+     "1ab2d2d0152e26a3304b917405c7458b44896327b5f33aedbc7e639ebb03cffb",
+     "a6193b6871579647d0b78096031e2e0888532a3aabe235d9b673a5c6d20fa662"
+    ],
+    "initial": "f982f8639600b39e15ec2c64c3a512289bacf21d91ed2aee53027a8f35aac649",
+    "continuation": [
+     {
+      "live": "2f0d31b04b8a436d5e32ac0b605c06cef9bbe581e0ad7bd901f00b9fb740d367",
+      "replay": "2f0d31b04b8a436d5e32ac0b605c06cef9bbe581e0ad7bd901f00b9fb740d367"
+     },
+     {
+      "live": "479cb24dfe69d082678b3e6e2807b6b3ba2d245e36f3e13469c2861bf183bac2",
+      "replay": "479cb24dfe69d082678b3e6e2807b6b3ba2d245e36f3e13469c2861bf183bac2"
+     },
+     {
+      "live": "259266decc1ce936726b98f4dec1dd3d1dff291f3212e0b578dc9c230d5703f7",
+      "replay": "259266decc1ce936726b98f4dec1dd3d1dff291f3212e0b578dc9c230d5703f7"
+     }
+    ],
+    "held": true,
+    "elections": [
+     [
+      7,
+      "seat",
+      true
+     ],
+     [
+      15,
+      "ush",
+      false
+     ],
+     [
+      23,
+      "seat",
+      true
+     ],
+     [
+      31,
+      "ss",
+      true
+     ],
+     [
+      39,
+      "ush",
+      true
+     ],
+     [
+      47,
+      "uss",
+      true
+     ]
+    ],
+    "bills": {
+     "filed": 13,
+     "enacted": 0,
+     "died": 0,
+     "tried": 13
+    }
+   }
+  }
+ ]
+}
