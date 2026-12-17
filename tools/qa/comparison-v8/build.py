@@ -333,7 +333,7 @@ sources = {
   {'file': 'src/comparison-v8.css', 'scope': '.lgx .lgx-panel > :not(summary)', 'reason': 'Render-bound panel bodies, not the whole <details>, so every summary stays in the accessibility tree.'},
   {'file': 'src/comparison-v8.css', 'scope': 'Elections at max-width 1366px', 'reason': 'Put the campaign desk first at 1280x720 so primary controls sit above the fixed command bar.'}
  ],
- 'namespace': {'preview': 'republic.compare12.', 'previousPreviews': ['republic.compare12.', 'republic.compare10.', 'republic.compare09.', 'republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.'], 'normalGame': 'unchanged'},
+ 'namespace': {'preview': 'republic.compare12.', 'previousPreviews': ['republic.compare11.', 'republic.compare10.', 'republic.compare09.', 'republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.'], 'normalGame': 'unchanged'},
  'chamber01Integration': {
   'pr': 287, 'head': pins['287'], 'status': 'integrated_in_preview', 'source': 'chamber/chamber.css and docs/chamber-01/README.md',
   'transferred': ['src/chamber01.css'], 'treatments': lanes['theme']['treatments'],
