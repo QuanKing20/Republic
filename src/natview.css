@@ -133,3 +133,17 @@
 .nv-legend{margin:12px 2px 0;font:13px var(--sans);color:var(--tx)}
 .nv-lgbar{position:relative;height:12px;border-radius:6px}.nv-lgbar i{position:absolute;top:-3px;width:2px;height:18px;margin-left:-1px;background:#fff;border-radius:1px}.nv-lgbar i.hm{width:10px;height:10px;top:1px;margin-left:-5px;border-radius:50%;background:none;border:2px solid var(--br2);box-sizing:border-box}
 .nv-lgrow{position:relative;display:flex;justify-content:space-between;gap:12px;margin-top:8px;min-height:36px}.nv-lgrow span{display:flex;flex-direction:column;gap:1px;font-weight:600;font-variant-numeric:tabular-nums}.nv-lgrow .mid{position:absolute;transform:translateX(-50%);text-align:center;align-items:center}.nv-lgrow .rt{text-align:right;align-items:flex-end}.nv-lgrow small{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+/* Chamber 22 */
+.nv-bv{font:600 11px var(--sans);fill:var(--mut)}
+.nv-evnav{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:12.5px var(--sans);color:var(--mut)}.nv-evnav span{flex:1;text-align:center}.nv-evnav button:disabled{opacity:.4;cursor:default}
+.nv-ev:focus-visible circle:first-child{stroke:#fff;stroke-width:3}.nv-ev:focus{outline:none}
+.nv-tlhelp{font-size:12px}
+@media (min-width:1500px){.nv-eco-main:has(>.nv-chartp){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);align-items:start}.nv-eco-main:has(>.nv-chartp)>.nv-cols{grid-template-columns:1fr}}
+.nv-stage-b .nv-tilemap{max-width:860px;margin:0 auto}
+.nv-ext{max-width:820px}
+.nv-rkstrip{max-height:150px}
+.nv-attr{width:100%;max-width:720px;border-collapse:collapse;margin:14px 0 0;font:13px var(--sans);font-variant-numeric:tabular-nums}
+.nv-attr caption{text-align:left;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--br);padding-bottom:6px}
+.nv-attr th,.nv-attr td{padding:6px 8px;border-top:1px solid var(--ln);text-align:left;font-weight:500;color:var(--tx)}.nv-attr thead th{color:var(--mut);font-size:12px;border-top:0}
+.nv-attr th[scope=row] i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.nv-attr td{white-space:nowrap}.nv-ab{display:inline-block;width:56px;height:8px;border-radius:4px;background:var(--bg);vertical-align:middle;margin-right:8px;overflow:hidden}.nv-ab i{display:block;height:100%}.nv-attr b{font-weight:700}

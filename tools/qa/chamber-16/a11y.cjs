@@ -12,7 +12,7 @@ const out = process.argv[2] || "qa/chamber-16/a11y.json";
       await p.evaluate(t => { tab = t; HSUB = "world"; render(); }, t); await p.waitForTimeout(150);
       const r = await p.evaluate(() => { const v = document.querySelector("main.view"), ctl = [...v.querySelectorAll("button,[role=button],input,select")];
         const unnamed = ctl.filter(e => !(e.getAttribute("aria-label") || e.textContent.trim() || e.getAttribute("title") || (e.closest("label")&&e.closest("label").textContent.trim()) || e.getAttribute("placeholder"))).length;
-        const notKey = [...v.querySelectorAll("[role=button]")].filter(e => e.tabIndex < 0).length;
+        const notKey = [...v.querySelectorAll("[role=button]")].filter(e => e.tabIndex < 0 && !e.parentElement.querySelector('[role=button][tabindex="0"]')).length; // roving tabindex: one stop per group is correct
         const sc = document.querySelector(".shell > .main") || v; return { controls: ctl.length, unnamed, notKeyboard: notKey, hScroll: sc.scrollWidth > sc.clientWidth + 2, svgImgNoLabel: [...v.querySelectorAll("svg[role=img]")].filter(s => !s.getAttribute("aria-label")).length }; });
       res.push({ zoom: tag, screen: t, ...r });
     }
