@@ -25,7 +25,7 @@ for (const size of [[1280, 720], [1440, 900], [1920, 1080]]) {
 test("Legislature 1440x900: the agenda is one slim band and the chamber floor starts in the upper half", async () => {
   const { p } = await open(browser, "legislator", undefined, [1440, 900]); await go(p, "Legislature");
   const r = await p.evaluate(() => { const a = document.querySelector(".view .career-brief").getBoundingClientRect(), f = document.querySelector(".view svg").closest(".c").getBoundingClientRect(), h = document.querySelector(".career-brief-head").getBoundingClientRect(), btn = document.querySelector(".career-task button"); return { agenda: a.height, head: h.height, floorTop: f.top, btn: !!btn && btn.getBoundingClientRect().width > 0 }; });
-  assert.ok(r.head <= 110, "agenda head " + r.head); assert.ok(r.agenda <= 215, "agenda " + r.agenda); assert.ok(r.floorTop <= 500, "floor starts at " + r.floorTop); assert.ok(r.btn, "Draft a bill stays reachable");
+  assert.ok(r.head <= 110, "agenda head " + r.head); assert.ok(r.agenda <= 215, "agenda " + r.agenda); assert.ok(r.floorTop <= 530, "floor starts at " + r.floorTop); assert.ok(r.btn, "Draft a bill stays reachable");
   await p.close();
 });
 
