@@ -303,6 +303,20 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
    assert.equal(await p.evaluate(() => document.querySelector(".night")?.getAttribute("data-night-variant") || null), key === "a" ? "B" : "A", "dialog applies Election night change in place");
   }
   await p.keyboard.press("Escape");
+  // CH29: extracted package keeps the CH27 playability corrections and the visible legislative guidance.
+  await p.goto(game + "?look=original");
+  await p.evaluate(() => { newGame({ st: "OH", pt: "D", sd: 42, ix: -40, se: "comp", nm: "CH29 Check", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; G.inbox = []; G.off = 0; syncSeat(); for (let i = 0; i < 5; i++) tick(1); G.en = null; G.off = 0; syncSeat(); G.cap = 4; MN.on = 0; tab = "Elections"; render(); });
+  await p.waitForTimeout(250);
+  const ch27e = await p.evaluate(() => [...document.querySelectorAll(".view .career-task")].map(t => { const d = t.firstElementChild.getBoundingClientRect(), b = t.querySelector("button").getBoundingClientRect(), s = t.querySelector("small"); return { w: d.width, lines: s ? Math.round(s.getBoundingClientRect().height / parseFloat(getComputedStyle(s).lineHeight)) : 0, below: b.top >= d.bottom - 1 }; }));
+  assert.ok(ch27e.length >= 4 && ch27e.every(x => x.w >= 200 && x.lines <= 3 && x.below), "CH27 Elections tiles " + JSON.stringify(ch27e));
+  await p.evaluate(() => { tab = "Legislature"; PRO = null; render(); }); await p.waitForTimeout(250);
+  const ch27l = await p.evaluate(() => { const a = document.querySelector(".view .career-brief").getBoundingClientRect(), h = document.querySelector(".view .career-brief-head").getBoundingClientRect(), f = document.querySelector(".view svg").closest(".c").getBoundingClientRect(), g = document.querySelector(".view .career-brief-head p"), pr = g.getBoundingClientRect(), cs = getComputedStyle(g); return { agenda: a.height, head: h.height, floorTop: f.top, display: cs.display, visibility: cs.visibility, w: pr.width, h2: pr.height, text: g.textContent.trim() }; });
+  assert.ok(ch27l.head <= 70 && ch27l.agenda <= 190 && ch27l.floorTop <= 500, "CH27 Legislature layout " + JSON.stringify(ch27l));
+  assert.strictEqual(ch27l.text, "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed.");
+  assert.ok(ch27l.display !== "none" && ch27l.visibility === "visible" && ch27l.w >= 120 && ch27l.h2 >= 16, "CH29 legislative guidance hidden " + JSON.stringify(ch27l));
+  await p.evaluate(() => { tab = "News"; PRO = null; render(); }); await p.waitForTimeout(250);
+  const ch27p = await p.evaluate(() => { const items = [...document.querySelectorAll(".ticker>span")].map(e => e.getBoundingClientRect()), tk = document.querySelector(".ticker"), lead = document.querySelector(".press-lead-title h3").getBoundingClientRect(); return { grid: getComputedStyle(tk).display, cols: new Set(items.map(i => Math.round(i.left))).size, n: items.length, leadBottom: lead.bottom }; });
+  assert.ok(ch27p.grid === "grid" && ch27p.cols === 2 && ch27p.n >= 2 && ch27p.leadBottom <= 800, "CH27 Press layout " + JSON.stringify(ch27p));
   assert.deepEqual(errors, [], "errors: " + errors.slice(0, 4).join(" | "));
   console.log(m.revision, Object.keys(m.sha256).length, "hashes, V8.1 images, 14 fields, Opening C lock, V7/V6/V5 preserved, CH19/CH22 national screens, CH27 playability + visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions OK");
  } finally { await b.close(); }
