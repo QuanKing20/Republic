@@ -1,0 +1,127 @@
+{
+ "generatedAt": "2026-12-17T23:14:59.360Z",
+ "browser": "160.0.8195.19",
+ "runtime": "v26.14.0",
+ "platform": "win32",
+ "arch": "x64",
+ "routerLfSha256": "f52e6ed26ef970c05814dbea865a316b35afbe0808e2c250bbc5e9db972f34f7",
+ "routerRawSha256": "f52e6ed26ef970c05814dbea865a316b35afbe0808e2c250bbc5e9db972f34f7",
+ "cases": [
+  {
+   "id": "legacy-default",
+   "passed": true,
+   "code": null,
+   "route": "legacy"
+  },
+  {
+   "id": "portable-explicit",
+   "passed": true,
+   "code": null,
+   "route": "portable"
+  },
+  {
+   "id": "unknown-schema",
+   "passed": true,
+   "code": "UNKNOWN_SCHEMA",
+   "route": null
+  },
+  {
+   "id": "unknown-ruleset",
+   "passed": true,
+   "code": "UNKNOWN_RULESET",
+   "route": null
+  },
+  {
+   "id": "unknown-version",
+   "passed": true,
+   "code": "UNKNOWN_VERSION",
+   "route": null
+  },
+  {
+   "id": "bad-seed-zero",
+   "passed": true,
+   "code": "INVALID_SEED",
+   "route": null
+  },
+  {
+   "id": "bad-seed-string",
+   "passed": true,
+   "code": "INVALID_SEED",
+   "route": null
+  },
+  {
+   "id": "extra-route-key",
+   "passed": true,
+   "code": "ROUTE_METADATA_UNKNOWN",
+   "route": null
+  },
+  {
+   "id": "extra-envelope-field",
+   "passed": true,
+   "code": "ENVELOPE_UNKNOWN_FIELD",
+   "route": null
+  },
+  {
+   "id": "payload-v12",
+   "passed": true,
+   "code": "PAYLOAD_VERSION_MISMATCH",
+   "route": null
+  },
+  {
+   "id": "payload-route-conflict",
+   "passed": true,
+   "code": "PAYLOAD_METADATA_CONFLICT",
+   "route": null
+  },
+  {
+   "id": "legacy-injected-metadata",
+   "passed": true,
+   "code": "LEGACY_METADATA_INJECTED",
+   "route": null
+  },
+  {
+   "id": "legacy-extra-key",
+   "passed": true,
+   "code": "UNKNOWN_METADATA",
+   "route": null
+  },
+  {
+   "id": "legacy-where-portable-required",
+   "passed": true,
+   "code": "MISSING_ROUTE_METADATA",
+   "route": null
+  },
+  {
+   "id": "portable-where-legacy-required",
+   "passed": true,
+   "code": "RULESET_MISMATCH",
+   "route": null
+  },
+  {
+   "id": "expected-version-mismatch",
+   "passed": true,
+   "code": "VERSION_MISMATCH",
+   "route": null
+  },
+  {
+   "id": "expected-seed-mismatch",
+   "passed": true,
+   "code": "SEED_MISMATCH",
+   "route": null
+  }
+ ],
+ "caseCount": 17,
+ "passedCount": 17,
+ "backendRejectCalls": 0,
+ "validDispatch": {
+  "legacyOk": true,
+  "portableOk": true
+ },
+ "callsAfterValid": {
+  "legacy": 2,
+  "portable": 2
+ },
+ "activeUnchanged": true,
+ "saveLegacyExact": true,
+ "savePortableRoundtrip": true
+}

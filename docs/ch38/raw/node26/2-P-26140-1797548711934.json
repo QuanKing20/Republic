@@ -1,0 +1,3858 @@
+{
+ "job": "WI",
+ "st": "WI",
+ "pt": "D",
+ "strategy": "grassroots",
+ "seed": 739391,
+ "qmax": 64,
+ "holdout": false,
+ "route": "P",
+ "base": "b19a291d5514e0e16bc38d89b3d1b9aeb3a1e3cd",
+ "identity": {
+  "docs/ch33/cache.cjs": {
+   "lf": "1e1ec932dddb2b6ec2a4ce1ef457f674cd1e80f782df2d24ecb2617dd4175baf",
+   "raw": "4441b8159dd6cefdb575a6a7542dd842cf5191eb5f9c864c80a9c25fd25d0955"
+  },
+  "docs/ch32/careers.json": {
+   "lf": "2349df59951eead89eacc6aa70b50843a665f2152199d06ae0a051d89f7913a9",
+   "raw": "03386f2edc50fa2a2a5b2978e4c2f4f406e906d16aa37e9248ae94653109c119"
+  },
+  "docs/ch28/run.cjs": {
+   "lf": "054199f68d756fe766f1337349eabcfae6dbda7ac02b1ededdcb2b87aca47785",
+   "raw": "d2ea5dc66ffcb78dd5ca3ed2c7b2db78898f0e9e39a0151118b1aa20e151ec96"
+  },
+  "tools/qa/ch32/math.cjs": {
+   "lf": "32b30697c407067d2239cc1db6134b10a183aef96203d2f92b8326b7e86898cb",
+   "raw": "e75cb3d55eff940ec52edb7b4a1595b361cfa074d38b17adcbcccc9c734a0b88"
+  },
+  "tools/qa/ch32/adapter.cjs": {
+   "lf": "8c1ebbe829ea7c2a80bdeceb3eaf68a30b66c2b52a4342ff791e57dedc2dc688",
+   "raw": "8589a33e0992060d28c540ce1ccce11b458a2c3c29afa90a26078d6db643d835"
+  },
+  "tools/qa/ch23/rules.cjs": {
+   "lf": "d54410c06bca3503e8f0b381c5cfa28ca52c86376513a80ac175803bfb421fe1",
+   "raw": "0d2d93cb4092fa449c0265f41b60006162bbc8b2812d7f2f774580b094d6c95f"
+  },
+  "tools/qa/ch23/adapter.cjs": {
+   "lf": "b1d866b03f9c28e411434e95033337f5cdd579612955d5420180f96cedab50d7",
+   "raw": "206f7352cb720392fe0ac55583ff5579f0fcad318dc901e12c51518f2653ce1a"
+  },
+  "tests/career-holdout.test.js": {
+   "lf": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+   "raw": "923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33"
+  },
+  "docs/ch38/router.cjs": {
+   "lf": "f52e6ed26ef970c05814dbea865a316b35afbe0808e2c250bbc5e9db972f34f7",
+   "raw": "f52e6ed26ef970c05814dbea865a316b35afbe0808e2c250bbc5e9db972f34f7"
+  },
+  "docs/ch38/run.cjs": {
+   "lf": "560ad1f1a5ab344364a8f1c16743aec9a760f633ade0f0a8929e373568d4e08f",
+   "raw": "560ad1f1a5ab344364a8f1c16743aec9a760f633ade0f0a8929e373568d4e08f"
+  }
+ },
+ "changedSources": [
+  "policy.js",
+  "economy.js",
+  "econ.js",
+  "justice.js",
+  "energy.js",
+  "politics.js",
+  "office.js",
+  "alliance.js",
+  "sim.js",
+  "art.js",
+  "exec.js",
+  "courts.js",
+  "story.js",
+  "stories.js"
+ ],
+ "runtime": "v26.14.0",
+ "v8": "14.6.202.34-node.58",
+ "platform": "win32",
+ "arch": "x64",
+ "playwright": "1.65.2",
+ "browser": "160.0.8195.19",
+ "browserPath": "C:/Users/dquan/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
+ "node": {
+  "host": "node",
+  "samples": [
+   [
+    199.625,
+    13.363,
+    6.363
+   ],
+   [
+    68.716,
+    9.137,
+    4.296
+   ],
+   [
+    60.852,
+    15.69,
+    8.759
+   ],
+   [
+    85.784,
+    11.902,
+    5.849
+   ],
+   [
+    81.829,
+    11.914,
+    5.108
+   ],
+   [
+    61.154,
+    15.008,
+    8.079
+   ],
+   [
+    154.576,
+    18.331,
+    10.726
+   ],
+   [
+    84.009,
+    18.876,
+    10.427
+   ],
+   [
+    86.554,
+    15.563,
+    7.619
+   ],
+   [
+    69.682,
+    14.796,
+    7.649
+   ],
+   [
+    86.42,
+    22.885,
+    10.426
+   ],
+   [
+    74.762,
+    18.181,
+    8.016
+   ],
+   [
+    53.835,
+    17.423,
+    9.178
+   ],
+   [
+    62.796,
+    20.841,
+    11.267
+   ],
+   [
+    162.097,
+    24.766,
+    11.677
+   ],
+   [
+    137.265,
+    21.036,
+    9.828
+   ],
+   [
+    99.35,
+    22.847,
+    9.115
+   ],
+   [
+    97.808,
+    23.47,
+    10.478
+   ],
+   [
+    108.748,
+    31.274,
+    16.951
+   ],
+   [
+    99.158,
+    29.716,
+    12.397
+   ],
+   [
+    85.858,
+    27.451,
+    13.108
+   ],
+   [
+    123.978,
+    25.101,
+    12.226
+   ],
+   [
+    146.951,
+    33.039,
+    13.151
+   ],
+   [
+    110.474,
+    27.773,
+    11.571
+   ],
+   [
+    93.546,
+    28.985,
+    12.148
+   ],
+   [
+    80.99,
+    27.312,
+    11.729
+   ],
+   [
+    87.283,
+    34.529,
+    17.99
+   ],
+   [
+    126.353,
+    30.242,
+    12.143
+   ],
+   [
+    59.163,
+    27.59,
+    12.316
+   ],
+   [
+    73.542,
+    30.092,
+    14.151
+   ],
+   [
+    158.734,
+    39.327,
+    18.373
+   ],
+   [
+    120.313,
+    40.848,
+    15.839
+   ],
+   [
+    106.511,
+    35.57,
+    16.419
+   ],
+   [
+    104.384,
+    33.124,
+    15.202
+   ],
+   [
+    70.376,
+    35.294,
+    16.752
+   ],
+   [
+    77,
+    41.931,
+    18.609
+   ],
+   [
+    84.77,
+    45.144,
+    24.906
+   ],
+   [
+    67.755,
+    32.013,
+    14.485
+   ],
+   [
+    171.634,
+    40.21,
+    18.627
+   ],
+   [
+    93.048,
+    35.333,
+    15.788
+   ],
+   [
+    83.63,
+    43.159,
+    21.389
+   ],
+   [
+    81.92,
+    41.592,
+    19.104
+   ],
+   [
+    113.708,
+    33.926,
+    15.375
+   ],
+   [
+    95.77,
+    41.014,
+    15.111
+   ],
+   [
+    88.078,
+    39.803,
+    17.209
+   ],
+   [
+    94.914,
+    44.37,
+    18.897
+   ],
+   [
+    148.792,
+    36.343,
+    16.391
+   ],
+   [
+    117.284,
+    49.624,
+    21.522
+   ],
+   [
+    123.065,
+    49.895,
+    22.599
+   ],
+   [
+    86.51,
+    47.505,
+    19.791
+   ],
+   [
+    96.512,
+    55.458,
+    25.152
+   ],
+   [
+    106.585,
+    56.281,
+    26.153
+   ],
+   [
+    79.488,
+    50.835,
+    21.989
+   ],
+   [
+    80.023,
+    55.225,
+    26.719
+   ],
+   [
+    192.275,
+    53.717,
+    19.603
+   ],
+   [
+    114.303,
+    53.791,
+    21.511
+   ],
+   [
+    79.445,
+    50.222,
+    20.24
+   ],
+   [
+    96.553,
+    54.501,
+    20.04
+   ],
+   [
+    108.758,
+    49.757,
+    23.053
+   ],
+   [
+    73.421,
+    52.109,
+    23.678
+   ],
+   [
+    100.643,
+    56.953,
+    24.474
+   ],
+   [
+    88.548,
+    64.5,
+    35.996
+   ],
+   [
+    139.348,
+    54.968,
+    21.142
+   ],
+   [
+    128.128,
+    49.298,
+    18.13
+   ]
+  ],
+  "trace": [
+   [
+    0,
+    653176,
+    "c14cc8fbb33ba6b04b8ca67b25e1c42a52ef71f4234f4c23147d325f4e73af49",
+    236380647,
+    -550561490,
+    -1,
+    null,
+    []
+   ],
+   [
+    1,
+    946700,
+    "b957443cbb934fdf4414c835b9a11c7eb5b798ba2919528193a74ae1fbeb071b",
+    -1208207187,
+    -171159811,
+    -1,
+    null,
+    []
+   ],
+   [
+    2,
+    1022950,
+    "3b46ea0ecdf4b8adeedf2c7b2f7c4cacab31ebbc43cefe261feb79a312369c69",
+    -1494277175,
+    -927547078,
+    -1,
+    null,
+    []
+   ],
+   [
+    3,
+    1099498,
+    "9b9ebffbf06fc6b9e798f1080453635e92b84c6bcc6a2a641c3cd2866fdc6ec3",
+    2123396651,
+    723102241,
+    -1,
+    null,
+    []
+   ],
+   [
+    4,
+    1181585,
+    "cb88de7708ba061962616cb45559dcfaa9d91f6800147015ce6017cb0bcdd4bd",
+    2130058245,
+    -25708726,
+    -1,
+    null,
+    []
+   ],
+   [
+    5,
+    1240329,
+    "19bc77c4049e9b8d9ef649b2ad3ae358fa327bf14b7220e10500ae81f37a2499",
+    -1928542366,
+    -966343284,
+    -1,
+    null,
+    []
+   ],
+   [
+    6,
+    1292881,
+    "b46ccda24c605056cb9deb268a66fbccfba9d0bd29552cb6edb15acca9901620",
+    56965538,
+    1308565405,
+    -1,
+    null,
+    []
+   ],
+   [
+    7,
+    1405091,
+    "9ea115da3e87590de15fc1ce142ace47275ecfec910f1ad37de8b81a3a5444d5",
+    166553812,
+    -215116226,
+    -1,
+    null,
+    []
+   ],
+   [
+    8,
+    1464949,
+    "90c260b910fa4dec32668f95031e6e3052ab9b13938f14cee9affc8a2b6ed937",
+    413827594,
+    1499474290,
+    -1,
+    null,
+    []
+   ],
+   [
+    9,
+    1521058,
+    "830e90533ff65fd6f156069534740b5243683f94d3b40adc245d2b3655314410",
+    703228379,
+    -1336667278,
+    -1,
+    null,
+    []
+   ],
+   [
+    10,
+    1581456,
+    "46bc8cedd7453be7e48c332c0d93b53f670bcf948cf72c71648797ad497d988a",
+    435641788,
+    -1716983663,
+    -1,
+    null,
+    []
+   ],
+   [
+    11,
+    1620847,
+    "835e43824933c523528610b1d1111c9f628cbc6518cb3064716cd4f612f6cd6a",
+    -971064546,
+    941572208,
+    -1,
+    null,
+    []
+   ],
+   [
+    12,
+    1671099,
+    "beeaf4f08ec2e64bd2f424b70e58e61489014810e1532b439c661266b996c6cb",
+    -968648455,
+    128820044,
+    -1,
+    null,
+    []
+   ],
+   [
+    13,
+    1744051,
+    "2ee0cb8ecc7fe3620f72f79654033d3ec5a2f51a3b221ad680c0d0e208234eff",
+    825035858,
+    1147633693,
+    -1,
+    null,
+    []
+   ],
+   [
+    14,
+    1798255,
+    "0fdfe3433834768b6d0dde3aa19bdf0a2016fd47eca00f55b7b0017666b63000",
+    373201976,
+    -936366111,
+    -1,
+    null,
+    []
+   ],
+   [
+    15,
+    1905629,
+    "2d4ea4efe441d684ed35f0a1446bf890793f30bc530121184b21051d7afb609a",
+    1705249293,
+    -1531234987,
+    0,
+    {
+     "from": -1,
+     "to": 0
+    },
+    []
+   ],
+   [
+    16,
+    2000452,
+    "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+    -1477572663,
+    183355529,
+    0,
+    null,
+    []
+   ],
+   [
+    17,
+    2057007,
+    "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+    443994044,
+    1834004848,
+    0,
+    null,
+    []
+   ],
+   [
+    18,
+    2137200,
+    "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+    -2042136339,
+    2093100433,
+    0,
+    null,
+    []
+   ],
+   [
+    19,
+    2187539,
+    "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+    -1327876075,
+    1400654363,
+    0,
+    null,
+    []
+   ],
+   [
+    20,
+    2281559,
+    "97452196fa19ce6670cd7487ab1f713b5be807955e392756574d5200e3385b8e",
+    1492198187,
+    1915514736,
+    0,
+    null,
+    []
+   ],
+   [
+    21,
+    2324127,
+    "f4f8d150a9092c45a85b2127aa3330378ad1434b0f2c665f4a23e122e3b511d6",
+    -1945473851,
+    -1232756517,
+    0,
+    null,
+    []
+   ],
+   [
+    22,
+    2383846,
+    "fefe1ebdc93a297cad1c809ebc3604bb8f9b99c85eee1f498538d01a29337c39",
+    -663319114,
+    -1349731814,
+    0,
+    null,
+    []
+   ],
+   [
+    23,
+    2535305,
+    "1adea38492575d2cb6239433f4da58f6e49a3d83e19b2a91f0d008f062365907",
+    -1354661201,
+    894871675,
+    0,
+    null,
+    [
+     {
+      "yr": 2032,
+      "office": "seat",
+      "title": "2032 State legislative seat election",
+      "won": true,
+      "q": 23
+     }
+    ]
+   ],
+   [
+    24,
+    2593359,
+    "2ca178d724fe2f4ed245c7c70f82c3a4cb35c53729b981d824502aa7737b5d44",
+    212648818,
+    146060708,
+    0,
+    null,
+    []
+   ],
+   [
+    25,
+    2646155,
+    "e2a0a84140ec4919c5b646095ef8292053b52bf3a416dafbceb950cfeda66cd2",
+    629931997,
+    1228815554,
+    0,
+    null,
+    []
+   ],
+   [
+    26,
+    2683536,
+    "cf1dd54efcc16936b152ca5c38825841707f660ce2aff9d8cc1f98e322b144d1",
+    369921706,
+    352122193,
+    0,
+    null,
+    []
+   ],
+   [
+    27,
+    2731743,
+    "71a294d6ce6cbbc86a140e32200dc4c3f81e9e253b505277c19279d1587cb26f",
+    1482981752,
+    -626393865,
+    0,
+    null,
+    []
+   ],
+   [
+    28,
+    2828175,
+    "8c5ad66c4ded225d695d535eeabe90135c35bc25f65e9e36f3f949341dd8ef87",
+    -1684687604,
+    960314257,
+    0,
+    null,
+    []
+   ],
+   [
+    29,
+    2842110,
+    "5e58a13e9c4e6cabe63590b993487d148a7b83688d761c200a727b7d5d600324",
+    -1338921922,
+    1539115827,
+    0,
+    null,
+    []
+   ],
+   [
+    30,
+    2887002,
+    "55c6b956c482168008f2b331751eeecf6f8700ec413d2522372d96a224c1deed",
+    63538909,
+    -225177992,
+    0,
+    null,
+    []
+   ],
+   [
+    31,
+    2998248,
+    "4f326b1aa310c20378bb218e90e9e8c2208c25d58025066619c5be117f9731ca",
+    -1358130748,
+    -1880987520,
+    0,
+    null,
+    [
+     {
+      "yr": 2034,
+      "office": "seat",
+      "title": "2034 State legislative seat election",
+      "won": true,
+      "q": 31
+     }
+    ]
+   ],
+   [
+    32,
+    3047186,
+    "64180d51df36c3c980a0a0eb409fe66f7f6ed887cb9d3f2129221f9da35ec55b",
+    -268714308,
+    841509548,
+    0,
+    null,
+    []
+   ],
+   [
+    33,
+    3084114,
+    "d3d3deacadce231eed23d789f4f00128f6d3e06e5485fc4bbc91766841177bf9",
+    -930855178,
+    1228487527,
+    0,
+    null,
+    []
+   ],
+   [
+    34,
+    3120799,
+    "6a29f3c88b18c08cd68af4fd9da20ade7b7fb5215da56f739b368b3a90ebc947",
+    -589334999,
+    1111512230,
+    0,
+    null,
+    []
+   ],
+   [
+    35,
+    3131785,
+    "805b6579a7adf73033dc55036b6dd4b52ae65a299ed2cc4fcebf70e9af350473",
+    -668428796,
+    1810619894,
+    0,
+    null,
+    []
+   ],
+   [
+    36,
+    3131115,
+    "a723154129cd16a232b8dab18d6cd6f1325dfcc3618ebb77803bef37d8bc9003",
+    -1835437648,
+    1061808927,
+    0,
+    null,
+    []
+   ],
+   [
+    37,
+    3145162,
+    "d1a13a0a85c678857d53f1eb32801d41faf4d8435cd2bb07cb3f2856856adf45",
+    1045247014,
+    2144563773,
+    0,
+    null,
+    []
+   ],
+   [
+    38,
+    3195745,
+    "cb6d359113e8de18ba29dcb787d09ab65ce93c95f2459500f91ba828c9198052",
+    2146485257,
+    1395752806,
+    0,
+    null,
+    []
+   ],
+   [
+    39,
+    3269094,
+    "7a8dec47f729060d6b8b2b8f5016af534227c9d11bda35030cf1994900423dd3",
+    -1173107501,
+    -1967070938,
+    0,
+    null,
+    [
+     {
+      "yr": 2036,
+      "office": "seat",
+      "title": "2036 State legislative seat election",
+      "won": true,
+      "q": 39
+     }
+    ]
+   ],
+   [
+    40,
+    3267837,
+    "f58e3b04eaf0a81f516e48e1aaa2d399433f4b0d2471140f7f5df448a5884bf7",
+    -975537022,
+    -948257289,
+    0,
+    null,
+    []
+   ],
+   [
+    41,
+    3321365,
+    "33b301a938f09c79a753926b65ec33976322189b1eed90ffb359cfcfba6d8366",
+    -1197665813,
+    -433396916,
+    0,
+    null,
+    []
+   ],
+   [
+    42,
+    3344982,
+    "25eb8661f734ae1d1f107d827fb9a0f2a963b20b5b1bde331ef7be1ec2858c5a",
+    -517956252,
+    -1814043553,
+    0,
+    null,
+    []
+   ],
+   [
+    43,
+    3364307,
+    "62128d9ffe43835c6978b439404fb11973b2e1ca34a2cc09f5da25ea3acf2406",
+    -2052544980,
+    -227335431,
+    0,
+    null,
+    []
+   ],
+   [
+    44,
+    3401691,
+    "71aec987b9799c06071f0abd1cd6ec4ae14694c265794125c89d3db2f183a3e4",
+    -1779211501,
+    791478218,
+    0,
+    null,
+    []
+   ],
+   [
+    45,
+    3462951,
+    "4b53dff3a1980fb479bf1a29c800fd4d7b67548722fe47365bbea5dc09196e8b",
+    127202606,
+    1746350670,
+    0,
+    null,
+    []
+   ],
+   [
+    46,
+    3486226,
+    "4a2b01374d31f0b9d0eb8e45594afe325692e464d7cbcc6bdaa5c59580db026a",
+    -1802855107,
+    -1465861780,
+    0,
+    null,
+    []
+   ],
+   [
+    47,
+    3551540,
+    "54d46bcb97c75f043f179f138216e694c414601b48a69b80a3868238f271b318",
+    -459900693,
+    1538459773,
+    0,
+    null,
+    [
+     {
+      "yr": 2038,
+      "office": "seat",
+      "title": "2038 State legislative seat election",
+      "won": true,
+      "q": 47
+     }
+    ]
+   ],
+   [
+    48,
+    3608727,
+    "0f10e4667d01d6e458b8986f2e80ac94eaff187dd1cd50214316adff8e2da661",
+    723762144,
+    2053320146,
+    0,
+    null,
+    []
+   ],
+   [
+    49,
+    3653314,
+    "f1f364ab10294e154cefe04ce3c12bbe07348d9a6c9b18ed5a60cd9ddea91a01",
+    204656268,
+    672673509,
+    0,
+    null,
+    []
+   ],
+   [
+    50,
+    3685538,
+    "1826c7bf04677beb4aeefa519f25a833590db420d15c8d47c92cc4b220da4472",
+    -709918593,
+    -267961049,
+    0,
+    null,
+    []
+   ],
+   [
+    51,
+    3697641,
+    "a3ff5f987f8d2faa19af059e9fe745ae2f5ab637dccb1e6bd45cf0ae951295fe",
+    -740223793,
+    2070888837,
+    0,
+    null,
+    []
+   ],
+   [
+    52,
+    3728770,
+    "29d6cfe51ec41c265d689744a3aab0f7562011746b3e04c076941625b0e90093",
+    -508102611,
+    -1205264810,
+    0,
+    null,
+    []
+   ],
+   [
+    53,
+    3792864,
+    "20a6a721c4ab8fc3dd1a26e74b17001c6002c34025f71f95e0f0d8589abe7d4f",
+    -1817231751,
+    -690404437,
+    0,
+    null,
+    []
+   ],
+   [
+    54,
+    3816517,
+    "251024fe00e2eb4f612b0dbf972af100d494d53b2f369f2e4df35047229df1cb",
+    1649830781,
+    1840269040,
+    0,
+    null,
+    []
+   ],
+   [
+    55,
+    3886081,
+    "772004319776b21574fe10f1fd7a5f0f42a1a5e09ce504ecdae765626bd1bd74",
+    -353971243,
+    -1447706410,
+    0,
+    null,
+    [
+     {
+      "yr": 2040,
+      "office": "seat",
+      "title": "2040 State legislative seat election",
+      "won": true,
+      "q": 55
+     }
+    ]
+   ],
+   [
+    56,
+    3948713,
+    "7f0abd97f5ab30b716c484cd3be5bb5a0ddbaed1cca57bec62638cb24a5b6891",
+    -65485164,
+    -1628622904,
+    0,
+    null,
+    []
+   ],
+   [
+    57,
+    3967171,
+    "f1a8554d9022be54f5e78cba3e66ccd7c7cbeee252cbe2816842161404401b06",
+    848174991,
+    -481926861,
+    0,
+    null,
+    []
+   ],
+   [
+    58,
+    3989789,
+    "da2ce48479d3ee0cc84a94fd63da561759a96c7244ee67d0447bfe566557cc5c",
+    1453036258,
+    -2054397089,
+    0,
+    null,
+    []
+   ],
+   [
+    59,
+    4030890,
+    "12e7adeba81b6280c350af24cd2b7106b0b7b7203116992c8619d0df5132f9f0",
+    1719708143,
+    -1987125095,
+    0,
+    null,
+    []
+   ],
+   [
+    60,
+    4056775,
+    "03596143ce05453bbad4effd916b37906a6f226d02041f5fda112e671fe1475c",
+    1662428540,
+    -1472264722,
+    0,
+    null,
+    []
+   ],
+   [
+    61,
+    4091858,
+    "52f7ca82a14986a7ac49187d646e9929ddb10599953c17edae339bed41d628a9",
+    -605818555,
+    -1021345546,
+    0,
+    null,
+    []
+   ],
+   [
+    62,
+    4137414,
+    "040dc6677cb220809ab7609bcdb50653f574da4b55687958754d91c9d009a01b",
+    -737946452,
+    -792555161,
+    0,
+    null,
+    []
+   ],
+   [
+    63,
+    4247102,
+    "631a8cd2f60e3c56bdfb8e81c8036477e1205813165d2aedb3b8f1a58e36c926",
+    -365931796,
+    -1304999443,
+    0,
+    null,
+    [
+     {
+      "yr": 2042,
+      "office": "seat",
+      "title": "2042 State legislative seat election",
+      "won": true,
+      "q": 63
+     }
+    ]
+   ],
+   [
+    64,
+    4269713,
+    "a2245ecf429e471956e061d2ebecf64b8882857a84a90e80090e4b3b7c4a630a",
+    163166471,
+    1609321216,
+    0,
+    null,
+    []
+   ]
+  ],
+  "count": 65,
+  "traceHash": "0258588de501b262702d58814b6a824aa3978d933050f1408e247933b593a26e",
+  "stats": {
+   "exp": {
+    "calls": 106901,
+    "hits": 18073,
+    "evicted": 86016,
+    "peak": 4096
+   },
+   "log": {
+    "calls": 66548,
+    "hits": 28457,
+    "evicted": 36864,
+    "peak": 4096
+   },
+   "log10": {
+    "calls": 50248,
+    "hits": 41093,
+    "evicted": 8192,
+    "peak": 4096
+   },
+   "sin": {
+    "calls": 1870643,
+    "hits": 1375920,
+    "evicted": 491520,
+    "peak": 4096
+   },
+   "cos": {
+    "calls": 0,
+    "hits": 0,
+    "evicted": 0,
+    "peak": 0
+   },
+   "sqrt": {
+    "calls": 21126,
+    "hits": 20149,
+    "evicted": 0,
+    "peak": 977
+   },
+   "tanh": {
+    "calls": 13284,
+    "hits": 469,
+    "evicted": 4096,
+    "peak": 4096
+   }
+  },
+  "envelopes": [
+   {
+    "q": 0,
+    "bytes": 745629,
+    "sha256": "a28832ffa93c85058a82dd215703eb7390ce90d214fa629472eaa93b318563f8",
+    "payloadBytes": 653176,
+    "payloadSha256": "c14cc8fbb33ba6b04b8ca67b25e1c42a52ef71f4234f4c23147d325f4e73af49",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 1,
+    "bytes": 1066689,
+    "sha256": "fe7ccf0cf57560aefb6c40d12f0fe822d3b6c4904cbe8499786d1b8a97d40302",
+    "payloadBytes": 946700,
+    "payloadSha256": "b957443cbb934fdf4414c835b9a11c7eb5b798ba2919528193a74ae1fbeb071b",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 2,
+    "bytes": 1150889,
+    "sha256": "ea6b22ff88fe8d9dcf972f6419b94d0114290c5d97e7ed1e9c4dfa4205eb7cc2",
+    "payloadBytes": 1022950,
+    "payloadSha256": "3b46ea0ecdf4b8adeedf2c7b2f7c4cacab31ebbc43cefe261feb79a312369c69",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 3,
+    "bytes": 1236285,
+    "sha256": "deedbe818515ce02397fdfe982620abacf68d6a4fd34c09e135e28d80f889431",
+    "payloadBytes": 1099498,
+    "payloadSha256": "9b9ebffbf06fc6b9e798f1080453635e92b84c6bcc6a2a641c3cd2866fdc6ec3",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 4,
+    "bytes": 1325947,
+    "sha256": "30c28ff529bb471477891b83996d8a0927e60b4bfa07660258b14c8139258766",
+    "payloadBytes": 1181585,
+    "payloadSha256": "cb88de7708ba061962616cb45559dcfaa9d91f6800147015ce6017cb0bcdd4bd",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 5,
+    "bytes": 1389722,
+    "sha256": "b9b06c018f619dc53857eee57aad84fbc4a909001572c3f5a1e2733abaf455d5",
+    "payloadBytes": 1240329,
+    "payloadSha256": "19bc77c4049e9b8d9ef649b2ad3ae358fa327bf14b7220e10500ae81f37a2499",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 6,
+    "bytes": 1447472,
+    "sha256": "416d24804dfca04dc267e0a55791f9fc76e710ad79f0b6ce7912dd34929d9419",
+    "payloadBytes": 1292881,
+    "payloadSha256": "b46ccda24c605056cb9deb268a66fbccfba9d0bd29552cb6edb15acca9901620",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 7,
+    "bytes": 1574966,
+    "sha256": "530f5bcf30d846df4b8c77b423f4bad2fb97525ed3dfb1797e5a3bab64e478e4",
+    "payloadBytes": 1405091,
+    "payloadSha256": "9ea115da3e87590de15fc1ce142ace47275ecfec910f1ad37de8b81a3a5444d5",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 8,
+    "bytes": 1639846,
+    "sha256": "edf3f73f2e39068181726b792d8b21a675687657c92a6df9f70076c5f4284def",
+    "payloadBytes": 1464949,
+    "payloadSha256": "90c260b910fa4dec32668f95031e6e3052ab9b13938f14cee9affc8a2b6ed937",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 9,
+    "bytes": 1700690,
+    "sha256": "9460e777aeb58cf26250fdc48991653cee5f51ef866eabd9cc615549fc7da66b",
+    "payloadBytes": 1521058,
+    "payloadSha256": "830e90533ff65fd6f156069534740b5243683f94d3b40adc245d2b3655314410",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 10,
+    "bytes": 1764207,
+    "sha256": "33858b8b2850eace408a82a1d1bcc406f27f382d8b658f7f1fc2c2381a4a425e",
+    "payloadBytes": 1581456,
+    "payloadSha256": "46bc8cedd7453be7e48c332c0d93b53f670bcf948cf72c71648797ad497d988a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 11,
+    "bytes": 1806696,
+    "sha256": "52275df57e49aa1fc41b4b3257c2b12965f690be8a87961448a2f4fad16d5f50",
+    "payloadBytes": 1620847,
+    "payloadSha256": "835e43824933c523528610b1d1111c9f628cbc6518cb3064716cd4f612f6cd6a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 12,
+    "bytes": 1861366,
+    "sha256": "1015dcf9a1e2e7309bcb7ed78b3c96f4af13aad1a559bc3992c57f980dc56a45",
+    "payloadBytes": 1671099,
+    "payloadSha256": "beeaf4f08ec2e64bd2f424b70e58e61489014810e1532b439c661266b996c6cb",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 13,
+    "bytes": 1943229,
+    "sha256": "d61f5c46d46b6e78ba9262185c11dda9d7ae6b62ed581acaaa851aad26edb5d6",
+    "payloadBytes": 1744051,
+    "payloadSha256": "2ee0cb8ecc7fe3620f72f79654033d3ec5a2f51a3b221ad680c0d0e208234eff",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 14,
+    "bytes": 2003076,
+    "sha256": "1335e2fff94d24c7d6757ace414f96507e3996027c8152209651d4b1f986c027",
+    "payloadBytes": 1798255,
+    "payloadSha256": "0fdfe3433834768b6d0dde3aa19bdf0a2016fd47eca00f55b7b0017666b63000",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 15,
+    "bytes": 2123499,
+    "sha256": "1f35089db504e5c91ee71ca69a623217a45def0c6a194f19124970ef9e7e4665",
+    "payloadBytes": 1905629,
+    "payloadSha256": "2d4ea4efe441d684ed35f0a1446bf890793f30bc530121184b21051d7afb609a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 16,
+    "bytes": 2225904,
+    "sha256": "e0ac502fcb919b2b988b0c3cc6f430149e0927c0b981cc9c2ffddda932c9cde0",
+    "payloadBytes": 2000452,
+    "payloadSha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 17,
+    "bytes": 2286449,
+    "sha256": "4f688dc2d99b059dcc19b586d60a5d154d5015f053a7d7f7423729a6e9e55a70",
+    "payloadBytes": 2057007,
+    "payloadSha256": "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 18,
+    "bytes": 2373172,
+    "sha256": "a7df2d697dfcb948f365c991cb9192bce4c14f756ea5a567a47dfcaf079ca5d6",
+    "payloadBytes": 2137200,
+    "payloadSha256": "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 19,
+    "bytes": 2428013,
+    "sha256": "6cb9719c0792585126ced0183c18d012c30f1b08f6d6ebf4c232325ce27a42b2",
+    "payloadBytes": 2187539,
+    "payloadSha256": "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 20,
+    "bytes": 2530877,
+    "sha256": "5ddb40507afb56093833a6146c0d877cccf564186d22e929d27d844f8d2625c1",
+    "payloadBytes": 2281559,
+    "payloadSha256": "97452196fa19ce6670cd7487ab1f713b5be807955e392756574d5200e3385b8e",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 21,
+    "bytes": 2579081,
+    "sha256": "271b734687944e639328ce4d61d7e72b18451a1d87d8bd7bc54c13f18b1c95fd",
+    "payloadBytes": 2324127,
+    "payloadSha256": "f4f8d150a9092c45a85b2127aa3330378ad1434b0f2c665f4a23e122e3b511d6",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 22,
+    "bytes": 2642510,
+    "sha256": "1cdac6c15a059fba56972dc8bdc6d67028d116c2b0dd135ba4d3d07260ce84ae",
+    "payloadBytes": 2383846,
+    "payloadSha256": "fefe1ebdc93a297cad1c809ebc3604bb8f9b99c85eee1f498538d01a29337c39",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 23,
+    "bytes": 2816951,
+    "sha256": "5e63e73192198c4aa4e8ff761f0f15343d3d7ee878d60b8e57c6a55f428891f1",
+    "payloadBytes": 2535305,
+    "payloadSha256": "1adea38492575d2cb6239433f4da58f6e49a3d83e19b2a91f0d008f062365907",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 24,
+    "bytes": 2882191,
+    "sha256": "eeff04c465724bc619c9b2ff6a8a644754b6baac161add5c9962ce521008a4c7",
+    "payloadBytes": 2593359,
+    "payloadSha256": "2ca178d724fe2f4ed245c7c70f82c3a4cb35c53729b981d824502aa7737b5d44",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 25,
+    "bytes": 2938169,
+    "sha256": "89dc5bf6c7c8525483f47fd198c84bd581f239528ca532f1610d3e801863843a",
+    "payloadBytes": 2646155,
+    "payloadSha256": "e2a0a84140ec4919c5b646095ef8292053b52bf3a416dafbceb950cfeda66cd2",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 26,
+    "bytes": 2981148,
+    "sha256": "5da6feab08637a7fe271c6c9701e59fee97aa9b6953c7c16699b707f54a2ffbf",
+    "payloadBytes": 2683536,
+    "payloadSha256": "cf1dd54efcc16936b152ca5c38825841707f660ce2aff9d8cc1f98e322b144d1",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 27,
+    "bytes": 3030047,
+    "sha256": "52200cade5b353534c0ffcab8ec70e4a27c055a537abfa0cd808a51803d69f65",
+    "payloadBytes": 2731743,
+    "payloadSha256": "71a294d6ce6cbbc86a140e32200dc4c3f81e9e253b505277c19279d1587cb26f",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 28,
+    "bytes": 3136847,
+    "sha256": "8060106e8b63c6f0a2d483ff9e241eec8b020a640493122e5ed3e2397ed689e4",
+    "payloadBytes": 2828175,
+    "payloadSha256": "8c5ad66c4ded225d695d535eeabe90135c35bc25f65e9e36f3f949341dd8ef87",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 29,
+    "bytes": 3149556,
+    "sha256": "786a89f9d8e0ab18738c9f49668d7d2ae3004eba3fd9cfe57ac54354e3670aef",
+    "payloadBytes": 2842110,
+    "payloadSha256": "5e58a13e9c4e6cabe63590b993487d148a7b83688d761c200a727b7d5d600324",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 30,
+    "bytes": 3196712,
+    "sha256": "67fae7d72210c0cb9ad1f1706348c4598d34ec7555e2c2ac8fa9d680cc6aef9f",
+    "payloadBytes": 2887002,
+    "payloadSha256": "55c6b956c482168008f2b331751eeecf6f8700ec413d2522372d96a224c1deed",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 31,
+    "bytes": 3326160,
+    "sha256": "b2f577af820c1ee4269ccfa968ff00c11e707c9a142f248c085aa03254542850",
+    "payloadBytes": 2998248,
+    "payloadSha256": "4f326b1aa310c20378bb218e90e9e8c2208c25d58025066619c5be117f9731ca",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 32,
+    "bytes": 3380638,
+    "sha256": "805fcd1516016e4523cc614e5364899c064e999081490261e2ee5fe824467cb3",
+    "payloadBytes": 3047186,
+    "payloadSha256": "64180d51df36c3c980a0a0eb409fe66f7f6ed887cb9d3f2129221f9da35ec55b",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 33,
+    "bytes": 3418602,
+    "sha256": "42e8239265a3c73cba812913a3a01716f179ab1032dd91c7b664968130ad2595",
+    "payloadBytes": 3084114,
+    "payloadSha256": "d3d3deacadce231eed23d789f4f00128f6d3e06e5485fc4bbc91766841177bf9",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 34,
+    "bytes": 3457541,
+    "sha256": "2bea610d50cb09a365f45c9734b0e8570f8b941ae5e12647aee7d3ca5812fc5c",
+    "payloadBytes": 3120799,
+    "payloadSha256": "6a29f3c88b18c08cd68af4fd9da20ade7b7fb5215da56f739b368b3a90ebc947",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 35,
+    "bytes": 3468101,
+    "sha256": "176cc5a8882418c43caa0ddfd93e345681189dbffeefb0d927814e7a407c6f94",
+    "payloadBytes": 3131785,
+    "payloadSha256": "805b6579a7adf73033dc55036b6dd4b52ae65a299ed2cc4fcebf70e9af350473",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 36,
+    "bytes": 3465591,
+    "sha256": "57516c4f9b014abcd2d09b8d4eae18cf4e408111c7ec01cee752fca2d1ef69e9",
+    "payloadBytes": 3131115,
+    "payloadSha256": "a723154129cd16a232b8dab18d6cd6f1325dfcc3618ebb77803bef37d8bc9003",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 37,
+    "bytes": 3481410,
+    "sha256": "3f381f2109c4e7363efd21023923bed2ac6dc807fbc3ac2079ae76b94007cff0",
+    "payloadBytes": 3145162,
+    "payloadSha256": "d1a13a0a85c678857d53f1eb32801d41faf4d8435cd2bb07cb3f2856856adf45",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 38,
+    "bytes": 3535775,
+    "sha256": "a3354dc290bde34a73a6f695a974bd3f8c96d59f4330ffeffa24d2a39b183527",
+    "payloadBytes": 3195745,
+    "payloadSha256": "cb6d359113e8de18ba29dcb787d09ab65ce93c95f2459500f91ba828c9198052",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 39,
+    "bytes": 3617918,
+    "sha256": "db8bb338604b9e28c3d23b8c57aa2df503db4d4cb00ed247015ff6d75b785f60",
+    "payloadBytes": 3269094,
+    "payloadSha256": "7a8dec47f729060d6b8b2b8f5016af534227c9d11bda35030cf1994900423dd3",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 40,
+    "bytes": 3615871,
+    "sha256": "484757e653cfc8f0cc6b9d31a8648989e63e09a6c216636f488f5a510d9df620",
+    "payloadBytes": 3267837,
+    "payloadSha256": "f58e3b04eaf0a81f516e48e1aaa2d399433f4b0d2471140f7f5df448a5884bf7",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 41,
+    "bytes": 3674923,
+    "sha256": "31b60330b40308492a9ba9f397c6ae87ee5625af35bfc0044c8b87d424d5d19e",
+    "payloadBytes": 3321365,
+    "payloadSha256": "33b301a938f09c79a753926b65ec33976322189b1eed90ffb359cfcfba6d8366",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 42,
+    "bytes": 3699592,
+    "sha256": "25c1fb7611fc7d176a9341adf7123e6685ff3771de8ed7f78a8462cb1e8490ed",
+    "payloadBytes": 3344982,
+    "payloadSha256": "25eb8661f734ae1d1f107d827fb9a0f2a963b20b5b1bde331ef7be1ec2858c5a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 43,
+    "bytes": 3721011,
+    "sha256": "048465e0b3daef6c5bcc95d782e2e60d3292836fc9149f96cf81a3927575a157",
+    "payloadBytes": 3364307,
+    "payloadSha256": "62128d9ffe43835c6978b439404fb11973b2e1ca34a2cc09f5da25ea3acf2406",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 44,
+    "bytes": 3762141,
+    "sha256": "a95ca7a85822c90b54be992c35c7639fe75a2c941fa495f8cd8a2a6f545269df",
+    "payloadBytes": 3401691,
+    "payloadSha256": "71aec987b9799c06071f0abd1cd6ec4ae14694c265794125c89d3db2f183a3e4",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 45,
+    "bytes": 3828455,
+    "sha256": "b487acd2982445217aae444de9a1f13ece2dcb008bec9979eaea299da71d7890",
+    "payloadBytes": 3462951,
+    "payloadSha256": "4b53dff3a1980fb479bf1a29c800fd4d7b67548722fe47365bbea5dc09196e8b",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 46,
+    "bytes": 3852970,
+    "sha256": "8ad225e38268a934f130958e7591e292db0ff031d1cf2bacbc07f128c42e450f",
+    "payloadBytes": 3486226,
+    "payloadSha256": "4a2b01374d31f0b9d0eb8e45594afe325692e464d7cbcc6bdaa5c59580db026a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 47,
+    "bytes": 3927442,
+    "sha256": "8b47101dfc144c7698ca67686c3ba46bc17f67c8f554bc9b298db68417bf6b62",
+    "payloadBytes": 3551540,
+    "payloadSha256": "54d46bcb97c75f043f179f138216e694c414601b48a69b80a3868238f271b318",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 48,
+    "bytes": 3991081,
+    "sha256": "3dd264e7c52008ce146a82cfc5b33ac412a89faabe035c4b17c0774695fcdfd4",
+    "payloadBytes": 3608727,
+    "payloadSha256": "0f10e4667d01d6e458b8986f2e80ac94eaff187dd1cd50214316adff8e2da661",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 49,
+    "bytes": 4038370,
+    "sha256": "2584ca930a3dae609c3c276891838af0a4d879db59635726b7200cf91215ef4e",
+    "payloadBytes": 3653314,
+    "payloadSha256": "f1f364ab10294e154cefe04ce3c12bbe07348d9a6c9b18ed5a60cd9ddea91a01",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 50,
+    "bytes": 4073248,
+    "sha256": "64f9a23c729d7c474e1897be12257782f48a979119a58fb384d23715e1206491",
+    "payloadBytes": 3685538,
+    "payloadSha256": "1826c7bf04677beb4aeefa519f25a833590db420d15c8d47c92cc4b220da4472",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 51,
+    "bytes": 4085205,
+    "sha256": "06028cf389bc3bb8982d343a2fc99b3bb7b248d6c0367bdee82be0bb8943cbc1",
+    "payloadBytes": 3697641,
+    "payloadSha256": "a3ff5f987f8d2faa19af059e9fe745ae2f5ab637dccb1e6bd45cf0ae951295fe",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 52,
+    "bytes": 4118772,
+    "sha256": "4854b98a64564803f8909c6e81ffcedcb20b8bac605578ad0728d60825527538",
+    "payloadBytes": 3728770,
+    "payloadSha256": "29d6cfe51ec41c265d689744a3aab0f7562011746b3e04c076941625b0e90093",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 53,
+    "bytes": 4189474,
+    "sha256": "b21164e52a05145f77d2fc40f6712e0f2607f2f9b53e42d1fd9ab2ac9f06acc8",
+    "payloadBytes": 3792864,
+    "payloadSha256": "20a6a721c4ab8fc3dd1a26e74b17001c6002c34025f71f95e0f0d8589abe7d4f",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 54,
+    "bytes": 4214751,
+    "sha256": "9bfb32a60e9e648d7f962464fb1d745990d07276250d7b4067598c5a4678dbfd",
+    "payloadBytes": 3816517,
+    "payloadSha256": "251024fe00e2eb4f612b0dbf972af100d494d53b2f369f2e4df35047229df1cb",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 55,
+    "bytes": 4291409,
+    "sha256": "251561c5713843e5dbcff79023a47ab56a09756b46e32872da85bb5020ced10c",
+    "payloadBytes": 3886081,
+    "payloadSha256": "772004319776b21574fe10f1fd7a5f0f42a1a5e09ce504ecdae765626bd1bd74",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 56,
+    "bytes": 4356247,
+    "sha256": "e88386ee1c70ce518732d6d4a1c1be570045716e99fd529cfb3d2b2679c42c03",
+    "payloadBytes": 3948713,
+    "payloadSha256": "7f0abd97f5ab30b716c484cd3be5bb5a0ddbaed1cca57bec62638cb24a5b6891",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 57,
+    "bytes": 4375197,
+    "sha256": "f636a63921d103bd0a4992bf3ef6492c31673e3d967c0b8e5e5f7a7948d2086b",
+    "payloadBytes": 3967171,
+    "payloadSha256": "f1a8554d9022be54f5e78cba3e66ccd7c7cbeee252cbe2816842161404401b06",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 58,
+    "bytes": 4398797,
+    "sha256": "aa2342215c35b07cbc0cde409379caaf1934f86f41a24b053fee1973621d7cb0",
+    "payloadBytes": 3989789,
+    "payloadSha256": "da2ce48479d3ee0cc84a94fd63da561759a96c7244ee67d0447bfe566557cc5c",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 59,
+    "bytes": 4442146,
+    "sha256": "c27fb7074bd33e8073d93d5ba25be2ad7c93ae38f1b85b9c2c0c638a4b89dfaf",
+    "payloadBytes": 4030890,
+    "payloadSha256": "12e7adeba81b6280c350af24cd2b7106b0b7b7203116992c8619d0df5132f9f0",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 60,
+    "bytes": 4468363,
+    "sha256": "47d3abc6a4b9aa2693b4ec9d8038858edd2621e5650560f7a10aa3999802fe5f",
+    "payloadBytes": 4056775,
+    "payloadSha256": "03596143ce05453bbad4effd916b37906a6f226d02041f5fda112e671fe1475c",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 61,
+    "bytes": 4509604,
+    "sha256": "d1f12536704de23b470bb460588452c5713be9c3002f68997edadb007a0f3fbe",
+    "payloadBytes": 4091858,
+    "payloadSha256": "52f7ca82a14986a7ac49187d646e9929ddb10599953c17edae339bed41d628a9",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 62,
+    "bytes": 4559508,
+    "sha256": "f9d9b92ef160b03b6c4ea8c61ec3f739e5afa6d685b2407ad4d608fa252c3e50",
+    "payloadBytes": 4137414,
+    "payloadSha256": "040dc6677cb220809ab7609bcdb50653f574da4b55687958754d91c9d009a01b",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 63,
+    "bytes": 4693044,
+    "sha256": "cb728e7aa6164e3be70800538ed5dab1af564ceac96bdaf9be5048fd28d11ef5",
+    "payloadBytes": 4247102,
+    "payloadSha256": "631a8cd2f60e3c56bdfb8e81c8036477e1205813165d2aedb3b8f1a58e36c926",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 64,
+    "bytes": 4717207,
+    "sha256": "67094bc44152a1d086adad462b1dd6ae49b3227e080ae77500690384c53867c4",
+    "payloadBytes": 4269713,
+    "payloadSha256": "a2245ecf429e471956e061d2ebecf64b8882857a84a90e80090e4b3b7c4a630a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   }
+  ],
+  "heap": 329335488,
+  "rss": 572510208,
+  "sampledRss": 551403520
+ },
+ "chrome": {
+  "host": "chrome",
+  "samples": [
+   [
+    129.3,
+    10,
+    5.1
+   ],
+   [
+    37.7,
+    9.6,
+    4.5
+   ],
+   [
+    43.1,
+    13.4,
+    6.2
+   ],
+   [
+    49.5,
+    12.3,
+    7.1
+   ],
+   [
+    39.1,
+    11,
+    5.7
+   ],
+   [
+    40.2,
+    13.8,
+    7
+   ],
+   [
+    104.4,
+    25.1,
+    13.3
+   ],
+   [
+    67.5,
+    16.9,
+    8.6
+   ],
+   [
+    50.3,
+    16.4,
+    7.3
+   ],
+   [
+    45.8,
+    14.2,
+    6.8
+   ],
+   [
+    31.2,
+    14.5,
+    7.9
+   ],
+   [
+    45.9,
+    19.7,
+    10.8
+   ],
+   [
+    31.1,
+    15.2,
+    7.6
+   ],
+   [
+    39.3,
+    20.6,
+    10.3
+   ],
+   [
+    88.9,
+    26.1,
+    15.7
+   ],
+   [
+    95.9,
+    18.7,
+    9
+   ],
+   [
+    50.9,
+    19.6,
+    9.6
+   ],
+   [
+    63.9,
+    20.9,
+    10.8
+   ],
+   [
+    67.3,
+    21,
+    9.8
+   ],
+   [
+    58.8,
+    23,
+    10.5
+   ],
+   [
+    59.1,
+    31,
+    15.9
+   ],
+   [
+    71.7,
+    28.6,
+    13.1
+   ],
+   [
+    81,
+    23.2,
+    11
+   ],
+   [
+    64.2,
+    35,
+    18.3
+   ],
+   [
+    69.7,
+    35.7,
+    18
+   ],
+   [
+    60.1,
+    26.2,
+    12.3
+   ],
+   [
+    52.4,
+    38.4,
+    18.3
+   ],
+   [
+    72.8,
+    29.1,
+    13.7
+   ],
+   [
+    38.3,
+    32.8,
+    17.2
+   ],
+   [
+    48,
+    42.4,
+    20.9
+   ],
+   [
+    81.8,
+    29.1,
+    13.4
+   ],
+   [
+    70.7,
+    32.9,
+    14.5
+   ],
+   [
+    51.2,
+    26.4,
+    11.4
+   ],
+   [
+    64.6,
+    37.7,
+    20
+   ],
+   [
+    52.5,
+    34.7,
+    18.7
+   ],
+   [
+    50.3,
+    27.8,
+    12.6
+   ],
+   [
+    48.7,
+    32,
+    12.6
+   ],
+   [
+    51.2,
+    34.3,
+    14.7
+   ],
+   [
+    82.1,
+    33.1,
+    12.3
+   ],
+   [
+    61.3,
+    35.9,
+    16.3
+   ],
+   [
+    49.1,
+    37.3,
+    17.9
+   ],
+   [
+    50.6,
+    29.9,
+    12.6
+   ],
+   [
+    56.6,
+    41.7,
+    17.7
+   ],
+   [
+    61.6,
+    40.1,
+    20.4
+   ],
+   [
+    43.5,
+    37.2,
+    17.7
+   ],
+   [
+    48.8,
+    69.3,
+    31.2
+   ],
+   [
+    69.9,
+    31.9,
+    13.4
+   ],
+   [
+    66,
+    33.6,
+    15.5
+   ],
+   [
+    48.8,
+    34.1,
+    15.5
+   ],
+   [
+    48.7,
+    49.2,
+    25.7
+   ],
+   [
+    51.3,
+    34.8,
+    14.9
+   ],
+   [
+    55.6,
+    32.8,
+    16.1
+   ],
+   [
+    37.5,
+    38.3,
+    17.2
+   ],
+   [
+    50.7,
+    38.9,
+    16.1
+   ],
+   [
+    120,
+    46.3,
+    21.7
+   ],
+   [
+    73.9,
+    38.2,
+    17.3
+   ],
+   [
+    45.1,
+    40,
+    18.3
+   ],
+   [
+    59,
+    48.1,
+    20.5
+   ],
+   [
+    51.6,
+    41.5,
+    19.2
+   ],
+   [
+    53.9,
+    42.9,
+    19.2
+   ],
+   [
+    56.3,
+    44,
+    19.3
+   ],
+   [
+    49.7,
+    43.8,
+    17.4
+   ],
+   [
+    82.1,
+    43.7,
+    17.3
+   ],
+   [
+    90.2,
+    59.2,
+    25.6
+   ]
+  ],
+  "trace": [
+   [
+    0,
+    653176,
+    "c14cc8fbb33ba6b04b8ca67b25e1c42a52ef71f4234f4c23147d325f4e73af49",
+    236380647,
+    -550561490,
+    -1,
+    null,
+    []
+   ],
+   [
+    1,
+    946700,
+    "b957443cbb934fdf4414c835b9a11c7eb5b798ba2919528193a74ae1fbeb071b",
+    -1208207187,
+    -171159811,
+    -1,
+    null,
+    []
+   ],
+   [
+    2,
+    1022950,
+    "3b46ea0ecdf4b8adeedf2c7b2f7c4cacab31ebbc43cefe261feb79a312369c69",
+    -1494277175,
+    -927547078,
+    -1,
+    null,
+    []
+   ],
+   [
+    3,
+    1099498,
+    "9b9ebffbf06fc6b9e798f1080453635e92b84c6bcc6a2a641c3cd2866fdc6ec3",
+    2123396651,
+    723102241,
+    -1,
+    null,
+    []
+   ],
+   [
+    4,
+    1181585,
+    "cb88de7708ba061962616cb45559dcfaa9d91f6800147015ce6017cb0bcdd4bd",
+    2130058245,
+    -25708726,
+    -1,
+    null,
+    []
+   ],
+   [
+    5,
+    1240329,
+    "19bc77c4049e9b8d9ef649b2ad3ae358fa327bf14b7220e10500ae81f37a2499",
+    -1928542366,
+    -966343284,
+    -1,
+    null,
+    []
+   ],
+   [
+    6,
+    1292881,
+    "b46ccda24c605056cb9deb268a66fbccfba9d0bd29552cb6edb15acca9901620",
+    56965538,
+    1308565405,
+    -1,
+    null,
+    []
+   ],
+   [
+    7,
+    1405091,
+    "9ea115da3e87590de15fc1ce142ace47275ecfec910f1ad37de8b81a3a5444d5",
+    166553812,
+    -215116226,
+    -1,
+    null,
+    []
+   ],
+   [
+    8,
+    1464949,
+    "90c260b910fa4dec32668f95031e6e3052ab9b13938f14cee9affc8a2b6ed937",
+    413827594,
+    1499474290,
+    -1,
+    null,
+    []
+   ],
+   [
+    9,
+    1521058,
+    "830e90533ff65fd6f156069534740b5243683f94d3b40adc245d2b3655314410",
+    703228379,
+    -1336667278,
+    -1,
+    null,
+    []
+   ],
+   [
+    10,
+    1581456,
+    "46bc8cedd7453be7e48c332c0d93b53f670bcf948cf72c71648797ad497d988a",
+    435641788,
+    -1716983663,
+    -1,
+    null,
+    []
+   ],
+   [
+    11,
+    1620847,
+    "835e43824933c523528610b1d1111c9f628cbc6518cb3064716cd4f612f6cd6a",
+    -971064546,
+    941572208,
+    -1,
+    null,
+    []
+   ],
+   [
+    12,
+    1671099,
+    "beeaf4f08ec2e64bd2f424b70e58e61489014810e1532b439c661266b996c6cb",
+    -968648455,
+    128820044,
+    -1,
+    null,
+    []
+   ],
+   [
+    13,
+    1744051,
+    "2ee0cb8ecc7fe3620f72f79654033d3ec5a2f51a3b221ad680c0d0e208234eff",
+    825035858,
+    1147633693,
+    -1,
+    null,
+    []
+   ],
+   [
+    14,
+    1798255,
+    "0fdfe3433834768b6d0dde3aa19bdf0a2016fd47eca00f55b7b0017666b63000",
+    373201976,
+    -936366111,
+    -1,
+    null,
+    []
+   ],
+   [
+    15,
+    1905629,
+    "2d4ea4efe441d684ed35f0a1446bf890793f30bc530121184b21051d7afb609a",
+    1705249293,
+    -1531234987,
+    0,
+    {
+     "from": -1,
+     "to": 0
+    },
+    []
+   ],
+   [
+    16,
+    2000452,
+    "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+    -1477572663,
+    183355529,
+    0,
+    null,
+    []
+   ],
+   [
+    17,
+    2057007,
+    "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+    443994044,
+    1834004848,
+    0,
+    null,
+    []
+   ],
+   [
+    18,
+    2137200,
+    "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+    -2042136339,
+    2093100433,
+    0,
+    null,
+    []
+   ],
+   [
+    19,
+    2187539,
+    "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+    -1327876075,
+    1400654363,
+    0,
+    null,
+    []
+   ],
+   [
+    20,
+    2281559,
+    "97452196fa19ce6670cd7487ab1f713b5be807955e392756574d5200e3385b8e",
+    1492198187,
+    1915514736,
+    0,
+    null,
+    []
+   ],
+   [
+    21,
+    2324127,
+    "f4f8d150a9092c45a85b2127aa3330378ad1434b0f2c665f4a23e122e3b511d6",
+    -1945473851,
+    -1232756517,
+    0,
+    null,
+    []
+   ],
+   [
+    22,
+    2383846,
+    "fefe1ebdc93a297cad1c809ebc3604bb8f9b99c85eee1f498538d01a29337c39",
+    -663319114,
+    -1349731814,
+    0,
+    null,
+    []
+   ],
+   [
+    23,
+    2535305,
+    "1adea38492575d2cb6239433f4da58f6e49a3d83e19b2a91f0d008f062365907",
+    -1354661201,
+    894871675,
+    0,
+    null,
+    [
+     {
+      "yr": 2032,
+      "office": "seat",
+      "title": "2032 State legislative seat election",
+      "won": true,
+      "q": 23
+     }
+    ]
+   ],
+   [
+    24,
+    2593359,
+    "2ca178d724fe2f4ed245c7c70f82c3a4cb35c53729b981d824502aa7737b5d44",
+    212648818,
+    146060708,
+    0,
+    null,
+    []
+   ],
+   [
+    25,
+    2646155,
+    "e2a0a84140ec4919c5b646095ef8292053b52bf3a416dafbceb950cfeda66cd2",
+    629931997,
+    1228815554,
+    0,
+    null,
+    []
+   ],
+   [
+    26,
+    2683536,
+    "cf1dd54efcc16936b152ca5c38825841707f660ce2aff9d8cc1f98e322b144d1",
+    369921706,
+    352122193,
+    0,
+    null,
+    []
+   ],
+   [
+    27,
+    2731743,
+    "71a294d6ce6cbbc86a140e32200dc4c3f81e9e253b505277c19279d1587cb26f",
+    1482981752,
+    -626393865,
+    0,
+    null,
+    []
+   ],
+   [
+    28,
+    2828175,
+    "8c5ad66c4ded225d695d535eeabe90135c35bc25f65e9e36f3f949341dd8ef87",
+    -1684687604,
+    960314257,
+    0,
+    null,
+    []
+   ],
+   [
+    29,
+    2842110,
+    "5e58a13e9c4e6cabe63590b993487d148a7b83688d761c200a727b7d5d600324",
+    -1338921922,
+    1539115827,
+    0,
+    null,
+    []
+   ],
+   [
+    30,
+    2887002,
+    "55c6b956c482168008f2b331751eeecf6f8700ec413d2522372d96a224c1deed",
+    63538909,
+    -225177992,
+    0,
+    null,
+    []
+   ],
+   [
+    31,
+    2998248,
+    "4f326b1aa310c20378bb218e90e9e8c2208c25d58025066619c5be117f9731ca",
+    -1358130748,
+    -1880987520,
+    0,
+    null,
+    [
+     {
+      "yr": 2034,
+      "office": "seat",
+      "title": "2034 State legislative seat election",
+      "won": true,
+      "q": 31
+     }
+    ]
+   ],
+   [
+    32,
+    3047186,
+    "64180d51df36c3c980a0a0eb409fe66f7f6ed887cb9d3f2129221f9da35ec55b",
+    -268714308,
+    841509548,
+    0,
+    null,
+    []
+   ],
+   [
+    33,
+    3084114,
+    "d3d3deacadce231eed23d789f4f00128f6d3e06e5485fc4bbc91766841177bf9",
+    -930855178,
+    1228487527,
+    0,
+    null,
+    []
+   ],
+   [
+    34,
+    3120799,
+    "6a29f3c88b18c08cd68af4fd9da20ade7b7fb5215da56f739b368b3a90ebc947",
+    -589334999,
+    1111512230,
+    0,
+    null,
+    []
+   ],
+   [
+    35,
+    3131785,
+    "805b6579a7adf73033dc55036b6dd4b52ae65a299ed2cc4fcebf70e9af350473",
+    -668428796,
+    1810619894,
+    0,
+    null,
+    []
+   ],
+   [
+    36,
+    3131115,
+    "a723154129cd16a232b8dab18d6cd6f1325dfcc3618ebb77803bef37d8bc9003",
+    -1835437648,
+    1061808927,
+    0,
+    null,
+    []
+   ],
+   [
+    37,
+    3145162,
+    "d1a13a0a85c678857d53f1eb32801d41faf4d8435cd2bb07cb3f2856856adf45",
+    1045247014,
+    2144563773,
+    0,
+    null,
+    []
+   ],
+   [
+    38,
+    3195745,
+    "cb6d359113e8de18ba29dcb787d09ab65ce93c95f2459500f91ba828c9198052",
+    2146485257,
+    1395752806,
+    0,
+    null,
+    []
+   ],
+   [
+    39,
+    3269094,
+    "7a8dec47f729060d6b8b2b8f5016af534227c9d11bda35030cf1994900423dd3",
+    -1173107501,
+    -1967070938,
+    0,
+    null,
+    [
+     {
+      "yr": 2036,
+      "office": "seat",
+      "title": "2036 State legislative seat election",
+      "won": true,
+      "q": 39
+     }
+    ]
+   ],
+   [
+    40,
+    3267837,
+    "f58e3b04eaf0a81f516e48e1aaa2d399433f4b0d2471140f7f5df448a5884bf7",
+    -975537022,
+    -948257289,
+    0,
+    null,
+    []
+   ],
+   [
+    41,
+    3321365,
+    "33b301a938f09c79a753926b65ec33976322189b1eed90ffb359cfcfba6d8366",
+    -1197665813,
+    -433396916,
+    0,
+    null,
+    []
+   ],
+   [
+    42,
+    3344982,
+    "25eb8661f734ae1d1f107d827fb9a0f2a963b20b5b1bde331ef7be1ec2858c5a",
+    -517956252,
+    -1814043553,
+    0,
+    null,
+    []
+   ],
+   [
+    43,
+    3364307,
+    "62128d9ffe43835c6978b439404fb11973b2e1ca34a2cc09f5da25ea3acf2406",
+    -2052544980,
+    -227335431,
+    0,
+    null,
+    []
+   ],
+   [
+    44,
+    3401691,
+    "71aec987b9799c06071f0abd1cd6ec4ae14694c265794125c89d3db2f183a3e4",
+    -1779211501,
+    791478218,
+    0,
+    null,
+    []
+   ],
+   [
+    45,
+    3462951,
+    "4b53dff3a1980fb479bf1a29c800fd4d7b67548722fe47365bbea5dc09196e8b",
+    127202606,
+    1746350670,
+    0,
+    null,
+    []
+   ],
+   [
+    46,
+    3486226,
+    "4a2b01374d31f0b9d0eb8e45594afe325692e464d7cbcc6bdaa5c59580db026a",
+    -1802855107,
+    -1465861780,
+    0,
+    null,
+    []
+   ],
+   [
+    47,
+    3551540,
+    "54d46bcb97c75f043f179f138216e694c414601b48a69b80a3868238f271b318",
+    -459900693,
+    1538459773,
+    0,
+    null,
+    [
+     {
+      "yr": 2038,
+      "office": "seat",
+      "title": "2038 State legislative seat election",
+      "won": true,
+      "q": 47
+     }
+    ]
+   ],
+   [
+    48,
+    3608727,
+    "0f10e4667d01d6e458b8986f2e80ac94eaff187dd1cd50214316adff8e2da661",
+    723762144,
+    2053320146,
+    0,
+    null,
+    []
+   ],
+   [
+    49,
+    3653314,
+    "f1f364ab10294e154cefe04ce3c12bbe07348d9a6c9b18ed5a60cd9ddea91a01",
+    204656268,
+    672673509,
+    0,
+    null,
+    []
+   ],
+   [
+    50,
+    3685538,
+    "1826c7bf04677beb4aeefa519f25a833590db420d15c8d47c92cc4b220da4472",
+    -709918593,
+    -267961049,
+    0,
+    null,
+    []
+   ],
+   [
+    51,
+    3697641,
+    "a3ff5f987f8d2faa19af059e9fe745ae2f5ab637dccb1e6bd45cf0ae951295fe",
+    -740223793,
+    2070888837,
+    0,
+    null,
+    []
+   ],
+   [
+    52,
+    3728770,
+    "29d6cfe51ec41c265d689744a3aab0f7562011746b3e04c076941625b0e90093",
+    -508102611,
+    -1205264810,
+    0,
+    null,
+    []
+   ],
+   [
+    53,
+    3792864,
+    "20a6a721c4ab8fc3dd1a26e74b17001c6002c34025f71f95e0f0d8589abe7d4f",
+    -1817231751,
+    -690404437,
+    0,
+    null,
+    []
+   ],
+   [
+    54,
+    3816517,
+    "251024fe00e2eb4f612b0dbf972af100d494d53b2f369f2e4df35047229df1cb",
+    1649830781,
+    1840269040,
+    0,
+    null,
+    []
+   ],
+   [
+    55,
+    3886081,
+    "772004319776b21574fe10f1fd7a5f0f42a1a5e09ce504ecdae765626bd1bd74",
+    -353971243,
+    -1447706410,
+    0,
+    null,
+    [
+     {
+      "yr": 2040,
+      "office": "seat",
+      "title": "2040 State legislative seat election",
+      "won": true,
+      "q": 55
+     }
+    ]
+   ],
+   [
+    56,
+    3948713,
+    "7f0abd97f5ab30b716c484cd3be5bb5a0ddbaed1cca57bec62638cb24a5b6891",
+    -65485164,
+    -1628622904,
+    0,
+    null,
+    []
+   ],
+   [
+    57,
+    3967171,
+    "f1a8554d9022be54f5e78cba3e66ccd7c7cbeee252cbe2816842161404401b06",
+    848174991,
+    -481926861,
+    0,
+    null,
+    []
+   ],
+   [
+    58,
+    3989789,
+    "da2ce48479d3ee0cc84a94fd63da561759a96c7244ee67d0447bfe566557cc5c",
+    1453036258,
+    -2054397089,
+    0,
+    null,
+    []
+   ],
+   [
+    59,
+    4030890,
+    "12e7adeba81b6280c350af24cd2b7106b0b7b7203116992c8619d0df5132f9f0",
+    1719708143,
+    -1987125095,
+    0,
+    null,
+    []
+   ],
+   [
+    60,
+    4056775,
+    "03596143ce05453bbad4effd916b37906a6f226d02041f5fda112e671fe1475c",
+    1662428540,
+    -1472264722,
+    0,
+    null,
+    []
+   ],
+   [
+    61,
+    4091858,
+    "52f7ca82a14986a7ac49187d646e9929ddb10599953c17edae339bed41d628a9",
+    -605818555,
+    -1021345546,
+    0,
+    null,
+    []
+   ],
+   [
+    62,
+    4137414,
+    "040dc6677cb220809ab7609bcdb50653f574da4b55687958754d91c9d009a01b",
+    -737946452,
+    -792555161,
+    0,
+    null,
+    []
+   ],
+   [
+    63,
+    4247102,
+    "631a8cd2f60e3c56bdfb8e81c8036477e1205813165d2aedb3b8f1a58e36c926",
+    -365931796,
+    -1304999443,
+    0,
+    null,
+    [
+     {
+      "yr": 2042,
+      "office": "seat",
+      "title": "2042 State legislative seat election",
+      "won": true,
+      "q": 63
+     }
+    ]
+   ],
+   [
+    64,
+    4269713,
+    "a2245ecf429e471956e061d2ebecf64b8882857a84a90e80090e4b3b7c4a630a",
+    163166471,
+    1609321216,
+    0,
+    null,
+    []
+   ]
+  ],
+  "count": 65,
+  "traceHash": "0258588de501b262702d58814b6a824aa3978d933050f1408e247933b593a26e",
+  "stats": {
+   "exp": {
+    "calls": 106901,
+    "hits": 18073,
+    "evicted": 86016,
+    "peak": 4096
+   },
+   "log": {
+    "calls": 66548,
+    "hits": 28457,
+    "evicted": 36864,
+    "peak": 4096
+   },
+   "log10": {
+    "calls": 50248,
+    "hits": 41093,
+    "evicted": 8192,
+    "peak": 4096
+   },
+   "sin": {
+    "calls": 1872423,
+    "hits": 1377700,
+    "evicted": 491520,
+    "peak": 4096
+   },
+   "cos": {
+    "calls": 0,
+    "hits": 0,
+    "evicted": 0,
+    "peak": 0
+   },
+   "sqrt": {
+    "calls": 21126,
+    "hits": 20149,
+    "evicted": 0,
+    "peak": 977
+   },
+   "tanh": {
+    "calls": 13284,
+    "hits": 469,
+    "evicted": 4096,
+    "peak": 4096
+   }
+  },
+  "envelopes": [
+   {
+    "q": 0,
+    "bytes": 745629,
+    "sha256": "a28832ffa93c85058a82dd215703eb7390ce90d214fa629472eaa93b318563f8",
+    "payloadBytes": 653176,
+    "payloadSha256": "c14cc8fbb33ba6b04b8ca67b25e1c42a52ef71f4234f4c23147d325f4e73af49",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 1,
+    "bytes": 1066689,
+    "sha256": "fe7ccf0cf57560aefb6c40d12f0fe822d3b6c4904cbe8499786d1b8a97d40302",
+    "payloadBytes": 946700,
+    "payloadSha256": "b957443cbb934fdf4414c835b9a11c7eb5b798ba2919528193a74ae1fbeb071b",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 2,
+    "bytes": 1150889,
+    "sha256": "ea6b22ff88fe8d9dcf972f6419b94d0114290c5d97e7ed1e9c4dfa4205eb7cc2",
+    "payloadBytes": 1022950,
+    "payloadSha256": "3b46ea0ecdf4b8adeedf2c7b2f7c4cacab31ebbc43cefe261feb79a312369c69",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 3,
+    "bytes": 1236285,
+    "sha256": "deedbe818515ce02397fdfe982620abacf68d6a4fd34c09e135e28d80f889431",
+    "payloadBytes": 1099498,
+    "payloadSha256": "9b9ebffbf06fc6b9e798f1080453635e92b84c6bcc6a2a641c3cd2866fdc6ec3",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 4,
+    "bytes": 1325947,
+    "sha256": "30c28ff529bb471477891b83996d8a0927e60b4bfa07660258b14c8139258766",
+    "payloadBytes": 1181585,
+    "payloadSha256": "cb88de7708ba061962616cb45559dcfaa9d91f6800147015ce6017cb0bcdd4bd",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 5,
+    "bytes": 1389722,
+    "sha256": "b9b06c018f619dc53857eee57aad84fbc4a909001572c3f5a1e2733abaf455d5",
+    "payloadBytes": 1240329,
+    "payloadSha256": "19bc77c4049e9b8d9ef649b2ad3ae358fa327bf14b7220e10500ae81f37a2499",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 6,
+    "bytes": 1447472,
+    "sha256": "416d24804dfca04dc267e0a55791f9fc76e710ad79f0b6ce7912dd34929d9419",
+    "payloadBytes": 1292881,
+    "payloadSha256": "b46ccda24c605056cb9deb268a66fbccfba9d0bd29552cb6edb15acca9901620",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 7,
+    "bytes": 1574966,
+    "sha256": "530f5bcf30d846df4b8c77b423f4bad2fb97525ed3dfb1797e5a3bab64e478e4",
+    "payloadBytes": 1405091,
+    "payloadSha256": "9ea115da3e87590de15fc1ce142ace47275ecfec910f1ad37de8b81a3a5444d5",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 8,
+    "bytes": 1639846,
+    "sha256": "edf3f73f2e39068181726b792d8b21a675687657c92a6df9f70076c5f4284def",
+    "payloadBytes": 1464949,
+    "payloadSha256": "90c260b910fa4dec32668f95031e6e3052ab9b13938f14cee9affc8a2b6ed937",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 9,
+    "bytes": 1700690,
+    "sha256": "9460e777aeb58cf26250fdc48991653cee5f51ef866eabd9cc615549fc7da66b",
+    "payloadBytes": 1521058,
+    "payloadSha256": "830e90533ff65fd6f156069534740b5243683f94d3b40adc245d2b3655314410",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 10,
+    "bytes": 1764207,
+    "sha256": "33858b8b2850eace408a82a1d1bcc406f27f382d8b658f7f1fc2c2381a4a425e",
+    "payloadBytes": 1581456,
+    "payloadSha256": "46bc8cedd7453be7e48c332c0d93b53f670bcf948cf72c71648797ad497d988a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 11,
+    "bytes": 1806696,
+    "sha256": "52275df57e49aa1fc41b4b3257c2b12965f690be8a87961448a2f4fad16d5f50",
+    "payloadBytes": 1620847,
+    "payloadSha256": "835e43824933c523528610b1d1111c9f628cbc6518cb3064716cd4f612f6cd6a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 12,
+    "bytes": 1861366,
+    "sha256": "1015dcf9a1e2e7309bcb7ed78b3c96f4af13aad1a559bc3992c57f980dc56a45",
+    "payloadBytes": 1671099,
+    "payloadSha256": "beeaf4f08ec2e64bd2f424b70e58e61489014810e1532b439c661266b996c6cb",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 13,
+    "bytes": 1943229,
+    "sha256": "d61f5c46d46b6e78ba9262185c11dda9d7ae6b62ed581acaaa851aad26edb5d6",
+    "payloadBytes": 1744051,
+    "payloadSha256": "2ee0cb8ecc7fe3620f72f79654033d3ec5a2f51a3b221ad680c0d0e208234eff",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 14,
+    "bytes": 2003076,
+    "sha256": "1335e2fff94d24c7d6757ace414f96507e3996027c8152209651d4b1f986c027",
+    "payloadBytes": 1798255,
+    "payloadSha256": "0fdfe3433834768b6d0dde3aa19bdf0a2016fd47eca00f55b7b0017666b63000",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 15,
+    "bytes": 2123499,
+    "sha256": "1f35089db504e5c91ee71ca69a623217a45def0c6a194f19124970ef9e7e4665",
+    "payloadBytes": 1905629,
+    "payloadSha256": "2d4ea4efe441d684ed35f0a1446bf890793f30bc530121184b21051d7afb609a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 16,
+    "bytes": 2225904,
+    "sha256": "e0ac502fcb919b2b988b0c3cc6f430149e0927c0b981cc9c2ffddda932c9cde0",
+    "payloadBytes": 2000452,
+    "payloadSha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 17,
+    "bytes": 2286449,
+    "sha256": "4f688dc2d99b059dcc19b586d60a5d154d5015f053a7d7f7423729a6e9e55a70",
+    "payloadBytes": 2057007,
+    "payloadSha256": "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 18,
+    "bytes": 2373172,
+    "sha256": "a7df2d697dfcb948f365c991cb9192bce4c14f756ea5a567a47dfcaf079ca5d6",
+    "payloadBytes": 2137200,
+    "payloadSha256": "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 19,
+    "bytes": 2428013,
+    "sha256": "6cb9719c0792585126ced0183c18d012c30f1b08f6d6ebf4c232325ce27a42b2",
+    "payloadBytes": 2187539,
+    "payloadSha256": "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 20,
+    "bytes": 2530877,
+    "sha256": "5ddb40507afb56093833a6146c0d877cccf564186d22e929d27d844f8d2625c1",
+    "payloadBytes": 2281559,
+    "payloadSha256": "97452196fa19ce6670cd7487ab1f713b5be807955e392756574d5200e3385b8e",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 21,
+    "bytes": 2579081,
+    "sha256": "271b734687944e639328ce4d61d7e72b18451a1d87d8bd7bc54c13f18b1c95fd",
+    "payloadBytes": 2324127,
+    "payloadSha256": "f4f8d150a9092c45a85b2127aa3330378ad1434b0f2c665f4a23e122e3b511d6",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 22,
+    "bytes": 2642510,
+    "sha256": "1cdac6c15a059fba56972dc8bdc6d67028d116c2b0dd135ba4d3d07260ce84ae",
+    "payloadBytes": 2383846,
+    "payloadSha256": "fefe1ebdc93a297cad1c809ebc3604bb8f9b99c85eee1f498538d01a29337c39",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 23,
+    "bytes": 2816951,
+    "sha256": "5e63e73192198c4aa4e8ff761f0f15343d3d7ee878d60b8e57c6a55f428891f1",
+    "payloadBytes": 2535305,
+    "payloadSha256": "1adea38492575d2cb6239433f4da58f6e49a3d83e19b2a91f0d008f062365907",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 24,
+    "bytes": 2882191,
+    "sha256": "eeff04c465724bc619c9b2ff6a8a644754b6baac161add5c9962ce521008a4c7",
+    "payloadBytes": 2593359,
+    "payloadSha256": "2ca178d724fe2f4ed245c7c70f82c3a4cb35c53729b981d824502aa7737b5d44",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 25,
+    "bytes": 2938169,
+    "sha256": "89dc5bf6c7c8525483f47fd198c84bd581f239528ca532f1610d3e801863843a",
+    "payloadBytes": 2646155,
+    "payloadSha256": "e2a0a84140ec4919c5b646095ef8292053b52bf3a416dafbceb950cfeda66cd2",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 26,
+    "bytes": 2981148,
+    "sha256": "5da6feab08637a7fe271c6c9701e59fee97aa9b6953c7c16699b707f54a2ffbf",
+    "payloadBytes": 2683536,
+    "payloadSha256": "cf1dd54efcc16936b152ca5c38825841707f660ce2aff9d8cc1f98e322b144d1",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 27,
+    "bytes": 3030047,
+    "sha256": "52200cade5b353534c0ffcab8ec70e4a27c055a537abfa0cd808a51803d69f65",
+    "payloadBytes": 2731743,
+    "payloadSha256": "71a294d6ce6cbbc86a140e32200dc4c3f81e9e253b505277c19279d1587cb26f",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 28,
+    "bytes": 3136847,
+    "sha256": "8060106e8b63c6f0a2d483ff9e241eec8b020a640493122e5ed3e2397ed689e4",
+    "payloadBytes": 2828175,
+    "payloadSha256": "8c5ad66c4ded225d695d535eeabe90135c35bc25f65e9e36f3f949341dd8ef87",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 29,
+    "bytes": 3149556,
+    "sha256": "786a89f9d8e0ab18738c9f49668d7d2ae3004eba3fd9cfe57ac54354e3670aef",
+    "payloadBytes": 2842110,
+    "payloadSha256": "5e58a13e9c4e6cabe63590b993487d148a7b83688d761c200a727b7d5d600324",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 30,
+    "bytes": 3196712,
+    "sha256": "67fae7d72210c0cb9ad1f1706348c4598d34ec7555e2c2ac8fa9d680cc6aef9f",
+    "payloadBytes": 2887002,
+    "payloadSha256": "55c6b956c482168008f2b331751eeecf6f8700ec413d2522372d96a224c1deed",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 31,
+    "bytes": 3326160,
+    "sha256": "b2f577af820c1ee4269ccfa968ff00c11e707c9a142f248c085aa03254542850",
+    "payloadBytes": 2998248,
+    "payloadSha256": "4f326b1aa310c20378bb218e90e9e8c2208c25d58025066619c5be117f9731ca",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 32,
+    "bytes": 3380638,
+    "sha256": "805fcd1516016e4523cc614e5364899c064e999081490261e2ee5fe824467cb3",
+    "payloadBytes": 3047186,
+    "payloadSha256": "64180d51df36c3c980a0a0eb409fe66f7f6ed887cb9d3f2129221f9da35ec55b",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 33,
+    "bytes": 3418602,
+    "sha256": "42e8239265a3c73cba812913a3a01716f179ab1032dd91c7b664968130ad2595",
+    "payloadBytes": 3084114,
+    "payloadSha256": "d3d3deacadce231eed23d789f4f00128f6d3e06e5485fc4bbc91766841177bf9",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 34,
+    "bytes": 3457541,
+    "sha256": "2bea610d50cb09a365f45c9734b0e8570f8b941ae5e12647aee7d3ca5812fc5c",
+    "payloadBytes": 3120799,
+    "payloadSha256": "6a29f3c88b18c08cd68af4fd9da20ade7b7fb5215da56f739b368b3a90ebc947",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 35,
+    "bytes": 3468101,
+    "sha256": "176cc5a8882418c43caa0ddfd93e345681189dbffeefb0d927814e7a407c6f94",
+    "payloadBytes": 3131785,
+    "payloadSha256": "805b6579a7adf73033dc55036b6dd4b52ae65a299ed2cc4fcebf70e9af350473",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 36,
+    "bytes": 3465591,
+    "sha256": "57516c4f9b014abcd2d09b8d4eae18cf4e408111c7ec01cee752fca2d1ef69e9",
+    "payloadBytes": 3131115,
+    "payloadSha256": "a723154129cd16a232b8dab18d6cd6f1325dfcc3618ebb77803bef37d8bc9003",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 37,
+    "bytes": 3481410,
+    "sha256": "3f381f2109c4e7363efd21023923bed2ac6dc807fbc3ac2079ae76b94007cff0",
+    "payloadBytes": 3145162,
+    "payloadSha256": "d1a13a0a85c678857d53f1eb32801d41faf4d8435cd2bb07cb3f2856856adf45",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 38,
+    "bytes": 3535775,
+    "sha256": "a3354dc290bde34a73a6f695a974bd3f8c96d59f4330ffeffa24d2a39b183527",
+    "payloadBytes": 3195745,
+    "payloadSha256": "cb6d359113e8de18ba29dcb787d09ab65ce93c95f2459500f91ba828c9198052",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 39,
+    "bytes": 3617918,
+    "sha256": "db8bb338604b9e28c3d23b8c57aa2df503db4d4cb00ed247015ff6d75b785f60",
+    "payloadBytes": 3269094,
+    "payloadSha256": "7a8dec47f729060d6b8b2b8f5016af534227c9d11bda35030cf1994900423dd3",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 40,
+    "bytes": 3615871,
+    "sha256": "484757e653cfc8f0cc6b9d31a8648989e63e09a6c216636f488f5a510d9df620",
+    "payloadBytes": 3267837,
+    "payloadSha256": "f58e3b04eaf0a81f516e48e1aaa2d399433f4b0d2471140f7f5df448a5884bf7",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 41,
+    "bytes": 3674923,
+    "sha256": "31b60330b40308492a9ba9f397c6ae87ee5625af35bfc0044c8b87d424d5d19e",
+    "payloadBytes": 3321365,
+    "payloadSha256": "33b301a938f09c79a753926b65ec33976322189b1eed90ffb359cfcfba6d8366",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 42,
+    "bytes": 3699592,
+    "sha256": "25c1fb7611fc7d176a9341adf7123e6685ff3771de8ed7f78a8462cb1e8490ed",
+    "payloadBytes": 3344982,
+    "payloadSha256": "25eb8661f734ae1d1f107d827fb9a0f2a963b20b5b1bde331ef7be1ec2858c5a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 43,
+    "bytes": 3721011,
+    "sha256": "048465e0b3daef6c5bcc95d782e2e60d3292836fc9149f96cf81a3927575a157",
+    "payloadBytes": 3364307,
+    "payloadSha256": "62128d9ffe43835c6978b439404fb11973b2e1ca34a2cc09f5da25ea3acf2406",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 44,
+    "bytes": 3762141,
+    "sha256": "a95ca7a85822c90b54be992c35c7639fe75a2c941fa495f8cd8a2a6f545269df",
+    "payloadBytes": 3401691,
+    "payloadSha256": "71aec987b9799c06071f0abd1cd6ec4ae14694c265794125c89d3db2f183a3e4",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 45,
+    "bytes": 3828455,
+    "sha256": "b487acd2982445217aae444de9a1f13ece2dcb008bec9979eaea299da71d7890",
+    "payloadBytes": 3462951,
+    "payloadSha256": "4b53dff3a1980fb479bf1a29c800fd4d7b67548722fe47365bbea5dc09196e8b",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 46,
+    "bytes": 3852970,
+    "sha256": "8ad225e38268a934f130958e7591e292db0ff031d1cf2bacbc07f128c42e450f",
+    "payloadBytes": 3486226,
+    "payloadSha256": "4a2b01374d31f0b9d0eb8e45594afe325692e464d7cbcc6bdaa5c59580db026a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 47,
+    "bytes": 3927442,
+    "sha256": "8b47101dfc144c7698ca67686c3ba46bc17f67c8f554bc9b298db68417bf6b62",
+    "payloadBytes": 3551540,
+    "payloadSha256": "54d46bcb97c75f043f179f138216e694c414601b48a69b80a3868238f271b318",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 48,
+    "bytes": 3991081,
+    "sha256": "3dd264e7c52008ce146a82cfc5b33ac412a89faabe035c4b17c0774695fcdfd4",
+    "payloadBytes": 3608727,
+    "payloadSha256": "0f10e4667d01d6e458b8986f2e80ac94eaff187dd1cd50214316adff8e2da661",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 49,
+    "bytes": 4038370,
+    "sha256": "2584ca930a3dae609c3c276891838af0a4d879db59635726b7200cf91215ef4e",
+    "payloadBytes": 3653314,
+    "payloadSha256": "f1f364ab10294e154cefe04ce3c12bbe07348d9a6c9b18ed5a60cd9ddea91a01",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 50,
+    "bytes": 4073248,
+    "sha256": "64f9a23c729d7c474e1897be12257782f48a979119a58fb384d23715e1206491",
+    "payloadBytes": 3685538,
+    "payloadSha256": "1826c7bf04677beb4aeefa519f25a833590db420d15c8d47c92cc4b220da4472",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 51,
+    "bytes": 4085205,
+    "sha256": "06028cf389bc3bb8982d343a2fc99b3bb7b248d6c0367bdee82be0bb8943cbc1",
+    "payloadBytes": 3697641,
+    "payloadSha256": "a3ff5f987f8d2faa19af059e9fe745ae2f5ab637dccb1e6bd45cf0ae951295fe",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 52,
+    "bytes": 4118772,
+    "sha256": "4854b98a64564803f8909c6e81ffcedcb20b8bac605578ad0728d60825527538",
+    "payloadBytes": 3728770,
+    "payloadSha256": "29d6cfe51ec41c265d689744a3aab0f7562011746b3e04c076941625b0e90093",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 53,
+    "bytes": 4189474,
+    "sha256": "b21164e52a05145f77d2fc40f6712e0f2607f2f9b53e42d1fd9ab2ac9f06acc8",
+    "payloadBytes": 3792864,
+    "payloadSha256": "20a6a721c4ab8fc3dd1a26e74b17001c6002c34025f71f95e0f0d8589abe7d4f",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 54,
+    "bytes": 4214751,
+    "sha256": "9bfb32a60e9e648d7f962464fb1d745990d07276250d7b4067598c5a4678dbfd",
+    "payloadBytes": 3816517,
+    "payloadSha256": "251024fe00e2eb4f612b0dbf972af100d494d53b2f369f2e4df35047229df1cb",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 55,
+    "bytes": 4291409,
+    "sha256": "251561c5713843e5dbcff79023a47ab56a09756b46e32872da85bb5020ced10c",
+    "payloadBytes": 3886081,
+    "payloadSha256": "772004319776b21574fe10f1fd7a5f0f42a1a5e09ce504ecdae765626bd1bd74",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 56,
+    "bytes": 4356247,
+    "sha256": "e88386ee1c70ce518732d6d4a1c1be570045716e99fd529cfb3d2b2679c42c03",
+    "payloadBytes": 3948713,
+    "payloadSha256": "7f0abd97f5ab30b716c484cd3be5bb5a0ddbaed1cca57bec62638cb24a5b6891",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 57,
+    "bytes": 4375197,
+    "sha256": "f636a63921d103bd0a4992bf3ef6492c31673e3d967c0b8e5e5f7a7948d2086b",
+    "payloadBytes": 3967171,
+    "payloadSha256": "f1a8554d9022be54f5e78cba3e66ccd7c7cbeee252cbe2816842161404401b06",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 58,
+    "bytes": 4398797,
+    "sha256": "aa2342215c35b07cbc0cde409379caaf1934f86f41a24b053fee1973621d7cb0",
+    "payloadBytes": 3989789,
+    "payloadSha256": "da2ce48479d3ee0cc84a94fd63da561759a96c7244ee67d0447bfe566557cc5c",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 59,
+    "bytes": 4442146,
+    "sha256": "c27fb7074bd33e8073d93d5ba25be2ad7c93ae38f1b85b9c2c0c638a4b89dfaf",
+    "payloadBytes": 4030890,
+    "payloadSha256": "12e7adeba81b6280c350af24cd2b7106b0b7b7203116992c8619d0df5132f9f0",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 60,
+    "bytes": 4468363,
+    "sha256": "47d3abc6a4b9aa2693b4ec9d8038858edd2621e5650560f7a10aa3999802fe5f",
+    "payloadBytes": 4056775,
+    "payloadSha256": "03596143ce05453bbad4effd916b37906a6f226d02041f5fda112e671fe1475c",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 61,
+    "bytes": 4509604,
+    "sha256": "d1f12536704de23b470bb460588452c5713be9c3002f68997edadb007a0f3fbe",
+    "payloadBytes": 4091858,
+    "payloadSha256": "52f7ca82a14986a7ac49187d646e9929ddb10599953c17edae339bed41d628a9",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 62,
+    "bytes": 4559508,
+    "sha256": "f9d9b92ef160b03b6c4ea8c61ec3f739e5afa6d685b2407ad4d608fa252c3e50",
+    "payloadBytes": 4137414,
+    "payloadSha256": "040dc6677cb220809ab7609bcdb50653f574da4b55687958754d91c9d009a01b",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 63,
+    "bytes": 4693044,
+    "sha256": "cb728e7aa6164e3be70800538ed5dab1af564ceac96bdaf9be5048fd28d11ef5",
+    "payloadBytes": 4247102,
+    "payloadSha256": "631a8cd2f60e3c56bdfb8e81c8036477e1205813165d2aedb3b8f1a58e36c926",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 64,
+    "bytes": 4717207,
+    "sha256": "67094bc44152a1d086adad462b1dd6ae49b3227e080ae77500690384c53867c4",
+    "payloadBytes": 4269713,
+    "payloadSha256": "a2245ecf429e471956e061d2ebecf64b8882857a84a90e80090e4b3b7c4a630a",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   }
+  ],
+  "heap": 94314156,
+  "rss": 390057984,
+  "rendererSum": 496431104,
+  "rendererCount": 3,
+  "rendererPid": 52364
+ },
+ "toNode": {
+  "host": "node",
+  "samples": [
+   [
+    256.435,
+    35.956,
+    15.627
+   ],
+   [
+    123.134,
+    31.78,
+    15.272
+   ],
+   [
+    118.652,
+    30.077,
+    12.131
+   ]
+  ],
+  "trace": [
+   [
+    16,
+    2000452,
+    "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+    -1477572663,
+    183355529,
+    0,
+    null,
+    []
+   ],
+   [
+    17,
+    2057007,
+    "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+    443994044,
+    1834004848,
+    0,
+    null,
+    []
+   ],
+   [
+    18,
+    2137200,
+    "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+    -2042136339,
+    2093100433,
+    0,
+    null,
+    []
+   ],
+   [
+    19,
+    2187539,
+    "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+    -1327876075,
+    1400654363,
+    0,
+    null,
+    []
+   ]
+  ],
+  "count": 4,
+  "traceHash": "7cdcd172f18c120e5340f8fbeb58657e9b80d4428814fff08ba04e55d6771f8b",
+  "stats": {
+   "exp": {
+    "calls": 8484,
+    "hits": 1549,
+    "evicted": 4096,
+    "peak": 4096
+   },
+   "log": {
+    "calls": 4166,
+    "hits": 2061,
+    "evicted": 0,
+    "peak": 2105
+   },
+   "log10": {
+    "calls": 51,
+    "hits": 47,
+    "evicted": 0,
+    "peak": 4
+   },
+   "sin": {
+    "calls": 193052,
+    "hits": 122424,
+    "evicted": 69632,
+    "peak": 4096
+   },
+   "cos": {
+    "calls": 0,
+    "hits": 0,
+    "evicted": 0,
+    "peak": 0
+   },
+   "sqrt": {
+    "calls": 19348,
+    "hits": 19222,
+    "evicted": 0,
+    "peak": 126
+   },
+   "tanh": {
+    "calls": 832,
+    "hits": 36,
+    "evicted": 0,
+    "peak": 386
+   }
+  },
+  "envelopes": [
+   {
+    "q": 16,
+    "bytes": 2225904,
+    "sha256": "e0ac502fcb919b2b988b0c3cc6f430149e0927c0b981cc9c2ffddda932c9cde0",
+    "payloadBytes": 2000452,
+    "payloadSha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 17,
+    "bytes": 2286449,
+    "sha256": "4f688dc2d99b059dcc19b586d60a5d154d5015f053a7d7f7423729a6e9e55a70",
+    "payloadBytes": 2057007,
+    "payloadSha256": "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 18,
+    "bytes": 2373172,
+    "sha256": "a7df2d697dfcb948f365c991cb9192bce4c14f756ea5a567a47dfcaf079ca5d6",
+    "payloadBytes": 2137200,
+    "payloadSha256": "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 19,
+    "bytes": 2428013,
+    "sha256": "6cb9719c0792585126ced0183c18d012c30f1b08f6d6ebf4c232325ce27a42b2",
+    "payloadBytes": 2187539,
+    "payloadSha256": "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   }
+  ],
+  "heap": 126468552,
+  "rss": 572510208,
+  "sampledRss": 298033152
+ },
+ "toBrowser": {
+  "host": "chrome",
+  "samples": [
+   [
+    143.6,
+    17.1,
+    7.8
+   ],
+   [
+    71.8,
+    23.5,
+    11.2
+   ],
+   [
+    77.5,
+    21.6,
+    8.9
+   ]
+  ],
+  "trace": [
+   [
+    16,
+    2000452,
+    "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+    -1477572663,
+    183355529,
+    0,
+    null,
+    []
+   ],
+   [
+    17,
+    2057007,
+    "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+    443994044,
+    1834004848,
+    0,
+    null,
+    []
+   ],
+   [
+    18,
+    2137200,
+    "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+    -2042136339,
+    2093100433,
+    0,
+    null,
+    []
+   ],
+   [
+    19,
+    2187539,
+    "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+    -1327876075,
+    1400654363,
+    0,
+    null,
+    []
+   ]
+  ],
+  "count": 4,
+  "traceHash": "7cdcd172f18c120e5340f8fbeb58657e9b80d4428814fff08ba04e55d6771f8b",
+  "stats": {
+   "exp": {
+    "calls": 8484,
+    "hits": 1549,
+    "evicted": 4096,
+    "peak": 4096
+   },
+   "log": {
+    "calls": 4166,
+    "hits": 2061,
+    "evicted": 0,
+    "peak": 2105
+   },
+   "log10": {
+    "calls": 51,
+    "hits": 47,
+    "evicted": 0,
+    "peak": 4
+   },
+   "sin": {
+    "calls": 193130,
+    "hits": 122502,
+    "evicted": 69632,
+    "peak": 4096
+   },
+   "cos": {
+    "calls": 0,
+    "hits": 0,
+    "evicted": 0,
+    "peak": 0
+   },
+   "sqrt": {
+    "calls": 19348,
+    "hits": 19222,
+    "evicted": 0,
+    "peak": 126
+   },
+   "tanh": {
+    "calls": 832,
+    "hits": 36,
+    "evicted": 0,
+    "peak": 386
+   }
+  },
+  "envelopes": [
+   {
+    "q": 16,
+    "bytes": 2225904,
+    "sha256": "e0ac502fcb919b2b988b0c3cc6f430149e0927c0b981cc9c2ffddda932c9cde0",
+    "payloadBytes": 2000452,
+    "payloadSha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 17,
+    "bytes": 2286449,
+    "sha256": "4f688dc2d99b059dcc19b586d60a5d154d5015f053a7d7f7423729a6e9e55a70",
+    "payloadBytes": 2057007,
+    "payloadSha256": "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 18,
+    "bytes": 2373172,
+    "sha256": "a7df2d697dfcb948f365c991cb9192bce4c14f756ea5a567a47dfcaf079ca5d6",
+    "payloadBytes": 2137200,
+    "payloadSha256": "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   },
+   {
+    "q": 19,
+    "bytes": 2428013,
+    "sha256": "6cb9719c0792585126ced0183c18d012c30f1b08f6d6ebf4c232325ce27a42b2",
+    "payloadBytes": 2187539,
+    "payloadSha256": "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f",
+    "route": "portable",
+    "version": "ch32-experiment-1",
+    "seed": 739391
+   }
+  ],
+  "heap": 39616120,
+  "rss": 314679296,
+  "rendererSum": 420921344,
+  "rendererCount": 3,
+  "rendererPid": 19588
+ },
+ "reference": {
+  "ch35": "docs/ch35/raw/node26/2-B-26140-1797539184325.json",
+  "ch35RawSha256": "29bce47b59fe3db4474246d0ab0819701ebd87466941839e917e9767220b8977",
+  "ch35Runtime": "v26.14.0",
+  "ch35Browser": "160.0.8195.19",
+  "ch32Gold": true,
+  "crossHostEqual": true,
+  "q16Envelope": {
+   "bytes": 2225904,
+   "sha256": "e0ac502fcb919b2b988b0c3cc6f430149e0927c0b981cc9c2ffddda932c9cde0"
+  }
+ },
+ "pass": true,
+ "at": "2026-12-17T23:05:11.576Z"
+}

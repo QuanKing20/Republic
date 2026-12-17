@@ -1,0 +1,153 @@
+{
+ "tag": "node22",
+ "nodeExe": "C:/Users/dquan/AppData/Local/npm-cache/_npx/52027bd8fc0022aa/node_modules/node/bin/node.exe",
+ "started": "2026-12-17T23:12:40.138Z",
+ "finished": "2026-12-17T23:20:04.362Z",
+ "ok": true,
+ "trials": [
+  {
+   "job": 0,
+   "route": "L",
+   "at": "2026-12-17T23:12:40.145Z",
+   "ms": 24645,
+   "exit": 0,
+   "out": "{\"job\":\"PA\",\"route\":\"L\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 0,
+   "route": "P",
+   "at": "2026-12-17T23:13:04.790Z",
+   "ms": 21944,
+   "exit": 0,
+   "out": "{\"job\":\"PA\",\"route\":\"P\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 1,
+   "route": "P",
+   "at": "2026-12-17T23:13:26.734Z",
+   "ms": 20618,
+   "exit": 0,
+   "out": "{\"job\":\"AZ\",\"route\":\"P\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 1,
+   "route": "L",
+   "at": "2026-12-17T23:13:47.352Z",
+   "ms": 22477,
+   "exit": 0,
+   "out": "{\"job\":\"AZ\",\"route\":\"L\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 2,
+   "route": "L",
+   "at": "2026-12-17T23:14:09.829Z",
+   "ms": 44456,
+   "exit": 0,
+   "out": "{\"job\":\"WI\",\"route\":\"L\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 2,
+   "route": "P",
+   "at": "2026-12-17T23:14:54.285Z",
+   "ms": 39002,
+   "exit": 0,
+   "out": "{\"job\":\"WI\",\"route\":\"P\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 3,
+   "route": "P",
+   "at": "2026-12-17T23:15:33.287Z",
+   "ms": 21665,
+   "exit": 0,
+   "out": "{\"job\":\"CO\",\"route\":\"P\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 3,
+   "route": "L",
+   "at": "2026-12-17T23:15:54.952Z",
+   "ms": 25135,
+   "exit": 0,
+   "out": "{\"job\":\"CO\",\"route\":\"L\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 4,
+   "route": "L",
+   "at": "2026-12-17T23:16:20.087Z",
+   "ms": 23727,
+   "exit": 0,
+   "out": "{\"job\":\"GA\",\"route\":\"L\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 4,
+   "route": "P",
+   "at": "2026-12-17T23:16:43.814Z",
+   "ms": 24781,
+   "exit": 0,
+   "out": "{\"job\":\"GA\",\"route\":\"P\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 5,
+   "route": "P",
+   "at": "2026-12-17T23:17:08.595Z",
+   "ms": 24546,
+   "exit": 0,
+   "out": "{\"job\":\"H1\",\"route\":\"P\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 5,
+   "route": "L",
+   "at": "2026-12-17T23:17:33.141Z",
+   "ms": 30489,
+   "exit": 0,
+   "out": "{\"job\":\"H1\",\"route\":\"L\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 6,
+   "route": "L",
+   "at": "2026-12-17T23:18:03.630Z",
+   "ms": 27287,
+   "exit": 0,
+   "out": "{\"job\":\"H2\",\"route\":\"L\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 6,
+   "route": "P",
+   "at": "2026-12-17T23:18:30.917Z",
+   "ms": 25233,
+   "exit": 0,
+   "out": "{\"job\":\"H2\",\"route\":\"P\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 7,
+   "route": "P",
+   "at": "2026-12-17T23:18:56.150Z",
+   "ms": 32201,
+   "exit": 0,
+   "out": "{\"job\":\"H3\",\"route\":\"P\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  },
+  {
+   "job": 7,
+   "route": "L",
+   "at": "2026-12-17T23:19:28.351Z",
+   "ms": 36011,
+   "exit": 0,
+   "out": "{\"job\":\"H3\",\"route\":\"L\",\"runtime\":\"v22.24.0\",\"browser\":\"160.0.8195.19\",\"pass\":true}",
+   "err": ""
+  }
+ ]
+}
