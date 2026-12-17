@@ -1,0 +1,7480 @@
+{
+ "base": "470e1b9d7a750372121e936b2ffa46a0167bdaea",
+ "driver": "ab772b2e7ad2b6f4cb3260ad74da878c15603fd4117004f01ccc69e5ddbdbf12",
+ "node": "v24.24.0",
+ "v8": "13.6.233.17-node.66",
+ "platform": "linux",
+ "arch": "x64",
+ "playwright": "1.62.1",
+ "rules": "d54410c06bca3503e8f0b381c5cfa28ca52c86376513a80ac175803bfb421fe1",
+ "rows": [
+  {
+   "job": {
+    "st": "PA",
+    "pt": "D",
+    "strategy": "cautious",
+    "sd": 520219,
+    "q": 32
+   },
+   "direct": [
+    {
+     "node": {
+      "q": 0,
+      "rng": [
+       1214349506,
+       1057772728
+      ],
+      "step": 0.0005180000002837915,
+      "serialize": 7.974926999999752,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 700378,
+      "sha256": "ddd50eba11177381fc48b4400e5fe8d86ebceb78dd707a94681d6291bfad3cab"
+     },
+     "browser": {
+      "q": 0,
+      "rng": [
+       1214349506,
+       1057772728
+      ],
+      "step": 0,
+      "serialize": 9,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 700385,
+      "sha256": "488d1fbacc51bc84b28850684664f08e88decee0fbafbf838529264d8ea6f14e"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 3616,
+     "first": [
+      {
+       "path": "G.S.AL.ec.hh[2].hd",
+       "a": "0.02069681459629275",
+       "b": "0.020696814596292752"
+      },
+      {
+       "path": "G.S.AK.ec.hh[3].hd",
+       "a": "0.05247859841780002",
+       "b": "0.052478598417800025"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 1,
+      "rng": [
+       401597342,
+       1437174407
+      ],
+      "step": 197.56459499999983,
+      "serialize": 12.190322000000378,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 989460,
+      "sha256": "f179673a7097be717645766e4fa3fa84d706b622c821a0544d194567bfdb6f46"
+     },
+     "browser": {
+      "q": 1,
+      "rng": [
+       401597342,
+       1437174407
+      ],
+      "step": 105,
+      "serialize": 9.399999999965075,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 989862,
+      "sha256": "ec6382c907601d84ebfc5187de5d789c507741402a3c4901391fd16d3c66313a"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 4423,
+     "first": [
+      {
+       "path": "G.S.AL.ec.hh[1].hd",
+       "a": "0.042541030994523964",
+       "b": "0.04254103099452397"
+      },
+      {
+       "path": "G.S.AK.ec.hh[1].hd",
+       "a": "0.2836947585307283",
+       "b": "0.28369475853072834"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 2,
+      "rng": [
+       1443139891,
+       -511366703
+      ],
+      "step": 73.96847100000014,
+      "serialize": 9.54742400000032,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1048516,
+      "sha256": "86a39425e5151b1e6776866aca6c908efdaaa9c4bd0cf221190180cc46df8d18"
+     },
+     "browser": {
+      "q": 2,
+      "rng": [
+       1443139891,
+       -511366703
+      ],
+      "step": 48.899999999965075,
+      "serialize": 9.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1048967,
+      "sha256": "55b1fe87642da93ffb545b511d81915caedd3745a35a1b93c6e5fcba5be46035"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 10785,
+     "first": [
+      {
+       "path": "G.S.AL.en.g.coal",
+       "a": "10.29151737891173",
+       "b": "10.291517378911731"
+      },
+      {
+       "path": "G.S.AL.en.g.gas",
+       "a": "31.54759743872099",
+       "b": "31.547597438720988"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 3,
+      "rng": [
+       1149493603,
+       1451412301
+      ],
+      "step": 82.9814180000003,
+      "serialize": 13.422566999999617,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1128283,
+      "sha256": "749e30c9c6f805c2d280404cf4a475800b94652ed677a6ab3061df3c0b33e49e"
+     },
+     "browser": {
+      "q": 3,
+      "rng": [
+       1149493603,
+       1451412301
+      ],
+      "step": 50.40000000002328,
+      "serialize": 9,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1128691,
+      "sha256": "a653bdfe69067a9eb92d1112367513f6690e9c10953990a925ec64f448bdf7cd"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 62199,
+     "first": [
+      {
+       "path": "G.S.CO.ec.ind[0].m",
+       "a": "9.023498393561935",
+       "b": "9.023498393561937"
+      },
+      {
+       "path": "G.S.CO.ec.ind[0].fm",
+       "a": "1.1625231104957352",
+       "b": "1.1625231104957356"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 4,
+      "rng": [
+       -769657013,
+       1966272674
+      ],
+      "step": 120.63854400000037,
+      "serialize": 14.95251399999961,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1202721,
+      "sha256": "088935083d3643be5362aa40a89892c21a47bbb7344135cfaf3666a6e260fcb0"
+     },
+     "browser": {
+      "q": 4,
+      "rng": [
+       -769657013,
+       1966272674
+      ],
+      "step": 102.59999999997672,
+      "serialize": 10.799999999988358,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1203139,
+      "sha256": "b1b17f9098f67eb50cb82263ad8cd9ff7c71bfa969ed564cee2e879296c7e9d0"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 11174,
+     "first": [
+      {
+       "path": "G.S.AL.en.fcl",
+       "a": "1.47597906522363",
+       "b": "1.4759790652236457"
+      },
+      {
+       "path": "G.S.AL.en.p",
+       "a": "10.33054935545945",
+       "b": "10.330549355459466"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 5,
+      "rng": [
+       -1687562671,
+       1849297377
+      ],
+      "step": 154.08364600000004,
+      "serialize": 16.237151000000267,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1283594,
+      "sha256": "70e4485b082ef5f52956d783fa339dd9a6192ca5aea7496c7b403b8d2c437ad6"
+     },
+     "browser": {
+      "q": 5,
+      "rng": [
+       -1687562671,
+       1849297377
+      ],
+      "step": 83.09999999997672,
+      "serialize": 12.600000000034925,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1284011,
+      "sha256": "b0351ca3a1771d9b1524cdd11b20a951b00e371f2cd9e001dfc0ac9624e025e4"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 2688,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[0].m",
+       "a": "9.036289044075994",
+       "b": "9.036289044075993"
+      },
+      {
+       "path": "G.S.AL.ec.ind[0].fm",
+       "a": "1.144823076294635",
+       "b": "1.1448230762946348"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 6,
+      "rng": [
+       1433734179,
+       -1930809546
+      ],
+      "step": 102.45092099999965,
+      "serialize": 14.703797000000122,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1355085,
+      "sha256": "c528bbcb8d1de208980d1a3b8b211f94420004887c64443bb77b57c15f21e606"
+     },
+     "browser": {
+      "q": 6,
+      "rng": [
+       1433734179,
+       -1930809546
+      ],
+      "step": 60.79999999998836,
+      "serialize": 13,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1355481,
+      "sha256": "33e7d0ef1e3383aaa0f49e2f9234af820a92c94df6102fabe77d605f05325cfb"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 3069,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[1].m",
+       "a": "7.073372749106177",
+       "b": "7.073372749106174"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].fm",
+       "a": "1.1340541411373832",
+       "b": "1.1340541411373828"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 7,
+      "rng": [
+       1088744453,
+       1088664607
+      ],
+      "step": 283.6865689999995,
+      "serialize": 31.639670999999908,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": false,
+        "q": 7
+       }
+      ],
+      "off": -1,
+      "utf8": 1467227,
+      "sha256": "07891698ccb9891e27290fe6c68d4bec663bc1ea5cd68c565b3638769b58589b"
+     },
+     "browser": {
+      "q": 7,
+      "rng": [
+       1088744453,
+       1088664607
+      ],
+      "step": 208.19999999995343,
+      "serialize": 15.800000000046566,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": false,
+        "q": 7
+       }
+      ],
+      "off": -1,
+      "utf8": 1467650,
+      "sha256": "0ec693126c05d4dfcf37dc1758be9ab779fc841259f1c8989af37da87de198bb"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 3429,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[1].m",
+       "a": "7.037084986920008",
+       "b": "7.037084986920006"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].fm",
+       "a": "1.1205846818200602",
+       "b": "1.12058468182006"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 8,
+      "rng": [
+       -442513478,
+       1603524980
+      ],
+      "step": 130.74303400000008,
+      "serialize": 28.672168000000056,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1570446,
+      "sha256": "4773270423133569e0e716ec7cf4e544f919efa6edafd062e7fe8f683b94b992"
+     },
+     "browser": {
+      "q": 8,
+      "rng": [
+       -442513478,
+       1603524980
+      ],
+      "step": 114.59999999997672,
+      "serialize": 16,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1570859,
+      "sha256": "8ef2a17064120c22f03a83c281eff325345f9744b3d36c5ba383cdcc61a25df4"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 4269,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[1].m",
+       "a": "7.046977434950414",
+       "b": "7.046977434950413"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].fm",
+       "a": "1.1105209520994683",
+       "b": "1.110520952099468"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 9,
+      "rng": [
+       1614511923,
+       854714013
+      ],
+      "step": 180.63030100000014,
+      "serialize": 20.060347999999976,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1640058,
+      "sha256": "7a094f00ddf06232d5e4634b28f612cb98338da417e30a8da955b9692b217a78"
+     },
+     "browser": {
+      "q": 9,
+      "rng": [
+       1614511923,
+       854714013
+      ],
+      "step": 120.59999999997672,
+      "serialize": 15.899999999965075,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1640496,
+      "sha256": "be809c98458feec9940ecb895bdac663d37d11c96b5f417ff66582e038d20c1a"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 4786,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[1].m",
+       "a": "7.255852897080811",
+       "b": "7.25585289708081"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].fm",
+       "a": "1.1298222891853746",
+       "b": "1.1298222891853742"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 10,
+      "rng": [
+       1463900629,
+       -1093827097
+      ],
+      "step": 173.61334799999986,
+      "serialize": 23.09939900000063,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1747443,
+      "sha256": "7d5f9eac8a7fe1b1a73e4bdcbcc545ae454db9feecba60a6c021155acfcc9313"
+     },
+     "browser": {
+      "q": 10,
+      "rng": [
+       1463900629,
+       -1093827097
+      ],
+      "step": 69,
+      "serialize": 42.90000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1747965,
+      "sha256": "9b42e462ab2cff129d6598b915e7f907e63f427a94524b312d78dce97f3e6d54"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 5503,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[1].m",
+       "a": "7.413910238972003",
+       "b": "7.413910238972002"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].fm",
+       "a": "1.1399307842889324",
+       "b": "1.1399307842889321"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 11,
+      "rng": [
+       1817242611,
+       -1346261088
+      ],
+      "step": 173.05614499999956,
+      "serialize": 20.48836400000073,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1820644,
+      "sha256": "521f88f927a13747b118364e3b4031ee074b50350f116505dc7b09ea4f8c150a"
+     },
+     "browser": {
+      "q": 11,
+      "rng": [
+       1817242611,
+       -1346261088
+      ],
+      "step": 86,
+      "serialize": 19.70000000001164,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1821097,
+      "sha256": "e4ceca7c2317739b5b2b839190a7a9dd69dd46d6d106bdbdecd075c3e296e234"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 7183,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[6].inv",
+       "a": "0.9387657969060855",
+       "b": "0.9387657969060854"
+      },
+      {
+       "path": "G.S.AL.ec.ind[7].m",
+       "a": "4.9765418745288015",
+       "b": "4.976541874528801"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 12,
+      "rng": [
+       -1034051557,
+       -831400715
+      ],
+      "step": 120.85406899999907,
+      "serialize": 29.01992700000119,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1885573,
+      "sha256": "5dd8c3a500ab8ffee1e0b8bd87684d23a790f36242244ed1dbd0cb381378200c"
+     },
+     "browser": {
+      "q": 12,
+      "rng": [
+       -1034051557,
+       -831400715
+      ],
+      "step": 63.29999999998836,
+      "serialize": 16.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1885910,
+      "sha256": "521b926cfc2ff03fac3671f55b6b59f9893ed572c7efe4daec7d1b1dd87904e3"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 419,
+     "first": [
+      {
+       "path": "G.S.AL.rwg",
+       "a": "1.4815162648739348",
+       "b": "1.4815162648739344"
+      },
+      {
+       "path": "G.S.AL.mig",
+       "a": "0.7217468303925448",
+       "b": "0.7217468303925443"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 13,
+      "rng": [
+       1094491341,
+       -1516270485
+      ],
+      "step": 126.87184300000081,
+      "serialize": 20.93054200000006,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1972769,
+      "sha256": "7ebac5ef6ecc345a7736dfe0e8f6b17e47d6735c25d6d22d9d5adc4e1ca4a386"
+     },
+     "browser": {
+      "q": 13,
+      "rng": [
+       1094491341,
+       -1516270485
+      ],
+      "step": 55.79999999998836,
+      "serialize": 18.899999999965075,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1973196,
+      "sha256": "f9747a51bc076d5178210568ef7c6a0c03a5a71deaa8257122c0f1bdfc7ca355"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 441,
+     "first": [
+      {
+       "path": "G.S.AL.mig",
+       "a": "0.7082894934779455",
+       "b": "0.70828949347795"
+      },
+      {
+       "path": "G.S.AL.ec.ind[0].fm",
+       "a": "1.1637613981881199",
+       "b": "1.1637613981881196"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 14,
+      "rng": [
+       1240857132,
+       -1633245782
+      ],
+      "step": 152.5799509999997,
+      "serialize": 20.902862999999343,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2031004,
+      "sha256": "95bb0dc9becf989d4c40c5e512887c3477a7ce07a6602ff86503eff850e837bf"
+     },
+     "browser": {
+      "q": 14,
+      "rng": [
+       1240857132,
+       -1633245782
+      ],
+      "step": 52.40000000002328,
+      "serialize": 17.29999999998836,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2031212,
+      "sha256": "f09fee0bc0cbfc3524ee9a806ee0e2de47cdd46a4388f61d28541942ca7c9334"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "3.046638991419845",
+       "b": "3.0466389914198455"
+      },
+      {
+       "path": "G.S.AL.pov",
+       "a": "11.89073356439389",
+       "b": "11.890733564393882"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 15,
+      "rng": [
+       1117996197,
+       43463234
+      ],
+      "step": 262.0159709999989,
+      "serialize": 24.063560999999027,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2133249,
+      "sha256": "ee33c05923d1e0d83e9f4a9545597bd04c0d0b736a6f5aac0409aa6191f00dc3"
+     },
+     "browser": {
+      "q": 15,
+      "rng": [
+       1117996197,
+       43463234
+      ],
+      "step": 119.40000000002328,
+      "serialize": 20,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2133588,
+      "sha256": "2a386e7b9ae2bd6b57e8b97678564d1d405cc53b98c8130f1bf4f1ae09d8c7be"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "3.0209396861019373",
+       "b": "3.0209396861019377"
+      },
+      {
+       "path": "G.S.AL.inv",
+       "a": "1.013380768506105",
+       "b": "1.0133807685061047"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 16,
+      "rng": [
+       -1282378795,
+       -991417721
+      ],
+      "step": 113.89051300000028,
+      "serialize": 24.79207299999871,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2199884,
+      "sha256": "566dbe00ad511932741e7f0e3370bd5ba9982cde44549e6afcd88a703458f5f9"
+     },
+     "browser": {
+      "q": 16,
+      "rng": [
+       -1282378795,
+       -991417721
+      ],
+      "step": 61.29999999998836,
+      "serialize": 22.600000000034925,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2200787,
+      "sha256": "b8cc803a6847ce56ea8acd411c06f147d3446a66ea48712a5d7b23c4d8095297"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 238,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "3.045598465076287",
+       "b": "3.045598465076284"
+      },
+      {
+       "path": "G.S.AL.inv",
+       "a": "1.0141076495495827",
+       "b": "1.0141076495495824"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 17,
+      "rng": [
+       1895282952,
+       1355008465
+      ],
+      "step": 91.08906299999944,
+      "serialize": 26.42787899999894,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2269266,
+      "sha256": "2b9d4174cb355626d98b20e023d5b4ba22ee611a2d3c102bf91e9f3cdfa17d9a"
+     },
+     "browser": {
+      "q": 17,
+      "rng": [
+       1895282952,
+       1355008465
+      ],
+      "step": 51.600000000034925,
+      "serialize": 24.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2269815,
+      "sha256": "8288ad72ac6fc282f16ffcf85e8a677764b5c3c2fec214de98b6fc23d73c559f"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 238,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "3.0650637370165064",
+       "b": "3.065063737016505"
+      },
+      {
+       "path": "G.S.AL.inv",
+       "a": "1.0141716753348018",
+       "b": "1.0141716753348016"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 18,
+      "rng": [
+       -1606330283,
+       -593532645
+      ],
+      "step": 94.14245699999992,
+      "serialize": 33.22021499999937,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2327817,
+      "sha256": "0b4d050d0d96e3e6d77fff47338a83bf3f4019407f0856f349319d590c11f42b"
+     },
+     "browser": {
+      "q": 18,
+      "rng": [
+       -1606330283,
+       -593532645
+      ],
+      "step": 57,
+      "serialize": 29.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2328116,
+      "sha256": "31e679235b104c410928ff4f8e8aa4bde73b04e23bba3fca07db9f71a0560f39"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.299326928295173",
+       "b": "5.299326928295174"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.291099930626211",
+       "b": "3.2910999306262108"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 19,
+      "rng": [
+       -797823622,
+       -86248572
+      ],
+      "step": 106.1371280000003,
+      "serialize": 25.792939999999362,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2353761,
+      "sha256": "447368762e9b8c772d5284894be5b6b8ab825958e34b2192095382b0666b75c8"
+     },
+     "browser": {
+      "q": 19,
+      "rng": [
+       -797823622,
+       -86248572
+      ],
+      "step": 92.70000000001164,
+      "serialize": 30.20000000001164,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2354329,
+      "sha256": "e6392befaeccb9b6c8315cf94a92b339eed14b34867f8913c74e681d1fd0b0ef"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.308633220159553",
+       "b": "5.308633220159556"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.3845196476652637",
+       "b": "3.384519647665262"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 20,
+      "rng": [
+       1213743979,
+       364670604
+      ],
+      "step": 77.31982100000096,
+      "serialize": 26.942071000001306,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2392993,
+      "sha256": "d79316d04f124c488811eb19b81450e5af7a73c4cd1c45edae6cea1b377fefcc"
+     },
+     "browser": {
+      "q": 20,
+      "rng": [
+       1213743979,
+       364670604
+      ],
+      "step": 54,
+      "serialize": 28.79999999998836,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2393539,
+      "sha256": "941de192be5c300728acd7f88e97d987ceefd26999526ef0b04de4a886d114df"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.317731346310396",
+       "b": "5.317731346310398"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.3397108797079564",
+       "b": "3.3397108797079573"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 21,
+      "rng": [
+       999191488,
+       2143202317
+      ],
+      "step": 115.14947100000063,
+      "serialize": 30.654461000000083,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2427251,
+      "sha256": "3fb8f8d4c40db0dc7f758e3885fc5646a269ee858fb48eee68b22b6f7d723a3a"
+     },
+     "browser": {
+      "q": 21,
+      "rng": [
+       999191488,
+       2143202317
+      ],
+      "step": 48.29999999998836,
+      "serialize": 26.29999999998836,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2427788,
+      "sha256": "42ce6a4cecd7c5cd20f7202c4bbf95ad3cd89072e86ee2c76401f15ec97d80b5"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 72,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.326803778984616",
+       "b": "5.326803778984621"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.339709551273114",
+       "b": "3.3397095512731148"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 22,
+      "rng": [
+       -1934527274,
+       -437174463
+      ],
+      "step": 115.99779200000012,
+      "serialize": 29.4422650000015,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2446866,
+      "sha256": "f8f1fb0b5a8800877772b884d0f3d913a982c855e41c9066bcd98cb3df1f1829"
+     },
+     "browser": {
+      "q": 22,
+      "rng": [
+       -1934527274,
+       -437174463
+      ],
+      "step": 61.29999999998836,
+      "serialize": 23.29999999998836,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2447677,
+      "sha256": "a571976653068c7e761e021c5329f89434d44fb563763a10be60d212820f6e91"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 72,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.335879258654668",
+       "b": "5.33587925865467"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.4680618375702714",
+       "b": "3.4680618375702723"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 23,
+      "rng": [
+       -801293169,
+       167686804
+      ],
+      "step": 284.69173299999966,
+      "serialize": 32.44927500000085,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2531858,
+      "sha256": "83b97da03e9beaaef910a9e8f1615baf56a0d9bd954a43821f55f6602e1b5b39"
+     },
+     "browser": {
+      "q": 23,
+      "rng": [
+       -801293169,
+       167686804
+      ],
+      "step": 192.79999999998836,
+      "serialize": 26.600000000034925,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2532304,
+      "sha256": "c398e4f2bcc2779921d20d2ab2ac437a5b8748bc027b91c2b51efff71fff85b8"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 72,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.3447427740375",
+       "b": "5.3447427740375035"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.842905398193621",
+       "b": "3.842905398193624"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 24,
+      "rng": [
+       -362195796,
+       -1780854306
+      ],
+      "step": 95.25149099999908,
+      "serialize": 27.866534999999203,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2550508,
+      "sha256": "997f863fa653c561bd869c2ccebefe75068c274568ae24db5f3d6cc05f3c1e30"
+     },
+     "browser": {
+      "q": 24,
+      "rng": [
+       -362195796,
+       -1780854306
+      ],
+      "step": 67.59999999997672,
+      "serialize": 30.20000000001164,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2551301,
+      "sha256": "0b7d2583d5e8aa094eae2221fb4cd62e065448f93f194335ab28276ae31d498b"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 72,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.3533581907993195",
+       "b": "5.353358190799323"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.395331378862075",
+       "b": "4.3953313788620765"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 25,
+      "rng": [
+       -1016760366,
+       54042304
+      ],
+      "step": 109.18246900000122,
+      "serialize": 32.175983000001,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2575563,
+      "sha256": "9a93ae1c53799e9c7475acfbb83abb3eb03a8c8cf84db9ca073077db2253e19c"
+     },
+     "browser": {
+      "q": 25,
+      "rng": [
+       -1016760366,
+       54042304
+      ],
+      "step": 44.09999999997672,
+      "serialize": 23.5,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2576188,
+      "sha256": "e9226f35d4dda749fd73aab176d220a0786ef6923b1afa098baad3735914bc34"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.361721411781152",
+       "b": "5.361721411781155"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.688566969379764",
+       "b": "4.688566969379766"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 26,
+      "rng": [
+       283877768,
+       -830227357
+      ],
+      "step": 143.73245300000053,
+      "serialize": 88.91324899999927,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2607478,
+      "sha256": "62fd29f2980f45847ce1b35cd73c67c15015b28b952c29154b2bf7d42e20d5ed"
+     },
+     "browser": {
+      "q": 26,
+      "rng": [
+       283877768,
+       -830227357
+      ],
+      "step": 88.40000000002328,
+      "serialize": 38.09999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2607819,
+      "sha256": "cbf85a01457f4d87877a3873ddde5f1a36720d66886fe4cc2e850b3f4c312211"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.369911471540306",
+       "b": "5.369911471540308"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.6813184304824",
+       "b": "4.681318430482402"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 27,
+      "rng": [
+       -1401322254,
+       -131119693
+      ],
+      "step": 142.63883799999894,
+      "serialize": 30.55394399999932,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2635693,
+      "sha256": "f19d8e239278b3bb6b8e44ca4cfd8968df9bcfda748576d01daed5d45a0eb509"
+     },
+     "browser": {
+      "q": 27,
+      "rng": [
+       -1401322254,
+       -131119693
+      ],
+      "step": 51.40000000002328,
+      "serialize": 26.79999999998836,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2636375,
+      "sha256": "5a4a003cd8fb164a7b4e3278924afdcd72c0d09e085f2c8bf2972de661778970"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.378030462939686",
+       "b": "5.378030462939688"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.551205740214164",
+       "b": "4.551205740214165"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 28,
+      "rng": [
+       -465847905,
+       951635153
+      ],
+      "step": 119.3024179999993,
+      "serialize": 36.90712699999858,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2662887,
+      "sha256": "eae8ff4ef0600ac4f1dde0b72c3975ab447b7bd2ac2d7179089e0a6d88b5a74f"
+     },
+     "browser": {
+      "q": 28,
+      "rng": [
+       -465847905,
+       951635153
+      ],
+      "step": 43,
+      "serialize": 35.600000000034925,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2663490,
+      "sha256": "b3dc2971f40adc23998b32381ca6944cba1118a77e6b734e3a0a51e75f93b810"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.386106728353506",
+       "b": "5.386106728353508"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.686997856920244",
+       "b": "4.686997856920246"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 29,
+      "rng": [
+       462964850,
+       -932964760
+      ],
+      "step": 100.96787100000074,
+      "serialize": 38.654694000000745,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2686109,
+      "sha256": "f43bfd7187ad11df05a756c7b64c91f620e88323aa3d8c79145da8bf9e6136b4"
+     },
+     "browser": {
+      "q": 29,
+      "rng": [
+       462964850,
+       -932964760
+      ],
+      "step": 46.899999999965075,
+      "serialize": 23.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2687123,
+      "sha256": "33d76f7d447df3123b95fcdd194139bd7f77dad657b79dca15002b0f0a9ebae5"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.394094484653965",
+       "b": "5.394094484653967"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.4376348841361795",
+       "b": "4.437634884136181"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 30,
+      "rng": [
+       -1820434845,
+       1349520229
+      ],
+      "step": 109.96461099999942,
+      "serialize": 31.534295999997994,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2716607,
+      "sha256": "2fff0893ce7522d1b480ba70b3f13d990cfaebbc060aa564e02dad5f6ad5f70b"
+     },
+     "browser": {
+      "q": 30,
+      "rng": [
+       -1820434845,
+       1349520229
+      ],
+      "step": 41.600000000034925,
+      "serialize": 27.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2717168,
+      "sha256": "d702a9ef5c9bb6bd4de554d9d3bc7b0cde194201b4bf35a47721b01865a04d02"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.402034279685981",
+       "b": "5.402034279685982"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.178183387662984",
+       "b": "4.178183387662985"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 31,
+      "rng": [
+       -109313876,
+       -234771802
+      ],
+      "step": 235.34755099999893,
+      "serialize": 34.23664199999985,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2848661,
+      "sha256": "fca251a9803ece9bfd3780a41f75cbfb02cff2ecbec4d200c5d1ae774b42bdb1"
+     },
+     "browser": {
+      "q": 31,
+      "rng": [
+       -109313876,
+       -234771802
+      ],
+      "step": 105,
+      "serialize": 33.5,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2849083,
+      "sha256": "b80ff32db143673bf3ca72198833d15afd73f92c535b16611461a0c35e8985ec"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.40992257111139",
+       "b": "5.409922571111392"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.812964305325332",
+       "b": "3.812964305325333"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 32,
+      "rng": [
+       954042867,
+       216147374
+      ],
+      "step": 128.54801899999802,
+      "serialize": 36.87228099999993,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2921410,
+      "sha256": "aacb411757263ba81028e5b3d0a962576dc0fa741044a15efe71a7f5c0674369"
+     },
+     "browser": {
+      "q": 32,
+      "rng": [
+       954042867,
+       216147374
+      ],
+      "step": 83,
+      "serialize": 43.100000000034925,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 2922308,
+      "sha256": "5629fcfd5701a92c5581e6610f649ce81b54dc72a136e7380f27d58dff703449"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.417938960880956",
+       "b": "5.417938960880958"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.7152047011802942",
+       "b": "3.715204701180293"
+      }
+     ]
+    }
+   ],
+   "firstMismatch": {
+    "q": 0,
+    "bytes": false,
+    "rng": true,
+    "outcomes": true,
+    "offset": 3616,
+    "first": [
+     {
+      "path": "G.S.AL.ec.hh[2].hd",
+      "a": "0.02069681459629275",
+      "b": "0.020696814596292752"
+     },
+     {
+      "path": "G.S.AK.ec.hh[3].hd",
+      "a": "0.05247859841780002",
+      "b": "0.052478598417800025"
+     }
+    ]
+   },
+   "browserToNode": [
+    {
+     "q": 16,
+     "rng": [
+      -1282378795,
+      -991417721
+     ],
+     "step": 0.00045200000022305176,
+     "serialize": 29.08399300000019,
+     "loadMs": 52.03978000000279,
+     "elections": [],
+     "off": -1,
+     "utf8": 2200787,
+     "sha256": "b8cc803a6847ce56ea8acd411c06f147d3446a66ea48712a5d7b23c4d8095297",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 238,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "3.045598465076287",
+        "b": "3.045598465076284"
+       },
+       {
+        "path": "G.S.AL.inv",
+        "a": "1.0141076495495827",
+        "b": "1.0141076495495824"
+       }
+      ]
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      1895282952,
+      1355008465
+     ],
+     "step": 162.75783899999806,
+     "serialize": 31.835951999997633,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "utf8": 2269807,
+     "sha256": "dc807fb6f7339857cdd386264413c46cfd7719182e37fde7ab179f7635bd5a07",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 19294,
+      "first": [
+       {
+        "path": "G.S.AL.en.g.coal",
+        "a": "12.414919925587087",
+        "b": "12.414919925587085"
+       },
+       {
+        "path": "G.S.AL.en.co2",
+        "a": "26.051853475315372",
+        "b": "26.05185347531537"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 238,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "3.0650637370165064",
+        "b": "3.065063737016505"
+       },
+       {
+        "path": "G.S.AL.inv",
+        "a": "1.0141716753348018",
+        "b": "1.0141716753348016"
+       }
+      ]
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -1606330283,
+      -593532645
+     ],
+     "step": 90.97717400000329,
+     "serialize": 32.294856000000436,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "utf8": 2328117,
+     "sha256": "6ae42be501f3b263e86fb2762ba80a7819b348e6a9e1321c2a33197a5aaa060b",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 10672,
+      "first": [
+       {
+        "path": "G.S.AL.ec.hh[0].hd",
+        "a": "0.14589368178745174",
+        "b": "0.1458936817874517"
+       },
+       {
+        "path": "G.S.AL.ec.hard",
+        "a": "0.052100390842719765",
+        "b": "0.05210039084271975"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.299326928295173",
+        "b": "5.299326928295174"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "3.291099930626211",
+        "b": "3.2910999306262108"
+       }
+      ]
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -797823622,
+      -86248572
+     ],
+     "step": 105.75970200000302,
+     "serialize": 32.40946900000199,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "utf8": 2354320,
+     "sha256": "66769dff92767a0acea4944d40f2d9150449a12dd05f08e25c88db3dd6d24257",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 19760,
+      "first": [
+       {
+        "path": "G.S.AL.en.fcl",
+        "a": "1.6092443121937736",
+        "b": "1.6092443121937738"
+       },
+       {
+        "path": "G.S.AL.en.g.coal",
+        "a": "11.68113079458053",
+        "b": "11.681130794580529"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.308633220159553",
+        "b": "5.308633220159556"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "3.3845196476652637",
+        "b": "3.384519647665262"
+       }
+      ]
+     }
+    }
+   ],
+   "nodeToBrowser": [
+    {
+     "q": 16,
+     "rng": [
+      -1282378795,
+      -991417721
+     ],
+     "step": 0,
+     "serialize": 44,
+     "loadMs": 88.79999999998836,
+     "elections": [],
+     "off": -1,
+     "utf8": 2199884,
+     "sha256": "566dbe00ad511932741e7f0e3370bd5ba9982cde44549e6afcd88a703458f5f9",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 238,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "3.045598465076284",
+        "b": "3.045598465076287"
+       },
+       {
+        "path": "G.S.AL.inv",
+        "a": "1.0141076495495824",
+        "b": "1.0141076495495827"
+       }
+      ]
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      1895282952,
+      1355008465
+     ],
+     "step": 153.30000000004657,
+     "serialize": 27.099999999976717,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "utf8": 2269693,
+     "sha256": "39b2ec718addec5dbfe49d91ef1f7560f1cf9aab1fec528c37dd9131be5cc2b1",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 19305,
+      "first": [
+       {
+        "path": "G.S.AL.en.g.coal",
+        "a": "12.414919925587085",
+        "b": "12.414919925587087"
+       },
+       {
+        "path": "G.S.AL.en.co2",
+        "a": "26.05185347531537",
+        "b": "26.051853475315372"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 238,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "3.065063737016505",
+        "b": "3.0650637370165064"
+       },
+       {
+        "path": "G.S.AL.inv",
+        "a": "1.0141716753348016",
+        "b": "1.0141716753348018"
+       }
+      ]
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -1606330283,
+      -593532645
+     ],
+     "step": 60.40000000002328,
+     "serialize": 25.70000000001164,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "utf8": 2328258,
+     "sha256": "0cc1dfe714cc9d1f302c7616535a9dde4c8116a9889683421cc96bdea6e00ea8",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 31348,
+      "first": [
+       {
+        "path": "G.S.AK.ec.hh[0].hd",
+        "a": "0.5413272513128474",
+        "b": "0.5413272513128475"
+       },
+       {
+        "path": "G.S.AK.ec.hard",
+        "a": "0.18830140689611485",
+        "b": "0.18830140689611488"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.299326928295174",
+        "b": "5.299326928295173"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "3.2910999306262108",
+        "b": "3.291099930626211"
+       }
+      ]
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -797823622,
+      -86248572
+     ],
+     "step": 54.300000000046566,
+     "serialize": 26.199999999953434,
+     "loadMs": null,
+     "elections": [],
+     "off": -1,
+     "utf8": 2354199,
+     "sha256": "851d040f24865d41ab3e6f728e622480c694577197ba9948750c0a93f72b089e",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 32891,
+      "first": [
+       {
+        "path": "G.S.AK.ec.hh[4].hd",
+        "a": "0.009200357220118879",
+        "b": "0.009200357220118877"
+       },
+       {
+        "path": "G.S.AZ.ec.hh[0].hd",
+        "a": "0.1468148703616233",
+        "b": "0.14681487036162333"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.308633220159556",
+        "b": "5.308633220159553"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "3.384519647665262",
+        "b": "3.3845196476652637"
+       }
+      ]
+     }
+    }
+   ],
+   "pass": false,
+   "wallMs": 21322.144
+  },
+  {
+   "job": {
+    "st": "AZ",
+    "pt": "R",
+    "strategy": "chaos",
+    "sd": 660239,
+    "q": 32
+   },
+   "direct": [
+    {
+     "node": {
+      "q": 0,
+      "rng": [
+       282674001,
+       162600036
+      ],
+      "step": 0.000534999999217689,
+      "serialize": 7.884346999999252,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 630277,
+      "sha256": "650e4fbf9634f8bab3d7a0f793d6e16b747287e7640dca31f56fb4ecb9d784a8"
+     },
+     "browser": {
+      "q": 0,
+      "rng": [
+       282674001,
+       162600036
+      ],
+      "step": 0,
+      "serialize": 12.100000000034925,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 630277,
+      "sha256": "48ab91f8914250243bd9e783069d92496997326d58a7be7acc0099686078b3fb"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 9858,
+     "first": [
+      {
+       "path": "G.S.AK.ec.hh[4].hd",
+       "a": "0.002980449978494623",
+       "b": "0.002980449978494624"
+      },
+      {
+       "path": "G.S.AZ.ec.hh[0].hd",
+       "a": "0.37261151093347106",
+       "b": "0.3726115109334711"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 1,
+      "rng": [
+       -1936784497,
+       1989920346
+      ],
+      "step": 137.45100399999865,
+      "serialize": 12.746996999998373,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 922109,
+      "sha256": "7e33fccd7e1084df2b6e7b28bee2c60cc6f53f732a91967f0801dfc1f4cfebb7"
+     },
+     "browser": {
+      "q": 1,
+      "rng": [
+       -1936784497,
+       1989920346
+      ],
+      "step": 111,
+      "serialize": 13.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 922531,
+      "sha256": "1e0b318fe48cf610171960986fce332e7c746d68d61e461139cb79805f6a6071"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 16000,
+     "first": [
+      {
+       "path": "G.S.AK.ec.hh[3].hd",
+       "a": "0.010764260370223896",
+       "b": "0.010764260370223898"
+      },
+      {
+       "path": "G.S.AZ.ec.hh[3].hd",
+       "a": "0.033712316954661696",
+       "b": "0.03371231695466169"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 2,
+      "rng": [
+       -22794090,
+       1241109379
+      ],
+      "step": 124.20191800000248,
+      "serialize": 10.835516999999527,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1001853,
+      "sha256": "e8224fa4dc34d856dc6d00142649b365cd7539de5712d5f4f5321b6323f18ef0"
+     },
+     "browser": {
+      "q": 2,
+      "rng": [
+       -22794090,
+       1241109379
+      ],
+      "step": 69.80000000004657,
+      "serialize": 17.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1002294,
+      "sha256": "131cf3f1dafdaf9d6ac86900695168cea189af28b0669e32955a450eaea37eb5"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 69389,
+     "first": [
+      {
+       "path": "G.S.CO.en.rb",
+       "a": "39005.1389685681",
+       "b": "39005.13896856752"
+      },
+      {
+       "path": "G.S.CO.en.base",
+       "a": "10.206388605228256",
+       "b": "10.206388605228184"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 3,
+      "rng": [
+       251454095,
+       -1339267401
+      ],
+      "step": 140.24583200000052,
+      "serialize": 15.17972699999882,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1103314,
+      "sha256": "18ea996d58b0cb50e5b7c5cbbb1ad213dd4e148bc43e8767dcb54381c7715a0f"
+     },
+     "browser": {
+      "q": 3,
+      "rng": [
+       251454095,
+       -1339267401
+      ],
+      "step": 97.20000000001164,
+      "serialize": 15.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1103753,
+      "sha256": "02a85646fef66c2a981fe90f0c8374ccdbe154fdfd612d16004433fdaea344ba"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 5289,
+     "first": [
+      {
+       "path": "G.S.AL.ec.hh[2].hd",
+       "a": "0.046826454293197255",
+       "b": "0.04682645429319725"
+      },
+      {
+       "path": "G.S.AZ.ec.hh[1].hd",
+       "a": "0.16665915155493172",
+       "b": "0.1666591515549317"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 4,
+      "rng": [
+       -862520657,
+       -1456242698
+      ],
+      "step": 179.90974800000185,
+      "serialize": 25.772177999999258,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1181438,
+      "sha256": "905755eb7e79dbcfde4a7a2b82854b8e88a1baabe4756a66b9960cd8fd9fb9eb"
+     },
+     "browser": {
+      "q": 4,
+      "rng": [
+       -862520657,
+       -1456242698
+      ],
+      "step": 123.80000000004657,
+      "serialize": 18.29999999998836,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1181835,
+      "sha256": "69552ae014ab50d0151326e7fd6e619a599054656174f2846144caabf908ba34"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 11339,
+     "first": [
+      {
+       "path": "G.S.AL.en.fcl",
+       "a": "1.7183327031731879",
+       "b": "1.7183327031732063"
+      },
+      {
+       "path": "G.S.AL.en.p",
+       "a": "10.572819099203516",
+       "b": "10.572819099203535"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 5,
+      "rng": [
+       675398868,
+       -941382325
+      ],
+      "step": 92.15075699999943,
+      "serialize": 15.968589000000065,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1242624,
+      "sha256": "e325b91e562f388976de508c9eedae0b06d326d3beba56a9c6fddc5c2e9cbb5b"
+     },
+     "browser": {
+      "q": 5,
+      "rng": [
+       675398868,
+       -941382325
+      ],
+      "step": 61,
+      "serialize": 12.799999999988358,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1243055,
+      "sha256": "1b9aa4e36819885880a8671752dd604912846373cb33d210d2fd4092074c5484"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 2925,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[0].m",
+       "a": "9.171618311799778",
+       "b": "9.171618311799776"
+      },
+      {
+       "path": "G.S.AL.ec.ind[0].fm",
+       "a": "1.147536651626994",
+       "b": "1.1475366516269938"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 6,
+      "rng": [
+       494482374,
+       773208191
+      ],
+      "step": 107.16661300000123,
+      "serialize": 22.176054999999906,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1353833,
+      "sha256": "76c4d1f5a048d19ff20cca3844846fdf0a07d2b3900bdeb772e9fa0f9be2a627"
+     },
+     "browser": {
+      "q": 6,
+      "rng": [
+       494482374,
+       773208191
+      ],
+      "step": 64.29999999998836,
+      "serialize": 14.100000000034925,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1354291,
+      "sha256": "3d6f70f27e63453dc585a55b63e89213e306a0f9ad67901979e104452e1f2b9c"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 3648,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[0].m",
+       "a": "9.145345870921314",
+       "b": "9.145345870921313"
+      },
+      {
+       "path": "G.S.AL.ec.ind[0].fm",
+       "a": "1.1450981263157078",
+       "b": "1.1450981263157076"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 7,
+      "rng": [
+       300431969,
+       2088998925
+      ],
+      "step": 217.89127200000075,
+      "serialize": 30.797029999997903,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": true,
+        "q": 7
+       }
+      ],
+      "off": 0,
+      "utf8": 1450848,
+      "sha256": "11d9073f904068bf2c2acce61ab4b6ee6ea6054363d38169e8c2248ae0c29558"
+     },
+     "browser": {
+      "q": 7,
+      "rng": [
+       300431969,
+       2088998925
+      ],
+      "step": 108.30000000004657,
+      "serialize": 15.899999999965075,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2028,
+        "office": "seat",
+        "title": "2028 State legislative seat election",
+        "won": true,
+        "q": 7
+       }
+      ],
+      "off": 0,
+      "utf8": 1451274,
+      "sha256": "f8b52bec38321eb5919a212a14ba0f14edc2bbb691e541121d3ca176c58c0c3a"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 3853,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[0].inv",
+       "a": "0.9761969559570557",
+       "b": "0.9761969559570556"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].m",
+       "a": "7.06632821693908",
+       "b": "7.0663282169390795"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 8,
+      "rng": [
+       -565354295,
+       572893594
+      ],
+      "step": 153.9202490000025,
+      "serialize": 22.404451999998855,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1537048,
+      "sha256": "a14fd0a2b986521f287662e25d62ae0bff6d0aa271f6491276933d4d174e4460"
+     },
+     "browser": {
+      "q": 8,
+      "rng": [
+       -565354295,
+       572893594
+      ],
+      "step": 100.30000000004657,
+      "serialize": 52.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1537482,
+      "sha256": "b808b61758a4134955619e49ca6ce1b08a8181825f57846a7b93dbde7b77d425"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 4144,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[1].m",
+       "a": "7.127450933759025",
+       "b": "7.127450933759024"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].inv",
+       "a": "0.9717916066366434",
+       "b": "0.9717916066366433"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 9,
+      "rng": [
+       -772330486,
+       1655648440
+      ],
+      "step": 133.52579499999774,
+      "serialize": 16.8139110000011,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1603736,
+      "sha256": "707821cd6ca87ac456b2b96376e33eca1ca47b04f983dd3d17b5d065992cec7a"
+     },
+     "browser": {
+      "q": 9,
+      "rng": [
+       -772330486,
+       1655648440
+      ],
+      "step": 80.09999999997672,
+      "serialize": 14.799999999988358,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1604214,
+      "sha256": "3153a0ec196d5dfa068e1c019c99e9da470ca2d122ec2c43115f554c236d21c0"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 4320,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[1].m",
+       "a": "7.194469105049123",
+       "b": "7.194469105049122"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].fm",
+       "a": "1.1269033769881422",
+       "b": "1.126903376988142"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 10,
+      "rng": [
+       -1930848332,
+       -292892670
+      ],
+      "step": 156.3040460000011,
+      "serialize": 20.73170200000095,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1684962,
+      "sha256": "07dd9a3293cc2ec6a03973bf1f25dc9805003096e4c4486acc143064154384c6"
+     },
+     "browser": {
+      "q": 10,
+      "rng": [
+       -1930848332,
+       -292892670
+      ],
+      "step": 98.5,
+      "serialize": 34.100000000034925,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1685467,
+      "sha256": "3e9d1dc54fcc6a443fef1908ea3935b360701190363d99f6073a69ea6f9b9934"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 4812,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[1].inv",
+       "a": "0.9569773451387784",
+       "b": "0.9569773451387783"
+      },
+      {
+       "path": "G.S.AL.ec.hh[2].hd",
+       "a": "0.05007867394993357",
+       "b": "0.05007867394993358"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 11,
+      "rng": [
+       1855920185,
+       406214994
+      ],
+      "step": 173.85215600000083,
+      "serialize": 31.12040799999886,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1760355,
+      "sha256": "b00a4cfa7a9c4ce591957da32d8058e4e7e5df6b47dfd0f166f550c23570f8a9"
+     },
+     "browser": {
+      "q": 11,
+      "rng": [
+       1855920185,
+       406214994
+      ],
+      "step": 73.29999999998836,
+      "serialize": 31.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1760801,
+      "sha256": "19d981c9e3f57c19b1665aa4ea7b929876fcde4f47f5268a11907edb3e3bccbb"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 4966,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[1].inv",
+       "a": "0.9505182159443143",
+       "b": "0.9505182159443142"
+      },
+      {
+       "path": "G.S.AL.ec.hh[4].hd",
+       "a": "0.006010789387001014",
+       "b": "0.0060107893870010145"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 12,
+      "rng": [
+       -849008192,
+       2056864313
+      ],
+      "step": 239.75744499999928,
+      "serialize": 112.98801300000196,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1860345,
+      "sha256": "0f5cd9d7e8ef95d429e69cc71d69d3aa4dd80e9e020d4925811e2508bd794ef8"
+     },
+     "browser": {
+      "q": 12,
+      "rng": [
+       -849008192,
+       2056864313
+      ],
+      "step": 98.59999999997672,
+      "serialize": 44.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1860828,
+      "sha256": "6460347373e22cc5925c1d44755ed14aa9af659915ccd1601a98e096421da264"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 5082,
+     "first": [
+      {
+       "path": "G.S.AL.ec.ind[0].fm",
+       "a": "1.1337912591690893",
+       "b": "1.133791259169089"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].d",
+       "a": "1.0063026972314093",
+       "b": "1.0063026972314095"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 13,
+      "rng": [
+       -999619486,
+       -1155348137
+      ],
+      "step": 163.10111899999902,
+      "serialize": 25.804862000000867,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1899287,
+      "sha256": "93a654780e7c0f04f96a55db3a292c4377d0b3bada7521fe1f325c6fd095ca86"
+     },
+     "browser": {
+      "q": 13,
+      "rng": [
+       -999619486,
+       -1155348137
+      ],
+      "step": 96.5,
+      "serialize": 16.70000000001164,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1899665,
+      "sha256": "f9fbb702ea21fdaca5e046f81b301e02e83778a2f1c4c44e07be82cfe6f459e4"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 346,
+     "first": [
+      {
+       "path": "G.S.AL.mood",
+       "a": "0.3094377402131713",
+       "b": "0.3094377402131714"
+      },
+      {
+       "path": "G.S.AL.rwg",
+       "a": "1.2252327391282547",
+       "b": "1.2252327391282551"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 14,
+      "rng": [
+       -510818810,
+       -1904159104
+      ],
+      "step": 106.49457199999961,
+      "serialize": 41.25144100000034,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1981374,
+      "sha256": "42f0e071942887589eeffad63e96c89ac6402c42b338e9efc70cc34b3027bb5f"
+     },
+     "browser": {
+      "q": 14,
+      "rng": [
+       -510818810,
+       -1904159104
+      ],
+      "step": 52.29999999998836,
+      "serialize": 16.600000000034925,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1981420,
+      "sha256": "6f5e5bb6e3fd706ad870046b773aecc2769e728f833afc4a60d038db87ceca96"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 238,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "3.7416401244097903",
+       "b": "3.741640124409788"
+      },
+      {
+       "path": "G.S.AL.mood",
+       "a": "0.38321907631802965",
+       "b": "0.3832190763180326"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 15,
+      "rng": [
+       739718619,
+       596209173
+      ],
+      "step": 166.312457,
+      "serialize": 39.68125700000019,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2030,
+        "office": "seat",
+        "title": "2030 State legislative seat election",
+        "won": true,
+        "q": 15
+       }
+      ],
+      "off": 0,
+      "utf8": 2064294,
+      "sha256": "7acef4c5a733f26577091fa1150e46d4ac97a0b6bbdafa92c8c8bd2db9f8b950"
+     },
+     "browser": {
+      "q": 15,
+      "rng": [
+       739718619,
+       596209173
+      ],
+      "step": 101.20000000001164,
+      "serialize": 20.400000000023283,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2030,
+        "office": "seat",
+        "title": "2030 State legislative seat election",
+        "won": true,
+        "q": 15
+       }
+      ],
+      "off": 0,
+      "utf8": 2064662,
+      "sha256": "ca4b904bcc373dd332a917481870e0a85d23f13e4f3777c2f210d34be6caf762"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "3.7563980636073295",
+       "b": "3.7563980636073264"
+      },
+      {
+       "path": "G.S.AL.mood",
+       "a": "0.3746659670942462",
+       "b": "0.37466596709424904"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 16,
+      "rng": [
+       434250528,
+       -1984167607
+      ],
+      "step": 121.70843099999911,
+      "serialize": 31.466185999997833,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2136290,
+      "sha256": "5e6ee68f583726ccb3b33c46602370125d11a11ca5f89236657e1a4e38e5e0fe"
+     },
+     "browser": {
+      "q": 16,
+      "rng": [
+       434250528,
+       -1984167607
+      ],
+      "step": 79.59999999997672,
+      "serialize": 31.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2136999,
+      "sha256": "e0eec89befa23d03a133bc4d8c75e49248e851536a53619c4656ea2a55770e09"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 238,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "4.114631323707261",
+       "b": "4.114631323707255"
+      },
+      {
+       "path": "G.S.AL.pov",
+       "a": "10.311331280433219",
+       "b": "10.311331280433215"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 17,
+      "rng": [
+       -1002761006,
+       -269577091
+      ],
+      "step": 137.7374540000019,
+      "serialize": 31.474237000002177,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2212906,
+      "sha256": "e99a3f443723b0a82025e41e56db73c40e1637e0c7c3c68d7a03d8af996f6adb"
+     },
+     "browser": {
+      "q": 17,
+      "rng": [
+       -1002761006,
+       -269577091
+      ],
+      "step": 76.89999999996508,
+      "serialize": 28,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2213357,
+      "sha256": "46b7e00bfa381c64cb6c70e149424bda78683150e60eb8806ca2c3fe941da468"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 237,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "4.759966247246086",
+       "b": "4.759966247246078"
+      },
+      {
+       "path": "G.S.AL.inv",
+       "a": "0.9918268465817556",
+       "b": "0.9918268465817555"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 18,
+      "rng": [
+       -521536630,
+       2076849095
+      ],
+      "step": 101.01704600000085,
+      "serialize": 29.261223000001337,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2285069,
+      "sha256": "7f96ebb9aa44470393565beda318c5f00159eec44eecb52c14389c4929769a33"
+     },
+     "browser": {
+      "q": 18,
+      "rng": [
+       -521536630,
+       2076849095
+      ],
+      "step": 64.5,
+      "serialize": 26.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2285839,
+      "sha256": "2cc29a2a4a5af82d18c387caa418ef6ffeae58b579169dc2ff91d9d92331790c"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.233265821424563",
+       "b": "5.233265821424564"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "5.176180285640961",
+       "b": "5.176180285640955"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 19,
+      "rng": [
+       151511337,
+       425285070
+      ],
+      "step": 106.91627300000255,
+      "serialize": 116.33161700000346,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2349044,
+      "sha256": "b2ac69720597fd0286f3b2fc991ee3cb73527c4016d23091fa666556e938edb3"
+     },
+     "browser": {
+      "q": 19,
+      "rng": [
+       151511337,
+       425285070
+      ],
+      "step": 215.89999999996508,
+      "serialize": 51.70000000001164,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2349516,
+      "sha256": "9b6f34ef0b122e0cbab8e2f27d7e6bb93c0ba24e3044ed895f0e604e8f4c7d08"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 72,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.2398608977718295",
+       "b": "5.23986089777183"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "5.29710649282109",
+       "b": "5.297106492821086"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 20,
+      "rng": [
+       1707914259,
+       1571981113
+      ],
+      "step": 113.54972100000305,
+      "serialize": 32.95382899999822,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2388300,
+      "sha256": "ed8cb4e2bd2ebc8e811591424158ee71a9228ab89a80a4da3c921e5ae0beff0b"
+     },
+     "browser": {
+      "q": 20,
+      "rng": [
+       1707914259,
+       1571981113
+      ],
+      "step": 71,
+      "serialize": 26,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2388889,
+      "sha256": "ec21a115a1ae94ecc7f5246c2ff1386b7874cc3dfb1aab8a7e69795b3392e693"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.2463481048741905",
+       "b": "5.24634810487419"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "5.03372384715036",
+       "b": "5.033723847150357"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 21,
+      "rng": [
+       86655434,
+       -440501194
+      ],
+      "step": 120.59778599999845,
+      "serialize": 37.03684300000168,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2445912,
+      "sha256": "f496c4570abcc575e331293ea0689bd7c13c56d911e5f02d249df6fb065df735"
+     },
+     "browser": {
+      "q": 21,
+      "rng": [
+       86655434,
+       -440501194
+      ],
+      "step": 84.09999999997672,
+      "serialize": 31.900000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2445970,
+      "sha256": "7ed1d412c965ffc3b629ae41da9a71a988439b6cbb7bda7b8bf324251d604aa7"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "4.606697480265999",
+       "b": "4.606697480265997"
+      },
+      {
+       "path": "G.S.AL.inv",
+       "a": "0.9999682697564276",
+       "b": "0.9999682697564275"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 22,
+      "rng": [
+       -519120539,
+       1018324534
+      ],
+      "step": 108.82571499999904,
+      "serialize": 32.949399999997695,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2469199,
+      "sha256": "e731bb453acde65eebb22098d2672565242b0d23cdf07e8aad3311665641c24b"
+     },
+     "browser": {
+      "q": 22,
+      "rng": [
+       -519120539,
+       1018324534
+      ],
+      "step": 101.39999999996508,
+      "serialize": 28.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2469207,
+      "sha256": "eb6a4acbbd5a076d2b742833c603e4b0a8a9212e4fc5d1c1157f983fb5a61343"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "4.117436368126558",
+       "b": "4.117436368126557"
+      },
+      {
+       "path": "G.S.AL.pov",
+       "a": "10.102956394432455",
+       "b": "10.102956394432468"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 23,
+      "rng": [
+       -2118962572,
+       -110802818
+      ],
+      "step": 257.1393890000036,
+      "serialize": 57.42901300000085,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "utf8": 2539594,
+      "sha256": "a926b0b5043da0bfad96c3b9b610e3dc129ffd6dc1e8e2441e5895ff321b5f08"
+     },
+     "browser": {
+      "q": 23,
+      "rng": [
+       -2118962572,
+       -110802818
+      ],
+      "step": 166.09999999997672,
+      "serialize": 33.09999999997672,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "utf8": 2540299,
+      "sha256": "8cb7b3c670910d20a114b57f1131f94f1cea441884686b5e6e6db90e3f248e9b"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "3.8375988830995493",
+       "b": "3.837598883099549"
+      },
+      {
+       "path": "G.S.AL.mood",
+       "a": "1.0181639817426158",
+       "b": "1.0181639817426147"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 24,
+      "rng": [
+       -134369374,
+       -2123285125
+      ],
+      "step": 89.80156899999565,
+      "serialize": 38.69210000000021,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2578833,
+      "sha256": "8b7ce58718eec0e57f708c19a58094339ec93d9aa5808776f656049d6bb67c6f"
+     },
+     "browser": {
+      "q": 24,
+      "rng": [
+       -134369374,
+       -2123285125
+      ],
+      "step": 74.80000000004657,
+      "serialize": 42.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2579247,
+      "sha256": "3f34875a8a6b65953fa6d495cd156fc17c496ad6ae3e99e87d52fcdf0c710502"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.26894091328426",
+       "b": "5.268940913284262"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.70131418762575",
+       "b": "3.701314187625754"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 25,
+      "rng": [
+       -1541075708,
+       -1232353870
+      ],
+      "step": 115.68839799999841,
+      "serialize": 72.7264720000021,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2620088,
+      "sha256": "be17a612c65ddaef1e90faef8f18822d96c69e466218329842b9363be547be84"
+     },
+     "browser": {
+      "q": 25,
+      "rng": [
+       1242031760,
+       -1232353870
+      ],
+      "step": 90.10000000003492,
+      "serialize": 48.79999999998836,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2619633,
+      "sha256": "efd7915d7935190563bd2ebc6e34e990f4426c55d7aec747e1c5083532498202"
+     },
+     "bytes": false,
+     "rng": false,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.273997430996544",
+       "b": "5.273997430996545"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "3.5200868274485253",
+       "b": "3.5200868274485297"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 26,
+      "rng": [
+       432610393,
+       -533246206
+      ],
+      "step": 100.4299749999991,
+      "serialize": 44.33751199999824,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2671587,
+      "sha256": "5279b83f3de507b02770da383264bfde77d89471d4d13128cec81aea096d5d9d"
+     },
+     "browser": {
+      "q": 26,
+      "rng": [
+       -767119750,
+       -533246206
+      ],
+      "step": 53.300000000046566,
+      "serialize": 26.399999999906868,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2679798,
+      "sha256": "779f5c9910b5c004e9222cfbd8d611617cc5f587f7f26833981e2ff0d802e0bb"
+     },
+     "bytes": false,
+     "rng": false,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.278852396073131",
+       "b": "5.278852396073132"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "84.1470285519131",
+       "b": "84.16394924131252"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 27,
+      "rng": [
+       -1478049217,
+       -25962133
+      ],
+      "step": 106.11808600000222,
+      "serialize": 50.501462000000174,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2673300,
+      "sha256": "eae77ffaa0459e504e862b1c46f313389bac01ff99afd0864ea8df2790c5d5b6"
+     },
+     "browser": {
+      "q": 27,
+      "rng": [
+       530187587,
+       -25962133
+      ],
+      "step": 89.59999999997672,
+      "serialize": 27.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2682952,
+      "sha256": "9cd29c7786778af1855800e24ab09f9a3d74024aacd283daf8cb779a55fab904"
+     },
+     "bytes": false,
+     "rng": false,
+     "outcomes": true,
+     "offset": 63,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.2835448686095505",
+       "b": "5.283551210903147"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "84.88143418559461",
+       "b": "84.93467484956406"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 28,
+      "rng": [
+       1522026833,
+       985275216
+      ],
+      "step": 89.644524000003,
+      "serialize": 35.02061899999535,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2716265,
+      "sha256": "b2809a68e750f64ae4614acd50a718d0c5a61c6393b028ebf0b82edb14ce794f"
+     },
+     "browser": {
+      "q": 28,
+      "rng": [
+       1299898042,
+       985275216
+      ],
+      "step": 93.89999999990687,
+      "serialize": 30.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2728946,
+      "sha256": "ac708ae7388793aea9455393624f3830cd62b96719f01160fef80fa2bf596b91"
+     },
+     "bytes": false,
+     "rng": false,
+     "outcomes": true,
+     "offset": 62,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.288079677110701",
+       "b": "5.28811156765715"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "85.83276811169353",
+       "b": "85.71506800259687"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 29,
+      "rng": [
+       -211961786,
+       -1027207091
+      ],
+      "step": 104.74514600000111,
+      "serialize": 51.87348699999711,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2761473,
+      "sha256": "1f92aff914179ea14c1f3ba18c8cc049c597758be61ce3756fd8ec9c950c314e"
+     },
+     "browser": {
+      "q": 29,
+      "rng": [
+       -1697761917,
+       -1027207091
+      ],
+      "step": 56.199999999953434,
+      "serialize": 34.300000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2773438,
+      "sha256": "4772ce0edbeb9e1fe83b4f9d0e99b5b883ec0aa86358257e47552bdc03680b88"
+     },
+     "bytes": false,
+     "rng": false,
+     "outcomes": true,
+     "offset": 63,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.292506964724087",
+       "b": "5.292518863881492"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "86.7971426967592",
+       "b": "86.42194809852242"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 30,
+      "rng": [
+       -551065874,
+       -1776018058
+      ],
+      "step": 82.67761600000085,
+      "serialize": 33.92591000000539,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2770409,
+      "sha256": "292fe2568fc7024b71d8137d58f23d3a74e25cd5961dc6611f7f243285ba2e8c"
+     },
+     "browser": {
+      "q": 30,
+      "rng": [
+       -502277277,
+       -1776018058
+      ],
+      "step": 45.09999999997672,
+      "serialize": 32.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2789339,
+      "sha256": "523eb9d4d6d0ddbbfcfc6e785bd4f41a1b0876f8a2507b45b20bf3982be0577a"
+     },
+     "bytes": false,
+     "rng": false,
+     "outcomes": true,
+     "offset": 63,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.29672123422302",
+       "b": "5.2967116669461545"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "87.75920728622822",
+       "b": "87.03055738590788"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 31,
+      "rng": [
+       1229484528,
+       1934987459
+      ],
+      "step": 168.0637459999998,
+      "serialize": 33.773402999999234,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "utf8": 2853629,
+      "sha256": "23b31ff56b4a9e6df439affa95c2fd228185fea0c3a56128aa3fd8285760c444"
+     },
+     "browser": {
+      "q": 31,
+      "rng": [
+       -621479388,
+       1934987459
+      ],
+      "step": 113.5,
+      "serialize": 37.5,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "utf8": 2886049,
+      "sha256": "28bc1d44ffe6c7a44d1a502a06583beefa7d8e78ee1d4d23ccf7d631a8f1577f"
+     },
+     "bytes": false,
+     "rng": false,
+     "outcomes": true,
+     "offset": 62,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.300781146712128",
+       "b": "5.300687971088387"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "88.69530463769298",
+       "b": "87.56520043409267"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 32,
+      "rng": [
+       1848583689,
+       170693640
+      ],
+      "step": 145.06239300000016,
+      "serialize": 39.523808000005374,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2887490,
+      "sha256": "180d0d81d9479f8ee5b1d97788e1af52caa6be4b38ef73a9f8509f4b4b90c34c"
+     },
+     "browser": {
+      "q": 32,
+      "rng": [
+       1212502516,
+       -1469048582
+      ],
+      "step": 97.29999999993015,
+      "serialize": 59,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2919961,
+      "sha256": "c0118e13872216f1155d93846207b4792b7674eef08c4a769056e44f18b60f8b"
+     },
+     "bytes": false,
+     "rng": false,
+     "outcomes": true,
+     "offset": 62,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.304705424264648",
+       "b": "5.304487220337409"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "89.65554869567215",
+       "b": "88.15407409136654"
+      }
+     ]
+    }
+   ],
+   "firstMismatch": {
+    "q": 0,
+    "bytes": false,
+    "rng": true,
+    "outcomes": true,
+    "offset": 9858,
+    "first": [
+     {
+      "path": "G.S.AK.ec.hh[4].hd",
+      "a": "0.002980449978494623",
+      "b": "0.002980449978494624"
+     },
+     {
+      "path": "G.S.AZ.ec.hh[0].hd",
+      "a": "0.37261151093347106",
+      "b": "0.3726115109334711"
+     }
+    ]
+   },
+   "browserToNode": [
+    {
+     "q": 16,
+     "rng": [
+      434250528,
+      -1984167607
+     ],
+     "step": 0.0004619999963324517,
+     "serialize": 42.45776899999328,
+     "loadMs": 81.28217099999893,
+     "elections": [],
+     "off": 0,
+     "utf8": 2136999,
+     "sha256": "e0eec89befa23d03a133bc4d8c75e49248e851536a53619c4656ea2a55770e09",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 238,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "4.114631323707261",
+        "b": "4.114631323707255"
+       },
+       {
+        "path": "G.S.AL.pov",
+        "a": "10.311331280433219",
+        "b": "10.311331280433215"
+       }
+      ]
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      -1002761006,
+      -269577091
+     ],
+     "step": 213.3751310000007,
+     "serialize": 34.09414399999514,
+     "loadMs": null,
+     "elections": [
+      {
+       "yr": 2030,
+       "office": "seat",
+       "title": "2030 State legislative seat election",
+       "won": true,
+       "q": 17
+      }
+     ],
+     "off": 0,
+     "utf8": 2213366,
+     "sha256": "bf13467e56c6aeddf4c6cf030536182f4dcad2a4ba0dd860cbc7695b1e4c011e",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": false,
+      "offset": 27958,
+      "first": [
+       {
+        "path": "G.S.AK.ec.hh[3].hd",
+        "a": "0.011113296673217376",
+        "b": "0.011113296673217378"
+       },
+       {
+        "path": "G.S.AK.ec.hh[3].bo",
+        "a": "0.18583801448346227",
+        "b": "0.18583801448346224"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": false,
+      "offset": 237,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "4.759966247246086",
+        "b": "4.759966247246078"
+       },
+       {
+        "path": "G.S.AL.inv",
+        "a": "0.9918268465817556",
+        "b": "0.9918268465817555"
+       }
+      ]
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -521536630,
+      2076849095
+     ],
+     "step": 215.88811200000055,
+     "serialize": 70.89807000000292,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2285853,
+     "sha256": "bf44f0810c28641f9c501190f0bb69d49c0e93466b72fc274feb48f8be4544bf",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 9540,
+      "first": [
+       {
+        "path": "G.S.AL.ec.hh[2].hd",
+        "a": "0.04643607144358957",
+        "b": "0.04643607144358956"
+       },
+       {
+        "path": "G.S.AK.ec.hh[3].hd",
+        "a": "0.010651700898893161",
+        "b": "0.01065170089889316"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.233265821424563",
+        "b": "5.233265821424564"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "5.176180285640961",
+        "b": "5.176180285640955"
+       }
+      ]
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      151511337,
+      425285070
+     ],
+     "step": 154.49231000000145,
+     "serialize": 80.33789100000286,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2349510,
+     "sha256": "1b01cc92b31de5f5b8d152ec7b38f6347eee4784ca15f859e04e5940d7e52feb",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 62244,
+      "first": [
+       {
+        "path": "G.S.AZ.en.fcl",
+        "a": "1.6435276496895674",
+        "b": "1.6435276496895677"
+       },
+       {
+        "path": "G.S.DE.ec.ind[2].m",
+        "a": "5.084121356167624",
+        "b": "5.084121356167623"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 72,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.2398608977718295",
+        "b": "5.23986089777183"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "5.29710649282109",
+        "b": "5.297106492821086"
+       }
+      ]
+     }
+    }
+   ],
+   "nodeToBrowser": [
+    {
+     "q": 16,
+     "rng": [
+      434250528,
+      -1984167607
+     ],
+     "step": 0,
+     "serialize": 49.5,
+     "loadMs": 57,
+     "elections": [],
+     "off": 0,
+     "utf8": 2136290,
+     "sha256": "5e6ee68f583726ccb3b33c46602370125d11a11ca5f89236657e1a4e38e5e0fe",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 238,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "4.114631323707255",
+        "b": "4.114631323707261"
+       },
+       {
+        "path": "G.S.AL.pov",
+        "a": "10.311331280433215",
+        "b": "10.311331280433219"
+       }
+      ]
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      -1002761006,
+      -269577091
+     ],
+     "step": 203.19999999995343,
+     "serialize": 35.70000000006985,
+     "loadMs": null,
+     "elections": [
+      {
+       "yr": 2030,
+       "office": "seat",
+       "title": "2030 State legislative seat election",
+       "won": true,
+       "q": 17
+      }
+     ],
+     "off": 0,
+     "utf8": 2213344,
+     "sha256": "9e79dd0b99f361c18d8d77460ba5de6c589650a25b0e5ea4d8a81df7bb1647ec",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": false,
+      "offset": 27991,
+      "first": [
+       {
+        "path": "G.S.AK.ec.hh[3].hd",
+        "a": "0.011113296673217367",
+        "b": "0.011113296673217376"
+       },
+       {
+        "path": "G.S.AK.ec.hh[3].bo",
+        "a": "0.18583801448346224",
+        "b": "0.18583801448346227"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": false,
+      "offset": 237,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "4.759966247246078",
+        "b": "4.759966247246086"
+       },
+       {
+        "path": "G.S.AL.inv",
+        "a": "0.9918268465817555",
+        "b": "0.9918268465817556"
+       }
+      ]
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -521536630,
+      2076849095
+     ],
+     "step": 128.40000000002328,
+     "serialize": 28.29999999993015,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2285510,
+     "sha256": "4f93c3d76631bc681b3f50934090c0401e6b43cc97d1fc28e50b167389eebd00",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 9536,
+      "first": [
+       {
+        "path": "G.S.AL.ec.hh[2].hd",
+        "a": "0.04643607144358943",
+        "b": "0.04643607144358944"
+       },
+       {
+        "path": "G.S.AZ.en.g.coal",
+        "a": "10.930558521340258",
+        "b": "10.930558521340256"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.233265821424564",
+        "b": "5.233265821424563"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "5.176180285640955",
+        "b": "5.176180285640961"
+       }
+      ]
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      151511337,
+      425285070
+     ],
+     "step": 101,
+     "serialize": 28.199999999953434,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2349479,
+     "sha256": "fc508da2014357c3fb1690c1201768ccc68340b848bea1ec0b0c6fde423feae6",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 9881,
+      "first": [
+       {
+        "path": "G.S.AL.ec.hh[1].hd",
+        "a": "0.09755819393509557",
+        "b": "0.09755819393509554"
+       },
+       {
+        "path": "G.S.AZ.ec.hh[0].hd",
+        "a": "0.3075072494909627",
+        "b": "0.30750724949096236"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 72,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.23986089777183",
+        "b": "5.2398608977718295"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "5.297106492821086",
+        "b": "5.29710649282109"
+       }
+      ]
+     }
+    }
+   ],
+   "pass": false,
+   "wallMs": 23851.152
+  },
+  {
+   "job": {
+    "st": "WI",
+    "pt": "D",
+    "strategy": "grassroots",
+    "sd": 739391,
+    "q": 64
+   },
+   "direct": [
+    {
+     "node": {
+      "q": 0,
+      "rng": [
+       236380647,
+       -550561490
+      ],
+      "step": 0.00034500000037951395,
+      "serialize": 7.978304999996908,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 653181,
+      "sha256": "1931c5363def86479d56a044e3b05674d75d39478b6648bf5b6fa2bc8896dad3"
+     },
+     "browser": {
+      "q": 0,
+      "rng": [
+       236380647,
+       -550561490
+      ],
+      "step": 0,
+      "serialize": 12.5,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 653176,
+      "sha256": "c14cc8fbb33ba6b04b8ca67b25e1c42a52ef71f4234f4c23147d325f4e73af49"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 15655,
+     "first": [
+      {
+       "path": "G.S.AZ.ec.hh[4].hd",
+       "a": "0.005415651213740094",
+       "b": "0.005415651213740093"
+      },
+      {
+       "path": "G.S.CA.ec.hh[1].hd",
+       "a": "0.24024366764430802",
+       "b": "0.24024366764430807"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 1,
+      "rng": [
+       -1208207187,
+       -171159811
+      ],
+      "step": 129.6273000000001,
+      "serialize": 9.336454999996931,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 946286,
+      "sha256": "4a4a34884cf324d0634b97253356eff3a20e3b4eb00d60c30f6222bae0919d90"
+     },
+     "browser": {
+      "q": 1,
+      "rng": [
+       -1208207187,
+       -171159811
+      ],
+      "step": 111.59999999997672,
+      "serialize": 13.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 946700,
+      "sha256": "b957443cbb934fdf4414c835b9a11c7eb5b798ba2919528193a74ae1fbeb071b"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 43983,
+     "first": [
+      {
+       "path": "G.S.CA.pov",
+       "a": "13.551048323369432",
+       "b": "13.55104832336943"
+      },
+      {
+       "path": "G.S.CA.hist[0][3]",
+       "a": "13.551048323369432",
+       "b": "13.55104832336943"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 2,
+      "rng": [
+       -1494277175,
+       -927547078
+      ],
+      "step": 138.44107300000178,
+      "serialize": 23.956889000000956,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1022531,
+      "sha256": "ee1a268c25a517bbaca5132e02164ca61c90e05fed9d30a5a5d13def93f44b9b"
+     },
+     "browser": {
+      "q": 2,
+      "rng": [
+       -1494277175,
+       -927547078
+      ],
+      "step": 55.300000000046566,
+      "serialize": 9.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1022950,
+      "sha256": "3b46ea0ecdf4b8adeedf2c7b2f7c4cacab31ebbc43cefe261feb79a312369c69"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 47483,
+     "first": [
+      {
+       "path": "G.S.CA.hist[0][3]",
+       "a": "13.551048323369432",
+       "b": "13.55104832336943"
+      },
+      {
+       "path": "G.S.CO.en.rb",
+       "a": "39090.11405414379",
+       "b": "39090.11405414321"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 3,
+      "rng": [
+       2123396651,
+       723102241
+      ],
+      "step": 112.4425889999984,
+      "serialize": 14.633828999998514,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1099095,
+      "sha256": "4ccd3baebe44700869c6610b00b958540fa190f0f2ea7638f6407a6024415f63"
+     },
+     "browser": {
+      "q": 3,
+      "rng": [
+       2123396651,
+       723102241
+      ],
+      "step": 52.800000000046566,
+      "serialize": 14.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1099498,
+      "sha256": "9b9ebffbf06fc6b9e798f1080453635e92b84c6bcc6a2a641c3cd2866fdc6ec3"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 307,
+     "first": [
+      {
+       "path": "G.S.AL.pov",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      },
+      {
+       "path": "G.S.AL.hist[2][3]",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 4,
+      "rng": [
+       2130058245,
+       -25708726
+      ],
+      "step": 141.88948600000003,
+      "serialize": 57.67151300000114,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1181148,
+      "sha256": "78fa35c3b037539b292c53a7b7cee380c843e5ca5c334b0d9766596a0fc31089"
+     },
+     "browser": {
+      "q": 4,
+      "rng": [
+       2130058245,
+       -25708726
+      ],
+      "step": 86.5,
+      "serialize": 27.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1181585,
+      "sha256": "cb88de7708ba061962616cb45559dcfaa9d91f6800147015ce6017cb0bcdd4bd"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 1189,
+     "first": [
+      {
+       "path": "G.S.AL.hist[2][3]",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      },
+      {
+       "path": "G.S.AL.jx.O.v",
+       "a": "401.7529948495365",
+       "b": "401.75299484953655"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 5,
+      "rng": [
+       -1928542366,
+       -966343284
+      ],
+      "step": 138.26774000000296,
+      "serialize": 15.799895000003744,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1239961,
+      "sha256": "5d48dcdb5a67699be6e456fcddd3a43915a003aaefa4c725289cae888ea4fc59"
+     },
+     "browser": {
+      "q": 5,
+      "rng": [
+       -1928542366,
+       -966343284
+      ],
+      "step": 83.30000000004657,
+      "serialize": 24.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1240329,
+      "sha256": "19bc77c4049e9b8d9ef649b2ad3ae358fa327bf14b7220e10500ae81f37a2499"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 1191,
+     "first": [
+      {
+       "path": "G.S.AL.hist[2][3]",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      },
+      {
+       "path": "G.S.AL.ec.ind[1].m",
+       "a": "7.023305911950887",
+       "b": "7.023305911950885"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 6,
+      "rng": [
+       56965538,
+       1308565405
+      ],
+      "step": 112.96803699999873,
+      "serialize": 20.85560699999769,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1292463,
+      "sha256": "728ff4cc276ab91b21a0c5d6c891e413a0ee416a42defeb132c1cfc63c0c0ff4"
+     },
+     "browser": {
+      "q": 6,
+      "rng": [
+       56965538,
+       1308565405
+      ],
+      "step": 59.59999999997672,
+      "serialize": 13.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1292881,
+      "sha256": "b46ccda24c605056cb9deb268a66fbccfba9d0bd29552cb6edb15acca9901620"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 307,
+     "first": [
+      {
+       "path": "G.S.AL.pov",
+       "a": "9.962240607385157",
+       "b": "9.96224060738516"
+      },
+      {
+       "path": "G.S.AL.hist[2][3]",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 7,
+      "rng": [
+       166553812,
+       -215116226
+      ],
+      "step": 292.08094300000084,
+      "serialize": 30.694668999996793,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1404623,
+      "sha256": "7457aaf925008a8bea7e42f89473023a77b9bb563417cdda02fdaa90dab07199"
+     },
+     "browser": {
+      "q": 7,
+      "rng": [
+       166553812,
+       -215116226
+      ],
+      "step": 135.5,
+      "serialize": 22.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1405091,
+      "sha256": "9ea115da3e87590de15fc1ce142ace47275ecfec910f1ad37de8b81a3a5444d5"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 1526,
+     "first": [
+      {
+       "path": "G.S.AL.hist[2][3]",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      },
+      {
+       "path": "G.S.AL.hist[5][3]",
+       "a": "9.962240607385157",
+       "b": "9.96224060738516"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 8,
+      "rng": [
+       413827594,
+       1499474290
+      ],
+      "step": 142.10988799999905,
+      "serialize": 24.836811999994097,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1464488,
+      "sha256": "0ea8581b1507e6aad1dff018181fc709663bc6ef344cae62c59743abed693daa"
+     },
+     "browser": {
+      "q": 8,
+      "rng": [
+       413827594,
+       1499474290
+      ],
+      "step": 74.40000000002328,
+      "serialize": 17.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1464949,
+      "sha256": "90c260b910fa4dec32668f95031e6e3052ab9b13938f14cee9affc8a2b6ed937"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 1524,
+     "first": [
+      {
+       "path": "G.S.AL.hist[2][3]",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      },
+      {
+       "path": "G.S.AL.hist[5][3]",
+       "a": "9.962240607385157",
+       "b": "9.96224060738516"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 9,
+      "rng": [
+       703228379,
+       -1336667278
+      ],
+      "step": 104.9259910000037,
+      "serialize": 27.157470999998623,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1520582,
+      "sha256": "5e7ab3a33b44a853fd05b33f919b3e6101eb15e8f45d5462486a3aff935a72c6"
+     },
+     "browser": {
+      "q": 9,
+      "rng": [
+       703228379,
+       -1336667278
+      ],
+      "step": 99.10000000009313,
+      "serialize": 22.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1521058,
+      "sha256": "830e90533ff65fd6f156069534740b5243683f94d3b40adc245d2b3655314410"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 1526,
+     "first": [
+      {
+       "path": "G.S.AL.hist[2][3]",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      },
+      {
+       "path": "G.S.AL.hist[5][3]",
+       "a": "9.962240607385157",
+       "b": "9.96224060738516"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 10,
+      "rng": [
+       435641788,
+       -1716983663
+      ],
+      "step": 106.92066400000476,
+      "serialize": 32.16908899999544,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1581007,
+      "sha256": "9a13b90456ffee55d3b74ca16e53bbeb2dc645227f7a5099fe800a62a4f10879"
+     },
+     "browser": {
+      "q": 10,
+      "rng": [
+       435641788,
+       -1716983663
+      ],
+      "step": 78,
+      "serialize": 19,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1581456,
+      "sha256": "46bc8cedd7453be7e48c332c0d93b53f670bcf948cf72c71648797ad497d988a"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 1543,
+     "first": [
+      {
+       "path": "G.S.AL.hist[2][3]",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      },
+      {
+       "path": "G.S.AL.hist[5][3]",
+       "a": "9.962240607385157",
+       "b": "9.96224060738516"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 11,
+      "rng": [
+       -971064546,
+       941572208
+      ],
+      "step": 169.69592900000134,
+      "serialize": 30.926980999996886,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1620357,
+      "sha256": "c7cf0702b55ec0246e7eee71852462007431f118330484ebecbc9231218a93a0"
+     },
+     "browser": {
+      "q": 11,
+      "rng": [
+       -971064546,
+       941572208
+      ],
+      "step": 51.40000000002328,
+      "serialize": 23.399999999906868,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1620847,
+      "sha256": "835e43824933c523528610b1d1111c9f628cbc6518cb3064716cd4f612f6cd6a"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 1543,
+     "first": [
+      {
+       "path": "G.S.AL.hist[2][3]",
+       "a": "9.62549519516712",
+       "b": "9.625495195167122"
+      },
+      {
+       "path": "G.S.AL.hist[5][3]",
+       "a": "9.962240607385157",
+       "b": "9.96224060738516"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 12,
+      "rng": [
+       -968648455,
+       128820044
+      ],
+      "step": 123.69929799999954,
+      "serialize": 21.599865999996837,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1670600,
+      "sha256": "8c5ad67dc96f43b8e48d870952ea9458da4062e30a6a34b72091396768da5496"
+     },
+     "browser": {
+      "q": 12,
+      "rng": [
+       -968648455,
+       128820044
+      ],
+      "step": 61.699999999953434,
+      "serialize": 20.600000000093132,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1671099,
+      "sha256": "beeaf4f08ec2e64bd2f424b70e58e61489014810e1532b439c661266b996c6cb"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 309,
+     "first": [
+      {
+       "path": "G.S.AL.pov",
+       "a": "10.735511649110364",
+       "b": "10.735511649110366"
+      },
+      {
+       "path": "G.S.AL.rwg",
+       "a": "0.5328259995465146",
+       "b": "0.5328259995465148"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 13,
+      "rng": [
+       825035858,
+       1147633693
+      ],
+      "step": 114.28366400000232,
+      "serialize": 33.52730399999564,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1743506,
+      "sha256": "19b5e8aaab9c53ad478b93391b9adae1e7b509d47b206e248809279618cdf855"
+     },
+     "browser": {
+      "q": 13,
+      "rng": [
+       825035858,
+       1147633693
+      ],
+      "step": 48.300000000046566,
+      "serialize": 16.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1744051,
+      "sha256": "2ee0cb8ecc7fe3620f72f79654033d3ec5a2f51a3b221ad680c0d0e208234eff"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 236,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "5.77621133353435",
+       "b": "5.776211333534346"
+      },
+      {
+       "path": "G.S.AL.mood",
+       "a": "0.34298899559845814",
+       "b": "0.34298899559846513"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 14,
+      "rng": [
+       373201976,
+       -936366111
+      ],
+      "step": 128.0786930000031,
+      "serialize": 30.342839999997523,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1797421,
+      "sha256": "6ab3ae306fa7be20c60a97e66f03875ed12c89a9056d771e43c480fc11b50b12"
+     },
+     "browser": {
+      "q": 14,
+      "rng": [
+       373201976,
+       -936366111
+      ],
+      "step": 44.199999999953434,
+      "serialize": 17.599999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": -1,
+      "utf8": 1798255,
+      "sha256": "0fdfe3433834768b6d0dde3aa19bdf0a2016fd47eca00f55b7b0017666b63000"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 236,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "5.197406390608321",
+       "b": "5.197406390608316"
+      },
+      {
+       "path": "G.S.AL.pov",
+       "a": "10.095425148228571",
+       "b": "10.095425148228573"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 15,
+      "rng": [
+       1705249293,
+       -1531234987
+      ],
+      "step": 238.68688599999587,
+      "serialize": 41.883460999997624,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1905066,
+      "sha256": "524c731ca6e79d4e3158daa2ee54aa94b6c75cef347990b61435ad735afc3788"
+     },
+     "browser": {
+      "q": 15,
+      "rng": [
+       1705249293,
+       -1531234987
+      ],
+      "step": 106.79999999993015,
+      "serialize": 23.300000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 1905629,
+      "sha256": "2d4ea4efe441d684ed35f0a1446bf890793f30bc530121184b21051d7afb609a"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 237,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "4.869122288195369",
+       "b": "4.869122288195362"
+      },
+      {
+       "path": "G.S.AL.inv",
+       "a": "0.9870732257020262",
+       "b": "0.9870732257020263"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 16,
+      "rng": [
+       -1477572663,
+       183355529
+      ],
+      "step": 267.7179939999987,
+      "serialize": 39.29812299999321,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2000264,
+      "sha256": "fc101bbcad89c8994a378d2eea8782753f34bf985c1234d481e9dec1a5e31613"
+     },
+     "browser": {
+      "q": 16,
+      "rng": [
+       -1477572663,
+       183355529
+      ],
+      "step": 122.69999999995343,
+      "serialize": 21,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2000452,
+      "sha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 236,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "4.499357516289593",
+       "b": "4.499357516289588"
+      },
+      {
+       "path": "G.S.AL.inv",
+       "a": "0.985683990200663",
+       "b": "0.9856839902006631"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 17,
+      "rng": [
+       443994044,
+       1834004848
+      ],
+      "step": 173.84983600000123,
+      "serialize": 42.64725399999588,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2056376,
+      "sha256": "e8aff2a6880761f06aa2261c460f609af157dd93172a4c974e6735c15ba71a37"
+     },
+     "browser": {
+      "q": 17,
+      "rng": [
+       443994044,
+       1834004848
+      ],
+      "step": 84.90000000002328,
+      "serialize": 24.400000000023283,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2057007,
+      "sha256": "ddc0f76977a2656427377cb1d7da2de9fe391120bdaec00d457081a095599b41"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 74,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.039849822262123",
+       "b": "5.0398498222621235"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.30007282873598",
+       "b": "4.300072828735975"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 18,
+      "rng": [
+       -2042136339,
+       2093100433
+      ],
+      "step": 141.7767359999998,
+      "serialize": 58.69248499999958,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2136553,
+      "sha256": "480c9ab4a138b6bc8a467061ce651c9cc31b0312ed38fdffd153ebfa40151582"
+     },
+     "browser": {
+      "q": 18,
+      "rng": [
+       -2042136339,
+       2093100433
+      ],
+      "step": 73.40000000002328,
+      "serialize": 23.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2137200,
+      "sha256": "c9a03bcfa548f5e627795155caeec49616c79e7d832912fbf8492cfc90d2e5b6"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.036502744691992",
+       "b": "5.036502744691994"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.2828411415828755",
+       "b": "4.282841141582869"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 19,
+      "rng": [
+       -1327876075,
+       1400654363
+      ],
+      "step": 174.01954000000114,
+      "serialize": 39.2987060000014,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2186721,
+      "sha256": "c06bebd71be1e455f874bacdeb63abc4afab71611bcffe18fed0101b166f0633"
+     },
+     "browser": {
+      "q": 19,
+      "rng": [
+       -1327876075,
+       1400654363
+      ],
+      "step": 94.90000000002328,
+      "serialize": 28.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2187539,
+      "sha256": "f94c848a802a3a1e04acc61eb553879b9d11c8e0e059c94bc6c05044b2486e0f"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.033229132035486",
+       "b": "5.033229132035487"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "4.4849300215529375",
+       "b": "4.484930021552931"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 20,
+      "rng": [
+       1492198187,
+       1915514736
+      ],
+      "step": 169.93726600000082,
+      "serialize": 33.10593499999959,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2280854,
+      "sha256": "d8009df651bcb344190a5f252240211792c0e1eedb62216ea7ec40bd7188ce84"
+     },
+     "browser": {
+      "q": 20,
+      "rng": [
+       1492198187,
+       1915514736
+      ],
+      "step": 112.90000000002328,
+      "serialize": 27.099999999976717,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2281559,
+      "sha256": "97452196fa19ce6670cd7487ab1f713b5be807955e392756574d5200e3385b8e"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.029717228730637",
+       "b": "5.029717228730638"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "5.082627316070531",
+       "b": "5.082627316070528"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 21,
+      "rng": [
+       -1945473851,
+       -1232756517
+      ],
+      "step": 118.69102099999873,
+      "serialize": 26.81703700000071,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2323284,
+      "sha256": "0a33e4f0d4b8ebee9a08dc820a0835de6bb94beb1f3fe683351f00515990586f"
+     },
+     "browser": {
+      "q": 21,
+      "rng": [
+       -1945473851,
+       -1232756517
+      ],
+      "step": 121.19999999995343,
+      "serialize": 44,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2324127,
+      "sha256": "f4f8d150a9092c45a85b2127aa3330378ad1434b0f2c665f4a23e122e3b511d6"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 74,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.0261040799854495",
+       "b": "5.026104079985449"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "5.946092856551353",
+       "b": "5.946092856551351"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 22,
+      "rng": [
+       -663319114,
+       -1349731814
+      ],
+      "step": 149.45072299999447,
+      "serialize": 30.2399379999988,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2383112,
+      "sha256": "425c85ed394550225489d640b87bce4c63dea7ccbdf0f3a8f8938e0ec3d84c54"
+     },
+     "browser": {
+      "q": 22,
+      "rng": [
+       -663319114,
+       -1349731814
+      ],
+      "step": 123.09999999997672,
+      "serialize": 41.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2383846,
+      "sha256": "fefe1ebdc93a297cad1c809ebc3604bb8f9b99c85eee1f498538d01a29337c39"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "6.684975334131828",
+       "b": "6.684975334131825"
+      },
+      {
+       "path": "G.S.AL.inv",
+       "a": "0.9823738755267722",
+       "b": "0.9823738755267724"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 23,
+      "rng": [
+       -1354661201,
+       894871675
+      ],
+      "step": 296.55543300000136,
+      "serialize": 40.705480999997235,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "utf8": 2534865,
+      "sha256": "f630f2f91fa4c53db2e5045a57ea11b32668883ef9d5ea9d6ce25fb01d22c706"
+     },
+     "browser": {
+      "q": 23,
+      "rng": [
+       -1354661201,
+       894871675
+      ],
+      "step": 102.59999999997672,
+      "serialize": 28.099999999976717,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2032,
+        "office": "seat",
+        "title": "2032 State legislative seat election",
+        "won": true,
+        "q": 23
+       }
+      ],
+      "off": 0,
+      "utf8": 2535305,
+      "sha256": "1adea38492575d2cb6239433f4da58f6e49a3d83e19b2a91f0d008f062365907"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 237,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "7.08677851588529",
+       "b": "7.086778515885288"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.137288708921142",
+       "b": "6.137288708921143"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 24,
+      "rng": [
+       212648818,
+       146060708
+      ],
+      "step": 122.7250370000038,
+      "serialize": 27.608996000002662,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2593063,
+      "sha256": "5967035bf4d7d7eff17fe7157a9c0c60c640a720cca75b7d86b0ee66ecfe5077"
+     },
+     "browser": {
+      "q": 24,
+      "rng": [
+       212648818,
+       146060708
+      ],
+      "step": 101.5,
+      "serialize": 49.199999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2593359,
+      "sha256": "2ca178d724fe2f4ed245c7c70f82c3a4cb35c53729b981d824502aa7737b5d44"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.013878542968035",
+       "b": "5.013878542968034"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "7.134503236695559",
+       "b": "7.134503236695556"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 25,
+      "rng": [
+       629931997,
+       1228815554
+      ],
+      "step": 158.61460200000147,
+      "serialize": 36.1385850000006,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2646064,
+      "sha256": "516fb0432f9f7dbda048b9a9e4372f48d9b055da21d591cc99531831b1d5cc27"
+     },
+     "browser": {
+      "q": 25,
+      "rng": [
+       629931997,
+       1228815554
+      ],
+      "step": 97,
+      "serialize": 56.29999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2646155,
+      "sha256": "e2a0a84140ec4919c5b646095ef8292053b52bf3a416dafbceb950cfeda66cd2"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.009715872568903",
+       "b": "5.009715872568902"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "7.006746813957648",
+       "b": "7.006746813957646"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 26,
+      "rng": [
+       369921706,
+       352122193
+      ],
+      "step": 101.16624600000068,
+      "serialize": 38.456396000001405,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2683151,
+      "sha256": "29277e3063326380c8aa45bea5a018e7cd09aad4a59d05de8e72776b24b2a434"
+     },
+     "browser": {
+      "q": 26,
+      "rng": [
+       369921706,
+       352122193
+      ],
+      "step": 80.09999999997672,
+      "serialize": 47.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2683536,
+      "sha256": "cf1dd54efcc16936b152ca5c38825841707f660ce2aff9d8cc1f98e322b144d1"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 72,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.00556556132391",
+       "b": "5.005565561323908"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.763726293162765",
+       "b": "6.763726293162762"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 27,
+      "rng": [
+       1482981752,
+       -626393865
+      ],
+      "step": 108.93660000000091,
+      "serialize": 36.62553100000514,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2731415,
+      "sha256": "a8f250fa789fe10ce009e737445a41a248609dfd4c93dbd6fceeb258e5354598"
+     },
+     "browser": {
+      "q": 27,
+      "rng": [
+       1482981752,
+       -626393865
+      ],
+      "step": 65.59999999997672,
+      "serialize": 40.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2731743,
+      "sha256": "71a294d6ce6cbbc86a140e32200dc4c3f81e9e253b505277c19279d1587cb26f"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 74,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "5.0015523130979185",
+       "b": "5.001552313097918"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.81035238769783",
+       "b": "6.8103523876978285"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 28,
+      "rng": [
+       -1684687604,
+       960314257
+      ],
+      "step": 143.5099099999934,
+      "serialize": 68.84751900000265,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2827880,
+      "sha256": "f6655100dd46834e2c6c14ee04adddbbd7a9c7497774e19841146d5b7284f9aa"
+     },
+     "browser": {
+      "q": 28,
+      "rng": [
+       -1684687604,
+       960314257
+      ],
+      "step": 182.59999999997672,
+      "serialize": 77.30000000004657,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2828175,
+      "sha256": "8c5ad66c4ded225d695d535eeabe90135c35bc25f65e9e36f3f949341dd8ef87"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "7.055045370773638",
+       "b": "7.055045370773637"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.056860882869848",
+       "b": "6.056860882869849"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 29,
+      "rng": [
+       -1338921922,
+       1539115827
+      ],
+      "step": 119.59814699999697,
+      "serialize": 39.94442100000015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2841783,
+      "sha256": "4a3b705e2047c2c5f14f5210298125ba8243abf04043afa61da566c3671f3487"
+     },
+     "browser": {
+      "q": 29,
+      "rng": [
+       -1338921922,
+       1539115827
+      ],
+      "step": 57.20000000006985,
+      "serialize": 41.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2842110,
+      "sha256": "5e58a13e9c4e6cabe63590b993487d148a7b83688d761c200a727b7d5d600324"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "7.475785385415265",
+       "b": "7.475785385415264"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.049319048487402",
+       "b": "6.049319048487403"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 30,
+      "rng": [
+       63538909,
+       -225177992
+      ],
+      "step": 100.71453699999984,
+      "serialize": 30.876811000001908,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2886630,
+      "sha256": "3966a0140fc35ad8e33a8264cd919a60b52d670cad48bf98cb815f0b75b05f9b"
+     },
+     "browser": {
+      "q": 30,
+      "rng": [
+       63538909,
+       -225177992
+      ],
+      "step": 71.09999999997672,
+      "serialize": 30.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 2887002,
+      "sha256": "55c6b956c482168008f2b331751eeecf6f8700ec413d2522372d96a224c1deed"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "7.853205129437078",
+       "b": "7.853205129437074"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.04676402872296",
+       "b": "6.0467640287229605"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 31,
+      "rng": [
+       -1358130748,
+       -1880987520
+      ],
+      "step": 197.3990269999922,
+      "serialize": 65.23018600000069,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "utf8": 2997911,
+      "sha256": "781d66246299eb339f7445e901bfc3f330f67cd2bea1e6639f1a31edf008bb9c"
+     },
+     "browser": {
+      "q": 31,
+      "rng": [
+       -1358130748,
+       -1880987520
+      ],
+      "step": 106.69999999995343,
+      "serialize": 32.699999999953434,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2034,
+        "office": "seat",
+        "title": "2034 State legislative seat election",
+        "won": true,
+        "q": 31
+       }
+      ],
+      "off": 0,
+      "utf8": 2998248,
+      "sha256": "4f326b1aa310c20378bb218e90e9e8c2208c25d58025066619c5be117f9731ca"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.984732863801675",
+       "b": "4.984732863801674"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "7.946821778864545",
+       "b": "7.946821778864541"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 32,
+      "rng": [
+       -268714308,
+       841509548
+      ],
+      "step": 220.42707400000654,
+      "serialize": 66.15000799999689,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3046867,
+      "sha256": "e2e41a7b514a30f112957316c35832a7737116f9f58015129e9f429562178835"
+     },
+     "browser": {
+      "q": 32,
+      "rng": [
+       -268714308,
+       841509548
+      ],
+      "step": 74.59999999997672,
+      "serialize": 61.40000000002328,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3047186,
+      "sha256": "64180d51df36c3c980a0a0eb409fe66f7f6ed887cb9d3f2129221f9da35ec55b"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.980194226396323",
+       "b": "4.980194226396322"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "8.06757407654054",
+       "b": "8.067574076540536"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 33,
+      "rng": [
+       -930855178,
+       1228487527
+      ],
+      "step": 177.04578299999412,
+      "serialize": 42.72146499999508,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3083665,
+      "sha256": "700fd6423163e7c4e80c5b9a968572add5c2ebe2eae98f40357b0b551084a9c1"
+     },
+     "browser": {
+      "q": 33,
+      "rng": [
+       -930855178,
+       1228487527
+      ],
+      "step": 57.699999999953434,
+      "serialize": 48.60000000009313,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3084114,
+      "sha256": "6b86f36c15ef896251a091b8c84899081b557a401f1f307905d7bae897b2cbcb"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 238,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "8.177957646497445",
+       "b": "8.177957646497442"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.0494147187052985",
+       "b": "6.0494147187053"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 34,
+      "rng": [
+       -589334999,
+       1111512230
+      ],
+      "step": 182.01477100000193,
+      "serialize": 87.52527700000792,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3120202,
+      "sha256": "bc7be8695a7baa7d92f505c1cdbdca21d91054a94158565dfc12bc18d5f7583d"
+     },
+     "browser": {
+      "q": 34,
+      "rng": [
+       -589334999,
+       1111512230
+      ],
+      "step": 139.09999999997672,
+      "serialize": 78.30000000004657,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3120800,
+      "sha256": "facec285645634ff21bd72f1e744ed22cf93eb263dab99b7f5c65d031daa8e81"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 238,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "7.96466900204659",
+       "b": "7.964669002046587"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.050188010119899",
+       "b": "6.050188010119901"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 35,
+      "rng": [
+       -668428796,
+       1810619894
+      ],
+      "step": 130.7570379999961,
+      "serialize": 45.90405399999872,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3131348,
+      "sha256": "1f8a74f6526549d20d318a05ff3694a9214703297e66a7eefe7c904a415b319f"
+     },
+     "browser": {
+      "q": 35,
+      "rng": [
+       -668428796,
+       1810619894
+      ],
+      "step": 130.90000000002328,
+      "serialize": 65.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3131786,
+      "sha256": "402ddd8ad30a35dab4aeadb5c3c0b7a425fbe545488f817fba61b11bcdccdf8b"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 238,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "7.7910866202612805",
+       "b": "7.791086620261278"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.048154358863342",
+       "b": "6.048154358863344"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 36,
+      "rng": [
+       -1835437648,
+       1061808927
+      ],
+      "step": 120.18227900000056,
+      "serialize": 38.64098000001104,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3130922,
+      "sha256": "697f0c173dd6c490d24de9130b2e1009e06dc7d3acc50a7371b9aceea27293cf"
+     },
+     "browser": {
+      "q": 36,
+      "rng": [
+       -1835437648,
+       1061808927
+      ],
+      "step": 85.30000000004657,
+      "serialize": 54.09999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3131114,
+      "sha256": "2c152898b30cba427e2ab756a5367d27aab6232ec7969047d49c1a3694090d9a"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 238,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "7.598918313516351",
+       "b": "7.598918313516347"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.048295660360455",
+       "b": "6.048295660360458"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 37,
+      "rng": [
+       1045247014,
+       2144563773
+      ],
+      "step": 135.0156100000022,
+      "serialize": 34.886920000004466,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3144905,
+      "sha256": "111a033ec4bb216ed2d48ea75d249c8a4a103b6ecfd7942f5d96ea3cefb8bc77"
+     },
+     "browser": {
+      "q": 37,
+      "rng": [
+       1045247014,
+       2144563773
+      ],
+      "step": 93.19999999995343,
+      "serialize": 40.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3145167,
+      "sha256": "e8e3b00ff15ec8e44588c8108c915f47c61c35135228114abd447c715a246944"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 239,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "7.385023142614954",
+       "b": "7.385023142614952"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.048005612436242",
+       "b": "6.048005612436246"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 38,
+      "rng": [
+       2146485257,
+       1395752806
+      ],
+      "step": 93.94980200000282,
+      "serialize": 38.3102060000092,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3195238,
+      "sha256": "b5bc0ecc228e11dcfabcad2658dba214d4bb95c524c405da0963cf43710806a1"
+     },
+     "browser": {
+      "q": 38,
+      "rng": [
+       2146485257,
+       1395752806
+      ],
+      "step": 63.199999999953434,
+      "serialize": 51.10000000009313,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3195745,
+      "sha256": "9958d939e37f41d8b925741839400bdb327a52fd34ca57eeb760922ca245677a"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 237,
+     "first": [
+      {
+       "path": "G.S.AL.u",
+       "a": "7.094226307337747",
+       "b": "7.094226307337748"
+      },
+      {
+       "path": "G.S.AL.h",
+       "a": "6.046238134021556",
+       "b": "6.04623813402156"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 39,
+      "rng": [
+       -1173107501,
+       -1967070938
+      ],
+      "step": 218.4053189999977,
+      "serialize": 38.618665999994846,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2036,
+        "office": "seat",
+        "title": "2036 State legislative seat election",
+        "won": true,
+        "q": 39
+       }
+      ],
+      "off": 0,
+      "utf8": 3268553,
+      "sha256": "56391e3fffa117cc883efeb56c6e40e37e2f457422c02dad0a3e0f25c8a60809"
+     },
+     "browser": {
+      "q": 39,
+      "rng": [
+       -1173107501,
+       -1967070938
+      ],
+      "step": 156.70000000006985,
+      "serialize": 48.09999999997672,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2036,
+        "office": "seat",
+        "title": "2036 State legislative seat election",
+        "won": true,
+        "q": 39
+       }
+      ],
+      "off": 0,
+      "utf8": 3269095,
+      "sha256": "848c02f57b37b4e2f2a97974c178bdf0a7d6bbb431bf9e9c78c124541e87c00d"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 207,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "79.15428992991136",
+       "b": "79.15428992991137"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.814938713873322",
+       "b": "6.814938713873325"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 40,
+      "rng": [
+       -975537022,
+       -948257289
+      ],
+      "step": 141.2160259999946,
+      "serialize": 49.74131700000726,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3267144,
+      "sha256": "0f1810e365654f457e0c6eebc96d946001f3ae461a06b6fe09e883b9c4027f56"
+     },
+     "browser": {
+      "q": 40,
+      "rng": [
+       -975537022,
+       -948257289
+      ],
+      "step": 73.70000000006985,
+      "serialize": 118.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3267835,
+      "sha256": "3774423445c91470a09f6a5c6d58ad9bbecd12a770fd5ce55e6a774dcd820f66"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 206,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "79.53102564387719",
+       "b": "79.5310256438772"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.752938000414124",
+       "b": "6.7529380004141215"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 41,
+      "rng": [
+       -1197665813,
+       -433396916
+      ],
+      "step": 93.56996199999412,
+      "serialize": 69.75815599999623,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3320678,
+      "sha256": "8c12de044af4661a4a5b998d495cdee16aaab3a4c9d198d78aa34f07e1c6cb50"
+     },
+     "browser": {
+      "q": 41,
+      "rng": [
+       -1197665813,
+       -433396916
+      ],
+      "step": 68.59999999997672,
+      "serialize": 52,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3321367,
+      "sha256": "9243183cac256fbe83b9c79d2ff7808aeb1869ccaa887aee190a5d1ede003a31"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 208,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "79.9543930784334",
+       "b": "79.95439307843341"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.563131410208371",
+       "b": "6.563131410208369"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 42,
+      "rng": [
+       -517956252,
+       -1814043553
+      ],
+      "step": 99.62432800000533,
+      "serialize": 49.26004199999443,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3344412,
+      "sha256": "79ed46b6c326b507be0ead047989ed77f8f2de5d7a6a703d7aca2f845f7ba903"
+     },
+     "browser": {
+      "q": 42,
+      "rng": [
+       -517956252,
+       -1814043553
+      ],
+      "step": 66.70000000006985,
+      "serialize": 51.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3344984,
+      "sha256": "3c1be7ef4136dd641ed78c388d4205b4e8d086e967c259b3182aed64dc36e4e1"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 206,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "80.37444314179545",
+       "b": "80.37444314179547"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.593563121614807",
+       "b": "6.593563121614805"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 43,
+      "rng": [
+       -2052544980,
+       -227335431
+      ],
+      "step": 153.09604099999706,
+      "serialize": 43.704186000002665,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3363681,
+      "sha256": "865ee98255b98ab9f9c425b77d4a13302c49b3d78b5dd58375e48ec8bdefe4f0"
+     },
+     "browser": {
+      "q": 43,
+      "rng": [
+       -2052544980,
+       -227335431
+      ],
+      "step": 112.90000000002328,
+      "serialize": 56.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3364309,
+      "sha256": "208ce7c050c2b5a4fbea50a9c77a5b857f2f43a4ebd716bf6ffde23c5c9bb8b2"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 207,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "80.81823570820907",
+       "b": "80.81823570820909"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.4630388213245595",
+       "b": "6.46303882132456"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 44,
+      "rng": [
+       -1779211501,
+       791478218
+      ],
+      "step": 159.5609700000059,
+      "serialize": 51.47571400000015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3401091,
+      "sha256": "8a90ae5cf5290250e33c68c3c0c0ea2abc8a5ee926a19f0ebccecff67ba18519"
+     },
+     "browser": {
+      "q": 44,
+      "rng": [
+       -1779211501,
+       791478218
+      ],
+      "step": 113.40000000002328,
+      "serialize": 49.800000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3401691,
+      "sha256": "81e73285f16cfd96d1a8793eb66ca6ac469f3acb2b136abcab5d105d4e439f1f"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 208,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "81.27276209748186",
+       "b": "81.27276209748187"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.372266126914056",
+       "b": "6.372266126914061"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 45,
+      "rng": [
+       127202606,
+       1746350670
+      ],
+      "step": 115.80563499999698,
+      "serialize": 41.18073600000935,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3461958,
+      "sha256": "9802fba745279ddfd9d3cd567b514e795262d0084026d28766fc1fb00ba172e0"
+     },
+     "browser": {
+      "q": 45,
+      "rng": [
+       127202606,
+       1746350670
+      ],
+      "step": 81.29999999993015,
+      "serialize": 57.20000000006985,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3462951,
+      "sha256": "6ed02b3e50d7a046b035ee3b76d61961da54c996e5205bd7659a9c0544138234"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 206,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "81.66979892620509",
+       "b": "81.6697989262051"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.660657846653791",
+       "b": "6.660657846653795"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 46,
+      "rng": [
+       -1802855107,
+       -1465861780
+      ],
+      "step": 135.89426699999603,
+      "serialize": 39.21151400000963,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3485652,
+      "sha256": "2c11eb0befc01e63417fb7155a51458322c511446219da201ce7a44d67728ccd"
+     },
+     "browser": {
+      "q": 46,
+      "rng": [
+       -1802855107,
+       -1465861780
+      ],
+      "step": 194.89999999990687,
+      "serialize": 54.300000000046566,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3486227,
+      "sha256": "d87fda49f4494653b9ae89bab7731604c1b681dea124125727d47de8acf72eee"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 207,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "82.0512374865023",
+       "b": "82.05123748650232"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.763905498011312",
+       "b": "6.763905498011317"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 47,
+      "rng": [
+       -459900693,
+       1538459773
+      ],
+      "step": 335.082058999993,
+      "serialize": 67.6312600000092,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2038,
+        "office": "seat",
+        "title": "2038 State legislative seat election",
+        "won": true,
+        "q": 47
+       }
+      ],
+      "off": 0,
+      "utf8": 3551018,
+      "sha256": "836ae8d25b80c4f1f6b32608fd380186b8e003c902c8d99da96c44158067ddf5"
+     },
+     "browser": {
+      "q": 47,
+      "rng": [
+       -459900693,
+       1538459773
+      ],
+      "step": 125.5,
+      "serialize": 56.300000000046566,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2038,
+        "office": "seat",
+        "title": "2038 State legislative seat election",
+        "won": true,
+        "q": 47
+       }
+      ],
+      "off": 0,
+      "utf8": 3551555,
+      "sha256": "a530fc93b8585bfbf8e5bc7d2b240e4ca057a4ff7e6a821431f914c5eabd2a31"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 207,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "82.41849446385734",
+       "b": "82.41849446385736"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.790947631296383",
+       "b": "6.7909476312963815"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 48,
+      "rng": [
+       723762144,
+       2053320146
+      ],
+      "step": 143.12907500000438,
+      "serialize": 41.911727999991854,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3607903,
+      "sha256": "3fd0bb0038bae30bc3e90a849b25fd292488f345658a99f1ce85287fa4a10072"
+     },
+     "browser": {
+      "q": 48,
+      "rng": [
+       723762144,
+       2053320146
+      ],
+      "step": 84.5,
+      "serialize": 51.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3608729,
+      "sha256": "ddcbec7798841e962b725c3362930cfbf0d10a59700b2d33dda17d74adf8c7c2"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.914491440591221",
+       "b": "4.914491440591222"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "82.78045420336781",
+       "b": "82.78045420336782"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 49,
+      "rng": [
+       204656268,
+       672673509
+      ],
+      "step": 122.71010900000692,
+      "serialize": 44.09629700001096,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3652642,
+      "sha256": "bbdad015dd42a82c9b65e833cf8b3ec5d858da9660c7f65ce3402a702e4efb4c"
+     },
+     "browser": {
+      "q": 49,
+      "rng": [
+       204656268,
+       672673509
+      ],
+      "step": 111.19999999995343,
+      "serialize": 60.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3653329,
+      "sha256": "48a2937eb7f487d27564a236a4d11f9441a2b2f904ddbe86761cd75a1c23ed4a"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 74,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.910225237949517",
+       "b": "4.9102252379495175"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "83.25770827633745",
+       "b": "83.25770827633747"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 50,
+      "rng": [
+       -709918593,
+       -267961049
+      ],
+      "step": 125.44810400001006,
+      "serialize": 41.43642500000715,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3684762,
+      "sha256": "e9f16cfaaf3b30fb8b409f7d3087d71eb32351b754afa12ab3b7b88bad2ffd50"
+     },
+     "browser": {
+      "q": 50,
+      "rng": [
+       -709918593,
+       -267961049
+      ],
+      "step": 67.09999999997672,
+      "serialize": 42,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3685548,
+      "sha256": "52d98b03df99eb2a34cf3a143a34852e2fc6613cb6abe96032e29b1e75327309"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 72,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.905943002409289",
+       "b": "4.90594300240929"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "83.82124684783626",
+       "b": "83.82124684783628"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 51,
+      "rng": [
+       -740223793,
+       2070888837
+      ],
+      "step": 116.98107799999707,
+      "serialize": 44.82383999999729,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3696958,
+      "sha256": "70d1f9033dd8597edc3b5758fcb3f29f19b8f5bda3575c32a06846ccea4255df"
+     },
+     "browser": {
+      "q": 51,
+      "rng": [
+       -740223793,
+       2070888837
+      ],
+      "step": 89.70000000006985,
+      "serialize": 42.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3697638,
+      "sha256": "28253fc239e3bc6eba171b854c004bd4de4da7152454da3edb75bbdac1fc1075"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.901749628602173",
+       "b": "4.901749628602174"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "84.4405720097452",
+       "b": "84.44057200974521"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 52,
+      "rng": [
+       -508102611,
+       -1205264810
+      ],
+      "step": 160.97700800000166,
+      "serialize": 46.253266999992775,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3728199,
+      "sha256": "5d7e9f97bd26dcb540941cda37bd4f456c8fe95f94f46b3bb8dea596faf4821f"
+     },
+     "browser": {
+      "q": 52,
+      "rng": [
+       -508102611,
+       -1205264810
+      ],
+      "step": 107,
+      "serialize": 39.5,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3728769,
+      "sha256": "4b4f8bd1cc848372def9286109221c651694f5a90ea1e5eb2c578848dc2799ae"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.897640401932487",
+       "b": "4.897640401932489"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "85.13457541222755",
+       "b": "85.13457541222756"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 53,
+      "rng": [
+       -1817231751,
+       -690404437
+      ],
+      "step": 121.39649499999359,
+      "serialize": 45.638317999997525,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3792070,
+      "sha256": "99f40c80fb69efa45000cd84638d994727d3390cb0d99f8ab31102ed467cde14"
+     },
+     "browser": {
+      "q": 53,
+      "rng": [
+       -1817231751,
+       -690404437
+      ],
+      "step": 53.5,
+      "serialize": 43,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3792866,
+      "sha256": "c8732c23cc9d70ea6ec74f46799fec7133bf7237413663151a39b9bbb3f4796b"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 207,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "85.92368162252387",
+       "b": "85.92368162252389"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "5.734794655734502",
+       "b": "5.734794655734495"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 54,
+      "rng": [
+       1649830781,
+       1840269040
+      ],
+      "step": 146.31568299999344,
+      "serialize": 62.16040300000168,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3815632,
+      "sha256": "5b50b87504ec74ebb45b90dd72e1984d346f7a05a873ec1435c9009e0bd8b31b"
+     },
+     "browser": {
+      "q": 54,
+      "rng": [
+       1649830781,
+       1840269040
+      ],
+      "step": 68.5,
+      "serialize": 49,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3816519,
+      "sha256": "de09248a6b7702c75fa54ca94dd582179ebabe4f3f1c9109fe72496e579fa4d7"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 207,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "86.75352403357287",
+       "b": "86.75352403357289"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "5.522640914555332",
+       "b": "5.522640914555324"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 55,
+      "rng": [
+       -353971243,
+       -1447706410
+      ],
+      "step": 272.4288369999995,
+      "serialize": 45.53904099999636,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2040,
+        "office": "seat",
+        "title": "2040 State legislative seat election",
+        "won": true,
+        "q": 55
+       }
+      ],
+      "off": 0,
+      "utf8": 3885298,
+      "sha256": "c0c3e0394ca83167586fdd67139e5fd18f175c5055d3e126ed6154aae3e838f4"
+     },
+     "browser": {
+      "q": 55,
+      "rng": [
+       -353971243,
+       -1447706410
+      ],
+      "step": 118.79999999993015,
+      "serialize": 44.40000000002328,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2040,
+        "office": "seat",
+        "title": "2040 State legislative seat election",
+        "won": true,
+        "q": 55
+       }
+      ],
+      "off": 0,
+      "utf8": 3886067,
+      "sha256": "59b0dc0ac02ba148c04ca1a673a95394c851d6d1eab4170b9867defb20e39279"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 208,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "87.52397996733805",
+       "b": "87.52397996733806"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "5.636780065275184",
+       "b": "5.63678006527518"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 56,
+      "rng": [
+       -65485164,
+       -1628622904
+      ],
+      "step": 166.50944799999706,
+      "serialize": 61.208225000009406,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3947862,
+      "sha256": "916565d72371508da5e71e38241a5dde27b085c809978b89fdac664c16f8cea9"
+     },
+     "browser": {
+      "q": 56,
+      "rng": [
+       -65485164,
+       -1628622904
+      ],
+      "step": 108.09999999997672,
+      "serialize": 46.10000000009313,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3948698,
+      "sha256": "ed0fb750ac081872c614b6e32fb00ad6998991896074ff06ec086b0d05563c8d"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 206,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "88.18752753350954",
+       "b": "88.18752753350955"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.099713216778566",
+       "b": "6.099713216778557"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 57,
+      "rng": [
+       848174991,
+       -481926861
+      ],
+      "step": 216.60158099999535,
+      "serialize": 43.71134599999641,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3966689,
+      "sha256": "466690afca2a6bb6aa55c5df1bbe414a7de1b2bf30169078316b6f0b2a696467"
+     },
+     "browser": {
+      "q": 57,
+      "rng": [
+       848174991,
+       -481926861
+      ],
+      "step": 70.40000000002328,
+      "serialize": 41.699999999953434,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3967168,
+      "sha256": "0e20b5e197485f531b1ad876253fb1b59f83f1df9ea3534ecd09bbd8cb5699f1"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 206,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "88.75040179698578",
+       "b": "88.7504017969858"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "6.6900122059697145",
+       "b": "6.690012205969709"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 58,
+      "rng": [
+       1453036258,
+       -2054397089
+      ],
+      "step": 142.88495999999577,
+      "serialize": 51.32404699998733,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3989108,
+      "sha256": "48f8f40541c6465e0de487b477e77693721ee4e30dcd71dfef462bd8a0da83d9"
+     },
+     "browser": {
+      "q": 58,
+      "rng": [
+       1453036258,
+       -2054397089
+      ],
+      "step": 77.5,
+      "serialize": 53.79999999993015,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 3989802,
+      "sha256": "ccd8b7bf4845603f3de1f7e1ce0aad597429de56d3ecca500e64d933428dd607"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 207,
+     "first": [
+      {
+       "path": "G.S.AL.w",
+       "a": "89.21548372010875",
+       "b": "89.21548372010876"
+      },
+      {
+       "path": "G.S.AL.u",
+       "a": "7.2451425498203665",
+       "b": "7.245142549820364"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 59,
+      "rng": [
+       1719708143,
+       -1987125095
+      ],
+      "step": 271.6209840000083,
+      "serialize": 96.89901599999575,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4030342,
+      "sha256": "ec51be138042284b4be2b853d79e7e9648c0617db24fe2c075622d623838b681"
+     },
+     "browser": {
+      "q": 59,
+      "rng": [
+       1719708143,
+       -1987125095
+      ],
+      "step": 80.29999999993015,
+      "serialize": 52,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4030875,
+      "sha256": "c29148f39404faed6685fd6b274663da27ff866ec52aa5e91a190a9c63555579"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.870731830791691",
+       "b": "4.870731830791692"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "89.6337041105828",
+       "b": "89.63370411058281"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 60,
+      "rng": [
+       1662428540,
+       -1472264722
+      ],
+      "step": 129.98962000000756,
+      "serialize": 59.37613899999997,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4056129,
+      "sha256": "6c6d3e56e14c6f7e9af4be3838cc27096ab2d1f5d742aa82009db5f650cdc9f6"
+     },
+     "browser": {
+      "q": 60,
+      "rng": [
+       1662428540,
+       -1472264722
+      ],
+      "step": 64.69999999995343,
+      "serialize": 51.59999999997672,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4056774,
+      "sha256": "9db606d4f48873e9e5a0c565edbe463f4f0d2959eba47adcb5d2ea3994e70017"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.8668708851515365",
+       "b": "4.866870885151538"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "90.03780586474606",
+       "b": "90.03780586474608"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 61,
+      "rng": [
+       -605818555,
+       -1021345546
+      ],
+      "step": 132.61238299999968,
+      "serialize": 49.816814999998314,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4091024,
+      "sha256": "54d0b636afcb6792c64f696e4b50f0d2fa66d67573467d4be5bc8f8294735039"
+     },
+     "browser": {
+      "q": 61,
+      "rng": [
+       -605818555,
+       -1021345546
+      ],
+      "step": 75.89999999990687,
+      "serialize": 43.10000000009313,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4091860,
+      "sha256": "c7a478074603a99eef907d4677fe7a6273b1b078c279b273ad5329c9232e60c2"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.863035435422312",
+       "b": "4.863035435422315"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "90.47505668129166",
+       "b": "90.47505668129168"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 62,
+      "rng": [
+       -737946452,
+       -792555161
+      ],
+      "step": 118.97810500000196,
+      "serialize": 57.34765400001197,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4136703,
+      "sha256": "a7188462d890edd400aeb7433e14d9976bb0e1a07aa810636f15c3e52b0f0f04"
+     },
+     "browser": {
+      "q": 62,
+      "rng": [
+       -737946452,
+       -792555161
+      ],
+      "step": 65.69999999995343,
+      "serialize": 54,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4137412,
+      "sha256": "f1557f80de95f5e00f496703ffb021d0f1900e97c79c41ea74031e88c4bcecfb"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.8592281651530636",
+       "b": "4.859228165153066"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "90.96691235590181",
+       "b": "90.96691235590183"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 63,
+      "rng": [
+       -365931796,
+       -1304999443
+      ],
+      "step": 249.82520300000033,
+      "serialize": 62.20527299999958,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2042,
+        "office": "seat",
+        "title": "2042 State legislative seat election",
+        "won": true,
+        "q": 63
+       }
+      ],
+      "off": 0,
+      "utf8": 4246726,
+      "sha256": "60ffb6dab58700f22b2f50a758506ffa0e2fa9b78e68a9e1076c5389e8d30f81"
+     },
+     "browser": {
+      "q": 63,
+      "rng": [
+       -365931796,
+       -1304999443
+      ],
+      "step": 113.5,
+      "serialize": 50.300000000046566,
+      "loadMs": null,
+      "elections": [
+       {
+        "yr": 2042,
+        "office": "seat",
+        "title": "2042 State legislative seat election",
+        "won": true,
+        "q": 63
+       }
+      ],
+      "off": 0,
+      "utf8": 4247105,
+      "sha256": "ce7c8daea22d3ede191e657f6fe713c270d7db48aaa04dca352f565e5c995ac9"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.855473120295172",
+       "b": "4.855473120295175"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "91.5687276892948",
+       "b": "91.56872768929482"
+      }
+     ]
+    },
+    {
+     "node": {
+      "q": 64,
+      "rng": [
+       163166471,
+       1609321216
+      ],
+      "step": 170.81994700001087,
+      "serialize": 57.450425000002724,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4269153,
+      "sha256": "4b4a3e63c60e631764b554a97bf155b2ae31a79adddb7e4bcef50188d7abc063"
+     },
+     "browser": {
+      "q": 64,
+      "rng": [
+       163166471,
+       1609321216
+      ],
+      "step": 104.90000000002328,
+      "serialize": 93,
+      "loadMs": null,
+      "elections": [],
+      "off": 0,
+      "utf8": 4269711,
+      "sha256": "cec1efa90750b6804539978253b642210cf8e44376e392879d2964fb642ee1d8"
+     },
+     "bytes": false,
+     "rng": true,
+     "outcomes": true,
+     "offset": 73,
+     "first": [
+      {
+       "path": "G.S.AL.pop",
+       "a": "4.8521983026512725",
+       "b": "4.852198302651276"
+      },
+      {
+       "path": "G.S.AL.w",
+       "a": "92.23427719615064",
+       "b": "92.23427719615066"
+      }
+     ]
+    }
+   ],
+   "firstMismatch": {
+    "q": 0,
+    "bytes": false,
+    "rng": true,
+    "outcomes": true,
+    "offset": 15655,
+    "first": [
+     {
+      "path": "G.S.AZ.ec.hh[4].hd",
+      "a": "0.005415651213740094",
+      "b": "0.005415651213740093"
+     },
+     {
+      "path": "G.S.CA.ec.hh[1].hd",
+      "a": "0.24024366764430802",
+      "b": "0.24024366764430807"
+     }
+    ]
+   },
+   "browserToNode": [
+    {
+     "q": 16,
+     "rng": [
+      -1477572663,
+      183355529
+     ],
+     "step": 0.00041200000850949436,
+     "serialize": 29.189817999998922,
+     "loadMs": 53.11426200000278,
+     "elections": [],
+     "off": 0,
+     "utf8": 2000452,
+     "sha256": "1abbb8a4cd29866c03e92e70207a38ed5012232a783408a619402e6c8218a174",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 236,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "4.499357516289593",
+        "b": "4.499357516289588"
+       },
+       {
+        "path": "G.S.AL.inv",
+        "a": "0.985683990200663",
+        "b": "0.9856839902006631"
+       }
+      ]
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      443994044,
+      1834004848
+     ],
+     "step": 215.57497999999032,
+     "serialize": 26.965406000002986,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2057028,
+     "sha256": "c40132569221a475c6853ae40a69b60c116790cebdb829caba33e7923f991e7c",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 8783,
+      "first": [
+       {
+        "path": "G.S.AL.ec.hh[4].hd",
+        "a": "0.00927939667207508",
+        "b": "0.009279396672075082"
+       },
+       {
+        "path": "G.S.AZ.ec.hh[4].hd",
+        "a": "0.005962421365242158",
+        "b": "0.0059624213652421576"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 74,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.039849822262123",
+        "b": "5.0398498222621235"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "4.30007282873598",
+        "b": "4.300072828735975"
+       }
+      ]
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -2042136339,
+      2093100433
+     ],
+     "step": 147.5841059999948,
+     "serialize": 31.938609000004362,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2137201,
+     "sha256": "9582195e6b8a022ef67af5d17b4fc6be2590f264778323e97721c3faf1cf16a8",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 61885,
+      "first": [
+       {
+        "path": "G.S.AR.ec.hh[0].hd",
+        "a": "0.40983467053130473",
+        "b": "0.4098346705313048"
+       },
+       {
+        "path": "G.S.AR.ec.hh[1].hd",
+        "a": "0.1440519500799683",
+        "b": "0.14405195007996827"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.036502744691992",
+        "b": "5.036502744691994"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "4.2828411415828755",
+        "b": "4.282841141582869"
+       }
+      ]
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -1327876075,
+      1400654363
+     ],
+     "step": 176.54926300000807,
+     "serialize": 39.64976899999601,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2187576,
+     "sha256": "442a68b794722d45ab074cfb1241be474bf0bca6152c3d1d60b2ff51046c9fd1",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 26749,
+      "first": [
+       {
+        "path": "G.S.AK.ec.hh[1].hd",
+        "a": "0.12767122387113516",
+        "b": "0.12767122387113514"
+       },
+       {
+        "path": "G.S.AK.ec.hh[2].hd",
+        "a": "0.05707375568218153",
+        "b": "0.057073755682181516"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.033229132035486",
+        "b": "5.033229132035487"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "4.4849300215529375",
+        "b": "4.484930021552931"
+       }
+      ]
+     }
+    }
+   ],
+   "nodeToBrowser": [
+    {
+     "q": 16,
+     "rng": [
+      -1477572663,
+      183355529
+     ],
+     "step": 0,
+     "serialize": 36.90000000002328,
+     "loadMs": 78.90000000002328,
+     "elections": [],
+     "off": 0,
+     "utf8": 2000264,
+     "sha256": "fc101bbcad89c8994a378d2eea8782753f34bf985c1234d481e9dec1a5e31613",
+     "vsSource": {
+      "bytes": true,
+      "rng": true,
+      "outcomes": true
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 236,
+      "first": [
+       {
+        "path": "G.S.AL.u",
+        "a": "4.499357516289588",
+        "b": "4.499357516289593"
+       },
+       {
+        "path": "G.S.AL.inv",
+        "a": "0.9856839902006631",
+        "b": "0.985683990200663"
+       }
+      ]
+     }
+    },
+    {
+     "q": 17,
+     "rng": [
+      443994044,
+      1834004848
+     ],
+     "step": 174.5,
+     "serialize": 25.300000000046566,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2056805,
+     "sha256": "553264295a5bb0c06093d2e3dcc7bf472c75ba610515ed2cceb1569a6f6d94d3",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 25451,
+      "first": [
+       {
+        "path": "G.S.AK.ec.hh[1].hd",
+        "a": "0.14029674443008675",
+        "b": "0.14029674443008672"
+       },
+       {
+        "path": "G.S.AK.ec.hh[3].hd",
+        "a": "0.033142856190391985",
+        "b": "0.03314285619039199"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 74,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.0398498222621235",
+        "b": "5.039849822262123"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "4.300072828735975",
+        "b": "4.30007282873598"
+       }
+      ]
+     }
+    },
+    {
+     "q": 18,
+     "rng": [
+      -2042136339,
+      2093100433
+     ],
+     "step": 92.59999999997672,
+     "serialize": 28.900000000023283,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2137027,
+     "sha256": "60f607979df80eb577edda890e30d37d36c35446f79fdd285d8390e85c0dc31b",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 27121,
+      "first": [
+       {
+        "path": "G.S.AK.ec.hh[4].hd",
+        "a": "0.006544112223920829",
+        "b": "0.0065441122239208276"
+       },
+       {
+        "path": "G.S.AZ.en.aq",
+        "a": "76.53835331161201",
+        "b": "76.538353311612"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.036502744691994",
+        "b": "5.036502744691992"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "4.282841141582869",
+        "b": "4.2828411415828755"
+       }
+      ]
+     }
+    },
+    {
+     "q": 19,
+     "rng": [
+      -1327876075,
+      1400654363
+     ],
+     "step": 111.20000000006985,
+     "serialize": 31.099999999976717,
+     "loadMs": null,
+     "elections": [],
+     "off": 0,
+     "utf8": 2187168,
+     "sha256": "a0b27bc441af59094c519f3248a560104316530944f21a7bb35a3be6d3a56166",
+     "vsSource": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 54054,
+      "first": [
+       {
+        "path": "G.S.AZ.en.aq",
+        "a": "76.43631404306385",
+        "b": "76.43631404306383"
+       },
+       {
+        "path": "G.S.CO.pov",
+        "a": "9.806448695433925",
+        "b": "9.806448695433929"
+       }
+      ]
+     },
+     "vsLocal": {
+      "bytes": false,
+      "rng": true,
+      "outcomes": true,
+      "offset": 73,
+      "first": [
+       {
+        "path": "G.S.AL.pop",
+        "a": "5.033229132035487",
+        "b": "5.033229132035486"
+       },
+       {
+        "path": "G.S.AL.u",
+        "a": "4.484930021552931",
+        "b": "4.4849300215529375"
+       }
+      ]
+     }
+    }
+   ],
+   "pass": false,
+   "wallMs": 50919.54
+  }
+ ],
+ "adapter": {
+  "changed": [
+   "policy.js",
+   "economy.js",
+   "econ.js",
+   "justice.js",
+   "energy.js",
+   "politics.js",
+   "office.js",
+   "alliance.js",
+   "sim.js",
+   "art.js",
+   "exec.js",
+   "courts.js",
+   "story.js",
+   "stories.js"
+  ],
+  "sha256": "72b83f4657d4582a7e2cde6f3f953e7706d3478675d2fe479d1cdaab1ffefd29"
+ },
+ "browser": "158.0.8127.0"
+}

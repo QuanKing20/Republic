@@ -1,0 +1,221 @@
+{
+  "node": "v24.24.0",
+  "browser": "158.0.8127.0",
+  "gate": {
+    "raw": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+    "lf": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+    "path": "tests/career-holdout.test.js"
+  },
+  "crlf": "923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33",
+  "reported": {
+    "raw": "923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33",
+    "lf": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+    "path": "tests/career-holdout.test.js"
+  },
+  "rows": [
+    {
+      "seed": 520219,
+      "path": "G.S.AL.ec.hh[2].hd",
+      "bo": 0.24566969645152534,
+      "dsr": 0.08435000000000001,
+      "x": 3.856861479263923,
+      "native": 47.316613909230355,
+      "web": 47.31661390923035,
+      "hd": 0.02069681459629275,
+      "observedBrowser": 0.020696814596292752,
+      "predictedBrowser": 0.020696814596292752,
+      "stats": {
+        "exp": {
+          "unique": 2196,
+          "different": 120
+        },
+        "log": {
+          "unique": 53,
+          "different": 0
+        },
+        "sqrt": {
+          "unique": 84,
+          "different": 0
+        },
+        "sin": {
+          "unique": 5549,
+          "different": 165
+        },
+        "cos": {
+          "unique": 148,
+          "different": 2
+        },
+        "log10": {
+          "unique": 0,
+          "different": 0
+        }
+      },
+      "runs": [
+        {
+          "label": "one exp input",
+          "unseenCalls": 0,
+          "hd": 0.020696814596292752,
+          "sha256": "87e9dbecef73871d37dbaee52960888e407f5a06bd556287a5de4902ca5f2481",
+          "matchBrowser": false
+        },
+        {
+          "label": "log",
+          "unseenCalls": 0,
+          "hd": 0.02069681459629275,
+          "sha256": "ddd50eba11177381fc48b4400e5fe8d86ebceb78dd707a94681d6291bfad3cab",
+          "matchBrowser": false
+        },
+        {
+          "label": "exp",
+          "unseenCalls": 0,
+          "hd": 0.020696814596292752,
+          "sha256": "488d1fbacc51bc84b28850684664f08e88decee0fbafbf838529264d8ea6f14e",
+          "matchBrowser": true
+        },
+        {
+          "label": "all",
+          "unseenCalls": 4,
+          "hd": 0.020696814596292752,
+          "sha256": "488d1fbacc51bc84b28850684664f08e88decee0fbafbf838529264d8ea6f14e",
+          "matchBrowser": true
+        }
+      ]
+    },
+    {
+      "seed": 660239,
+      "path": "G.S.AK.ec.hh[4].hd",
+      "bo": 0.12141377369966674,
+      "dsr": 0.07169750000000001,
+      "x": 5.81269609000476,
+      "native": 334.5198064773708,
+      "web": 334.51980647737076,
+      "hd": 0.002980449978494623,
+      "observedBrowser": 0.002980449978494624,
+      "predictedBrowser": 0.002980449978494624,
+      "stats": {
+        "exp": {
+          "unique": 2206,
+          "different": 134
+        },
+        "log": {
+          "unique": 53,
+          "different": 0
+        },
+        "sqrt": {
+          "unique": 84,
+          "different": 0
+        },
+        "sin": {
+          "unique": 4577,
+          "different": 141
+        },
+        "cos": {
+          "unique": 148,
+          "different": 3
+        },
+        "log10": {
+          "unique": 0,
+          "different": 0
+        }
+      },
+      "runs": [
+        {
+          "label": "one exp input",
+          "unseenCalls": 0,
+          "hd": 0.002980449978494624,
+          "sha256": "0b4c6ee29d27ee43d605741c3bad7e35ad3946c3aced29d14959dc28e88493b0",
+          "matchBrowser": false
+        },
+        {
+          "label": "log",
+          "unseenCalls": 0,
+          "hd": 0.002980449978494623,
+          "sha256": "650e4fbf9634f8bab3d7a0f793d6e16b747287e7640dca31f56fb4ecb9d784a8",
+          "matchBrowser": false
+        },
+        {
+          "label": "exp",
+          "unseenCalls": 0,
+          "hd": 0.002980449978494624,
+          "sha256": "48ab91f8914250243bd9e783069d92496997326d58a7be7acc0099686078b3fb",
+          "matchBrowser": true
+        },
+        {
+          "label": "all",
+          "unseenCalls": 4,
+          "hd": 0.002980449978494624,
+          "sha256": "48ab91f8914250243bd9e783069d92496997326d58a7be7acc0099686078b3fb",
+          "matchBrowser": true
+        }
+      ]
+    },
+    {
+      "seed": 739391,
+      "path": "G.S.AZ.ec.hh[4].hd",
+      "bo": 0.16339027570331072,
+      "dsr": 0.07169750000000001,
+      "x": 5.213031775666988,
+      "native": 183.65000062465094,
+      "web": 183.65000062465097,
+      "hd": 0.005415651213740094,
+      "observedBrowser": 0.005415651213740093,
+      "predictedBrowser": 0.005415651213740093,
+      "stats": {
+        "exp": {
+          "unique": 2206,
+          "different": 147
+        },
+        "log": {
+          "unique": 53,
+          "different": 0
+        },
+        "sqrt": {
+          "unique": 84,
+          "different": 0
+        },
+        "sin": {
+          "unique": 4910,
+          "different": 158
+        },
+        "cos": {
+          "unique": 106,
+          "different": 2
+        },
+        "log10": {
+          "unique": 0,
+          "different": 0
+        }
+      },
+      "runs": [
+        {
+          "label": "one exp input",
+          "unseenCalls": 0,
+          "hd": 0.005415651213740093,
+          "sha256": "c69f68c09e3fb2b901524034d31ca2a5f18d638f89bd897fea70c4384cfdb5bf",
+          "matchBrowser": false
+        },
+        {
+          "label": "log",
+          "unseenCalls": 0,
+          "hd": 0.005415651213740094,
+          "sha256": "1931c5363def86479d56a044e3b05674d75d39478b6648bf5b6fa2bc8896dad3",
+          "matchBrowser": false
+        },
+        {
+          "label": "exp",
+          "unseenCalls": 0,
+          "hd": 0.005415651213740093,
+          "sha256": "c14cc8fbb33ba6b04b8ca67b25e1c42a52ef71f4234f4c23147d325f4e73af49",
+          "matchBrowser": true
+        },
+        {
+          "label": "all",
+          "unseenCalls": 4,
+          "hd": 0.005415651213740093,
+          "sha256": "c14cc8fbb33ba6b04b8ca67b25e1c42a52ef71f4234f4c23147d325f4e73af49",
+          "matchBrowser": true
+        }
+      ]
+    }
+  ]
+}
