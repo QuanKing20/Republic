@@ -386,6 +386,15 @@
       "remote": "9793cecac8d9a9c60d479399e3ace0e8ec5455a1",
       "note": "CH35 25m checkpoint: raw Windows Node 26/22 + Chromium trials and validator committed; diagnostics/gate pending",
       "dirty": []
+    },
+    {
+      "at": "2026-12-17T20:49:58.341Z",
+      "branch": "freebuff/portable-independent-qualification-1217",
+      "head": "4050aabc2b948972403244bfd4dc15623dd056b5",
+      "owner": "fb2-portable-independent-1217",
+      "remote": "3075c4f12d856862632241b33625ec47588af7f8",
+      "note": "CH35 complete: Windows Node 26/22 + Chromium parity, performance, AZ/WI diagnostics, frozen gate assessment and report; hold production migration, accept opt-in experimental candidate",
+      "dirty": []
     }
   ]
 }

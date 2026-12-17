@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-17T20:49:58.341Z | freebuff/portable-independent-qualification-1217 | 4050aabc2b948972403244bfd4dc15623dd056b5 | fb2-portable-independent-1217 | CH35 complete: Windows Node 26/22 &#43; Chromium parity&#44; performance&#44; AZ/WI diagnostics&#44; frozen gate assessment and report&#59; hold production migration&#44; accept opt-in experimental candidate | clean |
 | 2026-12-17T20:38:26.061Z | freebuff/portable-independent-qualification-1217 | 5ca233a246ae94b1081b758635b269cf82506978 | fb2-portable-independent-1217 | CH35 25m checkpoint: raw Windows Node 26/22 &#43; Chromium trials and validator committed&#59; diagnostics/gate pending | clean |
 | 2026-12-17T07:44:18.277Z | freebuff/portable-simulation-corrections-1217 | ff9c9f8aa891cbc363e5b64ddc5e3c1b1170a277 | fb2-portable-corrections-1217 | CH23 isolated portable corrections: double-double arithmetic&#44; strict event identity and browser module | 3 file&#40;s&#41; |
 | 2026-12-17T06:43:59.742Z | freebuff/ruleset-qualification-1217 | 25f9519e6d3b8802c1d4f17a5a1d590059df2b62 | fb2-ruleset-qualification-1217 | Publish CH20 independent portable ruleset qualification evidence and checker | 11 file&#40;s&#41; |
