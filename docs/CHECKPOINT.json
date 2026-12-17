@@ -377,6 +377,15 @@
         "?? tools/qa/ch23-check.cjs",
         "?? tools/qa/ch23/"
       ]
+    },
+    {
+      "at": "2026-12-17T20:38:26.061Z",
+      "branch": "freebuff/portable-independent-qualification-1217",
+      "head": "5ca233a246ae94b1081b758635b269cf82506978",
+      "owner": "fb2-portable-independent-1217",
+      "remote": "9793cecac8d9a9c60d479399e3ace0e8ec5455a1",
+      "note": "CH35 25m checkpoint: raw Windows Node 26/22 + Chromium trials and validator committed; diagnostics/gate pending",
+      "dirty": []
     }
   ]
 }
