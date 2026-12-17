@@ -45,23 +45,31 @@ function identity(game) {
   add("overlay/chamber-office-national.css", "src/chamber-office-national.css");
   add("overlay/chamber-office-national.js", "src/chamber-office-national.js");
   const sourceHead = gitHead(root);
+  const srcFile = pkgRoot ? path.join(pkgRoot, "SOURCES.json") : null;
+  const sourcesSha = srcFile && fs.existsSync(srcFile) ? sha(srcFile) : null;
+  const ch27 = sources && sources.ch19Integration && sources.ch19Integration.ch27Integration ? sources.ch19Integration.ch27Integration.commit : null;
+  const ch34 = sources && sources.ch34Integration ? sources.ch34Integration.commit : null;
+  const v81Head = sources && sources.v81Predecessor ? sources.v81Predecessor.head : null;
   return {
     kind: pkgRoot ? "package" : "source-checkout",
     packageRoot: pkgRoot ? path.relative(root, pkgRoot).replace(/\\/g, "/") : null,
     packageName: sources ? sources.name : null,
     sourcesSchema: sources ? sources.schema : null,
+    sourcesSha256: sourcesSha,
     manifestSchema: manifest ? manifest.schema : null,
     manifestRevision: manifest ? manifest.revision : null,
-    sourceWorktreeHead: sourceHead,
-    sourceRevisionLabel: manifest ? manifest.revision : sourceHead,
+    ch27Commit: ch27,
+    ch34Commit: ch34,
+    ch29BaseHead: v81Head,
     overlayPresent: files["overlay/chamber-office-national.css"] !== null && files["overlay/chamber-office-national.js"] !== null,
+    sourceWorktreeHead: sourceHead,
     files,
   };
 }
 
 async function measure(browser, game, fixture) {
   const info = identity(game);
-  const id = crypto.createHash("sha256").update(JSON.stringify({ manifest: info.manifestRevision, schema: info.manifestSchema, files: info.files })).digest("hex");
+  const id = crypto.createHash("sha256").update(JSON.stringify({ name: info.packageName, schema: info.sourcesSchema, sources: info.sourcesSha256, ch27: info.ch27Commit, ch34: info.ch34Commit, files: info.files })).digest("hex");
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
   const errors = [];
@@ -122,7 +130,8 @@ async function measure(browser, game, fixture) {
         const switched = performance.now();
         await raf(); await raf();
         const visible = performance.now();
-        const onNews = tab === "News" && !!document.querySelector("main.view .press-lead-title, main.view .press-lead, main.view [data-screen='News']");
+        const mv = document.querySelector("main.view");
+        const onNews = tab === "News" && !!mv && mv.getAttribute("data-screen") === "News" && !/What only you can sign/.test(mv.innerText) && mv.innerText.trim().length > 40;
         out.push({ round: i, clickMs: switched - start, visibleMs: visible - start, switchedTab: tab, newsVisible: !!onNews });
       }
       return out;
@@ -163,7 +172,7 @@ async function main() {
     if (new Set(ids).size !== ids.length) throw Error("Two builds share the same identity: " + JSON.stringify(builds.map(build => build.identity)));
     const report = { schema: "republic-ch37-perf-desktop/1", browser: browser.version(), viewport, fixture: { quarter: 8, state: "OH", party: "D", seed: 42, sha256: fixtureHash }, rounds, actionRounds, builds };
     fs.writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
-    console.log(JSON.stringify(builds.map(({ identity, identityHash, metrics, action }) => ({ identityHash, package: identity.packageRoot, schema: identity.manifestSchema, manifestRevision: identity.manifestRevision, overlay: identity.overlayPresent, action: { p50Ms: action.p50Ms, p95Ms: action.p95Ms, allSwitchedToNews: action.allSwitchedToNews }, metrics })), null, 2));
+    console.log(JSON.stringify(builds.map(({ identity, identityHash, metrics, action }) => ({ identityHash, package: identity.packageRoot, name: identity.packageName, sourcesSchema: identity.sourcesSchema, sourcesSha256: identity.sourcesSha256, ch27Commit: identity.ch27Commit, ch34Commit: identity.ch34Commit, overlay: identity.overlayPresent, action: { p50Ms: action.p50Ms, p95Ms: action.p95Ms, allSwitchedToNews: action.allSwitchedToNews }, metrics })), null, 2));
   } finally {
     await browser.close();
   }

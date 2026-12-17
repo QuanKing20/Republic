@@ -50,6 +50,10 @@ const GUIDANCE = "Work the legislation you have introduced, or draft a new propo
             allMainVisible: mainKids.every(x => x.visible && x.h > 0) };
         });
         await shot("office");
+        await p.evaluate(() => { const m = document.querySelector(".shell > .main") || document.querySelector(".main"); const el = document.querySelector(".office-press"); if (m && el) m.scrollTop += el.getBoundingClientRect().top - m.getBoundingClientRect().top - 170; });
+        await p.waitForTimeout(220);
+        await shot("office-lower");
+        await p.evaluate(() => { window.scrollTo(0, 0); const m = document.querySelector(".shell > .main") || document.querySelector(".main"); if (m) m.scrollTop = 0; });
         facts.nationalA = {};
         for (const [tabName, key] of [["State", "nation"], ["Economy", "economy"], ["Energy", "energy"], ["Justice", "justice"], ["History", "history"]]) {
           facts.nationalA[key] = await p.evaluate(async t => {
