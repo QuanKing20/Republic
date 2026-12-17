@@ -1,0 +1,145 @@
+{
+ "revision": "b575a785c24fb9f70cb9761dec9c3cd3d734991f",
+ "node": "v24.24.0",
+ "visual": {
+  "receipt": "6551a760a542a1dbad696449da1887a629791e28bdabbf28b5df8f41969eb246",
+  "mode": "reproduced",
+  "kind": "visual",
+  "browser": "158.0.8127.0",
+  "recordedBrowser": "158.0.8127.0",
+  "detail": "Gameplay, zoom and axe checked. Geometry and changed pixel percentage within tolerances. No timing or exact screenshot reproduction claim.",
+  "axe": "4.14.1",
+  "sizes": [
+   [
+    1280,
+    720
+   ],
+   [
+    1440,
+    900
+   ],
+   [
+    1920,
+    1080
+   ],
+   [
+    2560,
+    1600
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "id": "V1",
+   "attack": "Defect evidence invented without running anything, for an arbitrary commit pair, fake 20-hex sources, self-made receipt",
+   "expected": "reject",
+   "observed": "rejected: Expected stable defect",
+   "verdict": "held"
+  },
+  {
+   "id": "V2",
+   "attack": "Malformed signature with a valid prefix and trailing text",
+   "expected": "reject",
+   "observed": "rejected: refused while building the manifest: Unstable defect or failed control",
+   "verdict": "held"
+  },
+  {
+   "id": "V3",
+   "attack": "Visual evidence: shift two measurements (fundY, fundBottom 690→644) so the 1280 funding action appears above the fold; screenshots untouched; regenerate summary, gallery, receipt",
+   "expected": "reject",
+   "observed": "rejected: Reproduction differs at head 1280: fundY, fundBottom, funding above fold",
+   "verdict": "held"
+  },
+  {
+   "id": "V4",
+   "attack": "Edit observations after the receipt was recorded",
+   "expected": "reject",
+   "observed": "rejected: Artifact mismatch",
+   "verdict": "held"
+  },
+  {
+   "id": "V5",
+   "attack": "Only the observations file becomes a symlink",
+   "expected": "linked file rejection",
+   "observed": "Missing, linked or oversized evidence",
+   "verdict": "held"
+  },
+  {
+   "id": "V6",
+   "attack": "Evidence directory is a symlink",
+   "expected": "directory rejection",
+   "observed": "Unsafe evidence directory",
+   "verdict": "held"
+  },
+  {
+   "id": "V8",
+   "attack": "Wrong external digest",
+   "expected": "receipt rejection",
+   "observed": "Untrusted receipt",
+   "verdict": "held"
+  },
+  {
+   "id": "V7",
+   "attack": "PNG whose IHDR matches 1280x720 but whose IDAT inflates to 1 GiB (input 1019 KiB; ratio 1029x; the verifier's file cap is 20 MiB)",
+   "expected": "reject before allocating",
+   "observed": "{\"err\":\"PNG data length does not match its header\",\"ms\":6,\"rssKiB\":43976,\"maxRssKiB\":44104}",
+   "verdict": "held"
+  },
+  {
+   "id": "S1",
+   "attack": "All claims wrong with checks complete",
+   "expected": "both arms 1 to 0",
+   "observed": "{\"correct\":{\"pairs\":8,\"tasks\":4,\"meanDelta\":0,\"ci95\":[0,0],\"higher\":0,\"tied\":8,\"lower\":0},\"wrong\":{\"pairs\":8,\"tasks\":4,\"meanDelta\":0,\"ci95\":[0,0],\"higher\":0,\"tied\":8,\"lower\":0},\"example\":[1,0]}",
+   "verdict": "held"
+  },
+  {
+   "id": "S2",
+   "attack": "Repeated tasks",
+   "expected": "8 pairs clustered into 4 tasks with finite interval",
+   "observed": "{\"pairs\":8,\"tasks\":4,\"meanDelta\":0,\"ci95\":[0,0],\"higher\":0,\"tied\":8,\"lower\":0}",
+   "verdict": "held"
+  },
+  {
+   "id": "S3",
+   "attack": "Repeated evaluator key",
+   "expected": "duplicate digest",
+   "observed": "Duplicate or incomplete task, or a reused prompt or key digest",
+   "verdict": "held"
+  },
+  {
+   "id": "S4",
+   "attack": "All tasks share one base commit (no task diversity)",
+   "expected": "warn in the scorer output",
+   "observed": "scorer warns: All tasks share one base commit: results cannot generalise across code states.",
+   "verdict": "held"
+  },
+  {
+   "id": "W1",
+   "attack": "Task IDs / evidence names that are reserved device names on Windows",
+   "expected": "reject",
+   "observed": "id() accepts []; file() accepts []",
+   "verdict": "held"
+  },
+  {
+   "id": "B1",
+   "attack": "Input validation",
+   "expected": "specific refusal and two valid queries",
+   "observed": "{\"empty\":\"Use one short task description without secrets\",\"one\":\"Use one short task description without secrets\",\"ctl\":\"Use one short task description without secrets\",\"nul\":\"Use one short task description without secrets\",\"long\":\"Use one short task description without secrets\",\"unicode\":\"ok(1001)\",\"markup\":\"ok(653)\"}",
+   "verdict": "held"
+  },
+  {
+   "id": "B2",
+   "attack": "Unknown vocabulary",
+   "expected": "no sources or skills and explicit notice",
+   "observed": "{\"files\":[],\"skills\":[],\"signal\":\"NO SOURCE MATCH: none of these words occurs in src/. Retry with identifiers, screen names or error text.\"}",
+   "verdict": "held"
+  },
+  {
+   "id": "E1",
+   "attack": "CLI usage mistakes",
+   "expected": "specific diagnostics and exit 1",
+   "observed": "[{\"args\":[\"bogus\"],\"expected\":\"Unknown command. Run node tools/foundry help\",\"code\":1,\"err\":\"Unknown command. Run node tools/foundry help\",\"ok\":true},{\"args\":[\"skill\",\"../x\"],\"expected\":\"Unknown skill. Run node tools/foundry skills\",\"code\":1,\"err\":\"Unknown skill. Run node tools/foundry skills\",\"ok\":true},{\"args\":[\"brief\",\"\"],\"expected\":\"Use one short task description without secrets\",\"code\":1,\"err\":\"Use one short task description without secrets\",\"ok\":true},{\"args\":[\"run\",\"visual\"],\"expected\":\"run needs: KIND ID BASE HEAD VARIANT\",\"code\":1,\"err\":\"run needs: KIND ID BASE HEAD VARIANT\",\"ok\":true},{\"args\":[\"demo\",\"visual\",\"x\"],\"expected\":\"Invalid run name: use 2-49 lowercase\",\"code\":1,\"err\":\"Invalid run name: use 2-49 lowercase letters, digits or hyphens, starting with a letter, and not a Windows device name (con, nul, aux, prn, com1, lpt1)\",\"ok\":true},{\"args\":[\"scope\",\"HEAD\",\"HEAD\"],\"expected\":\"Expected a full 40-character lowercase commit SHA, got \\\"HEAD\\\"\",\"code\":1,\"err\":\"Expected a full 40-character lowercase commit SHA, got \\\"HEAD\\\" (branch names and short SHAs are refused; use git rev-parse)\",\"ok\":true},{\"args\":[\"verify\",\"defect\",\"x\"],\"expected\":\"verify needs: KIND ID BASE HEAD VARIANT TRUSTED_RECEIPT\",\"code\":1,\"err\":\"verify needs: KIND ID BASE HEAD VARIANT TRUSTED_RECEIPT [--offline]\",\"ok\":true},{\"args\":[\"score\",\"p.json\"],\"expected\":\"score needs: PLAN PLAN_HASH SCORES SCORES_HASH\",\"code\":1,\"err\":\"score needs: PLAN PLAN_HASH SCORES SCORES_HASH (both external hashes required)\",\"ok\":true}]",
+   "verdict": "held"
+  }
+ ]
+}
