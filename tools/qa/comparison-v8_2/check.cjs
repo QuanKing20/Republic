@@ -217,7 +217,14 @@ async function run(b, width, height, dpr, initial, nightFixture) {
   await nav(navName);
   const info = await p.evaluate(() => ({ nat: ST.nat, head: !!document.querySelector(".nv-head, .nv-skywrap"), save: saveText() === window.startState }));
   assert.equal(info.nat, 1, key + " ST.nat A"); assert.ok(info.head, key + " national header rendered"); assert.equal(info.save, true, key + " national screen mutated save");
-  if (key === "nation") { const painted = await p.evaluate(() => { const h = document.querySelector(".nv-head"); return h ? getComputedStyle(h, "::before").backgroundImage : ""; }); row.national.painted = painted.includes("national-atlas.webp"); assert.ok(row.national.painted, "CH37 national A painted header under foundation: " + painted); }
+  if (key === "nation") {
+   const origBg = await p.evaluate(() => { const h = document.querySelector(".nv-head"); return h ? getComputedStyle(h, "::before").backgroundImage : ""; });
+   row.national.paintedOriginal = origBg.includes("national-atlas.webp"); assert.equal(row.national.paintedOriginal, false, "CH37 overlay stays scoped to foundation: " + origBg);
+   await chooseField("theme", "foundation"); await nav("Nation");
+   const painted = await p.evaluate(() => { const h = document.querySelector(".nv-head"); return h ? getComputedStyle(h, "::before").backgroundImage : ""; });
+   row.national.painted = painted.includes("national-atlas.webp"); assert.ok(row.national.painted, "CH37 national A painted header under foundation: " + painted);
+   await chooseField("theme", "original"); await nav("Nation");
+  }
   await capture("national-A-" + key, "main.view");
  }
  row.national.A = true;

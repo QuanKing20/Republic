@@ -25,8 +25,10 @@ html[data-ch-theme="foundation"] .nvr>.nv-head .nv-tabs{padding:5px;border-radiu
 @media (max-width:760px){html[data-ch-theme="foundation"] .nvr>.nv-head{min-height:0}}
 
 /* Energy "Your grid": the plant pictogram is data (one icon per plant), so it stays. The title used to sit on top of the
-   smokestacks; it now has its own painted band above the pictogram, so nothing collides. */
+   smokestacks; it now has its own painted band above the pictogram, so nothing collides.
+   CH37 independent correction: band and offset are 86px (not 78px) so the title stays above the pictogram under the
+   2560 desktop auto-zoom (1.333), where subpixel rounding made the title overlap the pictogram top by ~1.6px. */
 html[data-ch-theme="foundation"] .nv-skywrap{isolation:isolate;border-left:3px solid var(--br)}
-html[data-ch-theme="foundation"] .nv-skywrap::before{content:"";position:absolute;left:0;right:0;top:0;height:78px;z-index:-1;background:linear-gradient(90deg,#10151c 0%,#10151cf5 38%,#10151c9e 66%,#10151c4d 100%),url("../assets/scenes/power-grid.webp") right 38%/cover no-repeat;border-bottom:1px solid var(--ln)}
-html[data-ch-theme="foundation"] .nv-skywrap>.nv-sky{margin-top:78px;height:clamp(120px,15vh,160px)}
+html[data-ch-theme="foundation"] .nv-skywrap::before{content:"";position:absolute;left:0;right:0;top:0;height:86px;z-index:-1;background:linear-gradient(90deg,#10151c 0%,#10151cf5 38%,#10151c9e 66%,#10151c4d 100%),url("../assets/scenes/power-grid.webp") right 38%/cover no-repeat;border-bottom:1px solid var(--ln)}
+html[data-ch-theme="foundation"] .nv-skywrap>.nv-sky{margin-top:86px;height:clamp(120px,15vh,160px)}
 html[data-ch-theme="foundation"] .nv-sky-ov{top:14px}

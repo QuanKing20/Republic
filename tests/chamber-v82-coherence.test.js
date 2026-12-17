@@ -64,3 +64,10 @@ test("CH37 keeps every preset and the default national choice unchanged", () => 
   assert.doesNotMatch(js, /Preview\.national\s*=|ST\.nat\s*=/);
   assert.ok(fs.readFileSync(path.join(dir82, "build.py"), "utf8").includes("'defaultNational': 'original"));
 });
+
+test("CH37 pins the independent Energy band correction at 2560 auto-zoom", () => {
+  assert.match(css, /\.nv-skywrap::before\{[^}]*height:86px/);
+  assert.match(css, /\.nv-skywrap>\.nv-sky\{margin-top:86px/);
+  assert.match(build82, /CH37 corrected CH34 CSS hash mismatch/);
+  assert.match(build82, /90d310bd3c0525d7831148b4c9d1c1882ec0e9d8eebbd8f05176c09830a02df1/);
+});

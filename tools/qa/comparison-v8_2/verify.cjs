@@ -325,7 +325,7 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   assert.ok(ch27p.grid === "grid" && ch27p.cols === 2 && ch27p.n >= 2 && ch27p.leadBottom <= 800, "CH27 Press layout " + JSON.stringify(ch27p));
   // CH37: extracted package keeps the V8.2 overlay wiring and the unique guidance visible; default national stays original.
   assert.equal(await p.evaluate(() => Preview.presets.every(p => p[Preview.fields.indexOf("national")] === "original")), true, "presets keep national original");
-  assert.equal(await p.evaluate(() => typeof excerpt === "undefined" && /officePressH/.test(document.documentElement.innerHTML)), false, "overlay loaded in script, not inline markup");
+  assert.equal(await p.evaluate(() => typeof officePressH === "function" && /excerpt/.test(officePressH.toString())), true, "CH37 overlay wraps officePressH in the extracted package");
   const ch37 = await p.evaluate(() => {
    const out = { theme: document.documentElement.getAttribute("data-ch-theme") };
    Preview.theme = "foundation"; Preview.national = "A"; tab = "Office"; PRO = null; render();
@@ -334,8 +334,9 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
    out.press = press; out.moved = document.querySelectorAll(".office-main [data-balanced]").length;
    out.gapAbs = main && rail ? Math.round(Math.abs(main.getBoundingClientRect().height - rail.getBoundingClientRect().height)) : -1;
    const heads = {};
-   for (const [t, k] of [["State","nation"],["Economy","economy"],["Energy","energy"],["Justice","justice"],["History","history"]]) { tab = t; render(); const h = document.querySelector(".nv-head"); heads[k] = h ? getComputedStyle(h, "::before").backgroundImage : ""; }
+   for (const [t, k] of [["State","nation"],["Economy","economy"],["Justice","justice"],["History","history"]]) { tab = t; render(); const h = document.querySelector(".nv-head"); heads[k] = h ? getComputedStyle(h, "::before").backgroundImage : ""; }
    tab = "Energy"; render(); const sky = document.querySelector(".nv-skywrap"); out.sky = sky ? getComputedStyle(sky, "::before").backgroundImage : "";
+   const eh = document.querySelector(".nv-sky-ov h2"), ep = document.querySelector(".nv-sky"); out.energyClear = !eh || !ep || eh.getBoundingClientRect().bottom <= ep.getBoundingClientRect().top + 1;
    out.heads = heads;
    Preview.national = "original"; Preview.theme = "original"; tab = "Office"; render();
    out.noHeadAfterOriginal = !document.querySelector(".nv-head");
@@ -343,7 +344,9 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   });
   assert.ok(ch37.press.every(t => t.length <= 230 || !t.endsWith("…")), "CH37 paper excerpts are not 150-char cut: " + JSON.stringify(ch37.press));
   assert.ok(ch37.gapAbs <= 400, "CH37 Office columns remain balanced: gap " + ch37.gapAbs);
-  for (const [k, plate] of [["nation", "national-atlas.webp"], ["economy", "economic-office.webp"], ["energy", "power-grid.webp"], ["history", "archives.webp"]]) assert.ok(ch37.heads[k].includes(plate), "CH37 painted header " + k + ": " + ch37.heads[k]);
+  for (const [k, plate] of [["nation", "national-atlas.webp"], ["economy", "economic-office.webp"], ["history", "archives.webp"]]) assert.ok(ch37.heads[k].includes(plate), "CH37 painted header " + k + ": " + ch37.heads[k]);
+  assert.equal(ch37.energyClear, true, "CH37 Energy title clears the pictogram");
+  assert.ok(ch37.sky.includes("power-grid.webp"), "CH37 Energy painted grid band: " + ch37.sky);
   assert.ok(/radial-gradient/.test(ch37.heads.justice) || ch37.heads.justice !== "none", "CH37 justice procedural header: " + ch37.heads.justice);
   assert.ok(ch37.sky.includes("power-grid.webp"), "CH37 Energy grid painted band: " + ch37.sky);
   assert.equal(ch37.noHeadAfterOriginal, true, "CH37 original national untouched");

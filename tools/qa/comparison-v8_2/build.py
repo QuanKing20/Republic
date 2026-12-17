@@ -248,8 +248,10 @@ if changed('ch34base', 'ch34', ['tests', 'tools']) != {'tests/chamber-office-nat
  raise ValueError('Unexpected CH34 tooling/test scope')
 if '\"action\":\"release\"' in sp.check_output(['git', 'show', '-s', '--format=%s', pins['ch34']], text=True):
  raise ValueError('CH34 release marker status changed; review before build')
-for _f in ['chamber-office-national.css', 'chamber-office-national.js']:
+for _f in ['chamber-office-national.js']:
  if (here / _f).read_bytes() != raw_blob('ch34', 'tools/qa/comparison-v8/' + _f): raise ValueError('CH34 overlay transfer differs from #320: ' + _f)
+if sha((here / 'chamber-office-national.css').read_bytes()) != '90d310bd3c0525d7831148b4c9d1c1882ec0e9d8eebbd8f05176c09830a02df1': raise ValueError('CH37 corrected CH34 CSS hash mismatch')
+if raw_blob('ch34', 'tools/qa/comparison-v8/chamber-office-national.css') == (here / 'chamber-office-national.css').read_bytes(): raise ValueError('CH37 correction missing from overlay CSS')
 release(296, 'freebuff/career-evidence-closure-1216')
 if changed('293', '296', ['src', 'index.html']): raise ValueError('Unexpected #296 runtime scope')
 closure = sp.check_output(['git', 'ls-tree', '-r', '--name-only', pins['296'], '--',
@@ -471,9 +473,12 @@ sources = {
    'Office: under html[data-ch-theme="foundation"] In the papers shows whole sentences (or the full text clamped by CSS to four lines) instead of a 150-character mid-word cut; the original abbreviation regex bug is fixed in the overlay copy only. Trailing rail sections move under the shorter main column only when the height gap shrinks; DOM reorder, restored on resize, pure render.',
    'National A/B: painted header band and Energy grid band use only approved existing scene plates (national-atlas, economic-office, power-grid, archives) and the default procedural Justice backdrop. Applied only under the foundation theme on the existing optional National A/B screens; every preset and the default national choice stay original (off).',
    'Unique Legislature guidance paragraph from V8.1 is untouched and stays visible; no #320 file touches src/lg-floor.css or the warning text.',
+   'Independent correction (CH37): CH34 set the Energy grid band and pictogram offset to 78px; at 2560x1600 desktop auto-zoom (body zoom 1.333) subpixel rounding made the title overlap the pictogram top by ~1.6px. V8.2 uses 86px band/offset and asserts title clearance at four sizes.',
    'Independent checks: matched four-size comparisons, actual browser zoom, axe/contrast, overflow and save-purity checks are recorded in docs/chamber-v82/.'
   ],
   'overlaySha256': {'chamber-office-national.css': sha((here / 'chamber-office-national.css').read_bytes()), 'chamber-office-national.js': sha((here / 'chamber-office-national.js').read_bytes())},
+  'sourceSha256': {'chamber-office-national.css': sha(raw_blob('ch34', 'tools/qa/comparison-v8/chamber-office-national.css')), 'chamber-office-national.js': sha(raw_blob('ch34', 'tools/qa/comparison-v8/chamber-office-national.js'))},
+  'corrections': [{'file': 'chamber-office-national.css', 'finding': 'Energy painted band and pictogram offset of 78px let the zoomed title overlap the smokestack pictogram by ~1.6px at 2560x1600 (body zoom 1.333).', 'fix': 'Band height and pictogram margin-top set to 86px; title stays clear at 1280, 1440, 1920 and 2560.'}],
   'defaultNational': 'original (unchanged; National A/B remain optional Designs choices, neither selected by any preset)',
   'guidanceText': 'Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed.'
  },
