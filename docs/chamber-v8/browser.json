@@ -91,201 +91,201 @@
       ],
       "timing": {
         "originalElections": {
-          "median": 5,
-          "max": 7.6,
+          "median": 3.9,
+          "max": 6.2,
           "nodes": 282,
-          "heap": 20020280
+          "heap": 20016032
         },
         "originalPress": {
-          "median": 2,
-          "max": 2.6,
+          "median": 1.9,
+          "max": 2.4,
           "nodes": 44,
-          "heap": 20035396
+          "heap": 20030176
         },
         "originalChamber": {
-          "median": 11.7,
-          "max": 19.2,
+          "median": 9,
+          "max": 11.2,
           "nodes": 1565,
-          "heap": 20053864
+          "heap": 20048628
         },
         "inkElections": {
-          "median": 5.4,
-          "max": 6.3,
+          "median": 4,
+          "max": 5.3,
           "nodes": 172,
-          "heap": 20111348
+          "heap": 20106320
         },
         "inkPress": {
-          "median": 3.8,
-          "max": 4.6,
+          "median": 2.8,
+          "max": 3.3,
           "nodes": 70,
-          "heap": 20145772
+          "heap": 20140800
         },
         "inkChamber": {
-          "median": 11.3,
-          "max": 17.7,
+          "median": 10.1,
+          "max": 16.2,
           "nodes": 1596,
-          "heap": 20176384
+          "heap": 20171412
         },
         "studioElections": {
-          "median": 5.8,
-          "max": 8.6,
+          "median": 4.1,
+          "max": 4.7,
           "nodes": 182,
-          "heap": 20233296
+          "heap": 20228388
         },
         "studioPress": {
-          "median": 3.8,
-          "max": 5.9,
+          "median": 3,
+          "max": 3.8,
           "nodes": 97,
-          "heap": 20256176
+          "heap": 20251284
         },
         "studioChamber": {
-          "median": 11.6,
-          "max": 21.4,
+          "median": 10.2,
+          "max": 15.9,
           "nodes": 1679,
-          "heap": 20375712
+          "heap": 20370768
         },
         "duskElections": {
-          "median": 5.2,
-          "max": 6.9,
+          "median": 4.3,
+          "max": 5.4,
           "nodes": 209,
-          "heap": 20413532
+          "heap": 20408552
         },
         "duskPress": {
-          "median": 3,
-          "max": 4.3,
+          "median": 2.9,
+          "max": 4.1,
           "nodes": 70,
-          "heap": 20420952
+          "heap": 20413200
         },
         "duskChamber": {
-          "median": 10.8,
-          "max": 17.2,
+          "median": 9.8,
+          "max": 14.2,
           "nodes": 1596,
-          "heap": 20432276
+          "heap": 20424552
         },
         "foundationElections": {
-          "median": 5.9,
-          "max": 10.5,
+          "median": 5.3,
+          "max": 7.8,
           "nodes": 282
         },
         "foundationPress": {
-          "median": 2.8,
-          "max": 3.6,
+          "median": 2.1,
+          "max": 3,
           "nodes": 44
         },
         "foundationChamber": {
-          "median": 13.1,
-          "max": 21.2,
+          "median": 12.2,
+          "max": 27.2,
           "nodes": 1565
         }
       },
       "laneTiming": {
         "people-A": {
-          "median": 6.2,
-          "max": 8.2,
+          "median": 6,
+          "max": 6.5,
           "nodes": 693,
-          "heap": 18619112
+          "heap": 18643328
         },
         "people-B": {
-          "median": 8,
-          "max": 13,
+          "median": 7.3,
+          "max": 13.7,
           "nodes": 693,
-          "heap": 18828996
+          "heap": 18842796
         },
         "courts-A": {
-          "median": 3.8,
-          "max": 4.5,
+          "median": 3.3,
+          "max": 4.2,
           "nodes": 257,
-          "heap": 18947516
+          "heap": 18973424
         },
         "courts-B": {
-          "median": 3.9,
+          "median": 3.2,
           "max": 4.5,
           "nodes": 257,
-          "heap": 18967652
+          "heap": 18990728
         },
         "stories-A": {
-          "median": 7.8,
-          "max": 13.6,
+          "median": 6.2,
+          "max": 10.1,
           "nodes": 453,
-          "heap": 19035076
+          "heap": 19058152
         },
         "stories-B": {
-          "median": 4.8,
-          "max": 6.2,
+          "median": 4.3,
+          "max": 5.1,
           "nodes": 453,
-          "heap": 19114356
+          "heap": 19139444
         },
         "laws-A": {
-          "median": 5.9,
-          "max": 7,
+          "median": 3,
+          "max": 3.7,
           "nodes": 226,
-          "heap": 19156640
+          "heap": 19181476
         },
         "laws-B": {
-          "median": 4.4,
-          "max": 6.8,
+          "median": 3.2,
+          "max": 3.5,
           "nodes": 226,
-          "heap": 19160148
+          "heap": 19186912
         },
         "draft-A": {
-          "median": 2.8,
-          "max": 3.2,
+          "median": 2,
+          "max": 2.3,
           "nodes": 69,
-          "heap": 19219556
+          "heap": 19247940
         },
         "draft-B": {
-          "median": 2.3,
-          "max": 3.8,
+          "median": 2.1,
+          "max": 2.8,
           "nodes": 69,
-          "heap": 19448920
+          "heap": 19474992
         },
         "leg-original": {
-          "median": 11,
-          "max": 12.3,
+          "median": 8.9,
+          "max": 11.1,
           "nodes": 1564,
-          "heap": 19282164
+          "heap": 19277384
         },
         "leg-M1": {
-          "median": 16.7,
-          "max": 34.9,
+          "median": 14.2,
+          "max": 20.5,
           "nodes": 1811,
-          "heap": 19530880
+          "heap": 19527436
         },
         "leg-M2": {
-          "median": 17.3,
-          "max": 22.9,
+          "median": 15.1,
+          "max": 23.5,
           "nodes": 1807,
-          "heap": 19548584
+          "heap": 19543796
         },
         "leg-A": {
-          "median": 11,
-          "max": 16.7,
+          "median": 10.4,
+          "max": 20.3,
           "nodes": 1596,
-          "heap": 19682388
+          "heap": 19678076
         },
         "leg-B": {
-          "median": 12.5,
-          "max": 19.4,
+          "median": 11.5,
+          "max": 16.4,
           "nodes": 1679,
-          "heap": 19749324
+          "heap": 19745816
         },
         "exec-original": {
-          "median": 4.8,
-          "max": 5.5,
+          "median": 3.9,
+          "max": 5.2,
           "nodes": 276,
-          "heap": 26481632
+          "heap": 26472172
         },
         "exec-a": {
-          "median": 4.5,
-          "max": 5.2,
+          "median": 3.5,
+          "max": 4.5,
           "nodes": 242,
-          "heap": 26543624
+          "heap": 26534616
         },
         "exec-b": {
           "median": 2.1,
-          "max": 2.6,
+          "max": 2.3,
           "nodes": 124,
-          "heap": 26567276
+          "heap": 26556136
         }
       },
       "actionVisibility": {
@@ -1059,201 +1059,201 @@
       ],
       "timing": {
         "originalElections": {
-          "median": 4.3,
-          "max": 5.8,
+          "median": 4,
+          "max": 6,
           "nodes": 282,
-          "heap": 16340544
+          "heap": 16357328
         },
         "originalPress": {
-          "median": 1.8,
-          "max": 2.5,
+          "median": 1.7,
+          "max": 2.6,
           "nodes": 44,
-          "heap": 16354384
+          "heap": 16371168
         },
         "originalChamber": {
-          "median": 10,
-          "max": 15.8,
+          "median": 9,
+          "max": 15.3,
           "nodes": 1565,
-          "heap": 16374156
+          "heap": 16390924
         },
         "inkElections": {
-          "median": 5.4,
-          "max": 10.8,
+          "median": 4.2,
+          "max": 5.6,
           "nodes": 172,
-          "heap": 16431520
+          "heap": 16448424
         },
         "inkPress": {
-          "median": 3.5,
-          "max": 4.1,
+          "median": 2.8,
+          "max": 3.8,
           "nodes": 70,
-          "heap": 16457068
+          "heap": 16473972
         },
         "inkChamber": {
-          "median": 11.7,
-          "max": 23.6,
+          "median": 10.1,
+          "max": 20.6,
           "nodes": 1596,
-          "heap": 16496900
+          "heap": 16513876
         },
         "studioElections": {
-          "median": 5,
-          "max": 5.6,
+          "median": 4,
+          "max": 5.2,
           "nodes": 182,
-          "heap": 16557596
+          "heap": 16574380
         },
         "studioPress": {
-          "median": 3.5,
-          "max": 4.5,
+          "median": 2.9,
+          "max": 4.2,
           "nodes": 97,
-          "heap": 16582020
+          "heap": 16598804
         },
         "studioChamber": {
-          "median": 12,
-          "max": 19.8,
+          "median": 11.2,
+          "max": 23.6,
           "nodes": 1679,
-          "heap": 16699096
+          "heap": 16715824
         },
         "duskElections": {
-          "median": 5.6,
-          "max": 9.7,
+          "median": 5.5,
+          "max": 6.9,
           "nodes": 209,
-          "heap": 16740012
+          "heap": 16756908
         },
         "duskPress": {
-          "median": 3.3,
-          "max": 5.5,
+          "median": 2.8,
+          "max": 3.9,
           "nodes": 70,
-          "heap": 16746404
+          "heap": 16761476
         },
         "duskChamber": {
-          "median": 13.3,
-          "max": 27.7,
+          "median": 10.9,
+          "max": 21,
           "nodes": 1596,
-          "heap": 16751060
+          "heap": 16767108
         },
         "foundationElections": {
-          "median": 8.8,
-          "max": 24,
+          "median": 4.7,
+          "max": 6,
           "nodes": 282
         },
         "foundationPress": {
-          "median": 7.5,
-          "max": 10.1,
+          "median": 2.1,
+          "max": 2.8,
           "nodes": 44
         },
         "foundationChamber": {
-          "median": 19.5,
-          "max": 23.1,
+          "median": 12.5,
+          "max": 18.8,
           "nodes": 1565
         }
       },
       "laneTiming": {
         "people-A": {
-          "median": 6.5,
-          "max": 7,
+          "median": 5.6,
+          "max": 7.9,
           "nodes": 693,
-          "heap": 15618072
+          "heap": 15618136
         },
         "people-B": {
-          "median": 8.6,
-          "max": 11.2,
+          "median": 6.9,
+          "max": 11.6,
           "nodes": 693,
-          "heap": 15713116
+          "heap": 15710508
         },
         "courts-A": {
-          "median": 3.3,
-          "max": 3.9,
+          "median": 4.3,
+          "max": 6,
           "nodes": 257,
-          "heap": 15802664
+          "heap": 15802240
         },
         "courts-B": {
-          "median": 4,
-          "max": 4.5,
+          "median": 3.2,
+          "max": 4.9,
           "nodes": 257,
-          "heap": 15808980
+          "heap": 15808808
         },
         "stories-A": {
-          "median": 6.4,
-          "max": 8.6,
+          "median": 6.8,
+          "max": 10.5,
           "nodes": 453,
-          "heap": 15865708
+          "heap": 15865556
         },
         "stories-B": {
-          "median": 5.8,
-          "max": 7.1,
+          "median": 4.4,
+          "max": 5.2,
           "nodes": 453,
-          "heap": 15937140
+          "heap": 15936952
         },
         "laws-A": {
-          "median": 3.7,
-          "max": 4.2,
+          "median": 3,
+          "max": 3.3,
           "nodes": 226,
-          "heap": 15983680
+          "heap": 15983492
         },
         "laws-B": {
-          "median": 3.5,
-          "max": 4.5,
+          "median": 3.8,
+          "max": 4.1,
           "nodes": 226,
-          "heap": 15987460
+          "heap": 15987272
         },
         "draft-A": {
-          "median": 2.4,
-          "max": 3.1,
+          "median": 2.1,
+          "max": 2.5,
           "nodes": 69,
-          "heap": 16055500
+          "heap": 16055312
         },
         "draft-B": {
-          "median": 2.4,
-          "max": 3,
+          "median": 2.2,
+          "max": 2.7,
           "nodes": 69,
-          "heap": 16064308
+          "heap": 16064120
         },
         "leg-original": {
-          "median": 11.9,
-          "max": 23,
+          "median": 10.8,
+          "max": 15.8,
           "nodes": 1564,
-          "heap": 15738988
+          "heap": 15737692
         },
         "leg-M1": {
-          "median": 16.7,
-          "max": 22.2,
+          "median": 16.1,
+          "max": 20.9,
           "nodes": 1811,
-          "heap": 15916792
+          "heap": 15916972
         },
         "leg-M2": {
-          "median": 16,
-          "max": 22.9,
+          "median": 15.7,
+          "max": 22.6,
           "nodes": 1807,
-          "heap": 15912236
+          "heap": 15911948
         },
         "leg-A": {
-          "median": 11.7,
-          "max": 19.4,
+          "median": 11,
+          "max": 16.8,
           "nodes": 1596,
-          "heap": 16032700
+          "heap": 16033420
         },
         "leg-B": {
-          "median": 11.7,
-          "max": 18.1,
+          "median": 11.8,
+          "max": 16.8,
           "nodes": 1679,
-          "heap": 16101688
+          "heap": 16118564
         },
         "exec-original": {
-          "median": 5.9,
-          "max": 8.2,
+          "median": 3.9,
+          "max": 4.8,
           "nodes": 276,
-          "heap": 22793292
+          "heap": 22804868
         },
         "exec-a": {
-          "median": 6.1,
-          "max": 7.1,
+          "median": 3.6,
+          "max": 4.8,
           "nodes": 242,
-          "heap": 22850656
+          "heap": 22862132
         },
         "exec-b": {
-          "median": 3.2,
-          "max": 4,
+          "median": 2.1,
+          "max": 2.6,
           "nodes": 124,
-          "heap": 22875016
+          "heap": 22885496
         }
       },
       "actionVisibility": {},
@@ -1711,201 +1711,201 @@
       ],
       "timing": {
         "originalElections": {
-          "median": 7.9,
-          "max": 16.4,
+          "median": 4.1,
+          "max": 7.7,
           "nodes": 282,
-          "heap": 16334484
+          "heap": 16328224
         },
         "originalPress": {
-          "median": 4.3,
-          "max": 14.6,
+          "median": 1.8,
+          "max": 2.4,
           "nodes": 44,
-          "heap": 16348340
+          "heap": 16342064
         },
         "originalChamber": {
-          "median": 14.9,
-          "max": 43,
+          "median": 9.5,
+          "max": 13.3,
           "nodes": 1565,
-          "heap": 16369004
+          "heap": 16362644
         },
         "inkElections": {
-          "median": 5.9,
-          "max": 8.3,
+          "median": 4.8,
+          "max": 6.6,
           "nodes": 172,
-          "heap": 16426484
+          "heap": 16420144
         },
         "inkPress": {
-          "median": 3.9,
-          "max": 6.5,
+          "median": 3,
+          "max": 4.7,
           "nodes": 70,
-          "heap": 16451984
+          "heap": 16445692
         },
         "inkChamber": {
-          "median": 18.2,
-          "max": 28.4,
+          "median": 11.8,
+          "max": 21.7,
           "nodes": 1596,
-          "heap": 16482476
+          "heap": 16476360
         },
         "studioElections": {
-          "median": 8.4,
-          "max": 9.8,
+          "median": 4.7,
+          "max": 6.6,
           "nodes": 182,
-          "heap": 16539392
+          "heap": 16533084
         },
         "studioPress": {
-          "median": 4.7,
-          "max": 6.3,
+          "median": 2.7,
+          "max": 5.7,
           "nodes": 97,
-          "heap": 16563440
+          "heap": 16557048
         },
         "studioChamber": {
-          "median": 19.5,
-          "max": 48.2,
+          "median": 13.3,
+          "max": 25.8,
           "nodes": 1679,
-          "heap": 16692500
+          "heap": 16686008
         },
         "duskElections": {
-          "median": 6.2,
-          "max": 19.6,
+          "median": 5.1,
+          "max": 8.6,
           "nodes": 209,
-          "heap": 16727780
+          "heap": 16721528
         },
         "duskPress": {
-          "median": 5,
-          "max": 7.6,
+          "median": 2.9,
+          "max": 3.4,
           "nodes": 70,
-          "heap": 16732364
+          "heap": 16726112
         },
         "duskChamber": {
-          "median": 14.1,
-          "max": 29.7,
+          "median": 10.8,
+          "max": 22.7,
           "nodes": 1596,
-          "heap": 16736264
+          "heap": 16730048
         },
         "foundationElections": {
-          "median": 10.3,
-          "max": 11.5,
+          "median": 4.8,
+          "max": 8.2,
           "nodes": 282
         },
         "foundationPress": {
-          "median": 4.8,
-          "max": 5.5,
+          "median": 2,
+          "max": 2.3,
           "nodes": 44
         },
         "foundationChamber": {
-          "median": 20.5,
-          "max": 42.1,
+          "median": 11.9,
+          "max": 14,
           "nodes": 1565
         }
       },
       "laneTiming": {
         "people-A": {
-          "median": 10.5,
-          "max": 15.9,
+          "median": 6.5,
+          "max": 12.6,
           "nodes": 693,
-          "heap": 15587968
+          "heap": 15597560
         },
         "people-B": {
-          "median": 10.8,
-          "max": 16.8,
+          "median": 7.3,
+          "max": 8.3,
           "nodes": 693,
-          "heap": 15690884
+          "heap": 15695736
         },
         "courts-A": {
-          "median": 5.2,
-          "max": 6.5,
+          "median": 3.1,
+          "max": 4,
           "nodes": 257,
-          "heap": 15782012
+          "heap": 15787024
         },
         "courts-B": {
-          "median": 4.4,
-          "max": 5.9,
+          "median": 3.2,
+          "max": 4.4,
           "nodes": 257,
-          "heap": 15788260
+          "heap": 15793480
         },
         "stories-A": {
-          "median": 7.6,
-          "max": 9.9,
+          "median": 5.5,
+          "max": 7.5,
           "nodes": 453,
-          "heap": 15845156
+          "heap": 15850784
         },
         "stories-B": {
-          "median": 8.1,
-          "max": 9.5,
+          "median": 4.8,
+          "max": 6.5,
           "nodes": 453,
-          "heap": 15911960
+          "heap": 15921536
         },
         "laws-A": {
-          "median": 6.8,
-          "max": 9,
+          "median": 3.3,
+          "max": 4.5,
           "nodes": 226,
-          "heap": 15958648
+          "heap": 15968224
         },
         "laws-B": {
-          "median": 7.2,
-          "max": 8.5,
+          "median": 3.6,
+          "max": 5.3,
           "nodes": 226,
-          "heap": 15958752
+          "heap": 15968468
         },
         "draft-A": {
-          "median": 4,
-          "max": 4.6,
+          "median": 2.2,
+          "max": 2.6,
           "nodes": 69,
-          "heap": 16030384
+          "heap": 16040044
         },
         "draft-B": {
-          "median": 4.3,
-          "max": 6.1,
+          "median": 2,
+          "max": 2.8,
           "nodes": 69,
-          "heap": 16039360
+          "heap": 16048936
         },
         "leg-original": {
-          "median": 15,
-          "max": 15.8,
+          "median": 10.2,
+          "max": 17,
           "nodes": 1564,
-          "heap": 15726392
+          "heap": 15725652
         },
         "leg-M1": {
-          "median": 23.5,
-          "max": 39,
+          "median": 16.4,
+          "max": 22.9,
           "nodes": 1811,
-          "heap": 15905308
+          "heap": 15903400
         },
         "leg-M2": {
-          "median": 32.4,
-          "max": 53.5,
+          "median": 16.1,
+          "max": 22.2,
           "nodes": 1807,
-          "heap": 15900776
+          "heap": 15898916
         },
         "leg-A": {
-          "median": 15.3,
-          "max": 27.2,
+          "median": 12.8,
+          "max": 19.1,
           "nodes": 1596,
-          "heap": 16025804
+          "heap": 16019344
         },
         "leg-B": {
-          "median": 16.6,
-          "max": 23.5,
+          "median": 10.9,
+          "max": 20.5,
           "nodes": 1679,
-          "heap": 16079240
+          "heap": 16072852
         },
         "exec-original": {
-          "median": 12.3,
-          "max": 16,
+          "median": 3.6,
+          "max": 4.2,
           "nodes": 276,
-          "heap": 22770380
+          "heap": 22769644
         },
         "exec-a": {
-          "median": 6.6,
-          "max": 7.9,
+          "median": 3.5,
+          "max": 4,
           "nodes": 242,
-          "heap": 22827452
+          "heap": 22826716
         },
         "exec-b": {
-          "median": 3,
-          "max": 5.4,
+          "median": 2.2,
+          "max": 2.8,
           "nodes": 124,
-          "heap": 22850816
+          "heap": 22850212
         }
       },
       "actionVisibility": {},
@@ -2363,201 +2363,201 @@
       ],
       "timing": {
         "originalElections": {
-          "median": 7.2,
-          "max": 14.5,
+          "median": 6.5,
+          "max": 8.2,
           "nodes": 282,
-          "heap": 16256996
+          "heap": 16248984
         },
         "originalPress": {
-          "median": 5.5,
-          "max": 7.6,
+          "median": 2.3,
+          "max": 3.6,
           "nodes": 44,
-          "heap": 16274196
+          "heap": 16266184
         },
         "originalChamber": {
-          "median": 13.3,
-          "max": 25,
+          "median": 10.6,
+          "max": 18.9,
           "nodes": 1565,
-          "heap": 16293952
+          "heap": 16286764
         },
         "inkElections": {
-          "median": 7.1,
-          "max": 8.7,
+          "median": 4.5,
+          "max": 5.2,
           "nodes": 172,
-          "heap": 16389508
+          "heap": 16382248
         },
         "inkPress": {
-          "median": 3.7,
-          "max": 5.8,
+          "median": 2.9,
+          "max": 3.5,
           "nodes": 70,
-          "heap": 16408252
+          "heap": 16400560
         },
         "inkChamber": {
-          "median": 18.8,
-          "max": 35,
+          "median": 12.7,
+          "max": 23.3,
           "nodes": 1596,
-          "heap": 16438684
+          "heap": 16431516
         },
         "studioElections": {
-          "median": 6.7,
-          "max": 11.9,
+          "median": 4.9,
+          "max": 6.3,
           "nodes": 182,
-          "heap": 16495548
+          "heap": 16488344
         },
         "studioPress": {
-          "median": 6.4,
-          "max": 7.9,
+          "median": 3.3,
+          "max": 4.2,
           "nodes": 97,
-          "heap": 16523484
+          "heap": 16516280
         },
         "studioChamber": {
-          "median": 19.3,
-          "max": 37.2,
+          "median": 14,
+          "max": 23.8,
           "nodes": 1679,
-          "heap": 16649412
+          "heap": 16641996
         },
         "duskElections": {
-          "median": 6.7,
-          "max": 10.8,
+          "median": 7.4,
+          "max": 15.6,
           "nodes": 209,
-          "heap": 16684924
+          "heap": 16677564
         },
         "duskPress": {
-          "median": 5.6,
-          "max": 6.2,
+          "median": 2.9,
+          "max": 4.3,
           "nodes": 70,
-          "heap": 16689492
+          "heap": 16682148
         },
         "duskChamber": {
-          "median": 15,
-          "max": 28.1,
+          "median": 15.5,
+          "max": 25.8,
           "nodes": 1596,
-          "heap": 16694256
+          "heap": 16685940
         },
         "foundationElections": {
-          "median": 8.8,
-          "max": 12.8,
+          "median": 4.9,
+          "max": 5.8,
           "nodes": 282
         },
         "foundationPress": {
-          "median": 2.9,
-          "max": 5.4,
+          "median": 2,
+          "max": 2.5,
           "nodes": 44
         },
         "foundationChamber": {
-          "median": 16.4,
-          "max": 24.9,
+          "median": 17.6,
+          "max": 33.1,
           "nodes": 1565
         }
       },
       "laneTiming": {
         "people-A": {
-          "median": 13.6,
-          "max": 16.9,
+          "median": 6.8,
+          "max": 7.5,
           "nodes": 693,
-          "heap": 15571704
+          "heap": 15559776
         },
         "people-B": {
-          "median": 12.9,
-          "max": 17.3,
+          "median": 9.6,
+          "max": 19.9,
           "nodes": 693,
-          "heap": 15669984
+          "heap": 15657536
         },
         "courts-A": {
-          "median": 5.5,
-          "max": 7.8,
+          "median": 3.2,
+          "max": 4.3,
           "nodes": 257,
-          "heap": 15765908
+          "heap": 15750048
         },
         "courts-B": {
-          "median": 6.4,
-          "max": 8.5,
+          "median": 3.4,
+          "max": 4.7,
           "nodes": 257,
-          "heap": 15772432
+          "heap": 15756488
         },
         "stories-A": {
-          "median": 12.4,
-          "max": 17.5,
+          "median": 5.7,
+          "max": 8.8,
           "nodes": 453,
-          "heap": 15829380
+          "heap": 15813508
         },
         "stories-B": {
-          "median": 16,
-          "max": 22.3,
+          "median": 5.3,
+          "max": 5.8,
           "nodes": 453,
-          "heap": 15900632
+          "heap": 15885084
         },
         "laws-A": {
-          "median": 6.2,
-          "max": 8.5,
+          "median": 3.7,
+          "max": 5.3,
           "nodes": 226,
-          "heap": 15946716
+          "heap": 15930936
         },
         "laws-B": {
-          "median": 5.7,
-          "max": 7.9,
+          "median": 3.8,
+          "max": 4.8,
           "nodes": 226,
-          "heap": 15946876
+          "heap": 15931096
         },
         "draft-A": {
-          "median": 6.3,
-          "max": 8.4,
+          "median": 2.3,
+          "max": 3.2,
           "nodes": 69,
-          "heap": 16013936
+          "heap": 15998240
         },
         "draft-B": {
-          "median": 4.5,
-          "max": 6.8,
+          "median": 2.5,
+          "max": 2.8,
           "nodes": 69,
-          "heap": 16022744
+          "heap": 16008992
         },
         "leg-original": {
-          "median": 10.3,
-          "max": 16.8,
+          "median": 10.6,
+          "max": 18.1,
           "nodes": 1564,
-          "heap": 15707968
+          "heap": 15701768
         },
         "leg-M1": {
-          "median": 18.2,
-          "max": 24.8,
+          "median": 16.5,
+          "max": 26.1,
           "nodes": 1811,
-          "heap": 15886840
+          "heap": 15879640
         },
         "leg-M2": {
-          "median": 18.6,
-          "max": 26.7,
+          "median": 16.3,
+          "max": 23.1,
           "nodes": 1807,
-          "heap": 15882316
+          "heap": 15875120
         },
         "leg-A": {
-          "median": 11.6,
-          "max": 17.9,
+          "median": 10.2,
+          "max": 22.8,
           "nodes": 1596,
-          "heap": 16002956
+          "heap": 15995504
         },
         "leg-B": {
-          "median": 15,
-          "max": 25.4,
+          "median": 10.8,
+          "max": 18.7,
           "nodes": 1679,
-          "heap": 16057760
+          "heap": 16049064
         },
         "exec-original": {
-          "median": 5.5,
-          "max": 6.8,
+          "median": 3.7,
+          "max": 4.7,
           "nodes": 276,
-          "heap": 22747864
+          "heap": 22746368
         },
         "exec-a": {
-          "median": 4.2,
-          "max": 6.3,
+          "median": 3.4,
+          "max": 4.6,
           "nodes": 242,
-          "heap": 22804936
+          "heap": 22803440
         },
         "exec-b": {
-          "median": 2.5,
-          "max": 3.1,
+          "median": 2.2,
+          "max": 2.9,
           "nodes": 124,
-          "heap": 22828300
+          "heap": 22826936
         }
       },
       "actionVisibility": {},
@@ -3161,112 +3161,112 @@
     },
     "laneTiming": {
       "people-A": {
-        "median": 6.2,
-        "max": 8.2,
+        "median": 6,
+        "max": 6.5,
         "nodes": 693,
-        "heap": 18619112
+        "heap": 18643328
       },
       "people-B": {
-        "median": 8,
-        "max": 13,
+        "median": 7.3,
+        "max": 13.7,
         "nodes": 693,
-        "heap": 18828996
+        "heap": 18842796
       },
       "courts-A": {
-        "median": 3.8,
-        "max": 4.5,
+        "median": 3.3,
+        "max": 4.2,
         "nodes": 257,
-        "heap": 18947516
+        "heap": 18973424
       },
       "courts-B": {
-        "median": 3.9,
+        "median": 3.2,
         "max": 4.5,
         "nodes": 257,
-        "heap": 18967652
+        "heap": 18990728
       },
       "stories-A": {
-        "median": 7.8,
-        "max": 13.6,
+        "median": 6.2,
+        "max": 10.1,
         "nodes": 453,
-        "heap": 19035076
+        "heap": 19058152
       },
       "stories-B": {
-        "median": 4.8,
-        "max": 6.2,
+        "median": 4.3,
+        "max": 5.1,
         "nodes": 453,
-        "heap": 19114356
+        "heap": 19139444
       },
       "laws-A": {
-        "median": 5.9,
-        "max": 7,
+        "median": 3,
+        "max": 3.7,
         "nodes": 226,
-        "heap": 19156640
+        "heap": 19181476
       },
       "laws-B": {
-        "median": 4.4,
-        "max": 6.8,
+        "median": 3.2,
+        "max": 3.5,
         "nodes": 226,
-        "heap": 19160148
+        "heap": 19186912
       },
       "draft-A": {
-        "median": 2.8,
-        "max": 3.2,
+        "median": 2,
+        "max": 2.3,
         "nodes": 69,
-        "heap": 19219556
+        "heap": 19247940
       },
       "draft-B": {
-        "median": 2.3,
-        "max": 3.8,
+        "median": 2.1,
+        "max": 2.8,
         "nodes": 69,
-        "heap": 19448920
+        "heap": 19474992
       },
       "leg-original": {
-        "median": 11,
-        "max": 12.3,
+        "median": 8.9,
+        "max": 11.1,
         "nodes": 1564,
-        "heap": 19282164
+        "heap": 19277384
       },
       "leg-M1": {
-        "median": 16.7,
-        "max": 34.9,
+        "median": 14.2,
+        "max": 20.5,
         "nodes": 1811,
-        "heap": 19530880
+        "heap": 19527436
       },
       "leg-M2": {
-        "median": 17.3,
-        "max": 22.9,
+        "median": 15.1,
+        "max": 23.5,
         "nodes": 1807,
-        "heap": 19548584
+        "heap": 19543796
       },
       "leg-A": {
-        "median": 11,
-        "max": 16.7,
+        "median": 10.4,
+        "max": 20.3,
         "nodes": 1596,
-        "heap": 19682388
+        "heap": 19678076
       },
       "leg-B": {
-        "median": 12.5,
-        "max": 19.4,
+        "median": 11.5,
+        "max": 16.4,
         "nodes": 1679,
-        "heap": 19749324
+        "heap": 19745816
       },
       "exec-original": {
-        "median": 4.8,
-        "max": 5.5,
+        "median": 3.9,
+        "max": 5.2,
         "nodes": 276,
-        "heap": 26481632
+        "heap": 26472172
       },
       "exec-a": {
-        "median": 4.5,
-        "max": 5.2,
+        "median": 3.5,
+        "max": 4.5,
         "nodes": 242,
-        "heap": 26543624
+        "heap": 26534616
       },
       "exec-b": {
         "median": 2.1,
-        "max": 2.6,
+        "max": 2.3,
         "nodes": 124,
-        "heap": 26567276
+        "heap": 26556136
       }
     },
     "national": {
