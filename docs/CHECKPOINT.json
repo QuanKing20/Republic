@@ -395,6 +395,15 @@
       "remote": "3075c4f12d856862632241b33625ec47588af7f8",
       "note": "CH35 complete: Windows Node 26/22 + Chromium parity, performance, AZ/WI diagnostics, frozen gate assessment and report; hold production migration, accept opt-in experimental candidate",
       "dirty": []
+    },
+    {
+      "at": "2026-12-17T23:23:07.529Z",
+      "branch": "freebuff/portable-ruleset-routing-1217",
+      "head": "7509d2f2fe8dad49d4c0e889f25ead2e9546c2eb",
+      "owner": "fb2-portable-ruleset-routing-1217",
+      "remote": "6f61d9dbe6b5d7c2f152c2ea48f640fa6a19d833",
+      "note": "CH38 complete: isolated opt-in versioned routing prototype, fail-closed controls, 48-trial Node 26/22 + Chromium exact parity/performance/memory receipts and migration/rollback report; hold production enablement",
+      "dirty": []
     }
   ]
 }

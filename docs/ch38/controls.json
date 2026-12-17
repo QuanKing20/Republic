@@ -1,0 +1,459 @@
+{
+ "generatedAt": "2026-12-17T23:02:03.217Z",
+ "runtime": "v26.14.0",
+ "platform": "win32",
+ "arch": "x64",
+ "routerLfSha256": "f52e6ed26ef970c05814dbea865a316b35afbe0808e2c250bbc5e9db972f34f7",
+ "routerRawSha256": "f52e6ed26ef970c05814dbea865a316b35afbe0808e2c250bbc5e9db972f34f7",
+ "cases": [
+  {
+   "id": "legacy-default-open",
+   "kind": "open",
+   "expectOk": true,
+   "code": null,
+   "route": "legacy",
+   "passed": true
+  },
+  {
+   "id": "legacy-expected-legacy",
+   "kind": "open",
+   "expectOk": true,
+   "code": null,
+   "route": "legacy",
+   "passed": true
+  },
+  {
+   "id": "portable-open-no-expect",
+   "kind": "open",
+   "expectOk": true,
+   "code": null,
+   "route": "portable",
+   "passed": true
+  },
+  {
+   "id": "portable-open-expect",
+   "kind": "open",
+   "expectOk": true,
+   "code": null,
+   "route": "portable",
+   "passed": true
+  },
+  {
+   "id": "empty-text",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_TEXT",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "bad-json",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_JSON",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "json-array",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_OBJECT",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "json-null",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_OBJECT",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "legacy-injected-route",
+   "kind": "open",
+   "expectOk": false,
+   "code": "LEGACY_METADATA_INJECTED",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "legacy-injected-ruleset",
+   "kind": "open",
+   "expectOk": false,
+   "code": "LEGACY_METADATA_INJECTED",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "legacy-extra-unknown-key",
+   "kind": "open",
+   "expectOk": false,
+   "code": "UNKNOWN_METADATA",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "legacy-missing-key",
+   "kind": "open",
+   "expectOk": false,
+   "code": "UNKNOWN_METADATA",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "legacy-expected-portable",
+   "kind": "open",
+   "expectOk": false,
+   "code": "MISSING_ROUTE_METADATA",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "legacy-expected-version",
+   "kind": "open",
+   "expectOk": false,
+   "code": "MISSING_ROUTE_METADATA",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "legacy-expected-seed",
+   "kind": "open",
+   "expectOk": false,
+   "code": "MISSING_ROUTE_METADATA",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "expected-unknown-ruleset",
+   "kind": "open",
+   "expectOk": false,
+   "code": "UNKNOWN_RULESET",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "expected-bad-seed",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_SEED",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "envelope-missing-schema",
+   "kind": "open",
+   "expectOk": false,
+   "code": "ENVELOPE_MISSING_FIELD",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "envelope-missing-payload",
+   "kind": "open",
+   "expectOk": false,
+   "code": "ENVELOPE_MISSING_FIELD",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "envelope-extra-field",
+   "kind": "open",
+   "expectOk": false,
+   "code": "ENVELOPE_UNKNOWN_FIELD",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "envelope-unknown-schema",
+   "kind": "open",
+   "expectOk": false,
+   "code": "UNKNOWN_SCHEMA",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "unknown-app",
+   "kind": "open",
+   "expectOk": false,
+   "code": "UNKNOWN_APP",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-not-object",
+   "kind": "open",
+   "expectOk": false,
+   "code": "ROUTE_METADATA_INVALID",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-missing-seed",
+   "kind": "open",
+   "expectOk": false,
+   "code": "ROUTE_METADATA_UNKNOWN",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-extra-key",
+   "kind": "open",
+   "expectOk": false,
+   "code": "ROUTE_METADATA_UNKNOWN",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-unknown-ruleset",
+   "kind": "open",
+   "expectOk": false,
+   "code": "UNKNOWN_RULESET",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-unknown-version",
+   "kind": "open",
+   "expectOk": false,
+   "code": "UNKNOWN_VERSION",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-seed-zero",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_SEED",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-seed-negative",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_SEED",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-seed-fraction",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_SEED",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-seed-string",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_SEED",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "route-seed-unsafe",
+   "kind": "open",
+   "expectOk": false,
+   "code": "INVALID_SEED",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "payload-nonstring",
+   "kind": "open",
+   "expectOk": false,
+   "code": "PAYLOAD_INVALID",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "payload-bad-json",
+   "kind": "open",
+   "expectOk": false,
+   "code": "PAYLOAD_INVALID_JSON",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "payload-array",
+   "kind": "open",
+   "expectOk": false,
+   "code": "PAYLOAD_INVALID_OBJECT",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "payload-wrong-app",
+   "kind": "open",
+   "expectOk": false,
+   "code": "PAYLOAD_APP_MISMATCH",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "payload-v10",
+   "kind": "open",
+   "expectOk": false,
+   "code": "PAYLOAD_VERSION_MISMATCH",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "payload-v12",
+   "kind": "open",
+   "expectOk": false,
+   "code": "PAYLOAD_VERSION_MISMATCH",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "payload-injected-metadata",
+   "kind": "open",
+   "expectOk": false,
+   "code": "PAYLOAD_METADATA_CONFLICT",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "payload-unknown-key",
+   "kind": "open",
+   "expectOk": false,
+   "code": "PAYLOAD_UNKNOWN_KEYS",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "expected-legacy-vs-portable",
+   "kind": "open",
+   "expectOk": false,
+   "code": "RULESET_MISMATCH",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "expected-version-mismatch",
+   "kind": "open",
+   "expectOk": false,
+   "code": "VERSION_MISMATCH",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "expected-seed-mismatch",
+   "kind": "open",
+   "expectOk": false,
+   "code": "SEED_MISMATCH",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "expected-extra-key",
+   "kind": "open",
+   "expectOk": false,
+   "code": "EXPECTED_UNKNOWN",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "save-legacy-default",
+   "kind": "save",
+   "expectOk": true,
+   "code": null,
+   "route": "legacy",
+   "passed": true
+  },
+  {
+   "id": "save-portable-roundtrip",
+   "kind": "save",
+   "expectOk": true,
+   "code": null,
+   "route": "portable",
+   "passed": true
+  },
+  {
+   "id": "save-explicit-legacy-rejected",
+   "kind": "save",
+   "expectOk": false,
+   "code": "ROUTE_METADATA_UNKNOWN",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "save-unknown-version",
+   "kind": "save",
+   "expectOk": false,
+   "code": "UNKNOWN_VERSION",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "save-unknown-ruleset",
+   "kind": "save",
+   "expectOk": false,
+   "code": "UNKNOWN_RULESET",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "save-extra-route-key",
+   "kind": "save",
+   "expectOk": false,
+   "code": "ROUTE_METADATA_UNKNOWN",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "save-bad-seed",
+   "kind": "save",
+   "expectOk": false,
+   "code": "INVALID_SEED",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "save-empty-payload",
+   "kind": "save",
+   "expectOk": false,
+   "code": "PAYLOAD_INVALID",
+   "route": null,
+   "passed": true
+  },
+  {
+   "id": "save-v10-payload",
+   "kind": "save",
+   "expectOk": false,
+   "code": "PAYLOAD_VERSION_MISMATCH",
+   "route": null,
+   "passed": true
+  }
+ ],
+ "caseCount": 53,
+ "passedCount": 53,
+ "dispatcher": {
+  "rejectsWithoutBackendCalls": true,
+  "legacyCalls": 1,
+  "portableCalls": 1,
+  "legacyExactPayload": true,
+  "portableExactPayload": true,
+  "portableMetadata": {
+   "ruleset": "portable",
+   "version": "ch32-experiment-1",
+   "seed": 520219
+  },
+  "legacySha256": "abcc4811f939ae6c705d941de94a6a5523416d719f9697725c8bbee62f0e5e47",
+  "portableSha256": "abcc4811f939ae6c705d941de94a6a5523416d719f9697725c8bbee62f0e5e47",
+  "exactPayloadSha256": "abcc4811f939ae6c705d941de94a6a5523416d719f9697725c8bbee62f0e5e47"
+ },
+ "activeCareer": {
+  "rejectedCases": 40,
+  "allUntouched": true,
+  "backendCallsOnRejects": 0,
+  "beforeSha256": "6526414fac89d16f501a5ca373e0418e6aec9a94b301e24670e9db85977bfb5b",
+  "afterSha256": "6526414fac89d16f501a5ca373e0418e6aec9a94b301e24670e9db85977bfb5b",
+  "legacySameImportAccepted": true
+ }
+}
