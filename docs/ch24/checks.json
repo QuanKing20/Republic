@@ -1,0 +1,469 @@
+{
+  "before": {
+    "sha": "30e276a0920e680a1c74b5940295a80a95109aa8",
+    "node": "v24.24.0",
+    "cache": {
+      "initial": [
+        "src/upper.js"
+      ],
+      "dirty": [
+        "src/upper.js"
+      ],
+      "staged": [
+        "src/upper.js"
+      ],
+      "renamed": [
+        "src/upper.js"
+      ],
+      "removed": [
+        "src/upper.js"
+      ]
+    },
+    "identity": {
+      "same": "accepted",
+      "permutation": "accepted",
+      "nonFirstTarget": "accepted",
+      "duplicateInsteadOfDistinct": "accepted",
+      "frameOrder": "accepted",
+      "ruleOnly": "accepted",
+      "zoomOnly": "accepted",
+      "versionOnly": "accepted"
+    },
+    "browser": {
+      "real": {
+        "check": true,
+        "ready": true,
+        "detail": "configured binary"
+      },
+      "missing": {
+        "check": true,
+        "ready": true,
+        "detail": "via Playwright"
+      },
+      "directory": {
+        "check": true,
+        "ready": true,
+        "detail": "/tmp/ch24-kWIgGw"
+      },
+      "absentDefault": {
+        "check": true,
+        "ready": true,
+        "detail": "via Playwright"
+      },
+      "executableOnly": {
+        "check": true,
+        "ready": true,
+        "detail": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node"
+      },
+      "nonExecutable": {
+        "check": true,
+        "ready": true,
+        "detail": "/tmp/ch24-kWIgGw/fixture.exe"
+      }
+    }
+  },
+  "after": {
+    "sha": "cbd62dcad577d9a47996fa868a2e64d05be1f07d",
+    "node": "v24.24.0",
+    "cache": {
+      "initial": [
+        "src/upper.js"
+      ],
+      "dirty": [
+        "src/lower.js"
+      ],
+      "staged": [
+        "src/lower.js"
+      ],
+      "renamed": [
+        "src/floor.js"
+      ],
+      "removed": []
+    },
+    "identity": {
+      "same": "accepted",
+      "permutation": "accepted",
+      "nonFirstTarget": "Reproduction differs at fixture: accessibility violations",
+      "duplicateInsteadOfDistinct": "Reproduction differs at fixture: accessibility violations",
+      "frameOrder": "Reproduction differs at fixture: accessibility violations",
+      "ruleOnly": "Reproduction differs at fixture: accessibility violations",
+      "zoomOnly": "Reproduction differs at fixture: zoom",
+      "versionOnly": "Reproduction differs at fixture: axe version"
+    },
+    "browser": {
+      "real": {
+        "check": true,
+        "ready": true,
+        "detail": "executable present (launch untested)"
+      },
+      "missing": {
+        "check": false,
+        "ready": false,
+        "detail": "invalid CHROME override"
+      },
+      "directory": {
+        "check": false,
+        "ready": false,
+        "detail": "invalid CHROME override"
+      },
+      "absentDefault": {
+        "check": false,
+        "ready": false,
+        "detail": "Playwright binary unavailable"
+      },
+      "executableOnly": {
+        "check": true,
+        "ready": true,
+        "detail": "executable present (launch untested)"
+      },
+      "nonExecutable": {
+        "check": false,
+        "ready": false,
+        "detail": "invalid CHROME override"
+      }
+    }
+  },
+  "launch": {
+    "sha": "cbd62dcad577d9a47996fa868a2e64d05be1f07d",
+    "chromium": {
+      "ready": true,
+      "launched": true,
+      "version": "158.0.8127.0"
+    },
+    "nodeExecutable": {
+      "ready": true,
+      "launched": false,
+      "issue": "browserType.launch: Target page, context or browser has been closed"
+    }
+  },
+  "strict": {
+    "base": "e628573b5269884e47fdf07fd36d9d0de3f6a2bb",
+    "candidate": "cbd62dcad577d9a47996fa868a2e64d05be1f07d",
+    "node": "v24.24.0",
+    "overlap": 13,
+    "routing": [
+      {
+        "id": "discover",
+        "q": "research sources and callers",
+        "recommended": [
+          "discover"
+        ]
+      },
+      {
+        "id": "coordinate",
+        "q": "branch claim ownership",
+        "recommended": [
+          "coordinate"
+        ]
+      },
+      {
+        "id": "design",
+        "q": "design composition identity",
+        "recommended": [
+          "design"
+        ]
+      },
+      {
+        "id": "review",
+        "q": "visual screenshot critique",
+        "recommended": [
+          "review",
+          "design"
+        ]
+      },
+      {
+        "id": "play",
+        "q": "gameplay interaction browser",
+        "recommended": [
+          "play",
+          "diagnose"
+        ]
+      },
+      {
+        "id": "diagnose",
+        "q": "diagnose defect replay",
+        "recommended": [
+          "diagnose"
+        ]
+      },
+      {
+        "id": "measure",
+        "q": "performance heap latency",
+        "recommended": [
+          "measure"
+        ]
+      },
+      {
+        "id": "package",
+        "q": "package ZIP extraction",
+        "recommended": [
+          "package"
+        ]
+      },
+      {
+        "id": "integrate",
+        "q": "integration handoff stale evidence",
+        "recommended": [
+          "integrate"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "q": "agent controlled trials benchmark",
+        "recommended": [
+          "evaluate"
+        ]
+      }
+    ],
+    "sameProcess": {
+      "first": "src/a.js",
+      "afterEdit": "src/b.js",
+      "expected": "src/b.js"
+    },
+    "comparisonOnly": {
+      "differentAxeFindingAccepted": false,
+      "zoomChangeAccepted": false
+    },
+    "synthetic": {
+      "visualFirst": {
+        "visualPairs": 4,
+        "visual": {
+          "pairs": 4,
+          "tasks": 2,
+          "meanDelta": 0.25,
+          "ci95": [
+            0.25,
+            0.25
+          ],
+          "higher": 4,
+          "tied": 0,
+          "lower": 0
+        }
+      },
+      "gameplayFirst": {
+        "visualPairs": 4,
+        "visual": {
+          "pairs": 4,
+          "tasks": 2,
+          "meanDelta": 0.25,
+          "ci95": [
+            0.25,
+            0.25
+          ],
+          "higher": 4,
+          "tied": 0,
+          "lower": 0
+        }
+      }
+    },
+    "gaps": [],
+    "invalidChrome": {
+      "name": "chromium (visual demos only)",
+      "ok": false,
+      "detail": "invalid CHROME override",
+      "fix": "Install Chromium or set CHROME to a usable Chromium executable"
+    }
+  },
+  "suite": [
+    "ℹ tests 28",
+    "ℹ suites 0",
+    "ℹ pass 28",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 5828.200671"
+  ],
+  "portability": {
+    "run": 49991893612,
+    "jobs": [
+      [
+        "portability (macos-latest, 24)",
+        "success",
+        154097287307
+      ],
+      [
+        "portability (macos-latest, 22)",
+        "success",
+        154097287544
+      ],
+      [
+        "portability (ubuntu-latest, 24)",
+        "success",
+        154097287645
+      ],
+      [
+        "portability (windows-latest, 24)",
+        "success",
+        154097287702
+      ],
+      [
+        "portability (ubuntu-latest, 22)",
+        "success",
+        154097287716
+      ],
+      [
+        "portability (windows-latest, 22)",
+        "success",
+        154097287788
+      ]
+    ]
+  },
+  "visual": {
+    "verification": {
+      "mode": "reproduced",
+      "kind": "visual",
+      "browser": "158.0.8127.0",
+      "recordedBrowser": "158.0.8127.0",
+      "detail": "Gameplay, zoom and axe checked. Geometry and changed pixel percentage within tolerances. No timing or exact screenshot reproduction claim."
+    },
+    "receipt": "8085588571ea923ccbcc5879644e97caf847a5a44b1cb9701f2167269369544d",
+    "verifier": "cbd62dcad577d9a47996fa868a2e64d05be1f07d",
+    "plan": {
+      "schema": 1,
+      "kind": "visual",
+      "task": "ch24-fresh",
+      "base": "b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa",
+      "head": "f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f",
+      "variant": "C",
+      "baseTree": "ede3b5352667278dcb3ae9043a2c16721af19bb1",
+      "headTree": "4b010db829945f60ec27d20c00cb896fbf42d93c",
+      "harness": "32b378b13e79bfe8d64194314d501eb1622bfadfb2674c94c6cfba7d61ed8c61"
+    },
+    "status": "measurement only",
+    "ownerDecision": "pending",
+    "changes": [
+      {
+        "w": 1280,
+        "h": 720,
+        "changedPercent": 18.03,
+        "pollTop": [
+          942,
+          270
+        ],
+        "fundingVisible": [
+          true,
+          false
+        ],
+        "regressions": [],
+        "accessibility": [
+          {
+            "violations": 0,
+            "manual": [
+              "color-contrast"
+            ]
+          },
+          {
+            "violations": 0,
+            "manual": [
+              "color-contrast"
+            ]
+          }
+        ]
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "changedPercent": 26.06,
+        "pollTop": [
+          888,
+          266
+        ],
+        "fundingVisible": [
+          true,
+          true
+        ],
+        "regressions": [],
+        "accessibility": [
+          {
+            "violations": 0,
+            "manual": [
+              "color-contrast"
+            ]
+          },
+          {
+            "violations": 0,
+            "manual": [
+              "color-contrast"
+            ]
+          }
+        ]
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "changedPercent": 27.67,
+        "pollTop": [
+          876,
+          270
+        ],
+        "fundingVisible": [
+          true,
+          true
+        ],
+        "regressions": [],
+        "accessibility": [
+          {
+            "violations": 0,
+            "manual": [
+              "color-contrast"
+            ]
+          },
+          {
+            "violations": 0,
+            "manual": [
+              "color-contrast"
+            ]
+          }
+        ]
+      },
+      {
+        "w": 2560,
+        "h": 1600,
+        "changedPercent": 27.47,
+        "pollTop": [
+          1179,
+          363
+        ],
+        "fundingVisible": [
+          true,
+          true
+        ],
+        "regressions": [],
+        "accessibility": [
+          {
+            "violations": 0,
+            "manual": [
+              "color-contrast"
+            ]
+          },
+          {
+            "violations": 0,
+            "manual": [
+              "color-contrast"
+            ]
+          }
+        ]
+      }
+    ],
+    "runner": "cbd62dcad577d9a47996fa868a2e64d05be1f07d"
+  },
+  "challenges": [
+    {
+      "runner": "cbd62dcad577d9a47996fa868a2e64d05be1f07d",
+      "task": "ch24-identity",
+      "good": "f9e49f4cd2fe5dcd6cdf2bd9a7eca6f479949d49fa14cbc3cb046b7ae04f93e1",
+      "forged": "4d231f518b526ef74544aa0707eaa588134bbebf0b8f411696bf61a0f9686641",
+      "offline": "consistency-only",
+      "refused": "Reproduction differs at head 2560: accessibility incomplete"
+    },
+    {
+      "runner": "cbd62dcad577d9a47996fa868a2e64d05be1f07d",
+      "task": "ch24-zoom",
+      "good": "0b3b6cf07f66c945d3bdf5e58024a248c72e2f264c5bf654ec62a52cb717cc4a",
+      "forged": "6a07958c94766cdb478f9cbf3a9a84461839e8ac8ed6271a31ef034a20b2e355",
+      "offline": "consistency-only",
+      "refused": "Reproduction differs at base 2560: zoom"
+    }
+  ]
+}

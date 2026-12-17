@@ -1,0 +1,908 @@
+{
+  "revision": "cbd62dcad577d9a47996fa868a2e64d05be1f07d",
+  "node": "v24.24.0",
+  "summary": {
+    "stock": {
+      "failures": 0,
+      "first": 10,
+      "recall": 0.29999999999999993,
+      "precision": 0.1125,
+      "any": 8,
+      "full": 5,
+      "opened": 61,
+      "irrelevant": 53,
+      "medianMs": 652.885,
+      "totalMs": 13713.419999999998
+    },
+    "foundry": {
+      "failures": 0,
+      "first": 10,
+      "recall": 0.38333333333333336,
+      "precision": 0.1375,
+      "any": 10,
+      "full": 6,
+      "opened": 55,
+      "irrelevant": 45,
+      "medianMs": 325.375,
+      "totalMs": 6503.320000000001
+    },
+    "paired": {
+      "wins": 5,
+      "ties": 12,
+      "losses": 3
+    }
+  },
+  "rows": [
+    {
+      "subject": "art: select office paintings by role with strict asset fallback",
+      "expected": [
+        "src/scenes.js"
+      ],
+      "sha": "1863addeb881d188e16e4130c0794055abbed4e5",
+      "foundry": {
+        "label": "A",
+        "files": [
+          "src/screens.js",
+          "src/menu.js",
+          "src/exdesk.js",
+          "src/help.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 252.75,
+        "order": 0,
+        "status": 0
+      },
+      "stock": {
+        "label": "B",
+        "files": [
+          "src/screens.js",
+          "src/look.js",
+          "src/stories.js",
+          "src/econ.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 678.82,
+        "order": 1,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Fed chair Senate consent: roll call, chair pro tempore while the floor is held, moderate renominee after a rejection",
+      "expected": [
+        "src/econui.js",
+        "src/macro.js"
+      ],
+      "sha": "4b16c56235d1e1ad16069444641f613962802752",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/congress.js",
+          "src/office.js",
+          "src/stories.js",
+          "src/screens.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 608.21,
+        "order": 0,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/office.js",
+          "src/stories.js",
+          "src/screens.js",
+          "src/help.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 279.07,
+        "order": 1,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Governor approval: judge each state against the national economy instead of a fixed 5% unemployment and 5.2 housing anchor (blocker #113)",
+      "expected": [
+        "src/story.js"
+      ],
+      "sha": "f96da5f1f9622056f06e8602ac19321715f94ffb",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/art.js",
+          "src/scenes.js",
+          "src/econui.js",
+          "src/govui.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 491.8,
+        "order": 1,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/office.js",
+          "src/help.js",
+          "src/almanac.js",
+          "src/screens.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 324.41,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Seats: the contested seat's holder stays put until the count; results apply to the seat's current occupant (QA-fde3cf)",
+      "expected": [
+        "src/campaign.js",
+        "src/career.js",
+        "src/mind.js"
+      ],
+      "sha": "e3b3a1a03fcefc0ce78ce1992560da6ed7cfe8f1",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/contest.js",
+          "src/career.js",
+          "src/menu.js",
+          "src/govui.js"
+        ],
+        "recall": 0.3333333333333333,
+        "precision": 0.25,
+        "any": 1,
+        "full": 0,
+        "opened": 2,
+        "irrelevant": 1,
+        "ms": 637.74,
+        "order": 0,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/screens.js",
+          "src/help.js",
+          "src/menu.js",
+          "src/stories.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 289.99,
+        "order": 1,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Integrate the independently verified #230 corrections and fix Nebraska's budget chamber",
+      "expected": [
+        "src/exec.js"
+      ],
+      "sha": "b569785e8096b7ad1dc9b8a77d4eb2bfbdb75747",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/office.js",
+          "src/stories.js",
+          "src/exec.js",
+          "src/congress.js"
+        ],
+        "recall": 1,
+        "precision": 0.25,
+        "any": 1,
+        "full": 1,
+        "opened": 3,
+        "irrelevant": 2,
+        "ms": 704.64,
+        "order": 1,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/exdesk.js",
+          "src/office.js",
+          "src/congress.js",
+          "src/help.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 226.98,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "NPC sponsors learn from failure: they remember a failed bill and bring back a narrower version (at most three tries)",
+      "expected": [
+        "src/congress.js"
+      ],
+      "sha": "4587b16946d486d7f73db2570bad29dd6ed45279",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/congress.js",
+          "src/office.js",
+          "src/stories.js",
+          "src/screens.js"
+        ],
+        "recall": 1,
+        "precision": 0.25,
+        "any": 1,
+        "full": 1,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 551.55,
+        "order": 0,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/office.js",
+          "src/screens.js",
+          "src/congress.js",
+          "src/help.js"
+        ],
+        "recall": 1,
+        "precision": 0.25,
+        "any": 1,
+        "full": 1,
+        "opened": 3,
+        "irrelevant": 2,
+        "ms": 277.4,
+        "order": 1,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Bound save codec dictionary memory and reject failed-save performance measurements",
+      "expected": [
+        "src/pack.js"
+      ],
+      "sha": "e7def89885af5f4105fe5e9103df140ccc61ae68",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/sim.js",
+          "src/look.js",
+          "src/candidacy.js",
+          "src/almanac.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 1129.19,
+        "order": 1,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/help.js",
+          "src/save-browser.js",
+          "src/sim.js",
+          "src/office.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 511.63,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "BL-033: reintroduce prompt closes, refuses identical live twins, archived bills resolve",
+      "expected": [
+        "src/congress.js",
+        "src/office.js"
+      ],
+      "sha": "2863578bdc2e7cced493a72774a6103e9fb0a84d",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/congress.js",
+          "src/office.js",
+          "src/stories.js",
+          "src/screens.js"
+        ],
+        "recall": 1,
+        "precision": 0.5,
+        "any": 1,
+        "full": 1,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 1112.68,
+        "order": 0,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/office.js",
+          "src/congress.js",
+          "src/screens.js",
+          "src/almanac.js"
+        ],
+        "recall": 1,
+        "precision": 0.5,
+        "any": 1,
+        "full": 1,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 413.26,
+        "order": 1,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Restore Office briefing source helper omitted in reconciliation",
+      "expected": [
+        "src/screens.js"
+      ],
+      "sha": "8857aa3741bd5c3a5489cab9a64d59d43715aee4",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/screens.js",
+          "src/look.js",
+          "src/stories.js",
+          "src/econ.js"
+        ],
+        "recall": 1,
+        "precision": 0.25,
+        "any": 1,
+        "full": 1,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 947.67,
+        "order": 1,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/screens.js",
+          "src/stories.js",
+          "src/help.js",
+          "src/helpers.js"
+        ],
+        "recall": 1,
+        "precision": 0.25,
+        "any": 1,
+        "full": 1,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 294.18,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Book federal one-off costs through the ledger so debt moves only by the booked deficit",
+      "expected": [
+        "src/fiscal.js",
+        "src/foreign.js",
+        "src/stories.js"
+      ],
+      "sha": "aef121ff9825474c71dfd017591012fea3741532",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/screens.js",
+          "src/look.js",
+          "src/stories.js",
+          "src/econ.js"
+        ],
+        "recall": 0.3333333333333333,
+        "precision": 0.25,
+        "any": 1,
+        "full": 0,
+        "opened": 3,
+        "irrelevant": 2,
+        "ms": 646.71,
+        "order": 0,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/help.js",
+          "src/office.js",
+          "src/exdesk.js",
+          "src/stories.js"
+        ],
+        "recall": 0.3333333333333333,
+        "precision": 0.25,
+        "any": 1,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 3,
+        "ms": 363.62,
+        "order": 1,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Fix wide-screen hiring outlines, tooltip persistence and small labels",
+      "expected": [
+        "src/main.js"
+      ],
+      "sha": "2eb6325eb3f7f3e28f69539d59cce6128ee504fd",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/screens.js",
+          "src/look.js",
+          "src/stories.js",
+          "src/econ.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 674.4,
+        "order": 1,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/office.js",
+          "src/screens.js",
+          "src/help.js",
+          "src/exdesk.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 326.34,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Restore majority-backed non-House legislative calendar call-up; preserve House discharge and quorum tests",
+      "expected": [
+        "src/congress.js"
+      ],
+      "sha": "7a28c1185819d75785af2dbf6d4ca27f9ac6f567",
+      "foundry": {
+        "label": "A",
+        "files": [
+          "src/congress.js",
+          "src/screens.js",
+          "src/office.js",
+          "src/help.js"
+        ],
+        "recall": 1,
+        "precision": 0.25,
+        "any": 1,
+        "full": 1,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 431.72,
+        "order": 1,
+        "status": 0
+      },
+      "stock": {
+        "label": "B",
+        "files": [
+          "src/calendar.js",
+          "src/candidacy.js",
+          "src/career.js",
+          "src/menu.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 433.6,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "ui: live electoral scoreboard and reported battlegrounds without revealing uncalled states",
+      "expected": [
+        "src/hq.js"
+      ],
+      "sha": "62e725b53927f0ab1fb825f1d267360db163bb99",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/econui.js",
+          "src/energyui.js",
+          "src/justui.js",
+          "src/congress.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 750.66,
+        "order": 1,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/hq.js",
+          "src/screens.js",
+          "src/help.js",
+          "src/office.js"
+        ],
+        "recall": 1,
+        "precision": 0.25,
+        "any": 1,
+        "full": 1,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 365.68,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Stop the wider bill reservoir from reusing a title that is already law",
+      "expected": [
+        "src/fiscal.js",
+        "src/politics.js"
+      ],
+      "sha": "054ef3f8dc875a0c5a1828641fdda3dd41350df6",
+      "foundry": {
+        "label": "A",
+        "files": [
+          "src/help.js",
+          "src/office.js",
+          "src/stories.js",
+          "src/screens.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 350.23,
+        "order": 1,
+        "status": 0
+      },
+      "stock": {
+        "label": "B",
+        "files": [
+          "src/office.js",
+          "src/stories.js",
+          "src/exec.js",
+          "src/congress.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 1079.82,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Correct audited accessibility defects in src/ui.js",
+      "expected": [
+        "src/ui.js"
+      ],
+      "sha": "2bd7532468447375e2889139667882bc50747e48",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/stories.js",
+          "src/grassroots.js",
+          "src/menu.js",
+          "src/crew.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 659.06,
+        "order": 1,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/ui.js",
+          "src/energy.js",
+          "src/help.js",
+          "src/almanac.js"
+        ],
+        "recall": 1,
+        "precision": 0.25,
+        "any": 1,
+        "full": 1,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 352.02,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Revert \"Correct the South Carolina and South Dakota Senate calendars\"",
+      "expected": [
+        "src/calendar.js",
+        "src/sim.js"
+      ],
+      "sha": "2376cd4a9668e4814d2020a33885196aec51687c",
+      "foundry": {
+        "label": "A",
+        "files": [
+          "src/calendar.js",
+          "src/encyc.js",
+          "src/ui.js",
+          "src/congress.js"
+        ],
+        "recall": 0.5,
+        "precision": 0.25,
+        "any": 1,
+        "full": 0,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 335.31,
+        "order": 1,
+        "status": 0
+      },
+      "stock": {
+        "label": "B",
+        "files": [
+          "src/office.js",
+          "src/stories.js",
+          "src/exec.js",
+          "src/congress.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 551.49,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Compose non-overlapping #103 repairs and three-browser save conflict candidate by exact blob",
+      "expected": [
+        "src/save-browser.js",
+        "src/save-store.js",
+        "src/screens.js"
+      ],
+      "sha": "7b5c4634602b9ec3f5d379ca7a194fe87c7acf89",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/save-browser.js",
+          "src/projects.js",
+          "src/sim.js",
+          "src/stories.js"
+        ],
+        "recall": 0.3333333333333333,
+        "precision": 0.25,
+        "any": 1,
+        "full": 0,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 662.4,
+        "order": 1,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/save-browser.js",
+          "src/help.js",
+          "src/office.js",
+          "src/menu.js"
+        ],
+        "recall": 0.3333333333333333,
+        "precision": 0.25,
+        "any": 1,
+        "full": 0,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 295.6,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Ledger reactions are gated on evidence strength: weak or shared evidence gives only a light cause-free impression (BL-036/037)",
+      "expected": [
+        "src/mind.js",
+        "src/office.js"
+      ],
+      "sha": "d07a8711fe1bef1a8074244b5e7e4b85a9df4cdd",
+      "foundry": {
+        "label": "A",
+        "files": [
+          "src/office.js",
+          "src/stories.js",
+          "src/help.js",
+          "src/exdesk.js"
+        ],
+        "recall": 0.5,
+        "precision": 0.25,
+        "any": 1,
+        "full": 0,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 358.58,
+        "order": 1,
+        "status": 0
+      },
+      "stock": {
+        "label": "B",
+        "files": [
+          "src/contest.js",
+          "src/career.js",
+          "src/menu.js",
+          "src/govui.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 506.02,
+        "order": 0,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Milestone 7: playtest bot works bills, label resigned/dismissed officials, document new modules",
+      "expected": [
+        "src/hq.js"
+      ],
+      "sha": "178053a088e55c608164663c513f8b1adf2e7b8d",
+      "foundry": {
+        "label": "A",
+        "files": [
+          "src/stories.js",
+          "src/exec.js",
+          "src/exdesk.js",
+          "src/help.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 217.98,
+        "order": 0,
+        "status": 0
+      },
+      "stock": {
+        "label": "B",
+        "files": [
+          "src/office.js",
+          "src/stories.js",
+          "src/exec.js",
+          "src/congress.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 458.94,
+        "order": 1,
+        "status": 0
+      }
+    },
+    {
+      "subject": "Milestone 7: career ladder counts colleagues who stand with you (relationship 8+) so it is reachable by play",
+      "expected": [
+        "src/career.js"
+      ],
+      "sha": "69fb01c9dd06072a47b5ea3c213311918cd8cdd4",
+      "stock": {
+        "label": "A",
+        "files": [
+          "src/career.js",
+          "src/look.js",
+          "src/hq.js",
+          "src/scenes.js"
+        ],
+        "recall": 1,
+        "precision": 0.25,
+        "any": 1,
+        "full": 1,
+        "opened": 1,
+        "irrelevant": 0,
+        "ms": 428.02,
+        "order": 0,
+        "status": 0
+      },
+      "foundry": {
+        "label": "B",
+        "files": [
+          "src/screens.js",
+          "src/office.js",
+          "src/help.js",
+          "src/stories.js"
+        ],
+        "recall": 0,
+        "precision": 0,
+        "any": 0,
+        "full": 0,
+        "opened": 4,
+        "irrelevant": 4,
+        "ms": 236.57,
+        "order": 1,
+        "status": 0
+      }
+    }
+  ]
+}
