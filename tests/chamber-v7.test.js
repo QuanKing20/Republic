@@ -1,22 +1,21 @@
 "use strict";
-// CHAMBER 15 (V7) integration guards: pinned branch sources, unified shell controls, review fixes and V6/V5 preservation.
-const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
+// CHAMBER 15/18 (V7/V8) integration guards: pinned branch sources, unified shell controls, review fixes and V6/V5 preservation.
+const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = p => fs.readFileSync(path.join(root, p), "utf8");
-const sha = p => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, p))).digest("hex");
+const integrity = require("../tools/qa/source-integrity");
 
-test("V7 integrates the exact qualified shell and career-navigation sources without touching V6/V5 tooling", () => {
+test("V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling", () => {
   for (const f of ["tools/qa/comparison-v5/build.py", "tools/qa/comparison-v6/build.py", "tools/qa/comparison-v7/build.py"]) assert.ok(fs.existsSync(path.join(root, f)), f + " present");
-  const expected = {
-    "src/lg-paper.css": "2d27f4c604940b63024746e73be5d66fd724beb7c1686424957f036b493acc2e",
-    "src/ui.js": "d4ed21fa9f949ad6f000f437e4a52345a3d00f0b00e84991dd49c566be07bd1a",
-    "src/screens.js": "dc67acf92ddd7118c19c06346605e026f6b86725653dddc4a5e33300552301f3",
-    "src/ui3.css": "e5e65cb2c71791fe5b374eb2a42ebebaf3f90103b9e830859a03c015ee6d2bd1",
-    "src/ui4.css": "252c2f3f5f8809d4f9f93408bb339b9164dc0fa893588d8d27560b562883cbc4",
-    "src/menu.js": "71f68e0c2870d1cfeb18ba0cd8d40ef5faf8d1e643eaa3044aa369cd124b2291",
-    "index.html": "b3445d744090c1cb7cabdd0154eea70ce7ee46ee49695c24bdd14f95d27fff2f"
-  };
-  for (const [f, h] of Object.entries(expected)) assert.equal(sha(f), h, f + " must match its pinned source");
+  assert.equal(integrity.manifest.schema, "republic.source-integrity/1");
+  assert.equal(integrity.manifest.base, "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b");
+  const pinned = ["src/lg-paper.css", "src/ui.js", "src/screens.js", "src/ui3.css", "src/ui4.css", "src/menu.js", "index.html", "src/natview.js", "src/natview.css"];
+  assert.deepEqual(Object.keys(integrity.manifest.files).sort(), [...pinned].sort(), "every V7 pinned source has exactly one manifest entry");
+  for (const [f, entry] of Object.entries(integrity.manifest.files)) {
+    const result = integrity.verify(fs.readFileSync(path.join(root, f)), entry, f);
+    assert.equal(result.sha256, entry.lfSha256, f + " must match its pinned source LF hash");
+    assert.equal(result.gitBlob, entry.gitBlob, f + " must match its pinned Git blob");
+  }
   const b = read("tools/qa/comparison-v7/build.py");
   for (const [pr, head] of [
     ["294", "41c07b10601ee0aa509d675022e508b6ee922e45"],
