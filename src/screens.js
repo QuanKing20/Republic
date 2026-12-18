@@ -160,7 +160,7 @@ function itemH(it){const m=it.mid?who(it.mid):null,left=it.due-G.n.q;
  // An action that needs an office is not offered to someone who holds none (inboxAct refuses it too).
  const opts=it.opts.filter(o=>!(o.id==="help"&&it.k==="con"&&G.off<0));
  return`<div class="it" style="border-left-color:${KT[it.k]||"var(--br)"}"><div class="row"><span class="pf" style="gap:10px;align-items:flex-start">${m?`<button class="lnk" onclick="openPro(${m.id})" aria-label="Open profile">${portrait(m,40)}</button>`:""}<span><small class="tag">${KIND[it.k]||"Note"}</small><b>${esc(it.t)}</b></span></span><small class="m">${left<=0?"decide this quarter":left==1?"by next quarter":left+" quarters left"}</small></div>
- <p>${esc(it.body)}</p>${m?`<small class="m">${esc(m.job)} · ${relLbl(m)}${m.rv?" · your rival":""}</small>`:""}${it.why?`<p class="why"><b>Why it matters:</b> ${esc(it.why)}</p>`:""}
+ <p>${esc(it.k==="sx"&&grCit()&&firstBase(G.sx.st.find(s=>s.id===it.sid))?baseCopy(it.body):it.body)}</p>${m?`<small class="m">${esc(m.job)} · ${relLbl(m)}${m.rv?" · your rival":""}</small>`:""}${it.why?`<p class="why"><b>Why it matters:</b> ${esc(it.why)}</p>`:""}
  <div>${opts.map((o,i)=>`<button class="${i?"s":""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join(" ")}</div></div>`}
 function briefSource(){if(G.off<0)return G.me.cit===2?"from your organizing notes":"from your own notes";if(G.off===2)return G.stf?"from your chief of staff":"from your own desk";if(G.off===1)return G.stf?"from your chief of staff":"from your own desk";return G.stf?"from your legislative director":"from your own desk"}
 function briefing(){const h=h0(),H=h.hist||[],pv=H.length>1?H[H.length-2]:null,du=pv?h.u-pv[0]:0,P=[],mine=G.bills.filter(b=>b.sp.id==0&&!b.req),fed=G.off===2;
@@ -264,8 +264,8 @@ function officeHeaderH(former=false){
    <p class="office-head-line">${esc(officeSituation())}</p></div>
  </section>`}
 function officeStoryRow(s){
- const st=sxStatus(s),category=(SXC[s.k]||SXC.gen)[2];
- return`<div class="office-row office-story"><div><small class="tag">${esc(category)}</small><b>${esc(s.t||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
+ const st=sxStatus(s),category=storyCategory(s);
+ return`<div class="office-row office-story"><div><small class="tag">${esc(category)}</small><b>${esc(storyTitle(s)||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
 function officeSignatureRow(b){
  let line="";try{line=b.p&&b.p.length?D(b.p[0],h0(),b.lvl=="F"):""}catch(e){}
  return`<div class="office-row office-signature"><div><small class="tag">Awaiting your signature</small><b>${esc(b.t)}</b><p>${esc(line||"It has passed both chambers and waits on you.")}</p></div><button onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Review for signature</button></div>`}

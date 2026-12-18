@@ -1,0 +1,93 @@
+{
+  "browser": "158.0.8127.0",
+  "errors": [],
+  "initial": {
+    "q": 14,
+    "office": 0,
+    "ICH": "SH",
+    "eligible": [
+      "SH"
+    ],
+    "tab": "Draft"
+  },
+  "promoted": {
+    "q": 15,
+    "office": 4,
+    "ICH": "SH",
+    "eligible": [
+      "USH"
+    ],
+    "tab": "Elections"
+  },
+  "promotionHash": "bc6102cc2454d0d7c35fb268100ff33baedb8be8324ae02205dd5f0c99d0c7ab",
+  "postHash": "9e1ab33efb29756ee551ac45ebc01134b98782a7e8f04a8403a113993b25f647",
+  "live": {
+    "before": {
+      "q": 15,
+      "office": 4,
+      "ICH": "USH",
+      "eligible": [
+        "USH"
+      ],
+      "tab": "Draft"
+    },
+    "analysis": {
+      "ch": "USH",
+      "ready": true,
+      "next": 122
+    },
+    "filed": {
+      "id": 122,
+      "ch": "USH",
+      "t": "Sales Tax Relief Act",
+      "sp": 0
+    },
+    "hash": "38e62074c35959ec9f74a2e6068ccb472ae8a31906d8bc57b39412b8f8503529"
+  },
+  "reload": {
+    "before": {
+      "q": 15,
+      "office": 4,
+      "ICH": "USH",
+      "eligible": [
+        "USH"
+      ],
+      "tab": "Draft"
+    },
+    "analysis": {
+      "ch": "USH",
+      "ready": true,
+      "next": 122
+    },
+    "filed": {
+      "id": 122,
+      "ch": "USH",
+      "t": "Sales Tax Relief Act",
+      "sp": 0
+    },
+    "hash": "38e62074c35959ec9f74a2e6068ccb472ae8a31906d8bc57b39412b8f8503529"
+  },
+  "q16": {
+    "before": {
+      "q": 16,
+      "office": 4,
+      "ICH": "USH",
+      "eligible": [
+        "USH"
+      ],
+      "tab": "Draft"
+    },
+    "analysis": {
+      "ch": "USH",
+      "ready": true,
+      "next": 129
+    },
+    "filed": {
+      "id": 129,
+      "ch": "USH",
+      "t": "Sales Tax Relief Act",
+      "sp": 0
+    },
+    "hash": "a8dc35ec64ec89f929391fe821dff48d58873e71f8dcf0bfca77c4c16f4b0df9"
+  }
+}

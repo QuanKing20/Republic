@@ -333,14 +333,14 @@ function ooStand(){const me=G.me,o=oo(),own=CHALL.flatMap(members).filter(m=>!m.
  try{const C=G.camp;if(C&&!C.dead&&inRace(C)){const x=pollOf(C),mine=me.p=="D"?x.sh:100-x.sh;poll=` A poll today would put you at ${Math.round(mine)}% in the race for ${C.k=="gov"?"governor":C.k=="pres"?"president":"the "+kn(C.k)}.`}}catch(e){}
  return{al,own,txt:`Where you stand: ${al} party colleague${al==1?"":"s"} back you, your volunteer organization is ${o.org<3?"almost nothing":o.org<9?"small":o.org<18?"solid":"formidable"}${o.roles.length?`, you are ${o.roles.map(r=>r=="chair"?"county party chair":r).join(" and ")}`:""}${o.adv?`, you work with the ${GNAME(o.adv.g)}`:""}${o.brd?`, you sit on the ${AGT[o.brd.l][o.brd.ag]} board`:""}.${poll}`}}
 // The opening paragraph of the out-of-office decision changes with how long you have been out and what you have lost, instead of repeating one text every year.
-function ooLead(s){const me=G.me,o=oo(),n=o.eps||1,lost=me.lost||0,cit=me.cit&&!me.held;if(n<=1&&!(s.act||[]).length)return s.why;
+function ooLead(s){const me=G.me,o=oo(),n=o.eps||1,lost=me.lost||0,cit=me.cit&&!me.held;if(n<=1&&!(s.act||[]).length)return cit?baseCopy(s.why):s.why;
  const yrs=n+" year"+(n==1?"":"s"),L=[
   `${cit?"You are still building from the ground up":"You have been out of office for about "+yrs}. ${lost?`${lost} lost race${lost==1?"":"s"} ${lost==1?"is":"are"} on your record, and `:""}voters and party colleagues are watching what you do with the time.`,
   `${cit?"Another year of community work begins":"Another year outside the chamber begins"}. The people who count in your party remember what you did, not what you promise.`,
   `${cit?"Your name is still new in the district":"Your successor is settling in"}. Whatever you build this year, you build slowly: nothing here is automatic and a comeback is never guaranteed.`,
-  `${n>=3?`After ${yrs} the district is used to someone else.`:"The district is getting used to someone else."} Standing comes from neighbors, colleagues, groups and reporters who see you at work.`,
+  `${cit?"People in the district are getting to know you.":n>=3?`After ${yrs} the district is used to someone else.`:"The district is getting used to someone else."} Standing comes from neighbors, colleagues, groups and reporters who see you at work.`,
   `${lost>1?`You have lost ${lost} races, so every new run will be judged against them.`:"The next election is the next chance."} What you do this year decides whether you are ready for it.`];
- return L[(n+lost+(s.act||[]).length)%L.length]}
+ const lead=L[(n+lost+(s.act||[]).length)%L.length];return cit?baseCopy(lead):lead}
 function ooTick(){const me=G.me;if(!me||!me.oo)return;const o=me.oo;o.org*=.94;
  if(o.adv){const g=G.grp[o.adv.g];if(g)g.rel=cl(g.rel+.8,-100,100);ooC("nid",.4);if(++o.adv.n>=8)o.adv=null}
  if(o.brd){const a=agOf(o.brd.l,o.brd.ag);if(a){ooC("fav",cl((a.perf-50)/25,-1,1));ooC("nid",.4);if(a.perf<40&&rnd()<.2){news(`${me.nm} on the board of a failing agency`,`${AGT[o.brd.l][o.brd.ag]} is struggling, and critics ask what its board members knew.`);ooC("fav",-3);pub("integrity",-.5,"You sat on the board of an agency that failed")}}if(++o.brd.n>=8)o.brd=null}
@@ -354,11 +354,17 @@ function citizenStart(k){const me=G.me,h=G.S[G.home],i=G.leg.indexOf(me),pp=me.d
  const o=oo(),dk=DK.find(x=>x.k==(pp&&pp.ar))||DK[1],pk=(G.plat||[]).map(x=>OOG[x]).filter(Boolean)[0]||"lab";
  if(k=="organizer"){o.org=9;o.adv={g:pk,n:0};G.grp[pk].rel=cl(G.grp[pk].rel+14,-100,100)}
  G.cash=k=="organizer"?4:1}
-STY.out={gap:2,once:0,title:s=>"Out of office: what now?",
+// Preserve the opening context after the first win. Older saves already record
+// the origin in the opening paragraph, even though their title says "out of office".
+const firstBase=s=>s?.k==="out"&&(s.d?.firstBase===true||(typeof s.why==="string"&&s.why.startsWith("You have never held office"))||(s.open&&grCit()));
+const baseCopy=t=>String(t||"").replace("a comeback is never guaranteed","winning your first seat is never guaranteed");
+const storyTitle=s=>firstBase(s)?"Building your base":s.t;
+const storyCategory=s=>firstBase(s)?"Grassroots":(SXC[s.k]||SXC.gen)[2];
+STY.out={gap:2,once:0,title:s=>firstBase(s)?"Building your base":"Out of office: what now?",
  scan(){if(G.off>=0||sxOpen().some(x=>x.k=="out"))return[];return[{key:"out",sc:G.home,w:3,cool:2,go:()=>STY.out.mk()}]},
  mk(){const ex=sxOpen().find(x=>x.k=="out");if(ex)return null;oo().eps=(oo().eps||0)+1;const lost=G.me.lost||0,cit=G.me.cit&&!G.me.held,j=G.sx.jr.find(x=>x.beat=="government")||G.sx.jr[0];
-  const t=sxMake("out",G.home,{j:{k:"j",id:j.id}},{n:0},`${cit?"You have never held office and almost nobody knows your name. ":"You hold no office. "}${lost?`You have lost ${lost} race${lost>1?"s":""}. `:""}Standing now comes from slow work: ${cit?"neighbors who know you, ":""}party colleagues who remember you, groups that trust you, reporters who quote you and voters who see you in the district. None of it is automatic and a comeback is never guaranteed.`,{});t.t=STY.out.title(t);sxLog(t,cit?"You begin with nothing but a plan. The seat belongs to someone else.":"The seat belongs to someone else. The next election is the next chance.");return t},
- urgent:()=>false,step(s){if(G.off>=0)sxEnd(s,"You are back in office.");else if(G.me.cit&&!G.me.held){s.used={}}else if(G.n.q-s.t0>=4)sxEnd(s,`The off-year ended: you did ${s.act.length} thing${s.act.length==1?"":"s"} to rebuild.`)},
+  const t=sxMake("out",G.home,{j:{k:"j",id:j.id}},{n:0,...(cit?{firstBase:true}:{})},`${cit?"You have never held office and almost nobody knows your name. ":"You hold no office. "}${lost?`You have lost ${lost} race${lost>1?"s":""}. `:""}Standing now comes from slow work: ${cit?"neighbors who know you, ":""}party colleagues who remember you, groups that trust you, reporters who quote you and voters who see you in the district. ${cit?"Winning your first seat is never guaranteed.":"None of it is automatic and a comeback is never guaranteed."}`,{});t.t=STY.out.title(t);sxLog(t,cit?"You begin with nothing but a plan. The seat belongs to someone else.":"The seat belongs to someone else. The next election is the next chance.");return t},
+ urgent:()=>false,step(s){if(G.off>=0)sxEnd(s,firstBase(s)?"You took office for the first time.":"You are back in office.");else if(G.me.cit&&!G.me.held){s.used={}}else if(G.n.q-s.t0>=4)sxEnd(s,`The off-year ended: you did ${s.act.length} thing${s.act.length==1?"":"s"} to rebuild.`)},
  ask(s){if(G.off>=0)return null;const o=oo(),me=G.me,st=ooStand(),opts=[],plat=(G.plat||[]).map(k=>OOG[k]).filter(Boolean),dk=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1],pk=dk.pri[0],okb=G.gov&&G.gov.p==me.p&&(G.yrs>=2||(me.hi||0)>=1);
   if(me.cit&&!me.held){if(!crewOf("door")){opts.push({id:"door",l:"Knock doors in your district (1 slot)"});opts.push({id:"meet",l:"Host a house meeting on your top issue (1 slot)"})}if(!crewOf("fund"))opts.push({id:"fund",l:"Hold a kitchen-table fundraiser (1 slot)"})}
   for(const x of crewOutOpts())opts.push(x);
