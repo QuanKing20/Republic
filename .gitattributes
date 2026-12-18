@@ -69,4 +69,11 @@ tools/qa/comparison-v8_4_1/*.html -text
 tools/qa/comparison-v8_4_1/*.py -text
 tools/qa/comparison-v8_4_1/*.json -text
 tools/qa/ch51/*.cjs -text
-tools/qa/ch51/*.js -text
+tools/qa/ch51/*.js -text
+# CH69: pinned CH61 overlay files keep LF bytes on every checkout for raw SHA-256 checks
+tools/qa/ch61/ch57/chamber-ch57-people.js -text
+tools/qa/ch61/ch57/chamber-ch57-people.css -text
+tools/qa/ch61/ch57/catalog-v2.json -text
+tools/qa/ch61/ch56/raceview.js -text
+tools/qa/ch61/ch56/deskview.js -text
+tools/qa/ch61/ch56/ch56.css -text
