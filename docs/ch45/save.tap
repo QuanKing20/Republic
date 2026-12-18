@@ -1,0 +1,72 @@
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the runner exercises the defect, can fail, and measures the real page
+ok 1 - the runner exercises the defect, can fail, and measures the real page
+  ---
+  duration_ms: 4.66421
+  type: 'test'
+  ...
+# Subtest: the evidence was measured on this revision and rejected nothing
+ok 2 - the evidence was measured on this revision and rejected nothing
+  ---
+  duration_ms: 5.043817
+  type: 'test'
+  ...
+# Subtest: installing the player in an executive office stores that office's constituency and round-trips it
+ok 3 - installing the player in an executive office stores that office's constituency and round-trips it
+  ---
+  duration_ms: 0.431096
+  type: 'test'
+  ...
+# Subtest: a stale district record is preserved by the load and reconciled by the next quarter
+ok 4 - a stale district record is preserved by the load and reconciled by the next quarter
+  ---
+  duration_ms: 0.284023
+  type: 'test'
+  ...
+# Subtest: five save/load cycles in every office level keep the same stored game
+ok 5 - five save/load cycles in every office level keep the same stored game
+  ---
+  duration_ms: 0.668333
+  type: 'test'
+  ...
+# Subtest: a governorship saved mid-career replays identically from the save
+ok 6 - a governorship saved mid-career replays identically from the save
+  ---
+  duration_ms: 0.610066
+  type: 'test'
+  ...
+# Subtest: an older save with no district still loads, gets one, and invents nobody
+ok 7 - an older save with no district still loads, gets one, and invents nobody
+  ---
+  duration_ms: 0.673045
+  type: 'test'
+  ...
+# Subtest: the real page loads the governor save unchanged and names the state as the constituency
+ok 8 - the real page loads the governor save unchanged and names the state as the constituency
+  ---
+  duration_ms: 0.383887
+  type: 'test'
+  ...
+# Subtest: in process: loading a governor's save changes no stored field, and the quarter reconciles it
+ok 9 - in process: loading a governor's save changes no stored field, and the quarter reconciles it
+  ---
+  duration_ms: 728.975792
+  type: 'test'
+  ...
+# Subtest: the load path keeps a stored district; the derivation lives in the office change and the quarter
+ok 10 - the load path keeps a stored district; the derivation lives in the office change and the quarter
+  ---
+  duration_ms: 236.695796
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1179.761984

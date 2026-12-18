@@ -1,0 +1,553 @@
+TAP version 13
+# (node:37) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling
+ok 1 - V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling
+  ---
+  duration_ms: 32.397013
+  type: 'test'
+  ...
+# Subtest: Foundation button overrides exclude the Executive .xg workspace so selection hierarchy survives
+ok 2 - Foundation button overrides exclude the Executive .xg workspace so selection hierarchy survives
+  ---
+  duration_ms: 1.059511
+  type: 'test'
+  ...
+# Subtest: V7 Designs Navigation and Settings share ST.shell while legacy proto shells stay explicit
+ok 3 - V7 Designs Navigation and Settings share ST.shell while legacy proto shells stay explicit
+  ---
+  duration_ms: 1.113782
+  type: 'test'
+  ...
+# Subtest: V7 review fixes cover Dispatch focus overlay, collapsed labels and rail-pin accessible name
+ok 4 - V7 review fixes cover Dispatch focus overlay, collapsed labels and rail-pin accessible name
+  ---
+  duration_ms: 1.731518
+  type: 'test'
+  ...
+# (node:38) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source
+ok 5 - V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source
+  ---
+  duration_ms: 57.571862
+  type: 'test'
+  ...
+# Subtest: V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas
+ok 6 - V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas
+  ---
+  duration_ms: 2.568588
+  type: 'test'
+  ...
+# Subtest: V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html
+ok 7 - V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html
+  ---
+  duration_ms: 5.351278
+  type: 'test'
+  ...
+# Subtest: V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob
+ok 8 - V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob
+  ---
+  duration_ms: 0.517973
+  type: 'test'
+  ...
+# Subtest: V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs
+ok 9 - V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs
+  ---
+  duration_ms: 47.690309
+  type: 'test'
+  ...
+# (node:39) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# refused 33db6bb492adb326ba834f6a4d17219f4e63dd77c2625e1115de8878768a061a {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Chair Carmen Voss (R) refused to hold a markup.',
+#   outcome: {
+#     kind: 'refused',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [],
+#     yes: undefined,
+#     no: undefined
+#   }
+# } open
+# refused 33db6bb492adb326ba834f6a4d17219f4e63dd77c2625e1115de8878768a061a {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Chair Carmen Voss (R) refused to hold a markup.',
+#   outcome: {
+#     kind: 'refused',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [],
+#     yes: undefined,
+#     no: undefined
+#   }
+# } open
+# failed e673f23dda0313769e35e6143d37507073daae68d498ad4d3178921c66326fef {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'dead',
+#   t: 'Education Committee voted 1–32 against reporting; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.',
+#   outcome: {
+#     kind: 'failed',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 1,
+#     no: 32
+#   }
+# } open
+# failed e673f23dda0313769e35e6143d37507073daae68d498ad4d3178921c66326fef {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'dead',
+#   t: 'Education Committee voted 1–32 against reporting; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.',
+#   outcome: {
+#     kind: 'failed',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 1,
+#     no: 32
+#   }
+# } open
+# reported 25c6138e4366a25097b28e08ac868d9f84a56bc2da6538fcfe881f944d9731d8 {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Markup: Education Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.',
+#   outcome: {
+#     kind: 'reported',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 33,
+#     no: 0
+#   }
+# } kept
+# reported 25c6138e4366a25097b28e08ac868d9f84a56bc2da6538fcfe881f944d9731d8 {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Markup: Education Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.',
+#   outcome: {
+#     kind: 'reported',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 33,
+#     no: 0
+#   }
+# } kept
+# base import refused 5e0be97ed767cda0053a8b2cd6d4586b37acd077d5a9b071f097c25a17834204
+# base import failed c67fe55aa301c80e315f9f33105daeb0e877e65bf21ec98e773277f94be8adca
+# base import reported 22a9d9b649348d7c8704786f71348ee78cde7c36fcdf90f0bd4a3d08bd1d64f5
+# {
+#   legacy: 'kept',
+#   deadline: 'kept',
+#   late: 'broken',
+#   early: 'broken',
+#   ambiguous: 'broken',
+#   stale: 'broken',
+#   unknown: 'broken',
+#   tie: 'broken',
+#   refused: 'broken',
+#   hearing: 'broken',
+#   missing: 'broken',
+#   wrong: 'broken',
+#   npc: 'broken',
+#   request: 'broken',
+#   program: 'broken',
+#   invalid: 'broken',
+#   minority: 'broken',
+#   unrelated: 'broken',
+#   signed: 'kept',
+#   veto: 'broken',
+#   pass: 'kept',
+#   beforeDeal: 'broken',
+#   otherBill: 'broken',
+#   changed: 'broken'
+# }
+# Subtest: committee refused survives exact reload
+ok 10 - committee refused survives exact reload
+  ---
+  duration_ms: 523.940704
+  type: 'test'
+  ...
+# Subtest: committee failed survives exact reload
+ok 11 - committee failed survives exact reload
+  ---
+  duration_ms: 316.01699
+  type: 'test'
+  ...
+# Subtest: committee reported survives exact reload
+ok 12 - committee reported survives exact reload
+  ---
+  duration_ms: 324.645005
+  type: 'test'
+  ...
+# Subtest: import base refused
+ok 13 - import base refused
+  ---
+  duration_ms: 95.324801
+  type: 'test'
+  ...
+# Subtest: import base failed
+ok 14 - import base failed
+  ---
+  duration_ms: 75.109939
+  type: 'test'
+  ...
+# Subtest: import base reported
+ok 15 - import base reported
+  ---
+  duration_ms: 86.394494
+  type: 'test'
+  ...
+# Subtest: outcome, timing, sponsor and subject controls
+ok 16 - outcome, timing, sponsor and subject controls
+  ---
+  duration_ms: 172.013409
+  type: 'test'
+  ...
+# Subtest: passage and enactment use the text actually advanced
+ok 17 - passage and enactment use the text actually advanced
+  ---
+  duration_ms: 196.550692
+  type: 'test'
+  ...
+# (node:42) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: desktop filing matches rendered Draft for office 3
+ok 18 - desktop filing matches rendered Draft for office 3
+  ---
+  duration_ms: 374.662787
+  type: 'test'
+  ...
+# Subtest: desktop filing matches rendered Draft for office 4
+ok 19 - desktop filing matches rendered Draft for office 4
+  ---
+  duration_ms: 174.057748
+  type: 'test'
+  ...
+# Subtest: desktop filing matches rendered Draft for office 5
+ok 20 - desktop filing matches rendered Draft for office 5
+  ---
+  duration_ms: 221.667284
+  type: 'test'
+  ...
+# Subtest: desktop filing matches rendered Draft for office 1
+ok 21 - desktop filing matches rendered Draft for office 1
+  ---
+  duration_ms: 219.308697
+  type: 'test'
+  ...
+# Subtest: desktop filing matches rendered Draft for office 2
+ok 22 - desktop filing matches rendered Draft for office 2
+  ---
+  duration_ms: 223.497934
+  type: 'test'
+  ...
+# Subtest: desktop filing matches rendered Draft for office -1
+ok 23 - desktop filing matches rendered Draft for office -1
+  ---
+  duration_ms: 163.720715
+  type: 'test'
+  ...
+# (node:46) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: citizen first run, lost race and first win
+ok 24 - citizen first run, lost race and first win
+  ---
+  duration_ms: 377.26653
+  type: 'test'
+  ...
+# Subtest: organizer first run, lost race and first win
+ok 25 - organizer first run, lost race and first win
+  ---
+  duration_ms: 193.625708
+  type: 'test'
+  ...
+# Subtest: legacy opening and pending decision render without rewriting the save
+ok 26 - legacy opening and pending decision render without rewriting the save
+  ---
+  duration_ms: 319.874368
+  type: 'test'
+  ...
+# Subtest: a former citizen who served and lost keeps the comeback route
+ok 27 - a former citizen who served and lost keeps the comeback route
+  ---
+  duration_ms: 274.880756
+  type: 'test'
+  ...
+# Subtest: Office and Stories agree on a legacy first run without changing the record
+ok 28 - Office and Stories agree on a legacy first run without changing the record
+  ---
+  duration_ms: 239.181982
+  type: 'test'
+  ...
+# (node:52) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the desk count is the real total and appears exactly once
+ok 29 - the desk count is the real total and appears exactly once
+  ---
+  duration_ms: 1098.037786
+  type: 'test'
+  ...
+# Subtest: the desk total counts a signature waiting on the executive
+ok 30 - the desk total counts a signature waiting on the executive
+  ---
+  duration_ms: 310.666399
+  type: 'test'
+  ...
+# Subtest: every role renders the Office without mutating the game or consuming the random stream
+ok 31 - every role renders the Office without mutating the game or consuming the random stream
+  ---
+  duration_ms: 1038.763174
+  type: 'test'
+  ...
+# Subtest: the Office gives each office the duties that office actually has
+ok 32 - the Office gives each office the duties that office actually has
+  ---
+  duration_ms: 456.503049
+  type: 'test'
+  ...
+# Subtest: the executive summary reports the real agencies, orders and cases
+ok 33 - the executive summary reports the real agencies, orders and cases
+  ---
+  duration_ms: 123.690608
+  type: 'test'
+  ...
+# Subtest: an executive is never offered a floor vote it cannot cast
+ok 34 - an executive is never offered a floor vote it cannot cast
+  ---
+  duration_ms: 137.841522
+  type: 'test'
+  ...
+# Subtest: the citizen path presents one set of named actions before the decision desk
+ok 35 - the citizen path presents one set of named actions before the decision desk
+  ---
+  duration_ms: 223.755748
+  type: 'test'
+  ...
+# Subtest: no office means no job approval, and no promises means no invented word score
+ok 36 - no office means no job approval, and no promises means no invented word score
+  ---
+  duration_ms: 123.09885
+  type: 'test'
+  ...
+# Subtest: the command header is the only page title
+ok 37 - the command header is the only page title
+  ---
+  duration_ms: 142.48601
+  type: 'test'
+  ...
+# Subtest: disabled office controls explain themselves
+ok 38 - disabled office controls explain themselves
+  ---
+  duration_ms: 134.860108
+  type: 'test'
+  ...
+# Subtest: a former official has no payroll panel to tend
+ok 39 - a former official has no payroll panel to tend
+  ---
+  duration_ms: 220.33887
+  type: 'test'
+  ...
+# Subtest: the briefing never repeats the desk count it sits under
+ok 40 - the briefing never repeats the desk count it sits under
+  ---
+  duration_ms: 129.232394
+  type: 'test'
+  ...
+# Subtest: a citizen is not told their staff will handle the rest
+ok 41 - a citizen is not told their staff will handle the rest
+  ---
+  duration_ms: 123.062899
+  type: 'test'
+  ...
+# Subtest: out-of-office work arrives with a real headline
+ok 42 - out-of-office work arrives with a real headline
+  ---
+  duration_ms: 137.105369
+  type: 'test'
+  ...
+# Subtest: constituent casework requires an office to do it
+ok 43 - constituent casework requires an office to do it
+  ---
+  duration_ms: 268.352215
+  type: 'test'
+  ...
+# Subtest: the rail badge and the desk show the same number
+ok 44 - the rail badge and the desk show the same number
+  ---
+  duration_ms: 124.808372
+  type: 'test'
+  ...
+# Subtest: the shell shows no office money to someone who holds no office
+ok 45 - the shell shows no office money to someone who holds no office
+  ---
+  duration_ms: 340.971508
+  type: 'test'
+  ...
+# Subtest: a story addressed to a chamber leaves the desk with that chamber
+ok 46 - a story addressed to a chamber leaves the desk with that chamber
+  ---
+  duration_ms: 397.642156
+  type: 'test'
+  ...
+# Subtest: an executive's platform promise is credited through the request channel
+ok 47 - an executive's platform promise is credited through the request channel
+  ---
+  duration_ms: 381.183229
+  type: 'test'
+  ...
+# Subtest: an incumbent is not urged to run for the seat they already hold
+ok 48 - an incumbent is not urged to run for the seat they already hold
+  ---
+  duration_ms: 307.762488
+  type: 'test'
+  ...
+# Subtest: the desk does not claim staff the office does not have
+ok 49 - the desk does not claim staff the office does not have
+  ---
+  duration_ms: 209.533603
+  type: 'test'
+  ...
+# Subtest: a group card asks for a pledge on that group's own subject
+ok 50 - a group card asks for a pledge on that group's own subject
+  ---
+  duration_ms: 139.69743
+  type: 'test'
+  ...
+# Subtest: a platform reminder addressed to an old office leaves with it
+ok 51 - a platform reminder addressed to an old office leaves with it
+  ---
+  duration_ms: 138.489496
+  type: 'test'
+  ...
+# Subtest: a member's request for your vote does not follow you into the executive
+ok 52 - a member's request for your vote does not follow you into the executive
+  ---
+  duration_ms: 124.539287
+  type: 'test'
+  ...
+# Subtest: the Office names the colleagues who actually decide the quarter
+ok 53 - the Office names the colleagues who actually decide the quarter
+  ---
+  duration_ms: 128.865834
+  type: 'test'
+  ...
+# Subtest: casework counts the residents the office actually helped, disappointed or left waiting
+ok 54 - casework counts the residents the office actually helped, disappointed or left waiting
+  ---
+  duration_ms: 96.960011
+  type: 'test'
+  ...
+# Subtest: the staff panel states the capacity and payroll the model actually gives
+ok 55 - the staff panel states the capacity and payroll the model actually gives
+  ---
+  duration_ms: 96.170139
+  type: 'test'
+  ...
+# (node:58) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a sitting official is never shown the out-of-office file
+ok 56 - a sitting official is never shown the out-of-office file
+  ---
+  duration_ms: 483.144697
+  type: 'test'
+  ...
+# Subtest: the out-of-office file closes once the office is held
+ok 57 - the out-of-office file closes once the office is held
+  ---
+  duration_ms: 294.720583
+  type: 'test'
+  ...
+# Subtest: a president is given the nomination itself, with the Senate arithmetic
+ok 58 - a president is given the nomination itself, with the Senate arithmetic
+  ---
+  duration_ms: 305.88088
+  type: 'test'
+  ...
+# Subtest: a governor with every post filled is offered the orders only they can sign
+ok 59 - a governor with every post filled is offered the orders only they can sign
+  ---
+  duration_ms: 355.405846
+  type: 'test'
+  ...
+# Subtest: a quiet legislative quarter offers a stalled bill's real options and their price
+ok 60 - a quiet legislative quarter offers a stalled bill's real options and their price
+  ---
+  duration_ms: 170.082456
+  type: 'test'
+  ...
+# Subtest: a member with no bill is asked to start the work, and the duplicate CTA is gone
+ok 61 - a member with no bill is asked to start the work, and the duplicate CTA is gone
+  ---
+  duration_ms: 138.83912
+  type: 'test'
+  ...
+# Subtest: the Office follows the last enacted law into its outcome reviews
+ok 62 - the Office follows the last enacted law into its outcome reviews
+  ---
+  duration_ms: 135.846939
+  type: 'test'
+  ...
+# (node:74) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a case file leads with the people, the stakes and the decision before its history
+ok 63 - a case file leads with the people, the stakes and the decision before its history
+  ---
+  duration_ms: 609.981369
+  type: 'test'
+  ...
+# Subtest: the decision itself is printed in the file, with its deadline
+ok 64 - the decision itself is printed in the file, with its deadline
+  ---
+  duration_ms: 318.788467
+  type: 'test'
+  ...
+# Subtest: the record of what the player did is printed with the consequence the model returned
+ok 65 - the record of what the player did is printed with the consequence the model returned
+  ---
+  duration_ms: 309.200927
+  type: 'test'
+  ...
+# Subtest: a schedule slot is printed as a price on the key, not buried in the sentence
+ok 66 - a schedule slot is printed as a price on the key, not buried in the sentence
+  ---
+  duration_ms: 289.317646
+  type: 'test'
+  ...
+# Subtest: a locked option states why it is unavailable and still shows its cost
+ok 67 - a locked option states why it is unavailable and still shows its cost
+  ---
+  duration_ms: 204.591855
+  type: 'test'
+  ...
+# Subtest: the situation header does not put a second introduction above the files
+ok 68 - the situation header does not put a second introduction above the files
+  ---
+  duration_ms: 196.79797
+  type: 'test'
+  ...
+# Subtest: different political kinds are marked as different files
+ok 69 - different political kinds are marked as different files
+  ---
+  duration_ms: 157.825429
+  type: 'test'
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7354.855982

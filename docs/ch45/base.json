@@ -1,0 +1,1361 @@
+{
+ "node": "v22.24.0",
+ "rows": [
+  {
+   "strategy": "ascender",
+   "st": "OH",
+   "pt": "D",
+   "sd": 9001,
+   "n": 60,
+   "changes": [
+    {
+     "q": 1,
+     "off": 0,
+     "run": "seat",
+     "mem": 0,
+     "r": 5945166
+    },
+    {
+     "q": 8,
+     "off": 0,
+     "run": "seat",
+     "mem": 13,
+     "r": 631895198
+    },
+    {
+     "q": 16,
+     "off": 0,
+     "run": "seat",
+     "mem": 39,
+     "r": 1788772909
+    },
+    {
+     "q": 24,
+     "off": 0,
+     "run": "seat",
+     "mem": 95,
+     "r": 843167419
+    },
+    {
+     "q": 32,
+     "off": 0,
+     "run": "seat",
+     "mem": 180,
+     "r": 646372896
+    },
+    {
+     "q": 36,
+     "off": 0,
+     "run": "ss",
+     "mem": 182,
+     "r": -648518350
+    },
+    {
+     "q": 39,
+     "off": 3,
+     "run": "seat",
+     "mem": 297,
+     "r": 603520464
+    },
+    {
+     "q": 40,
+     "off": 3,
+     "run": "uss",
+     "mem": 303,
+     "r": 1392629022
+    },
+    {
+     "q": 47,
+     "off": 5,
+     "run": "seat",
+     "mem": 412,
+     "r": 902188211
+    },
+    {
+     "q": 48,
+     "off": 5,
+     "run": "pres",
+     "mem": 413,
+     "r": -1723646369
+    },
+    {
+     "q": 55,
+     "off": 2,
+     "run": "seat",
+     "mem": 596,
+     "r": 1512070937
+    },
+    {
+     "q": 56,
+     "off": 2,
+     "run": "seat",
+     "mem": 596,
+     "r": -1027093546
+    }
+   ],
+   "attempts": [
+    {
+     "q": 0,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 3,
+     "r": 1570839094,
+     "title": "Roads and Bridges Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 3,
+     "reason": "Raised $27k from donors and allies."
+    },
+    {
+     "q": 1,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 2,
+     "r": 5945166,
+     "title": "Transit Renewal Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 2,
+     "reason": "Voters pressed you on education, which you promised to work on, and you had no bill and no result. It was an uncomfortable evening."
+    },
+    {
+     "q": 12,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -652088951,
+     "title": "Health Access Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 3,
+     "reason": "Voters pressed you on education, which you promised to work on, and you had no bill and no result. It was an uncomfortable evening."
+    },
+    {
+     "q": 15,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 0,
+     "r": -215218392,
+     "title": "Roads and Bridges Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 0,
+     "reason": "Raised $16k from donors and allies."
+    },
+    {
+     "q": 24,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 1,
+     "r": 843167419,
+     "title": "Roads and Bridges Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 1,
+     "reason": "The crowd in Willow Creek wanted to talk about education. You could point to 1 law you got passed, and it showed."
+    },
+    {
+     "q": 25,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": 293756343,
+     "title": "Transit Renewal Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 2,
+     "reason": "The crowd in Willow Creek wanted to talk about infrastructure. You could point to 3 laws you got passed, and it showed."
+    },
+    {
+     "q": 34,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": 1104868372,
+     "title": "Roads and Bridges Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 2,
+     "reason": "The crowd in Willow Creek wanted to talk about infrastructure. You could point to 4 laws you got passed, and it showed."
+    },
+    {
+     "q": 36,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 0,
+     "r": -648518350,
+     "title": "Permit Reform Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 0,
+     "reason": "The crowd in Willow Creek wanted to talk about education. You could point to 1 law you got passed, and it showed."
+    },
+    {
+     "q": 39,
+     "off": 3,
+     "eligible": [
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": -1859881019,
+     "title": "Permit Reform Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 2,
+     "analyzed": "SH",
+     "reason": "As State Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 40,
+     "off": 3,
+     "eligible": [
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 1,
+     "r": 1392629022,
+     "title": "Permit Reform Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 1,
+     "analyzed": "SH",
+     "reason": "As State Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 41,
+     "off": 3,
+     "eligible": [
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": 1178076531,
+     "title": "Permit Reform Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 2,
+     "analyzed": "SH",
+     "reason": "As State Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 42,
+     "off": 3,
+     "eligible": [
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -1172595158,
+     "title": "Permit Reform Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 3,
+     "analyzed": "SH",
+     "reason": "As State Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 43,
+     "off": 3,
+     "eligible": [
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 1,
+     "r": 1403536119,
+     "title": "Permit Reform Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 1,
+     "analyzed": "SH",
+     "reason": "As State Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 44,
+     "off": 3,
+     "eligible": [
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": -774710082,
+     "title": "Family Support Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 2,
+     "analyzed": "SH",
+     "reason": "As State Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 45,
+     "off": 3,
+     "eligible": [
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": -1173509864,
+     "title": "Permit Reform Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 2,
+     "analyzed": "SH",
+     "reason": "As State Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 46,
+     "off": 3,
+     "eligible": [
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 1,
+     "r": -372579503,
+     "title": "Permit Reform Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 1,
+     "analyzed": "SH",
+     "reason": "As State Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 47,
+     "off": 5,
+     "eligible": [
+      "USS"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": -1561213272,
+     "title": "[Federal] Family Support Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 2,
+     "analyzed": "SH",
+     "reason": "As U.S. Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 48,
+     "off": 5,
+     "eligible": [
+      "USS"
+     ],
+     "ICH": "SH",
+     "cap": 1,
+     "r": -1723646369,
+     "title": "[Federal] Family Support Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 1,
+     "analyzed": "SH",
+     "reason": "As U.S. Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 49,
+     "off": 5,
+     "eligible": [
+      "USS"
+     ],
+     "ICH": "SH",
+     "cap": 1,
+     "r": -1449398184,
+     "title": "[Federal] Family Support Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 1,
+     "analyzed": "SH",
+     "reason": "As U.S. Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 50,
+     "off": 5,
+     "eligible": [
+      "USS"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": 1536439972,
+     "title": "[Federal] Affordable Homes Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 2,
+     "analyzed": "SH",
+     "reason": "As U.S. Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 51,
+     "off": 5,
+     "eligible": [
+      "USS"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": -814231717,
+     "title": "[Federal] Affordable Homes Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 2,
+     "analyzed": "SH",
+     "reason": "As U.S. Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 52,
+     "off": 5,
+     "eligible": [
+      "USS"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -536652735,
+     "title": "[Federal] Affordable Homes Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 3,
+     "analyzed": "SH",
+     "reason": "As U.S. Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 53,
+     "off": 5,
+     "eligible": [
+      "USS"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": 1448855169,
+     "title": "[Federal] Affordable Homes Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 3,
+     "analyzed": "SH",
+     "reason": "As U.S. Senator you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 54,
+     "off": 5,
+     "eligible": [
+      "USS"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": -172403656,
+     "title": "[Federal] Affordable Homes Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 2,
+     "analyzed": "SH",
+     "reason": "As U.S. Senator you cannot introduce bills in the State House: state bills need a state office."
+    }
+   ],
+   "memories": {
+    "total": 597,
+    "exactDuplicates": 2,
+    "kinds": {
+     "vote": 366,
+     "note": 22,
+     "ally": 56,
+     "mentor": 19,
+     "help": 96,
+     "kept": 3,
+     "bond": 3,
+     "rival": 10,
+     "slight": 10,
+     "betray": 5,
+     "snub": 7
+    }
+   },
+   "sha256": "2a78e0393dd584a24714789bbbf5aa97abd2517fc1911f4afb63286c3f6a4775"
+  },
+  {
+   "strategy": "networker",
+   "st": "TX",
+   "pt": "R",
+   "sd": 122,
+   "n": 64,
+   "changes": [
+    {
+     "q": 1,
+     "off": 0,
+     "run": "seat",
+     "mem": 0,
+     "r": -1357141659
+    },
+    {
+     "q": 8,
+     "off": 0,
+     "run": "seat",
+     "mem": 7,
+     "r": -1902445982
+    },
+    {
+     "q": 16,
+     "off": 0,
+     "run": "seat",
+     "mem": 46,
+     "r": -1321953750
+    },
+    {
+     "q": 18,
+     "off": 0,
+     "run": "ush",
+     "mem": 52,
+     "r": -1341351853
+    },
+    {
+     "q": 23,
+     "off": -1,
+     "run": "seat",
+     "mem": 89,
+     "r": -869343912
+    },
+    {
+     "q": 24,
+     "off": -1,
+     "run": "seat",
+     "mem": 90,
+     "r": 705542407
+    },
+    {
+     "q": 31,
+     "off": 0,
+     "run": "seat",
+     "mem": 175,
+     "r": 826624457
+    },
+    {
+     "q": 32,
+     "off": 0,
+     "run": "seat",
+     "mem": 176,
+     "r": 122356584
+    },
+    {
+     "q": 34,
+     "off": 0,
+     "run": "ush",
+     "mem": 181,
+     "r": 2006041791
+    },
+    {
+     "q": 39,
+     "off": -1,
+     "run": "seat",
+     "mem": 284,
+     "r": 1582872974
+    },
+    {
+     "q": 40,
+     "off": -1,
+     "run": "seat",
+     "mem": 284,
+     "r": -200818948
+    },
+    {
+     "q": 47,
+     "off": 0,
+     "run": "seat",
+     "mem": 346,
+     "r": 1827591915
+    },
+    {
+     "q": 48,
+     "off": 0,
+     "run": "seat",
+     "mem": 347,
+     "r": -1207949544
+    },
+    {
+     "q": 50,
+     "off": 0,
+     "run": "ush",
+     "mem": 353,
+     "r": 10263996
+    },
+    {
+     "q": 55,
+     "off": 4,
+     "run": "seat",
+     "mem": 467,
+     "r": 2123515544
+    },
+    {
+     "q": 56,
+     "off": 4,
+     "run": "seat",
+     "mem": 469,
+     "r": -280190245
+    },
+    {
+     "q": 58,
+     "off": 4,
+     "run": "gov",
+     "mem": 474,
+     "r": 1539553765
+    },
+    {
+     "q": 63,
+     "off": 1,
+     "run": "seat",
+     "mem": 615,
+     "r": 1449414121
+    },
+    {
+     "q": 64,
+     "off": 1,
+     "run": "seat",
+     "mem": 619,
+     "r": 545746357
+    }
+   ],
+   "attempts": [
+    {
+     "q": 0,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 4,
+     "r": -600754392,
+     "title": "Living Wage Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 4,
+     "reason": ""
+    },
+    {
+     "q": 3,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 4,
+     "r": -1199868771,
+     "title": "Health Access Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 4,
+     "reason": ""
+    },
+    {
+     "q": 6,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 4,
+     "r": -1509582365,
+     "title": "Schools Investment Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 4,
+     "reason": "You called it corporate welfare. The chamber of commerce will remember."
+    },
+    {
+     "q": 9,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 1,
+     "r": -1684562694,
+     "title": "Income Tax Cut Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 1,
+     "reason": "1 member said they could back you; 25 are uncommitted or opposed."
+    },
+    {
+     "q": 12,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 1,
+     "r": 905806477,
+     "title": "Corporate Tax Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 1,
+     "reason": "2 members said they could back you; 24 are uncommitted or opposed."
+    },
+    {
+     "q": 15,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 3,
+     "r": 1326609730,
+     "title": "Sales Tax Relief Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 3,
+     "reason": "The profile was fair and credited your honesty."
+    },
+    {
+     "q": 18,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 4,
+     "r": -1341351853,
+     "title": "Roads and Transit Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 4,
+     "reason": ""
+    },
+    {
+     "q": 21,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 4,
+     "r": -1226205968,
+     "title": "Housing Supply Act",
+     "ok": false,
+     "after": "",
+     "capAfter": 4,
+     "analyzed": "SH",
+     "reason": "This draft has rejected provisions. Correct them, or accept the revised bill (without them) before you introduce it."
+    },
+    {
+     "q": 33,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 4,
+     "r": -2115585311,
+     "title": "Income Tax Cut Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 4,
+     "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+     "q": 36,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": -514639295,
+     "title": "Corporate Tax Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 2,
+     "reason": "You said the official deserves due process."
+    },
+    {
+     "q": 48,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -1207949544,
+     "title": "Living Wage Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 3,
+     "reason": "You said publicly that the plant should not be built."
+    },
+    {
+     "q": 51,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": -2092219205,
+     "title": "Health Access Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 2,
+     "reason": "The profile was fair."
+    },
+    {
+     "q": 54,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -258237301,
+     "title": "Schools Investment Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 3,
+     "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+     "q": 57,
+     "off": 4,
+     "eligible": [
+      "USH"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": 930446995,
+     "title": "Income Tax Cut Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 2,
+     "analyzed": "SH",
+     "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 60,
+     "off": 4,
+     "eligible": [
+      "USH"
+     ],
+     "ICH": "USH",
+     "cap": 4,
+     "r": 1508333859,
+     "title": "Corporate Tax Act",
+     "ok": true,
+     "after": "USH",
+     "capAfter": 4,
+     "reason": "The story ran; the agency suddenly found the file."
+    },
+    {
+     "q": 63,
+     "off": 1,
+     "eligible": [
+      "SH",
+      "SS"
+     ],
+     "ICH": "USH",
+     "cap": 3,
+     "r": 1449414121,
+     "title": "Sales Tax Relief Act",
+     "ok": false,
+     "after": "USH",
+     "capAfter": 3,
+     "analyzed": "USH",
+     "reason": "As Governor you cannot introduce bills in the U.S. House: federal bills need a seat in Congress (or the Presidency)."
+    }
+   ],
+   "memories": {
+    "total": 619,
+    "exactDuplicates": 8,
+    "kinds": {
+     "vote": 230,
+     "slight": 122,
+     "note": 40,
+     "help": 81,
+     "rival": 8,
+     "ally": 65,
+     "met": 12,
+     "kept": 5,
+     "bond": 6,
+     "mentor": 42,
+     "snub": 8
+    }
+   },
+   "sha256": "dcfc138bea927c0c5a020d481d17e131dd78eca5b95bf9b3216164a003999544"
+  },
+  {
+   "strategy": "networker",
+   "st": "FL",
+   "pt": "R",
+   "sd": 174,
+   "n": 64,
+   "changes": [
+    {
+     "q": 1,
+     "off": 0,
+     "run": "seat",
+     "mem": 0,
+     "r": 493822309
+    },
+    {
+     "q": 8,
+     "off": 0,
+     "run": "seat",
+     "mem": 2,
+     "r": -723615275
+    },
+    {
+     "q": 16,
+     "off": 0,
+     "run": "seat",
+     "mem": 22,
+     "r": 427187521
+    },
+    {
+     "q": 24,
+     "off": 0,
+     "run": "seat",
+     "mem": 120,
+     "r": -843284163
+    },
+    {
+     "q": 26,
+     "off": 0,
+     "run": "ush",
+     "mem": 123,
+     "r": -908140066
+    },
+    {
+     "q": 31,
+     "off": 4,
+     "run": "seat",
+     "mem": 223,
+     "r": 761181927
+    },
+    {
+     "q": 32,
+     "off": 4,
+     "run": "seat",
+     "mem": 225,
+     "r": 1573019385
+    },
+    {
+     "q": 40,
+     "off": 4,
+     "run": "seat",
+     "mem": 426,
+     "r": -1679629406
+    },
+    {
+     "q": 42,
+     "off": 4,
+     "run": "gov",
+     "mem": 428,
+     "r": 1298632450
+    },
+    {
+     "q": 47,
+     "off": 1,
+     "run": "seat",
+     "mem": 555,
+     "r": 1391238712
+    },
+    {
+     "q": 48,
+     "off": 1,
+     "run": "seat",
+     "mem": 557,
+     "r": 1827005288
+    },
+    {
+     "q": 56,
+     "off": 1,
+     "run": "seat",
+     "mem": 793,
+     "r": 1562024065
+    },
+    {
+     "q": 64,
+     "off": 1,
+     "run": "seat",
+     "mem": 971,
+     "r": -975449756
+    }
+   ],
+   "attempts": [
+    {
+     "q": 0,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "",
+     "cap": 4,
+     "r": -438321243,
+     "title": "Corporate Tax Act",
+     "ok": true,
+     "after": "",
+     "capAfter": 4,
+     "reason": ""
+    },
+    {
+     "q": 3,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 4,
+     "r": -1876247483,
+     "title": "Sales Tax Relief Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 4,
+     "reason": "Debate preparation session 1 of 2 done."
+    },
+    {
+     "q": 6,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 4,
+     "r": 1510806546,
+     "title": "Roads and Transit Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 4,
+     "reason": "Your team says you are as ready as you can be."
+    },
+    {
+     "q": 9,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": 1596751214,
+     "title": "Housing Supply Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 2,
+     "reason": "You said the official deserves due process."
+    },
+    {
+     "q": 12,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 4,
+     "r": -1338796960,
+     "title": "Living Wage Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 4,
+     "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+     "q": 15,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": 1812079661,
+     "title": "Health Access Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 3,
+     "reason": "The profile was fair and credited your honesty."
+    },
+    {
+     "q": 18,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 4,
+     "r": -1901669974,
+     "title": "Schools Investment Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 4,
+     "reason": "Debate preparation session 1 of 2 done."
+    },
+    {
+     "q": 21,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 4,
+     "r": -1459241804,
+     "title": "Income Tax Cut Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 4,
+     "reason": "You no longer hold that office; the matter passed to your successor."
+    },
+    {
+     "q": 24,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 4,
+     "r": -843284163,
+     "title": "Corporate Tax Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 4,
+     "reason": "Debate preparation session 1 of 2 done."
+    },
+    {
+     "q": 27,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 2,
+     "r": 1084944138,
+     "title": "Sales Tax Relief Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 2,
+     "reason": "The profile was fair."
+    },
+    {
+     "q": 30,
+     "off": 0,
+     "eligible": [
+      "SH"
+     ],
+     "ICH": "SH",
+     "cap": 4,
+     "r": -601170590,
+     "title": "Roads and Transit Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 4,
+     "reason": "Debate preparation session 1 of 2 done."
+    },
+    {
+     "q": 33,
+     "off": 4,
+     "eligible": [
+      "USH"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -1560099268,
+     "title": "Housing Supply Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 3,
+     "analyzed": "SH",
+     "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 36,
+     "off": 4,
+     "eligible": [
+      "USH"
+     ],
+     "ICH": "SH",
+     "cap": 4,
+     "r": 1229669794,
+     "title": "Living Wage Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 4,
+     "analyzed": "SH",
+     "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 39,
+     "off": 4,
+     "eligible": [
+      "USH"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -1118396527,
+     "title": "Health Access Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 3,
+     "analyzed": "SH",
+     "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 42,
+     "off": 4,
+     "eligible": [
+      "USH"
+     ],
+     "ICH": "SH",
+     "cap": 4,
+     "r": 1298632450,
+     "title": "Schools Investment Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 4,
+     "analyzed": "SH",
+     "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 45,
+     "off": 4,
+     "eligible": [
+      "USH"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": 1771365820,
+     "title": "Income Tax Cut Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 3,
+     "analyzed": "SH",
+     "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+     "q": 48,
+     "off": 1,
+     "eligible": [
+      "SH",
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 1,
+     "r": 1827005288,
+     "title": "Corporate Tax Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 1,
+     "reason": "You said the official deserves due process."
+    },
+    {
+     "q": 51,
+     "off": 1,
+     "eligible": [
+      "SH",
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -57594625,
+     "title": "Sales Tax Relief Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 3,
+     "reason": "The profile was fair."
+    },
+    {
+     "q": 54,
+     "off": 1,
+     "eligible": [
+      "SH",
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -1731887550,
+     "title": "Roads and Transit Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 3,
+     "reason": "The commission agreed to a discount for large customers; other customers cover it, about 0.1¢ more per kWh."
+    },
+    {
+     "q": 57,
+     "off": 1,
+     "eligible": [
+      "SH",
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": 83800234,
+     "title": "Housing Supply Act",
+     "ok": false,
+     "after": "SH",
+     "capAfter": 3,
+     "analyzed": "SH",
+     "reason": "This draft has rejected provisions. Correct them, or accept the revised bill (without them) before you introduce it."
+    },
+    {
+     "q": 60,
+     "off": 1,
+     "eligible": [
+      "SH",
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": -1278363006,
+     "title": "Living Wage Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 3,
+     "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+     "q": 63,
+     "off": 1,
+     "eligible": [
+      "SH",
+      "SS"
+     ],
+     "ICH": "SH",
+     "cap": 3,
+     "r": 909150157,
+     "title": "Health Access Act",
+     "ok": true,
+     "after": "SH",
+     "capAfter": 3,
+     "reason": "The profile was fair and credited your honesty."
+    }
+   ],
+   "memories": {
+    "total": 971,
+    "exactDuplicates": 4,
+    "kinds": {
+     "vote": 510,
+     "slight": 192,
+     "ally": 71,
+     "help": 94,
+     "kept": 8,
+     "bond": 6,
+     "rival": 7,
+     "note": 31,
+     "mentor": 48,
+     "snub": 4
+    }
+   },
+   "sha256": "564c46d1b34e985c6782caf7027fddaec54f320e6436c5130e8b550cccf07f74"
+  }
+ ]
+}
