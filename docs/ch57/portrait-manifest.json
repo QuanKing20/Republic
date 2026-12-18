@@ -1,0 +1,1693 @@
+{
+  "schema": "republic-ch57-pilot/1",
+  "generated_utc": "2026-12-18T12:05:59.595462+00:00",
+  "status": "Author-reviewed pilot artwork; independent review and owner selection pending. Do not merge.",
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "adapter": "ip-adapter-plus_sdxl_vit-h.safetensors",
+  "factory_script_sha256": "3ffe4dad448381ed335acdd74b070bbbfc8c51d03c59f3671d04f395f3abe186",
+  "factory_version": 6,
+  "framing_mode": "conservative-no-crop-resize",
+  "framing_note": "OpenCV 5.1 removed CascadeClassifier; frames are conservative no-crop 4:5 resizes from 768x960 to 640x800 and require manual visual framing review.",
+  "age_targets": [
+    28,
+    42,
+    57,
+    72,
+    85
+  ],
+  "identities": [
+    {
+      "source": null,
+      "age": 42,
+      "face": "woman, East Asian features, light skin, high cheekbones, hooded eyes, thin rectangular glasses",
+      "hair": "straight shoulder-length hair",
+      "color": "black",
+      "clothing": "cobalt blazer",
+      "expression": "confident expression",
+      "ref": 1,
+      "seed": 140397,
+      "design_version": 6,
+      "glasses": true,
+      "build": "slender build",
+      "shape": "high cheekbones, hooded eyes",
+      "id": "cast301"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "man, deep brown skin, square jaw, broad nose, clean shaven",
+      "hair": "short natural coils",
+      "color": "black",
+      "clothing": "charcoal suit, white shirt",
+      "expression": "reserved expression",
+      "ref": 2,
+      "seed": 140594,
+      "design_version": 6,
+      "glasses": false,
+      "build": "stocky build",
+      "shape": "square jaw, broad nose",
+      "id": "cast302"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "woman, fair freckled skin, angular cheekbones, subtle oval glasses",
+      "hair": "layered bob",
+      "color": "auburn",
+      "clothing": "forest green blazer",
+      "expression": "warm smile",
+      "ref": 1,
+      "seed": 140791,
+      "design_version": 6,
+      "glasses": true,
+      "build": "average build",
+      "shape": "angular cheekbones",
+      "id": "cast303"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "man, fair freckled skin, long narrow face, light stubble",
+      "hair": "short textured crop",
+      "color": "blond",
+      "clothing": "light gray blazer",
+      "expression": "friendly smile",
+      "ref": 0,
+      "seed": 140988,
+      "design_version": 6,
+      "glasses": false,
+      "build": "lean face, narrow shoulders",
+      "shape": "long narrow face",
+      "id": "cast304"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "woman, deep brown skin, round full face",
+      "hair": "sleek bun",
+      "color": "black",
+      "clothing": "plum blazer",
+      "expression": "thoughtful expression",
+      "ref": 2,
+      "seed": 141185,
+      "design_version": 6,
+      "glasses": false,
+      "build": "average build",
+      "shape": "round full face",
+      "id": "cast305"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "man, East Asian features, medium skin, heavy brows, wide cheeks, modern square glasses, light stubble",
+      "hair": "wavy hair",
+      "color": "black",
+      "clothing": "burgundy blazer",
+      "expression": "serious expression",
+      "ref": 0,
+      "seed": 141382,
+      "design_version": 6,
+      "glasses": true,
+      "build": "stocky build",
+      "shape": "heavy brows, wide cheeks",
+      "id": "cast306"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "woman, fair freckled skin, soft heart-shaped face",
+      "hair": "long waves",
+      "color": "auburn",
+      "clothing": "cream jacket",
+      "expression": "gentle smile",
+      "ref": 1,
+      "seed": 141579,
+      "design_version": 6,
+      "glasses": false,
+      "build": "slender build",
+      "shape": "soft heart-shaped face",
+      "id": "cast307"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "man, pale skin, round full face, clean shaven",
+      "hair": "modern side part",
+      "color": "blond",
+      "clothing": "navy knit jacket",
+      "expression": "confident expression",
+      "ref": 0,
+      "seed": 141776,
+      "design_version": 6,
+      "glasses": false,
+      "build": "average build",
+      "shape": "round full face",
+      "id": "cast308"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "woman, olive skin, broad forehead, small chin",
+      "hair": "asymmetric bob",
+      "color": "silver gray",
+      "clothing": "maroon sweater",
+      "expression": "reserved expression",
+      "ref": 1,
+      "seed": 141973,
+      "design_version": 6,
+      "glasses": false,
+      "build": "average build",
+      "shape": "broad forehead, small chin",
+      "id": "cast309"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "man, medium brown skin, strong jaw, long face, short beard",
+      "hair": "neat locs",
+      "color": "black",
+      "clothing": "forest green blazer",
+      "expression": "focused expression",
+      "ref": 2,
+      "seed": 142170,
+      "design_version": 6,
+      "glasses": false,
+      "build": "broad shoulders",
+      "shape": "strong jaw, long face",
+      "id": "cast310"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "woman, South Asian features, warm brown skin, high cheekbones, hooded eyes",
+      "hair": "braided updo",
+      "color": "black",
+      "clothing": "cobalt blazer",
+      "expression": "reserved expression",
+      "ref": 1,
+      "seed": 142367,
+      "design_version": 6,
+      "glasses": false,
+      "build": "slender build",
+      "shape": "high cheekbones, hooded eyes",
+      "id": "cast311"
+    },
+    {
+      "source": null,
+      "age": 42,
+      "face": "man, warm tan skin, rounded jaw, small nose, modern square glasses, clean shaven",
+      "hair": "wavy hair",
+      "color": "auburn",
+      "clothing": "black blazer",
+      "expression": "thoughtful expression",
+      "ref": 0,
+      "seed": 142564,
+      "design_version": 6,
+      "glasses": true,
+      "build": "average build",
+      "shape": "rounded jaw, small nose",
+      "id": "cast312"
+    }
+  ],
+  "meta_tags": {
+    "cast301": {
+      "g": 0,
+      "sk": [
+        1,
+        2
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 1
+    },
+    "cast302": {
+      "g": 2,
+      "sk": [
+        6,
+        7
+      ],
+      "hc": 0,
+      "fh": 1,
+      "gl": 0
+    },
+    "cast303": {
+      "g": 0,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 2,
+      "fh": 0,
+      "gl": 1
+    },
+    "cast304": {
+      "g": 2,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 3,
+      "fh": 1,
+      "gl": 0
+    },
+    "cast305": {
+      "g": 0,
+      "sk": [
+        6,
+        7
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 0
+    },
+    "cast306": {
+      "g": 2,
+      "sk": [
+        2,
+        3,
+        4
+      ],
+      "hc": 0,
+      "fh": 1,
+      "gl": 1
+    },
+    "cast307": {
+      "g": 0,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 2,
+      "fh": 0,
+      "gl": 0
+    },
+    "cast308": {
+      "g": 2,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 3,
+      "fh": 0,
+      "gl": 0
+    },
+    "cast309": {
+      "g": 0,
+      "sk": [
+        2,
+        3,
+        4
+      ],
+      "hc": 1,
+      "fh": 0,
+      "gl": 0
+    },
+    "cast310": {
+      "g": 2,
+      "sk": [
+        4,
+        5
+      ],
+      "hc": 0,
+      "fh": 1,
+      "gl": 0
+    },
+    "cast311": {
+      "g": 0,
+      "sk": [
+        4,
+        5
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 0
+    },
+    "cast312": {
+      "g": 2,
+      "sk": [
+        2,
+        3
+      ],
+      "hc": 1,
+      "fh": 0,
+      "gl": 1
+    }
+  },
+  "targets": {
+    "cast301": "woman, East Asian light-skin group; rectangular glasses; under-used g0/sk[1,2]",
+    "cast302": "man, deep brown skin g2/sk[6,7]; rendered with moustache/goatee (tagged fh=1); new face shape",
+    "cast303": "woman, fair freckled g0/sk[0,1]; auburn (red) hair; oval glasses",
+    "cast304": "man, fair freckled g2/sk[0,1]; blond hair; light stubble",
+    "cast305": "woman, deep brown skin g0/sk[6,7]; sleek bun; no glasses",
+    "cast306": "man, East Asian medium-skin g2/sk[2,3,4]; square glasses; stubble",
+    "cast307": "woman, fair freckled g0/sk[0,1]; auburn long waves; no glasses",
+    "cast308": "man, pale g2/sk[0,1]; blond side part; clean shaven",
+    "cast309": "woman, olive g0/sk[2,3,4]; bob; requested silver-gray but rendered dark brown at anchor (tagged hc=1; gray appears only at 85)",
+    "cast310": "man, medium brown g2/sk[4,5]; neat locs; short beard",
+    "cast311": "woman, South Asian warm brown g0/sk[4,5]; braided updo; no glasses",
+    "cast312": "man, warm tan g2/sk[2,3]; square glasses; clean shaven; requested auburn but rendered warm dark brown (tagged hc=1)"
+  },
+  "images": [
+    {
+      "id": "cast301",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast301",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast301",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast301",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast301",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast302",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast302",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast302",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast302",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast302",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast303",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast303",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast303",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast303",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast303",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast304",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast304",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast304",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast304",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast304",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast305",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast305",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast305",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast305",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast305",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast306",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast306",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast306",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast306",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast306",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast307",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast307",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast307",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast307",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast307",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast308",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast308",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast308",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast308",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast308",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast309",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast309",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast309",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast309",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast309",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast310",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast310",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast310",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast310",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast310",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast311",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast311",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast311",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast311",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast311",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    },
+    {
+      "id": "cast312",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast312",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": null
+    },
+    {
+      "id": "cast312",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.52
+    },
+    {
+      "id": "cast312",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.64
+    },
+    {
+      "id": "cast312",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "author-reviewed-accepted",
+      "geometry": null,
+      "framing": "conservative-no-crop-resize",
+      "strength": 0.72
+    }
+  ],
+  "sheets": [
+    "pilot-01.jpg",
+    "pilot-02.jpg",
+    "pilot-03.jpg",
+    "pilot-04.jpg"
+  ],
+  "flagged": 0,
+  "timing": {
+    "runs": 60,
+    "base": [
+      {
+        "kind": "base",
+        "id": "cast301",
+        "age": 42,
+        "seconds": 133.5,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old woman, East Asian features, light skin, high cheekbones, hooded eyes, thin rectangular glasses, black straight shoulder-length hair, slender build, cobalt blazer, confident expression, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast302",
+        "age": 42,
+        "seconds": 76.52,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old man, deep brown skin, square jaw, broad nose, clean shaven, black short natural coils, stocky build, charcoal suit, white shirt, reserved expression, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast303",
+        "age": 42,
+        "seconds": 80.5,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old woman, fair freckled skin, angular cheekbones, subtle oval glasses, auburn layered bob, average build, forest green blazer, warm smile, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast304",
+        "age": 42,
+        "seconds": 78.34,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old man, fair freckled skin, long narrow face, light stubble, blond short textured crop, lean face, narrow shoulders, light gray blazer, friendly smile, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast305",
+        "age": 42,
+        "seconds": 31.33,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old woman, deep brown skin, round full face, black sleek bun, average build, plum blazer, thoughtful expression, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast306",
+        "age": 42,
+        "seconds": 27.08,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old man, East Asian features, medium skin, heavy brows, wide cheeks, modern square glasses, light stubble, black wavy hair, stocky build, burgundy blazer, serious expression, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast307",
+        "age": 42,
+        "seconds": 33.09,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old woman, fair freckled skin, soft heart-shaped face, auburn long waves, slender build, cream jacket, gentle smile, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast308",
+        "age": 42,
+        "seconds": 33.34,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old man, pale skin, round full face, clean shaven, blond modern side part, average build, navy knit jacket, confident expression, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast309",
+        "age": 42,
+        "seconds": 72.67,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old woman, olive skin, broad forehead, small chin, silver gray asymmetric bob, average build, maroon sweater, reserved expression, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast310",
+        "age": 42,
+        "seconds": 70.69,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old man, medium brown skin, strong jaw, long face, short beard, black neat locs, broad shoulders, forest green blazer, focused expression, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast311",
+        "age": 42,
+        "seconds": 72.98,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old woman, South Asian features, warm brown skin, high cheekbones, hooded eyes, black braided updo, slender build, cobalt blazer, reserved expression, modern matte oil painting, neutral backdrop"
+      },
+      {
+        "kind": "base",
+        "id": "cast312",
+        "age": 42,
+        "seconds": 78.61,
+        "peak_alloc_mb": 6070,
+        "peak_reserved_mb": 6464,
+        "prompt": "upper torso, whole head, space above hair, 42-year-old man, warm tan skin, rounded jaw, small nose, modern square glasses, clean shaven, auburn wavy hair, average build, black blazer, thoughtful expression, modern matte oil painting, neutral backdrop"
+      }
+    ],
+    "age": [
+      {
+        "kind": "age",
+        "id": "cast301",
+        "age": 28,
+        "seconds": 180.44,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6578
+      },
+      {
+        "kind": "age",
+        "id": "cast301",
+        "age": 57,
+        "seconds": 181.39,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6578
+      },
+      {
+        "kind": "age",
+        "id": "cast301",
+        "age": 72,
+        "seconds": 234.36,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast301",
+        "age": 85,
+        "seconds": 251.86,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast302",
+        "age": 28,
+        "seconds": 24.52,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6578
+      },
+      {
+        "kind": "age",
+        "id": "cast302",
+        "age": 57,
+        "seconds": 21.98,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast302",
+        "age": 72,
+        "seconds": 22.76,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast302",
+        "age": 85,
+        "seconds": 23.77,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast303",
+        "age": 28,
+        "seconds": 174.66,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6578
+      },
+      {
+        "kind": "age",
+        "id": "cast303",
+        "age": 57,
+        "seconds": 21.28,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast303",
+        "age": 72,
+        "seconds": 22.94,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast303",
+        "age": 85,
+        "seconds": 25.16,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast304",
+        "age": 28,
+        "seconds": 22.88,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast304",
+        "age": 57,
+        "seconds": 22.5,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast304",
+        "age": 72,
+        "seconds": 22.75,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast304",
+        "age": 85,
+        "seconds": 26.2,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast305",
+        "age": 28,
+        "seconds": 30.72,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6578
+      },
+      {
+        "kind": "age",
+        "id": "cast305",
+        "age": 57,
+        "seconds": 24.08,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6578
+      },
+      {
+        "kind": "age",
+        "id": "cast305",
+        "age": 72,
+        "seconds": 96.98,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast305",
+        "age": 85,
+        "seconds": 42.42,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast306",
+        "age": 28,
+        "seconds": 22.78,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast306",
+        "age": 57,
+        "seconds": 22.31,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast306",
+        "age": 72,
+        "seconds": 24.11,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast306",
+        "age": 85,
+        "seconds": 25.28,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast307",
+        "age": 28,
+        "seconds": 24.44,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast307",
+        "age": 57,
+        "seconds": 21.27,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast307",
+        "age": 72,
+        "seconds": 23.51,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast307",
+        "age": 85,
+        "seconds": 24.34,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast308",
+        "age": 28,
+        "seconds": 23.24,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast308",
+        "age": 57,
+        "seconds": 22.25,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast308",
+        "age": 72,
+        "seconds": 21.98,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast308",
+        "age": 85,
+        "seconds": 23.03,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast309",
+        "age": 28,
+        "seconds": 27.36,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6578
+      },
+      {
+        "kind": "age",
+        "id": "cast309",
+        "age": 57,
+        "seconds": 19.58,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6578
+      },
+      {
+        "kind": "age",
+        "id": "cast309",
+        "age": 72,
+        "seconds": 22.72,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast309",
+        "age": 85,
+        "seconds": 22.39,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast310",
+        "age": 28,
+        "seconds": 21.39,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast310",
+        "age": 57,
+        "seconds": 18.22,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast310",
+        "age": 72,
+        "seconds": 19.38,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast310",
+        "age": 85,
+        "seconds": 22.34,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast311",
+        "age": 28,
+        "seconds": 21.86,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast311",
+        "age": 57,
+        "seconds": 21.27,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast311",
+        "age": 72,
+        "seconds": 21.23,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast311",
+        "age": 85,
+        "seconds": 21.97,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast312",
+        "age": 28,
+        "seconds": 134.48,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast312",
+        "age": 57,
+        "seconds": 179.16,
+        "strength": 0.52,
+        "ip_scale": 0.35,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast312",
+        "age": 72,
+        "seconds": 223.94,
+        "strength": 0.64,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      },
+      {
+        "kind": "age",
+        "id": "cast312",
+        "age": 85,
+        "seconds": 248.27,
+        "strength": 0.72,
+        "ip_scale": 0.25,
+        "peak_alloc_mb": 6225,
+        "peak_reserved_mb": 6580
+      }
+    ]
+  },
+  "storage": {
+    "raw_bytes": 53886794,
+    "framed_bytes": 1500646
+  },
+  "review": {
+    "status": "author-reviewed-accepted",
+    "reviewer": "Freebuff author visual review of five-stage sheets",
+    "date": "2026-12-18",
+    "accepted": 12,
+    "rejected": 0,
+    "uncertainties": [
+      "cast305/cast311 profile views and age-85 headwrap",
+      "cast307 age 28 slightly softer",
+      "cast304 age 85 gaunt",
+      "cast310 muted green backdrop",
+      "cast309 requested silver-gray and cast312 requested auburn rendered brown; tagged hc=1",
+      "cast302 rendered moustache/goatee; tagged fh=1"
+    ]
+  }
+}

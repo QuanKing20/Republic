@@ -1,0 +1,885 @@
+{
+  "schema": "republic-ch57-near-report/1",
+  "method": "RGB, face-focused central 60% width / top 75% height crop, 32x40 bilinear (PIL LANCZOS), MAE + normalized correlation; same as CH53 near.py. Research aid, not identity verification.",
+  "catalog": {
+    "total": 112,
+    "original": 100,
+    "added": 12
+  },
+  "exactDuplicateFileHashes": [],
+  "top60": {
+    "minMae": 17.68,
+    "maxMae": 24.16,
+    "newInvolved": 0
+  },
+  "thresholds": {
+    "8": 0,
+    "10": 0,
+    "12": 0,
+    "14": 0,
+    "16": 0,
+    "18": 1,
+    "20": 4,
+    "25": 82
+  },
+  "newIdentities": {
+    "cast301": {
+      "nearestOriginal": [
+        {
+          "id": "cast241",
+          "mae": 26.22,
+          "corr": 0.679
+        },
+        {
+          "id": "cast267",
+          "mae": 27.95,
+          "corr": 0.678
+        },
+        {
+          "id": "cast195",
+          "mae": 29.7,
+          "corr": 0.589
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast241",
+          "mae": 26.22,
+          "corr": 0.679
+        },
+        {
+          "id": "cast267",
+          "mae": 27.95,
+          "corr": 0.678
+        },
+        {
+          "id": "cast195",
+          "mae": 29.7,
+          "corr": 0.589
+        }
+      ],
+      "minOriginalMae": 26.22,
+      "minAnyMae": 26.22
+    },
+    "cast302": {
+      "nearestOriginal": [
+        {
+          "id": "cast068",
+          "mae": 25.58,
+          "corr": 0.432
+        },
+        {
+          "id": "cast208",
+          "mae": 26.69,
+          "corr": 0.387
+        },
+        {
+          "id": "cast168",
+          "mae": 28.06,
+          "corr": 0.297
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast068",
+          "mae": 25.58,
+          "corr": 0.432
+        },
+        {
+          "id": "cast208",
+          "mae": 26.69,
+          "corr": 0.387
+        },
+        {
+          "id": "cast168",
+          "mae": 28.06,
+          "corr": 0.297
+        }
+      ],
+      "minOriginalMae": 25.58,
+      "minAnyMae": 25.58
+    },
+    "cast303": {
+      "nearestOriginal": [
+        {
+          "id": "cast243",
+          "mae": 25.97,
+          "corr": 0.668
+        },
+        {
+          "id": "cast057",
+          "mae": 26.57,
+          "corr": 0.573
+        },
+        {
+          "id": "cast031",
+          "mae": 26.77,
+          "corr": 0.594
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast243",
+          "mae": 25.97,
+          "corr": 0.668
+        },
+        {
+          "id": "cast057",
+          "mae": 26.57,
+          "corr": 0.573
+        },
+        {
+          "id": "cast031",
+          "mae": 26.77,
+          "corr": 0.594
+        }
+      ],
+      "minOriginalMae": 25.97,
+      "minAnyMae": 25.97
+    },
+    "cast304": {
+      "nearestOriginal": [
+        {
+          "id": "cast282",
+          "mae": 34.2,
+          "corr": 0.433
+        },
+        {
+          "id": "cast080",
+          "mae": 34.39,
+          "corr": 0.509
+        },
+        {
+          "id": "cast124",
+          "mae": 34.94,
+          "corr": 0.411
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast312",
+          "mae": 27.85,
+          "corr": 0.619
+        },
+        {
+          "id": "cast282",
+          "mae": 34.2,
+          "corr": 0.433
+        },
+        {
+          "id": "cast080",
+          "mae": 34.39,
+          "corr": 0.509
+        }
+      ],
+      "minOriginalMae": 34.2,
+      "minAnyMae": 27.85
+    },
+    "cast305": {
+      "nearestOriginal": [
+        {
+          "id": "cast285",
+          "mae": 25.27,
+          "corr": 0.405
+        },
+        {
+          "id": "cast071",
+          "mae": 28.02,
+          "corr": 0.173
+        },
+        {
+          "id": "cast269",
+          "mae": 28.97,
+          "corr": 0.211
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast285",
+          "mae": 25.27,
+          "corr": 0.405
+        },
+        {
+          "id": "cast071",
+          "mae": 28.02,
+          "corr": 0.173
+        },
+        {
+          "id": "cast269",
+          "mae": 28.97,
+          "corr": 0.211
+        }
+      ],
+      "minOriginalMae": 25.27,
+      "minAnyMae": 25.27
+    },
+    "cast306": {
+      "nearestOriginal": [
+        {
+          "id": "new22",
+          "mae": 29.93,
+          "corr": 0.549
+        },
+        {
+          "id": "cast256",
+          "mae": 30.79,
+          "corr": 0.411
+        },
+        {
+          "id": "cast196",
+          "mae": 30.93,
+          "corr": 0.394
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "new22",
+          "mae": 29.93,
+          "corr": 0.549
+        },
+        {
+          "id": "cast256",
+          "mae": 30.79,
+          "corr": 0.411
+        },
+        {
+          "id": "cast308",
+          "mae": 30.84,
+          "corr": 0.508
+        }
+      ],
+      "minOriginalMae": 29.93,
+      "minAnyMae": 29.93
+    },
+    "cast307": {
+      "nearestOriginal": [
+        {
+          "id": "cast135",
+          "mae": 24.8,
+          "corr": 0.716
+        },
+        {
+          "id": "cast103",
+          "mae": 29.07,
+          "corr": 0.588
+        },
+        {
+          "id": "cast093",
+          "mae": 29.15,
+          "corr": 0.602
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast135",
+          "mae": 24.8,
+          "corr": 0.716
+        },
+        {
+          "id": "cast103",
+          "mae": 29.07,
+          "corr": 0.588
+        },
+        {
+          "id": "cast093",
+          "mae": 29.15,
+          "corr": 0.602
+        }
+      ],
+      "minOriginalMae": 24.8,
+      "minAnyMae": 24.8
+    },
+    "cast308": {
+      "nearestOriginal": [
+        {
+          "id": "new22",
+          "mae": 28.82,
+          "corr": 0.626
+        },
+        {
+          "id": "cast063",
+          "mae": 31.68,
+          "corr": 0.468
+        },
+        {
+          "id": "cast196",
+          "mae": 32.05,
+          "corr": 0.484
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "new22",
+          "mae": 28.82,
+          "corr": 0.626
+        },
+        {
+          "id": "cast306",
+          "mae": 30.84,
+          "corr": 0.508
+        },
+        {
+          "id": "cast063",
+          "mae": 31.68,
+          "corr": 0.468
+        }
+      ],
+      "minOriginalMae": 28.82,
+      "minAnyMae": 28.82
+    },
+    "cast309": {
+      "nearestOriginal": [
+        {
+          "id": "cast195",
+          "mae": 34.65,
+          "corr": 0.554
+        },
+        {
+          "id": "cast261",
+          "mae": 35.5,
+          "corr": 0.526
+        },
+        {
+          "id": "cast269",
+          "mae": 35.71,
+          "corr": 0.497
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast195",
+          "mae": 34.65,
+          "corr": 0.554
+        },
+        {
+          "id": "cast261",
+          "mae": 35.5,
+          "corr": 0.526
+        },
+        {
+          "id": "cast269",
+          "mae": 35.71,
+          "corr": 0.497
+        }
+      ],
+      "minOriginalMae": 34.65,
+      "minAnyMae": 34.65
+    },
+    "cast310": {
+      "nearestOriginal": [
+        {
+          "id": "cast066",
+          "mae": 27.26,
+          "corr": 0.314
+        },
+        {
+          "id": "cast068",
+          "mae": 28.75,
+          "corr": 0.376
+        },
+        {
+          "id": "cast208",
+          "mae": 28.79,
+          "corr": 0.308
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast066",
+          "mae": 27.26,
+          "corr": 0.314
+        },
+        {
+          "id": "cast068",
+          "mae": 28.75,
+          "corr": 0.376
+        },
+        {
+          "id": "cast208",
+          "mae": 28.79,
+          "corr": 0.308
+        }
+      ],
+      "minOriginalMae": 27.26,
+      "minAnyMae": 27.26
+    },
+    "cast311": {
+      "nearestOriginal": [
+        {
+          "id": "cast168",
+          "mae": 27.85,
+          "corr": 0.403
+        },
+        {
+          "id": "cast196",
+          "mae": 30.95,
+          "corr": 0.372
+        },
+        {
+          "id": "cast234",
+          "mae": 32.13,
+          "corr": 0.412
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast168",
+          "mae": 27.85,
+          "corr": 0.403
+        },
+        {
+          "id": "cast196",
+          "mae": 30.95,
+          "corr": 0.372
+        },
+        {
+          "id": "cast234",
+          "mae": 32.13,
+          "corr": 0.412
+        }
+      ],
+      "minOriginalMae": 27.85,
+      "minAnyMae": 27.85
+    },
+    "cast312": {
+      "nearestOriginal": [
+        {
+          "id": "cast124",
+          "mae": 30.28,
+          "corr": 0.538
+        },
+        {
+          "id": "cast095",
+          "mae": 30.64,
+          "corr": 0.51
+        },
+        {
+          "id": "cast282",
+          "mae": 31.17,
+          "corr": 0.485
+        }
+      ],
+      "nearestAny": [
+        {
+          "id": "cast304",
+          "mae": 27.85,
+          "corr": 0.619
+        },
+        {
+          "id": "cast124",
+          "mae": 30.28,
+          "corr": 0.538
+        },
+        {
+          "id": "cast095",
+          "mae": 30.64,
+          "corr": 0.51
+        }
+      ],
+      "minOriginalMae": 30.28,
+      "minAnyMae": 27.85
+    }
+  },
+  "newPairs": [
+    {
+      "mae": 24.8,
+      "corr": 0.716,
+      "a": "cast135",
+      "b": "cast307"
+    },
+    {
+      "mae": 25.27,
+      "corr": 0.405,
+      "a": "cast285",
+      "b": "cast305"
+    },
+    {
+      "mae": 25.58,
+      "corr": 0.432,
+      "a": "cast068",
+      "b": "cast302"
+    },
+    {
+      "mae": 25.97,
+      "corr": 0.668,
+      "a": "cast243",
+      "b": "cast303"
+    },
+    {
+      "mae": 26.22,
+      "corr": 0.679,
+      "a": "cast241",
+      "b": "cast301"
+    },
+    {
+      "mae": 26.57,
+      "corr": 0.573,
+      "a": "cast057",
+      "b": "cast303"
+    },
+    {
+      "mae": 26.69,
+      "corr": 0.387,
+      "a": "cast208",
+      "b": "cast302"
+    },
+    {
+      "mae": 26.77,
+      "corr": 0.594,
+      "a": "cast031",
+      "b": "cast303"
+    },
+    {
+      "mae": 26.92,
+      "corr": 0.593,
+      "a": "cast099",
+      "b": "cast303"
+    },
+    {
+      "mae": 27.26,
+      "corr": 0.314,
+      "a": "cast066",
+      "b": "cast310"
+    },
+    {
+      "mae": 27.49,
+      "corr": 0.52,
+      "a": "cast285",
+      "b": "cast303"
+    },
+    {
+      "mae": 27.85,
+      "corr": 0.403,
+      "a": "cast168",
+      "b": "cast311"
+    },
+    {
+      "mae": 27.85,
+      "corr": 0.619,
+      "a": "cast304",
+      "b": "cast312"
+    },
+    {
+      "mae": 27.95,
+      "corr": 0.57,
+      "a": "new09",
+      "b": "cast303"
+    },
+    {
+      "mae": 27.95,
+      "corr": 0.678,
+      "a": "cast267",
+      "b": "cast301"
+    },
+    {
+      "mae": 28.02,
+      "corr": 0.173,
+      "a": "cast071",
+      "b": "cast305"
+    },
+    {
+      "mae": 28.06,
+      "corr": 0.297,
+      "a": "cast168",
+      "b": "cast302"
+    },
+    {
+      "mae": 28.54,
+      "corr": 0.572,
+      "a": "cast025",
+      "b": "cast303"
+    },
+    {
+      "mae": 28.75,
+      "corr": 0.376,
+      "a": "cast068",
+      "b": "cast310"
+    },
+    {
+      "mae": 28.79,
+      "corr": 0.308,
+      "a": "cast208",
+      "b": "cast310"
+    },
+    {
+      "mae": 28.82,
+      "corr": 0.626,
+      "a": "new22",
+      "b": "cast308"
+    },
+    {
+      "mae": 28.97,
+      "corr": 0.211,
+      "a": "cast269",
+      "b": "cast305"
+    },
+    {
+      "mae": 29.03,
+      "corr": 0.259,
+      "a": "cast299",
+      "b": "cast305"
+    },
+    {
+      "mae": 29.07,
+      "corr": 0.588,
+      "a": "cast103",
+      "b": "cast307"
+    },
+    {
+      "mae": 29.15,
+      "corr": 0.602,
+      "a": "cast093",
+      "b": "cast307"
+    },
+    {
+      "mae": 29.51,
+      "corr": 0.571,
+      "a": "cast049",
+      "b": "cast303"
+    },
+    {
+      "mae": 29.68,
+      "corr": 0.44,
+      "a": "cast095",
+      "b": "cast305"
+    },
+    {
+      "mae": 29.7,
+      "corr": 0.589,
+      "a": "cast195",
+      "b": "cast301"
+    },
+    {
+      "mae": 29.73,
+      "corr": 0.491,
+      "a": "cast080",
+      "b": "cast303"
+    },
+    {
+      "mae": 29.73,
+      "corr": 0.598,
+      "a": "cast253",
+      "b": "cast303"
+    },
+    {
+      "mae": 29.86,
+      "corr": 0.278,
+      "a": "cast028",
+      "b": "cast302"
+    },
+    {
+      "mae": 29.87,
+      "corr": 0.538,
+      "a": "cast131",
+      "b": "cast303"
+    },
+    {
+      "mae": 29.9,
+      "corr": 0.312,
+      "a": "cast295",
+      "b": "cast310"
+    },
+    {
+      "mae": 29.91,
+      "corr": 0.164,
+      "a": "cast057",
+      "b": "cast305"
+    },
+    {
+      "mae": 29.92,
+      "corr": 0.519,
+      "a": "cast054",
+      "b": "cast303"
+    },
+    {
+      "mae": 29.93,
+      "corr": 0.549,
+      "a": "new22",
+      "b": "cast306"
+    },
+    {
+      "mae": 30.1,
+      "corr": 0.494,
+      "a": "new23",
+      "b": "cast303"
+    },
+    {
+      "mae": 30.14,
+      "corr": 0.282,
+      "a": "cast071",
+      "b": "cast302"
+    },
+    {
+      "mae": 30.22,
+      "corr": 0.217,
+      "a": "cast076",
+      "b": "cast310"
+    },
+    {
+      "mae": 30.24,
+      "corr": 0.229,
+      "a": "cast138",
+      "b": "cast310"
+    }
+  ],
+  "newNewPairs": [
+    {
+      "mae": 27.85,
+      "corr": 0.619,
+      "a": "cast304",
+      "b": "cast312"
+    },
+    {
+      "mae": 30.84,
+      "corr": 0.508,
+      "a": "cast306",
+      "b": "cast308"
+    },
+    {
+      "mae": 34.42,
+      "corr": 0.247,
+      "a": "cast302",
+      "b": "cast310"
+    },
+    {
+      "mae": 34.52,
+      "corr": 0.242,
+      "a": "cast303",
+      "b": "cast305"
+    },
+    {
+      "mae": 35.1,
+      "corr": 0.117,
+      "a": "cast302",
+      "b": "cast305"
+    },
+    {
+      "mae": 35.88,
+      "corr": -0.03,
+      "a": "cast305",
+      "b": "cast310"
+    },
+    {
+      "mae": 36.22,
+      "corr": 0.188,
+      "a": "cast302",
+      "b": "cast311"
+    },
+    {
+      "mae": 36.33,
+      "corr": 0.372,
+      "a": "cast306",
+      "b": "cast311"
+    },
+    {
+      "mae": 36.68,
+      "corr": 0.439,
+      "a": "cast301",
+      "b": "cast303"
+    },
+    {
+      "mae": 36.83,
+      "corr": 0.478,
+      "a": "cast303",
+      "b": "cast304"
+    },
+    {
+      "mae": 37.22,
+      "corr": 0.353,
+      "a": "cast302",
+      "b": "cast307"
+    },
+    {
+      "mae": 38.53,
+      "corr": 0.349,
+      "a": "cast303",
+      "b": "cast312"
+    },
+    {
+      "mae": 38.91,
+      "corr": 0.379,
+      "a": "cast301",
+      "b": "cast312"
+    },
+    {
+      "mae": 39.5,
+      "corr": 0.368,
+      "a": "cast301",
+      "b": "cast307"
+    },
+    {
+      "mae": 39.55,
+      "corr": 0.426,
+      "a": "cast301",
+      "b": "cast308"
+    },
+    {
+      "mae": 39.6,
+      "corr": 0.466,
+      "a": "cast301",
+      "b": "cast309"
+    },
+    {
+      "mae": 39.88,
+      "corr": 0.186,
+      "a": "cast302",
+      "b": "cast303"
+    },
+    {
+      "mae": 40.12,
+      "corr": 0.456,
+      "a": "cast304",
+      "b": "cast309"
+    },
+    {
+      "mae": 40.14,
+      "corr": 0.42,
+      "a": "cast303",
+      "b": "cast309"
+    },
+    {
+      "mae": 40.47,
+      "corr": 0.215,
+      "a": "cast305",
+      "b": "cast312"
+    }
+  ],
+  "nearestOriginalOverall": {
+    "nearestOriginal": [
+      {
+        "id": "cast135",
+        "mae": 24.8,
+        "corr": 0.716
+      },
+      {
+        "id": "cast103",
+        "mae": 29.07,
+        "corr": 0.588
+      },
+      {
+        "id": "cast093",
+        "mae": 29.15,
+        "corr": 0.602
+      }
+    ],
+    "nearestAny": [
+      {
+        "id": "cast135",
+        "mae": 24.8,
+        "corr": 0.716
+      },
+      {
+        "id": "cast103",
+        "mae": 29.07,
+        "corr": 0.588
+      },
+      {
+        "id": "cast093",
+        "mae": 29.15,
+        "corr": 0.602
+      }
+    ],
+    "minOriginalMae": 24.8,
+    "minAnyMae": 24.8
+  }
+}

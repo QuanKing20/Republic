@@ -1,0 +1,6193 @@
+{
+  "schema": "republic-ch57-people-catalog-audit/2",
+  "baseGame": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-people-redesign\\dist\\ChamberV84\\Game",
+  "candGame": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-people-redesign\\dist\\ChamberV84PeopleCh57\\Game",
+  "generated": "2026-12-18T12:35:35.286Z",
+  "panel": [
+    [
+      "OH",
+      42
+    ],
+    [
+      "OH",
+      417
+    ],
+    [
+      "PA",
+      42
+    ],
+    [
+      "TX",
+      42
+    ],
+    [
+      "CA",
+      42
+    ],
+    [
+      "NE",
+      42
+    ]
+  ],
+  "nearPairsMethod": "100 catalog identities; 32x40 center face crop; MAE/correlation top 60 pairs (MAE 17.68-24.16), reviewed on contact sheet as visually distinct people; near co-occurrence counts rendered unique identities in this top-60 set. Perceptual metric, not human approval.",
+  "baseline": [
+    {
+      "state": "OH",
+      "seed": 42,
+      "count": 36,
+      "ids": [
+        11,
+        1,
+        6,
+        49,
+        68,
+        79,
+        93,
+        5,
+        20,
+        21,
+        25,
+        33,
+        38,
+        61,
+        66,
+        77,
+        90,
+        95,
+        2,
+        29,
+        34,
+        41,
+        46,
+        62,
+        63,
+        71,
+        4,
+        13,
+        17,
+        22,
+        28,
+        31,
+        47,
+        48,
+        52,
+        53
+      ],
+      "image": {
+        "painted": 36,
+        "unique": 33,
+        "repeats": 3,
+        "collisions": [
+          {
+            "key": "assets/portraits/cast173b.webp",
+            "persons": [
+              1,
+              47
+            ]
+          },
+          {
+            "key": "assets/portraits/cast215c.webp",
+            "persons": [
+              6,
+              31
+            ]
+          },
+          {
+            "key": "assets/portraits/cast095b.webp",
+            "persons": [
+              46,
+              53
+            ]
+          }
+        ]
+      },
+      "identity": {
+        "painted": 36,
+        "unique": 28,
+        "repeats": 8,
+        "collisions": [
+          {
+            "key": "cast173",
+            "persons": [
+              1,
+              47
+            ]
+          },
+          {
+            "key": "cast215",
+            "persons": [
+              6,
+              31
+            ]
+          },
+          {
+            "key": "cast095",
+            "persons": [
+              49,
+              46,
+              53
+            ]
+          },
+          {
+            "key": "cast206",
+            "persons": [
+              79,
+              61
+            ]
+          },
+          {
+            "key": "cast263",
+            "persons": [
+              25,
+              34
+            ]
+          },
+          {
+            "key": "cast151",
+            "persons": [
+              33,
+              62
+            ]
+          },
+          {
+            "key": "cast214",
+            "persons": [
+              63,
+              17
+            ]
+          }
+        ]
+      },
+      "unknownRelation": 36,
+      "thm": "foundation",
+      "errors": []
+    },
+    {
+      "state": "OH",
+      "seed": 417,
+      "count": 36,
+      "ids": [
+        59,
+        27,
+        31,
+        37,
+        42,
+        83,
+        91,
+        5,
+        33,
+        34,
+        36,
+        70,
+        73,
+        81,
+        1,
+        23,
+        26,
+        41,
+        45,
+        51,
+        52,
+        56,
+        75,
+        84,
+        85,
+        89,
+        96,
+        2,
+        6,
+        18,
+        50,
+        60,
+        62,
+        69,
+        79,
+        95
+      ],
+      "image": {
+        "painted": 36,
+        "unique": 32,
+        "repeats": 4,
+        "collisions": [
+          {
+            "key": "assets/portraits/cast054b.webp",
+            "persons": [
+              59,
+              50
+            ]
+          },
+          {
+            "key": "assets/portraits/cast215c.webp",
+            "persons": [
+              31,
+              6
+            ]
+          },
+          {
+            "key": "assets/portraits/cast214c.webp",
+            "persons": [
+              91,
+              45,
+              2
+            ]
+          }
+        ]
+      },
+      "identity": {
+        "painted": 36,
+        "unique": 29,
+        "repeats": 7,
+        "collisions": [
+          {
+            "key": "cast054",
+            "persons": [
+              59,
+              50
+            ]
+          },
+          {
+            "key": "cast215",
+            "persons": [
+              31,
+              6
+            ]
+          },
+          {
+            "key": "cast136",
+            "persons": [
+              83,
+              95
+            ]
+          },
+          {
+            "key": "cast214",
+            "persons": [
+              91,
+              45,
+              2
+            ]
+          },
+          {
+            "key": "cast151",
+            "persons": [
+              33,
+              62
+            ]
+          },
+          {
+            "key": "cast286",
+            "persons": [
+              1,
+              18
+            ]
+          }
+        ]
+      },
+      "unknownRelation": 36,
+      "thm": "foundation",
+      "errors": []
+    },
+    {
+      "state": "PA",
+      "seed": 42,
+      "count": 36,
+      "ids": [
+        152,
+        112,
+        115,
+        132,
+        174,
+        198,
+        162,
+        14,
+        19,
+        28,
+        30,
+        31,
+        33,
+        41,
+        57,
+        59,
+        74,
+        88,
+        129,
+        141,
+        156,
+        179,
+        186,
+        1,
+        5,
+        6,
+        7,
+        54,
+        70,
+        72,
+        96,
+        104,
+        107,
+        108,
+        135,
+        148
+      ],
+      "image": {
+        "painted": 36,
+        "unique": 30,
+        "repeats": 6,
+        "collisions": [
+          {
+            "key": "assets/portraits/cast049b.webp",
+            "persons": [
+              132,
+              198
+            ]
+          },
+          {
+            "key": "assets/portraits/new22c.webp",
+            "persons": [
+              162,
+              141,
+              7
+            ]
+          },
+          {
+            "key": "assets/portraits/cast194c.webp",
+            "persons": [
+              14,
+              31
+            ]
+          },
+          {
+            "key": "assets/portraits/cast135c.webp",
+            "persons": [
+              129,
+              179
+            ]
+          },
+          {
+            "key": "assets/portraits/cast269c.webp",
+            "persons": [
+              186,
+              70
+            ]
+          }
+        ]
+      },
+      "identity": {
+        "painted": 36,
+        "unique": 27,
+        "repeats": 9,
+        "collisions": [
+          {
+            "key": "cast175",
+            "persons": [
+              115,
+              30
+            ]
+          },
+          {
+            "key": "cast049",
+            "persons": [
+              132,
+              198
+            ]
+          },
+          {
+            "key": "new22",
+            "persons": [
+              162,
+              141,
+              7,
+              72
+            ]
+          },
+          {
+            "key": "cast194",
+            "persons": [
+              14,
+              31
+            ]
+          },
+          {
+            "key": "cast265",
+            "persons": [
+              59,
+              156
+            ]
+          },
+          {
+            "key": "cast135",
+            "persons": [
+              129,
+              179
+            ]
+          },
+          {
+            "key": "cast269",
+            "persons": [
+              186,
+              70
+            ]
+          }
+        ]
+      },
+      "unknownRelation": 36,
+      "thm": "foundation",
+      "errors": []
+    },
+    {
+      "state": "TX",
+      "seed": 42,
+      "count": 36,
+      "ids": [
+        124,
+        6,
+        8,
+        22,
+        67,
+        132,
+        49,
+        45,
+        59,
+        77,
+        84,
+        98,
+        104,
+        114,
+        128,
+        129,
+        138,
+        30,
+        32,
+        33,
+        36,
+        55,
+        71,
+        83,
+        90,
+        96,
+        97,
+        101,
+        105,
+        148,
+        4,
+        12,
+        18,
+        50,
+        53,
+        62
+      ],
+      "image": {
+        "painted": 36,
+        "unique": 29,
+        "repeats": 7,
+        "collisions": [
+          {
+            "key": "assets/portraits/cast255c.webp",
+            "persons": [
+              124,
+              36,
+              18
+            ]
+          },
+          {
+            "key": "assets/portraits/cast106c.webp",
+            "persons": [
+              67,
+              49
+            ]
+          },
+          {
+            "key": "assets/portraits/cast214c.webp",
+            "persons": [
+              45,
+              12
+            ]
+          },
+          {
+            "key": "assets/portraits/cast127c.webp",
+            "persons": [
+              77,
+              148
+            ]
+          },
+          {
+            "key": "assets/portraits/cast175c.webp",
+            "persons": [
+              114,
+              30
+            ]
+          },
+          {
+            "key": "assets/portraits/cast275b.webp",
+            "persons": [
+              96,
+              105
+            ]
+          }
+        ]
+      },
+      "identity": {
+        "painted": 36,
+        "unique": 24,
+        "repeats": 12,
+        "collisions": [
+          {
+            "key": "cast255",
+            "persons": [
+              124,
+              36,
+              18
+            ]
+          },
+          {
+            "key": "cast106",
+            "persons": [
+              67,
+              49,
+              53
+            ]
+          },
+          {
+            "key": "cast214",
+            "persons": [
+              45,
+              12
+            ]
+          },
+          {
+            "key": "cast127",
+            "persons": [
+              77,
+              55,
+              148
+            ]
+          },
+          {
+            "key": "cast175",
+            "persons": [
+              114,
+              30
+            ]
+          },
+          {
+            "key": "cast054",
+            "persons": [
+              32,
+              50
+            ]
+          },
+          {
+            "key": "cast275",
+            "persons": [
+              90,
+              96,
+              105
+            ]
+          },
+          {
+            "key": "cast049",
+            "persons": [
+              101,
+              4
+            ]
+          }
+        ]
+      },
+      "unknownRelation": 36,
+      "thm": "foundation",
+      "errors": []
+    },
+    {
+      "state": "CA",
+      "seed": 42,
+      "count": 36,
+      "ids": [
+        63,
+        17,
+        47,
+        48,
+        55,
+        46,
+        29,
+        2,
+        20,
+        38,
+        50,
+        51,
+        57,
+        71,
+        10,
+        14,
+        16,
+        18,
+        24,
+        27,
+        32,
+        34,
+        36,
+        44,
+        54,
+        73,
+        7,
+        12,
+        26,
+        30,
+        35,
+        37,
+        45,
+        49,
+        56,
+        61
+      ],
+      "image": {
+        "painted": 36,
+        "unique": 33,
+        "repeats": 3,
+        "collisions": [
+          {
+            "key": "assets/portraits/cast214c.webp",
+            "persons": [
+              63,
+              45
+            ]
+          },
+          {
+            "key": "assets/portraits/cast095c.webp",
+            "persons": [
+              20,
+              49
+            ]
+          },
+          {
+            "key": "assets/portraits/cast286c.webp",
+            "persons": [
+              18,
+              30
+            ]
+          }
+        ]
+      },
+      "identity": {
+        "painted": 36,
+        "unique": 30,
+        "repeats": 6,
+        "collisions": [
+          {
+            "key": "cast214",
+            "persons": [
+              63,
+              12,
+              45
+            ]
+          },
+          {
+            "key": "cast194",
+            "persons": [
+              46,
+              14
+            ]
+          },
+          {
+            "key": "cast095",
+            "persons": [
+              20,
+              49
+            ]
+          },
+          {
+            "key": "cast054",
+            "persons": [
+              50,
+              32
+            ]
+          },
+          {
+            "key": "cast286",
+            "persons": [
+              18,
+              30
+            ]
+          }
+        ]
+      },
+      "unknownRelation": 36,
+      "thm": "foundation",
+      "errors": []
+    },
+    {
+      "state": "NE",
+      "seed": 42,
+      "count": 36,
+      "ids": [
+        38,
+        28,
+        34,
+        11,
+        12,
+        26,
+        21,
+        35,
+        9,
+        16,
+        33,
+        1,
+        40,
+        6,
+        8,
+        15,
+        20,
+        27,
+        32,
+        44,
+        47,
+        10,
+        13,
+        17,
+        19,
+        41,
+        45,
+        3,
+        4,
+        5,
+        22,
+        29,
+        31,
+        43,
+        7,
+        14
+      ],
+      "image": {
+        "painted": 36,
+        "unique": 31,
+        "repeats": 5,
+        "collisions": [
+          {
+            "key": "assets/portraits/cast286c.webp",
+            "persons": [
+              28,
+              44,
+              19
+            ]
+          },
+          {
+            "key": "assets/portraits/cast214c.webp",
+            "persons": [
+              12,
+              45
+            ]
+          },
+          {
+            "key": "assets/portraits/cast215c.webp",
+            "persons": [
+              35,
+              6
+            ]
+          },
+          {
+            "key": "assets/portraits/cast173b.webp",
+            "persons": [
+              1,
+              47
+            ]
+          }
+        ]
+      },
+      "identity": {
+        "painted": 36,
+        "unique": 29,
+        "repeats": 7,
+        "collisions": [
+          {
+            "key": "cast286",
+            "persons": [
+              28,
+              44,
+              19
+            ]
+          },
+          {
+            "key": "cast214",
+            "persons": [
+              12,
+              45
+            ]
+          },
+          {
+            "key": "cast215",
+            "persons": [
+              35,
+              6,
+              31
+            ]
+          },
+          {
+            "key": "cast230",
+            "persons": [
+              33,
+              3
+            ]
+          },
+          {
+            "key": "cast173",
+            "persons": [
+              1,
+              47
+            ]
+          }
+        ]
+      },
+      "unknownRelation": 36,
+      "thm": "foundation",
+      "errors": []
+    }
+  ],
+  "overlay": [
+    {
+      "state": "OH",
+      "seed": 42,
+      "variant": "A",
+      "roster": {
+        "persons": 98,
+        "painted": 60,
+        "initials": 38,
+        "drawn": 0,
+        "uniqueIdn": 60,
+        "uniqueImg": 60,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          25,
+          61,
+          34,
+          46,
+          62,
+          63,
+          71,
+          17,
+          28,
+          31,
+          47,
+          53,
+          75,
+          76,
+          80,
+          82,
+          85,
+          87,
+          97,
+          27,
+          59,
+          64,
+          84,
+          32,
+          35,
+          42,
+          50,
+          83,
+          86,
+          30,
+          88,
+          96,
+          18,
+          45,
+          69,
+          55,
+          89,
+          98
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 23,
+        "nearPairs": [
+          {
+            "a": "cast054",
+            "b": "cast292",
+            "mae": 22.61
+          },
+          {
+            "a": "cast054",
+            "b": "cast066",
+            "mae": 19.98
+          },
+          {
+            "a": "cast071",
+            "b": "cast066",
+            "mae": 23.15
+          },
+          {
+            "a": "cast071",
+            "b": "cast028",
+            "mae": 23.31
+          },
+          {
+            "a": "cast179",
+            "b": "cast267",
+            "mae": 23.64
+          },
+          {
+            "a": "cast151",
+            "b": "cast299",
+            "mae": 23.37
+          },
+          {
+            "a": "cast057",
+            "b": "new09",
+            "mae": 24.14
+          },
+          {
+            "a": "cast057",
+            "b": "cast066",
+            "mae": 22.58
+          }
+        ],
+        "nearMinMae": 18.98,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallbackCount": 38,
+        "fallbackPersons": [
+          47,
+          17,
+          18,
+          25,
+          27,
+          28,
+          30,
+          31,
+          32,
+          34,
+          35,
+          42,
+          45,
+          46,
+          50,
+          53,
+          55,
+          59,
+          61,
+          62,
+          63,
+          64,
+          69,
+          71,
+          75,
+          76,
+          80,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          96,
+          97,
+          98
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "OH",
+      "seed": 42,
+      "variant": "B",
+      "roster": {
+        "persons": 98,
+        "painted": 60,
+        "initials": 38,
+        "drawn": 0,
+        "uniqueIdn": 60,
+        "uniqueImg": 60,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          25,
+          61,
+          34,
+          46,
+          62,
+          63,
+          71,
+          17,
+          28,
+          31,
+          47,
+          53,
+          75,
+          76,
+          80,
+          82,
+          85,
+          87,
+          97,
+          27,
+          59,
+          64,
+          84,
+          32,
+          35,
+          42,
+          50,
+          83,
+          86,
+          30,
+          88,
+          96,
+          18,
+          45,
+          69,
+          55,
+          89,
+          98
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 23,
+        "nearPairs": [
+          {
+            "a": "cast054",
+            "b": "cast292",
+            "mae": 22.61
+          },
+          {
+            "a": "cast054",
+            "b": "cast066",
+            "mae": 19.98
+          },
+          {
+            "a": "cast071",
+            "b": "cast066",
+            "mae": 23.15
+          },
+          {
+            "a": "cast071",
+            "b": "cast028",
+            "mae": 23.31
+          },
+          {
+            "a": "cast179",
+            "b": "cast267",
+            "mae": 23.64
+          },
+          {
+            "a": "cast151",
+            "b": "cast299",
+            "mae": 23.37
+          },
+          {
+            "a": "cast057",
+            "b": "new09",
+            "mae": 24.14
+          },
+          {
+            "a": "cast057",
+            "b": "cast066",
+            "mae": 22.58
+          }
+        ],
+        "nearMinMae": 18.98,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallbackCount": 38,
+        "fallbackPersons": [
+          47,
+          17,
+          18,
+          25,
+          27,
+          28,
+          30,
+          31,
+          32,
+          34,
+          35,
+          42,
+          45,
+          46,
+          50,
+          53,
+          55,
+          59,
+          61,
+          62,
+          63,
+          64,
+          69,
+          71,
+          75,
+          76,
+          80,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          96,
+          97,
+          98
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "OH",
+      "seed": 42,
+      "variant": "C",
+      "roster": {
+        "persons": 98,
+        "painted": 60,
+        "initials": 38,
+        "drawn": 0,
+        "uniqueIdn": 60,
+        "uniqueImg": 60,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          25,
+          61,
+          34,
+          46,
+          62,
+          63,
+          71,
+          17,
+          28,
+          31,
+          47,
+          53,
+          75,
+          76,
+          80,
+          82,
+          85,
+          87,
+          97,
+          27,
+          59,
+          64,
+          84,
+          32,
+          35,
+          42,
+          50,
+          83,
+          86,
+          30,
+          88,
+          96,
+          18,
+          45,
+          69,
+          55,
+          89,
+          98
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 23,
+        "nearPairs": [
+          {
+            "a": "cast054",
+            "b": "cast292",
+            "mae": 22.61
+          },
+          {
+            "a": "cast054",
+            "b": "cast066",
+            "mae": 19.98
+          },
+          {
+            "a": "cast071",
+            "b": "cast066",
+            "mae": 23.15
+          },
+          {
+            "a": "cast071",
+            "b": "cast028",
+            "mae": 23.31
+          },
+          {
+            "a": "cast179",
+            "b": "cast267",
+            "mae": 23.64
+          },
+          {
+            "a": "cast151",
+            "b": "cast299",
+            "mae": 23.37
+          },
+          {
+            "a": "cast057",
+            "b": "new09",
+            "mae": 24.14
+          },
+          {
+            "a": "cast057",
+            "b": "cast066",
+            "mae": 22.58
+          }
+        ],
+        "nearMinMae": 18.98,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallbackCount": 38,
+        "fallbackPersons": [
+          47,
+          17,
+          18,
+          25,
+          27,
+          28,
+          30,
+          31,
+          32,
+          34,
+          35,
+          42,
+          45,
+          46,
+          50,
+          53,
+          55,
+          59,
+          61,
+          62,
+          63,
+          64,
+          69,
+          71,
+          75,
+          76,
+          80,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          96,
+          97,
+          98
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "OH",
+      "seed": 417,
+      "variant": "A",
+      "roster": {
+        "persons": 98,
+        "painted": 58,
+        "initials": 40,
+        "drawn": 0,
+        "uniqueIdn": 58,
+        "uniqueImg": 58,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          73,
+          23,
+          45,
+          52,
+          89,
+          96,
+          2,
+          6,
+          18,
+          50,
+          62,
+          69,
+          79,
+          95,
+          12,
+          15,
+          98,
+          13,
+          43,
+          57,
+          78,
+          87,
+          88,
+          53,
+          65,
+          76,
+          77,
+          94,
+          11,
+          38,
+          40,
+          47,
+          49,
+          82,
+          8,
+          46,
+          63,
+          66,
+          67,
+          72
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 22,
+        "nearPairs": [
+          {
+            "a": "cast054",
+            "b": "cast066",
+            "mae": 19.98
+          },
+          {
+            "a": "cast054",
+            "b": "cast292",
+            "mae": 22.61
+          },
+          {
+            "a": "cast054",
+            "b": "cast032",
+            "mae": 22.93
+          },
+          {
+            "a": "cast054",
+            "b": "cast080",
+            "mae": 20.28
+          },
+          {
+            "a": "cast251",
+            "b": "cast131",
+            "mae": 23.2
+          },
+          {
+            "a": "cast214",
+            "b": "cast286",
+            "mae": 22.85
+          },
+          {
+            "a": "cast179",
+            "b": "cast267",
+            "mae": 23.64
+          },
+          {
+            "a": "cast151",
+            "b": "cast089",
+            "mae": 23.25
+          }
+        ],
+        "nearMinMae": 17.68,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 58,
+        "fallbackCount": 40,
+        "fallbackPersons": [
+          2,
+          6,
+          8,
+          11,
+          12,
+          13,
+          15,
+          18,
+          23,
+          38,
+          40,
+          43,
+          45,
+          46,
+          47,
+          49,
+          50,
+          52,
+          53,
+          57,
+          62,
+          63,
+          65,
+          66,
+          67,
+          69,
+          72,
+          73,
+          76,
+          77,
+          78,
+          79,
+          82,
+          87,
+          88,
+          89,
+          94,
+          95,
+          96,
+          98
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "OH",
+      "seed": 417,
+      "variant": "B",
+      "roster": {
+        "persons": 98,
+        "painted": 58,
+        "initials": 40,
+        "drawn": 0,
+        "uniqueIdn": 58,
+        "uniqueImg": 58,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          73,
+          23,
+          45,
+          52,
+          89,
+          96,
+          2,
+          6,
+          18,
+          50,
+          62,
+          69,
+          79,
+          95,
+          12,
+          15,
+          98,
+          13,
+          43,
+          57,
+          78,
+          87,
+          88,
+          53,
+          65,
+          76,
+          77,
+          94,
+          11,
+          38,
+          40,
+          47,
+          49,
+          82,
+          8,
+          46,
+          63,
+          66,
+          67,
+          72
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 22,
+        "nearPairs": [
+          {
+            "a": "cast054",
+            "b": "cast066",
+            "mae": 19.98
+          },
+          {
+            "a": "cast054",
+            "b": "cast292",
+            "mae": 22.61
+          },
+          {
+            "a": "cast054",
+            "b": "cast032",
+            "mae": 22.93
+          },
+          {
+            "a": "cast054",
+            "b": "cast080",
+            "mae": 20.28
+          },
+          {
+            "a": "cast251",
+            "b": "cast131",
+            "mae": 23.2
+          },
+          {
+            "a": "cast214",
+            "b": "cast286",
+            "mae": 22.85
+          },
+          {
+            "a": "cast179",
+            "b": "cast267",
+            "mae": 23.64
+          },
+          {
+            "a": "cast151",
+            "b": "cast089",
+            "mae": 23.25
+          }
+        ],
+        "nearMinMae": 17.68,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 58,
+        "fallbackCount": 40,
+        "fallbackPersons": [
+          2,
+          6,
+          8,
+          11,
+          12,
+          13,
+          15,
+          18,
+          23,
+          38,
+          40,
+          43,
+          45,
+          46,
+          47,
+          49,
+          50,
+          52,
+          53,
+          57,
+          62,
+          63,
+          65,
+          66,
+          67,
+          69,
+          72,
+          73,
+          76,
+          77,
+          78,
+          79,
+          82,
+          87,
+          88,
+          89,
+          94,
+          95,
+          96,
+          98
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "OH",
+      "seed": 417,
+      "variant": "C",
+      "roster": {
+        "persons": 98,
+        "painted": 58,
+        "initials": 40,
+        "drawn": 0,
+        "uniqueIdn": 58,
+        "uniqueImg": 58,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          73,
+          23,
+          45,
+          52,
+          89,
+          96,
+          2,
+          6,
+          18,
+          50,
+          62,
+          69,
+          79,
+          95,
+          12,
+          15,
+          98,
+          13,
+          43,
+          57,
+          78,
+          87,
+          88,
+          53,
+          65,
+          76,
+          77,
+          94,
+          11,
+          38,
+          40,
+          47,
+          49,
+          82,
+          8,
+          46,
+          63,
+          66,
+          67,
+          72
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 22,
+        "nearPairs": [
+          {
+            "a": "cast054",
+            "b": "cast066",
+            "mae": 19.98
+          },
+          {
+            "a": "cast054",
+            "b": "cast292",
+            "mae": 22.61
+          },
+          {
+            "a": "cast054",
+            "b": "cast032",
+            "mae": 22.93
+          },
+          {
+            "a": "cast054",
+            "b": "cast080",
+            "mae": 20.28
+          },
+          {
+            "a": "cast251",
+            "b": "cast131",
+            "mae": 23.2
+          },
+          {
+            "a": "cast214",
+            "b": "cast286",
+            "mae": 22.85
+          },
+          {
+            "a": "cast179",
+            "b": "cast267",
+            "mae": 23.64
+          },
+          {
+            "a": "cast151",
+            "b": "cast089",
+            "mae": 23.25
+          }
+        ],
+        "nearMinMae": 17.68,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 58,
+        "fallbackCount": 40,
+        "fallbackPersons": [
+          2,
+          6,
+          8,
+          11,
+          12,
+          13,
+          15,
+          18,
+          23,
+          38,
+          40,
+          43,
+          45,
+          46,
+          47,
+          49,
+          50,
+          52,
+          53,
+          57,
+          62,
+          63,
+          65,
+          66,
+          67,
+          69,
+          72,
+          73,
+          76,
+          77,
+          78,
+          79,
+          82,
+          87,
+          88,
+          89,
+          94,
+          95,
+          96,
+          98
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "PA",
+      "seed": 42,
+      "variant": "A",
+      "roster": {
+        "persons": 202,
+        "painted": 74,
+        "initials": 128,
+        "drawn": 0,
+        "uniqueIdn": 74,
+        "uniqueImg": 74,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          198,
+          30,
+          31,
+          33,
+          59,
+          74,
+          141,
+          156,
+          179,
+          7,
+          70,
+          72,
+          96,
+          107,
+          135,
+          148,
+          159,
+          163,
+          175,
+          177,
+          192,
+          193,
+          199,
+          201,
+          10,
+          36,
+          47,
+          55,
+          97,
+          99,
+          109,
+          114,
+          122,
+          126,
+          139,
+          164,
+          171,
+          176,
+          187,
+          26,
+          38,
+          40,
+          50,
+          56,
+          61,
+          64,
+          77,
+          103,
+          113,
+          127,
+          128,
+          150,
+          153,
+          157,
+          158,
+          161,
+          167,
+          194,
+          196,
+          4,
+          42,
+          66,
+          76,
+          79,
+          84,
+          95,
+          133,
+          151,
+          160,
+          168,
+          170,
+          190,
+          195,
+          200,
+          24,
+          39,
+          44,
+          53,
+          68,
+          69,
+          91,
+          92,
+          98,
+          117,
+          118,
+          121,
+          134,
+          137,
+          140,
+          142,
+          149,
+          185,
+          202,
+          23,
+          43,
+          46,
+          85,
+          87,
+          116,
+          123,
+          145,
+          146,
+          154,
+          180,
+          182,
+          184,
+          189,
+          8,
+          21,
+          58,
+          63,
+          73,
+          80,
+          83,
+          105,
+          120,
+          124,
+          130,
+          131,
+          147,
+          155,
+          165,
+          166,
+          169,
+          181,
+          183,
+          188,
+          191
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 32,
+        "nearPairs": [
+          {
+            "a": "cast131",
+            "b": "new23",
+            "mae": 18.98
+          },
+          {
+            "a": "cast049",
+            "b": "cast243",
+            "mae": 23.02
+          },
+          {
+            "a": "cast049",
+            "b": "cast057",
+            "mae": 24.08
+          },
+          {
+            "a": "cast025",
+            "b": "cast031",
+            "mae": 22.85
+          },
+          {
+            "a": "cast286",
+            "b": "cast214",
+            "mae": 22.85
+          },
+          {
+            "a": "cast066",
+            "b": "cast080",
+            "mae": 22.88
+          },
+          {
+            "a": "cast066",
+            "b": "cast057",
+            "mae": 22.58
+          },
+          {
+            "a": "cast066",
+            "b": "cast068",
+            "mae": 21.64
+          }
+        ],
+        "nearMinMae": 18.98,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 202,
+        "paintedOwners": 74,
+        "fallbackCount": 128,
+        "fallbackPersons": [
+          198,
+          30,
+          4,
+          7,
+          8,
+          10,
+          21,
+          23,
+          24,
+          26,
+          31,
+          33,
+          36,
+          38,
+          39,
+          40,
+          42,
+          43,
+          44,
+          46,
+          47,
+          50,
+          53,
+          55,
+          56,
+          58,
+          59,
+          61,
+          63,
+          64,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          76,
+          77,
+          79,
+          80,
+          83,
+          84,
+          85,
+          87,
+          91,
+          92,
+          95,
+          96,
+          97,
+          98,
+          99,
+          103,
+          105,
+          107,
+          109,
+          113,
+          114,
+          116,
+          117,
+          118,
+          120,
+          121,
+          122,
+          123,
+          124,
+          126,
+          127,
+          128,
+          130,
+          131,
+          133,
+          134,
+          135,
+          137,
+          139,
+          140,
+          141,
+          142,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          175,
+          176,
+          177,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          199,
+          200,
+          201,
+          202
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "PA",
+      "seed": 42,
+      "variant": "B",
+      "roster": {
+        "persons": 202,
+        "painted": 74,
+        "initials": 128,
+        "drawn": 0,
+        "uniqueIdn": 74,
+        "uniqueImg": 74,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          198,
+          30,
+          31,
+          33,
+          59,
+          74,
+          141,
+          156,
+          179,
+          7,
+          70,
+          72,
+          96,
+          107,
+          135,
+          148,
+          159,
+          163,
+          175,
+          177,
+          192,
+          193,
+          199,
+          201,
+          10,
+          36,
+          47,
+          55,
+          97,
+          99,
+          109,
+          114,
+          122,
+          126,
+          139,
+          164,
+          171,
+          176,
+          187,
+          26,
+          38,
+          40,
+          50,
+          56,
+          61,
+          64,
+          77,
+          103,
+          113,
+          127,
+          128,
+          150,
+          153,
+          157,
+          158,
+          161,
+          167,
+          194,
+          196,
+          4,
+          42,
+          66,
+          76,
+          79,
+          84,
+          95,
+          133,
+          151,
+          160,
+          168,
+          170,
+          190,
+          195,
+          200,
+          24,
+          39,
+          44,
+          53,
+          68,
+          69,
+          91,
+          92,
+          98,
+          117,
+          118,
+          121,
+          134,
+          137,
+          140,
+          142,
+          149,
+          185,
+          202,
+          23,
+          43,
+          46,
+          85,
+          87,
+          116,
+          123,
+          145,
+          146,
+          154,
+          180,
+          182,
+          184,
+          189,
+          8,
+          21,
+          58,
+          63,
+          73,
+          80,
+          83,
+          105,
+          120,
+          124,
+          130,
+          131,
+          147,
+          155,
+          165,
+          166,
+          169,
+          181,
+          183,
+          188,
+          191
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 32,
+        "nearPairs": [
+          {
+            "a": "cast131",
+            "b": "new23",
+            "mae": 18.98
+          },
+          {
+            "a": "cast049",
+            "b": "cast243",
+            "mae": 23.02
+          },
+          {
+            "a": "cast049",
+            "b": "cast057",
+            "mae": 24.08
+          },
+          {
+            "a": "cast025",
+            "b": "cast031",
+            "mae": 22.85
+          },
+          {
+            "a": "cast286",
+            "b": "cast214",
+            "mae": 22.85
+          },
+          {
+            "a": "cast066",
+            "b": "cast080",
+            "mae": 22.88
+          },
+          {
+            "a": "cast066",
+            "b": "cast057",
+            "mae": 22.58
+          },
+          {
+            "a": "cast066",
+            "b": "cast068",
+            "mae": 21.64
+          }
+        ],
+        "nearMinMae": 18.98,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 202,
+        "paintedOwners": 74,
+        "fallbackCount": 128,
+        "fallbackPersons": [
+          198,
+          30,
+          4,
+          7,
+          8,
+          10,
+          21,
+          23,
+          24,
+          26,
+          31,
+          33,
+          36,
+          38,
+          39,
+          40,
+          42,
+          43,
+          44,
+          46,
+          47,
+          50,
+          53,
+          55,
+          56,
+          58,
+          59,
+          61,
+          63,
+          64,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          76,
+          77,
+          79,
+          80,
+          83,
+          84,
+          85,
+          87,
+          91,
+          92,
+          95,
+          96,
+          97,
+          98,
+          99,
+          103,
+          105,
+          107,
+          109,
+          113,
+          114,
+          116,
+          117,
+          118,
+          120,
+          121,
+          122,
+          123,
+          124,
+          126,
+          127,
+          128,
+          130,
+          131,
+          133,
+          134,
+          135,
+          137,
+          139,
+          140,
+          141,
+          142,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          175,
+          176,
+          177,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          199,
+          200,
+          201,
+          202
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "PA",
+      "seed": 42,
+      "variant": "C",
+      "roster": {
+        "persons": 202,
+        "painted": 74,
+        "initials": 128,
+        "drawn": 0,
+        "uniqueIdn": 74,
+        "uniqueImg": 74,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          198,
+          30,
+          31,
+          33,
+          59,
+          74,
+          141,
+          156,
+          179,
+          7,
+          70,
+          72,
+          96,
+          107,
+          135,
+          148,
+          159,
+          163,
+          175,
+          177,
+          192,
+          193,
+          199,
+          201,
+          10,
+          36,
+          47,
+          55,
+          97,
+          99,
+          109,
+          114,
+          122,
+          126,
+          139,
+          164,
+          171,
+          176,
+          187,
+          26,
+          38,
+          40,
+          50,
+          56,
+          61,
+          64,
+          77,
+          103,
+          113,
+          127,
+          128,
+          150,
+          153,
+          157,
+          158,
+          161,
+          167,
+          194,
+          196,
+          4,
+          42,
+          66,
+          76,
+          79,
+          84,
+          95,
+          133,
+          151,
+          160,
+          168,
+          170,
+          190,
+          195,
+          200,
+          24,
+          39,
+          44,
+          53,
+          68,
+          69,
+          91,
+          92,
+          98,
+          117,
+          118,
+          121,
+          134,
+          137,
+          140,
+          142,
+          149,
+          185,
+          202,
+          23,
+          43,
+          46,
+          85,
+          87,
+          116,
+          123,
+          145,
+          146,
+          154,
+          180,
+          182,
+          184,
+          189,
+          8,
+          21,
+          58,
+          63,
+          73,
+          80,
+          83,
+          105,
+          120,
+          124,
+          130,
+          131,
+          147,
+          155,
+          165,
+          166,
+          169,
+          181,
+          183,
+          188,
+          191
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 32,
+        "nearPairs": [
+          {
+            "a": "cast131",
+            "b": "new23",
+            "mae": 18.98
+          },
+          {
+            "a": "cast049",
+            "b": "cast243",
+            "mae": 23.02
+          },
+          {
+            "a": "cast049",
+            "b": "cast057",
+            "mae": 24.08
+          },
+          {
+            "a": "cast025",
+            "b": "cast031",
+            "mae": 22.85
+          },
+          {
+            "a": "cast286",
+            "b": "cast214",
+            "mae": 22.85
+          },
+          {
+            "a": "cast066",
+            "b": "cast080",
+            "mae": 22.88
+          },
+          {
+            "a": "cast066",
+            "b": "cast057",
+            "mae": 22.58
+          },
+          {
+            "a": "cast066",
+            "b": "cast068",
+            "mae": 21.64
+          }
+        ],
+        "nearMinMae": 18.98,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 202,
+        "paintedOwners": 74,
+        "fallbackCount": 128,
+        "fallbackPersons": [
+          198,
+          30,
+          4,
+          7,
+          8,
+          10,
+          21,
+          23,
+          24,
+          26,
+          31,
+          33,
+          36,
+          38,
+          39,
+          40,
+          42,
+          43,
+          44,
+          46,
+          47,
+          50,
+          53,
+          55,
+          56,
+          58,
+          59,
+          61,
+          63,
+          64,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          76,
+          77,
+          79,
+          80,
+          83,
+          84,
+          85,
+          87,
+          91,
+          92,
+          95,
+          96,
+          97,
+          98,
+          99,
+          103,
+          105,
+          107,
+          109,
+          113,
+          114,
+          116,
+          117,
+          118,
+          120,
+          121,
+          122,
+          123,
+          124,
+          126,
+          127,
+          128,
+          130,
+          131,
+          133,
+          134,
+          135,
+          137,
+          139,
+          140,
+          141,
+          142,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          175,
+          176,
+          177,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          199,
+          200,
+          201,
+          202
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "TX",
+      "seed": 42,
+      "variant": "A",
+      "roster": {
+        "persons": 149,
+        "painted": 69,
+        "initials": 80,
+        "drawn": 0,
+        "uniqueIdn": 69,
+        "uniqueImg": 69,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          49,
+          45,
+          59,
+          104,
+          128,
+          30,
+          36,
+          55,
+          83,
+          96,
+          101,
+          105,
+          148,
+          18,
+          50,
+          53,
+          78,
+          79,
+          82,
+          102,
+          107,
+          111,
+          113,
+          119,
+          120,
+          121,
+          123,
+          139,
+          142,
+          52,
+          66,
+          80,
+          85,
+          92,
+          117,
+          127,
+          130,
+          133,
+          136,
+          57,
+          65,
+          70,
+          103,
+          125,
+          141,
+          149,
+          17,
+          26,
+          28,
+          35,
+          38,
+          42,
+          46,
+          54,
+          63,
+          74,
+          75,
+          88,
+          89,
+          91,
+          126,
+          135,
+          140,
+          147,
+          14,
+          24,
+          44,
+          73,
+          76,
+          87,
+          93,
+          115,
+          118,
+          144,
+          145,
+          23,
+          95,
+          137,
+          143,
+          146
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 25,
+        "nearPairs": [
+          {
+            "a": "cast286",
+            "b": "cast214",
+            "mae": 22.85
+          },
+          {
+            "a": "cast028",
+            "b": "cast110",
+            "mae": 23.67
+          },
+          {
+            "a": "cast028",
+            "b": "cast071",
+            "mae": 23.31
+          },
+          {
+            "a": "cast028",
+            "b": "cast057",
+            "mae": 24.06
+          },
+          {
+            "a": "cast131",
+            "b": "new23",
+            "mae": 18.98
+          },
+          {
+            "a": "cast176",
+            "b": "cast282",
+            "mae": 22.18
+          },
+          {
+            "a": "cast054",
+            "b": "cast032",
+            "mae": 22.93
+          },
+          {
+            "a": "cast054",
+            "b": "cast292",
+            "mae": 22.61
+          }
+        ],
+        "nearMinMae": 17.68,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 149,
+        "paintedOwners": 69,
+        "fallbackCount": 80,
+        "fallbackPersons": [
+          49,
+          14,
+          17,
+          18,
+          23,
+          24,
+          26,
+          28,
+          30,
+          35,
+          36,
+          38,
+          42,
+          44,
+          45,
+          46,
+          50,
+          52,
+          53,
+          54,
+          55,
+          57,
+          59,
+          63,
+          65,
+          66,
+          70,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79,
+          80,
+          82,
+          83,
+          85,
+          87,
+          88,
+          89,
+          91,
+          92,
+          93,
+          95,
+          96,
+          101,
+          102,
+          103,
+          104,
+          105,
+          107,
+          111,
+          113,
+          115,
+          117,
+          118,
+          119,
+          120,
+          121,
+          123,
+          125,
+          126,
+          127,
+          128,
+          130,
+          133,
+          135,
+          136,
+          137,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "TX",
+      "seed": 42,
+      "variant": "B",
+      "roster": {
+        "persons": 149,
+        "painted": 69,
+        "initials": 80,
+        "drawn": 0,
+        "uniqueIdn": 69,
+        "uniqueImg": 69,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          49,
+          45,
+          59,
+          104,
+          128,
+          30,
+          36,
+          55,
+          83,
+          96,
+          101,
+          105,
+          148,
+          18,
+          50,
+          53,
+          78,
+          79,
+          82,
+          102,
+          107,
+          111,
+          113,
+          119,
+          120,
+          121,
+          123,
+          139,
+          142,
+          52,
+          66,
+          80,
+          85,
+          92,
+          117,
+          127,
+          130,
+          133,
+          136,
+          57,
+          65,
+          70,
+          103,
+          125,
+          141,
+          149,
+          17,
+          26,
+          28,
+          35,
+          38,
+          42,
+          46,
+          54,
+          63,
+          74,
+          75,
+          88,
+          89,
+          91,
+          126,
+          135,
+          140,
+          147,
+          14,
+          24,
+          44,
+          73,
+          76,
+          87,
+          93,
+          115,
+          118,
+          144,
+          145,
+          23,
+          95,
+          137,
+          143,
+          146
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 25,
+        "nearPairs": [
+          {
+            "a": "cast286",
+            "b": "cast214",
+            "mae": 22.85
+          },
+          {
+            "a": "cast028",
+            "b": "cast110",
+            "mae": 23.67
+          },
+          {
+            "a": "cast028",
+            "b": "cast071",
+            "mae": 23.31
+          },
+          {
+            "a": "cast028",
+            "b": "cast057",
+            "mae": 24.06
+          },
+          {
+            "a": "cast131",
+            "b": "new23",
+            "mae": 18.98
+          },
+          {
+            "a": "cast176",
+            "b": "cast282",
+            "mae": 22.18
+          },
+          {
+            "a": "cast054",
+            "b": "cast032",
+            "mae": 22.93
+          },
+          {
+            "a": "cast054",
+            "b": "cast292",
+            "mae": 22.61
+          }
+        ],
+        "nearMinMae": 17.68,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 149,
+        "paintedOwners": 69,
+        "fallbackCount": 80,
+        "fallbackPersons": [
+          49,
+          14,
+          17,
+          18,
+          23,
+          24,
+          26,
+          28,
+          30,
+          35,
+          36,
+          38,
+          42,
+          44,
+          45,
+          46,
+          50,
+          52,
+          53,
+          54,
+          55,
+          57,
+          59,
+          63,
+          65,
+          66,
+          70,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79,
+          80,
+          82,
+          83,
+          85,
+          87,
+          88,
+          89,
+          91,
+          92,
+          93,
+          95,
+          96,
+          101,
+          102,
+          103,
+          104,
+          105,
+          107,
+          111,
+          113,
+          115,
+          117,
+          118,
+          119,
+          120,
+          121,
+          123,
+          125,
+          126,
+          127,
+          128,
+          130,
+          133,
+          135,
+          136,
+          137,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "TX",
+      "seed": 42,
+      "variant": "C",
+      "roster": {
+        "persons": 149,
+        "painted": 69,
+        "initials": 80,
+        "drawn": 0,
+        "uniqueIdn": 69,
+        "uniqueImg": 69,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          49,
+          45,
+          59,
+          104,
+          128,
+          30,
+          36,
+          55,
+          83,
+          96,
+          101,
+          105,
+          148,
+          18,
+          50,
+          53,
+          78,
+          79,
+          82,
+          102,
+          107,
+          111,
+          113,
+          119,
+          120,
+          121,
+          123,
+          139,
+          142,
+          52,
+          66,
+          80,
+          85,
+          92,
+          117,
+          127,
+          130,
+          133,
+          136,
+          57,
+          65,
+          70,
+          103,
+          125,
+          141,
+          149,
+          17,
+          26,
+          28,
+          35,
+          38,
+          42,
+          46,
+          54,
+          63,
+          74,
+          75,
+          88,
+          89,
+          91,
+          126,
+          135,
+          140,
+          147,
+          14,
+          24,
+          44,
+          73,
+          76,
+          87,
+          93,
+          115,
+          118,
+          144,
+          145,
+          23,
+          95,
+          137,
+          143,
+          146
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 25,
+        "nearPairs": [
+          {
+            "a": "cast286",
+            "b": "cast214",
+            "mae": 22.85
+          },
+          {
+            "a": "cast028",
+            "b": "cast110",
+            "mae": 23.67
+          },
+          {
+            "a": "cast028",
+            "b": "cast071",
+            "mae": 23.31
+          },
+          {
+            "a": "cast028",
+            "b": "cast057",
+            "mae": 24.06
+          },
+          {
+            "a": "cast131",
+            "b": "new23",
+            "mae": 18.98
+          },
+          {
+            "a": "cast176",
+            "b": "cast282",
+            "mae": 22.18
+          },
+          {
+            "a": "cast054",
+            "b": "cast032",
+            "mae": 22.93
+          },
+          {
+            "a": "cast054",
+            "b": "cast292",
+            "mae": 22.61
+          }
+        ],
+        "nearMinMae": 17.68,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 149,
+        "paintedOwners": 69,
+        "fallbackCount": 80,
+        "fallbackPersons": [
+          49,
+          14,
+          17,
+          18,
+          23,
+          24,
+          26,
+          28,
+          30,
+          35,
+          36,
+          38,
+          42,
+          44,
+          45,
+          46,
+          50,
+          52,
+          53,
+          54,
+          55,
+          57,
+          59,
+          63,
+          65,
+          66,
+          70,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79,
+          80,
+          82,
+          83,
+          85,
+          87,
+          88,
+          89,
+          91,
+          92,
+          93,
+          95,
+          96,
+          101,
+          102,
+          103,
+          104,
+          105,
+          107,
+          111,
+          113,
+          115,
+          117,
+          118,
+          119,
+          120,
+          121,
+          123,
+          125,
+          126,
+          127,
+          128,
+          130,
+          133,
+          135,
+          136,
+          137,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "CA",
+      "seed": 42,
+      "variant": "A",
+      "roster": {
+        "persons": 79,
+        "painted": 51,
+        "initials": 28,
+        "drawn": 0,
+        "uniqueIdn": 51,
+        "uniqueImg": 51,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          50,
+          14,
+          18,
+          32,
+          54,
+          12,
+          35,
+          45,
+          49,
+          74,
+          77,
+          78,
+          25,
+          64,
+          6,
+          42,
+          59,
+          69,
+          70,
+          76,
+          1,
+          8,
+          53,
+          58,
+          79,
+          21,
+          28,
+          75
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 20,
+        "nearPairs": [
+          {
+            "a": "cast214",
+            "b": "cast286",
+            "mae": 22.85
+          },
+          {
+            "a": "cast292",
+            "b": "cast066",
+            "mae": 22.38
+          },
+          {
+            "a": "cast292",
+            "b": "cast184",
+            "mae": 24.05
+          },
+          {
+            "a": "cast292",
+            "b": "cast054",
+            "mae": 22.61
+          },
+          {
+            "a": "cast057",
+            "b": "cast066",
+            "mae": 22.58
+          },
+          {
+            "a": "cast057",
+            "b": "new09",
+            "mae": 24.14
+          },
+          {
+            "a": "cast057",
+            "b": "cast031",
+            "mae": 19.86
+          },
+          {
+            "a": "cast057",
+            "b": "cast028",
+            "mae": 24.06
+          }
+        ],
+        "nearMinMae": 18.98,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 79,
+        "paintedOwners": 51,
+        "fallbackCount": 28,
+        "fallbackPersons": [
+          78,
+          1,
+          6,
+          8,
+          12,
+          14,
+          18,
+          21,
+          25,
+          28,
+          32,
+          35,
+          42,
+          45,
+          49,
+          50,
+          53,
+          54,
+          58,
+          59,
+          64,
+          69,
+          70,
+          74,
+          75,
+          76,
+          77,
+          79
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "CA",
+      "seed": 42,
+      "variant": "B",
+      "roster": {
+        "persons": 79,
+        "painted": 51,
+        "initials": 28,
+        "drawn": 0,
+        "uniqueIdn": 51,
+        "uniqueImg": 51,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          50,
+          14,
+          18,
+          32,
+          54,
+          12,
+          35,
+          45,
+          49,
+          74,
+          77,
+          78,
+          25,
+          64,
+          6,
+          42,
+          59,
+          69,
+          70,
+          76,
+          1,
+          8,
+          53,
+          58,
+          79,
+          21,
+          28,
+          75
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 20,
+        "nearPairs": [
+          {
+            "a": "cast214",
+            "b": "cast286",
+            "mae": 22.85
+          },
+          {
+            "a": "cast292",
+            "b": "cast066",
+            "mae": 22.38
+          },
+          {
+            "a": "cast292",
+            "b": "cast184",
+            "mae": 24.05
+          },
+          {
+            "a": "cast292",
+            "b": "cast054",
+            "mae": 22.61
+          },
+          {
+            "a": "cast057",
+            "b": "cast066",
+            "mae": 22.58
+          },
+          {
+            "a": "cast057",
+            "b": "new09",
+            "mae": 24.14
+          },
+          {
+            "a": "cast057",
+            "b": "cast031",
+            "mae": 19.86
+          },
+          {
+            "a": "cast057",
+            "b": "cast028",
+            "mae": 24.06
+          }
+        ],
+        "nearMinMae": 18.98,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 79,
+        "paintedOwners": 51,
+        "fallbackCount": 28,
+        "fallbackPersons": [
+          78,
+          1,
+          6,
+          8,
+          12,
+          14,
+          18,
+          21,
+          25,
+          28,
+          32,
+          35,
+          42,
+          45,
+          49,
+          50,
+          53,
+          54,
+          58,
+          59,
+          64,
+          69,
+          70,
+          74,
+          75,
+          76,
+          77,
+          79
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "CA",
+      "seed": 42,
+      "variant": "C",
+      "roster": {
+        "persons": 79,
+        "painted": 51,
+        "initials": 28,
+        "drawn": 0,
+        "uniqueIdn": 51,
+        "uniqueImg": 51,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          50,
+          14,
+          18,
+          32,
+          54,
+          12,
+          35,
+          45,
+          49,
+          74,
+          77,
+          78,
+          25,
+          64,
+          6,
+          42,
+          59,
+          69,
+          70,
+          76,
+          1,
+          8,
+          53,
+          58,
+          79,
+          21,
+          28,
+          75
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 20,
+        "nearPairs": [
+          {
+            "a": "cast214",
+            "b": "cast286",
+            "mae": 22.85
+          },
+          {
+            "a": "cast292",
+            "b": "cast066",
+            "mae": 22.38
+          },
+          {
+            "a": "cast292",
+            "b": "cast184",
+            "mae": 24.05
+          },
+          {
+            "a": "cast292",
+            "b": "cast054",
+            "mae": 22.61
+          },
+          {
+            "a": "cast057",
+            "b": "cast066",
+            "mae": 22.58
+          },
+          {
+            "a": "cast057",
+            "b": "new09",
+            "mae": 24.14
+          },
+          {
+            "a": "cast057",
+            "b": "cast031",
+            "mae": 19.86
+          },
+          {
+            "a": "cast057",
+            "b": "cast028",
+            "mae": 24.06
+          }
+        ],
+        "nearMinMae": 18.98,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 79,
+        "paintedOwners": 51,
+        "fallbackCount": 28,
+        "fallbackPersons": [
+          78,
+          1,
+          6,
+          8,
+          12,
+          14,
+          18,
+          21,
+          25,
+          28,
+          32,
+          35,
+          42,
+          45,
+          49,
+          50,
+          53,
+          54,
+          58,
+          59,
+          64,
+          69,
+          70,
+          74,
+          75,
+          76,
+          77,
+          79
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "NE",
+      "seed": 42,
+      "variant": "A",
+      "roster": {
+        "persons": 48,
+        "painted": 35,
+        "initials": 13,
+        "drawn": 0,
+        "uniqueIdn": 35,
+        "uniqueImg": 35,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          6,
+          44,
+          47,
+          19,
+          45,
+          3,
+          31,
+          25,
+          42,
+          2,
+          30,
+          36,
+          39
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 3,
+        "nearPairs": [
+          {
+            "a": "cast286",
+            "b": "cast214",
+            "mae": 22.85
+          },
+          {
+            "a": "cast031",
+            "b": "cast057",
+            "mae": 19.86
+          },
+          {
+            "a": "cast057",
+            "b": "cast049",
+            "mae": 24.08
+          }
+        ],
+        "nearMinMae": 19.86,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 48,
+        "paintedOwners": 35,
+        "fallbackCount": 13,
+        "fallbackPersons": [
+          19,
+          2,
+          3,
+          6,
+          25,
+          30,
+          31,
+          36,
+          39,
+          42,
+          44,
+          45,
+          47
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "NE",
+      "seed": 42,
+      "variant": "B",
+      "roster": {
+        "persons": 48,
+        "painted": 35,
+        "initials": 13,
+        "drawn": 0,
+        "uniqueIdn": 35,
+        "uniqueImg": 35,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          6,
+          44,
+          47,
+          19,
+          45,
+          3,
+          31,
+          25,
+          42,
+          2,
+          30,
+          36,
+          39
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 3,
+        "nearPairs": [
+          {
+            "a": "cast286",
+            "b": "cast214",
+            "mae": 22.85
+          },
+          {
+            "a": "cast031",
+            "b": "cast057",
+            "mae": 19.86
+          },
+          {
+            "a": "cast057",
+            "b": "cast049",
+            "mae": 24.08
+          }
+        ],
+        "nearMinMae": 19.86,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 48,
+        "paintedOwners": 35,
+        "fallbackCount": 13,
+        "fallbackPersons": [
+          19,
+          2,
+          3,
+          6,
+          25,
+          30,
+          31,
+          36,
+          39,
+          42,
+          44,
+          45,
+          47
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    },
+    {
+      "state": "NE",
+      "seed": 42,
+      "variant": "C",
+      "roster": {
+        "persons": 48,
+        "painted": 35,
+        "initials": 13,
+        "drawn": 0,
+        "uniqueIdn": 35,
+        "uniqueImg": 35,
+        "identityRepeatAssignments": 0,
+        "imageRepeatAssignments": 0,
+        "identityCollisions": [],
+        "imageCollisions": [],
+        "initialsPersons": [
+          6,
+          44,
+          47,
+          19,
+          45,
+          3,
+          31,
+          25,
+          42,
+          2,
+          30,
+          36,
+          39
+        ],
+        "ownerLinksValid": true,
+        "dossier": null,
+        "dossierSamePersonAsRoster": null,
+        "nearPairsCooccurring": 3,
+        "nearPairs": [
+          {
+            "a": "cast286",
+            "b": "cast214",
+            "mae": 22.85
+          },
+          {
+            "a": "cast031",
+            "b": "cast057",
+            "mae": 19.86
+          },
+          {
+            "a": "cast057",
+            "b": "cast049",
+            "mae": 24.08
+          }
+        ],
+        "nearMinMae": 19.86,
+        "ariaHiddenInitials": true
+      },
+      "prepass": {
+        "shown": 48,
+        "paintedOwners": 35,
+        "fallbackCount": 13,
+        "fallbackPersons": [
+          19,
+          2,
+          3,
+          6,
+          25,
+          30,
+          31,
+          36,
+          39,
+          42,
+          44,
+          45,
+          47
+        ]
+      },
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": []
+      },
+      "errors": [],
+      "prepassMatchesRendered": true
+    }
+  ],
+  "layout": {
+    "A": {
+      "variant": "A",
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": [],
+        "cols": [
+          {
+            "cls": "ch57-rail ch57-lead",
+            "x": 224,
+            "y": 366,
+            "w": 232,
+            "h": 880
+          },
+          {
+            "cls": "ch57-roster",
+            "x": 464,
+            "y": 366,
+            "w": 572,
+            "h": 7132
+          },
+          {
+            "cls": "ch57-dossier",
+            "x": 1044,
+            "y": 366,
+            "w": 372,
+            "h": 300
+          }
+        ],
+        "firstCard": {
+          "x": 475,
+          "y": 401,
+          "w": 272,
+          "h": 137
+        },
+        "firstRow": null,
+        "firstTable": null,
+        "summary": {
+          "x": 224,
+          "y": 258,
+          "w": 1192,
+          "h": 84
+        },
+        "toolbar": {
+          "x": 224,
+          "y": 157,
+          "w": 1192,
+          "h": 93
+        },
+        "banner": null,
+        "scrollHeight": 900
+      },
+      "initialImages": 60,
+      "initials": 38
+    },
+    "B": {
+      "variant": "B",
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": [],
+        "cols": [
+          {
+            "cls": "ch57-rail ch57-clusters",
+            "x": 224,
+            "y": 392,
+            "w": 218,
+            "h": 517
+          },
+          {
+            "cls": "ch57-clusterpane",
+            "x": 450,
+            "y": 392,
+            "w": 666,
+            "h": 7390
+          },
+          {
+            "cls": "ch57-context ch57-context-b",
+            "x": 1124,
+            "y": 392,
+            "w": 292,
+            "h": 2122
+          }
+        ],
+        "firstCard": null,
+        "firstRow": {
+          "x": 461,
+          "y": 502,
+          "w": 644,
+          "h": 72
+        },
+        "firstTable": null,
+        "summary": {
+          "x": 224,
+          "y": 284,
+          "w": 1192,
+          "h": 84
+        },
+        "toolbar": {
+          "x": 224,
+          "y": 183,
+          "w": 1192,
+          "h": 93
+        },
+        "banner": null,
+        "scrollHeight": 900
+      },
+      "initialImages": 60,
+      "initials": 38
+    },
+    "C": {
+      "variant": "C",
+      "geom": {
+        "docOverflow": 0,
+        "mainOverflow": 0,
+        "clipped": [],
+        "cols": [
+          {
+            "cls": "ch57-dirwrap",
+            "x": 224,
+            "y": 366,
+            "w": 818,
+            "h": 683
+          },
+          {
+            "cls": "ch57-detail",
+            "x": 1050,
+            "y": 366,
+            "w": 366,
+            "h": 300
+          }
+        ],
+        "firstCard": null,
+        "firstRow": null,
+        "firstTable": {
+          "x": 234,
+          "y": 409,
+          "w": 798,
+          "h": 630
+        },
+        "summary": {
+          "x": 224,
+          "y": 258,
+          "w": 1192,
+          "h": 84
+        },
+        "toolbar": {
+          "x": 224,
+          "y": 157,
+          "w": 1192,
+          "h": 93
+        },
+        "banner": null,
+        "scrollHeight": 900
+      },
+      "initialImages": 60,
+      "initials": 38
+    }
+  },
+  "axe": [
+    {
+      "state": "OH",
+      "seed": 42,
+      "variant": "A",
+      "scope": ".ch57-ws",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:87"
+      ]
+    },
+    {
+      "state": "OH",
+      "seed": 42,
+      "variant": "B",
+      "scope": ".ch57-ws",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:61"
+      ]
+    },
+    {
+      "state": "OH",
+      "seed": 42,
+      "variant": "C",
+      "scope": ".ch57-ws",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:68"
+      ]
+    },
+    {
+      "state": "OH",
+      "seed": 42,
+      "variant": "off",
+      "scope": "main.view",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:42"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "variant": "A",
+      "errors": [],
+      "search": {
+        "active": "people-search",
+        "count": 3,
+        "q": "Barlow",
+        "names": [
+          "Andre Barlow",
+          "Imani Barlow",
+          "Pat Barlow"
+        ],
+        "baselineCount": 3
+      },
+      "searchBefore": 98,
+      "searchRestored": true,
+      "partyFilter": {
+        "count": 37,
+        "parties": [
+          "D"
+        ]
+      },
+      "clearFilters": {
+        "ppf": "all",
+        "prf": "all",
+        "q": "",
+        "ws": true
+      },
+      "dossierOpen": {
+        "inline": true,
+        "person": 11,
+        "role": "region",
+        "aria": "Pinned dossier: Andre Barlow",
+        "visible": true,
+        "external": 0,
+        "slotId": "dossier",
+        "shellInert": false,
+        "xInert": false
+      },
+      "dossierClosed": {
+        "drawer": false,
+        "empty": true,
+        "quick": 7
+      },
+      "tabSwitch": {
+        "pch": "SS",
+        "ws": true,
+        "count": 33,
+        "chamber": "SS"
+      },
+      "former": {
+        "cards": 2,
+        "painted": 2,
+        "uniqueImages": 2,
+        "initials": 0,
+        "overlayPresent": false
+      },
+      "formerReturn": {
+        "ws": true,
+        "pch": "SH"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "B",
+      "errors": [],
+      "search": {
+        "active": "people-search",
+        "count": 3,
+        "q": "Barlow",
+        "names": [
+          "Andre Barlow",
+          "Imani Barlow",
+          "Pat Barlow"
+        ],
+        "baselineCount": 3
+      },
+      "searchBefore": 98,
+      "searchRestored": true,
+      "partyFilter": {
+        "count": 37,
+        "parties": [
+          "D"
+        ]
+      },
+      "clearFilters": {
+        "ppf": "all",
+        "prf": "all",
+        "q": "",
+        "ws": true
+      },
+      "cluster": {
+        "head": "Finance & Revenue",
+        "rows": 33,
+        "pressed": 1
+      },
+      "dossierOpen": {
+        "modal": true,
+        "mode": "modal",
+        "visible": true,
+        "scrim": true,
+        "tag": "11"
+      },
+      "dossierClosed": {
+        "modal": false,
+        "ws": true
+      },
+      "tabSwitch": {
+        "pch": "SS",
+        "ws": true,
+        "count": 11,
+        "chamber": "SS"
+      },
+      "former": {
+        "cards": 2,
+        "painted": 2,
+        "uniqueImages": 2,
+        "initials": 0,
+        "overlayPresent": false
+      },
+      "formerReturn": {
+        "ws": true,
+        "pch": "SH"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "C",
+      "errors": [],
+      "search": {
+        "active": "people-search",
+        "count": 3,
+        "q": "Barlow",
+        "names": [
+          "Andre Barlow",
+          "Imani Barlow",
+          "Pat Barlow"
+        ],
+        "baselineCount": 3
+      },
+      "searchBefore": 98,
+      "searchRestored": true,
+      "partyFilter": {
+        "count": 37,
+        "parties": [
+          "D"
+        ]
+      },
+      "clearFilters": {
+        "ppf": "all",
+        "prf": "all",
+        "q": "",
+        "ws": true
+      },
+      "dossierOpen": {
+        "inline": true,
+        "person": 11,
+        "role": "region",
+        "aria": "Pinned dossier: Andre Barlow",
+        "visible": true,
+        "external": 0,
+        "slotId": "dossier",
+        "shellInert": false,
+        "xInert": false
+      },
+      "dossierClosed": {
+        "drawer": false,
+        "empty": true,
+        "quick": 7
+      },
+      "tabSwitch": {
+        "pch": "SS",
+        "ws": true,
+        "count": 33,
+        "chamber": "SS"
+      },
+      "former": {
+        "cards": 2,
+        "painted": 2,
+        "uniqueImages": 2,
+        "initials": 0,
+        "overlayPresent": false
+      },
+      "formerReturn": {
+        "ws": true,
+        "pch": "SH"
+      },
+      "pageErrors": []
+    }
+  ],
+  "keyboard": {
+    "cycle": [
+      {
+        "v": "off",
+        "ws": false,
+        "layout": "grid"
+      },
+      {
+        "v": "A",
+        "ws": true,
+        "layout": "none"
+      },
+      {
+        "v": "B",
+        "ws": true,
+        "layout": "none"
+      },
+      {
+        "v": "C",
+        "ws": true,
+        "layout": "none"
+      },
+      {
+        "v": "off",
+        "ws": false,
+        "layout": "grid"
+      }
+    ],
+    "cycleErrors": []
+  },
+  "pixelEquality": [
+    {
+      "state": "sparse",
+      "base": {
+        "ws": false,
+        "dt": null,
+        "cards": 36,
+        "ls": 1,
+        "errs": []
+      },
+      "candidate": {
+        "ws": false,
+        "dt": null,
+        "cards": 36,
+        "ls": 1,
+        "errs": []
+      },
+      "equal": true,
+      "pixels": 1296000,
+      "differingPixels": 0,
+      "maxChannelSumDiff": 0,
+      "baseSha": "444821a44132c35e628d22b1440a634963a5d44360d399b6b1b8003f66d7ba88",
+      "candidateSha": "444821a44132c35e628d22b1440a634963a5d44360d399b6b1b8003f66d7ba88"
+    },
+    {
+      "state": "rich",
+      "base": {
+        "ws": false,
+        "dt": null,
+        "cards": 36,
+        "ls": 1,
+        "errs": []
+      },
+      "candidate": {
+        "ws": false,
+        "dt": null,
+        "cards": 36,
+        "ls": 1,
+        "errs": []
+      },
+      "equal": true,
+      "pixels": 1296000,
+      "differingPixels": 0,
+      "maxChannelSumDiff": 0,
+      "baseSha": "cf5f3032a0da9cfde9963af4458363a60c3cc538cfdd76c2194bb8fca6450c55",
+      "candidateSha": "cf5f3032a0da9cfde9963af4458363a60c3cc538cfdd76c2194bb8fca6450c55"
+    }
+  ],
+  "savePreservation": [
+    {
+      "fixture": "fixture-net22.json",
+      "sameG": true,
+      "samePf": true,
+      "noStorage": true,
+      "localStorageKeys": 1,
+      "former": {
+        "cards": 51,
+        "painted": 43,
+        "uniqueImages": 43,
+        "initials": 8,
+        "overlayPresent": false,
+        "failures": 0
+      },
+      "errors": []
+    }
+  ],
+  "failures": 0,
+  "errors": [],
+  "limitations": [
+    "Author-collected Playwright Chromium on one Windows machine; fixture state and sparse Q0 seeds; not independent visual approval.",
+    "Layout collision audit counts exact identity/image repeats across distinct roster persons; a selected member's face repeated in the pinned dossier is the same person and reported separately.",
+    "Near-duplicate metric is a perceptual face-crop MAE research aid with known limits, not a trained face recogniser.",
+    "Default-off equality is measured on sparse OH42 and rich net22 at 1440x900 against local V8.4 Game build."
+  ],
+  "baselineSummary": {
+    "visiblePeople": 216,
+    "exactImageRepeatAssignments": 28,
+    "identityRepeatAssignments": 49
+  },
+  "overlaySummary": {
+    "A": {
+      "domRenderedPeople": 674,
+      "paintedFaces": 347,
+      "initialsFallback": 327,
+      "prepassFallback": 327,
+      "uniquePaintedIdentities": 347,
+      "exactImageRepeatAssignments": 0,
+      "exactIdentityRepeatAssignments": 0,
+      "crossPersonIdentityCollisionCases": 0,
+      "nearPairCooccurrences": 125,
+      "nearMinMae": 17.68,
+      "prepassRenderedParity": true
+    },
+    "B": {
+      "domRenderedPeople": 674,
+      "paintedFaces": 347,
+      "initialsFallback": 327,
+      "prepassFallback": 327,
+      "uniquePaintedIdentities": 347,
+      "exactImageRepeatAssignments": 0,
+      "exactIdentityRepeatAssignments": 0,
+      "crossPersonIdentityCollisionCases": 0,
+      "nearPairCooccurrences": 125,
+      "nearMinMae": 17.68,
+      "prepassRenderedParity": true
+    },
+    "C": {
+      "domRenderedPeople": 674,
+      "paintedFaces": 347,
+      "initialsFallback": 327,
+      "prepassFallback": 327,
+      "uniquePaintedIdentities": 347,
+      "exactImageRepeatAssignments": 0,
+      "exactIdentityRepeatAssignments": 0,
+      "crossPersonIdentityCollisionCases": 0,
+      "nearPairCooccurrences": 125,
+      "nearMinMae": 17.68,
+      "prepassRenderedParity": true
+    }
+  },
+  "layoutDistinct": true,
+  "formerRich": {
+    "cards": 51,
+    "painted": 43,
+    "uniqueImages": 43,
+    "initials": 8,
+    "overlayPresent": false,
+    "failures": 0
+  },
+  "ch57": {
+    "panel": [
+      [
+        "OH",
+        42,
+        "D"
+      ],
+      [
+        "OH",
+        417,
+        "D"
+      ],
+      [
+        "PA",
+        42,
+        "D"
+      ],
+      [
+        "TX",
+        42,
+        "D"
+      ],
+      [
+        "CA",
+        42,
+        "D"
+      ],
+      [
+        "NE",
+        42,
+        "D"
+      ],
+      [
+        "FL",
+        77,
+        "D"
+      ],
+      [
+        "NY",
+        131,
+        "R"
+      ],
+      [
+        "WA",
+        223,
+        "D"
+      ],
+      [
+        "GA",
+        307,
+        "R"
+      ],
+      [
+        "MI",
+        401,
+        "D"
+      ],
+      [
+        "AZ",
+        503,
+        "R"
+      ]
+    ],
+    "seeds": [
+      {
+        "state": "OH",
+        "seed": 42,
+        "party": "D",
+        "chamber": "SH",
+        "chamberCount": 98,
+        "paintedOwners": 61,
+        "fallback": 37,
+        "pairs": 37,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 61,
+          "uniqueIdns": 61,
+          "initials": 37,
+          "persons": 98
+        },
+        "newIdsUsed": [
+          "cast301",
+          "cast303",
+          "cast306",
+          "cast308",
+          "cast309",
+          "cast311"
+        ],
+        "fallbackView": {
+          "A": 37,
+          "B": 8,
+          "C": 37
+        },
+        "errors": []
+      },
+      {
+        "state": "OH",
+        "seed": 417,
+        "party": "D",
+        "chamber": "SH",
+        "chamberCount": 98,
+        "paintedOwners": 61,
+        "fallback": 37,
+        "pairs": 37,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 61,
+          "uniqueIdns": 61,
+          "initials": 37,
+          "persons": 98
+        },
+        "newIdsUsed": [
+          "cast302",
+          "cast303",
+          "cast306",
+          "cast307",
+          "cast311"
+        ],
+        "fallbackView": {
+          "A": 37,
+          "B": 12,
+          "C": 37
+        },
+        "errors": []
+      },
+      {
+        "state": "PA",
+        "seed": 42,
+        "party": "D",
+        "chamber": "SH",
+        "chamberCount": 202,
+        "paintedOwners": 82,
+        "fallback": 120,
+        "pairs": 120,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 82,
+          "uniqueIdns": 82,
+          "initials": 120,
+          "persons": 202
+        },
+        "newIdsUsed": [
+          "cast301",
+          "cast306",
+          "cast308",
+          "cast309",
+          "cast310",
+          "cast311"
+        ],
+        "fallbackView": {
+          "A": 120,
+          "B": 32,
+          "C": 120
+        },
+        "errors": []
+      },
+      {
+        "state": "TX",
+        "seed": 42,
+        "party": "D",
+        "chamber": "SH",
+        "chamberCount": 149,
+        "paintedOwners": 78,
+        "fallback": 71,
+        "pairs": 71,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 78,
+          "uniqueIdns": 78,
+          "initials": 71,
+          "persons": 149
+        },
+        "newIdsUsed": [
+          "cast301",
+          "cast303",
+          "cast306",
+          "cast308",
+          "cast311"
+        ],
+        "fallbackView": {
+          "A": 71,
+          "B": 27,
+          "C": 71
+        },
+        "errors": []
+      },
+      {
+        "state": "CA",
+        "seed": 42,
+        "party": "D",
+        "chamber": "SH",
+        "chamberCount": 79,
+        "paintedOwners": 52,
+        "fallback": 27,
+        "pairs": 27,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 52,
+          "uniqueIdns": 52,
+          "initials": 27,
+          "persons": 79
+        },
+        "newIdsUsed": [
+          "cast301",
+          "cast303",
+          "cast308",
+          "cast309",
+          "cast311"
+        ],
+        "fallbackView": {
+          "A": 27,
+          "B": 9,
+          "C": 27
+        },
+        "errors": []
+      },
+      {
+        "state": "NE",
+        "seed": 42,
+        "party": "D",
+        "chamber": "SH",
+        "chamberCount": 48,
+        "paintedOwners": 35,
+        "fallback": 13,
+        "pairs": 13,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 35,
+          "uniqueIdns": 35,
+          "initials": 13,
+          "persons": 48
+        },
+        "newIdsUsed": [
+          "cast301"
+        ],
+        "fallbackView": {
+          "A": 13,
+          "B": 1,
+          "C": 13
+        },
+        "errors": []
+      },
+      {
+        "state": "FL",
+        "seed": 77,
+        "party": "D",
+        "chamber": "SH",
+        "chamberCount": 119,
+        "paintedOwners": 72,
+        "fallback": 47,
+        "pairs": 47,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 72,
+          "uniqueIdns": 72,
+          "initials": 47,
+          "persons": 119
+        },
+        "newIdsUsed": [
+          "cast301",
+          "cast302",
+          "cast303",
+          "cast306",
+          "cast307",
+          "cast308"
+        ],
+        "fallbackView": {
+          "A": 47,
+          "B": 12,
+          "C": 47
+        },
+        "errors": []
+      },
+      {
+        "state": "NY",
+        "seed": 131,
+        "party": "R",
+        "chamber": "SH",
+        "chamberCount": 149,
+        "paintedOwners": 73,
+        "fallback": 76,
+        "pairs": 76,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 73,
+          "uniqueIdns": 73,
+          "initials": 76,
+          "persons": 149
+        },
+        "newIdsUsed": [
+          "cast301",
+          "cast303",
+          "cast306",
+          "cast307",
+          "cast308"
+        ],
+        "fallbackView": {
+          "A": 76,
+          "B": 24,
+          "C": 76
+        },
+        "errors": []
+      },
+      {
+        "state": "WA",
+        "seed": 223,
+        "party": "D",
+        "chamber": "SH",
+        "chamberCount": 97,
+        "paintedOwners": 55,
+        "fallback": 42,
+        "pairs": 42,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 55,
+          "uniqueIdns": 55,
+          "initials": 42,
+          "persons": 97
+        },
+        "newIdsUsed": [
+          "cast301",
+          "cast306",
+          "cast307"
+        ],
+        "fallbackView": {
+          "A": 42,
+          "B": 14,
+          "C": 42
+        },
+        "errors": []
+      },
+      {
+        "state": "GA",
+        "seed": 307,
+        "party": "R",
+        "chamber": "SH",
+        "chamberCount": 179,
+        "paintedOwners": 82,
+        "fallback": 97,
+        "pairs": 97,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 82,
+          "uniqueIdns": 82,
+          "initials": 97,
+          "persons": 179
+        },
+        "newIdsUsed": [
+          "cast301",
+          "cast302",
+          "cast303",
+          "cast306",
+          "cast307",
+          "cast311"
+        ],
+        "fallbackView": {
+          "A": 97,
+          "B": 29,
+          "C": 97
+        },
+        "errors": []
+      },
+      {
+        "state": "MI",
+        "seed": 401,
+        "party": "D",
+        "chamber": "SH",
+        "chamberCount": 109,
+        "paintedOwners": 67,
+        "fallback": 42,
+        "pairs": 42,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 67,
+          "uniqueIdns": 67,
+          "initials": 42,
+          "persons": 109
+        },
+        "newIdsUsed": [
+          "cast303",
+          "cast306",
+          "cast307",
+          "cast308",
+          "cast309",
+          "cast311"
+        ],
+        "fallbackView": {
+          "A": 42,
+          "B": 11,
+          "C": 42
+        },
+        "errors": []
+      },
+      {
+        "state": "AZ",
+        "seed": 503,
+        "party": "R",
+        "chamber": "SH",
+        "chamberCount": 59,
+        "paintedOwners": 44,
+        "fallback": 15,
+        "pairs": 15,
+        "catalog": {
+          "version": 2,
+          "optIn": true,
+          "baseCount": 100,
+          "addedCount": 12,
+          "poolSize": 112,
+          "saveCatalog": 2
+        },
+        "invariant": true,
+        "renderedA": {
+          "painted": 44,
+          "uniqueIdns": 44,
+          "initials": 15,
+          "persons": 59
+        },
+        "newIdsUsed": [
+          "cast301"
+        ],
+        "fallbackView": {
+          "A": 15,
+          "B": 4,
+          "C": 15
+        },
+        "errors": []
+      }
+    ],
+    "stable": {
+      "cases": [
+        {
+          "state": "OH",
+          "seed": 42,
+          "invariant": true,
+          "searchShown": 98,
+          "partyShown": 37,
+          "paintedOwners": 61,
+          "fallback": 37
+        },
+        {
+          "state": "OH",
+          "seed": 417,
+          "invariant": true,
+          "searchShown": 98,
+          "partyShown": 33,
+          "paintedOwners": 61,
+          "fallback": 37
+        },
+        {
+          "state": "PA",
+          "seed": 42,
+          "invariant": true,
+          "searchShown": 202,
+          "partyShown": 107,
+          "paintedOwners": 82,
+          "fallback": 120
+        },
+        {
+          "state": "TX",
+          "seed": 42,
+          "invariant": true,
+          "searchShown": 149,
+          "partyShown": 71,
+          "paintedOwners": 78,
+          "fallback": 71
+        },
+        {
+          "state": "CA",
+          "seed": 42,
+          "invariant": true,
+          "searchShown": 79,
+          "partyShown": 72,
+          "paintedOwners": 52,
+          "fallback": 27
+        },
+        {
+          "state": "NE",
+          "seed": 42,
+          "invariant": true,
+          "searchShown": 48,
+          "partyShown": 12,
+          "paintedOwners": 35,
+          "fallback": 13
+        },
+        {
+          "state": "FL",
+          "seed": 77,
+          "invariant": true,
+          "searchShown": 119,
+          "partyShown": 50,
+          "paintedOwners": 72,
+          "fallback": 47
+        },
+        {
+          "state": "NY",
+          "seed": 131,
+          "invariant": true,
+          "searchShown": 149,
+          "partyShown": 115,
+          "paintedOwners": 73,
+          "fallback": 76
+        },
+        {
+          "state": "WA",
+          "seed": 223,
+          "invariant": true,
+          "searchShown": 97,
+          "partyShown": 72,
+          "paintedOwners": 55,
+          "fallback": 42
+        },
+        {
+          "state": "GA",
+          "seed": 307,
+          "invariant": true,
+          "searchShown": 179,
+          "partyShown": 94,
+          "paintedOwners": 82,
+          "fallback": 97
+        },
+        {
+          "state": "MI",
+          "seed": 401,
+          "invariant": true,
+          "searchShown": 109,
+          "partyShown": 49,
+          "paintedOwners": 67,
+          "fallback": 42
+        },
+        {
+          "state": "AZ",
+          "seed": 503,
+          "invariant": true,
+          "searchShown": 59,
+          "partyShown": 31,
+          "paintedOwners": 44,
+          "fallback": 15
+        }
+      ],
+      "pass": true
+    },
+    "dossier": [
+      {
+        "state": "OH",
+        "seed": 42,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 47,
+        "expectedOwner": 1,
+        "ok": true,
+        "face": "initials",
+        "person": 47,
+        "hasInitials": true,
+        "monoText": "IB",
+        "owner": "1",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 1,
+        "samePlan": true
+      },
+      {
+        "state": "OH",
+        "seed": 42,
+        "variant": "A",
+        "target": "owner",
+        "personId": 1,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "OH",
+        "seed": 42,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 47,
+        "expectedOwner": 1,
+        "ok": true,
+        "face": "initials",
+        "person": 47,
+        "hasInitials": true,
+        "monoText": "IB",
+        "owner": "1",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 1,
+        "samePlan": true
+      },
+      {
+        "state": "OH",
+        "seed": 42,
+        "variant": "C",
+        "target": "owner",
+        "personId": 1,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "OH",
+        "seed": 417,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 2,
+        "expectedOwner": 59,
+        "ok": true,
+        "face": "initials",
+        "person": 2,
+        "hasInitials": true,
+        "monoText": "RP",
+        "owner": "59",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 59,
+        "samePlan": true
+      },
+      {
+        "state": "OH",
+        "seed": 417,
+        "variant": "A",
+        "target": "owner",
+        "personId": 59,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "OH",
+        "seed": 417,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 2,
+        "expectedOwner": 59,
+        "ok": true,
+        "face": "initials",
+        "person": 2,
+        "hasInitials": true,
+        "monoText": "RP",
+        "owner": "59",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 59,
+        "samePlan": true
+      },
+      {
+        "state": "OH",
+        "seed": 417,
+        "variant": "C",
+        "target": "owner",
+        "personId": 59,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "PA",
+        "seed": 42,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 30,
+        "expectedOwner": 115,
+        "ok": true,
+        "face": "initials",
+        "person": 30,
+        "hasInitials": true,
+        "monoText": "CD",
+        "owner": "115",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 115,
+        "samePlan": true
+      },
+      {
+        "state": "PA",
+        "seed": 42,
+        "variant": "A",
+        "target": "owner",
+        "personId": 115,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "PA",
+        "seed": 42,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 30,
+        "expectedOwner": 115,
+        "ok": true,
+        "face": "initials",
+        "person": 30,
+        "hasInitials": true,
+        "monoText": "CD",
+        "owner": "115",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 115,
+        "samePlan": true
+      },
+      {
+        "state": "PA",
+        "seed": 42,
+        "variant": "C",
+        "target": "owner",
+        "personId": 115,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "TX",
+        "seed": 42,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 49,
+        "expectedOwner": 67,
+        "ok": true,
+        "face": "initials",
+        "person": 49,
+        "hasInitials": true,
+        "monoText": "SW",
+        "owner": "67",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 67,
+        "samePlan": true
+      },
+      {
+        "state": "TX",
+        "seed": 42,
+        "variant": "A",
+        "target": "owner",
+        "personId": 67,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "TX",
+        "seed": 42,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 49,
+        "expectedOwner": 67,
+        "ok": true,
+        "face": "initials",
+        "person": 49,
+        "hasInitials": true,
+        "monoText": "SW",
+        "owner": "67",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 67,
+        "samePlan": true
+      },
+      {
+        "state": "TX",
+        "seed": 42,
+        "variant": "C",
+        "target": "owner",
+        "personId": 67,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "CA",
+        "seed": 42,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 1,
+        "expectedOwner": 47,
+        "ok": true,
+        "face": "initials",
+        "person": 1,
+        "hasInitials": true,
+        "monoText": "TA",
+        "owner": "47",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 47,
+        "samePlan": true
+      },
+      {
+        "state": "CA",
+        "seed": 42,
+        "variant": "A",
+        "target": "owner",
+        "personId": 47,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "CA",
+        "seed": 42,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 1,
+        "expectedOwner": 47,
+        "ok": true,
+        "face": "initials",
+        "person": 1,
+        "hasInitials": true,
+        "monoText": "TA",
+        "owner": "47",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 47,
+        "samePlan": true
+      },
+      {
+        "state": "CA",
+        "seed": 42,
+        "variant": "C",
+        "target": "owner",
+        "personId": 47,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "NE",
+        "seed": 42,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 19,
+        "expectedOwner": 28,
+        "ok": true,
+        "face": "initials",
+        "person": 19,
+        "hasInitials": true,
+        "monoText": "DI",
+        "owner": "28",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 28,
+        "samePlan": true
+      },
+      {
+        "state": "NE",
+        "seed": 42,
+        "variant": "A",
+        "target": "owner",
+        "personId": 28,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "NE",
+        "seed": 42,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 19,
+        "expectedOwner": 28,
+        "ok": true,
+        "face": "initials",
+        "person": 19,
+        "hasInitials": true,
+        "monoText": "DI",
+        "owner": "28",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 28,
+        "samePlan": true
+      },
+      {
+        "state": "NE",
+        "seed": 42,
+        "variant": "C",
+        "target": "owner",
+        "personId": 28,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "FL",
+        "seed": 77,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 42,
+        "expectedOwner": 24,
+        "ok": true,
+        "face": "initials",
+        "person": 42,
+        "hasInitials": true,
+        "monoText": "SH",
+        "owner": "24",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 24,
+        "samePlan": true
+      },
+      {
+        "state": "FL",
+        "seed": 77,
+        "variant": "A",
+        "target": "owner",
+        "personId": 24,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "FL",
+        "seed": 77,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 42,
+        "expectedOwner": 24,
+        "ok": true,
+        "face": "initials",
+        "person": 42,
+        "hasInitials": true,
+        "monoText": "SH",
+        "owner": "24",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 24,
+        "samePlan": true
+      },
+      {
+        "state": "FL",
+        "seed": 77,
+        "variant": "C",
+        "target": "owner",
+        "personId": 24,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "NY",
+        "seed": 131,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 103,
+        "expectedOwner": 125,
+        "ok": true,
+        "face": "initials",
+        "person": 103,
+        "hasInitials": true,
+        "monoText": "LC",
+        "owner": "125",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 125,
+        "samePlan": true
+      },
+      {
+        "state": "NY",
+        "seed": 131,
+        "variant": "A",
+        "target": "owner",
+        "personId": 125,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "NY",
+        "seed": 131,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 103,
+        "expectedOwner": 125,
+        "ok": true,
+        "face": "initials",
+        "person": 103,
+        "hasInitials": true,
+        "monoText": "LC",
+        "owner": "125",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 125,
+        "samePlan": true
+      },
+      {
+        "state": "NY",
+        "seed": 131,
+        "variant": "C",
+        "target": "owner",
+        "personId": 125,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "WA",
+        "seed": 223,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 19,
+        "expectedOwner": 44,
+        "ok": true,
+        "face": "initials",
+        "person": 19,
+        "hasInitials": true,
+        "monoText": "TX",
+        "owner": "44",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 44,
+        "samePlan": true
+      },
+      {
+        "state": "WA",
+        "seed": 223,
+        "variant": "A",
+        "target": "owner",
+        "personId": 44,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "WA",
+        "seed": 223,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 19,
+        "expectedOwner": 44,
+        "ok": true,
+        "face": "initials",
+        "person": 19,
+        "hasInitials": true,
+        "monoText": "TX",
+        "owner": "44",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 44,
+        "samePlan": true
+      },
+      {
+        "state": "WA",
+        "seed": 223,
+        "variant": "C",
+        "target": "owner",
+        "personId": 44,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "GA",
+        "seed": 307,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 94,
+        "expectedOwner": 105,
+        "ok": true,
+        "face": "initials",
+        "person": 94,
+        "hasInitials": true,
+        "monoText": "LH",
+        "owner": "105",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 105,
+        "samePlan": true
+      },
+      {
+        "state": "GA",
+        "seed": 307,
+        "variant": "A",
+        "target": "owner",
+        "personId": 105,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "GA",
+        "seed": 307,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 94,
+        "expectedOwner": 105,
+        "ok": true,
+        "face": "initials",
+        "person": 94,
+        "hasInitials": true,
+        "monoText": "LH",
+        "owner": "105",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 105,
+        "samePlan": true
+      },
+      {
+        "state": "GA",
+        "seed": 307,
+        "variant": "C",
+        "target": "owner",
+        "personId": 105,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "MI",
+        "seed": 401,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 100,
+        "expectedOwner": 93,
+        "ok": true,
+        "face": "initials",
+        "person": 100,
+        "hasInitials": true,
+        "monoText": "PR",
+        "owner": "93",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 93,
+        "samePlan": true
+      },
+      {
+        "state": "MI",
+        "seed": 401,
+        "variant": "A",
+        "target": "owner",
+        "personId": 93,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "MI",
+        "seed": 401,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 100,
+        "expectedOwner": 93,
+        "ok": true,
+        "face": "initials",
+        "person": 100,
+        "hasInitials": true,
+        "monoText": "PR",
+        "owner": "93",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 93,
+        "samePlan": true
+      },
+      {
+        "state": "MI",
+        "seed": 401,
+        "variant": "C",
+        "target": "owner",
+        "personId": 93,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "AZ",
+        "seed": 503,
+        "variant": "A",
+        "target": "fallback",
+        "personId": 1,
+        "expectedOwner": 47,
+        "ok": true,
+        "face": "initials",
+        "person": 1,
+        "hasInitials": true,
+        "monoText": "MO",
+        "owner": "47",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 47,
+        "samePlan": true
+      },
+      {
+        "state": "AZ",
+        "seed": 503,
+        "variant": "A",
+        "target": "owner",
+        "personId": 47,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      },
+      {
+        "state": "AZ",
+        "seed": 503,
+        "variant": "C",
+        "target": "fallback",
+        "personId": 1,
+        "expectedOwner": 47,
+        "ok": true,
+        "face": "initials",
+        "person": 1,
+        "hasInitials": true,
+        "monoText": "MO",
+        "owner": "47",
+        "imgDisplay": "none",
+        "snapFace": "initials",
+        "snapOwner": 47,
+        "samePlan": true
+      },
+      {
+        "state": "AZ",
+        "seed": 503,
+        "variant": "C",
+        "target": "owner",
+        "personId": 47,
+        "ok": true,
+        "face": "dossier",
+        "hasInitials": false,
+        "snapFace": "painted",
+        "samePlan": true
+      }
+    ],
+    "coverage": {
+      "seeds": 12,
+      "people": 1386,
+      "paintedOwners": 762,
+      "initialsFallback": 624,
+      "newIdentitySeedUses": {
+        "cast301": 10,
+        "cast302": 3,
+        "cast303": 8,
+        "cast304": 0,
+        "cast305": 0,
+        "cast306": 9,
+        "cast307": 6,
+        "cast308": 7,
+        "cast309": 4,
+        "cast310": 1,
+        "cast311": 7,
+        "cast312": 0
+      },
+      "newIdsSeen": [
+        "cast301",
+        "cast302",
+        "cast303",
+        "cast306",
+        "cast307",
+        "cast308",
+        "cast309",
+        "cast310",
+        "cast311"
+      ],
+      "distinctNewIdsUsed": 9
+    },
+    "catalog": {
+      "addedIds": [
+        "cast301",
+        "cast302",
+        "cast303",
+        "cast304",
+        "cast305",
+        "cast306",
+        "cast307",
+        "cast308",
+        "cast309",
+        "cast310",
+        "cast311",
+        "cast312"
+      ],
+      "checks": [
+        {
+          "check": "legacy v1 frozen when loaded in opt-in page",
+          "pre": {
+            "version": 2,
+            "pool": 112
+          },
+          "samePicksAndPlan": true,
+          "frozenPool": true,
+          "sampleCount": 25,
+          "errors": []
+        },
+        {
+          "check": "v2 opt-in save loads without query, keeps picks/plan, 8-quarter age ticks",
+          "beforeTicks": {
+            "catV": 2,
+            "meAge": 36,
+            "meFile": "unique05b",
+            "catalog": {
+              "version": 2,
+              "optIn": true,
+              "baseCount": 100,
+              "addedCount": 12,
+              "poolSize": 112,
+              "saveCatalog": 2
+            }
+          },
+          "afterTicks": {
+            "q": 8,
+            "meAge": 38,
+            "meFile": "unique05b",
+            "pfEntries": 27,
+            "recordedKept": true
+          },
+          "loadPagePre": {
+            "version": 1,
+            "pool": 100
+          },
+          "samePicksPlanPid": true,
+          "activePool": true,
+          "errors": []
+        }
+      ]
+    },
+    "failures": 0
+  },
+  "generatedEnd": "2026-12-18T12:37:45.921Z",
+  "pass": true
+}

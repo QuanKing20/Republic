@@ -1,0 +1,302 @@
+{
+  "schema": "republic-ch57-r1-portrait-coverage/1",
+  "panel": [
+    [
+      "OH",
+      42,
+      "D"
+    ],
+    [
+      "OH",
+      417,
+      "D"
+    ],
+    [
+      "PA",
+      42,
+      "D"
+    ],
+    [
+      "TX",
+      42,
+      "D"
+    ],
+    [
+      "CA",
+      42,
+      "D"
+    ],
+    [
+      "NE",
+      42,
+      "D"
+    ],
+    [
+      "FL",
+      77,
+      "D"
+    ],
+    [
+      "NY",
+      131,
+      "R"
+    ],
+    [
+      "WA",
+      223,
+      "D"
+    ],
+    [
+      "GA",
+      307,
+      "R"
+    ],
+    [
+      "MI",
+      401,
+      "D"
+    ],
+    [
+      "AZ",
+      503,
+      "R"
+    ]
+  ],
+  "policy": "Catalog v2 opt-in (base 100 + 12 append-only identities); one stable face per identity per unfiltered chamber; non-owners show initials.",
+  "coverage": {
+    "seeds": 12,
+    "people": 1386,
+    "paintedOwners": 762,
+    "initialsFallback": 624,
+    "newIdentitySeedUses": {
+      "cast301": 10,
+      "cast302": 3,
+      "cast303": 8,
+      "cast304": 0,
+      "cast305": 0,
+      "cast306": 9,
+      "cast307": 6,
+      "cast308": 7,
+      "cast309": 4,
+      "cast310": 1,
+      "cast311": 7,
+      "cast312": 0
+    },
+    "newIdsSeen": [
+      "cast301",
+      "cast302",
+      "cast303",
+      "cast306",
+      "cast307",
+      "cast308",
+      "cast309",
+      "cast310",
+      "cast311"
+    ],
+    "distinctNewIdsUsed": 9
+  },
+  "seeds": [
+    {
+      "state": "OH",
+      "seed": 42,
+      "party": "D",
+      "chamberCount": 98,
+      "paintedOwners": 61,
+      "initialsFallback": 37,
+      "newIdsUsed": [
+        "cast301",
+        "cast303",
+        "cast306",
+        "cast308",
+        "cast309",
+        "cast311"
+      ]
+    },
+    {
+      "state": "OH",
+      "seed": 417,
+      "party": "D",
+      "chamberCount": 98,
+      "paintedOwners": 61,
+      "initialsFallback": 37,
+      "newIdsUsed": [
+        "cast302",
+        "cast303",
+        "cast306",
+        "cast307",
+        "cast311"
+      ]
+    },
+    {
+      "state": "PA",
+      "seed": 42,
+      "party": "D",
+      "chamberCount": 202,
+      "paintedOwners": 82,
+      "initialsFallback": 120,
+      "newIdsUsed": [
+        "cast301",
+        "cast306",
+        "cast308",
+        "cast309",
+        "cast310",
+        "cast311"
+      ]
+    },
+    {
+      "state": "TX",
+      "seed": 42,
+      "party": "D",
+      "chamberCount": 149,
+      "paintedOwners": 78,
+      "initialsFallback": 71,
+      "newIdsUsed": [
+        "cast301",
+        "cast303",
+        "cast306",
+        "cast308",
+        "cast311"
+      ]
+    },
+    {
+      "state": "CA",
+      "seed": 42,
+      "party": "D",
+      "chamberCount": 79,
+      "paintedOwners": 52,
+      "initialsFallback": 27,
+      "newIdsUsed": [
+        "cast301",
+        "cast303",
+        "cast308",
+        "cast309",
+        "cast311"
+      ]
+    },
+    {
+      "state": "NE",
+      "seed": 42,
+      "party": "D",
+      "chamberCount": 48,
+      "paintedOwners": 35,
+      "initialsFallback": 13,
+      "newIdsUsed": [
+        "cast301"
+      ]
+    },
+    {
+      "state": "FL",
+      "seed": 77,
+      "party": "D",
+      "chamberCount": 119,
+      "paintedOwners": 72,
+      "initialsFallback": 47,
+      "newIdsUsed": [
+        "cast301",
+        "cast302",
+        "cast303",
+        "cast306",
+        "cast307",
+        "cast308"
+      ]
+    },
+    {
+      "state": "NY",
+      "seed": 131,
+      "party": "R",
+      "chamberCount": 149,
+      "paintedOwners": 73,
+      "initialsFallback": 76,
+      "newIdsUsed": [
+        "cast301",
+        "cast303",
+        "cast306",
+        "cast307",
+        "cast308"
+      ]
+    },
+    {
+      "state": "WA",
+      "seed": 223,
+      "party": "D",
+      "chamberCount": 97,
+      "paintedOwners": 55,
+      "initialsFallback": 42,
+      "newIdsUsed": [
+        "cast301",
+        "cast306",
+        "cast307"
+      ]
+    },
+    {
+      "state": "GA",
+      "seed": 307,
+      "party": "R",
+      "chamberCount": 179,
+      "paintedOwners": 82,
+      "initialsFallback": 97,
+      "newIdsUsed": [
+        "cast301",
+        "cast302",
+        "cast303",
+        "cast306",
+        "cast307",
+        "cast311"
+      ]
+    },
+    {
+      "state": "MI",
+      "seed": 401,
+      "party": "D",
+      "chamberCount": 109,
+      "paintedOwners": 67,
+      "initialsFallback": 42,
+      "newIdsUsed": [
+        "cast303",
+        "cast306",
+        "cast307",
+        "cast308",
+        "cast309",
+        "cast311"
+      ]
+    },
+    {
+      "state": "AZ",
+      "seed": 503,
+      "party": "R",
+      "chamberCount": 59,
+      "paintedOwners": 44,
+      "initialsFallback": 15,
+      "newIdsUsed": [
+        "cast301"
+      ]
+    }
+  ],
+  "totals": {
+    "identities": 112,
+    "newIdentities": 12,
+    "stageFiles": 60,
+    "stagePixels": "640x800",
+    "framedBytes": 1500646,
+    "initialsShare": "624/1386 = 45.0%",
+    "unusedNewIdsInPanel": [
+      "cast304",
+      "cast305",
+      "cast312"
+    ]
+  },
+  "ageSheets": [
+    "docs/ch57-r1/age-sheets/pilot-01.jpg",
+    "docs/ch57-r1/age-sheets/pilot-02.jpg",
+    "docs/ch57-r1/age-sheets/pilot-03.jpg",
+    "docs/ch57-r1/age-sheets/pilot-04.jpg"
+  ],
+  "catalog": {
+    "baseCount": 100,
+    "addedCount": 12,
+    "baseIndexHashMode": "canonical-lf",
+    "baseIndexSha256": "c723279d0314da7d3743e4a611382a5bc788c2844d160b34a317020074d33d72",
+    "baseIndexGitBlob": "b5e5644bc160a566507ff4a023098c6ec392d836",
+    "baseIndexSha256LegacyCrlf": "845beb2399ca42eee0d10f0328d21b75a615e47661ce73e1c447e2e4c81a597a"
+  }
+}

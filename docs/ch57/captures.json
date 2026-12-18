@@ -1,0 +1,2412 @@
+{
+  "schema": "republic-ch57-people-captures/1",
+  "baseGame": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-people-redesign\\dist\\ChamberV84\\Game",
+  "candGame": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-people-redesign\\dist\\ChamberV84PeopleCh57\\Game",
+  "generated": "2026-12-18T12:37:52.033Z",
+  "sizes": [
+    [
+      1280,
+      720,
+      "1280x720"
+    ],
+    [
+      1440,
+      900,
+      "1440x900"
+    ],
+    [
+      1920,
+      1080,
+      "1920x1080"
+    ],
+    [
+      2560,
+      1600,
+      "2560x1600"
+    ]
+  ],
+  "states": [
+    "sparse",
+    "rich"
+  ],
+  "modes": [
+    "baseline",
+    "A",
+    "B",
+    "C"
+  ],
+  "captures": [
+    {
+      "state": "sparse",
+      "mode": "baseline",
+      "size": "1280x720",
+      "overlay": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 0,
+      "rosterPainted": 0,
+      "uniquePainted": 0,
+      "rosterInitials": 0,
+      "imgCount": 0,
+      "prepass": null,
+      "selected": null,
+      "cluster": null,
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 0,
+      "visibleInitials": 0,
+      "panels": [],
+      "headings": [],
+      "file": "docs/ch57/screenshots/sparse-baseline-1280x720.jpg",
+      "bytes": 151192,
+      "sha256": "69c6e23c273c7671a8839d92f3acf1686911b090c326bea91a2f44753323f36a",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "A",
+      "size": "1280x720",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 60,
+      "uniquePainted": 60,
+      "rosterInitials": 38,
+      "imgCount": 60,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 60,
+        "fallbackInView": 38
+      },
+      "selected": {
+        "id": 11,
+        "name": "Andre Barlow"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 11,
+      "visibleRoster": 4,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 208,
+          "y": 157,
+          "w": 1048,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 208,
+          "y": 258,
+          "w": 1048,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-lead",
+          "x": 208,
+          "y": 366,
+          "w": 204,
+          "h": 700
+        },
+        {
+          "cls": "ch57-roster",
+          "x": 420,
+          "y": 366,
+          "w": 498,
+          "h": 7334
+        },
+        {
+          "cls": "ch57-dossier",
+          "x": 926,
+          "y": 366,
+          "w": 330,
+          "h": 700
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Who holds the gavel",
+        "Showing 98 of 98 colleagues",
+        "Selected member"
+      ],
+      "file": "docs/ch57/screenshots/sparse-A-1280x720.jpg",
+      "bytes": 178700,
+      "sha256": "99b81d92e9db9728fe6466bb1371d7cc03795ec0b7d4488c53d1b8b14bc33831",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "B",
+      "size": "1280x720",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 33,
+      "rosterPainted": 22,
+      "uniquePainted": 22,
+      "rosterInitials": 11,
+      "imgCount": 22,
+      "prepass": {
+        "shown": 33,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 22,
+        "fallbackInView": 11
+      },
+      "selected": null,
+      "cluster": {
+        "kind": "cm",
+        "id": "fin"
+      },
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 3,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 208,
+          "y": 183,
+          "w": 1048,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 208,
+          "y": 284,
+          "w": 1048,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-clusters",
+          "x": 208,
+          "y": 392,
+          "w": 198,
+          "h": 535
+        },
+        {
+          "cls": "ch57-clusterpane",
+          "x": 414,
+          "y": 392,
+          "w": 574,
+          "h": 2592
+        },
+        {
+          "cls": "ch57-context ch57-context-b",
+          "x": 996,
+          "y": 392,
+          "w": 260,
+          "h": 2395
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Committees and caucuses"
+      ],
+      "file": "docs/ch57/screenshots/sparse-B-1280x720.jpg",
+      "bytes": 163300,
+      "sha256": "9fc719a1c84a02fe29983604681f9840e09bfc4284aa966cd64321ad705274f5",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "C",
+      "size": "1280x720",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 60,
+      "uniquePainted": 60,
+      "rosterInitials": 38,
+      "imgCount": 60,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 60,
+        "fallbackInView": 38
+      },
+      "selected": {
+        "id": 11,
+        "name": "Andre Barlow"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 11,
+      "visibleRoster": 4,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 208,
+          "y": 157,
+          "w": 1048,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 208,
+          "y": 258,
+          "w": 1048,
+          "h": 84
+        },
+        {
+          "cls": "ch57-dirwrap",
+          "x": 208,
+          "y": 366,
+          "w": 710,
+          "h": 503
+        },
+        {
+          "cls": "ch57-detail",
+          "x": 926,
+          "y": 366,
+          "w": 330,
+          "h": 700
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Member file"
+      ],
+      "file": "docs/ch57/screenshots/sparse-C-1280x720.jpg",
+      "bytes": 158730,
+      "sha256": "3cb9b3baf2bdcde09bf2549573f2a9e6bfaebbadb5d4426d776bd0c2ca20be74",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "baseline",
+      "size": "1440x900",
+      "overlay": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 0,
+      "rosterPainted": 0,
+      "uniquePainted": 0,
+      "rosterInitials": 0,
+      "imgCount": 0,
+      "prepass": null,
+      "selected": null,
+      "cluster": null,
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 0,
+      "visibleInitials": 0,
+      "panels": [],
+      "headings": [],
+      "file": "docs/ch57/screenshots/sparse-baseline-1440x900.jpg",
+      "bytes": 193842,
+      "sha256": "c955d600bbfb9fd0c3a07a69a8e9d40ea1c3b192cd21d35bc75f13dc3d9f7527",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "A",
+      "size": "1440x900",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 60,
+      "uniquePainted": 60,
+      "rosterInitials": 38,
+      "imgCount": 60,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 60,
+        "fallbackInView": 38
+      },
+      "selected": {
+        "id": 11,
+        "name": "Andre Barlow"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 11,
+      "visibleRoster": 8,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 224,
+          "y": 157,
+          "w": 1192,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 224,
+          "y": 258,
+          "w": 1192,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-lead",
+          "x": 224,
+          "y": 366,
+          "w": 232,
+          "h": 880
+        },
+        {
+          "cls": "ch57-roster",
+          "x": 464,
+          "y": 366,
+          "w": 572,
+          "h": 7132
+        },
+        {
+          "cls": "ch57-dossier",
+          "x": 1044,
+          "y": 366,
+          "w": 372,
+          "h": 880
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Who holds the gavel",
+        "Showing 98 of 98 colleagues",
+        "Selected member"
+      ],
+      "file": "docs/ch57/screenshots/sparse-A-1440x900.jpg",
+      "bytes": 239292,
+      "sha256": "b911fcc68ca3d9b04d894341dd24bdc59af9c0b7d3a63d12f3afad2a559c3fec",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "B",
+      "size": "1440x900",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 33,
+      "rosterPainted": 22,
+      "uniquePainted": 22,
+      "rosterInitials": 11,
+      "imgCount": 22,
+      "prepass": {
+        "shown": 33,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 22,
+        "fallbackInView": 11
+      },
+      "selected": null,
+      "cluster": {
+        "kind": "cm",
+        "id": "fin"
+      },
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 6,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 224,
+          "y": 183,
+          "w": 1192,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 224,
+          "y": 284,
+          "w": 1192,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-clusters",
+          "x": 224,
+          "y": 392,
+          "w": 218,
+          "h": 517
+        },
+        {
+          "cls": "ch57-clusterpane",
+          "x": 450,
+          "y": 392,
+          "w": 666,
+          "h": 2587
+        },
+        {
+          "cls": "ch57-context ch57-context-b",
+          "x": 1124,
+          "y": 392,
+          "w": 292,
+          "h": 2122
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Committees and caucuses"
+      ],
+      "file": "docs/ch57/screenshots/sparse-B-1440x900.jpg",
+      "bytes": 214227,
+      "sha256": "fd6abe61a8ac13a210a60f69ee62d16c92a46525d064f26f96856bc4bd209aff",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "C",
+      "size": "1440x900",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 60,
+      "uniquePainted": 60,
+      "rosterInitials": 38,
+      "imgCount": 60,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 60,
+        "fallbackInView": 38
+      },
+      "selected": {
+        "id": 11,
+        "name": "Andre Barlow"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 11,
+      "visibleRoster": 8,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 224,
+          "y": 157,
+          "w": 1192,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 224,
+          "y": 258,
+          "w": 1192,
+          "h": 84
+        },
+        {
+          "cls": "ch57-dirwrap",
+          "x": 224,
+          "y": 366,
+          "w": 818,
+          "h": 683
+        },
+        {
+          "cls": "ch57-detail",
+          "x": 1050,
+          "y": 366,
+          "w": 366,
+          "h": 880
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Member file"
+      ],
+      "file": "docs/ch57/screenshots/sparse-C-1440x900.jpg",
+      "bytes": 208830,
+      "sha256": "e09a4f04f77d91bd17b98225369f16e83588c2b449af51842544b535817cf1d4",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "baseline",
+      "size": "1920x1080",
+      "overlay": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 0,
+      "rosterPainted": 0,
+      "uniquePainted": 0,
+      "rosterInitials": 0,
+      "imgCount": 0,
+      "prepass": null,
+      "selected": null,
+      "cluster": null,
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 0,
+      "visibleInitials": 0,
+      "panels": [],
+      "headings": [],
+      "file": "docs/ch57/screenshots/sparse-baseline-1920x1080.jpg",
+      "bytes": 287110,
+      "sha256": "4e1f5b5963c84cba54c976614b93ca871c2ddcce2823201a0227182c8696038a",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "A",
+      "size": "1920x1080",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 60,
+      "uniquePainted": 60,
+      "rosterInitials": 38,
+      "imgCount": 60,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 60,
+        "fallbackInView": 38
+      },
+      "selected": {
+        "id": 11,
+        "name": "Andre Barlow"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 11,
+      "visibleRoster": 15,
+      "visibleInitials": 2,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 244,
+          "y": 161,
+          "w": 1632,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 244,
+          "y": 262,
+          "w": 1632,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-lead",
+          "x": 244,
+          "y": 370,
+          "w": 232,
+          "h": 984
+        },
+        {
+          "cls": "ch57-roster",
+          "x": 484,
+          "y": 370,
+          "w": 1012,
+          "h": 4691
+        },
+        {
+          "cls": "ch57-dossier",
+          "x": 1504,
+          "y": 370,
+          "w": 372,
+          "h": 1060
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Who holds the gavel",
+        "Showing 98 of 98 colleagues",
+        "Selected member"
+      ],
+      "file": "docs/ch57/screenshots/sparse-A-1920x1080.jpg",
+      "bytes": 353223,
+      "sha256": "ae36a902a1fc3770dd73cbaba20e8984eb08153aa62344940e53aac5d76b51c9",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "B",
+      "size": "1920x1080",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 33,
+      "rosterPainted": 22,
+      "uniquePainted": 22,
+      "rosterInitials": 11,
+      "imgCount": 22,
+      "prepass": {
+        "shown": 33,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 22,
+        "fallbackInView": 11
+      },
+      "selected": null,
+      "cluster": {
+        "kind": "cm",
+        "id": "fin"
+      },
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 8,
+      "visibleInitials": 1,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 244,
+          "y": 187,
+          "w": 1632,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 244,
+          "y": 288,
+          "w": 1632,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-clusters",
+          "x": 244,
+          "y": 396,
+          "w": 218,
+          "h": 517
+        },
+        {
+          "cls": "ch57-clusterpane",
+          "x": 470,
+          "y": 396,
+          "w": 1106,
+          "h": 2587
+        },
+        {
+          "cls": "ch57-context ch57-context-b",
+          "x": 1584,
+          "y": 396,
+          "w": 292,
+          "h": 2122
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Committees and caucuses"
+      ],
+      "file": "docs/ch57/screenshots/sparse-B-1920x1080.jpg",
+      "bytes": 280282,
+      "sha256": "6847f5fac1bcd1d8b803c767ef93c025c31943bc5707df7628f505d8cf1232cf",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "C",
+      "size": "1920x1080",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 60,
+      "uniquePainted": 60,
+      "rosterInitials": 38,
+      "imgCount": 60,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 60,
+        "fallbackInView": 38
+      },
+      "selected": {
+        "id": 11,
+        "name": "Andre Barlow"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 11,
+      "visibleRoster": 10,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 244,
+          "y": 161,
+          "w": 1632,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 244,
+          "y": 262,
+          "w": 1632,
+          "h": 84
+        },
+        {
+          "cls": "ch57-dirwrap",
+          "x": 244,
+          "y": 370,
+          "w": 1258,
+          "h": 863
+        },
+        {
+          "cls": "ch57-detail",
+          "x": 1510,
+          "y": 370,
+          "w": 366,
+          "h": 1060
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Member file"
+      ],
+      "file": "docs/ch57/screenshots/sparse-C-1920x1080.jpg",
+      "bytes": 259333,
+      "sha256": "04896f90d60b65c706b1ccf5a3c3099716a5512732dfccbb3cc64484587575aa",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "baseline",
+      "size": "2560x1600",
+      "overlay": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 0,
+      "rosterPainted": 0,
+      "uniquePainted": 0,
+      "rosterInitials": 0,
+      "imgCount": 0,
+      "prepass": null,
+      "selected": null,
+      "cluster": null,
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 0,
+      "visibleInitials": 0,
+      "panels": [],
+      "headings": [],
+      "file": "docs/ch57/screenshots/sparse-baseline-2560x1600.jpg",
+      "bytes": 459920,
+      "sha256": "61a5b6523db00ab11a2c6c26d3ec4a897aeafd9c900d32d3cef1ee4e4f01fb50",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "A",
+      "size": "2560x1600",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 60,
+      "uniquePainted": 60,
+      "rosterInitials": 38,
+      "imgCount": 60,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 60,
+        "fallbackInView": 38
+      },
+      "selected": {
+        "id": 11,
+        "name": "Andre Barlow"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 11,
+      "visibleRoster": 18,
+      "visibleInitials": 2,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 328,
+          "y": 220,
+          "w": 2171,
+          "h": 124
+        },
+        {
+          "cls": "people-summary c",
+          "x": 328,
+          "y": 354,
+          "w": 2171,
+          "h": 111
+        },
+        {
+          "cls": "ch57-rail ch57-lead",
+          "x": 328,
+          "y": 497,
+          "w": 309,
+          "h": 1283
+        },
+        {
+          "cls": "ch57-roster",
+          "x": 648,
+          "y": 497,
+          "w": 1344,
+          "h": 6229
+        },
+        {
+          "cls": "ch57-dossier",
+          "x": 2003,
+          "y": 497,
+          "w": 496,
+          "h": 1630
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Who holds the gavel",
+        "Showing 98 of 98 colleagues",
+        "Selected member"
+      ],
+      "file": "docs/ch57/screenshots/sparse-A-2560x1600.jpg",
+      "bytes": 582383,
+      "sha256": "6dc292c99b9b94332cdcb5eb0268b0b07368dc7e988dd763af36739c7c62dc90",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "B",
+      "size": "2560x1600",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 33,
+      "rosterPainted": 22,
+      "uniquePainted": 22,
+      "rosterInitials": 11,
+      "imgCount": 22,
+      "prepass": {
+        "shown": 33,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 22,
+        "fallbackInView": 11
+      },
+      "selected": null,
+      "cluster": {
+        "kind": "cm",
+        "id": "fin"
+      },
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 10,
+      "visibleInitials": 2,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 328,
+          "y": 254,
+          "w": 2171,
+          "h": 124
+        },
+        {
+          "cls": "people-summary c",
+          "x": 328,
+          "y": 389,
+          "w": 2171,
+          "h": 111
+        },
+        {
+          "cls": "ch57-rail ch57-clusters",
+          "x": 328,
+          "y": 531,
+          "w": 291,
+          "h": 679
+        },
+        {
+          "cls": "ch57-clusterpane",
+          "x": 629,
+          "y": 531,
+          "w": 1470,
+          "h": 3423
+        },
+        {
+          "cls": "ch57-context ch57-context-b",
+          "x": 2109,
+          "y": 531,
+          "w": 389,
+          "h": 3090
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Committees and caucuses"
+      ],
+      "file": "docs/ch57/screenshots/sparse-B-2560x1600.jpg",
+      "bytes": 440067,
+      "sha256": "a5da5f53a6a4beeba9ae2f0d80c63e2ab4bdc2c664f2d48f622415410caefff5",
+      "pageErrors": []
+    },
+    {
+      "state": "sparse",
+      "mode": "C",
+      "size": "2560x1600",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 60,
+      "uniquePainted": 60,
+      "rosterInitials": 38,
+      "imgCount": 60,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 60,
+        "fallback": 38,
+        "paintedInView": 60,
+        "fallbackInView": 38
+      },
+      "selected": {
+        "id": 11,
+        "name": "Andre Barlow"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 11,
+      "visibleRoster": 12,
+      "visibleInitials": 1,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 328,
+          "y": 220,
+          "w": 2171,
+          "h": 124
+        },
+        {
+          "cls": "people-summary c",
+          "x": 328,
+          "y": 354,
+          "w": 2171,
+          "h": 111
+        },
+        {
+          "cls": "ch57-dirwrap",
+          "x": 328,
+          "y": 497,
+          "w": 1672,
+          "h": 1843
+        },
+        {
+          "cls": "ch57-detail",
+          "x": 2011,
+          "y": 497,
+          "w": 488,
+          "h": 1662
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Member file"
+      ],
+      "file": "docs/ch57/screenshots/sparse-C-2560x1600.jpg",
+      "bytes": 414521,
+      "sha256": "d4bf3cec6e5da69ab22deb67d254cb893ef6f9a3b4c6a65202bcc329aef71885",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "baseline",
+      "size": "1280x720",
+      "overlay": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 0,
+      "rosterPainted": 0,
+      "uniquePainted": 0,
+      "rosterInitials": 0,
+      "imgCount": 0,
+      "prepass": null,
+      "selected": null,
+      "cluster": null,
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 0,
+      "visibleInitials": 0,
+      "panels": [],
+      "headings": [],
+      "file": "docs/ch57/screenshots/rich-baseline-1280x720.jpg",
+      "bytes": 149564,
+      "sha256": "ca0beaf57064bd02110f0cf968eef2c2d60e06b14e27868afb1add5bbcbee71b",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "A",
+      "size": "1280x720",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 57,
+      "uniquePainted": 57,
+      "rosterInitials": 41,
+      "imgCount": 57,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 57,
+        "fallbackInView": 41
+      },
+      "selected": {
+        "id": 45,
+        "name": "Kofi Cole"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 45,
+      "visibleRoster": 4,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 208,
+          "y": 157,
+          "w": 1048,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 208,
+          "y": 258,
+          "w": 1048,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-lead",
+          "x": 208,
+          "y": 366,
+          "w": 204,
+          "h": 700
+        },
+        {
+          "cls": "ch57-roster",
+          "x": 420,
+          "y": 366,
+          "w": 498,
+          "h": 7311
+        },
+        {
+          "cls": "ch57-dossier",
+          "x": 926,
+          "y": 366,
+          "w": 330,
+          "h": 700
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Who holds the gavel",
+        "Showing 98 of 98 colleagues",
+        "Selected member"
+      ],
+      "file": "docs/ch57/screenshots/rich-A-1280x720.jpg",
+      "bytes": 180643,
+      "sha256": "2edfd24435b9a03a39d71e3146f1e3476118c10c83090605a49be9198ae96cab",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "B",
+      "size": "1280x720",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 5,
+      "rosterPainted": 2,
+      "uniquePainted": 2,
+      "rosterInitials": 3,
+      "imgCount": 2,
+      "prepass": {
+        "shown": 5,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 2,
+        "fallbackInView": 3
+      },
+      "selected": null,
+      "cluster": {
+        "kind": "cau",
+        "id": "2"
+      },
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 3,
+      "visibleInitials": 1,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 208,
+          "y": 183,
+          "w": 1048,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 208,
+          "y": 284,
+          "w": 1048,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-clusters",
+          "x": 208,
+          "y": 392,
+          "w": 198,
+          "h": 700
+        },
+        {
+          "cls": "ch57-clusterpane",
+          "x": 414,
+          "y": 392,
+          "w": 574,
+          "h": 503
+        },
+        {
+          "cls": "ch57-context ch57-context-b",
+          "x": 996,
+          "y": 392,
+          "w": 260,
+          "h": 3398
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Committees and caucuses"
+      ],
+      "file": "docs/ch57/screenshots/rich-B-1280x720.jpg",
+      "bytes": 160211,
+      "sha256": "fc965c7629c707767fa2b4f42bd00a7061b12a0b998242d2fc6d348cf868a3b5",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "C",
+      "size": "1280x720",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 57,
+      "uniquePainted": 57,
+      "rosterInitials": 41,
+      "imgCount": 57,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 57,
+        "fallbackInView": 41
+      },
+      "selected": {
+        "id": 45,
+        "name": "Kofi Cole"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 45,
+      "visibleRoster": 5,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 208,
+          "y": 157,
+          "w": 1048,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 208,
+          "y": 258,
+          "w": 1048,
+          "h": 84
+        },
+        {
+          "cls": "ch57-dirwrap",
+          "x": 208,
+          "y": 366,
+          "w": 710,
+          "h": 503
+        },
+        {
+          "cls": "ch57-detail",
+          "x": 926,
+          "y": 366,
+          "w": 330,
+          "h": 700
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Member file"
+      ],
+      "file": "docs/ch57/screenshots/rich-C-1280x720.jpg",
+      "bytes": 165578,
+      "sha256": "5bcff6997979abbdf1a6b82ca7896ed02420e18f3174c11a62911fed1f8576b4",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "baseline",
+      "size": "1440x900",
+      "overlay": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 0,
+      "rosterPainted": 0,
+      "uniquePainted": 0,
+      "rosterInitials": 0,
+      "imgCount": 0,
+      "prepass": null,
+      "selected": null,
+      "cluster": null,
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 0,
+      "visibleInitials": 0,
+      "panels": [],
+      "headings": [],
+      "file": "docs/ch57/screenshots/rich-baseline-1440x900.jpg",
+      "bytes": 191561,
+      "sha256": "25f3e176fc6e2c64d935b5fa7b94e84a695089a8ef5c1dda50a118657d48aaad",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "A",
+      "size": "1440x900",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 57,
+      "uniquePainted": 57,
+      "rosterInitials": 41,
+      "imgCount": 57,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 57,
+        "fallbackInView": 41
+      },
+      "selected": {
+        "id": 45,
+        "name": "Kofi Cole"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 45,
+      "visibleRoster": 8,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 224,
+          "y": 157,
+          "w": 1192,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 224,
+          "y": 258,
+          "w": 1192,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-lead",
+          "x": 224,
+          "y": 366,
+          "w": 232,
+          "h": 880
+        },
+        {
+          "cls": "ch57-roster",
+          "x": 464,
+          "y": 366,
+          "w": 572,
+          "h": 6416
+        },
+        {
+          "cls": "ch57-dossier",
+          "x": 1044,
+          "y": 366,
+          "w": 372,
+          "h": 880
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Who holds the gavel",
+        "Showing 98 of 98 colleagues",
+        "Selected member"
+      ],
+      "file": "docs/ch57/screenshots/rich-A-1440x900.jpg",
+      "bytes": 245667,
+      "sha256": "cdc57846d90d61d2cd06ac75ba5a3ed271eb593bf8e6cab6b4b71306175e6d4f",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "B",
+      "size": "1440x900",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 5,
+      "rosterPainted": 2,
+      "uniquePainted": 2,
+      "rosterInitials": 3,
+      "imgCount": 2,
+      "prepass": {
+        "shown": 5,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 2,
+        "fallbackInView": 3
+      },
+      "selected": null,
+      "cluster": {
+        "kind": "cau",
+        "id": "2"
+      },
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 5,
+      "visibleInitials": 3,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 224,
+          "y": 183,
+          "w": 1192,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 224,
+          "y": 284,
+          "w": 1192,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-clusters",
+          "x": 224,
+          "y": 392,
+          "w": 218,
+          "h": 741
+        },
+        {
+          "cls": "ch57-clusterpane",
+          "x": 450,
+          "y": 392,
+          "w": 666,
+          "h": 503
+        },
+        {
+          "cls": "ch57-context ch57-context-b",
+          "x": 1124,
+          "y": 392,
+          "w": 292,
+          "h": 2880
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Committees and caucuses"
+      ],
+      "file": "docs/ch57/screenshots/rich-B-1440x900.jpg",
+      "bytes": 209583,
+      "sha256": "2e05077e0f2cca51177e8eb6d82a2b83673d6632aa2ac50e5f9eb645510a33a4",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "C",
+      "size": "1440x900",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 57,
+      "uniquePainted": 57,
+      "rosterInitials": 41,
+      "imgCount": 57,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 57,
+        "fallbackInView": 41
+      },
+      "selected": {
+        "id": 45,
+        "name": "Kofi Cole"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 45,
+      "visibleRoster": 8,
+      "visibleInitials": 0,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 224,
+          "y": 157,
+          "w": 1192,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 224,
+          "y": 258,
+          "w": 1192,
+          "h": 84
+        },
+        {
+          "cls": "ch57-dirwrap",
+          "x": 224,
+          "y": 366,
+          "w": 818,
+          "h": 683
+        },
+        {
+          "cls": "ch57-detail",
+          "x": 1050,
+          "y": 366,
+          "w": 366,
+          "h": 880
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Member file"
+      ],
+      "file": "docs/ch57/screenshots/rich-C-1440x900.jpg",
+      "bytes": 211261,
+      "sha256": "31d80bfc124872723b6f053e19d59c2b836149716e2091d44a5d015cc2ef8656",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "baseline",
+      "size": "1920x1080",
+      "overlay": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 0,
+      "rosterPainted": 0,
+      "uniquePainted": 0,
+      "rosterInitials": 0,
+      "imgCount": 0,
+      "prepass": null,
+      "selected": null,
+      "cluster": null,
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 0,
+      "visibleInitials": 0,
+      "panels": [],
+      "headings": [],
+      "file": "docs/ch57/screenshots/rich-baseline-1920x1080.jpg",
+      "bytes": 280976,
+      "sha256": "9d65a467dca61cfe3b6198d9b8a668adb1cc9212942bd98093f928c800dd6cfe",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "A",
+      "size": "1920x1080",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 57,
+      "uniquePainted": 57,
+      "rosterInitials": 41,
+      "imgCount": 57,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 57,
+        "fallbackInView": 41
+      },
+      "selected": {
+        "id": 45,
+        "name": "Kofi Cole"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 45,
+      "visibleRoster": 15,
+      "visibleInitials": 1,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 244,
+          "y": 161,
+          "w": 1632,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 244,
+          "y": 262,
+          "w": 1632,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-lead",
+          "x": 244,
+          "y": 370,
+          "w": 232,
+          "h": 984
+        },
+        {
+          "cls": "ch57-roster",
+          "x": 484,
+          "y": 370,
+          "w": 1012,
+          "h": 4696
+        },
+        {
+          "cls": "ch57-dossier",
+          "x": 1504,
+          "y": 370,
+          "w": 372,
+          "h": 1060
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Who holds the gavel",
+        "Showing 98 of 98 colleagues",
+        "Selected member"
+      ],
+      "file": "docs/ch57/screenshots/rich-A-1920x1080.jpg",
+      "bytes": 350136,
+      "sha256": "7b6ac47830086eee872c61a8c78d28d0ff5d340f1333d320e7057312e55fb60a",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "B",
+      "size": "1920x1080",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 5,
+      "rosterPainted": 2,
+      "uniquePainted": 2,
+      "rosterInitials": 3,
+      "imgCount": 2,
+      "prepass": {
+        "shown": 5,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 2,
+        "fallbackInView": 3
+      },
+      "selected": null,
+      "cluster": {
+        "kind": "cau",
+        "id": "2"
+      },
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 5,
+      "visibleInitials": 3,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 244,
+          "y": 187,
+          "w": 1632,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 244,
+          "y": 288,
+          "w": 1632,
+          "h": 84
+        },
+        {
+          "cls": "ch57-rail ch57-clusters",
+          "x": 244,
+          "y": 396,
+          "w": 218,
+          "h": 741
+        },
+        {
+          "cls": "ch57-clusterpane",
+          "x": 470,
+          "y": 396,
+          "w": 1106,
+          "h": 503
+        },
+        {
+          "cls": "ch57-context ch57-context-b",
+          "x": 1584,
+          "y": 396,
+          "w": 292,
+          "h": 2880
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Committees and caucuses"
+      ],
+      "file": "docs/ch57/screenshots/rich-B-1920x1080.jpg",
+      "bytes": 264784,
+      "sha256": "327a07d441ea4d85cca8332b82332f4f1ffde288c90a028cbc88085ab85ed111",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "C",
+      "size": "1920x1080",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 57,
+      "uniquePainted": 57,
+      "rosterInitials": 41,
+      "imgCount": 57,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 57,
+        "fallbackInView": 41
+      },
+      "selected": {
+        "id": 45,
+        "name": "Kofi Cole"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 45,
+      "visibleRoster": 10,
+      "visibleInitials": 1,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 244,
+          "y": 161,
+          "w": 1632,
+          "h": 93
+        },
+        {
+          "cls": "people-summary c",
+          "x": 244,
+          "y": 262,
+          "w": 1632,
+          "h": 84
+        },
+        {
+          "cls": "ch57-dirwrap",
+          "x": 244,
+          "y": 370,
+          "w": 1258,
+          "h": 863
+        },
+        {
+          "cls": "ch57-detail",
+          "x": 1510,
+          "y": 370,
+          "w": 366,
+          "h": 1060
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Member file"
+      ],
+      "file": "docs/ch57/screenshots/rich-C-1920x1080.jpg",
+      "bytes": 265463,
+      "sha256": "173791e0642467b3cf689c6e135bc9389c8ca46ac086d000e6492d9a9584c13d",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "baseline",
+      "size": "2560x1600",
+      "overlay": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 0,
+      "rosterPainted": 0,
+      "uniquePainted": 0,
+      "rosterInitials": 0,
+      "imgCount": 0,
+      "prepass": null,
+      "selected": null,
+      "cluster": null,
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 0,
+      "visibleInitials": 0,
+      "panels": [],
+      "headings": [],
+      "file": "docs/ch57/screenshots/rich-baseline-2560x1600.jpg",
+      "bytes": 447179,
+      "sha256": "944d1339eef732d3bbdfc18af0246dad6c31c7cf26e3caef0af9ca802c68253d",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "A",
+      "size": "2560x1600",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 57,
+      "uniquePainted": 57,
+      "rosterInitials": 41,
+      "imgCount": 57,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 57,
+        "fallbackInView": 41
+      },
+      "selected": {
+        "id": 45,
+        "name": "Kofi Cole"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 45,
+      "visibleRoster": 18,
+      "visibleInitials": 3,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 328,
+          "y": 220,
+          "w": 2171,
+          "h": 124
+        },
+        {
+          "cls": "people-summary c",
+          "x": 328,
+          "y": 354,
+          "w": 2171,
+          "h": 111
+        },
+        {
+          "cls": "ch57-rail ch57-lead",
+          "x": 328,
+          "y": 497,
+          "w": 309,
+          "h": 1283
+        },
+        {
+          "cls": "ch57-roster",
+          "x": 648,
+          "y": 497,
+          "w": 1344,
+          "h": 6235
+        },
+        {
+          "cls": "ch57-dossier",
+          "x": 2003,
+          "y": 497,
+          "w": 496,
+          "h": 2106
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Who holds the gavel",
+        "Showing 98 of 98 colleagues",
+        "Selected member"
+      ],
+      "file": "docs/ch57/screenshots/rich-A-2560x1600.jpg",
+      "bytes": 577972,
+      "sha256": "9c928124666865c9c9884eb782cf1cc4dee6175bfa011127910cc384cb815a96",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "B",
+      "size": "2560x1600",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 5,
+      "rosterPainted": 2,
+      "uniquePainted": 2,
+      "rosterInitials": 3,
+      "imgCount": 2,
+      "prepass": {
+        "shown": 5,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 2,
+        "fallbackInView": 3
+      },
+      "selected": null,
+      "cluster": {
+        "kind": "cau",
+        "id": "2"
+      },
+      "inlineDrawer": false,
+      "modalDrawer": false,
+      "drawerPerson": null,
+      "visibleRoster": 5,
+      "visibleInitials": 3,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 328,
+          "y": 254,
+          "w": 2171,
+          "h": 124
+        },
+        {
+          "cls": "people-summary c",
+          "x": 328,
+          "y": 389,
+          "w": 2171,
+          "h": 111
+        },
+        {
+          "cls": "ch57-rail ch57-clusters",
+          "x": 328,
+          "y": 531,
+          "w": 291,
+          "h": 972
+        },
+        {
+          "cls": "ch57-clusterpane",
+          "x": 629,
+          "y": 531,
+          "w": 1470,
+          "h": 665
+        },
+        {
+          "cls": "ch57-context ch57-context-b",
+          "x": 2109,
+          "y": 531,
+          "w": 389,
+          "h": 4453
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Committees and caucuses"
+      ],
+      "file": "docs/ch57/screenshots/rich-B-2560x1600.jpg",
+      "bytes": 397219,
+      "sha256": "5e87d26b41ba35002ac1a9bac3a1a92b052774a5a5dffc1c27c775ebe7b2966c",
+      "pageErrors": []
+    },
+    {
+      "state": "rich",
+      "mode": "C",
+      "size": "2560x1600",
+      "overlay": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": [],
+      "rosterRendered": 98,
+      "rosterPainted": 57,
+      "uniquePainted": 57,
+      "rosterInitials": 41,
+      "imgCount": 57,
+      "prepass": {
+        "shown": 98,
+        "paintedOwners": 57,
+        "fallback": 41,
+        "paintedInView": 57,
+        "fallbackInView": 41
+      },
+      "selected": {
+        "id": 45,
+        "name": "Kofi Cole"
+      },
+      "cluster": {
+        "kind": "all",
+        "id": null
+      },
+      "inlineDrawer": true,
+      "modalDrawer": false,
+      "drawerPerson": 45,
+      "visibleRoster": 12,
+      "visibleInitials": 1,
+      "panels": [
+        {
+          "cls": "ch57-toolbar",
+          "x": 328,
+          "y": 220,
+          "w": 2171,
+          "h": 124
+        },
+        {
+          "cls": "people-summary c",
+          "x": 328,
+          "y": 354,
+          "w": 2171,
+          "h": 111
+        },
+        {
+          "cls": "ch57-dirwrap",
+          "x": 328,
+          "y": 497,
+          "w": 1672,
+          "h": 1843
+        },
+        {
+          "cls": "ch57-detail",
+          "x": 2011,
+          "y": 497,
+          "w": 488,
+          "h": 2106
+        },
+        {
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "headings": [
+        "Member file"
+      ],
+      "file": "docs/ch57/screenshots/rich-C-2560x1600.jpg",
+      "bytes": 418528,
+      "sha256": "8aaba1f0fe46975eb8eb56d9621e23941494e9f8f871b2855eb7228ec89fd300",
+      "pageErrors": []
+    }
+  ],
+  "extras": [
+    {
+      "mode": "A",
+      "kind": "empty",
+      "overlay": true,
+      "emptyQuick": 7,
+      "emptyText": "Select a colleague to pin their dossier here.",
+      "formerCards": 0,
+      "formerPainted": 0,
+      "formerUnique": 0,
+      "formerInitials": 0,
+      "modal": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "file": "docs/ch57/screenshots/sparse-A-empty-1440x900.jpg",
+      "bytes": 226910,
+      "sha256": "13ec3a70b9ad507e44021c8ba13cf16f770d81089eb6d8fc4c59b7dd1a87ff2e",
+      "pageErrors": []
+    },
+    {
+      "mode": "B",
+      "kind": "empty",
+      "overlay": true,
+      "emptyQuick": 0,
+      "emptyText": "",
+      "formerCards": 0,
+      "formerPainted": 0,
+      "formerUnique": 0,
+      "formerInitials": 0,
+      "modal": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "file": "docs/ch57/screenshots/sparse-B-empty-1440x900.jpg",
+      "bytes": 214233,
+      "sha256": "e5e604965913743fbf8e769171e62c3755c2dc53caf2c29537f6d1ddcbb93d4f",
+      "pageErrors": []
+    },
+    {
+      "mode": "C",
+      "kind": "empty",
+      "overlay": true,
+      "emptyQuick": 7,
+      "emptyText": "Select a colleague to pin their dossier here.",
+      "formerCards": 0,
+      "formerPainted": 0,
+      "formerUnique": 0,
+      "formerInitials": 0,
+      "modal": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "file": "docs/ch57/screenshots/sparse-C-empty-1440x900.jpg",
+      "bytes": 197009,
+      "sha256": "4799dbd5bbd2ac2440f6355bae571a235f17afa2d4f4f738faf98d70621e1c90",
+      "pageErrors": []
+    },
+    {
+      "mode": "A",
+      "kind": "empty",
+      "overlay": true,
+      "emptyQuick": 8,
+      "emptyText": "Select a colleague to pin their dossier here.",
+      "formerCards": 0,
+      "formerPainted": 0,
+      "formerUnique": 0,
+      "formerInitials": 0,
+      "modal": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "file": "docs/ch57/screenshots/rich-A-empty-1440x900.jpg",
+      "bytes": 235542,
+      "sha256": "22be4b663b307dba0aa8f3cfd20321ee6ac9e8c04b5a93404fd3f37a731e970e",
+      "pageErrors": []
+    },
+    {
+      "mode": "C",
+      "kind": "empty",
+      "overlay": true,
+      "emptyQuick": 8,
+      "emptyText": "Select a colleague to pin their dossier here.",
+      "formerCards": 0,
+      "formerPainted": 0,
+      "formerUnique": 0,
+      "formerInitials": 0,
+      "modal": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "file": "docs/ch57/screenshots/rich-C-empty-1440x900.jpg",
+      "bytes": 202540,
+      "sha256": "ecdc19114961a2b3b630d7054121c4d6d18dfbbe6f709298396a167b4bc1cb27",
+      "pageErrors": []
+    },
+    {
+      "mode": "baseline",
+      "kind": "former",
+      "overlay": false,
+      "emptyQuick": 0,
+      "emptyText": null,
+      "formerCards": 51,
+      "formerPainted": 0,
+      "formerUnique": 0,
+      "formerInitials": 0,
+      "modal": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "file": "docs/ch57/screenshots/rich-baseline-former-1440x900.jpg",
+      "bytes": 151802,
+      "sha256": "2899125608770def91d08fab3c38becfef10b88cd7053c62d14aaa20ff85a8d1",
+      "pageErrors": []
+    },
+    {
+      "mode": "A",
+      "kind": "former",
+      "overlay": false,
+      "emptyQuick": 0,
+      "emptyText": null,
+      "formerCards": 51,
+      "formerPainted": 43,
+      "formerUnique": 43,
+      "formerInitials": 8,
+      "modal": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "file": "docs/ch57/screenshots/rich-A-former-1440x900.jpg",
+      "bytes": 129865,
+      "sha256": "69e26a67bfd9dd07b97c315cc00cbb4fcbd70518c78057d8a33b7dbeb141827e",
+      "pageErrors": []
+    },
+    {
+      "mode": "C",
+      "kind": "former",
+      "overlay": false,
+      "emptyQuick": 0,
+      "emptyText": null,
+      "formerCards": 51,
+      "formerPainted": 43,
+      "formerUnique": 43,
+      "formerInitials": 8,
+      "modal": false,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "file": "docs/ch57/screenshots/rich-C-former-1440x900.jpg",
+      "bytes": 129865,
+      "sha256": "69e26a67bfd9dd07b97c315cc00cbb4fcbd70518c78057d8a33b7dbeb141827e",
+      "pageErrors": []
+    },
+    {
+      "mode": "B",
+      "kind": "modal",
+      "overlay": true,
+      "emptyQuick": 0,
+      "emptyText": "",
+      "formerCards": 0,
+      "formerPainted": 0,
+      "formerUnique": 0,
+      "formerInitials": 0,
+      "modal": true,
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "file": "docs/ch57/screenshots/rich-B-modal-1440x900.jpg",
+      "bytes": 111060,
+      "sha256": "c756ebbe45a3f83ce59f3f2581ce7c1b46e722e2a43ca0ba991b3cdd68fc3ccd",
+      "pageErrors": []
+    }
+  ],
+  "failures": 0,
+  "errors": [],
+  "limitations": [
+    "Author-collected Playwright Chromium on one Windows machine; fixture states; not an independent visual review or human approval.",
+    "Baseline is base V8.4 Game; A/B/C use candidate ?ch57= mode. At 1440x900 extra empty and Former screens are included."
+  ],
+  "generatedEnd": "2026-12-18T12:39:33.691Z",
+  "pass": true
+}
