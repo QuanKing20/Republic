@@ -6,6 +6,7 @@ const ROOT = path.join(__dirname, "..");
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/\r\n/g, "\n");
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const shaFile = p => sha(fs.readFileSync(path.join(ROOT, p)));
+const shaSourceLf = p => sha(Buffer.from(read(p), "utf8"), "utf8");
 const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
 test("CH65 pins corrected CH63-R1, CH59-R2, CH52, CH61-R1 and leaves production untouched", () => {
@@ -54,8 +55,8 @@ test("CH65 manifest records pins, precedence, modes, launcher and CH65-R1 hashes
   assert.ok(m.conflicts.some(c => /CH59 vs CH52/.test(c.conflict) && c.disclosed === true));
   assert.ok(m.compatibility.every(c => c.result === "compatible"));
   assert.ok(m.productionFrozen["index.html"] && Object.values(m.productionFrozen).every(x => x.status === "frozen_unchanged"));
-  assert.equal(m.files["src/chamber-ch63.js"], shaFile("tools/qa/ch63/../comparison-v8_4_4/chamber-ch63.js"));
-  assert.equal(m.files["src/chamber-ch59.js"], shaFile("tools/qa/comparison-v8_4_3/chamber-ch59.js"));
+  assert.equal(m.files["src/chamber-ch63.js"], shaSourceLf("tools/qa/comparison-v8_4_4/chamber-ch63.js"));
+  assert.equal(m.files["src/chamber-ch59.js"], shaSourceLf("tools/qa/comparison-v8_4_3/chamber-ch59.js"));
 });
 
 test("CH65 launcher is offline, keyboard accessible and exposes every mode without selecting a winner", () => {
@@ -132,8 +133,8 @@ test("CH65 single-extraction package receipt is internal-only, SHA-verified and 
   assert.equal(p.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
   assert.equal(p.branch, "freebuff/consolidated-desktop-comparison-1218");
   assert.equal(p.pinnedCh63, "1a05550fe7d56157602e775a67295b3f81260a7a");
-  assert.equal(p.sha256, "b068cba3aef9ea97656043b405d7fca3e55891c26337e4e8b23382b4efb3eb6e");
-  assert.equal(p.bytes, 16552494);
+  assert.equal(p.sha256, "f71969043a020d79e8723d1bf09fc22177ee159b81d757af00777ce81d468b8b");
+  assert.equal(p.bytes, 18681062);
   assert.equal(p.entries, 718);
   assert.equal(p.files, 715);
   assert.equal(p.verifiedExtractionFiles, p.files); assert.equal(p.badFiles, 0); assert.equal(p.nestedZips, 0);

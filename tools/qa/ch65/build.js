@@ -30,6 +30,7 @@ const shaFile = p => sha(fs.readFileSync(p));
 const fail = m => { console.error("CH65 build rejected: " + m); process.exit(1); };
 const count = (s, t) => s.split(t).length - 1;
 const lf = b => Buffer.from(b.toString("utf8").replace(/\r\n/g, "\n"), "utf8");
+const shaText = p => sha(lf(fs.readFileSync(p)));
 function run(cmd, args, label) {
   try { cp.execFileSync(cmd, args, { cwd: ROOT, stdio: "inherit", maxBuffer: 64 * 1024 * 1024 }); }
   catch (e) { fail("prerequisite failed (" + label + "): " + cmd + " " + args.join(" ")); }
@@ -172,7 +173,7 @@ if (copiedAssets !== 60) fail("expected 60 CH57 catalog v2 portraits, copied " +
 // CH65-R1 package-only corrective CSS and JS (loaded last, after CH61-R1).
 {
   for (const [srcName, dstName] of [["r1.css", "src/ch65-r1.css"], ["r1.js", "src/ch65-r1.js"]]) {
-    const data = fs.readFileSync(path.join(SRC, srcName));
+    const data = lf(fs.readFileSync(path.join(SRC, srcName)));
     fs.writeFileSync(path.join(GAME, dstName), data);
     manifest.ch65R1.files[dstName] = { sha256: sha(data), bytes: data.length };
   }
@@ -192,7 +193,7 @@ for (const f of ["src/raceview.js", "src/deskview.js", "src/ch56.css", "src/cham
 fs.writeFileSync(path.join(GAME, "index.html"), idx);
 
 // 4) LAUNCH.html and START HERE note.
-const launch = fs.readFileSync(path.join(SRC, "LAUNCH.html"), "utf8");
+const launch = fs.readFileSync(path.join(SRC, "LAUNCH.html"), "utf8").replace(/\r\n/g, "\n");
 fs.writeFileSync(path.join(DEST, "LAUNCH.html"), launch);
 const startPath = path.join(DEST, "START HERE.html");
 let start = fs.readFileSync(startPath, "utf8");
@@ -230,9 +231,9 @@ manifest.conflicts = [
 manifest.files = {};
 for (const f of ["index.html", "START HERE.html", "LAUNCH.html", ...patched, ...added, "src/ch65-r1.css", "src/ch65-r1.js", "src/chamber-ch59.js", "src/chamber-ch59.css", "src/chamber-ch52.js", "src/chamber-ch52.css", "src/chamber-ch63.js", "src/chamber-ch63.css", "CH63-INHERITED.json"]) {
   const rootFile = f === "START HERE.html" || f === "LAUNCH.html" || f === "CH63-INHERITED.json";
-  manifest.files[f] = shaFile(path.join(rootFile ? DEST : GAME, f));
+  manifest.files[f] = shaText(path.join(rootFile ? DEST : GAME, f));
 }
-manifest.launcher = { file: "LAUNCH.html", sha256: shaFile(path.join(DEST, "LAUNCH.html")), modes: manifest.modes.length };
+manifest.launcher = { file: "LAUNCH.html", sha256: shaText(path.join(DEST, "LAUNCH.html")), modes: manifest.modes.length };
 manifest.provenanceMethod = "All files are copied from pinned commits or built in dist/ from the verified V8.4.2 base; frozen source pins are hash-checked by each upstream build and the pinned CH63 build refuses on CH52 blob mismatch. This script additionally checks ancestry, unchanged production files, no overlap on CH61-patched files, and load order.";
 fs.writeFileSync(path.join(DEST, "CH65-MANIFEST.json"), JSON.stringify(manifest, null, 2) + "\n");
 console.log(JSON.stringify({ built: DEST, manifest: "CH65-MANIFEST.json", modes: manifest.modes.length, indexSha256: manifest.files["index.html"], ch65Files: Object.keys(manifest.files).length, copiedAssets, pinnedCh63: PINS.ch63 }, null, 2));

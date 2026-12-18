@@ -5,7 +5,7 @@
 - Branch: `freebuff/consolidated-desktop-comparison-1218`
 - Base: `bcaaafd0f857ba99747239e6de187e2673faaf83` (#349 CH61-R1, on V8.4.2 #345 CH58 `a78f29c4`)
 - Corrected CH63 pin: `1a05550fe7d56157602e775a67295b3f81260a7a` (#350 CH63-R1; includes CH59-R2 `ccd4c8eef3855bf22e3cd7134d2acfe2700ee994` and CH52 `ba6473c41dc57a84904906a55f5de712b47a2c97`)
-- ZIP: `dist/Republic-Consolidated-Desktop-Internal-1218.zip` — **16,552,494 bytes**, SHA-256 **`b068cba3aef9ea97656043b405d7fca3e55891c26337e4e8b23382b4efb3eb6e`**, 718 entries, 0 nested ZIPs, one extraction yields the folder `Republic-Consolidated-Desktop-Internal-1218/` with `LAUNCH.html` and `Game/index.html`
+- ZIP: `dist/Republic-Consolidated-Desktop-Internal-1218.zip` — **18,681,062 bytes**, SHA-256 **`f71969043a020d79e8723d1bf09fc22177ee159b81d757af00777ce81d468b8b`**, 718 entries, 0 nested ZIPs, one extraction yields the folder `Republic-Consolidated-Desktop-Internal-1218/` with `LAUNCH.html` and `Game/index.html`
 - Manifest: `docs/ch65/manifest.json` (copy of package `CH65-MANIFEST.json`), index SHA-256 `f51a5627e116622527d90d25f824311b5286d9d346f0287fe9341b9431dc3be1`
 - Production `src/`, root `index.html` and `assets/` are unchanged; the CH65 build works only in `dist/ChamberV845` and refuses on frozen-file mismatch.
 

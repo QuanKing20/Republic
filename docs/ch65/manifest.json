@@ -487,8 +487,8 @@
   ],
   "files": {
     "index.html": "f51a5627e116622527d90d25f824311b5286d9d346f0287fe9341b9431dc3be1",
-    "START HERE.html": "96be0e4d5fdd042aca701a7fd967c889a1c1338ce2a3cffd876ff4e7fd65f1a5",
-    "LAUNCH.html": "d86117fa2f0d2aaec9febc0f33d6e43d666d8f082d3f60e44f01d3514384c5dc",
+    "START HERE.html": "036ce621e8852c4be3451d64c84c3cf18e7b9e0932ea62b77f503bb4ebd144ce",
+    "LAUNCH.html": "eefa59c2ede59f132148bf47dfd1f8805b38bb9a6dd6e7a394f797352c8a65d1",
     "src/menu.js": "2c5de1a243980705dcc4e90187f642823994b79d6197705c7262b82390dcd7d0",
     "src/ui.js": "d68a358d9d13c1ec4d3698268889f5724f2deeb0e66c51eb0881f01d39509ab2",
     "src/elections.js": "85ea0bddbd55c349a0bdf5a8c50e88bdc0f2df8d399cee83cdcc7ed13bbe0a48",
@@ -498,17 +498,17 @@
     "src/chamber-ch57-catalog.js": "f6d8c63766d6d9b862eb8fab3f61f34b4992672e429948a14d9f57a26d98c2b7",
     "src/chamber-ch57-people.js": "2e9c9126fe5fd3f58f7882e1950cd3303ea2cce2c384578a07e4e7853fe83032",
     "src/chamber-ch57-people.css": "298577931507ea29d031cd6974c928557413742113da6d93a7d5e43bcc7205ac",
-    "src/ch61-r1.css": "851a4b610e97ba763c052dd4d90cd686598658831e8cf1571be21038b83e054a",
+    "src/ch61-r1.css": "60fb2b4859fc12881872d908c16fcb7c8c26764dabc99dfcc3104ed94690cc68",
     "src/ch61-r1.js": "1958f3f72301f6a06e03cc3127e7b1887ec3d0d50720ef36dd478789a236ce56",
     "src/ch65-r1.css": "16fd200de1fe50b6a7241135cfa9f5aaffec77d3cc01b29079177f56943dc50f",
     "src/ch65-r1.js": "fbde24bb7acc4890aa354aaa80a46d7fc3c211f957b182fb78bec6c47dc79e10",
-    "src/chamber-ch59.js": "fd7b8aada3c75958ea9b43bff5f18e2cc9a93df7885c2456a45dd3fb51e2ab70",
-    "src/chamber-ch59.css": "ee173bb49180071c5a1c25aeb20828f936292210db563a550e646d07939d0109",
+    "src/chamber-ch59.js": "04712fb07554d9a8349038c2e9efc1f76e9c294c725cf2fd56e9bad5b22f3825",
+    "src/chamber-ch59.css": "aad9fe47b833784e0056e1ecb319f649f3dd58ecc2fda808bc675930292bcb9d",
     "src/chamber-ch52.js": "1e68c4938e78a4bc64301fa5f51d8712154c2f2f8eb6df5b6756d33fe5d0abaf",
     "src/chamber-ch52.css": "9ab151cfb171d44e8e495fb8eb8fae2a89f69c7c826fcaf4ec45f78f028cad3b",
-    "src/chamber-ch63.js": "078904c52b29c63f6a3e1b95da813cde94895ec048af3b7ef77238f4f57e0c56",
-    "src/chamber-ch63.css": "f8666b6463ce819148268a48810fb2508de3d633297eae4c7c9e32cb6c3cab23",
-    "CH63-INHERITED.json": "fc8943bbe2e5e9502020d5a5d2c28113cbd66be965971098197895196c446d65"
+    "src/chamber-ch63.js": "0af556fdf352596777abc3d6aad3ae947fe904714e7e6a3fe51944fab252d39a",
+    "src/chamber-ch63.css": "d0572618ef0551e83f309982ba77aa9c8b20aae515b1401d9db382a091ee4f36",
+    "CH63-INHERITED.json": "47a7256b97c0f7bdad20d2c122ce4f751ee2915263029f10fe1762792824c787"
   },
   "ch61Patches": [
     {
@@ -614,7 +614,7 @@
   ],
   "launcher": {
     "file": "LAUNCH.html",
-    "sha256": "d86117fa2f0d2aaec9febc0f33d6e43d666d8f082d3f60e44f01d3514384c5dc",
+    "sha256": "eefa59c2ede59f132148bf47dfd1f8805b38bb9a6dd6e7a394f797352c8a65d1",
     "modes": 16
   },
   "provenanceMethod": "All files are copied from pinned commits or built in dist/ from the verified V8.4.2 base; frozen source pins are hash-checked by each upstream build and the pinned CH63 build refuses on CH52 blob mismatch. This script additionally checks ancestry, unchanged production files, no overlap on CH61-patched files, and load order."
