@@ -1,0 +1,118 @@
+[
+  {
+    "identity": "Chamber Consolidated V8.2",
+    "schema": "republic-graphics-comparison-v8_2",
+    "manifest": "416f86039bf3705cf3de39832d55b943bdce55dc",
+    "hash": "17ee4a58915cf67c8da4968a5e331a1d52c3bcfab0b778500fbefde8e9ffe381",
+    "css": null,
+    "js": null,
+    "screens": {
+      "Office": 33.2,
+      "State": 33.1,
+      "Economy": 33.4,
+      "Energy": 33.1,
+      "Justice": 33.2,
+      "History": 33.1,
+      "People": 33.6,
+      "Legislature": 33.4
+    },
+    "actions": {
+      "office-open-press": {
+        "clickMs": 1.8,
+        "visibleMs": {
+          "p50": 33.5,
+          "p95": 34.2
+        },
+        "allVisible": true,
+        "samples": 18
+      },
+      "state-select-rank": {
+        "clickMs": 9.8,
+        "visibleMs": {
+          "p50": 33,
+          "p95": 37
+        },
+        "allVisible": true,
+        "samples": 18
+      },
+      "energy-nation-tab": {
+        "clickMs": 6.3,
+        "visibleMs": {
+          "p50": 33.1,
+          "p95": 34.3
+        },
+        "allVisible": true,
+        "samples": 18
+      },
+      "history-open-event": {
+        "clickMs": 8.3,
+        "visibleMs": {
+          "p50": 33.3,
+          "p95": 34.6
+        },
+        "allVisible": true,
+        "samples": 18
+      }
+    },
+    "decodeFailures": 0,
+    "errors": 0
+  },
+  {
+    "identity": "Chamber Consolidated V8.3",
+    "schema": "republic-graphics-comparison-v8_3",
+    "manifest": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+    "hash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+    "css": "43980e178708c87f6c1d5e8e8ddf790ab8cc73ba8ed8ef06c01f9cc6dd68f983",
+    "js": "aff6429e007b13d2ab3fe349bd63a07881d79c6fecc46f4b4f3f8305f873353d",
+    "screens": {
+      "Office": 33.2,
+      "State": 33.2,
+      "Economy": 33.1,
+      "Energy": 33.2,
+      "Justice": 33.5,
+      "History": 33.2,
+      "People": 33.4,
+      "Legislature": 33.5
+    },
+    "actions": {
+      "office-open-press": {
+        "clickMs": 1.9,
+        "visibleMs": {
+          "p50": 33.2,
+          "p95": 34.1
+        },
+        "allVisible": true,
+        "samples": 18
+      },
+      "state-select-rank": {
+        "clickMs": 9.5,
+        "visibleMs": {
+          "p50": 33.1,
+          "p95": 35.8
+        },
+        "allVisible": true,
+        "samples": 18
+      },
+      "energy-nation-tab": {
+        "clickMs": 6.7,
+        "visibleMs": {
+          "p50": 33.2,
+          "p95": 41.6
+        },
+        "allVisible": true,
+        "samples": 18
+      },
+      "history-open-event": {
+        "clickMs": 8.3,
+        "visibleMs": {
+          "p50": 33.1,
+          "p95": 36.9
+        },
+        "allVisible": true,
+        "samples": 18
+      }
+    },
+    "decodeFailures": 0,
+    "errors": 0
+  }
+]

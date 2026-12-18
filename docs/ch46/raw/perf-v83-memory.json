@@ -1,0 +1,20 @@
+﻿{
+    "schema":  "republic-ch46-memory-sample/1",
+    "node":  "v26.14.0",
+    "game":  "C:/Users/dquan/AppData/Local/Temp/ch46-v83-fresh/Game",
+    "startedAt":  "2026-12-18T02:38:00.0573995Z",
+    "elapsedMs":  17965,
+    "childExitCode":  null,
+    "samples":  34,
+    "sampleIntervalMs":  150,
+    "metric":  "sum of Win32_Process WorkingSetSize for the launched node process tree (includes node + Chromium children); shared pages may be double-counted; sampled, not exact high-water mark",
+    "peakWorkingSetBytes":  1130143744,
+    "peakWorkingSetMiB":  1077.79,
+    "peakProcessCount":  6,
+    "peakAtMs":  10992,
+    "peakProcessNames":  [
+                             "chrome-headless-shell.exe",
+                             "conhost.exe",
+                             "node.exe"
+                         ]
+}

@@ -1,0 +1,1102 @@
+{
+  "schema": "republic-ch46-panel/1",
+  "startedAt": "2026-12-18T02:40:23.531Z",
+  "finishedAt": "2026-12-18T02:40:47.438Z",
+  "runtime": {
+    "node": "v22.23.5",
+    "v8": "12.4.254.21-node.57",
+    "execPath": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch46-node22\\node-v22.23.5-win-x64\\node.exe",
+    "platform": "win32",
+    "arch": "x64",
+    "os": "Windows_NT 10.0.26300",
+    "cpus": 16,
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H"
+  },
+  "source": {
+    "head": "not-a-git-worktree",
+    "testSha256": "923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33"
+  },
+  "jobs": [
+    {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+    },
+    {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+    },
+    {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+    },
+    {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+    },
+    {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+    }
+  ],
+  "gate": {
+    "bad": 0,
+    "holding": 1,
+    "won": 21,
+    "holdingPass": false,
+    "wonPass": true,
+    "otherInvariantsPass": true
+  },
+  "summary": [
+    {
+      "who": "cautious/OH/D/301",
+      "ms": 4132,
+      "crashed": false,
+      "errors": 0,
+      "held": 0,
+      "won": 4,
+      "lost": 1,
+      "elections": 5,
+      "age": 52,
+      "cash": 0,
+      "top": 1,
+      "topName": "State House",
+      "now": "Citizen",
+      "first": {
+        "State House": 1,
+        "Citizen": 39
+      },
+      "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+      ],
+      "lostOffices": [
+        "seat"
+      ],
+      "store": {
+        "kb": 3886,
+        "people": 871,
+        "bills": 21,
+        "done": 60,
+        "arch": 126,
+        "news": 70
+      },
+      "bills": {
+        "filed": 9,
+        "enacted": 0,
+        "died": 0,
+        "tried": 10
+      }
+    },
+    {
+      "who": "chaos/TX/R/302",
+      "ms": 5575,
+      "crashed": false,
+      "errors": 0,
+      "held": 0,
+      "won": 4,
+      "lost": 4,
+      "elections": 8,
+      "age": 52,
+      "cash": 19,
+      "top": 1,
+      "topName": "State House",
+      "now": "Citizen",
+      "first": {
+        "State House": 1,
+        "Citizen": 7
+      },
+      "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+      ],
+      "lostOffices": [
+        "pres",
+        "gov",
+        "seat",
+        "seat"
+      ],
+      "store": {
+        "kb": 4050,
+        "people": 933,
+        "bills": 24,
+        "done": 60,
+        "arch": 137,
+        "news": 70
+      },
+      "bills": {
+        "filed": 8,
+        "enacted": 0,
+        "died": 0,
+        "tried": 21
+      }
+    },
+    {
+      "who": "idle/NE/D/303",
+      "ms": 3528,
+      "crashed": false,
+      "errors": 0,
+      "held": 0,
+      "won": 2,
+      "lost": 6,
+      "elections": 8,
+      "age": 46,
+      "cash": 0,
+      "top": 1,
+      "topName": "State House",
+      "now": "Citizen",
+      "first": {
+        "State House": 1,
+        "Citizen": 7
+      },
+      "wonOffices": [
+        "seat",
+        "seat"
+      ],
+      "lostOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+      ],
+      "store": {
+        "kb": 3798,
+        "people": 818,
+        "bills": 22,
+        "done": 60,
+        "arch": 104,
+        "news": 70
+      },
+      "bills": {
+        "filed": 0,
+        "enacted": 0,
+        "died": 0,
+        "tried": 0
+      }
+    },
+    {
+      "who": "statesman/KY/R/304",
+      "ms": 5170,
+      "crashed": false,
+      "errors": 0,
+      "held": 0,
+      "won": 6,
+      "lost": 3,
+      "elections": 9,
+      "age": 61,
+      "cash": 23,
+      "top": 3,
+      "topName": "U.S. House",
+      "now": "Citizen",
+      "first": {
+        "State House": 1,
+        "Citizen": 23,
+        "U.S. House": 47
+      },
+      "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "ush",
+        "seat"
+      ],
+      "lostOffices": [
+        "ush",
+        "gov",
+        "seat"
+      ],
+      "store": {
+        "kb": 4136,
+        "people": 863,
+        "bills": 30,
+        "done": 60,
+        "arch": 166,
+        "news": 70
+      },
+      "bills": {
+        "filed": 11,
+        "enacted": 0,
+        "died": 0,
+        "tried": 15
+      }
+    },
+    {
+      "who": "grassroots/VT/D/305",
+      "ms": 5090,
+      "crashed": false,
+      "errors": 0,
+      "held": 1,
+      "won": 5,
+      "lost": 1,
+      "elections": 6,
+      "age": 50,
+      "cash": 0,
+      "top": 1,
+      "topName": "State House",
+      "now": "State House",
+      "first": {
+        "Citizen": 1,
+        "State House": 23
+      },
+      "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+      ],
+      "lostOffices": [
+        "seat"
+      ],
+      "store": {
+        "kb": 4247,
+        "people": 996,
+        "bills": 15,
+        "done": 60,
+        "arch": 82,
+        "news": 70
+      },
+      "bills": {
+        "filed": 11,
+        "enacted": 0,
+        "died": 0,
+        "tried": 12
+      }
+    }
+  ],
+  "runs": [
+    {
+      "job": {
+        "strategy": "cautious",
+        "st": "OH",
+        "pt": "D",
+        "sd": 301,
+        "q": 64
+      },
+      "ms": 4132,
+      "crashed": false,
+      "errors": [],
+      "snaps": {
+        "64": {
+          "top": 1,
+          "topName": "State House",
+          "now": "Citizen",
+          "first": {
+            "State House": 1,
+            "Citizen": 39
+          },
+          "held": 0,
+          "cash": 0,
+          "store": {
+            "kb": 3886,
+            "people": 871,
+            "bills": 21,
+            "done": 60,
+            "arch": 126,
+            "news": 70
+          },
+          "elections": 5,
+          "won": 4,
+          "lost": 1,
+          "wonOffices": [
+            "seat",
+            "seat",
+            "seat",
+            "seat"
+          ],
+          "lostOffices": [
+            "seat"
+          ],
+          "age": 52,
+          "bills": {
+            "filed": 9,
+            "enacted": 0,
+            "died": 0,
+            "tried": 10
+          },
+          "funnel": {
+            "ss": {
+              "q": 38,
+              "blockers": {
+                "WINDOW": 26,
+                "SIGNATURES": 12
+              },
+              "ready": null,
+              "declared": null
+            },
+            "ush": {
+              "q": 38,
+              "blockers": {
+                "FILING_FEE": 28,
+                "WINDOW": 10
+              },
+              "ready": null,
+              "declared": null
+            },
+            "gov": {
+              "q": 38,
+              "blockers": {
+                "WINDOW": 26,
+                "FILING_FEE": 12
+              },
+              "ready": null,
+              "declared": null
+            },
+            "seat": {
+              "q": 26,
+              "blockers": {
+                "VIABILITY": 20,
+                "WINDOW": 6
+              },
+              "ready": 39,
+              "declared": 39
+            }
+          },
+          "ladder": {
+            "seat": {
+              "open": 64,
+              "legal": 64,
+              "seen": 64,
+              "why": {},
+              "vmax": 1,
+              "ready": 1
+            },
+            "ss": {
+              "open": 32,
+              "legal": 0,
+              "seen": 64,
+              "why": {
+                "@ seats in Ohio are not on the ballot in #; the next election is #.": 32,
+                "you need # valid petition signatures (a typical figure; the statute ha": 32
+              },
+              "vmax": 0.5
+            },
+            "ush": {
+              "open": 64,
+              "legal": 0,
+              "seen": 64,
+              "why": {
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 64
+              },
+              "vmax": 0.5
+            },
+            "uss": {
+              "open": 42,
+              "legal": 0,
+              "seen": 64,
+              "why": {
+                "Neither of your state’s Senate seats is up this cycle.": 22,
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 42
+              },
+              "vmax": 0.33999999999999997
+            },
+            "gov": {
+              "open": 32,
+              "legal": 0,
+              "seen": 64,
+              "why": {
+                "Ohio elects its governor in #, not in #.": 32,
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 32
+              },
+              "vmax": 0.33999999999999997
+            },
+            "pres": {
+              "open": 32,
+              "legal": 32,
+              "seen": 64,
+              "why": {
+                "Presidents are elected in years divisible by four.": 32
+              },
+              "vmax": 0.3531746031746032
+            }
+          },
+          "errors": 0,
+          "errs": []
+        }
+      },
+      "races": [],
+      "roundTrip": null
+    },
+    {
+      "job": {
+        "strategy": "chaos",
+        "st": "TX",
+        "pt": "R",
+        "sd": 302,
+        "q": 64
+      },
+      "ms": 5575,
+      "crashed": false,
+      "errors": [],
+      "snaps": {
+        "64": {
+          "top": 1,
+          "topName": "State House",
+          "now": "Citizen",
+          "first": {
+            "State House": 1,
+            "Citizen": 7
+          },
+          "held": 0,
+          "cash": 19,
+          "store": {
+            "kb": 4050,
+            "people": 933,
+            "bills": 24,
+            "done": 60,
+            "arch": 137,
+            "news": 70
+          },
+          "elections": 8,
+          "won": 4,
+          "lost": 4,
+          "wonOffices": [
+            "seat",
+            "seat",
+            "seat",
+            "seat"
+          ],
+          "lostOffices": [
+            "pres",
+            "gov",
+            "seat",
+            "seat"
+          ],
+          "age": 52,
+          "bills": {
+            "filed": 8,
+            "enacted": 0,
+            "died": 0,
+            "tried": 21
+          },
+          "funnel": {
+            "ss": {
+              "q": 38,
+              "blockers": {
+                "WINDOW": 26,
+                "FILING_FEE": 3,
+                "VIABILITY": 9
+              },
+              "ready": 40,
+              "declared": null
+            },
+            "ush": {
+              "q": 38,
+              "blockers": {
+                "VIABILITY": 23,
+                "WINDOW": 10,
+                "FILING_FEE": 5
+              },
+              "ready": 1,
+              "declared": null
+            },
+            "gov": {
+              "q": 38,
+              "blockers": {
+                "WINDOW": 26,
+                "VIABILITY": 12
+              },
+              "ready": 39,
+              "declared": null
+            },
+            "seat": {
+              "q": 26,
+              "blockers": {
+                "FILING_FEE": 4,
+                "VIABILITY": 16,
+                "WINDOW": 6
+              },
+              "ready": 10,
+              "declared": 7
+            }
+          },
+          "ladder": {
+            "seat": {
+              "open": 64,
+              "legal": 60,
+              "seen": 64,
+              "why": {
+                "you need # valid petition signatures or a $#filing fee and have # sign": 4
+              },
+              "vmax": 1,
+              "ready": 1
+            },
+            "ss": {
+              "open": 32,
+              "legal": 23,
+              "seen": 64,
+              "why": {
+                "@ seats in Texas are not on the ballot in #; the next election is #.": 32,
+                "you need # valid petition signatures or a $#filing fee and have # sign": 9
+              },
+              "vmax": 0.4444444444444444
+            },
+            "ush": {
+              "open": 64,
+              "legal": 51,
+              "seen": 64,
+              "why": {
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 13
+              },
+              "vmax": 0.4166666666666667
+            },
+            "uss": {
+              "open": 46,
+              "legal": 36,
+              "seen": 64,
+              "why": {
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 10,
+                "Neither of your state’s Senate seats is up this cycle.": 18
+              },
+              "vmax": 0.22857142857142856
+            },
+            "gov": {
+              "open": 32,
+              "legal": 29,
+              "seen": 64,
+              "why": {
+                "Texas elects its governor in #, not in #.": 32,
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 3
+              },
+              "vmax": 0.22857142857142856
+            },
+            "pres": {
+              "open": 32,
+              "legal": 32,
+              "seen": 64,
+              "why": {
+                "Presidents are elected in years divisible by four.": 32
+              },
+              "vmax": 0.2523809523809524
+            }
+          },
+          "errors": 0,
+          "errs": []
+        }
+      },
+      "races": [],
+      "roundTrip": null
+    },
+    {
+      "job": {
+        "strategy": "idle",
+        "st": "NE",
+        "pt": "D",
+        "sd": 303,
+        "q": 64
+      },
+      "ms": 3528,
+      "crashed": false,
+      "errors": [],
+      "snaps": {
+        "64": {
+          "top": 1,
+          "topName": "State House",
+          "now": "Citizen",
+          "first": {
+            "State House": 1,
+            "Citizen": 7
+          },
+          "held": 0,
+          "cash": 0,
+          "store": {
+            "kb": 3798,
+            "people": 818,
+            "bills": 22,
+            "done": 60,
+            "arch": 104,
+            "news": 70
+          },
+          "elections": 8,
+          "won": 2,
+          "lost": 6,
+          "wonOffices": [
+            "seat",
+            "seat"
+          ],
+          "lostOffices": [
+            "seat",
+            "seat",
+            "seat",
+            "seat",
+            "seat",
+            "seat"
+          ],
+          "age": 46,
+          "bills": {
+            "filed": 0,
+            "enacted": 0,
+            "died": 0,
+            "tried": 0
+          },
+          "funnel": {
+            "ss": {
+              "q": 22,
+              "blockers": {
+                "WINDOW": 22
+              },
+              "ready": null,
+              "declared": null
+            },
+            "ush": {
+              "q": 22,
+              "blockers": {
+                "FILING_FEE": 16,
+                "WINDOW": 6
+              },
+              "ready": null,
+              "declared": null
+            },
+            "gov": {
+              "q": 22,
+              "blockers": {
+                "WINDOW": 16,
+                "FILING_FEE": 6
+              },
+              "ready": null,
+              "declared": null
+            },
+            "seat": {
+              "q": 42,
+              "blockers": {
+                "VIABILITY": 32,
+                "WINDOW": 10
+              },
+              "ready": 7,
+              "declared": 7
+            }
+          },
+          "ladder": {
+            "seat": {
+              "open": 64,
+              "legal": 64,
+              "seen": 64,
+              "why": {},
+              "vmax": 1,
+              "ready": 1
+            },
+            "ss": {
+              "open": 0,
+              "legal": 0,
+              "seen": 64,
+              "why": {
+                "Your state has no separate Senate seat to seek.": 64
+              },
+              "vmax": 0.3333333333333333
+            },
+            "ush": {
+              "open": 64,
+              "legal": 0,
+              "seen": 64,
+              "why": {
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 64
+              },
+              "vmax": 0.3333333333333333
+            },
+            "uss": {
+              "open": 40,
+              "legal": 0,
+              "seen": 64,
+              "why": {
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 40,
+                "Neither of your state’s Senate seats is up this cycle.": 24
+              },
+              "vmax": 0.2
+            },
+            "gov": {
+              "open": 32,
+              "legal": 0,
+              "seen": 64,
+              "why": {
+                "Nebraska elects its governor in #, not in #.": 32,
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 32
+              },
+              "vmax": 0.2
+            },
+            "pres": {
+              "open": 32,
+              "legal": 32,
+              "seen": 64,
+              "why": {
+                "Presidents are elected in years divisible by four.": 32
+              },
+              "vmax": 0.17883597883597882
+            }
+          },
+          "errors": 0,
+          "errs": []
+        }
+      },
+      "races": [],
+      "roundTrip": null
+    },
+    {
+      "job": {
+        "strategy": "statesman",
+        "st": "KY",
+        "pt": "R",
+        "sd": 304,
+        "q": 64
+      },
+      "ms": 5170,
+      "crashed": false,
+      "errors": [],
+      "snaps": {
+        "64": {
+          "top": 3,
+          "topName": "U.S. House",
+          "now": "Citizen",
+          "first": {
+            "State House": 1,
+            "Citizen": 23,
+            "U.S. House": 47
+          },
+          "held": 0,
+          "cash": 23,
+          "store": {
+            "kb": 4136,
+            "people": 863,
+            "bills": 30,
+            "done": 60,
+            "arch": 166,
+            "news": 70
+          },
+          "elections": 9,
+          "won": 6,
+          "lost": 3,
+          "wonOffices": [
+            "seat",
+            "seat",
+            "seat",
+            "seat",
+            "ush",
+            "seat"
+          ],
+          "lostOffices": [
+            "ush",
+            "gov",
+            "seat"
+          ],
+          "age": 61,
+          "bills": {
+            "filed": 11,
+            "enacted": 0,
+            "died": 0,
+            "tried": 15
+          },
+          "funnel": {
+            "ss": {
+              "q": 38,
+              "blockers": {
+                "WINDOW": 28,
+                "SIGNATURES": 10
+              },
+              "ready": null,
+              "declared": null
+            },
+            "ush": {
+              "q": 38,
+              "blockers": {
+                "WINDOW": 20,
+                "VIABILITY": 10,
+                "FILING_FEE": 1,
+                "NONE": 7
+              },
+              "ready": 3,
+              "declared": 20
+            },
+            "gov": {
+              "q": 54,
+              "blockers": {
+                "WINDOW": 48,
+                "FILING_FEE": 3,
+                "VIABILITY": 2,
+                "NONE": 1
+              },
+              "ready": 16,
+              "declared": 48
+            },
+            "seat": {
+              "q": 10,
+              "blockers": {
+                "VIABILITY": 6,
+                "WINDOW": 4
+              },
+              "ready": 23,
+              "declared": 23
+            },
+            "uss": {
+              "q": 16,
+              "blockers": {
+                "WINDOW": 10,
+                "FILING_FEE": 1,
+                "VIABILITY": 5
+              },
+              "ready": 56,
+              "declared": null
+            },
+            "pres": {
+              "q": 16,
+              "blockers": {
+                "WINDOW": 14,
+                "VIABILITY": 2
+              },
+              "ready": 51,
+              "declared": null
+            }
+          },
+          "ladder": {
+            "seat": {
+              "open": 52,
+              "legal": 52,
+              "seen": 64,
+              "why": {
+                "Your seat is not on the ballot in #. @ it carries a two-year term and ": 10,
+                "No seat in your district is on the ballot in #. The next election for ": 2
+              },
+              "vmax": 1,
+              "ready": 1
+            },
+            "ss": {
+              "open": 24,
+              "legal": 2,
+              "seen": 64,
+              "why": {
+                "@ seats in Kentucky are not on the ballot in #; the next election is #": 36,
+                "you need # valid petition signatures (a typical figure; the statute ha": 22,
+                "You already sit in a higher chamber.": 4
+              },
+              "vmax": 1,
+              "ready": 18
+            },
+            "ush": {
+              "open": 36,
+              "legal": 35,
+              "seen": 64,
+              "why": {
+                "House elections are held in even-numbered years.": 16,
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 1,
+                "You already sit in Congress.": 12
+              },
+              "vmax": 1,
+              "ready": 18
+            },
+            "uss": {
+              "open": 32,
+              "legal": 29,
+              "seen": 64,
+              "why": {
+                "Neither of your state’s Senate seats is up this cycle.": 32,
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 3
+              },
+              "vmax": 0.8742857142857142,
+              "ready": 47
+            },
+            "gov": {
+              "open": 16,
+              "legal": 13,
+              "seen": 64,
+              "why": {
+                "Kentucky elects its governor in #, not in #.": 48,
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 3
+              },
+              "vmax": 0.8742857142857142,
+              "ready": 47
+            },
+            "pres": {
+              "open": 16,
+              "legal": 16,
+              "seen": 64,
+              "why": {
+                "Presidents are elected in years divisible by four.": 48
+              },
+              "vmax": 0.5
+            }
+          },
+          "errors": 0,
+          "errs": []
+        }
+      },
+      "races": [],
+      "roundTrip": null
+    },
+    {
+      "job": {
+        "strategy": "grassroots",
+        "st": "VT",
+        "pt": "D",
+        "sd": 305,
+        "q": 64
+      },
+      "ms": 5090,
+      "crashed": false,
+      "errors": [],
+      "snaps": {
+        "64": {
+          "top": 1,
+          "topName": "State House",
+          "now": "State House",
+          "first": {
+            "Citizen": 1,
+            "State House": 23
+          },
+          "held": 1,
+          "cash": 0,
+          "store": {
+            "kb": 4247,
+            "people": 996,
+            "bills": 15,
+            "done": 60,
+            "arch": 82,
+            "news": 70
+          },
+          "elections": 6,
+          "won": 5,
+          "lost": 1,
+          "wonOffices": [
+            "seat",
+            "seat",
+            "seat",
+            "seat",
+            "seat"
+          ],
+          "lostOffices": [
+            "seat"
+          ],
+          "age": 50,
+          "bills": {
+            "filed": 11,
+            "enacted": 0,
+            "died": 0,
+            "tried": 12
+          },
+          "funnel": {
+            "seat": {
+              "q": 28,
+              "blockers": {
+                "SIGNATURES": 14,
+                "WINDOW": 6,
+                "VIABILITY": 7,
+                "NONE": 1
+              },
+              "ready": 19,
+              "declared": 21
+            },
+            "ss": {
+              "q": 36,
+              "blockers": {
+                "SIGNATURES": 26,
+                "WINDOW": 10
+              },
+              "ready": null,
+              "declared": null
+            },
+            "ush": {
+              "q": 36,
+              "blockers": {
+                "FILING_FEE": 26,
+                "WINDOW": 10
+              },
+              "ready": null,
+              "declared": null
+            },
+            "gov": {
+              "q": 36,
+              "blockers": {
+                "FILING_FEE": 26,
+                "WINDOW": 10
+              },
+              "ready": null,
+              "declared": null
+            }
+          },
+          "ladder": {
+            "seat": {
+              "open": 64,
+              "legal": 46,
+              "seen": 64,
+              "why": {
+                "you need # valid petition signatures (a typical figure; the statute ha": 18
+              },
+              "vmax": 1,
+              "ready": 20
+            },
+            "ss": {
+              "open": 64,
+              "legal": 0,
+              "seen": 64,
+              "why": {
+                "you need # valid petition signatures (a typical figure; the statute ha": 64
+              },
+              "vmax": 1,
+              "ready": 53
+            },
+            "ush": {
+              "open": 64,
+              "legal": 11,
+              "seen": 64,
+              "why": {
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 53
+              },
+              "vmax": 1,
+              "ready": 53
+            },
+            "uss": {
+              "open": 40,
+              "legal": 8,
+              "seen": 64,
+              "why": {
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 32,
+                "Neither of your state’s Senate seats is up this cycle.": 24
+              },
+              "vmax": 0.5
+            },
+            "gov": {
+              "open": 64,
+              "legal": 3,
+              "seen": 64,
+              "why": {
+                "you need a $#filing fee (a typical figure; the statute has not yet bee": 61
+              },
+              "vmax": 0.5
+            },
+            "pres": {
+              "open": 32,
+              "legal": 32,
+              "seen": 64,
+              "why": {
+                "Presidents are elected in years divisible by four.": 32
+              },
+              "vmax": 0.5
+            }
+          },
+          "errors": 0,
+          "errs": []
+        }
+      },
+      "races": [],
+      "roundTrip": null
+    }
+  ]
+}
