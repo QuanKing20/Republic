@@ -355,6 +355,23 @@
         "?? docs/ch64/",
         "?? tools/qa/ch64/"
       ]
+    },
+    {
+      "at": "2026-12-18T21:03:17.560Z",
+      "branch": "freebuff/chamber-election-lifecycle-1218",
+      "head": "8a2ad82766c1c62474500ada4c82b7ef8a0bebaf",
+      "owner": "fb2-chamber-election-lifecycle-1218",
+      "remote": "ce56fabc92af3eca4ff59ed6031a7ce617ca24dc",
+      "note": "CH66 election lifecycle and campaign honesty: source fixes, focused tests 130 pass, real-click receipts seeds 101/202/303, overlay findings, docs",
+      "dirty": [
+        "M DEVELOPMENT.md",
+        " M docs/COMPLETION.md",
+        " M src/candidacy.js",
+        " M src/hq.js",
+        " M tests/ch66-election-lifecycle.test.js",
+        "?? docs/ch66/",
+        "?? tools/qa/ch66/"
+      ]
     }
   ]
 }

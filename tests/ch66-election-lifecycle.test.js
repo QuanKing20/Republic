@@ -55,6 +55,11 @@ test("a sitting officeholder keeps the automatic re-election campaign; a defeate
   assert.ok(win.run("G.off") >= 0, "fixture: incumbent won re-election");
   assert.equal(win.run("G.run"), "seat", "sitting member keeps a default re-election run");
   assert.ok(win.run("G.camp&&G.camp.yr==2030&&G.camp.k=='seat'"), "the automatic next-cycle campaign exists for the sitting incumbent");
+  assert.equal(win.run("G.camp.fl"), 0, "the automatic campaign is not filed before the filing deadline");
+  const incView = win.run("vE()");
+  assert.match(incView, /Re-election campaign open: State legislative seat/, "the unfiled automatic campaign says so");
+  assert.doesNotMatch(incView, /On the ballot:|You filed for the 2030 election/, "it does not claim a filing that has not happened");
+  assert.match(incView, /filing is automatic at the deadline/);
   // Defeated sitting member: elect ends the seat and clears the auto-campaign.
   const lose = begin("office", 41);
   lose.run("G.n.q=4;G.camp=null;G.run='seat';const C=buildContest('seat',2028,{npc:0});G.camp=C;(()=>{const s=cs(C,G.me);s.nid=0;s.fav=-60;s.ad=0;s.gnd=0;s.end=0})()");
