@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-18T22:09:43.997Z | freebuff/ch69-regression-gates-1218 | 2c1de823ae4042fa4f756e0a04c160cbce21bb48 | fb2-ch69-regression-gates-1218 | CH69 docs&#44; receipts and raw logs committed&#59; local exact Node22 shard 1 416 pass/0 fail&#59; post-fix holdout Node22/26 identical&#59; ready for hosted PR checks | clean |
 | 2026-12-18T22:00:56.641Z | freebuff/ch69-regression-gates-1218 | 22b63e0ff05f85d0211ec7a8bc1a0cfe225719b7 | fb2-ch69-regression-gates-1218 | CH69 checkpoint: deterministic math fixes career-holdout and m14b on Node22/26&#59; save-integrity evidence and CH61 LF attrs repaired | clean |
 | 2026-12-18T21:03:17.560Z | freebuff/chamber-election-lifecycle-1218 | 8a2ad82766c1c62474500ada4c82b7ef8a0bebaf | fb2-chamber-election-lifecycle-1218 | CH66 election lifecycle and campaign honesty: source fixes&#44; focused tests 130 pass&#44; real-click receipts seeds 101/202/303&#44; overlay findings&#44; docs | 7 file&#40;s&#41; |
 | 2026-12-18T18:31:50.045Z | freebuff/chamber-player-outcome-audit-1218 | 38b3b21d07c41f84b5626bc4019d29a9fb25eafe | fb2-chamber-player-outcome-audit-1218 | CH64 independent real-click audit: 3 career journeys &#40;organizer&#44; legislator&#44; governor&#41;&#44; 8-quarter order/court probe&#44; evidence JSON and 29 screenshots&#44; spoiler-free and technical reports | 2 file&#40;s&#41; |
