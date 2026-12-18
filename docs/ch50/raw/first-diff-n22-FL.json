@@ -1,0 +1,8823 @@
+{
+  "schema": "republic-ch50-first-diff/1",
+  "node": "v22.23.5",
+  "case": "FL",
+  "playerA": "Bot",
+  "playerD": "DesktopBot",
+  "first": {
+    "phase": "q37",
+    "diffPaths": [
+      {
+        "path": "/G/news/1/h",
+        "a": "Grace Vance confirmed to the FL Supreme Court",
+        "b": "Maya Bennett confirmed to the FL Supreme Court"
+      },
+      {
+        "path": "/G/news/1/b",
+        "a": "Grace Vance (centrist) was confirmed 25–15.",
+        "b": "Maya Bennett (centrist) was confirmed 37–3."
+      },
+      {
+        "path": "/G/news/2/b",
+        "a": "The vote was 18–22, with Priya Quigley (D) leading the opposition. This is the 5th nominee refused for the post. The governor must name someone else; the department is run by an acting head.",
+        "b": "The vote was 19–21, with Priya Quigley (D) leading the opposition. This is the 5th nominee refused for the post. The governor must name someone else; the department is run by an acting head."
+      },
+      {
+        "path": "/G/me/eff/wel",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "path": "/G/me/al/xp",
+        "a": 7.42,
+        "b": 7.88
+      },
+      {
+        "path": "/G/me/al/cs/length",
+        "a": 5,
+        "b": 4
+      },
+      {
+        "path": "/G/me/al/cs/4",
+        "a": 212
+      },
+      {
+        "path": "/G/USH/87/eff/wel",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "path": "/G/USH/87/al/xp",
+        "a": 7.42,
+        "b": 7.88
+      },
+      {
+        "path": "/G/USH/87/al/cs/length",
+        "a": 5,
+        "b": 4
+      },
+      {
+        "path": "/G/USH/87/al/cs/4",
+        "a": 212
+      },
+      {
+        "path": "/G/USH/126/rel",
+        "a": 3,
+        "b": 0
+      },
+      {
+        "path": "/G/USH/126/mem/length",
+        "a": 2,
+        "b": 0
+      },
+      {
+        "path": "/G/USH/126/mem/0",
+        "a": {
+          "q": 36,
+          "k": "ally",
+          "w": 2.2,
+          "t": "you co-sponsored their Community Schools Act",
+          "b": 212
+        }
+      },
+      {
+        "path": "/G/USH/126/mem/1",
+        "a": {
+          "q": 37,
+          "k": "ally",
+          "w": 0.8,
+          "t": "you stood with their Community Schools Act, which failed",
+          "b": 212
+        }
+      },
+      {
+        "path": "/G/USH/188/rel",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "path": "/G/USH/188/mem/length",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "path": "/G/USH/188/mem/0",
+        "b": {
+          "q": 36,
+          "k": "ally",
+          "w": 3,
+          "t": "agreed to co-sponsor your Living Wage Act",
+          "b": 245
+        }
+      },
+      {
+        "path": "/G/USH/188/car",
+        "b": [
+          {
+            "q": 36,
+            "t": "Co-sponsored a bill with QA Player across party lines"
+          }
+        ]
+      },
+      {
+        "path": "/G/bills/length",
+        "a": 23,
+        "b": 24
+      },
+      {
+        "path": "/G/bills/18/t",
+        "a": "Safe Streets Act",
+        "b": "Living Wage Act"
+      },
+      {
+        "path": "/G/bills/18/p/length",
+        "a": 2,
+        "b": 1
+      },
+      {
+        "path": "/G/bills/18/p/0/t",
+        "a": "jus",
+        "b": "mw"
+      },
+      {
+        "path": "/G/bills/18/p/0/k",
+        "a": "police"
+      },
+      {
+        "path": "/G/bills/18/p/0/d",
+        "a": 6.7,
+        "b": 1
+      },
+      {
+        "path": "/G/bills/18/p/0/dl",
+        "b": 0
+      },
+      {
+        "path": "/G/bills/18/p/0/sup",
+        "b": "full"
+      },
+      {
+        "path": "/G/bills/18/p/0/at",
+        "b": 11
+      },
+      {
+        "path": "/G/bills/18/p/1",
+        "a": {
+          "t": "sent",
+          "cat": "v",
+          "m": 1.2,
+          "o": 1
+        }
+      },
+      {
+        "path": "/G/bills/18/sp/id",
+        "a": 63,
+        "b": 0
+      },
+      {
+        "path": "/G/bills/18/i",
+        "a": -1,
+        "b": -0.65
+      },
+      {
+        "path": "/G/bills/18/def",
+        "a": 0.003117841038666306,
+        "b": 0
+      },
+      {
+        "path": "/G/bills/18/ag",
+        "a": 6
+      },
+      {
+        "path": "/G/bills/18/ch",
+        "a": "SH",
+        "b": "USH"
+      },
+      {
+        "path": "/G/bills/18/org",
+        "a": "SH",
+        "b": "USH"
+      },
+      {
+        "path": "/G/bills/18/lvl",
+        "a": "S",
+        "b": "F"
+      },
+      {
+        "path": "/G/bills/18/cm",
+        "a": "fin",
+        "b": "lab"
+      },
+      {
+        "path": "/G/bills/18/age",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "path": "/G/bills/18/hist/length",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "path": "/G/bills/18/hist/0/q",
+        "a": "Q2 2036",
+        "b": "Q1 2036"
+      },
+      {
+        "path": "/G/bills/18/hist/0/ch",
+        "a": "SH",
+        "b": "USH"
+      },
+      {
+        "path": "/G/bills/18/hist/0/t",
+        "a": "Introduced in the State House by Ingrid Zimmer (R); read the first time (by title) and referred to the Finance & Revenue Committee.",
+        "b": "Introduced in the U.S. House by QA Player (R); referred to the Labor & Human Services Committee."
+      },
+      {
+        "path": "/G/bills/18/hist/1",
+        "b": {
+          "q": "Q1 2036",
+          "ch": "USH",
+          "ev": "cosp",
+          "t": "Silas Novak (D) signed on as a co-sponsor."
+        }
+      },
+      {
+        "path": "/G/bills/18/hist/2",
+        "b": {
+          "q": "Q2 2036",
+          "ch": "USH",
+          "ev": "hearing",
+          "t": "Chair Noor Wozniak set a hearing for next quarter (Q3 2036). You can choose the witnesses."
+        }
+      },
+      {
+        "path": "/G/bills/18/q0",
+        "a": "Q2 2036",
+        "b": "Q1 2036"
+      },
+      {
+        "path": "/G/bills/18/qn",
+        "a": 37,
+        "b": 36
+      },
+      {
+        "path": "/G/bills/18/att",
+        "a": 1,
+        "b": 0.42000000000000004
+      },
+      {
+        "path": "/G/bills/18/cos",
+        "b": [
+          1226
+        ]
+      },
+      {
+        "path": "/G/bills/18/hd",
+        "b": 38
+      },
+      {
+        "path": "/G/bills/19/t",
+        "a": "Affordable Homes Act",
+        "b": "Safe Streets Act"
+      },
+      {
+        "path": "/G/bills/19/p/0/t",
+        "a": "sp",
+        "b": "jus"
+      },
+      {
+        "path": "/G/bills/19/p/0/k",
+        "a": "hou",
+        "b": "police"
+      },
+      {
+        "path": "/G/bills/19/p/0/d",
+        "a": 80,
+        "b": 6.7
+      },
+      {
+        "path": "/G/bills/19/p/1/t",
+        "a": "reg",
+        "b": "sent"
+      },
+      {
+        "path": "/G/bills/19/p/1/d",
+        "a": -1
+      },
+      {
+        "path": "/G/bills/19/p/1/cat",
+        "b": "v"
+      },
+      {
+        "path": "/G/bills/19/p/1/m",
+        "b": 1.2
+      },
+      {
+        "path": "/G/bills/19/sp/id",
+        "a": 1555,
+        "b": 26
+      },
+      {
+        "path": "/G/bills/19/i",
+        "a": 0,
+        "b": -1
+      },
+      {
+        "path": "/G/bills/19/def",
+        "a": 0.03722795270049321,
+        "b": 0.003117841038666306
+      },
+      {
+        "path": "/G/bills/19/ag",
+        "a": 4
+      },
+      {
+        "path": "/G/bills/19/ch",
+        "a": "SS",
+        "b": "SH"
+      },
+      {
+        "path": "/G/bills/19/org",
+        "a": "SS",
+        "b": "SH"
+      },
+      {
+        "path": "/G/bills/19/cm",
+        "a": "hou",
+        "b": "fin"
+      },
+      {
+        "path": "/G/bills/19/hist/0/ch",
+        "a": "SS",
+        "b": "SH"
+      },
+      {
+        "path": "/G/bills/19/hist/0/t",
+        "a": "Introduced in the State Senate by Silas Wozniak (D); read the first time (by title) and referred to the Housing Committee.",
+        "b": "Introduced in the State House by Dev Yamada (D); read the first time (by title) and referred to the Finance & Revenue Committee."
+      },
+      {
+        "path": "/G/bills/20/t",
+        "a": "Regulatory Relief Act",
+        "b": "Affordable Homes Act"
+      },
+      {
+        "path": "/G/bills/20/p/length",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "path": "/G/bills/20/p/0/t",
+        "a": "reg",
+        "b": "sp"
+      },
+      {
+        "path": "/G/bills/20/p/0/d",
+        "a": -1,
+        "b": 80
+      },
+      {
+        "path": "/G/bills/20/p/0/k",
+        "b": "hou"
+      },
+      {
+        "path": "/G/bills/20/p/1",
+        "b": {
+          "t": "reg",
+          "d": -1,
+          "o": 1
+        }
+      },
+      {
+        "path": "/G/bills/20/sp/id",
+        "a": 2138,
+        "b": 1550
+      },
+      {
+        "path": "/G/bills/20/i",
+        "a": 0.65,
+        "b": 0
+      },
+      {
+        "path": "/G/bills/20/def",
+        "a": 0,
+        "b": 0.03722795270049321
+      },
+      {
+        "path": "/G/bills/20/ag",
+        "a": 12
+      },
+      {
+        "path": "/G/bills/20/ch",
+        "a": "USH",
+        "b": "SS"
+      },
+      {
+        "path": "/G/bills/20/org",
+        "a": "USH",
+        "b": "SS"
+      },
+      {
+        "path": "/G/bills/20/lvl",
+        "a": "F",
+        "b": "S"
+      },
+      {
+        "path": "/G/bills/20/cm",
+        "a": "lab",
+        "b": "hou"
+      }
+    ],
+    "saveLen": [
+      3231948,
+      3233136
+    ]
+  },
+  "attempts": {
+    "bot": [
+      {
+        "q": 0,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "",
+        "cap": 4,
+        "R": -438321243,
+        "title": "Corporate Tax Act",
+        "ok": true,
+        "after": "",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": ""
+      },
+      {
+        "q": 3,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -1876247483,
+        "title": "Sales Tax Relief Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Debate preparation session 1 of 2 done."
+      },
+      {
+        "q": 6,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": 1510806546,
+        "title": "Roads and Transit Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Your team says you are as ready as you can be."
+      },
+      {
+        "q": 9,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 2,
+        "R": 1596751214,
+        "title": "Housing Supply Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 2,
+        "analyzed": null,
+        "reason": "You said the official deserves due process."
+      },
+      {
+        "q": 12,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -1338796960,
+        "title": "Living Wage Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 15,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": 1812079661,
+        "title": "Health Access Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "The profile was fair and credited your honesty."
+      },
+      {
+        "q": 18,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -1901669974,
+        "title": "Schools Investment Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Debate preparation session 1 of 2 done."
+      },
+      {
+        "q": 21,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -1459241804,
+        "title": "Income Tax Cut Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "You no longer hold that office; the matter passed to your successor."
+      },
+      {
+        "q": 24,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -843284163,
+        "title": "Corporate Tax Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Debate preparation session 1 of 2 done."
+      },
+      {
+        "q": 27,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 2,
+        "R": 1084944138,
+        "title": "Sales Tax Relief Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 2,
+        "analyzed": null,
+        "reason": "The profile was fair."
+      },
+      {
+        "q": 30,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -601170590,
+        "title": "Roads and Transit Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Debate preparation session 1 of 2 done."
+      },
+      {
+        "q": 33,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": -1560099268,
+        "title": "Housing Supply Act",
+        "ok": false,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": "SH",
+        "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+      },
+      {
+        "q": 36,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": 1229669794,
+        "title": "Living Wage Act",
+        "ok": false,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": "SH",
+        "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+      },
+      {
+        "q": 39,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": -1118396527,
+        "title": "Health Access Act",
+        "ok": false,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": "SH",
+        "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+      },
+      {
+        "q": 42,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": 1298632450,
+        "title": "Schools Investment Act",
+        "ok": false,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": "SH",
+        "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+      },
+      {
+        "q": 45,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": 1771365820,
+        "title": "Income Tax Cut Act",
+        "ok": false,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": "SH",
+        "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+      },
+      {
+        "q": 48,
+        "off": 1,
+        "eligible": [
+          "SH",
+          "SS"
+        ],
+        "ICH": "SH",
+        "cap": 1,
+        "R": 1827005288,
+        "title": "Corporate Tax Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 1,
+        "analyzed": null,
+        "reason": "You said the official deserves due process."
+      },
+      {
+        "q": 51,
+        "off": 1,
+        "eligible": [
+          "SH",
+          "SS"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": -57594625,
+        "title": "Sales Tax Relief Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "The profile was fair."
+      },
+      {
+        "q": 54,
+        "off": 1,
+        "eligible": [
+          "SH",
+          "SS"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": -1731887550,
+        "title": "Roads and Transit Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "The commission agreed to a discount for large customers; other customers cover it, about 0.1¢ more per kWh."
+      },
+      {
+        "q": 57,
+        "off": 1,
+        "eligible": [
+          "SH",
+          "SS"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": 83800234,
+        "title": "Housing Supply Act",
+        "ok": false,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": "SH",
+        "reason": "This draft has rejected provisions. Correct them, or accept the revised bill (without them) before you introduce it."
+      },
+      {
+        "q": 60,
+        "off": 1,
+        "eligible": [
+          "SH",
+          "SS"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": -1278363006,
+        "title": "Living Wage Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 63,
+        "off": 1,
+        "eligible": [
+          "SH",
+          "SS"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": 909150157,
+        "title": "Health Access Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "The profile was fair and credited your honesty."
+      }
+    ],
+    "desktop": [
+      {
+        "q": 0,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "",
+        "cap": 4,
+        "R": -438321243,
+        "title": "Corporate Tax Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": ""
+      },
+      {
+        "q": 3,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -1876247483,
+        "title": "Sales Tax Relief Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Debate preparation session 1 of 2 done."
+      },
+      {
+        "q": 6,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": 1510806546,
+        "title": "Roads and Transit Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Your team says you are as ready as you can be."
+      },
+      {
+        "q": 9,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 2,
+        "R": 1596751214,
+        "title": "Housing Supply Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 2,
+        "analyzed": null,
+        "reason": "You said the official deserves due process."
+      },
+      {
+        "q": 12,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -1338796960,
+        "title": "Living Wage Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 15,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": 1812079661,
+        "title": "Health Access Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "The profile was fair and credited your honesty."
+      },
+      {
+        "q": 18,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -1901669974,
+        "title": "Schools Investment Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Debate preparation session 1 of 2 done."
+      },
+      {
+        "q": 21,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -1459241804,
+        "title": "Income Tax Cut Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "You no longer hold that office; the matter passed to your successor."
+      },
+      {
+        "q": 24,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -843284163,
+        "title": "Corporate Tax Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Debate preparation session 1 of 2 done."
+      },
+      {
+        "q": 27,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 2,
+        "R": 1084944138,
+        "title": "Sales Tax Relief Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 2,
+        "analyzed": null,
+        "reason": "The profile was fair."
+      },
+      {
+        "q": 30,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "SH",
+        "cap": 4,
+        "R": -601170590,
+        "title": "Roads and Transit Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Debate preparation session 1 of 2 done."
+      },
+      {
+        "q": 33,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "SH",
+        "cap": 3,
+        "R": -1560099268,
+        "title": "Housing Supply Act",
+        "ok": false,
+        "after": "USH",
+        "capAfter": 3,
+        "analyzed": "USH",
+        "reason": "This draft has rejected provisions. Correct them, or accept the revised bill (without them) before you introduce it."
+      },
+      {
+        "q": 36,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "USH",
+        "cap": 4,
+        "R": 1229669794,
+        "title": "Living Wage Act",
+        "ok": true,
+        "after": "USH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 39,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "USH",
+        "cap": 3,
+        "R": 2138359017,
+        "title": "Health Access Act",
+        "ok": true,
+        "after": "USH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "The profile was fair."
+      },
+      {
+        "q": 42,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "USH",
+        "cap": 4,
+        "R": 2133198808,
+        "title": "Schools Investment Act",
+        "ok": true,
+        "after": "USH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": "Debate preparation session 1 of 2 done."
+      },
+      {
+        "q": 45,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "USH",
+        "cap": 3,
+        "R": 1917731611,
+        "title": "Income Tax Cut Act",
+        "ok": true,
+        "after": "USH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 48,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "USH",
+        "cap": 4,
+        "R": 159373957,
+        "title": "Corporate Tax Act",
+        "ok": true,
+        "after": "USH",
+        "capAfter": 4,
+        "analyzed": null,
+        "reason": ""
+      },
+      {
+        "q": 51,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "USH",
+        "cap": 2,
+        "R": 1880626067,
+        "title": "Sales Tax Relief Act",
+        "ok": true,
+        "after": "USH",
+        "capAfter": 2,
+        "analyzed": null,
+        "reason": "The profile was fair."
+      },
+      {
+        "q": 54,
+        "off": 4,
+        "eligible": [
+          "USH"
+        ],
+        "ICH": "USH",
+        "cap": 3,
+        "R": 998772497,
+        "title": "Roads and Transit Act",
+        "ok": true,
+        "after": "USH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 63,
+        "off": 0,
+        "eligible": [
+          "SH"
+        ],
+        "ICH": "USH",
+        "cap": 3,
+        "R": 1907322970,
+        "title": "Health Access Act",
+        "ok": true,
+        "after": "SH",
+        "capAfter": 3,
+        "analyzed": null,
+        "reason": "The profile was fair."
+      }
+    ]
+  },
+  "actions": {
+    "bot": [
+      {
+        "q": 0,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 0,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 1,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 1,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 1,
+        "where": "sxDo hou",
+        "result": "The drafting desk is open with “Cap rent increases at 4 percent”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 1,
+        "where": "sxDo hou",
+        "result": "The drafting desk is open with “Build 88000 homes over 4 years; loosen zoning regulation by 2 points”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 1,
+        "where": "sxDo hou",
+        "result": "Tenants described eviction notices; builders described permit queues of 14 months. Both sides were heard."
+      },
+      {
+        "q": 1,
+        "where": "sxDo hou",
+        "result": "You walked rent-burdened blocks. The Tenants Union noticed."
+      },
+      {
+        "q": 1,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 1,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 1,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 2,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 2,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 2,
+        "where": "sxDo hou",
+        "result": "You waited."
+      },
+      {
+        "q": 2,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 2,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 3,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "sxDo hou",
+        "result": "The drafting desk is open with “Cap rent increases at 4 percent”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 4,
+        "where": "sxDo hou",
+        "result": "The drafting desk is open with “Build 88000 homes over 4 years; loosen zoning regulation by 2 points”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 4,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "sxDo hou",
+        "result": "You waited."
+      },
+      {
+        "q": 5,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 6,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 8,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "inboxAct fail",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "sxDo cor",
+        "result": "Alex Pruitt says: “Honestly, the paper trail is thinner than the tip suggested.”"
+      },
+      {
+        "q": 9,
+        "where": "sxDo cor",
+        "result": "The hearing is set; the committee will see the invoices within a quarter."
+      },
+      {
+        "q": 9,
+        "where": "sxDo cor",
+        "result": "You called for them to step aside. Their allies noticed."
+      },
+      {
+        "q": 9,
+        "where": "sxDo cor",
+        "result": "You said the official deserves due process."
+      },
+      {
+        "q": 9,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 9,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 10,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 11,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 12,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 12,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "sxDo int",
+        "result": "The profile was fair and credited your honesty."
+      },
+      {
+        "q": 15,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 15,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct fail",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 18,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 21,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 24,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "climb",
+        "result": "ush"
+      },
+      {
+        "q": 26,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "sxDo cor",
+        "result": "Carmen Kim says: “Honestly, the paper trail is thinner than the tip suggested.”"
+      },
+      {
+        "q": 26,
+        "where": "sxDo cor",
+        "result": "The hearing is set; the committee will see the invoices within a quarter."
+      },
+      {
+        "q": 26,
+        "where": "sxDo cor",
+        "result": "You called for them to step aside. Their allies noticed."
+      },
+      {
+        "q": 26,
+        "where": "sxDo cor",
+        "result": "You said the official deserves due process."
+      },
+      {
+        "q": 26,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 27,
+        "where": "sxDo int",
+        "result": "The profile was fair."
+      },
+      {
+        "q": 27,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 27,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 28,
+        "where": "sxDo rate",
+        "result": "Grace Banks thanked you; Kofi Kim did not. The commission is likely to grant a bit more."
+      },
+      {
+        "q": 28,
+        "where": "sxDo rate",
+        "result": "You testified beside Kofi Kim. The commission is likely to grant less."
+      },
+      {
+        "q": 28,
+        "where": "sxDo rate",
+        "result": "The drafting desk is open with “Limit increases in electricity rates to 3 percent a year”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 28,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "sxDo rate",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 29,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 30,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "sxDo audit",
+        "result": "Consulted Priya Quigley about the review"
+      },
+      {
+        "q": 31,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "sxDo audit",
+        "result": "Consulted Priya Quigley about the review"
+      },
+      {
+        "q": 33,
+        "where": "draft",
+        "result": false
+      },
+      {
+        "q": 33,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "sxDo site",
+        "result": "You said the state must compete. The governor’s office added a modest offer."
+      },
+      {
+        "q": 35,
+        "where": "sxDo site",
+        "result": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 35,
+        "where": "sxDo site",
+        "result": "You told the company the state wants local hiring and a clawback if jobs fall short."
+      },
+      {
+        "q": 35,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 36,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 36,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 36,
+        "where": "sxDo site",
+        "result": "You said the state must compete. The governor’s office added a modest offer."
+      },
+      {
+        "q": 36,
+        "where": "sxDo site",
+        "result": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 36,
+        "where": "draft",
+        "result": false
+      },
+      {
+        "q": 36,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 36,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 37,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "sxDo plant",
+        "result": "A benefits package for the host community lowers opposition. The utility adds about $25 million to the cost."
+      },
+      {
+        "q": 38,
+        "where": "sxDo plant",
+        "result": "You said publicly that the plant should not be built."
+      },
+      {
+        "q": 38,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "sxDo plant",
+        "result": "Let the process run"
+      },
+      {
+        "q": 39,
+        "where": "sxDo int",
+        "result": "The profile was fair."
+      },
+      {
+        "q": 39,
+        "where": "draft",
+        "result": false
+      },
+      {
+        "q": 39,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "climb",
+        "result": "gov"
+      },
+      {
+        "q": 42,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "draft",
+        "result": false
+      },
+      {
+        "q": 42,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "sxDo plant",
+        "result": "Let the process run"
+      },
+      {
+        "q": 43,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "draft",
+        "result": false
+      },
+      {
+        "q": 45,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "sxDo site",
+        "result": "You said the state must compete. The governor’s office added a modest offer."
+      },
+      {
+        "q": 46,
+        "where": "sxDo site",
+        "result": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 46,
+        "where": "sxDo site",
+        "result": "You told the company the state wants local hiring and a clawback if jobs fall short."
+      },
+      {
+        "q": 46,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "sxDo site",
+        "result": "You said the state must compete. The governor’s office added a modest offer."
+      },
+      {
+        "q": 47,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 47,
+        "where": "sxDo site",
+        "result": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 47,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "sxDo cor",
+        "result": "Harold Iverson says: “I have invoices that do not add up.”"
+      },
+      {
+        "q": 48,
+        "where": "sxDo cor",
+        "result": "The inspector general has the files and reports back soon."
+      },
+      {
+        "q": 48,
+        "where": "sxDo cor",
+        "result": "Jordan Patel was removed immediately."
+      },
+      {
+        "q": 48,
+        "where": "sxDo cor",
+        "result": "You said the official deserves due process."
+      },
+      {
+        "q": 48,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 48,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 49,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "sxDo cor",
+        "result": "Jordan Patel was removed immediately."
+      },
+      {
+        "q": 50,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 51,
+        "where": "sxDo int",
+        "result": "The profile was fair."
+      },
+      {
+        "q": 51,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 51,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "sxDo ind",
+        "result": "The commission agreed to a discount for large customers; other customers cover it, about 0.1¢ more per kWh."
+      },
+      {
+        "q": 54,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 54,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 55,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 55,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 55,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 55,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 55,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 56,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 56,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 56,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 56,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 57,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 57,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 57,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 57,
+        "where": "draft",
+        "result": false
+      },
+      {
+        "q": 57,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 57,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 57,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 58,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 58,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 58,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 58,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 58,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 58,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 59,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 59,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 59,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 59,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 59,
+        "where": "sxDo cor",
+        "result": "Alex Pruitt says: “I have invoices that do not add up.”"
+      },
+      {
+        "q": 59,
+        "where": "sxDo cor",
+        "result": "The inspector general has the files and reports back soon."
+      },
+      {
+        "q": 59,
+        "where": "sxDo cor",
+        "result": "Grace Ortega was removed immediately."
+      },
+      {
+        "q": 59,
+        "where": "sxDo cor",
+        "result": "You said the official deserves due process."
+      },
+      {
+        "q": 59,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 59,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 60,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 60,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 60,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 60,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 60,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 60,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 60,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 60,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 61,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 61,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 61,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 61,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 61,
+        "where": "sxDo cor",
+        "result": "Grace Ortega was removed immediately."
+      },
+      {
+        "q": 61,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 61,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 61,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 63,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 63,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 63,
+        "where": "sxDo int",
+        "result": "The profile was fair and credited your honesty."
+      },
+      {
+        "q": 63,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 63,
+        "where": "relationships",
+        "result": null
+      }
+    ],
+    "desktop": [
+      {
+        "q": 0,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 0,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 1,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 1,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 1,
+        "where": "sxDo hou",
+        "result": "The drafting desk is open with “Cap rent increases at 4 percent”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 1,
+        "where": "sxDo hou",
+        "result": "The drafting desk is open with “Build 88000 homes over 4 years; loosen zoning regulation by 2 points”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 1,
+        "where": "sxDo hou",
+        "result": "Tenants described eviction notices; builders described permit queues of 14 months. Both sides were heard."
+      },
+      {
+        "q": 1,
+        "where": "sxDo hou",
+        "result": "You walked rent-burdened blocks. The Tenants Union noticed."
+      },
+      {
+        "q": 1,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 1,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 1,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 2,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 2,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 2,
+        "where": "sxDo hou",
+        "result": "You waited."
+      },
+      {
+        "q": 2,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 2,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 3,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 3,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "sxDo hou",
+        "result": "The drafting desk is open with “Cap rent increases at 4 percent”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 4,
+        "where": "sxDo hou",
+        "result": "The drafting desk is open with “Build 88000 homes over 4 years; loosen zoning regulation by 2 points”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 4,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 4,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "sxDo hou",
+        "result": "You waited."
+      },
+      {
+        "q": 5,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 5,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 6,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 6,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 7,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 8,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 8,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "inboxAct fail",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "sxDo cor",
+        "result": "Alex Pruitt says: “Honestly, the paper trail is thinner than the tip suggested.”"
+      },
+      {
+        "q": 9,
+        "where": "sxDo cor",
+        "result": "The hearing is set; the committee will see the invoices within a quarter."
+      },
+      {
+        "q": 9,
+        "where": "sxDo cor",
+        "result": "You called for them to step aside. Their allies noticed."
+      },
+      {
+        "q": 9,
+        "where": "sxDo cor",
+        "result": "You said the official deserves due process."
+      },
+      {
+        "q": 9,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 9,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 9,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 10,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 10,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 11,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 11,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 12,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 12,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 12,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 13,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 14,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "sxDo int",
+        "result": "The profile was fair and credited your honesty."
+      },
+      {
+        "q": 15,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 15,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 15,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "inboxAct fail",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 16,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 17,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 18,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 18,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 19,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 20,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 21,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 21,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 22,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 23,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 24,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 24,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 25,
+        "where": "climb",
+        "result": "ush"
+      },
+      {
+        "q": 26,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "sxDo cor",
+        "result": "Carmen Kim says: “Honestly, the paper trail is thinner than the tip suggested.”"
+      },
+      {
+        "q": 26,
+        "where": "sxDo cor",
+        "result": "The hearing is set; the committee will see the invoices within a quarter."
+      },
+      {
+        "q": 26,
+        "where": "sxDo cor",
+        "result": "You called for them to step aside. Their allies noticed."
+      },
+      {
+        "q": 26,
+        "where": "sxDo cor",
+        "result": "You said the official deserves due process."
+      },
+      {
+        "q": 26,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 26,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 27,
+        "where": "sxDo int",
+        "result": "The profile was fair."
+      },
+      {
+        "q": 27,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 27,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 27,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 28,
+        "where": "sxDo rate",
+        "result": "Grace Banks thanked you; Kofi Kim did not. The commission is likely to grant a bit more."
+      },
+      {
+        "q": 28,
+        "where": "sxDo rate",
+        "result": "You testified beside Kofi Kim. The commission is likely to grant less."
+      },
+      {
+        "q": 28,
+        "where": "sxDo rate",
+        "result": "The drafting desk is open with “Limit increases in electricity rates to 3 percent a year”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 28,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 28,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct carry",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "sxDo rate",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 29,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 29,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 30,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 30,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct exec",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "sxDo audit",
+        "result": "Consulted Priya Quigley about the review"
+      },
+      {
+        "q": 31,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 31,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 32,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "sxDo audit",
+        "result": "Consulted Priya Quigley about the review"
+      },
+      {
+        "q": 33,
+        "where": "draft",
+        "result": false
+      },
+      {
+        "q": 33,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 33,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 34,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "sxDo site",
+        "result": "You said the state must compete. The governor’s office added a modest offer."
+      },
+      {
+        "q": 35,
+        "where": "sxDo site",
+        "result": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 35,
+        "where": "sxDo site",
+        "result": "You told the company the state wants local hiring and a clawback if jobs fall short."
+      },
+      {
+        "q": 35,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 35,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 36,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 36,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 36,
+        "where": "sxDo site",
+        "result": "You said the state must compete. The governor’s office added a modest offer."
+      },
+      {
+        "q": 36,
+        "where": "sxDo site",
+        "result": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 36,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 36,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 36,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 37,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 37,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "sxDo plant",
+        "result": "A benefits package for the host community lowers opposition. The utility adds about $25 million to the cost."
+      },
+      {
+        "q": 38,
+        "where": "sxDo plant",
+        "result": "You said publicly that the plant should not be built."
+      },
+      {
+        "q": 38,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 38,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "sxDo plant",
+        "result": "Let the process run"
+      },
+      {
+        "q": 39,
+        "where": "sxDo int",
+        "result": "The profile was fair."
+      },
+      {
+        "q": 39,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 39,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 39,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 40,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 41,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "inboxAct ecn",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 42,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 42,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "sxDo plant",
+        "result": "Let the process run"
+      },
+      {
+        "q": 43,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 43,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "sxDo site",
+        "result": "You said the state must compete. The governor’s office added a modest offer."
+      },
+      {
+        "q": 44,
+        "where": "sxDo site",
+        "result": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 44,
+        "where": "sxDo site",
+        "result": "You told the company the state wants local hiring and a clawback if jobs fall short."
+      },
+      {
+        "q": 44,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 44,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "sxDo site",
+        "result": "You said the state must compete. The governor’s office added a modest offer."
+      },
+      {
+        "q": 45,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 45,
+        "where": "sxDo site",
+        "result": "You called it corporate welfare. The chamber of commerce will remember."
+      },
+      {
+        "q": 45,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 45,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 45,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "sxDo cor",
+        "result": "Harold Iverson says: “I have invoices that do not add up.”"
+      },
+      {
+        "q": 46,
+        "where": "sxDo cor",
+        "result": "The hearing is set; the committee will see the invoices within a quarter."
+      },
+      {
+        "q": 46,
+        "where": "sxDo cor",
+        "result": "You called for them to step aside. Their allies noticed."
+      },
+      {
+        "q": 46,
+        "where": "sxDo cor",
+        "result": "You said the official deserves due process."
+      },
+      {
+        "q": 46,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 46,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 47,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 47,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "sxDo cor",
+        "result": "Stay out of it"
+      },
+      {
+        "q": 48,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 48,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 48,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct hear",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct fail",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "sxDo rate",
+        "result": "Grace Banks thanked you; Kofi Kim did not. The commission is likely to grant a bit more."
+      },
+      {
+        "q": 49,
+        "where": "sxDo rate",
+        "result": "You testified beside Kofi Kim. The commission is likely to grant less."
+      },
+      {
+        "q": 49,
+        "where": "sxDo rate",
+        "result": "The drafting desk is open with “Limit increases in electricity rates to 3 percent a year”. Nothing changes until a bill passes."
+      },
+      {
+        "q": 49,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 49,
+        "where": "climb",
+        "result": "uss"
+      },
+      {
+        "q": 50,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "inboxAct obj",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 50,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "sxDo fed",
+        "result": "You went to the White House. A decision is expected within a couple of quarters."
+      },
+      {
+        "q": 51,
+        "where": "sxDo int",
+        "result": "The profile was fair."
+      },
+      {
+        "q": 51,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 51,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 51,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "inboxAct floor",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "inboxAct fail",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 52,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "inboxAct sto",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "sxDo plant",
+        "result": "A benefits package for the host community lowers opposition. The utility adds about $20 million to the cost."
+      },
+      {
+        "q": 53,
+        "where": "sxDo plant",
+        "result": "You said publicly that the plant should not be built."
+      },
+      {
+        "q": 53,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 53,
+        "where": "climb",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct vote",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct ask",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct grp",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct fail",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "inboxAct con",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "sxDo plant",
+        "result": "Let the process run"
+      },
+      {
+        "q": 54,
+        "where": "sxDo con",
+        "result": "The reporter found a decision letter had already been mailed. You look hasty."
+      },
+      {
+        "q": 54,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 54,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 54,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 55,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 56,
+        "where": "inboxAct run",
+        "result": null
+      },
+      {
+        "q": 56,
+        "where": "sxDo out",
+        "result": "Lila Shaw, Boris Yoder, Wendy Cole noticed you were still working. Your committee organization grew."
+      },
+      {
+        "q": 56,
+        "where": "sxDo out",
+        "result": "The Teachers’ Union gave you a platform: briefings, rallies and their members’ phone numbers. They expect you to stay on message for two years."
+      },
+      {
+        "q": 56,
+        "where": "sxDo out",
+        "result": "Harold Iverson ran your column and noted your name."
+      },
+      {
+        "q": 56,
+        "where": "sxDo out",
+        "result": "You committed to a repair-and-weatherization drive for older homes. It will take about a year; your crew can help with some tasks."
+      },
+      {
+        "q": 56,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 57,
+        "where": "sxDo out",
+        "result": "You were elected county party chair. The party’s volunteer machinery now answers to you, and the party’s endorsement is easier to win."
+      },
+      {
+        "q": 57,
+        "where": "sxDo prj",
+        "result": "The hearing ran long and the commissioners deferred. You will get the site, later and on worse terms."
+      },
+      {
+        "q": 57,
+        "where": "sxDo out",
+        "result": "You knocked doors for Taylor Larsen in a Republican-leaning seat that could go either way. They will remember it, and so will the volunteers you worked beside."
+      },
+      {
+        "q": 57,
+        "where": "sxDo out",
+        "result": "The governor’s staff said there is no opening for you now."
+      },
+      {
+        "q": 57,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 58,
+        "where": "sxDo out",
+        "result": "Ingrid Ramirez, a school secretary of thirty years, will run your neighborhood canvass: volunteer teams knock doors and make calls. It no longer needs your evenings."
+      },
+      {
+        "q": 58,
+        "where": "sxDo prj",
+        "result": "$4k came in against a $5k gap. It may open smaller than planned."
+      },
+      {
+        "q": 58,
+        "where": "sxDo out",
+        "result": "Stan Kim, a neighbor from the next block, will run your finance committee: small-donor events and the thank-you calls after them. It no longer needs your evenings."
+      },
+      {
+        "q": 58,
+        "where": "sxDo out",
+        "result": "You went over the quarter with Ingrid Ramirez, Stan Kim. They know what you are asking of them, and that you know what they are doing."
+      },
+      {
+        "q": 58,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 59,
+        "where": "sxDo out",
+        "result": "Take the quarter off"
+      },
+      {
+        "q": 59,
+        "where": "sxDo prj",
+        "result": "You sat in six kitchens. Two people changed their minds, and one of them is now helping."
+      },
+      {
+        "q": 59,
+        "where": "sxDo crw",
+        "result": "You spoke on welfare and took questions for an hour. People left knowing where you stand, and your volunteers noticed you came yourself."
+      },
+      {
+        "q": 59,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 60,
+        "where": "inboxAct run",
+        "result": null
+      },
+      {
+        "q": 60,
+        "where": "sxDo prj",
+        "result": "Stan Ibarra has agreed to stand beside you if it opens. Nothing is promised to anyone until opening day comes."
+      },
+      {
+        "q": 60,
+        "where": "sxDo crw",
+        "result": "You and Sam Yamada talked for an hour. They are not going to stand aside, but they say they would rather argue about ideas than names."
+      },
+      {
+        "q": 60,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 61,
+        "where": "sxDo spe",
+        "result": "Party leaders backed you for the nomination. The election is in two quarters."
+      },
+      {
+        "q": 61,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "inboxAct camp",
+        "result": null
+      },
+      {
+        "q": 62,
+        "where": "sxDo crw",
+        "result": "You spoke on healthcare and took questions for an hour. People left knowing where you stand, and your volunteers noticed you came yourself."
+      },
+      {
+        "q": 62,
+        "where": "campaign",
+        "result": null
+      },
+      {
+        "q": 63,
+        "where": "sxDo int",
+        "result": "The profile was fair."
+      },
+      {
+        "q": 63,
+        "where": "draft",
+        "result": true
+      },
+      {
+        "q": 63,
+        "where": "relationships",
+        "result": null
+      },
+      {
+        "q": 63,
+        "where": "campaign",
+        "result": null
+      }
+    ]
+  },
+  "changedQuarterActions": [
+    {
+      "phase": "q37",
+      "actionsA": [
+        {
+          "q": 36,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 36,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 36,
+          "where": "sxDo site",
+          "result": "You said the state must compete. The governor’s office added a modest offer."
+        },
+        {
+          "q": 36,
+          "where": "sxDo site",
+          "result": "You called it corporate welfare. The chamber of commerce will remember."
+        },
+        {
+          "q": 36,
+          "where": "draft",
+          "result": false
+        },
+        {
+          "q": 36,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 36,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 36,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 36,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 36,
+          "where": "sxDo site",
+          "result": "You said the state must compete. The governor’s office added a modest offer."
+        },
+        {
+          "q": 36,
+          "where": "sxDo site",
+          "result": "You called it corporate welfare. The chamber of commerce will remember."
+        },
+        {
+          "q": 36,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 36,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 36,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 36,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "SH",
+          "cap": 4,
+          "R": 1229669794,
+          "title": "Living Wage Act",
+          "ok": false,
+          "after": "SH",
+          "capAfter": 4,
+          "analyzed": "SH",
+          "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+        }
+      ],
+      "attemptsD": [
+        {
+          "q": 36,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "USH",
+          "cap": 4,
+          "R": 1229669794,
+          "title": "Living Wage Act",
+          "ok": true,
+          "after": "USH",
+          "capAfter": 4,
+          "analyzed": null,
+          "reason": "You called it corporate welfare. The chamber of commerce will remember."
+        }
+      ]
+    },
+    {
+      "phase": "q38",
+      "actionsA": [
+        {
+          "q": 37,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "sxDo con",
+          "result": "The reporter found a decision letter had already been mailed. You look hasty."
+        },
+        {
+          "q": 37,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 37,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "inboxAct hear",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "sxDo con",
+          "result": "The reporter found a decision letter had already been mailed. You look hasty."
+        },
+        {
+          "q": 37,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 37,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q39",
+      "actionsA": [
+        {
+          "q": 38,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "sxDo plant",
+          "result": "A benefits package for the host community lowers opposition. The utility adds about $25 million to the cost."
+        },
+        {
+          "q": 38,
+          "where": "sxDo plant",
+          "result": "You said publicly that the plant should not be built."
+        },
+        {
+          "q": 38,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 38,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct obj",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "sxDo plant",
+          "result": "A benefits package for the host community lowers opposition. The utility adds about $25 million to the cost."
+        },
+        {
+          "q": 38,
+          "where": "sxDo plant",
+          "result": "You said publicly that the plant should not be built."
+        },
+        {
+          "q": 38,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 38,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q40",
+      "actionsA": [
+        {
+          "q": 39,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "sxDo plant",
+          "result": "Let the process run"
+        },
+        {
+          "q": 39,
+          "where": "sxDo int",
+          "result": "The profile was fair."
+        },
+        {
+          "q": 39,
+          "where": "draft",
+          "result": false
+        },
+        {
+          "q": 39,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 39,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "sxDo plant",
+          "result": "Let the process run"
+        },
+        {
+          "q": 39,
+          "where": "sxDo int",
+          "result": "The profile was fair."
+        },
+        {
+          "q": 39,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 39,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 39,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 39,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "SH",
+          "cap": 3,
+          "R": -1118396527,
+          "title": "Health Access Act",
+          "ok": false,
+          "after": "SH",
+          "capAfter": 3,
+          "analyzed": "SH",
+          "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+        }
+      ],
+      "attemptsD": [
+        {
+          "q": 39,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "USH",
+          "cap": 3,
+          "R": 2138359017,
+          "title": "Health Access Act",
+          "ok": true,
+          "after": "USH",
+          "capAfter": 3,
+          "analyzed": null,
+          "reason": "The profile was fair."
+        }
+      ]
+    },
+    {
+      "phase": "q41",
+      "actionsA": [
+        {
+          "q": 40,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "inboxAct ecn",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 40,
+          "where": "inboxAct floor",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "inboxAct hear",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 40,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q42",
+      "actionsA": [
+        {
+          "q": 41,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "climb",
+          "result": "gov"
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 41,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "inboxAct obj",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 41,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q43",
+      "actionsA": [
+        {
+          "q": 42,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "inboxAct ecn",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "draft",
+          "result": false
+        },
+        {
+          "q": 42,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 42,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "inboxAct ecn",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 42,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 42,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 42,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "SH",
+          "cap": 4,
+          "R": 1298632450,
+          "title": "Schools Investment Act",
+          "ok": false,
+          "after": "SH",
+          "capAfter": 4,
+          "analyzed": "SH",
+          "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+        }
+      ],
+      "attemptsD": [
+        {
+          "q": 42,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "USH",
+          "cap": 4,
+          "R": 2133198808,
+          "title": "Schools Investment Act",
+          "ok": true,
+          "after": "USH",
+          "capAfter": 4,
+          "analyzed": null,
+          "reason": "Debate preparation session 1 of 2 done."
+        }
+      ]
+    },
+    {
+      "phase": "q44",
+      "actionsA": [
+        {
+          "q": 43,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct ecn",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "sxDo plant",
+          "result": "Let the process run"
+        },
+        {
+          "q": 43,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 43,
+          "where": "inboxAct floor",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct hear",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "sxDo plant",
+          "result": "Let the process run"
+        },
+        {
+          "q": 43,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 43,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q45",
+      "actionsA": [
+        {
+          "q": 44,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 44,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "inboxAct obj",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "sxDo site",
+          "result": "You said the state must compete. The governor’s office added a modest offer."
+        },
+        {
+          "q": 44,
+          "where": "sxDo site",
+          "result": "You called it corporate welfare. The chamber of commerce will remember."
+        },
+        {
+          "q": 44,
+          "where": "sxDo site",
+          "result": "You told the company the state wants local hiring and a clawback if jobs fall short."
+        },
+        {
+          "q": 44,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 44,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q46",
+      "actionsA": [
+        {
+          "q": 45,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "draft",
+          "result": false
+        },
+        {
+          "q": 45,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 45,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "sxDo site",
+          "result": "You said the state must compete. The governor’s office added a modest offer."
+        },
+        {
+          "q": 45,
+          "where": "sxDo con",
+          "result": "The reporter found a decision letter had already been mailed. You look hasty."
+        },
+        {
+          "q": 45,
+          "where": "sxDo site",
+          "result": "You called it corporate welfare. The chamber of commerce will remember."
+        },
+        {
+          "q": 45,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 45,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 45,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 45,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "SH",
+          "cap": 3,
+          "R": 1771365820,
+          "title": "Income Tax Cut Act",
+          "ok": false,
+          "after": "SH",
+          "capAfter": 3,
+          "analyzed": "SH",
+          "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+        }
+      ],
+      "attemptsD": [
+        {
+          "q": 45,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "USH",
+          "cap": 3,
+          "R": 1917731611,
+          "title": "Income Tax Cut Act",
+          "ok": true,
+          "after": "USH",
+          "capAfter": 3,
+          "analyzed": null,
+          "reason": "You called it corporate welfare. The chamber of commerce will remember."
+        }
+      ]
+    },
+    {
+      "phase": "q47",
+      "actionsA": [
+        {
+          "q": 46,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "sxDo site",
+          "result": "You said the state must compete. The governor’s office added a modest offer."
+        },
+        {
+          "q": 46,
+          "where": "sxDo site",
+          "result": "You called it corporate welfare. The chamber of commerce will remember."
+        },
+        {
+          "q": 46,
+          "where": "sxDo site",
+          "result": "You told the company the state wants local hiring and a clawback if jobs fall short."
+        },
+        {
+          "q": 46,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 46,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct floor",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "sxDo cor",
+          "result": "Harold Iverson says: “I have invoices that do not add up.”"
+        },
+        {
+          "q": 46,
+          "where": "sxDo cor",
+          "result": "The hearing is set; the committee will see the invoices within a quarter."
+        },
+        {
+          "q": 46,
+          "where": "sxDo cor",
+          "result": "You called for them to step aside. Their allies noticed."
+        },
+        {
+          "q": 46,
+          "where": "sxDo cor",
+          "result": "You said the official deserves due process."
+        },
+        {
+          "q": 46,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 46,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q48",
+      "actionsA": [
+        {
+          "q": 47,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 47,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 47,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 47,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 47,
+          "where": "sxDo site",
+          "result": "You said the state must compete. The governor’s office added a modest offer."
+        },
+        {
+          "q": 47,
+          "where": "sxDo con",
+          "result": "The reporter found a decision letter had already been mailed. You look hasty."
+        },
+        {
+          "q": 47,
+          "where": "sxDo site",
+          "result": "You called it corporate welfare. The chamber of commerce will remember."
+        },
+        {
+          "q": 47,
+          "where": "relationships",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 47,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 47,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 47,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 47,
+          "where": "sxDo cor",
+          "result": "Stay out of it"
+        },
+        {
+          "q": 47,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 47,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q49",
+      "actionsA": [
+        {
+          "q": 48,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 48,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 48,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 48,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 48,
+          "where": "sxDo cor",
+          "result": "Harold Iverson says: “I have invoices that do not add up.”"
+        },
+        {
+          "q": 48,
+          "where": "sxDo cor",
+          "result": "The inspector general has the files and reports back soon."
+        },
+        {
+          "q": 48,
+          "where": "sxDo cor",
+          "result": "Jordan Patel was removed immediately."
+        },
+        {
+          "q": 48,
+          "where": "sxDo cor",
+          "result": "You said the official deserves due process."
+        },
+        {
+          "q": 48,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 48,
+          "where": "relationships",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 48,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 48,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 48,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 48,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 48,
+          "where": "sxDo cor",
+          "result": "Stay out of it"
+        },
+        {
+          "q": 48,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 48,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 48,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 48,
+          "off": 1,
+          "eligible": [
+            "SH",
+            "SS"
+          ],
+          "ICH": "SH",
+          "cap": 1,
+          "R": 1827005288,
+          "title": "Corporate Tax Act",
+          "ok": true,
+          "after": "SH",
+          "capAfter": 1,
+          "analyzed": null,
+          "reason": "You said the official deserves due process."
+        }
+      ],
+      "attemptsD": [
+        {
+          "q": 48,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "USH",
+          "cap": 4,
+          "R": 159373957,
+          "title": "Corporate Tax Act",
+          "ok": true,
+          "after": "USH",
+          "capAfter": 4,
+          "analyzed": null,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "phase": "q50",
+      "actionsA": [
+        {
+          "q": 49,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "sxDo cor",
+          "result": "Stay out of it"
+        },
+        {
+          "q": 49,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 49,
+          "where": "inboxAct hear",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "inboxAct fail",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "sxDo rate",
+          "result": "Grace Banks thanked you; Kofi Kim did not. The commission is likely to grant a bit more."
+        },
+        {
+          "q": 49,
+          "where": "sxDo rate",
+          "result": "You testified beside Kofi Kim. The commission is likely to grant less."
+        },
+        {
+          "q": 49,
+          "where": "sxDo rate",
+          "result": "The drafting desk is open with “Limit increases in electricity rates to 3 percent a year”. Nothing changes until a bill passes."
+        },
+        {
+          "q": 49,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 49,
+          "where": "climb",
+          "result": "uss"
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q51",
+      "actionsA": [
+        {
+          "q": 50,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "sxDo cor",
+          "result": "Jordan Patel was removed immediately."
+        },
+        {
+          "q": 50,
+          "where": "relationships",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 50,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "inboxAct obj",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 50,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q52",
+      "actionsA": [
+        {
+          "q": 51,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "sxDo con",
+          "result": "The reporter found a decision letter had already been mailed. You look hasty."
+        },
+        {
+          "q": 51,
+          "where": "sxDo int",
+          "result": "The profile was fair."
+        },
+        {
+          "q": 51,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 51,
+          "where": "relationships",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 51,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "sxDo fed",
+          "result": "You went to the White House. A decision is expected within a couple of quarters."
+        },
+        {
+          "q": 51,
+          "where": "sxDo int",
+          "result": "The profile was fair."
+        },
+        {
+          "q": 51,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 51,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 51,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 51,
+          "off": 1,
+          "eligible": [
+            "SH",
+            "SS"
+          ],
+          "ICH": "SH",
+          "cap": 3,
+          "R": -57594625,
+          "title": "Sales Tax Relief Act",
+          "ok": true,
+          "after": "SH",
+          "capAfter": 3,
+          "analyzed": null,
+          "reason": "The profile was fair."
+        }
+      ],
+      "attemptsD": [
+        {
+          "q": 51,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "USH",
+          "cap": 2,
+          "R": 1880626067,
+          "title": "Sales Tax Relief Act",
+          "ok": true,
+          "after": "USH",
+          "capAfter": 2,
+          "analyzed": null,
+          "reason": "The profile was fair."
+        }
+      ]
+    },
+    {
+      "phase": "q53",
+      "actionsA": [
+        {
+          "q": 52,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 52,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 52,
+          "where": "relationships",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 52,
+          "where": "inboxAct floor",
+          "result": null
+        },
+        {
+          "q": 52,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 52,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 52,
+          "where": "inboxAct fail",
+          "result": null
+        },
+        {
+          "q": 52,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 52,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 52,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q54",
+      "actionsA": [
+        {
+          "q": 53,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 53,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 53,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 53,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 53,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 53,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 53,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 53,
+          "where": "sxDo plant",
+          "result": "A benefits package for the host community lowers opposition. The utility adds about $20 million to the cost."
+        },
+        {
+          "q": 53,
+          "where": "sxDo plant",
+          "result": "You said publicly that the plant should not be built."
+        },
+        {
+          "q": 53,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 53,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 53,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q55",
+      "actionsA": [
+        {
+          "q": 54,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "sxDo ind",
+          "result": "The commission agreed to a discount for large customers; other customers cover it, about 0.1¢ more per kWh."
+        },
+        {
+          "q": 54,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 54,
+          "where": "relationships",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 54,
+          "where": "inboxAct vote",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "inboxAct grp",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "inboxAct fail",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "sxDo plant",
+          "result": "Let the process run"
+        },
+        {
+          "q": 54,
+          "where": "sxDo con",
+          "result": "The reporter found a decision letter had already been mailed. You look hasty."
+        },
+        {
+          "q": 54,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 54,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 54,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 54,
+          "off": 1,
+          "eligible": [
+            "SH",
+            "SS"
+          ],
+          "ICH": "SH",
+          "cap": 3,
+          "R": -1731887550,
+          "title": "Roads and Transit Act",
+          "ok": true,
+          "after": "SH",
+          "capAfter": 3,
+          "analyzed": null,
+          "reason": "The commission agreed to a discount for large customers; other customers cover it, about 0.1¢ more per kWh."
+        }
+      ],
+      "attemptsD": [
+        {
+          "q": 54,
+          "off": 4,
+          "eligible": [
+            "USH"
+          ],
+          "ICH": "USH",
+          "cap": 3,
+          "R": 998772497,
+          "title": "Roads and Transit Act",
+          "ok": true,
+          "after": "USH",
+          "capAfter": 3,
+          "analyzed": null,
+          "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+        }
+      ]
+    },
+    {
+      "phase": "q56",
+      "actionsA": [
+        {
+          "q": 55,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 55,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 55,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 55,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 55,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 55,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q57",
+      "actionsA": [
+        {
+          "q": 56,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 56,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 56,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 56,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 56,
+          "where": "inboxAct run",
+          "result": null
+        },
+        {
+          "q": 56,
+          "where": "sxDo out",
+          "result": "Lila Shaw, Boris Yoder, Wendy Cole noticed you were still working. Your committee organization grew."
+        },
+        {
+          "q": 56,
+          "where": "sxDo out",
+          "result": "The Teachers’ Union gave you a platform: briefings, rallies and their members’ phone numbers. They expect you to stay on message for two years."
+        },
+        {
+          "q": 56,
+          "where": "sxDo out",
+          "result": "Harold Iverson ran your column and noted your name."
+        },
+        {
+          "q": 56,
+          "where": "sxDo out",
+          "result": "You committed to a repair-and-weatherization drive for older homes. It will take about a year; your crew can help with some tasks."
+        },
+        {
+          "q": 56,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q58",
+      "actionsA": [
+        {
+          "q": 57,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 57,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 57,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 57,
+          "where": "draft",
+          "result": false
+        },
+        {
+          "q": 57,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 57,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 57,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 57,
+          "where": "sxDo out",
+          "result": "You were elected county party chair. The party’s volunteer machinery now answers to you, and the party’s endorsement is easier to win."
+        },
+        {
+          "q": 57,
+          "where": "sxDo prj",
+          "result": "The hearing ran long and the commissioners deferred. You will get the site, later and on worse terms."
+        },
+        {
+          "q": 57,
+          "where": "sxDo out",
+          "result": "You knocked doors for Taylor Larsen in a Republican-leaning seat that could go either way. They will remember it, and so will the volunteers you worked beside."
+        },
+        {
+          "q": 57,
+          "where": "sxDo out",
+          "result": "The governor’s staff said there is no opening for you now."
+        },
+        {
+          "q": 57,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 57,
+          "off": 1,
+          "eligible": [
+            "SH",
+            "SS"
+          ],
+          "ICH": "SH",
+          "cap": 3,
+          "R": 83800234,
+          "title": "Housing Supply Act",
+          "ok": false,
+          "after": "SH",
+          "capAfter": 3,
+          "analyzed": "SH",
+          "reason": "This draft has rejected provisions. Correct them, or accept the revised bill (without them) before you introduce it."
+        }
+      ],
+      "attemptsD": []
+    },
+    {
+      "phase": "q59",
+      "actionsA": [
+        {
+          "q": 58,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 58,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 58,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 58,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 58,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 58,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 58,
+          "where": "sxDo out",
+          "result": "Ingrid Ramirez, a school secretary of thirty years, will run your neighborhood canvass: volunteer teams knock doors and make calls. It no longer needs your evenings."
+        },
+        {
+          "q": 58,
+          "where": "sxDo prj",
+          "result": "$4k came in against a $5k gap. It may open smaller than planned."
+        },
+        {
+          "q": 58,
+          "where": "sxDo out",
+          "result": "Stan Kim, a neighbor from the next block, will run your finance committee: small-donor events and the thank-you calls after them. It no longer needs your evenings."
+        },
+        {
+          "q": 58,
+          "where": "sxDo out",
+          "result": "You went over the quarter with Ingrid Ramirez, Stan Kim. They know what you are asking of them, and that you know what they are doing."
+        },
+        {
+          "q": 58,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q60",
+      "actionsA": [
+        {
+          "q": 59,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 59,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 59,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 59,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 59,
+          "where": "sxDo cor",
+          "result": "Alex Pruitt says: “I have invoices that do not add up.”"
+        },
+        {
+          "q": 59,
+          "where": "sxDo cor",
+          "result": "The inspector general has the files and reports back soon."
+        },
+        {
+          "q": 59,
+          "where": "sxDo cor",
+          "result": "Grace Ortega was removed immediately."
+        },
+        {
+          "q": 59,
+          "where": "sxDo cor",
+          "result": "You said the official deserves due process."
+        },
+        {
+          "q": 59,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 59,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 59,
+          "where": "sxDo out",
+          "result": "Take the quarter off"
+        },
+        {
+          "q": 59,
+          "where": "sxDo prj",
+          "result": "You sat in six kitchens. Two people changed their minds, and one of them is now helping."
+        },
+        {
+          "q": 59,
+          "where": "sxDo crw",
+          "result": "You spoke on welfare and took questions for an hour. People left knowing where you stand, and your volunteers noticed you came yourself."
+        },
+        {
+          "q": 59,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q61",
+      "actionsA": [
+        {
+          "q": 60,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 60,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 60,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 60,
+          "where": "sxDo cor",
+          "result": "Stay out of it"
+        },
+        {
+          "q": 60,
+          "where": "sxDo con",
+          "result": "The reporter found a decision letter had already been mailed. You look hasty."
+        },
+        {
+          "q": 60,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 60,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 60,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 60,
+          "where": "inboxAct run",
+          "result": null
+        },
+        {
+          "q": 60,
+          "where": "sxDo prj",
+          "result": "Stan Ibarra has agreed to stand beside you if it opens. Nothing is promised to anyone until opening day comes."
+        },
+        {
+          "q": 60,
+          "where": "sxDo crw",
+          "result": "You and Sam Yamada talked for an hour. They are not going to stand aside, but they say they would rather argue about ideas than names."
+        },
+        {
+          "q": 60,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 60,
+          "off": 1,
+          "eligible": [
+            "SH",
+            "SS"
+          ],
+          "ICH": "SH",
+          "cap": 3,
+          "R": -1278363006,
+          "title": "Living Wage Act",
+          "ok": true,
+          "after": "SH",
+          "capAfter": 3,
+          "analyzed": null,
+          "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+        }
+      ],
+      "attemptsD": []
+    },
+    {
+      "phase": "q62",
+      "actionsA": [
+        {
+          "q": 61,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 61,
+          "where": "inboxAct ask",
+          "result": null
+        },
+        {
+          "q": 61,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 61,
+          "where": "inboxAct con",
+          "result": null
+        },
+        {
+          "q": 61,
+          "where": "sxDo cor",
+          "result": "Grace Ortega was removed immediately."
+        },
+        {
+          "q": 61,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 61,
+          "where": "campaign",
+          "result": null
+        },
+        {
+          "q": 61,
+          "where": "climb",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 61,
+          "where": "sxDo spe",
+          "result": "Party leaders backed you for the nomination. The election is in two quarters."
+        },
+        {
+          "q": 61,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q63",
+      "actionsA": [
+        {
+          "q": 62,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 62,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 62,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 62,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 62,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 62,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 62,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 62,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 62,
+          "where": "inboxAct camp",
+          "result": null
+        },
+        {
+          "q": 62,
+          "where": "sxDo crw",
+          "result": "You spoke on healthcare and took questions for an hour. People left knowing where you stand, and your volunteers noticed you came yourself."
+        },
+        {
+          "q": 62,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [],
+      "attemptsD": []
+    },
+    {
+      "phase": "q64",
+      "actionsA": [
+        {
+          "q": 63,
+          "where": "inboxAct exec",
+          "result": null
+        },
+        {
+          "q": 63,
+          "where": "inboxAct sto",
+          "result": null
+        },
+        {
+          "q": 63,
+          "where": "sxDo int",
+          "result": "The profile was fair and credited your honesty."
+        },
+        {
+          "q": 63,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 63,
+          "where": "relationships",
+          "result": null
+        }
+      ],
+      "actionsD": [
+        {
+          "q": 63,
+          "where": "sxDo int",
+          "result": "The profile was fair."
+        },
+        {
+          "q": 63,
+          "where": "draft",
+          "result": true
+        },
+        {
+          "q": 63,
+          "where": "relationships",
+          "result": null
+        },
+        {
+          "q": 63,
+          "where": "campaign",
+          "result": null
+        }
+      ],
+      "attemptsA": [
+        {
+          "q": 63,
+          "off": 1,
+          "eligible": [
+            "SH",
+            "SS"
+          ],
+          "ICH": "SH",
+          "cap": 3,
+          "R": 909150157,
+          "title": "Health Access Act",
+          "ok": true,
+          "after": "SH",
+          "capAfter": 3,
+          "analyzed": null,
+          "reason": "The profile was fair and credited your honesty."
+        }
+      ],
+      "attemptsD": [
+        {
+          "q": 63,
+          "off": 0,
+          "eligible": [
+            "SH"
+          ],
+          "ICH": "USH",
+          "cap": 3,
+          "R": 1907322970,
+          "title": "Health Access Act",
+          "ok": true,
+          "after": "SH",
+          "capAfter": 3,
+          "analyzed": null,
+          "reason": "The profile was fair."
+        }
+      ]
+    }
+  ]
+}

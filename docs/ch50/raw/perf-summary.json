@@ -1,0 +1,510 @@
+{
+  "schema": "republic-ch50-perf/1",
+  "node": "v26.14.0",
+  "os": "10.0.26300",
+  "platform": "win32",
+  "arch": "x64",
+  "panel": "..\\..\\frozen-career-independent\\tools\\qa\\ch43\\perf-panel.js",
+  "v83": "C:/Users/dquan/AppData/Local/Temp/ch50-fresh/v83/Game",
+  "v84": "C:/Users/dquan/AppData/Local/Temp/ch50-fresh/v84/Game",
+  "paired": [
+    {
+      "pair": 1,
+      "order": [
+        "V84",
+        "V83"
+      ],
+      "status": 0,
+      "browser": "159.0.8154.6",
+      "V83": {
+        "name": "Chamber Consolidated V8.3",
+        "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+        "identityHash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+        "worstRenderP95": {
+          "key": "Legislature",
+          "p50": 5.4,
+          "p95": 10.2
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.3,
+          "p95": 67.1
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 7.9,
+          "p95": 36.1,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      },
+      "V84": {
+        "name": "Chamber Consolidated V8.4",
+        "manifestRevision": "b440d6eb09a516d827931b0f24efff3bda9fa6e1",
+        "identityHash": "450033e9ee08bb3ca71ec60dbc503ee933b1cc6216a33a2aab1e4bd7ff1f9293",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6.6,
+          "p95": 11.8
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.1,
+          "p95": 83.3
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 9.4,
+          "p95": 38.6,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      }
+    },
+    {
+      "pair": 2,
+      "order": [
+        "V83",
+        "V84"
+      ],
+      "status": 0,
+      "browser": "159.0.8154.6",
+      "V83": {
+        "name": "Chamber Consolidated V8.3",
+        "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+        "identityHash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6,
+          "p95": 7.2
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.4,
+          "p95": 67.1
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 7.8,
+          "p95": 36.4,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      },
+      "V84": {
+        "name": "Chamber Consolidated V8.4",
+        "manifestRevision": "b440d6eb09a516d827931b0f24efff3bda9fa6e1",
+        "identityHash": "450033e9ee08bb3ca71ec60dbc503ee933b1cc6216a33a2aab1e4bd7ff1f9293",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6,
+          "p95": 8.5
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.5,
+          "p95": 67.7
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 7.9,
+          "p95": 36.3,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      }
+    },
+    {
+      "pair": 3,
+      "order": [
+        "V84",
+        "V83"
+      ],
+      "status": 0,
+      "browser": "159.0.8154.6",
+      "V83": {
+        "name": "Chamber Consolidated V8.3",
+        "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+        "identityHash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6.6,
+          "p95": 10.3
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.5,
+          "p95": 81.2
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 7.9,
+          "p95": 37.3,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      },
+      "V84": {
+        "name": "Chamber Consolidated V8.4",
+        "manifestRevision": "b440d6eb09a516d827931b0f24efff3bda9fa6e1",
+        "identityHash": "450033e9ee08bb3ca71ec60dbc503ee933b1cc6216a33a2aab1e4bd7ff1f9293",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6.3,
+          "p95": 7.7
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.2,
+          "p95": 67.5
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 8.1,
+          "p95": 38.2,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      }
+    },
+    {
+      "pair": 4,
+      "order": [
+        "V83",
+        "V84"
+      ],
+      "status": 0,
+      "browser": "159.0.8154.6",
+      "V83": {
+        "name": "Chamber Consolidated V8.3",
+        "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+        "identityHash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6.3,
+          "p95": 9.3
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.2,
+          "p95": 83.3
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 8,
+          "p95": 36.5,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      },
+      "V84": {
+        "name": "Chamber Consolidated V8.4",
+        "manifestRevision": "b440d6eb09a516d827931b0f24efff3bda9fa6e1",
+        "identityHash": "450033e9ee08bb3ca71ec60dbc503ee933b1cc6216a33a2aab1e4bd7ff1f9293",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6.3,
+          "p95": 8.9
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.7,
+          "p95": 80.2
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 8.2,
+          "p95": 36.4,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      }
+    }
+  ],
+  "isolatedMemory": [
+    {
+      "run": 1,
+      "tag": "V84",
+      "order": [
+        "V84",
+        "V83"
+      ],
+      "psExit": 0,
+      "panelExit": null,
+      "browser": "159.0.8154.6",
+      "peakWorkingSetMiB": 1063.77,
+      "peakWorkingSetBytes": 1115447296,
+      "samples": 34,
+      "sampleIntervalMs": 150,
+      "elapsedMs": 16734,
+      "peakProcessCount": 6,
+      "peakAtMs": 10209,
+      "metric": "sum of Win32_Process WorkingSetSize for the launched node process tree (includes node + Chromium children); shared pages may be double-counted; sampled, not exact high-water mark",
+      "worstRenderP95": {
+        "key": "Office",
+        "p50": 6.9,
+        "p95": 10.5
+      },
+      "worstFrameP95": {
+        "key": "People",
+        "p50": 33.5,
+        "p95": 66.4
+      },
+      "worstActionVisibleP95": {
+        "key": "state-select-rank",
+        "p50": 8.5,
+        "p95": 35.3,
+        "allVisible": true
+      },
+      "decodeFailures": 0,
+      "errors": 0,
+      "allActionsVisible": true
+    },
+    {
+      "run": 2,
+      "tag": "V83",
+      "order": [
+        "V84",
+        "V83"
+      ],
+      "psExit": 0,
+      "panelExit": null,
+      "browser": "159.0.8154.6",
+      "peakWorkingSetMiB": 1067.04,
+      "peakWorkingSetBytes": 1118867456,
+      "samples": 34,
+      "sampleIntervalMs": 150,
+      "elapsedMs": 16700,
+      "peakProcessCount": 6,
+      "peakAtMs": 10213,
+      "metric": "sum of Win32_Process WorkingSetSize for the launched node process tree (includes node + Chromium children); shared pages may be double-counted; sampled, not exact high-water mark",
+      "worstRenderP95": {
+        "key": "Office",
+        "p50": 6.9,
+        "p95": 9.4
+      },
+      "worstFrameP95": {
+        "key": "People",
+        "p50": 33.5,
+        "p95": 83.3
+      },
+      "worstActionVisibleP95": {
+        "key": "state-select-rank",
+        "p50": 8.2,
+        "p95": 36.5,
+        "allVisible": true
+      },
+      "decodeFailures": 0,
+      "errors": 0,
+      "allActionsVisible": true
+    },
+    {
+      "run": 3,
+      "tag": "V83",
+      "order": [
+        "V83",
+        "V84"
+      ],
+      "psExit": 0,
+      "panelExit": null,
+      "browser": "159.0.8154.6",
+      "peakWorkingSetMiB": 1049.23,
+      "peakWorkingSetBytes": 1100193792,
+      "samples": 33,
+      "sampleIntervalMs": 150,
+      "elapsedMs": 16531,
+      "peakProcessCount": 6,
+      "peakAtMs": 15347,
+      "metric": "sum of Win32_Process WorkingSetSize for the launched node process tree (includes node + Chromium children); shared pages may be double-counted; sampled, not exact high-water mark",
+      "worstRenderP95": {
+        "key": "Office",
+        "p50": 7,
+        "p95": 9.6
+      },
+      "worstFrameP95": {
+        "key": "People",
+        "p50": 33.8,
+        "p95": 83.4
+      },
+      "worstActionVisibleP95": {
+        "key": "state-select-rank",
+        "p50": 8.7,
+        "p95": 38.2,
+        "allVisible": true
+      },
+      "decodeFailures": 0,
+      "errors": 0,
+      "allActionsVisible": true
+    },
+    {
+      "run": 4,
+      "tag": "V84",
+      "order": [
+        "V83",
+        "V84"
+      ],
+      "psExit": 0,
+      "panelExit": null,
+      "browser": "159.0.8154.6",
+      "peakWorkingSetMiB": 953.82,
+      "peakWorkingSetBytes": 1000148992,
+      "samples": 39,
+      "sampleIntervalMs": 150,
+      "elapsedMs": 16878,
+      "peakProcessCount": 6,
+      "peakAtMs": 4993,
+      "metric": "sum of Win32_Process WorkingSetSize for the launched node process tree (includes node + Chromium children); shared pages may be double-counted; sampled, not exact high-water mark",
+      "worstRenderP95": {
+        "key": "Office",
+        "p50": 6.6,
+        "p95": 10.5
+      },
+      "worstFrameP95": {
+        "key": "People",
+        "p50": 33.5,
+        "p95": 66.7
+      },
+      "worstActionVisibleP95": {
+        "key": "history-open-event",
+        "p50": 8.3,
+        "p95": 34.9,
+        "allVisible": true
+      },
+      "decodeFailures": 0,
+      "errors": 0,
+      "allActionsVisible": true
+    }
+  ],
+  "pairedOrder": [
+    [
+      "V84",
+      "V83"
+    ],
+    [
+      "V83",
+      "V84"
+    ],
+    [
+      "V84",
+      "V83"
+    ],
+    [
+      "V83",
+      "V84"
+    ]
+  ],
+  "isolatedOrder": [
+    [
+      "V84",
+      "V83"
+    ],
+    [
+      "V83",
+      "V84"
+    ]
+  ],
+  "pairedSummary": {
+    "V83": {
+      "runs": 4,
+      "renderP95Mins": [
+        10.2,
+        7.2,
+        10.3,
+        9.3
+      ],
+      "frameP95Mins": [
+        67.1,
+        67.1,
+        81.2,
+        83.3
+      ],
+      "actionP95Mins": [
+        36.1,
+        36.4,
+        37.3,
+        36.5
+      ],
+      "medianRenderP95": 9.75,
+      "medianFrameP95": 74.15,
+      "medianActionP95": 36.45,
+      "worstRender": {
+        "key": "Office",
+        "p50": 6.6,
+        "p95": 10.3
+      },
+      "worstFrame": {
+        "key": "People",
+        "p50": 33.2,
+        "p95": 83.3
+      },
+      "worstAction": {
+        "key": "state-select-rank",
+        "p50": 7.9,
+        "p95": 37.3,
+        "allVisible": true
+      },
+      "decodeFailures": 0,
+      "errors": 0,
+      "allActionsVisible": true
+    },
+    "V84": {
+      "runs": 4,
+      "renderP95Mins": [
+        11.8,
+        8.5,
+        7.7,
+        8.9
+      ],
+      "frameP95Mins": [
+        83.3,
+        67.7,
+        67.5,
+        80.2
+      ],
+      "actionP95Mins": [
+        38.6,
+        36.3,
+        38.2,
+        36.4
+      ],
+      "medianRenderP95": 8.7,
+      "medianFrameP95": 73.95,
+      "medianActionP95": 37.3,
+      "worstRender": {
+        "key": "Office",
+        "p50": 6.6,
+        "p95": 11.8
+      },
+      "worstFrame": {
+        "key": "People",
+        "p50": 33.1,
+        "p95": 83.3
+      },
+      "worstAction": {
+        "key": "state-select-rank",
+        "p50": 9.4,
+        "p95": 38.6,
+        "allVisible": true
+      },
+      "decodeFailures": 0,
+      "errors": 0,
+      "allActionsVisible": true
+    }
+  }
+}

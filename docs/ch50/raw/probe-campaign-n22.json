@@ -1,0 +1,656 @@
+{
+  "FL": {
+    "bot": {
+      "q": 42,
+      "off": 4,
+      "run": "gov",
+      "cash": 19.516,
+      "cap": 4,
+      "R": 1298632450,
+      "filingOpen": true,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2038,
+        "dead": false
+      },
+      "gates": {
+        "gov": {
+          "avail": {
+            "ok": 1,
+            "why": "The governorship is on the ballot."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "30",
+                "ok": true
+              },
+              {
+                "t": "Resident of Florida",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Florida."
+              },
+              {
+                "t": "Term limits",
+                "have": "none reached",
+                "need": "",
+                "ok": true,
+                "note": ""
+              },
+              {
+                "t": "Filing fee",
+                "have": "$19,516 in campaign funds",
+                "need": "$8,484",
+                "ok": true,
+                "note": "The $8,484 filing fee is paid from your campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 0.9199999999999999,
+          "eligP": ""
+        },
+        "uss": {
+          "avail": {
+            "ok": 1,
+            "why": "One of your state’s two Senate seats is on the ballot."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "30",
+                "ok": true
+              },
+              {
+                "t": "Citizen for nine years, resident of Florida",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Florida."
+              },
+              {
+                "t": "Filing fee",
+                "have": "$19,516 in campaign funds",
+                "need": "$10,440",
+                "ok": true,
+                "note": "The $10,440 fee will be paid from your own campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 0.9199999999999999,
+          "eligP": ""
+        },
+        "ush": {
+          "avail": {
+            "ok": 0,
+            "why": "You already sit in Congress."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Citizen for seven years, resident of Florida",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Florida."
+              },
+              {
+                "t": "Filing fee",
+                "have": "$19,516 in campaign funds",
+                "need": "$10,440",
+                "ok": true,
+                "note": "The $10,440 filing fee is paid from your campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 1,
+          "eligP": ""
+        },
+        "ss": {
+          "avail": {
+            "ok": 0,
+            "why": "You already sit in a higher chamber."
+          },
+          "legal": {
+            "ok": false,
+            "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Resident of Florida",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Florida."
+              },
+              {
+                "t": "Candidate petition signatures",
+                "have": "0 signatures",
+                "need": "150 signatures",
+                "ok": false,
+                "note": "A first-time candidate for this office in Florida qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+              }
+            ],
+            "sig": 1
+          },
+          "viab": 1,
+          "eligP": ""
+        }
+      },
+      "laws": 5,
+      "trk": 6.3
+    },
+    "desktop": {
+      "q": 42,
+      "off": 4,
+      "run": "seat",
+      "cash": 76,
+      "cap": 4,
+      "R": 2133198808,
+      "filingOpen": true,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038,
+        "dead": false
+      },
+      "gates": {
+        "gov": {
+          "avail": {
+            "ok": 1,
+            "why": "The governorship is on the ballot."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "30",
+                "ok": true
+              },
+              {
+                "t": "Resident of Florida",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Florida."
+              },
+              {
+                "t": "Term limits",
+                "have": "none reached",
+                "need": "",
+                "ok": true,
+                "note": ""
+              },
+              {
+                "t": "Filing fee",
+                "have": "$76,000 in campaign funds",
+                "need": "$8,484",
+                "ok": true,
+                "note": "The $8,484 fee will be paid from your own campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 0.5,
+          "eligP": ""
+        },
+        "uss": {
+          "avail": {
+            "ok": 1,
+            "why": "One of your state’s two Senate seats is on the ballot."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "30",
+                "ok": true
+              },
+              {
+                "t": "Citizen for nine years, resident of Florida",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Florida."
+              },
+              {
+                "t": "Filing fee",
+                "have": "$76,000 in campaign funds",
+                "need": "$10,440",
+                "ok": true,
+                "note": "The $10,440 fee will be paid from your own campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 0.5,
+          "eligP": ""
+        },
+        "ush": {
+          "avail": {
+            "ok": 0,
+            "why": "You already sit in Congress."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Citizen for seven years, resident of Florida",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Florida."
+              },
+              {
+                "t": "Filing fee",
+                "have": "$76,000 in campaign funds",
+                "need": "$10,440",
+                "ok": true,
+                "note": "The $10,440 filing fee is paid from your campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 1,
+          "eligP": ""
+        },
+        "ss": {
+          "avail": {
+            "ok": 0,
+            "why": "You already sit in a higher chamber."
+          },
+          "legal": {
+            "ok": false,
+            "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Resident of Florida",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Florida."
+              },
+              {
+                "t": "Candidate petition signatures",
+                "have": "0 signatures",
+                "need": "150 signatures",
+                "ok": false,
+                "note": "A first-time candidate for this office in Florida qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+              }
+            ],
+            "sig": 1
+          },
+          "viab": 1,
+          "eligP": ""
+        }
+      },
+      "laws": 5,
+      "trk": 6.3
+    }
+  },
+  "TX": {
+    "bot": {
+      "q": 58,
+      "off": 4,
+      "run": "gov",
+      "cash": 89.5,
+      "cap": 4,
+      "R": 1539553765,
+      "filingOpen": true,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042,
+        "dead": false
+      },
+      "gates": {
+        "gov": {
+          "avail": {
+            "ok": 1,
+            "why": "The governorship is on the ballot."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "30",
+                "ok": true
+              },
+              {
+                "t": "Resident of Texas",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Texas."
+              },
+              {
+                "t": "Term limits",
+                "have": "none reached",
+                "need": "",
+                "ok": true,
+                "note": ""
+              },
+              {
+                "t": "Filing fee",
+                "have": "$89,500 in campaign funds",
+                "need": "$3,500",
+                "ok": true,
+                "note": "The $3,500 filing fee is paid from your campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 0.9142857142857143,
+          "eligP": ""
+        },
+        "uss": {
+          "avail": {
+            "ok": 1,
+            "why": "One of your state’s two Senate seats is on the ballot."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "30",
+                "ok": true
+              },
+              {
+                "t": "Citizen for nine years, resident of Texas",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Texas."
+              },
+              {
+                "t": "Filing fee",
+                "have": "$89,500 in campaign funds",
+                "need": "$1,740",
+                "ok": true,
+                "note": "The $1,740 fee will be paid from your own campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 0.9142857142857143,
+          "eligP": ""
+        },
+        "ush": {
+          "avail": {
+            "ok": 0,
+            "why": "You already sit in Congress."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Citizen for seven years, resident of Texas",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Texas."
+              },
+              {
+                "t": "Filing fee",
+                "have": "$89,500 in campaign funds",
+                "need": "$1,740",
+                "ok": true,
+                "note": "The $1,740 filing fee is paid from your campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 1,
+          "eligP": ""
+        },
+        "ss": {
+          "avail": {
+            "ok": 0,
+            "why": "State Senate seats in Texas are not on the ballot in 2042; the next election is 2044."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Resident of Texas",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Texas."
+              },
+              {
+                "t": "Ballot access: petition or fee",
+                "have": "0 signatures, $89,500 in campaign funds",
+                "need": "1000 signatures or $1,250",
+                "ok": true,
+                "note": "The $1,250 fee will be paid from your own campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 1,
+          "eligP": ""
+        }
+      },
+      "laws": 2,
+      "trk": 3.2
+    },
+    "desktop": {
+      "q": 58,
+      "off": 4,
+      "run": "gov",
+      "cash": 61.5,
+      "cap": 4,
+      "R": 1539553765,
+      "filingOpen": true,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042,
+        "dead": false
+      },
+      "gates": {
+        "gov": {
+          "avail": {
+            "ok": 1,
+            "why": "The governorship is on the ballot."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "30",
+                "ok": true
+              },
+              {
+                "t": "Resident of Texas",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Texas."
+              },
+              {
+                "t": "Term limits",
+                "have": "none reached",
+                "need": "",
+                "ok": true,
+                "note": ""
+              },
+              {
+                "t": "Filing fee",
+                "have": "$61,500 in campaign funds",
+                "need": "$3,500",
+                "ok": true,
+                "note": "The $3,500 filing fee is paid from your campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 0.9142857142857143,
+          "eligP": ""
+        },
+        "uss": {
+          "avail": {
+            "ok": 1,
+            "why": "One of your state’s two Senate seats is on the ballot."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "30",
+                "ok": true
+              },
+              {
+                "t": "Citizen for nine years, resident of Texas",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Texas."
+              },
+              {
+                "t": "Filing fee",
+                "have": "$61,500 in campaign funds",
+                "need": "$1,740",
+                "ok": true,
+                "note": "The $1,740 fee will be paid from your own campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 0.9142857142857143,
+          "eligP": ""
+        },
+        "ush": {
+          "avail": {
+            "ok": 0,
+            "why": "You already sit in Congress."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Citizen for seven years, resident of Texas",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Texas."
+              },
+              {
+                "t": "Filing fee",
+                "have": "$61,500 in campaign funds",
+                "need": "$1,740",
+                "ok": true,
+                "note": "The $1,740 filing fee is paid from your campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 1,
+          "eligP": ""
+        },
+        "ss": {
+          "avail": {
+            "ok": 0,
+            "why": "State Senate seats in Texas are not on the ballot in 2042; the next election is 2044."
+          },
+          "legal": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "53",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Resident of Texas",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Texas."
+              },
+              {
+                "t": "Ballot access: petition or fee",
+                "have": "0 signatures, $61,500 in campaign funds",
+                "need": "1000 signatures or $1,250",
+                "ok": true,
+                "note": "The $1,250 fee will be paid from your own campaign funds when you file."
+              }
+            ]
+          },
+          "viab": 1,
+          "eligP": ""
+        }
+      },
+      "laws": 2,
+      "trk": 3.2
+    }
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "saveSha": "152ab03187867a9b085af1b8681e80c4b5df3e834788738d3f90a8c6da74d4ff",
+  "bill": {
+    "id": 299,
+    "t": "Permit Reform Act",
+    "p": [
+      {
+        "t": "reg",
+        "d": -1,
+        "dl": 0,
+        "sup": "full",
+        "o": 1
+      }
+    ],
+    "sp": {
+      "id": 0,
+      "p": "D"
+    },
+    "i": 0.65,
+    "def": 0,
+    "dl": 0,
+    "ch": "SH",
+    "org": "SS",
+    "lvl": "S",
+    "st": "law",
+    "cm": "lab",
+    "age": 1,
+    "hn": 1,
+    "pass": {
+      "SS": 1,
+      "SH": 1
+    },
+    "hist": [
+      {
+        "q": "Q4 2036",
+        "ch": "SS",
+        "ev": "intro",
+        "t": "Introduced in the State Senate by QA Player (D); read the first time (by title) and referred to the Labor & Human Services Committee."
+      },
+      {
+        "q": "Q4 2036",
+        "ch": "SS",
+        "ev": "amend",
+        "t": "Negotiated with Dwight Quigley: amendment: A two-year education grant of about $74M is added for local projects."
+      },
+      {
+        "q": "Q1 2037",
+        "ch": "SS",
+        "ev": "hearing",
+        "t": "Chair Avery Hayes set a hearing for next quarter (Q2 2037). You can choose the witnesses."
+      },
+      {
+        "q": "Q2 2037",
+        "ch": "SS",
+        "ev": "hearing",
+        "t": "Hearing before the Labor & Human Services Committee (Chair Avery Hayes). Witnesses: State economists (for); Legislative Budget Office (neutral); Teachers’ Union (for). After testimony 11 of 11 members lean Yea."
+      },
+      {
+        "q": "Q3 2037",
+        "ch": "SS",
+        "ev": "markup",
+        "t": "Markup: Labor & Human Services Committee voted 11–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.",
+        "outcome": {
+          "kind": "reported",
+          "q": 42,
+          "nextDeal": 43,
+          "issues": [
+            "hou",
+            "edu"
+          ],
+          "yes": 11,
+          "no": 0
+        }
+      },
+      {
+        "q": "Q3 2037",
+        "ch": "SS",
+        "ev": "cosp",
+        "t": "Dwight Quigley (D) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q4 2037",
+        "ch": "SS",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 33 Yea, 0 Nay (1 undecided; 17 needed)."
+      },
+      {
+        "q": "Q1 2038",
+        "ch": "SS",
+        "ev": "passage",
+        "t": "Passed the State Senate on third reading: Yeas 32, Nays 0 (1 Not Voting) (D 16–0, R 16–0).",
+        "outcome": {
+          "kind": "passed",
+          "q": 44,
+          "nextDeal": 44,
+          "issues": [
+            "hou",
+            "edu"
+          ]
+        }
+      },
+      {
+        "q": "Q1 2038",
+        "ch": "SH",
+        "ev": "transfer",
+        "t": "Sent to the State House."
+      },
+      {
+        "q": "Q1 2038",
+        "ch": "SH",
+        "ev": "carry",
+        "t": "Rep. Chris Petrov agreed to carry the bill in the State House (Labor & Human Services Committee)."
+      },
+      {
+        "q": "Q1 2038",
+        "ch": "SH",
+        "ev": "carry",
+        "t": "Rep. Chris Petrov will carry the bill in the State House (Labor & Human Services Committee)."
+      },
+      {
+        "q": "Q2 2038",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Hearing waived: the State Senate already passed it."
+      },
+      {
+        "q": "Q2 2038",
+        "ch": "SH",
+        "ev": "markup",
+        "t": "Markup: Labor & Human Services Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.",
+        "outcome": {
+          "kind": "reported",
+          "q": 45,
+          "nextDeal": 44,
+          "issues": [
+            "hou",
+            "edu"
+          ],
+          "yes": 33,
+          "no": 0
+        }
+      },
+      {
+        "q": "Q2 2038",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Hugo Keane (R) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q3 2038",
+        "ch": "SH",
+        "ev": "whip",
+        "t": "Rep. Chris Petrov worked the floor and won Rep. Devon Ibarra’s commitment for the vote."
+      },
+      {
+        "q": "Q3 2038",
+        "ch": "SH",
+        "ev": "whip",
+        "t": "Rep. Chris Petrov worked the floor and won Rep. Frances Zielinski’s commitment for the vote."
+      },
+      {
+        "q": "Q3 2038",
+        "ch": "SH",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 99 Yea, 0 Nay (3 undecided; 50 needed)."
+      },
+      {
+        "q": "Q3 2038",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Maya Hayes (R) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q4 2038",
+        "ch": "SH",
+        "ev": "whip",
+        "t": "Rep. Chris Petrov worked the floor and won Rep. Jordan Moreno’s commitment for the vote."
+      },
+      {
+        "q": "Q4 2038",
+        "ch": "SH",
+        "ev": "whip",
+        "t": "Rep. Chris Petrov worked the floor and won Rep. Avery Vasquez’s commitment for the vote."
+      },
+      {
+        "q": "Q4 2038",
+        "ch": "SH",
+        "ev": "passage",
+        "t": "Passed the State House on third reading: Yeas 97, Nays 0 (2 Not Voting) (D 45–0, R 52–0).",
+        "outcome": {
+          "kind": "passed",
+          "q": 47,
+          "nextDeal": 45,
+          "issues": [
+            "hou",
+            "edu"
+          ]
+        }
+      },
+      {
+        "q": "Q1 2039",
+        "ch": "SH",
+        "ev": "law",
+        "t": "Signed into law by the Governor.",
+        "outcome": {
+          "kind": "enacted",
+          "q": 48,
+          "nextDeal": 46,
+          "issues": [
+            "hou",
+            "edu"
+          ]
+        }
+      }
+    ],
+    "cal": 0,
+    "cf": 0,
+    "req": 0,
+    "q0": "Q4 2036",
+    "qn": 39,
+    "cmt": {
+      "4": 1,
+      "49": 1,
+      "59": 1,
+      "4130": 1
+    },
+    "am": 1,
+    "att": 0.25199999999999995,
+    "fast": 0,
+    "wit": [
+      "eco",
+      "lbo"
+    ],
+    "pq": 39,
+    "hd": 0,
+    "tst": {
+      "1": 0.15,
+      "7": 0.15,
+      "8": 0.15,
+      "17": 0.15,
+      "20": 0.15,
+      "23": 0.15,
+      "25": 0.15,
+      "27": 0.27,
+      "31": 0.15,
+      "41": 0.15,
+      "43": 0.15,
+      "45": 0.15,
+      "49": 0.15,
+      "50": 0.15,
+      "51": 0.15,
+      "52": 0.15,
+      "55": 0.15,
+      "59": 0.15,
+      "62": 0.18,
+      "66": 0.25,
+      "68": 0.15,
+      "70": 0.15,
+      "78": 0.15,
+      "83": 0.23,
+      "87": 0.15,
+      "1560": 0.15,
+      "2279": 0.15,
+      "2358": 0.15,
+      "3267": 0.15,
+      "3482": 0.15,
+      "3527": 0.15,
+      "4057": 0.15,
+      "4498": 0.15
+    },
+    "obj": [
+      {
+        "mid": 49,
+        "k": "beliefs",
+        "key": "beliefs",
+        "txt": "I would vote for a stronger version.",
+        "v": 0.1
+      }
+    ],
+    "hr": {
+      "q": "Q2 2038",
+      "c": "Labor & Human Services",
+      "wit": [
+        {
+          "nm": "State economists",
+          "side": 1,
+          "say": "Project over two years: unemployment −0.2 points, poverty −0.2 points, housing cost ratio −0.0.",
+          "sup": "nonpartisan",
+          "ch": 0
+        },
+        {
+          "nm": "Legislative Budget Office",
+          "side": 0,
+          "say": "Scores the bill at a net cost of $3 per person a year (0.1% of revenue); the net cost must come from the reserve or cuts.",
+          "sup": "nonpartisan",
+          "ch": 0
+        },
+        {
+          "nm": "Teachers’ Union",
+          "side": 1,
+          "say": "Supports it because of more money for schools, pointing to the state’s own projections.",
+          "sup": "backed by the projections",
+          "ch": 1
+        }
+      ],
+      "obj": [
+        {
+          "nm": "Avery Vasquez",
+          "fac": "Progressive Caucus",
+          "txt": "I would vote for a stronger version."
+        }
+      ],
+      "staff": 0
+    },
+    "cos": [
+      1548,
+      83,
+      21,
+      66
+    ],
+    "idle": 0,
+    "sc": {
+      "ym": 1,
+      "all": 1,
+      "lv": 2.59
+    },
+    "fv": 47,
+    "sched": 0,
+    "_bl": {
+      "y": [
+        4682,
+        1,
+        3267,
+        3,
+        4,
+        2861,
+        6,
+        7,
+        8,
+        1560,
+        2265,
+        11,
+        2867,
+        4149,
+        14,
+        4057,
+        4059,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        4067,
+        25,
+        26,
+        27,
+        4071,
+        3466,
+        30,
+        31,
+        4076,
+        33,
+        2842,
+        4498,
+        4081,
+        3473,
+        4083,
+        2294,
+        4084,
+        41,
+        42,
+        43,
+        2897,
+        45,
+        3482,
+        2901,
+        2371,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        4499,
+        24,
+        4101,
+        59,
+        60,
+        61,
+        62,
+        3497,
+        64,
+        65,
+        66,
+        67,
+        68,
+        3503,
+        70,
+        2925,
+        72,
+        73,
+        74,
+        2330,
+        2334,
+        2337,
+        78,
+        4118,
+        4119,
+        3876,
+        82,
+        84,
+        4125,
+        86,
+        87,
+        1600,
+        89,
+        3524,
+        4130,
+        92,
+        1695,
+        3527,
+        4497,
+        1714,
+        4146,
+        2358
+      ],
+      "n": [],
+      "p": [],
+      "nv": [
+        2279,
+        83
+      ]
+    },
+    "ix": 0,
+    "clo": 0,
+    "carry": 83,
+    "fin": [
+      {
+        "t": "reg",
+        "d": -1,
+        "dl": 0,
+        "sup": "full",
+        "o": 1
+      },
+      {
+        "t": "grant",
+        "area": "edu",
+        "k": "edu",
+        "total": 74000000,
+        "len": 8,
+        "dl": 0,
+        "sup": "partial"
+      }
+    ],
+    "why": "Became law.",
+    "hasRc": true,
+    "rc": [
+      {
+        "ch": "SS",
+        "kind": "passage",
+        "q": "Q1 2038",
+        "y": 32,
+        "n": 0
+      },
+      {
+        "ch": "SH",
+        "kind": "passage",
+        "q": "Q4 2038",
+        "y": 97,
+        "n": 0
+      }
+    ],
+    "rclY": [
+      4682,
+      1,
+      3267,
+      3,
+      4,
+      2861,
+      6,
+      7,
+      8,
+      1560,
+      2265,
+      11,
+      2867,
+      4149,
+      14,
+      4057,
+      4059,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      4067,
+      25,
+      26,
+      27,
+      4071,
+      3466,
+      30,
+      31,
+      4076,
+      33,
+      2842,
+      4498,
+      4081,
+      3473,
+      4083,
+      2294,
+      4084,
+      41,
+      42,
+      43,
+      2897,
+      45,
+      3482,
+      2901,
+      2371,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      4499,
+      24,
+      4101,
+      59,
+      60,
+      61,
+      62,
+      3497,
+      64,
+      65,
+      66,
+      67,
+      68,
+      3503,
+      70,
+      2925,
+      72,
+      73,
+      74,
+      2330,
+      2334,
+      2337,
+      78,
+      4118,
+      4119,
+      3876,
+      82,
+      84,
+      4125,
+      86,
+      87,
+      1600,
+      89,
+      3524,
+      4130,
+      92,
+      1695,
+      3527,
+      4497,
+      1714,
+      4146,
+      2358
+    ],
+    "log": []
+  },
+  "owner": 6,
+  "ownerRole": {
+    "nm": "Gus Foster",
+    "p": "D",
+    "out": {
+      "q": 55,
+      "how": "retired"
+    }
+  },
+  "ownerRecs": [
+    {
+      "q": 47,
+      "k": "vote",
+      "w": 3,
+      "t": "voted for your Permit Reform Act",
+      "b": 299
+    },
+    {
+      "q": 48,
+      "k": "help",
+      "w": 3,
+      "t": "stood with you to pass Permit Reform Act",
+      "b": 299
+    },
+    {
+      "q": 54,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "t": "voted for Permit Reform Act, and it worked",
+      "b": 299
+    }
+  ],
+  "allForBillCount": 108,
+  "allForBillSample": [
+    {
+      "owner": 6,
+      "k": "vote",
+      "w": 3,
+      "q": 47,
+      "t": "voted for your Permit Reform Act"
+    },
+    {
+      "owner": 6,
+      "k": "help",
+      "w": 3,
+      "q": 48,
+      "t": "stood with you to pass Permit Reform Act"
+    },
+    {
+      "owner": 6,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "q": 54,
+      "t": "voted for Permit Reform Act, and it worked"
+    },
+    {
+      "owner": 7,
+      "k": "vote",
+      "w": 3,
+      "q": 47,
+      "t": "voted for your Permit Reform Act"
+    },
+    {
+      "owner": 7,
+      "k": "help",
+      "w": 3,
+      "q": 48,
+      "t": "stood with you to pass Permit Reform Act"
+    },
+    {
+      "owner": 7,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "q": 54,
+      "t": "voted for Permit Reform Act, and it worked"
+    },
+    {
+      "owner": 11,
+      "k": "vote",
+      "w": 3,
+      "q": 47,
+      "t": "voted for your Permit Reform Act"
+    },
+    {
+      "owner": 11,
+      "k": "help",
+      "w": 3,
+      "q": 48,
+      "t": "stood with you to pass Permit Reform Act"
+    },
+    {
+      "owner": 11,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "q": 54,
+      "t": "voted for Permit Reform Act, and it worked"
+    },
+    {
+      "owner": 14,
+      "k": "vote",
+      "w": 3,
+      "q": 47,
+      "t": "voted for your Permit Reform Act"
+    },
+    {
+      "owner": 14,
+      "k": "help",
+      "w": 3,
+      "q": 48,
+      "t": "stood with you to pass Permit Reform Act"
+    },
+    {
+      "owner": 14,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "q": 54,
+      "t": "voted for Permit Reform Act, and it worked"
+    },
+    {
+      "owner": 19,
+      "k": "vote",
+      "w": 3,
+      "q": 47,
+      "t": "voted for your Permit Reform Act"
+    },
+    {
+      "owner": 19,
+      "k": "help",
+      "w": 3,
+      "q": 48,
+      "t": "stood with you to pass Permit Reform Act"
+    },
+    {
+      "owner": 19,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "q": 54,
+      "t": "voted for Permit Reform Act, and it worked"
+    },
+    {
+      "owner": 23,
+      "k": "vote",
+      "w": 3,
+      "q": 47,
+      "t": "voted for your Permit Reform Act"
+    },
+    {
+      "owner": 23,
+      "k": "help",
+      "w": 3,
+      "q": 48,
+      "t": "stood with you to pass Permit Reform Act"
+    },
+    {
+      "owner": 23,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "q": 54,
+      "t": "voted for Permit Reform Act, and it worked"
+    },
+    {
+      "owner": 24,
+      "k": "vote",
+      "w": 3,
+      "q": 47,
+      "t": "voted for your Permit Reform Act"
+    },
+    {
+      "owner": 24,
+      "k": "help",
+      "w": 3,
+      "q": 48,
+      "t": "stood with you to pass Permit Reform Act"
+    },
+    {
+      "owner": 24,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "q": 54,
+      "t": "voted for Permit Reform Act, and it worked"
+    },
+    {
+      "owner": 30,
+      "k": "vote",
+      "w": 3,
+      "q": 47,
+      "t": "voted for your Permit Reform Act"
+    },
+    {
+      "owner": 30,
+      "k": "help",
+      "w": 3,
+      "q": 48,
+      "t": "stood with you to pass Permit Reform Act"
+    },
+    {
+      "owner": 30,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "q": 54,
+      "t": "voted for Permit Reform Act, and it worked"
+    },
+    {
+      "owner": 31,
+      "k": "vote",
+      "w": 3,
+      "q": 47,
+      "t": "voted for your Permit Reform Act"
+    }
+  ]
+}

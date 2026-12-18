@@ -1,0 +1,2021 @@
+{
+  "schema": "republic-ch50-analysis/1",
+  "claim": {
+    "owner": "fb2-chamber-desktop-budget-1217",
+    "branch": "freebuff/chamber-desktop-budget-1217",
+    "base": "f6e3bb8d64098a07c463a36106e19dc60b63e0dd",
+    "claimSha": "8fedb03409b21f090aa60a110cd9991dc151ee14",
+    "earlyCheckpoint": "4519ec595ad7eaec1c677ac4ac6aa5f830b59d78"
+  },
+  "host": {
+    "os": "Windows 10.0.26300 x64 (Windows 11 Home)",
+    "node26": {
+      "version": "v26.14.0",
+      "v8": "14.6.202.34-node.58"
+    },
+    "node22": {
+      "version": "v22.23.5",
+      "v8": "12.4.254.21-node.57",
+      "zipSha256": "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3"
+    },
+    "browser": "Chromium 159.0.8154.6 (Playwright default)"
+  },
+  "frozenTests": {
+    "command": "node --test --test-concurrency=1 --test-reporter=tap tests/career-progression.test.js tests/runtime-budget.test.js",
+    "node22": {
+      "original": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "exit": 0
+      },
+      "desktopShadow": {
+        "tests": 13,
+        "pass": 11,
+        "fail": 2,
+        "exit": 1,
+        "failures": [
+          "natural careers are reproducible and reach higher office without any state edit",
+          "memories stay bounded across the whole roster: 753"
+        ]
+      }
+    },
+    "node26": {
+      "original": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "exit": 0
+      },
+      "desktopShadow": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "exit": 0
+      }
+    }
+  },
+  "budgetOH60qNode22": {
+    "rule": "tests/runtime-budget.test.js asserts G.pool memories < 650 (strict), not full roster",
+    "originalBot": {
+      "poolMemories": 597,
+      "fullRosterMemories": 1331,
+      "poolKinds": {
+        "vote": 366,
+        "note": 22,
+        "ally": 56,
+        "mentor": 19,
+        "help": 96,
+        "kept": 3,
+        "bond": 3,
+        "rival": 10,
+        "slight": 10,
+        "betray": 5,
+        "snub": 7
+      },
+      "fullRosterKinds": {
+        "vote": 768,
+        "note": 47,
+        "ally": 124,
+        "mentor": 19,
+        "help": 303,
+        "kept": 8,
+        "bond": 15,
+        "rival": 11,
+        "slight": 16,
+        "betray": 7,
+        "snub": 7,
+        "met": 6
+      },
+      "produced": 1385,
+      "droppedByPrune": 4,
+      "unmatchedCalls": 50,
+      "attempts": 24,
+      "okFilings": 8
+    },
+    "desktopBot": {
+      "poolMemories": 753,
+      "fullRosterMemories": 2226,
+      "poolKinds": {
+        "note": 27,
+        "vote": 472,
+        "ally": 43,
+        "mentor": 17,
+        "help": 163,
+        "bond": 5,
+        "kept": 1,
+        "rival": 9,
+        "betray": 3,
+        "slight": 6,
+        "snub": 7
+      },
+      "fullRosterKinds": {
+        "note": 48,
+        "vote": 1439,
+        "ally": 147,
+        "mentor": 17,
+        "help": 496,
+        "bond": 28,
+        "kept": 9,
+        "rival": 11,
+        "betray": 7,
+        "slight": 10,
+        "snub": 7,
+        "met": 7
+      },
+      "produced": 2278,
+      "droppedByPrune": 4,
+      "unmatchedCalls": 48,
+      "attempts": 12,
+      "okFilings": 12
+    },
+    "deltaPool": {
+      "total": 156,
+      "vote": 106,
+      "help": 67,
+      "other": -17
+    },
+    "roles": {
+      "retired:defeated": {
+        "people": 66,
+        "records": 252,
+        "vote": 147,
+        "help": 56,
+        "other": 49
+      },
+      "retired:retired": {
+        "people": 100,
+        "records": 431,
+        "vote": 297,
+        "help": 91,
+        "other": 43
+      },
+      "retired:died": {
+        "people": 6,
+        "records": 35,
+        "vote": 28,
+        "help": 6,
+        "other": 1
+      },
+      "governor": {
+        "people": 1,
+        "records": 1,
+        "vote": 0,
+        "help": 0,
+        "other": 1
+      },
+      "retired:dismissed": {
+        "people": 2,
+        "records": 8,
+        "vote": 0,
+        "help": 2,
+        "other": 6
+      },
+      "other": {
+        "people": 12,
+        "records": 26,
+        "vote": 0,
+        "help": 8,
+        "other": 18
+      },
+      "chamber:SH": {
+        "people": 64,
+        "records": 501,
+        "vote": 307,
+        "help": 136,
+        "other": 58
+      },
+      "chamber:SS": {
+        "people": 28,
+        "records": 414,
+        "vote": 180,
+        "help": 163,
+        "other": 71
+      },
+      "chamber:USH": {
+        "people": 351,
+        "records": 444,
+        "vote": 384,
+        "help": 33,
+        "other": 27
+      },
+      "chamber:USS": {
+        "people": 97,
+        "records": 114,
+        "vote": 96,
+        "help": 1,
+        "other": 17
+      }
+    },
+    "prune": {
+      "events": [
+        {
+          "q": 47,
+          "people": 2,
+          "records": 4
+        }
+      ],
+      "people": 2,
+      "dropped": 4,
+      "rule": "prunePool(): pool person out.q < q-28 and no hi>=2/now/|w|>1/rv -> mem=[]"
+    },
+    "trim": {
+      "events": 0,
+      "dropped": 0,
+      "people": [],
+      "capRule": "remember(): >100 -> keep top 70 by |wt|, then sort by q"
+    },
+    "producerSites": [
+      {
+        "kind": "vote",
+        "site": "congress.js:92",
+        "calls": 1428,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "congress.js:270",
+        "calls": 270,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "office.js:559",
+        "calls": 159,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "office.js:271",
+        "calls": 28,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "vote",
+        "site": "congress.js:94",
+        "calls": 15,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "office.js:272",
+        "calls": 13,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:322",
+        "calls": 11,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "office.js:202",
+        "calls": 10,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "world.js:54",
+        "calls": 4,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:220",
+        "calls": 4,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "energyui.js:97",
+        "calls": 3,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "energyui.js:98",
+        "calls": 3,
+        "droppedByTrim": 0
+      }
+    ],
+    "dedup": {
+      "exactDuplicateGroups": 1,
+      "exactExtraRecords": 1,
+      "exactExamples": [
+        {
+          "owner": 1544,
+          "rec": {
+            "q": 13,
+            "k": "betray",
+            "w": -8,
+            "t": "broke their promise on your Roads and Bridges Act",
+            "b": 7
+          },
+          "count": 2
+        }
+      ],
+      "sameEventGroups": 16,
+      "sameEventExtraRecords": 27,
+      "sameEventSameQuarterGroups": 1,
+      "sameEventCrossQuarterGroups": 15,
+      "sameEventExamples": [
+        {
+          "owner": 2,
+          "k": "mentor",
+          "w": 0.86,
+          "t": "met with you for advice",
+          "b": 0,
+          "count": 6,
+          "quarters": [
+            41,
+            43,
+            45,
+            49,
+            51,
+            53
+          ]
+        },
+        {
+          "owner": 2,
+          "k": "note",
+          "w": -0.2,
+          "t": "you asked them to mentor you before they knew you well enough",
+          "b": 0,
+          "count": 3,
+          "quarters": [
+            3,
+            7,
+            11
+          ]
+        },
+        {
+          "owner": 2,
+          "k": "mentor",
+          "w": 0.82,
+          "t": "met with you for advice",
+          "b": 0,
+          "count": 3,
+          "quarters": [
+            23,
+            29,
+            31
+          ]
+        },
+        {
+          "owner": 2,
+          "k": "mentor",
+          "w": 0.84,
+          "t": "met with you for advice",
+          "b": 0,
+          "count": 3,
+          "quarters": [
+            33,
+            35,
+            37
+          ]
+        },
+        {
+          "owner": 50049,
+          "k": "help",
+          "w": 2,
+          "t": "backed the rate case",
+          "b": 0,
+          "count": 3,
+          "quarters": [
+            7,
+            27,
+            37
+          ]
+        },
+        {
+          "owner": 50049,
+          "k": "snub",
+          "w": -2,
+          "t": "testified against the rate case",
+          "b": 0,
+          "count": 3,
+          "quarters": [
+            7,
+            27,
+            37
+          ]
+        },
+        {
+          "owner": 50051,
+          "k": "snub",
+          "w": -2,
+          "t": "sided with the utility",
+          "b": 0,
+          "count": 3,
+          "quarters": [
+            7,
+            27,
+            37
+          ]
+        },
+        {
+          "owner": 50051,
+          "k": "help",
+          "w": 3,
+          "t": "stood with consumers at the hearing",
+          "b": 0,
+          "count": 3,
+          "quarters": [
+            7,
+            27,
+            37
+          ]
+        }
+      ],
+      "repeatedVoteHelpSameBillGroups": 53,
+      "repeatedVoteHelpSameBillExtra": 53,
+      "repeatedVoteHelpSameBillExamples": [
+        {
+          "owner": 6,
+          "k": "help",
+          "t": "stood with you to pass Permit Reform Act",
+          "b": 299,
+          "count": 2,
+          "quarters": [
+            48,
+            54
+          ]
+        },
+        {
+          "owner": 7,
+          "k": "help",
+          "t": "stood with you to pass Permit Reform Act",
+          "b": 299,
+          "count": 2,
+          "quarters": [
+            48,
+            54
+          ]
+        },
+        {
+          "owner": 11,
+          "k": "help",
+          "t": "stood with you to pass Permit Reform Act",
+          "b": 299,
+          "count": 2,
+          "quarters": [
+            48,
+            54
+          ]
+        },
+        {
+          "owner": 14,
+          "k": "help",
+          "t": "stood with you to pass Permit Reform Act",
+          "b": 299,
+          "count": 2,
+          "quarters": [
+            48,
+            54
+          ]
+        },
+        {
+          "owner": 19,
+          "k": "help",
+          "t": "stood with you to pass Permit Reform Act",
+          "b": 299,
+          "count": 2,
+          "quarters": [
+            48,
+            54
+          ]
+        },
+        {
+          "owner": 23,
+          "k": "help",
+          "t": "stood with you to pass Permit Reform Act",
+          "b": 299,
+          "count": 2,
+          "quarters": [
+            48,
+            54
+          ]
+        }
+      ],
+      "repeatedVoteHelpNoBillGroups": 3,
+      "repeatedVoteHelpNoBillExtra": 5
+    },
+    "aging": {
+      "ageBuckets": {
+        "0-3": 1,
+        "4-11": 118,
+        "12-27": 172,
+        "28-59": 461,
+        "60+": 1
+      },
+      "noBillRecords": 104,
+      "absDecayedWeightSum": 455.45,
+      "absWtBelow005": 69,
+      "absWtBelow001": 14,
+      "absWtBelow001AndRawLE1": 14,
+      "retiredBeyond28qRecords": 145,
+      "retiredBeyond28qExamples": [
+        {
+          "owner": 2,
+          "k": "note",
+          "w": -0.2,
+          "q": 3
+        },
+        {
+          "owner": 2,
+          "k": "vote",
+          "w": 3,
+          "q": 6
+        },
+        {
+          "owner": 2,
+          "k": "note",
+          "w": -0.2,
+          "q": 7
+        },
+        {
+          "owner": 2,
+          "k": "vote",
+          "w": 3,
+          "q": 9
+        },
+        {
+          "owner": 2,
+          "k": "ally",
+          "w": 1.51,
+          "q": 10
+        }
+      ]
+    },
+    "activeVsPool": {
+      "original": {
+        "pool": 597,
+        "full": 1331,
+        "active": 734
+      },
+      "desktop": {
+        "pool": 753,
+        "full": 2226,
+        "active": 1473
+      }
+    }
+  },
+  "careersNode22": {
+    "OH": {
+      "poolMemories": {
+        "bot": 673,
+        "desktop": 910
+      },
+      "fullRosterMemories": {
+        "bot": 1336,
+        "desktop": 2232
+      },
+      "saveSha": {
+        "bot": "b144073ff014871288d69073075c594dc57090f135f01822f746f2333222bee0",
+        "desktop": "e529f1d73325d0599a3a9bdc3c63af432ecbcf5ef8ff4c5f4c9aa4c5d11fc30b"
+      },
+      "firstSaveDifferenceAfterTick": "q40",
+      "firstAttemptOutcomeDifference": {
+        "preTickQuarter": 39,
+        "title": "Permit Reform Act",
+        "eligible": [
+          "SS"
+        ],
+        "botICH": "SH",
+        "desktopICH": "SH",
+        "botOk": false,
+        "desktopOk": true,
+        "R": -1859881019,
+        "botReason": "As State Senator you cannot introduce bills in the State House: state bills need a state office.",
+        "desktopAfter": "SS"
+      },
+      "finalOffices": {
+        "bot": 2,
+        "desktop": 2
+      },
+      "climbActions": 6,
+      "firstCampaignStateDiff": null
+    },
+    "TX": {
+      "poolMemories": {
+        "bot": 619,
+        "desktop": 721
+      },
+      "fullRosterMemories": {
+        "bot": 1215,
+        "desktop": 2048
+      },
+      "saveSha": {
+        "bot": "b4f45ac7dd65756d1fd36a075304c3ea339770cd5304c4b6a10dd4fc25923d7a",
+        "desktop": "24c81ad0ddb05e3eccc12e7061a2924edda8387b749bb7e4e764cc842fbcf5a2"
+      },
+      "firstSaveDifferenceAfterTick": "q58",
+      "firstAttemptOutcomeDifference": {
+        "preTickQuarter": 57,
+        "title": "Income Tax Cut Act",
+        "eligible": [
+          "USH"
+        ],
+        "botICH": "SH",
+        "desktopICH": "SH",
+        "botOk": false,
+        "desktopOk": true,
+        "R": 930446995,
+        "botReason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office.",
+        "desktopAfter": "USH"
+      },
+      "finalOffices": {
+        "bot": 1,
+        "desktop": -1
+      },
+      "climbActions": 12,
+      "firstCampaignStateDiff": {
+        "afterTick": "q63",
+        "bot": {
+          "camp": null,
+          "off": 1,
+          "cash": 0
+        },
+        "desktop": {
+          "camp": {
+            "k": "seat",
+            "ph": "prim",
+            "yr": 2044,
+            "dead": false
+          },
+          "off": -1,
+          "cash": 0
+        }
+      }
+    },
+    "FL": {
+      "poolMemories": {
+        "bot": 971,
+        "desktop": 1052
+      },
+      "fullRosterMemories": {
+        "bot": 1970,
+        "desktop": 1969
+      },
+      "saveSha": {
+        "bot": "cc243484c433b426c5e561a16b5322596cae7228285237cc5bc2dc7cbb853e6b",
+        "desktop": "c1b51d77714e144b09b7589c06d0bb49c74e3bd6c8f5da5368e7bbf680d76bce"
+      },
+      "firstSaveDifferenceAfterTick": "q37",
+      "firstAttemptOutcomeDifference": {
+        "preTickQuarter": 36,
+        "title": "Living Wage Act",
+        "eligible": [
+          "USH"
+        ],
+        "botICH": "SH",
+        "desktopICH": "USH",
+        "botOk": false,
+        "desktopOk": true,
+        "R": 1229669794,
+        "botReason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office.",
+        "desktopAfter": "USH"
+      },
+      "finalOffices": {
+        "bot": 1,
+        "desktop": 0
+      },
+      "climbActions": 14,
+      "firstCampaignStateDiff": {
+        "afterTick": "q42",
+        "bot": {
+          "camp": {
+            "k": "gov",
+            "ph": "prim",
+            "yr": 2038,
+            "dead": false
+          },
+          "off": 4,
+          "cash": 19.516
+        },
+        "desktop": {
+          "camp": {
+            "k": "seat",
+            "ph": "prim",
+            "yr": 2038,
+            "dead": false
+          },
+          "off": 4,
+          "cash": 76
+        }
+      }
+    }
+  },
+  "campaignGateProbe": {
+    "FL": {
+      "bot": {
+        "q": 42,
+        "off": 4,
+        "run": "gov",
+        "cash": 19.516,
+        "cap": 4,
+        "R": 1298632450,
+        "filingOpen": true,
+        "camp": {
+          "k": "gov",
+          "ph": "prim",
+          "yr": 2038,
+          "dead": false
+        },
+        "gates": {
+          "gov": {
+            "avail": {
+              "ok": 1,
+              "why": "The governorship is on the ballot."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "30",
+                  "ok": true
+                },
+                {
+                  "t": "Resident of Florida",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Florida."
+                },
+                {
+                  "t": "Term limits",
+                  "have": "none reached",
+                  "need": "",
+                  "ok": true,
+                  "note": ""
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$19,516 in campaign funds",
+                  "need": "$8,484",
+                  "ok": true,
+                  "note": "The $8,484 filing fee is paid from your campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 0.9199999999999999,
+            "eligP": ""
+          },
+          "uss": {
+            "avail": {
+              "ok": 1,
+              "why": "One of your state’s two Senate seats is on the ballot."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "30",
+                  "ok": true
+                },
+                {
+                  "t": "Citizen for nine years, resident of Florida",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Florida."
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$19,516 in campaign funds",
+                  "need": "$10,440",
+                  "ok": true,
+                  "note": "The $10,440 fee will be paid from your own campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 0.9199999999999999,
+            "eligP": ""
+          },
+          "ush": {
+            "avail": {
+              "ok": 0,
+              "why": "You already sit in Congress."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "25",
+                  "ok": true
+                },
+                {
+                  "t": "Citizen for seven years, resident of Florida",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Florida."
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$19,516 in campaign funds",
+                  "need": "$10,440",
+                  "ok": true,
+                  "note": "The $10,440 filing fee is paid from your campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 1,
+            "eligP": ""
+          },
+          "ss": {
+            "avail": {
+              "ok": 0,
+              "why": "You already sit in a higher chamber."
+            },
+            "legal": {
+              "ok": false,
+              "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "25",
+                  "ok": true
+                },
+                {
+                  "t": "Resident of Florida",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Florida."
+                },
+                {
+                  "t": "Candidate petition signatures",
+                  "have": "0 signatures",
+                  "need": "150 signatures",
+                  "ok": false,
+                  "note": "A first-time candidate for this office in Florida qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+                }
+              ],
+              "sig": 1
+            },
+            "viab": 1,
+            "eligP": ""
+          }
+        },
+        "laws": 5,
+        "trk": 6.3
+      },
+      "desktop": {
+        "q": 42,
+        "off": 4,
+        "run": "seat",
+        "cash": 76,
+        "cap": 4,
+        "R": 2133198808,
+        "filingOpen": true,
+        "camp": {
+          "k": "seat",
+          "ph": "prim",
+          "yr": 2038,
+          "dead": false
+        },
+        "gates": {
+          "gov": {
+            "avail": {
+              "ok": 1,
+              "why": "The governorship is on the ballot."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "30",
+                  "ok": true
+                },
+                {
+                  "t": "Resident of Florida",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Florida."
+                },
+                {
+                  "t": "Term limits",
+                  "have": "none reached",
+                  "need": "",
+                  "ok": true,
+                  "note": ""
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$76,000 in campaign funds",
+                  "need": "$8,484",
+                  "ok": true,
+                  "note": "The $8,484 fee will be paid from your own campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 0.5,
+            "eligP": ""
+          },
+          "uss": {
+            "avail": {
+              "ok": 1,
+              "why": "One of your state’s two Senate seats is on the ballot."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "30",
+                  "ok": true
+                },
+                {
+                  "t": "Citizen for nine years, resident of Florida",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Florida."
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$76,000 in campaign funds",
+                  "need": "$10,440",
+                  "ok": true,
+                  "note": "The $10,440 fee will be paid from your own campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 0.5,
+            "eligP": ""
+          },
+          "ush": {
+            "avail": {
+              "ok": 0,
+              "why": "You already sit in Congress."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "25",
+                  "ok": true
+                },
+                {
+                  "t": "Citizen for seven years, resident of Florida",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Florida."
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$76,000 in campaign funds",
+                  "need": "$10,440",
+                  "ok": true,
+                  "note": "The $10,440 filing fee is paid from your campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 1,
+            "eligP": ""
+          },
+          "ss": {
+            "avail": {
+              "ok": 0,
+              "why": "You already sit in a higher chamber."
+            },
+            "legal": {
+              "ok": false,
+              "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "25",
+                  "ok": true
+                },
+                {
+                  "t": "Resident of Florida",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Florida."
+                },
+                {
+                  "t": "Candidate petition signatures",
+                  "have": "0 signatures",
+                  "need": "150 signatures",
+                  "ok": false,
+                  "note": "A first-time candidate for this office in Florida qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+                }
+              ],
+              "sig": 1
+            },
+            "viab": 1,
+            "eligP": ""
+          }
+        },
+        "laws": 5,
+        "trk": 6.3
+      }
+    },
+    "TX": {
+      "bot": {
+        "q": 58,
+        "off": 4,
+        "run": "gov",
+        "cash": 89.5,
+        "cap": 4,
+        "R": 1539553765,
+        "filingOpen": true,
+        "camp": {
+          "k": "gov",
+          "ph": "prim",
+          "yr": 2042,
+          "dead": false
+        },
+        "gates": {
+          "gov": {
+            "avail": {
+              "ok": 1,
+              "why": "The governorship is on the ballot."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "30",
+                  "ok": true
+                },
+                {
+                  "t": "Resident of Texas",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Texas."
+                },
+                {
+                  "t": "Term limits",
+                  "have": "none reached",
+                  "need": "",
+                  "ok": true,
+                  "note": ""
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$89,500 in campaign funds",
+                  "need": "$3,500",
+                  "ok": true,
+                  "note": "The $3,500 filing fee is paid from your campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 0.9142857142857143,
+            "eligP": ""
+          },
+          "uss": {
+            "avail": {
+              "ok": 1,
+              "why": "One of your state’s two Senate seats is on the ballot."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "30",
+                  "ok": true
+                },
+                {
+                  "t": "Citizen for nine years, resident of Texas",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Texas."
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$89,500 in campaign funds",
+                  "need": "$1,740",
+                  "ok": true,
+                  "note": "The $1,740 fee will be paid from your own campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 0.9142857142857143,
+            "eligP": ""
+          },
+          "ush": {
+            "avail": {
+              "ok": 0,
+              "why": "You already sit in Congress."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "25",
+                  "ok": true
+                },
+                {
+                  "t": "Citizen for seven years, resident of Texas",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Texas."
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$89,500 in campaign funds",
+                  "need": "$1,740",
+                  "ok": true,
+                  "note": "The $1,740 filing fee is paid from your campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 1,
+            "eligP": ""
+          },
+          "ss": {
+            "avail": {
+              "ok": 0,
+              "why": "State Senate seats in Texas are not on the ballot in 2042; the next election is 2044."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "25",
+                  "ok": true
+                },
+                {
+                  "t": "Resident of Texas",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Texas."
+                },
+                {
+                  "t": "Ballot access: petition or fee",
+                  "have": "0 signatures, $89,500 in campaign funds",
+                  "need": "1000 signatures or $1,250",
+                  "ok": true,
+                  "note": "The $1,250 fee will be paid from your own campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 1,
+            "eligP": ""
+          }
+        },
+        "laws": 2,
+        "trk": 3.2
+      },
+      "desktop": {
+        "q": 58,
+        "off": 4,
+        "run": "gov",
+        "cash": 61.5,
+        "cap": 4,
+        "R": 1539553765,
+        "filingOpen": true,
+        "camp": {
+          "k": "gov",
+          "ph": "prim",
+          "yr": 2042,
+          "dead": false
+        },
+        "gates": {
+          "gov": {
+            "avail": {
+              "ok": 1,
+              "why": "The governorship is on the ballot."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "30",
+                  "ok": true
+                },
+                {
+                  "t": "Resident of Texas",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Texas."
+                },
+                {
+                  "t": "Term limits",
+                  "have": "none reached",
+                  "need": "",
+                  "ok": true,
+                  "note": ""
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$61,500 in campaign funds",
+                  "need": "$3,500",
+                  "ok": true,
+                  "note": "The $3,500 filing fee is paid from your campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 0.9142857142857143,
+            "eligP": ""
+          },
+          "uss": {
+            "avail": {
+              "ok": 1,
+              "why": "One of your state’s two Senate seats is on the ballot."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "30",
+                  "ok": true
+                },
+                {
+                  "t": "Citizen for nine years, resident of Texas",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Texas."
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$61,500 in campaign funds",
+                  "need": "$1,740",
+                  "ok": true,
+                  "note": "The $1,740 fee will be paid from your own campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 0.9142857142857143,
+            "eligP": ""
+          },
+          "ush": {
+            "avail": {
+              "ok": 0,
+              "why": "You already sit in Congress."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "25",
+                  "ok": true
+                },
+                {
+                  "t": "Citizen for seven years, resident of Texas",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Texas."
+                },
+                {
+                  "t": "Filing fee",
+                  "have": "$61,500 in campaign funds",
+                  "need": "$1,740",
+                  "ok": true,
+                  "note": "The $1,740 filing fee is paid from your campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 1,
+            "eligP": ""
+          },
+          "ss": {
+            "avail": {
+              "ok": 0,
+              "why": "State Senate seats in Texas are not on the ballot in 2042; the next election is 2044."
+            },
+            "legal": {
+              "ok": true,
+              "bar": "",
+              "items": [
+                {
+                  "t": "Minimum age",
+                  "have": "53",
+                  "need": "25",
+                  "ok": true
+                },
+                {
+                  "t": "Resident of Texas",
+                  "have": "met",
+                  "need": "",
+                  "ok": true,
+                  "note": "Your character is a lifelong resident of Texas."
+                },
+                {
+                  "t": "Ballot access: petition or fee",
+                  "have": "0 signatures, $61,500 in campaign funds",
+                  "need": "1000 signatures or $1,250",
+                  "ok": true,
+                  "note": "The $1,250 fee will be paid from your own campaign funds when you file."
+                }
+              ]
+            },
+            "viab": 1,
+            "eligP": ""
+          }
+        },
+        "laws": 2,
+        "trk": 3.2
+      }
+    }
+  },
+  "packageV84": {
+    "zipBytes": 39655398,
+    "zipSha256": "a0987ff3ff2db9a29798400811234a64c56b982548232fe5d76f4e3b0bfe6be2",
+    "zipEntries": 801,
+    "hashUnchangedAfterExtraction": true,
+    "manifestSchema": "republic-graphics-comparison-v8_4",
+    "manifestRevision": "b440d6eb09a516d827931b0f24efff3bda9fa6e1",
+    "manifestSha256": "5840db75aa1e99863e3b6ec8304ce05f1d4d6fa5f8fca7134937b474aceb9694",
+    "sourcesSha256": "9dec34c5748f9883df2813dab5fcc14de3848a2331e3f996bd50346b2bd46667",
+    "hashesChecked": 800,
+    "missing": 0,
+    "bad": 0,
+    "unlisted": 0,
+    "suppliedVerifyExit": 0,
+    "suppliedVerifySummary": "b440d6eb09a516d827931b0f24efff3bda9fa6e1 800 hashes, V8.4 images, 14 fields, Opening C lock, V7/V6/V5 preserved, CH19/CH22 national screens, CH27 playability + visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions, CH43 corrections and CH47 creator/info overlays OK",
+    "controls": {
+      "startHere": {
+        "title": "Republic • Chamber consolidated V8.4",
+        "hasGameLink": true,
+        "textLen": 16522
+      },
+      "offlineLaunch": {
+        "title": "Republic: Political Sandbox",
+        "api": {
+          "newGame": "function",
+          "tick": "function",
+          "sv": "function",
+          "loadText": "function",
+          "saveText": "function",
+          "render": "function"
+        },
+        "bodyLen": 171
+      },
+      "start": {
+        "q": 1,
+        "R": -577110866,
+        "len": 953934,
+        "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c",
+        "state": {
+          "q": 1,
+          "home": "OH",
+          "off": 0,
+          "nm": "CH50 Tester"
+        }
+      },
+      "saveSlot": {
+        "stored": true,
+        "meta": {
+          "nm": "CH50 Tester",
+          "off": "State Representative",
+          "when": "Q2 2027"
+        }
+      },
+      "reloadLoad": {
+        "q": 1,
+        "R": -577110866,
+        "exact": true,
+        "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c",
+        "msg": ""
+      },
+      "importValid": {
+        "hasG": true,
+        "q": 1,
+        "R": -577110866,
+        "exact": true,
+        "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c",
+        "msg": "",
+        "pageErrors": []
+      },
+      "importInvalid": [
+        {
+          "name": "plain text",
+          "bytes": 24,
+          "hasInput": true,
+          "ask": null,
+          "proceeded": true,
+          "importError": "That save could not be read; your current game is untouched.",
+          "rejected": true,
+          "stateUnchanged": true,
+          "q": 1,
+          "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c"
+        },
+        {
+          "name": "malformed json",
+          "bytes": 22,
+          "hasInput": true,
+          "ask": null,
+          "proceeded": true,
+          "importError": "That save could not be read; your current game is untouched.",
+          "rejected": true,
+          "stateUnchanged": true,
+          "q": 1,
+          "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c"
+        },
+        {
+          "name": "unknown version / missing G",
+          "bytes": 45,
+          "hasInput": true,
+          "ask": null,
+          "proceeded": true,
+          "importError": "That save is damaged.",
+          "rejected": true,
+          "stateUnchanged": true,
+          "q": 1,
+          "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c"
+        }
+      ],
+      "page2": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "requestProtocols": [
+          "file"
+        ],
+        "httpRequests": 0,
+        "failed": []
+      },
+      "page1": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "requestProtocols": [
+          "file"
+        ],
+        "httpRequests": 0,
+        "failed": []
+      }
+    },
+    "ok": true
+  },
+  "packageV83": {
+    "zipBytes": 38307403,
+    "zipSha256": "c399a6944329dab024965bb485481d8e19a8549c5c1eb80c20e329eb87fef7e5",
+    "zipEntries": 788,
+    "manifestSchema": "republic-graphics-comparison-v8_3",
+    "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+    "manifestSha256": "f8e30956d5a6155185d7ece6f73ba3e1fb0ebb76a9c794171903cd82e4638c22",
+    "sourcesSha256": "ac8ef30ddb8a23053189330e9b342ddedeb00d4d1f932502547013dab13836e4",
+    "hashesChecked": 787,
+    "missing": 0,
+    "bad": 0,
+    "unlisted": 0,
+    "ok": true
+  },
+  "perf": {
+    "browser": "159.0.8154.6",
+    "node": "v26.14.0",
+    "pairedOrder": [
+      [
+        "V84",
+        "V83"
+      ],
+      [
+        "V83",
+        "V84"
+      ],
+      [
+        "V84",
+        "V83"
+      ],
+      [
+        "V83",
+        "V84"
+      ]
+    ],
+    "isolatedOrder": [
+      [
+        "V84",
+        "V83"
+      ],
+      [
+        "V83",
+        "V84"
+      ]
+    ],
+    "paired": [
+      {
+        "pair": 1,
+        "order": [
+          "V84",
+          "V83"
+        ],
+        "status": 0,
+        "browser": "159.0.8154.6",
+        "V83": {
+          "name": "Chamber Consolidated V8.3",
+          "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+          "identityHash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+          "worstRenderP95": {
+            "key": "Legislature",
+            "p50": 5.4,
+            "p95": 10.2
+          },
+          "worstFrameP95": {
+            "key": "People",
+            "p50": 33.3,
+            "p95": 67.1
+          },
+          "worstActionVisibleP95": {
+            "key": "state-select-rank",
+            "p50": 7.9,
+            "p95": 36.1,
+            "allVisible": true
+          },
+          "decodeFailures": 0,
+          "errors": 0,
+          "allActionsVisible": true
+        },
+        "V84": {
+          "name": "Chamber Consolidated V8.4",
+          "manifestRevision": "b440d6eb09a516d827931b0f24efff3bda9fa6e1",
+          "identityHash": "450033e9ee08bb3ca71ec60dbc503ee933b1cc6216a33a2aab1e4bd7ff1f9293",
+          "worstRenderP95": {
+            "key": "Office",
+            "p50": 6.6,
+            "p95": 11.8
+          },
+          "worstFrameP95": {
+            "key": "People",
+            "p50": 33.1,
+            "p95": 83.3
+          },
+          "worstActionVisibleP95": {
+            "key": "state-select-rank",
+            "p50": 9.4,
+            "p95": 38.6,
+            "allVisible": true
+          },
+          "decodeFailures": 0,
+          "errors": 0,
+          "allActionsVisible": true
+        }
+      },
+      {
+        "pair": 2,
+        "order": [
+          "V83",
+          "V84"
+        ],
+        "status": 0,
+        "browser": "159.0.8154.6",
+        "V83": {
+          "name": "Chamber Consolidated V8.3",
+          "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+          "identityHash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+          "worstRenderP95": {
+            "key": "Office",
+            "p50": 6,
+            "p95": 7.2
+          },
+          "worstFrameP95": {
+            "key": "People",
+            "p50": 33.4,
+            "p95": 67.1
+          },
+          "worstActionVisibleP95": {
+            "key": "state-select-rank",
+            "p50": 7.8,
+            "p95": 36.4,
+            "allVisible": true
+          },
+          "decodeFailures": 0,
+          "errors": 0,
+          "allActionsVisible": true
+        },
+        "V84": {
+          "name": "Chamber Consolidated V8.4",
+          "manifestRevision": "b440d6eb09a516d827931b0f24efff3bda9fa6e1",
+          "identityHash": "450033e9ee08bb3ca71ec60dbc503ee933b1cc6216a33a2aab1e4bd7ff1f9293",
+          "worstRenderP95": {
+            "key": "Office",
+            "p50": 6,
+            "p95": 8.5
+          },
+          "worstFrameP95": {
+            "key": "People",
+            "p50": 33.5,
+            "p95": 67.7
+          },
+          "worstActionVisibleP95": {
+            "key": "state-select-rank",
+            "p50": 7.9,
+            "p95": 36.3,
+            "allVisible": true
+          },
+          "decodeFailures": 0,
+          "errors": 0,
+          "allActionsVisible": true
+        }
+      },
+      {
+        "pair": 3,
+        "order": [
+          "V84",
+          "V83"
+        ],
+        "status": 0,
+        "browser": "159.0.8154.6",
+        "V83": {
+          "name": "Chamber Consolidated V8.3",
+          "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+          "identityHash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+          "worstRenderP95": {
+            "key": "Office",
+            "p50": 6.6,
+            "p95": 10.3
+          },
+          "worstFrameP95": {
+            "key": "People",
+            "p50": 33.5,
+            "p95": 81.2
+          },
+          "worstActionVisibleP95": {
+            "key": "state-select-rank",
+            "p50": 7.9,
+            "p95": 37.3,
+            "allVisible": true
+          },
+          "decodeFailures": 0,
+          "errors": 0,
+          "allActionsVisible": true
+        },
+        "V84": {
+          "name": "Chamber Consolidated V8.4",
+          "manifestRevision": "b440d6eb09a516d827931b0f24efff3bda9fa6e1",
+          "identityHash": "450033e9ee08bb3ca71ec60dbc503ee933b1cc6216a33a2aab1e4bd7ff1f9293",
+          "worstRenderP95": {
+            "key": "Office",
+            "p50": 6.3,
+            "p95": 7.7
+          },
+          "worstFrameP95": {
+            "key": "People",
+            "p50": 33.2,
+            "p95": 67.5
+          },
+          "worstActionVisibleP95": {
+            "key": "state-select-rank",
+            "p50": 8.1,
+            "p95": 38.2,
+            "allVisible": true
+          },
+          "decodeFailures": 0,
+          "errors": 0,
+          "allActionsVisible": true
+        }
+      },
+      {
+        "pair": 4,
+        "order": [
+          "V83",
+          "V84"
+        ],
+        "status": 0,
+        "browser": "159.0.8154.6",
+        "V83": {
+          "name": "Chamber Consolidated V8.3",
+          "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+          "identityHash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+          "worstRenderP95": {
+            "key": "Office",
+            "p50": 6.3,
+            "p95": 9.3
+          },
+          "worstFrameP95": {
+            "key": "People",
+            "p50": 33.2,
+            "p95": 83.3
+          },
+          "worstActionVisibleP95": {
+            "key": "state-select-rank",
+            "p50": 8,
+            "p95": 36.5,
+            "allVisible": true
+          },
+          "decodeFailures": 0,
+          "errors": 0,
+          "allActionsVisible": true
+        },
+        "V84": {
+          "name": "Chamber Consolidated V8.4",
+          "manifestRevision": "b440d6eb09a516d827931b0f24efff3bda9fa6e1",
+          "identityHash": "450033e9ee08bb3ca71ec60dbc503ee933b1cc6216a33a2aab1e4bd7ff1f9293",
+          "worstRenderP95": {
+            "key": "Office",
+            "p50": 6.3,
+            "p95": 8.9
+          },
+          "worstFrameP95": {
+            "key": "People",
+            "p50": 33.7,
+            "p95": 80.2
+          },
+          "worstActionVisibleP95": {
+            "key": "state-select-rank",
+            "p50": 8.2,
+            "p95": 36.4,
+            "allVisible": true
+          },
+          "decodeFailures": 0,
+          "errors": 0,
+          "allActionsVisible": true
+        }
+      }
+    ],
+    "pairedSummary": {
+      "V83": {
+        "runs": 4,
+        "renderP95Mins": [
+          10.2,
+          7.2,
+          10.3,
+          9.3
+        ],
+        "frameP95Mins": [
+          67.1,
+          67.1,
+          81.2,
+          83.3
+        ],
+        "actionP95Mins": [
+          36.1,
+          36.4,
+          37.3,
+          36.5
+        ],
+        "medianRenderP95": 9.75,
+        "medianFrameP95": 74.15,
+        "medianActionP95": 36.45,
+        "worstRender": {
+          "key": "Office",
+          "p50": 6.6,
+          "p95": 10.3
+        },
+        "worstFrame": {
+          "key": "People",
+          "p50": 33.2,
+          "p95": 83.3
+        },
+        "worstAction": {
+          "key": "state-select-rank",
+          "p50": 7.9,
+          "p95": 37.3,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      },
+      "V84": {
+        "runs": 4,
+        "renderP95Mins": [
+          11.8,
+          8.5,
+          7.7,
+          8.9
+        ],
+        "frameP95Mins": [
+          83.3,
+          67.7,
+          67.5,
+          80.2
+        ],
+        "actionP95Mins": [
+          38.6,
+          36.3,
+          38.2,
+          36.4
+        ],
+        "medianRenderP95": 8.7,
+        "medianFrameP95": 73.95,
+        "medianActionP95": 37.3,
+        "worstRender": {
+          "key": "Office",
+          "p50": 6.6,
+          "p95": 11.8
+        },
+        "worstFrame": {
+          "key": "People",
+          "p50": 33.1,
+          "p95": 83.3
+        },
+        "worstAction": {
+          "key": "state-select-rank",
+          "p50": 9.4,
+          "p95": 38.6,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      }
+    },
+    "isolatedMemory": [
+      {
+        "run": 1,
+        "tag": "V84",
+        "order": [
+          "V84",
+          "V83"
+        ],
+        "psExit": 0,
+        "panelExit": null,
+        "browser": "159.0.8154.6",
+        "peakWorkingSetMiB": 1063.77,
+        "peakWorkingSetBytes": 1115447296,
+        "samples": 34,
+        "sampleIntervalMs": 150,
+        "elapsedMs": 16734,
+        "peakProcessCount": 6,
+        "peakAtMs": 10209,
+        "metric": "sum of Win32_Process WorkingSetSize for the launched node process tree (includes node + Chromium children); shared pages may be double-counted; sampled, not exact high-water mark",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6.9,
+          "p95": 10.5
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.5,
+          "p95": 66.4
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 8.5,
+          "p95": 35.3,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      },
+      {
+        "run": 2,
+        "tag": "V83",
+        "order": [
+          "V84",
+          "V83"
+        ],
+        "psExit": 0,
+        "panelExit": null,
+        "browser": "159.0.8154.6",
+        "peakWorkingSetMiB": 1067.04,
+        "peakWorkingSetBytes": 1118867456,
+        "samples": 34,
+        "sampleIntervalMs": 150,
+        "elapsedMs": 16700,
+        "peakProcessCount": 6,
+        "peakAtMs": 10213,
+        "metric": "sum of Win32_Process WorkingSetSize for the launched node process tree (includes node + Chromium children); shared pages may be double-counted; sampled, not exact high-water mark",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6.9,
+          "p95": 9.4
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.5,
+          "p95": 83.3
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 8.2,
+          "p95": 36.5,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      },
+      {
+        "run": 3,
+        "tag": "V83",
+        "order": [
+          "V83",
+          "V84"
+        ],
+        "psExit": 0,
+        "panelExit": null,
+        "browser": "159.0.8154.6",
+        "peakWorkingSetMiB": 1049.23,
+        "peakWorkingSetBytes": 1100193792,
+        "samples": 33,
+        "sampleIntervalMs": 150,
+        "elapsedMs": 16531,
+        "peakProcessCount": 6,
+        "peakAtMs": 15347,
+        "metric": "sum of Win32_Process WorkingSetSize for the launched node process tree (includes node + Chromium children); shared pages may be double-counted; sampled, not exact high-water mark",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 7,
+          "p95": 9.6
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.8,
+          "p95": 83.4
+        },
+        "worstActionVisibleP95": {
+          "key": "state-select-rank",
+          "p50": 8.7,
+          "p95": 38.2,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      },
+      {
+        "run": 4,
+        "tag": "V84",
+        "order": [
+          "V83",
+          "V84"
+        ],
+        "psExit": 0,
+        "panelExit": null,
+        "browser": "159.0.8154.6",
+        "peakWorkingSetMiB": 953.82,
+        "peakWorkingSetBytes": 1000148992,
+        "samples": 39,
+        "sampleIntervalMs": 150,
+        "elapsedMs": 16878,
+        "peakProcessCount": 6,
+        "peakAtMs": 4993,
+        "metric": "sum of Win32_Process WorkingSetSize for the launched node process tree (includes node + Chromium children); shared pages may be double-counted; sampled, not exact high-water mark",
+        "worstRenderP95": {
+          "key": "Office",
+          "p50": 6.6,
+          "p95": 10.5
+        },
+        "worstFrameP95": {
+          "key": "People",
+          "p50": 33.5,
+          "p95": 66.7
+        },
+        "worstActionVisibleP95": {
+          "key": "history-open-event",
+          "p50": 8.3,
+          "p95": 34.9,
+          "allVisible": true
+        },
+        "decodeFailures": 0,
+        "errors": 0,
+        "allActionsVisible": true
+      }
+    ],
+    "identityHashes": {
+      "V83": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+      "V84": "450033e9ee08bb3ca71ec60dbc503ee933b1cc6216a33a2aab1e4bd7ff1f9293"
+    },
+    "caveats": [
+      "Peak working set is sum of Win32_Process WorkingSetSize for launched node + Chromium process tree; shared pages may be double-counted; sampled every ~150 ms, not exact high-water; runs sequential not simultaneous.",
+      "One Windows host; absolute timings differ from CH46/author numbers; compare V83 vs V84 on this host only.",
+      "PS1 sampler serializes childExitCode as null; panel logs and JSON show complete output."
+    ]
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "saveSha": "187a2241d81f940495f7560438a8dac65803ccea6b29c14e6319c1e74b79889f",
+  "bill": {
+    "id": 209,
+    "t": "Transit Renewal Act",
+    "sp": {
+      "id": 0,
+      "p": "D"
+    },
+    "st": "law",
+    "why": "Became law.",
+    "q0": "Q2 2033",
+    "lvl": "S",
+    "org": "SH",
+    "hist": [
+      {
+        "q": "Q2 2033",
+        "ch": "SH",
+        "ev": "intro",
+        "t": "Introduced in the State House by QA Player (D); read the first time (by title) and referred to the Infrastructure Committee."
+      },
+      {
+        "q": "Q2 2033",
+        "ch": "SH",
+        "ev": "amend",
+        "t": "Negotiated with Victor Novak: amendment: “Add about $110M a year for infrastructure” is cut to 50% of its size."
+      },
+      {
+        "q": "Q3 2033",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Chair Ray Nguyen set a hearing for next quarter (Q4 2033). You can choose the witnesses."
+      },
+      {
+        "q": "Q3 2033",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Victor Novak (R) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q4 2033",
+        "ch": "SH",
+        "ev": "hearing",
+        "t": "Hearing before the Infrastructure Committee (Chair Ray Nguyen). Witnesses: State economists (neutral); Legislative Budget Office (neutral). After testimony 33 of 33 members lean Yea."
+      },
+      {
+        "q": "Q1 2034",
+        "ch": "SH",
+        "ev": "markup",
+        "t": "Markup: Infrastructure Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.",
+        "outcome": {
+          "kind": "reported",
+          "q": 28,
+          "nextDeal": 30,
+          "issues": [
+            "inf"
+          ],
+          "yes": 33,
+          "no": 0
+        }
+      },
+      {
+        "q": "Q1 2034",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Lila Holloway (D) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q2 2034",
+        "ch": "SH",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 98 Yea, 1 Nay (3 undecided; 50 needed)."
+      },
+      {
+        "q": "Q2 2034",
+        "ch": "SH",
+        "ev": "cosp",
+        "t": "Ingrid Lombardi (D) signed on as a co-sponsor."
+      },
+      {
+        "q": "Q3 2034",
+        "ch": "SH",
+        "ev": "passage",
+        "t": "Passed the State House on third reading: Yeas 95, Nays 1 (3 Not Voting) (D 37–0, R 58–1).",
+        "outcome": {
+          "kind": "passed",
+          "q": 30,
+          "nextDeal": 32,
+          "issues": [
+            "inf"
+          ]
+        }
+      },
+      {
+        "q": "Q3 2034",
+        "ch": "SS",
+        "ev": "transfer",
+        "t": "Sent to the State Senate."
+      },
+      {
+        "q": "Q3 2034",
+        "ch": "SS",
+        "ev": "carry",
+        "t": "Sen. Pat Jensen agreed to carry the bill in the State Senate (Infrastructure Committee)."
+      },
+      {
+        "q": "Q3 2034",
+        "ch": "SS",
+        "ev": "carry",
+        "t": "Sen. Pat Jensen will carry the bill in the State Senate (Infrastructure Committee)."
+      },
+      {
+        "q": "Q4 2034",
+        "ch": "SS",
+        "ev": "hearing",
+        "t": "Hearing waived: the State House already passed it."
+      },
+      {
+        "q": "Q4 2034",
+        "ch": "SS",
+        "ev": "markup",
+        "t": "Markup: Infrastructure Committee voted 10–1 to report the bill to the floor; second reading, and the bill is placed on the calendar.",
+        "outcome": {
+          "kind": "reported",
+          "q": 31,
+          "nextDeal": 33,
+          "issues": [
+            "inf"
+          ],
+          "yes": 10,
+          "no": 1
+        }
+      },
+      {
+        "q": "Q1 2035",
+        "ch": "SS",
+        "ev": "calendar",
+        "t": "The leader set a floor vote for next quarter. Current count: 33 Yea, 0 Nay (0 undecided; 17 needed)."
+      },
+      {
+        "q": "Q1 2035",
+        "ch": "SS",
+        "ev": "rally",
+        "t": "You campaigned publicly for the bill; members hear from constituents in their districts."
+      },
+      {
+        "q": "Q2 2035",
+        "ch": "SS",
+        "ev": "passage",
+        "t": "Passed the State Senate on third reading: Yeas 30, Nays 0 (3 Not Voting) (D 13–0, R 17–0).",
+        "outcome": {
+          "kind": "passed",
+          "q": 33,
+          "nextDeal": 34,
+          "issues": [
+            "inf"
+          ]
+        }
+      },
+      {
+        "q": "Q3 2035",
+        "ch": "SS",
+        "ev": "law",
+        "t": "Signed into law by the Governor.",
+        "outcome": {
+          "kind": "enacted",
+          "q": 34,
+          "nextDeal": 35,
+          "issues": [
+            "inf"
+          ]
+        }
+      }
+    ],
+    "hr": {
+      "q": "Q4 2034",
+      "c": "Infrastructure",
+      "wit": [
+        {
+          "nm": "State economists",
+          "side": 0,
+          "say": "Project over two years: unemployment −0.0 points, poverty −0.0 points, housing cost ratio −0.0.",
+          "sup": "nonpartisan",
+          "ch": 0
+        },
+        {
+          "nm": "Legislative Budget Office",
+          "side": 0,
+          "say": "Scores the bill at a net cost of $5 per person a year (0.2% of revenue); the net cost must come from the reserve or cuts.",
+          "sup": "nonpartisan",
+          "ch": 0
+        }
+      ],
+      "obj": [
+        {
+          "nm": "Thea Hart",
+          "fac": "Freedom Caucus",
+          "txt": "My constituents did not send me to expand government this far."
+        }
+      ],
+      "staff": 0
+    },
+    "p": [
+      {
+        "t": "sp",
+        "k": "inf",
+        "d": 9,
+        "means": 0,
+        "dl": 0,
+        "sup": "full",
+        "o": 1
+      }
+    ],
+    "slim": 1,
+    "hasRc": true,
+    "rc": [],
+    "log": []
+  },
+  "owner": 1542,
+  "ownerRole": {
+    "nm": "Thea Rossi",
+    "p": "D",
+    "out": {
+      "q": 39,
+      "how": "defeated"
+    }
+  },
+  "ownerRecs": [
+    {
+      "q": 33,
+      "k": "vote",
+      "w": 3,
+      "t": "voted for your Transit Renewal Act",
+      "b": 209
+    },
+    {
+      "q": 34,
+      "k": "help",
+      "w": 3,
+      "t": "stood with you to pass Transit Renewal Act",
+      "b": 209
+    },
+    {
+      "q": 40,
+      "k": "help",
+      "w": 0.6000000000000001,
+      "t": "voted for Transit Renewal Act, and it worked",
+      "b": 209
+    }
+  ],
+  "allForBillCount": 77,
+  "allForBillSample": [
+    {
+      "owner": 1,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 8,
+      "k": "help",
+      "w": 4,
+      "q": 25,
+      "t": "worked out a compromise on your Transit Renewal Act (Reduce #1 to 50% of its size)"
+    },
+    {
+      "owner": 8,
+      "k": "ally",
+      "w": 3,
+      "q": 26,
+      "t": "agreed to co-sponsor your Transit Renewal Act"
+    },
+    {
+      "owner": 8,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 8,
+      "k": "help",
+      "w": 3,
+      "q": 33,
+      "t": "you returned their co-sponsorship"
+    },
+    {
+      "owner": 8,
+      "k": "ally",
+      "w": 3.5,
+      "q": 34,
+      "t": "worked with you to pass Transit Renewal Act"
+    },
+    {
+      "owner": 11,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 15,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 16,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 17,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 19,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 28,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 29,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 31,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 32,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 36,
+      "k": "vote",
+      "w": -0.5,
+      "q": 30,
+      "t": "voted against your Transit Renewal Act"
+    },
+    {
+      "owner": 38,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 40,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 41,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 43,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 45,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 46,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 49,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 57,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    },
+    {
+      "owner": 59,
+      "k": "vote",
+      "w": 3,
+      "q": 30,
+      "t": "voted for your Transit Renewal Act"
+    }
+  ]
+}

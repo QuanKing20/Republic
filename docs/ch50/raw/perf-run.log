@@ -1,0 +1,9 @@
+paired 1 V84->V83 exit=0
+paired 2 V83->V84 exit=0
+paired 3 V84->V83 exit=0
+paired 4 V83->V84 exit=0
+iso 1 V84 peakMiB=1063.77 samples=34
+iso 2 V83 peakMiB=1067.04 samples=34
+iso 3 V83 peakMiB=1049.23 samples=33
+iso 4 V84 peakMiB=953.82 samples=39
+{"V83":{"runs":4,"renderP95Mins":[10.2,7.2,10.3,9.3],"frameP95Mins":[67.1,67.1,81.2,83.3],"actionP95Mins":[36.1,36.4,37.3,36.5],"medianRenderP95":9.75,"medianFrameP95":74.15,"medianActionP95":36.45,"worstRender":{"key":"Office","p50":6.6,"p95":10.3},"worstFrame":{"key":"People","p50":33.2,"p95":83.3},"worstAction":{"key":"state-select-rank","p50":7.9,"p95":37.3,"allVisible":true},"decodeFailures":0,"errors":0,"allActionsVisible":true},"V84":{"runs":4,"renderP95Mins":[11.8,8.5,7.7,8.9],"frameP95Mins":[83.3,67.7,67.5,80.2],"actionP95Mins":[38.6,36.3,38.2,36.4],"medianRenderP95":8.7,"medianFrameP95":73.95,"medianActionP95":37.3,"worstRender":{"key":"Office","p50":6.6,"p95":11.8},"worstFrame":{"key":"People","p50":33.1,"p95":83.3},"worstAction":{"key":"state-select-rank","p50":9.4,"p95":38.6,"allVisible":true},"decodeFailures":0,"errors":0,"allActionsVisible":true}}
