@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin-resilience/1",
- "at": "2026-12-15T14:14:33.664Z",
+ "at": "2026-12-18T00:25:19.160Z",
  "screen": "Executive",
  "candidate": "L2 behind ST.ex2",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "80afdf30a5f2c16d2e5e0dee84dc3dfb9878f889",
+ "head": "14231b8232ef9d26f675a364f2d545438f1dab97",
  "source": {
   "adapter": {
    "file": "src/exview.js",
@@ -23,7 +23,7 @@
   },
   "menu": {
    "file": "src/menu.js",
-   "gitBlob": "f377f176f4c9e1206aa18ba0d63d24ef62f149a5"
+   "gitBlob": "cf7a56bdec857bf7676827ad7040f4100f76d4a5"
   },
   "entry": {
    "file": "index.html",
@@ -651,8 +651,8 @@
   },
   "matrix-pres-TX": {
    "file": "QA/screenshots/art-executive-optin/matrix-pres-TX.png",
-   "sha256": "c3458892616b833f403bcdf04fd667877aed5b5fc0ded1dfc13389957e21b678",
-   "bytes": 399360
+   "sha256": "e59b5b4477f9f145df60ecfb503d47deb2d4f94b2a876116274d5c189a9f358c",
+   "bytes": 387761
   },
   "matrix-gov-NE": {
    "file": "QA/screenshots/art-executive-optin/matrix-gov-NE.png",
