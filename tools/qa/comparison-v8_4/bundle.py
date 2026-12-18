@@ -96,7 +96,7 @@ assert sources['ch19Integration']['ch27Integration']['pr'] == 312 and sources['c
 assert sources['ch19Integration']['ch27Integration']['releaseMarker'] is False
 assert sources['ch19Integration']['ch27Integration']['guidanceText'] == 'Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed.'
 assert sources['lanes']['national']['status'] == 'integrated_in_preview' and sources['lanes']['national']['pr'] == 306 and sources['lanes']['national']['head'] == sources['pins']['ch19']
-assert [f['id'] for f in sources['graphicsReviewFixes']] == ['executive-selection-hierarchy', 'people-office-overlap', 'dispatch-rail-focus-overlay', 'dispatch-rail-pin-accessible-name', 'designs-dialog-auto-zoom', 'v82-perf-identity', 'v82-overlay-scope', 'v83-chart-accessibility']
+assert [f['id'] for f in sources['graphicsReviewFixes']] == ['executive-selection-hierarchy', 'people-office-overlap', 'dispatch-rail-focus-overlay', 'dispatch-rail-pin-accessible-name', 'designs-dialog-auto-zoom', 'v82-perf-identity', 'v82-overlay-scope', 'v83-chart-accessibility', 'v84-creator-integration']
 assert sources['chamber01Integration']['pr'] == 287 and sources['chamber01Integration']['status'] == 'integrated_in_preview'
 assert sources['chamber02Integration']['pr'] == 289 and sources['chamber02Integration']['status'] == 'integrated_in_preview'
 assert sources['peopleCourtsIntegration']['pr'] == 288 and sources['peopleCourtsIntegration']['status'] == 'integrated_in_preview'
