@@ -1,0 +1,18 @@
+✔ frozen overlay copies match their exact source pins (2.9013ms)
+✔ production source, index, gates and approved assets remain untouched on this branch (1.0807ms)
+✔ base portrait catalog v1 stays frozen and catalog v2 is append-only 12 x 5 stages (13.0381ms)
+✔ CH57 People overlay is default-off, read-only and keeps saves and legacy v1 frozen (0.7633ms)
+✔ CH56 Elections/Office overlays are default-off and keep the real handlers (1.2287ms)
+✔ CH58 overlay remains default-off and scoped to its own attribute (0.7557ms)
+✔ build script freezes production and rejects conflicts, missing anchors and overwrites (0.2573ms)
+✔ committed CH61 evidence manifests are present, labeled internal and match frozen overlay hashes (0.4156ms)
+✔ CH61 package metadata records one extraction ZIP, checksum and internal-only label (0.4319ms)
+✔ CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe (3.7543ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.4747

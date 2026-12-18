@@ -1,0 +1,94 @@
+✔ declining while holding the nomination keeps the player on the ballot and says so (1097.3976ms)
+✔ declining inside a live primary withdraws the campaign and it does not reopen (493.9632ms)
+✔ declining with no campaign changes nothing (111.2103ms)
+✔ accepting while holding the nomination for another office does not replace that campaign (820.3332ms)
+✔ accepting after the filing deadline is refused with the reason, as on the Elections tab (1013.7424ms)
+✔ accepting in time still announces the candidacy and charges the same filing as the Elections tab (129.1219ms)
+✔ a prompt left open after the filing deadline expires instead of offering a run that cannot happen (663.445ms)
+✔ a stale 'stay out' answer cannot make an officeholder sit out their own re-election (96.5479ms)
+✔ accepting as the own-seat nominee keeps the nomination on the ballot with accurate wording and no new announcement (813.039ms)
+✔ accepting after the filing deadline keeps the filing deadline reason when render() runs and clears msg (614.1285ms)
+✔ no run prompt is generated after the filing deadline; the next cycle can still post one (113.5486ms)
+✔ a run prompt expires at the filing deadline even while the player runs for another office, and future-cycle prompts stay open (660.1775ms)
+✔ accepting while in a live primary for another office discloses that campaign is set aside with the return window (109.8475ms)
+✔ declining while in a live primary for another office leaves that campaign untouched and says so (172.5039ms)
+✔ after a defeat no campaign opens by itself, and declining 'Supporters urge you to run again' leaves the player out (2033.0527ms)
+✔ accepting the same prompt still announces the comeback once the challenger qualifies for the ballot (1507.5226ms)
+✔ the ladder strategies take the State Senate rung and go on to Congress or the presidency (the other bots rarely or never do) (15929.8435ms)
+✔ the control bot that never campaigns spends no campaign funds (2973.506ms)
+✔ after a primary loss, the next cycle opens no campaign and old signatures do not carry over (2260.0213ms)
+✔ a sitting officeholder keeps the automatic re-election campaign; a defeated legislator does not (747.7001ms)
+✔ withdrawal leaves no campaign, preserves funds and keeps signatures until the cycle ends (755.4761ms)
+✔ next-cycle status text is truthful after elimination (209.1062ms)
+✔ Meet voters preview matches the actual town-hall outcome for newcomers (461.372ms)
+✔ a public pledge adds to the platform only with disclosure; the three-issue limit is for the initial choice (200.1797ms)
+✔ old saves without petition fields still load, expire stale signatures and start out of the race (367.8528ms)
+✔ previews and status readouts are pure and leave the random stream and save unchanged (157.525ms)
+✔ presidential results respond to campaign money: same seed, $0 versus $1 million (1376.8377ms)
+✔ targeted spending beats the same money spread nationally, in the state it targets (224.2755ms)
+✔ every campaign activity costs something and changes something (128.768ms)
+✔ exposure fades but recognition lasts: timing matters (190.6356ms)
+✔ a record you delivered persuades; effort alone barely does (356.216ms)
+✔ a contrast ad backfires when the opponent has no real weakness (118.722ms)
+✔ polls are uncertain and explain movement without revealing hidden terms (113.3405ms)
+✔ defeated and retired politicians keep their identity, history and relationships (131.7903ms)
+✔ seat holders keep one id for life; newcomers get new ones; leaving office never erases anyone (109.0528ms)
+✔ comebacks: a defeated politician can return to the same seat with history intact (117.5029ms)
+✔ over a long career the ladder produces named transitions and returns (5052.2982ms)
+✔ higher office is a matter of viability, not permission: law bars, inexperience only hurts (155.6638ms)
+✔ a contested primary is decided by campaign activity and reported round by round (127.0586ms)
+✔ losing a primary offers an independent run; a third party splits the vote by ideology (172.8403ms)
+✔ campaigning has a price in governing: missed days are attacked (125.9869ms)
+✔ campaign staff are real people with salaries; unaffordable staff leave (121.4293ms)
+✔ election night shows reporting progress, a result and its consequences (386.9725ms)
+✔ a presidential night reports states in order with a running electoral count (447.5857ms)
+✔ the campaign headquarters renders in every phase of an election year (727.5839ms)
+✔ saves keep identities and campaigns; v6 saves migrate (1001.476ms)
+✔ independent and third-party candidates appear in executive races and may win (104.991ms)
+✔ a governor who wins the presidency is replaced as governor; term limits are enforced (82.0452ms)
+✔ losing office is not the end: the player keeps their record and can run again (384.7245ms)
+✔ opposing campaigns spend and act on their own (172.3307ms)
+✔ a 15-year career stays inside its state, collection and time budgets (17818.8334ms)
+✔ the runner exercises the defect, can fail, and measures the real page (1.9296ms)
+✖ the evidence was measured on this revision and rejected nothing (5.3334ms)
+✔ installing the player in an executive office stores that office's constituency and round-trips it (1.5924ms)
+✔ a stale district record is preserved by the load and reconciled by the next quarter (0.8117ms)
+✔ five save/load cycles in every office level keep the same stored game (0.6757ms)
+✔ a governorship saved mid-career replays identically from the save (0.6347ms)
+✔ an older save with no district still loads, gets one, and invents nobody (1.7864ms)
+✔ the real page loads the governor save unchanged and names the state as the constituency (1.4422ms)
+✔ in process: loading a governor's save changes no stored field, and the quarter reconciles it (411.7573ms)
+✔ the load path keeps a stored district; the derivation lives in the office change and the quarter (114.4516ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 60
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22592.9106
+
+✖ failing tests:
+
+test at tests\save-gov-integrity.test.js:47:1
+✖ the evidence was measured on this revision and rejected nothing (5.3334ms)
+  AssertionError [ERR_ASSERTION]: src/sim.js: src/sim.js is not the file this evidence measured
+  + actual - expected
+  
+  + '5a4b6b5120e18764b0dc39128f96d7d2d00ec98f'
+  - 'db8477969eee74b98b8a75a15688785060f7c92a'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-ch69\tests\save-gov-integrity.test.js:54:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '5a4b6b5120e18764b0dc39128f96d7d2d00ec98f',
+    expected: 'db8477969eee74b98b8a75a15688785060f7c92a',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
