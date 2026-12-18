@@ -1615,3 +1615,7 @@ The desktop-next-1214 lane schedules the unchanged 109 jobs from measured #242 d
 - Evidence `docs/chamber-v82/`: focused 49 pass; audit-m16 clean; shard verify 236; browser 4 sizes/84 shots/71 axe 0 violations/0 errors; matched V8.1-vs-V8.2 comparison 72 shots, 0 failures, 0 new axe; contrast 88 screens 0 failures; 200% emulated zoom 60 screens 0 failures; actual Chromium page zoom 60/60 rows, 20 axe scans 0 violations; P1 identity fix (distinct SOURCES/schema/CH27/CH34/overlay hashes) + action-to-visible latency (p50 ~33.3 ms); P2 raw 120-quarter results. No production merge/spending/mobile; author evidence only.
 
 - CH58 (V8.4.2 overlay, default off `?ch58=on`): fixes creator 200% label wrapping/step-bar spacing, Press edition ordinals, Executive concatenated case names and Drafting action row under the footer. Evidence in `docs/ch58/`; tooling `tools/qa/comparison-v8_4_2/`, `tools/qa/ch58/`. Open: real 125/150% zoom, shell `.dec` label mismatch, Designs preset contrast.
+
+
+## CH70 (Dec 18, 2026)
+Chamber and History desktop designs A/B as comparison overlay V8.4.6 (`tools/qa/comparison-v8_4_6`, `?ch70c`, `?ch70h`, default off). Evidence and open limits in `docs/ch70/README.md`. No simulation, save or production source change.
