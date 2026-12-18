@@ -1,0 +1,171 @@
+TAP version 13
+# refused b8d77c60cb6ef5db3edcd8bfba5a33539f68a166b5e6f9cf75b1963a9a95e52b {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Chair Carmen Voss (R) refused to hold a markup.',
+#   outcome: {
+#     kind: 'refused',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [],
+#     yes: undefined,
+#     no: undefined
+#   }
+# } open
+# refused b8d77c60cb6ef5db3edcd8bfba5a33539f68a166b5e6f9cf75b1963a9a95e52b {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Chair Carmen Voss (R) refused to hold a markup.',
+#   outcome: {
+#     kind: 'refused',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [],
+#     yes: undefined,
+#     no: undefined
+#   }
+# } open
+# failed c551100ae8c0e4904158f23c2302b295295248008dae4499cef1b4cf64b4e668 {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'dead',
+#   t: 'Education Committee voted 1–32 against reporting; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.',
+#   outcome: {
+#     kind: 'failed',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 1,
+#     no: 32
+#   }
+# } open
+# failed c551100ae8c0e4904158f23c2302b295295248008dae4499cef1b4cf64b4e668 {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'dead',
+#   t: 'Education Committee voted 1–32 against reporting; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.',
+#   outcome: {
+#     kind: 'failed',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 1,
+#     no: 32
+#   }
+# } open
+# reported 8018b96ef00e8185d809a3307f5e450f303eeac51496887ee3bad152b6dd4d4f {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Markup: Education Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.',
+#   outcome: {
+#     kind: 'reported',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 33,
+#     no: 0
+#   }
+# } kept
+# reported 8018b96ef00e8185d809a3307f5e450f303eeac51496887ee3bad152b6dd4d4f {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Markup: Education Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.',
+#   outcome: {
+#     kind: 'reported',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 33,
+#     no: 0
+#   }
+# } kept
+# base import refused 38f446aba3aa66bd8cd26363cccef67679451595774dd3392ba887fb1e48965d
+# base import failed 1b3b73378bfc4ea53c5f406a146807695569e18d56cfc8aa3bf9f2cb5cedeba2
+# base import reported 524267b7ffb6d52a95a812d7c67fd3db256e8426a30b2e2778a08bb4076f1c0c
+# {
+#   legacy: 'kept',
+#   deadline: 'kept',
+#   late: 'broken',
+#   early: 'broken',
+#   ambiguous: 'broken',
+#   stale: 'broken',
+#   unknown: 'broken',
+#   tie: 'broken',
+#   refused: 'broken',
+#   hearing: 'broken',
+#   missing: 'broken',
+#   wrong: 'broken',
+#   npc: 'broken',
+#   request: 'broken',
+#   program: 'broken',
+#   invalid: 'broken',
+#   minority: 'broken',
+#   unrelated: 'broken',
+#   signed: 'kept',
+#   veto: 'broken',
+#   pass: 'kept',
+#   beforeDeal: 'broken',
+#   otherBill: 'broken',
+#   changed: 'broken'
+# }
+# Subtest: committee refused survives exact reload
+ok 1 - committee refused survives exact reload
+  ---
+  duration_ms: 419.553923
+  type: 'test'
+  ...
+# Subtest: committee failed survives exact reload
+ok 2 - committee failed survives exact reload
+  ---
+  duration_ms: 209.008769
+  type: 'test'
+  ...
+# Subtest: committee reported survives exact reload
+ok 3 - committee reported survives exact reload
+  ---
+  duration_ms: 161.395479
+  type: 'test'
+  ...
+# Subtest: import base refused
+ok 4 - import base refused
+  ---
+  duration_ms: 54.22485
+  type: 'test'
+  ...
+# Subtest: import base failed
+ok 5 - import base failed
+  ---
+  duration_ms: 57.51776
+  type: 'test'
+  ...
+# Subtest: import base reported
+ok 6 - import base reported
+  ---
+  duration_ms: 65.159765
+  type: 'test'
+  ...
+# Subtest: outcome, timing, sponsor and subject controls
+ok 7 - outcome, timing, sponsor and subject controls
+  ---
+  duration_ms: 167.208815
+  type: 'test'
+  ...
+# Subtest: passage and enactment use the text actually advanced
+ok 8 - passage and enactment use the text actually advanced
+  ---
+  duration_ms: 132.980069
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1434.389585

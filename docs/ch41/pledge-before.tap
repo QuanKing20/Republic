@@ -1,0 +1,154 @@
+TAP version 13
+# refused 38f446aba3aa66bd8cd26363cccef67679451595774dd3392ba887fb1e48965d {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Chair Carmen Voss (R) refused to hold a markup.'
+# } kept
+# failed 1b3b73378bfc4ea53c5f406a146807695569e18d56cfc8aa3bf9f2cb5cedeba2 {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'dead',
+#   t: 'Education Committee voted 1–32 against reporting; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.'
+# } open
+# failed 1b3b73378bfc4ea53c5f406a146807695569e18d56cfc8aa3bf9f2cb5cedeba2 {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'dead',
+#   t: 'Education Committee voted 1–32 against reporting; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.'
+# } open
+# reported 524267b7ffb6d52a95a812d7c67fd3db256e8426a30b2e2778a08bb4076f1c0c {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Markup: Education Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.'
+# } kept
+# reported 524267b7ffb6d52a95a812d7c67fd3db256e8426a30b2e2778a08bb4076f1c0c {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Markup: Education Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.'
+# } kept
+# {
+#   legacy: 'kept',
+#   deadline: 'kept',
+#   late: 'kept',
+#   early: 'kept',
+#   ambiguous: 'kept',
+#   stale: 'broken',
+#   unknown: 'kept',
+#   tie: 'kept',
+#   refused: 'kept',
+#   hearing: 'broken',
+#   missing: 'kept',
+#   wrong: 'broken',
+#   npc: 'broken',
+#   request: 'broken',
+#   program: 'kept',
+#   invalid: 'kept',
+#   minority: 'kept',
+#   unrelated: 'kept',
+#   signed: 'kept',
+#   veto: 'kept',
+#   pass: 'kept',
+#   beforeDeal: 'kept',
+#   otherBill: 'kept',
+#   changed: 'kept'
+# }
+# Subtest: committee refused survives exact reload
+not ok 1 - committee refused survives exact reload
+  ---
+  duration_ms: 451.956357
+  type: 'test'
+  location: 'tests/constituent-pledges.test.js:17:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'kept' !== 'open'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'open'
+  actual: 'kept'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/constituent-pledges.test.js:25:10)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: committee failed survives exact reload
+not ok 2 - committee failed survives exact reload
+  ---
+  duration_ms: 306.55777
+  type: 'test'
+  location: 'tests/constituent-pledges.test.js:17:51'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'kind')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (tests/constituent-pledges.test.js:29:29)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: committee reported survives exact reload
+not ok 3 - committee reported survives exact reload
+  ---
+  duration_ms: 246.632425
+  type: 'test'
+  location: 'tests/constituent-pledges.test.js:17:51'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'kind')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (tests/constituent-pledges.test.js:29:29)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: outcome, timing, sponsor and subject controls
+not ok 4 - outcome, timing, sponsor and subject controls
+  ---
+  duration_ms: 124.596528
+  type: 'test'
+  location: 'tests/constituent-pledges.test.js:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    late
+    
+    'kept' !== 'broken'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'broken'
+  actual: 'kept'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/constituent-pledges.test.js:61:49)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1401.109595
