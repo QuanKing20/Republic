@@ -1,0 +1,168 @@
+{
+  "revision": "52ee4af019adff3727843f5178ef001c40397bd5",
+  "accepted": true,
+  "cases": [
+    {
+      "case": "CA-12-M0",
+      "scenario": {
+        "state": "CA",
+        "seed": 12,
+        "mode": 0
+      },
+      "integrity": "consistent",
+      "outcome": "signed",
+      "status": "legislative-slice-reached",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "reason": "",
+      "ms": 39802,
+      "agreements": 4,
+      "meetings": 9
+    },
+    {
+      "case": "CA-12-M1",
+      "scenario": {
+        "state": "CA",
+        "seed": 12,
+        "mode": 1
+      },
+      "integrity": "consistent",
+      "outcome": "signed",
+      "status": "legislative-slice-reached",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "reason": "",
+      "ms": 40550,
+      "agreements": 4,
+      "meetings": 9
+    },
+    {
+      "case": "CA-12-M2",
+      "scenario": {
+        "state": "CA",
+        "seed": 12,
+        "mode": 2
+      },
+      "integrity": "consistent",
+      "outcome": "signed",
+      "status": "legislative-slice-reached",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "reason": "",
+      "ms": 39571,
+      "agreements": 4,
+      "meetings": 9
+    },
+    {
+      "case": "OH-8-M0",
+      "scenario": {
+        "state": "OH",
+        "seed": 8,
+        "mode": 0
+      },
+      "integrity": "consistent",
+      "outcome": "signed",
+      "status": "legislative-slice-reached",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "reason": "",
+      "ms": 38480,
+      "agreements": 1,
+      "meetings": 11
+    },
+    {
+      "case": "OH-8-M1",
+      "scenario": {
+        "state": "OH",
+        "seed": 8,
+        "mode": 1
+      },
+      "integrity": "consistent",
+      "outcome": "signed",
+      "status": "legislative-slice-reached",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "reason": "",
+      "ms": 38741,
+      "agreements": 1,
+      "meetings": 11
+    },
+    {
+      "case": "OH-8-M2",
+      "scenario": {
+        "state": "OH",
+        "seed": 8,
+        "mode": 2
+      },
+      "integrity": "consistent",
+      "outcome": "signed",
+      "status": "legislative-slice-reached",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "reason": "",
+      "ms": 39062,
+      "agreements": 1,
+      "meetings": 11
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 "use strict";
 // Checks added to close the coverage gaps in docs/BACKLOG.md (BL-101 courts, BL-102 energy/justice/foreign, BL-104 stale labels).
-const { define } = require("./engine");
+const { define } = require("./engine"), { htmlToText } = require("../html-text");
 const fin = v => typeof v === "number" && Number.isFinite(v);
 
 // ------------------------------------------------------------------ courts (BL-101)
@@ -66,7 +66,7 @@ define({ id: "disp.stale", heavy: true, system: "interface", sev: "medium", titl
   run(P, R) {
     const g = P._g, y0 = g.run("Y0()");
     for (const t of g.run("TABS.map(t=>t[0])")) { let h; try { h = g.run(`tab=${JSON.stringify(t)};render0();$("app").innerHTML`); } catch (e) { continue; }
-      const T = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+      const T = htmlToText(h, { gone: ["svg"], squash: true });
       const re = /\b(next (?:general |regular |special )?election|upcoming election|term (?:ends|expires)|elected again in|up for election in|on the ballot in)\b[^.]{0,40}?\b(20\d\d)\b/gi; let m;
       while ((m = re.exec(T))) if (+m[2] < y0) R("past:" + t, `${t}: "${T.slice(Math.max(0, m.index - 20), m.index + m[0].length + 20).trim()}" but it is ${y0}`);
     }

@@ -153,7 +153,9 @@ test("player-written text is escaped in the Office screens", () => {
   g.run("G.bills[0].t='<script>alert(1)</script>'");
   g.run("post('ask',{t:'<script>x</script>',body:'<b>',dl:2,opts:[]})");
   const html = g.run("(()=>{tab='Office';return vOf()})()");
-  assert.ok(!/<script>/.test(html), "no raw script tag");
+  assert.ok(!/<\s*\/?\s*script/i.test(html), "no raw script tag, however it is spelled or opened");
+  assert.ok(!/<img[^>]*onerror/i.test(html), "no raw image tag with a handler");
+  assert.match(html, /&lt;script&gt;/, "the player's text is shown, escaped (a page that drops it would pass the checks above for the wrong reason)");
   assert.ok(b.id >= 0);
 });
 test("saves round-trip and old (v4) saves migrate string memories to records", () => {

@@ -1,0 +1,7709 @@
+{
+  "schema": "republic-ch51-a11y/1",
+  "baseline": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v84-creator-integration\\dist\\ChamberV84\\Game",
+  "candidate": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v84-accessibility-closure\\dist\\ChamberV841\\Game",
+  "sizes": [
+    [
+      1280,
+      720,
+      1
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1920,
+      1080,
+      1
+    ],
+    [
+      2560,
+      1600,
+      1.25
+    ]
+  ],
+  "zoomEmulation": [
+    [
+      640,
+      360,
+      2,
+      "1280x720@200%"
+    ],
+    [
+      720,
+      450,
+      2,
+      "1440x900@200%"
+    ]
+  ],
+  "creatorCandidate": [
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "overflowY": "auto",
+        "sp": 553,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 152,
+        "cp": 152,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 130,
+        "cp": 130,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "candidate",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    }
+  ],
+  "creatorBaseline": [
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 553,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [
+          "scrollable-region-focusable:1"
+        ],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 832,
+        "cp": 832,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 994,
+        "cp": 994,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 1112,
+        "cp": 1112,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": null,
+        "overflowY": "auto",
+        "sp": 566,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 99,
+        "cp": 99,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Portrait-unselected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 130,
+        "cp": 130,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 91,
+        "cp": 91,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Politics",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Background",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Homestate",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "visible",
+        "sp": 137,
+        "cp": 137,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    }
+  ],
+  "pixelEquality": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "variant": "off",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "variant": "A",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "variant": "B",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "variant": "off",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "variant": "A",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "variant": "B",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "variant": "off",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "variant": "A",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "variant": "B",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "variant": "off",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "variant": "A",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "variant": "B",
+      "equal": true,
+      "diffPixels": 0,
+      "maxDelta": 0
+    }
+  ],
+  "keyboard": [
+    {
+      "variant": "off",
+      "size": "1280x720",
+      "noSelect": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 662,
+        "cp": 662,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "selected": {
+        "tabindex": "0",
+        "own": "1",
+        "overflowY": "auto",
+        "sp": 673,
+        "cp": 662,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "tabs": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > ASIDE#pv|Candidate preview > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      },
+      "pvKey": {
+        "active": true,
+        "ring": true,
+        "before": 0,
+        "sh": 673,
+        "ch": 662,
+        "after": 11,
+        "scrolled": true
+      }
+    },
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "noSelect": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 526,
+        "cp": 526,
+        "scrolls": false,
+        "focusables": 0
+      },
+      "selected": {
+        "tabindex": "0",
+        "own": "1",
+        "overflowY": "auto",
+        "sp": 553,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      },
+      "tabs": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > ASIDE#pv|Candidate preview > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      },
+      "pvKey": {
+        "active": true,
+        "ring": true,
+        "before": 0,
+        "sh": 553,
+        "ch": 526,
+        "after": 27,
+        "scrolled": true
+      }
+    }
+  ],
+  "screens": [
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Office",
+      "size": "1280x720",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 10,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Sign: Fast-track permi > BUTTON#|Sign: Tighten safety a > BUTTON#|Pledge to support it > BUTTON#|Hear them out, no prom > BUTTON#|Ignore > BUTTON#|Pledge to act on housi > BUTTON#|Have your office take  > BUTTON#|Don’t reply > BUTTON#|Pledge to act on infra"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Office",
+      "size": "1280x720",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 8,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Collect ballot signatu > BUTTON#|Build local relationsh > BUTTON#|Open the Elections tab > SUMMARY#|Steps to the ballot > BUTTON#|Decide now > BUTTON#|Read briefing > SPAN#|"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Laws",
+      "size": "1280x720",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 0,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": ""
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Draft",
+      "size": "1280x720",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 16,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": "INPUT#ttl| > TEXTAREA#tx|Raise the minimum wage > BUTTON#|+ Sales tax > BUTTON#|+ Income tax > BUTTON#|+ Spending > BUTTON#|+ Targeted program > BUTTON#|+ Tax credit > BUTTON#|+ Housing > BUTTON#|+ Minimum wage > BUTTON#|+ Rent cap > BUTTON#|+ Grant > BUTTON#|+ Sunset > SELECT#|Chamber for introducti > BUTTON#|Analyze bill > BUTTON#|Save draft > BUTTON#|New draft"
+      },
+      "draft": {
+        "ring": {
+          "active": true,
+          "ring": true
+        },
+        "typed": true
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "People",
+      "size": "1280x720",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 23,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R Silas OkaforChair, L > BUTTON#|R Marisol "
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Stories",
+      "size": "1280x720",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 15,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a safer crossing > BUTTON#|Take the quarter"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Office",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 10,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Sign: Fast-track permi > BUTTON#|Sign: Tighten safety a > BUTTON#|Pledge to support it > BUTTON#|Hear them out, no prom > BUTTON#|Ignore > BUTTON#|Pledge to act on housi > BUTTON#|Have your office take  > BUTTON#|Don’t reply > BUTTON#|Pledge to act on infra"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Office",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 8,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Collect ballot signatu > BUTTON#|Build local relationsh > BUTTON#|Open the Elections tab > SUMMARY#|Steps to the ballot > BUTTON#|Decide now > BUTTON#|Read briefing > SPAN#|"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Laws",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 0,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": ""
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Draft",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 16,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": "INPUT#ttl| > TEXTAREA#tx|Raise the minimum wage > BUTTON#|+ Sales tax > BUTTON#|+ Income tax > BUTTON#|+ Spending > BUTTON#|+ Targeted program > BUTTON#|+ Tax credit > BUTTON#|+ Housing > BUTTON#|+ Minimum wage > BUTTON#|+ Rent cap > BUTTON#|+ Grant > BUTTON#|+ Sunset > SELECT#|Chamber for introducti > BUTTON#|Analyze bill > BUTTON#|Save draft > BUTTON#|New draft"
+      },
+      "draft": {
+        "ring": {
+          "active": true,
+          "ring": true
+        },
+        "typed": true
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "People",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 23,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R Silas OkaforChair, L > BUTTON#|R Marisol "
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Stories",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 15,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a safer crossing > BUTTON#|Take the quarter"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Office",
+      "size": "1920x1080",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 10,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Sign: Fast-track permi > BUTTON#|Sign: Tighten safety a > BUTTON#|Pledge to support it > BUTTON#|Hear them out, no prom > BUTTON#|Ignore > BUTTON#|Pledge to act on housi > BUTTON#|Have your office take  > BUTTON#|Don’t reply > BUTTON#|Pledge to act on infra"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Office",
+      "size": "1920x1080",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 8,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Collect ballot signatu > BUTTON#|Build local relationsh > BUTTON#|Open the Elections tab > SUMMARY#|Steps to the ballot > BUTTON#|Decide now > BUTTON#|Read briefing > SPAN#|"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Laws",
+      "size": "1920x1080",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 0,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": ""
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Draft",
+      "size": "1920x1080",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 16,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": "INPUT#ttl| > TEXTAREA#tx|Raise the minimum wage > BUTTON#|+ Sales tax > BUTTON#|+ Income tax > BUTTON#|+ Spending > BUTTON#|+ Targeted program > BUTTON#|+ Tax credit > BUTTON#|+ Housing > BUTTON#|+ Minimum wage > BUTTON#|+ Rent cap > BUTTON#|+ Grant > BUTTON#|+ Sunset > SELECT#|Chamber for introducti > BUTTON#|Analyze bill > BUTTON#|Save draft > BUTTON#|New draft"
+      },
+      "draft": {
+        "ring": {
+          "active": true,
+          "ring": true
+        },
+        "typed": true
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "People",
+      "size": "1920x1080",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 23,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R Silas OkaforChair, L > BUTTON#|R Marisol "
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Stories",
+      "size": "1920x1080",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 15,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a safer crossing > BUTTON#|Take the quarter"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Office",
+      "size": "2560x1600",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 10,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Sign: Fast-track permi > BUTTON#|Sign: Tighten safety a > BUTTON#|Pledge to support it > BUTTON#|Hear them out, no prom > BUTTON#|Ignore > BUTTON#|Pledge to act on housi > BUTTON#|Have your office take  > BUTTON#|Don’t reply > BUTTON#|Pledge to act on infra"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Office",
+      "size": "2560x1600",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 8,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Collect ballot signatu > BUTTON#|Build local relationsh > BUTTON#|Open the Elections tab > SUMMARY#|Steps to the ballot > BUTTON#|Decide now > BUTTON#|Read briefing > SPAN#|"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Laws",
+      "size": "2560x1600",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 0,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": ""
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Draft",
+      "size": "2560x1600",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 16,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": "INPUT#ttl| > TEXTAREA#tx|Raise the minimum wage > BUTTON#|+ Sales tax > BUTTON#|+ Income tax > BUTTON#|+ Spending > BUTTON#|+ Targeted program > BUTTON#|+ Tax credit > BUTTON#|+ Housing > BUTTON#|+ Minimum wage > BUTTON#|+ Rent cap > BUTTON#|+ Grant > BUTTON#|+ Sunset > SELECT#|Chamber for introducti > BUTTON#|Analyze bill > BUTTON#|Save draft > BUTTON#|New draft"
+      },
+      "draft": {
+        "ring": {
+          "active": true,
+          "ring": true
+        },
+        "typed": true
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "People",
+      "size": "2560x1600",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 23,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R Silas OkaforChair, L > BUTTON#|R Marisol "
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Stories",
+      "size": "2560x1600",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 15,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a safer crossing > BUTTON#|Take the quarter"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Office",
+      "size": "1280x720@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 10,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 26,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Sign: Fast-track permi > BUTTON#|Sign: Tighten safety a > BUTTON#|Pledge to support it > BUTTON#|Hear them out, no prom > BUTTON#|Ignore > BUTTON#|Pledge to act on housi > BUTTON#|Have your office take  > BUTTON#|Don’t reply > BUTTON#|Pledge to act on infra"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Office",
+      "size": "1280x720@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 8,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 26,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Collect ballot signatu > BUTTON#|Build local relationsh > BUTTON#|Open the Elections tab > SUMMARY#|Steps to the ballot > BUTTON#|Decide now > BUTTON#|Read briefing > SPAN#|"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Laws",
+      "size": "1280x720@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 0,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 29,
+        "order": ""
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Draft",
+      "size": "1280x720@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 16,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 29,
+        "order": "INPUT#ttl| > TEXTAREA#tx|Raise the minimum wage > BUTTON#|+ Sales tax > BUTTON#|+ Income tax > BUTTON#|+ Spending > BUTTON#|+ Targeted program > BUTTON#|+ Tax credit > BUTTON#|+ Housing > BUTTON#|+ Minimum wage > BUTTON#|+ Rent cap > BUTTON#|+ Grant > BUTTON#|+ Sunset > SELECT#|Chamber for introducti > BUTTON#|Analyze bill > BUTTON#|Save draft > BUTTON#|New draft"
+      },
+      "draft": {
+        "ring": {
+          "active": true,
+          "ring": true
+        },
+        "typed": true
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "People",
+      "size": "1280x720@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 24,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 26,
+        "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R Silas OkaforChair, L > BUTTON#|R Marisol "
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Stories",
+      "size": "1280x720@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 15,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 26,
+        "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a safer crossing > BUTTON#|Take the quarter"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Office",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 10,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Sign: Fast-track permi > BUTTON#|Sign: Tighten safety a > BUTTON#|Pledge to support it > BUTTON#|Hear them out, no prom > BUTTON#|Ignore > BUTTON#|Pledge to act on housi > BUTTON#|Have your office take  > BUTTON#|Don’t reply > BUTTON#|Pledge to act on infra"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Office",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 8,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Open your own dossier > BUTTON#|Collect ballot signatu > BUTTON#|Build local relationsh > BUTTON#|Open the Elections tab > SUMMARY#|Steps to the ballot > BUTTON#|Decide now > BUTTON#|Read briefing > SPAN#|"
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Laws",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 0,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": ""
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "office",
+      "tab": "Draft",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 16,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 30,
+        "order": "INPUT#ttl| > TEXTAREA#tx|Raise the minimum wage > BUTTON#|+ Sales tax > BUTTON#|+ Income tax > BUTTON#|+ Spending > BUTTON#|+ Targeted program > BUTTON#|+ Tax credit > BUTTON#|+ Housing > BUTTON#|+ Minimum wage > BUTTON#|+ Rent cap > BUTTON#|+ Grant > BUTTON#|+ Sunset > SELECT#|Chamber for introducti > BUTTON#|Analyze bill > BUTTON#|Save draft > BUTTON#|New draft"
+      },
+      "draft": {
+        "ring": {
+          "active": true,
+          "ring": true
+        },
+        "typed": true
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "People",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 23,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R Silas OkaforChair, L > BUTTON#|R Marisol "
+      }
+    },
+    {
+      "build": "candidate",
+      "start": "citizen",
+      "tab": "Stories",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0,
+      "tabs": {
+        "stops": 15,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 27,
+        "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a safer crossing > BUTTON#|Take the quarter"
+      }
+    }
+  ],
+  "modals": [
+    {
+      "screen": "settings",
+      "size": "1280x720",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 1,
+        "order": "INPUT#|Interface scale > BUTTON#|Fit large screens > INPUT#|Text size > BUTTON#|Animations > BUTTON#|Painted portraits > BUTTON#|Reduce motion > BUTTON#|Toggle fullscreen > SELECT#leg-layout|Legislature layout > SELECT#nat-view|National screens > SELECT#shell-sel|Interface shell > SELECT#|Executive screen layou > BUTTON#|Executive desk (previe > BUTTON#|Pop-up notices > SELECT#|Interruptions"
+      },
+      "errors": 0,
+      "rangeKeyboard": {
+        "before": "100",
+        "after": "105",
+        "changed": true
+      }
+    },
+    {
+      "screen": "load",
+      "size": "1280x720",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 5,
+        "order": "BUTTON#|Import save file"
+      },
+      "errors": 0
+    },
+    {
+      "screen": "save-drawer",
+      "size": "1280x720",
+      "drawer": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "activeInside": true,
+        "label": "Game menu"
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 6,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > SELECT#sl|Career save slot > BUTTON#|Save > BUTTON#|Load > BUTTON#|Export file > BUTTON#|Import file"
+      },
+      "errors": 0,
+      "afterEscape": {
+        "drawer": false,
+        "active": "Save and load"
+      }
+    },
+    {
+      "screen": "profile-drawer",
+      "size": "1280x720",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close"
+      }
+    },
+    {
+      "screen": "guide-drawer",
+      "size": "1280x720",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 35,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > INPUT#gq|Search the handbook > SUMMARY#|Getting started 5 > SUMMARY#|Your career 3 > SUMMARY#|The citizen path 5 > SUMMARY#|Time and resources 4 > SUMMARY#|Making law 3 > SUMMARY#|People and politics 3 > SUMMARY#|Polls and public opini > SUMMARY#|Elections and campaign > SUMMARY#|Rules and procedure 4 > SUMMARY#|Government 4 > SUMMARY#|Economy and public pol > SUMMARY#|Screen by screen 15 > BUTTON#|Of"
+      }
+    },
+    {
+      "screen": "designs-dialog",
+      "size": "1280x720",
+      "designs": {
+        "open": true,
+        "tag": "DIALOG",
+        "role": "dialog",
+        "label": "",
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": [
+          "color-contrast:3"
+        ]
+      },
+      "tabs": {
+        "stops": 18,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|All original > SELECT#|OriginalCivicGazetteCh > SELECT#|OriginalA · Ledger (sh > SELECT#|OriginalABCD · Chamber > SELECT#|OriginalPrintBroadcast > SELECT#|OriginalM1 · Division  > SELECT#|OriginalA · BriefingB  > SELECT#|OriginalA · BroadcastB > SELECT#|OriginalFoundation · t > SELECT#|OriginalA · Portrait g > SELECT#|OriginalA · The benchB > SELECT#|OriginalA · Case fileB > SELECT#|OriginalA · Statute bo > S"
+      },
+      "afterEscape": {
+        "exists": true,
+        "open": false
+      }
+    },
+    {
+      "screen": "settings",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 1,
+        "order": "INPUT#|Interface scale > BUTTON#|Fit large screens > INPUT#|Text size > BUTTON#|Animations > BUTTON#|Painted portraits > BUTTON#|Reduce motion > BUTTON#|Toggle fullscreen > SELECT#leg-layout|Legislature layout > SELECT#nat-view|National screens > SELECT#shell-sel|Interface shell > SELECT#|Executive screen layou > BUTTON#|Executive desk (previe > BUTTON#|Pop-up notices > SELECT#|Interruptions"
+      },
+      "errors": 0,
+      "rangeKeyboard": {
+        "before": "100",
+        "after": "105",
+        "changed": true
+      }
+    },
+    {
+      "screen": "load",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 5,
+        "order": "BUTTON#|Import save file"
+      },
+      "errors": 0
+    },
+    {
+      "screen": "save-drawer",
+      "size": "1440x900",
+      "drawer": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "activeInside": true,
+        "label": "Game menu"
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 6,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > SELECT#sl|Career save slot > BUTTON#|Save > BUTTON#|Load > BUTTON#|Export file > BUTTON#|Import file"
+      },
+      "errors": 0,
+      "afterEscape": {
+        "drawer": false,
+        "active": "Save and load"
+      }
+    },
+    {
+      "screen": "profile-drawer",
+      "size": "1440x900",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close"
+      }
+    },
+    {
+      "screen": "guide-drawer",
+      "size": "1440x900",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 35,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > INPUT#gq|Search the handbook > SUMMARY#|Getting started 5 > SUMMARY#|Your career 3 > SUMMARY#|The citizen path 5 > SUMMARY#|Time and resources 4 > SUMMARY#|Making law 3 > SUMMARY#|People and politics 3 > SUMMARY#|Polls and public opini > SUMMARY#|Elections and campaign > SUMMARY#|Rules and procedure 4 > SUMMARY#|Government 4 > SUMMARY#|Economy and public pol > SUMMARY#|Screen by screen 15 > BUTTON#|Of"
+      }
+    },
+    {
+      "screen": "designs-dialog",
+      "size": "1440x900",
+      "designs": {
+        "open": true,
+        "tag": "DIALOG",
+        "role": "dialog",
+        "label": "",
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": [
+          "color-contrast:3"
+        ]
+      },
+      "tabs": {
+        "stops": 18,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|All original > SELECT#|OriginalCivicGazetteCh > SELECT#|OriginalA · Ledger (sh > SELECT#|OriginalABCD · Chamber > SELECT#|OriginalPrintBroadcast > SELECT#|OriginalM1 · Division  > SELECT#|OriginalA · BriefingB  > SELECT#|OriginalA · BroadcastB > SELECT#|OriginalFoundation · t > SELECT#|OriginalA · Portrait g > SELECT#|OriginalA · The benchB > SELECT#|OriginalA · Case fileB > SELECT#|OriginalA · Statute bo > S"
+      },
+      "afterEscape": {
+        "exists": true,
+        "open": false
+      }
+    },
+    {
+      "screen": "settings",
+      "size": "1920x1080",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 1,
+        "order": "INPUT#|Interface scale > BUTTON#|Fit large screens > INPUT#|Text size > BUTTON#|Animations > BUTTON#|Painted portraits > BUTTON#|Reduce motion > BUTTON#|Toggle fullscreen > SELECT#leg-layout|Legislature layout > SELECT#nat-view|National screens > SELECT#shell-sel|Interface shell > SELECT#|Executive screen layou > BUTTON#|Executive desk (previe > BUTTON#|Pop-up notices > SELECT#|Interruptions"
+      },
+      "errors": 0,
+      "rangeKeyboard": {
+        "before": "100",
+        "after": "105",
+        "changed": true
+      }
+    },
+    {
+      "screen": "load",
+      "size": "1920x1080",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 5,
+        "order": "BUTTON#|Import save file"
+      },
+      "errors": 0
+    },
+    {
+      "screen": "save-drawer",
+      "size": "1920x1080",
+      "drawer": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "activeInside": true,
+        "label": "Game menu"
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 6,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > SELECT#sl|Career save slot > BUTTON#|Save > BUTTON#|Load > BUTTON#|Export file > BUTTON#|Import file"
+      },
+      "errors": 0,
+      "afterEscape": {
+        "drawer": false,
+        "active": "Save and load"
+      }
+    },
+    {
+      "screen": "profile-drawer",
+      "size": "1920x1080",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close"
+      }
+    },
+    {
+      "screen": "guide-drawer",
+      "size": "1920x1080",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 35,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > INPUT#gq|Search the handbook > SUMMARY#|Getting started 5 > SUMMARY#|Your career 3 > SUMMARY#|The citizen path 5 > SUMMARY#|Time and resources 4 > SUMMARY#|Making law 3 > SUMMARY#|People and politics 3 > SUMMARY#|Polls and public opini > SUMMARY#|Elections and campaign > SUMMARY#|Rules and procedure 4 > SUMMARY#|Government 4 > SUMMARY#|Economy and public pol > SUMMARY#|Screen by screen 15 > BUTTON#|Of"
+      }
+    },
+    {
+      "screen": "designs-dialog",
+      "size": "1920x1080",
+      "designs": {
+        "open": true,
+        "tag": "DIALOG",
+        "role": "dialog",
+        "label": "",
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": [
+          "color-contrast:3"
+        ]
+      },
+      "tabs": {
+        "stops": 18,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|All original > SELECT#|OriginalCivicGazetteCh > SELECT#|OriginalA · Ledger (sh > SELECT#|OriginalABCD · Chamber > SELECT#|OriginalPrintBroadcast > SELECT#|OriginalM1 · Division  > SELECT#|OriginalA · BriefingB  > SELECT#|OriginalA · BroadcastB > SELECT#|OriginalFoundation · t > SELECT#|OriginalA · Portrait g > SELECT#|OriginalA · The benchB > SELECT#|OriginalA · Case fileB > SELECT#|OriginalA · Statute bo > S"
+      },
+      "afterEscape": {
+        "exists": true,
+        "open": false
+      }
+    },
+    {
+      "screen": "settings",
+      "size": "2560x1600",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 1,
+        "order": "INPUT#|Interface scale > BUTTON#|Fit large screens > INPUT#|Text size > BUTTON#|Animations > BUTTON#|Painted portraits > BUTTON#|Reduce motion > BUTTON#|Toggle fullscreen > SELECT#leg-layout|Legislature layout > SELECT#nat-view|National screens > SELECT#shell-sel|Interface shell > SELECT#|Executive screen layou > BUTTON#|Executive desk (previe > BUTTON#|Pop-up notices > SELECT#|Interruptions"
+      },
+      "errors": 0,
+      "rangeKeyboard": {
+        "before": "100",
+        "after": "105",
+        "changed": true
+      }
+    },
+    {
+      "screen": "load",
+      "size": "2560x1600",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 5,
+        "order": "BUTTON#|Import save file"
+      },
+      "errors": 0
+    },
+    {
+      "screen": "save-drawer",
+      "size": "2560x1600",
+      "drawer": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "activeInside": true,
+        "label": "Game menu"
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 6,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > SELECT#sl|Career save slot > BUTTON#|Save > BUTTON#|Load > BUTTON#|Export file > BUTTON#|Import file"
+      },
+      "errors": 0,
+      "afterEscape": {
+        "drawer": false,
+        "active": "Save and load"
+      }
+    },
+    {
+      "screen": "profile-drawer",
+      "size": "2560x1600",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close"
+      }
+    },
+    {
+      "screen": "guide-drawer",
+      "size": "2560x1600",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 35,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > INPUT#gq|Search the handbook > SUMMARY#|Getting started 5 > SUMMARY#|Your career 3 > SUMMARY#|The citizen path 5 > SUMMARY#|Time and resources 4 > SUMMARY#|Making law 3 > SUMMARY#|People and politics 3 > SUMMARY#|Polls and public opini > SUMMARY#|Elections and campaign > SUMMARY#|Rules and procedure 4 > SUMMARY#|Government 4 > SUMMARY#|Economy and public pol > SUMMARY#|Screen by screen 15 > BUTTON#|Of"
+      }
+    },
+    {
+      "screen": "designs-dialog",
+      "size": "2560x1600",
+      "designs": {
+        "open": true,
+        "tag": "DIALOG",
+        "role": "dialog",
+        "label": "",
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": [
+          "color-contrast:3"
+        ]
+      },
+      "tabs": {
+        "stops": 18,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|All original > SELECT#|OriginalCivicGazetteCh > SELECT#|OriginalA · Ledger (sh > SELECT#|OriginalABCD · Chamber > SELECT#|OriginalPrintBroadcast > SELECT#|OriginalM1 · Division  > SELECT#|OriginalA · BriefingB  > SELECT#|OriginalA · BroadcastB > SELECT#|OriginalFoundation · t > SELECT#|OriginalA · Portrait g > SELECT#|OriginalA · The benchB > SELECT#|OriginalA · Case fileB > SELECT#|OriginalA · Statute bo > S"
+      },
+      "afterEscape": {
+        "exists": true,
+        "open": false
+      }
+    },
+    {
+      "screen": "settings",
+      "size": "1280x720@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 1,
+        "order": "INPUT#|Interface scale > BUTTON#|Fit large screens > INPUT#|Text size > BUTTON#|Animations > BUTTON#|Painted portraits > BUTTON#|Reduce motion > BUTTON#|Toggle fullscreen > SELECT#leg-layout|Legislature layout > SELECT#nat-view|National screens > SELECT#shell-sel|Interface shell > SELECT#|Executive screen layou > BUTTON#|Executive desk (previe > BUTTON#|Pop-up notices > SELECT#|Interruptions"
+      },
+      "errors": 0,
+      "rangeKeyboard": {
+        "before": "100",
+        "after": "105",
+        "changed": true
+      }
+    },
+    {
+      "screen": "load",
+      "size": "1280x720@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 5,
+        "order": "BUTTON#|Import save file"
+      },
+      "errors": 0
+    },
+    {
+      "screen": "save-drawer",
+      "size": "1280x720@200%",
+      "drawer": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "activeInside": true,
+        "label": "Game menu"
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 6,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > SELECT#sl|Career save slot > BUTTON#|Save > BUTTON#|Load > BUTTON#|Export file > BUTTON#|Import file"
+      },
+      "errors": 0,
+      "afterEscape": {
+        "drawer": false,
+        "active": "Save and load"
+      }
+    },
+    {
+      "screen": "profile-drawer",
+      "size": "1280x720@200%",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close"
+      }
+    },
+    {
+      "screen": "guide-drawer",
+      "size": "1280x720@200%",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 35,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > INPUT#gq|Search the handbook > SUMMARY#|Getting started 5 > SUMMARY#|Your career 3 > SUMMARY#|The citizen path 5 > SUMMARY#|Time and resources 4 > SUMMARY#|Making law 3 > SUMMARY#|People and politics 3 > SUMMARY#|Polls and public opini > SUMMARY#|Elections and campaign > SUMMARY#|Rules and procedure 4 > SUMMARY#|Government 4 > SUMMARY#|Economy and public pol > SUMMARY#|Screen by screen 15 > BUTTON#|Of"
+      }
+    },
+    {
+      "screen": "designs-dialog",
+      "size": "1280x720@200%",
+      "designs": {
+        "open": true,
+        "tag": "DIALOG",
+        "role": "dialog",
+        "label": "",
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": [
+          "color-contrast:2"
+        ]
+      },
+      "tabs": {
+        "stops": 18,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|All original > SELECT#|OriginalCivicGazetteCh > SELECT#|OriginalA · Ledger (sh > SELECT#|OriginalABCD · Chamber > SELECT#|OriginalPrintBroadcast > SELECT#|OriginalM1 · Division  > SELECT#|OriginalA · BriefingB  > SELECT#|OriginalA · BroadcastB > SELECT#|OriginalFoundation · t > SELECT#|OriginalA · Portrait g > SELECT#|OriginalA · The benchB > SELECT#|OriginalA · Case fileB > SELECT#|OriginalA · Statute bo > S"
+      },
+      "afterEscape": {
+        "exists": true,
+        "open": false
+      }
+    },
+    {
+      "screen": "settings",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 1,
+        "order": "INPUT#|Interface scale > BUTTON#|Fit large screens > INPUT#|Text size > BUTTON#|Animations > BUTTON#|Painted portraits > BUTTON#|Reduce motion > BUTTON#|Toggle fullscreen > SELECT#leg-layout|Legislature layout > SELECT#nat-view|National screens > SELECT#shell-sel|Interface shell > SELECT#|Executive screen layou > BUTTON#|Executive desk (previe > BUTTON#|Pop-up notices > SELECT#|Interruptions"
+      },
+      "errors": 0,
+      "rangeKeyboard": {
+        "before": "100",
+        "after": "105",
+        "changed": true
+      }
+    },
+    {
+      "screen": "load",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 5,
+        "order": "BUTTON#|Import save file"
+      },
+      "errors": 0
+    },
+    {
+      "screen": "save-drawer",
+      "size": "1440x900@200%",
+      "drawer": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "activeInside": true,
+        "label": "Game menu"
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 6,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > SELECT#sl|Career save slot > BUTTON#|Save > BUTTON#|Load > BUTTON#|Export file > BUTTON#|Import file"
+      },
+      "errors": 0,
+      "afterEscape": {
+        "drawer": false,
+        "active": "Save and load"
+      }
+    },
+    {
+      "screen": "profile-drawer",
+      "size": "1440x900@200%",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 1,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close"
+      }
+    },
+    {
+      "screen": "guide-drawer",
+      "size": "1440x900@200%",
+      "drawer": {
+        "open": true,
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "tabs": {
+        "stops": 35,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|Close > INPUT#gq|Search the handbook > SUMMARY#|Getting started 5 > SUMMARY#|Your career 3 > SUMMARY#|The citizen path 5 > SUMMARY#|Time and resources 4 > SUMMARY#|Making law 3 > SUMMARY#|People and politics 3 > SUMMARY#|Polls and public opini > SUMMARY#|Elections and campaign > SUMMARY#|Rules and procedure 4 > SUMMARY#|Government 4 > SUMMARY#|Economy and public pol > SUMMARY#|Screen by screen 15 > BUTTON#|Of"
+      }
+    },
+    {
+      "screen": "designs-dialog",
+      "size": "1440x900@200%",
+      "designs": {
+        "open": true,
+        "tag": "DIALOG",
+        "role": "dialog",
+        "label": "",
+        "activeInside": true
+      },
+      "axe": {
+        "fresh": [],
+        "inherited": [
+          "color-contrast:2"
+        ]
+      },
+      "tabs": {
+        "stops": 18,
+        "noRing": 0,
+        "offscreen": 0,
+        "outside": 0,
+        "order": "BUTTON#|All original > SELECT#|OriginalCivicGazetteCh > SELECT#|OriginalA · Ledger (sh > SELECT#|OriginalABCD · Chamber > SELECT#|OriginalPrintBroadcast > SELECT#|OriginalM1 · Division  > SELECT#|OriginalA · BriefingB  > SELECT#|OriginalA · BroadcastB > SELECT#|OriginalFoundation · t > SELECT#|OriginalA · Portrait g > SELECT#|OriginalA · The benchB > SELECT#|OriginalA · Case fileB > SELECT#|OriginalA · Statute bo > S"
+      },
+      "afterEscape": {
+        "exists": true,
+        "open": false
+      }
+    }
+  ],
+  "accessibilityTree": [
+    {
+      "screen": "creator-default-off-selected",
+      "method": "Chromium CDP Accessibility.getFullAXTree (programmatic tree, not AT speech)",
+      "nodes": 177,
+      "complementary": [
+        {
+          "role": "complementary",
+          "name": "Candidate preview",
+          "focusable": false
+        }
+      ],
+      "hasPvPreviewText": true,
+      "tabStops": 13
+    },
+    {
+      "screen": "settings",
+      "method": "Chromium CDP Accessibility.getFullAXTree (programmatic tree)",
+      "nodes": 204,
+      "headings": [
+        "Settings",
+        "DISPLAY AND READABILITY",
+        "GAMEPLAY AND NOTIFICATIONS",
+        "Keyboard shortcuts"
+      ],
+      "controls": 10
+    }
+  ],
+  "baselineScreens": [
+    {
+      "build": "baseline",
+      "start": "office",
+      "tab": "Office",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "citizen",
+      "tab": "Office",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "office",
+      "tab": "Laws",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "office",
+      "tab": "Draft",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "citizen",
+      "tab": "People",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "citizen",
+      "tab": "Stories",
+      "size": "1440x900",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "office",
+      "tab": "Office",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "citizen",
+      "tab": "Office",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "office",
+      "tab": "Laws",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "office",
+      "tab": "Draft",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "citizen",
+      "tab": "People",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    },
+    {
+      "build": "baseline",
+      "start": "citizen",
+      "tab": "Stories",
+      "size": "1440x900@200%",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "axe": {
+        "fresh": [],
+        "inherited": []
+      },
+      "errors": 0
+    }
+  ],
+  "baselineDefects": [
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "axe": [
+        "scrollable-region-focusable:1"
+      ],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "overflowY": "auto",
+        "sp": 553,
+        "cp": 526,
+        "scrolls": true,
+        "focusables": 0
+      }
+    }
+  ],
+  "remainingIssues": [
+    "Inherited Designs dialog preset buttons (button[value=\"dusk\"], button[value=\"original\"], #prev-import-btn) have axe color-contrast 1.37:1 (#fff4d9 on #f4cd85) in both baseline V8.4 and candidate V8.4.1; not changed (approved design, outside CH51 scope).",
+    "Inherited production shell decision indicator button.dec has axe label-content-name-mismatch (aria-label 'N decisions waiting, open your desk' vs visible 'N decision(s) waiting') on every game screen; it exists in baseline V8.4 and candidate V8.4.1 and was not changed (shell lane, approved source pins).",
+    "Human screen-reader testing (Windows Narrator / NVDA) was not run: Narrator.exe is installed but no speech capture or manual AT session was performed. Accessibility tree snapshots and keyboard/axe checks are programmatic evidence only.",
+    "Firefox and Safari were not tested; macOS VoiceOver was not tested.",
+    "Platform chips inside the closed Office platform disclosure remain non-focusable while closed (native details behavior); they are focusable with a visible ring after opening (inherited CH47 result, unchanged).",
+    "Text over painted photographs is not covered by programmatic color-contrast checks."
+  ],
+  "failures": 0,
+  "errors": [],
+  "limitations": [
+    "Author-collected Playwright Chromium (headless for axe/keyboard, headed for real zoom in a separate script) on one Windows machine with fixture states and one seed; not independent measurements.",
+    "200% emulation uses a 720x450 CSS-pixel viewport at deviceScaleFactor 2 for 1440x900@200% and 640x360@2 for 1280x720@200%."
+  ],
+  "baselineSummary": [
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "axe": "scrollable-region-focusable:1",
+      "pvTabindex": "null",
+      "stages": 1
+    }
+  ]
+}

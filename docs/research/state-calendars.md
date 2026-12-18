@@ -1,7 +1,7 @@
 # State election calendars, terms and ballot access
 
 Code: `src/calendar.js` (tables, `seatUpC`, `chUpC`, `govUpC`, `calOdd`, `calNext`, `balOf`) and `src/candidacy.js` (`balRoute`, `balFile`), used by `sim.js` (`seatUp`), `career.js` (`kindFor`, `campElection`), `candidacy.js` (`avail`, `legal`), `congress.js` (`runOpts`).
-Games created after this change store `G.cal = 1` and use these schedules. Older saves keep the original calendar (state House every even year, state Senate in presidential years, governor in midterm years) so that an election already scheduled in a saved career never moves.
+Games created after the South Carolina/South Dakota correction store `G.cal = 2` and use these schedules. Games created in the first calendar release (`G.cal = 1`) keep the schedule they were given — South Carolina's Senate in even years and South Dakota's Senate in staggered halves — because changing it now would move an election a player already planned around. Saves from before state calendars existed keep the original calendar (state House every even year, state Senate in presidential years, governor in midterm years).
 
 ## Why this exists
 
@@ -9,6 +9,9 @@ The first version used one calendar for every state. A reviewer found that Alaba
 
 ## Sources
 
+- South Carolina General Assembly, [Frequently Asked Questions](https://www.scstatehouse.gov/studentpage/coolstuff/faqs.shtml): "The Senate is composed of 46 Senators elected to serve for terms of 4 years" (Constitution Art. III §6) and "The House of Representatives is composed of 124 Representatives elected to serve for terms of 2 years" (Art. III §§2-4). Read directly, 2026-12-06. The Senate elects all seats in presidential years; the House every even year.
+- South Dakota Legislature, [Constitution Art. III §6](https://sdlegislature.gov/Constitution/3-6): "The terms of office of the members of the Legislature shall be two years." Read directly, 2026-12-06. Both chambers are elected every even year; no staggered Senate classes.
+- North Dakota's four-year, staggered lower-house terms were confirmed by its official legislature (owner-provided verification, 2026-12-06); no change was made to `CAL_LOW4.ND`.
 - Ballotpedia, [Length of terms of state representatives](https://ballotpedia.org/Length_of_terms_of_state_representatives): lower-house members serve four-year terms in five states (Alabama, Louisiana, Maryland, Mississippi, North Dakota) and two-year terms in the other 44 bicameral states. Read through a search summary (August 2025 data).
 - Ballotpedia, [Length of terms of state senators](https://ballotpedia.org/Length_of_terms_of_state_senators): senators serve two-year terms in 12 states, four-year terms in 30 states, and a 2-4-4 pattern in eight states (Arkansas, Delaware, Florida, Hawaii, Illinois, Minnesota, New Jersey, Texas).
 - NCSL, [Number of legislators and length of terms](https://www.ncsl.org/resources/details/number-of-legislators-and-length-of-terms-in-years): the per-state table. The session could not open this page directly (the network allows search only), so the table was not read in full.
@@ -22,8 +25,8 @@ The first version used one calendar for every state. A reviewer found that Alaba
 |---|---|---|
 | Lower house, four-year terms | AL, LA, MD, MS (all seats at once in midterm years), ND (staggered) | Verified: which five states (Ballotpedia). Election pattern for each: to verify |
 | Lower house, other states | Two-year terms, every even year | Verified (Ballotpedia: 44 states) |
-| Senate, two-year terms | AZ, CT, GA, ID, ME, MA, NH, NY, NC, RI, SC, VT, every even year | To verify: AZ, CT, GA, ID, ME, NH confirmed; the other six from memory |
-| Senate, four-year terms | Staggered halves (one class each even year), except AL, MD, MI, LA, MS, VA, NJ (all at once in midterm years) | Term lengths: partly verified. Patterns: to verify |
+| Senate, two-year terms | AZ, CT, GA, ID, ME, MA, NH, NY, NC, RI, VT, SD, every even year | SD verified (South Dakota Constitution Art. III §6: all legislators serve two years). SC removed: its Senate serves four years |
+| Senate, four-year terms | Staggered halves (one class each even year), except AL, MD, MI, LA, MS, VA, NJ (all at once in midterm years) and SC (all 46 seats in presidential years) | SC verified (South Carolina Constitution Art. III §6; House 124 at 2 years, Senate 46 at 4 years). Other patterns: partly verified |
 | Governor, four-year terms | Midterm years, except DE, IN, MO, MT, NH, NC, ND, UT, VT, WA, WV (presidential years); KY, LA, MS (odd years, 2027, 2031); NJ, VA (odd years, 2029, 2033) | Odd-year states: verified (NCSL, Ballotpedia). Others: to verify against each state constitution |
 | Lower house, odd years | NJ and VA (two-year terms, every odd year: 2025, 2027); LA and MS (four-year terms, 2027, 2031) | Verified (Ballotpedia, NCSL) |
 | Senate, odd years | NJ, VA (2027, 2031), LA, MS (2027, 2031) | NJ and VA verified; LA and MS from NCSL summary |

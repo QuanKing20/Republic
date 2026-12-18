@@ -1,0 +1,131 @@
+{
+ "schema": "republic.art.studio-transfer-reconcile/1",
+ "at": "2026-12-14T21:15:33.508Z",
+ "base": "d78580497c30850e91e179094b1da7bf7d6345a6",
+ "target": "7759153bb4eca28a60a78b3736e57563f82fd813",
+ "baseSource": "frozen head of PR #250 when the studio patch was written (#252, 76c56944d)",
+ "targetSource": "current head of PR #250, and the base of this branch",
+ "method": "Each of the 12 paths is looked up in both revisions with git cat-file. A path absent in both is a pure addition: nothing of this revision is replaced, and the patch lands on the same tree it was written against. The transferred file is then hashed with git hash-object and recorded.",
+ "allPathsNew": true,
+ "files": [
+  {
+   "path": ".github/workflows/visual-studio.yml",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "af82f248476c8b5c4fa29cf9ffa789debefe3364",
+   "bytes": 2451
+  },
+  {
+   "path": "tests/artwork-lab-gallery.test.js",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "2ef4bd3f315a77cacd4a924fb3ecd171e749df81",
+   "bytes": 41922
+  },
+  {
+   "path": "tests/ingame-faults.test.js",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "ec757dcecb16526a5d748468baaaccaf88444b48",
+   "bytes": 12315
+  },
+  {
+   "path": "tests/paper-tone.test.js",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "a4918e9d20a40e677b4027e3ca85d83ea1a07f18",
+   "bytes": 1359
+  },
+  {
+   "path": "tests/visual-studio.test.js",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "7fc5925f3b2dc9730f2671fdb6395036e05eac0e",
+   "bytes": 25198
+  },
+  {
+   "path": "tools/gpu/art_faults.py",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "c2a270960d288ee6afebcb1b8fcb5906a68cdbe6",
+   "bytes": 12319
+  },
+  {
+   "path": "tools/gpu/ingame_faults.py",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "30f03009dfc9d2f6a388b6bc133f7eff5b232317",
+   "bytes": 30832
+  },
+  {
+   "path": "tools/qa/art-director/artwork-lab-gallery.js",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "486bceb1354ed6857d010a5bb6ba49ae3cb7b931",
+   "bytes": 111700
+  },
+  {
+   "path": "tools/qa/art-director/ingame-art.js",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "59fb435452ec739984e356a3c174b548f0bd93f3",
+   "bytes": 24610
+  },
+  {
+   "path": "tools/qa/art-director/paper-tone.js",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "2ef7eea5e3c280f74690b8ec515b2b79ef233074",
+   "bytes": 2108
+  },
+  {
+   "path": "tools/qa/art-director/studio-transfer.js",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "7756fb86e988a0ec3bc676c3dc1d5506ec265228",
+   "bytes": 8338
+  },
+  {
+   "path": "tools/qa/art-director/visual-studio.js",
+   "presentBase": false,
+   "presentTarget": false,
+   "baseBlob": null,
+   "targetBlob": null,
+   "transferBlob": "a88fe3017fdcf6cbcf333ea5f93834661f84d90b",
+   "bytes": 35115
+  }
+ ],
+ "addedInputs": [
+  "QA/screenshots/art-judgment/judgment.json: the approved-painting record the fault detectors read. The code-only patch never carried it, so the detectors' own tests skipped or failed without it.",
+  "QA/screenshots/art-desktop-polish/bounds.json: faultBounds copied from the studio record next.json at 76c56944d, so the detectors keep the house envelope.",
+  "tools/gpu/test_art_faults.py: the fault detector's own unit tests. The workflow's last step runs `python -m unittest discover -s tools/gpu`, which reported NO TESTS RAN and failed the job without them; with the file it runs 18 tests."
+ ],
+ "corrections": [
+  "artRegion measures the box the picture is drawn in, not the card around it, and screenshots that box: a card also holds a portrait and its text, so a card reading describes the interface, not the paint.",
+  "A plate is scrolled into view with scrollIntoView, so a picture inside the scene frame is reached. The one-shot window.scrollBy never reached it and reported a 132.8 px clip on the chamber plan that does not exist.",
+  "Lazy images are settled with a bounded decode wait before measuring, and a zero-size box is reported as unmeasured instead of throwing.",
+  "The studio workflow's push filter also names freebuff/desktop-*: a workflow file that is new in a branch does not run on that branch's pull request until it lands on the default branch, so this lane's own pushes run the same studio and fault jobs."
+ ]
+}

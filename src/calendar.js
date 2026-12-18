@@ -7,14 +7,17 @@
 // the New Jersey and Virginia senates, and the Kentucky, Louisiana and Mississippi governors), "o1" odd years with year % 4 == 1 (2029, 2033: the New Jersey and Virginia governors).
 const CAL_LOW4={AL:"m",MD:"m",LA:"o3",MS:"o3",ND:"s"},               // lower houses with four-year terms (Ballotpedia: AL, LA, MD, MS, ND)
  CAL_LOWODD=["NJ","VA"],                                              // two-year lower houses elected in odd-numbered years
- CAL_UP2="AZ CT GA ID ME MA NH NY NC RI SC VT".split(" "),            // senates with two-year terms
- CAL_UPALL={AL:"m",MD:"m",MI:"m",LA:"o3",MS:"o3",VA:"o3",NJ:"o3"},    // senates elected all at once
+ CAL_UP2="AZ CT GA ID ME MA NH NY NC RI VT SD".split(" "),            // senates with two-year terms (South Dakota: the whole Legislature serves two years)
+ CAL_UPALL={AL:"m",MD:"m",MI:"m",LA:"o3",MS:"o3",VA:"o3",NJ:"o3",SC:"p"}, // senates elected all at once (South Carolina: 4-year terms, all 46 seats in presidential years)
+ CAL_LEG={SC:[2,"e"],SD:[4,"s"]},                                    // careers created before the SC/SD correction (G.cal === 1) keep the schedule they were given
  CAL_GP="DE IN MO MT NH NC ND UT VT WA WV".split(" "),                // governors elected in presidential years
  CAL_GODD={KY:"o3",LA:"o3",MS:"o3",NJ:"o1",VA:"o1"},                  // governors elected in odd-numbered years
  CAL_GOV2=["NH","VT"],                                                 // two-year governors
  CAL_ODD=["KY","LA","MS","NJ","VA"];                                   // states that hold some state elections in odd-numbered years
 const calOn=()=>!!(G&&G.cal);
-function calOf(st){const lo=CAL_LOW4[st]?[4,CAL_LOW4[st]]:CAL_LOWODD.includes(st)?[2,"o"]:[2,"e"],up=CAL_UP2.includes(st)?[2,"e"]:CAL_UPALL[st]?[4,CAL_UPALL[st]]:[4,"s"],gv=CAL_GOV2.includes(st)?[2,"e"]:[4,CAL_GODD[st]||(CAL_GP.includes(st)?"p":"m")];return{lo,up,gv,odd:CAL_ODD.includes(st)}}
+// G.cal 1 was written by games created before the South Carolina and South Dakota correction; changing their schedule mid-career would move an election a player already planned around, so they keep it.
+const calLegacy=()=>!!(G&&G.cal===1);
+function calOf(st){const lo=CAL_LOW4[st]?[4,CAL_LOW4[st]]:CAL_LOWODD.includes(st)?[2,"o"]:[2,"e"],up=calLegacy()&&CAL_LEG[st]?CAL_LEG[st]:CAL_UP2.includes(st)?[2,"e"]:CAL_UPALL[st]?[4,CAL_UPALL[st]]:[4,"s"],gv=CAL_GOV2.includes(st)?[2,"e"]:[4,CAL_GODD[st]||(CAL_GP.includes(st)?"p":"m")];return{lo,up,gv,odd:CAL_ODD.includes(st)}}
 // the class (0 or 1) of a seat in a staggered chamber: fixed by the member's id and the state
 const calCls=(m,st)=>(((m&&m.id)|0)+(st||G.home).charCodeAt(1))&1;
 const calPat=(p,yr,cls)=>p=="e"?yr%2==0:p=="m"?yr%4==2:p=="p"?yr%4==0:p=="o"?yr%2!=0:p=="o3"?yr%4==3:p=="o1"?yr%4==1:yr%2!=0?false:(cls==0?yr%4==0:yr%4==2);

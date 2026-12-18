@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive design repair — before and after</title>
+<style>
+  body{margin:0;padding:24px;background:#0d141c;color:#e6ecf2;font:15px/1.5 system-ui,sans-serif}
+  h1{font-size:22px;margin:0 0 6px}p{margin:0 0 18px;color:#aebccb;max-width:90ch}
+  table{border-collapse:collapse;width:100%;table-layout:fixed}
+  th,td{border:1px solid #2c3948;padding:8px;vertical-align:top;text-align:left}
+  th{background:#16212b;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#d6c497}
+  img{display:block;width:100%;height:auto;border:1px solid #2c3948}
+  figure{margin:0}figcaption{font-size:12px;color:#9fb0c2;margin-bottom:4px}
+  code{color:#e6c98e}
+</style>
+</head>
+<body>
+<h1>Executive design repair — before and after</h1>
+<p>Branch <code>freebuff/executive-design-repair-1215</code> from <code>0cc22c4ed</code>. Screenshots are from the
+original, unchanged <code>tools/qa/executive-design/browser-lock.js</code> with <code>--shots</code>; the same seed
+and fixture at 1280×720, 1440×900 and 1920×1080. Before fails all six renders (hero 81 / 83 px, no painted scene);
+after passes all six (painted <code>.xhero</code>, 150 px, one plate, text masthead above).</p>
+<table>
+<tr><th>Case</th><th>Before — #261 release 0cc22c4ed</th><th>After — repaired</th></tr>
+<tr><td>Governor 1280×720</td>
+<td><figure><figcaption>hero 81 px; no painted scene</figcaption><img src="before/executive-gov-1280x720.png" alt="Governor Executive tab at 1280 before the repair"></figure></td>
+<td><figure><figcaption>hero 150 px; painted governor-office; text masthead above</figcaption><img src="after/executive-gov-1280x720.png" alt="Governor Executive tab at 1280 after the repair"></figure></td></tr>
+<tr><td>Governor 1440×900</td>
+<td><figure><figcaption>hero 83 px; no painted scene</figcaption><img src="before/executive-gov-1440x900.png" alt="Governor Executive tab at 1440 before the repair"></figure></td>
+<td><figure><figcaption>hero 150 px; painted governor-office; text masthead above</figcaption><img src="after/executive-gov-1440x900.png" alt="Governor Executive tab at 1440 after the repair"></figure></td></tr>
+<tr><td>Governor 1920×1080</td>
+<td><figure><figcaption>hero 83 px; no painted scene</figcaption><img src="before/executive-gov-1920x1080.png" alt="Governor Executive tab at 1920 before the repair"></figure></td>
+<td><figure><figcaption>hero 150 px; painted governor-office; text masthead above</figcaption><img src="after/executive-gov-1920x1080.png" alt="Governor Executive tab at 1920 after the repair"></figure></td></tr>
+<tr><td>President 1280×720</td>
+<td><figure><figcaption>hero 81 px; no painted scene</figcaption><img src="before/executive-pres-1280x720.png" alt="President Executive tab at 1280 before the repair"></figure></td>
+<td><figure><figcaption>hero 150 px; painted president-office; text masthead above</figcaption><img src="after/executive-pres-1280x720.png" alt="President Executive tab at 1280 after the repair"></figure></td></tr>
+<tr><td>President 1440×900</td>
+<td><figure><figcaption>hero 83 px; no painted scene</figcaption><img src="before/executive-pres-1440x900.png" alt="President Executive tab at 1440 before the repair"></figure></td>
+<td><figure><figcaption>hero 150 px; painted president-office; text masthead above</figcaption><img src="after/executive-pres-1440x900.png" alt="President Executive tab at 1440 after the repair"></figure></td></tr>
+<tr><td>President 1920×1080</td>
+<td><figure><figcaption>hero 83 px; no painted scene</figcaption><img src="before/executive-pres-1920x1080.png" alt="President Executive tab at 1920 before the repair"></figure></td>
+<td><figure><figcaption>hero 150 px; painted president-office; text masthead above</figcaption><img src="after/executive-pres-1920x1080.png" alt="President Executive tab at 1920 after the repair"></figure></td></tr>
+</table>
+</body>
+</html>

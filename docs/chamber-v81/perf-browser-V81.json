@@ -1,0 +1,86 @@
+{
+ "game": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v8-playability",
+ "quarters": 120,
+ "verifiedAutosaves": 120,
+ "exactSnapshotCheckpoints": 6,
+ "cfg": {
+  "ST": "OH",
+  "PT": "D",
+  "SD": 42
+ },
+ "quarter": {
+  "p50": 103.6,
+  "p95": 125.6,
+  "tick": 15.6,
+  "tickP95": 32.9,
+  "save": 80.8,
+  "render": 6.7
+ },
+ "decades": [
+  {
+   "from": 1,
+   "to": 50,
+   "n": 50,
+   "tick": 20.4,
+   "save": 52,
+   "render": 6.4,
+   "total": 80.6,
+   "p95": 102.2
+  },
+  {
+   "from": 51,
+   "to": 100,
+   "n": 50,
+   "tick": 12.9,
+   "save": 86.4,
+   "render": 6.8,
+   "total": 106.1,
+   "p95": 125.6
+  },
+  {
+   "from": 101,
+   "to": 120,
+   "n": 20,
+   "tick": 10.2,
+   "save": 95.4,
+   "render": 6.7,
+   "total": 112.9,
+   "p95": 150.6
+  }
+ ],
+ "samples": [
+  {
+   "q": 25,
+   "kb": 2599,
+   "storedChars": 505120,
+   "people": 374,
+   "nodes": 475,
+   "heapMB": 25
+  },
+  {
+   "q": 50,
+   "kb": 3591,
+   "storedChars": 693226,
+   "people": 673,
+   "nodes": 520,
+   "heapMB": 31.2
+  },
+  {
+   "q": 75,
+   "kb": 4185,
+   "storedChars": 798570,
+   "people": 1023,
+   "nodes": 539,
+   "heapMB": 35.3
+  },
+  {
+   "q": 100,
+   "kb": 4482,
+   "storedChars": 844420,
+   "people": 1366,
+   "nodes": 516,
+   "heapMB": 37.4
+  }
+ ],
+ "errors": []
+}

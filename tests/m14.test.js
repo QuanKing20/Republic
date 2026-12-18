@@ -37,7 +37,7 @@ test("M14 governors' approval is not inflated by passing laws", () => {
 
 test("M14 legislature leaders are persistent people who swap roles when control flips", () => {
   const g = newGame("OH", "D", 9); idle(g, 8);
-  const r = JSON.parse(g.run(`JSON.stringify((()=>{const st=Object.keys(G.S).find(x=>x!=G.home),L=alLeg(st,1),sp=L.sp,mn=L.mn;const p0=L.p;
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const st=Object.keys(G.S).find(x=>x!=G.home&&chUpC(x,'SH',2028)&&chUpC(x,'SH',2030)),L=alLeg(st,1),sp=L.sp,mn=L.mn;const p0=L.p;
    G.n.q=G.n.q-(G.n.q%8)+7;const L2=alLeg(st,1);let flipped=false;for(let i=0;i<400&&!flipped;i++){G.n.q+=8;const was=L2.p;alElecState();flipped=was!=L2.p&&L2.sp!=null}
    return{sp,mn,a:L2.sp,b:L2.mn,flipped,pa:who(sp).p,pb:who(mn).p,nowSp:who(L2.sp).p==L2.p}})())`));
   assert.ok(r.flipped, "a legislature eventually flips");
@@ -76,11 +76,11 @@ test("M14 save and load keep the justice system and lawbook exactly", () => {
 
 // identical seeded worlds, one structural change each, forty quarters later
 // A controlled experiment: after six idle quarters the state is copied, the law is enacted on the copy only, and the copy's economy and justice system run forty
-// quarters with nothing else changing (no elections, shocks or other laws), so the only difference between scenarios is the law under test.
-const jrun1 = (prov, seed) => { const g = newGame("OH", "D", seed); g.run("delete OVR.OH;delete G.cal"); idle(g, 6);
-  return JSON.parse(g.run(`JSON.stringify((()=>{const s=JSON.parse(JSON.stringify(G.S.OH));const P=${prov};if(P.length)enact(s,{p:P,dl:0},"Test law",G.n.q);for(let i=0;i<40;i++){G.n.q++;if(s.laws)sched(s,G.n.q);stepS(s,G.n);jxStep(s,G.n)}const J=s.jx;return{v:J.O.v,p:J.O.p,d:J.O.d,inm:jsum(J.inm),oc:J.oc,rr:J.rr}})())`)); };
+// quarters with nothing else changing (no elections, shocks, other laws or court-ordered releases, which the crowding rule would otherwise trigger in some scenarios and not others), so the only difference between scenarios is the law under test.
+const jrun1 = (prov, seed, ex = "") => { const g = newGame("OH", "D", seed); g.run("delete OVR.OH;delete G.cal"); idle(g, 6);
+  return JSON.parse(g.run(`JSON.stringify((()=>{const s=JSON.parse(JSON.stringify(G.S.OH));const P=${prov};${ex}if(P.length)enact(s,{p:P,dl:0},"Test law",G.n.q);for(let i=0;i<40;i++){G.n.q++;if(s.laws)sched(s,G.n.q);stepS(s,G.n);jxStep(s,G.n);if(s.jx)s.jx.over=0}const J=s.jx;return{v:J.O.v,p:J.O.p,d:J.O.d,inm:jsum(J.inm),dinm:J.inm.d,bl:J.bl,cr:J.cr,oc:J.oc,rr:J.rr}})())`)); };
 // each scenario is the mean of three identical-seed experiments
-const jrun = (prov) => { const R = (process.env.JSEEDS ? process.env.JSEEDS.split(",").map(Number) : [7, 8, 9]).map(sd => jrun1(prov, sd)), o = {}; for (const k of Object.keys(R[0])) o[k] = R.reduce((a, r) => a + r[k], 0) / R.length; return o; };
+const jrun = (prov, ex = "") => { const R = (process.env.JSEEDS ? process.env.JSEEDS.split(",").map(Number) : [7, 8, 9]).map(sd => jrun1(prov, sd, ex)), o = {}; for (const k of Object.keys(R[0])) o[k] = R.reduce((a, r) => a + r[k], 0) / R.length; return o; };
 test("M14 justice counterfactuals: police, prevention, sentencing, beds and decriminalisation do different things", () => {
   const base = jrun("[]"), police = jrun(`[{t:"jus",k:"police",d:jb(s,"p",.3)}]`),
     prev = jrun(`[{t:"jus",k:"prev",d:jb(s,"v",.8)},{t:"jus",k:"rehab",d:jb(s,"r",.8)}]`),
@@ -92,12 +92,17 @@ test("M14 justice counterfactuals: police, prevention, sentencing, beds and decr
   assert.ok(harsh.inm > base.inm * 1.08 && harsh.oc > base.oc + .08, `harsh sentencing fills and crowds prisons: ${base.inm} -> ${harsh.inm}, ${base.oc} -> ${harsh.oc}`);
   assert.ok(harsh.rr > base.rr, "crowded prisons without rehabilitation raise re-offending");
   assert.ok(beds.oc < harsh.oc - .05, `new beds ease crowding: ${harsh.oc} -> ${beds.oc}`); assert.ok(beds.inm > harsh.inm, `and they fill: ${harsh.inm} -> ${beds.inm}`);
-  assert.ok(dec.d < base.d * .6 && dec.inm < base.inm * .95, `decriminalising and diverting shrinks drug cases and prison numbers: ${base.d}/${base.inm} -> ${dec.d}/${dec.inm}`);
+  // decriminalisation is measured with courts that are not the bottleneck (capacity x3 in both scenarios): the law then acts on drug cases and the prison numbers they feed
+  const U = "s.jx.A0*=3;", baseU = jrun("[]", U), decU = jrun(`[{t:"decrim"},{t:"divert",cats:["d","p"]}]`, U);
+  assert.ok(decU.d < baseU.d * .6 && decU.inm < baseU.inm * .95 && decU.dinm < baseU.dinm * .5, `decriminalising and diverting shrinks drug cases, drug prisoners and prison numbers: ${baseU.d}/${baseU.dinm}/${baseU.inm} -> ${decU.d}/${decU.dinm}/${decU.inm}`);
+  // with the courts as they are, a bad economy congests them (more arrests than capacity); drug cases are a share of that load, so diverting them clears the backlog and lets other convictions through
+  assert.ok(base.bl > .2 && dec.bl < base.bl * .5 && dec.cr > base.cr + .05, `diverting drug cases relieves congested courts: backlog ${base.bl} -> ${dec.bl}, conviction rate ${base.cr} -> ${dec.cr}`);
+  assert.ok(dec.d < base.d * .6 && dec.dinm < base.dinm * .5, "and drug cases and drug prisoners fall in the congested system too");
 });
 
 test("M14 justice jurisdiction and honesty: federal justice bills and unmodelled drug markets are rejected with reasons", () => {
   const g = newGame("OH", "D", 3);
-  const r = (t, fed) => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(${JSON.stringify("Title: X\n" + t)},${fed ? "natView(G.S.OH)" : "G.S.OH"});return{p:r.P.length,bad:r.bad.map(b=>b.why)}})())`));
+  const r = (t, fed) => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(__qaData.v0,${fed ? "natView(G.S.OH)" : "G.S.OH"});return{p:r.P.length,bad:r.bad.map(b=>b.why)}})())`, { v0: "Title: X\n" + t }));
   const a = r("Legalize marijuana and tax its sale."); assert.equal(a.p, 0); assert.ok(a.bad.length && /not modeled/.test(a.bad.join()), "legal sale is not silently dropped: " + a.bad);
   const b = r("Hire 1,000 police officers.", true); assert.equal(b.p, 0, "a federal bill cannot staff state police: " + JSON.stringify(b));
   const c = r("Hire 1,000 police officers."); assert.equal(c.p, 1);
@@ -136,7 +141,7 @@ test("M14 phase 2 justice accounting: prison admissions come from processed case
 
 test("M14 phase 2 justice scope: substances, categories, places and zero units are honoured or refused", () => {
   const g = newGame("AL", "D", 3);
-  const P = t => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(${JSON.stringify("Title: X\n" + t)},G.S.AL);return{p:r.P.map(p=>({t:p.t,cat:p.cat,sub:p.sub,cats:p.cats,rm:p.rm,m:p.m})),bad:r.bad.map(b=>b.why)}})())`));
+  const P = t => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(__qaData.v0,G.S.AL);return{p:r.P.map(p=>({t:p.t,cat:p.cat,sub:p.sub,cats:p.cats,rm:p.rm,m:p.m})),bad:r.bad.map(b=>b.why)}})())`, { v0: "Title: X\n" + t }));
   assert.deepEqual(P("Decriminalize possession of marijuana.").p.map(p => p.sub), ["m"]);
   assert.deepEqual(P("Decriminalize possession of hard drugs.").p.map(p => p.sub), ["h"]);
   assert.deepEqual(P("Decriminalize possession of drugs.").p.map(p => p.sub), ["all"]);
