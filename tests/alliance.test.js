@@ -136,3 +136,10 @@ test("the endorsement slate draws on every chamber and the governors, not only t
    const C={},s={end:0};const out=wrSlate(C,s);return{out,end:s.end,n:out.length}`);
   assert.ok(r.n >= 3, "senators and others speak for a governor: " + JSON.stringify(r)); assert.ok(r.end > 0 && r.end <= .9);
 });
+
+// BL-045: controlled office transitions, not a simulated election. A mentor relationship persists.
+test("mentor meetings remain valid after leaving the legislature for executive office or private life",()=>{
+ const g=game(57);
+ const r=J(g,`const m=mtCands()[0].m;G.me.al={xp:0,mt:{id:m.id,q:0,n:0,mq:-9,in:[]},pr:[],cs:[],mq:-9};const result=[];for(const off of [1,2,-1]){G.off=off;G.n.q++;G.cap=3;G.me.al.mt.n=1;const before=m.mem.length;mtMeet();const after={off,ch:pch(),cap:G.cap,n:G.me.al.mt.n,intros:G.me.al.mt.in.length,mem:m.mem.length-before};mtMeet();after.repeatCap=G.cap;result.push(after)}return result`);
+ assert.deepEqual(r.map(x=>x.off),[1,2,-1]);for(const x of r){assert.equal(x.ch,null);assert.equal(x.cap,2);assert.equal(x.n,2);assert.equal(x.intros,0);assert.equal(x.mem,1);assert.equal(x.repeatCap,2)}
+});

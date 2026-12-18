@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: a failed preview puts the shipped screen back and leaves none of its flags
+ok 1 - a failed preview puts the shipped screen back and leaves none of its flags
+  ---
+  duration_ms: 0.8866
+  type: 'test'
+  ...
+# Subtest: the runner injects real failures and measures real pixels
+ok 2 - the runner injects real failures and measures real pixels
+  ---
+  duration_ms: 0.5873
+  type: 'test'
+  ...
+# Subtest: the evidence was measured on this revision and names the files it measured
+ok 3 - the evidence was measured on this revision and names the files it measured
+  ---
+  duration_ms: 4.7004
+  type: 'test'
+  ...
+# Subtest: all five injected failures end on the shipped screen with its flags cleared
+ok 4 - all five injected failures end on the shipped screen with its flags cleared
+  ---
+  duration_ms: 0.5594
+  type: 'test'
+  ...
+# Subtest: the desk draws on three seeds, three states and three roles
+ok 5 - the desk draws on three seeds, three states and three roles
+  ---
+  duration_ms: 0.5674
+  type: 'test'
+  ...
+# Subtest: signing and vetoing change the law book and the bill after the quarter advances
+ok 6 - signing and vetoing change the law book and the bill after the quarter advances
+  ---
+  duration_ms: 1.4963
+  type: 'test'
+  ...
+# Subtest: text over painted plates and gradients is readable, measured from pixels
+ok 7 - text over painted plates and gradients is readable, measured from pixels
+  ---
+  duration_ms: 0.9484
+  type: 'test'
+  ...
+# Subtest: the keyboard reaches the desk and its controls act when pressed
+ok 8 - the keyboard reaches the desk and its controls act when pressed
+  ---
+  duration_ms: 0.5593
+  type: 'test'
+  ...
+# Subtest: the switch, the save and the law survive a reload without the preview's help
+ok 9 - the switch, the save and the law survive a reload without the preview's help
+  ---
+  duration_ms: 0.4807
+  type: 'test'
+  ...
+# Subtest: the committed captures are the ones this evidence describes
+ok 10 - the committed captures are the ones this evidence describes
+  ---
+  duration_ms: 3.907
+  type: 'test'
+  ...
+# Subtest: the shipped game is untouched by the resilience work
+ok 11 - the shipped game is untouched by the resilience work
+  ---
+  duration_ms: 1.5052
+  type: 'test'
+  ...
+# Subtest: the preview is a setting that starts off and is loaded with the game
+ok 12 - the preview is a setting that starts off and is loaded with the game
+  ---
+  duration_ms: 1.5358
+  type: 'test'
+  ...
+# Subtest: the adapter only draws while the setting is on and the Executive tab is open
+ok 13 - the adapter only draws while the setting is on and the Executive tab is open
+  ---
+  duration_ms: 0.2985
+  type: 'test'
+  ...
+# Subtest: the shipped desk is a derived copy that names its source and carries the reconciling helper
+ok 14 - the shipped desk is a derived copy that names its source and carries the reconciling helper
+  ---
+  duration_ms: 0.4829
+  type: 'test'
+  ...
+# Subtest: the four critic refinements are in the shipped copy
+ok 15 - the four critic refinements are in the shipped copy
+  ---
+  duration_ms: 0.6621
+  type: 'test'
+  ...
+# Subtest: the evidence was measured on this revision and names the files it measured
+ok 16 - the evidence was measured on this revision and names the files it measured
+  ---
+  duration_ms: 4.3717
+  type: 'test'
+  ...
+# Subtest: the default screen is the shipped one and the switch is a real switch
+ok 17 - the default screen is the shipped one and the switch is a real switch
+  ---
+  duration_ms: 0.2926
+  type: 'test'
+  ...
+# Subtest: President, Governor and observer each get the right page, at both widths
+ok 18 - President, Governor and observer each get the right page, at both widths
+  ---
+  duration_ms: 1.0295
+  type: 'test'
+  ...
+# Subtest: the desk acts, the quarters move it, and the player can leave office and come back
+ok 19 - the desk acts, the quarters move it, and the player can leave office and come back
+  ---
+  duration_ms: 0.3094
+  type: 'test'
+  ...
+# Subtest: the setting persists, a save round-trips, and the fallback is immediate
+ok 20 - the setting persists, a save round-trips, and the fallback is immediate
+  ---
+  duration_ms: 0.4246
+  type: 'test'
+  ...
+# Subtest: the committed captures are the ones this evidence describes
+ok 21 - the committed captures are the ones this evidence describes
+  ---
+  duration_ms: 5.9485
+  type: 'test'
+  ...
+# Subtest: nothing in the shipped game was replaced and the accepted L2 files are untouched
+ok 22 - nothing in the shipped game was replaced and the accepted L2 files are untouched
+  ---
+  duration_ms: 1.8139
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.5768

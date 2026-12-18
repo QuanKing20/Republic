@@ -1,0 +1,56 @@
+✔ an opposition sponsor costs a majority chair credit; the chair's own party does not (318.9152ms)
+✔ majority co-sponsors share the credit; the chair as co-sponsor removes it; opposition co-sponsors do not help (145.2279ms)
+✔ negative control: the cost is a real function of the bill (changing the sponsor's party changes it) (145.1111ms)
+✔ the agenda bar is higher for the opposition and in Congress, and falls with attention and co-sponsors (86.6241ms)
+✔ intel: a bill the committee chair would bury is ranked below one that can actually move (208.3512ms)
+✔ intel: the ranking surface names the gate that actually failed (committee, floor, other chamber, veto) (111.3458ms)
+✔ intel: a failed bill is remembered and its text is not filed again (267.3785ms)
+✔ intel: meetings are only held with members whose vote is actually in play (164.373ms)
+✖ intel: a career with the strategist enacts laws, records deals and does not run out of campaign money (4285.2147ms)
+✔ campaign money is spent when it can still matter, not all year (4274.0762ms)
+✔ a new game built without an ideology value still has a finite player and a real approval rating (79.6854ms)
+✔ pressing a bill buys a session of urgency, not permanent immunity (78.8417ms)
+✔ NPC favors are real debts: collected when needed, never inverted, and broken ones have consequences (83.44ms)
+✔ over a decade of ordinary business, NPCs collect favors instead of piling them up (2785.5916ms)
+✔ a bill that passes one chamber gets a carrier in the other, and the player chooses who (90.862ms)
+✔ the executive names a price for a signature, and honoring it binds the signature (100.1119ms)
+✔ a bill pressed once keeps moving after its momentum fades (326.023ms)
+✔ the drafting desk warns about a hostile committee before the bill is filed (92.6004ms)
+✔ the committee gate shown on the desk matches the game's own chair test (74.434ms)
+✔ congress: when the standing titles are all in force, the wider reservoir keeps filing lawful, varied business (82.6557ms)
+✔ congress: a Congress that has exhausted the standing titles still files only federal measures (90.7133ms)
+✔ congress: a chair cannot bury the majority's own bill when the chamber would pass it (95.0034ms)
+✔ congress: the leadership route is not a way around the majority — a minority bill still dies in committee (85.4586ms)
+✔ congress: an NPC's bill that crosses chambers gets a floor manager there, without bothering the player (96.1676ms)
+✔ congress: a chair who bottles a bill most of the chamber supports loses standing with its own side (84.7058ms)
+✔ congress: the second chamber's floor manager whips undecided members, starting with a favor owed (96.3343ms)
+✔ congress: a chair's obstruction record counts when the caucus next picks its leader (88.0911ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 26
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13876.2105
+
+✖ failing tests:
+
+test at tests\political-intelligence.test.js:56:1
+✖ intel: a career with the strategist enacts laws, records deals and does not run out of campaign money (4285.2147ms)
+  AssertionError [ERR_ASSERTION]: laws enacted: 1
+      at TestContext.<anonymous> (D:\Documents\Republic\Freebuff-PoliticalIntelligence\.review\pr221\tests\political-intelligence.test.js:62:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+EXIT=1

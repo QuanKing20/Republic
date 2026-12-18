@@ -1,0 +1,28 @@
+{
+  "schema": "republic.carry-decision-evidence/1",
+  "pr": 285,
+  "commit": "f0adfc9834b11cdc342d61ab4e2223da0193254e",
+  "integrated_file": "src/screens.js",
+  "evidence_source": "docs/chamber-1215/browser.json",
+  "runs_observed": 4,
+  "fixture": "Carrier Test Act filed in the State House, referred to a State Senate committee with no carrier; Office desk opened with an initially empty inbox and carryPick applied.",
+  "action": "Real click on the office-desk carry option button (inboxAct).",
+  "before": {
+    "inbox": "empty before carryPick; only the carry decision is open on the desk",
+    "needs_carrier_title": 1,
+    "button": "Keep Sen. Carmen Brooks"
+  },
+  "after": {
+    "done": true,
+    "result": "Carmen Brooks will carry it in the State Senate. They sit on the committee that will hear it.",
+    "carry": 1549,
+    "visible": true
+  },
+  "assertions": [
+    "carryPick produces a carrier decision for the player bill",
+    "the carry button is visible on the Office desk",
+    "the click resolves the decision (done=true) and records the carrier",
+    "the result names the State Senate and is rendered on the desk"
+  ],
+  "result": "pass"
+}

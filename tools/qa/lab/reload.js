@@ -34,7 +34,7 @@ function compare(bot, more = 16) {
   const rep = { loaded: ok, fromQuarter: q0, quarters: more, atLoad: { paths: d0.length, sample: d0.slice(0, 12) }, visible: null, state: null };
   for (let i = 0; i < live.rows.length && ok; i++) {
     if (!rep.visible && live.rows[i] !== rel.rows[i]) { const A = JSON.parse(live.rows[i]), B = JSON.parse(rel.rows[i]), keys = Object.keys(A).filter(k => JSON.stringify(A[k]) !== JSON.stringify(B[k])); rep.visible = { quarter: A.q, after: i + 1, fields: keys, live: JSON.stringify(A[keys[0]]).slice(0, 200), reloaded: JSON.stringify(B[keys[0]]).slice(0, 200) }; }
-    if (!rep.state && live.states[i] !== rel.states[i]) { const d = []; diffPaths(JSON.parse(live.states[i]).G, JSON.parse(rel.states[i]).G, "G", d); const g0 = new Set(d0); const fresh = d.filter(p => !g0.has(p)); rep.state = { quarter: q0 + i + 1, after: i + 1, paths: d.length, newSinceLoad: fresh.length, sample: fresh.slice(0, 12) }; }
+    if (!rep.state && live.states[i] !== rel.states[i]) { const d = []; diffPaths(JSON.parse(live.states[i]).G, JSON.parse(rel.states[i]).G, "G", d); if (!d.length) continue; /* the texts differ only in the order object keys were written (a loaded person gains st/dist after its other keys): the same state */ const g0 = new Set(d0); const fresh = d.filter(p => !g0.has(p)); rep.state = { quarter: q0 + i + 1, after: i + 1, paths: d.length, newSinceLoad: fresh.length, sample: fresh.slice(0, 12) }; }
   }
   return rep;
 }

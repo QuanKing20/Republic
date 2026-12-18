@@ -1,0 +1,9 @@
+node=v22.24.0 playwright=1.66.0 chromium=C:\Users\dquan\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe head=f7174d88a118d79c466f6c512df5acab9fe35eec
+{ state: 'CA', seed: 12, mode: 0 } legislative-slice-reached Became law. 4 undefined 49627
+{ state: 'CA', seed: 12, mode: 1 } legislative-slice-reached Became law. 4 undefined 50028
+{ state: 'OH', seed: 8, mode: 0 } legislative-slice-reached Became law. 1 undefined 48384
+{ state: 'CA', seed: 12, mode: 2 } legislative-slice-reached Became law. 4 undefined 49670
+{ state: 'OH', seed: 8, mode: 1 } legislative-slice-reached Became law. 1 undefined 50118
+{ state: 'OH', seed: 8, mode: 2 } legislative-slice-reached Became law. 1 undefined 50949
+{"revision":"f7174d88a118d79c466f6c512df5acab9fe35eec","browser":"160.0.8195.19","accepted":true,"cases":[{"state":"CA","seed":12,"mode":0,"status":"legislative-slice-reached","ms":49627,"agreements":4},{"state":"CA","seed":12,"mode":1,"status":"legislative-slice-reached","ms":50028,"agreements":4},{"state":"CA","seed":12,"mode":2,"status":"legislative-slice-reached","ms":49670,"agreements":4},{"state":"OH","seed":8,"mode":0,"status":"legislative-slice-reached","ms":48384,"agreements":1},{"state":"OH","seed":8,"mode":1,"status":"legislative-slice-reached","ms":50118,"agreements":1},{"state":"OH","seed":8,"mode":2,"status":"legislative-slice-reached","ms":50949,"agreements":1}]}
+CAREER_EXIT=0

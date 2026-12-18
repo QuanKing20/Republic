@@ -1,0 +1,31 @@
+name: workflow-evidence
+on:
+  workflow_run:
+    workflows: [qa, tests, windows-compatibility, integration-gate, career-interface, secret-scan, codeql, republic-diagnostics, kaggle-report-bridge]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: workflow-evidence-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+  cancel-in-progress: false
+
+jobs:
+  summarize:
+    if: github.repository == 'QuanKing20/Republic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # workflow_run's github.sha is a default-branch commit, never the PR revision.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - name: Compare completed workflow metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/efficiency/workflow-evidence.js

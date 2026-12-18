@@ -7,14 +7,17 @@
 // the New Jersey and Virginia senates, and the Kentucky, Louisiana and Mississippi governors), "o1" odd years with year % 4 == 1 (2029, 2033: the New Jersey and Virginia governors).
 const CAL_LOW4={AL:"m",MD:"m",LA:"o3",MS:"o3",ND:"s"},               // lower houses with four-year terms (Ballotpedia: AL, LA, MD, MS, ND)
  CAL_LOWODD=["NJ","VA"],                                              // two-year lower houses elected in odd-numbered years
- CAL_UP2="AZ CT GA ID ME MA NH NY NC RI SC VT".split(" "),            // senates with two-year terms
- CAL_UPALL={AL:"m",MD:"m",MI:"m",LA:"o3",MS:"o3",VA:"o3",NJ:"o3"},    // senates elected all at once
+ CAL_UP2="AZ CT GA ID ME MA NH NY NC RI VT SD".split(" "),            // senates with two-year terms (South Dakota: the whole Legislature serves two years)
+ CAL_UPALL={AL:"m",MD:"m",MI:"m",LA:"o3",MS:"o3",VA:"o3",NJ:"o3",SC:"p"}, // senates elected all at once (South Carolina: 4-year terms, all 46 seats in presidential years)
+ CAL_LEG={SC:[2,"e"],SD:[4,"s"]},                                    // careers created before the SC/SD correction (G.cal === 1) keep the schedule they were given
  CAL_GP="DE IN MO MT NH NC ND UT VT WA WV".split(" "),                // governors elected in presidential years
  CAL_GODD={KY:"o3",LA:"o3",MS:"o3",NJ:"o1",VA:"o1"},                  // governors elected in odd-numbered years
  CAL_GOV2=["NH","VT"],                                                 // two-year governors
  CAL_ODD=["KY","LA","MS","NJ","VA"];                                   // states that hold some state elections in odd-numbered years
 const calOn=()=>!!(G&&G.cal);
-function calOf(st){const lo=CAL_LOW4[st]?[4,CAL_LOW4[st]]:CAL_LOWODD.includes(st)?[2,"o"]:[2,"e"],up=CAL_UP2.includes(st)?[2,"e"]:CAL_UPALL[st]?[4,CAL_UPALL[st]]:[4,"s"],gv=CAL_GOV2.includes(st)?[2,"e"]:[4,CAL_GODD[st]||(CAL_GP.includes(st)?"p":"m")];return{lo,up,gv,odd:CAL_ODD.includes(st)}}
+// G.cal 1 was written by games created before the South Carolina and South Dakota correction; changing their schedule mid-career would move an election a player already planned around, so they keep it.
+const calLegacy=()=>!!(G&&G.cal===1);
+function calOf(st){const lo=CAL_LOW4[st]?[4,CAL_LOW4[st]]:CAL_LOWODD.includes(st)?[2,"o"]:[2,"e"],up=calLegacy()&&CAL_LEG[st]?CAL_LEG[st]:CAL_UP2.includes(st)?[2,"e"]:CAL_UPALL[st]?[4,CAL_UPALL[st]]:[4,"s"],gv=CAL_GOV2.includes(st)?[2,"e"]:[4,CAL_GODD[st]||(CAL_GP.includes(st)?"p":"m")];return{lo,up,gv,odd:CAL_ODD.includes(st)}}
 // the class (0 or 1) of a seat in a staggered chamber: fixed by the member's id and the state
 const calCls=(m,st)=>(((m&&m.id)|0)+(st||G.home).charCodeAt(1))&1;
 const calPat=(p,yr,cls)=>p=="e"?yr%2==0:p=="m"?yr%4==2:p=="p"?yr%4==0:p=="o"?yr%2!=0:p=="o3"?yr%4==3:p=="o1"?yr%4==1:yr%2!=0?false:(cls==0?yr%4==0:yr%4==2);
@@ -30,7 +33,9 @@ const calTerm=(st,k)=>{if(!calOn())return null;const c=calOf(st),n=k=="seat"?c.l
 function calNote(st){const c=calOf(st),w={e:"every even-numbered year",m:"in midterm years (2030, 2034, …)",p:"in presidential years (2028, 2032, …)",s:"in staggered halves, one class each even-numbered year",o:"every odd-numbered year",o3:"in the odd-numbered year before a presidential election (2027, 2031, …)",o1:"in the odd-numbered year after a presidential election (2029, 2033, …)"},y=n=>n+"-year";
  return`${sn(st)}: lower house ${y(c.lo[0])} terms, elected ${w[c.lo[1]]}; senate ${y(c.up[0])} terms, elected ${w[c.up[1]]}; governor ${y(c.gv[0])} terms, elected ${w[c.gv[1]]}.`+(c.odd?" Some of these offices are on the ballot in odd-numbered years, when no federal election is held.":"")}
 // the next year (from the coming election) in which an office is on the ballot, or null within 12 years
-function calNext(k,m){const y0=NEXTY();for(let y=y0;y<y0+12;y++){if(k=="seat"&&seatUpC(G.home,"SH",y,m||G.me)||k=="ss"&&seatUpC(G.home,"SS",y,m||G.me)||k=="gov"&&govUpC(G.home,y)||k=="ush"&&y%2==0||k=="pres"&&y%4==0||k=="uss"&&raceSeat("uss",y))return y}return null}
+function calNext(k,m,minYr){const y0=Math.max(NEXTY(),minYr||0);for(let y=y0;y<y0+12;y++){if(k=="seat"&&seatUpC(G.home,"SH",y,m||G.me)||k=="ss"&&seatUpC(G.home,"SS",y,m||G.me)||k=="gov"&&govUpC(G.home,y)||k=="ush"&&y%2==0||k=="pres"&&y%4==0||k=="uss"&&raceSeat("uss",y))return y}return null}
+// the next election after the current one in which this office is on the ballot (used once the current race is over for the player)
+function nextBallotYr(k){if(!calOn())return null;const y0=NEXTY()+1;return calNext(k,k=="seat"||k=="ss"?calSeatM(k,y0):null,y0)}
 // ---- ballot access (docs/research/state-calendars.md): what a candidate files to appear on the ballot, by state and office
 // sig: valid signatures that qualify a candidate; fee: filing fee in thousands of dollars that qualifies instead (or alone when sig is 0);
 // v: 1 if the figure was read from a source, 0 if it is a typical value that has not been checked against the statute.

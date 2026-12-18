@@ -1,0 +1,42 @@
+name: executive-design-lock
+# Rendered-interface lock for the accepted Executive tab. It runs whenever a change touches the files that draw it, so an older
+# branch cannot overwrite the hero or the Administration priorities brief unnoticed.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'src/govui.js'
+      - 'src/exdesk.js'
+      - 'src/exec.js'
+      - 'src/ui*.css'
+      - 'src/style.css'
+      - 'src/menu.js'
+      - 'index.html'
+      - 'tools/qa/executive-design/**'
+      - 'tests/executive-design-preservation.test.js'
+      - '.github/workflows/executive-design-lock.yml'
+permissions:
+  contents: read
+concurrency:
+  group: executive-design-lock-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: node --test tests/executive-design-preservation.test.js
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/executive-design/browser-lock.js --shots=qa-report/executive-design
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: executive-design-lock-screenshots
+          path: qa-report/executive-design/
+          retention-days: 7

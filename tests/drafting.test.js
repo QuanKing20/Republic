@@ -111,3 +111,10 @@ test("unsaved drafting state never leaks between careers or into a loaded save",
   set(g, "Third Act", "Raise sales tax by 2 points."); g.run("an()"); const t = g.run("saveText()"); g.run("TTL='Leftover';TXT='Leftover text'");
   assert.equal(g.run(`loadText(${JSON.stringify(t)})`), true); assert.equal(g.run("TTL"), ""); assert.ok(!/Leftover/.test(g.run("TXT"))); assert.equal(g.run("DR"), null);
 });
+
+
+test("automatic repeated increase/reduction titles remain unique beyond five bills",()=>{
+ const {newGame}=require("./harness");const g=newGame("OH","D",5);
+ const titles=JSON.parse(g.run(`JSON.stringify((()=>{G.bills=[];const out=[];for(let i=0;i<12;i++){const t=autoTitle("Raise the sales tax by 0.5 points");G.bills.push({t,sp:{id:0}});out.push(t)}return out})())`));
+ assert.equal(new Set(titles).size,12);assert.equal(titles[0],"Sales Tax Increase Act");assert.equal(titles[5],"Sales Tax Increase Act VI");assert.equal(titles[10],"Sales Tax Increase Act 11");
+});

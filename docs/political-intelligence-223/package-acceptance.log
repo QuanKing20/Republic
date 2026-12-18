@@ -1,0 +1,14 @@
+package acceptance on win32 10.0.26300 (node v26.14.0)
+  ok    build with tools/package.js  (dist/Republic.zip)
+  ok    read the zip  (588 entries, 14.6 MB, sha256 7c35d3d681ab)
+  ok    structure: portable names, one top folder, nothing that must not ship, every referenced file present  (ok)
+  ok    extract with Node, CRC-checking every file, into a path with a space and a non-ASCII letter  (588 files into C:\Users\dquan\AppData\Local\Temp\Republic Accept ü Ug5OtY)
+  ok    extract with the operating system's own tool and compare byte for byte  (588 files identical)
+  ok    load Playwright
+  ok    msedge: opens from file:// offline with no errors and no broken images  (1 images, 159.0.4402.55)
+  ok    msedge: new game, eight quarters, save, close the browser, reopen the same profile, load, identical  (quarter 8, 1449937 characters identical)
+  ok    chromium: opens from file:// offline with no errors and no broken images  (1 images, 159.0.8154.6)
+  ok    chromium: new game, eight quarters, save, close the browser, reopen the same profile, load, identical  (quarter 8, 1449937 characters identical)
+
+PASS: 10 of 10 steps passed -> D:\Documents\Republic\Freebuff-PoliticalIntelligence\.review\accept\qa-report\desktop\report.json
+EXIT=0

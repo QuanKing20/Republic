@@ -1,0 +1,42 @@
+[
+ {
+  "name": "metric chip repaints the map",
+  "pass": true,
+  "ms": 340
+ },
+ {
+  "name": "tile click selects the state",
+  "pass": true,
+  "ms": 64
+ },
+ {
+  "name": "rank-strip bar selectable by keyboard",
+  "pass": true
+ },
+ {
+  "name": "switch to the Albers map",
+  "pass": true
+ },
+ {
+  "name": "numbers table opens",
+  "pass": true
+ },
+ {
+  "name": "summary shows a focus outline",
+  "pass": true,
+  "outline": "solid"
+ },
+ {
+  "name": "Justice flow has no prison stage and a separate stock",
+  "pass": true
+ },
+ {
+  "name": "History navigation does not change G, R or DR",
+  "pass": true
+ },
+ {
+  "name": "no page errors during the run",
+  "pass": true,
+  "errs": []
+ }
+]

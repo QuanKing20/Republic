@@ -1,0 +1,120 @@
+{
+ "generatedAt": "2026-12-14T18:22:53.115Z",
+ "revision": "f26cc94675864a94b85f7cdcb094dc1c8be4aa82",
+ "node": "v26.14.0",
+ "cases": [
+  {
+   "scenario": "lg-federal-overcount",
+   "title": "A federal statute was counted as a competing state law in the law ledger",
+   "defectRevision": "e496023aa",
+   "fixedRevision": "e86f128ee",
+   "controlRevision": "HEAD",
+   "defectSignature": "SIG:lg-context-counts-federal(2 of 2)",
+   "defectStable": true,
+   "steps": 4,
+   "minimised": [
+    "new-game",
+    "enact-federal-laws"
+   ],
+   "minimisedRuns": 12,
+   "minimisedSignature": "SIG:lg-context-counts-federal(2 of 2)",
+   "headSignatureOnMinimised": null,
+   "headSignatureOnFull": null,
+   "pass": true,
+   "ms": 15743
+  },
+  {
+   "scenario": "lg-conf-overstates",
+   "title": "The evidence weight was computed from at most four competing laws and included federal ones",
+   "defectRevision": "e496023aa",
+   "fixedRevision": "e86f128ee",
+   "controlRevision": "HEAD",
+   "defectSignature": "SIG:lg-conf-weight(0.33!=0.25 for 6 competitors)",
+   "defectStable": true,
+   "steps": 4,
+   "minimised": [
+    "new-game",
+    "enact-six-competitors"
+   ],
+   "minimisedRuns": 12,
+   "minimisedSignature": "SIG:lg-conf-weight(0.33!=0.25 for 6 competitors)",
+   "headSignatureOnMinimised": null,
+   "headSignatureOnFull": null,
+   "pass": true,
+   "ms": 14758
+  },
+  {
+   "scenario": "twelve-quarter-missing",
+   "title": "The ledger promised a second reading at twelve quarters and no mechanism made it",
+   "defectRevision": "cf181b79b",
+   "fixedRevision": "6a1d08801",
+   "controlRevision": "6a1d08801",
+   "defectSignature": "SIG:twelve-quarter-check-missing(lgTwelve,npcLawTwelve)",
+   "defectStable": true,
+   "steps": 1,
+   "minimised": [],
+   "minimisedRuns": 5,
+   "minimisedSignature": "SIG:twelve-quarter-check-missing(lgTwelve,npcLawTwelve)",
+   "headSignatureOnMinimised": null,
+   "headSignatureOnFull": null,
+   "pass": true,
+   "ms": 2003
+  },
+  {
+   "scenario": "governor-fixed-anchor",
+   "title": "Governor approval was judged against a fixed unemployment and housing anchor instead of the nation",
+   "defectRevision": "f96da5f1f^",
+   "fixedRevision": "f96da5f1f",
+   "controlRevision": "HEAD",
+   "defectSignature": "SIG:gov-anchor(mean 46.80 at national u 10)",
+   "defectStable": true,
+   "steps": 3,
+   "minimised": [
+    "new-game",
+    "neutralise-governors",
+    "run-governor-quarter"
+   ],
+   "minimisedRuns": 9,
+   "minimisedSignature": "SIG:gov-anchor(mean 46.80 at national u 10)",
+   "headSignatureOnMinimised": null,
+   "headSignatureOnFull": null,
+   "pass": true,
+   "ms": 2924
+  },
+  {
+   "scenario": "district-reload-rewrite",
+   "title": "Loading a save re-derived the player's district instead of keeping the stored record",
+   "defectRevision": "9639505b0^",
+   "fixedRevision": "9639505b0",
+   "controlRevision": "HEAD",
+   "defectSignature": "SIG:load-rewrote-district(lv 4)",
+   "defectStable": true,
+   "steps": 4,
+   "minimised": [
+    "new-game",
+    "stale-congressional-record",
+    "save",
+    "load-into-fresh-context"
+   ],
+   "minimisedRuns": 10,
+   "minimisedSignature": "SIG:load-rewrote-district(lv 4)",
+   "headSignatureOnMinimised": null,
+   "headSignatureOnFull": null,
+   "pass": true,
+   "ms": 3104
+  }
+ ],
+ "passed": 5,
+ "total": 5,
+ "corpus": {
+  "realDefects": 5,
+  "reproduced": 5,
+  "stableSignatures": 5,
+  "reproducedRate": 100,
+  "negativeControlsClean": 5,
+  "minimised": 3,
+  "medianMs": 3104,
+  "source": "defects mined from repository history; each case names the revision that had it and was cleaned on its control",
+  "notCounted": "the synthetic fault-injection scenario proves the crash path but is not a real defect and is not part of this rate"
+ }
+}

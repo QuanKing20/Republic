@@ -1,13 +1,13 @@
 <#
 .SYNOPSIS  The one entry point behind every QA double-click launcher (the .cmd files in the QA folder). Works in Windows PowerShell 5.1 and PowerShell 7.
-.PARAMETER Task  doctor | quick | full | long | fixes | props | perf | compare | dashboard | publish
+.PARAMETER Task  doctor | quick | full | long | fixes | props | perf | compare | dashboard | publish | status | test | bench | gpu
 .PARAMETER Publish  After quick/full/long/fixes/perf, publish the report to the qa-results branch.
 .PARAMETER Mode  For -Task publish: which report to publish (quick, full, long, perf). Default: the newest one.
 .NOTES  ASCII only on purpose (Windows PowerShell 5.1 reads files without a byte-order mark as ANSI). No ternary, no ?? and no && (PowerShell 7 only).
         Never touches the portrait environment (portraits_ai) or the GPU jobs; QA lowers its own priority and worker count while they run.
 #>
 param(
-  [ValidateSet("doctor","quick","full","long","fixes","props","perf","compare","dashboard","publish")][string]$Task = "quick",
+  [ValidateSet("doctor","quick","full","long","fixes","props","perf","compare","dashboard","publish","status","test","changed","bench","gpu")][string]$Task = "quick",
   [string]$Mode = "",
   [switch]$Publish,
   [switch]$NoOpen,
@@ -46,11 +46,19 @@ function Publish-Report([string]$name) {
 
 $j = @()
 if ($Jobs -gt 0) { $j = @("--jobs=$Jobs") }
+$w = @()
+if ($Jobs -gt 0) { $w = @("--workers=$Jobs") }
 $code = 0
 $report = ""
 
 switch ($Task) {
   "doctor"    { node tools/qa/qa.js doctor --network; $code = $LASTEXITCODE }
+  # Development tasks: how much of this machine a run may use, and what it costs. See docs/RESOURCES.md.
+  "status"    { node tools/dev/plan.js; node tools/dev/gpu.js status; $code = $LASTEXITCODE }
+  "test"      { node tools/dev/run.js test --cache @w; $code = $LASTEXITCODE }
+  "changed"   { node tools/dev/run.js test --cache --changed @w; $code = $LASTEXITCODE }
+  "bench"     { node tools/dev/bench.js --workers=4,8,15 --suite=all; $code = $LASTEXITCODE }
+  "gpu"       { node tools/dev/gpu.js status; $code = $LASTEXITCODE }
   "quick"     { node tools/qa/qa.js quick @j; $code = $LASTEXITCODE; $report = "quick" }
   "full"      { node tools/qa/qa.js full @j; $code = $LASTEXITCODE; $report = "full" }
   "long"      { node tools/qa/qa.js long --resume @j; $code = $LASTEXITCODE; $report = "long" }

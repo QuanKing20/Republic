@@ -1,0 +1,8 @@
+{ state: 'CA', seed: 12, mode: 1 } legislative-slice-reached Became law. 4 undefined 58688
+{ state: 'CA', seed: 12, mode: 0 } legislative-slice-reached Became law. 4 undefined 63787
+{ state: 'CA', seed: 12, mode: 2 } legislative-slice-reached Became law. 4 undefined 60627
+{ state: 'OH', seed: 8, mode: 0 } political-defeat Stalled in the Education Committee for two years with no action; the session ended. 0 undefined 65535
+{ state: 'OH', seed: 8, mode: 1 } political-defeat Stalled in the Education Committee for two years with no action; the session ended. 0 undefined 66188
+{ state: 'OH', seed: 8, mode: 2 } political-defeat Stalled in the Education Committee for two years with no action; the session ended. 0 undefined 73087
+{"revision":"bcc1d8b9360ccafac282437f23634ae68acd7704","browser":"159.0.8154.6","accepted":false,"cases":[{"state":"CA","seed":12,"mode":0,"status":"legislative-slice-reached","ms":63787,"agreements":4},{"state":"CA","seed":12,"mode":1,"status":"legislative-slice-reached","ms":58688,"agreements":4},{"state":"CA","seed":12,"mode":2,"status":"legislative-slice-reached","ms":60627,"agreements":4},{"state":"OH","seed":8,"mode":0,"status":"political-defeat","ms":65535,"agreements":0},{"state":"OH","seed":8,"mode":1,"status":"political-defeat","ms":66188,"agreements":0},{"state":"OH","seed":8,"mode":2,"status":"political-defeat","ms":73087,"agreements":0}]}
+EXIT=1
