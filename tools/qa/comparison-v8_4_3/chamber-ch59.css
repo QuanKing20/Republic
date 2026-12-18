@@ -1,0 +1,86 @@
+/* CH59 differentiated analytic layouts and purpose-built sparse states (comparison overlay).
+   Every rule is scoped to html[data-ch59="on"]; with the switch off (the default) this file changes nothing.
+   Layout and hierarchy only: no data, palette or art. */
+html[data-ch59="on"] [data-screen] .report-hero { min-height: 0 !important; padding: 0 !important; height: 0; overflow: hidden; margin: 0 !important; border: 0 !important; }
+html[data-ch59="on"] [data-screen] .report-hero > * { display: none !important; }
+html[data-ch59="on"] [data-screen] .report-hero h2 { display: block !important; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html[data-ch59="on"] .ch59-dateline { display: flex; align-items: baseline; gap: 14px; padding: 6px 2px 10px; border-bottom: 1px solid var(--line, #2c3a4d); margin-bottom: 10px; grid-column: 1 / -1; }
+html[data-ch59="on"] .ch59-dateline b { font: 600 11px/1 var(--sans, system-ui); letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+html[data-ch59="on"] .ch59-dateline span { font: 500 22px/1.1 var(--serif, Georgia, serif); }
+html[data-ch59="on"] .ch59-dateline i { margin-left: auto; font: normal 13px/1 var(--sans, system-ui); opacity: .8; font-variant-numeric: tabular-nums; }
+
+/* shared: sections become grids and card columns dissolve so each screen can compose its own order */
+html[data-ch59="on"] [data-screen="Justice"] .economic-report,
+html[data-ch59="on"] [data-screen="Economy"] .economic-report,
+html[data-ch59="on"] [data-screen="Energy"] .economic-report,
+html[data-ch59="on"] [data-screen="History"] .economic-report { display: grid; gap: 14px; align-items: start; }
+html[data-ch59="on"] [data-screen="Justice"] .cols, html[data-ch59="on"] [data-screen="Justice"] .cols > div,
+html[data-ch59="on"] [data-screen="Economy"] .cols, html[data-ch59="on"] [data-screen="Economy"] .cols > div,
+html[data-ch59="on"] [data-screen="Energy"] .cols, html[data-ch59="on"] [data-screen="Energy"] .cols > div,
+html[data-ch59="on"] [data-screen="History"] .cols, html[data-ch59="on"] [data-screen="History"] .cols > div { display: contents; }
+html[data-ch59="on"] [data-screen] .economic-report > .subnav, html[data-ch59="on"] [data-screen] .economic-report > .ch59-dateline { grid-column: 1 / -1; }
+html[data-ch59="on"] [data-screen] .economic-report > .ch59-dateline { grid-row: 1; }
+html[data-ch59="on"] [data-screen] .economic-report > .subnav { grid-row: 2; }
+html[data-ch59="on"] [data-screen] .economic-report > .c:not([data-ch59-lead]):not(.just-draft) { grid-row: auto; }
+
+/* JUSTICE · docket board: ledger rail left, brief and docket right, draft actions up front */
+html[data-ch59="on"] [data-screen="Justice"] .economic-report { grid-template-columns: 330px minmax(0, 1fr) minmax(0, 1fr); }
+html[data-ch59="on"] [data-screen="Justice"] .justice-kpis { grid-column: 1; grid-row: 3 / span 3; display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line, #2c3a4d); }
+html[data-ch59="on"] [data-screen="Justice"] .justice-kpis .kp { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "l v" "s s" "g g"; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--line, #2c3a4d); min-width: 0; }
+html[data-ch59="on"] [data-screen="Justice"] .justice-kpis .kp small { grid-area: l; }
+html[data-ch59="on"] [data-screen="Justice"] .justice-kpis .kp b { grid-area: v; text-align: right; }
+html[data-ch59="on"] [data-screen="Justice"] .justice-kpis .kp span { grid-area: s; }
+html[data-ch59="on"] [data-screen="Justice"] .justice-kpis .kp svg { grid-area: g; width: 100%; }
+html[data-ch59="on"] [data-screen="Justice"] .just-brief { grid-column: 2 / -1; grid-row: 3; }
+html[data-ch59="on"] [data-screen="Justice"] .just-draft { grid-column: 2 / -1; grid-row: 4; }
+html[data-ch59="on"] [data-screen="Justice"] .just-draft { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+html[data-ch59="on"] [data-screen="Justice"] .just-draft > h3, html[data-ch59="on"] [data-screen="Justice"] .just-draft > p { grid-column: 1 / -1; }
+html[data-ch59="on"] [data-screen="Justice"] [data-ch59-lead] { grid-column: 2 / -1; grid-row: 5; }
+html[data-ch59="on"] [data-screen="Justice"] .cols .c:not(.just-draft):not([data-ch59-lead]) { grid-column: auto; }
+
+/* ECONOMY · market tape: one headline chart, a thin tape of indicators, then the one-year table */
+html[data-ch59="on"] [data-screen="Economy"] .economic-report { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+html[data-ch59="on"] [data-screen="Economy"] .kpis { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; gap: 0; border: 0; border-block: 1px solid var(--line, #2c3a4d); }
+html[data-ch59="on"] [data-screen="Economy"] .kpis .kp { flex: 1 1 0; min-width: 130px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 8px 12px; border: 0; border-right: 1px solid var(--line, #2c3a4d); }
+html[data-ch59="on"] [data-screen="Economy"] .kpis .kp b { font-size: 20px; }
+html[data-ch59="on"] [data-screen="Economy"] .kpis .kp span { flex-basis: 100%; }
+html[data-ch59="on"] [data-screen="Economy"] [data-ch59-lead] { grid-column: 1; grid-row: 4 / span 3; }
+html[data-ch59="on"] [data-screen="Economy"] .economic-year { grid-column: 2; grid-row: 4; }
+html[data-ch59="on"] [data-screen="Economy"] .economic-year-grid { grid-template-columns: 1fr 1fr !important; }
+
+/* ENERGY · control room: generation chart leads, status lamps beside it, pipeline as a queue */
+html[data-ch59="on"] [data-screen="Energy"] .economic-report { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); }
+html[data-ch59="on"] [data-screen="Energy"] .kpis { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: 1fr; gap: 6px; border: 0; }
+html[data-ch59="on"] [data-screen="Energy"] .kpis .kp { border: 1px solid var(--line, #2c3a4d); border-left: 5px solid #5a8f6a; padding: 8px 12px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+html[data-ch59="on"] [data-screen="Energy"] .kpis .kp.bad { border-left-color: #c8553d; }
+html[data-ch59="on"] [data-screen="Energy"] .kpis .kp span { grid-column: 1 / -1; }
+html[data-ch59="on"] [data-screen="Energy"] [data-ch59-lead] { grid-column: 1; grid-row: 3; }
+html[data-ch59="on"] [data-screen="Energy"] .cols .c[data-ch59-wide] { grid-column: 1 / -1; }
+html[data-ch59="on"] [data-screen="Energy"] .ch59-shared { margin: 6px 0 10px; padding: 6px 10px; border-left: 3px solid #c8553d; font-size: 13px; }
+html[data-ch59="on"] [data-screen="Energy"] .cols .c .n { padding-left: 10px; border-left: 2px solid var(--line, #2c3a4d); }
+
+/* HISTORY · chronicle: timeline spine leads, service record as a side sheet */
+html[data-ch59="on"] [data-screen="History"] .economic-report { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+html[data-ch59="on"] [data-screen="History"] .economic-report > .c:not(.ch59-x) { grid-column: 2; grid-row: 3 / span 2; }
+html[data-ch59="on"] [data-screen="History"] .vrtiles { grid-template-columns: repeat(3, 1fr) !important; }
+html[data-ch59="on"] [data-screen="History"] [data-ch59-lead] { grid-column: 1; grid-row: 3; border-left: 3px solid #c9a24a; }
+html[data-ch59="on"] [data-screen="History"] .cols .c:not([data-ch59-lead]) { grid-column: 1; }
+
+/* STORIES / LAWS · purpose-built empty states */
+html[data-ch59="on"] .ch59-quiet { border-style: dashed; }
+html[data-ch59="on"] .ch59-agenda { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line, #2c3a4d); }
+html[data-ch59="on"] .ch59-agenda ul { margin: 6px 0 12px; padding-left: 18px; }
+html[data-ch59="on"] .ch59-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+html[data-ch59="on"] .ch59-papers { margin: 6px 0; font-size: 13px; opacity: .85; }
+html[data-ch59="on"] .ch59-collapsed { display: none; }
+html[data-ch59="on"] [data-screen="Stories"] .story-columns { grid-template-columns: minmax(0, 1fr) !important; }
+html[data-ch59="on"] [data-screen="Stories"] .story-columns:has(.ch59-quiet) > div:last-child { display: grid; grid-template-columns: 1fr; }
+html[data-ch59="on"] .ch59-lawbook-empty { max-width: 720px; border-style: dashed; padding: 18px 20px; }
+
+/* narrow content area (high zoom): one column in source order, nothing overflows */
+@media (max-width: 1100px) {
+  html[data-ch59="on"] [data-screen] .economic-report { grid-template-columns: minmax(0, 1fr) !important; }
+  html[data-ch59="on"] [data-screen] .economic-report > *, html[data-ch59="on"] [data-screen] .cols .c, html[data-ch59="on"] [data-screen] .justice-kpis { grid-column: 1 !important; grid-row: auto !important; }
+  html[data-ch59="on"] [data-screen="Justice"] .just-draft { grid-template-columns: 1fr; }
+  html[data-ch59="on"] [data-screen="Justice"] .ch59-dateline, html[data-ch59="on"] [data-screen] .ch59-dateline { grid-row: auto !important; }
+}
