@@ -1,0 +1,4141 @@
+{
+ "schema": "ch62-evidence/1",
+ "version": "ch62-evidence-1",
+ "at": "2026-12-18T16:56:43.210Z",
+ "branch": "freebuff/chamber-portable-performance-1218",
+ "base": "2d1406899aa97b9801c463e995545f20f102e48d",
+ "productionBase": "f6e3bb8d64098a07c463a36106e19dc60b63e0dd",
+ "productionSrcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c",
+ "owner": "fb2-chamber-portable-performance-1218",
+ "preregistration": "docs/ch62/PREREGISTRATION.md",
+ "candidates": {
+  "ctReference": {
+   "version": "ch60-ct-1",
+   "source": "docs/ch60/candidate/ct (unchanged)"
+  },
+  "optimized": {
+   "version": "ch62-opt-1",
+   "build": "docs/ch62/candidate/opt/build.json",
+   "runtime": "docs/ch62/runtime/fast-sin.cjs, docs/ch62/runtime/opt-cache.cjs"
+  }
+ },
+ "controls": {
+  "checks": 9,
+  "failures": [],
+  "raw": "docs/ch62/raw/controls.json"
+ },
+ "directMatrix": {
+  "source": "docs/ch62/raw/direct-matrix.json",
+  "comparisons": [
+   {
+    "id": "N60-1/node26",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-1/node26-direct.json"
+   },
+   {
+    "id": "N60-1/node22",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-1/node22-direct.json"
+   },
+   {
+    "id": "N60-1/chrome",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-1/chrome-direct.json"
+   },
+   {
+    "id": "N60-1/opt-node26-vs-node22",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "N60-1/opt-node26-vs-chrome",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "N60-2/node26",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-2/node26-direct.json"
+   },
+   {
+    "id": "N60-2/node22",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-2/node22-direct.json"
+   },
+   {
+    "id": "N60-2/chrome",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-2/chrome-direct.json"
+   },
+   {
+    "id": "N60-2/opt-node26-vs-node22",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "N60-2/opt-node26-vs-chrome",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "N60-3/node26",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-3/node26-direct.json"
+   },
+   {
+    "id": "N60-3/node22",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-3/node22-direct.json"
+   },
+   {
+    "id": "N60-3/chrome",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-3/chrome-direct.json"
+   },
+   {
+    "id": "N60-3/opt-node26-vs-node22",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "N60-3/opt-node26-vs-chrome",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "N60-4/node26",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-4/node26-direct.json"
+   },
+   {
+    "id": "N60-4/node22",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-4/node22-direct.json"
+   },
+   {
+    "id": "N60-4/chrome",
+    "exact": true,
+    "ref": "ct-ch60-raw",
+    "diffCount": 0,
+    "refSource": "docs/ch60/raw/direct/ct/N60-4/chrome-direct.json"
+   },
+   {
+    "id": "N60-4/opt-node26-vs-node22",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "N60-4/opt-node26-vs-chrome",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "P62-1/node26",
+    "exact": true,
+    "ref": "ct-fresh",
+    "diffCount": 0,
+    "refSource": "docs/ch62/raw/direct/ct/P62-1/node26-direct.json"
+   },
+   {
+    "id": "P62-1/node22",
+    "exact": true,
+    "ref": "ct-fresh",
+    "diffCount": 0,
+    "refSource": "docs/ch62/raw/direct/ct/P62-1/node22-direct.json"
+   },
+   {
+    "id": "P62-1/chrome",
+    "exact": true,
+    "ref": "ct-fresh",
+    "diffCount": 0,
+    "refSource": "docs/ch62/raw/direct/ct/P62-1/chrome-direct.json"
+   },
+   {
+    "id": "P62-1/opt-node26-vs-node22",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "P62-1/opt-node26-vs-chrome",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "P62-2/node26",
+    "exact": true,
+    "ref": "ct-fresh",
+    "diffCount": 0,
+    "refSource": "docs/ch62/raw/direct/ct/P62-2/node26-direct.json"
+   },
+   {
+    "id": "P62-2/node22",
+    "exact": true,
+    "ref": "ct-fresh",
+    "diffCount": 0,
+    "refSource": "docs/ch62/raw/direct/ct/P62-2/node22-direct.json"
+   },
+   {
+    "id": "P62-2/chrome",
+    "exact": true,
+    "ref": "ct-fresh",
+    "diffCount": 0,
+    "refSource": "docs/ch62/raw/direct/ct/P62-2/chrome-direct.json"
+   },
+   {
+    "id": "P62-2/opt-node26-vs-node22",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   },
+   {
+    "id": "P62-2/opt-node26-vs-chrome",
+    "exact": true,
+    "ref": "opt-node26",
+    "diffCount": 0,
+    "refSource": null
+   }
+  ],
+  "comparisonsPass": true,
+  "politicalPass": true,
+  "political": {
+   "N60-1/node26": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 3,
+     "lost": 1,
+     "elections": 4,
+     "age": 48,
+     "cash": 30
+    }
+   },
+   "N60-1/node22": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 3,
+     "lost": 1,
+     "elections": 4,
+     "age": 48,
+     "cash": 30
+    }
+   },
+   "N60-1/chrome": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 3,
+     "lost": 1,
+     "elections": 4,
+     "age": 48,
+     "cash": 30
+    }
+   },
+   "N60-2/node26": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 4,
+     "lost": 0,
+     "elections": 4,
+     "age": 53,
+     "cash": 35
+    }
+   },
+   "N60-2/node22": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 4,
+     "lost": 0,
+     "elections": 4,
+     "age": 53,
+     "cash": 35
+    }
+   },
+   "N60-2/chrome": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 4,
+     "lost": 0,
+     "elections": 4,
+     "age": 53,
+     "cash": 35
+    }
+   },
+   "N60-3/node26": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 0,
+     "won": 0,
+     "lost": 2,
+     "elections": 2,
+     "age": 42,
+     "cash": 13
+    }
+   },
+   "N60-3/node22": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 0,
+     "won": 0,
+     "lost": 2,
+     "elections": 2,
+     "age": 42,
+     "cash": 13
+    }
+   },
+   "N60-3/chrome": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 0,
+     "won": 0,
+     "lost": 2,
+     "elections": 2,
+     "age": 42,
+     "cash": 13
+    }
+   },
+   "N60-4/node26": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 0,
+     "won": 3,
+     "lost": 1,
+     "elections": 4,
+     "age": 49,
+     "cash": 23
+    }
+   },
+   "N60-4/node22": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 0,
+     "won": 3,
+     "lost": 1,
+     "elections": 4,
+     "age": 49,
+     "cash": 23
+    }
+   },
+   "N60-4/chrome": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 0,
+     "won": 3,
+     "lost": 1,
+     "elections": 4,
+     "age": 49,
+     "cash": 23
+    }
+   },
+   "P62-1/node26": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 3,
+     "lost": 1,
+     "elections": 4,
+     "age": 46,
+     "cash": 0
+    }
+   },
+   "P62-1/node22": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 3,
+     "lost": 1,
+     "elections": 4,
+     "age": 46,
+     "cash": 0
+    }
+   },
+   "P62-1/chrome": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 3,
+     "lost": 1,
+     "elections": 4,
+     "age": 46,
+     "cash": 0
+    }
+   },
+   "P62-2/node26": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 4,
+     "lost": 0,
+     "elections": 4,
+     "age": 49,
+     "cash": 36
+    }
+   },
+   "P62-2/node22": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 4,
+     "lost": 0,
+     "elections": 4,
+     "age": 49,
+     "cash": 36
+    }
+   },
+   "P62-2/chrome": {
+    "pass": true,
+    "checks": {
+     "heldAtMostOne": true,
+     "cashNonNegative": true,
+     "wonLostEqualsElections": true,
+     "ageInRange": true,
+     "funnelPresent": true,
+     "noErrors": true
+    },
+    "outcome": {
+     "held": 1,
+     "won": 4,
+     "lost": 0,
+     "elections": 4,
+     "age": 49,
+     "cash": 36
+    }
+   }
+  },
+  "failures": []
+ },
+ "resume": {
+  "source": "docs/ch62/raw/resume-matrix.json",
+  "producers": {
+   "P62-1": {
+    "node26": {
+     "runtime": "v26.14.0",
+     "browser": null,
+     "q16": {
+      "bytes": 2405525,
+      "sha256": "0747eaad624e40e4aa813fdf47329727ef3e3849512833dfee3ecd2d9db26169"
+     },
+     "entry": {
+      "app": "republic-route",
+      "schema": "republic-route/1",
+      "route": {
+       "ruleset": "portable",
+       "version": "ch62-opt-1",
+       "seed": 620101
+      }
+     },
+     "payloadTopKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "noBrainFieldsInSave": true,
+     "matchesDirectQ16": true,
+     "traceQs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "peakRssKb": 289880
+    },
+    "node22": {
+     "runtime": "v26.14.0",
+     "browser": null,
+     "q16": {
+      "bytes": 2405525,
+      "sha256": "0747eaad624e40e4aa813fdf47329727ef3e3849512833dfee3ecd2d9db26169"
+     },
+     "entry": {
+      "app": "republic-route",
+      "schema": "republic-route/1",
+      "route": {
+       "ruleset": "portable",
+       "version": "ch62-opt-1",
+       "seed": 620101
+      }
+     },
+     "payloadTopKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "noBrainFieldsInSave": true,
+     "matchesDirectQ16": true,
+     "traceQs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "peakRssKb": 289340
+    },
+    "chrome": {
+     "runtime": "v26.14.0",
+     "browser": "159.0.8154.6",
+     "q16": {
+      "bytes": 2405525,
+      "sha256": "0747eaad624e40e4aa813fdf47329727ef3e3849512833dfee3ecd2d9db26169"
+     },
+     "entry": {
+      "app": "republic-route",
+      "schema": "republic-route/1",
+      "route": {
+       "ruleset": "portable",
+       "version": "ch62-opt-1",
+       "seed": 620101
+      }
+     },
+     "payloadTopKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "noBrainFieldsInSave": true,
+     "matchesDirectQ16": true,
+     "traceQs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "peakRssKb": null
+    }
+   },
+   "P62-2": {
+    "node26": {
+     "runtime": "v26.14.0",
+     "browser": null,
+     "q16": {
+      "bytes": 2270803,
+      "sha256": "8024cea6d7de41f0d0244ce3f68ba0fea4e9950fed2a4221fbef8fefc36ed8e6"
+     },
+     "entry": {
+      "app": "republic-route",
+      "schema": "republic-route/1",
+      "route": {
+       "ruleset": "portable",
+       "version": "ch62-opt-1",
+       "seed": 620203
+      }
+     },
+     "payloadTopKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "noBrainFieldsInSave": true,
+     "matchesDirectQ16": true,
+     "traceQs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "peakRssKb": 279544
+    },
+    "node22": {
+     "runtime": "v26.14.0",
+     "browser": null,
+     "q16": {
+      "bytes": 2270803,
+      "sha256": "8024cea6d7de41f0d0244ce3f68ba0fea4e9950fed2a4221fbef8fefc36ed8e6"
+     },
+     "entry": {
+      "app": "republic-route",
+      "schema": "republic-route/1",
+      "route": {
+       "ruleset": "portable",
+       "version": "ch62-opt-1",
+       "seed": 620203
+      }
+     },
+     "payloadTopKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "noBrainFieldsInSave": true,
+     "matchesDirectQ16": true,
+     "traceQs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "peakRssKb": 298460
+    },
+    "chrome": {
+     "runtime": "v26.14.0",
+     "browser": "159.0.8154.6",
+     "q16": {
+      "bytes": 2270803,
+      "sha256": "8024cea6d7de41f0d0244ce3f68ba0fea4e9950fed2a4221fbef8fefc36ed8e6"
+     },
+     "entry": {
+      "app": "republic-route",
+      "schema": "republic-route/1",
+      "route": {
+       "ruleset": "portable",
+       "version": "ch62-opt-1",
+       "seed": 620203
+      }
+     },
+     "payloadTopKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "noBrainFieldsInSave": true,
+     "matchesDirectQ16": true,
+     "traceQs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "peakRssKb": null
+    }
+   }
+  },
+  "producerPass": true,
+  "resumes": [
+   {
+    "job": "P62-1",
+    "pair": "node26-to-node22",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-1",
+    "pair": "node26-to-chrome",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-1",
+    "pair": "node22-to-node26",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-1",
+    "pair": "node22-to-chrome",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-1",
+    "pair": "chrome-to-node26",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-1",
+    "pair": "chrome-to-node22",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-2",
+    "pair": "node26-to-node22",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-2",
+    "pair": "node26-to-chrome",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-2",
+    "pair": "node22-to-node26",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-2",
+    "pair": "node22-to-chrome",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-2",
+    "pair": "chrome-to-node26",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   },
+   {
+    "job": "P62-2",
+    "pair": "chrome-to-node22",
+    "exact": true,
+    "q16RoundtripExact": true,
+    "diffCount": 0
+   }
+  ],
+  "resumePass": true,
+  "saveTopKeys": {
+   "P62-1/node26": {
+    "topKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true
+   },
+   "P62-1/node22": {
+    "topKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true
+   },
+   "P62-1/chrome": {
+    "topKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true
+   },
+   "P62-2/node26": {
+    "topKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true
+   },
+   "P62-2/node22": {
+    "topKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true
+   },
+   "P62-2/chrome": {
+    "topKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true
+   }
+  },
+  "failures": []
+ },
+ "desktop": {
+  "source": "docs/ch62/raw/desktop/ui.json",
+  "summary": {
+   "candidateFlowPass": true,
+   "rejectionPass": true,
+   "legacyParityPass": true,
+   "referenceQ16MatchesDirect": true,
+   "appErrors": []
+  },
+  "referenceCheck": {
+   "q16MatchesDirectRun": true,
+   "ref": {
+    "schema": "ch62-desktop-reference/1",
+    "q16BeforeDismiss": {
+     "bytes": 2160994,
+     "sha256": "4f0cb31bf71dbba803196f710ff7f5c952565dceb8360030bbd4151ad717be2e"
+    },
+    "q16": {
+     "bytes": 2160455,
+     "sha256": "827d03fe08a83baa88c52c143f1f2fb26decf9da190a2fdf34217cd586ef5dcb"
+    },
+    "quarters": [
+     {
+      "q": 17,
+      "bytes": 2221256,
+      "sha256": "aafbd296e00129258537f6d81cd9e7b2d3a73a7ecd6ef8e833fa571a7f33ad0a",
+      "stateQ": 17
+     },
+     {
+      "q": 18,
+      "bytes": 2284794,
+      "sha256": "e193cb92e66745fda095ca07ff49797d2d21556aa47eeba0879df8630741c6e0",
+      "stateQ": 18
+     },
+     {
+      "q": 19,
+      "bytes": 2386668,
+      "sha256": "0367a89d5cef3e7b2408f695946f17fe0d997cf2be310e2061a538dc19139299",
+      "stateQ": 19
+     }
+    ],
+    "pendingMoments": 1
+   }
+  },
+  "rejectionCases": {
+   "unversioned_plain_legacy": {
+    "activeUnchanged": true,
+    "message": "This save has no rules version. Candidate mode will not load an unversioned legacy save. Your current game is untouched."
+   },
+   "wrong_version": {
+    "activeUnchanged": true,
+    "message": "This save uses another rules version. This candidate will not load it. Your current game is untouched."
+   },
+   "other_candidate_version": {
+    "activeUnchanged": true,
+    "message": "This save uses another rules version. This candidate will not load it. Your current game is untouched."
+   },
+   "wrong_seed": {
+    "activeUnchanged": true,
+    "message": "This save belongs to a different seed. This candidate will not load it as a mixed state. Your current game is untouched."
+   },
+   "wrong_ruleset": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (UNKNOWN_RULESET). Your current game is untouched."
+   },
+   "unknown_envelope_field": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (ENVELOPE_UNKNOWN_FIELD). Your current game is untouched."
+   },
+   "unknown_route_field": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (ROUTE_METADATA_UNKNOWN). Your current game is untouched."
+   },
+   "missing_route": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (ENVELOPE_MISSING_FIELD). Your current game is untouched."
+   },
+   "malformed_json": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (INVALID_JSON). Your current game is untouched."
+   },
+   "payload_metadata_injected": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (PAYLOAD_METADATA_CONFLICT). Your current game is untouched."
+   }
+  },
+  "legacyParity": {
+   "slot1RawEqual": true,
+   "slot1TextEqual": true,
+   "autoRawEqual": true,
+   "exportTextEqual": true,
+   "exportSuggestedEqual": true,
+   "loadedSlot1Equal": true,
+   "importQ16Equal": true,
+   "routeStateLegacy": true
+  },
+  "continueFlow": [
+   {
+    "q": 18,
+    "routeOk": true,
+    "sha256": "e193cb92e66745fda095ca07ff49797d2d21556aa47eeba0879df8630741c6e0",
+    "bytes": 2284794,
+    "matchesReference": true
+   },
+   {
+    "q": 19,
+    "routeOk": true,
+    "sha256": "0367a89d5cef3e7b2408f695946f17fe0d997cf2be310e2061a538dc19139299",
+    "bytes": 2386668,
+    "matchesReference": true
+   }
+  ],
+  "exportQ17": {
+   "suggested": "republic-NC-Q2-2031.json",
+   "route": {
+    "ok": true,
+    "app": "republic-route",
+    "schema": "republic-route/1",
+    "route": {
+     "ruleset": "portable",
+     "version": "ch62-opt-1",
+     "seed": 620101
+    },
+    "keys": [
+     "app",
+     "payload",
+     "route",
+     "schema"
+    ],
+    "rkeys": [
+     "ruleset",
+     "seed",
+     "version"
+    ],
+    "payloadBytes": 2221256,
+    "payloadSha256": "aafbd296e00129258537f6d81cd9e7b2d3a73a7ecd6ef8e833fa571a7f33ad0a"
+   },
+   "matchesReferenceQ17": true,
+   "equalsUnpackedAutosave": true,
+   "bytes": 2470421
+  }
+ },
+ "gates": {
+  "source": "docs/ch62/raw/gates.json",
+  "summary": {
+   "total": 12,
+   "pass": 12,
+   "fail": 0,
+   "failures": [],
+   "originalNode22FrozenFailureVisible": true,
+   "candidateOptAllPass": true
+  },
+  "runs": [
+   {
+    "id": "original-frozen-node26",
+    "ctx": "original",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 20174,
+    "log": "docs/ch62/raw/gates/original-frozen-node26.log"
+   },
+   {
+    "id": "original-budget-node26",
+    "ctx": "original",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 3876,
+    "log": "docs/ch62/raw/gates/original-budget-node26.log"
+   },
+   {
+    "id": "original-provenance-node26",
+    "ctx": "original",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 480,
+    "log": "docs/ch62/raw/gates/original-provenance-node26.log"
+   },
+   {
+    "id": "original-frozen-node22",
+    "ctx": "original",
+    "runtime": "node22",
+    "exit": 1,
+    "expectedFailure": true,
+    "reasonObserved": true,
+    "pass": true,
+    "ms": 31429,
+    "log": "docs/ch62/raw/gates/original-frozen-node22.log"
+   },
+   {
+    "id": "original-budget-node22",
+    "ctx": "original",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 8315,
+    "log": "docs/ch62/raw/gates/original-budget-node22.log"
+   },
+   {
+    "id": "original-provenance-node22",
+    "ctx": "original",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 905,
+    "log": "docs/ch62/raw/gates/original-provenance-node22.log"
+   },
+   {
+    "id": "candidate-opt-frozen-node26",
+    "ctx": "candidate",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 66787,
+    "log": "docs/ch62/raw/gates/candidate-opt-frozen-node26.log"
+   },
+   {
+    "id": "candidate-opt-budget-node26",
+    "ctx": "candidate",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 8702,
+    "log": "docs/ch62/raw/gates/candidate-opt-budget-node26.log"
+   },
+   {
+    "id": "candidate-opt-provenance-node26",
+    "ctx": "candidate",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 646,
+    "log": "docs/ch62/raw/gates/candidate-opt-provenance-node26.log"
+   },
+   {
+    "id": "candidate-opt-frozen-node22",
+    "ctx": "candidate",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 70110,
+    "log": "docs/ch62/raw/gates/candidate-opt-frozen-node22.log"
+   },
+   {
+    "id": "candidate-opt-budget-node22",
+    "ctx": "candidate",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 10381,
+    "log": "docs/ch62/raw/gates/candidate-opt-budget-node22.log"
+   },
+   {
+    "id": "candidate-opt-provenance-node22",
+    "ctx": "candidate",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 775,
+    "log": "docs/ch62/raw/gates/candidate-opt-provenance-node22.log"
+   }
+  ]
+ },
+ "longCareer": {
+  "source": "docs/ch62/raw/long-career.json",
+  "job": {
+   "id": "L62-1",
+   "strategy": "climber",
+   "st": "OR",
+   "pt": "D",
+   "sd": 620307,
+   "q": 128
+  },
+  "comparisons": {
+   "opt-node26-vs-ct-node26": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "traceLength": 129
+   },
+   "opt-node22-vs-ct-node22": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "traceLength": 129
+   },
+   "opt-node26-vs-opt-node22": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "traceLength": 129
+   },
+   "ct-node26-vs-ct-node22": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "traceLength": 129
+   }
+  },
+  "runs": {
+   "ct/node26": {
+    "q": 128,
+    "runtime": "v26.14.0",
+    "summary": {
+     "q": 128,
+     "held": 1,
+     "age": 61,
+     "cash": 22,
+     "off": 5,
+     "run": "pres",
+     "en": {
+      "yr": 2058,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 9,
+     "won": 5,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "uss",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "ush",
+      "ush",
+      "pres"
+     ],
+     "first": {
+      "State House": 1,
+      "Citizen": 7,
+      "U.S. House": 95,
+      "U.S. Senate": 103
+     },
+     "bills": {
+      "filed": 10,
+      "enacted": 0,
+      "died": 0,
+      "tried": 20
+     },
+     "funnelKeys": 6,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 32112,
+     "stepsMs": 22608.3
+    },
+    "peakRssKb": 522164,
+    "cacheStats": null,
+    "traceHash": "7d1f997e4905bbc2eea0e8a2e29b14be8eed57724bf040bd45752f1e912d01f2"
+   },
+   "opt/node26": {
+    "q": 128,
+    "runtime": "v26.14.0",
+    "summary": {
+     "q": 128,
+     "held": 1,
+     "age": 61,
+     "cash": 22,
+     "off": 5,
+     "run": "pres",
+     "en": {
+      "yr": 2058,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 9,
+     "won": 5,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "uss",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "ush",
+      "ush",
+      "pres"
+     ],
+     "first": {
+      "State House": 1,
+      "Citizen": 7,
+      "U.S. House": 95,
+      "U.S. Senate": 103
+     },
+     "bills": {
+      "filed": 10,
+      "enacted": 0,
+      "died": 0,
+      "tried": 20
+     },
+     "funnelKeys": 6,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 39549.9,
+     "stepsMs": 28885.6
+    },
+    "peakRssKb": 592676,
+    "cacheStats": {
+     "exp": {
+      "calls": 175670,
+      "hits": 30299,
+      "evicted": 79229,
+      "peak": 65536,
+      "cap": 65536
+     },
+     "log": {
+      "calls": 108596,
+      "hits": 45915,
+      "evicted": 0,
+      "peak": 62681,
+      "cap": 65536
+     },
+     "log10": {
+      "calls": 107117,
+      "hits": 90599,
+      "evicted": 134,
+      "peak": 16384,
+      "cap": 16384
+     },
+     "sin": {
+      "calls": 2898570,
+      "hits": 2505909,
+      "evicted": 261589,
+      "peak": 131072,
+      "cap": 131072
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "evicted": 0,
+      "peak": 0,
+      "cap": 65536
+     },
+     "sqrt": {
+      "calls": 22585,
+      "hits": 20555,
+      "evicted": 0,
+      "peak": 2030,
+      "cap": 16384
+     },
+     "tanh": {
+      "calls": 21668,
+      "hits": 873,
+      "evicted": 0,
+      "peak": 10356,
+      "cap": 16384
+     },
+     "power": {
+      "calls": 1659037,
+      "hits": 1350725,
+      "evicted": 177240,
+      "peak": 131072,
+      "cap": 131072
+     }
+    },
+    "traceHash": "7d1f997e4905bbc2eea0e8a2e29b14be8eed57724bf040bd45752f1e912d01f2"
+   },
+   "ct/node22": {
+    "q": 128,
+    "runtime": "v22.24.0",
+    "summary": {
+     "q": 128,
+     "held": 1,
+     "age": 61,
+     "cash": 22,
+     "off": 5,
+     "run": "pres",
+     "en": {
+      "yr": 2058,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 9,
+     "won": 5,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "uss",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "ush",
+      "ush",
+      "pres"
+     ],
+     "first": {
+      "State House": 1,
+      "Citizen": 7,
+      "U.S. House": 95,
+      "U.S. Senate": 103
+     },
+     "bills": {
+      "filed": 10,
+      "enacted": 0,
+      "died": 0,
+      "tried": 20
+     },
+     "funnelKeys": 6,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 63909.4,
+     "stepsMs": 46925.7
+    },
+    "peakRssKb": 558184,
+    "cacheStats": null,
+    "traceHash": "7d1f997e4905bbc2eea0e8a2e29b14be8eed57724bf040bd45752f1e912d01f2"
+   },
+   "opt/node22": {
+    "q": 128,
+    "runtime": "v22.24.0",
+    "summary": {
+     "q": 128,
+     "held": 1,
+     "age": 61,
+     "cash": 22,
+     "off": 5,
+     "run": "pres",
+     "en": {
+      "yr": 2058,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 9,
+     "won": 5,
+     "lost": 4,
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "uss",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "ush",
+      "ush",
+      "pres"
+     ],
+     "first": {
+      "State House": 1,
+      "Citizen": 7,
+      "U.S. House": 95,
+      "U.S. Senate": 103
+     },
+     "bills": {
+      "filed": 10,
+      "enacted": 0,
+      "died": 0,
+      "tried": 20
+     },
+     "funnelKeys": 6,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 42853.8,
+     "stepsMs": 28653.7
+    },
+    "peakRssKb": 679028,
+    "cacheStats": {
+     "exp": {
+      "calls": 175670,
+      "hits": 30299,
+      "evicted": 79229,
+      "peak": 65536,
+      "cap": 65536
+     },
+     "log": {
+      "calls": 108596,
+      "hits": 45915,
+      "evicted": 0,
+      "peak": 62681,
+      "cap": 65536
+     },
+     "log10": {
+      "calls": 116863,
+      "hits": 100345,
+      "evicted": 134,
+      "peak": 16384,
+      "cap": 16384
+     },
+     "sin": {
+      "calls": 2918062,
+      "hits": 2525401,
+      "evicted": 261589,
+      "peak": 131072,
+      "cap": 131072
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "evicted": 0,
+      "peak": 0,
+      "cap": 65536
+     },
+     "sqrt": {
+      "calls": 22585,
+      "hits": 20555,
+      "evicted": 0,
+      "peak": 2030,
+      "cap": 16384
+     },
+     "tanh": {
+      "calls": 21668,
+      "hits": 873,
+      "evicted": 0,
+      "peak": 10356,
+      "cap": 16384
+     },
+     "power": {
+      "calls": 1659037,
+      "hits": 1350725,
+      "evicted": 177240,
+      "peak": 131072,
+      "cap": 131072
+     }
+    },
+    "traceHash": "7d1f997e4905bbc2eea0e8a2e29b14be8eed57724bf040bd45752f1e912d01f2"
+   }
+  },
+  "cacheBounds": [
+   {
+    "run": "opt/node26",
+    "name": "exp",
+    "peak": 65536,
+    "cap": 65536,
+    "hits": 30299,
+    "calls": 175670,
+    "evicted": 79229,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node26",
+    "name": "log",
+    "peak": 62681,
+    "cap": 65536,
+    "hits": 45915,
+    "calls": 108596,
+    "evicted": 0,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node26",
+    "name": "log10",
+    "peak": 16384,
+    "cap": 16384,
+    "hits": 90599,
+    "calls": 107117,
+    "evicted": 134,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node26",
+    "name": "sin",
+    "peak": 131072,
+    "cap": 131072,
+    "hits": 2505909,
+    "calls": 2898570,
+    "evicted": 261589,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node26",
+    "name": "cos",
+    "peak": 0,
+    "cap": 65536,
+    "hits": 0,
+    "calls": 0,
+    "evicted": 0,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node26",
+    "name": "sqrt",
+    "peak": 2030,
+    "cap": 16384,
+    "hits": 20555,
+    "calls": 22585,
+    "evicted": 0,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node26",
+    "name": "tanh",
+    "peak": 10356,
+    "cap": 16384,
+    "hits": 873,
+    "calls": 21668,
+    "evicted": 0,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node26",
+    "name": "power",
+    "peak": 131072,
+    "cap": 131072,
+    "hits": 1350725,
+    "calls": 1659037,
+    "evicted": 177240,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node22",
+    "name": "exp",
+    "peak": 65536,
+    "cap": 65536,
+    "hits": 30299,
+    "calls": 175670,
+    "evicted": 79229,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node22",
+    "name": "log",
+    "peak": 62681,
+    "cap": 65536,
+    "hits": 45915,
+    "calls": 108596,
+    "evicted": 0,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node22",
+    "name": "log10",
+    "peak": 16384,
+    "cap": 16384,
+    "hits": 100345,
+    "calls": 116863,
+    "evicted": 134,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node22",
+    "name": "sin",
+    "peak": 131072,
+    "cap": 131072,
+    "hits": 2525401,
+    "calls": 2918062,
+    "evicted": 261589,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node22",
+    "name": "cos",
+    "peak": 0,
+    "cap": 65536,
+    "hits": 0,
+    "calls": 0,
+    "evicted": 0,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node22",
+    "name": "sqrt",
+    "peak": 2030,
+    "cap": 16384,
+    "hits": 20555,
+    "calls": 22585,
+    "evicted": 0,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node22",
+    "name": "tanh",
+    "peak": 10356,
+    "cap": 16384,
+    "hits": 873,
+    "calls": 21668,
+    "evicted": 0,
+    "withinCap": true
+   },
+   {
+    "run": "opt/node22",
+    "name": "power",
+    "peak": 131072,
+    "cap": 131072,
+    "hits": 1350725,
+    "calls": 1659037,
+    "evicted": 177240,
+    "withinCap": true
+   }
+  ],
+  "failures": []
+ },
+ "benchmark": {
+  "source": "docs/ch62/raw/bench-summary.json",
+  "design": {
+   "host": "Node v26.14.0 Windows one process per run, sequential",
+   "jobs": [
+    "B62-1",
+    "B62-2"
+   ],
+   "arms": [
+    "legacy",
+    "ct",
+    "opt"
+   ],
+   "warmup": "one excluded run per map arm per job",
+   "rounds": 3,
+   "sweepsPerRound": 2,
+   "samplesPerArmPerJob": 6,
+   "orders": "round 1 forward/reverse; round 2 reverse/forward; round 3 forward/reverse over [legacy,ct,opt]",
+   "note": "stepsMs = strategy.quarter + game tick only (observer after() measured separately); autosaveMs/bytes = saveStored() last quarter (route-aware packed in candidate, packed plain in legacy); plainMs/bytes = saveText(); routePersist = explicit route envelope before packing; totalMs = in-process run from harness load through measurements."
+  },
+  "jobs": {
+   "B62-1": {
+    "legacy": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       1551.586,
+       1584.062,
+       1628.851,
+       1596.003,
+       1544.633,
+       1758.313
+      ],
+      "observerMs": [
+       50.299,
+       50.241,
+       52.155,
+       51.722,
+       47.522,
+       50.144
+      ],
+      "plainMs": [
+       19.013,
+       18.075,
+       20.294,
+       18.26,
+       21.767,
+       17.525
+      ],
+      "autosaveMs": [
+       191.47,
+       224.727,
+       204.98,
+       185.438,
+       194.097,
+       181.034
+      ],
+      "routePersistMs": [
+       19.013,
+       18.075,
+       20.294,
+       18.26,
+       21.767,
+       17.525
+      ],
+      "totalMs": [
+       1907.314,
+       1954.89,
+       2010.093,
+       1934.625,
+       1888.97,
+       2103.933
+      ],
+      "processMs": [
+       1972,
+       2024,
+       2080,
+       1999,
+       1956,
+       2176
+      ],
+      "loadMs": [
+       88.004,
+       71.782,
+       96.617,
+       76.616,
+       74.74,
+       88.623
+      ],
+      "peakRssKb": [
+       187796,
+       185432,
+       186656,
+       187508,
+       186052,
+       186540
+      ],
+      "plainBytes": [
+       2986403,
+       2986403,
+       2986403,
+       2986403,
+       2986403,
+       2986403
+      ],
+      "autosaveBytes": [
+       1473330,
+       1473330,
+       1473330,
+       1473330,
+       1473330,
+       1473330
+      ],
+      "routePersistBytes": [
+       2986403,
+       2986403,
+       2986403,
+       2986403,
+       2986403,
+       2986403
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 1590.032,
+       "p95": 1758.313,
+       "min": 1544.633,
+       "max": 1758.313
+      },
+      "observerMs": {
+       "median": 50.27,
+       "p95": 52.155,
+       "min": 47.522,
+       "max": 52.155
+      },
+      "plainMs": {
+       "median": 18.637,
+       "p95": 21.767,
+       "min": 17.525,
+       "max": 21.767
+      },
+      "autosaveMs": {
+       "median": 192.784,
+       "p95": 224.727,
+       "min": 181.034,
+       "max": 224.727
+      },
+      "routePersistMs": {
+       "median": 18.637,
+       "p95": 21.767,
+       "min": 17.525,
+       "max": 21.767
+      },
+      "totalMs": {
+       "median": 1944.758,
+       "p95": 2103.933,
+       "min": 1888.97,
+       "max": 2103.933
+      },
+      "processMs": {
+       "median": 2011.5,
+       "p95": 2176,
+       "min": 1956,
+       "max": 2176
+      },
+      "loadMs": {
+       "median": 82.31,
+       "p95": 96.617,
+       "min": 71.782,
+       "max": 96.617
+      },
+      "peakRssKb": {
+       "median": 186598,
+       "p95": 187796,
+       "min": 185432,
+       "max": 187796
+      },
+      "plainBytes": {
+       "median": 2986403,
+       "max": 2986403,
+       "min": 2986403
+      },
+      "autosaveBytes": {
+       "median": 1473330,
+       "max": 1473330,
+       "min": 1473330
+      },
+      "routePersistBytes": {
+       "median": 2986403,
+       "max": 2986403,
+       "min": 2986403
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "autosaveMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "totalMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "peakRssKb": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 1,
+     "autosaveMedianRatioToLegacyMedian": 1,
+     "totalMedianRatioToLegacyMedian": 1,
+     "peakRssMedianKb": 186598,
+     "target10pctMet": true,
+     "finalHashes": [
+      "5708655ce0d3196565d97f3c8354c51332dbc3824662737871696e96d8ac69b7"
+     ],
+     "errors": 0
+    },
+    "ct": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       5122.338,
+       5097.314,
+       5123.467,
+       5336.044,
+       5255.022,
+       5078.53
+      ],
+      "observerMs": [
+       214.954,
+       215.231,
+       209.951,
+       224.642,
+       224.313,
+       216.832
+      ],
+      "plainMs": [
+       19.589,
+       18.828,
+       18.64,
+       18.788,
+       17.681,
+       19.995
+      ],
+      "autosaveMs": [
+       222.816,
+       217.116,
+       242.222,
+       227.376,
+       227.508,
+       245.975
+      ],
+      "routePersistMs": [
+       35.413,
+       27.258,
+       26.364,
+       28.237,
+       34.329,
+       27.639
+      ],
+      "totalMs": [
+       5893.362,
+       5888.75,
+       5922.304,
+       6126.232,
+       6055.923,
+       5881.333
+      ],
+      "processMs": [
+       5961,
+       5970,
+       5994,
+       6194,
+       6122,
+       5946
+      ],
+      "loadMs": [
+       265.292,
+       294.212,
+       282.036,
+       278.664,
+       284.155,
+       280.19
+      ],
+      "peakRssKb": [
+       217280,
+       220544,
+       222892,
+       222848,
+       212684,
+       224188
+      ],
+      "plainBytes": [
+       3106526,
+       3106526,
+       3106526,
+       3106526,
+       3106526,
+       3106526
+      ],
+      "autosaveBytes": [
+       1552524,
+       1552524,
+       1552524,
+       1552524,
+       1552524,
+       1552524
+      ],
+      "routePersistBytes": [
+       3442547,
+       3442547,
+       3442547,
+       3442547,
+       3442547,
+       3442547
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 5122.903,
+       "p95": 5336.044,
+       "min": 5078.53,
+       "max": 5336.044
+      },
+      "observerMs": {
+       "median": 216.031,
+       "p95": 224.642,
+       "min": 209.951,
+       "max": 224.642
+      },
+      "plainMs": {
+       "median": 18.808,
+       "p95": 19.995,
+       "min": 17.681,
+       "max": 19.995
+      },
+      "autosaveMs": {
+       "median": 227.442,
+       "p95": 245.975,
+       "min": 217.116,
+       "max": 245.975
+      },
+      "routePersistMs": {
+       "median": 27.938,
+       "p95": 35.413,
+       "min": 26.364,
+       "max": 35.413
+      },
+      "totalMs": {
+       "median": 5907.833,
+       "p95": 6126.232,
+       "min": 5881.333,
+       "max": 6126.232
+      },
+      "processMs": {
+       "median": 5982,
+       "p95": 6194,
+       "min": 5946,
+       "max": 6194
+      },
+      "loadMs": {
+       "median": 281.113,
+       "p95": 294.212,
+       "min": 265.292,
+       "max": 294.212
+      },
+      "peakRssKb": {
+       "median": 221696,
+       "p95": 224188,
+       "min": 212684,
+       "max": 224188
+      },
+      "plainBytes": {
+       "median": 3106526,
+       "max": 3106526,
+       "min": 3106526
+      },
+      "autosaveBytes": {
+       "median": 1552524,
+       "max": 1552524,
+       "min": 1552524
+      },
+      "routePersistBytes": {
+       "median": 3442547,
+       "max": 3442547,
+       "min": 3442547
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        3.3014,
+        3.2179,
+        3.1454,
+        3.3434,
+        3.4021,
+        2.8883
+       ],
+       "median": 3.2596,
+       "min": 2.8883,
+       "max": 3.4021
+      },
+      "autosaveMs": {
+       "ratios": [
+        1.1637,
+        0.9661,
+        1.1817,
+        1.2262,
+        1.1721,
+        1.3587
+       ],
+       "median": 1.1769,
+       "min": 0.9661,
+       "max": 1.3587
+      },
+      "totalMs": {
+       "ratios": [
+        3.0899,
+        3.0123,
+        2.9463,
+        3.1666,
+        3.2059,
+        2.7954
+       ],
+       "median": 3.0511,
+       "min": 2.7954,
+       "max": 3.2059
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.0538,
+        1.0538,
+        1.0538,
+        1.0538,
+        1.0538,
+        1.0538
+       ],
+       "median": 1.0538,
+       "min": 1.0538,
+       "max": 1.0538
+      },
+      "peakRssKb": {
+       "ratios": [
+        1.157,
+        1.1894,
+        1.1941,
+        1.1885,
+        1.1431,
+        1.2018
+       ],
+       "median": 1.1889,
+       "min": 1.1431,
+       "max": 1.2018
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 3.2219,
+     "autosaveMedianRatioToLegacyMedian": 1.1798,
+     "totalMedianRatioToLegacyMedian": 3.0378,
+     "peakRssMedianKb": 221696,
+     "target10pctMet": false,
+     "finalHashes": [
+      "f9562216be739f239f564efaf58e7b5a2d5ee96e722a1660c809874b215fab71"
+     ],
+     "errors": 0
+    },
+    "opt": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       3078.231,
+       2957.448,
+       3047.266,
+       3006.952,
+       2988.083,
+       3084.551
+      ],
+      "observerMs": [
+       62.025,
+       64.331,
+       64.792,
+       61.297,
+       61.672,
+       63.812
+      ],
+      "plainMs": [
+       18.046,
+       21.535,
+       21.158,
+       20.095,
+       22.328,
+       17.747
+      ],
+      "autosaveMs": [
+       221.403,
+       273.598,
+       222.958,
+       231.599,
+       238.072,
+       216.615
+      ],
+      "routePersistMs": [
+       26.121,
+       27.066,
+       26.861,
+       29.888,
+       25.649,
+       26.946
+      ],
+      "totalMs": [
+       3536.163,
+       3469.422,
+       3519.915,
+       3486.42,
+       3466.498,
+       3539.006
+      ],
+      "processMs": [
+       3607,
+       3539,
+       3591,
+       3555,
+       3533,
+       3608
+      ],
+      "loadMs": [
+       114.683,
+       113.775,
+       124.003,
+       124.055,
+       118.715,
+       117.649
+      ],
+      "peakRssKb": [
+       240144,
+       241004,
+       241900,
+       242204,
+       242028,
+       247816
+      ],
+      "plainBytes": [
+       3106526,
+       3106526,
+       3106526,
+       3106526,
+       3106526,
+       3106526
+      ],
+      "autosaveBytes": [
+       1551893,
+       1551893,
+       1551893,
+       1551893,
+       1551893,
+       1551893
+      ],
+      "routePersistBytes": [
+       3442548,
+       3442548,
+       3442548,
+       3442548,
+       3442548,
+       3442548
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 3027.109,
+       "p95": 3084.551,
+       "min": 2957.448,
+       "max": 3084.551
+      },
+      "observerMs": {
+       "median": 62.918,
+       "p95": 64.792,
+       "min": 61.297,
+       "max": 64.792
+      },
+      "plainMs": {
+       "median": 20.627,
+       "p95": 22.328,
+       "min": 17.747,
+       "max": 22.328
+      },
+      "autosaveMs": {
+       "median": 227.279,
+       "p95": 273.598,
+       "min": 216.615,
+       "max": 273.598
+      },
+      "routePersistMs": {
+       "median": 26.904,
+       "p95": 29.888,
+       "min": 25.649,
+       "max": 29.888
+      },
+      "totalMs": {
+       "median": 3503.168,
+       "p95": 3539.006,
+       "min": 3466.498,
+       "max": 3539.006
+      },
+      "processMs": {
+       "median": 3573,
+       "p95": 3608,
+       "min": 3533,
+       "max": 3608
+      },
+      "loadMs": {
+       "median": 118.182,
+       "p95": 124.055,
+       "min": 113.775,
+       "max": 124.055
+      },
+      "peakRssKb": {
+       "median": 241964,
+       "p95": 247816,
+       "min": 240144,
+       "max": 247816
+      },
+      "plainBytes": {
+       "median": 3106526,
+       "max": 3106526,
+       "min": 3106526
+      },
+      "autosaveBytes": {
+       "median": 1551893,
+       "max": 1551893,
+       "min": 1551893
+      },
+      "routePersistBytes": {
+       "median": 3442548,
+       "max": 3442548,
+       "min": 3442548
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        1.9839,
+        1.867,
+        1.8708,
+        1.8841,
+        1.9345,
+        1.7543
+       ],
+       "median": 1.8774,
+       "min": 1.7543,
+       "max": 1.9839
+      },
+      "autosaveMs": {
+       "ratios": [
+        1.1563,
+        1.2175,
+        1.0877,
+        1.2489,
+        1.2266,
+        1.1965
+       ],
+       "median": 1.207,
+       "min": 1.0877,
+       "max": 1.2489
+      },
+      "totalMs": {
+       "ratios": [
+        1.854,
+        1.7747,
+        1.7511,
+        1.8021,
+        1.8351,
+        1.6821
+       ],
+       "median": 1.7884,
+       "min": 1.6821,
+       "max": 1.854
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.0533,
+        1.0533,
+        1.0533,
+        1.0533,
+        1.0533,
+        1.0533
+       ],
+       "median": 1.0533,
+       "min": 1.0533,
+       "max": 1.0533
+      },
+      "peakRssKb": {
+       "ratios": [
+        1.2787,
+        1.2997,
+        1.296,
+        1.2917,
+        1.3009,
+        1.3285
+       ],
+       "median": 1.2978,
+       "min": 1.2787,
+       "max": 1.3285
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 1.9038,
+     "autosaveMedianRatioToLegacyMedian": 1.1789,
+     "totalMedianRatioToLegacyMedian": 1.8013,
+     "peakRssMedianKb": 241964,
+     "target10pctMet": false,
+     "finalHashes": [
+      "f9562216be739f239f564efaf58e7b5a2d5ee96e722a1660c809874b215fab71"
+     ],
+     "errors": 0
+    }
+   },
+   "B62-2": {
+    "legacy": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       1457.624,
+       1543.1,
+       1573.407,
+       1559.91,
+       1658.456,
+       1469.069
+      ],
+      "observerMs": [
+       46.558,
+       46.763,
+       50.366,
+       49.558,
+       50.83,
+       42.904
+      ],
+      "plainMs": [
+       16.733,
+       18.816,
+       18.741,
+       16.883,
+       17.491,
+       16.247
+      ],
+      "autosaveMs": [
+       220.187,
+       230.352,
+       207.379,
+       187.912,
+       228.426,
+       198.579
+      ],
+      "routePersistMs": [
+       16.733,
+       18.816,
+       18.741,
+       16.883,
+       17.491,
+       16.247
+      ],
+      "totalMs": [
+       1840.269,
+       1924.148,
+       1954.811,
+       1890.56,
+       2039.016,
+       1801.525
+      ],
+      "processMs": [
+       1919,
+       1989,
+       2034,
+       1960,
+       2108,
+       1875
+      ],
+      "loadMs": [
+       92.392,
+       79.478,
+       98.179,
+       70.761,
+       77.599,
+       69.273
+      ],
+      "peakRssKb": [
+       186612,
+       186708,
+       186556,
+       187156,
+       187600,
+       187784
+      ],
+      "plainBytes": [
+       2947805,
+       2947805,
+       2947805,
+       2947805,
+       2947805,
+       2947805
+      ],
+      "autosaveBytes": [
+       1482522,
+       1482522,
+       1482522,
+       1482522,
+       1482522,
+       1482522
+      ],
+      "routePersistBytes": [
+       2947805,
+       2947805,
+       2947805,
+       2947805,
+       2947805,
+       2947805
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 1551.505,
+       "p95": 1658.456,
+       "min": 1457.624,
+       "max": 1658.456
+      },
+      "observerMs": {
+       "median": 48.16,
+       "p95": 50.83,
+       "min": 42.904,
+       "max": 50.83
+      },
+      "plainMs": {
+       "median": 17.187,
+       "p95": 18.816,
+       "min": 16.247,
+       "max": 18.816
+      },
+      "autosaveMs": {
+       "median": 213.783,
+       "p95": 230.352,
+       "min": 187.912,
+       "max": 230.352
+      },
+      "routePersistMs": {
+       "median": 17.187,
+       "p95": 18.816,
+       "min": 16.247,
+       "max": 18.816
+      },
+      "totalMs": {
+       "median": 1907.354,
+       "p95": 2039.016,
+       "min": 1801.525,
+       "max": 2039.016
+      },
+      "processMs": {
+       "median": 1974.5,
+       "p95": 2108,
+       "min": 1875,
+       "max": 2108
+      },
+      "loadMs": {
+       "median": 78.538,
+       "p95": 98.179,
+       "min": 69.273,
+       "max": 98.179
+      },
+      "peakRssKb": {
+       "median": 186932,
+       "p95": 187784,
+       "min": 186556,
+       "max": 187784
+      },
+      "plainBytes": {
+       "median": 2947805,
+       "max": 2947805,
+       "min": 2947805
+      },
+      "autosaveBytes": {
+       "median": 1482522,
+       "max": 1482522,
+       "min": 1482522
+      },
+      "routePersistBytes": {
+       "median": 2947805,
+       "max": 2947805,
+       "min": 2947805
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "autosaveMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "totalMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "peakRssKb": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 1,
+     "autosaveMedianRatioToLegacyMedian": 1,
+     "totalMedianRatioToLegacyMedian": 1,
+     "peakRssMedianKb": 186932,
+     "target10pctMet": true,
+     "finalHashes": [
+      "b05fcab48aaea1429b48951fd1cca434028ccdb4f8f65c22b951fa0bc3cd5ec2"
+     ],
+     "errors": 0
+    },
+    "ct": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       4976.8,
+       4902.588,
+       4967.564,
+       4901.029,
+       4925.407,
+       4561.745
+      ],
+      "observerMs": [
+       111.802,
+       105.798,
+       106.607,
+       106.625,
+       110.904,
+       103.418
+      ],
+      "plainMs": [
+       20.826,
+       16.645,
+       19.295,
+       17.079,
+       18.635,
+       16.306
+      ],
+      "autosaveMs": [
+       227.575,
+       224.454,
+       228.994,
+       219.872,
+       215.198,
+       212.749
+      ],
+      "routePersistMs": [
+       25.795,
+       30.871,
+       26.363,
+       26.547,
+       30.239,
+       25.485
+      ],
+      "totalMs": [
+       5660.853,
+       5622.061,
+       5648.867,
+       5548.31,
+       5605.945,
+       5201.095
+      ],
+      "processMs": [
+       5728,
+       5703,
+       5715,
+       5618,
+       5674,
+       5264
+      ],
+      "loadMs": [
+       279.662,
+       320.263,
+       286.468,
+       264.913,
+       292.645,
+       264.264
+      ],
+      "peakRssKb": [
+       209480,
+       218480,
+       227756,
+       217072,
+       215612,
+       218976
+      ],
+      "plainBytes": [
+       2953351,
+       2953351,
+       2953351,
+       2953351,
+       2953351,
+       2953351
+      ],
+      "autosaveBytes": [
+       1528399,
+       1528399,
+       1528399,
+       1528399,
+       1528399,
+       1528399
+      ],
+      "routePersistBytes": [
+       3276005,
+       3276005,
+       3276005,
+       3276005,
+       3276005,
+       3276005
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 4913.997,
+       "p95": 4976.8,
+       "min": 4561.745,
+       "max": 4976.8
+      },
+      "observerMs": {
+       "median": 106.616,
+       "p95": 111.802,
+       "min": 103.418,
+       "max": 111.802
+      },
+      "plainMs": {
+       "median": 17.857,
+       "p95": 20.826,
+       "min": 16.306,
+       "max": 20.826
+      },
+      "autosaveMs": {
+       "median": 222.163,
+       "p95": 228.994,
+       "min": 212.749,
+       "max": 228.994
+      },
+      "routePersistMs": {
+       "median": 26.455,
+       "p95": 30.871,
+       "min": 25.485,
+       "max": 30.871
+      },
+      "totalMs": {
+       "median": 5614.003,
+       "p95": 5660.853,
+       "min": 5201.095,
+       "max": 5660.853
+      },
+      "processMs": {
+       "median": 5688.5,
+       "p95": 5728,
+       "min": 5264,
+       "max": 5728
+      },
+      "loadMs": {
+       "median": 283.065,
+       "p95": 320.263,
+       "min": 264.264,
+       "max": 320.263
+      },
+      "peakRssKb": {
+       "median": 217776,
+       "p95": 227756,
+       "min": 209480,
+       "max": 227756
+      },
+      "plainBytes": {
+       "median": 2953351,
+       "max": 2953351,
+       "min": 2953351
+      },
+      "autosaveBytes": {
+       "median": 1528399,
+       "max": 1528399,
+       "min": 1528399
+      },
+      "routePersistBytes": {
+       "median": 3276005,
+       "max": 3276005,
+       "min": 3276005
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        3.4143,
+        3.1771,
+        3.1572,
+        3.1419,
+        2.9699,
+        3.1052
+       ],
+       "median": 3.1495,
+       "min": 2.9699,
+       "max": 3.4143
+      },
+      "autosaveMs": {
+       "ratios": [
+        1.0336,
+        0.9744,
+        1.1042,
+        1.1701,
+        0.9421,
+        1.0714
+       ],
+       "median": 1.0525,
+       "min": 0.9421,
+       "max": 1.1701
+      },
+      "totalMs": {
+       "ratios": [
+        3.0761,
+        2.9218,
+        2.8897,
+        2.9347,
+        2.7493,
+        2.8871
+       ],
+       "median": 2.9058,
+       "min": 2.7493,
+       "max": 3.0761
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.0309,
+        1.0309,
+        1.0309,
+        1.0309,
+        1.0309,
+        1.0309
+       ],
+       "median": 1.0309,
+       "min": 1.0309,
+       "max": 1.0309
+      },
+      "peakRssKb": {
+       "ratios": [
+        1.1225,
+        1.1702,
+        1.2208,
+        1.1598,
+        1.1493,
+        1.1661
+       ],
+       "median": 1.163,
+       "min": 1.1225,
+       "max": 1.2208
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 3.1672,
+     "autosaveMedianRatioToLegacyMedian": 1.0392,
+     "totalMedianRatioToLegacyMedian": 2.9433,
+     "peakRssMedianKb": 217776,
+     "target10pctMet": false,
+     "finalHashes": [
+      "04aac348290aee8389810a7c3adcaefb0b6571b6b6a3eac7f38ec137ba27a487"
+     ],
+     "errors": 0
+    },
+    "opt": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       3207.347,
+       3040.789,
+       3346.178,
+       2923.75,
+       3000.563,
+       3061.869
+      ],
+      "observerMs": [
+       53.819,
+       46.803,
+       50.73,
+       47.383,
+       47.184,
+       52.297
+      ],
+      "plainMs": [
+       17.015,
+       21.354,
+       17.475,
+       16.696,
+       17.981,
+       17.731
+      ],
+      "autosaveMs": [
+       240.22,
+       227.638,
+       212.397,
+       215.911,
+       216.135,
+       242.616
+      ],
+      "routePersistMs": [
+       24.724,
+       26.534,
+       25.744,
+       25.391,
+       25.56,
+       24.863
+      ],
+      "totalMs": [
+       3677.192,
+       3484.999,
+       3776.784,
+       3355.289,
+       3446.575,
+       3519.216
+      ],
+      "processMs": [
+       3745,
+       3573,
+       3841,
+       3424,
+       3513,
+       3583
+      ],
+      "loadMs": [
+       120.82,
+       107.874,
+       112.578,
+       113.879,
+       126.505,
+       107.658
+      ],
+      "peakRssKb": [
+       250064,
+       239156,
+       240880,
+       248084,
+       246636,
+       240568
+      ],
+      "plainBytes": [
+       2953351,
+       2953351,
+       2953351,
+       2953351,
+       2953351,
+       2953351
+      ],
+      "autosaveBytes": [
+       1527755,
+       1527755,
+       1527755,
+       1527755,
+       1527755,
+       1527755
+      ],
+      "routePersistBytes": [
+       3276006,
+       3276006,
+       3276006,
+       3276006,
+       3276006,
+       3276006
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 3051.329,
+       "p95": 3346.178,
+       "min": 2923.75,
+       "max": 3346.178
+      },
+      "observerMs": {
+       "median": 49.056,
+       "p95": 53.819,
+       "min": 46.803,
+       "max": 53.819
+      },
+      "plainMs": {
+       "median": 17.603,
+       "p95": 21.354,
+       "min": 16.696,
+       "max": 21.354
+      },
+      "autosaveMs": {
+       "median": 221.887,
+       "p95": 242.616,
+       "min": 212.397,
+       "max": 242.616
+      },
+      "routePersistMs": {
+       "median": 25.475,
+       "p95": 26.534,
+       "min": 24.724,
+       "max": 26.534
+      },
+      "totalMs": {
+       "median": 3502.108,
+       "p95": 3776.784,
+       "min": 3355.289,
+       "max": 3776.784
+      },
+      "processMs": {
+       "median": 3578,
+       "p95": 3841,
+       "min": 3424,
+       "max": 3841
+      },
+      "loadMs": {
+       "median": 113.228,
+       "p95": 126.505,
+       "min": 107.658,
+       "max": 126.505
+      },
+      "peakRssKb": {
+       "median": 243758,
+       "p95": 250064,
+       "min": 239156,
+       "max": 250064
+      },
+      "plainBytes": {
+       "median": 2953351,
+       "max": 2953351,
+       "min": 2953351
+      },
+      "autosaveBytes": {
+       "median": 1527755,
+       "max": 1527755,
+       "min": 1527755
+      },
+      "routePersistBytes": {
+       "median": 3276006,
+       "max": 3276006,
+       "min": 3276006
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        2.2004,
+        1.9706,
+        2.1267,
+        1.8743,
+        1.8093,
+        2.0842
+       ],
+       "median": 2.0274,
+       "min": 1.8093,
+       "max": 2.2004
+      },
+      "autosaveMs": {
+       "ratios": [
+        1.091,
+        0.9882,
+        1.0242,
+        1.149,
+        0.9462,
+        1.2218
+       ],
+       "median": 1.0576,
+       "min": 0.9462,
+       "max": 1.2218
+      },
+      "totalMs": {
+       "ratios": [
+        1.9982,
+        1.8112,
+        1.932,
+        1.7748,
+        1.6903,
+        1.9535
+       ],
+       "median": 1.8716,
+       "min": 1.6903,
+       "max": 1.9982
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.0305,
+        1.0305,
+        1.0305,
+        1.0305,
+        1.0305,
+        1.0305
+       ],
+       "median": 1.0305,
+       "min": 1.0305,
+       "max": 1.0305
+      },
+      "peakRssKb": {
+       "ratios": [
+        1.34,
+        1.2809,
+        1.2912,
+        1.3255,
+        1.3147,
+        1.2811
+       ],
+       "median": 1.3029,
+       "min": 1.2809,
+       "max": 1.34
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 1.9667,
+     "autosaveMedianRatioToLegacyMedian": 1.0379,
+     "totalMedianRatioToLegacyMedian": 1.8361,
+     "peakRssMedianKb": 243758,
+     "target10pctMet": false,
+     "finalHashes": [
+      "04aac348290aee8389810a7c3adcaefb0b6571b6b6a3eac7f38ec137ba27a487"
+     ],
+     "errors": 0
+    }
+   }
+  },
+  "target": {
+   "limit": "<=+10% steps and total vs comparable legacy",
+   "optAllMet": false
+  }
+ },
+ "profile": {
+  "source": "docs/ch62/raw/profile-summary.json",
+  "sampling": {
+   "profiler": "node --cpu-prof",
+   "intervalUs": 1000,
+   "runsPerArm": 1,
+   "excludedFromBenchmark": true,
+   "note": "sampling adds profiler overhead; use for hot-path ranking only"
+  },
+  "job": "B62-1",
+  "arms": {
+   "legacy": {
+    "run": {
+     "stepsMs": 1693.777,
+     "observerMs": 50.821,
+     "autosaveMs": 216.37,
+     "totalMs": 2072.949,
+     "plainBytes": 2986403
+    },
+    "samples": 1540,
+    "totalSelfMs": 2104.76,
+    "topFiles": [
+     {
+      "file": "office.js",
+      "selfMs": 320.22,
+      "pct": 15.21
+     },
+     {
+      "file": "pack.js",
+      "selfMs": 196.76,
+      "pct": 9.35
+     },
+     {
+      "file": "mind.js",
+      "selfMs": 155.5,
+      "pct": 7.39
+     },
+     {
+      "file": "congress.js",
+      "selfMs": 147.44,
+      "pct": 7.01
+     },
+     {
+      "file": "politics.js",
+      "selfMs": 144.29,
+      "pct": 6.86
+     },
+     {
+      "file": "beliefs.js",
+      "selfMs": 139.93,
+      "pct": 6.65
+     },
+     {
+      "file": "economy.js",
+      "selfMs": 124.55,
+      "pct": 5.92
+     },
+     {
+      "file": "util.js",
+      "selfMs": 100.33,
+      "pct": 4.77
+     }
+    ],
+    "top": [
+     {
+      "site": "V@office.js:73",
+      "selfMs": 160.52,
+      "pct": 7.63
+     },
+     {
+      "site": "pkSum@pack.js:87",
+      "selfMs": 100.1,
+      "pct": 4.76
+     },
+     {
+      "site": "stepS@economy.js:28",
+      "selfMs": 91.71,
+      "pct": 4.36
+     },
+     {
+      "site": "pkLz@pack.js:88",
+      "selfMs": 68.38,
+      "pct": 3.25
+     },
+     {
+      "site": "cl@util.js:2",
+      "selfMs": 68,
+      "pct": 3.23
+     },
+     {
+      "site": "mdUtil@mind.js:26",
+      "selfMs": 65.55,
+      "pct": 3.11
+     },
+     {
+      "site": "hn@politics.js:14",
+      "selfMs": 62.56,
+      "pct": 2.97
+     },
+     {
+      "site": "beliefValue@beliefs.js:82",
+      "selfMs": 60.33,
+      "pct": 2.87
+     },
+     {
+      "site": "pjBase@politics.js:61",
+      "selfMs": 50.89,
+      "pct": 2.42
+     },
+     {
+      "site": "posOf@beliefs.js:36",
+      "selfMs": 45.97,
+      "pct": 2.18
+     },
+     {
+      "site": "vote@office.js:99",
+      "selfMs": 44.35,
+      "pct": 2.11
+     },
+     {
+      "site": "ecStep@econ.js:43",
+      "selfMs": 43.06,
+      "pct": 2.05
+     },
+     {
+      "site": "jxStep@justice.js:37",
+      "selfMs": 41.22,
+      "pct": 1.96
+     },
+     {
+      "site": "saveText@sim.js:45",
+      "selfMs": 39.84,
+      "pct": 1.89
+     },
+     {
+      "site": "(garbage collector)@:0",
+      "selfMs": 35.1,
+      "pct": 1.67
+     }
+    ]
+   },
+   "ct": {
+    "run": {
+     "stepsMs": 5382.702,
+     "observerMs": 232.666,
+     "autosaveMs": 277.301,
+     "totalMs": 6263.936,
+     "plainBytes": 3106526
+    },
+    "samples": 4151,
+    "totalSelfMs": 6292.49,
+    "topFiles": [
+     {
+      "file": "util.js",
+      "selfMs": 3797.28,
+      "pct": 60.35
+     },
+     {
+      "file": "office.js",
+      "selfMs": 431.17,
+      "pct": 6.85
+     },
+     {
+      "file": "pack.js",
+      "selfMs": 241.94,
+      "pct": 3.84
+     },
+     {
+      "file": "",
+      "selfMs": 212.16,
+      "pct": 3.37
+     },
+     {
+      "file": "politics.js",
+      "selfMs": 189.21,
+      "pct": 3.01
+     },
+     {
+      "file": "congress.js",
+      "selfMs": 176.47,
+      "pct": 2.8
+     },
+     {
+      "file": "beliefs.js",
+      "selfMs": 147.2,
+      "pct": 2.34
+     },
+     {
+      "file": "economy.js",
+      "selfMs": 142.35,
+      "pct": 2.26
+     }
+    ],
+    "top": [
+     {
+      "site": "trig@util.js:390",
+      "selfMs": 1014.8,
+      "pct": 16.13
+     },
+     {
+      "site": "mul@util.js:376",
+      "selfMs": 933.17,
+      "pct": 14.83
+     },
+     {
+      "site": "twoProd@util.js:37",
+      "selfMs": 522.62,
+      "pct": 8.31
+     },
+     {
+      "site": "V@office.js:73",
+      "selfMs": 216.22,
+      "pct": 3.44
+     },
+     {
+      "site": "nearest@util.js:377",
+      "selfMs": 203.18,
+      "pct": 3.23
+     },
+     {
+      "site": "power@util.js:73",
+      "selfMs": 175.03,
+      "pct": 2.78
+     },
+     {
+      "site": "(garbage collector)@:0",
+      "selfMs": 174.81,
+      "pct": 2.78
+     },
+     {
+      "site": "functions.<computed>@util.js:461",
+      "selfMs": 138.04,
+      "pct": 2.19
+     },
+     {
+      "site": "pkSum@pack.js:87",
+      "selfMs": 127.65,
+      "pct": 2.03
+     },
+     {
+      "site": "expParts@util.js:404",
+      "selfMs": 103.61,
+      "pct": 1.65
+     },
+     {
+      "site": "out@util.js:375",
+      "selfMs": 100.26,
+      "pct": 1.59
+     },
+     {
+      "site": "stepS@economy.js:28",
+      "selfMs": 94.69,
+      "pct": 1.5
+     },
+     {
+      "site": "log@util.js:424",
+      "selfMs": 86.82,
+      "pct": 1.38
+     },
+     {
+      "site": "hn@politics.js:14",
+      "selfMs": 86.09,
+      "pct": 1.37
+     },
+     {
+      "site": "beliefValue@beliefs.js:82",
+      "selfMs": 81.53,
+      "pct": 1.3
+     }
+    ]
+   },
+   "opt": {
+    "run": {
+     "stepsMs": 3271.749,
+     "observerMs": 63.515,
+     "autosaveMs": 246.842,
+     "totalMs": 3796.717,
+     "plainBytes": 3106526
+    },
+    "samples": 2611,
+    "totalSelfMs": 3826.6,
+    "topFiles": [
+     {
+      "file": "util.js",
+      "selfMs": 1586.83,
+      "pct": 41.47
+     },
+     {
+      "file": "office.js",
+      "selfMs": 328.72,
+      "pct": 8.59
+     },
+     {
+      "file": "pack.js",
+      "selfMs": 214.21,
+      "pct": 5.6
+     },
+     {
+      "file": "politics.js",
+      "selfMs": 162.3,
+      "pct": 4.24
+     },
+     {
+      "file": "beliefs.js",
+      "selfMs": 159.61,
+      "pct": 4.17
+     },
+     {
+      "file": "congress.js",
+      "selfMs": 156.9,
+      "pct": 4.1
+     },
+     {
+      "file": "economy.js",
+      "selfMs": 151.29,
+      "pct": 3.95
+     },
+     {
+      "file": "",
+      "selfMs": 144.77,
+      "pct": 3.78
+     }
+    ],
+    "top": [
+     {
+      "site": "CH62_MATH.<computed>@util.js:575",
+      "selfMs": 287.07,
+      "pct": 7.5
+     },
+     {
+      "site": "fast@util.js:529",
+      "selfMs": 281.46,
+      "pct": 7.36
+     },
+     {
+      "site": "twoProd@util.js:37",
+      "selfMs": 214.43,
+      "pct": 5.6
+     },
+     {
+      "site": "V@office.js:73",
+      "selfMs": 162.64,
+      "pct": 4.25
+     },
+     {
+      "site": "pkSum@pack.js:87",
+      "selfMs": 120.52,
+      "pct": 3.15
+     },
+     {
+      "site": "rPower@util.js:595",
+      "selfMs": 120.15,
+      "pct": 3.14
+     },
+     {
+      "site": "stepS@economy.js:28",
+      "selfMs": 112.43,
+      "pct": 2.94
+     },
+     {
+      "site": "(garbage collector)@:0",
+      "selfMs": 111.45,
+      "pct": 2.91
+     },
+     {
+      "site": "mul@util.js:376",
+      "selfMs": 107.82,
+      "pct": 2.82
+     },
+     {
+      "site": "power@util.js:73",
+      "selfMs": 92.82,
+      "pct": 2.43
+     },
+     {
+      "site": "expParts@util.js:404",
+      "selfMs": 88.94,
+      "pct": 2.32
+     },
+     {
+      "site": "beliefValue@beliefs.js:82",
+      "selfMs": 76.26,
+      "pct": 1.99
+     },
+     {
+      "site": "ch60Sin@util.js:509",
+      "selfMs": 74.8,
+      "pct": 1.95
+     },
+     {
+      "site": "pkLz@pack.js:88",
+      "selfMs": 72.01,
+      "pct": 1.88
+     },
+     {
+      "site": "cl@util.js:2",
+      "selfMs": 65.88,
+      "pct": 1.72
+     }
+    ]
+   }
+  }
+ },
+ "inheritedHoldout": {
+  "sourceTest": "tests/career-holdout.test.js (unchanged)",
+  "node22": {
+   "schema": "ch62-holdout-diag/1",
+   "at": "2026-12-18T16:43:58.558Z",
+   "runtime": "v22.24.0",
+   "v8": "12.4.254.21-node.57",
+   "jobs": [
+    {
+     "id": "cautious/OH/D/301",
+     "strategy": "cautious",
+     "held": 0,
+     "won": 4,
+     "lost": 1,
+     "elections": 5,
+     "topName": "State House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "State House": 1,
+      "Citizen": 39
+     },
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "age": 52
+    },
+    {
+     "id": "chaos/TX/R/302",
+     "strategy": "chaos",
+     "held": 0,
+     "won": 4,
+     "lost": 4,
+     "elections": 8,
+     "topName": "State House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "State House": 1,
+      "Citizen": 7
+     },
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 19,
+     "age": 52
+    },
+    {
+     "id": "idle/NE/D/303",
+     "strategy": "idle",
+     "held": 0,
+     "won": 2,
+     "lost": 6,
+     "elections": 8,
+     "topName": "State House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "State House": 1,
+      "Citizen": 7
+     },
+     "wonOffices": [
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "age": 46
+    },
+    {
+     "id": "statesman/KY/R/304",
+     "strategy": "statesman",
+     "held": 0,
+     "won": 6,
+     "lost": 3,
+     "elections": 9,
+     "topName": "U.S. House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "State House": 1,
+      "Citizen": 23,
+      "U.S. House": 47
+     },
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "ush",
+      "seat"
+     ],
+     "lostOffices": [
+      "ush",
+      "gov",
+      "seat"
+     ],
+     "cash": 23,
+     "age": 61
+    },
+    {
+     "id": "grassroots/VT/D/305",
+     "strategy": "grassroots",
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "elections": 6,
+     "topName": "State House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "Citizen": 1,
+      "State House": 23
+     },
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "age": 50
+    }
+   ],
+   "holding": 1,
+   "wonTotal": 21,
+   "gateExpectation": {
+    "heldAtLeast2": false,
+    "wonAtLeast2": true
+   }
+  },
+  "node26": {
+   "schema": "ch62-holdout-diag/1",
+   "at": "2026-12-18T16:44:33.066Z",
+   "runtime": "v26.14.0",
+   "v8": "14.6.202.34-node.58",
+   "jobs": [
+    {
+     "id": "cautious/OH/D/301",
+     "strategy": "cautious",
+     "held": 1,
+     "won": 8,
+     "lost": 0,
+     "elections": 8,
+     "topName": "State House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "State House": 1
+     },
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [],
+     "cash": 0,
+     "age": 62
+    },
+    {
+     "id": "chaos/TX/R/302",
+     "strategy": "chaos",
+     "held": 1,
+     "won": 3,
+     "lost": 4,
+     "elections": 7,
+     "topName": "State House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "State House": 1,
+      "Citizen": 7
+     },
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "pres",
+      "gov",
+      "seat",
+      "seat"
+     ],
+     "cash": 17,
+     "age": 46
+    },
+    {
+     "id": "idle/NE/D/303",
+     "strategy": "idle",
+     "held": 0,
+     "won": 1,
+     "lost": 7,
+     "elections": 8,
+     "topName": "State House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "State House": 1,
+      "Citizen": 7
+     },
+     "wonOffices": [
+      "seat"
+     ],
+     "lostOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "cash": 0,
+     "age": 42
+    },
+    {
+     "id": "statesman/KY/R/304",
+     "strategy": "statesman",
+     "held": 1,
+     "won": 7,
+     "lost": 1,
+     "elections": 8,
+     "topName": "U.S. House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "State House": 1,
+      "U.S. House": 23,
+      "Citizen": 47
+     },
+     "wonOffices": [
+      "seat",
+      "seat",
+      "ush",
+      "seat",
+      "seat",
+      "seat",
+      "ush"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 108,
+     "age": 61
+    },
+    {
+     "id": "grassroots/VT/D/305",
+     "strategy": "grassroots",
+     "held": 1,
+     "won": 5,
+     "lost": 1,
+     "elections": 6,
+     "topName": "State House",
+     "off": null,
+     "errors": 0,
+     "crashed": false,
+     "first": {
+      "Citizen": 1,
+      "State House": 23
+     },
+     "wonOffices": [
+      "seat",
+      "seat",
+      "seat",
+      "seat",
+      "seat"
+     ],
+     "lostOffices": [
+      "seat"
+     ],
+     "cash": 0,
+     "age": 52
+    }
+   ],
+   "holding": 4,
+   "wonTotal": 24,
+   "gateExpectation": {
+    "heldAtLeast2": true,
+    "wonAtLeast2": true
+   }
+  },
+  "observation": {
+   "node22Holding": 1,
+   "node26Holding": 4,
+   "node22Won": 21,
+   "node26Won": 24
+  },
+  "minimalRootCause": "Production #329 calls host-native Math transcendentals; Node 22.24.0 and Node 26.14.0 produce different last-bit/host results on the same seeded holdout career, cascading through election/world decisions. In the unchanged frozen holdout on Node22 only 1/5 careers hold office (test fails at the >=2 holding assertion); Node26 has 4/5 and passes. Candidate CT/opt portable math removes the host dependence and passes unchanged holdout on both runtimes. Production political outcomes were not tuned and the test was not rewritten; route to political correctness lane.",
+  "routedTo": "political correctness lane"
+ },
+ "rejectedVariants": [
+  "CH60 P-style keyed SHA selection/cache: changes selection semantics and still far above target.",
+  "CH60 CH33 Map cache limit 4,096: clear-on-full loses locality; insufficient capacity.",
+  "CH33 cache alone in CT: insufficient and would change arm definition; current opt uses bounded exact-key caches with larger fixed capacities.",
+  "Fixed Float64Array open-addressed hash cache: slower on this Node host than Map due hashing/probing overhead, despite same hit rates; rejected.",
+  "Approximate/native Math fast paths or tolerance guards: prohibited; only exact-guarded 128-bit sine with CH32 fallback is retained.",
+  "Optimizing route serialization alone: overhead is small relative to simulation math."
+ ],
+ "failuresAndExplicitLimits": [
+  {
+   "id": "performance-target-not-met",
+   "target": "<=+10% step and total regression vs legacy",
+   "jobs": {
+    "B62-1": {
+     "optStepsRatio": 1.9038,
+     "optTotalRatio": 1.8013,
+     "ctStepsRatio": 3.2219,
+     "ctTotalRatio": 3.0378
+    },
+    "B62-2": {
+     "optStepsRatio": 1.9667,
+     "optTotalRatio": 1.8361,
+     "ctStepsRatio": 3.1672,
+     "ctTotalRatio": 2.9433
+    }
+   }
+  },
+  {
+   "id": "independent-qualification-required",
+   "detail": "Author-only Windows evidence; no production activation or merge."
+  }
+ ],
+ "qualification": {
+  "correctnessAndContinuationPass": true,
+  "performanceTargetMet": false,
+  "decision": "Optimized candidate ch62-opt-1 is exact and passes continuation/desktop/gate controls, but the <=+10% performance target is NOT met; no production activation or merge. Independent non-author qualification remains mandatory.",
+  "independentQualification": "mandatory, not yet provided",
+  "noProductionMerge": true,
+  "noDefaultActivation": true
+ },
+ "limits": {
+  "authorOnly": true,
+  "hosts": [
+   "Windows Node 26.14.0",
+   "Node 22.24.0",
+   "Playwright Chromium 159.0.8154.6"
+  ],
+  "noLinuxRun": true,
+  "noPaidResources": true,
+  "noMobile": true
+ }
+}

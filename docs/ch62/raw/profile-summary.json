@@ -1,0 +1,666 @@
+{
+ "schema": "ch62-profile/1",
+ "at": "2026-12-18T16:53:09.034Z",
+ "job": "B62-1",
+ "runtime": "v26.14.0",
+ "sampling": {
+  "profiler": "node --cpu-prof",
+  "intervalUs": 1000,
+  "runsPerArm": 1,
+  "excludedFromBenchmark": true,
+  "note": "sampling adds profiler overhead; use for hot-path ranking only"
+ },
+ "arms": {
+  "legacy": {
+   "run": {
+    "stepsMs": 1693.777,
+    "observerMs": 50.821,
+    "autosaveMs": 216.37,
+    "totalMs": 2072.949,
+    "plainBytes": 2986403
+   },
+   "profile": {
+    "samples": 1540,
+    "totalSelfMs": 2104.76,
+    "top": [
+     {
+      "site": "V@office.js:73",
+      "selfMs": 160.52,
+      "pct": 7.63
+     },
+     {
+      "site": "pkSum@pack.js:87",
+      "selfMs": 100.1,
+      "pct": 4.76
+     },
+     {
+      "site": "stepS@economy.js:28",
+      "selfMs": 91.71,
+      "pct": 4.36
+     },
+     {
+      "site": "pkLz@pack.js:88",
+      "selfMs": 68.38,
+      "pct": 3.25
+     },
+     {
+      "site": "cl@util.js:2",
+      "selfMs": 68,
+      "pct": 3.23
+     },
+     {
+      "site": "mdUtil@mind.js:26",
+      "selfMs": 65.55,
+      "pct": 3.11
+     },
+     {
+      "site": "hn@politics.js:14",
+      "selfMs": 62.56,
+      "pct": 2.97
+     },
+     {
+      "site": "beliefValue@beliefs.js:82",
+      "selfMs": 60.33,
+      "pct": 2.87
+     },
+     {
+      "site": "pjBase@politics.js:61",
+      "selfMs": 50.89,
+      "pct": 2.42
+     },
+     {
+      "site": "posOf@beliefs.js:36",
+      "selfMs": 45.97,
+      "pct": 2.18
+     },
+     {
+      "site": "vote@office.js:99",
+      "selfMs": 44.35,
+      "pct": 2.11
+     },
+     {
+      "site": "ecStep@econ.js:43",
+      "selfMs": 43.06,
+      "pct": 2.05
+     },
+     {
+      "site": "jxStep@justice.js:37",
+      "selfMs": 41.22,
+      "pct": 1.96
+     },
+     {
+      "site": "saveText@sim.js:45",
+      "selfMs": 39.84,
+      "pct": 1.89
+     },
+     {
+      "site": "(garbage collector)@:0",
+      "selfMs": 35.1,
+      "pct": 1.67
+     },
+     {
+      "site": "usd@policy.js:12",
+      "selfMs": 32.07,
+      "pct": 1.52
+     },
+     {
+      "site": "Script@node:vm:86",
+      "selfMs": 28.82,
+      "pct": 1.37
+     },
+     {
+      "site": "bv@congress.js:39",
+      "selfMs": 25.67,
+      "pct": 1.22
+     },
+     {
+      "site": "proj@politics.js:66",
+      "selfMs": 24.91,
+      "pct": 1.18
+     },
+     {
+      "site": "hs@art.js:44",
+      "selfMs": 23.01,
+      "pct": 1.09
+     },
+     {
+      "site": "aff@congress.js:32",
+      "selfMs": 20.68,
+      "pct": 0.98
+     },
+     {
+      "site": "balMon@calendar.js:53",
+      "selfMs": 18.06,
+      "pct": 0.86
+     },
+     {
+      "site": "base@economy.js:3",
+      "selfMs": 15.44,
+      "pct": 0.73
+     },
+     {
+      "site": "add@office.js:72",
+      "selfMs": 14.98,
+      "pct": 0.71
+     },
+     {
+      "site": "salOf@beliefs.js:45",
+      "selfMs": 14,
+      "pct": 0.67
+     }
+    ],
+    "topFiles": [
+     {
+      "file": "office.js",
+      "selfMs": 320.22,
+      "pct": 15.21
+     },
+     {
+      "file": "pack.js",
+      "selfMs": 196.76,
+      "pct": 9.35
+     },
+     {
+      "file": "mind.js",
+      "selfMs": 155.5,
+      "pct": 7.39
+     },
+     {
+      "file": "congress.js",
+      "selfMs": 147.44,
+      "pct": 7.01
+     },
+     {
+      "file": "politics.js",
+      "selfMs": 144.29,
+      "pct": 6.86
+     },
+     {
+      "file": "beliefs.js",
+      "selfMs": 139.93,
+      "pct": 6.65
+     },
+     {
+      "file": "economy.js",
+      "selfMs": 124.55,
+      "pct": 5.92
+     },
+     {
+      "file": "util.js",
+      "selfMs": 100.33,
+      "pct": 4.77
+     },
+     {
+      "file": "policy.js",
+      "selfMs": 93.64,
+      "pct": 4.45
+     },
+     {
+      "file": "sim.js",
+      "selfMs": 68.48,
+      "pct": 3.25
+     },
+     {
+      "file": "",
+      "selfMs": 56.55,
+      "pct": 2.69
+     },
+     {
+      "file": "world.js",
+      "selfMs": 48.46,
+      "pct": 2.3
+     },
+     {
+      "file": "justice.js",
+      "selfMs": 47.67,
+      "pct": 2.26
+     },
+     {
+      "file": "energy.js",
+      "selfMs": 46.83,
+      "pct": 2.23
+     },
+     {
+      "file": "econ.js",
+      "selfMs": 45.08,
+      "pct": 2.14
+     }
+    ]
+   }
+  },
+  "ct": {
+   "run": {
+    "stepsMs": 5382.702,
+    "observerMs": 232.666,
+    "autosaveMs": 277.301,
+    "totalMs": 6263.936,
+    "plainBytes": 3106526
+   },
+   "profile": {
+    "samples": 4151,
+    "totalSelfMs": 6292.49,
+    "top": [
+     {
+      "site": "trig@util.js:390",
+      "selfMs": 1014.8,
+      "pct": 16.13
+     },
+     {
+      "site": "mul@util.js:376",
+      "selfMs": 933.17,
+      "pct": 14.83
+     },
+     {
+      "site": "twoProd@util.js:37",
+      "selfMs": 522.62,
+      "pct": 8.31
+     },
+     {
+      "site": "V@office.js:73",
+      "selfMs": 216.22,
+      "pct": 3.44
+     },
+     {
+      "site": "nearest@util.js:377",
+      "selfMs": 203.18,
+      "pct": 3.23
+     },
+     {
+      "site": "power@util.js:73",
+      "selfMs": 175.03,
+      "pct": 2.78
+     },
+     {
+      "site": "(garbage collector)@:0",
+      "selfMs": 174.81,
+      "pct": 2.78
+     },
+     {
+      "site": "functions.<computed>@util.js:461",
+      "selfMs": 138.04,
+      "pct": 2.19
+     },
+     {
+      "site": "pkSum@pack.js:87",
+      "selfMs": 127.65,
+      "pct": 2.03
+     },
+     {
+      "site": "expParts@util.js:404",
+      "selfMs": 103.61,
+      "pct": 1.65
+     },
+     {
+      "site": "out@util.js:375",
+      "selfMs": 100.26,
+      "pct": 1.59
+     },
+     {
+      "site": "stepS@economy.js:28",
+      "selfMs": 94.69,
+      "pct": 1.5
+     },
+     {
+      "site": "log@util.js:424",
+      "selfMs": 86.82,
+      "pct": 1.38
+     },
+     {
+      "site": "hn@politics.js:14",
+      "selfMs": 86.09,
+      "pct": 1.37
+     },
+     {
+      "site": "beliefValue@beliefs.js:82",
+      "selfMs": 81.53,
+      "pct": 1.3
+     },
+     {
+      "site": "fixed@util.js:375",
+      "selfMs": 80.88,
+      "pct": 1.29
+     },
+     {
+      "site": "pkLz@pack.js:88",
+      "selfMs": 78.91,
+      "pct": 1.25
+     },
+     {
+      "site": "ecStep@econ.js:43",
+      "selfMs": 78.64,
+      "pct": 1.25
+     },
+     {
+      "site": "ch60Math@util.js:502",
+      "selfMs": 75.09,
+      "pct": 1.19
+     },
+     {
+      "site": "twoSum@util.js:29",
+      "selfMs": 70.03,
+      "pct": 1.11
+     },
+     {
+      "site": "vote@office.js:99",
+      "selfMs": 63.14,
+      "pct": 1
+     },
+     {
+      "site": "cl@util.js:2",
+      "selfMs": 59.65,
+      "pct": 0.95
+     },
+     {
+      "site": "pjBase@politics.js:61",
+      "selfMs": 54.85,
+      "pct": 0.87
+     },
+     {
+      "site": "mdUtil@mind.js:26",
+      "selfMs": 50.42,
+      "pct": 0.8
+     },
+     {
+      "site": "proj@politics.js:66",
+      "selfMs": 43.39,
+      "pct": 0.69
+     }
+    ],
+    "topFiles": [
+     {
+      "file": "util.js",
+      "selfMs": 3797.28,
+      "pct": 60.35
+     },
+     {
+      "file": "office.js",
+      "selfMs": 431.17,
+      "pct": 6.85
+     },
+     {
+      "file": "pack.js",
+      "selfMs": 241.94,
+      "pct": 3.84
+     },
+     {
+      "file": "",
+      "selfMs": 212.16,
+      "pct": 3.37
+     },
+     {
+      "file": "politics.js",
+      "selfMs": 189.21,
+      "pct": 3.01
+     },
+     {
+      "file": "congress.js",
+      "selfMs": 176.47,
+      "pct": 2.8
+     },
+     {
+      "file": "beliefs.js",
+      "selfMs": 147.2,
+      "pct": 2.34
+     },
+     {
+      "file": "economy.js",
+      "selfMs": 142.35,
+      "pct": 2.26
+     },
+     {
+      "file": "mind.js",
+      "selfMs": 120.23,
+      "pct": 1.91
+     },
+     {
+      "file": "policy.js",
+      "selfMs": 92.13,
+      "pct": 1.46
+     },
+     {
+      "file": "econ.js",
+      "selfMs": 82.03,
+      "pct": 1.3
+     },
+     {
+      "file": "world.js",
+      "selfMs": 71.24,
+      "pct": 1.13
+     },
+     {
+      "file": "contest.js",
+      "selfMs": 64.08,
+      "pct": 1.02
+     },
+     {
+      "file": "energy.js",
+      "selfMs": 63.28,
+      "pct": 1.01
+     },
+     {
+      "file": "sim.js",
+      "selfMs": 59.48,
+      "pct": 0.95
+     }
+    ]
+   }
+  },
+  "opt": {
+   "run": {
+    "stepsMs": 3271.749,
+    "observerMs": 63.515,
+    "autosaveMs": 246.842,
+    "totalMs": 3796.717,
+    "plainBytes": 3106526
+   },
+   "profile": {
+    "samples": 2611,
+    "totalSelfMs": 3826.6,
+    "top": [
+     {
+      "site": "CH62_MATH.<computed>@util.js:575",
+      "selfMs": 287.07,
+      "pct": 7.5
+     },
+     {
+      "site": "fast@util.js:529",
+      "selfMs": 281.46,
+      "pct": 7.36
+     },
+     {
+      "site": "twoProd@util.js:37",
+      "selfMs": 214.43,
+      "pct": 5.6
+     },
+     {
+      "site": "V@office.js:73",
+      "selfMs": 162.64,
+      "pct": 4.25
+     },
+     {
+      "site": "pkSum@pack.js:87",
+      "selfMs": 120.52,
+      "pct": 3.15
+     },
+     {
+      "site": "rPower@util.js:595",
+      "selfMs": 120.15,
+      "pct": 3.14
+     },
+     {
+      "site": "stepS@economy.js:28",
+      "selfMs": 112.43,
+      "pct": 2.94
+     },
+     {
+      "site": "(garbage collector)@:0",
+      "selfMs": 111.45,
+      "pct": 2.91
+     },
+     {
+      "site": "mul@util.js:376",
+      "selfMs": 107.82,
+      "pct": 2.82
+     },
+     {
+      "site": "power@util.js:73",
+      "selfMs": 92.82,
+      "pct": 2.43
+     },
+     {
+      "site": "expParts@util.js:404",
+      "selfMs": 88.94,
+      "pct": 2.32
+     },
+     {
+      "site": "beliefValue@beliefs.js:82",
+      "selfMs": 76.26,
+      "pct": 1.99
+     },
+     {
+      "site": "ch60Sin@util.js:509",
+      "selfMs": 74.8,
+      "pct": 1.95
+     },
+     {
+      "site": "pkLz@pack.js:88",
+      "selfMs": 72.01,
+      "pct": 1.88
+     },
+     {
+      "site": "cl@util.js:2",
+      "selfMs": 65.88,
+      "pct": 1.72
+     },
+     {
+      "site": "hn@politics.js:14",
+      "selfMs": 62.3,
+      "pct": 1.63
+     },
+     {
+      "site": "ecStep@econ.js:43",
+      "selfMs": 61.24,
+      "pct": 1.6
+     },
+     {
+      "site": "pjBase@politics.js:61",
+      "selfMs": 55.76,
+      "pct": 1.46
+     },
+     {
+      "site": "log@util.js:424",
+      "selfMs": 49.8,
+      "pct": 1.3
+     },
+     {
+      "site": "jxStep@justice.js:37",
+      "selfMs": 38.91,
+      "pct": 1.02
+     },
+     {
+      "site": "vote@office.js:99",
+      "selfMs": 36.98,
+      "pct": 0.97
+     },
+     {
+      "site": "saveText@sim.js:45",
+      "selfMs": 36.96,
+      "pct": 0.97
+     },
+     {
+      "site": "mdUtil@mind.js:26",
+      "selfMs": 36.37,
+      "pct": 0.95
+     },
+     {
+      "site": "proj@politics.js:66",
+      "selfMs": 34.65,
+      "pct": 0.91
+     },
+     {
+      "site": "twoSum@util.js:29",
+      "selfMs": 30.66,
+      "pct": 0.8
+     }
+    ],
+    "topFiles": [
+     {
+      "file": "util.js",
+      "selfMs": 1586.83,
+      "pct": 41.47
+     },
+     {
+      "file": "office.js",
+      "selfMs": 328.72,
+      "pct": 8.59
+     },
+     {
+      "file": "pack.js",
+      "selfMs": 214.21,
+      "pct": 5.6
+     },
+     {
+      "file": "politics.js",
+      "selfMs": 162.3,
+      "pct": 4.24
+     },
+     {
+      "file": "beliefs.js",
+      "selfMs": 159.61,
+      "pct": 4.17
+     },
+     {
+      "file": "congress.js",
+      "selfMs": 156.9,
+      "pct": 4.1
+     },
+     {
+      "file": "economy.js",
+      "selfMs": 151.29,
+      "pct": 3.95
+     },
+     {
+      "file": "",
+      "selfMs": 144.77,
+      "pct": 3.78
+     },
+     {
+      "file": "mind.js",
+      "selfMs": 119.2,
+      "pct": 3.11
+     },
+     {
+      "file": "policy.js",
+      "selfMs": 87.37,
+      "pct": 2.28
+     },
+     {
+      "file": "sim.js",
+      "selfMs": 78.11,
+      "pct": 2.04
+     },
+     {
+      "file": "world.js",
+      "selfMs": 75.17,
+      "pct": 1.96
+     },
+     {
+      "file": "econ.js",
+      "selfMs": 64.72,
+      "pct": 1.69
+     },
+     {
+      "file": "campaign.js",
+      "selfMs": 49.93,
+      "pct": 1.3
+     },
+     {
+      "file": "justice.js",
+      "selfMs": 47.83,
+      "pct": 1.25
+     }
+    ]
+   }
+  }
+ }
+}

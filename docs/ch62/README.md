@@ -1,0 +1,87 @@
+# CH62 — deterministic performance isolation
+
+**Assignment:** Republic #65 comment `7846440324`, Freebuff 2 CH62.  
+**Branch:** `freebuff/chamber-portable-performance-1218`  
+**Exact base:** `2d1406899aa97b9801c463e995545f20f102e48d` (#346, CH60)  
+**Owner:** `fb2-chamber-portable-performance-1218`  
+**Production base preserved:** `f6e3bb8d64098a07c463a36106e19dc60b63e0dd` (#329), `src/` tree `d3a92a4b0d84630bd1d81037a2a49362a0e60d4c`  
+**Status:** draft evidence only; **no production merge, no default activation**.
+
+## What was tested
+
+- **CT reference (`ch60-ct-1`)**: read directly from unchanged `docs/ch60/candidate/ct`. It remains the exact cross-host reference.
+- **Optimized candidate (`ch62-opt-1`)**: built only under `docs/ch62/candidate/opt`. It keeps the exact CH60 transforms and adds:
+  1. bounded exact-key Map caches in `runtime/opt-cache.cjs` for exp/log/log10/sin/cos/sqrt/tanh and nested power (`(y -> x) Map`), with fixed capacities and bounded eviction;
+  2. an exact-guarded 128-bit fixed-point sine fast path in `runtime/fast-sin.cjs` for `2^-28 <= |x| <= 2^60`, with guard `1n << 64n` against a double-rounding boundary and unmodified CH32 224-bit trig fallback.
+- No tolerance, approximate comparison, global `Math` patch, seed edit, gate weakening, or production activation. Protected `src/`, `index.html`, `tests/`, `QA/`, `tools/`, `.github/`, `package.json`, `docs/ch49/` and `docs/ch60/` files are unchanged from the base.
+
+Preregistration is in `docs/ch62/PREREGISTRATION.md` (untouched; holdouts P62-1 `networker/NC/D/620101/32q`, P62-2 `legislator/OH/R/620203/32q`, long L62-1 `climber/OR/D/620307/128q`). The only harness deviation is in `desktop.cjs`: the actual UI journey dismisses pending "first law" moment dialogs before clicking Save/Load, so the Node reference records the pre-dismiss q16 hash and after-dismiss q16/q17+ hashes. This does not change candidate code or candidate values.
+
+## Author results
+
+### 1. Controls and exactness
+
+- `node docs/ch62/controls.cjs` — **9 checks, 0 failures** (`docs/ch62/raw/controls.json`): protected paths, #329 manifest, opt build/runtime hashes, CT unchanged, no global Math mutation, opt legacy parity over 9 quarters, route rejection, exact math grid (1500 sine inputs; 600 each for exp/log/log10/sqrt/tanh/cos/power), isolated wrapper.
+- Direct matrix (`docs/ch62/raw/direct-matrix.json`): **30/30 comparisons exact, 0 failures**. This includes 18 CT-reference comparisons (opt vs preserved CH60 CT receipts for N60-1..4, plus opt vs fresh CT for P62-1/P62-2, each on Node 26.14.0, Node 22.24.0 and Playwright Chromium 159.0.8154.6) and 12 opt cross-host comparisons (Node 26 vs Node 22 and Node 26 vs Chromium for each job). Political structural checks all pass on all 18 job/host runs.
+- Continuation (`docs/ch62/raw/resume-matrix.json`): **12/12 cross-host resumes exact**, 0 failures; 6 producers match direct q16; all saved documents have top keys `G,R,app,v` and no brain fields. P62-1/P62-2 opt Node 26→22, Node 22→26, Node 22→Chromium, Chromium→Node 26, Chromium→Node 22 and Node 26→Chromium all match from q16 through q19.
+- Desktop actual Chromium (`docs/ch62/raw/desktop/ui.json`): candidate import/autosave/export/reload/continue flow pass; **10/10** negative route/version/seed/schema controls reject with active career unchanged; production legacy page vs candidate no-query page parity pass (slot raw/text, autosave, export text/suggested, reload, q16 import, legacy route state); reference q16/q17/q18/q19 match direct run; zero app errors.
+- Long career L62-1 128q (`docs/ch62/raw/long-career.json`): **4/4 exact** comparisons (`opt-node26-vs-ct-node26`, `opt-node22-vs-ct-node22`, `opt-node26-vs-opt-node22`, `ct-node26-vs-ct-node22`), 0 failures. Peak RSS: CT Node 26 522,164 KB; opt Node 26 592,676 KB; CT Node 22 558,184 KB; opt Node 22 679,028 KB. Every cache peak was within its fixed capacity (max 131,072 entries); no unbounded cache.
+- Original and candidate gates (`docs/ch62/raw/gates.json`): **12/12 pass**. Original frozen gate on Node 26 passes; original frozen gate on Node 22 reproduces the inherited production holdout failure (expected exit 1, reason observed) while candidate-opt frozen passes on both Node 26 and Node 22; budget and provenance gates pass for both original and candidate on both runtimes.
+
+### 2. Paired benchmark (B62-1 and B62-2, Node 26.14.0, fresh processes)
+
+Design: 1 excluded warm-up per arm/job, 3 paired rounds × 2 mirrored sweeps = 6 samples per arm/job; arms `legacy,ct,opt`; medians, p95 and paired ratios are computed in `docs/ch62/raw/bench-summary.json`; raw runs are under `docs/ch62/raw/bench/runs/` and warm-ups under `docs/ch62/raw/bench/warmup/`.
+
+| Job | Arm | stepsMs median | stepsMs p95 | totalMs median | totalMs p95 | autosaveMs median | peak RSS median KB | peak RSS p95 KB | steps ratio vs legacy | total ratio vs legacy |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B62-1 | legacy | 1590.0 | 1758.3 | 1944.8 | 2103.9 | 192.8 | 186598 | 187796 | - | - |
+| B62-1 | ct | 5122.9 | 5336.0 | 5907.8 | 6126.2 | 227.4 | 221696 | 224188 | - | - |
+| B62-1 | opt | 3027.1 | 3084.6 | 3503.2 | 3539.0 | 227.3 | 241964 | 247816 | - | - |
+| B62-2 | legacy | 1551.5 | 1658.5 | 1907.4 | 2039.0 | 213.8 | 186932 | 187784 | - | - |
+| B62-2 | ct | 4914.0 | 4976.8 | 5614.0 | 5660.9 | 222.2 | 217776 | 227756 | - | - |
+| B62-2 | opt | 3051.3 | 3346.2 | 3502.1 | 3776.8 | 221.9 | 243758 | 250064 | - | - |
+
+Raw paired samples (6 per arm/job; mirrored sweep order; all raw receipts under `docs/ch62/raw/bench/runs/`):
+
+| Job | Arm | stepsMs samples | totalMs samples | autosaveMs samples |
+|---|---|---|---|---|
+| B62-1 | legacy | 1551.6, 1584.1, 1628.9, 1596.0, 1544.6, 1758.3 | 1907.3, 1954.9, 2010.1, 1934.6, 1889.0, 2103.9 | 191.5, 224.7, 205.0, 185.4, 194.1, 181.0 |
+| B62-1 | ct | 5122.3, 5097.3, 5123.5, 5336.0, 5255.0, 5078.5 | 5893.4, 5888.8, 5922.3, 6126.2, 6055.9, 5881.3 | 222.8, 217.1, 242.2, 227.4, 227.5, 246.0 |
+| B62-1 | opt | 3078.2, 2957.4, 3047.3, 3007.0, 2988.1, 3084.6 | 3536.2, 3469.4, 3519.9, 3486.4, 3466.5, 3539.0 | 221.4, 273.6, 223.0, 231.6, 238.1, 216.6 |
+| B62-2 | legacy | 1457.6, 1543.1, 1573.4, 1559.9, 1658.5, 1469.1 | 1840.3, 1924.1, 1954.8, 1890.6, 2039.0, 1801.5 | 220.2, 230.4, 207.4, 187.9, 228.4, 198.6 |
+| B62-2 | ct | 4976.8, 4902.6, 4967.6, 4901.0, 4925.4, 4561.7 | 5660.9, 5622.1, 5648.9, 5548.3, 5605.9, 5201.1 | 227.6, 224.5, 229.0, 219.9, 215.2, 212.7 |
+| B62-2 | opt | 3207.3, 3040.8, 3346.2, 2923.8, 3000.6, 3061.9 | 3677.2, 3485.0, 3776.8, 3355.3, 3446.6, 3519.2 | 240.2, 227.6, 212.4, 215.9, 216.1, 242.6 |
+
+
+**Benchmark result: performance target NOT met.** On B62-1, opt steps median 3027.1 ms is -× legacy (NaN%; limit +10%), and total is -× (NaN%). On B62-2, opt steps median 3051.3 ms is -× legacy (NaN%), and total is -× (NaN%). CT reproduces the CH60 regression: -× legacy on B62-1 (NaN%) and -× on B62-2 (NaN%). Opt reduces steps versus CT by NaN% on B62-1 and NaN% on B62-2, but remains about 1.9–2.0× legacy. Opt peak RSS median is 241964/243758 KB versus legacy 186598/186932 KB and CT 221696/217776 KB. All runs had 0 errors and opt final plain hashes equal CT (B62-1 `f9562216be739f239f564efaf58e7b5a2d5ee96e722a1660c809874b215fab71`; B62-2 `04aac348290aee8389810a7c3adcaefb0b6571b6b6a3eac7f38ec137ba27a487`). The <=10% step regression target is not attainable with the preregistered exact bounded-cache/fixed-point-sine candidate: stop honestly, report failure, and do not activate or merge.
+
+### 3. CPU profile (`docs/ch62/raw/profile-summary.json`, B62-1, excluded from benchmark)
+
+Total sampled self time: legacy 2,104.76 ms; CT 6,292.49 ms; opt 3,826.60 ms. CT's top self sites are `trig@util.js:390` (16.13%), `mul@util.js:376` (14.83%) and `twoProd@util.js:37` (8.31%). Opt reduces total sampled self time by about 39% versus CT, while `CH62_MATH` dispatch (7.50%), fixed-point `fast@util.js:529` (7.36%), `twoProd` (5.60%) and portable `rPower` (3.14%) remain the dominant costs. This confirms that bounded caching and exact sine help, but exact portable math still costs materially more than legacy native math.
+
+### 4. Rejected variants
+
+- Keyed SHA selection/caching (CH60 P-style): changes selection semantics and remains far above target; rejected.
+- CH33 4,096-entry clear-on-full Map cache: loses locality; insufficient capacity.
+- CH33 cache alone in CT: would redefine the arm and remains too slow.
+- Fixed `Float64Array` open-addressed hash cache: same hit rates but slower on this host than Map due to hash/probe overhead; rejected.
+- Approximate or native Math fast paths or tolerance guards: prohibited; only the exact-guarded 128-bit sine path with CH32 fallback was retained.
+- Route serialization-only optimization: serialization is a small share; cannot close the gap.
+
+## Inherited production holdout isolation
+
+The hosted failure is pinned to unchanged `tests/career-holdout.test.js:43` (`passive and noisy play is not ejected from every office (1 of 5 hold one)`) from run `50300649363`, job `155153629378`.
+
+Reproduction of the unchanged five careers (`docs/ch62/raw/holdout-node22.json`, `docs/ch62/raw/holdout-node26.json`):
+
+- **Node 22.24.0 (V8 12.4.254.21-node.57): 1 of 5 hold office** (21 wins; cautious 0, chaos 0, idle 0, statesman 0, grassroots 1) — matches the hosted failure.
+- **Node 26.14.0 (V8 14.x): 4 of 5 hold office** (24 wins; cautious 1, chaos 1, idle 0, statesman 1, grassroots 1) — matches the passing hosted environment.
+
+Minimal isolated root cause: production `src/` uses host-native `Math.pow` (and other native math), and Node 22.24.0 vs Node 26.14.0 produce different native `Math.pow` last-bit results for the same inputs (5,000-value deterministic hashes differ: `math-host-node22.json` vs `math-host-node26.json`; exp/log/log10/sin/cos/sqrt/tanh hashes match on that sample). Those differences cascade through seeded political decisions. The exact portable candidate removes host `Math.pow` dependence and passes the unchanged frozen holdout on both Node 26 and Node 22. No production political outcomes were tuned and no test was rewritten. **Routed to the political correctness lane** for independent review of the production host-math dependence; not fixed in `src/` here.
+
+## Limits and qualification
+
+- Author-only evidence on Windows: Node 26.14.0, Node 22.24.0, Playwright Chromium 159.0.8154.6. No Linux, mobile, or paid-resource runs; no production activation or merge.
+- Independent non-author qualification remains mandatory.
+- Full machine-readable receipt: `docs/ch62/raw/evidence.json` (assembled by `docs/ch62/assemble-evidence.cjs`).
+- Reproduce controls, matrix, continuation, desktop, long, gates, profile and benchmark with the scripts in `docs/ch62/` (paths and raw receipts above).

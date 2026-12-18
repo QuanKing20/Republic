@@ -1,0 +1,160 @@
+{
+ "schema": "ch62-holdout-diag/1",
+ "at": "2026-12-18T16:44:33.066Z",
+ "runtime": "v26.14.0",
+ "v8": "14.6.202.34-node.58",
+ "jobs": [
+  {
+   "id": "cautious/OH/D/301",
+   "strategy": "cautious",
+   "held": 1,
+   "won": 8,
+   "lost": 0,
+   "elections": 8,
+   "topName": "State House",
+   "off": null,
+   "errors": 0,
+   "crashed": false,
+   "first": {
+    "State House": 1
+   },
+   "wonOffices": [
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "seat"
+   ],
+   "lostOffices": [],
+   "cash": 0,
+   "age": 62
+  },
+  {
+   "id": "chaos/TX/R/302",
+   "strategy": "chaos",
+   "held": 1,
+   "won": 3,
+   "lost": 4,
+   "elections": 7,
+   "topName": "State House",
+   "off": null,
+   "errors": 0,
+   "crashed": false,
+   "first": {
+    "State House": 1,
+    "Citizen": 7
+   },
+   "wonOffices": [
+    "seat",
+    "seat",
+    "seat"
+   ],
+   "lostOffices": [
+    "pres",
+    "gov",
+    "seat",
+    "seat"
+   ],
+   "cash": 17,
+   "age": 46
+  },
+  {
+   "id": "idle/NE/D/303",
+   "strategy": "idle",
+   "held": 0,
+   "won": 1,
+   "lost": 7,
+   "elections": 8,
+   "topName": "State House",
+   "off": null,
+   "errors": 0,
+   "crashed": false,
+   "first": {
+    "State House": 1,
+    "Citizen": 7
+   },
+   "wonOffices": [
+    "seat"
+   ],
+   "lostOffices": [
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "seat"
+   ],
+   "cash": 0,
+   "age": 42
+  },
+  {
+   "id": "statesman/KY/R/304",
+   "strategy": "statesman",
+   "held": 1,
+   "won": 7,
+   "lost": 1,
+   "elections": 8,
+   "topName": "U.S. House",
+   "off": null,
+   "errors": 0,
+   "crashed": false,
+   "first": {
+    "State House": 1,
+    "U.S. House": 23,
+    "Citizen": 47
+   },
+   "wonOffices": [
+    "seat",
+    "seat",
+    "ush",
+    "seat",
+    "seat",
+    "seat",
+    "ush"
+   ],
+   "lostOffices": [
+    "seat"
+   ],
+   "cash": 108,
+   "age": 61
+  },
+  {
+   "id": "grassroots/VT/D/305",
+   "strategy": "grassroots",
+   "held": 1,
+   "won": 5,
+   "lost": 1,
+   "elections": 6,
+   "topName": "State House",
+   "off": null,
+   "errors": 0,
+   "crashed": false,
+   "first": {
+    "Citizen": 1,
+    "State House": 23
+   },
+   "wonOffices": [
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "seat"
+   ],
+   "lostOffices": [
+    "seat"
+   ],
+   "cash": 0,
+   "age": 52
+  }
+ ],
+ "holding": 4,
+ "wonTotal": 24,
+ "gateExpectation": {
+  "heldAtLeast2": true,
+  "wonAtLeast2": true
+ }
+}

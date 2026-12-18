@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {"id": "N60-1", "strategy": "legislator", "st": "PA", "pt": "D", "sd": 610101, "q": 32},
+    {"id": "N60-2", "strategy": "ascender", "st": "WI", "pt": "R", "sd": 610203, "q": 32},
+    {"id": "N60-3", "strategy": "climber", "st": "AZ", "pt": "D", "sd": 610307, "q": 32},
+    {"id": "N60-4", "strategy": "networker", "st": "TX", "pt": "D", "sd": 610517, "q": 32}
+  ],
+  "holdout": [
+    {"id": "P62-1", "strategy": "networker", "st": "NC", "pt": "D", "sd": 620101, "q": 32},
+    {"id": "P62-2", "strategy": "legislator", "st": "OH", "pt": "R", "sd": 620203, "q": 32}
+  ],
+  "long": [
+    {"id": "L62-1", "strategy": "climber", "st": "OR", "pt": "D", "sd": 620307, "q": 128}
+  ],
+  "brain": [
+    {"id": "H49-3", "strategy": "ascender", "st": "MI", "pt": "D", "sd": 812307, "q": 32}
+  ]
+}

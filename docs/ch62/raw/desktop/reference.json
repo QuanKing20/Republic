@@ -1,0 +1,35 @@
+{
+ "q16MatchesDirectRun": true,
+ "ref": {
+  "schema": "ch62-desktop-reference/1",
+  "q16BeforeDismiss": {
+   "bytes": 2160994,
+   "sha256": "4f0cb31bf71dbba803196f710ff7f5c952565dceb8360030bbd4151ad717be2e"
+  },
+  "q16": {
+   "bytes": 2160455,
+   "sha256": "827d03fe08a83baa88c52c143f1f2fb26decf9da190a2fdf34217cd586ef5dcb"
+  },
+  "quarters": [
+   {
+    "q": 17,
+    "bytes": 2221256,
+    "sha256": "aafbd296e00129258537f6d81cd9e7b2d3a73a7ecd6ef8e833fa571a7f33ad0a",
+    "stateQ": 17
+   },
+   {
+    "q": 18,
+    "bytes": 2284794,
+    "sha256": "e193cb92e66745fda095ca07ff49797d2d21556aa47eeba0879df8630741c6e0",
+    "stateQ": 18
+   },
+   {
+    "q": 19,
+    "bytes": 2386668,
+    "sha256": "0367a89d5cef3e7b2408f695946f17fe0d997cf2be310e2061a538dc19139299",
+    "stateQ": 19
+   }
+  ],
+  "pendingMoments": 1
+ }
+}
