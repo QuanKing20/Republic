@@ -1,0 +1,20 @@
+/* CH63 compatibility layer. Every rule needs a CH63-relevant switch; with both ch52 and ch59 off the build is V8.4.3 exactly.
+   Precedence when both overlays are on (decided here, tested in tests/chamber-ch63-institutional.test.js):
+   Justice  : CH59 composition (ledger rail, brief, two-column levers) owns the layout; CH52 keeps its aria-labels and its
+              "levers directly after the brief" order. CH52's three-column card grid is switched off.
+   Laws     : CH52 status index and chips own every lawbook that has laws; CH59 owns the empty lawbook (the index is hidden). */
+html[data-ch52="on"][data-ch59="on"] .view[data-screen="Justice"] .ch59-top > .just-draft.ch52-levers {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; margin: 0; border-left: 0; }
+html[data-ch52="on"][data-ch59="on"] .view[data-screen="Justice"] .ch59-top > .just-draft.ch52-levers > .n {
+  display: block; flex-direction: initial; justify-content: initial; padding: revert; background: none; border: 0; border-radius: 0; margin: revert; }
+html[data-ch52="on"][data-ch59="on"] .view[data-screen="Justice"] .ch59-top > .just-draft.ch52-levers .row {
+  display: flex; flex-direction: row; align-items: center; gap: 12px; }
+@media (max-width: 1100px) {
+  html[data-ch52="on"][data-ch59="on"] .view[data-screen="Justice"] .ch59-top > .just-draft.ch52-levers { grid-template-columns: 1fr; } }
+html[data-ch52="on"][data-ch59="on"] .view[data-screen="Laws"] .ch52-index[hidden] { display: none; }
+/* empty docket: facts and real routes (Courts, either switch) */
+html[data-ch63-courts] .view[data-screen="Courts"] .ch63-docket-empty { margin: 10px 0 0; padding: 12px 14px; border: 1px dashed var(--line, #2c3a4d); border-radius: 6px; }
+html[data-ch63-courts] .view[data-screen="Courts"] .ch63-docket-empty ul { margin: 6px 0 10px 18px; padding: 0; }
+html[data-ch63-courts] .view[data-screen="Courts"] .ch63-docket-empty .ch63-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* keyboard focus ring on the CH52 status tiles (CH52 sets none) */
+html[data-ch52="on"] .view[data-screen="Laws"] button.ch52-tile:focus-visible { outline: 2px solid #f2d48a; outline-offset: 2px; }

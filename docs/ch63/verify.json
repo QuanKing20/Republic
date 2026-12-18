@@ -1,0 +1,3311 @@
+{
+ "schema": "republic-ch63-verify/1",
+ "parity": [
+  {
+   "tag": "citizen-empty-s5-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s5-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s5-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s11-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s11-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-empty-s23-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-Laws",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-Laws",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-Laws",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-Laws",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-Justice",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-Justice",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-Justice",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-Justice",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-CourtsF",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-CourtsF",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-CourtsF",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-CourtsF",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-CourtsS",
+   "mode": "off",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-CourtsS",
+   "mode": "c52",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-CourtsS",
+   "mode": "c59",
+   "sameAsOff": true,
+   "conflicts": []
+  },
+  {
+   "tag": "governor-dense-s23-CourtsS",
+   "mode": "both",
+   "sameAsOff": true,
+   "conflicts": []
+  }
+ ],
+ "defaultOff": [
+  {
+   "tag": "citizen-empty-s5-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s5-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s5-state",
+   "sameState": true
+  },
+  {
+   "tag": "citizen-dense-s5-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s5-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s5-state",
+   "sameState": true
+  },
+  {
+   "tag": "legislator-empty-s5-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s5-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s5-state",
+   "sameState": true
+  },
+  {
+   "tag": "legislator-dense-s5-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s5-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s5-state",
+   "sameState": true
+  },
+  {
+   "tag": "governor-empty-s5-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s5-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s5-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s5-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s5-state",
+   "sameState": true
+  },
+  {
+   "tag": "governor-dense-s5-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s5-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s5-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s5-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s5-state",
+   "sameState": true
+  },
+  {
+   "tag": "citizen-empty-s11-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s11-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s11-state",
+   "sameState": true
+  },
+  {
+   "tag": "citizen-dense-s11-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s11-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s11-state",
+   "sameState": true
+  },
+  {
+   "tag": "legislator-empty-s11-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s11-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s11-state",
+   "sameState": true
+  },
+  {
+   "tag": "legislator-dense-s11-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s11-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s11-state",
+   "sameState": true
+  },
+  {
+   "tag": "governor-empty-s11-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s11-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s11-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s11-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s11-state",
+   "sameState": true
+  },
+  {
+   "tag": "governor-dense-s11-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s11-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s11-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s11-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s11-state",
+   "sameState": true
+  },
+  {
+   "tag": "citizen-empty-s23-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s23-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-empty-s23-state",
+   "sameState": true
+  },
+  {
+   "tag": "citizen-dense-s23-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s23-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "citizen-dense-s23-state",
+   "sameState": true
+  },
+  {
+   "tag": "legislator-empty-s23-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s23-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-empty-s23-state",
+   "sameState": true
+  },
+  {
+   "tag": "legislator-dense-s23-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s23-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "legislator-dense-s23-state",
+   "sameState": true
+  },
+  {
+   "tag": "governor-empty-s23-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s23-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s23-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s23-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "governor-empty-s23-state",
+   "sameState": true
+  },
+  {
+   "tag": "governor-dense-s23-Laws",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s23-Justice",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s23-CourtsF",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s23-CourtsS",
+   "sameText": true
+  },
+  {
+   "tag": "governor-dense-s23-state",
+   "sameState": true
+  }
+ ],
+ "precedence": [
+  {
+   "tag": "citizen-empty-s5-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-empty-s5-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-empty-s5-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s5-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s5-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s5-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-empty-s5-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": true
+  },
+  {
+   "tag": "legislator-empty-s5-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-empty-s5-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s5-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s5-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s5-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-empty-s5-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": true
+  },
+  {
+   "tag": "governor-empty-s5-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-empty-s5-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-empty-s5-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s5-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s5-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s5-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s5-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-empty-s11-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": true
+  },
+  {
+   "tag": "citizen-empty-s11-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-empty-s11-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s11-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s11-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s11-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-empty-s11-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": true
+  },
+  {
+   "tag": "legislator-empty-s11-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-empty-s11-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s11-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s11-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s11-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-empty-s11-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": true
+  },
+  {
+   "tag": "governor-empty-s11-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-empty-s11-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-empty-s11-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s11-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s11-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s11-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s11-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-empty-s23-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": true
+  },
+  {
+   "tag": "citizen-empty-s23-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-empty-s23-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s23-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s23-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "citizen-dense-s23-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-empty-s23-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": true
+  },
+  {
+   "tag": "legislator-empty-s23-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-empty-s23-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s23-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s23-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "legislator-dense-s23-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-empty-s23-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": true
+  },
+  {
+   "tag": "governor-empty-s23-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-empty-s23-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-empty-s23-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s23-Laws",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s23-Justice",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": "ch59-top",
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s23-CourtsF",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "governor-dense-s23-CourtsS",
+   "mode": "both",
+   "conflicts": [],
+   "leversParent": null,
+   "indexHidden": false
+  },
+  {
+   "tag": "switch-ch63-Laws",
+   "mode": "sw63",
+   "conflicts": []
+  },
+  {
+   "tag": "switch-ch63-Justice",
+   "mode": "sw63",
+   "conflicts": []
+  }
+ ],
+ "lawStatus": [
+  {
+   "seed": 5,
+   "role": "citizen",
+   "shown": 29,
+   "total": 29,
+   "mixed": 2,
+   "carriedOut": 1,
+   "wrongLabels": [],
+   "tiles": [
+    [
+     "All laws",
+     29
+    ],
+    [
+     "In force",
+     21
+    ],
+    [
+     "Scheduled",
+     2
+    ],
+    [
+     "Suspended",
+     2
+    ],
+    [
+     "Struck down",
+     2
+    ],
+    [
+     "Repealed",
+     1
+    ],
+    [
+     "Expired or ended",
+     4
+    ],
+    [
+     "Mixed",
+     2
+    ]
+   ],
+   "suspendedFilter": {
+    "shown": 2,
+    "expect": 2
+   }
+  },
+  {
+   "seed": 5,
+   "role": "legislator",
+   "shown": 26,
+   "total": 26,
+   "mixed": 2,
+   "carriedOut": 1,
+   "wrongLabels": [],
+   "tiles": [
+    [
+     "All laws",
+     26
+    ],
+    [
+     "In force",
+     18
+    ],
+    [
+     "Scheduled",
+     2
+    ],
+    [
+     "Suspended",
+     2
+    ],
+    [
+     "Struck down",
+     2
+    ],
+    [
+     "Repealed",
+     1
+    ],
+    [
+     "Expired or ended",
+     4
+    ],
+    [
+     "Mixed",
+     2
+    ]
+   ],
+   "suspendedFilter": {
+    "shown": 2,
+    "expect": 2
+   }
+  },
+  {
+   "seed": 5,
+   "role": "governor",
+   "shown": 26,
+   "total": 26,
+   "mixed": 2,
+   "carriedOut": 1,
+   "wrongLabels": [],
+   "tiles": [
+    [
+     "All laws",
+     26
+    ],
+    [
+     "In force",
+     18
+    ],
+    [
+     "Scheduled",
+     2
+    ],
+    [
+     "Suspended",
+     2
+    ],
+    [
+     "Struck down",
+     2
+    ],
+    [
+     "Repealed",
+     1
+    ],
+    [
+     "Expired or ended",
+     4
+    ],
+    [
+     "Mixed",
+     2
+    ]
+   ],
+   "suspendedFilter": {
+    "shown": 2,
+    "expect": 2
+   }
+  },
+  {
+   "seed": 11,
+   "role": "citizen",
+   "shown": 31,
+   "total": 31,
+   "mixed": 4,
+   "carriedOut": 1,
+   "wrongLabels": [],
+   "tiles": [
+    [
+     "All laws",
+     31
+    ],
+    [
+     "In force",
+     25
+    ],
+    [
+     "Scheduled",
+     2
+    ],
+    [
+     "Suspended",
+     2
+    ],
+    [
+     "Struck down",
+     2
+    ],
+    [
+     "Repealed",
+     1
+    ],
+    [
+     "Expired or ended",
+     4
+    ],
+    [
+     "Mixed",
+     4
+    ]
+   ],
+   "suspendedFilter": {
+    "shown": 2,
+    "expect": 2
+   }
+  },
+  {
+   "seed": 11,
+   "role": "legislator",
+   "shown": 27,
+   "total": 27,
+   "mixed": 3,
+   "carriedOut": 1,
+   "wrongLabels": [],
+   "tiles": [
+    [
+     "All laws",
+     27
+    ],
+    [
+     "In force",
+     21
+    ],
+    [
+     "Scheduled",
+     2
+    ],
+    [
+     "Suspended",
+     2
+    ],
+    [
+     "Struck down",
+     2
+    ],
+    [
+     "Repealed",
+     1
+    ],
+    [
+     "Expired or ended",
+     3
+    ],
+    [
+     "Mixed",
+     3
+    ]
+   ],
+   "suspendedFilter": {
+    "shown": 2,
+    "expect": 2
+   }
+  },
+  {
+   "seed": 11,
+   "role": "governor",
+   "shown": 27,
+   "total": 27,
+   "mixed": 3,
+   "carriedOut": 1,
+   "wrongLabels": [],
+   "tiles": [
+    [
+     "All laws",
+     27
+    ],
+    [
+     "In force",
+     21
+    ],
+    [
+     "Scheduled",
+     2
+    ],
+    [
+     "Suspended",
+     2
+    ],
+    [
+     "Struck down",
+     2
+    ],
+    [
+     "Repealed",
+     1
+    ],
+    [
+     "Expired or ended",
+     3
+    ],
+    [
+     "Mixed",
+     3
+    ]
+   ],
+   "suspendedFilter": {
+    "shown": 2,
+    "expect": 2
+   }
+  },
+  {
+   "seed": 23,
+   "role": "citizen",
+   "shown": 23,
+   "total": 23,
+   "mixed": 2,
+   "carriedOut": 1,
+   "wrongLabels": [],
+   "tiles": [
+    [
+     "All laws",
+     23
+    ],
+    [
+     "In force",
+     16
+    ],
+    [
+     "Scheduled",
+     2
+    ],
+    [
+     "Suspended",
+     2
+    ],
+    [
+     "Struck down",
+     3
+    ],
+    [
+     "Repealed",
+     1
+    ],
+    [
+     "Expired or ended",
+     2
+    ],
+    [
+     "Mixed",
+     2
+    ]
+   ],
+   "suspendedFilter": {
+    "shown": 2,
+    "expect": 2
+   }
+  },
+  {
+   "seed": 23,
+   "role": "legislator",
+   "shown": 29,
+   "total": 29,
+   "mixed": 2,
+   "carriedOut": 1,
+   "wrongLabels": [],
+   "tiles": [
+    [
+     "All laws",
+     29
+    ],
+    [
+     "In force",
+     21
+    ],
+    [
+     "Scheduled",
+     2
+    ],
+    [
+     "Suspended",
+     2
+    ],
+    [
+     "Struck down",
+     3
+    ],
+    [
+     "Repealed",
+     1
+    ],
+    [
+     "Expired or ended",
+     3
+    ],
+    [
+     "Mixed",
+     2
+    ]
+   ],
+   "suspendedFilter": {
+    "shown": 2,
+    "expect": 2
+   }
+  },
+  {
+   "seed": 23,
+   "role": "governor",
+   "shown": 29,
+   "total": 29,
+   "mixed": 2,
+   "carriedOut": 1,
+   "wrongLabels": [],
+   "tiles": [
+    [
+     "All laws",
+     29
+    ],
+    [
+     "In force",
+     21
+    ],
+    [
+     "Scheduled",
+     2
+    ],
+    [
+     "Suspended",
+     2
+    ],
+    [
+     "Struck down",
+     3
+    ],
+    [
+     "Repealed",
+     1
+    ],
+    [
+     "Expired or ended",
+     3
+    ],
+    [
+     "Mixed",
+     2
+    ]
+   ],
+   "suspendedFilter": {
+    "shown": 2,
+    "expect": 2
+   }
+  }
+ ],
+ "courts": [
+  {
+   "role": "citizen",
+   "dense": false,
+   "docketBeforeBench": true,
+   "cases": 1,
+   "routes": [],
+   "open": 1,
+   "routeClickTab": null,
+   "openCaseShowsJudgment": true,
+   "emptyHasRoutes": "n/a"
+  },
+  {
+   "role": "citizen",
+   "dense": true,
+   "docketBeforeBench": true,
+   "cases": 5,
+   "routes": [],
+   "open": 2,
+   "routeClickTab": null,
+   "openCaseShowsJudgment": true,
+   "emptyHasRoutes": "n/a"
+  },
+  {
+   "role": "legislator",
+   "dense": false,
+   "docketBeforeBench": true,
+   "cases": 0,
+   "routes": [
+    "Review the lawbook",
+    "Draft a bill"
+   ],
+   "open": 0,
+   "routeClickTab": "Laws",
+   "openCaseShowsJudgment": null,
+   "emptyHasRoutes": true
+  },
+  {
+   "role": "legislator",
+   "dense": true,
+   "docketBeforeBench": true,
+   "cases": 6,
+   "routes": [],
+   "open": 1,
+   "routeClickTab": null,
+   "openCaseShowsJudgment": true,
+   "emptyHasRoutes": "n/a"
+  },
+  {
+   "role": "governor",
+   "dense": false,
+   "docketBeforeBench": true,
+   "cases": 0,
+   "routes": [
+    "Review the lawbook",
+    "Draft a bill"
+   ],
+   "open": 0,
+   "routeClickTab": "Laws",
+   "openCaseShowsJudgment": null,
+   "emptyHasRoutes": true
+  },
+  {
+   "role": "governor",
+   "dense": true,
+   "docketBeforeBench": true,
+   "cases": 6,
+   "routes": [],
+   "open": 1,
+   "routeClickTab": null,
+   "openCaseShowsJudgment": true,
+   "emptyHasRoutes": "n/a"
+  }
+ ],
+ "keyboard": [
+  {
+   "screen": "Laws",
+   "tabsToFirstTile": 28,
+   "reached": true,
+   "afterEnter": "Showing 26 of 26 laws",
+   "focusIndicator": false
+  },
+  {
+   "screen": "Justice",
+   "tabsToFirstDraft": 7,
+   "reached": true,
+   "afterEnterTab": "Draft"
+  }
+ ],
+ "axe": [
+  {
+   "role": "governor",
+   "dense": true,
+   "view": "Laws",
+   "violations": []
+  },
+  {
+   "role": "governor",
+   "dense": true,
+   "view": "Justice",
+   "violations": []
+  },
+  {
+   "role": "governor",
+   "dense": true,
+   "view": "CourtsF",
+   "violations": []
+  },
+  {
+   "role": "governor",
+   "dense": true,
+   "view": "CourtsS",
+   "violations": []
+  },
+  {
+   "role": "governor",
+   "dense": false,
+   "view": "Laws",
+   "violations": []
+  },
+  {
+   "role": "governor",
+   "dense": false,
+   "view": "Justice",
+   "violations": []
+  },
+  {
+   "role": "governor",
+   "dense": false,
+   "view": "CourtsF",
+   "violations": []
+  },
+  {
+   "role": "governor",
+   "dense": false,
+   "view": "CourtsS",
+   "violations": []
+  },
+  {
+   "role": "citizen",
+   "dense": false,
+   "view": "Laws",
+   "violations": []
+  },
+  {
+   "role": "citizen",
+   "dense": false,
+   "view": "Justice",
+   "violations": []
+  },
+  {
+   "role": "citizen",
+   "dense": false,
+   "view": "CourtsF",
+   "violations": []
+  },
+  {
+   "role": "citizen",
+   "dense": false,
+   "view": "CourtsS",
+   "violations": []
+  },
+  {
+   "role": "legislator",
+   "dense": true,
+   "view": "Laws",
+   "violations": []
+  },
+  {
+   "role": "legislator",
+   "dense": true,
+   "view": "Justice",
+   "violations": []
+  },
+  {
+   "role": "legislator",
+   "dense": true,
+   "view": "CourtsF",
+   "violations": []
+  },
+  {
+   "role": "legislator",
+   "dense": true,
+   "view": "CourtsS",
+   "violations": []
+  }
+ ],
+ "overlap": [
+  {
+   "size": "1280x720",
+   "view": "CourtsF",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "1280x720",
+   "view": "Laws",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "1280x720",
+   "view": "Justice",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "1440x900",
+   "view": "CourtsF",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "1440x900",
+   "view": "Laws",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "1440x900",
+   "view": "Justice",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "1920x1080",
+   "view": "CourtsF",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "1920x1080",
+   "view": "Laws",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "1920x1080",
+   "view": "Justice",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "2560x1600",
+   "view": "CourtsF",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "2560x1600",
+   "view": "Laws",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  },
+  {
+   "size": "2560x1600",
+   "view": "Justice",
+   "found": true,
+   "hit": true,
+   "overflowX": 0
+  }
+ ],
+ "shots": 12,
+ "errors": 0
+}
