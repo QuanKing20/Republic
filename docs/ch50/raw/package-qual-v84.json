@@ -1,0 +1,128 @@
+{
+  "schema": "republic-ch50-package-qual/1",
+  "generatedAt": "2026-12-18T03:32:42.104Z",
+  "node": "v26.14.0",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "arch": "x64",
+  "extractRoot": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch50-fresh\\v84",
+  "controls": {
+    "startHere": {
+      "title": "Republic • Chamber consolidated V8.4",
+      "hasGameLink": true,
+      "textLen": 16522
+    },
+    "offlineLaunch": {
+      "title": "Republic: Political Sandbox",
+      "api": {
+        "newGame": "function",
+        "tick": "function",
+        "sv": "function",
+        "loadText": "function",
+        "saveText": "function",
+        "render": "function"
+      },
+      "bodyLen": 171
+    },
+    "start": {
+      "q": 1,
+      "R": -577110866,
+      "len": 953934,
+      "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c",
+      "state": {
+        "q": 1,
+        "home": "OH",
+        "off": 0,
+        "nm": "CH50 Tester"
+      }
+    },
+    "saveSlot": {
+      "stored": true,
+      "meta": {
+        "nm": "CH50 Tester",
+        "off": "State Representative",
+        "when": "Q2 2027"
+      }
+    },
+    "reloadLoad": {
+      "q": 1,
+      "R": -577110866,
+      "exact": true,
+      "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c",
+      "msg": ""
+    },
+    "importValid": {
+      "hasG": true,
+      "q": 1,
+      "R": -577110866,
+      "exact": true,
+      "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c",
+      "msg": "",
+      "pageErrors": []
+    },
+    "importInvalid": [
+      {
+        "name": "plain text",
+        "bytes": 24,
+        "hasInput": true,
+        "ask": null,
+        "proceeded": true,
+        "importError": "That save could not be read; your current game is untouched.",
+        "rejected": true,
+        "stateUnchanged": true,
+        "q": 1,
+        "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c"
+      },
+      {
+        "name": "malformed json",
+        "bytes": 22,
+        "hasInput": true,
+        "ask": null,
+        "proceeded": true,
+        "importError": "That save could not be read; your current game is untouched.",
+        "rejected": true,
+        "stateUnchanged": true,
+        "q": 1,
+        "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c"
+      },
+      {
+        "name": "unknown version / missing G",
+        "bytes": 45,
+        "hasInput": true,
+        "ask": null,
+        "proceeded": true,
+        "importError": "That save is damaged.",
+        "rejected": true,
+        "stateUnchanged": true,
+        "q": 1,
+        "sha256": "35d966b6d36f12bd0c25a1f754b624ae489a7b87314807b91c39075f5238246c"
+      }
+    ],
+    "page2": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "requestProtocols": [
+        "file"
+      ],
+      "httpRequests": 0,
+      "failed": []
+    },
+    "page1": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "requestProtocols": [
+        "file"
+      ],
+      "httpRequests": 0,
+      "failed": []
+    }
+  },
+  "errors": [],
+  "browser": "159.0.8154.6",
+  "allOffline": true,
+  "noPageErrors": true,
+  "validImportExact": true,
+  "reloadLoadExact": true,
+  "invalidControlsPreserved": true,
+  "ok": true
+}
