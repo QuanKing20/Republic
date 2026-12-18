@@ -1,0 +1,4642 @@
+{
+ "schema": "republic-ch52-compare/1",
+ "v84": "/home/user/Republic/dist/ChamberV84/Game",
+ "ch52": "/home/user/Republic/dist/ChamberV84-CH52/Game",
+ "sizes": [
+  [
+   1280,
+   720,
+   1
+  ],
+  [
+   1440,
+   900,
+   1
+  ],
+  [
+   1920,
+   1080,
+   1
+  ],
+  [
+   2560,
+   1600,
+   1.25
+  ]
+ ],
+ "roles": [
+  "citizen:false",
+  "citizen:true",
+  "legislator:false",
+  "legislator:true",
+  "governor:false",
+  "governor:true"
+ ],
+ "rows": [
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1280-citizen-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 22,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 552,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 339,
+    "bottom": 535,
+    "fullyAboveFold": true
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1280-citizen-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 600,
+    "bottom": 1443,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1529,
+    "bottom": 2514,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1280-citizen-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 780,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1300,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1280-citizen-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1204,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1280-citizen-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 54,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 552,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1531,
+    "bottom": 1727,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1280-citizen-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 652,
+    "bottom": 1495,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2017,
+    "bottom": 3002,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1280-citizen-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 906,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1426,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1280-citizen-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 906,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1426,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1280-legislator-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 20,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 552,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1280-legislator-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 600,
+    "bottom": 1443,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1529,
+    "bottom": 2514,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1280-legislator-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1204,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1280-legislator-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1204,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1280-legislator-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 52,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 552,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1655,
+    "bottom": 1851,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1280-legislator-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 628,
+    "bottom": 1471,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1931,
+    "bottom": 2916,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1280-legislator-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 780,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1300,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1280-legislator-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1204,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1280-governor-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 20,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 552,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1280-governor-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 600,
+    "bottom": 1443,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1529,
+    "bottom": 2514,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1280-governor-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1204,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1280-governor-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1204,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1280-governor-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 52,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 552,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1655,
+    "bottom": 1851,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1280-governor-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 628,
+    "bottom": 1471,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1931,
+    "bottom": 2916,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1280-governor-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 780,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1300,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1280,
+    720,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1280-governor-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 979,
+    "bottom": 1204,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1440-citizen-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 22,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 521,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 339,
+    "bottom": 538,
+    "fullyAboveFold": true
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1440-citizen-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 584,
+    "bottom": 1158,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1470,
+    "bottom": 2390,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1440-citizen-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 780,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1320,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1440-citizen-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1224,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1440-citizen-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 54,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 521,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1542,
+    "bottom": 1742,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1440-citizen-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 637,
+    "bottom": 1210,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1936,
+    "bottom": 2856,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1440-citizen-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 906,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 988,
+    "bottom": 1435,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1440-citizen-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 906,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1446,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1440-legislator-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 20,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 521,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1440-legislator-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 584,
+    "bottom": 1158,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1470,
+    "bottom": 2390,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1440-legislator-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1224,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1440-legislator-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1224,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1440-legislator-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 52,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 521,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1666,
+    "bottom": 1865,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1440-legislator-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 612,
+    "bottom": 1186,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1828,
+    "bottom": 2748,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1440-legislator-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 780,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1320,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1440-legislator-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1224,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1440-governor-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 20,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 521,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1440-governor-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 584,
+    "bottom": 1158,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1470,
+    "bottom": 2390,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1440-governor-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1224,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1440-governor-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1224,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1440-governor-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 52,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 233,
+    "bottom": 521,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1666,
+    "bottom": 1865,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1440-governor-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 612,
+    "bottom": 1186,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1828,
+    "bottom": 2748,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1440-governor-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 780,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1320,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1440,
+    900,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1440-governor-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 458,
+    "bottom": 684,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 999,
+    "bottom": 1224,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1920-citizen-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 22,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 237,
+    "bottom": 433,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 343,
+    "bottom": 542,
+    "fullyAboveFold": true
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1920-citizen-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 588,
+    "bottom": 1119,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1474,
+    "bottom": 2263,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1920-citizen-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 784,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1353,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1920-citizen-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 688,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1257,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1920-citizen-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 54,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 237,
+    "bottom": 433,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1525,
+    "bottom": 1724,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1920-citizen-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 641,
+    "bottom": 1171,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1875,
+    "bottom": 2664,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1920-citizen-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 910,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1479,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1920-citizen-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 910,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1479,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1920-legislator-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 20,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 237,
+    "bottom": 433,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1920-legislator-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 588,
+    "bottom": 1119,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1474,
+    "bottom": 2263,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1920-legislator-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 688,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1257,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1920-legislator-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 688,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1257,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1920-legislator-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 52,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 237,
+    "bottom": 433,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1648,
+    "bottom": 1847,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1920-legislator-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 616,
+    "bottom": 1147,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1789,
+    "bottom": 2578,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1920-legislator-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 784,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1353,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1920-legislator-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 688,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1257,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1920-governor-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 20,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 237,
+    "bottom": 433,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1920-governor-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 588,
+    "bottom": 1119,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1474,
+    "bottom": 2263,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1920-governor-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 688,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1257,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1920-governor-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 688,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1257,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "1920-governor-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 52,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 237,
+    "bottom": 433,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1648,
+    "bottom": 1847,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "1920-governor-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 616,
+    "bottom": 1147,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1789,
+    "bottom": 2578,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "1920-governor-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 784,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1353,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    1920,
+    1080,
+    1
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "1920-governor-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 462,
+    "bottom": 688,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1032,
+    "bottom": 1257,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "2560-citizen-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 22,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 321,
+    "bottom": 590,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 465,
+    "bottom": 730,
+    "fullyAboveFold": true
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "2560-citizen-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 795,
+    "bottom": 1542,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2023,
+    "bottom": 3196,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "2560-citizen-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 1060,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1824,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "citizen",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "2560-citizen-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 927,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1690,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "2560-citizen-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 54,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 321,
+    "bottom": 590,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2129,
+    "bottom": 2394,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "2560-citizen-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 864,
+    "bottom": 1612,
+    "fullyAboveFold": false
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2592,
+    "bottom": 3765,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "2560-citizen-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 1237,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 2000,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "citizen",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "2560-citizen-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 1237,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 2000,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "2560-legislator-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 20,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 321,
+    "bottom": 590,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "2560-legislator-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 795,
+    "bottom": 1542,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2023,
+    "bottom": 3196,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "2560-legislator-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 927,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1690,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "legislator",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "2560-legislator-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 927,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1690,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "2560-legislator-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 52,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 321,
+    "bottom": 590,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2302,
+    "bottom": 2567,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "2560-legislator-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 832,
+    "bottom": 1579,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2471,
+    "bottom": 3644,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "2560-legislator-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 1060,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1824,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "legislator",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "2560-legislator-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 927,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1690,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Laws",
+   "sub": "",
+   "key": "2560-governor-empty-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 20,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 321,
+    "bottom": 590,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Justice",
+   "sub": "",
+   "key": "2560-governor-empty-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 795,
+    "bottom": 1542,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2023,
+    "bottom": 3196,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "2560-governor-empty-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 927,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1690,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "governor",
+   "dense": false,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "2560-governor-empty-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 927,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1690,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Laws",
+   "sub": "",
+   "key": "2560-governor-dense-Laws",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 52,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 321,
+    "bottom": 590,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2302,
+    "bottom": 2567,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Justice",
+   "sub": "",
+   "key": "2560-governor-dense-Justice",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 832,
+    "bottom": 1579,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 2471,
+    "bottom": 3644,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "F",
+   "key": "2560-governor-dense-CourtsF",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 1060,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1824,
+    "fullyAboveFold": false
+   }
+  },
+  {
+   "size": [
+    2560,
+    1600,
+    1.25
+   ],
+   "role": "governor",
+   "dense": true,
+   "tab": "Courts",
+   "sub": "S",
+   "key": "2560-governor-dense-CourtsS",
+   "offTextEqual": true,
+   "offPixelEqual": true,
+   "errors": 0,
+   "missingInCandidate": [],
+   "extraInCandidate": 0,
+   "overflowPx": 0,
+   "firstTask": {
+    "found": true,
+    "top": 624,
+    "bottom": 927,
+    "fullyAboveFold": true
+   },
+   "baseTask": {
+    "found": true,
+    "top": 1388,
+    "bottom": 1690,
+    "fullyAboveFold": false
+   }
+  }
+ ],
+ "laws": [
+  {
+   "size": 1280,
+   "tag": "citizen-empty",
+   "laws": 1,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 1280,
+   "tag": "citizen-dense",
+   "laws": 29,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 29,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 21,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 1280,
+   "tag": "legislator-empty",
+   "laws": 0,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 0,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 1280,
+   "tag": "legislator-dense",
+   "laws": 26,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 26,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 18,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 1280,
+   "tag": "governor-empty",
+   "laws": 0,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 0,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 1280,
+   "tag": "governor-dense",
+   "laws": 26,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 26,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 18,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 1440,
+   "tag": "citizen-empty",
+   "laws": 1,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 1440,
+   "tag": "citizen-dense",
+   "laws": 29,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 29,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 21,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 1440,
+   "tag": "legislator-empty",
+   "laws": 0,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 0,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 1440,
+   "tag": "legislator-dense",
+   "laws": 26,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 26,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 18,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 1440,
+   "tag": "governor-empty",
+   "laws": 0,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 0,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 1440,
+   "tag": "governor-dense",
+   "laws": 26,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 26,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 18,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 1920,
+   "tag": "citizen-empty",
+   "laws": 1,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 1920,
+   "tag": "citizen-dense",
+   "laws": 29,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 29,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 21,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 1920,
+   "tag": "legislator-empty",
+   "laws": 0,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 0,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 1920,
+   "tag": "legislator-dense",
+   "laws": 26,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 26,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 18,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 1920,
+   "tag": "governor-empty",
+   "laws": 0,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 0,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 1920,
+   "tag": "governor-dense",
+   "laws": 26,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 26,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 18,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 2560,
+   "tag": "citizen-empty",
+   "laws": 1,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 2560,
+   "tag": "citizen-dense",
+   "laws": 29,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 29,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 21,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 2560,
+   "tag": "legislator-empty",
+   "laws": 0,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 0,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 2560,
+   "tag": "legislator-dense",
+   "laws": 26,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 26,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 18,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  },
+  {
+   "size": 2560,
+   "tag": "governor-empty",
+   "laws": 0,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 0,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Scheduled",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Suspended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Struck down",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Repealed",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Expired or ended",
+     "n": 0,
+     "disabled": true
+    },
+    {
+     "label": "Mixed",
+     "n": 0,
+     "disabled": true
+    }
+   ],
+   "mixedLaws": 0,
+   "ch48Mislabels": [],
+   "dupSumExceedsTotal": false
+  },
+  {
+   "size": 2560,
+   "tag": "governor-dense",
+   "laws": 26,
+   "tiles": [
+    {
+     "label": "All laws",
+     "n": 26,
+     "disabled": false
+    },
+    {
+     "label": "In force",
+     "n": 18,
+     "disabled": false
+    },
+    {
+     "label": "Scheduled",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Suspended",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Struck down",
+     "n": 2,
+     "disabled": false
+    },
+    {
+     "label": "Repealed",
+     "n": 1,
+     "disabled": false
+    },
+    {
+     "label": "Expired or ended",
+     "n": 4,
+     "disabled": false
+    },
+    {
+     "label": "Mixed",
+     "n": 2,
+     "disabled": false
+    }
+   ],
+   "mixedLaws": 2,
+   "ch48Mislabels": [
+    {
+     "title": "Policing Reform Act",
+     "items": [
+      "void",
+      "active"
+     ],
+     "ch48": "active",
+     "truth": "Mixed · 1 in force, 1 struck down"
+    },
+    {
+     "title": "Courts Funding Act",
+     "items": [
+      "active",
+      "enj",
+      "pending"
+     ],
+     "ch48": "enj",
+     "truth": "Mixed · 1 in force, 1 scheduled, 1 suspended"
+    }
+   ],
+   "dupSumExceedsTotal": true
+  }
+ ],
+ "keyboard": [
+  {
+   "role": "citizen-empty",
+   "tab": "Laws",
+   "build": "V84",
+   "target": "law status tile",
+   "found": false
+  },
+  {
+   "role": "citizen-empty",
+   "tab": "Laws",
+   "build": "CH52",
+   "target": "law status tile",
+   "found": true,
+   "tabStopsFromMain": 1
+  },
+  {
+   "role": "citizen-empty",
+   "tab": "Justice",
+   "build": "V84",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "citizen-empty",
+   "tab": "Justice",
+   "build": "CH52",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "citizen-empty",
+   "tab": "Courts",
+   "build": "V84",
+   "target": "docket control",
+   "found": true,
+   "tabStopsFromMain": 12
+  },
+  {
+   "role": "citizen-empty",
+   "tab": "Courts",
+   "build": "CH52",
+   "target": "docket control",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "citizen-dense",
+   "tab": "Laws",
+   "build": "V84",
+   "target": "law status tile",
+   "found": false
+  },
+  {
+   "role": "citizen-dense",
+   "tab": "Laws",
+   "build": "CH52",
+   "target": "law status tile",
+   "found": true,
+   "tabStopsFromMain": 1
+  },
+  {
+   "role": "citizen-dense",
+   "tab": "Justice",
+   "build": "V84",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "citizen-dense",
+   "tab": "Justice",
+   "build": "CH52",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "citizen-dense",
+   "tab": "Courts",
+   "build": "V84",
+   "target": "docket control",
+   "found": true,
+   "tabStopsFromMain": 12
+  },
+  {
+   "role": "citizen-dense",
+   "tab": "Courts",
+   "build": "CH52",
+   "target": "docket control",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "citizen-dense",
+   "action": "Enter on Suspended tile",
+   "pressed": "Suspended",
+   "shown": 2,
+   "focus": ""
+  },
+  {
+   "role": "legislator-empty",
+   "tab": "Laws",
+   "build": "V84",
+   "target": "law status tile",
+   "found": false
+  },
+  {
+   "role": "legislator-empty",
+   "tab": "Laws",
+   "build": "CH52",
+   "target": "law status tile",
+   "found": true,
+   "tabStopsFromMain": 1
+  },
+  {
+   "role": "legislator-empty",
+   "tab": "Justice",
+   "build": "V84",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "legislator-empty",
+   "tab": "Justice",
+   "build": "CH52",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "legislator-empty",
+   "tab": "Courts",
+   "build": "V84",
+   "target": "docket control",
+   "found": false
+  },
+  {
+   "role": "legislator-empty",
+   "tab": "Courts",
+   "build": "CH52",
+   "target": "docket control",
+   "found": false
+  },
+  {
+   "role": "legislator-dense",
+   "tab": "Laws",
+   "build": "V84",
+   "target": "law status tile",
+   "found": false
+  },
+  {
+   "role": "legislator-dense",
+   "tab": "Laws",
+   "build": "CH52",
+   "target": "law status tile",
+   "found": true,
+   "tabStopsFromMain": 1
+  },
+  {
+   "role": "legislator-dense",
+   "tab": "Justice",
+   "build": "V84",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "legislator-dense",
+   "tab": "Justice",
+   "build": "CH52",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "legislator-dense",
+   "tab": "Courts",
+   "build": "V84",
+   "target": "docket control",
+   "found": true,
+   "tabStopsFromMain": 12
+  },
+  {
+   "role": "legislator-dense",
+   "tab": "Courts",
+   "build": "CH52",
+   "target": "docket control",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "legislator-dense",
+   "action": "Enter on Suspended tile",
+   "pressed": "Suspended",
+   "shown": 2,
+   "focus": ""
+  },
+  {
+   "role": "governor-empty",
+   "tab": "Laws",
+   "build": "V84",
+   "target": "law status tile",
+   "found": false
+  },
+  {
+   "role": "governor-empty",
+   "tab": "Laws",
+   "build": "CH52",
+   "target": "law status tile",
+   "found": true,
+   "tabStopsFromMain": 1
+  },
+  {
+   "role": "governor-empty",
+   "tab": "Justice",
+   "build": "V84",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "governor-empty",
+   "tab": "Justice",
+   "build": "CH52",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "governor-empty",
+   "tab": "Courts",
+   "build": "V84",
+   "target": "docket control",
+   "found": false
+  },
+  {
+   "role": "governor-empty",
+   "tab": "Courts",
+   "build": "CH52",
+   "target": "docket control",
+   "found": false
+  },
+  {
+   "role": "governor-dense",
+   "tab": "Laws",
+   "build": "V84",
+   "target": "law status tile",
+   "found": false
+  },
+  {
+   "role": "governor-dense",
+   "tab": "Laws",
+   "build": "CH52",
+   "target": "law status tile",
+   "found": true,
+   "tabStopsFromMain": 1
+  },
+  {
+   "role": "governor-dense",
+   "tab": "Justice",
+   "build": "V84",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "governor-dense",
+   "tab": "Justice",
+   "build": "CH52",
+   "target": "justice lever",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "governor-dense",
+   "tab": "Courts",
+   "build": "V84",
+   "target": "docket control",
+   "found": true,
+   "tabStopsFromMain": 12
+  },
+  {
+   "role": "governor-dense",
+   "tab": "Courts",
+   "build": "CH52",
+   "target": "docket control",
+   "found": true,
+   "tabStopsFromMain": 3
+  },
+  {
+   "role": "governor-dense",
+   "action": "Enter on Suspended tile",
+   "pressed": "Suspended",
+   "shown": 2,
+   "focus": ""
+  }
+ ],
+ "failures": [],
+ "limitations": [
+  "Author-collected with Playwright headless Chromium on a Linux container; fixture careers (one seed), not human task results.",
+  "Dense fixtures add eight hand-built laws that cover every status the engine can produce; the engine's own laws and cases are also present.",
+  "Real browser zoom (headed Chromium + MV3 helper) is not available here; zoom evidence is CSS-viewport emulation at 200% (see zoom section)."
+ ]
+}
