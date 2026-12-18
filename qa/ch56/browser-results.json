@@ -1,0 +1,1118 @@
+{
+ "total": 225,
+ "failed": 0,
+ "results": [
+  {
+   "name": "default DOM equal · sparse · Elections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · sparse · Office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · sparse · Legislature",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · sparse · State",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · sparse · People",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "engine state equal · sparse",
+   "ok": true
+  },
+  {
+   "name": "settings isolation · sparse",
+   "ok": true
+  },
+  {
+   "name": "default DOM equal · mid · Elections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · mid · Office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · mid · Legislature",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · mid · State",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · mid · People",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "engine state equal · mid",
+   "ok": true
+  },
+  {
+   "name": "settings isolation · mid",
+   "ok": true
+  },
+  {
+   "name": "default DOM equal · governor · Elections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · governor · Office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · governor · Legislature",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · governor · State",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · governor · People",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "engine state equal · governor",
+   "ok": true
+  },
+  {
+   "name": "settings isolation · governor",
+   "ok": true
+  },
+  {
+   "name": "default DOM equal · former · Elections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · former · Office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · former · Legislature",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · former · State",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · former · People",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "engine state equal · former",
+   "ok": true
+  },
+  {
+   "name": "settings isolation · former",
+   "ok": true
+  },
+  {
+   "name": "default DOM equal · president-primary · Elections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · president-primary · Office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · president-primary · Legislature",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · president-primary · State",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · president-primary · People",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "engine state equal · president-primary",
+   "ok": true
+  },
+  {
+   "name": "settings isolation · president-primary",
+   "ok": true
+  },
+  {
+   "name": "default DOM equal · president-general · Elections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · president-general · Office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · president-general · Legislature",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · president-general · State",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · president-general · People",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "engine state equal · president-general",
+   "ok": true
+  },
+  {
+   "name": "settings isolation · president-general",
+   "ok": true
+  },
+  {
+   "name": "default DOM equal · no-race · Elections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · no-race · Office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · no-race · Legislature",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · no-race · State",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default DOM equal · no-race · People",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "engine state equal · no-race",
+   "ok": true
+  },
+  {
+   "name": "settings isolation · no-race",
+   "ok": true
+  },
+  {
+   "name": "click parity · mid · explore another office (cdOpen) · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · explore another office (cdOpen) · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · explore another office (cdOpen) · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · withdraw ask shows warning · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · withdraw ask shows warning · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · withdraw ask shows warning · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · withdraw ask then Not yet · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · withdraw ask then Not yet · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · withdraw ask then Not yet · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · withdraw ask then confirm · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · withdraw ask then confirm · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · withdraw ask then confirm · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · fundraise · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · fundraise · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · fundraise · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · first record-ad tier · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · first record-ad tier · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · mid · first record-ad tier · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · explore another office (cdOpen) · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · explore another office (cdOpen) · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · explore another office (cdOpen) · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · withdraw ask shows warning · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · withdraw ask shows warning · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · withdraw ask shows warning · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · withdraw ask then Not yet · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · withdraw ask then Not yet · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · withdraw ask then Not yet · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · withdraw ask then confirm · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · withdraw ask then confirm · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · withdraw ask then confirm · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · fundraise · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · fundraise · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · fundraise · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · first record-ad tier · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · first record-ad tier · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · governor · first record-ad tier · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · explore another office (cdOpen) · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · explore another office (cdOpen) · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · explore another office (cdOpen) · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · withdraw ask shows warning · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · withdraw ask shows warning · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · withdraw ask shows warning · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · withdraw ask then Not yet · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · withdraw ask then Not yet · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · withdraw ask then Not yet · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · withdraw ask then confirm · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · withdraw ask then confirm · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · withdraw ask then confirm · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · fundraise · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · fundraise · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · fundraise · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · first record-ad tier · A vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · first record-ad tier · B vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-primary · first record-ad tier · C vs shipped",
+   "ok": true,
+   "detail": "state differs"
+  },
+  {
+   "name": "click parity · president-general · explore another office (cdOpen) · A vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · explore another office (cdOpen) · B vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · explore another office (cdOpen) · C vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · withdraw ask shows warning · A vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · withdraw ask shows warning · B vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · withdraw ask shows warning · C vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · withdraw ask then Not yet · A vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · withdraw ask then Not yet · B vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · withdraw ask then Not yet · C vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · withdraw ask then confirm · A vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · withdraw ask then confirm · B vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · withdraw ask then confirm · C vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · fundraise · A vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · fundraise · B vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · fundraise · C vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · first record-ad tier · A vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · first record-ad tier · B vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "click parity · president-general · first record-ad tier · C vs shipped",
+   "ok": true,
+   "detail": "n/a: shipped screen has no such control here, variant has none either"
+  },
+  {
+   "name": "axe · sparse · Elections Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · sparse · Elections A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · sparse · Elections B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · sparse · Elections C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · sparse · Office Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · sparse · Office A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · sparse · Office B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · sparse · Office C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · mid · Elections Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · mid · Elections A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · mid · Elections B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · mid · Elections C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · mid · Office Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · mid · Office A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · mid · Office B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · mid · Office C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · governor · Elections Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · governor · Elections A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · governor · Elections B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · governor · Elections C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · governor · Office Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · governor · Office A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · governor · Office B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · governor · Office C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · former · Elections Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · former · Elections A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · former · Elections B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · former · Elections C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · former · Office Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · former · Office A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · former · Office B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · former · Office C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-primary · Elections Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-primary · Elections A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-primary · Elections B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-primary · Elections C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-primary · Office Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-primary · Office A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-primary · Office B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-primary · Office C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-general · Elections Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-general · Elections A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-general · Elections B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-general · Elections C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-general · Office Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-general · Office A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-general · Office B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · president-general · Office C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · no-race · Elections Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · no-race · Elections A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · no-race · Elections B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · no-race · Elections C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · no-race · Office Original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · no-race · Office A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · no-race · Office B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe · no-race · Office C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · president-primary · Elections A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · president-primary · Elections B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · president-primary · Elections C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · president-primary · Office A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · president-primary · Office B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · president-primary · Office C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · mid · Elections A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · mid · Elections B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · mid · Elections C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · mid · Office A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · mid · Office B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 100% (emulated: viewport 1920px at DPR 1) · mid · Office C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1920 iw 1920 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · president-primary · Elections A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · president-primary · Elections B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · president-primary · Elections C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · president-primary · Office A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · president-primary · Office B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · president-primary · Office C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · mid · Elections A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · mid · Elections B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · mid · Elections C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · mid · Office A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · mid · Office B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 125% (emulated: viewport 1536px at DPR 1.25) · mid · Office C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1536 iw 1536 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · president-primary · Elections A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · president-primary · Elections B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · president-primary · Elections C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · president-primary · Office A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · president-primary · Office B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · president-primary · Office C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · mid · Elections A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · mid · Elections B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · mid · Elections C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · mid · Office A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · mid · Office B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 150% (emulated: viewport 1280px at DPR 1.5) · mid · Office C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 1280 iw 1280 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · president-primary · Elections A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · president-primary · Elections B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · president-primary · Elections C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · president-primary · Office A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · president-primary · Office B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · president-primary · Office C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · mid · Elections A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · mid · Elections B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · mid · Elections C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · mid · Office A no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · mid · Office B no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  },
+  {
+   "name": "zoom 200% (emulated: viewport 960px at DPR 2) · mid · Office C no horizontal overflow",
+   "ok": true,
+   "detail": "sw 960 iw 960 overflowing nodes 0"
+  }
+ ],
+ "pageErrors": []
+}

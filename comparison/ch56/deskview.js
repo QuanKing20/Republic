@@ -54,9 +54,20 @@ function dkCalendar(n){try{return calendar().slice(0,n||3)}catch(e){return[]}}
 function dkAhead(){const c=dkCalendar(4);return c.length?`<ul class="dk-ahead">${c.map(e=>`<li><small>${esc(e.lab)}</small><b>${esc(e.t)}</b></li>`).join("")}</ul>`:`<p class="m">Nothing is scheduled.</p>`}
 function dkFooter(){return""}
 function dkFrame(v,body){return`<div class="dkv dkv-${"abc"[v-1]}" data-dk="${v}"><div class="dk-switch" role="group" aria-label="Office layout">${[1,2,3].map(i=>`<button class="${i===v?"on":""}" aria-pressed="${i===v}" onclick="stSet('ofx',${i})">${esc(DKN[i])}</button>`).join("")}<button onclick="stSet('ofx',0)" data-t="Return to the shipped Office screen">Original</button></div>${body}</div>`}
+// The desk file: every block of the shipped Office screen that a variant's own layout does not already draw.
+// CH56 parity: district, platform, staff, press, recent events, the full list of your bills, agenda, guide, return path.
+function dkFull(v,W){
+ const mine=G.bills.filter(b=>b.sp.id==0&&!b.req),w=word(),ap=(G.apH||[]).slice(-16),L=[],R=[];
+ if(G.off<0)L.push(officeReturnH());
+ if(G.off>=0&&!(G.off===1||G.off===2))L.push(officeBillsH(mine,!(W.total===0&&pch())));
+ if(!G.intro){L.push(agendaH());L.push(guideH())}
+ R.push(distH());
+ if(v===1){R.push(officePeopleH());R.push(officeStandingH(ap,w));if(G.off>=0)R.push(officeCaseH())}
+ R.push(officePlatformH());if(G.off>=0)R.push(officeStaffH());R.push(officePressH());R.push(officeRecentH());
+ return`<section class="dk-file" aria-label="Desk file"><h3 class="dk-fh">Desk file <small>everything else the standard Office screen holds</small></h3><div class="dk-file-g"><div>${L.join("")}</div><div>${R.join("")}</div></div></section>`}
 function dkRoot(v){
  const W=officeWork(),body=[dkA,dkB,dkC][v-1](W);
- return dkFrame(v,(G.intro?firstDay():"")+body)}
+ return dkFrame(v,(G.intro?firstDay():"")+body+dkFull(v,W))}
 
 // ================= A · Triage =================
 function dkA(W){
