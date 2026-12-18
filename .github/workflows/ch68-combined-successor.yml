@@ -1,0 +1,53 @@
+name: ch68-combined-successor
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+permissions:
+  contents: read
+concurrency:
+  group: ch68-package-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'freebuff/ch68-combined-successor-1218'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Build CH65 layer (includes CH66 production mechanics)
+        run: |
+          node tools/package.js
+          python3 tools/qa/comparison-v8_4/build.py
+          python3 tools/qa/comparison-v8_4_1/build.py
+          python3 tools/qa/comparison-v8_4_2/build.py
+          node tools/qa/ch65/build.js --force
+      - name: Build CH68 combined successor and package
+        run: |
+          node tools/qa/ch68/build.js --force
+          python3 tools/qa/ch68/package.py
+      - name: Focused CH68/CH67/CH65/CH66 tests
+        run: node --test tests/chamber-ch68-combined.test.js tests/chamber-ch67-workspaces.test.js tests/chamber-ch65-consolidated.test.js tests/chamber-ch61-consolidated.test.js tests/chamber-ch63-institutional.test.js tests/chamber-ch59-analytic-layouts.test.js tests/ch66-election-lifecycle.test.js tests/campaign-lifecycle.test.js tests/career-coverage.test.js tests/election-lost-primary.test.js tests/m6.test.js
+      - name: Record package receipt and manifest
+        run: |
+          mkdir -p qa-report
+          cp docs/ch68/package.json qa-report/ch68-package.json
+          cp docs/ch68/manifest.json qa-report/ch68-manifest.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: republic-ch68-combined-successor
+          path: |
+            dist/Republic-CH68-Combined-Successor-1218.zip
+            docs/ch68/package.json
+            docs/ch68/manifest.json
+            docs/ch68/verify.json
+            docs/ch68/receipts-ch66.json
+            dist/ChamberV847/CH68-MANIFEST.json
+            dist/ChamberV847/LAUNCH.html
+          retention-days: 14

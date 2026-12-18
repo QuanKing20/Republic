@@ -30,7 +30,9 @@ function avail(k,nx){const c=pch(),o=G.off;
 // whatever their record. Nothing here depends on how much the candidate has achieved.
 const balKey=k=>k=="seat"?({SS:"ss",USH:"ush",USS:"uss"}[pch()]||"seat"):k;
 const petHave=key=>Math.round(key=="seat"?(G.me.gr&&G.me.gr.sig)||0:((G.me.pet||{})[key])||0);
-function balEst(key){const held={0:"seat",3:"ss",4:"ush",5:"uss",1:"gov",2:"pres"}[G.off];return held==key||!!(G.me.fld&&G.me.fld[key])||(key=="seat"&&!!G.me.held&&!G.me.cit)}
+// Only the office the player holds now makes them an established candidate. A past filing or a former seat does not:
+// a defeated challenger must qualify again with fresh signatures or a fee in the new cycle.
+function balEst(key){const held={0:"seat",3:"ss",4:"ush",5:"uss",1:"gov",2:"pres"}[G.off];return held==key}
 function balRoute(k){const key=balKey(k),b=balOf(G.home,key),ind=G.me.aff=="I",est=balEst(key),have=petHave(key),R=o=>({b,key,first:!est,ind,est,have,fee:0,...o});
  if(key=="pres")return R({ok:true,route:"party"});
  if(!est){if(b.sig&&have>=b.sig)return R({ok:true,route:"petition"});if(b.fee>0&&G.cash>=b.fee)return R({ok:true,route:"fee",fee:b.fee});return R({ok:false,route:null,fee:b.fee})}
@@ -136,9 +138,9 @@ function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),
  const ck=i=>`<div class="n"><small class="${i.ok?"up":"dn"}">${i.ok?"✓":"✗"}</small> ${esc(i.t)} <small class="m">${i.need?`${esc(String(i.have))} / ${esc(String(i.need))}`:esc(String(i.have))}${i.note?" — "+esc(i.note):""}</small></div>`;
  const openSeat=!!(inc&&!inc.P&&k=="seat"&&!willRun(inc,"seat",nx,G.home));
  const who2=inc?`${inc===G.me?"You":esc(inc.nm)} ${inc===G.me?"":`<small class="m">(${esc(PN(inc.p))}${inc.yrs!=null?`, ${inc.yrs} year${inc.yrs==1?"":"s"} in office`:""})</small>`}${openSeat?` <small class="m">· not seeking re-election, so the seat is open</small>`:""}`:`<small class="m">No sitting incumbent; ${k=="seat"?"the seat is open or contested":"an open race"}.</small>`;
- const nxy=calOn()&&!a.ok?calNext(k):null,dates=!a.ok&&nxy?`<div class="n"><b>Next election for this office:</b> ${esc(elDay(nxy))}</div>`:k=="seat"&&G.off>=0&&!a.ok?"":`<div class="n"><b>Filing:</b> ${filingOpen()?`open until the end of March ${nx}`:`<span class="dn">closed — it ended in March ${nx}</span>`}</div><div class="n"><b>Primary:</b> second quarter of ${nx} <small class="m">· Debates: third quarter</small></div><div class="n"><b>General election:</b> ${esc(elDay(nx))}</div>`;
+ const nxy=calOn()&&(!a.ok||over)?(over?nextBallotYr(k):calNext(k)):null,dates=(!a.ok||over)&&nxy?`<div class="n"><b>Next election for this office:</b> ${esc(elDay(nxy))}</div>`:k=="seat"&&G.off>=0&&!a.ok?"":`<div class="n"><b>Filing:</b> ${filingOpen()?`open until the end of March ${nx}`:`<span class="dn">closed — it ended in March ${nx}</span>`}</div><div class="n"><b>Primary:</b> second quarter of ${nx} <small class="m">· Debates: third quarter</small></div><div class="n"><b>General election:</b> ${esc(elDay(nx))}</div>`;
  let act="";
- if(over){const nom=G.camp.nom[G.me.p],nxo=calOn()?calNext(k):null;
+ if(over){const nom=G.camp.nom[G.me.p],nxo=calOn()?nextBallotYr(k):null;
   act=`<p class="m"><b>Your campaign for this office is over.</b> ${G.camp.out=="primary"?`You lost the ${PN(G.me.p)} primary, so you are not on the November ballot${nom?`; ${esc(nom.nm)} is the party’s nominee`:""}.`:"You are not on this election’s ballot."}</p><p class="m">${G.off>=0?`You keep your ${esc(OFFN())} seat.`:"You hold no office."} The campaign tools are closed for this race${nxo?`; this office is next on the ballot in ${nxo}`:""}. Use the rest of the year for your record and relationships.</p>`}
  else if(!a.ok)act=`<p class="m">${esc(a.why)} Nothing to declare for this office this cycle.</p>`;
  else if(!lg.ok){const ballot=eligP(balKey(k))?null:balRoute(k);
@@ -161,9 +163,12 @@ function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),
 function filedH(nx){const k=G.run&&OFC[G.run]?G.run:"seat",C=G.camp;
  // The card tracks the race, not the filing. A lost primary leaves the campaign object alive until November, but the
  // player is no longer a candidate: saying "On the ballot" there was simply false, and "Withdraw" withdrew nothing.
- if(C&&!C.dead&&!inRace(C)){const nom=C.nom[G.me.p],prim=C.out=="primary",nxo=calOn()?calNext(k):null;
+ if(C&&!C.dead&&!inRace(C)){const nom=C.nom[G.me.p],prim=C.out=="primary",nxo=calOn()?nextBallotYr(k):null;
   return`<div class="c"><h3>${ic("ballot",14)} ${prim?"Not on the November ballot":`Campaign over: ${esc(OFC[k].t)}`}</h3><p class="m" style="margin-top:0">${prim?`You lost the ${PN(G.me.p)} primary for ${esc(kn(k))}.`:`You are not a candidate for ${esc(kn(k))} in the ${nx} election.`}${nom?` ${esc(nom.nm)} is the ${PN(G.me.p)} nominee.`:""} You are not on the ballot, so the campaign tools are closed.</p>
   <p class="m" style="margin:0"><button class="s" onclick="cdOpen()">Explore another office</button></p><p class="m" style="margin:6px 0 0">${G.off>=0?`You keep your ${esc(OFFN())} seat.`:"You hold no office."} ${prim?"The primary result is on your record; your relationships and name recognition carry into the next race.":"Your record and relationships carry into the next campaign."}${nxo?` This office is next on the ballot in ${nxo}.`:""}</p></div>`}
+ const heldKind={0:"seat",3:"seat",1:"gov",2:"pres",4:"ush",5:"uss"}[G.off];
+ if(C&&!C.dead&&inRace(C)&&!C.fl&&C.yr===nx&&C.k===heldKind) return `<div class="c"><h3>${ic("ballot",14)} Re-election campaign open: ${esc(OFC[k].t)}</h3><p class="m" style="margin-top:0">Your seat is on the ${nx} ballot. As the sitting officeholder your filing is automatic at the deadline; the campaign below is open now.</p>
+ <p class="m" style="margin:0"><button class="s" onclick="cdOpen()">Exploring another office</button> <button class="s" onclick="cdAsk('none')">Withdraw from the race</button></p><p class="m" style="margin:6px 0 0">Withdrawing records that you will not seek re-election and ends this campaign.</p></div>`;
  return `<div class="c"><h3>${ic("ballot",14)} On the ballot: ${esc(OFC[k].t)}</h3><p class="m" style="margin-top:0">You filed for the ${nx} election. ${C&&C.dead?"The race is over; your record and relationships carry forward.":"Filing is behind you; the campaign below decides the result."}</p>
  <p class="m" style="margin:0"><button class="s" onclick="cdOpen()">Exploring another office</button> ${C&&!C.dead?`<button class="s" onclick="cdAsk('none')">Withdraw from the race</button>`:""}</p>${C&&!C.dead?`<p class="m" style="margin:6px 0 0">Setting aside your filed campaign for the ${esc(kn(k))} ends this race; petition signatures and any filing fee are not returned.</p>`:""}</div>`}
 function cdOpen(){CD.open=!CD.open;render()}

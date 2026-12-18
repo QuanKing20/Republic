@@ -33,7 +33,9 @@ const calTerm=(st,k)=>{if(!calOn())return null;const c=calOf(st),n=k=="seat"?c.l
 function calNote(st){const c=calOf(st),w={e:"every even-numbered year",m:"in midterm years (2030, 2034, …)",p:"in presidential years (2028, 2032, …)",s:"in staggered halves, one class each even-numbered year",o:"every odd-numbered year",o3:"in the odd-numbered year before a presidential election (2027, 2031, …)",o1:"in the odd-numbered year after a presidential election (2029, 2033, …)"},y=n=>n+"-year";
  return`${sn(st)}: lower house ${y(c.lo[0])} terms, elected ${w[c.lo[1]]}; senate ${y(c.up[0])} terms, elected ${w[c.up[1]]}; governor ${y(c.gv[0])} terms, elected ${w[c.gv[1]]}.`+(c.odd?" Some of these offices are on the ballot in odd-numbered years, when no federal election is held.":"")}
 // the next year (from the coming election) in which an office is on the ballot, or null within 12 years
-function calNext(k,m){const y0=NEXTY();for(let y=y0;y<y0+12;y++){if(k=="seat"&&seatUpC(G.home,"SH",y,m||G.me)||k=="ss"&&seatUpC(G.home,"SS",y,m||G.me)||k=="gov"&&govUpC(G.home,y)||k=="ush"&&y%2==0||k=="pres"&&y%4==0||k=="uss"&&raceSeat("uss",y))return y}return null}
+function calNext(k,m,minYr){const y0=Math.max(NEXTY(),minYr||0);for(let y=y0;y<y0+12;y++){if(k=="seat"&&seatUpC(G.home,"SH",y,m||G.me)||k=="ss"&&seatUpC(G.home,"SS",y,m||G.me)||k=="gov"&&govUpC(G.home,y)||k=="ush"&&y%2==0||k=="pres"&&y%4==0||k=="uss"&&raceSeat("uss",y))return y}return null}
+// the next election after the current one in which this office is on the ballot (used once the current race is over for the player)
+function nextBallotYr(k){if(!calOn())return null;const y0=NEXTY()+1;return calNext(k,k=="seat"||k=="ss"?calSeatM(k,y0):null,y0)}
 // ---- ballot access (docs/research/state-calendars.md): what a candidate files to appear on the ballot, by state and office
 // sig: valid signatures that qualify a candidate; fee: filing fee in thousands of dollars that qualifies instead (or alone when sig is 0);
 // v: 1 if the figure was read from a source, 0 if it is a typical value that has not been checked against the statute.

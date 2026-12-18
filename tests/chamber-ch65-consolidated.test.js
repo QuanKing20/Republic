@@ -17,9 +17,12 @@ test("CH65 pins corrected CH63-R1, CH59-R2, CH52, CH61-R1 and leaves production 
   for (const f of ["src/ch65-r1.css", "src/ch65-r1.js"]) assert.equal(fs.existsSync(path.join(ROOT, f)), false, "production must not contain " + f);
   assert.doesNotMatch(read("index.html"), /ch65-r1|ch61-r1|chamber-ch63/);
 });
-test("CH65 leaves production sources and assets untouched against the pinned base", { skip: !hasObj("bcaaafd0f857ba99747239e6de187e2673faaf83") }, () => {
-  const changed = cp.execFileSync("git", ["diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim();
-  assert.equal(changed, "", "production source, index and assets must remain untouched");
+test("CH65 leaves production sources and assets untouched against the pinned base, except the recorded CH66 mechanics delta on the CH68 successor", { skip: !hasObj("bcaaafd0f857ba99747239e6de187e2673faaf83") }, () => {
+  const changed = cp.execFileSync("git", ["diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean);
+  const ch66 = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js"];
+  for (const f of changed) assert.ok(ch66.includes(f), "unexpected production change beyond CH66: " + f);
+  assert.equal(changed.includes("index.html"), false, "index.html must remain untouched");
+  assert.ok(changed.filter(f => f.startsWith("assets/")).length === 0, "assets must remain untouched");
 });
 function hasObj(ref) { try { cp.execFileSync("git", ["cat-file", "-e", ref], { stdio: "ignore" }); return true; } catch (e) { return false; } }
 

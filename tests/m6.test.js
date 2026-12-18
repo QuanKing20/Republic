@@ -169,7 +169,9 @@ test("losing office is not the end: the player keeps their record and can run ag
   assert.ok(g.run("members('SH').every(m=>!m.P)")); const winner = g.run("G.me.car.length"); assert.ok(winner >= 1);
   // the winner of your old seat is a named person who remembers you
   assert.ok(g.run("CHALL.flatMap(members).some(m=>m.rv&&m.mem.some(e=>e.k=='rival'))"), "the person who took your seat remembers you as a rival");
-  g.run("tick(1);ensureCamp()"); assert.ok(g.run("!!G.camp"), "you can run again at the next election"); assert.ok(g.run("runOpts(2030).some(o=>o[0]=='seat')"));
+  // CH66: no next-cycle campaign opens by itself after a defeat; the player declares and qualifies again.
+  g.run("tick(1);ensureCamp()"); assert.equal(g.run("G.camp"), null, "no automatic campaign after losing the seat"); assert.equal(g.run("G.run"), "none");
+  g.run("G.me.gr=G.me.gr||{sig:0,acc:[],ev:{}};G.me.gr.sig=grSigNeed();setRun('seat')"); assert.ok(g.run("G.camp&&G.camp.k=='seat'&&G.camp.yr==2030"), "you can run again at the next election after qualifying"); assert.ok(g.run("runOpts(2030).some(o=>o[0]=='seat')"));
 });
 test("opposing campaigns spend and act on their own", () => {
   const g = campFor(fresh(35), "ush"); g.run("G.camp.ph='gen';const o=G.camp.hop[G.me.p=='D'?'R':'D'][0];G.camp.nom[o.p]=o;G.camp.nom[G.me.p]=G.me");

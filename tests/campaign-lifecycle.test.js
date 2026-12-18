@@ -8,7 +8,8 @@ const J = (g, c) => JSON.parse(g.run(`JSON.stringify((()=>{${c}})())`) ?? "null"
 const T = g => { g.run("tick()"); g.run("try{if(G.en&&!G.en.seen){enSkip();enClose()}}catch(e){}"); };
 function mk(run, seed = 41, cash = 400) {
   const g = newGame("OH", "D", seed); g.run("render=function(){}");
-  g.run(`G.off=-1;G.me.held=1;G.cash=${cash};syncSeat();setRun(${JSON.stringify(run)})`); return g;
+  // CH66: a former officeholder is a challenger in the new cycle and must qualify; give the fixture fresh signatures.
+  g.run(`G.off=-1;G.me.held=1;G.cash=${cash};G.me.gr=G.me.gr||{sig:0,acc:[],ev:{}};G.me.gr.sig=100;syncSeat();setRun(${JSON.stringify(run)})`); return g;
 }
 const prompt = g => J(g, `const it=post('run',{key:'run'+G.n.q,yr:calNext("seat")||NEXTY(),t:'Supporters urge you to run again',body:'x',why:'y',dl:3,opts:[{id:'yes',l:'y'},{id:'no',l:'n'}],pri:1});return it.id`);
 const item = (g, id) => J(g, `const i=G.inbox.find(i=>i.id==${id});return {st:i.st,res:i.res}`);
