@@ -1,0 +1,27 @@
+{
+  "schema": "republic-ch65-package/1",
+  "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
+  "branch": "freebuff/consolidated-desktop-comparison-1218",
+  "base": "bcaaafd0f857ba99747239e6de187e2673faaf83",
+  "pinnedCh63": "1a05550fe7d56157602e775a67295b3f81260a7a",
+  "files": 715,
+  "indexSha256": "f51a5627e116622527d90d25f824311b5286d9d346f0287fe9341b9431dc3be1",
+  "launcherSha256": "d86117fa2f0d2aaec9febc0f33d6e43d666d8f082d3f60e44f01d3514384c5dc",
+  "zip": "dist/Republic-Consolidated-Desktop-Internal-1218.zip",
+  "bytes": 16552494,
+  "sha256": "b068cba3aef9ea97656043b405d7fca3e55891c26337e4e8b23382b4efb3eb6e",
+  "entries": 718,
+  "verifiedExtractionFiles": 715,
+  "badFiles": 0,
+  "nestedZips": 0,
+  "contains": [
+    "Game/ (V8.4.2 + CH59-R2 + CH52/CH63 + CH61-R1 + CH57/CH56/CH58/CH51 layers)",
+    "LAUNCH.html",
+    "CH65-MANIFEST.json",
+    "CH63-INHERITED.json",
+    "START HERE.html",
+    "INTERNAL-COMPARISON-NOT-FOR-RELEASE.txt",
+    "PACKAGE-README.txt",
+    "PACKAGE-SHA256SUMS.txt"
+  ]
+}
