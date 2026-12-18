@@ -1,0 +1,60 @@
+[
+  {
+    "identity": "Chamber Consolidated V8.2",
+    "schema": "republic-graphics-comparison-v8_2",
+    "manifest": "416f86039bf3705cf3de39832d55b943bdce55dc",
+    "hash": "17ee4a58915cf67c8da4968a5e331a1d52c3bcfab0b778500fbefde8e9ffe381",
+    "css": null,
+    "js": null,
+    "screens": {
+      "Office": 33,
+      "State": 33.2,
+      "Economy": 33.2,
+      "Energy": 33.1,
+      "Justice": 33.4,
+      "History": 33.6,
+      "People": 33.1,
+      "Legislature": 33.3
+    },
+    "actions": {
+      "office-open-press": {
+        "clickMs": 2,
+        "visibleMs": {
+          "p50": 33.4,
+          "p95": 35.7
+        },
+        "allVisible": true,
+        "samples": 18
+      },
+      "state-select-rank": {
+        "clickMs": 8.2,
+        "visibleMs": {
+          "p50": 33.3,
+          "p95": 39.2
+        },
+        "allVisible": true,
+        "samples": 18
+      },
+      "energy-nation-tab": {
+        "clickMs": 6.4,
+        "visibleMs": {
+          "p50": 33.2,
+          "p95": 34.1
+        },
+        "allVisible": true,
+        "samples": 18
+      },
+      "history-open-event": {
+        "clickMs": 7.8,
+        "visibleMs": {
+          "p50": 33.1,
+          "p95": 34.6
+        },
+        "allVisible": true,
+        "samples": 18
+      }
+    },
+    "decodeFailures": 0,
+    "errors": 0
+  }
+]

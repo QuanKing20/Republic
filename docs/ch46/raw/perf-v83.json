@@ -1,0 +1,812 @@
+{
+  "schema": "republic-ch43-perf-panel/1",
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fixture": {
+    "state": "OH",
+    "party": "D",
+    "seed": 42,
+    "ticks": 8,
+    "sha256": "a45a8a1ba85116776fe073c51fa3edccda4dd82beef44f7ea0576cd331ae7001"
+  },
+  "preview": {
+    "theme": "foundation",
+    "national": "A"
+  },
+  "screens": [
+    "Office",
+    "State",
+    "Economy",
+    "Energy",
+    "Justice",
+    "History",
+    "People",
+    "Legislature"
+  ],
+  "runs": 3,
+  "rounds": 10,
+  "actionRounds": 6,
+  "builds": [
+    {
+      "identity": {
+        "kind": "package",
+        "packageRoot": "../../../AppData/Local/Temp/ch46-v83-fresh",
+        "packageName": "Chamber Consolidated V8.3",
+        "sourcesSchema": "republic-graphics-comparison-v8_3",
+        "sourcesSha256": "ac8ef30ddb8a23053189330e9b342ddedeb00d4d1f932502547013dab13836e4",
+        "manifestSchema": "republic-graphics-comparison-v8_3",
+        "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
+        "manifestSha256": "f8e30956d5a6155185d7ece6f73ba3e1fb0ebb76a9c794171903cd82e4638c22",
+        "v82Head": "1c7f21ccc2cf7673ad13c6965641998ad5b1553c",
+        "v83OverlayPresent": true,
+        "v83OverlaySha256": {
+          "css": "43980e178708c87f6c1d5e8e8ddf790ab8cc73ba8ed8ef06c01f9cc6dd68f983",
+          "js": "aff6429e007b13d2ab3fe349bd63a07881d79c6fecc46f4b4f3f8305f873353d"
+        },
+        "sourceWorktreeHead": "42c9997958bbd30b938c48098fe9e5274dc66cd8",
+        "files": {
+          "index.html": "82c04119e86938aa954813bd0cb6dc2d4373780c4e7af358baccee73a87cf25c",
+          "src/natview.js": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+          "src/natview.css": "9014e9a974a393613249600deef0ce8db9a9f1b679155e0e03e0eff27a498a21",
+          "src/lg-floor.css": "e42d84521281970cc32c6a5d1dc053e2e73c80e7ef71412985443fe43b0e2254",
+          "src/chamber-foundation.css": "aabaaa78cdfa2e3225c0ad04591f47166ef7ceae04feb7791788e69964f74383",
+          "src/chamber-office-national.css": "90d310bd3c0525d7831148b4c9d1c1882ec0e9d8eebbd8f05176c09830a02df1",
+          "src/chamber-office-national.js": "e0c011c32b584a4915c247da06b983ad08a5f0cde57590593a3a9617a2f2fe49",
+          "src/chamber-v83-charts.css": "43980e178708c87f6c1d5e8e8ddf790ab8cc73ba8ed8ef06c01f9cc6dd68f983",
+          "src/chamber-v83-charts.js": "aff6429e007b13d2ab3fe349bd63a07881d79c6fecc46f4b4f3f8305f873353d"
+        }
+      },
+      "identityHash": "ace680b22afbb805c2e597ff0b3ecb8dc9df3b06c415533f1ca55a553097598a",
+      "runs": [
+        {
+          "run": 1,
+          "screenMetrics": {
+            "Office": {
+              "renderMs": {
+                "p50": 9.5,
+                "p95": 15.2
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 2.3,
+                "p95": 8.8
+              },
+              "frameMs": {
+                "p50": 33.3,
+                "p95": 50.4
+              }
+            },
+            "State": {
+              "renderMs": {
+                "p50": 3,
+                "p95": 4.8
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 32.3,
+                "p95": 34.8
+              }
+            },
+            "Economy": {
+              "renderMs": {
+                "p50": 2.2,
+                "p95": 3.6
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0
+              },
+              "frameMs": {
+                "p50": 33.6,
+                "p95": 42.3
+              }
+            },
+            "Energy": {
+              "renderMs": {
+                "p50": 2.3,
+                "p95": 4
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33,
+                "p95": 35.1
+              }
+            },
+            "Justice": {
+              "renderMs": {
+                "p50": 3.1,
+                "p95": 5.2
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33.1,
+                "p95": 40.2
+              }
+            },
+            "History": {
+              "renderMs": {
+                "p50": 3,
+                "p95": 4.5
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33.2,
+                "p95": 34.6
+              }
+            },
+            "People": {
+              "renderMs": {
+                "p50": 3.4,
+                "p95": 4.9
+              },
+              "layoutMs": {
+                "p50": 10,
+                "p95": 21.8
+              },
+              "imageMs": {
+                "p50": 3.5,
+                "p95": 51.7
+              },
+              "frameMs": {
+                "p50": 33.3,
+                "p95": 93
+              }
+            },
+            "Legislature": {
+              "renderMs": {
+                "p50": 6.4,
+                "p95": 8.3
+              },
+              "layoutMs": {
+                "p50": 6.7,
+                "p95": 9
+              },
+              "imageMs": {
+                "p50": 4.2,
+                "p95": 5.4
+              },
+              "frameMs": {
+                "p50": 33.3,
+                "p95": 37
+              }
+            }
+          },
+          "actionMetrics": {
+            "office-open-press": {
+              "clickMs": 2.8,
+              "visibleMs": {
+                "p50": 34,
+                "p95": 43.9
+              },
+              "allVisible": true
+            },
+            "state-select-rank": {
+              "clickMs": 12.3,
+              "visibleMs": {
+                "p50": 33.5,
+                "p95": 35.5
+              },
+              "allVisible": true
+            },
+            "energy-nation-tab": {
+              "clickMs": 8.5,
+              "visibleMs": {
+                "p50": 33.3,
+                "p95": 33.5
+              },
+              "allVisible": true
+            },
+            "history-open-event": {
+              "clickMs": 8.2,
+              "visibleMs": {
+                "p50": 33.1,
+                "p95": 34
+              },
+              "allVisible": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "run": 2,
+          "screenMetrics": {
+            "Office": {
+              "renderMs": {
+                "p50": 8.8,
+                "p95": 13.7
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0
+              },
+              "imageMs": {
+                "p50": 3,
+                "p95": 11.1
+              },
+              "frameMs": {
+                "p50": 32.5,
+                "p95": 47.3
+              }
+            },
+            "State": {
+              "renderMs": {
+                "p50": 4.3,
+                "p95": 7.3
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 34.1,
+                "p95": 50.2
+              }
+            },
+            "Economy": {
+              "renderMs": {
+                "p50": 2.5,
+                "p95": 3.3
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33.2,
+                "p95": 35
+              }
+            },
+            "Energy": {
+              "renderMs": {
+                "p50": 2.6,
+                "p95": 3.9
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33.3,
+                "p95": 35.4
+              }
+            },
+            "Justice": {
+              "renderMs": {
+                "p50": 3.3,
+                "p95": 5.9
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33.6,
+                "p95": 38.3
+              }
+            },
+            "History": {
+              "renderMs": {
+                "p50": 2.5,
+                "p95": 7.4
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 32.6,
+                "p95": 52.4
+              }
+            },
+            "People": {
+              "renderMs": {
+                "p50": 4.3,
+                "p95": 7.6
+              },
+              "layoutMs": {
+                "p50": 12.1,
+                "p95": 43.5
+              },
+              "imageMs": {
+                "p50": 5.4,
+                "p95": 96.5
+              },
+              "frameMs": {
+                "p50": 36.5,
+                "p95": 164
+              }
+            },
+            "Legislature": {
+              "renderMs": {
+                "p50": 7.8,
+                "p95": 20.7
+              },
+              "layoutMs": {
+                "p50": 8,
+                "p95": 18.8
+              },
+              "imageMs": {
+                "p50": 4,
+                "p95": 12.6
+              },
+              "frameMs": {
+                "p50": 36.3,
+                "p95": 72.8
+              }
+            }
+          },
+          "actionMetrics": {
+            "office-open-press": {
+              "clickMs": 1.8,
+              "visibleMs": {
+                "p50": 33,
+                "p95": 34.4
+              },
+              "allVisible": true
+            },
+            "state-select-rank": {
+              "clickMs": 7.8,
+              "visibleMs": {
+                "p50": 33.3,
+                "p95": 33.7
+              },
+              "allVisible": true
+            },
+            "energy-nation-tab": {
+              "clickMs": 7.5,
+              "visibleMs": {
+                "p50": 33.2,
+                "p95": 34.6
+              },
+              "allVisible": true
+            },
+            "history-open-event": {
+              "clickMs": 8.5,
+              "visibleMs": {
+                "p50": 33.5,
+                "p95": 34.4
+              },
+              "allVisible": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "run": 3,
+          "screenMetrics": {
+            "Office": {
+              "renderMs": {
+                "p50": 6.8,
+                "p95": 17.6
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 2,
+                "p95": 7.6
+              },
+              "frameMs": {
+                "p50": 33.4,
+                "p95": 42.7
+              }
+            },
+            "State": {
+              "renderMs": {
+                "p50": 3,
+                "p95": 4.7
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33,
+                "p95": 35
+              }
+            },
+            "Economy": {
+              "renderMs": {
+                "p50": 2.1,
+                "p95": 3.2
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33.3,
+                "p95": 37.3
+              }
+            },
+            "Energy": {
+              "renderMs": {
+                "p50": 2,
+                "p95": 3.7
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33.3,
+                "p95": 39.3
+              }
+            },
+            "Justice": {
+              "renderMs": {
+                "p50": 2.5,
+                "p95": 3.6
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33.1,
+                "p95": 34.1
+              }
+            },
+            "History": {
+              "renderMs": {
+                "p50": 2.6,
+                "p95": 3.3
+              },
+              "layoutMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "imageMs": {
+                "p50": 0,
+                "p95": 0.1
+              },
+              "frameMs": {
+                "p50": 33.3,
+                "p95": 35.7
+              }
+            },
+            "People": {
+              "renderMs": {
+                "p50": 2.9,
+                "p95": 4.3
+              },
+              "layoutMs": {
+                "p50": 8.1,
+                "p95": 11.8
+              },
+              "imageMs": {
+                "p50": 3.5,
+                "p95": 47.4
+              },
+              "frameMs": {
+                "p50": 33.2,
+                "p95": 82.9
+              }
+            },
+            "Legislature": {
+              "renderMs": {
+                "p50": 6.5,
+                "p95": 15.1
+              },
+              "layoutMs": {
+                "p50": 4.7,
+                "p95": 15.5
+              },
+              "imageMs": {
+                "p50": 2.8,
+                "p95": 8.5
+              },
+              "frameMs": {
+                "p50": 33.4,
+                "p95": 56.8
+              }
+            }
+          },
+          "actionMetrics": {
+            "office-open-press": {
+              "clickMs": 1.8,
+              "visibleMs": {
+                "p50": 33.3,
+                "p95": 34.3
+              },
+              "allVisible": true
+            },
+            "state-select-rank": {
+              "clickMs": 8.3,
+              "visibleMs": {
+                "p50": 33,
+                "p95": 37.1
+              },
+              "allVisible": true
+            },
+            "energy-nation-tab": {
+              "clickMs": 7.3,
+              "visibleMs": {
+                "p50": 33.2,
+                "p95": 33.9
+              },
+              "allVisible": true
+            },
+            "history-open-event": {
+              "clickMs": 8,
+              "visibleMs": {
+                "p50": 33,
+                "p95": 34.2
+              },
+              "allVisible": true
+            }
+          },
+          "errors": []
+        }
+      ],
+      "aggregate": {
+        "screenMetrics": {
+          "Office": {
+            "renderMs": {
+              "p50": 8.3,
+              "p95": 15.2
+            },
+            "layoutMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "imageMs": {
+              "p50": 2.3,
+              "p95": 8.8
+            },
+            "frameMs": {
+              "p50": 33.2,
+              "p95": 47.3
+            }
+          },
+          "State": {
+            "renderMs": {
+              "p50": 3.3,
+              "p95": 5.9
+            },
+            "layoutMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "imageMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "frameMs": {
+              "p50": 33,
+              "p95": 49.9
+            }
+          },
+          "Economy": {
+            "renderMs": {
+              "p50": 2.2,
+              "p95": 3.3
+            },
+            "layoutMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "imageMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "frameMs": {
+              "p50": 33.5,
+              "p95": 37.3
+            }
+          },
+          "Energy": {
+            "renderMs": {
+              "p50": 2.4,
+              "p95": 3.9
+            },
+            "layoutMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "imageMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "frameMs": {
+              "p50": 33.3,
+              "p95": 35.4
+            }
+          },
+          "Justice": {
+            "renderMs": {
+              "p50": 3,
+              "p95": 5.2
+            },
+            "layoutMs": {
+              "p50": 0,
+              "p95": 0
+            },
+            "imageMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "frameMs": {
+              "p50": 33.3,
+              "p95": 38.3
+            }
+          },
+          "History": {
+            "renderMs": {
+              "p50": 2.8,
+              "p95": 4.5
+            },
+            "layoutMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "imageMs": {
+              "p50": 0,
+              "p95": 0.1
+            },
+            "frameMs": {
+              "p50": 33.2,
+              "p95": 35.7
+            }
+          },
+          "People": {
+            "renderMs": {
+              "p50": 3.6,
+              "p95": 5.3
+            },
+            "layoutMs": {
+              "p50": 11.4,
+              "p95": 27.7
+            },
+            "imageMs": {
+              "p50": 4.2,
+              "p95": 51.7
+            },
+            "frameMs": {
+              "p50": 33.6,
+              "p95": 93
+            }
+          },
+          "Legislature": {
+            "renderMs": {
+              "p50": 6.7,
+              "p95": 15.1
+            },
+            "layoutMs": {
+              "p50": 6.7,
+              "p95": 15.5
+            },
+            "imageMs": {
+              "p50": 3.2,
+              "p95": 8.5
+            },
+            "frameMs": {
+              "p50": 34.2,
+              "p95": 56.8
+            }
+          }
+        },
+        "actionMetrics": {
+          "office-open-press": {
+            "clickMs": 2,
+            "visibleMs": {
+              "p50": 33.9,
+              "p95": 43.9
+            },
+            "allVisible": true,
+            "samples": 18
+          },
+          "state-select-rank": {
+            "clickMs": 8.6,
+            "visibleMs": {
+              "p50": 33.3,
+              "p95": 37.1
+            },
+            "allVisible": true,
+            "samples": 18
+          },
+          "energy-nation-tab": {
+            "clickMs": 7.8,
+            "visibleMs": {
+              "p50": 33.2,
+              "p95": 34.6
+            },
+            "allVisible": true,
+            "samples": 18
+          },
+          "history-open-event": {
+            "clickMs": 8.3,
+            "visibleMs": {
+              "p50": 33.2,
+              "p95": 34.4
+            },
+            "allVisible": true,
+            "samples": 18
+          }
+        },
+        "decodeFailures": 0,
+        "errors": []
+      }
+    }
+  ],
+  "notes": [
+    "Screens are rendered on fresh pages with animations and transitions disabled; renderMs is the synchronous render() call, frameMs includes two animation frames.",
+    "Each action is reset by re-rendering its source screen; visibleMs is two animation frames after the click, and allVisible confirms the expected post-click screen state.",
+    "Author-collected on one Windows machine; no cross-machine comparison is implied."
+  ]
+}
