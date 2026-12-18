@@ -352,6 +352,15 @@
       "remote": "360ece4ce8f3c9798130c943dab9ed0b72c654c3",
       "note": "CH49 initial checkpoint: claim, exact base f6e3bb8, inputs reviewed (#329/#330/#335, CH23/32/35/38/44), preregistered targeted pow+RNG-in-sort candidate vs broader portable P, frozen panel + 5 untouched holdouts; implementation next",
       "dirty": []
+    },
+    {
+      "at": "2026-12-18T06:15:02.733Z",
+      "branch": "freebuff/chamber-deterministic-career-1217",
+      "head": "74bed80701d254ea99937ed1c8b712d923d4942a",
+      "owner": "fb2-chamber-deterministic-career-1217",
+      "remote": "517447446766707be3b3d65964d9b5e2688f207e",
+      "note": "CH49 candidate C implemented/evidenced: Node22/26 full traces exact on 10 prereg jobs; frozen holdout gate candidate 4/4 both runtimes; legacy base exact; 9/10 resume exact (H49-3 QA Brain); Chromium exp/log residual documented; provenance pin noted; draft PR next",
+      "dirty": []
     }
   ]
 }
