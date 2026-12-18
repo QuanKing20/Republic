@@ -1,0 +1,753 @@
+{
+  "schema": "republic-ch43-keyboard/1",
+  "game": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v83-chart-accessibility\\dist\\ChamberV83\\Game",
+  "sizes": [
+    [
+      1280,
+      720,
+      1
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1920,
+      1080,
+      1
+    ],
+    [
+      2560,
+      1600,
+      1.25
+    ]
+  ],
+  "rows": [
+    {
+      "size": [
+        1280,
+        720,
+        1
+      ],
+      "screens": {
+        "Office": {
+          "axe": [],
+          "focusable": 20,
+          "focusVisible": 20,
+          "skipped": 5,
+          "skippedSample": [
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip on",
+              "txt": "✓ Education",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip on",
+              "txt": "✓ Healthcare",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip",
+              "txt": "Infrastructure",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip",
+              "txt": "Welfare",
+              "disabledAncestor": false
+            }
+          ],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "nation": {
+          "axe": [],
+          "focusable": 133,
+          "focusVisible": 133,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "economy": {
+          "axe": [],
+          "focusable": 10,
+          "focusVisible": 10,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "energy": {
+          "axe": [],
+          "focusable": 4,
+          "focusVisible": 4,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "justice": {
+          "axe": [],
+          "focusable": 13,
+          "focusVisible": 13,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "history": {
+          "axe": [],
+          "focusable": 173,
+          "focusVisible": 173,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        }
+      },
+      "interactions": {
+        "rankStrip": {
+          "enter": {
+            "target": "Minnesota: 4.7%, 1st highest",
+            "before": "OH — Ohio: 3.6%, 28th highest",
+            "on": "MN — Minnesota: 4.7%, 1st highest",
+            "pressed": "MN — Minnesota: 4.7%, 1st highest",
+            "dossier": "",
+            "pass": true
+          },
+          "space": {
+            "target": "California: 4.3%, 2nd highest",
+            "on": "CA — California: 4.3%, 2nd highest",
+            "pressed": "CA — California: 4.3%, 2nd highest",
+            "pass": true
+          }
+        },
+        "energyTabs": {
+          "tabs": [
+            "Your grid",
+            "The nation",
+            "Policy"
+          ],
+          "enterNation": {
+            "esub": "map",
+            "pressed": "The nation",
+            "map": true,
+            "pass": true
+          },
+          "spaceGrid": {
+            "esub": "st",
+            "pressed": "Your grid",
+            "stack": true,
+            "legend": true,
+            "pass": true
+          }
+        },
+        "timeline": {
+          "events": 119,
+          "list": 119,
+          "start": {
+            "nvev": 0,
+            "tabStop": "nvev-119"
+          },
+          "left": {
+            "nvev": 118,
+            "active": "nvev-118",
+            "activeLabel": "Q2 2030: California: Liberty Resorts weighs closing its California operations — Aftermath: California unemployment 4.3%. The workers are still looking.",
+            "pressed": "nvev-118",
+            "pass": true
+          },
+          "right": {
+            "nvev": 119,
+            "active": "nvev-119",
+            "pass": true
+          },
+          "home": {
+            "nvev": 1,
+            "first": 1,
+            "active": "nvev-1",
+            "pass": true
+          },
+          "end": {
+            "nvev": 119,
+            "last": 119,
+            "active": "nvev-119",
+            "pass": true
+          },
+          "close": {
+            "nvev": 0,
+            "on": 0,
+            "card": false,
+            "cap": "Keyboard: Tab into the timeline, then use the arrow keys to move between events, Home and End to jump to the first and last, Enter to open or close one.",
+            "pass": true
+          },
+          "open": {
+            "nvev": 119,
+            "on": 1,
+            "card": true,
+            "text": "You become governor of Ohio, succeeding Yasmin Quigley.",
+            "pass": true
+          },
+          "closeAgain": {
+            "nvev": 0,
+            "on": 0,
+            "card": false,
+            "pass": true
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900,
+        1
+      ],
+      "screens": {
+        "Office": {
+          "axe": [],
+          "focusable": 20,
+          "focusVisible": 20,
+          "skipped": 5,
+          "skippedSample": [
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip on",
+              "txt": "✓ Education",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip on",
+              "txt": "✓ Healthcare",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip",
+              "txt": "Infrastructure",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip",
+              "txt": "Welfare",
+              "disabledAncestor": false
+            }
+          ],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "nation": {
+          "axe": [],
+          "focusable": 133,
+          "focusVisible": 133,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "economy": {
+          "axe": [],
+          "focusable": 10,
+          "focusVisible": 10,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "energy": {
+          "axe": [],
+          "focusable": 4,
+          "focusVisible": 4,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "justice": {
+          "axe": [],
+          "focusable": 13,
+          "focusVisible": 13,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "history": {
+          "axe": [],
+          "focusable": 173,
+          "focusVisible": 173,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        }
+      },
+      "interactions": {
+        "rankStrip": {
+          "enter": {
+            "target": "Minnesota: 4.7%, 1st highest",
+            "before": "OH — Ohio: 3.6%, 28th highest",
+            "on": "MN — Minnesota: 4.7%, 1st highest",
+            "pressed": "MN — Minnesota: 4.7%, 1st highest",
+            "dossier": "",
+            "pass": true
+          },
+          "space": {
+            "target": "California: 4.3%, 2nd highest",
+            "on": "CA — California: 4.3%, 2nd highest",
+            "pressed": "CA — California: 4.3%, 2nd highest",
+            "pass": true
+          }
+        },
+        "energyTabs": {
+          "tabs": [
+            "Your grid",
+            "The nation",
+            "Policy"
+          ],
+          "enterNation": {
+            "esub": "map",
+            "pressed": "The nation",
+            "map": true,
+            "pass": true
+          },
+          "spaceGrid": {
+            "esub": "st",
+            "pressed": "Your grid",
+            "stack": true,
+            "legend": true,
+            "pass": true
+          }
+        },
+        "timeline": {
+          "events": 119,
+          "list": 119,
+          "start": {
+            "nvev": 0,
+            "tabStop": "nvev-119"
+          },
+          "left": {
+            "nvev": 118,
+            "active": "nvev-118",
+            "activeLabel": "Q2 2030: California: Liberty Resorts weighs closing its California operations — Aftermath: California unemployment 4.3%. The workers are still looking.",
+            "pressed": "nvev-118",
+            "pass": true
+          },
+          "right": {
+            "nvev": 119,
+            "active": "nvev-119",
+            "pass": true
+          },
+          "home": {
+            "nvev": 1,
+            "first": 1,
+            "active": "nvev-1",
+            "pass": true
+          },
+          "end": {
+            "nvev": 119,
+            "last": 119,
+            "active": "nvev-119",
+            "pass": true
+          },
+          "close": {
+            "nvev": 0,
+            "on": 0,
+            "card": false,
+            "cap": "Keyboard: Tab into the timeline, then use the arrow keys to move between events, Home and End to jump to the first and last, Enter to open or close one.",
+            "pass": true
+          },
+          "open": {
+            "nvev": 119,
+            "on": 1,
+            "card": true,
+            "text": "You become governor of Ohio, succeeding Yasmin Quigley.",
+            "pass": true
+          },
+          "closeAgain": {
+            "nvev": 0,
+            "on": 0,
+            "card": false,
+            "pass": true
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080,
+        1
+      ],
+      "screens": {
+        "Office": {
+          "axe": [],
+          "focusable": 20,
+          "focusVisible": 20,
+          "skipped": 5,
+          "skippedSample": [
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip on",
+              "txt": "✓ Education",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip on",
+              "txt": "✓ Healthcare",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip",
+              "txt": "Infrastructure",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip",
+              "txt": "Welfare",
+              "disabledAncestor": false
+            }
+          ],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "nation": {
+          "axe": [],
+          "focusable": 133,
+          "focusVisible": 133,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "economy": {
+          "axe": [],
+          "focusable": 10,
+          "focusVisible": 10,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "energy": {
+          "axe": [],
+          "focusable": 4,
+          "focusVisible": 4,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "justice": {
+          "axe": [],
+          "focusable": 13,
+          "focusVisible": 13,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "history": {
+          "axe": [],
+          "focusable": 173,
+          "focusVisible": 173,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        }
+      },
+      "interactions": {
+        "rankStrip": {
+          "enter": {
+            "target": "Minnesota: 4.7%, 1st highest",
+            "before": "OH — Ohio: 3.6%, 28th highest",
+            "on": "MN — Minnesota: 4.7%, 1st highest",
+            "pressed": "MN — Minnesota: 4.7%, 1st highest",
+            "dossier": "",
+            "pass": true
+          },
+          "space": {
+            "target": "California: 4.3%, 2nd highest",
+            "on": "CA — California: 4.3%, 2nd highest",
+            "pressed": "CA — California: 4.3%, 2nd highest",
+            "pass": true
+          }
+        },
+        "energyTabs": {
+          "tabs": [
+            "Your grid",
+            "The nation",
+            "Policy"
+          ],
+          "enterNation": {
+            "esub": "map",
+            "pressed": "The nation",
+            "map": true,
+            "pass": true
+          },
+          "spaceGrid": {
+            "esub": "st",
+            "pressed": "Your grid",
+            "stack": true,
+            "legend": true,
+            "pass": true
+          }
+        },
+        "timeline": {
+          "events": 119,
+          "list": 119,
+          "start": {
+            "nvev": 0,
+            "tabStop": "nvev-119"
+          },
+          "left": {
+            "nvev": 118,
+            "active": "nvev-118",
+            "activeLabel": "Q2 2030: California: Liberty Resorts weighs closing its California operations — Aftermath: California unemployment 4.3%. The workers are still looking.",
+            "pressed": "nvev-118",
+            "pass": true
+          },
+          "right": {
+            "nvev": 119,
+            "active": "nvev-119",
+            "pass": true
+          },
+          "home": {
+            "nvev": 1,
+            "first": 1,
+            "active": "nvev-1",
+            "pass": true
+          },
+          "end": {
+            "nvev": 119,
+            "last": 119,
+            "active": "nvev-119",
+            "pass": true
+          },
+          "close": {
+            "nvev": 0,
+            "on": 0,
+            "card": false,
+            "cap": "Keyboard: Tab into the timeline, then use the arrow keys to move between events, Home and End to jump to the first and last, Enter to open or close one.",
+            "pass": true
+          },
+          "open": {
+            "nvev": 119,
+            "on": 1,
+            "card": true,
+            "text": "You become governor of Ohio, succeeding Yasmin Quigley.",
+            "pass": true
+          },
+          "closeAgain": {
+            "nvev": 0,
+            "on": 0,
+            "card": false,
+            "pass": true
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600,
+        1.25
+      ],
+      "screens": {
+        "Office": {
+          "axe": [],
+          "focusable": 20,
+          "focusVisible": 20,
+          "skipped": 5,
+          "skippedSample": [
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip on",
+              "txt": "✓ Education",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip on",
+              "txt": "✓ Healthcare",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip",
+              "txt": "Infrastructure",
+              "disabledAncestor": false
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s plat-chip",
+              "txt": "Welfare",
+              "disabledAncestor": false
+            }
+          ],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "nation": {
+          "axe": [],
+          "focusable": 133,
+          "focusVisible": 133,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "economy": {
+          "axe": [],
+          "focusable": 10,
+          "focusVisible": 10,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "energy": {
+          "axe": [],
+          "focusable": 4,
+          "focusVisible": 4,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "justice": {
+          "axe": [],
+          "focusable": 13,
+          "focusVisible": 13,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        },
+        "history": {
+          "axe": [],
+          "focusable": 173,
+          "focusVisible": 173,
+          "skipped": 0,
+          "skippedSample": [],
+          "focusFailures": [],
+          "focusFailureCount": 0
+        }
+      },
+      "interactions": {
+        "rankStrip": {
+          "enter": {
+            "target": "Minnesota: 4.7%, 1st highest",
+            "before": "OH — Ohio: 3.6%, 28th highest",
+            "on": "MN — Minnesota: 4.7%, 1st highest",
+            "pressed": "MN — Minnesota: 4.7%, 1st highest",
+            "dossier": "",
+            "pass": true
+          },
+          "space": {
+            "target": "California: 4.3%, 2nd highest",
+            "on": "CA — California: 4.3%, 2nd highest",
+            "pressed": "CA — California: 4.3%, 2nd highest",
+            "pass": true
+          }
+        },
+        "energyTabs": {
+          "tabs": [
+            "Your grid",
+            "The nation",
+            "Policy"
+          ],
+          "enterNation": {
+            "esub": "map",
+            "pressed": "The nation",
+            "map": true,
+            "pass": true
+          },
+          "spaceGrid": {
+            "esub": "st",
+            "pressed": "Your grid",
+            "stack": true,
+            "legend": true,
+            "pass": true
+          }
+        },
+        "timeline": {
+          "events": 119,
+          "list": 119,
+          "start": {
+            "nvev": 0,
+            "tabStop": "nvev-119"
+          },
+          "left": {
+            "nvev": 118,
+            "active": "nvev-118",
+            "activeLabel": "Q2 2030: California: Liberty Resorts weighs closing its California operations — Aftermath: California unemployment 4.3%. The workers are still looking.",
+            "pressed": "nvev-118",
+            "pass": true
+          },
+          "right": {
+            "nvev": 119,
+            "active": "nvev-119",
+            "pass": true
+          },
+          "home": {
+            "nvev": 1,
+            "first": 1,
+            "active": "nvev-1",
+            "pass": true
+          },
+          "end": {
+            "nvev": 119,
+            "last": 119,
+            "active": "nvev-119",
+            "pass": true
+          },
+          "close": {
+            "nvev": 0,
+            "on": 0,
+            "card": false,
+            "cap": "Keyboard: Tab into the timeline, then use the arrow keys to move between events, Home and End to jump to the first and last, Enter to open or close one.",
+            "pass": true
+          },
+          "open": {
+            "nvev": 119,
+            "on": 1,
+            "card": true,
+            "text": "You become governor of Ohio, succeeding Yasmin Quigley.",
+            "pass": true
+          },
+          "closeAgain": {
+            "nvev": 0,
+            "on": 0,
+            "card": false,
+            "pass": true
+          }
+        }
+      },
+      "failures": []
+    }
+  ],
+  "failures": 0,
+  "axeViolations": 0,
+  "screenshots": [
+    "docs/chamber-v83/keyboard/1440-history-timeline-focus.jpg",
+    "docs/chamber-v83/keyboard/1440-state-rank-focus.jpg"
+  ],
+  "limitations": [
+    "Author-collected Playwright Chromium keyboard and axe checks on one machine with a fixed fixture; contrast is covered separately by contrast.cjs and compare.cjs."
+  ]
+}
