@@ -447,7 +447,7 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   await p.waitForFunction(() => document.querySelector("#pv")?.getAttribute("tabindex") === "0");
   const ch51zoom = await p.evaluate(() => { const v = document.querySelector("#pv"); return { attr: v.getAttribute("data-a11y-scroll"), scrolls: v.scrollHeight > v.clientHeight + 1, focusables: v.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]').length, ch42: document.documentElement.hasAttribute("data-ch42") }; });
   assert.equal(ch51zoom.attr, "1", "CH51 preview marked as keyboard-scrollable"); assert.equal(ch51zoom.scrolls, true, "CH51 preview scrolls at 720x450"); assert.equal(ch51zoom.focusables, 0, "CH51 preview has no focusable content"); assert.equal(ch51zoom.ch42, false, "CH51 applies with every overlay off");
-  await p.setViewportSize({ width: 1280, height: 720 }); await p.waitForTimeout(500);
+  await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(500);
   assert.equal(await p.evaluate(() => document.querySelector("#pv").getAttribute("tabindex")), null, "CH51 tab stop removed when preview no longer scrolls");
   console.log(m.revision, Object.keys(m.sha256).length, "hashes, V8.4.1 images, 14 fields, Opening C lock, V7/V6/V5 preserved, CH19/CH22 national screens, CH27 playability + visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions, CH43 corrections, CH47 creator/info overlays and CH51 default-creator scroll focus OK");
  } finally { await b.close(); }

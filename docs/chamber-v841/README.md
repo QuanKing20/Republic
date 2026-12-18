@@ -46,7 +46,7 @@ All browser evidence is author-collected with Playwright Chromium on one Windows
 
 ## ZIP
 
-- **V8.4.1 ZIP:** `dist/Republic-Chamber-V8.4.1-1217.zip` — see the final record below for bytes, SHA-256, manifest revision and fresh-extraction result.
+- **V8.4.1 ZIP:** `dist/Republic-Chamber-V8.4.1-1217.zip` — 39,658,945 bytes, SHA-256 `9f604565437d590733ee4f9684449a65046f1efe968fa50a8d1877a60185fa03`, manifest revision `0d8c0848dd53b40a151dd2c652e2b3b45f61decd` (commit at which `bundle.py` built the ZIP; a later commit only fixes verification tooling and docs, not payload files), 802 entries. Fresh extraction with Python `zipfile` to `D:\Documents\Republic\Freebuff-PoliticalIntelligence\qa-report\ch51\extract-V841`; `node tools/qa/comparison-v8_4_1/verify.cjs <extract>` passed **801 payload hashes**, 170 screenshot images, manifest schema and pins (including #326 `12e99171`, #321 `5b492b05`, #325 absent), Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting and refinement interactions, CH43 corrections, CH47 creator/info overlays and CH51 default-creator scroll focus (no extra tab stop when the preview does not scroll).
 - **V8.4 ZIP preserved unchanged:** `..\chamber-v84-creator-integration\dist\Republic-Chamber-V8.4-1217.zip`, 39,655,398 bytes, SHA-256 `a0987ff3ff2db9a29798400811234a64c56b982548232fe5d76f4e3b0bfe6be2`. V8.3 and earlier packages/ZIPs remain untouched.
 
 ## How to open the package (plain steps)
