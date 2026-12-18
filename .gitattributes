@@ -43,3 +43,12 @@ tools/qa/comparison-v8_2/*.py -text
 tools/qa/comparison-v8_2/*.json -text
 tools/qa/ch37/*.cjs -text
 tools/qa/ch37/*.js -text
+# V8.3 CH43 comparison tooling and CH43 QA scripts (LF preserved for pinned blob checks)
+tools/qa/comparison-v8_3/*.css -text
+tools/qa/comparison-v8_3/*.js -text
+tools/qa/comparison-v8_3/*.cjs -text
+tools/qa/comparison-v8_3/*.html -text
+tools/qa/comparison-v8_3/*.py -text
+tools/qa/comparison-v8_3/*.json -text
+tools/qa/ch43/*.cjs -text
+tools/qa/ch43/*.js -text
