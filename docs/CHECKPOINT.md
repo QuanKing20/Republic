@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-18T23:13:13.447Z | freebuff/ch69-regression-gates-1218 | 6f077cd9406cb8b5da4b3f3d549cd41c17ef8ff6 | fb2-ch69-regression-gates-1218 | CH69: final keyed selection with fixed stream advance&#59; local holdout 3/5 both runtimes&#44; M14b/courts/coverage/pins/focused pass&#59; evidence and raw logs published | clean |
 | 2026-12-18T22:44:39.554Z | freebuff/ch69-regression-gates-1218 | 0fde898b7f5f0d2a099b257eeb2cbf8e1d050f41 | fb2-ch69-regression-gates-1218 | CH69: restore pinned natview&#44; keep portable power and Node22 small-array sort parity&#59; local holdout 2/5 both runtimes&#44; M14b and courts pass | 10 file&#40;s&#41; |
 | 2026-12-18T22:09:43.997Z | freebuff/ch69-regression-gates-1218 | 2c1de823ae4042fa4f756e0a04c160cbce21bb48 | fb2-ch69-regression-gates-1218 | CH69 docs&#44; receipts and raw logs committed&#59; local exact Node22 shard 1 416 pass/0 fail&#59; post-fix holdout Node22/26 identical&#59; ready for hosted PR checks | clean |
 | 2026-12-18T22:00:56.641Z | freebuff/ch69-regression-gates-1218 | 22b63e0ff05f85d0211ec7a8bc1a0cfe225719b7 | fb2-ch69-regression-gates-1218 | CH69 checkpoint: deterministic math fixes career-holdout and m14b on Node22/26&#59; save-integrity evidence and CH61 LF attrs repaired | clean |

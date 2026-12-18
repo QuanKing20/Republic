@@ -410,6 +410,15 @@
         "?? docs/ch69/logs/courts-pins-after-node26.log",
         "?? docs/ch69/logs/hosted-first-run-shard4-failure.log"
       ]
+    },
+    {
+      "at": "2026-12-18T23:13:13.447Z",
+      "branch": "freebuff/ch69-regression-gates-1218",
+      "head": "6f077cd9406cb8b5da4b3f3d549cd41c17ef8ff6",
+      "owner": "fb2-ch69-regression-gates-1218",
+      "remote": "c4ba570fda2375ccca4b3c579ee4ce4d4e0e8722",
+      "note": "CH69: final keyed selection with fixed stream advance; local holdout 3/5 both runtimes, M14b/courts/coverage/pins/focused pass; evidence and raw logs published",
+      "dirty": []
     }
   ]
 }
