@@ -1,0 +1,31 @@
+{
+  "schema": "republic-ch71-package/1",
+  "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
+  "branch": "freebuff/ch71-combined-ch70-1218",
+  "base": "37e070bf14bc53ca61661eef3a16fde43b0700d5",
+  "pinnedCh70": "19a50c7c9c4f1849e65e666b36108f87f7e4c0a3",
+  "files": 725,
+  "indexSha256": "fc0c817036d52f76bad40ff4136f3bfd2755835d1a905cc299b2a3489c4361f2",
+  "launcherSha256": "fc2090258fe881d6e29eb8e554b39f73e926b37052fcf7e0cb396a297cfd7eb1",
+  "modes": 26,
+  "zip": "dist/Republic-CH71-Combined-CH70-1218.zip",
+  "bytes": 18815862,
+  "sha256": "1d434159ccdda96e2a0629802db2c48fee11ae9ff415d19e4cbf72f2667edd08",
+  "entries": 728,
+  "verifiedExtractionFiles": 725,
+  "badFiles": 0,
+  "nestedZips": 0,
+  "contains": [
+    "Game/ (CH68 candidate + CH70 Chamber/History designs + CH66 mechanics + CH67 Stories/Laws workspaces + CH68 phase-label fixes)",
+    "LAUNCH.html (26 modes, default all-off)",
+    "CH71-MANIFEST.json",
+    "CH68-INHERITED.json",
+    "CH65-INHERITED.json",
+    "CH67-INHERITED.json",
+    "CH70-INHERITED.json",
+    "START HERE.html",
+    "INTERNAL-COMPARISON-NOT-FOR-RELEASE.txt",
+    "PACKAGE-README.txt",
+    "PACKAGE-SHA256SUMS.txt"
+  ]
+}
