@@ -2,7 +2,7 @@ TAP version 13
 # Subtest: M14b rate caps starve the utility: approvals fall, credit weakens, building slows
 ok 1 - M14b rate caps starve the utility: approvals fall, credit weakens, building slows
   ---
-  duration_ms: 68790.78
+  duration_ms: 42493.2788
   type: 'test'
   ...
 1..1
@@ -13,4 +13,4 @@ ok 1 - M14b rate caps starve the utility: approvals fall, credit weakens, buildi
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 68915.0162
+# duration_ms 42588.5293

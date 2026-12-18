@@ -17,10 +17,10 @@
   },
   "commits": {
     "claim": "8ae6c4b1d38fc0ac1ba4f3efb29a59a28bfcb188",
-    "math": "5efcc226f09942786827542d9f74ee06b762c2cc",
+    "mathAndInitialSelection": "5efcc226f09942786827542d9f74ee06b762c2cc",
     "saveEvidence": "6b14365260df4ab118ffba9d768d0449923220e5",
     "ch61Attributes": "22b63e0ff05f85d0211ec7a8bc1a0cfe225719b7",
-    "checkpoint": "3ea47bea13f5d3538ea4a3ca4d9a44fcaad21ff9"
+    "finalKeyedSelection": "08974cb407276217ab6375c8e16f8857d87c6204"
   },
   "hostedBaseline": {
     "runId": 50384583835,
@@ -33,23 +33,12 @@
     "error": "passive and noisy play is not ejected from every office (1 of 5 hold one)",
     "rawLog": "logs/hosted-50384583835-shard1-job155451767739.log"
   },
-  "localExactCiShard1": {
-    "node": "v22.24.0",
-    "command": "node tools/ci/shard.js verify --of=4; node tools/ci/shard.js files --shard=1 --of=4; node --test \"${FILES[@]}\"",
-    "totalFiles": 242,
-    "shardFiles": 56,
-    "tests": 425,
-    "pass": 416,
-    "fail": 0,
-    "skipped": 9,
-    "durationMs": 204813.888,
-    "exitCode": 0,
-    "rawLog": "logs/shard1-node22-exact-ci.log"
-  },
   "careerHoldoutAfter": {
-    "node22": { "exitCode": 0, "tests": 4, "pass": 4, "fail": 0, "held": 2, "requiredHeld": 2, "rawLog": "logs/holdout-after-node22.log" },
-    "node26": { "exitCode": 0, "tests": 4, "pass": 4, "fail": 0, "held": 2, "requiredHeld": 2, "rawLog": "logs/holdout-after-node26.log" },
+    "node22": { "exitCode": 0, "tests": 4, "pass": 4, "fail": 0, "held": 3, "requiredHeld": 2, "rawLog": "logs/holdout-after-node22.log" },
+    "node26": { "exitCode": 0, "tests": 4, "pass": 4, "fail": 0, "held": 3, "requiredHeld": 2, "rawLog": "logs/holdout-after-node26.log" },
     "exactSnapshotsNode22VsNode26": true,
+    "totalWins": 15,
+    "totalLosses": 6,
     "matrix": "holdout-after.json"
   },
   "m14bRatesRatecaps": {
@@ -70,7 +59,7 @@
       "expectedSha256": "2e9c9126fe5fd3f58f7882e1950cd3303ea2cce2c384578a07e4e7853fe83032",
       "rawLog": "logs/ch61-baseline-a013.log"
     },
-    "after": { "exitCode": 0, "tests": 10, "pass": 10, "fail": 0, "rawLog": "logs/ch61-after.log" }
+    "afterPinsNode26": { "exitCode": 0, "tests": 31, "pass": 31, "fail": 0, "rawLog": "logs/pins-after-node26.log" }
   },
   "saveIntegrity": {
     "runner": "tools/qa/save/gov-integrity.js",
@@ -79,24 +68,37 @@
     "cases": 39,
     "cyclesRun": 90,
     "browserErrors": [],
-    "rawLog": "logs/gov-integrity-runner.log",
-    "testExitCode": 0,
-    "testRawLog": "logs/save-gov-after.log"
+    "rawLog": "logs/gov-integrity-runner.log"
   },
   "focused": {
-    "ch66TenFileSuite": { "exitCode": 0, "tests": 130, "pass": 130, "fail": 0, "rawLog": "logs/ch66-focused-130-node26.log" },
-    "mathSaveSubset": { "exitCode": 0, "tests": 61, "pass": 61, "fail": 0, "rawLog": "logs/math-focused-after.log" },
-    "executiveOptin": { "exitCode": 0, "tests": 22, "pass": 22, "fail": 0, "rawLog": "logs/executive-optin-after.log" }
+    "finalCombinedNode26": { "exitCode": 0, "tests": 143, "pass": 143, "fail": 0, "rawLog": "logs/focused-after-node26.log" },
+    "finalMixedNode22": { "exitCode": 0, "tests": 38, "pass": 38, "fail": 0, "rawLog": "logs/mixed-after-node22.log" },
+    "executiveOptin": { "exitCode": 0, "rawLog": "logs/executive-optin-after.log" }
+  },
+  "hostedIterations": {
+    "firstRun": {
+      "runId": 50398868318,
+      "headSha": "d131125ac1d3b34ea4689b9925a1533d71402eb7",
+      "result": "failed pinned natview source-integrity tests (shards 1-3) and courts-orphan (shard 4)",
+      "rawLog": "logs/hosted-first-run-shard4-failure.log"
+    },
+    "secondRun": {
+      "runId": 50404242349,
+      "headSha": "c4ba570fda2375ccca4b3c579ee4ce4d4e0e8722",
+      "result": "shards 2 and 4 passed; shard 1 failed career-coverage on Node 22 small-array sort parity",
+      "rawLog": "logs/hosted-second-run-shard1-failure.log"
+    }
   },
   "hashes": {
-    "src/util.js": "89be8ada8eea284d7671d6a242566ce94857ba026522b5d8622803dd24cda129",
+    "src/util.js": "9c940cfcf15688ab512646ceaaf959c3e97b952f00c64b8404a6afb37bc87160",
     "src/sim.js": "11596035304dfd0ee634e8abed3624f1b41b45a5aed9a51c30d2d990b8bbb59b",
     ".gitattributes": "9d6ebe5330b0786a6cedb8331a296854a964abc45df953f67578e0a88137afd6",
     "QA/screenshots/save-integrity/gov.json": "22d38e49dd8ae276d2e64bbd1d7b963e720e8576fc3bd238219c98c9a8878a52"
   },
   "incompleteGates": [
-    "Full local four-shard suite was not run; shard 1 passed with exact Node 22 CI command. Hosted CI result is recorded on PR #356 when available.",
-    "The hosted Linux Node 22 1/5 baseline is reproduced from the hosted raw job log; the local Windows Node 22 executable produced a passing baseline before the fix.",
-    "Other host transcendentals (Math.exp, Math.log) remain in src; this fix covers the measured Math.pow/** and RNG-in-sort causes."
+    "Final hosted four-shard run on the published keyed-selection head is linked in PR #356 and the final receipt comment; previous hosted iterations are recorded above.",
+    "Full local four-shard suite was not repeated on the final revision; focused suites and the hosted full shards are the verification.",
+    "Other host transcendentals (Math.exp, Math.log) remain in src; this fix covers the measured Math.pow/** and RNG-sort causes.",
+    "The hosted Linux Node 22 1/5 baseline is reproduced from the hosted raw job log; the local Windows Node 22 executable produced a different baseline split."
   ]
 }

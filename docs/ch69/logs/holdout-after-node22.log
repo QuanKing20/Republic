@@ -2,25 +2,25 @@ TAP version 13
 # Subtest: the one-office invariant reads real state (the holdout's key check is live)
 ok 1 - the one-office invariant reads real state (the holdout's key check is live)
   ---
-  duration_ms: 132.7851
+  duration_ms: 989.0074
   type: 'test'
   ...
 # Subtest: held-back careers keep the world consistent and still move
 ok 2 - held-back careers keep the world consistent and still move
   ---
-  duration_ms: 41660.7275
+  duration_ms: 33283.4466
   type: 'test'
   ...
 # Subtest: the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)
 ok 3 - the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)
   ---
-  duration_ms: 1378.7913
+  duration_ms: 834.8284
   type: 'test'
   ...
 # Subtest: a held-back career replays exactly on the same seed
 ok 4 - a held-back career replays exactly on the same seed
   ---
-  duration_ms: 11987.7711
+  duration_ms: 9052.6445
   type: 'test'
   ...
 1..4
@@ -31,4 +31,4 @@ ok 4 - a held-back career replays exactly on the same seed
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 55279.7291
+# duration_ms 44276.0596

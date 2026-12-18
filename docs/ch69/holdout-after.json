@@ -1,9 +1,11 @@
 {
  "schema": "republic-ch69-holdout-after/1",
  "exactSnapshotsNode22VsNode26": true,
- "heldNode22": 2,
- "heldNode26": 2,
+ "heldNode22": 3,
+ "heldNode26": 3,
  "requiredHolding": 2,
+ "totalWins": 15,
+ "totalLosses": 6,
  "runs": [
   {
    "node": "22",
@@ -15,16 +17,16 @@
     "q": 64
    },
    "held": 0,
-   "won": 7,
+   "won": 4,
    "lost": 1,
-   "elections": 8,
+   "elections": 5,
    "first": {
     "State House": 1,
-    "Citizen": 63
+    "Citizen": 39
    },
    "top": "State House",
    "cash": 0,
-   "age": 62,
+   "age": 52,
    "errors": 0
   },
   {
@@ -36,17 +38,17 @@
     "sd": 302,
     "q": 64
    },
-   "held": 0,
-   "won": 1,
-   "lost": 7,
+   "held": 1,
+   "won": 5,
+   "lost": 3,
    "elections": 8,
    "first": {
     "State House": 1,
     "Citizen": 7
    },
    "top": "State House",
-   "cash": 21,
-   "age": 42,
+   "cash": 30,
+   "age": 55,
    "errors": 0
   },
   {
@@ -81,16 +83,15 @@
     "q": 64
    },
    "held": 1,
-   "won": 5,
+   "won": 3,
    "lost": 1,
-   "elections": 6,
+   "elections": 4,
    "first": {
     "State House": 1,
-    "Citizen": 23,
-    "U.S. House": 47
+    "Citizen": 23
    },
-   "top": "U.S. House",
-   "cash": 35,
+   "top": "State House",
+   "cash": 18,
    "age": 61,
    "errors": 0
   },
@@ -104,16 +105,16 @@
     "q": 64
    },
    "held": 1,
-   "won": 4,
+   "won": 3,
    "lost": 0,
-   "elections": 4,
+   "elections": 3,
    "first": {
     "Citizen": 1,
-    "State House": 32
+    "State House": 45
    },
    "top": "State House",
    "cash": 0,
-   "age": 49,
+   "age": 44,
    "errors": 0
   },
   {
@@ -126,16 +127,16 @@
     "q": 64
    },
    "held": 0,
-   "won": 7,
+   "won": 4,
    "lost": 1,
-   "elections": 8,
+   "elections": 5,
    "first": {
     "State House": 1,
-    "Citizen": 63
+    "Citizen": 39
    },
    "top": "State House",
    "cash": 0,
-   "age": 62,
+   "age": 52,
    "errors": 0
   },
   {
@@ -147,17 +148,17 @@
     "sd": 302,
     "q": 64
    },
-   "held": 0,
-   "won": 1,
-   "lost": 7,
+   "held": 1,
+   "won": 5,
+   "lost": 3,
    "elections": 8,
    "first": {
     "State House": 1,
     "Citizen": 7
    },
    "top": "State House",
-   "cash": 21,
-   "age": 42,
+   "cash": 30,
+   "age": 55,
    "errors": 0
   },
   {
@@ -192,16 +193,15 @@
     "q": 64
    },
    "held": 1,
-   "won": 5,
+   "won": 3,
    "lost": 1,
-   "elections": 6,
+   "elections": 4,
    "first": {
     "State House": 1,
-    "Citizen": 23,
-    "U.S. House": 47
+    "Citizen": 23
    },
-   "top": "U.S. House",
-   "cash": 35,
+   "top": "State House",
+   "cash": 18,
    "age": 61,
    "errors": 0
   },
@@ -215,16 +215,16 @@
     "q": 64
    },
    "held": 1,
-   "won": 4,
+   "won": 3,
    "lost": 0,
-   "elections": 4,
+   "elections": 3,
    "first": {
     "Citizen": 1,
-    "State House": 32
+    "State House": 45
    },
    "top": "State House",
    "cash": 0,
-   "age": 49,
+   "age": 44,
    "errors": 0
   }
  ]
