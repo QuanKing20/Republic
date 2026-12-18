@@ -1,0 +1,758 @@
+{
+  "source": "37e070bf14bc53ca61661eef3a16fde43b0700d5",
+  "date": "2026-12-18",
+  "method": "Rebuild exact source with workflow build commands, run two actual fresh careers with coordinator script. No fixture or state injection. Browser package recovered from workspace. Artifact bytes not downloaded. No save/load or election cycle verification repeated in this run.",
+  "passes": {
+    "tabs": 30,
+    "quarterAdvances": 2,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "receipts": {
+    "default": {
+      "head": "37e070bf14bc53ca61661eef3a16fde43b0700d5",
+      "entrySha256": "04cbc1a8b4779a0eef89eb33954eb9142952651a297caeb52fc2d727497b17ba",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "query": "?",
+      "state": "fresh career, real clicks only; no fixture or state injection",
+      "steps": [
+        {
+          "label": "New career",
+          "text": " Republic\nA Civic\nB Gazette\nC Chamber\nDesigns\nPortrait\nIdentity\nPolitics\nBackground\nHome state\nReview\nCAREER \u00a0 / \u00a0 01 \u00a0 PORTRAIT\nPage \n1\n2\n3\n4\n5\n6\n7\n8\n9\n of 9\nChoose a portrait\n\nSelect a face to see your candidate. You can change it before you begin.\n\nPortrait 1\nPortrait 2\nPortrait 3\nPortrait 4\nPort"
+        },
+        {
+          "label": "Entered career",
+          "text": "Skip to main content\nREPUBLIC\nCareer\nOffice\nStories\nPeople\nElections\nLegislature\nChamber\nDrafting\nLaws\nGovernment\nExecutive\nCourts\nJustice\nThe Nation\nNation\nEconomy\nEnergy\nInformation\nPress\nHistory\n\u25c8\nDesigns\nHow to Play\nSave and Load\nSettings\nMain Menu\nQA Test Career\nState Representative \u00b7 Ohio \u00b7 De"
+        }
+      ],
+      "nav": [
+        {
+          "route": "Office",
+          "label": "Office",
+          "screen": "Office",
+          "ok": true,
+          "text": "FIRST DAY IN OFFICE\nClose briefing\nWELCOME, QA TEST CAREER\n\nYou represent Maple Heights, an inner suburbs district in Ohio, a state of 11.80 million where the voters lean Republican by 8 points, which is against your party, so every win has to be earned. Unemployment is 4.0%, average pay $65.5k.\n\nTh",
+          "incumbent": null,
+          "images": {
+            "total": 5,
+            "loaded": 5,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Stories",
+          "label": "Stories",
+          "screen": "Stories",
+          "ok": true,
+          "text": "SITUATION ROOM\nDEVELOPING SITUATIONS\nPOLITICAL SITUATION ROOM \u00b7 Q1 2027\nBuilt from what is really happening. The world moves without you; step in where you have authority.\n0\nLocal files\n0\nNeed action\n0\nNational files\n\nNo situation in your state is open right now. Advance time: developments arrive as",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "People",
+          "label": "People",
+          "screen": "People",
+          "ok": true,
+          "text": "WHO\u2019S WHO\nPEOPLE\n\nEveryone who matters to your career.\n\nRELATIONSHIPS \u00b7 STATE HOUSE\n98 colleagues\nFriendly 0 0%\nNeutral 98 100%\nWary 0 0%\n\nNobody in this chamber is a friend or a rival yet. The bar fills only as you deal with people.\n\nRelationships reflect actual trust. Friendly \u226515 \u00b7 wary \u2264\u221215. Ope",
+          "incumbent": null,
+          "images": {
+            "total": 37,
+            "loaded": 37,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Elections",
+          "label": "Elections",
+          "screen": "Elections",
+          "ok": true,
+          "text": "CAMPAIGN OPERATIONS \u00b7 2028 CYCLE \u00b7 OHIO\nThe 2028 election\n\nQA Test Career \u00b7 State Representative\n\nNOT FILED\nCYCLE\n2028\nFILING\nOpen\nSCHEDULE\n4/4\nCAMPAIGN FUNDS\n$0\nQUARTERLY PAYROLL\n\u2014\nPOLLING\n\u2014\nON THIS SCREEN\nFiling\nRecord\nContext\nCANDIDACY & FILING\nThe 2028 election\nFILING OPEN\n\nChoose a path. You ma",
+          "incumbent": [
+            {
+              "tag": "B",
+              "cls": "",
+              "color": "rgb(240, 243, 246)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "el-oc-top",
+              "color": "rgb(237, 242, 247)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "el-office-card",
+              "color": "rgb(237, 242, 247)",
+              "background": "rgb(16, 26, 36)"
+            },
+            {
+              "tag": "DIV",
+              "cls": "el-office-grid",
+              "color": "rgb(232, 240, 242)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "SECTION",
+              "cls": "el-panel el-filing el-filing-picker",
+              "color": "rgb(232, 240, 242)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "MAIN",
+              "cls": "el-c-main",
+              "color": "rgb(232, 240, 242)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "DIV",
+              "cls": "el-c-grid",
+              "color": "rgb(232, 240, 242)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "DIV",
+              "cls": "elw el-c el-v-c",
+              "color": "rgb(232, 240, 242)",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ],
+          "images": {
+            "total": 0,
+            "loaded": 0,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Legislature",
+          "label": "Chamber",
+          "screen": "Legislature",
+          "ok": true,
+          "text": "LEGISLATURE \u00b7 OHIO \u00b7 Q1 2027\nState House\n\n99 seats \u00b7 Republican majority 52\u201347 \u00b7 1 bill before the chamber \u00b7 0 divisions recorded\n\nRepublican majority \u00b7 52\u201347\n50 needed for a majority\nState House\n\u2605\nState Senate\nU.S. House\nU.S. Senate\nRecorded division\n\nNo division has been recorded in the State Hous",
+          "incumbent": null,
+          "images": {
+            "total": 10,
+            "loaded": 10,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Draft",
+          "label": "Drafting",
+          "screen": "Draft",
+          "ok": true,
+          "text": "DRAFTING DESK\nWRITE THE LAW\n\nDraft, analyze and introduce bills. Every provision is explained, costed and counted.\n\nOFFICE OF LEGISLATIVE COUNSEL\nPrepare and review your proposal\nWORKING DRAFT\nBILL DRAFTING DESK\nBILL TITLE\nLEGISLATIVE TEXT\n\nOne provision per sentence. The desk returns anything it ca",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Laws",
+          "label": "Laws",
+          "screen": "Laws",
+          "ok": true,
+          "text": "THE LAWBOOK\nLAWS IN FORCE\n\nEvery enacted law, its provisions, its effects and its challenges.\n\nENACTED LAWS IN OHIO\n\n\u25cf fully supported \u00b7 \u25d0 partially supported. Repeal or amend a law by drafting \u201cRepeal the \u2026 Act\u201d or \u201cAmend the \u2026 Act to \u2026\u201d.\n\nNo laws enacted yet. Draft a bill and carry it through the ",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Executive",
+          "label": "Executive",
+          "screen": "Executive",
+          "ok": true,
+          "text": "EXECUTIVE BRANCH\nThe executive branch\n\nWho runs the agencies, and how well.\n\nSTATE OF OHIO\nGovernor Nora Ulrich\n0 departments run by acting heads\nYour role\n\nGovernor Nora Ulrich (D) runs the state government. As a legislator you confirm nominees, pass budgets and can investigate. Higher office puts ",
+          "incumbent": null,
+          "images": {
+            "total": 9,
+            "loaded": 9,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Courts",
+          "label": "Courts",
+          "screen": "Courts",
+          "ok": true,
+          "text": "JUDICIAL BRANCH\nU.S. SUPREME COURT\n\nJudicial record\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nFederal courts\nOhio courts\nCourts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing.\nFEDERAL BENCH \u00b7 Q1 2027\n\n9 of ",
+          "incumbent": null,
+          "images": {
+            "total": 10,
+            "loaded": 10,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Justice",
+          "label": "Justice",
+          "screen": "Justice",
+          "ok": true,
+          "text": "PUBLIC SAFETY AND JUSTICE\nOhio \u00b7 justice system\n\nPublic institutions\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nYour state\nCompare states\nVIOLENT CRIME\n319\nper 100,000 residents\nPROPERTY CRIME\n1957\nper 100,000\nPRISONS\n96% full\n34,252 of 35,679 beds\nRE-OFFENDING\n55%\nreleased and re-arrested w",
+          "incumbent": null,
+          "images": {
+            "total": 0,
+            "loaded": 0,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "State",
+          "label": "Nation",
+          "screen": "State",
+          "ok": true,
+          "text": "THE NATION\nThe fifty states\n\nClick a state to see who governs it and what it has done.\n\nUNION\n50\nStates \u00b7 Ohio selected at home\nTHE UNITED STATES\nPartisan lean\nUnemployment\nPoverty\nHousing costs\nFinancial hardship\nNet migration\nVoter mood\nAL\nAK\nAZ\nCO\nFL\nGA\nIN\nKS\nME\nMN\nNC\nND\nOK\nPA\nSD\nTX\nWY\nMO\nWV\nIL\nN",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Economy",
+          "label": "Economy",
+          "screen": "Economy",
+          "ok": true,
+          "text": "OFFICE OF ECONOMIC ANALYSIS\nNational economic outlook\n\nEconomic outlook\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nThe nation\nYour state\nFederal budget\nREAL GROWTH\n2.0%\nGDP $26.1T\nINFLATION\n2.5%\ntarget 2%\nUNEMPLOYMENT\n4.0%\nOH 4.0%\nFED POLICY RATE\n3.8%\nmortgage 6.5%\nCREDIT\n1.00\nnormal\nDEFICIT",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Energy",
+          "label": "Energy",
+          "screen": "Energy",
+          "ok": true,
+          "text": "GRID OPERATIONS\nOhio \u00b7 electricity system\n\nInfrastructure report\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nOPENING GRID REPORT\n\nThis is the system you inherit in Ohio: the plants that exist today and how they serve the state. Quarterly measurements of prices, emissions and reliability begin",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "News",
+          "label": "Press",
+          "screen": "News",
+          "ok": true,
+          "text": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nIndependent \u00b7 Since the first session\nThe Capitol Ledger\nOhio edition\nQ1 2027\nFront page\nOhio\nNational\nAll stories\nQA Test Career \u00b7 OH\nNEWS Q1 2027\nWelcome to Ohio\n\nYou hold a seat in the 99-member State Hou",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "History",
+          "label": "History",
+          "screen": "History",
+          "ok": true,
+          "text": "REPUBLIC ARCHIVES\nPersonal political record\n\nHistorical record\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nYour career\nThe world\nQA TEST CAREER: YOUR RECORD\n\nState Representative \u00b7 0 years in public life \u00b7 0 bills introduced.\n\n0\nlaws enacted\n0\nroll calls\n\u2013\nattendance\n\u2013\nwith your party\n0 / 0\np",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        }
+      ],
+      "errors": [],
+      "requests": [],
+      "advance": {
+        "before": [
+          "Q1 2027",
+          "Q4 2028",
+          "Q4 2028",
+          "Q1 2027"
+        ],
+        "after": [
+          "Q2 2027",
+          "Q4 2028",
+          "Q2 2027",
+          "Q1 2027"
+        ],
+        "mainText": "e who matter\nEveryone\nSpeaker \u00b7 Gus Zimmer R\n\nschedules the floor; your bills wait on their calendar. has not dealt with you\n\nMember \u00b7 Noor Gomez D\n\nyour strongest ally in the chamber. has not dealt with you\n\nMember \u00b7 Kofi Ulrich R\n\nthe colleague who trusts you least. has not dealt with you\n\nTrust is built in the Chamber and remembered. A leader who will not schedule a bill cannot be argued with from the Office.\n\nPOLITICAL STANDING\nNAME RECOGNITION\n8%\nYOUR WORD\n\u2014\nno promises made yet\nTRACK RECORD\n+0.0\nnot yet established\n\nNo record yet. Your first votes and promises will shape it.\n\nCASEWORK\n\nNobody has written to the office yet this term. Letters arrive when a resident has a problem they think you can fix.\n\nYOUR PLATFORM\n2 of 3\nSTAFF AND BUDGET\n0 of 4 staff ?\n+8k a quarter \u00b7 salaries 0k \u00b7 no payroll yet\n\nEach staffer adds a schedule slot and room to prepare one more bill a quarter \u2014 4 slots and 2 bills at present. Without staff you write your own briefing and answer every letter yourself.\n\nHire a staffer (5k/qtr) Let one go\nIn the papers\nOpen press\nQ1 2027\nWelcome to Ohio\n\nYou hold a seat in the 99-member State House (a 33-member State Senate and full Congress also sit). Governor Nora Ulrich (D) can veto. Draft a bill, build trust, then advance time.\n\nQ2 2027: 2 items in your inbox.\nQ2 2027\n2\n2 decisions waiting\nNext: General election \u00b7 Q4 2028\n Advance a quarter\nAdvance a year"
+      },
+      "pass": true
+    },
+    "combined": {
+      "head": "37e070bf14bc53ca61661eef3a16fde43b0700d5",
+      "entrySha256": "04cbc1a8b4779a0eef89eb33954eb9142952651a297caeb52fc2d727497b17ba",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "query": "?look=dusk&ch58=on&ch57=B&elx=1&ofx=1&ch67l=A&ch67s=B",
+      "state": "fresh career, real clicks only; no fixture or state injection",
+      "steps": [
+        {
+          "label": "New career",
+          "text": " Republic\nA Civic\nB Gazette\nC Chamber\nDesigns\nPortrait\nIdentity\nPolitics\nBackground\nHome state\nReview\nCAREER \u00a0 / \u00a0 01 \u00a0 PORTRAIT\nPage \n1\n2\n3\n4\n5\n6\n7\n8\n9\n of 9\nChoose a portrait\n\nSelect a face to see your candidate. You can change it before you begin.\n\nPortrait 1\nPortrait 2\nPortrait 3\nPortrait 4\nPort"
+        },
+        {
+          "label": "Entered career",
+          "text": "Skip to main content\nREPUBLIC\nCareer\nOffice\nStories\nPeople\nElections\nLegislature\nChamber\nDrafting\nLaws\nGovernment\nExecutive\nCourts\nJustice\nThe Nation\nNation\nEconomy\nEnergy\nInformation\nPress\nHistory\n\u25c8\nDesigns\nHow to Play\nSave and Load\nSettings\nMain Menu\nQA Test Career\nState Representative \u00b7 Ohio \u00b7 De"
+        }
+      ],
+      "nav": [
+        {
+          "route": "Office",
+          "label": "Office",
+          "screen": "Office",
+          "ok": true,
+          "text": "A \u00b7 Triage\nB \u00b7 Day sheet\nC \u00b7 Authority board\nOriginal\nFIRST DAY IN OFFICE\nClose briefing\nWELCOME, QA TEST CAREER\n\nYou represent Lakeside, an inner suburbs district in Ohio, a state of 11.80 million where the voters lean Republican by 8 points, which is against your party, so every win has to be earn",
+          "incumbent": null,
+          "images": {
+            "total": 4,
+            "loaded": 4,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Stories",
+          "label": "Stories",
+          "screen": "Stories",
+          "ok": true,
+          "text": "DEVELOPING SITUATIONS\nAGENDA \u00b7 Q1 2027\n0 need a decision\n0 local\n0 elsewhere\n4 of 4 actions left this quarter\nNo situation in Ohio is open\n\nNothing is waiting on you and no file is being tracked. New files open when the economy, courts, agencies or other people create them; advance a quarter to see ",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "People",
+          "label": "People",
+          "screen": "People",
+          "ok": true,
+          "text": "WHO\u2019S WHO\nPEOPLE\n\nEveryone who matters to your career.\n\nState House\nState Senate\nU.S. House\nU.S. Senate\nFormer & candidates\nPARTY\nAll parties\nDemocratic\nRepublican\nIndependent\nRELATIONSHIP\nAll relationships\nFriendly\nNeutral\nWary\nSORT BY\nLeadership first\nTrust\nSeniority\nName\nClear filters\nRELATIONSHI",
+          "incumbent": null,
+          "images": {
+            "total": 94,
+            "loaded": 46,
+            "incomplete": [
+              {
+                "src": "assets/portraits/cast198c.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast215c.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast194b.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast184c.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast265c.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast066b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast055b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast255c.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast049c.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast090c.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast151c.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast175b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast216b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast105c.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast095c.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast265b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast075b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast278c.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast267c.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast131b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast106b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast106c.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast206b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast184c.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast241b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast136b.webp",
+                "complete": false,
+                "width": 640,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast292c.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast110b.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast259b.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              },
+              {
+                "src": "assets/portraits/cast234b.webp",
+                "complete": false,
+                "width": 0,
+                "loading": "lazy"
+              }
+            ]
+          }
+        },
+        {
+          "route": "Elections",
+          "label": "Elections",
+          "screen": "Elections",
+          "ok": true,
+          "text": "A \u00b7 Race board\nB \u00b7 Standings sheet\nC \u00b7 Terrain desk\nOriginal\nNO RACE THIS CYCLE \u00b7 2028\nFiling for 2028 stays open for 4 more quarters.\nState House seat (re-election)\nYou meet the requirements today.\nopen\nU.S. House\nStill needed: Years in public office; Laws you got enacted; Party colleagues who back",
+          "incumbent": [
+            {
+              "tag": "B",
+              "cls": "",
+              "color": "rgb(241, 229, 208)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "k s cdc on",
+              "color": "rgb(255, 244, 217)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "DIV",
+              "cls": "g candidacy-grid",
+              "color": "rgb(255, 244, 217)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "DIV",
+              "cls": "c",
+              "color": "rgb(255, 244, 217)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "DIV",
+              "cls": "rk-none-cd",
+              "color": "rgb(255, 244, 217)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "DIV",
+              "cls": "rk-none",
+              "color": "rgb(255, 244, 217)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "DIV",
+              "cls": "rkv rkv-a",
+              "color": "rgb(255, 244, 217)",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ],
+          "images": {
+            "total": 0,
+            "loaded": 0,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Legislature",
+          "label": "Chamber",
+          "screen": "Legislature",
+          "ok": true,
+          "text": "LEGISLATURE \u00b7 OHIO \u00b7 Q1 2027\nState House\n\n99 seats \u00b7 Republican majority 65\u201334 \u00b7 1 bill before the chamber \u00b7 0 divisions recorded\n\nRepublican majority \u00b7 65\u201334\n50 needed for a majority\nState House\n\u2605\nState Senate\nU.S. House\nU.S. Senate\nRecorded division\n\nNo division has been recorded in the State Hous",
+          "incumbent": null,
+          "images": {
+            "total": 10,
+            "loaded": 10,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Draft",
+          "label": "Drafting",
+          "screen": "Draft",
+          "ok": true,
+          "text": "DRAFTING DESK\nWRITE THE LAW\n\nDraft, analyze and introduce bills. Every provision is explained, costed and counted.\n\nOFFICE OF LEGISLATIVE COUNSEL\nPrepare and review your proposal\nWORKING DRAFT\nBILL DRAFTING DESK\nBILL TITLE\nLEGISLATIVE TEXT\n\nOne provision per sentence. The desk returns anything it ca",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Laws",
+          "label": "Laws",
+          "screen": "Laws",
+          "ok": true,
+          "text": "LAWS IN FORCE\nTHE LAWBOOK \u00b7 OHIO\nThe lawbook is empty\n\nNo law is in force in Ohio under this career. 5 bills are before the legislature now. A law appears here once one is enacted, with each provision, its measured effects and any court challenge.\n\nHOW A PROVISION IS LABELED\nIn force\ntaking effect n",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Executive",
+          "label": "Executive",
+          "screen": "Executive",
+          "ok": true,
+          "text": "EXECUTIVE BRANCH\nThe executive branch\n\nWho runs the agencies, and how well.\n\nSTATE OF OHIO\nGovernor Boris Bennett\n0 departments run by acting heads\nYour role\n\nGovernor Boris Bennett (D) runs the state government. As a legislator you confirm nominees, pass budgets and can investigate. Higher office p",
+          "incumbent": null,
+          "images": {
+            "total": 9,
+            "loaded": 9,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Courts",
+          "label": "Courts",
+          "screen": "Courts",
+          "ok": true,
+          "text": "JUDICIAL BRANCH\nU.S. SUPREME COURT\n\nJudicial record\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nFederal courts\nOhio courts\nCourts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing.\nFEDERAL BENCH \u00b7 Q1 2027\n\n9 of ",
+          "incumbent": null,
+          "images": {
+            "total": 10,
+            "loaded": 10,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Justice",
+          "label": "Justice",
+          "screen": "Justice",
+          "ok": true,
+          "text": "PUBLIC SAFETY AND JUSTICE\nOhio \u00b7 justice system\n\nPublic institutions\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nYour state\nCompare states\nVIOLENT CRIME\n319\nper 100,000 residents\nPROPERTY CRIME\n1957\nper 100,000\nPRISONS\n96% full\n34,252 of 35,679 beds\nRE-OFFENDING\n55%\nreleased and re-arrested w",
+          "incumbent": null,
+          "images": {
+            "total": 0,
+            "loaded": 0,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "State",
+          "label": "Nation",
+          "screen": "State",
+          "ok": true,
+          "text": "THE NATION\nThe fifty states\n\nClick a state to see who governs it and what it has done.\n\nUNION\n50\nStates \u00b7 Ohio selected at home\nTHE UNITED STATES\nPartisan lean\nUnemployment\nPoverty\nHousing costs\nFinancial hardship\nNet migration\nVoter mood\nAL\nAK\nAZ\nCO\nFL\nGA\nIN\nKS\nME\nMN\nNC\nND\nOK\nPA\nSD\nTX\nWY\nMO\nWV\nIL\nN",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Economy",
+          "label": "Economy",
+          "screen": "Economy",
+          "ok": true,
+          "text": "OFFICE OF ECONOMIC ANALYSIS\nNational economic outlook\n\nEconomic outlook\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nThe nation\nYour state\nFederal budget\nREAL GROWTH\n2.0%\nGDP $26.7T\nINFLATION\n2.5%\ntarget 2%\nUNEMPLOYMENT\n4.0%\nOH 4.0%\nFED POLICY RATE\n3.8%\nmortgage 6.5%\nCREDIT\n1.00\nnormal\nDEFICIT",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "Energy",
+          "label": "Energy",
+          "screen": "Energy",
+          "ok": true,
+          "text": "GRID OPERATIONS\nOhio \u00b7 electricity system\n\nInfrastructure report\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nOPENING GRID REPORT\n\nThis is the system you inherit in Ohio: the plants that exist today and how they serve the state. Quarterly measurements of prices, emissions and reliability begin",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "News",
+          "label": "Press",
+          "screen": "News",
+          "ok": true,
+          "text": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nIndependent \u00b7 Since the first session\nThe Capitol Ledger\nOhio edition\nQ1 2027\nFront page\nOhio\nNational\nAll stories\nQA Test Career \u00b7 OH\nNEWS Q1 2027\nWelcome to Ohio\n\nYou hold a seat in the 99-member State Hou",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        },
+        {
+          "route": "History",
+          "label": "History",
+          "screen": "History",
+          "ok": true,
+          "text": "REPUBLIC ARCHIVES\nPersonal political record\n\nHistorical record\n\nREPORTING PERIOD\nQ1 2027\nRepublic \u00b7 Public record\nYour career\nThe world\nQA TEST CAREER: YOUR RECORD\n\nState Representative \u00b7 0 years in public life \u00b7 0 bills introduced.\n\n0\nlaws enacted\n0\nroll calls\n\u2013\nattendance\n\u2013\nwith your party\n0 / 0\np",
+          "incumbent": null,
+          "images": {
+            "total": 1,
+            "loaded": 1,
+            "incomplete": []
+          }
+        }
+      ],
+      "errors": [],
+      "requests": [],
+      "advance": {
+        "before": [
+          "Q1 2027",
+          "Q4 2028",
+          "Q4 2028",
+          "Q1 2027"
+        ],
+        "after": [
+          "Q2 2027",
+          "Q4 2028",
+          "Q4 2028",
+          "Q2 2027"
+        ],
+        "mainText": "atter\nEveryone\nSpeaker \u00b7 Carmen Jensen R\n\nschedules the floor; your bills wait on their calendar. has not dealt with you\n\nMember \u00b7 Chris Ortega D\n\nyour strongest ally in the chamber. has not dealt with you\n\nMember \u00b7 Carmen Petrov D\n\nthe colleague who trusts you least. has not dealt with you\n\nTrust is built in the Chamber and remembered. A leader who will not schedule a bill cannot be argued with from the Office.\n\nPOLITICAL STANDING\nNAME RECOGNITION\n8%\nYOUR WORD\n\u2014\nno promises made yet\nTRACK RECORD\n+0.0\nnot yet established\n\nNo record yet. Your first votes and promises will shape it.\n\nCASEWORK\n\nNobody has written to the office yet this term. Letters arrive when a resident has a problem they think you can fix.\n\nYOUR PLATFORM\n2 of 3\nSTAFF AND BUDGET\n0 of 4 staff ?\n+8k a quarter \u00b7 salaries 0k \u00b7 no payroll yet\n\nEach staffer adds a schedule slot and room to prepare one more bill a quarter \u2014 4 slots and 2 bills at present. Without staff you write your own briefing and answer every letter yourself.\n\nHire a staffer (5k/qtr) Let one go\nIn the papers\nOpen press\nQ1 2027\nWelcome to Ohio\n\nYou hold a seat in the 99-member State House (a 33-member State Senate and full Congress also sit). Governor Boris Bennett (D) can veto. Draft a bill, build trust, then advance time.\n\nQ2 2027: 1 item in your inbox.\nQ2 2027\n1\n1 decision waiting\nNext: General election \u00b7 Q4 2028\n Advance a quarter\nAdvance a year"
+      },
+      "pass": true
+    }
+  }
+}
