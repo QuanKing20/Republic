@@ -1,0 +1,293 @@
+{
+  "cfg": {
+    "st": "NV",
+    "pt": "D",
+    "sd": 391057,
+    "start": "office",
+    "se": "comp",
+    "nm": "QA Player",
+    "ix": -40,
+    "pri": [
+      "edu",
+      "hlt"
+    ],
+    "age": 45
+  },
+  "timeline": [
+    {
+      "q": 1,
+      "office": 0,
+      "ICH": "",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 2,
+      "office": 0,
+      "ICH": "",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 3,
+      "office": 0,
+      "ICH": "",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 4,
+      "office": 0,
+      "ICH": "",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 5,
+      "office": 0,
+      "ICH": "",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 6,
+      "office": 0,
+      "ICH": "",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 7,
+      "office": 0,
+      "ICH": "",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 8,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 9,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 10,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 11,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 12,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 13,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 14,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 15,
+      "office": 4,
+      "ICH": "SH",
+      "eligible": [
+        "USH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 16,
+      "office": 4,
+      "ICH": "SH",
+      "eligible": [
+        "USH"
+      ],
+      "draft": "SH"
+    }
+  ],
+  "continuation": [
+    {
+      "q": 17,
+      "live": {
+        "calls": [
+          {
+            "args": [
+              "Cut sales tax by 0.3 points.",
+              "Sales Tax Relief Act"
+            ],
+            "before": {
+              "q": 16,
+              "office": 4,
+              "ICH": "SH",
+              "eligible": [
+                "USH"
+              ],
+              "draft": "SH"
+            },
+            "ok": false,
+            "message": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+          }
+        ],
+        "hash": "9d35968690edcc0dfa6c312733022a0fcc6b10ef18adc05e12e10dfc205bfdd6"
+      },
+      "loaded": {
+        "calls": [
+          {
+            "args": [
+              "Cut sales tax by 0.3 points.",
+              "Sales Tax Relief Act"
+            ],
+            "before": {
+              "q": 16,
+              "office": 4,
+              "ICH": "",
+              "eligible": [
+                "USH"
+              ],
+              "draft": "USH"
+            },
+            "ok": true,
+            "message": ""
+          }
+        ],
+        "hash": "f3d2a3ab0052a113cc7454942b4f563abcfa9a91b98b84b75bb3961b93786dd6"
+      },
+      "equal": false
+    },
+    {
+      "q": 18,
+      "live": {
+        "calls": [],
+        "hash": "4db7bdd0f01ea79c9c668eb7e32f168e781305eccb30a435051083b23498f389"
+      },
+      "loaded": {
+        "calls": [],
+        "hash": "d73edb9ae018d5bdc3668fcb0698ef7595f7c30c775f3a4461b54d6b8b962a56"
+      },
+      "equal": false
+    },
+    {
+      "q": 19,
+      "live": {
+        "calls": [
+          {
+            "args": [
+              "Increase the minimum wage by $1.",
+              "Living Wage Act"
+            ],
+            "before": {
+              "q": 18,
+              "office": 4,
+              "ICH": "SH",
+              "eligible": [
+                "USH"
+              ],
+              "draft": "SH"
+            },
+            "ok": false,
+            "message": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+          }
+        ],
+        "hash": "4578b87ee874c5f8f6d84353b31c2b2f703882fb34732a20163f1998fec190cf"
+      },
+      "loaded": {
+        "calls": [
+          {
+            "args": [
+              "Increase the minimum wage by $1.",
+              "Living Wage Act"
+            ],
+            "before": {
+              "q": 18,
+              "office": 4,
+              "ICH": "",
+              "eligible": [
+                "USH"
+              ],
+              "draft": "USH"
+            },
+            "ok": true,
+            "message": "Paid organizers and canvassers ($29k): your ground game grows, and fades if you stop."
+          }
+        ],
+        "hash": "d85eb9f6eced3ff9cf2f3b1fd340cf4b3ea21775f6801e041deaf9a7d1fe904a"
+      },
+      "equal": false
+    }
+  ],
+  "reload": {
+    "sha256": "9e1ab33efb29756ee551ac45ebc01134b98782a7e8f04a8403a113993b25f647",
+    "live": {
+      "q": 16,
+      "office": 4,
+      "ICH": "SH",
+      "eligible": [
+        "USH"
+      ],
+      "draft": "SH"
+    },
+    "loaded": {
+      "q": 16,
+      "office": 4,
+      "ICH": "",
+      "eligible": [
+        "USH"
+      ],
+      "draft": "USH"
+    }
+  }
+}

@@ -62,7 +62,8 @@ class Bot {
   act(name,code,...data){if(!this.quiet)this.m.actions[name]=(this.m.actions[name]||0)+1;return this.call(name,code,...data)}
   /** write and file a bill; returns true if filed */
   file(text, title) {
-    const ok = this.call("draft", '(()=>{TXT=__qaData;if(typeof dfSplit=="function")dfSplit();tab="Draft";const n=G.bills.length+G.done.length;an();intro();return G.bills.length+G.done.length>n})()',(title?"Title: "+title+"\n":"")+text);
+    // Rendering is disabled here. Mirror vD’s jurisdiction selection after an office change.
+    const ok = this.call("draft", '(()=>{TXT=__qaData;if(typeof dfSplit=="function")dfSplit();tab="Draft";const o=introOpts();if(o.length&&!o.includes(ICH))ICH=o[0];const n=G.bills.length+G.done.length;an();intro();return G.bills.length+G.done.length>n})()',(title?"Title: "+title+"\n":"")+text);
     this.m.bills.tried++; if (ok) this.m.bills.filed++; return !!ok;
   }
   /** work the votes on the player's own bills the way a player would: meet the nearest swing members, accept the fix that wins them, ask for a commitment, or trade.
