@@ -1,6 +1,6 @@
 {
  "schema": "ch60-containment/1",
- "at": "2026-12-18T12:02:38.575Z",
+ "at": "2026-12-18T12:03:13.656Z",
  "branch": "freebuff/chamber-determinism-containment-1218",
  "base": "f6e3bb8d64098a07c463a36106e19dc60b63e0dd",
  "ch49Head": "135c84777994b060a2e51c68f2e19742046fa5dc",
@@ -10,7 +10,7 @@
    "ok": true,
    "detail": {
     "files": 63,
-    "srcTree": "2b98aa13b41d36741f5fb3ffa709ba1b1ca0f4e6",
+    "srcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c",
     "baseSrcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c"
    }
   },
@@ -21,8 +21,8 @@
   },
   {
    "name": "production src tree equals #329 tree after commit",
-   "ok": false,
-   "error": "HEAD:src 2b98aa13b41d36741f5fb3ffa709ba1b1ca0f4e6 != d3a92a4b0d84630bd1d81037a2a49362a0e60d4c"
+   "ok": true,
+   "detail": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c"
   },
   {
    "name": "working tree has no diff vs #329 in src or index.html",
@@ -78,13 +78,81 @@
   },
   {
    "name": "candidate build ct: manifest verifies isolated outputs",
-   "ok": false,
-   "error": "candidate may mutate global Math"
+   "ok": true,
+   "detail": {
+    "tree": "dd5db0efeacba8ad2daa0eb0ac62c79f53a3d9ed58cabfc3992df44f056e43d6",
+    "files": 63,
+    "transforms": {
+     "pow:alliance.js": 1,
+     "math:almanac.js": 2,
+     "pow:art.js": 1,
+     "math:art.js": 4,
+     "math:campaign.js": 1,
+     "math:congress.js": 1,
+     "math:contest.js": 9,
+     "pow:courts.js": 1,
+     "math:econ.js": 4,
+     "pow:energy.js": 3,
+     "math:energy.js": 9,
+     "math:exdesk.js": 2,
+     "pow:justice.js": 19,
+     "math:justice.js": 2,
+     "pow:natview.js": 1,
+     "math:natview.js": 1,
+     "pow:office.js": 2,
+     "math:office.js": 5,
+     "math:paint.js": 13,
+     "math:policy.js": 8,
+     "pow:politics.js": 2,
+     "math:politics.js": 4,
+     "math:polling.js": 3,
+     "math:scenes.js": 10,
+     "pow:stories.js": 1,
+     "powTotal": 31,
+     "starTotal": 7,
+     "selection": "rng-free",
+     "routeUi": true
+    }
+   }
   },
   {
    "name": "candidate build p: manifest verifies isolated outputs",
-   "ok": false,
-   "error": "candidate may mutate global Math"
+   "ok": true,
+   "detail": {
+    "tree": "69fe37a4148729da153ee234c2f58504f1b0cc0a1cd49c94f0ac200777729d98",
+    "files": 63,
+    "transforms": {
+     "pow:alliance.js": 1,
+     "math:almanac.js": 2,
+     "pow:art.js": 1,
+     "math:art.js": 4,
+     "math:campaign.js": 1,
+     "math:congress.js": 1,
+     "math:contest.js": 9,
+     "pow:courts.js": 1,
+     "math:econ.js": 4,
+     "pow:energy.js": 3,
+     "math:energy.js": 9,
+     "math:exdesk.js": 2,
+     "pow:justice.js": 19,
+     "math:justice.js": 2,
+     "pow:natview.js": 1,
+     "math:natview.js": 1,
+     "pow:office.js": 2,
+     "math:office.js": 5,
+     "math:paint.js": 13,
+     "math:policy.js": 8,
+     "pow:politics.js": 2,
+     "math:politics.js": 4,
+     "math:polling.js": 3,
+     "math:scenes.js": 10,
+     "pow:stories.js": 1,
+     "powTotal": 31,
+     "starTotal": 7,
+     "selection": "ch23-sha",
+     "routeUi": true
+    }
+   }
   },
   {
    "name": "four #343 provenance failures were reproduced and now pass",
@@ -97,21 +165,5 @@
    }
   }
  ],
- "failures": [
-  {
-   "name": "production src tree equals #329 tree after commit",
-   "ok": false,
-   "error": "HEAD:src 2b98aa13b41d36741f5fb3ffa709ba1b1ca0f4e6 != d3a92a4b0d84630bd1d81037a2a49362a0e60d4c"
-  },
-  {
-   "name": "candidate build ct: manifest verifies isolated outputs",
-   "ok": false,
-   "error": "candidate may mutate global Math"
-  },
-  {
-   "name": "candidate build p: manifest verifies isolated outputs",
-   "ok": false,
-   "error": "candidate may mutate global Math"
-  }
- ]
+ "failures": []
 }
