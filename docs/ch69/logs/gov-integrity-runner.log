@@ -1,0 +1,37 @@
+[gov-integrity 21:57:37] promotion paths
+[gov-integrity 21:57:37] stale records
+[gov-integrity 21:57:37] cycles
+[gov-integrity 21:57:37] long career
+[gov-integrity 21:57:37] browser
+fatal: ambiguous argument 'chatgpt/integrated-alpha': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+{
+ "head": "5efcc226f09942786827542d9f74ee06b762c2cc",
+ "summary": {
+  "cases": 39,
+  "promotion": 10,
+  "stale": 5,
+  "cycles": 18,
+  "career": 3,
+  "states": 5,
+  "seeds": 5,
+  "maxDiff": 0,
+  "cyclesRun": 90
+ },
+ "browser": {
+  "ok": true,
+  "identical": true,
+  "okStale": true,
+  "staleKept": true,
+  "keptName": "Old Ward",
+  "repaired": 1,
+  "okRound": true,
+  "roundTrip": true,
+  "constituency": true,
+  "panelHead": "Your constituency: all of Ohio ?You answer to every voter ",
+  "quarter": 2,
+  "errors": []
+ },
+ "rejects": []
+}

@@ -1,0 +1,41 @@
+✖ frozen overlay copies match their exact source pins (2.0784ms)
+✔ production source, index, gates and approved assets remain untouched on this branch (3.1337ms)
+✔ base portrait catalog v1 stays frozen and catalog v2 is append-only 12 x 5 stages (29.5336ms)
+✔ CH57 People overlay is default-off, read-only and keeps saves and legacy v1 frozen (1.0554ms)
+✔ CH56 Elections/Office overlays are default-off and keep the real handlers (2.1258ms)
+✔ CH58 overlay remains default-off and scoped to its own attribute (0.9529ms)
+✔ build script freezes production and rejects conflicts, missing anchors and overwrites (0.2362ms)
+✔ committed CH61 evidence manifests are present, labeled internal and match frozen overlay hashes (2.1629ms)
+✔ CH61 package metadata records one extraction ZIP, checksum and internal-only label (0.9237ms)
+✔ CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe (7.1392ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.603
+
+✖ failing tests:
+
+test at tests\chamber-ch61-consolidated.test.js:15:1
+✖ frozen overlay copies match their exact source pins (2.0784ms)
+  AssertionError [ERR_ASSERTION]: tools/qa/ch61/ch57/chamber-ch57-people.js
+  + actual - expected
+  
+  + '80ae6fc45a1eb5dce0bf865c4ac0ee3e0659c4fa72f12e92e29a428e1bd70413'
+  - '2e9c9126fe5fd3f58f7882e1950cd3303ea2cce2c384578a07e4e7853fe83032'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-ch66\tests\chamber-ch61-consolidated.test.js:24:57)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '80ae6fc45a1eb5dce0bf865c4ac0ee3e0659c4fa72f12e92e29a428e1bd70413',
+    expected: '2e9c9126fe5fd3f58f7882e1950cd3303ea2cce2c384578a07e4e7853fe83032',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

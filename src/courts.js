@@ -40,7 +40,7 @@ const PGRP={tax:["tpa","cha"],mw:["cha","rea"],reg:["rea","cha","tpa"],rentcap:[
 function pickGroup(x,ord){const g=ord&&ord.g&&ord.g.filter(a=>a[1]<0)[0];if(g)return GNAME(g[0]);const P=x.P||[],o=[];for(const p of P)(PGRP[p.t]||[]).forEach(k=>o.push(k));const k=o.length?pick(o):pick(GROUPS)[0];return GNAME(k)}
 function mkJudge(lv,lvl){const m={nm:"Judge "+pick(FN)+" "+pick(LN),ph:cl(h0().lean/80*-1*(lv=="S"?1:0)+gs()*.4,-.9,.9),me:pick(["text","purp","prec","def"]),rs:cl(.45+gs()*.2,0,1),pr:cl(.5+gs()*.2,0,1),fd:cl(.5+gs()*.2,0,1),ed:cl(.5+gs()*.2,0,1),id:-1-Math.floor(rnd()*9999)};return m}
 // ---- the legal merits: every judge's vote on every provision is a sum of named terms
-function ctPrecN(claim,lv){let s=0;for(const p of CT().pr)if(p.claim==claim&&p.lv==lv)s+=(p.dir=="struck"?1:-1)*(p.tier==2?1:.5)*Math.pow(.5,(G.n.q-p.q)/40);return s}
+function ctPrecN(claim,lv){let s=0;for(const p of CT().pr)if(p.claim==claim&&p.lv==lv)s+=(p.dir=="struck"?1:-1)*(p.tier==2?1:.5)*rPower(.5,(G.n.q-p.q)/40);return s}
 function ctPrec(doc,l){if(!G.ct)return 0;return cl(-.12*ctPrecN(doc,l),-.3,.3)}
 function argFit(c,a){const sup=c.src=="order"?statSupport(c.lv,(c.provs[0]||{}).k||"reg")>0:true;return a=="text"?(sup?.9:.15):a=="purp"?.5+.3*(c.jus/100):a=="prec"?cl(.2-ctPrecN(c.claim,c.lv)*.5,.1,1):.3+.55*((c.ag&&agOf(c.lv,c.ag)?agOf(c.lv,c.ag).perf:60)/100)*(c.src=="order"?1:.5)}
 function score(j,c,pv,arg){const T=[],ad=(n,v)=>T.push([n,+v.toFixed(2)]);ad("Strength of the claim",(pv.m-.42)*3.3);ad("Ideology",1.3*j.ph*pv.ln);ad("Deference to elected branches",-(j.rs-.42)*1.7*(c.src=="law"?1:.4));
